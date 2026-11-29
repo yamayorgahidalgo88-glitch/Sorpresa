@@ -259,6 +259,11 @@ function drawParts() {
   fx.globalAlpha = 1; fx.globalCompositeOperation = 'lighter';
   for (const f of fxs) {
     const k = f.t / f.dur, [x, y] = gridToScreen(f.gx, f.gy), tw = tileW(f.gy);
+    if (f.img && fxReady(f.img)) {   // anillo de explosión (imagen): sale rápido, se frena y se desvanece; algo inclinado como el suelo
+      const e = 1 - Math.pow(1 - k, 3), sc = .3 + .78 * e, d = tw * f.r * 2 * sc, im = FXIMG[f.img];
+      fx.save(); fx.translate(x, y); fx.scale(1, .72); fx.rotate((f.rot || 0) * e); fx.globalAlpha = Math.min(1, k * 14) * Math.pow(1 - k, 1.4) * .9;
+      fx.drawImage(im, -d / 2, -d / 2, d, d); fx.restore(); continue;
+    }
     fx.globalAlpha = 1 - k; fx.strokeStyle = f.color; fx.lineWidth = tw * .13 * (1 - k) + 1;
     fx.beginPath(); fx.ellipse(x, y, tw * f.r * (0.3 + k), tw * f.r * (0.3 + k) * .68, 0, 0, Math.PI * 2); fx.stroke();
   }
@@ -1739,7 +1744,7 @@ function drawSummons(time) {
 }
 // imágenes de efectos (rayo y bola láser de Ogul)
 const FXIMG = {};
-for (const n of ['laser', 'bola']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
+for (const n of ['laser', 'bola', 'explo', 'fuego']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
 const fxReady = n => FXIMG[n] && FXIMG[n].complete && FXIMG[n].naturalWidth > 0;
 function drawBeams(dt) {
   for (const b of sim.beams) {
@@ -1768,7 +1773,9 @@ function drawZones(time) {
     const a = Math.min(1, z.t / .25, (z.dur - z.t) / .4) * (.8 + Math.sin(time * 9) * .12);
     fx.save(); fx.globalCompositeOperation = 'lighter'; fx.translate(x, y); fx.scale(1, ry / rx);
     const g = fx.createRadialGradient(0, 0, rx * .1, 0, 0, rx); g.addColorStop(0, `rgba(255,190,70,${.34 * a})`); g.addColorStop(.7, `rgba(255,100,30,${.3 * a})`); g.addColorStop(1, 'rgba(255,60,20,0)');
-    fx.fillStyle = g; fx.beginPath(); fx.arc(0, 0, rx, 0, Math.PI * 2); fx.fill(); fx.restore();
+    fx.fillStyle = g; fx.beginPath(); fx.arc(0, 0, rx, 0, Math.PI * 2); fx.fill();
+    if (z.fire && fxReady('fuego')) { const d = rx * 2.1 * (1 + Math.sin(time * 7) * .025); fx.rotate(Math.sin(time * 1.7) * .08); fx.globalCompositeOperation = 'source-over'; fx.globalAlpha = Math.min(1, a) * .92; fx.drawImage(FXIMG.fuego, -d / 2, -d / 2, d, d); }
+    fx.restore();
     if (Math.random() < .8) { const an = Math.random() * 6.283, d = Math.sqrt(Math.random()) * z.rad; burstAt(z.gx + Math.cos(an) * d, z.gy + Math.sin(an) * d, .05, pick(['#ff9a3c', '#ffd24a', '#ff5a2a']), 1, { spd: .2, up: 1.6, g: -1, life: .5, size: .06, glow: true }); }
   }
 }
@@ -2401,9 +2408,9 @@ function doSuper(u, t, cp = null) {
   } else if (T === 'ogul') {
     schedule(.26, () => u.alive && shoot(u, t, { kind: 'orb', color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
       for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.tgx, v.gy - p.tgy) <= 2.05) damage(v, A, u, 'big');
-      fxs.push({ gx: p.tgx, gy: p.tgy, r: 2.2, color: '#ff9a3c', t: 0, dur: .55 }); vfx({ kind: 'flash', gx: p.tgx, gy: p.tgy, r: 2, color: '255,150,70', dur: .5 });
+      fxs.push({ gx: p.tgx, gy: p.tgy, r: 2.2, color: '#ff9a3c', t: 0, dur: .55 }); fxs.push({ gx: p.tgx, gy: p.tgy, r: 2.2, img: 'explo', rot: .5, t: 0, dur: .6 }); vfx({ kind: 'flash', gx: p.tgx, gy: p.tgy, r: 2, color: '255,150,70', dur: .5 });
       burstAt(p.tgx, p.tgy, .3, '#ff6a4a', 30, { spd: 4, up: 2.2, glow: true }); sfx.boom(); shake = Math.max(shake, 7);
-      if (L >= 3) sim.zones.push({ gx: p.tgx, gy: p.tgy, rad: 2, t: 0, dur: 3, tick: 1, every: 1, team: u.team, dmg: 20, src: u });   // fuego: 20 de daño cada segundo
+      if (L >= 3) sim.zones.push({ gx: p.tgx, gy: p.tgy, rad: 2, t: 0, dur: 3, tick: 1, every: 1, team: u.team, dmg: 20, src: u, fire: 1 });   // fuego: 20 de daño cada segundo
     } }));
   }
 }

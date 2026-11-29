@@ -69,3 +69,4 @@
 - 2026-11-29: Pantalla VS: el "VS" es imagen aparte (assets/vs_texto.webp, fondo vs_fondo.webp ya sin VS). Las mitades azul/roja chocan a los 0,5 s (destello, sacudida, ondas, chispas) y entonces aparece el VS palpitando. Dura 5 s.
 - 2026-11-29: Amigos por código único tipo Brawl Stars: 8 caracteres del alfabeto 0289PYLQGRJCUV (#XXXXXXXX), índice tags/<código>.json en Blob. Se busca por código (sin #, da igual mayúsculas/espacios; si no es código, prueba como nombre). Cuentas antiguas reciben código al llamar a `me`. Se muestra en Amigos (toca para copiar).
 - 2026-11-29: el código #XXXXXXXX también sale bajo la foto en el perfil (propio y de amigos).
+- 2026-11-29: Súper de Ogul: anillo de explosión (assets/fx/explo.webp) que se expande al impactar y anillo de fuego (assets/fx/fuego.webp) en la zona que quema (nivel 3).
