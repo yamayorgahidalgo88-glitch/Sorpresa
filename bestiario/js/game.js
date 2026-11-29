@@ -1046,6 +1046,8 @@ function drawProjectiles() {
       fx.fillStyle = 'rgba(255,255,255,.4)'; fx.beginPath(); fx.arc(-r * .4, -r * .3, r * .25, 0, Math.PI * 2); fx.fill();
       fx.fillStyle = '#f0b63c'; fx.beginPath(); fx.ellipse(r * .35, -r * 1.05, r * .5, r * .22, -.6, 0, Math.PI * 2); fx.fill();
       fx.strokeStyle = '#8a6a2a'; fx.lineWidth = 2; fx.beginPath(); fx.moveTo(0, -r * .7); fx.lineTo(r * .05, -r * 1.1); fx.stroke();
+    } else if (p.kind === 'orb' && fxReady('bola')) {
+      const im = FXIMG.bola, d = tw * 1.05; fx.globalCompositeOperation = 'lighter'; fx.rotate(sim.t * 5); fx.drawImage(im, -d / 2, -d / 2, d, d * im.naturalHeight / im.naturalWidth);
     } else if (p.kind === 'cube') {
       glow(r * 2.6, 'rgba(120,200,255,.6)'); fx.rotate(sim.t * 5); fx.fillStyle = 'rgba(170,225,255,.92)'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
       fx.beginPath(); fx.rect(-r, -r, r * 2, r * 2); fx.fill(); fx.stroke(); fx.strokeStyle = 'rgba(255,255,255,.7)'; fx.beginPath(); fx.moveTo(-r * .5, -r * .5); fx.lineTo(r * .3, -r * .5); fx.stroke();
@@ -1081,10 +1083,24 @@ function drawSummons(time) {
   }
   fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over';
 }
+// imágenes de efectos (rayo y bola láser de Ogul, bloque de hielo de Mory)
+const FXIMG = {};
+for (const n of ['laser', 'bola', 'hielo']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
+const fxReady = n => FXIMG[n] && FXIMG[n].complete && FXIMG[n].naturalWidth > 0;
 function drawBeams(dt) {
   for (const b of sim.beams) {
     b.t += dt; const k = 1 - b.t / b.dur; if (k <= 0) continue;
     const [x0, y0] = gridToScreen(b.ax, b.ay), [x1, y1] = gridToScreen(b.bx, b.by), t0 = tileW(b.ay), t1 = tileW(b.by);
+    if (b.img && fxReady(b.img)) {
+      const im = FXIMG[b.img], ay = y0 - b.h * t0 * .72, by = y1 - b.h * t1 * .72, len = Math.hypot(x1 - x0, by - ay);
+      const W = im.naturalWidth, H = im.naturalHeight, cw = W * .27, hh = t0 * (b.hh || .8) * (.55 + .45 * Math.min(1, b.t / .05));
+      const cd = Math.min(hh * cw / H, len / 2.2);   // ancho de cada extremo en pantalla (conserva su forma)
+      fx.save(); fx.translate(x0, ay); fx.rotate(Math.atan2(by - ay, x1 - x0)); fx.globalCompositeOperation = 'lighter'; fx.globalAlpha = Math.min(1, k * 1.5);
+      fx.drawImage(im, 0, 0, cw, H, 0, -hh / 2, cd, hh);                                      // extremo de salida
+      fx.drawImage(im, cw, 0, W - 2 * cw, H, cd, -hh / 2, Math.max(1, len - 2 * cd), hh);     // centro estirado
+      fx.drawImage(im, W - cw, 0, cw, H, len - cd, -hh / 2, cd, hh);                          // extremo de impacto
+      fx.restore(); continue;
+    }
     fx.save(); fx.globalCompositeOperation = 'lighter'; fx.lineCap = 'round';
     for (const [w, a] of [[b.w * 3, .25], [b.w * 1.5, .6]]) { fx.strokeStyle = `rgba(${b.color},${a * k})`; fx.lineWidth = w * t0; fx.beginPath(); fx.moveTo(x0, y0 - b.h * t0 * .72); fx.lineTo(x1, y1 - b.h * t1 * .72); fx.stroke(); }
     fx.strokeStyle = `rgba(255,255,255,${k})`; fx.lineWidth = b.w * .5 * t0; fx.beginPath(); fx.moveTo(x0, y0 - b.h * t0 * .72); fx.lineTo(x1, y1 - b.h * t1 * .72); fx.stroke(); fx.restore();
@@ -1271,6 +1287,10 @@ function drawFrozen() {
   for (const u of units) {
     if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'daze' || u.stunKind === 'air') continue;
     const h = u.sy - u.top, w = u.dw * .95;
+    if (fxReady('hielo')) {   // bloque de hielo: se ve a la criatura a través
+      const im = FXIMG.hielo, bh = h * 1.12, bw = Math.max(w * 1.05, bh * im.naturalWidth / im.naturalHeight * .8);
+      fx.save(); fx.globalAlpha = Math.min(.8, .35 + u.stun * .5); fx.drawImage(im, u.sx - bw / 2, u.top - h * .04, bw, bh); fx.restore(); continue;
+    }
     fx.save(); fx.globalAlpha = .55; fx.fillStyle = '#a8dcff'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
   }
@@ -1295,7 +1315,7 @@ function laser(u, t) {
       bx = u.gx + dx / l * L; by = u.gy + dy / l * L;
       hits = enemiesOf(u).filter(v => v === t || segDist(v.gx, v.gy, u.gx, u.gy, bx, by) < .45);
     }
-    sim.beams.push({ ax: u.gx, ay: u.gy, bx, by, h: .78, color: '255,60,90', w: .1, t: 0, dur: .22 }); sfx.shoot();
+    sim.beams.push({ ax: u.gx, ay: u.gy, bx, by, h: .78, color: '255,60,90', w: .1, t: 0, dur: .26, img: 'laser', hh: .8 }); sfx.shoot();
     let any = false;
     for (const v of hits) if (v.alive) { any = true; damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, '#ff5a7a', 7, { glow: true, spd: 1.4 }); }
     if (any) charge(u);
@@ -1728,7 +1748,7 @@ function doSuper(u, t, cp = null) {
         } });
     });
   } else if (T === 'ogul') {
-    schedule(.26, () => u.alive && shoot(u, t, { color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
+    schedule(.26, () => u.alive && shoot(u, t, { kind: 'orb', color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
       for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.tgx, v.gy - p.tgy) <= 2.05) damage(v, A, u, 'big');
       fxs.push({ gx: p.tgx, gy: p.tgy, r: 2.2, color: '#ff9a3c', t: 0, dur: .55 }); vfx({ kind: 'flash', gx: p.tgx, gy: p.tgy, r: 2, color: '255,150,70', dur: .5 });
       burstAt(p.tgx, p.tgy, .3, '#ff6a4a', 30, { spd: 4, up: 2.2, glow: true }); sfx.boom(); shake = Math.max(shake, 7);
