@@ -658,6 +658,7 @@ function renderProfile() {
   $('#pfName').textContent = name || '—';
   $('#pfTitle').textContent = pr.mastery && masteryName(pr.mastery) ? '«' + masteryName(pr.mastery) + '»' : '';
   $('#pfAva').innerHTML = avatarHtml(pr.avatar, pr.frame);
+  const pc = mineV ? (FR.code || (PROG.account && PROG.account.code)) : PFVIEW.code; $('#pfCode').textContent = pc ? '#' + pc : '';
   $('#pfTrophy').textContent = pr.trophies || 0;
   $('#pfWins').textContent = pr.streak || 0;
   $('#pfStreak').textContent = pr.bestStreak || 0;

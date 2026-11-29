@@ -736,3 +736,4 @@ img{-webkit-user-drag:none}
 .vs-mast{font-size:min(4vw,17px);color:#ffd84a}
 .vs-row{display:flex;gap:12px;font-size:min(4.4vw,18px);color:#fff}
 #frCode{color:#ffd84a;font-weight:700;cursor:pointer;letter-spacing:1px}
+.pfcode{position:absolute;left:3%;width:21%;top:calc(21% + 17cqw + .8cqw);text-align:center;font-size:3.1cqw;color:#ffd84a;-webkit-text-stroke:.7cqw var(--ink);paint-order:stroke fill;letter-spacing:.2cqw;white-space:nowrap;z-index:2}
