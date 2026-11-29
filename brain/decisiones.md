@@ -63,3 +63,4 @@
 - 2026-11-28: Arreglo: el reno de Wyrex (y cualquier invocación creada en mitad del combate) no se movía porque u.root era undefined y la condición 'u.root <= 0' fallaba; ahora '!(u.root > 0)'. Además el reno no se registraba en la casilla (setOcc estaba dentro de un comentario desde hace tiempo).
 - 2026-11-28: Oferta temporal en la tienda (PROMO en game.js): cofre arcoíris gratis 3 min, uno por jugador (PROG.promos); se abre en el inicio (PROG.packQ fuerza el tipo de cofre).
 - 2026-11-29: Promo de cofres gratis generalizada (PROMO.tiers/tag; uno de cada tipo por jugador). Amistoso: ahora da cofre al ganar (provisional).
+- 2026-11-29: Cuentas de desarrollo (DEV_NAMES en game.js): 'Pro 777 g' → al cargar, todos los personajes a nivel 10 con 9999 cartas, 999999 monedas y todas las skins (devBoost).

@@ -734,7 +734,18 @@ function syncProfile() {   // sube tu perfil público (lo ven tus amigos); agrup
   if (!PROG.account) return; clearTimeout(_syncT);
   _syncT = setTimeout(() => { const p = JSON.stringify(myProfile()); if (p === _lastSync) return; api('save', { profile: myProfile() }).then(() => { _lastSync = p; }).catch(() => { }); }, 1500);
 }
+// CUENTAS DE DESARROLLO: todo al máximo (todos los personajes a nivel 10, monedas y cartas de sobra, todas las skins)
+const DEV_NAMES = ['pro 777 g'];
+const devKey = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+function devBoost() {
+  if (!PROG.account || !DEV_NAMES.includes(devKey(PROG.account.name))) return;
+  for (const t of TYPES) { COLLECTION[t] = COLLECTION[t] || { level: 1, cards: 0 }; COLLECTION[t].level = MAX_LEVEL; COLLECTION[t].cards = Math.max(COLLECTION[t].cards, 9999); }
+  PROG.coins = Math.max(PROG.coins || 0, 999999);
+  for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!PROG.skins.includes(t + ':' + k.id)) PROG.skins.push(t + ':' + k.id);
+  saveProg(); renderWallet && renderWallet();
+}
 function nameGate() {
+  devBoost();
   if (PROG.account) return;
   const g = $('#nameGate'), inp = $('#ngName'), msg = $('#ngMsg'), ok = $('#ngOk'); g.classList.remove('hide');
   inp.value = PROG.name || '';
@@ -748,7 +759,7 @@ function nameGate() {
       const prev = PROG.account; PROG.account = null;
       const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: n, token, profile: myProfile() }) }).then(r => r.json());
       if (!j.ok) { PROG.account = prev; throw new Error(j.msg || 'Error'); }
-      PROG.account = { name: j.me.name, token }; PROG.name = j.me.name; saveProg(); sfx.merge();
+      PROG.account = { name: j.me.name, token }; PROG.name = j.me.name; saveProg(); sfx.merge(); devBoost();
       g.classList.add('hide'); renderHomeAvatar(); $('#battleHud .side.p .nm').textContent = PROG.name;
     } catch (e) { msg.className = 'ngmsg warn'; msg.textContent = /Failed to fetch|NetworkError|JSON/i.test(e.message) ? 'No hay conexión con el servidor. Inténtalo de nuevo.' : e.message; sfx.no(); }
     busy = false; ok.disabled = false;
