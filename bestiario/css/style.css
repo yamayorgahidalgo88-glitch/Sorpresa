@@ -679,35 +679,53 @@ img{-webkit-user-drag:none}
 .promo-it .promo-art img.rb{animation:fpulse 1.2s ease-in-out infinite,rwhue 1.5s linear infinite}
 .promo-it .btn{width:100%;font-size:13px;padding:4px 2px}
 
-/* ---------- Pantalla VS (fondo: assets/vs_fondo.webp) ---------- */
-#versus{position:fixed;inset:0;z-index:90;overflow:hidden;background:#0b0820}
+/* ---------- Pantalla VS: fondo sin el VS (assets/vs_fondo.webp) + el VS como imagen aparte (assets/vs_texto.webp) ---------- */
+#versus{position:fixed;inset:0;z-index:90;overflow:hidden;background:#0b0820;animation:vsShake .4s .46s linear both}
+@keyframes vsShake{0%{transform:translate(0,0)}15%{transform:translate(-9px,6px)}30%{transform:translate(8px,-7px)}45%{transform:translate(-6px,-5px)}60%{transform:translate(5px,5px)}80%{transform:translate(-2px,2px)}100%{transform:translate(0,0)}}
 /* en pantallas anchas la imagen entera va en el centro y la misma imagen difuminada rellena los lados */
 .vs-back{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) brightness(.55) saturate(1.2);transition:opacity .45s}
 #versus.out .vs-back{opacity:0}
 .vs-half{position:absolute;inset:0;overflow:hidden;will-change:transform}
 .vs-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:max(100dvh,100vw * 1672 / 941);aspect-ratio:941/1672}
 @media (min-aspect-ratio:3/4){.vs-stage{height:100dvh}}
-.vs-stage img{position:absolute;inset:0;width:100%;height:100%;display:block;animation:vsBreath 2.4s ease-in-out infinite alternate}
-@keyframes vsBreath{from{transform:scale(1)}to{transform:scale(1.035)}}
-/* la línea de la diagonal de la imagen: de (91,8 %, 0) a (7,9 %, 100 %) del recuadro de la imagen */
+.vs-half .vs-stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* diagonal de la imagen: de (91,8 %, 0) a (7,9 %, 100 %) */
 .vs-blue .vs-stage{clip-path:polygon(0 0,91.8% 0,7.9% 100%,0 100%)}
 .vs-red .vs-stage{clip-path:polygon(91.8% 0,100% 0,100% 100%,7.9% 100%)}
-.vs-blue{animation:vsInL .6s cubic-bezier(.2,1.2,.4,1) both}
-.vs-red{animation:vsInR .6s cubic-bezier(.2,1.2,.4,1) both}
-@keyframes vsInL{from{transform:translate(-70%,-70%)}to{transform:none}}
-@keyframes vsInR{from{transform:translate(70%,70%)}to{transform:none}}
+/* las dos mitades se lanzan una contra otra y chocan (a los 0,5 s) */
+.vs-blue{animation:vsInL .52s cubic-bezier(.6,0,.9,.5) both}
+.vs-red{animation:vsInR .52s cubic-bezier(.6,0,.9,.5) both}
+@keyframes vsInL{from{transform:translate(-80%,-80%)}to{transform:translate(1.4%,1.4%)}}
+@keyframes vsInR{from{transform:translate(80%,80%)}to{transform:translate(-1.4%,-1.4%)}}
+.vs-blue.settle{animation:vsSetL .25s ease-out both}.vs-red.settle{animation:vsSetR .25s ease-out both}
+@keyframes vsSetL{from{transform:translate(1.4%,1.4%)}to{transform:none}}
+@keyframes vsSetR{from{transform:translate(-1.4%,-1.4%)}to{transform:none}}
 #versus.out .vs-blue{animation:vsOutL .55s cubic-bezier(.5,0,.8,.4) forwards}
 #versus.out .vs-red{animation:vsOutR .55s cubic-bezier(.5,0,.8,.4) forwards}
-@keyframes vsOutL{to{transform:translate(-80%,-80%)}}
-@keyframes vsOutR{to{transform:translate(80%,80%)}}
-/* destello cuando las dos mitades se juntan */
-.vs-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,#fff 0,rgba(255,240,160,.8) 18%,transparent 55%);opacity:0;animation:vsFlash .7s .5s ease-out both;pointer-events:none}
-@keyframes vsFlash{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
+@keyframes vsOutL{from{transform:none}to{transform:translate(-80%,-80%)}}
+@keyframes vsOutR{from{transform:none}to{transform:translate(80%,80%)}}
+/* choque: destello, ondas, chispas */
+.vs-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,#fff 0,rgba(255,240,160,.85) 16%,transparent 52%);opacity:0;animation:vsFlash .55s .5s ease-out both;pointer-events:none}
+@keyframes vsFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
 #versus.out .vs-flash{display:none}
+.vs-top{position:absolute;inset:0;pointer-events:none}
+.vs-top .vs-stage{pointer-events:none}
+.vs-fx{position:absolute;left:50.05%;top:48.15%;width:0;height:0}
+.vs-ring{position:absolute;left:0;top:0;width:30vmin;height:30vmin;margin:-15vmin 0 0 -15vmin;border-radius:50%;border:.9vmin solid #fff;box-shadow:0 0 3vmin #ffd84a,inset 0 0 3vmin #ffd84a;opacity:0;animation:vsRing .65s .5s ease-out both}
+.vs-ring.r2{border-color:#ffd84a;animation-delay:.6s}
+@keyframes vsRing{0%{opacity:.95;transform:scale(.1)}100%{opacity:0;transform:scale(2.6)}}
+.vs-sp{position:absolute;left:0;top:0;width:var(--s);height:calc(var(--s) * 2.6);margin:calc(var(--s) * -1.3) 0 0 calc(var(--s) * -.5);border-radius:50% 50% 50% 50% / 20% 20% 80% 80%;background:var(--c);box-shadow:0 0 1.2vmin var(--c);opacity:0;transform-origin:50% 50%;animation:vsSpark var(--d) .5s cubic-bezier(.1,.7,.3,1) both}
+@keyframes vsSpark{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scaleY(.3)}15%{opacity:1;transform:rotate(var(--a)) translateY(calc(var(--r) * -.35)) scaleY(1.3)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) scaleY(.2)}}
+/* el VS: aparece tras el choque y palpita */
+.vs-badge{position:absolute;left:50.05%;top:48.15%;width:40.4%;height:auto;opacity:0;transform:translate(-50%,-50%) scale(3);filter:drop-shadow(0 0 2.5vmin rgba(255,216,74,.8));animation:vsBadgeIn .5s .55s cubic-bezier(.2,1.7,.4,1) both,vsBeat .62s 1.1s ease-in-out infinite alternate}
+@keyframes vsBadgeIn{0%{opacity:0;transform:translate(-50%,-50%) scale(3) rotate(-14deg)}35%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes vsBeat{from{transform:translate(-50%,-50%) scale(1);filter:drop-shadow(0 0 2vmin rgba(255,216,74,.6))}to{transform:translate(-50%,-50%) scale(1.09);filter:drop-shadow(0 0 4vmin rgba(255,230,120,1))}}
+#versus.out .vs-badge{animation:vsBadgeOut .4s ease-in forwards}
+@keyframes vsBadgeOut{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-50%) scale(1.7)}}
 /* tarjetas: tú arriba a la izquierda, rival abajo a la derecha */
-.vs-card{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(60vw,320px);text-align:center;animation:vsCardIn .55s .45s cubic-bezier(.2,1.5,.4,1) both,vsFloat 1.6s 1s ease-in-out infinite alternate}
+.vs-card{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(60vw,320px);text-align:center;animation:vsCardIn .5s 1s cubic-bezier(.2,1.5,.4,1) both,vsFloat 1.6s 1.6s ease-in-out infinite alternate}
 .vs-c-blue{left:max(3vw,calc(50vw - 220px));top:calc(env(safe-area-inset-top) + 5.5vh)}
-.vs-c-red{right:max(3vw,calc(50vw - 220px));bottom:5.5vh;animation-delay:.6s,1.1s}
+.vs-c-red{right:max(3vw,calc(50vw - 220px));bottom:5.5vh;animation-delay:1.12s,1.7s}
 @media (min-aspect-ratio:3/4){.vs-card{width:min(62%,calc(100dvh * .34))}.vs-c-blue{left:calc(50vw - 100dvh * 941 / 3344 + 6px);top:6vh}.vs-c-red{right:calc(50vw - 100dvh * 941 / 3344 + 6px);bottom:6vh}.vs-name{font-size:min(3.6dvh,30px)}.vs-ava{width:min(15dvh,120px);height:min(15dvh,120px)}.vs-mast{font-size:min(2.2dvh,16px)}.vs-row{font-size:min(2.4dvh,17px)}}
 #versus.out .vs-card{animation:vsCardOut .4s ease-in forwards}
 @keyframes vsCardIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}

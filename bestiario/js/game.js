@@ -2520,8 +2520,14 @@ function showVersus(done) {
   // fondo: la imagen del VS partida por su diagonal en dos mitades (azul = tú, roja = rival) que se juntan al entrar y se separan al salir
   const stage = side => `<div class="vs-half vs-${side}"><div class="vs-stage"><img src="assets/vs_fondo.webp" alt=""></div></div>`;
   const el = document.createElement('div'); el.id = 'versus';
-  el.innerHTML = '<img class="vs-back" src="assets/vs_fondo.webp" alt="">' + stage('blue') + stage('red') + '<div class="vs-flash"></div>' + card(A, 'blue') + card(B, 'red');
+  // chispas del choque: salen en todas direcciones desde el punto de impacto
+  const cols = ['#ffffff', '#fff3a0', '#ffd84a', '#ffb02e', '#7fd8ff', '#ff6a5a'];
+  const sr = n => { const x = Math.sin(n * 91.7) * 10000; return x - Math.floor(x); };   // pseudo-aleatorio propio (no toca el Math.random de la partida)
+  const sparks = Array.from({ length: 34 }, (_, i) => `<i class="vs-sp" style="--a:${Math.round(i * 360 / 34 + sr(i) * 16 - 8)}deg;--r:${Math.round(14 + sr(i + 50) * 32)}vmin;--s:${(.5 + sr(i + 99) * .6).toFixed(2)}vmin;--c:${cols[i % cols.length]};--d:${(.5 + sr(i + 7) * .45).toFixed(2)}s"></i>`).join('');
+  el.innerHTML = '<img class="vs-back" src="assets/vs_fondo.webp" alt="">' + stage('blue') + stage('red') + '<div class="vs-flash"></div>'
+    + `<div class="vs-top"><div class="vs-stage"><div class="vs-fx"><div class="vs-ring"></div><div class="vs-ring r2"></div>${sparks}</div><img class="vs-badge" src="assets/vs_texto.webp" alt="VS"></div></div>` + card(A, 'blue') + card(B, 'red');
   document.body.appendChild(el); sfx.round();
+  later(500, () => { sfx.boom(); el.querySelectorAll('.vs-half').forEach(h => h.classList.add('settle')); });   // choque
   later(4450, () => el.classList.add('out'));   // dura 5 s; al acabar, cada color se va hacia su lado
   later(5000, () => { el.remove(); done(); });
 }
