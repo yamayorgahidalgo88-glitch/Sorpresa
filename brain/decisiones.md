@@ -70,3 +70,4 @@
 - 2026-11-29: Amigos por código único tipo Brawl Stars: 8 caracteres del alfabeto 0289PYLQGRJCUV (#XXXXXXXX), índice tags/<código>.json en Blob. Se busca por código (sin #, da igual mayúsculas/espacios; si no es código, prueba como nombre). Cuentas antiguas reciben código al llamar a `me`. Se muestra en Amigos (toca para copiar).
 - 2026-11-29: el código #XXXXXXXX también sale bajo la foto en el perfil (propio y de amigos).
 - 2026-11-29: Súper de Ogul: anillo de explosión (assets/fx/explo.webp) que se expande al impactar y anillo de fuego (assets/fx/fuego.webp) en la zona que quema (nivel 3).
+- 2026-11-29: Súper de Ogul = 100 de daño, súper de Peipo = 70 (antes 55 y ~41). Actualizados Excel y grevos_personajes.md.

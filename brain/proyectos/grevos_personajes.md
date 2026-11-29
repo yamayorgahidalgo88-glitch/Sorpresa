@@ -19,7 +19,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Ogul — coste 4, vida 420, valoración: Débil
 - Básico: daño 55, alcance 4 casillas, recarga 0.8 s
-- Súper: daño 55, alcance Sobre el objetivo; explosión de 2 casillas de radio, recarga 6 golpes
+- Súper: daño 100, alcance Sobre el objetivo; explosión de 2 casillas de radio, recarga 6 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: bola láser que explota en un radio de 2 casillas. | N2 El rayo básico atraviesa a los rivales y puede golpear a varios a la vez. | N3 La explosión deja 3 segundos una superficie de fuego que hace 20 de daño cada segundo a los rivales que estén encima.
 - Notas: Súper: explosión de 2 casillas de radio.
@@ -106,7 +106,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Peipo — coste 3, vida 650, valoración: Normal
 - Básico: daño 30, alcance 1 casilla (cuerpo a cuerpo), recarga 0.5 s
-- Súper: daño 55, alcance Sobre el objetivo; explosión en cruz (su casilla + las 4 de alrededor), recarga 10 golpes
+- Súper: daño 70, alcance Sobre el objetivo; explosión en cruz (su casilla + las 4 de alrededor), recarga 10 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: Postre estrella, explosión en cruz y charco pringoso. | N2 El básico se recarga en 0,4 segundos. | N3 El charco pringoso hace daño bajo cada 0,75 segundos a quien esté dentro.
 - Notas: Súper: deja un charco pringoso. Recarga del básico 0,4 s a nivel 2.
