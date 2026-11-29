@@ -2513,12 +2513,14 @@ function showVersus(done) {
   const A = { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame, cups: me.trophies || 0, mastery: me.mastery, clan: me.clan || 'Sin clan' };
   const B = NET.on ? { name: NET.oppName || 'Amigo', ava: NET.oppAva, frame: NET.oppFrame, cups: NET.oppCups || 0, mastery: NET.oppMastery || '', clan: NET.oppClan || 'Sin clan' }
     : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame, cups: 0, mastery: Math.random() < .35 ? pick(Object.keys(MASTERY_NAMES)) : '', clan: 'Sin clan' };
-  const card = (P, side) => `<div class="vs-half vs-${side}"><div class="vs-stripes"></div><div class="vs-card">
+  const card = (P, side) => `<div class="vs-card vs-c-${side}">
     <div class="vs-ava">${avatarHtml(P.ava, P.frame)}</div><div class="vs-name o">${P.name}</div>
     <div class="vs-mast o">${P.mastery && masteryName(P.mastery) ? '«' + masteryName(P.mastery) + '»' : 'Sin maestría'}</div>
-    <div class="vs-row"><span class="o">🏆 ${P.cups}</span><span class="o">🛡️ ${P.clan}</span></div></div></div>`;
+    <div class="vs-row"><span class="o">🏆 ${P.cups}</span><span class="o">🛡️ ${P.clan}</span></div></div>`;
+  // fondo: la imagen del VS partida por su diagonal en dos mitades (azul = tú, roja = rival) que se juntan al entrar y se separan al salir
+  const stage = side => `<div class="vs-half vs-${side}"><div class="vs-stage"><img src="assets/vs_fondo.webp" alt=""></div></div>`;
   const el = document.createElement('div'); el.id = 'versus';
-  el.innerHTML = card(A, 'blue') + card(B, 'red') + '<div class="vs-slash"></div><div class="vs-badge o">VS</div>';
+  el.innerHTML = '<img class="vs-back" src="assets/vs_fondo.webp" alt="">' + stage('blue') + stage('red') + '<div class="vs-flash"></div>' + card(A, 'blue') + card(B, 'red');
   document.body.appendChild(el); sfx.round();
   later(4450, () => el.classList.add('out'));   // dura 5 s; al acabar, cada color se va hacia su lado
   later(5000, () => { el.remove(); done(); });
