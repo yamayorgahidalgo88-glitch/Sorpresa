@@ -36,6 +36,7 @@ Datos de **Search Console → Rendimiento** (últimos 7 días) y de la **ficha d
 | Fecha | Páginas indexadas | Impresiones | Clics | Posición media | «peluquería Alcorcón» | «barbería Alcorcón» | «peluquería barata Alcorcón» | «Ayoub Lahmany» | Reseñas Google (nº y nota) | Llamadas / ruta / web (ficha) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 17-11-2026 | sin dato | 0 | 0 | — | — | — | — | — | sin dato | sin dato |
+| 19-11-2026 (captura del usuario en el móvil) | sí, la portada | sin dato | sin dato | sin dato | sin dato | sin dato | sin dato | **2.º** orgánico (tras Instagram), con la ficha arriba | 5,0 con 137 | sin dato |
 | | | | | | | | | | | |
 | | | | | | | | | | | |
 
