@@ -887,19 +887,21 @@ function buyWith(price, apply) {
   PROG.coins -= price; apply(); saveProg(); sfx.merge(); renderShopPage(); return true;
 }
 function toastShop(t) { const el = document.createElement('div'); el.className = 'stoast o'; el.textContent = t; $('#shop-page').appendChild(el); setTimeout(() => el.remove(), 1800); }
-// OFERTA TEMPORAL: cofre arcoíris gratis (uno por jugador) hasta la hora indicada
-const PROMO = { id: 'arcoiris-1', until: 1795893120000, tier: 'arcoiris' };
+// OFERTA TEMPORAL: cofres gratis (uno de cada, por jugador) hasta la hora indicada
+const PROMO = { until: 1795947268000, tiers: [['normal', 'Cofre normal', '#8b6cff'], ['roja', 'Cofre rojo', '#ff3a4a'], ['dorada', 'Cofre dorado', '#ffc21a'], ['arcoiris', 'Cofre arcoíris', 'rainbow']], tag: 'p2' };
 function renderPromo() {
-  const box = $('#shopPromo'), left = PROMO.until - Date.now(), got = (PROG.promos || []).includes(PROMO.id);
-  if (left <= 0 && !got) { box.innerHTML = ''; return; }
+  const box = $('#shopPromo'), left = PROMO.until - Date.now();
   if (left <= 0) { box.innerHTML = ''; return; }
-  const m = Math.floor(left / 60000), sec = Math.floor(left / 1000) % 60;
-  box.innerHTML = `<div class="promo"><div class="promo-art"><img src="assets/sobre.png" alt=""></div><div class="promo-txt"><b class="o">¡Cofre arcoíris GRATIS!</b><small>Termina en ${m}:${String(sec).padStart(2, '0')}</small>${got ? '<button class="btn gray" disabled>✓ Recogido</button>' : '<button class="btn gold" id="promoBtn">¡Gratis!</button>'}</div></div>`;
-  const b = $('#promoBtn'); if (b) b.onclick = () => {
+  const m = Math.floor(left / 60000), sec = Math.floor(left / 1000) % 60, got = PROG.promos || [];
+  box.innerHTML = `<div class="promo"><div class="promo-head"><b class="o">¡Cofres GRATIS!</b><small>Termina en ${m}:${String(sec).padStart(2, '0')}</small></div><div class="promo-grid">${PROMO.tiers.map(([t, n, c]) => {
+    const id = PROMO.tag + ':' + t, done = got.includes(id);
+    return `<div class="promo-it"><div class="promo-art" style="--glow:${c === 'rainbow' ? '#fff' : c}"><img src="assets/sobre.png" alt="" class="${c === 'rainbow' ? 'rb' : ''}"></div><span class="o">${n}</span>${done ? '<button class="btn gray" disabled>✓</button>' : `<button class="btn gold promoBtn" data-t="${t}">¡Gratis!</button>`}</div>`; }).join('')}</div></div>`;
+  box.querySelectorAll('.promoBtn').forEach(b => b.onclick = () => {
     if (Date.now() > PROMO.until) return renderPromo();
-    PROG.promos = [...(PROG.promos || []), PROMO.id]; PROG.packQ = [...(PROG.packQ || []), PROMO.tier]; PROG.packs = (PROG.packs || 0) + 1; saveProg(); sfx.merge();
-    precargarSobre(); show('home');   // el cofre se abre en el inicio
-  };
+    const id = PROMO.tag + ':' + b.dataset.t; if ((PROG.promos || []).includes(id)) return;
+    PROG.promos = [...(PROG.promos || []), id]; PROG.packQ = [...(PROG.packQ || []), b.dataset.t]; PROG.packs = (PROG.packs || 0) + 1; saveProg(); sfx.merge();
+    precargarSobre(); renderPromo(); toastShop('¡Cofre recogido! Se abre en el inicio');
+  });
 }
 setInterval(() => { if (G.screen === 'shop-page') renderPromo(); }, 1000);
 function renderShopPage() {
@@ -2450,8 +2452,8 @@ function endMatch(w) {
   if (!NET.on) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
   const friendly = NET.on;
   saveProg();
-  if (w === 'p' && !friendly) { PROG.packs++; saveProg(); precargarSobre(); }
-  $('#endPack').classList.toggle('hide', w !== 'p' || friendly);
+  if (w === 'p') { PROG.packs++; saveProg(); precargarSobre(); }   // de momento los amistosos también dan cofre al ganar
+  $('#endPack').classList.toggle('hide', w !== 'p');
   $('#again').classList.toggle('hide', friendly);
   if (friendly) netClose(false);
 }
