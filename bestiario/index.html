@@ -147,7 +147,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
 <div id="friends" class="page tabpage hide">
   <div class="wrap">
     <div class="bar"><h2 class="o">Amigos</h2><span class="count" id="frMe"></span></div>
-    <div class="setbox frinv"><input id="frName" maxlength="14" placeholder="Nombre de tu amigo" autocomplete="off" spellcheck="false"><button class="btn green" id="frInvite">Invitar</button></div>
+    <div class="setbox frinv"><input id="frName" maxlength="12" placeholder="Código de tu amigo (sin #)" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase"><button class="btn green" id="frInvite">Invitar</button></div>
     <p class="frmsg" id="frMsg"></p>
     <div id="frReqBox"><h3 class="sub o">Solicitudes</h3><div class="setbox" id="frReq"></div></div>
     <h3 class="sub o">Tus amigos</h3><div class="setbox" id="frList"></div>

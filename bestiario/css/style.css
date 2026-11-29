@@ -735,3 +735,4 @@ img{-webkit-user-drag:none}
 .vs-name{font-size:min(7.5vw,34px);color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vs-mast{font-size:min(4vw,17px);color:#ffd84a}
 .vs-row{display:flex;gap:12px;font-size:min(4.4vw,18px);color:#fff}
+#frCode{color:#ffd84a;font-weight:700;cursor:pointer;letter-spacing:1px}

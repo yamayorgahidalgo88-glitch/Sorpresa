@@ -759,7 +759,7 @@ function nameGate() {
       const prev = PROG.account; PROG.account = null;
       const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: n, token, profile: myProfile() }) }).then(r => r.json());
       if (!j.ok) { PROG.account = prev; throw new Error(j.msg || 'Error'); }
-      PROG.account = { name: j.me.name, token }; PROG.name = j.me.name; saveProg(); sfx.merge(); devBoost();
+      PROG.account = { name: j.me.name, token, code: j.me.code }; PROG.name = j.me.name; saveProg(); sfx.merge(); devBoost();
       g.classList.add('hide'); renderHomeAvatar(); $('#battleHud .side.p .nm').textContent = PROG.name;
     } catch (e) { msg.className = 'ngmsg warn'; msg.textContent = /Failed to fetch|NetworkError|JSON/i.test(e.message) ? 'No hay conexión con el servidor. Inténtalo de nuevo.' : e.message; sfx.no(); }
     busy = false; ok.disabled = false;
@@ -770,7 +770,9 @@ function nameGate() {
 let FR = { friends: [], requests: [], sent: [] };
 const frMsg = (t, err) => { const m = $('#frMsg'); m.textContent = t || ''; m.className = 'frmsg' + (err ? ' warn' : ''); };
 function renderFriends() {
-  $('#frMe').textContent = PROG.name || '';
+  const code = FR.code || (PROG.account && PROG.account.code) || '';
+  $('#frMe').innerHTML = (PROG.name || '') + (code ? ` · <span id="frCode" title="Toca para copiar">#${code}</span>` : '');
+  const fc = $('#frCode'); if (fc) fc.onclick = () => { sfx.click(); try { navigator.clipboard.writeText(code); } catch (e) { } frMsg('Tu código es #' + code + ' (copiado). Díselo a tus amigos.'); };
   const row = (n, btns) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${n}</b><span>${btns}</span></div>`;
   $('#frReqBox').classList.toggle('hide', !FR.requests.length);
   $('#frReq').innerHTML = FR.requests.map(n => row(n, '<button class="btn green frok">Aceptar</button><button class="btn red frno">✕</button>')).join('');
@@ -805,7 +807,7 @@ function notify(text, onTap) {
 setInterval(pollFriends, 30000);
 setTimeout(pollFriends, 4000);
 async function refreshFriends() { if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
-$('#frInvite').onclick = () => { const n = $('#frName').value.trim(); if (!n) return frMsg('Escribe el nombre de tu amigo', true); frDo('invite', { to: n }).then(() => { $('#frName').value = ''; }); };
+$('#frInvite').onclick = () => { const n = $('#frName').value.trim(); if (!n) return frMsg('Escribe el código de tu amigo', true); frDo('invite', { to: n }).then(() => { $('#frName').value = ''; }); };
 $('#frName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#frInvite').click(); });
 
 /* =========================================================

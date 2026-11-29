@@ -38,10 +38,29 @@ const pathOf = n => 'users/' + encodeURIComponent(keyOf(n)) + '.json';
 const hash = t => crypto.createHash('sha256').update(String(t || '')).digest('hex');
 const PUBLIC = ['avatar', 'frame', 'mastery', 'bg', 'fav', 'favLv', 'streak', 'bestStreak', 'trophies', 'clan', 'wins'];
 const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] !== undefined) o[k] = typeof p[k] === 'number' ? Math.max(0, Math.min(1e6, Math.round(p[k]))) : String(p[k]).slice(0, 40); return o; };
-const pub = u => ({ name: u.name, profile: u.profile || {} });
+const pub = u => ({ name: u.name, code: u.code, profile: u.profile || {} });
 class Err extends Error { constructor(code, msg) { super(msg); this.code = code; } }
-async function load(name) { const u = await store.read(pathOf(name)); if (!u) throw new Err(404, 'Ese jugador no existe'); return u; }
+async function load(name) { const u = await store.read(pathOf(name)); if (!u) throw new Err(404, 'No hay ningún jugador con ese código'); return u; }
 async function auth(name, token) { const u = await load(name); if (u.tokenHash !== hash(token)) throw new Err(403, 'Sesión no válida'); return u; }
+/* Código único de jugador (como las etiquetas de Brawl Stars): 8 caracteres del alfabeto 0289PYLQGRJCUV (sin letras que se confundan). Índice: tags/<código>.json */
+const TAGCH = '0289PYLQGRJCUV';
+const tagPath = c => 'tags/' + c + '.json';
+const normTag = t => String(t || '').toUpperCase().replace(/[\s#-]/g, '').replace(/O/g, '0');
+const isTag = t => /^[0289PYLQGRJCUV]{5,10}$/.test(t);
+async function claimTag(name) {   // reserva un código libre para ese nombre
+  for (let i = 0; i < 30; i++) {
+    const c = Array.from(crypto.randomBytes(8), b => TAGCH[b % TAGCH.length]).join('');
+    if (await store.create(tagPath(c), { name })) return c;
+  }
+  throw new Err(500, 'No se pudo generar el código');
+}
+async function ensureCode(u) { if (!u.code) { u.code = await claimTag(u.name); await store.write(pathOf(u.name), u); } return u.code; }
+async function resolve(to) {   // acepta el código (con o sin #) o, si no, el nombre
+  const c = normTag(to);
+  if (isTag(c)) { const t = await store.read(tagPath(c)); if (t && t.name) return load(t.name); }
+  return load(to);
+}
+const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent });
 const uniq = a => [...new Set(a)];
 const same = (a, b) => keyOf(a) === keyOf(b);
 
@@ -51,41 +70,43 @@ const OPS = {
   async register({ name, token, profile }) {
     if (!validName(name)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números');
     if (!token || String(token).length < 20) throw new Err(400, 'Falta el token');
-    const u = { name: name.trim(), tokenHash: hash(token), created: Date.now(), profile: cleanProfile(profile), friends: [], requests: [], sent: [] };
-    if (!(await store.create(pathOf(name), u))) throw new Err(409, 'Ese nombre ya está en uso');
-    return { ok: true, me: { name: u.name, friends: [], requests: [], sent: [] } };
+    if (await store.read(pathOf(name))) throw new Err(409, 'Ese nombre ya está en uso');
+    const code = await claimTag(name.trim());
+    const u = { name: name.trim(), code, tokenHash: hash(token), created: Date.now(), profile: cleanProfile(profile), friends: [], requests: [], sent: [] };
+    if (!(await store.create(pathOf(name), u))) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
+    return { ok: true, me: meOf(u) };
   },
-  async me({ name, token }) { const u = await auth(name, token); return { ok: true, me: { name: u.name, friends: u.friends, requests: u.requests, sent: u.sent } }; },
+  async me({ name, token }) { const u = await auth(name, token); await ensureCode(u); return { ok: true, me: meOf(u) }; },
   async save({ name, token, profile }) { const u = await auth(name, token); u.profile = cleanProfile(profile); await store.write(pathOf(u.name), u); return { ok: true }; },
   async invite({ name, token, to }) {
     const u = await auth(name, token);
-    if (same(name, to)) throw new Err(400, 'No puedes invitarte a ti mismo');
-    const t = await load(to);
+    const t = await resolve(to);
+    if (same(name, t.name)) throw new Err(400, 'No puedes invitarte a ti mismo');
     if (u.friends.some(f => same(f, t.name))) throw new Err(400, 'Ya sois amigos');
     if (u.requests.some(f => same(f, t.name))) return OPS.respond({ name, token, from: t.name, accept: true });   // ya te había invitado él: amigos directamente
     t.requests = uniq([...t.requests.filter(f => !same(f, u.name)), u.name]); u.sent = uniq([...u.sent.filter(f => !same(f, t.name)), t.name]);
     await store.write(pathOf(t.name), t); await store.write(pathOf(u.name), u);
-    return { ok: true, msg: 'Invitación enviada a ' + t.name, me: { name: u.name, friends: u.friends, requests: u.requests, sent: u.sent } };
+    return { ok: true, msg: 'Invitación enviada a ' + t.name, me: meOf(u) };
   },
   async respond({ name, token, from, accept }) {
     const u = await auth(name, token), f = await load(from);
     u.requests = u.requests.filter(x => !same(x, f.name)); f.sent = f.sent.filter(x => !same(x, u.name));
     if (accept) { u.friends = uniq([...u.friends, f.name]); f.friends = uniq([...f.friends.filter(x => !same(x, u.name)), u.name]); u.sent = u.sent.filter(x => !same(x, f.name)); f.requests = f.requests.filter(x => !same(x, u.name)); }
     await store.write(pathOf(f.name), f); await store.write(pathOf(u.name), u);
-    return { ok: true, me: { name: u.name, friends: u.friends, requests: u.requests, sent: u.sent } };
+    return { ok: true, me: meOf(u) };
   },
   async unfriend({ name, token, who }) {
     const u = await auth(name, token), f = await load(who);
     u.friends = u.friends.filter(x => !same(x, f.name)); f.friends = f.friends.filter(x => !same(x, u.name));
     await store.write(pathOf(f.name), f); await store.write(pathOf(u.name), u);
-    return { ok: true, me: { name: u.name, friends: u.friends, requests: u.requests, sent: u.sent } };
+    return { ok: true, me: meOf(u) };
   },
   async profile({ name, token, of }) {   // solo puedes ver el perfil de tus amigos
     const u = await auth(name, token);
     if (!same(name, of) && !u.friends.some(f => same(f, of))) throw new Err(403, 'Solo puedes ver el perfil de tus amigos');
     return { ok: true, user: pub(await load(of)) };
   },
-  async borrar({ name, token }) { await auth(name, token); await store.remove(pathOf(name)); return { ok: true }; },
+  async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
 
 module.exports = async (req, res) => {
