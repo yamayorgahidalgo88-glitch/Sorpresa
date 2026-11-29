@@ -13,7 +13,7 @@
 
 ## Resumen
 - Proyecto principal: GREVOS, auto-battler web tipo Clash Mini con 16 personajes propios en 3D (Meshy + Blender).
-- Publicado en batalla-de-bestias.vercel.app. ⚠️ La versión BUENA y más reciente del juego está en la rama `ccr-5397dbb2-bm17xp` (la rama `claude/clash-mini-game-design-dleq7j` está ANTICUADA: no la uses para desplegar). Desplegar tras cada cambio.
+- Publicado en batalla-de-bestias.vercel.app. Rama del juego `claude/clash-mini-game-design-dleq7j` (y `main`) puestas al día el 2026-11-29 con la versión completa. ⚠️ Antes de desplegar, comprueba que tu rama tiene lo último (cuentas/amigos, tienda, maestría, skins, modos): si no, NO despliegues. Desplegar tras cada cambio.
 - Últimos cambios: Ayew/Paira con modelos nuevos, Orión nuevo, IA rival táctica, recargas exactas, logo/icono GREVOS, mazos de 6 obligatorios.
 - 2026-11-26: barra inferior de 5 pestañas (Tienda/Bestiario/Batalla/Usuario/Ajustes) + ajustes de sonido.
 - Pendiente principal: decidir el equilibrado (Orión, Bolab, Pomona, Ogul).
