@@ -1083,9 +1083,9 @@ function drawSummons(time) {
   }
   fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over';
 }
-// imágenes de efectos (rayo y bola láser de Ogul, bloque de hielo de Mory)
+// imágenes de efectos (rayo y bola láser de Ogul)
 const FXIMG = {};
-for (const n of ['laser', 'bola', 'hielo']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
+for (const n of ['laser', 'bola']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
 const fxReady = n => FXIMG[n] && FXIMG[n].complete && FXIMG[n].naturalWidth > 0;
 function drawBeams(dt) {
   for (const b of sim.beams) {
@@ -1287,10 +1287,6 @@ function drawFrozen() {
   for (const u of units) {
     if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'daze' || u.stunKind === 'air') continue;
     const h = u.sy - u.top, w = u.dw * .95;
-    if (fxReady('hielo')) {   // bloque de hielo: se ve a la criatura a través
-      const im = FXIMG.hielo, bh = h * 1.12, bw = Math.max(w * 1.05, bh * im.naturalWidth / im.naturalHeight * .8);
-      fx.save(); fx.globalAlpha = Math.min(.8, .35 + u.stun * .5); fx.drawImage(im, u.sx - bw / 2, u.top - h * .04, bw, bh); fx.restore(); continue;
-    }
     fx.save(); fx.globalAlpha = .55; fx.fillStyle = '#a8dcff'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
   }
