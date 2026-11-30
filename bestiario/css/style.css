@@ -746,3 +746,7 @@ img{-webkit-user-drag:none}
 @keyframes invIn{from{opacity:0;transform:translateY(-30px) scale(.8)}to{opacity:1;transform:none}}
 .invite .ibtns{display:flex;gap:10px;justify-content:center;margin-top:10px}
 .invite .btn{font-size:17px;padding:7px 16px}
+.coin3d{display:inline-block;flex:none;width:36px;height:36px;margin:-3px 0}
+.shopcoins .coin3d{width:28px;height:28px}
+.lvcoins .coin3d{width:26px;height:26px}
+.pfcode{font-size:3.7cqw}

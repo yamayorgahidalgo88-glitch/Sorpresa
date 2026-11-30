@@ -1348,7 +1348,7 @@ export function mountCoin(el, o = {}) {
     me.geometry.computeBoundingBox(); const c = me.geometry.boundingBox.getCenter(new THREE.Vector3()); m.position.sub(c); pivot.add(m);
     pivot.userData.mat = mat;
   }, undefined, e => console.error('moneda', e));
-  const loop = () => { if (!alive) return; const t = (performance.now() - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); raf = requestAnimationFrame(loop); };
+  const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent) return; const t = (performance.now() - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); };
   loop();
   return () => { alive = false; cancelAnimationFrame(raf); r.dispose(); r.domElement.remove(); };
 }

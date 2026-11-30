@@ -472,6 +472,9 @@ const activeSkinTex = t => { const k = skinOf(t, PROG.skinOn[t]); return k && ow
 const owns = t => !!COLLECTION[t];
 function saveProg() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); }
 const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+// monedas de los marcadores (inicio y tienda): la moneda 3D girando; si no hay WebGL se queda la imagen
+function coinIcons() { document.querySelectorAll('.wallet > img, .shopcoins > img').forEach(im => { const box = document.createElement('span'); box.className = 'coin3d'; im.after(box); if (mountCoin(box, { size: 96 })) im.remove(); else box.remove(); }); }
+coinIcons();
 function renderWallet() { const w = $('#coinNum'); if (w) w.textContent = PROG.coins; }
 
 function rollPack() {

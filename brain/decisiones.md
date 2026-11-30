@@ -73,3 +73,4 @@
 - 2026-11-29: Súper de Ogul = 100 de daño, súper de Peipo = 70 (antes 55 y ~41). Actualizados Excel y grevos_personajes.md.
 - 2026-11-30: Moneda 3D (assets/models/moneda.glb, 650 KB, colores en vértices, bajada de 32 MB/540k triángulos): gira en 3D en la pantalla de recompensa (mountCoin en models.js); assets/moneda.webp ahora es un render de ese modelo.
 - 2026-11-30: Amigos conectados + invitar a batalla: cada jugador abre un punto PeerJS 'grevosu-<código>'; el amigo está conectado si responde (punto verde), botón ⚔️ Batalla crea sala y le manda la invitación (Aceptar / Ahora no). La API guarda el código de cada amigo (codes). Salas: reintento si el código se repite, reconexión si cae el servidor, relé TURN público (openrelay) para redes estrictas.
+- 2026-11-30: monedas de los marcadores (inicio/tienda) = moneda 3D girando (coinIcons); ID del perfil más grande.
