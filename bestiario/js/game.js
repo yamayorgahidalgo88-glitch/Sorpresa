@@ -668,7 +668,7 @@ function renderProfile() {
   $('#pfName').textContent = name || '—';
   $('#pfTitle').textContent = pr.mastery && masteryName(pr.mastery) ? '«' + masteryName(pr.mastery) + '»' : '';
   $('#pfAva').innerHTML = avatarHtml(pr.avatar, pr.frame);
-  const pc = mineV ? (FR.code || (PROG.account && PROG.account.code)) : PFVIEW.code; $('#pfCode').textContent = pc ? '#' + pc : '';
+  const pc = mineV ? (FR.code || (PROG.account && PROG.account.code)) : PFVIEW.code; $('#pfCode').textContent = pc ? '#' + pc : (mineV && _frErr ? 'ID: ' + _frErr.slice(0, 40) : '');
   $('#pfTrophy').textContent = pr.trophies || 0;
   $('#pfWins').textContent = pr.streak || 0;
   $('#pfStreak').textContent = pr.bestStreak || 0;
@@ -782,7 +782,7 @@ let FR = { friends: [], requests: [], sent: [] };
 const frMsg = (t, err) => { const m = $('#frMsg'); m.textContent = t || ''; m.className = 'frmsg' + (err ? ' warn' : ''); };
 function renderFriends() {
   const code = FR.code || (PROG.account && PROG.account.code) || '';
-  $('#frMe').innerHTML = (PROG.name || '') + (code ? ` · <span id="frCode" title="Toca para copiar">#${code}</span>` : '');
+  $('#frMe').innerHTML = (PROG.name || '') + (code ? ` · <span id="frCode" title="Toca para copiar">#${code}</span>` : (_frErr ? ' · <small>ID: ' + _frErr.slice(0, 40) + '</small>' : ''));
   const fc = $('#frCode'); if (fc) fc.onclick = () => { sfx.click(); try { navigator.clipboard.writeText(code); } catch (e) { } frMsg('Tu código es #' + code + ' (copiado). Díselo a tus amigos.'); };
   const row = (n, btns, dot) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${dot ? `<i class="dot${ON[n] ? ' on' : ''}" title="${ON[n] ? 'Conectado' : 'Desconectado'}"></i>` : ''}${n}</b><span>${btns}</span></div>`;
   $('#frReqBox').classList.toggle('hide', !FR.requests.length);
@@ -797,11 +797,17 @@ function renderFriends() {
   document.querySelectorAll('#frList .frsee').forEach(b => b.onclick = async () => { sfx.click(); frMsg('Cargando perfil…'); try { const j = await api('profile', { of: nameOf(b) }); frMsg(''); openProfile(j.user); } catch (e) { frMsg(e.message, true); } });
 }
 async function frDo(op, data, okMsg) { sfx.click(); try { const j = await api(op, data); FR = j.me; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); frMsg(j.msg || okMsg); sfx.merge(); } catch (e) { frMsg(e.message, true); sfx.no(); } }
-let _seenReq = null;
+let _seenReq = null, _frErr = '';
 async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en Amigos + mensaje)
   if (!PROG.account || document.hidden) return;
   try {
-    FR = (await api('me')).me;
+    let r; try { r = await api('me'); } catch (e) {
+      // la cuenta no está en el servidor (cuenta muy antigua): se vuelve a registrar con el mismo nombre y el mismo token del dispositivo
+      if (!/ningún jugador/i.test(e.message)) throw e;
+      const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: PROG.account.name, token: PROG.account.token, profile: myProfile() }) }).then(x => x.json());
+      if (!j.ok) throw new Error(j.msg || 'No se pudo recuperar la cuenta'); r = { me: j.me };
+    }
+    FR = r.me; _frErr = '';
     if (FR.code && PROG.account && PROG.account.code !== FR.code) { PROG.account.code = FR.code; saveProg(); }   // cuentas antiguas: guarda su código nuevo
     if (G.screen === 'user') renderProfile();
     const n = FR.requests.length; document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', n > 0);
@@ -812,7 +818,7 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
     _seenReq = FR.requests.slice();
     if (G.screen === 'friends') renderFriends();
     presenceStart();
-  } catch (e) { console.warn('pollFriends', e); }
+  } catch (e) { console.warn('pollFriends', e); _frErr = e.message || 'error'; if (G.screen === 'user') renderProfile(); if (G.screen === 'friends') renderFriends(); }
 }
 function notify(text, onTap) {
   const el = document.createElement('div'); el.className = 'notif o'; el.textContent = text; document.body.appendChild(el); sfx.merge();
