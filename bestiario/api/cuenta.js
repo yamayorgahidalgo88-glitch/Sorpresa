@@ -81,7 +81,7 @@ const OPS = {
     if (!(await store.create(pathOf(name), u))) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
     return { ok: true, me: meOf(u) };
   },
-  async me({ name, token }) { const u = await auth(name, token); await ensureCode(u); await fillCodes(u); return { ok: true, me: meOf(u) }; },
+  async me({ name, token }) { const u = await auth(name, token); try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); } return { ok: true, me: meOf(u) }; },
   async save({ name, token, profile }) { const u = await auth(name, token); u.profile = cleanProfile(profile); await store.write(pathOf(u.name), u); return { ok: true }; },
   async invite({ name, token, to }) {
     const u = await auth(name, token);

@@ -802,6 +802,8 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
   if (!PROG.account || document.hidden) return;
   try {
     FR = (await api('me')).me;
+    if (FR.code && PROG.account && PROG.account.code !== FR.code) { PROG.account.code = FR.code; saveProg(); }   // cuentas antiguas: guarda su código nuevo
+    if (G.screen === 'user') renderProfile();
     const n = FR.requests.length; document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', n > 0);
     document.querySelector('#nav [data-tab=friends]').dataset.n = n;
     const fresh = FR.requests.filter(x => !(_seenReq || []).includes(x));
@@ -818,7 +820,8 @@ function notify(text, onTap) {
   setTimeout(() => el.classList.add('out'), 4500); setTimeout(() => el.remove(), 5000);
 }
 setInterval(pollFriends, 30000);
-setTimeout(pollFriends, 4000);
+setTimeout(pollFriends, 1500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pollFriends(); });
 /* ---------- Amigos conectados e invitaciones directas a batalla ----------
    Cada jugador con sesión abre un punto de encuentro PeerJS con su código ('grevosu-<código>'). Un amigo está conectado si ese punto responde,
    y una invitación es un mensaje directo con el código de la sala. Sin servidor propio ni escrituras en la base de datos. */
