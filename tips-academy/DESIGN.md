@@ -43,5 +43,11 @@ rounded: { pill: 9999px, sticky: 4px, card: 28px }
 | Eslóganes que escribe un lápiz | Hero | React Bits · TextType |
 | Contadores | Cifras | React Bits · CountUp |
 | Cintas de etiquetas y opiniones (se paran al pasar el ratón) | Servicios, opiniones | Magic UI · Marquee |
+| Post-its que se cogen y se lanzan con inercia | Hero (desde tablet) | GSAP Draggable + InertiaPlugin |
+| Lápiz que dibuja la barra de progreso al hacer scroll | Toda la web | GSAP ScrollTrigger |
+| El ratón es un rotulador (tiza sobre la pizarra verde) | Pizarras | Canvas + ticker de GSAP |
+| Borrador que limpia «la clase anterior» antes de escribir | Pizarras de tiza | GSAP |
+| Botón imán | «Reservar mi plaza» | GSAP |
+| Huevo de Pascua: escribe «tips» o pulsa 3 veces la nube | Toda la web | GSAP Physics2DPlugin |
 
 Con `prefers-reduced-motion` todo aparece escrito y quieto, sin scroll suave.

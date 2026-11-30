@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next"
 import { Caveat, Plus_Jakarta_Sans } from "next/font/google"
 
+import { MarkerTrail } from "@/components/fun/marker-trail"
+import { ScrollPencil } from "@/components/fun/scroll-pencil"
+import { SecretTips } from "@/components/fun/secret-tips"
 import { Providers } from "@/components/providers"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -54,6 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <SiteFooter />
           <WhatsAppChat />
+          <ScrollPencil />
+          <MarkerTrail />
+          <SecretTips />
         </Providers>
       </body>
     </html>

@@ -15,7 +15,7 @@ export function Logo({ className, tone = "dark" }: { className?: string; tone?: 
 
 export function LogoCloud({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 42" className={className} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 64 42" className={className} aria-hidden="true" focusable="false" data-tips-egg="">
       <defs>
         <linearGradient id="tips-cloud" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#5cc0f0" />

@@ -4,6 +4,7 @@ import { Handwrite } from "@/components/board/handwrite"
 import { Mark, Scribble } from "@/components/board/scribble"
 import { HeroBoard } from "@/components/sections/hero-board"
 import { HeroSlogans } from "@/components/sections/hero-slogans"
+import { Magnetic } from "@/components/fun/magnetic"
 import { PaperPlane } from "@/components/sections/paper-plane"
 import { Button } from "@/components/ui/button"
 import { site } from "@/lib/site"
@@ -39,9 +40,11 @@ export function Hero() {
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start">
             <div className="flex flex-col items-center self-start">
-              <Button asChild size="xl">
-                <Link href={site.links.matricula}>Reservar mi plaza</Link>
-              </Button>
+              <Magnetic>
+                <Button asChild size="xl">
+                  <Link href={site.links.matricula}>Reservar mi plaza</Link>
+                </Button>
+              </Magnetic>
               {/* Flecha centrada que sale de la frase y señala el centro del botón, con margen */}
               <Scribble
                 kind="arrowUp"

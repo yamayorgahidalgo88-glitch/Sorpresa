@@ -3,7 +3,7 @@
 import { useRef } from "react"
 import { Scribble } from "@/components/board/scribble"
 import { noteBg } from "@/components/board/sticky-note"
-import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap"
+import { Draggable, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap"
 import { onVisibility } from "@/lib/in-view"
 import type { Sticky } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -43,7 +43,38 @@ export function HeroBoard() {
         gsap.to(n, { y: "+=8", duration: 2.4 + i * 0.3, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1.4 + i * 0.2 })
       )
       // Solo flotan mientras el tablero está en pantalla.
-      return onVisibility(board.current!, (v) => floats.forEach((f) => (v ? f.resume() : f.pause())))
+      const stopVisibility = onVisibility(board.current!, (v) => floats.forEach((f) => (v ? f.resume() : f.pause())))
+
+      // ¡Se pueden coger! En pantallas medianas y grandes (donde el tablero es libre), las notas se
+      // arrastran y se lanzan con inercia; rebotan en el marco y, al soltarlas, se «pegan» con un golpe.
+      const mm = gsap.matchMedia()
+      mm.add("(min-width: 640px)", () => {
+        const hint = board.current!.querySelector<HTMLElement>(".drag-hint")
+        Draggable.create(notes, {
+          bounds: board.current,
+          inertia: true,
+          edgeResistance: 0.65,
+          zIndexBoost: true,
+          onPress() {
+            const i = notes.indexOf(this.target as HTMLElement)
+            floats[i]?.kill() // deja de flotar: ahora manda el alumno
+            gsap.to(this.target, { scale: 1.08, rotate: "+=4", boxShadow: "0 30px 40px -18px rgb(12 31 51 / 0.55)", duration: 0.25, ease: "power2.out" })
+            if (hint) gsap.to(hint, { autoAlpha: 0, duration: 0.3 })
+          },
+          onRelease() {
+            gsap.to(this.target, { scale: 1, boxShadow: "0 1px 1px rgb(0 0 0 / 0.08), 0 14px 24px -14px rgb(12 31 51 / 0.4)", duration: 0.6, ease: "elastic.out(1, 0.4)" })
+          },
+          onThrowComplete() {
+            // Se pega al tablero: pequeño aplastamiento y vuelta.
+            gsap.fromTo(this.target, { scaleY: 0.92, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.5, ease: "elastic.out(1, 0.3)" })
+          },
+        })
+      })
+
+      return () => {
+        stopVisibility()
+        mm.revert()
+      }
     },
     { scope: board }
   )
@@ -56,12 +87,16 @@ export function HeroBoard() {
       <Scribble kind="star" className="absolute top-[18%] left-[52%] hidden size-10 sm:block" color="var(--marker-red)" strokeWidth={3} trigger="load" delay={1.9} />
       <Scribble kind="sparkle" className="absolute right-[34%] bottom-[30%] hidden size-9 sm:block" color="#f5a524" strokeWidth={3} trigger="load" delay={2.1} />
 
+      <p className="drag-hint pointer-events-none absolute -bottom-3 left-[30%] z-30 hidden -rotate-3 font-hand text-2xl text-marker-red sm:block">
+        psst… ¡puedes cogerlas y lanzarlas! ↑
+      </p>
+
       {NOTES.map((n) => (
         <div
           key={n.text}
           style={{ rotate: `${n.r}deg` }}
           className={cn(
-            "hero-note relative z-10 rounded-[4px] p-3.5 shadow-[0_1px_1px_rgb(0_0_0/0.08),0_14px_24px_-14px_rgb(12_31_51/0.4)] sm:absolute sm:w-[38%] sm:p-5",
+            "hero-note relative z-10 rounded-[4px] sm:cursor-grab sm:active:cursor-grabbing p-3.5 shadow-[0_1px_1px_rgb(0_0_0/0.08),0_14px_24px_-14px_rgb(12_31_51/0.4)] sm:absolute sm:w-[38%] sm:p-5",
             noteBg[n.color],
             n.pos
           )}
