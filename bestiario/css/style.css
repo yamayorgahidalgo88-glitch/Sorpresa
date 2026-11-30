@@ -737,3 +737,12 @@ img{-webkit-user-drag:none}
 .vs-row{display:flex;gap:12px;font-size:min(4.4vw,18px);color:#fff}
 #frCode{color:#ffd84a;font-weight:700;cursor:pointer;letter-spacing:1px}
 .pfcode{position:absolute;left:3%;width:21%;top:calc(21% + 17cqw + .8cqw);text-align:center;font-size:3.1cqw;color:#ffd84a;-webkit-text-stroke:.7cqw var(--ink);paint-order:stroke fill;letter-spacing:.2cqw;white-space:nowrap;z-index:2}
+.rw-coin{position:relative}.rw-coin3d{position:absolute;inset:-28%;pointer-events:none}.rw-coin3d canvas{filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))}.rw-coin>img{animation:none}
+/* amigos conectados e invitaciones */
+.dot{display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:#7a7596;border:2px solid var(--ink);vertical-align:1px}
+.dot.on{background:#3ddc6e;box-shadow:0 0 8px #3ddc6e}
+.frrow .btn:disabled{opacity:.45;filter:grayscale(.6)}
+.invite{position:fixed;left:0;right:0;margin:0 auto;top:calc(env(safe-area-inset-top) + 70px);z-index:160;width:min(92vw,380px);padding:12px 14px;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(#ff9a4a,#e8452e);color:#fff;text-align:center;font-size:19px;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:invIn .35s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes invIn{from{opacity:0;transform:translateY(-30px) scale(.8)}to{opacity:1;transform:none}}
+.invite .ibtns{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.invite .btn{font-size:17px;padding:7px 16px}

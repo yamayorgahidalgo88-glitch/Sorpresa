@@ -1,4 +1,4 @@
-import { createCharacter, createProp, setupScene, THREE } from './models.js';
+import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js';
 
 /* =========================================================
@@ -403,7 +403,7 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
   if (G.screen === TAB_SCREEN[t]) return;
   if (t === 'bestiary') openDecks();
   else if (t === 'settings') { renderSettings(); show('settings'); }
-  else if (t === 'friends') { renderFriends(); show('friends'); refreshFriends(); }
+  else if (t === 'friends') { renderFriends(); show('friends'); refreshFriends().then(probeFriends); }
   else if (t === 'shop') { renderShopPage(); show('shop-page'); }
   else show(TAB_SCREEN[t]);
 });
@@ -530,7 +530,7 @@ function showReward(res, tier = 'normal') {
     el.id = 'reward';
     let art, title, sub, extra = '';
     if (res.kind === 'monedas') {
-      art = `<div class="rw-coin"><img src="assets/moneda.webp" alt=""></div>`;
+      art = `<div class="rw-coin"><img src="assets/moneda.webp" alt=""></div>`;   // mientras carga el modelo 3D se ve el icono; luego gira la moneda en 3D
       title = `+${res.n} monedas`; sub = `Ahora tienes ${PROG.coins}`;
     } else {
       const ch = CHARS[res.t];
@@ -543,7 +543,9 @@ function showReward(res, tier = 'normal') {
       <h2 class="o">${title}</h2><p>${sub}</p>${extra}<button class="btn green" id="rwOk">¡Genial!</button></div>`;
     document.body.appendChild(el);
     sfx.merge();
-    el.querySelector('#rwOk').onclick = () => { sfx.click(); el.classList.add('out'); setTimeout(() => el.remove(), 350); done(); };
+    let stopCoin = null; const rc = el.querySelector('.rw-coin');
+    if (rc) { const box = document.createElement('div'); box.className = 'rw-coin3d'; rc.appendChild(box); stopCoin = mountCoin(box, { size: 300 }); const im = rc.querySelector('img'); if (stopCoin) setTimeout(() => im && im.remove(), 700); }
+    el.querySelector('#rwOk').onclick = () => { sfx.click(); el.classList.add('out'); setTimeout(() => { el.remove(); stopCoin && stopCoin(); }, 350); done(); };
   });
 }
 /* =========================================================
@@ -766,7 +768,7 @@ function nameGate() {
       const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: n, token, profile: myProfile() }) }).then(r => r.json());
       if (!j.ok) { PROG.account = prev; throw new Error(j.msg || 'Error'); }
       PROG.account = { name: j.me.name, token, code: j.me.code }; PROG.name = j.me.name; saveProg(); sfx.merge(); devBoost();
-      g.classList.add('hide'); renderHomeAvatar(); $('#battleHud .side.p .nm').textContent = PROG.name;
+      g.classList.add('hide'); renderHomeAvatar(); $('#battleHud .side.p .nm').textContent = PROG.name; setTimeout(() => pollFriends(), 500);
     } catch (e) { msg.className = 'ngmsg warn'; msg.textContent = /Failed to fetch|NetworkError|JSON/i.test(e.message) ? 'No hay conexión con el servidor. Inténtalo de nuevo.' : e.message; sfx.no(); }
     busy = false; ok.disabled = false;
   };
@@ -779,15 +781,16 @@ function renderFriends() {
   const code = FR.code || (PROG.account && PROG.account.code) || '';
   $('#frMe').innerHTML = (PROG.name || '') + (code ? ` · <span id="frCode" title="Toca para copiar">#${code}</span>` : '');
   const fc = $('#frCode'); if (fc) fc.onclick = () => { sfx.click(); try { navigator.clipboard.writeText(code); } catch (e) { } frMsg('Tu código es #' + code + ' (copiado). Díselo a tus amigos.'); };
-  const row = (n, btns) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${n}</b><span>${btns}</span></div>`;
+  const row = (n, btns, dot) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${dot ? `<i class="dot${ON[n] ? ' on' : ''}" title="${ON[n] ? 'Conectado' : 'Desconectado'}"></i>` : ''}${n}</b><span>${btns}</span></div>`;
   $('#frReqBox').classList.toggle('hide', !FR.requests.length);
   $('#frReq').innerHTML = FR.requests.map(n => row(n, '<button class="btn green frok">Aceptar</button><button class="btn red frno">✕</button>')).join('');
-  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, '<button class="btn blue frsee">Ver perfil</button>')).join('') : '<p class="note snote">Aún no tienes amigos. ¡Invita a alguien por su nombre!</p>';
+  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>⚔️ Batalla</button><button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Invita a alguien por su nombre!</p>';
   $('#frSentBox').classList.toggle('hide', !FR.sent.length);
   $('#frSent').innerHTML = FR.sent.map(n => row(n, '<small>Pendiente</small>')).join('');
   const nameOf = b => b.closest('.frrow').dataset.n;
   document.querySelectorAll('#frReq .frok').forEach(b => b.onclick = () => frDo('respond', { from: nameOf(b), accept: true }, '¡Ahora sois amigos!'));
   document.querySelectorAll('#frReq .frno').forEach(b => b.onclick = () => frDo('respond', { from: nameOf(b), accept: false }, 'Solicitud rechazada'));
+  document.querySelectorAll('#frList .frfight').forEach(b => b.onclick = () => inviteFriend(nameOf(b)));
   document.querySelectorAll('#frList .frsee').forEach(b => b.onclick = async () => { sfx.click(); frMsg('Cargando perfil…'); try { const j = await api('profile', { of: nameOf(b) }); frMsg(''); openProfile(j.user); } catch (e) { frMsg(e.message, true); } });
 }
 async function frDo(op, data, okMsg) { sfx.click(); try { const j = await api(op, data); FR = j.me; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); frMsg(j.msg || okMsg); sfx.merge(); } catch (e) { frMsg(e.message, true); sfx.no(); } }
@@ -803,7 +806,8 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
     else if (!_seenReq && n) notify(`🤝 Tienes ${n} solicitud${n > 1 ? 'es' : ''} de amistad`, () => { renderFriends(); show('friends'); });
     _seenReq = FR.requests.slice();
     if (G.screen === 'friends') renderFriends();
-  } catch (e) { }
+    presenceStart();
+  } catch (e) { console.warn('pollFriends', e); }
 }
 function notify(text, onTap) {
   const el = document.createElement('div'); el.className = 'notif o'; el.textContent = text; document.body.appendChild(el); sfx.merge();
@@ -812,6 +816,78 @@ function notify(text, onTap) {
 }
 setInterval(pollFriends, 30000);
 setTimeout(pollFriends, 4000);
+/* ---------- Amigos conectados e invitaciones directas a batalla ----------
+   Cada jugador con sesión abre un punto de encuentro PeerJS con su código ('grevosu-<código>'). Un amigo está conectado si ese punto responde,
+   y una invitación es un mensaje directo con el código de la sala. Sin servidor propio ni escrituras en la base de datos. */
+const PRES = window.__pres = { peer: null, ready: false, wait: new Map(), starting: false, blocked: 0 }, ON = {};
+const presId = c => 'grevosu-' + String(c).toLowerCase();
+async function presenceStart() {
+  const code = FR.code || (PROG.account && PROG.account.code);
+  if (!code || PRES.peer || PRES.starting || Date.now() - PRES.blocked < 60000) return;
+  PRES.starting = true;
+  try {
+    const Peer = await loadPeer(), peer = new Peer(presId(code), peerOpts()); PRES.peer = peer;
+    peer.on('open', () => { PRES.ready = true; });
+    peer.on('connection', conn => conn.on('data', m => presenceMsg(conn, m)));
+    peer.on('disconnected', () => { PRES.ready = false; try { peer.reconnect(); } catch (e) { } });
+    peer.on('close', () => { if (PRES.peer === peer) { PRES.peer = null; PRES.ready = false; } });
+    peer.on('error', e => {
+      if (e.type === 'peer-unavailable') { const id = (/grevosu-[a-z0-9]+/.exec(e.message) || [])[0], w = PRES.wait.get(id); if (w) w(false); }
+      else if (e.type === 'unavailable-id') { PRES.blocked = Date.now(); PRES.peer = null; PRES.ready = false; try { peer.destroy(); } catch (x) { } }   // la misma cuenta está abierta en otra pestaña
+    });
+  } catch (e) { PRES.peer = null; }
+  PRES.starting = false;
+}
+function presenceSend(friend, msg) {   // manda un mensaje al punto de encuentro del amigo y espera su respuesta; false = no responde (desconectado)
+  const code = FR.codes && FR.codes[friend];
+  if (!code || !PRES.peer || !PRES.ready) return Promise.resolve(false);
+  return new Promise(res => {
+    const id = presId(code); let done = false, conn = null;
+    const fin = v => { if (done) return; done = true; PRES.wait.delete(id); clearTimeout(tm); try { conn && conn.close(); } catch (e) { } res(v); };
+    const tm = setTimeout(() => fin(false), 7000); PRES.wait.set(id, fin);
+    try { conn = PRES.peer.connect(id, { reliable: true }); } catch (e) { return fin(false); }
+    conn.on('open', () => conn.send(msg)); conn.on('data', m => fin(m || false)); conn.on('error', () => fin(false));
+  });
+}
+function presenceMsg(conn, m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'ping') return conn.send({ t: 'pong' });
+  if (m.t !== 'invite') return;
+  const from = String(m.from || '').slice(0, 14), room = String(m.room || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  if (!room || !FR.friends.some(f => devKey(f) === devKey(from))) return conn.send({ t: 'no' });   // solo aceptamos invitaciones de amigos
+  if (NET.on || (G.screen === 'battle' && G.state !== 'end')) return conn.send({ t: 'busy' });
+  conn.send({ t: 'ok' }); showInvite(from, room);
+}
+function showInvite(from, room) {
+  document.querySelectorAll('.invite').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'invite';
+  el.innerHTML = `<div class="o">⚔️ ${from.replace(/</g, '&lt;')} te invita a una batalla</div><div class="ibtns"><button class="btn green" data-a="y">Aceptar</button><button class="btn gray" data-a="n">Ahora no</button></div>`;
+  document.body.appendChild(el); sfx.merge();
+  const tm = setTimeout(() => el.remove(), 45000);
+  el.querySelector('[data-a=n]').onclick = () => { sfx.click(); clearTimeout(tm); el.remove(); };
+  el.querySelector('[data-a=y]').onclick = () => { initAudio(); sfx.click(); clearTimeout(tm); el.remove(); setMode('amistoso'); openModes(); friendlyJoin(room); };
+}
+let _probing = false;
+async function probeFriends() {
+  if (_probing || !PROG.account || !FR.friends.length) return; _probing = true;
+  try {
+    await presenceStart(); for (let i = 0; i < 25 && !PRES.ready; i++) await new Promise(r => setTimeout(r, 300));
+    if (PRES.ready) await Promise.all(FR.friends.map(async n => { const r = await presenceSend(n, { t: 'ping' }); ON[n] = !!(r && r.t === 'pong'); }));
+    if (G.screen === 'friends') renderFriends();
+  } finally { _probing = false; }
+}
+setInterval(() => { if (G.screen === 'friends' && !document.hidden) probeFriends(); }, 20000);
+async function inviteFriend(n) {
+  if (!ON[n]) return frMsg(n + ' no está conectado ahora mismo', true);
+  if (!deckFull(PROG.decks[PROG.deck])) return frMsg('Tu mazo tiene que tener 6 personajes', true);
+  sfx.click(); frMsg('Creando sala…'); setMode('amistoso'); openModes();
+  const code = await friendlyCreate(); if (!code) return frMsg('');
+  frMsg('Invitando a ' + n + '…');
+  const r = await presenceSend(n, { t: 'invite', from: PROG.name, room: code });
+  if (r && r.t === 'ok') { frMsg('Invitación enviada a ' + n + '. En cuanto acepte empieza la batalla.'); $('#mdRoom p').textContent = 'Invitación enviada a ' + n + '. Esperando a que acepte…'; return; }
+  netClose(false); modesMsg(''); closeModes(); ON[n] = false; renderFriends();
+  frMsg(r && r.t === 'busy' ? n + ' está en otra partida' : n + ' no ha recibido la invitación', true);
+}
 async function refreshFriends() { if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
 $('#frInvite').onclick = () => { const n = $('#frName').value.trim(); if (!n) return frMsg('Escribe el código de tu amigo', true); frDo('invite', { to: n }).then(() => { $('#frName').value = ''; }); };
 $('#frName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#frInvite').click(); });
@@ -1466,7 +1542,9 @@ let _peerLib = null;
 function loadPeer() {
   return _peerLib || (_peerLib = new Promise((res, rej) => { if (window.Peer) return res(window.Peer); const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'; sc.onload = () => res(window.Peer); sc.onerror = () => { _peerLib = null; rej(new Error('No se pudo cargar la conexión')); }; document.head.appendChild(sc); }));
 }
-function peerOpts() { const q = new URLSearchParams(location.search).get('peer'); if (!q) return { debug: 1 }; const [host, port] = q.split(':'); return { host, port: +port || 9000, path: '/', secure: false, debug: 1 }; }
+// STUN de Google + relé TURN público (openrelay): sin relé, dos móviles con datos o redes estrictas no llegan a conectarse entre sí
+const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }] };
+function peerOpts() { const q = new URLSearchParams(location.search).get('peer'); if (!q) return { debug: 1, config: ICE }; const [host, port] = q.split(':'); return { host, port: +port || 9000, path: '/', secure: false, debug: 1 }; }
 const netSend = m => { try { NET.conn && NET.conn.open && NET.conn.send(m); } catch (e) { } };
 function netClose(notify) {
   if (notify) netSend({ t: 'bye' });
@@ -1495,18 +1573,32 @@ function friendlyLost(msg) {
   if (inMatch) { stopMatch(); show('home'); }
   modesMsg(msg, true);
 }
-async function friendlyCreate() {
-  if (!deckFull(PROG.decks[PROG.deck])) return modesMsg('Tu mazo tiene que tener 6 personajes', true);
-  const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = Array.from({ length: 5 }, () => L[Math.floor(Math.random() * L.length)]).join('');
+async function friendlyCreate() {   // crea la sala y devuelve su código (o null si falla)
+  if (!deckFull(PROG.decks[PROG.deck])) { modesMsg('Tu mazo tiene que tener 6 personajes', true); return null; }
+  const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', gen = () => Array.from({ length: 5 }, () => L[Math.floor(Math.random() * L.length)]).join('');
   modesMsg('Creando sala…');
   try {
     const Peer = await loadPeer(); netClose(false);
-    const peer = new Peer('grevos-' + code.toLowerCase(), peerOpts());
-    Object.assign(NET, { host: true, code, peer });
-    peer.on('open', () => { $('#mdRoom').innerHTML = `<div class="mdcode o">${code}</div><p>Pásale este código a tu amigo. Esperando a que se una…</p><button class="btn gray" id="mdCancel">Cancelar</button>`; $('#mdCancel').onclick = () => { sfx.click(); netClose(false); modesMsg(''); }; });
-    peer.on('connection', conn => { if (NET.conn) { conn.close(); return; } netWire(conn); });
-    peer.on('error', e => modesMsg(e.type === 'unavailable-id' ? 'Ese código ya está en uso, prueba otra vez' : 'No se pudo crear la sala (' + (e.type || e.message) + ')', true));
-  } catch (e) { modesMsg(e.message, true); }
+    const attempt = code => new Promise(res => {
+      const peer = new Peer('grevos-' + code.toLowerCase(), peerOpts()); let open = false;
+      Object.assign(NET, { host: true, code, peer });
+      const tm = setTimeout(() => { if (!open) { try { peer.destroy(); } catch (e) { } res('timeout'); } }, 12000);
+      peer.on('open', () => { open = true; clearTimeout(tm); res('ok'); });
+      peer.on('connection', conn => { if (NET.conn) { conn.close(); return; } netWire(conn); });
+      peer.on('disconnected', () => { if (NET.peer === peer && !peer.destroyed) try { peer.reconnect(); } catch (e) { } });   // si se cae el servidor de salas, la sala sigue viva
+      peer.on('error', e => { if (!open) { clearTimeout(tm); try { peer.destroy(); } catch (x) { } res(e.type === 'unavailable-id' ? 'dup' : (e.type || e.message || 'error')); } else if (NET.peer === peer && e.type !== 'peer-unavailable') modesMsg('Se ha perdido la sala (' + (e.type || e.message) + ')', true); });
+    });
+    for (let i = 0; i < 4; i++) {
+      const code = gen(), r = await attempt(code);   // código repetido: prueba con otro
+      if (r === 'ok') {
+        $('#mdRoom').innerHTML = `<div class="mdcode o">${code}</div><p>Pásale este código a tu amigo. Esperando a que se una…</p><button class="btn gray" id="mdCancel">Cancelar</button>`;
+        $('#mdCancel').onclick = () => { sfx.click(); netClose(false); modesMsg(''); };
+        return code;
+      }
+      if (r !== 'dup') { netClose(false); modesMsg(r === 'timeout' ? 'No se pudo contactar con el servidor de salas. Inténtalo de nuevo.' : 'No se pudo crear la sala (' + r + ')', true); return null; }
+    }
+    netClose(false); modesMsg('No se pudo crear la sala, prueba otra vez', true); return null;
+  } catch (e) { modesMsg(e.message, true); return null; }
 }
 async function friendlyJoin(code) {
   code = (code || '').trim().toUpperCase();
@@ -2744,4 +2836,4 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { G, B3, ST, createProp, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
+window.__game = { G, B3, ST, createProp, showReward, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };

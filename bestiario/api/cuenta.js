@@ -60,7 +60,12 @@ async function resolve(to) {   // acepta el código (con o sin #) o, si no, el n
   if (isTag(c)) { const t = await store.read(tagPath(c)); if (t && t.name) return load(t.name); }
   return load(to);
 }
-const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent });
+const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {} });   // codes: código de cada amigo (para ver si está conectado y invitarle)
+async function fillCodes(u) {   // guarda el código de cada amigo en tu ficha (los amigos antiguos no lo tenían)
+  let ch = false; u.fc = u.fc || {};
+  for (const n of u.friends) if (!u.fc[n]) { try { const f = await load(n); u.fc[n] = await ensureCode(f); ch = true; } catch (e) { } }
+  if (ch) await store.write(pathOf(u.name), u);
+}
 const uniq = a => [...new Set(a)];
 const same = (a, b) => keyOf(a) === keyOf(b);
 
@@ -76,7 +81,7 @@ const OPS = {
     if (!(await store.create(pathOf(name), u))) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
     return { ok: true, me: meOf(u) };
   },
-  async me({ name, token }) { const u = await auth(name, token); await ensureCode(u); return { ok: true, me: meOf(u) }; },
+  async me({ name, token }) { const u = await auth(name, token); await ensureCode(u); await fillCodes(u); return { ok: true, me: meOf(u) }; },
   async save({ name, token, profile }) { const u = await auth(name, token); u.profile = cleanProfile(profile); await store.write(pathOf(u.name), u); return { ok: true }; },
   async invite({ name, token, to }) {
     const u = await auth(name, token);
@@ -91,7 +96,7 @@ const OPS = {
   async respond({ name, token, from, accept }) {
     const u = await auth(name, token), f = await load(from);
     u.requests = u.requests.filter(x => !same(x, f.name)); f.sent = f.sent.filter(x => !same(x, u.name));
-    if (accept) { u.friends = uniq([...u.friends, f.name]); f.friends = uniq([...f.friends.filter(x => !same(x, u.name)), u.name]); u.sent = u.sent.filter(x => !same(x, f.name)); f.requests = f.requests.filter(x => !same(x, u.name)); }
+    if (accept) { u.friends = uniq([...u.friends, f.name]); f.friends = uniq([...f.friends.filter(x => !same(x, u.name)), u.name]); u.sent = u.sent.filter(x => !same(x, f.name)); f.requests = f.requests.filter(x => !same(x, u.name)); await ensureCode(u); await ensureCode(f); u.fc = { ...(u.fc || {}), [f.name]: f.code }; f.fc = { ...(f.fc || {}), [u.name]: u.code }; }
     await store.write(pathOf(f.name), f); await store.write(pathOf(u.name), u);
     return { ok: true, me: meOf(u) };
   },

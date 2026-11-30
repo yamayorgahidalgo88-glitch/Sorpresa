@@ -71,3 +71,5 @@
 - 2026-11-29: el código #XXXXXXXX también sale bajo la foto en el perfil (propio y de amigos).
 - 2026-11-29: Súper de Ogul: anillo de explosión (assets/fx/explo.webp) que se expande al impactar y anillo de fuego (assets/fx/fuego.webp) en la zona que quema (nivel 3).
 - 2026-11-29: Súper de Ogul = 100 de daño, súper de Peipo = 70 (antes 55 y ~41). Actualizados Excel y grevos_personajes.md.
+- 2026-11-30: Moneda 3D (assets/models/moneda.glb, 650 KB, colores en vértices, bajada de 32 MB/540k triángulos): gira en 3D en la pantalla de recompensa (mountCoin en models.js); assets/moneda.webp ahora es un render de ese modelo.
+- 2026-11-30: Amigos conectados + invitar a batalla: cada jugador abre un punto PeerJS 'grevosu-<código>'; el amigo está conectado si responde (punto verde), botón ⚔️ Batalla crea sala y le manda la invitación (Aceptar / Ahora no). La API guarda el código de cada amigo (codes). Salas: reintento si el código se repite, reconexión si cae el servidor, relé TURN público (openrelay) para redes estrictas.
