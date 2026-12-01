@@ -76,3 +76,4 @@
 - 2026-11-30: monedas de los marcadores (inicio/tienda) = moneda 3D girando (coinIcons); ID del perfil más grande.
 - 2026-11-30: cuentas antiguas (p. ej. Pro 777 g) reciben su código al abrir el juego: se pide a los 1,5 s, se guarda en el dispositivo y el perfil se refresca; también al volver a la pestaña.
 - 2026-11-30: si la cuenta del dispositivo no existe en el servidor, se re-registra sola (mismo nombre y token) y recibe código; si falla, el perfil/amigos muestran 'ID: <error>'.
+- 2026-12-01: Nuevo personaje Kairo (kairo): modelos kairo_anim.glb + kairo_ojos_anim.glb (mismo rig, tools/blender/kairo_rig.py/kairo_anim.py; levita, sin mover piernas) y kairo_puno.glb (súper). En el súper se ve el modelo con ojos abiertos (SKIN.open + rig.altFor). Disco = assets/fx/disco.webp (básico y discos de nivel 3, una vuelta cada 1,2 s). Daños escalan con su ataque (súper = atk×150/80, disco = atk×25/80). Blender 4.2 se descarga en /tmp (no está instalado).

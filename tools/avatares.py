@@ -8,6 +8,7 @@ AJUSTE = {
  'osko': (.54, .94, 0), 'gloop': (.55, .78, 0), 'tanko': (.45, .88, 0), 'denton': (.52, .88, 0),
  'pomona': (.47, .92, 0), 'jess': (.48, .88, 0), 'ayew': (.50, .70, 0), 'paira': (.62, .92, .06),
  'jaspe': (.50, .80, 0), 'peipo': (.63, .76, 0), 'orion': (.57, .64, 0), 'sevora': (.64, .78, 0),
+ 'kairo': (.49, .98, 0),
 }
 base = sys.argv[1] if len(sys.argv) > 1 else 'bestiario/assets'
 for t, (cx, sd, ty) in AJUSTE.items():

@@ -1090,7 +1090,7 @@ function createStatic(type) {
 }
 /* ---------------- modelos con esqueleto y animaciones (Meshy + Blender) ---------------- */
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
-const SKIN = { denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } } };
+const SKIN = { denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } } };
 const _skin = {};
 const loadSkin = type => _skin[type] || (_skin[type] = new Promise((res, rej) => _loader.load(`assets/models/${SKIN[type].file}.glb`, res, undefined, rej)));
 const _eyeTex = new Map();
@@ -1128,6 +1128,8 @@ function createSkinned(type, skinTex = null) {
     // esconde un objeto de la mano (p. ej. la bomba de Peipo) mientras vuela, y lo vuelve a mostrar
     hideProp(delay, dur) { this.propT = { at: delay, until: delay + dur, t: 0 }; },
     hideFeet(dur) { this.feetT = dur; },
+    // modelo alternativo durante un rato (Kairo con los ojos abiertos en el súper)
+    altFor(sec) { this.altT = sec; },
     // lengua de Bolab: sale de la boca hasta el objetivo (fn da su posición en el mundo; null = hacia delante)
     tongueTo(fn) { if (tongue) { tongue.t = 0; tongue.target = fn; } },
     tint(r, g, b) { tintC.setRGB(r, g, b); this.flashK = -1; this.flash(0); },
@@ -1160,7 +1162,8 @@ function createSkinned(type, skinTex = null) {
       if (alt && alt.mixer) {
         for (const n of ['idle', 'walk', 'cheer']) if (alt.acts[n] && acts[n]) alt.acts[n].setEffectiveWeight(acts[n].getEffectiveWeight());
         alt.mixer.update(dt);
-        const open = tongue && tongue.t >= 0; alt.sc.visible = open; this.mainSc.visible = !open;   // boca abierta mientras saca la lengua
+        if (this.altT > 0) this.altT -= dt;
+        const open = (tongue && tongue.t >= 0) || this.altT > 0; alt.sc.visible = open; this.mainSc.visible = !open;   // boca abierta mientras saca la lengua / ojos abiertos
       }
     },
   };
@@ -1193,6 +1196,16 @@ function createSkinned(type, skinTex = null) {
     for (const n of ['idle', 'walk', 'cheer']) if (acts[n]) { acts[n].play(); acts[n].setEffectiveWeight(n === 'idle' ? 1 : 0); }
     acts.idle.time = Math.random() * acts.idle.getClip().duration;
     rig.flashK = -1; rig.flash(0);
+    if (cfg.open) _loader.load(`assets/models/${cfg.open.file}.glb`, g2 => {   // mismo esqueleto y animaciones: se ve en su lugar cuando toca
+      const s2 = cloneSkinned(g2.scene);
+      s2.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
+      s2.scale.setScalar(cfg.h); s2.visible = false; all.add(s2);
+      const m2 = new THREE.AnimationMixer(s2), a2 = {};
+      for (const c of g2.animations) a2[c.name] = m2.clipAction(c);
+      for (const n of ['idle', 'walk', 'cheer']) if (a2[n]) { a2[n].play(); a2[n].setEffectiveWeight(n === 'idle' ? 1 : 0); }
+      if (a2.idle) a2.idle.time = acts.idle.time;
+      alt = { sc: s2, mixer: m2, acts: a2, one: null }; rig.flashK = -1; rig.flash(0);
+    }, undefined, e => console.error('modelo alternativo', type, e));
   }).catch(e => console.error('modelo animado', type, e));
   const _h = new THREE.Vector3(), _t = new THREE.Vector3(), _d = new THREE.Vector3(), _q = new THREE.Quaternion(), X1 = new THREE.Vector3(1, 0, 0);
   function updateTongue(dt) {

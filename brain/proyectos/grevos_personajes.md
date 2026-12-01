@@ -126,3 +126,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: copia el súper del rival que muerda, un 15 % más fuerte. | N2 El básico y el súper llegan a 4 casillas. | N3 El súper copiado es un 25 % más fuerte.
 - Por qué la valoración: Cuesta 5; con 600 de vida y unos 113 de daño por segundo es sólida, y su fuerza depende además de qué súper copie.
+
+## Kairo — coste 4, vida 750, valoración: Fuerte
+- Básico: daño 80, alcance 2 casillas en línea recta (nunca en diagonal), recarga 0.8 s
+- Súper: daño 150, alcance Área de 2×2 bajo el rival más cercano (a cualquier distancia), recarga 6 golpes
+- Habilidad: Sí; alcance Nivel 3: las 8 casillas pegadas a él (discos que giran)
+- Niveles: N1 Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2. | N2 El puño también aturde 1,5 segundos. | N3 Tres discos giran a su alrededor (una vuelta cada 1,2 s) y hacen 25 cada uno a los rivales pegados a él.
+- Notas: Levita (sentado). En el súper abre los ojos (otro modelo) con aura amarilla; el puño sale a los 0,3 s y solo golpea a quien siga en el área.
+- Por qué la valoración: Mucha vida (750) y unos 100 de daño por segundo a 2 casillas, más un súper de 150 en área que llega a cualquier distancia.

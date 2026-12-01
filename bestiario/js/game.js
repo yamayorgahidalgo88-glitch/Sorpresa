@@ -86,6 +86,11 @@ const CHARS = {
     abilName: 'Mordida radiante', desc: 'Súper (se carga con 6 básicos): sus raíces brillan en verde hasta su siguiente mordisco. Al rival que muerda le copia el súper, un 15% más fuerte, y lo lanza en cuanto vuelve la planta.',
     lv: ['Desbloquea el súper: copia el súper del rival que muerda, un 15% más fuerte.', 'El básico y el súper llegan a 4 casillas.', 'El súper copiado es un 25% más fuerte.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  kairo: { name: 'Kairo', cost: 4, role: 'Monje', color: '#ff9a2a', hp: 750, atk: 80, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 6,
+    atkName: 'Disco sagrado', atkDesc: 'lanza un disco tribal sagrado a 2 casillas en línea recta (nunca en diagonal). Daño medio-alto.',
+    abilName: 'Puño del templo', desc: 'Súper (se carga con 6 básicos): abre los ojos y le rodea un aura amarilla. Bajo el rival más cercano, esté donde esté, aparece un círculo sagrado de 2×2 casillas y a los 0,3 segundos sale de él un puño que golpea hacia arriba a todos los rivales que sigan dentro. Daño alto (150).',
+    lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 25 de daño cada disco.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
   reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 1, fixedHp: true, atk: 45, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
@@ -95,6 +100,7 @@ const PROJ = {
   tanko: { kind: 'ball', color: '#ffb347', size: .09, arc: .5, speed: 7 },
   denton: { kind: 'shark', color: '#6fe8ff', size: .12, arc: .02, speed: 4.5 },
   pomona: { kind: 'apple', color: '#ffc54a', size: .1, arc: .45, speed: 6.5 },
+  kairo: { kind: 'disc', color: '#ffb43a', size: .1, arc: .12, speed: 7 },
 };
 const HIT_COLOR = { bolab: '#ff8a2a', rogue: '#45f5cf', gloop: '#b6ff2e', bushi: '#5dffb0' };
 const VIEW_NAMES = { pose: 'Pose', left: 'Lateral izquierda', right: 'Lateral derecha', iso: 'Isométrica', front: 'Frente', q: '3/4', bq: '3/4 espalda', side: 'Perfil', back: 'Espalda', top: 'Arriba', top2: 'Arriba 2', bottom: 'Abajo', fronttop: 'Abajo frente', frontbottom: 'Abajo frente' };
@@ -1470,7 +1476,7 @@ function aiPlan() {
 
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1 };          // solo atacan en línea recta (sin diagonal)
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1 };          // solo atacan en línea recta (sin diagonal)
 const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0 };
 function aiArrange(P) {
   const E = team('e'); if (E.length < 2 && !P.length) return;
@@ -1811,6 +1817,8 @@ function drawProjectiles() {
       fx.strokeStyle = '#8a6a2a'; fx.lineWidth = 2; fx.beginPath(); fx.moveTo(0, -r * .7); fx.lineTo(r * .05, -r * 1.1); fx.stroke();
     } else if (p.kind === 'orb' && fxReady('bola')) {
       const im = FXIMG.bola, d = tw * 1.05; fx.globalCompositeOperation = 'lighter'; fx.rotate(sim.t * 5); fx.drawImage(im, -d / 2, -d / 2, d, d * im.naturalHeight / im.naturalWidth);
+    } else if (p.kind === 'disc' && fxReady('disco')) {   // disco sagrado de Kairo: pequeño, plano y girando
+      const d = tw * .36; fx.globalCompositeOperation = 'lighter'; fx.scale(1, .55); fx.rotate(sim.t * 16); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d);
     } else if (p.kind === 'cube') {
       glow(r * 2.6, 'rgba(120,200,255,.6)'); fx.rotate(sim.t * 5); fx.fillStyle = 'rgba(170,225,255,.92)'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
       fx.beginPath(); fx.rect(-r, -r, r * 2, r * 2); fx.fill(); fx.stroke(); fx.strokeStyle = 'rgba(255,255,255,.7)'; fx.beginPath(); fx.moveTo(-r * .5, -r * .5); fx.lineTo(r * .3, -r * .5); fx.stroke();
@@ -1848,7 +1856,7 @@ function drawSummons(time) {
 }
 // imágenes de efectos (rayo y bola láser de Ogul)
 const FXIMG = {};
-for (const n of ['laser', 'bola', 'explo', 'fuego']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
+for (const n of ['laser', 'bola', 'explo', 'fuego', 'disco']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
 const fxReady = n => FXIMG[n] && FXIMG[n].complete && FXIMG[n].naturalWidth > 0;
 function drawBeams(dt) {
   for (const b of sim.beams) {
@@ -1984,6 +1992,11 @@ function drawVfx(dt, time) {
       const R = tw * e.r * (.3 + k * .7), a = 1 - k * k; fx.translate(x, y - (e.h || .5) * tw * .72); fx.rotate(k * .6);
       fx.fillStyle = C(a * .9); fx.beginPath(); for (let i = 0; i < 16; i++) { const an = i * Math.PI / 8, rr = i % 2 ? R * .38 : R; fx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } fx.closePath(); fx.fill();
       fx.fillStyle = `rgba(255,255,255,${a})`; fx.beginPath(); fx.arc(0, 0, R * .3, 0, Math.PI * 2); fx.fill();
+    } else if (e.kind === 'aura') {   // aura amarilla de Kairo al abrir los ojos
+      const p = Math.min(1, k * 6, (1 - k) * 5), R = tw * e.r * (1 + Math.sin(e.t * 18) * .06); fx.translate(x, y - tw * .3); fx.scale(1, .85);
+      const g = fx.createRadialGradient(0, 0, R * .15, 0, 0, R); g.addColorStop(0, `rgba(255,245,170,${.5 * p})`); g.addColorStop(.6, C(.32 * p)); g.addColorStop(1, C(0));
+      fx.fillStyle = g; fx.beginPath(); fx.arc(0, 0, R, 0, Math.PI * 2); fx.fill();
+      fx.strokeStyle = C(.75 * p); fx.lineWidth = tw * .04; fx.beginPath(); fx.arc(0, 0, R * .78, 0, Math.PI * 2); fx.stroke();
     } else if (e.kind === 'flash') {
       const R = tw * e.r * (.5 + k * .6); fx.translate(x, y); fx.scale(1, .66);
       const g = fx.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, `rgba(255,255,255,${.8 * (1 - k)})`); g.addColorStop(.5, C(.6 * (1 - k))); g.addColorStop(1, C(0));
@@ -2509,6 +2522,12 @@ function doSuper(u, t, cp = null) {
           }
         } });
     });
+  } else if (T === 'kairo') {
+    // Puño del templo: abre los ojos con un aura amarilla; bajo el rival más cercano (a cualquier distancia) sale el círculo sagrado
+    if (u.rig.altFor) u.rig.altFor(1.25);
+    vfx({ kind: 'aura', u, r: .95, color: '255,214,70', dur: 1.2 });
+    const v = enemiesOf(u).sort((a, b) => Math.hypot(a.gx - u.gx, a.gy - u.gy) - Math.hypot(b.gx - u.gx, b.gy - u.gy))[0];
+    if (v) { const cx = v.gx, cy = v.gy; schedule(.25, () => templeFist(u, cx, cy, A * 150 / 80, L >= 2 ? 1.5 * P : 0)); }
   } else if (T === 'ogul') {
     schedule(.26, () => u.alive && shoot(u, t, { kind: 'orb', color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
       for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.tgx, v.gy - p.tgy) <= 2.05) damage(v, 100 * P, u, 'big');   // súper: 100 de daño
@@ -2517,6 +2536,52 @@ function doSuper(u, t, cp = null) {
       if (L >= 3) sim.zones.push({ gx: p.tgx, gy: p.tgy, rad: 2, t: 0, dur: 3, tick: 1, every: 1, team: u.team, dmg: 20, src: u, fire: 1 });   // fuego: 20 de daño cada segundo
     } }));
   }
+}
+// círculo sagrado de 2×2 casillas centrado en (cx, cy); a los 0,3 s sale el puño (modelo 3D) y golpea a los que sigan dentro
+function templeFist(u, cx, cy, dmg, stun) {
+  const g = createProp('kairo_puno', 1.95, false); g.position.set(cx - 2.5, .01, 4 - cy); g.scale.set(1, .02, 1); B3.scene.add(g);
+  fxs.push({ gx: cx, gy: cy, r: 1.1, color: '#ffd24a', t: 0, dur: .35 }); vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.4, color: '255,200,70', dur: .35 });
+  sim.proj.push({ free: true, kind: 'fist', mesh: g, color: '#ffd24a', size: .08, x: cx, y: cy, h: .15, tt: 0, hit: false,
+    upd(p, dt) {
+      p.tt += dt; const t = p.tt;
+      const up = t < .3 ? .02 : t < .42 ? .02 + .98 * (1 - Math.pow(1 - (t - .3) / .12, 3)) : 1, out = t > .8 ? Math.max(.001, 1 - (t - .8) / .25) : 1;
+      if (p.mesh) p.mesh.scale.set(out, up * out * .8, out);
+      if (!p.hit && t >= .3) {
+        p.hit = true; sfx.boom(); shake = Math.max(shake, 8);
+        vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.8, color: '255,210,80', dur: .45 }); burstAt(cx, cy, .3, '#ffd24a', 26, { spd: 3.5, up: 3, glow: true }); burstAt(cx, cy, .3, '#ff7a2a', 14, { spd: 2.5, up: 2.4, glow: true });
+        for (const e of enemiesOf(u)) if (Math.abs(e.gx - cx) <= 1.01 && Math.abs(e.gy - cy) <= 1.01) {
+          damage(e, dmg, u, 'big');
+          if (stun && e.alive) { e.stun = Math.max(e.stun || 0, stun); e.stunKind = 'daze'; floatText(e, '¡Aturdido!', 'sup'); }
+        }
+      }
+      if (t >= 1.05) { p.done = true; dropMesh(p); }
+    } });
+}
+// nivel 3 de Kairo: tres discos giran a su alrededor y golpean (25 cada uno) a los rivales de las casillas pegadas a él
+const ORB_W = Math.PI * 2 / 1.2;   // una vuelta cada 1,2 s
+const wrapA = a => { a = (a + Math.PI) % (Math.PI * 2); if (a < 0) a += Math.PI * 2; return a - Math.PI; };
+function kairoOrbs(dt) {
+  for (const u of units) {
+    if (u.type !== 'kairo' || u.level < 3 || !u.alive) continue;
+    const a0 = u.orb || 0, a1 = a0 + ORB_W * dt; u.orb = a1;
+    for (const e of enemiesOf(u)) {
+      if (Math.max(Math.abs(e.c - u.c), Math.abs(e.r - u.r)) !== 1) continue;
+      const th = Math.atan2(e.gy - u.gy, e.gx - u.gx);
+      for (let i = 0; i < 3; i++) { const o = i * Math.PI * 2 / 3, d0 = wrapA(a0 + o - th), d1 = wrapA(a1 + o - th);
+        if (d0 < 0 && d1 >= 0) { damage(e, u.atk * 25 / 80, u); burstAt(e.gx, e.gy, .45, '#ffc23a', 5, { glow: true, spd: 1.4 }); } }
+    }
+  }
+}
+function drawOrbs() {
+  if (!fxReady('disco')) return;
+  fx.save(); fx.globalCompositeOperation = 'lighter';
+  for (const u of units) {
+    if (u.type !== 'kairo' || u.level < 3 || !u.alive || G.state !== 'fight') continue;
+    const [x, y] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy), d = tw * .3;
+    for (let i = 0; i < 3; i++) { const a = (u.orb || 0) + i * Math.PI * 2 / 3, px = x + Math.cos(a) * tw * .8, py = y + Math.sin(a) * tw * .8 * .55 - tw * .35;
+      fx.save(); fx.translate(px, py); fx.scale(1, .55); fx.rotate(sim.t * 20); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d); fx.restore(); }
+  }
+  fx.restore();
 }
 function damage(t, amt, source, kind = '') {
   if (!t.alive) return;
@@ -2544,7 +2609,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt);
+  updateProjectiles(dt); kairoOrbs(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
@@ -2831,7 +2896,7 @@ function loop(now) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawBoard();
     B3.renderer.render(B3.scene, B3.camera);
     fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, Hs);
-    drawZones(time); drawDomes(time, dt); drawSummons(time); drawBeams(dt); drawShields(time); drawStatus(time); drawVfx(dt, time); drawFrozen(); drawProjectiles(); drawParts();
+    drawZones(time); drawDomes(time, dt); drawSummons(time); drawBeams(dt); drawShields(time); drawStatus(time); drawVfx(dt, time); drawFrozen(); drawProjectiles(); drawOrbs(); drawParts();
     updateLabels();
   } else if (G.screen === 'detail' || (G.screen === 'user' && VW)) { viewerTick(); stageRender(rdt); }
   else if (G.screen === 'home') homeTick(rdt);
