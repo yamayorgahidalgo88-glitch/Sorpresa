@@ -1818,7 +1818,7 @@ function drawProjectiles() {
     } else if (p.kind === 'orb' && fxReady('bola')) {
       const im = FXIMG.bola, d = tw * 1.05; fx.globalCompositeOperation = 'lighter'; fx.rotate(sim.t * 5); fx.drawImage(im, -d / 2, -d / 2, d, d * im.naturalHeight / im.naturalWidth);
     } else if (p.kind === 'disc' && fxReady('disco')) {   // disco sagrado de Kairo: pequeño, plano y girando
-      const d = tw * .85; fx.globalCompositeOperation = 'lighter'; fx.scale(1, .45); fx.rotate(sim.t * 14); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d);
+      const d = tw * .92; fx.globalCompositeOperation = 'source-over'; fx.scale(1, .72); fx.rotate(sim.t * 14); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d);
     } else if (p.kind === 'cube') {
       glow(r * 2.6, 'rgba(120,200,255,.6)'); fx.rotate(sim.t * 5); fx.fillStyle = 'rgba(170,225,255,.92)'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
       fx.beginPath(); fx.rect(-r, -r, r * 2, r * 2); fx.fill(); fx.stroke(); fx.strokeStyle = 'rgba(255,255,255,.7)'; fx.beginPath(); fx.moveTo(-r * .5, -r * .5); fx.lineTo(r * .3, -r * .5); fx.stroke();
@@ -2571,12 +2571,12 @@ function kairoOrbs(dt) {
 }
 function drawOrbs() {
   if (!fxReady('disco')) return;
-  fx.save(); fx.globalCompositeOperation = 'lighter';
+  fx.save(); fx.globalCompositeOperation = 'source-over';   // colores reales del disco (con 'lighter' se lavaban sobre la hierba)
   for (const u of units) {
     if (u.type !== 'kairo' || u.level < 3 || !u.alive || G.state !== 'fight') continue;
-    const [x, y] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy), d = tw * .85;
+    const [x, y] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy), d = tw * .92;
     for (let i = 0; i < 3; i++) { const a = (u.orb || 0) + i * Math.PI * 2 / 3, px = x + Math.cos(a) * tw, py = y + Math.sin(a) * tw * .55 - tw * .12;
-      fx.save(); fx.translate(px, py); fx.scale(1, .45); fx.rotate(sim.t * 20); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d); fx.restore(); }
+      fx.save(); fx.translate(px, py); fx.scale(1, .72); fx.rotate(sim.t * 20); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d); fx.restore(); }
   }
   fx.restore();
 }
