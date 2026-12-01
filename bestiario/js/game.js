@@ -100,7 +100,7 @@ const PROJ = {
   tanko: { kind: 'ball', color: '#ffb347', size: .09, arc: .5, speed: 7 },
   denton: { kind: 'shark', color: '#6fe8ff', size: .12, arc: .02, speed: 4.5 },
   pomona: { kind: 'apple', color: '#ffc54a', size: .1, arc: .45, speed: 6.5 },
-  kairo: { kind: 'disc', color: '#ffb43a', size: .1, arc: .12, speed: 7 },
+  kairo: { kind: 'disc', color: '#ffb43a', size: .1, arc: .05, speed: 6, low: true },   // sale del suelo, bajo él
 };
 const HIT_COLOR = { bolab: '#ff8a2a', rogue: '#45f5cf', gloop: '#b6ff2e', bushi: '#5dffb0' };
 const VIEW_NAMES = { pose: 'Pose', left: 'Lateral izquierda', right: 'Lateral derecha', iso: 'Isométrica', front: 'Frente', q: '3/4', bq: '3/4 espalda', side: 'Perfil', back: 'Espalda', top: 'Arriba', top2: 'Arriba 2', bottom: 'Abajo', fronttop: 'Abajo frente', frontbottom: 'Abajo frente' };
@@ -1788,7 +1788,7 @@ function updateProjectiles(dt) {
   for (const p of sim.proj) {
     if (p.free) { p.upd(p, dt); if (Math.random() < (p.mesh ? .25 : .7)) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true }); continue; }
     p.p += dt / p.dur; if (p.t.alive) { p.tgx = p.t.gx; p.tgy = p.t.gy; }
-    const k = Math.min(1, p.p); p.x = p.gx + (p.tgx - p.gx) * k; p.y = p.gy + (p.tgy - p.gy) * k; p.h = .75 + Math.sin(Math.PI * k) * (p.arc ?? .6);
+    const k = Math.min(1, p.p); p.x = p.gx + (p.tgx - p.gx) * k; p.y = p.gy + (p.tgy - p.gy) * k; p.h = (p.low ? .06 : .75) + Math.sin(Math.PI * k) * (p.arc ?? .6);
     if (Math.random() < .7) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true });
     if (p.p >= 1) { p.done = true; p.onHit(p); }
   }
@@ -1818,7 +1818,7 @@ function drawProjectiles() {
     } else if (p.kind === 'orb' && fxReady('bola')) {
       const im = FXIMG.bola, d = tw * 1.05; fx.globalCompositeOperation = 'lighter'; fx.rotate(sim.t * 5); fx.drawImage(im, -d / 2, -d / 2, d, d * im.naturalHeight / im.naturalWidth);
     } else if (p.kind === 'disc' && fxReady('disco')) {   // disco sagrado de Kairo: pequeño, plano y girando
-      const d = tw * .36; fx.globalCompositeOperation = 'lighter'; fx.scale(1, .55); fx.rotate(sim.t * 16); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d);
+      const d = tw * .85; fx.globalCompositeOperation = 'lighter'; fx.scale(1, .45); fx.rotate(sim.t * 14); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d);
     } else if (p.kind === 'cube') {
       glow(r * 2.6, 'rgba(120,200,255,.6)'); fx.rotate(sim.t * 5); fx.fillStyle = 'rgba(170,225,255,.92)'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
       fx.beginPath(); fx.rect(-r, -r, r * 2, r * 2); fx.fill(); fx.stroke(); fx.strokeStyle = 'rgba(255,255,255,.7)'; fx.beginPath(); fx.moveTo(-r * .5, -r * .5); fx.lineTo(r * .3, -r * .5); fx.stroke();
@@ -1856,7 +1856,7 @@ function drawSummons(time) {
 }
 // imágenes de efectos (rayo y bola láser de Ogul)
 const FXIMG = {};
-for (const n of ['laser', 'bola', 'explo', 'fuego', 'disco']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
+for (const n of ['laser', 'bola', 'explo', 'fuego', 'disco', 'aura']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
 const fxReady = n => FXIMG[n] && FXIMG[n].complete && FXIMG[n].naturalWidth > 0;
 function drawBeams(dt) {
   for (const b of sim.beams) {
@@ -1992,11 +1992,8 @@ function drawVfx(dt, time) {
       const R = tw * e.r * (.3 + k * .7), a = 1 - k * k; fx.translate(x, y - (e.h || .5) * tw * .72); fx.rotate(k * .6);
       fx.fillStyle = C(a * .9); fx.beginPath(); for (let i = 0; i < 16; i++) { const an = i * Math.PI / 8, rr = i % 2 ? R * .38 : R; fx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } fx.closePath(); fx.fill();
       fx.fillStyle = `rgba(255,255,255,${a})`; fx.beginPath(); fx.arc(0, 0, R * .3, 0, Math.PI * 2); fx.fill();
-    } else if (e.kind === 'aura') {   // aura amarilla de Kairo al abrir los ojos
-      const p = Math.min(1, k * 6, (1 - k) * 5), R = tw * e.r * (1 + Math.sin(e.t * 18) * .06); fx.translate(x, y - tw * .3); fx.scale(1, .85);
-      const g = fx.createRadialGradient(0, 0, R * .15, 0, 0, R); g.addColorStop(0, `rgba(255,245,170,${.5 * p})`); g.addColorStop(.6, C(.32 * p)); g.addColorStop(1, C(0));
-      fx.fillStyle = g; fx.beginPath(); fx.arc(0, 0, R, 0, Math.PI * 2); fx.fill();
-      fx.strokeStyle = C(.75 * p); fx.lineWidth = tw * .04; fx.beginPath(); fx.arc(0, 0, R * .78, 0, Math.PI * 2); fx.stroke();
+    } else if (e.kind === 'aura') {   // aura amarilla de Kairo al abrir los ojos (imagen ajustada a su figura)
+      if (fxReady('aura')) { const p = Math.min(1, k * 6, (1 - k) * 5), w = tw * 1.45 * (1 + Math.sin(e.t * 14) * .03), h = w * 1.5; fx.globalAlpha = p * .7; fx.drawImage(FXIMG.aura, x - w / 2, y - h + tw * .22, w, h); }
     } else if (e.kind === 'flash') {
       const R = tw * e.r * (.5 + k * .6); fx.translate(x, y); fx.scale(1, .66);
       const g = fx.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, `rgba(255,255,255,${.8 * (1 - k)})`); g.addColorStop(.5, C(.6 * (1 - k))); g.addColorStop(1, C(0));
@@ -2577,9 +2574,9 @@ function drawOrbs() {
   fx.save(); fx.globalCompositeOperation = 'lighter';
   for (const u of units) {
     if (u.type !== 'kairo' || u.level < 3 || !u.alive || G.state !== 'fight') continue;
-    const [x, y] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy), d = tw * .3;
-    for (let i = 0; i < 3; i++) { const a = (u.orb || 0) + i * Math.PI * 2 / 3, px = x + Math.cos(a) * tw * .8, py = y + Math.sin(a) * tw * .8 * .55 - tw * .35;
-      fx.save(); fx.translate(px, py); fx.scale(1, .55); fx.rotate(sim.t * 20); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d); fx.restore(); }
+    const [x, y] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy), d = tw * .85;
+    for (let i = 0; i < 3; i++) { const a = (u.orb || 0) + i * Math.PI * 2 / 3, px = x + Math.cos(a) * tw, py = y + Math.sin(a) * tw * .55 - tw * .12;
+      fx.save(); fx.translate(px, py); fx.scale(1, .45); fx.rotate(sim.t * 20); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d); fx.restore(); }
   }
   fx.restore();
 }
