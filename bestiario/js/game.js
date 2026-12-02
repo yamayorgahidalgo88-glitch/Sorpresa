@@ -454,10 +454,13 @@ const SKINS = {
 const SAVE_KEY = 'bdb_progreso_v1';
 const PROG = (() => {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.chars) return s; } catch (e) { }
-  return { coins: 0, packs: 0, chars: Object.fromEntries(STARTER.map(t => [t, { level: 1, cards: 0 }])) };
+  // cuenta nueva: empieza con 6 personajes al azar (se descubren en el escenario de los focos); el resto se desbloquean jugando
+  const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const picked = all.slice(0, 6);
+  return { coins: 0, packs: 0, stage: 1, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
 })();
 for (const k in PROG.chars) if (!CHARS[k]) delete PROG.chars[k];
-for (const t of ALWAYS_UNLOCKED) if (!PROG.chars[t]) PROG.chars[t] = { level: 1, cards: 0 };
+if (!PROG.picked) for (const t of ALWAYS_UNLOCKED) if (!PROG.chars[t]) PROG.chars[t] = { level: 1, cards: 0 };   // cuentas de antes: todos (pruebas); las nuevas solo sus 6
 const COLLECTION = PROG.chars;
 // MAZOS: 5 mazos de hasta 6 bestias; el seleccionado es el que se usa en batalla
 const DECK_COUNT = 5, DECK_MAX = 6;
@@ -761,6 +764,22 @@ function devBoost() {
   for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!PROG.skins.includes(t + ':' + k.id)) PROG.skins.push(t + ':' + k.id);
   saveProg(); renderWallet && renderWallet();
 }
+/* Escenario de los focos (solo la primera vez, al crear la cuenta): 6 focos, cada uno esconde uno de tus 6 personajes iniciales.
+   Al tocar un foco su luz se abre y alumbra solo al personaje que tiene debajo. */
+function showStage() {
+  const el = document.createElement('div'); el.id = 'stage';
+  const list = (PROG.picked || Object.keys(PROG.chars)).slice(0, 6);
+  el.innerHTML = `<h2 class="o">Toca cada foco para descubrir tus personajes</h2><div class="stg">${list.map((t, i) => `<button class="spot" data-i="${i}" style="--d:${i * .12}s">
+      <img class="sp-char" src="${src(t, 'pose')}" alt=""><img class="sp-cone" src="assets/foco.webp" alt=""><div class="sp-name o">${CHARS[t].name}<small>${CHARS[t].role}</small></div></button>`).join('')}</div>
+    <div class="stg-end hide"><p class="o">¡Estos son tus 6 primeros personajes!</p><small>Al resto los irás desbloqueando en los cofres y en la tienda.</small><button class="btn green" id="stgOk">¡A jugar!</button></div>`;
+  document.body.appendChild(el);
+  let n = 0;
+  el.querySelectorAll('.spot').forEach(b => b.onclick = () => {
+    if (b.classList.contains('on')) return; initAudio(); b.classList.add('on'); sfx.merge(); n++;
+    if (n === list.length) setTimeout(() => { el.querySelector('.stg-end').classList.remove('hide'); sfx.win && sfx.win(); }, 900);
+  });
+  el.querySelector('#stgOk').onclick = () => { sfx.click(); delete PROG.stage; saveProg(); el.classList.add('out'); setTimeout(() => el.remove(), 500); renderHomeDeck(); syncHomeDeck(); };
+}
 function nameGate() {
   devBoost();
   if (PROG.account) return;
@@ -777,7 +796,7 @@ function nameGate() {
       const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: n, token, profile: myProfile() }) }).then(r => r.json());
       if (!j.ok) { PROG.account = prev; throw new Error(j.msg || 'Error'); }
       PROG.account = { name: j.me.name, token, code: j.me.code }; PROG.name = j.me.name; saveProg(); sfx.merge(); devBoost();
-      g.classList.add('hide'); renderHomeAvatar(); $('#battleHud .side.p .nm').textContent = PROG.name; setTimeout(() => pollFriends(), 500);
+      g.classList.add('hide'); renderHomeAvatar(); $('#battleHud .side.p .nm').textContent = PROG.name; if (PROG.stage) showStage(); setTimeout(() => pollFriends(), 500);
     } catch (e) { msg.className = 'ngmsg warn'; msg.textContent = /Failed to fetch|NetworkError|JSON/i.test(e.message) ? 'No hay conexión con el servidor. Inténtalo de nuevo.' : e.message; sfx.no(); }
     busy = false; ok.disabled = false;
   };
@@ -1118,7 +1137,7 @@ function homeMap() {   // misma colocación que la imagen (object-fit: cover en 
 }
 function syncHomeDeck() {
   if (!HS.ready) initHome();
-  const types = deckTypes().slice(0, HROCKS.length);
+  const types = PROG.stage ? [] : deckTypes().slice(0, HROCKS.length);   // cuenta nueva: no se ven hasta descubrirlos en los focos
   for (const k of Object.keys(HS.rigs)) if (!types.includes(HS.rigs[k].type) || types.indexOf(HS.rigs[k].type) !== +k) { HS.scene.remove(HS.rigs[k].rig.root); delete HS.rigs[k]; }
   types.forEach((t, i) => { if (!HS.rigs[i] || HS.rigs[i].tex !== activeSkinTex(t)) { if (HS.rigs[i]) HS.scene.remove(HS.rigs[i].rig.root); const rig = createCharacter(t, activeSkinTex(t)); HS.scene.add(rig.root); HS.rigs[i] = { type: t, tex: activeSkinTex(t), rig, yaw: (Math.random() - .5) * .5, next: 3 + Math.random() * 6, cheer: 0 }; } });
 }

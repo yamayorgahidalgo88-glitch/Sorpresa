@@ -10,6 +10,7 @@
 - `proyectos/grevos_personajes.md` — la misma tabla en texto (leer esta para consultar personajes)
 - `decisiones.md` — qué se decidió y por qué (cerebro + juego)
 - `pendientes.md` — tareas abiertas
+- `../entregables/escenario_focos.mp4` — vídeo del escenario de los focos (cuenta nueva)
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen
