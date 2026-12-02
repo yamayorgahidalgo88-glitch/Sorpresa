@@ -756,7 +756,7 @@ function syncProfile() {   // sube tu perfil público (lo ven tus amigos); agrup
   _syncT = setTimeout(() => { const p = JSON.stringify(myProfile()); if (p === _lastSync) return; api('save', { profile: myProfile() }).then(() => { _lastSync = p; }).catch(() => { }); }, 1500);
 }
 // CUENTAS DE DESARROLLO: todo al máximo (todos los personajes a nivel 10, monedas y cartas de sobra, todas las skins)
-const DEV_NAMES = ['pro 777 g'];
+const DEV_NAMES = [];   // (antes 'pro 777 g'; quitada a petición del usuario el 2-12-2026)
 const devKey = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 function devBoost() {
   if (!PROG.account || !DEV_NAMES.includes(devKey(PROG.account.name))) return;
