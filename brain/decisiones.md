@@ -88,3 +88,4 @@
 - 2026-12-02: escenarios ciudad (tablero3) y playa (tablero4) añadidos; se elige al azar entre los 4.
 - 2026-12-02: Fondo de lobby «Playa» (assets/lobby_playa.webp, agua alargada abajo; flotadores como sprites lobby_flot_l/r que se mecen) en Personalizar > Fondo, de momento para todos. 6 sitios: 2 rocas medias, 2 bajas y los 2 flotadores. Palmeras se mecen, cascada, destellos en el agua. LOBBIES/applyLobby en game.js.
 - 2026-12-02: escenarios 2-4 sin relleno en espejo: fuera de la imagen es transparente y en PC no se dibuja el fondo difuminado para ellos.
+- 2026-12-02: escenarios: móvil usa tableroNm.webp (bordes rellenos), PC tableroN.webp (solo la imagen). Amistoso: al acabar se manda {t:'fin'} y la conexión se cierra 8 s después; el cierre ya no cuenta como desconexión (NET.ending) → el ganador recibe su cofre.

@@ -1642,7 +1642,7 @@ function peerOpts() { const q = new URLSearchParams(location.search).get('peer')
 const netSend = m => { try { NET.conn && NET.conn.open && NET.conn.send(m); } catch (e) { } };
 function netClose(notify) {
   if (notify) netSend({ t: 'bye' });
-  const c = NET.conn, p = NET.peer; Object.assign(NET, { on: false, conn: null, peer: null, my: null, opp: null });
+  const c = NET.conn, p = NET.peer; Object.assign(NET, { on: false, ending: false, conn: null, peer: null, my: null, opp: null });
   setTimeout(() => { try { c && c.close(); } catch (e) { } try { p && p.destroy(); } catch (e) { } }, 300);
 }
 function netWire(conn) {
@@ -1652,10 +1652,11 @@ function netWire(conn) {
     if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan }); netSend({ t: 'start' }); friendlyStart(); } }
     else if (m.t === 'start') friendlyStart();
     else if (m.t === 'ready') { NET.opp = m; pvpTry(); }
-    else if (m.t === 'bye') friendlyLost('Tu amigo ha salido de la partida');
+    else if (m.t === 'fin') NET.ending = true;   // el amigo ya terminó: su desconexión no es abandono
+    else if (m.t === 'bye') { if (!NET.ending) friendlyLost('Tu amigo ha salido de la partida'); }
   });
-  conn.on('close', () => { if (NET.on && NET.conn === conn) friendlyLost('Se ha perdido la conexión con tu amigo'); });
-  conn.on('error', () => { if (NET.on && NET.conn === conn) friendlyLost('Error de conexión'); });
+  conn.on('close', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Se ha perdido la conexión con tu amigo'); });   // al acabar la partida ya no cuenta como desconexión
+  conn.on('error', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Error de conexión'); });
 }
 function friendlyStart() {
   NET.on = true; closeModes(); G.mode = 'amistoso';
@@ -2754,7 +2755,7 @@ function endMatch(w) {
   if (pack) { PROG.packs++; saveProg(); precargarSobre(); }
   $('#endPack').classList.toggle('hide', !pack);
   $('#again').classList.toggle('hide', friendly);
-  if (friendly) netClose(false);
+  if (friendly) { NET.ending = true; netSend({ t: 'fin' }); const pr = NET.peer; setTimeout(() => { if (NET.peer === pr) netClose(false); }, 8000); }   // se cierra unos segundos después: el amigo puede ir un pelín por detrás
 }
 function stopMatch() {
   setMirror(false); simRng = null;
@@ -2770,7 +2771,7 @@ const botName = () => { const a = pick(BOT_A), b = pick(BOT_B); return /^[0-9_]/
 function newMatch() {
   stopMatch();
   // escenario al azar en cada partida: bosque, templo de la jungla, ciudad o playa (misma rejilla)
-  { const A = [IMG.board, IMG.board2, IMG.board3, IMG.board4].filter(Boolean); IMG.arena = A[Math.floor(Math.random() * A.length)]; if (G.screen === 'battle') layout(); }
+  { const A = ['board', 'board2', 'board3', 'board4'].filter(k => IMG[k]); IMG.arenaKey = A[Math.floor(Math.random() * A.length)]; IMG.arena = IMG[IMG.arenaKey]; if (G.screen === 'battle') layout(); }
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, used: new Set(), aiSkin: {}, acc: 0,
     aiCardLv: Math.round(deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length)) || 1 });
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
@@ -2876,7 +2877,8 @@ function drawBoard() {
   if (BG) ctx.drawImage(BG, 0, 0, W, Hs);
   else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, '#0b2350'); g.addColorStop(1, '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(IMG.arena || IMG.board, OX, OY, BOARD.w * S, BOARD.h * S);
+  const AR = (W / Hs <= 0.75 && IMG[IMG.arenaKey + 'm']) || IMG.arena || IMG.board;   // móvil: versión con bordes rellenos
+  ctx.drawImage(AR, OX, OY, BOARD.w * S, BOARD.h * S);
   if (G.state === 'plan') {
     ctx.fillStyle = 'rgba(255,70,70,.16)'; quad(0, 4, COLS, ROWS); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
@@ -3003,7 +3005,8 @@ function loop(now) {
 addEventListener('resize', () => { if (G.screen === 'battle') layout(); });
 
 load('assets/jaspe_terremoto.webp').then(i => { IMG.quake = i; }).catch(() => {});
-for (const k of [2, 3, 4]) load(`assets/tablero${k}.webp`).then(i => { IMG['board' + k] = i; }).catch(() => {});
+// escenarios: en PC solo la imagen (fuera, transparente); en el móvil la versión con los bordes rellenos (como antes)
+for (const k of [2, 3, 4]) { load(`assets/tablero${k}.webp`).then(i => { IMG['board' + k] = i; }).catch(() => {}); load(`assets/tablero${k}m.webp`).then(i => { IMG['board' + k + 'm'] = i; }).catch(() => {}); }
 load(BOARD.src).then(i => {
   IMG.board = i; initBattle3D(); initStage();
   show('home'); requestAnimationFrame(loop);
