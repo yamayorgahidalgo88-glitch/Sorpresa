@@ -394,7 +394,7 @@ function show(screen) {
   if (screen === 'detail') stageMount(screen);
   if (screen === 'user' && VW && $('#pf3d')) stageMount('profile');
   if (battle) layout();
-  if (screen === 'home') { renderHomeAvatar(); renderWallet(); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
+  if (screen === 'home') { applyLobby(myProfile().bg); renderHomeAvatar(); renderWallet(); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
 }
 let decksScroll = 0;
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
@@ -625,7 +625,7 @@ $('#dkSelect').onclick = () => {
    PERFIL
    ========================================================= */
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
-const BACKS = { fantasia: 'Fantasía' };   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
+const BACKS = { fantasia: 'Fantasía', playa: 'Playa' };   // de momento todos los fondos para todo el mundo (pruebas)   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
    Nv.3 foto y marco de bronce · Nv.5 marco de plata · Nv.8 foto plateada + marco de oro · Nv.9 foto dorada + marco de diamante · Nv.10 marco con su nombre girando + maestría (por definir)
    Fotos: "tipo" o "tipo:bronce|plata|oro". Marcos: "" o "tipo:nombre|oro|diamante". Maestrías: "" o "tipo". */
@@ -1123,26 +1123,61 @@ function openPrebattle() {
 })();
 /* ---------- Pantalla de inicio: imagen animada con el mazo sobre las rocas ---------- */
 // Coordenadas sobre la imagen inicio.webp (941x1672). La primera roca (la de arriba) es para la primera bestia del mazo.
-const HIMG = { w: 941, h: 1672 };
-const HROCKS = [[480, 372], [470, 692], [200, 812], [760, 862], [210, 1148], [735, 1162]];
-const HFALLS = [   // cascadas: [arriba-izq, arriba-dcha, abajo-dcha, abajo-izq]
+let HIMG = { w: 941, h: 1672 };
+let HROCKS = [[480, 372], [470, 692], [200, 812], [760, 862], [210, 1148], [735, 1162]];
+let HFALLS = [   // cascadas: [arriba-izq, arriba-dcha, abajo-dcha, abajo-izq]
   [[592, 332], [822, 332], [802, 565], [600, 565]],
   [[664, 596], [812, 596], [802, 812], [668, 812]],
   [[522, 852], [654, 852], [612, 1140], [487, 1140]],
 ];
-const HGLOW = [[207, 440, '120,230,255', 150], [867, 800, '120,230,255', 110], [333, 1093, '120,230,255', 70],
+let HGLOW = [[207, 440, '120,230,255', 150], [867, 800, '120,230,255', 110], [333, 1093, '120,230,255', 70],
   [93, 547, '220,140,255', 70], [120, 1027, '220,140,255', 95], [887, 987, '220,140,255', 95], [887, 1267, '220,140,255', 85], [117, 1280, '220,140,255', 45],
   [710, 450, '120,255,200', 210], [735, 700, '120,255,220', 160], [560, 1000, '120,255,200', 170], [500, 1185, '100,230,255', 140]];
 const HS = { ready: false, rigs: {}, types: [], t: 0 };
+/* ---------- Fondos de la lobby (se eligen en Personalizar > Fondo) ---------- */
+const LOBBIES = {
+  fantasia: { img: 'assets/inicio.webp', w: 941, h: 1672, rocks: HROCKS, falls: HFALLS, glow: HGLOW, flies: 26, stars: [330, 5, 450, 210], ripple: [510, 1175] },
+  // playa: el agua de abajo se alargó para que los dos flotadores (también son sitios para personajes) queden por encima de los botones
+  playa: { img: 'assets/lobby_playa.webp', w: 992, h: 1946,
+    rocks: [[300, 722], [700, 748], [245, 1046], [770, 1052], [245, 1282], [764, 1280]],
+    falls: [[[478, 742], [600, 742], [596, 1046], [482, 1046]]],
+    glow: [[540, 1060, '220,255,255', 120], [530, 760, '255,255,230', 90]],
+    flies: 0, stars: [0, 1100, 992, 830], glints: true, ripple: [540, 1080],
+    floats: [{ src: 'assets/lobby_flot_l.webp', x: 46, y: 1241, ph: 0 }, { src: 'assets/lobby_flot_r.webp', x: 568, y: 1237, ph: 1.9 }],   // los personajes 5 y 6 van encima
+    palms: [{ box: [262, 10, 300, 200], piv: [445, 178], amp: .035, ph: 0 }, { box: [808, 436, 184, 178], piv: [905, 560], amp: .04, ph: 1.3 }, { box: [10, 240, 170, 110], piv: [85, 330], amp: .03, ph: 2.2 }] },
+};
+let LOBBY = LOBBIES.fantasia;
+function applyLobby(id) {
+  const L = LOBBIES[id] || LOBBIES.fantasia; if (L === LOBBY && HS.lobbyOk) return;
+  LOBBY = L; HS.lobbyOk = true;
+  HIMG = { w: L.w, h: L.h }; HROCKS = L.rocks; HFALLS = L.falls; HGLOW = L.glow;
+  const im = $('.hb-img'); if (im && !im.src.endsWith(L.img)) im.src = L.img;
+  $('.hbg').style.setProperty('--hbg', `url("${new URL(L.img, location.href).href}")`);
+  // sprites: flotadores y copas de palmera (recortadas de la imagen con borde suave, para mecerlas)
+  L.sp = L.sp || {};
+  for (const f of L.floats || []) if (!f.im) { f.im = new Image(); f.im.src = f.src; }
+  if (L.palms && !L.palmsReady) { const base = new Image(); base.onload = () => { for (const p of L.palms) {
+    const [x, y, w, h] = p.box, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    g.drawImage(base, x, y, w, h, 0, 0, w, h); g.globalCompositeOperation = 'destination-in';
+    const r = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .25, w / 2, h / 2, Math.max(w, h) * .55); r.addColorStop(0, '#000'); r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r; g.fillRect(0, 0, w, h); p.cv = c; } L.palmsReady = true; }; base.src = L.img; }
+  if (HS.ready) { resetHomeFx(); for (const k of Object.keys(HS.rigs)) { HS.scene.remove(HS.rigs[k].rig.root); delete HS.rigs[k]; } syncHomeDeck(); }
+}
+function resetHomeFx() {
+  const L = LOBBY, [sx, sy, sw, sh] = L.stars;
+  HS.flies = Array.from({ length: L.flies }, () => ({ x: Math.random() * HIMG.w, y: 180 + Math.random() * 1150, p: Math.random() * 7, s: .4 + Math.random() * .8, r: 2 + Math.random() * 2.5 }));
+  HS.stars = Array.from({ length: L.glints ? 46 : 30 }, () => ({ x: sx + Math.random() * sw, y: sy + Math.random() * sh, p: Math.random() * 7, s: .6 + Math.random() * 1.6, r: .8 + Math.random() * 1.4 }));
+  HS.streaks = HFALLS.map(() => Array.from({ length: 22 }, () => ({ u: Math.random(), v: Math.random(), w: .02 + Math.random() * .05, l: .12 + Math.random() * .25, sp: .55 + Math.random() * .5 })));
+}
 function initHome() {
   const gl = $('#hGL'), renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const scene = new THREE.Scene(); setupScene(renderer, scene, { shadows: false });
   const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -2000, 2000); camera.position.z = 1000;
-  const flies = Array.from({ length: 26 }, () => ({ x: Math.random() * HIMG.w, y: 180 + Math.random() * 1150, p: Math.random() * 7, s: .4 + Math.random() * .8, r: 2 + Math.random() * 2.5 }));
+  const _f = Array.from({ length: 0 }, () => ({ x: Math.random() * HIMG.w, y: 180 + Math.random() * 1150, p: Math.random() * 7, s: .4 + Math.random() * .8, r: 2 + Math.random() * 2.5 }));
   const stars = Array.from({ length: 30 }, () => ({ x: 330 + Math.random() * 450, y: 5 + Math.random() * 210, p: Math.random() * 7, s: .6 + Math.random() * 1.6, r: .8 + Math.random() * 1.4 }));
   const streaks = HFALLS.map(() => Array.from({ length: 22 }, () => ({ u: Math.random(), v: Math.random(), w: .02 + Math.random() * .05, l: .12 + Math.random() * .25, sp: .55 + Math.random() * .5 })));
-  Object.assign(HS, { renderer, scene, camera, flies, stars, streaks, bk: $('#hFxB').getContext('2d'), fr: $('#hFxF').getContext('2d'), ready: true, w: 0, h: 0 });
+  Object.assign(HS, { renderer, scene, camera, bk: $('#hFxB').getContext('2d'), fr: $('#hFxF').getContext('2d'), ready: true, w: 0, h: 0 }); resetHomeFx();
 }
 const WIDE = matchMedia('(min-aspect-ratio: 3/4)');   // PC / pantallas anchas: la imagen del inicio entera, sin recortar
 function homeMap() {   // misma colocación que la imagen (object-fit: cover en móvil, contain en pantallas anchas)
@@ -1186,13 +1221,18 @@ function homeTick(dt) {
   });
   // ondas en la poza
   b.strokeStyle = 'rgba(220,255,255,.35)'; b.lineWidth = 1.5;
-  for (let i = 0; i < 4; i++) { const k = ((T * .35 + i / 4) % 1), [px, py] = P(510, 1175); b.globalAlpha = 1 - k; b.beginPath(); b.ellipse(px, py, (20 + 90 * k) * s, (6 + 24 * k) * s, 0, 0, 6.283); b.stroke(); }
+  for (let i = 0; i < 4; i++) { const k = ((T * .35 + i / 4) % 1), [px, py] = P(...LOBBY.ripple); b.globalAlpha = 1 - k; b.beginPath(); b.ellipse(px, py, (20 + 90 * k) * s, (6 + 24 * k) * s, 0, 0, 6.283); b.stroke(); }
   b.globalAlpha = 1; b.globalCompositeOperation = 'source-over';
+  // playa: copas de palmera que se mecen y flotadores que suben y bajan con el agua
+  for (const p of LOBBY.palms || []) if (p.cv) { const [x, y, w, h] = p.box, [px, py] = P(...p.piv), a = Math.sin(T * 1.3 + p.ph) * p.amp + Math.sin(T * 2.9 + p.ph) * p.amp * .3;
+    b.save(); b.translate(px, py); b.rotate(a); b.drawImage(p.cv, (x - p.piv[0]) * s, (y - p.piv[1]) * s, w * s, h * s); b.restore(); }
+  for (const f of LOBBY.floats || []) if (f.im && f.im.complete && f.im.naturalWidth) { const dy = Math.sin(T * 1.6 + f.ph) * 5, rot = Math.sin(T * 1.1 + f.ph) * .015, [px, py] = P(f.x + f.im.naturalWidth / 2, f.y + f.im.naturalHeight / 2 + dy);
+    b.save(); b.translate(px, py); b.rotate(rot); b.drawImage(f.im, -f.im.naturalWidth / 2 * s, -f.im.naturalHeight / 2 * s, f.im.naturalWidth * s, f.im.naturalHeight * s); b.restore(); }
   // sombras bajo las bestias
   for (const k of Object.keys(HS.rigs)) { const [x, y] = HROCKS[k], [px, py] = P(x, y); b.fillStyle = 'rgba(10,30,10,.35)'; b.beginPath(); b.ellipse(px, py + 4 * s, 62 * s, 16 * s, 0, 0, 6.283); b.fill(); }
   // ---- bestias en sus rocas (3D)
   for (const k of Object.keys(HS.rigs)) {
-    const R = HS.rigs[k], [x, y] = HROCKS[k], [px, py] = P(x, y), size = 165 * s * (0.92 + y / HIMG.h * .16);
+    const fl = LOBBY.floats && k >= 4 ? LOBBY.floats[k - 4] : null, R = HS.rigs[k], [x, y0] = HROCKS[k], y = y0 + (fl ? Math.sin(T * 1.6 + fl.ph) * 5 : 0), [px, py] = P(x, y), size = 165 * s * (0.92 + y / HIMG.h * .16);
     R.next -= dt; if (R.next <= 0) { R.cheer = 1.4; R.next = 7 + Math.random() * 9; }
     if (R.cheer > 0) R.cheer -= dt;
     R.rig.root.position.set(px, -py, y * .1); R.rig.root.scale.setScalar(size); R.rig.root.rotation.set(.32, R.yaw + Math.sin(T * .4 + +k) * .12, 0);
@@ -1202,7 +1242,7 @@ function homeTick(dt) {
   // ---- delante: luciérnagas y estrellas que se encienden y apagan
   const f = HS.fr; f.setTransform(dpr, 0, 0, dpr, 0, 0); f.clearRect(0, 0, W, H); f.globalCompositeOperation = 'lighter';
   for (const st of HS.stars) { const a = Math.max(0, Math.sin(T * st.s + st.p)) ** 3, [px, py] = P(st.x, st.y); if (a < .02) continue;
-    f.fillStyle = `rgba(255,255,240,${a})`; f.beginPath(); f.arc(px, py, st.r * Math.max(s, .5), 0, 6.283); f.fill();
+    f.fillStyle = LOBBY.glints ? `rgba(235,255,255,${a * .8})` : `rgba(255,255,240,${a})`; f.beginPath(); f.arc(px, py, st.r * Math.max(s, .5), 0, 6.283); f.fill();
     f.strokeStyle = `rgba(255,255,240,${a * .6})`; f.lineWidth = 1; const L = st.r * 4 * a * Math.max(s, .5); f.beginPath(); f.moveTo(px - L, py); f.lineTo(px + L, py); f.moveTo(px, py - L); f.lineTo(px, py + L); f.stroke(); }
   for (const fl of HS.flies) {
     fl.x += Math.sin(T * .7 * fl.s + fl.p) * 18 * dt; fl.y += Math.cos(T * .5 * fl.s + fl.p * 1.3) * 14 * dt - 4 * dt;

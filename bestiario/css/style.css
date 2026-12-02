@@ -400,7 +400,7 @@ img{-webkit-user-drag:none}
   .bar h2{font-size:34px}
 }
 @media (min-aspect-ratio:3/4){
-  .hbg::before{content:'';position:absolute;inset:-40px;background:url(../assets/inicio.webp) center/cover;filter:blur(18px) brightness(.5) saturate(1.2)}
+  .hbg::before{content:'';position:absolute;inset:-40px;background:var(--hbg,url(../assets/inicio.webp)) center/cover;filter:blur(18px) brightness(.5) saturate(1.2)}
   .hbg .hb-img{object-fit:contain}
 }
 
