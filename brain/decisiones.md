@@ -80,3 +80,4 @@
 - 2026-12-01: Kairo corregido: no anima moverse ni el básico (solo levita); el disco sale del suelo bajo él (proyectil low). Súper = ojos abiertos + aura (assets/fx/aura.webp, imagen del usuario ajustada a su figura). Discos a ~0,85 de casilla.
 - 2026-12-02: puño de Kairo: el círculo ocupa exactamente 2×2 casillas (centrado en la esquina entre casillas más cercana al rival) y se precarga el modelo.
 - 2026-12-02: Cuentas nuevas: empiezan con 6 personajes al azar (PROG.picked) que se descubren en el "escenario de los focos" tras poner el nombre (showStage, assets/foco.webp). Solo a las cuentas sin `picked` se les siguen desbloqueando todos (pruebas). Vídeo de muestra: entregables/escenario_focos.mp4.
+- 2026-12-02: Escenario de los focos ahora de uno en uno: un foco, se toca, sale el personaje en 3D celebrando (visor ST en #stgView), botón Siguiente; fila de 6 casillas con los ya descubiertos. Maestrías nuevas: Ayew «Juego, set y partido», Peipo «Let me cook».

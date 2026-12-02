@@ -343,7 +343,7 @@ function initStage() {
 }
 const HOME_POS = { tanko: [-2.0, -1.2, 0.35], ogul: [-1.2, -1.2, 0.2], jess: [-0.4, -1.2, 0.07], denton: [0.4, -1.2, -0.07], sevora: [1.2, -1.2, -0.2], osko: [2.0, -1.2, -0.35], bolab: [-1.75, 0.35, 0.35], bushi: [-0.95, 0.5, 0.15], pomona: [0, 0.75, 0], rogue: [0.95, 0.5, -0.15], gloop: [1.75, 0.35, -0.35] };
 function stageMount(mode) {
-  const box = mode === 'home' ? $('#homeStage') : mode === 'profile' ? $('#pf3d') : $('#viewer');
+  const box = mode === 'home' ? $('#homeStage') : mode === 'profile' ? $('#pf3d') : mode === 'stage' ? $('#stgView') : $('#viewer');
   if (ST.renderer.domElement.parentNode !== box) box.insertBefore(ST.renderer.domElement, box.querySelector('.tip'));
   ST.mode = mode; ST.w = 0;
   // solo se carga el modelo de la criatura que se está viendo (ahorra memoria en el móvil)
@@ -368,7 +368,7 @@ function stageRender(dt) {
     camera.position.set(0, 0.68 + Math.sin(p) * dist, Math.cos(p) * dist); camera.lookAt(0, 0.68, 0);
     r.pv.rotation.set(0, VW.yaw * Math.PI / 180, 0);
     if (VW.anim === 'attack' || VW.anim === 'super') { VW.loop -= dt; if (VW.loop <= 0) { r.rig.play(VW.anim); if (VW.anim === 'attack' && r.rig.tongueTo) setTimeout(() => r.rig.tongueTo(null), 60); VW.loop = 1.35; } }
-    r.rig.update(dt, { moving: VW.anim === 'walk' });
+    r.rig.update(dt, { moving: VW.anim === 'walk', cheer: VW.anim === 'cheer' });
   }
   camera.updateProjectionMatrix();
   renderer.render(scene, camera);
@@ -635,7 +635,7 @@ const MASTERY = [
   { lv: 10, items: [['marco', 'nombre', 'Marco con su nombre'], ['maestria', '', 'Maestría']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto' };
+const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook' };
 const masteryName = t => MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, nombre: 10, plata: 8, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -764,21 +764,38 @@ function devBoost() {
   for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!PROG.skins.includes(t + ':' + k.id)) PROG.skins.push(t + ':' + k.id);
   saveProg(); renderWallet && renderWallet();
 }
-/* Escenario de los focos (solo la primera vez, al crear la cuenta): 6 focos, cada uno esconde uno de tus 6 personajes iniciales.
-   Al tocar un foco su luz se abre y alumbra solo al personaje que tiene debajo. */
+/* Escenario de los focos (solo la primera vez, al crear la cuenta): los 6 personajes iniciales se descubren de uno en uno.
+   Sale un foco; al tocarlo se enciende, aparece el personaje en 3D celebrando y el botón «Siguiente» trae el siguiente foco. */
+const STG = { on: false };
 function showStage() {
+  const list = (PROG.picked || Object.keys(PROG.chars)).slice(0, 6); let i = 0;
   const el = document.createElement('div'); el.id = 'stage';
-  const list = (PROG.picked || Object.keys(PROG.chars)).slice(0, 6);
-  el.innerHTML = `<h2 class="o">Toca cada foco para descubrir tus personajes</h2><div class="stg">${list.map((t, i) => `<button class="spot" data-i="${i}" style="--d:${i * .12}s">
-      <img class="sp-char" src="${src(t, 'pose')}" alt=""><img class="sp-cone" src="assets/foco.webp" alt=""><div class="sp-name o">${CHARS[t].name}<small>${CHARS[t].role}</small></div></button>`).join('')}</div>
-    <div class="stg-end hide"><p class="o">¡Estos son tus 6 primeros personajes!</p><small>Al resto los irás desbloqueando en los cofres y en la tienda.</small><button class="btn green" id="stgOk">¡A jugar!</button></div>`;
-  document.body.appendChild(el);
-  let n = 0;
-  el.querySelectorAll('.spot').forEach(b => b.onclick = () => {
-    if (b.classList.contains('on')) return; initAudio(); b.classList.add('on'); sfx.merge(); n++;
-    if (n === list.length) setTimeout(() => { el.querySelector('.stg-end').classList.remove('hide'); sfx.win && sfx.win(); }, 900);
-  });
-  el.querySelector('#stgOk').onclick = () => { sfx.click(); delete PROG.stage; saveProg(); el.classList.add('out'); setTimeout(() => el.remove(), 500); renderHomeDeck(); syncHomeDeck(); };
+  el.innerHTML = `<h2 class="o" id="stgH"></h2>
+    <div class="spot1" id="stgSpot"><div class="stg3d" id="stgView"></div><img class="sp-cone" src="assets/foco.webp" alt=""><div class="sp-tap o">Toca el foco</div></div>
+    <div class="sp1-name o" id="stgName"></div>
+    <div class="stg-dots">${list.map((_, k) => `<i data-k="${k}"></i>`).join('')}</div>
+    <button class="btn green" id="stgNext">Siguiente</button>`;
+  document.body.appendChild(el); if (!ST.renderer) initStage(); STG.on = true;
+  const spot = el.querySelector('#stgSpot'), next = el.querySelector('#stgNext'), name = el.querySelector('#stgName');
+  const setup = () => {
+    spot.classList.remove('on'); name.classList.remove('on'); next.classList.remove('show');
+    spot.classList.remove('enter'); void spot.offsetWidth; spot.classList.add('enter');
+    $('#stgH').textContent = `Personaje ${i + 1} de ${list.length}`; VW = null; stageMount('stage');
+  };
+  spot.onclick = () => {
+    if (spot.classList.contains('on')) return;
+    initAudio(); const t = list[i]; spot.classList.add('on'); sfx.merge();
+    VW = { t, yaw: -15, pitch: 8, auto: true, vel: 0, goal: null, dragging: false, anim: 'cheer', loop: 0, skin: null }; stageMount('stage');
+    name.innerHTML = `${CHARS[t].name}<small>${CHARS[t].role}</small>`; name.classList.add('on');
+    const d = el.querySelector(`.stg-dots i[data-k="${i}"]`); d.style.backgroundImage = `url(assets/ava/${t}.webp)`; d.classList.add('on');
+    next.textContent = i === list.length - 1 ? '¡A jugar!' : 'Siguiente'; setTimeout(() => next.classList.add('show'), 900);
+  };
+  next.onclick = () => {
+    if (!next.classList.contains('show')) return; sfx.click();
+    if (i < list.length - 1) { i++; setup(); return; }
+    delete PROG.stage; saveProg(); STG.on = false; VW = null; el.classList.add('out'); setTimeout(() => el.remove(), 500); syncHomeDeck();
+  };
+  setup();
 }
 function nameGate() {
   devBoost();
@@ -2917,7 +2934,8 @@ function loop(now) {
     fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, Hs);
     drawZones(time); drawDomes(time, dt); drawSummons(time); drawBeams(dt); drawShields(time); drawStatus(time); drawVfx(dt, time); drawFrozen(); drawProjectiles(); drawOrbs(); drawParts();
     updateLabels();
-  } else if (G.screen === 'detail' || (G.screen === 'user' && VW)) { viewerTick(); stageRender(rdt); }
+  } else if (STG.on) { viewerTick(); stageRender(rdt); }
+  else if (G.screen === 'detail' || (G.screen === 'user' && VW)) { viewerTick(); stageRender(rdt); }
   else if (G.screen === 'home') homeTick(rdt);
   requestAnimationFrame(loop);
 }
