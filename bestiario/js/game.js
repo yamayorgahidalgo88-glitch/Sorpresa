@@ -2524,7 +2524,8 @@ function doSuper(u, t, cp = null) {
     if (u.rig.altFor) u.rig.altFor(1.25);
     vfx({ kind: 'aura', u, r: .95, color: '255,214,70', dur: 1.2 });
     const v = enemiesOf(u).sort((a, b) => Math.hypot(a.gx - u.gx, a.gy - u.gy) - Math.hypot(b.gx - u.gx, b.gy - u.gy))[0];
-    if (v) { const cx = v.gx, cy = v.gy; schedule(.25, () => templeFist(u, cx, cy, A * 150 / 80, L >= 2 ? 1.5 * P : 0)); }
+    // el área es un bloque de 2×2 casillas: su centro es la esquina entre casillas más cercana al rival
+    if (v) { const cx = clamp(Math.round(v.gx), 1, COLS - 1), cy = clamp(Math.round(v.gy), 1, ROWS - 1); schedule(.25, () => templeFist(u, cx, cy, A * 150 / 80, L >= 2 ? 1.5 * P : 0)); }
   } else if (T === 'ogul') {
     schedule(.26, () => u.alive && shoot(u, t, { kind: 'orb', color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
       for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.tgx, v.gy - p.tgy) <= 2.05) damage(v, 100 * P, u, 'big');   // súper: 100 de daño
@@ -2534,9 +2535,11 @@ function doSuper(u, t, cp = null) {
     } }));
   }
 }
-// círculo sagrado de 2×2 casillas centrado en (cx, cy); a los 0,3 s sale el puño (modelo 3D) y golpea a los que sigan dentro
+// círculo sagrado que cubre 2×2 casillas, centrado en la esquina (cx, cy); a los 0,3 s sale el puño (modelo 3D) y golpea a los que sigan dentro
+setTimeout(() => { try { createProp('kairo_puno', 1); } catch (e) { } }, 3000);   // precarga el puño (si no, el primer súper sale tarde o sin puño)
 function templeFist(u, cx, cy, dmg, stun) {
-  const g = createProp('kairo_puno', 1.95, false); g.position.set(cx - 2.5, .01, 4 - cy); g.scale.set(1, .02, 1); B3.scene.add(g);
+  // la base del modelo mide 1,02 de ancho: así el círculo ocupa justo 2 casillas
+  const g = createProp('kairo_puno', 2 / 1.02, false); g.position.set(cx - 2.5, .01, 4 - cy); g.scale.set(1, .02, 1); B3.scene.add(g);
   fxs.push({ gx: cx, gy: cy, r: 1.1, color: '#ffd24a', t: 0, dur: .35 }); vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.4, color: '255,200,70', dur: .35 });
   sim.proj.push({ free: true, kind: 'fist', mesh: g, color: '#ffd24a', size: .08, x: cx, y: cy, h: .15, tt: 0, hit: false,
     upd(p, dt) {
@@ -2546,7 +2549,7 @@ function templeFist(u, cx, cy, dmg, stun) {
       if (!p.hit && t >= .3) {
         p.hit = true; sfx.boom(); shake = Math.max(shake, 8);
         vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.8, color: '255,210,80', dur: .45 }); burstAt(cx, cy, .3, '#ffd24a', 26, { spd: 3.5, up: 3, glow: true }); burstAt(cx, cy, .3, '#ff7a2a', 14, { spd: 2.5, up: 2.4, glow: true });
-        for (const e of enemiesOf(u)) if (Math.abs(e.gx - cx) <= 1.01 && Math.abs(e.gy - cy) <= 1.01) {
+        for (const e of enemiesOf(u)) if (Math.abs(e.gx - cx) < 1 && Math.abs(e.gy - cy) < 1) {
           damage(e, dmg, u, 'big');
           if (stun && e.alive) { e.stun = Math.max(e.stun || 0, stun); e.stunKind = 'daze'; floatText(e, '¡Aturdido!', 'sup'); }
         }
@@ -2910,4 +2913,4 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { G, B3, ST, createProp, showReward, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
+window.__game = { G, B3, ST, createProp, showReward, templeFist, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
