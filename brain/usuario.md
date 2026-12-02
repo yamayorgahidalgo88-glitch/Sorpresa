@@ -5,4 +5,5 @@
 - Prioriza ahorrar tokens: no releer chats, usar el cerebro; respuestas ceñidas a lo pedido.
 - Le gustan instrucciones paso a paso, al pie de la letra.
 - Permiso permanente para desplegar en Vercel sin preguntar. Autoriza subir a `main` solo cuando lo pide.
+- Móvil: Redmi Note 12 Pro (Xiaomi, MIUI/HyperOS). Juega a Brawl Stars; se le satura.
 - Su email es privado: nunca enviarlo a servicios externos. No crear PRs salvo que lo pida.
