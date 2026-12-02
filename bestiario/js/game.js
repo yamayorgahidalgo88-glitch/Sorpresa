@@ -229,7 +229,7 @@ function layout() {
   // pantallas anchas (PC): fondo con el propio tablero difuminado en lugar de franjas lisas a los lados
   BG = null;
   const AR = IMG.arena || IMG.board;
-  if (W / Hs > 0.75 && AR) {
+  if (W / Hs > 0.75 && AR === IMG.board) {   // los escenarios nuevos se ven solo con su imagen (sin relleno a los lados)
     BG = document.createElement('canvas'); BG.width = Math.round(W * dpr / 2); BG.height = Math.round(Hs * dpr / 2);
     const b = BG.getContext('2d'), k = Math.max(BG.width / BOARD.w, BG.height / BOARD.h);
     b.filter = 'blur(10px) brightness(.5) saturate(1.2)';
@@ -3012,4 +3012,4 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { G, B3, ST, createProp, showReward, templeFist, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
+window.__game = { G, B3, ST, IMG, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
