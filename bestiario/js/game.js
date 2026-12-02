@@ -463,7 +463,8 @@ const PROG = (() => {
   return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
 })();
 for (const k in PROG.chars) if (!CHARS[k]) delete PROG.chars[k];
-if (!PROG.picked) for (const t of ALWAYS_UNLOCKED) if (!PROG.chars[t]) PROG.chars[t] = { level: 1, cards: 0 };   // cuentas de antes: todos (pruebas); las nuevas solo sus 6
+// PRUEBAS (2-12-2026): todos los personajes desbloqueados en todas las cuentas (los 6 de los focos siguen siendo los iniciales)
+for (const t of ALWAYS_UNLOCKED) if (!PROG.chars[t]) PROG.chars[t] = { level: 1, cards: 0 };   // cuentas de antes: todos (pruebas); las nuevas solo sus 6
 const COLLECTION = PROG.chars;
 // MAZOS: 5 mazos de hasta 6 bestias; el seleccionado es el que se usa en batalla
 const DECK_COUNT = 5, DECK_MAX = 6;
