@@ -96,3 +96,4 @@
 - 2026-12-02: kairo_pose.webp con margen arriba/lados (sentado se veía más grande en tienda/cartas).
 - 2026-12-02: lobby «Ciudad» (lobby_ciudad.webp, 6 plataformas; árbol y arbustos se mecen, farola brilla). Skin Rogue de lava rehecha (tools/skins/rogue_lava2.py): grietas pintadas en 3D (pocas, gruesas y continuas), máscara beige de piedra, ojos amarillos — como la lámina del usuario.
 - 2026-12-02: lobbies: posiciones de los personajes recentradas en sus plataformas (playa, selva, ciudad).
+- 2026-12-02: personajes de las lobbies atrasados (más hacia el fondo de cada plataforma) para que no parezcan al borde.
