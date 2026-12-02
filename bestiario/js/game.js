@@ -1780,7 +1780,7 @@ function startFight() {
 function beginCombat() { return withSimRng(beginCombat0); }
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -1829,7 +1829,7 @@ function nearestEnemy(u) {
   for (const v of enemiesOf(u)) { const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (d < bd) { bd = d; best = v; } }
   // no cambiar de objetivo por un empate: se mantiene el que ya perseguía hasta que otro esté claramente más cerca o muera
   const cur = u.chase;
-  if (cur && cur.alive && cur.team !== u.team && best && best !== cur && manh(u, cur) <= manh(u, best)) best = cur;
+  if (cur && cur.alive && cur.team !== u.team && best && best !== cur && manh(u, cur) <= manh(u, best) + 1) best = cur;   // solo cambia si otro está claramente más cerca
   u.chase = best;
   return best;
 }
@@ -1874,6 +1874,13 @@ function updateUnit(u, dt) {
     if (u.cd <= 0) { u.cd = u.as; if (u.def.abil === 'super' && u.energy >= 99.9) { u.energy = 0; doSuper(u, t); } else attack(u, t); }
   } else {
     if (!s && u.def.fwd && !(u.root > 0)) u.anyDir = true;   // nadie delante: puede disparar hacia atrás
+    // nada de pasos raros: no se aleja de su objetivo ni vuelve atrás sin ganar nada; si está bloqueado espera un poco (después sí puede rodear)
+    const goal = (melee && u.lock && u.lock.alive) ? u.lock : u.chase;
+    if (s && goal) {
+      const d0 = manh(u, goal), d1 = Math.abs(goal.c - s.c) + Math.abs(goal.r - s.r), back = u.prevStep && u.prevStep.c === s.c && u.prevStep.r === s.r;
+      if ((d1 > d0 || (back && d1 >= d0)) && (u.blockT || 0) < 1.2) { s = null; u.stepRest = STEP_REST; }
+    }
+    if (s) u.blockT = 0; else if (!t) u.blockT = (u.blockT || 0) + dt;
     if (s) {
       // evita los bailes de ida y vuelta (izquierda-derecha sin llegar a pelear): si vuelve a la casilla de la que venía, a la segunda cede y espera
       const back = u.prevStep && u.prevStep.c === s.c && u.prevStep.r === s.r;
