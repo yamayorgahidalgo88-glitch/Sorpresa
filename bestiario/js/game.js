@@ -66,7 +66,7 @@ const CHARS = {
     abilName: 'Deslizada', desc: 'No tiene súper. Al empezar cada ronda se desliza de rodillas, como al llegar a una base, hasta el rival más lejano, y manda por los aires a todos los que se cruzan (sin daño).',
     lv: ['Deslizada hacia el rival más lejano al empezar la ronda.', 'Los que se cruza quedan aturdidos 1 segundo.', 'Los batazos van siempre a la máxima velocidad, pero con daño bajo.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  jaspe: { name: 'Jaspe', cost: 3, role: 'Tanque', color: '#9b5cf0', hp: 900, atk: 40, range: 1, as: 1.3, ms: 0.85, abil: 'super', charge: 5,
+  jaspe: { diag: true, name: 'Jaspe', cost: 3, role: 'Tanque', color: '#9b5cf0', hp: 900, atk: 40, range: 1, as: 1.3, ms: 0.85, abil: 'super', charge: 5,
     atkName: 'Terremoto', atkDesc: 'levanta los dos puños y golpea el suelo: el terremoto alcanza todas las casillas de alrededor. Daño bajo-medio en las de los lados, arriba y abajo, y daño medio en las diagonales.',
     abilName: 'Gran terremoto', desc: 'Súper (se carga con 5 básicos): un golpe al suelo con salto que hace daño medio-alto a todos los rivales de alrededor y los deja aturdidos 1,5 segundos (sin moverse ni atacar).',
     lv: ['Desbloquea el súper: Gran terremoto, con aturdimiento de 1,5 segundos.', 'Furia de amatista: si su vida baja del 30%, golpea cada 1 segundo y sus ojos se vuelven morados.', 'El súper hace daño alto.'],
@@ -228,11 +228,12 @@ function layout() {
   OX = W / 2 - (x0 + x1) / 2 * S; OY = topH + availH / 2 - (y0 + y1) / 2 * S;
   // pantallas anchas (PC): fondo con el propio tablero difuminado en lugar de franjas lisas a los lados
   BG = null;
-  if (W / Hs > 0.75 && IMG.board) {
+  const AR = IMG.arena || IMG.board;
+  if (W / Hs > 0.75 && AR) {
     BG = document.createElement('canvas'); BG.width = Math.round(W * dpr / 2); BG.height = Math.round(Hs * dpr / 2);
     const b = BG.getContext('2d'), k = Math.max(BG.width / BOARD.w, BG.height / BOARD.h);
     b.filter = 'blur(10px) brightness(.5) saturate(1.2)';
-    b.drawImage(IMG.board, (BG.width - BOARD.w * k) / 2, (BG.height - BOARD.h * k) / 2, BOARD.w * k, BOARD.h * k);
+    b.drawImage(AR, (BG.width - BOARD.w * k) / 2, (BG.height - BOARD.h * k) / 2, BOARD.w * k, BOARD.h * k);
     b.filter = 'none'; b.fillStyle = 'rgba(10,8,40,.35)'; b.fillRect(0, 0, BG.width, BG.height);
   }
   B3.renderer.setSize(W, Hs, false);
@@ -565,7 +566,7 @@ function showReward(res, tier = 'normal') {
    MAZOS Y PANTALLA PREVIA A LA BATALLA
    ========================================================= */
 const deckTypes = () => PROG.decks[PROG.deck].filter(owns);
-let editDeck = 0;
+let editDeck = 0, swapT = null;
 function miniCard(t, extra = '') {
   const ch = CHARS[t], c = COLLECTION[t];
   const nx = c && LEVEL_COST[c.level + 1], canUp = nx && c.cards >= nx.cards && PROG.coins >= nx.coins;   // borde verde: se puede subir de nivel
@@ -592,21 +593,21 @@ function renderDecks() {
   const sb = $('#dkSelect'), isSel = editDeck === PROG.deck;
   sb.textContent = isSel ? '✓ Seleccionado' : 'Seleccionar'; sb.disabled = isSel || !deckFull(deck);
   sb.className = 'btn ' + (isSel ? 'gold' : 'green');
-  $('#dcoll').innerHTML = TYPES.map(t => miniCard(t, (deck.includes(t) ? '<div class="inDeck o">✓</div>' : '') + '<button class="dinfo" aria-label="Ver datos">i</button>')).join('');
+  $('#dcoll').innerHTML = TYPES.map(t => miniCard(t, deck.includes(t) ? '<div class="inDeck o">✓</div>' : '')).join('');
   document.querySelectorAll('#dcoll .dcard').forEach(el => { if (deck.includes(el.dataset.t)) el.classList.add('used'); });
-  document.querySelectorAll('.dtab').forEach(b => b.onclick = () => { sfx.click(); editDeck = +b.dataset.i; renderDecks(); });
-  document.querySelectorAll('#dslots .dcard').forEach(el => el.onclick = () => {
-    sfx.click(); deck.splice(deck.indexOf(el.dataset.t), 1); saveProg(); renderDecks();
-  });
-  document.querySelectorAll('#dcoll .dinfo').forEach(b => b.onclick = e => { e.stopPropagation(); decksScroll = $('#decks').scrollTop; sfx.click(); openDetail(b.parentElement.dataset.t); });
-  document.querySelectorAll('#dcoll .dcard').forEach(el => el.onclick = () => {
-    const tp = el.dataset.t;
-    if (!owns(tp)) { decksScroll = $('#decks').scrollTop; sfx.click(); openDetail(tp); return; }   // sin desbloquear: solo se puede ver
-    if (deck.includes(tp)) { deck.splice(deck.indexOf(tp), 1); sfx.click(); }
-    else if (deck.length >= DECK_MAX) { sfx.no(); $('#dkInfo').innerHTML = '<span class="warn">¡Mazo lleno! Quita una bestia primero</span>'; return; }
-    else { deck.push(tp); sfx.place(); }
-    saveProg(); renderDecks();
-  });
+  document.querySelectorAll('.dtab').forEach(b => b.onclick = () => { sfx.click(); swapT = null; editDeck = +b.dataset.i; renderDecks(); });
+  // cambiar: tras pulsar «Usar» en la ficha, se toca la carta del mazo que sale (o un hueco libre)
+  $('#decks').classList.toggle('swapping', !!swapT);
+  if (swapT) {
+    $('#dkInfo').innerHTML = `Toca la carta del mazo que cambiarás por <b>${CHARS[swapT].name}</b> <button class="btn gray mini" id="swCancel">Cancelar</button>`;
+    $('#swCancel').onclick = () => { sfx.click(); swapT = null; renderDecks(); };
+    document.querySelectorAll('#dslots .dcard, #dslots .dslot').forEach((el, i) => el.onclick = () => {
+      if (el.classList.contains('dslot')) deck.push(swapT); else deck[deck.indexOf(el.dataset.t)] = swapT;
+      sfx.merge(); swapT = null; saveProg(); renderDecks();
+    });
+  } else document.querySelectorAll('#dslots .dcard').forEach(el => el.onclick = () => { decksScroll = $('#decks').scrollTop; sfx.click(); openDetail(el.dataset.t, true); });
+  // tocar una carta abre su ficha (estadísticas, 3D…); desde ahí, «Usar» la mete en el mazo
+  document.querySelectorAll('#dcoll .dcard').forEach(el => el.onclick = () => { swapT = null; decksScroll = $('#decks').scrollTop; sfx.click(); openDetail(el.dataset.t, true); });
 }
 // AZAR: rellena al azar los huecos libres del mazo con personajes que tengas y no estén ya en él
 $('#dkRandom').onclick = () => {
@@ -1076,12 +1077,7 @@ function renderShopPage() {
     box.innerHTML = `<div class="sskin"><img src="${src(k.t, 'pose')}" alt="" class="${k.t}-${k.id}"><div class="sskinfo"><b class="o">${k.name}</b><span class="skrar" style="background:${r.color}">${r.name}</span><small>${r.name === 'Especial' ? 'Solo cambia el aspecto' : ''}</small>${has ? '<button class="btn gray" disabled>✓ Ya la tienes</button>' : priceBtn(price, false)}</div></div>`;
     const b = box.querySelector('.sbuy'); if (b) b.onclick = () => buyWith(price, () => PROG.skins.push(k.t + ':' + k.id));
   }
-  // personajes que aún no tienes
-  const locked = TYPES.filter(t => !owns(t));
-  $('#shopChars').innerHTML = locked.length ? locked.map(t => { const ch = CHARS[t], price = SHOP.charPrice[ch.cost] || 1000;
-    return `<div class="sitem" data-t="${t}" style="--fam:${ch.color}"><div class="sart"><img src="${src(t, 'pose')}" alt=""></div><div class="sname o">${ch.name}</div>${priceBtn(price, false)}</div>`; }).join('')
-    : '<p class="note snote">¡Ya tienes todos los personajes!</p>';
-  document.querySelectorAll('#shopChars .sitem').forEach(el => { const b = el.querySelector('.sbuy'); if (b) b.onclick = () => { const t = el.dataset.t; buyWith(SHOP.charPrice[CHARS[t].cost] || 1000, () => { COLLECTION[t] = { level: 1, cards: 0 }; }); }; });
+  // (la tienda ya no vende personajes: se desbloquean en los cofres)
 }
 
 function renderSettings() {
@@ -1273,8 +1269,11 @@ function openMastery(t) {
   };
   draw(); document.body.appendChild(el); el.onclick = e => { if (e.target === el) el.remove(); };
 }
-function openDetail(t) {
+function openDetail(t, fromDecks = false) {
   const ch = CHARS[t], lvl = (COLLECTION[t] || { level: 1 }).level, m = cardMult(lvl);
+  const ub = $('#dUse'), inDeck = PROG.decks[editDeck].includes(t);
+  ub.classList.toggle('hide', !fromDecks || !owns(t)); ub.disabled = inDeck; ub.textContent = inDeck ? '✓ En el mazo' : 'Usar';
+  ub.onclick = () => { if (inDeck) return; sfx.click(); swapT = t; renderDecks(); show('decks'); $('#decks').scrollTop = 0; };
   $('#dName').textContent = ch.name; $('#dLevel').textContent = COLLECTION[t] ? 'Nivel ' + lvl : 'Bloqueado';
   const anims = [['idle', 'Reposo'], ['walk', 'Andar'], ['attack', 'Atacar']]; if (ch.abil === 'super') anims.push(['super', 'Truco']);
   $('#anims').innerHTML = anims.map(([a, n]) => `<button class="btn blue" data-a="${a}">${n}</button>`).join('');
@@ -1732,7 +1731,7 @@ function startFight() {
 function beginCombat() { return withSimRng(beginCombat0); }
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -1747,13 +1746,16 @@ function beginCombat0() {
   }
   G.state = 'fight'; renderHud();
 }
-const DIRS_P = [[0, 1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, -1], [-1, -1], [1, -1]], DIRS_E = DIRS_P.map(([c, r]) => [c, -r]);
+// se mueven SOLO en vertical y horizontal, de casilla en casilla (nunca en diagonal)
+const DIRS_P = [[0, 1], [-1, 0], [1, 0], [0, -1]], DIRS_E = DIRS_P.map(([c, r]) => [c, -r]);
+const manh = (a, b) => Math.abs(a.c - b.c) + Math.abs(a.r - b.r);
 const inRange = (u, v, c = u.c, r = u.r) => {
   const dc = Math.abs(v.c - c), dr = Math.abs(v.r - r);
   if (u.def.front3) return u.slid ? Math.max(dc, dr) === 1 : dc <= 1 && (v.r - r) * fwd(u) === 1;   // la de enfrente y las esquinas de delante; tras la deslizada, cualquiera a su lado
   if (u.def.cone) return dc <= 1 && dr >= 1 && dr <= u.range;   // fila(s) de delante o de detrás, 3 de ancho
   if (u.def.fwd) return (dc === 0 || dc === dr) && dr >= 1 && dr <= u.range && ((v.r - r) * fwd(u) > 0 || u.anyDir);   // hacia delante: en línea recta o en diagonal
-  return u.def.ortho ? (dc === 0 || dr === 0) && dc + dr <= u.range : Math.max(dc, dr) <= u.range;
+  if (u.def.diag) return Math.max(dc, dr) <= u.range;   // solo quien lo tiene permitido ataca en diagonal
+  return (dc === 0 || dr === 0) && dc + dr <= u.range && dc + dr > 0;   // el resto: solo en vertical u horizontal
 };
 function nextStep(u, only = null) {
   const en = only ? [only] : enemiesOf(u); if (!en.length) return null;
@@ -1771,20 +1773,19 @@ function nextStep(u, only = null) {
   }
   return null;
 }
-// Cada personaje va siempre a por el rival más cercano (aunque esté peleando con otro); si hay varios igual de cerca, al que tenga menos vida
+// Cada personaje va a por el rival más cercano (en pasos: vertical + horizontal); si hay varios igual de cerca, al que tenga menos vida
 function nearestEnemy(u) {
   let best = null, bd = 1e18;
-  for (const v of enemiesOf(u)) { const d = cheb(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (d < bd) { bd = d; best = v; } }
+  for (const v of enemiesOf(u)) { const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (d < bd) { bd = d; best = v; } }
   // no cambiar de objetivo por un empate: se mantiene el que ya perseguía hasta que otro esté claramente más cerca o muera
   const cur = u.chase;
-  if (cur && cur.alive && cur.team !== u.team && best && best !== cur && cheb(u, cur) <= cheb(u, best)) best = cur;
+  if (cur && cur.alive && cur.team !== u.team && best && best !== cur && manh(u, cur) <= manh(u, best)) best = cur;
   u.chase = best;
   return best;
 }
-function anyInRange(u) {   // reserva: si no puede llegar al más cercano, ataca al que tenga a tiro (el más cercano y con menos vida)
+function anyInRange(u) {   // el rival a tiro más cercano (y con menos vida)
   let best = null, bd = 1e18;
-  if (u.faceT && u.faceT.alive && u.faceT.team !== u.team && inRange(u, u.faceT)) return u.faceT;   // sigue con el que ya estaba atacando
-  for (const v of enemiesOf(u)) { const d = cheb(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (inRange(u, v) && d < bd) { bd = d; best = v; } }
+  for (const v of enemiesOf(u)) { const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (inRange(u, v) && d < bd) { bd = d; best = v; } }
   return best;
 }
 function targetInRange(u) { const n = nearestEnemy(u); return n && inRange(u, n) ? n : null; }
@@ -1803,19 +1804,33 @@ function updateUnit(u, dt) {
   if (u.bone) return;
   u.cd -= dt;
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; } return; }
-  const near = nearestEnemy(u);
-  let t = near && inRange(u, near) ? near : null, s = null;
-  if (!t && u.range > 1) t = anyInRange(u);   // a distancia: si ya tiene a alguien a tiro, dispara y no se mueve aunque se acerque otro
-  if (!t && near && !(u.root > 0)) s = nextStep(u, near);           // camino hacia el más cercano
-  if (!t && !s) t = anyInRange(u);                                 // no puede acercarse: ataca al que tenga a tiro
+  if (u.camp > 0) u.camp -= dt;
+  const melee = u.range <= 1;
+  let t = null, s = null;
+  // cuerpo a cuerpo: si ya está golpeando a alguien, no cambia de objetivo hasta acabar con él (si se aleja, lo persigue)
+  if (melee && u.lock && u.lock.alive && u.lock.team !== u.team) {
+    if (inRange(u, u.lock)) t = u.lock;
+    else if (!(u.root > 0) && !(u.camp > 0)) { s = nextStep(u, u.lock); if (!s) u.lock = null; }
+  } else u.lock = null;
+  if (!t && !s) {
+    const near = nearestEnemy(u);
+    if (near && inRange(u, near)) t = near;
+    if (!t) t = anyInRange(u);   // con alcance: dispara al más cercano que tenga a tiro (y cambia si se le acerca otro)
+    if (!t && !(u.root > 0) && !(u.camp > 0)) s = (near && nextStep(u, near)) || nextStep(u);
+  }
   if (t) {
-    u.faceT = t;
+    u.faceT = t; if (melee) u.lock = t; u.flip = 0;
     if (u.cd <= 0) { u.cd = u.as; if (u.def.abil === 'super' && u.energy >= 99.9) { u.energy = 0; doSuper(u, t); } else attack(u, t); }
   } else {
-    if (!s && !(u.root > 0)) s = nextStep(u);
     if (!s && u.def.fwd && !(u.root > 0)) u.anyDir = true;   // nadie delante: puede disparar hacia atrás
-    if (s) { setOcc(u, s.c, s.r); u.move = { fc: u.c, fr: u.r, c: s.c, r: s.r, t: 0 }; }
-    const en = enemiesOf(u); if (en.length) u.faceT = en.reduce((a, b) => cheb(u, a) <= cheb(u, b) ? a : b);
+    if (s) {
+      // evita los bailes de ida y vuelta (izquierda-derecha sin llegar a pelear): si vuelve a la casilla de la que venía, a la segunda cede y espera
+      const back = u.prevStep && u.prevStep.c === s.c && u.prevStep.r === s.r;
+      u.flip = back ? (u.flip || 0) + 1 : 0;
+      if (u.flip >= 2) { u.flip = 0; u.camp = u.team === 'p' ? 1.1 : 1.8; s = null; }
+    }
+    if (s) { u.prevStep = { c: u.c, r: u.r }; setOcc(u, s.c, s.r); u.move = { fc: u.c, fr: u.r, c: s.c, r: s.r, t: 0 }; }
+    const en = enemiesOf(u); if (en.length) u.faceT = en.reduce((a, b) => manh(u, a) <= manh(u, b) ? a : b);
   }
 }
 function dropMesh(p) { if (p.mesh) { B3.scene.remove(p.mesh); p.mesh.userData.dispose && p.mesh.userData.dispose(); p.mesh = null; } }
@@ -2695,8 +2710,9 @@ function endMatch(w) {
   if (!NET.on) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
   const friendly = NET.on;
   saveProg();
-  if (w === 'p') { PROG.packs++; saveProg(); precargarSobre(); }   // de momento los amistosos también dan cofre al ganar
-  $('#endPack').classList.toggle('hide', w !== 'p');
+  const pack = w === 'p' && friendly;   // las batallas contra bots ya no dan cofres
+  if (pack) { PROG.packs++; saveProg(); precargarSobre(); }
+  $('#endPack').classList.toggle('hide', !pack);
   $('#again').classList.toggle('hide', friendly);
   if (friendly) netClose(false);
 }
@@ -2704,6 +2720,7 @@ function stopMatch() {
   setMirror(false); simRng = null;
   timers.forEach(clearTimeout); timers = [];
   for (const u of [...units]) removeUnit(u);
+  $('#exit').classList.toggle('hide', !!NET.on);   // salir de la batalla: solo contra bots
   G.state = 'idle'; parts = []; fxs = []; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; closeInfo();
 }
 // nombres al azar para los rivales de entrenamiento
@@ -2712,6 +2729,8 @@ const BOT_B = ['Feroz', 'Oscuro', 'Veloz', 'Salvaje', 'Loco', 'Dorado', 'Rojo', 
 const botName = () => { const a = pick(BOT_A), b = pick(BOT_B); return /^[0-9_]/.test(b) ? a + b : Math.random() < .5 ? a + b : a + ' ' + b; };
 function newMatch() {
   stopMatch();
+  // escenario al azar en cada partida: el campo de siempre o el templo de la jungla (misma rejilla)
+  if (IMG.board2) { IMG.arena = Math.random() < .5 ? IMG.board : IMG.board2; if (G.screen === 'battle') layout(); }
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, used: new Set(), aiSkin: {}, acc: 0,
     aiCardLv: Math.round(deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length)) || 1 });
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
@@ -2817,7 +2836,7 @@ function drawBoard() {
   if (BG) ctx.drawImage(BG, 0, 0, W, Hs);
   else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, '#0b2350'); g.addColorStop(1, '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(IMG.board, OX, OY, BOARD.w * S, BOARD.h * S);
+  ctx.drawImage(IMG.arena || IMG.board, OX, OY, BOARD.w * S, BOARD.h * S);
   if (G.state === 'plan') {
     ctx.fillStyle = 'rgba(255,70,70,.16)'; quad(0, 4, COLS, ROWS); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
@@ -2857,6 +2876,7 @@ function updateUnitVisual(u, dt) {
   // orientación (0 = mirando a la cámara)
   let want = fighting ? u.face : 0;
   if (fighting && u.faceT) { const dx = u.faceT.gx - u.gx, dz = -(u.faceT.gy - u.gy); if (Math.hypot(dx, dz) > .05) want = Math.atan2(dx, dz) * 180 / Math.PI; }
+  if (fighting && u.move) { const dx = u.move.c - u.move.fc, dz = -(u.move.r - u.move.fr); if (dx || dz) want = Math.atan2(dx, dz) * 180 / Math.PI; }   // al moverse mira hacia la casilla a la que va
   if (G.state === 'result' && u.cheer > 0) want = 0;
   u.face += angDiff(want, u.face) * Math.min(1, dt * 9);
   if (u.flash > 0) u.flash -= dt;
@@ -2943,6 +2963,7 @@ function loop(now) {
 addEventListener('resize', () => { if (G.screen === 'battle') layout(); });
 
 load('assets/jaspe_terremoto.webp').then(i => { IMG.quake = i; }).catch(() => {});
+load('assets/tablero2.webp').then(i => { IMG.board2 = i; }).catch(() => {});
 load(BOARD.src).then(i => {
   IMG.board = i; initBattle3D(); initStage();
   show('home'); requestAnimationFrame(loop);

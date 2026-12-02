@@ -789,3 +789,9 @@ img{-webkit-user-drag:none}
 .stg-dots i.on{border-color:#ffd88a;transform:scale(1.08);box-shadow:0 0 10px rgba(255,200,100,.5)}
 #stgNext{font-size:20px;padding:9px 36px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s}
 #stgNext.show{opacity:1;transform:none;pointer-events:auto}
+/* mazos: cambiar carta con «Usar» */
+#dUse{margin-left:auto;font-size:16px;padding:6px 16px}
+#dUse:disabled{opacity:.6}
+#decks.swapping #dslots .dcard,#decks.swapping #dslots .dslot{animation:swPulse .9s ease-in-out infinite;cursor:pointer;outline:3px solid #ffd84a;outline-offset:2px;border-radius:12px}
+@keyframes swPulse{50%{transform:scale(.95)}}
+#dkInfo .mini{font-size:12px;padding:3px 10px;margin-left:6px}

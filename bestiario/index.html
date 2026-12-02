@@ -105,7 +105,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
       <div class="dslots" id="dslots"></div>
       <div class="dkfoot"><span id="dkInfo"></span><div class="dkbtns"><button class="imgb azar" id="dkRandom" aria-label="Azar"><img src="assets/btn_azar.webp" alt="Azar"></button><button class="btn green" id="dkSelect">Seleccionar</button></div></div>
     </div>
-    <p class="note">Toca un personaje para añadirlo al mazo (o quitarlo). Con la <b>i</b> ves sus datos y lo giras en 3D. Los que están en gris aún no los tienes: puedes verlos, pero no elegirlos. Para jugar, el mazo tiene que tener 6.</p>
+    <p class="note">Toca un personaje para ver sus datos y girarlo en 3D. Con <b>Usar</b> eliges qué carta de tu mazo cambias por él. Los que están en gris aún no los tienes: puedes verlos, pero no elegirlos. Para jugar, el mazo tiene que tener 6.</p>
     <h3 class="sub o">Personajes</h3>
     <div class="dcoll" id="dcoll"></div>
   </div>
@@ -120,8 +120,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div class="sgrid" id="shopDaily"></div>
     <div class="shead"><h3 class="sub o">Skin de la semana</h3><span class="stimer" id="skinTimer"></span></div>
     <div id="shopSkin"></div>
-    <h3 class="sub o">Personajes</h3>
-    <div class="sgrid" id="shopChars"></div>
   </div>
 </div>
 
@@ -202,10 +200,10 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
 <!-- FICHA DE CRIATURA -->
 <div id="detail" class="page hide">
   <div class="wrap">
-    <div class="bar"><button class="btn gray" data-back="decks">←</button><h2 class="o" id="dName"></h2><span class="count" id="dLevel"></span></div>
+    <div class="bar"><button class="btn gray" data-back="decks">←</button><h2 class="o" id="dName"></h2><span class="count" id="dLevel"></span><button class="btn green hide" id="dUse">Usar</button></div>
     <div id="viewer"><div class="plat"></div><button class="skarrow l" id="skPrev" aria-label="Skin anterior">‹</button><button class="skarrow r" id="skNext" aria-label="Skin siguiente">›</button><div class="sklock o hide" id="skLock">🔒</div><div class="tip">↔ Desliza para girar 360° · ↕ para inclinar</div></div>
     <div class="skbar" id="skBar"></div>
-    <div class="anims" id="anims"></div>
+    <div class="anims hide" id="anims"></div>
     <div class="dpanel" id="dInfo"></div>
     <p class="vlabel">Diseño original (toca para girar el modelo a esa vista)</p>
     <div class="views" id="views"></div>
