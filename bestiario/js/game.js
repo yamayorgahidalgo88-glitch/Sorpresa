@@ -225,6 +225,7 @@ function layout() {
   const topH = $('#top').offsetHeight || 60, botH = $('#bottom').offsetHeight || 230, availH = Hs - topH - botH;
   const [x0, x1] = [225, 742], [y0, y1] = [267 - 95, 781];
   S = Math.min(W * 0.94 / (x1 - x0), availH * 0.98 / (y1 - y0));
+  if (IMG.arenaKey && IMG.arenaKey !== 'board' && W / Hs <= 0.75) S *= 0.86;   // móvil: los escenarios nuevos un poco más alejados para que se vean enteros
   OX = W / 2 - (x0 + x1) / 2 * S; OY = topH + availH / 2 - (y0 + y1) / 2 * S;
   // pantallas anchas (PC): fondo con el propio tablero difuminado en lugar de franjas lisas a los lados
   BG = null;
@@ -2635,7 +2636,7 @@ function doSuper(u, t, cp = null) {
   } else if (T === 'kairo') {
     // Puño del templo: abre los ojos con un aura amarilla; bajo el rival más cercano (a cualquier distancia) sale el círculo sagrado
     if (u.rig.altFor) u.rig.altFor(1.25);
-    vfx({ kind: 'aura', u, r: .95, color: '255,214,70', dur: 1.2 });
+    kairoAura(u, 1.25);   // aura en 3D, detrás de él (se le ve dentro)
     const v = enemiesOf(u).sort((a, b) => Math.hypot(a.gx - u.gx, a.gy - u.gy) - Math.hypot(b.gx - u.gx, b.gy - u.gy))[0];
     // el área es un bloque de 2×2 casillas: su centro es la esquina entre casillas más cercana al rival
     if (v) { const cx = clamp(Math.round(v.gx), 1, COLS - 1), cy = clamp(Math.round(v.gy), 1, ROWS - 1); schedule(.25, () => templeFist(u, cx, cy, A * 150 / 80, L >= 2 ? 1.5 * P : 0)); }
@@ -2650,6 +2651,21 @@ function doSuper(u, t, cp = null) {
 }
 // círculo sagrado que cubre 2×2 casillas, centrado en la esquina (cx, cy); a los 0,3 s sale el puño (modelo 3D) y golpea a los que sigan dentro
 setTimeout(() => { try { createProp('kairo_puno', 1); } catch (e) { } }, 3000);   // precarga el puño (si no, el primer súper sale tarde o sin puño)
+let _auraTex = null;
+function kairoAura(u, dur) {
+  if (!_auraTex) { _auraTex = new THREE.TextureLoader().load('assets/fx/aura.webp'); _auraTex.colorSpace = THREE.SRGBColorSpace; }
+  const mat = new THREE.SpriteMaterial({ map: _auraTex, transparent: true, depthWrite: false, opacity: 0 });   // mezcla normal: se ve también sobre suelos claros
+  const sp = new THREE.Sprite(mat); sp.userData.dispose = () => mat.dispose(); B3.scene.add(sp);
+  sim.proj.push({ free: true, kind: 'aura', mesh: sp, color: '#ffd24a', size: .05, x: u.gx, y: u.gy, h: .6, tt: 0,
+    upd(p, dt) {
+      p.tt += dt; const k = p.tt / dur, r = u.rig.root.position, sc = (u.rig.root.scale.x || 1);
+      p.x = u.gx; p.y = u.gy;
+      const w = 1.45 * sc * (1 + Math.sin(p.tt * 14) * .03); sp.scale.set(w, w * 1.5, 1);
+      sp.position.set(r.x, r.y + w * .62, r.z - .35);   // un poco por detrás del personaje
+      mat.opacity = Math.min(1, k * 6, (1 - k) * 5) * .95;
+      if (p.tt >= dur || !u.alive) { p.done = true; dropMesh(p); }
+    } });
+}
 function templeFist(u, cx, cy, dmg, stun) {
   // la base del modelo mide 1,02 de ancho: así el círculo ocupa justo 2 casillas
   const g = createProp('kairo_puno', 2 / 1.02, false); g.position.set(cx - 2.5, .01, 4 - cy); g.scale.set(1, .02, 1); B3.scene.add(g);

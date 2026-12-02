@@ -1352,12 +1352,12 @@ export function mountCoin(el, o = {}) {
   let r; try { r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: !!o.keep }); } catch (e) { return null; }
   r.setPixelRatio(dpr); r.setSize(size, size); r.setClearColor(0, 0); r.outputColorSpace = THREE.SRGBColorSpace; r.domElement.style.cssText = 'width:100%;height:100%;display:block';
   el.appendChild(r.domElement);
-  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .1, 20); cam.position.set(0, 0, 4.6);
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .1, 20); cam.position.set(0, 0, 2.55);
   sc.add(new THREE.AmbientLight(0xffffff, 1.3)); const k = new THREE.DirectionalLight(0xfff2d0, 2.2); k.position.set(2, 3, 4); sc.add(k); const f = new THREE.DirectionalLight(0x9ac8ff, .9); f.position.set(-3, -1, 2); sc.add(f);
   const pivot = new THREE.Group(); sc.add(pivot); let alive = true, raf = 0, t0 = performance.now();
   _loader.load('assets/models/moneda.glb', g => {
     let me = null; g.scene.traverse(x => { if (x.isMesh && !me) me = x; }); if (!me || !alive) return;
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .35, roughness: .38 }), m = new THREE.Mesh(me.geometry, mat);
+    const mat = new THREE.MeshBasicMaterial({ map: me.material.map, color: new THREE.Color(1.12, 1.12, 1.12) }), m = new THREE.Mesh(me.geometry, mat);   // colores claros del modelo, sin oscurecer
     me.geometry.computeBoundingBox(); const c = me.geometry.boundingBox.getCenter(new THREE.Vector3()); m.position.sub(c); pivot.add(m);
     pivot.userData.mat = mat;
   }, undefined, e => console.error('moneda', e));
