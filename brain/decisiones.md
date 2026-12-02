@@ -98,3 +98,4 @@
 - 2026-12-02: lobbies: posiciones de los personajes recentradas en sus plataformas (playa, selva, ciudad).
 - 2026-12-02: personajes de las lobbies atrasados (más hacia el fondo de cada plataforma) para que no parezcan al borde.
 - 2026-12-02: PRUEBAS: todos los personajes desbloqueados en todas las cuentas (ALWAYS_UNLOCKED para todos). Al quitarlo, las cuentas nuevas vuelven a sus 6 de los focos.
+- 2026-12-02: js/css/index con Cache-Control no-cache (el móvil guardaba un game.js viejo y no veía los cambios).
