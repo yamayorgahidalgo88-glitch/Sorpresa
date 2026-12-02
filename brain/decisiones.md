@@ -85,3 +85,4 @@
 - 2026-12-02: 'Pro 777 g' ya NO es cuenta de desarrollo (DEV_NAMES vacío): progresa como una normal.
 - 2026-12-02: Arena al azar por partida: tablero.webp o tablero2.webp (jungla, imagen del usuario deformada a la misma rejilla). Menú/salir solo contra bots; bots ya no dan cofres (amistosos sí). Mazos: tocar carta = ficha; botón «Usar» → tocar la carta del mazo a cambiar. Tienda sin personajes. Ficha sin botones de animación.
 - 2026-12-02: Movimiento: solo vertical/horizontal de 1 en 1; atacan en línea recta salvo `diag` (Jaspe) y zonas propias (Mory fwd, Paira front3, Jess cone); objetivo = más cercano en pasos; cuerpo a cuerpo fija objetivo (lock) hasta matarlo; a distancia cambia al más cercano a tiro; si va y vuelve a la misma casilla 2 veces cede y espera (camp 1,1 s / 1,8 s); al moverse mira a la casilla destino.
+- 2026-12-02: escenarios ciudad (tablero3) y playa (tablero4) añadidos; se elige al azar entre los 4.

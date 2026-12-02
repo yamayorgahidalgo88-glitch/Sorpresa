@@ -2729,8 +2729,8 @@ const BOT_B = ['Feroz', 'Oscuro', 'Veloz', 'Salvaje', 'Loco', 'Dorado', 'Rojo', 
 const botName = () => { const a = pick(BOT_A), b = pick(BOT_B); return /^[0-9_]/.test(b) ? a + b : Math.random() < .5 ? a + b : a + ' ' + b; };
 function newMatch() {
   stopMatch();
-  // escenario al azar en cada partida: el campo de siempre o el templo de la jungla (misma rejilla)
-  if (IMG.board2) { IMG.arena = Math.random() < .5 ? IMG.board : IMG.board2; if (G.screen === 'battle') layout(); }
+  // escenario al azar en cada partida: bosque, templo de la jungla, ciudad o playa (misma rejilla)
+  { const A = [IMG.board, IMG.board2, IMG.board3, IMG.board4].filter(Boolean); IMG.arena = A[Math.floor(Math.random() * A.length)]; if (G.screen === 'battle') layout(); }
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, used: new Set(), aiSkin: {}, acc: 0,
     aiCardLv: Math.round(deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length)) || 1 });
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
@@ -2963,7 +2963,7 @@ function loop(now) {
 addEventListener('resize', () => { if (G.screen === 'battle') layout(); });
 
 load('assets/jaspe_terremoto.webp').then(i => { IMG.quake = i; }).catch(() => {});
-load('assets/tablero2.webp').then(i => { IMG.board2 = i; }).catch(() => {});
+for (const k of [2, 3, 4]) load(`assets/tablero${k}.webp`).then(i => { IMG['board' + k] = i; }).catch(() => {});
 load(BOARD.src).then(i => {
   IMG.board = i; initBattle3D(); initStage();
   show('home'); requestAnimationFrame(loop);
