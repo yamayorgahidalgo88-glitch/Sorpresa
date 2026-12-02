@@ -1143,7 +1143,7 @@ const LOBBIES = {
   fantasia: { img: 'assets/inicio.webp', w: 941, h: 1672, rocks: HROCKS, falls: HFALLS, glow: HGLOW, flies: 26, stars: [330, 5, 450, 210], ripple: [510, 1175] },
   // playa: el agua de abajo se alargó para que los dos flotadores (también son sitios para personajes) queden por encima de los botones
   playa: { img: 'assets/lobby_playa.webp', w: 992, h: 1946,
-    rocks: [[300, 722], [700, 748], [245, 1046], [770, 1052], [245, 1282], [764, 1280]],
+    rocks: [[296, 736], [752, 750], [248, 1060], [770, 1066], [245, 1300], [764, 1298]],
     falls: [[[478, 742], [600, 742], [596, 1046], [482, 1046]]],
     glow: [[540, 1060, '220,255,255', 120], [530, 760, '255,255,230', 90]],
     flies: 0, stars: [0, 1100, 992, 830], glints: true, ripple: [540, 1080],
@@ -1151,7 +1151,7 @@ const LOBBIES = {
     palms: [{ box: [262, 10, 300, 200], piv: [445, 178], amp: .035, ph: 0 }, { box: [808, 436, 184, 178], piv: [905, 560], amp: .04, ph: 1.3 }, { box: [10, 240, 170, 110], piv: [85, 330], amp: .03, ph: 2.2 }] },
   // selva: 6 plataformas de piedra con musgo (agua alargada abajo, igual que la playa)
   selva: { img: 'assets/lobby_selva.webp', w: 992, h: 1946,
-    rocks: [[495, 432], [265, 692], [730, 692], [497, 932], [245, 1192], [750, 1196]],
+    rocks: [[497, 446], [262, 708], [732, 708], [497, 948], [242, 1210], [750, 1212]],
     falls: [[[935, 380], [992, 380], [992, 560], [935, 560]]],
     glow: [[160, 466, '255,210,120', 70], [500, 1330, '220,255,255', 110]],
     flies: 0, stars: [0, 1250, 992, 650], glints: true, ripple: [500, 1310],
@@ -1159,7 +1159,7 @@ const LOBBIES = {
     palms: [{ box: [60, 95, 300, 195], piv: [235, 270], amp: .045, ph: 0 }, { box: [380, 0, 220, 170], piv: [430, 165], amp: .03, ph: 1.7 }] },
   // ciudad: 6 plataformas de piedra (calle alargada abajo); el árbol y los arbustos se mecen, la farola brilla
   ciudad: { img: 'assets/lobby_ciudad.webp', w: 992, h: 1946,
-    rocks: [[505, 470], [255, 740], [745, 740], [497, 965], [250, 1315], [748, 1315]],
+    rocks: [[503, 468], [258, 752], [740, 752], [497, 978], [250, 1322], [748, 1322]],
     falls: [], glow: [[345, 215, '255,220,120', 110], [950, 300, '255,210,120', 60], [30, 560, '255,210,120', 50]],
     flies: 10, stars: [380, 110, 500, 240], ripple: null,
     palms: [{ box: [0, 0, 380, 300], piv: [150, 330], amp: .025, ph: 0 }, { box: [370, 270, 170, 110], piv: [450, 380], amp: .03, ph: 1.1 }, { box: [0, 890, 240, 200], piv: [110, 1080], amp: .03, ph: 2.1 }, { box: [840, 930, 152, 180], piv: [930, 1100], amp: .03, ph: .6 }] },
