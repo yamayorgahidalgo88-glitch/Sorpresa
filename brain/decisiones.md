@@ -94,3 +94,4 @@
 - 2026-12-02: análisis de movimiento (5 partidas): antes ~12% de pasos volvían atrás y ~13% se alejaban del rival. Arreglo: no se dan pasos que alejen del objetivo ni que vuelvan atrás sin acercarse (salvo tras 1,2 s bloqueado), y el objetivo solo cambia si otro está 2+ casillas más cerca. Quedan: rodeos laterales cuando los aliados tapan el hueco y ratos quietos esperando hueco.
 - 2026-12-02: Personalizar: arriba vista previa del perfil (foto+marco, nombre, maestría, lobby) que se actualiza al instante; la pestaña Foto muestra las fotos sin marco.
 - 2026-12-02: kairo_pose.webp con margen arriba/lados (sentado se veía más grande en tienda/cartas).
+- 2026-12-02: lobby «Ciudad» (lobby_ciudad.webp, 6 plataformas; árbol y arbustos se mecen, farola brilla). Skin Rogue de lava rehecha (tools/skins/rogue_lava2.py): grietas pintadas en 3D (pocas, gruesas y continuas), máscara beige de piedra, ojos amarillos — como la lámina del usuario.

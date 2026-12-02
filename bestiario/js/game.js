@@ -451,7 +451,7 @@ const NEW_EXTRA_CARDS = 5;
 // SKINS (aspectos). Rarezas: 'especial' = solo cambia el color, no cambia los básicos ni nada de la partida.
 const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' } };
 const SKINS = {
-  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg' }],
+  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2' }],
 };
 const SAVE_KEY = 'bdb_progreso_v1';
 const RESET_ID = 'r1';   // reinicio de todas las cuentas (2-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
@@ -626,7 +626,7 @@ $('#dkSelect').onclick = () => {
    PERFIL
    ========================================================= */
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
-const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva' };   // de momento todos los fondos para todo el mundo (pruebas)   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
+const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // de momento todos los fondos para todo el mundo (pruebas)   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
    Nv.3 foto y marco de bronce · Nv.5 marco de plata · Nv.8 foto plateada + marco de oro · Nv.9 foto dorada + marco de diamante · Nv.10 marco con su nombre girando + maestría (por definir)
    Fotos: "tipo" o "tipo:bronce|plata|oro". Marcos: "" o "tipo:nombre|oro|diamante". Maestrías: "" o "tipo". */
@@ -1157,6 +1157,12 @@ const LOBBIES = {
     flies: 0, stars: [0, 1250, 992, 650], glints: true, ripple: [500, 1310],
     // la serpiente del árbol (y su rama) se balancea un poco; las hojas de arriba se mecen
     palms: [{ box: [60, 95, 300, 195], piv: [235, 270], amp: .045, ph: 0 }, { box: [380, 0, 220, 170], piv: [430, 165], amp: .03, ph: 1.7 }] },
+  // ciudad: 6 plataformas de piedra (calle alargada abajo); el árbol y los arbustos se mecen, la farola brilla
+  ciudad: { img: 'assets/lobby_ciudad.webp', w: 992, h: 1946,
+    rocks: [[505, 470], [255, 740], [745, 740], [497, 965], [250, 1315], [748, 1315]],
+    falls: [], glow: [[345, 215, '255,220,120', 110], [950, 300, '255,210,120', 60], [30, 560, '255,210,120', 50]],
+    flies: 10, stars: [380, 110, 500, 240], ripple: null,
+    palms: [{ box: [0, 0, 380, 300], piv: [150, 330], amp: .025, ph: 0 }, { box: [370, 270, 170, 110], piv: [450, 380], amp: .03, ph: 1.1 }, { box: [0, 890, 240, 200], piv: [110, 1080], amp: .03, ph: 2.1 }, { box: [840, 930, 152, 180], piv: [930, 1100], amp: .03, ph: .6 }] },
 };
 let LOBBY = LOBBIES.fantasia;
 function applyLobby(id) {
@@ -1233,7 +1239,7 @@ function homeTick(dt) {
   });
   // ondas en la poza
   b.strokeStyle = 'rgba(220,255,255,.35)'; b.lineWidth = 1.5;
-  for (let i = 0; i < 4; i++) { const k = ((T * .35 + i / 4) % 1), [px, py] = P(...LOBBY.ripple); b.globalAlpha = 1 - k; b.beginPath(); b.ellipse(px, py, (20 + 90 * k) * s, (6 + 24 * k) * s, 0, 0, 6.283); b.stroke(); }
+  for (let i = 0; i < 4; i++) { if (!LOBBY.ripple) break; const k = ((T * .35 + i / 4) % 1), [px, py] = P(...LOBBY.ripple); b.globalAlpha = 1 - k; b.beginPath(); b.ellipse(px, py, (20 + 90 * k) * s, (6 + 24 * k) * s, 0, 0, 6.283); b.stroke(); }
   b.globalAlpha = 1; b.globalCompositeOperation = 'source-over';
   // playa: copas de palmera que se mecen y flotadores que suben y bajan con el agua
   for (const p of LOBBY.palms || []) if (p.cv) { const [x, y, w, h] = p.box, [px, py] = P(...p.piv), a = Math.sin(T * 1.3 + p.ph) * p.amp + Math.sin(T * 2.9 + p.ph) * p.amp * .3;
