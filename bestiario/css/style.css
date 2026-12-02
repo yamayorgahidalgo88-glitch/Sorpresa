@@ -795,3 +795,10 @@ img{-webkit-user-drag:none}
 #decks.swapping #dslots .dcard,#decks.swapping #dslots .dslot{animation:swPulse .9s ease-in-out infinite;cursor:pointer;outline:3px solid #ffd84a;outline-offset:2px;border-radius:12px}
 @keyframes swPulse{50%{transform:scale(.95)}}
 #dkInfo .mini{font-size:12px;padding:3px 10px;margin-left:6px}
+/* Personalizar: vista previa del perfil */
+.cuprev{display:flex;align-items:center;gap:12px;margin:6px 0 10px;padding:8px 12px;border-radius:16px;background:rgba(10,8,30,.45);border:2px solid rgba(255,255,255,.12)}
+.cuprev-ava{width:72px;height:72px;flex:none}
+.cuprev-txt{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+.cuprev-txt b{font-size:20px;color:#fff;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cuprev-txt small{font-size:14px;color:#ffd84a}
+.cuprev-txt span{font:600 11px system-ui,sans-serif;color:#cfc8f5}

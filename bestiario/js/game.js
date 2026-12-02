@@ -705,7 +705,7 @@ function openCustomize(tab = 'foto') {
     const me = myProfile();
     if (tab === 'foto') {
       const ids = TYPES.flatMap(t => [t, ...['bronce', 'plata', 'oro'].map(v => t + ':' + v).filter(avatarOk)]);
-      return `<p class="cuhint">Fotos de tus personajes. Las de bronce, plata y oro se ganan en su Maestría</p><div class="dcoll fpgrid">${ids.map(id => { const ok = avatarOk(id); return `<div class="cuava${ok ? '' : ' locked'}${me.avatar === id ? ' on' : ''}" data-id="${id}">${avatarHtml(id, me.frame)}${ok ? '' : '<b class="o">🔒</b>'}</div>`; }).join('')}</div>`;
+      return `<p class="cuhint">Fotos de tus personajes. Las de bronce, plata y oro se ganan en su Maestría</p><div class="dcoll fpgrid">${ids.map(id => { const ok = avatarOk(id); return `<div class="cuava${ok ? '' : ' locked'}${me.avatar === id ? ' on' : ''}" data-id="${id}">${avatarHtml(id, '')}${ok ? '' : '<b class="o">🔒</b>'}</div>`; }).join('')}</div>`;
     }
     if (tab === 'marco') {
       const ids = ['', ...TYPES.flatMap(t => ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => t + ':' + v)).filter(frameOk)];
@@ -716,7 +716,10 @@ function openCustomize(tab = 'foto') {
     return `<div class="culist">${Object.entries(list).map(([k, n]) => `<button class="mdopt cuopt${k === cur ? ' on' : ''}" data-k="${k}"><span class="mdic">${tab === 'fondo' ? '🖼️' : '🏅'}</span><b class="o">${n}</b><small>${k === cur ? 'En uso' : ''}</small></button>`).join('')}</div><p class="cuhint">${tab === 'fondo' ? 'El fondo de tu pantalla de inicio. Más adelante habrá más para elegir' : 'Las maestrías se ganan con un personaje a nivel 10'}</p>`;
   };
   const draw = () => {
-    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Personalizar</h2><div class="cutabs">${tabs.map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div>${body()}</div>`;
+    const me = myProfile(), mt = me.mastery && masteryName(me.mastery);
+    // vista previa: cómo queda tu perfil ahora mismo (se actualiza con cada cambio)
+    const prev = `<div class="cuprev"><div class="cuprev-ava">${avatarHtml(me.avatar, me.frame)}</div><div class="cuprev-txt"><b class="o">${PROG.name || ''}</b>${mt ? `<small class="o">«${mt}»</small>` : ''}<span>${BACKS[me.bg] ? 'Lobby: ' + BACKS[me.bg] : ''}</span></div></div>`;
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Personalizar</h2>${prev}<div class="cutabs">${tabs.map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div>${body()}</div>`;
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
     el.querySelectorAll('.cutabs button').forEach(b => b.onclick = () => { sfx.click(); if (b.dataset.tab === 'fav') { el.remove(); openFavPicker(); return; } tab = b.dataset.tab; draw(); });
     el.querySelectorAll('.cuava[data-id]').forEach(c => c.onclick = () => { if (!avatarOk(c.dataset.id)) return sfx.no(); sfx.merge(); PROG.avatar = c.dataset.id; saveProg(); renderProfile(); renderHomeAvatar(); draw(); });
