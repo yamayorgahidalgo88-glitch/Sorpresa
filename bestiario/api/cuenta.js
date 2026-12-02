@@ -40,7 +40,10 @@ const PUBLIC = ['avatar', 'frame', 'mastery', 'bg', 'fav', 'favLv', 'streak', 'b
 const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] !== undefined) o[k] = typeof p[k] === 'number' ? Math.max(0, Math.min(1e6, Math.round(p[k]))) : String(p[k]).slice(0, 40); return o; };
 const pub = u => ({ name: u.name, code: u.code, profile: u.profile || {} });
 class Err extends Error { constructor(code, msg) { super(msg); this.code = code; } }
-async function load(name) { const u = await store.read(pathOf(name)); if (!u) throw new Err(404, 'No hay ningún jugador con ese código'); return u; }
+// REINICIO de todas las cuentas: las creadas antes de este momento ya no cuentan (su nombre y su código quedan libres)
+const EPOCH = 1796232176894;
+async function readUser(name) { const u = await store.read(pathOf(name)); return u && u.created >= EPOCH ? u : null; }
+async function load(name) { const u = await readUser(name); if (!u) throw new Err(404, 'No hay ningún jugador con ese código'); return u; }
 async function auth(name, token) { const u = await load(name); if (u.tokenHash !== hash(token)) throw new Err(403, 'Sesión no válida'); return u; }
 /* Código único de jugador (como las etiquetas de Brawl Stars): 8 caracteres del alfabeto 0289PYLQGRJCUV (sin letras que se confundan). Índice: tags/<código>.json */
 const TAGCH = '0289PYLQGRJCUV';
@@ -57,7 +60,7 @@ async function claimTag(name) {   // reserva un código libre para ese nombre
 async function ensureCode(u) { if (!u.code) { u.code = await claimTag(u.name); await store.write(pathOf(u.name), u); } return u.code; }
 async function resolve(to) {   // acepta el código (con o sin #) o, si no, el nombre
   const c = normTag(to);
-  if (isTag(c)) { const t = await store.read(tagPath(c)); if (t && t.name) return load(t.name); }
+  if (isTag(c)) { const t = await store.read(tagPath(c)); if (t && t.name) { const u = await readUser(t.name); if (u && u.code === c) return u; } }
   return load(to);
 }
 const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {} });   // codes: código de cada amigo (para ver si está conectado y invitarle)
@@ -71,14 +74,16 @@ const same = (a, b) => keyOf(a) === keyOf(b);
 
 /* ---------- operaciones ---------- */
 const OPS = {
-  async check({ name }) { if (!validName(name)) return { ok: false, libre: false, msg: 'Nombre no válido' }; return { ok: true, libre: !(await store.read(pathOf(name))) }; },
+  async check({ name }) { if (!validName(name)) return { ok: false, libre: false, msg: 'Nombre no válido' }; return { ok: true, libre: !(await readUser(name)) }; },
   async register({ name, token, profile }) {
     if (!validName(name)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números');
     if (!token || String(token).length < 20) throw new Err(400, 'Falta el token');
-    if (await store.read(pathOf(name))) throw new Err(409, 'Ese nombre ya está en uso');
+    const old = await store.read(pathOf(name));
+    if (old && old.created >= EPOCH) throw new Err(409, 'Ese nombre ya está en uso');
     const code = await claimTag(name.trim());
     const u = { name: name.trim(), code, tokenHash: hash(token), created: Date.now(), profile: cleanProfile(profile), friends: [], requests: [], sent: [] };
-    if (!(await store.create(pathOf(name), u))) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
+    if (old) await store.write(pathOf(name), u);   // cuenta de antes del reinicio: se sustituye
+    else if (!(await store.create(pathOf(name), u))) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
     return { ok: true, me: meOf(u) };
   },
   async me({ name, token }) { const u = await auth(name, token); try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); } return { ok: true, me: meOf(u) }; },

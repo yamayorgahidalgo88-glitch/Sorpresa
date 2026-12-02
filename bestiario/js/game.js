@@ -368,7 +368,7 @@ function stageRender(dt) {
     camera.position.set(0, 0.68 + Math.sin(p) * dist, Math.cos(p) * dist); camera.lookAt(0, 0.68, 0);
     r.pv.rotation.set(0, VW.yaw * Math.PI / 180, 0);
     if (VW.anim === 'attack' || VW.anim === 'super') { VW.loop -= dt; if (VW.loop <= 0) { r.rig.play(VW.anim); if (VW.anim === 'attack' && r.rig.tongueTo) setTimeout(() => r.rig.tongueTo(null), 60); VW.loop = 1.35; } }
-    r.rig.update(dt, { moving: VW.anim === 'walk', cheer: VW.anim === 'cheer' });
+    r.rig.update(VW.still ? 0 : dt, { moving: VW.anim === 'walk', cheer: VW.anim === 'cheer' });
   }
   camera.updateProjectionMatrix();
   renderer.render(scene, camera);
@@ -452,12 +452,13 @@ const SKINS = {
   rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg' }],
 };
 const SAVE_KEY = 'bdb_progreso_v1';
+const RESET_ID = 'r1';   // reinicio de todas las cuentas (2-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
 const PROG = (() => {
-  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.chars) return s; } catch (e) { }
+  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.chars && s.epoch === RESET_ID) return s; } catch (e) { }   // progreso de antes del reinicio: se descarta
   // cuenta nueva: empieza con 6 personajes al azar (se descubren en el escenario de los focos); el resto se desbloquean jugando
   const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const picked = all.slice(0, 6);
-  return { coins: 0, packs: 0, stage: 1, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
+  return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
 })();
 for (const k in PROG.chars) if (!CHARS[k]) delete PROG.chars[k];
 if (!PROG.picked) for (const t of ALWAYS_UNLOCKED) if (!PROG.chars[t]) PROG.chars[t] = { level: 1, cards: 0 };   // cuentas de antes: todos (pruebas); las nuevas solo sus 6
@@ -785,7 +786,7 @@ function showStage() {
   spot.onclick = () => {
     if (spot.classList.contains('on')) return;
     initAudio(); const t = list[i]; spot.classList.add('on'); sfx.merge();
-    VW = { t, yaw: -15, pitch: 8, auto: true, vel: 0, goal: null, dragging: false, anim: 'cheer', loop: 0, skin: null }; stageMount('stage');
+    VW = { t, yaw: 0, pitch: 6, auto: false, vel: 0, goal: null, dragging: false, anim: 'idle', still: true, loop: 0, skin: null }; stageMount('stage');   // quieto y de cara
     name.innerHTML = `${CHARS[t].name}<small>${CHARS[t].role}</small>`; name.classList.add('on');
     const d = el.querySelector(`.stg-dots i[data-k="${i}"]`); d.style.backgroundImage = `url(assets/ava/${t}.webp)`; d.classList.add('on');
     next.textContent = i === list.length - 1 ? '¡A jugar!' : 'Siguiente'; setTimeout(() => next.classList.add('show'), 900);
@@ -2730,7 +2731,7 @@ function showVersus(done) {
     : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame, cups: 0, mastery: Math.random() < .35 ? pick(Object.keys(MASTERY_NAMES)) : '', clan: 'Sin clan' };
   const card = (P, side) => `<div class="vs-card vs-c-${side}">
     <div class="vs-ava">${avatarHtml(P.ava, P.frame)}</div><div class="vs-name o">${P.name}</div>
-    <div class="vs-mast o">${P.mastery && masteryName(P.mastery) ? '«' + masteryName(P.mastery) + '»' : 'Sin maestría'}</div>
+    <div class="vs-mast o">${P.mastery && masteryName(P.mastery) ? '«' + masteryName(P.mastery) + '»' : ''}</div>
     <div class="vs-row"><span class="o">🏆 ${P.cups}</span><span class="o">🛡️ ${P.clan}</span></div></div>`;
   // fondo: la imagen del VS partida por su diagonal en dos mitades (azul = tú, roja = rival) que se juntan al entrar y se separan al salir
   const stage = side => `<div class="vs-half vs-${side}"><div class="vs-stage"><img src="assets/vs_fondo.webp" alt=""></div></div>`;
