@@ -1772,7 +1772,7 @@ function startFight() {
 function beginCombat() { return withSimRng(beginCombat0); }
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -1789,6 +1789,7 @@ function beginCombat0() {
 }
 // se mueven SOLO en vertical y horizontal, de casilla en casilla (nunca en diagonal)
 const DIRS_P = [[0, 1], [-1, 0], [1, 0], [0, -1]], DIRS_E = DIRS_P.map(([c, r]) => [c, -r]);
+const STEP_REST = .12;
 const manh = (a, b) => Math.abs(a.c - b.c) + Math.abs(a.r - b.r);
 const inRange = (u, v, c = u.c, r = u.r) => {
   const dc = Math.abs(v.c - c), dr = Math.abs(v.r - r);
@@ -1844,20 +1845,21 @@ function updateUnit(u, dt) {
   if (u.hold > 0) { u.hold -= dt; return; }
   if (u.bone) return;
   u.cd -= dt;
-  if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; } return; }
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
+  const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
-  const melee = u.range <= 1;
+  const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || resting;
   let t = null, s = null;
   // cuerpo a cuerpo: si ya está golpeando a alguien, no cambia de objetivo hasta acabar con él (si se aleja, lo persigue)
   if (melee && u.lock && u.lock.alive && u.lock.team !== u.team) {
     if (inRange(u, u.lock)) t = u.lock;
-    else if (!(u.root > 0) && !(u.camp > 0)) { s = nextStep(u, u.lock); if (!s) u.lock = null; }
+    else if (!still) { s = nextStep(u, u.lock); if (!s) u.lock = null; }
   } else u.lock = null;
   if (!t && !s) {
     const near = nearestEnemy(u);
     if (near && inRange(u, near)) t = near;
     if (!t) t = anyInRange(u);   // con alcance: dispara al más cercano que tenga a tiro (y cambia si se le acerca otro)
-    if (!t && !(u.root > 0) && !(u.camp > 0)) s = (near && nextStep(u, near)) || nextStep(u);
+    if (!t && !still) s = (near && nextStep(u, near)) || nextStep(u);
   }
   if (t) {
     u.faceT = t; if (melee) u.lock = t; u.flip = 0;
