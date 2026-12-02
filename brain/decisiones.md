@@ -90,3 +90,4 @@
 - 2026-12-02: escenarios 2-4 sin relleno en espejo: fuera de la imagen es transparente y en PC no se dibuja el fondo difuminado para ellos.
 - 2026-12-02: escenarios: móvil usa tableroNm.webp (bordes rellenos), PC tableroN.webp (solo la imagen). Amistoso: al acabar se manda {t:'fin'} y la conexión se cierra 8 s después; el cierre ya no cuenta como desconexión (NET.ending) → el ganador recibe su cofre.
 - 2026-12-02: movimiento estilo Clash Mini/Merge Tactics (investigado en guías, no en vídeos): paso a paso por casillas con pausa de 0,12 s en cada una (STEP_REST), quien tiene rival a tiro no se mueve, van al más cercano.
+- 2026-12-02: fondo de lobby «Selva» (lobby_selva.webp, 6 plataformas; serpiente y hojas se mecen, cascada del fondo, agua con destellos).

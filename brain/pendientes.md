@@ -6,3 +6,4 @@
 ## Cerebro
 - [ ] Probar en sesión nueva: que cargue REGLAS+INDEX y que `/cerebro` funcione.
 - [ ] Documentar `index.html` de `main`.
+- PRÓXIMO REINICIO DE CUENTAS: dejar solo el fondo de lobby Fantasía (con el que se empieza); el resto (Playa, Selva…) se venden en la tienda, rotando ~2 fondos al día. (Pedido 2-12-2026; ahora todos los tienen para pruebas.)

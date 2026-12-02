@@ -625,7 +625,7 @@ $('#dkSelect').onclick = () => {
    PERFIL
    ========================================================= */
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
-const BACKS = { fantasia: 'Fantasía', playa: 'Playa' };   // de momento todos los fondos para todo el mundo (pruebas)   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
+const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva' };   // de momento todos los fondos para todo el mundo (pruebas)   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
    Nv.3 foto y marco de bronce · Nv.5 marco de plata · Nv.8 foto plateada + marco de oro · Nv.9 foto dorada + marco de diamante · Nv.10 marco con su nombre girando + maestría (por definir)
    Fotos: "tipo" o "tipo:bronce|plata|oro". Marcos: "" o "tipo:nombre|oro|diamante". Maestrías: "" o "tipo". */
@@ -1145,6 +1145,14 @@ const LOBBIES = {
     flies: 0, stars: [0, 1100, 992, 830], glints: true, ripple: [540, 1080],
     floats: [{ src: 'assets/lobby_flot_l.webp', x: 46, y: 1241, ph: 0 }, { src: 'assets/lobby_flot_r.webp', x: 568, y: 1237, ph: 1.9 }],   // los personajes 5 y 6 van encima
     palms: [{ box: [262, 10, 300, 200], piv: [445, 178], amp: .035, ph: 0 }, { box: [808, 436, 184, 178], piv: [905, 560], amp: .04, ph: 1.3 }, { box: [10, 240, 170, 110], piv: [85, 330], amp: .03, ph: 2.2 }] },
+  // selva: 6 plataformas de piedra con musgo (agua alargada abajo, igual que la playa)
+  selva: { img: 'assets/lobby_selva.webp', w: 992, h: 1946,
+    rocks: [[495, 432], [265, 692], [730, 692], [497, 932], [245, 1192], [750, 1196]],
+    falls: [[[935, 380], [992, 380], [992, 560], [935, 560]]],
+    glow: [[160, 466, '255,210,120', 70], [500, 1330, '220,255,255', 110]],
+    flies: 0, stars: [0, 1250, 992, 650], glints: true, ripple: [500, 1310],
+    // la serpiente del árbol (y su rama) se balancea un poco; las hojas de arriba se mecen
+    palms: [{ box: [60, 95, 300, 195], piv: [235, 270], amp: .045, ph: 0 }, { box: [380, 0, 220, 170], piv: [430, 165], amp: .03, ph: 1.7 }] },
 };
 let LOBBY = LOBBIES.fantasia;
 function applyLobby(id) {
