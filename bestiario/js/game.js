@@ -86,6 +86,11 @@ const CHARS = {
     abilName: 'Mordida radiante', desc: 'Súper (se carga con 8 básicos): sus raíces brillan en verde hasta su siguiente mordisco. Al rival que muerda le copia el súper, un 15% más fuerte, y lo lanza en cuanto vuelve la planta.',
     lv: ['Desbloquea el súper: copia el súper del rival que muerda, un 15% más fuerte.', 'El básico y el súper llegan a 4 casillas.', 'El súper copiado es un 25% más fuerte.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  rix: { name: 'Rix', cost: 4, role: 'Jinete', color: '#8a6db0', hp: 750, atk: 50, range: 1, as: 0.8, ms: 0.6, abil: 'super', charge: 8,
+    atkName: 'Hueso y placaje', atkDesc: 'lanza su hueso al rival más cercano (25). El hueso se queda clavado y a los 0,5 s Rexy corre hacia él y hace un placaje (70) que aparta al rival una casilla. Si tiene a alguien al lado, Rexy le muerde (50) cada 0,8 s.',
+    abilName: 'Rugido de Rexy', desc: 'Súper (se carga con 8 básicos: hueso, placaje o mordisco): Rexy ruge y, durante 3 s, los rivales a 1 casilla de Rix tardan 1 s más en recargar sus básicos.',
+    lv: ['Desbloquea el súper: Rugido de Rexy (+1 s de recarga a los rivales cercanos durante 3 s).', 'El placaje aturde 2 segundos.', 'El rugido llega a 2 casillas.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   kairo: { name: 'Kairo', cost: 4, role: 'Monje', color: '#ff9a2a', hp: 750, atk: 65, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 8,
     atkName: 'Disco sagrado', atkDesc: 'lanza un disco tribal sagrado a 2 casillas en línea recta (nunca en diagonal). Daño medio.',
     abilName: 'Puño del templo', desc: 'Súper (se carga con 6 básicos): abre los ojos y le rodea un aura amarilla. Bajo el rival más cercano, esté donde esté, aparece un círculo sagrado de 2×2 casillas y a los 0,3 segundos sale de él un puño que golpea hacia arriba a todos los rivales que sigan dentro. Daño alto (150).',
@@ -1798,7 +1803,7 @@ function startFight() {
 function beginCombat() { return withSimRng(beginCombat0); }
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -1867,10 +1872,12 @@ function updateUnit(u, dt) {
   if (u.root > 0) u.root -= dt;
   if (u.stun > 0) { u.stun -= dt; return; }
   if (u.goo > 0) { u.goo -= dt; return; }   // pegado en el charco de Peipo: ni se mueve ni ataca
+  if (u.roared > 0) u.roared -= dt;
   if (u.slow > 0) { u.slow -= dt; dt *= .5; }
   if (u.hold > 0) { u.hold -= dt; return; }
   if (u.bone) return;
   u.cd -= dt;
+  if (u.type === 'rix') return rixUpdate(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
@@ -1889,7 +1896,7 @@ function updateUnit(u, dt) {
   }
   if (t) {
     u.faceT = t; if (melee) u.lock = t; u.flip = 0;
-    if (u.cd <= 0) { u.cd = u.as; if (u.def.abil === 'super' && u.energy >= 99.9) { u.energy = 0; doSuper(u, t); } else attack(u, t); }
+    if (u.cd <= 0) { u.cd = u.as + (u.roared > 0 ? 1 : 0); if (u.def.abil === 'super' && u.energy >= 99.9) { u.energy = 0; doSuper(u, t); } else attack(u, t); }
   } else {
     if (!s && u.def.fwd && !(u.root > 0)) u.anyDir = true;   // nadie delante: puede disparar hacia atrás
     // nada de pasos raros: no se aleja de su objetivo ni vuelve atrás sin ganar nada; si está bloqueado espera un poco (después sí puede rodear)
@@ -1914,7 +1921,7 @@ const dropAllMeshes = () => sim.proj.forEach(dropMesh);
 function shoot(u, t, o) { sim.proj.push({ gx: u.gx, gy: u.gy, t, tgx: t.gx, tgy: t.gy, p: 0, dur: Math.max(.2, Math.hypot(t.gx - u.gx, t.gy - u.gy) / (o.speed || 6)), ...o }); }
 function updateProjectiles(dt) {
   for (const p of sim.proj) {
-    if (p.free) { p.upd(p, dt); if (Math.random() < (p.mesh ? .25 : .7)) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true }); continue; }
+    if (p.free) { p.upd(p, dt); if (!p.quiet && Math.random() < (p.mesh ? .25 : .7)) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true }); continue; }
     p.p += dt / p.dur; if (p.t.alive) { p.tgx = p.t.gx; p.tgy = p.t.gy; }
     const k = Math.min(1, p.p); p.x = p.gx + (p.tgx - p.gx) * k; p.y = p.gy + (p.tgy - p.gy) * k; p.h = (p.low ? .06 : .75) + Math.sin(Math.PI * k) * (p.arc ?? .6);
     if (Math.random() < .7) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true });
@@ -2647,6 +2654,11 @@ function doSuper(u, t, cp = null) {
           }
         } });
     });
+  } else if (T === 'rix') {
+    // Rugido de Rexy: los rivales cercanos tardan 1 s más en recargar sus básicos durante 3 s
+    const rad = L >= 3 ? 2 : 1; sfx.boom(); shake = Math.max(shake, 5);
+    fxs.push({ gx: u.gx, gy: u.gy, r: rad + .5, color: '#c9a8ff', t: 0, dur: .6 }); fxs.push({ gx: u.gx, gy: u.gy, r: rad + .2, color: '#ffffff', t: 0, dur: .45 });
+    for (const v of enemiesOf(u)) if (Math.max(Math.abs(v.c - u.c), Math.abs(v.r - u.r)) <= rad) { v.roared = 3 * P; v.cd += 1; floatText(v, '¡Lento!', 'sup'); burstAt(v.gx, v.gy, .5, '#c9a8ff', 8, { spd: 1, up: 1.5 }); }
   } else if (T === 'kairo') {
     // Puño del templo: abre los ojos con un aura amarilla; bajo el rival más cercano (a cualquier distancia) sale el círculo sagrado
     if (u.rig.altFor) u.rig.altFor(1.25);
@@ -2725,6 +2737,71 @@ function drawOrbs() {
       fx.save(); fx.translate(px, py); fx.scale(1, .72); fx.rotate(sim.t * 20); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d); fx.restore(); }
   }
   fx.restore();
+}
+/* ---------- RIX (jinete de Rexy) ----------
+   Sin rival al lado: lanza su hueso al rival más cercano (25). El hueso se queda clavado en esa casilla y, 0,5 s después,
+   Rexy corre hacia él (sin golpear a nadie por el camino) y hace un placaje (70) al que esté allí, apartándolo una casilla.
+   Al llegar recoge el hueso. Con un rival al lado, Rexy muerde (50) cada 0,8 s. Cada golpe carga el súper (8). */
+function rixUpdate(u, dt) {
+  const R = u.rx || (u.rx = { st: 'ready', t: 0, bone: null });
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (R.st === 'charge') rixArrive(u); } return; }
+  if (R.st === 'wait') { R.t -= dt; if (R.t <= 0) rixCharge(u); return; }
+  if (R.st !== 'ready') return;
+  const P = u.level, A = u.atk;
+  const adj = enemiesOf(u).filter(v => inRange(u, v)).sort((a, b) => a.hp - b.hp)[0];
+  const near = nearestEnemy(u);
+  if (adj) u.faceT = adj; else if (near) u.faceT = near;
+  if (u.cd > 0 || !near) return;
+  u.cd = u.as + (u.roared > 0 ? 1 : 0);
+  if (u.energy >= 99.9) { u.energy = 0; doSuper(u, adj || near); return; }
+  if (adj) {   // mordisco
+    u.rig.play('bite'); u.lunge = .4; u.lungeAmp = .15;
+    schedule(.2, () => { if (!u.alive || !adj.alive) return; damage(adj, A, u); charge(u); sfx.hit(); burstAt(adj.gx, adj.gy, .45, '#ffffff', 8, { spd: 1.4 }); });
+    return;
+  }
+  // lanza el hueso
+  const t = near; R.st = 'thrown'; u.rig.play('attack'); if (u.rig.propShow) schedule(.22, () => u.rig.propShow(false));
+  schedule(.24, () => {
+    if (!u.alive) return; sfx.shoot();
+    shoot(u, t, { kind: 'bone', color: '#efe4d2', size: .1, arc: .35, speed: 7, onHit: p => {
+      if (!u.alive) return;
+      const c = Math.floor(p.tgx), r = Math.floor(p.tgy);
+      if (t.alive && t.c === c && t.r === r) { damage(t, A * 25 / 50, u); charge(u); }
+      burstAt(p.tgx, p.tgy, .2, '#efe4d2', 8, { spd: 1.2, up: 1.2 }); sfx.hit();
+      const mesh = createProp('wyrex_hueso', .32); mesh.position.set(c + .5 - 2.5, .12, 4 - (r + .5)); mesh.rotation.set(-.9, .4, .2); B3.scene.add(mesh);
+      const pr = { free: true, quiet: true, kind: 'rixbone', mesh, upd(q) { if (q.gone) { q.done = true; dropMesh(q); } } };
+      sim.proj.push(pr); R.bone = { c, r, pr }; R.st = 'wait'; R.t = .5;
+    } });
+  });
+}
+function rixCharge(u) {
+  const R = u.rx, B = R.bone; if (!B) { R.st = 'ready'; return; }
+  R.st = 'charge'; u.rig.play('charge');
+  const d = Math.hypot(B.c - u.c, B.r - u.r);
+  u.move = { fc: u.c, fr: u.r, c: B.c, r: B.r, t: 0, dur: Math.max(.16, d * .085) };   // carrera rápida hasta el hueso
+  if (occ.get(u.occKey) === u) occ.delete(u.occKey);
+  sfx.slash();
+}
+function rixArrive(u) {
+  const R = u.rx, B = R.bone; R.st = 'ready'; u.cd = Math.min(u.cd, .25);
+  if (B) { B.pr.gone = true; R.bone = null; if (u.rig.propShow) u.rig.propShow(true); }
+  const k = key(u.c, u.r), v = occ.get(k);
+  if (v && v.team !== u.team && v.alive) {   // placaje al que esté en la casilla del hueso
+    damage(v, u.atk * 70 / 50, u, 'big'); charge(u); sfx.boom(); shake = Math.max(shake, 6);
+    burstAt(v.gx, v.gy, .3, '#c9b8ff', 16, { spd: 2.4, up: 1.6 });
+    if (u.level >= 2 && v.alive) { v.stun = Math.max(v.stun || 0, 2); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); }
+    // lo aparta una casilla hacia un lado (o hacia delante si no cabe)
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const free = dirs.map(([a, b]) => ({ c: v.c + a, r: v.r + b })).filter(q => q.c >= 0 && q.c < COLS && q.r >= 0 && q.r < ROWS && !occ.has(key(q.c, q.r)));
+    if (free.length && v.alive) { const q = free[0]; setOcc(v, q.c, q.r); v.move = null; v.c = q.c; v.r = q.r; v.gx = q.c + .5; v.gy = q.r + .5; v.pop = .0001; v.chase = null; }   // empujón inmediato (aunque quede aturdido)
+  }
+  // Rix ocupa la casilla; si sigue ocupada, a la libre más cercana
+  if (occ.has(key(u.c, u.r)) && occ.get(key(u.c, u.r)) !== u) {
+    let best = null, bd = 1e9;
+    for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) { const c = u.c + dc, r = u.r + dr; if (c < 0 || c >= COLS || r < 0 || r >= ROWS || occ.has(key(c, r))) continue; const dd = Math.abs(dc) + Math.abs(dr); if (dd < bd) { bd = dd; best = { c, r }; } }
+    if (best) { u.move = { fc: u.c, fr: u.r, c: best.c, r: best.r, t: 0, dur: .15 }; setOcc(u, best.c, best.r); return; }
+  }
+  setOcc(u, u.c, u.r);
 }
 function damage(t, amt, source, kind = '') {
   if (!t.alive) return;

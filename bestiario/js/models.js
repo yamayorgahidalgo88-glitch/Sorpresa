@@ -1091,7 +1091,7 @@ function createStatic(type) {
 }
 /* ---------------- modelos con esqueleto y animaciones (Meshy + Blender) ---------------- */
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
-const SKIN = { denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } } };
+const SKIN = { denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.45, prop: 'club' }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } } };
 const _skin = {};
 const loadSkin = type => _skin[type] || (_skin[type] = new Promise((res, rej) => _loader.load(`assets/models/${SKIN[type].file}.glb`, res, undefined, e => { delete _skin[type]; rej(e); })));   // si falla, la próxima vez se reintenta
 const _eyeTex = new Map();
@@ -1129,6 +1129,8 @@ function createSkinned(type, skinTex = null) {
     // esconde un objeto de la mano (p. ej. la bomba de Peipo) mientras vuela, y lo vuelve a mostrar
     hideProp(delay, dur) { this.propT = { at: delay, until: delay + dur, t: 0 }; },
     hideFeet(dur) { this.feetT = dur; },
+    // muestra / esconde el objeto de la mano (el hueso de Rix)
+    propShow(on) { if (this.propBone) this.propBone.scale.setScalar(on ? 1 : 1e-3); },
     // modelo alternativo durante un rato (Kairo con los ojos abiertos en el súper)
     altFor(sec) { this.altT = sec; },
     // lengua de Bolab: sale de la boca hasta el objetivo (fn da su posición en el mundo; null = hacia delante)
@@ -1173,6 +1175,7 @@ function createSkinned(type, skinTex = null) {
     sc.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.castShadow = true; ob.frustumCulled = false;
       if (cfg.eyes && ob.material.map) { const mt = ob.material; mt.userData.baseMap = mt.map; mt.userData.eyeMap = eyeTexture(mt.map); } } });
     sc.scale.setScalar(cfg.h); all.add(sc); rig.mainSc = sc;
+    if (cfg.prop) rig.propBone = sc.getObjectByName(cfg.prop) || null;   // objeto de la mano (bomba de Peipo, hueso de Rix)
     if (skinTex && mats[0]) skinTexture(skinTex, mats[0].map).then(t => mats.forEach(mt => { mt.map = t; mt.needsUpdate = true; })).catch(e => console.error('skin', skinTex, e));
     if (cfg.grip) {   // bate agarrado por el mango: el pivote va pegado al puño y el bate gira alrededor de la mano
       const G = cfg.grip, bone = sc.getObjectByName(G.bone), pivot = new THREE.Group(), bat = createProp(G.file, G.size, false);

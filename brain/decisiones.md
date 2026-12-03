@@ -106,3 +106,4 @@
 - 2026-12-03: Kairo equilibrado: básico 65 (antes 80), súper a 8 básicos (antes 6), discos 15 (antes 25). Súper 150 y vida 750 sin cambios.
 - 2026-12-03: Ogul equilibrado: vida 550 (antes 420), súper a 5 básicos (antes 6).
 - 2026-12-03: frenesí a x2 (antes x5).
+- 2026-12-03: Nuevo personaje Rix (rix): modelo de Drive girado YAW=55.4 (animar.py ahora acepta YAW), rig tools/blender/rix_rig.py (dino + jinete, hueso 'club' suelto) y rix_anim.py (idle, walk, attack=lanzar, bite, charge, super=rugido, cheer). Lógica propia rixUpdate/rixCharge/rixArrive en game.js. Coste 4 por defecto (no lo dijo el usuario). Arreglado de paso: propBone nunca se asignaba (la bomba de Peipo no se escondía al lanzarla).

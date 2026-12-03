@@ -22,8 +22,12 @@ ob = bpy.context.view_layer.objects.active
 for o in list(bpy.context.scene.objects):
     if o != ob: bpy.data.objects.remove(o, do_unlink=True)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+# modelo que no mira de frente: se gira alrededor del eje vertical (grados, variable de entorno YAW)
+import os
+_YAW = math.radians(float(os.environ.get('YAW', '0')))
 # normalizar: pies en z=0, centrado en x/y, altura 1
 co = np.zeros(len(ob.data.vertices) * 3); ob.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
+if _YAW: _c, _s = math.cos(_YAW), math.sin(_YAW); co[:, :2] = np.c_[co[:, 0] * _c - co[:, 1] * _s, co[:, 0] * _s + co[:, 1] * _c]
 lo, hi = co.min(0), co.max(0); co -= [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]; co /= (hi[2] - lo[2])
 ob.data.vertices.foreach_set('co', co.ravel()); ob.data.update()
 # aligerar
@@ -111,12 +115,12 @@ elif hasattr(R, 'split_faces'):
     import bmesh
     bm = bmesh.new(); bm.from_mesh(ob.data); bm.faces.ensure_lookup_table()
     cen = np.array([[f.calc_center_median()[0], f.calc_center_median()[2], -f.calc_center_median()[1]] for f in bm.faces])
-    mask = R.split_faces(cen); sel = [f for f, m_ in zip(bm.faces, mask) if m_]
+    mask = call_fn(R.split_faces, cen, face_lum(bm)); sel = [f for f, m_ in zip(bm.faces, mask) if m_]
     bmesh.ops.split(bm, geom=sel + list({e for f in sel for e in f.edges}) + list({v for f in sel for v in f.verts}))
     bm.to_mesh(ob.data); bm.free(); ob.data.update()
     bm = bmesh.new(); bm.from_mesh(ob.data); bm.faces.ensure_lookup_table()
     cen = np.array([[f.calc_center_median()[0], f.calc_center_median()[2], -f.calc_center_median()[1]] for f in bm.faces])
-    mask = R.split_faces(cen); SPLIT = np.zeros(len(ob.data.vertices), bool); other = np.zeros(len(ob.data.vertices), bool)
+    mask = call_fn(R.split_faces, cen, face_lum(bm)); SPLIT = np.zeros(len(ob.data.vertices), bool); other = np.zeros(len(ob.data.vertices), bool)
     for f, m_ in zip(bm.faces, mask):
         for v in f.verts: (SPLIT if m_ else other)[v.index] = True
     bm.free(); print('pieza separada: vertices', int(SPLIT.sum()), 'compartidos', int((SPLIT & other).sum()))

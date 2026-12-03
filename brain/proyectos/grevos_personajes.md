@@ -134,3 +134,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Niveles: N1 Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2. | N2 El puño también aturde 1,5 segundos. | N3 Tres discos giran a su alrededor (una vuelta cada 1,2 s) y hacen 15 cada uno a los rivales pegados a él.
 - Notas: Levita (sentado). En el súper abre los ojos (otro modelo) con aura amarilla; el puño sale a los 0,3 s y solo golpea a quien siga en el área.
 - Por qué la valoración: Mucha vida (750), unos 80 de daño por segundo a 2 casillas y súper de 150 en área a cualquier distancia, pero lo carga en 8 básicos.
+
+## Rix — coste 4, vida 750, valoración: Normal
+- Básico: hueso 25 al rival más cercano (cualquier distancia) + placaje 70 a los 0,5 s (le aparta 1 casilla); con rival al lado, mordisco 50 cada 0,8 s
+- Súper: Rugido de Rexy, +1 s de recarga a los rivales a 1 casilla durante 3 s, recarga 8 golpes (hueso, placaje o mordisco)
+- Habilidad: No
+- Niveles: N1 Desbloquea el súper. | N2 El placaje aturde 2 s. | N3 El rugido llega a 2 casillas.
+- Notas: Rix monta a Rexy (T-rex). El placaje no golpea a nadie por el camino; vuelve a lanzar el hueso cuando lo recoge y no tiene a nadie al lado.
+- Por qué la valoración: Mucha vida y llega a cualquier rival con hueso+placaje (95 cada ciclo), muerde fuerte de cerca; su súper no hace daño.
