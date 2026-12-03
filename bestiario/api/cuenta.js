@@ -103,8 +103,8 @@ const OPS = {
     if (old && old.created >= EPOCH) throw new Err(409, 'Ese nombre ya está en uso');
     const code = await claimTag(name.trim());
     const u = { name: name.trim(), code, codeV: CODE_V, tokenHash: hash(token), created: Date.now(), profile: cleanProfile(profile), friends: [], requests: [], sent: [] };
-    if (old) await store.write(pathOf(name), u);   // cuenta de antes del reinicio: se sustituye
-    else if (!(await store.create(pathOf(name), u))) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
+    // nombre libre (nuevo, de antes de un reinicio o de una cuenta borrada): se guarda encima de lo que hubiera
+    await store.write(pathOf(name), u);
     return { ok: true, me: meOf(u) };
   },
   async me({ name, token }) { const u = await auth(name, token); try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); } return { ok: true, me: meOf(u) }; },
