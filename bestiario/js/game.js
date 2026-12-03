@@ -83,13 +83,13 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   sevora: { name: 'Sevora', cost: 5, role: 'Imitadora', color: '#8fd23a', hp: 600, atk: 90, range: 2, as: 0.8, ms: 0.75, abil: 'super', charge: 6, sheet: true,
     atkName: 'Mordida de raíz', atkDesc: 'la planta carnívora de su brazo se estira con su raíz y muerde a 2 casillas. Daño medio.',
-    abilName: 'Mordida radiante', desc: 'Súper (se carga con 6 básicos): sus raíces brillan en verde hasta su siguiente mordisco. Al rival que muerda le copia el súper, un 15% más fuerte, y lo lanza en cuanto vuelve la planta.',
+    abilName: 'Mordida radiante', desc: 'Súper (se carga con 8 básicos): sus raíces brillan en verde hasta su siguiente mordisco. Al rival que muerda le copia el súper, un 15% más fuerte, y lo lanza en cuanto vuelve la planta.',
     lv: ['Desbloquea el súper: copia el súper del rival que muerda, un 15% más fuerte.', 'El básico y el súper llegan a 4 casillas.', 'El súper copiado es un 25% más fuerte.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  kairo: { name: 'Kairo', cost: 4, role: 'Monje', color: '#ff9a2a', hp: 750, atk: 80, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 6,
-    atkName: 'Disco sagrado', atkDesc: 'lanza un disco tribal sagrado a 2 casillas en línea recta (nunca en diagonal). Daño medio-alto.',
+  kairo: { name: 'Kairo', cost: 4, role: 'Monje', color: '#ff9a2a', hp: 750, atk: 65, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 8,
+    atkName: 'Disco sagrado', atkDesc: 'lanza un disco tribal sagrado a 2 casillas en línea recta (nunca en diagonal). Daño medio.',
     abilName: 'Puño del templo', desc: 'Súper (se carga con 6 básicos): abre los ojos y le rodea un aura amarilla. Bajo el rival más cercano, esté donde esté, aparece un círculo sagrado de 2×2 casillas y a los 0,3 segundos sale de él un puño que golpea hacia arriba a todos los rivales que sigan dentro. Daño alto (150).',
-    lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 25 de daño cada disco.'],
+    lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 15 de daño cada disco.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
@@ -2653,7 +2653,7 @@ function doSuper(u, t, cp = null) {
     kairoAura(u, 1.25);   // aura en 3D, detrás de él (se le ve dentro)
     const v = enemiesOf(u).sort((a, b) => Math.hypot(a.gx - u.gx, a.gy - u.gy) - Math.hypot(b.gx - u.gx, b.gy - u.gy))[0];
     // el área es un bloque de 2×2 casillas: su centro es la esquina entre casillas más cercana al rival
-    if (v) { const cx = clamp(Math.round(v.gx), 1, COLS - 1), cy = clamp(Math.round(v.gy), 1, ROWS - 1); schedule(.25, () => templeFist(u, cx, cy, A * 150 / 80, L >= 2 ? 1.5 * P : 0)); }
+    if (v) { const cx = clamp(Math.round(v.gx), 1, COLS - 1), cy = clamp(Math.round(v.gy), 1, ROWS - 1); schedule(.25, () => templeFist(u, cx, cy, A * 150 / 65, L >= 2 ? 1.5 * P : 0)); }
   } else if (T === 'ogul') {
     schedule(.26, () => u.alive && shoot(u, t, { kind: 'orb', color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
       for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.tgx, v.gy - p.tgy) <= 2.05) damage(v, 100 * P, u, 'big');   // súper: 100 de daño
@@ -2711,7 +2711,7 @@ function kairoOrbs(dt) {
       if (Math.max(Math.abs(e.c - u.c), Math.abs(e.r - u.r)) !== 1) continue;
       const th = Math.atan2(e.gy - u.gy, e.gx - u.gx);
       for (let i = 0; i < 3; i++) { const o = i * Math.PI * 2 / 3, d0 = wrapA(a0 + o - th), d1 = wrapA(a1 + o - th);
-        if (d0 < 0 && d1 >= 0) { damage(e, u.atk * 25 / 80, u); burstAt(e.gx, e.gy, .45, '#ffc23a', 5, { glow: true, spd: 1.4 }); } }
+        if (d0 < 0 && d1 >= 0) { damage(e, u.atk * 15 / 65, u); burstAt(e.gx, e.gy, .45, '#ffc23a', 5, { glow: true, spd: 1.4 }); } }
     }
   }
 }
