@@ -95,7 +95,7 @@ export const TICKETS = [
     {texto: 'Sé que la estética de tu habitación es intocable, pero bueno, aunque sea para que lo guardes. Habla conmigo 😉'},
   ]},
   /* 21 */ {titulo: 'Arroz con voces', bloques: [
-    {clave: '907d29f538c8673e48411cac69619d84107c79713fcb32f32fa028703a15e287'},
+    {clave: 'c4863d417bcc1e79f67897173ba6f8fee1db4c74371d762947321a06acad0a89'},
     {texto: 'Hoy vuelvo cenado a casa, pero es que era Black y también era Friday, y al final...'},
   ]},
   /* 22 */ {titulo: 'Chao', bloques: [
