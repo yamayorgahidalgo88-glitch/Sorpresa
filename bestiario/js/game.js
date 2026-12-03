@@ -52,7 +52,7 @@ const CHARS = {
     lv: ['Desbloquea el súper: invencible 1 segundo, sin poder moverse.', 'El súper también protege a los aliados de alrededor.', 'El súper protege a TODOS los aliados y se carga con 5 golpes.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   jess: { name: 'Jess', cost: 3, role: 'Pistolera', color: '#3fc7c9', hp: 560, atk: 55, range: 1, cone: true, as: 1.3, ms: 0.7, abil: 'clash', sheet: true,
-    atkName: 'Disparo de perdigones', atkDesc: 'dispara con su trabuco una ráfaga que cubre la fila de delante: 3 casillas de ancho y 1 de fondo. Golpea a todos los rivales de esa zona. Daño medio.',
+    atkName: 'Disparo de perdigones', atkDesc: 'dispara con su trabuco 8 perdigones en abanico hacia la fila de delante (3 casillas de ancho). Cada perdigón que toca a un rival le hace un poco de daño (11), así que hace más daño cuantos más le acierten.',
     abilName: 'Furia fantasma', desc: 'No tiene súper. Cada vez que cae un aliado, entra en furia y el daño de su básico sube un 10%. La furia se reinicia en cada ronda.',
     lv: ['Furia fantasma: +10% de daño del básico por cada aliado derrotado en la ronda.', 'El disparo llega a 2 casillas de fondo.', 'La furia sube un 15% por cada aliado derrotado.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -61,8 +61,8 @@ const CHARS = {
     abilName: 'Saque bombeado', desc: 'No tiene súper. Al empezar cada ronda lanza un balón bombeado al rival más alejado: tarda 0,5 segundos en caer y siempre acierta. Hace 150 de daño.',
     lv: ['Saque bombeado al rival más alejado al empezar la ronda.', 'El remate rebota contra los que estén detrás del objetivo en la misma línea, y el toque de dedos cura un 10%.', 'El saque lanza 3 balones a los 3 rivales más alejados, de 150 de daño cada uno.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  paira: { name: 'Paira', cost: 5, role: 'Luchador', color: '#e8282e', hp: 600, atk: 45, range: 1, front3: true, as: 1.5, ms: 0.65, abil: 'clash',
-    atkName: 'Batazo', atkDesc: 'golpea con su bate la casilla de enfrente y una de las esquinas de delante, alternando izquierda y derecha. Daño medio-bajo. Empieza lento (1,5 s) y cada batazo es más rápido, hasta 0,25 s.',
+  paira: { name: 'Paira', cost: 5, role: 'Luchador', color: '#e8282e', hp: 600, atk: 45, range: 1, front3: true, as: 1.0, ms: 0.65, abil: 'clash',
+    atkName: 'Batazo', atkDesc: 'golpea con su bate la casilla de enfrente y una de las esquinas de delante, alternando izquierda y derecha. Daño medio-bajo. Empieza con 1 s de recarga y cada batazo es un poco más rápido, hasta 0,25 s.',
     abilName: 'Deslizada', desc: 'No tiene súper. Al empezar cada ronda se desliza de rodillas, como al llegar a una base, hasta el rival más lejano, y manda por los aires a todos los que se cruzan (sin daño).',
     lv: ['Deslizada hacia el rival más lejano al empezar la ronda.', 'Los que se cruza quedan aturdidos 1 segundo.', 'Los batazos van siempre a la máxima velocidad, pero con daño bajo.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -76,7 +76,7 @@ const CHARS = {
     abilName: 'Postre estrella', desc: 'Súper (se carga con 10 básicos): lanza el postre explosivo de su otra mano. Explota en cruz (la casilla donde cae y las 4 de alrededor) con daño medio y deja un charco pringoso 1,5 segundos: los enemigos atrapados no pueden moverse ni atacar.',
     lv: ['Desbloquea el súper: Postre estrella, explosión en cruz y charco pringoso.', 'El básico se recarga en 0,4 segundos.', 'El charco pringoso hace daño bajo cada 0,75 segundos a quien esté dentro.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  orion: { name: 'Orión', cost: 2, role: 'Lanzador', color: '#a46bff', hp: 500, atk: 6, range: 3, ortho: true, as: 0.4, ms: 0.7, abil: 'super', charge: 100,
+  orion: { name: 'Orión', cost: 2, role: 'Lanzador', color: '#a46bff', hp: 500, atk: 3, range: 3, ortho: true, as: 0.4, ms: 0.7, abil: 'super', charge: 100,
     atkName: 'Ráfaga de rocas', atkDesc: 'lanza hacia delante una ráfaga de 5 de las rocas que flotan a su alrededor, hasta 3 casillas en línea recta (nunca en diagonal). Daño bajo por roca. Se recarga en 0,4 segundos.',
     abilName: 'Dardo paralizante', desc: 'Súper (se carga con 100 impactos de roca): lanza un dardo que atraviesa a todos los rivales en línea recta hasta 5 casillas. Daño bajo, pero los deja paralizados 1,5 segundos.',
     lv: ['Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos.', 'La ráfaga lanza 8 rocas.', 'El básico se recarga en 0,25 segundos.'],
@@ -456,7 +456,7 @@ const NEW_EXTRA_CARDS = 5;
 // SKINS (aspectos). Rarezas: 'especial' = solo cambia el color, no cambia los básicos ni nada de la partida.
 const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' } };
 const SKINS = {
-  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2' }],
+  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp' }],
 };
 const SAVE_KEY = 'bdb_progreso_v1';
 const RESET_ID = 'r2';   // reinicio de todas las cuentas (2-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
@@ -1137,7 +1137,7 @@ function renderShopPage() {
   if (!k) box.innerHTML = '<p class="note">Aún no hay skins a la venta.</p>';
   else {
     const has = ownsSkin(k.t, k.id), r = RARITY[k.rarity], price = SHOP.skinPrice[k.rarity] || 300;
-    box.innerHTML = `<div class="sskin"><img src="${src(k.t, 'pose')}" alt="" class="${k.t}-${k.id}"><div class="sskinfo"><b class="o">${k.name}</b><span class="skrar" style="background:${r.color}">${r.name}</span><small>${r.name === 'Especial' ? 'Solo cambia el aspecto' : ''}</small>${has ? '<button class="btn gray" disabled>✓ Ya la tienes</button>' : priceBtn(price, false)}</div></div>`;
+    box.innerHTML = `<div class="sskin"><img src="${k.pose || src(k.t, 'pose')}" alt="" class="${k.pose ? '' : k.t + '-' + k.id}"><div class="sskinfo"><b class="o">${k.name}</b><span class="skrar" style="background:${r.color}">${r.name}</span><small>${r.name === 'Especial' ? 'Solo cambia el aspecto' : ''}</small>${has ? '<button class="btn gray" disabled>✓ Ya la tienes</button>' : priceBtn(price, false)}</div></div>`;
     const b = box.querySelector('.sbuy'); if (b) b.onclick = () => buyWith(price, () => PROG.skins.push(k.t + ':' + k.id));
   }
   // (la tienda ya no vende personajes: se desbloquean en los cofres)
@@ -2360,17 +2360,18 @@ function pellets(u, t) {
     if (!u.alive) return;
     sfx.boom(); vfx({ kind: 'star', gx: u.gx, gy: u.gy + dir * .35, h: .55, color: rgb, r: .55, dur: .22 });
     const ox = u.gx, oy = u.gy;
+    // 8 perdigones: cada uno hace un poco de daño al primer rival que toca (según por dónde pase)
+    const per = jessDmg(u) * .2;
     for (let i = 0; i < 8; i++) {
-      const tx = u.c + .5 + rand(-1.3, 1.3), ty = u.r + .5 + dir * rand(.8, u.range + .3);
-      sim.proj.push({ free: true, color: col, size: .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .55, p: 0,
-        upd(p, dt) { p.p += dt / .2; const k = Math.min(1, p.p); p.x = ox + (tx - ox) * k; p.y = oy + (ty - oy) * k; if (p.p >= 1) p.done = true; } });
+      const tx = u.c + .5 + (i - 3.5) / 3.5 * 1.3 + rand(-.2, .2), ty = u.r + .5 + dir * rand(u.range * .7, u.range + .45);
+      const pr = { free: true, color: col, size: .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .55, p: 0, hit: false,
+        upd(p, dt) {
+          p.p += dt / .2; const k = Math.min(1, p.p); p.x = ox + (tx - ox) * k; p.y = oy + (ty - oy) * k;
+          if (!p.hit) for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.x, v.gy - p.y) < .42) { p.hit = true; p.done = true; damage(v, per, u); burstAt(v.gx, v.gy, .5, col, 3, { glow: true, spd: 1.2 }); sfx.hit(); break; }
+          if (p.p >= 1) p.done = true;
+        } };
+      sim.proj.push(pr);
     }
-    schedule(.18, () => {
-      for (const v of enemiesOf(u)) if (Math.abs(v.c - u.c) <= 1 && (v.r - u.r) * dir >= 1 && (v.r - u.r) * dir <= u.range) {
-        damage(v, jessDmg(u), u); burstAt(v.gx, v.gy, .5, col, 8, { glow: true, spd: 1.6 });
-      }
-      sfx.hit();
-    });
   });
 }
 // Sevora: la planta del brazo se estira con su raíz y muerde
@@ -2523,7 +2524,7 @@ function orionDart(u, t, { A, L, P }) {
         g.position.set(p.x - 2.5, p.h, 4 - p.y);
         if (Math.random() < .6) burstAt(p.x, p.y, .6, '#c58bff', 1, { glow: true, spd: .3, up: .3 });
         for (const v of enemiesOf(u)) if (!hit.has(v) && Math.hypot(v.gx - p.x, v.gy - p.y) < .5) {
-          hit.add(v); damage(v, A * 3, u, 'big');
+          hit.add(v); damage(v, A * 6, u, 'big');
           v.stun = Math.max(v.stun || 0, 1.5); v.stunKind = 'para'; floatText(v, '¡Paralizado!', 'sup');
           vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: .8, color: '197,139,255', dur: .3 }); burstAt(v.gx, v.gy, .5, '#e3c4ff', 10, { glow: true, spd: 2 }); sfx.hit();
         }
@@ -2548,7 +2549,7 @@ function batSwing(u, t) {
     let hit = false;
     for (const v of enemiesOf(u)) if (tiles.some(q => q.c === v.c && q.r === v.r)) { hit = true; damage(v, u.atk * (u.level >= 3 ? .67 : 1), u); burstAt(v.gx, v.gy, .55, '#ff7a5a', 9, { glow: true, spd: 1.8 }); }
     if (hit) sfx.hit();
-    if (u.level < 3) { u.batAs = Math.max(PAIRA_MIN * PACE, u.batAs * .8); u.as = u.batAs; }
+    if (u.level < 3) { u.batAs = Math.max(PAIRA_MIN * PACE, u.batAs * .9); u.as = u.batAs; }   // tarda más en llegar al máximo
   });
 }
 function paireSlide(u) {   // deslizada de rodillas hasta el rival más lejano

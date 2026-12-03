@@ -73,7 +73,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: A distancia 2, unos 64 de daño por segundo, y su súper protector cada 6 golpes.
 
 ## Jess — coste 3, vida 560, valoración: Normal
-- Básico: daño 55, alcance Fila de delante: 3 de ancho × 1 de fondo (2 de fondo a nivel 2), recarga 1.3 s
+- Básico: daño 11 por perdigón (8 perdigones), alcance Fila de delante: 3 de ancho × 1 de fondo (2 de fondo a nivel 2), recarga 1.3 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Furia fantasma: pasiva, sobre ella misma (sin alcance)
 - Niveles: N1 Furia fantasma: +10 % de daño del básico por cada aliado derrotado en la ronda. | N2 El disparo llega a 2 casillas de fondo. | N3 La furia sube un 15 % por cada aliado derrotado.
@@ -89,7 +89,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Remate de 130, pero solo cada dos ataques (cada 1,25 s; el otro cura) y en línea recta. El saque cae rápido (0,5 s).
 
 ## Paira — coste 5, vida 600, valoración: Normal
-- Básico: daño 45, alcance Casilla de enfrente + una esquina de delante (alterna lado), recarga 1.5 s
+- Básico: daño 45, alcance Casilla de enfrente + una esquina de delante (alterna lado), recarga 1.0 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Deslizada: hasta el rival más lejano (todo el tablero)
 - Niveles: N1 Deslizada hacia el rival más lejano al empezar la ronda. | N2 Los que se cruza quedan aturdidos 1 segundo. | N3 Los batazos van siempre a la máxima velocidad, pero con daño bajo.
@@ -113,7 +113,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Ataca muy rápido (unos 60 de daño por segundo), aguanta bien (650) y su súper deja a varios inmovilizados.
 
 ## Orión — coste 2, vida 500, valoración: Fuerte
-- Básico: daño 6, alcance 3 casillas en línea recta (nunca en diagonal), recarga 0.4 s
+- Básico: daño 3, alcance 3 casillas en línea recta (nunca en diagonal), recarga 0.4 s
 - Súper: daño 18, alcance 5 casillas en línea recta (atraviesa), recarga 100 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos. | N2 La ráfaga lanza 8 rocas. | N3 El básico se recarga en 0,25 segundos.

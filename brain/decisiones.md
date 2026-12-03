@@ -113,3 +113,4 @@
 - 2026-12-03: register sobrescribe el nombre si no hay cuenta actual (antes fallaba con nombres de cuentas antiguas o borradas: 'Ese nombre ya está en uso' aunque check decía libre).
 - 2026-12-03: CAUSA REAL del fallo de amigos: los nombres con espacio (p. ej. «Dani Repp») se guardaban como users/dani%20repp.json y el almacén no los encontraba al leer (no se podía buscar, ni iniciar sesión, ni ser único). pathOf ahora usa ~20 en vez de %20.
 - 2026-12-03: Mazos: mantener pulsada (0,38 s) una carta de abajo y arrastrarla sobre una del mazo o un hueco la cambia (la lista sube sola cerca del borde); tocar una carta del mazo la saca. Tocar una de abajo sigue abriendo su ficha.
+- 2026-12-03: Orión roca 3 (súper sigue 18); Jess = 8 perdigones de 11 que dañan solo si tocan (choque real); Paira recarga inicial 1 s y x0,9 por batazo; tienda: la skin semanal se ve con su imagen real (assets/skins/rogue_lava_pose.webp, campo pose en SKINS) en vez del filtro naranja.
