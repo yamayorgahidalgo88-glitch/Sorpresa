@@ -105,3 +105,4 @@
 - 2026-12-03: cargas robustas: imágenes que fallan se reintentan solas (4 veces), modelos 3D que fallan se reintentan (6 veces, con espera) en vez de quedar invisibles; la moneda 3D libera su contexto WebGL (forceContextLoss) para no agotar el límite del móvil.
 - 2026-12-03: Kairo equilibrado: básico 65 (antes 80), súper a 8 básicos (antes 6), discos 15 (antes 25). Súper 150 y vida 750 sin cambios.
 - 2026-12-03: Ogul equilibrado: vida 550 (antes 420), súper a 5 básicos (antes 6).
+- 2026-12-03: frenesí a x2 (antes x5).

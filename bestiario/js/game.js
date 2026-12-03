@@ -2746,7 +2746,7 @@ function die(t) {
     burstAt(j.gx, j.gy, .5, '#c77dff', 18, { spd: 1.6, up: 2.4, glow: true });
   }
 }
-const FRENZY_AT = 20, FRENZY_SPEED = 5;   // a los 20 s de ronda: momento frenesí, todo va x5
+const FRENZY_AT = 20, FRENZY_SPEED = 2;   // a los 20 s de ronda: momento frenesí, todo va x2
 function combatStep(dt) {
   sim.t += dt;
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
