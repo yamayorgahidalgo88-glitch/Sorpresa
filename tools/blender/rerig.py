@@ -131,6 +131,7 @@ for clip, keys in A.CLIPS.items():
             ch = child.get(an)
             if extra and ch and ch in R.BONES and getattr(R, 'ARM_TO_ELBOW', True):
                 pose[ch] = list(pose.get(ch, [])) + [(ax, d * .6) for ax, d in extra]
+for _a in list(bpy.data.actions): bpy.data.actions.remove(_a)   # fuera las animaciones viejas importadas
 # animaciones (mismo formato que animar.py)
 FPS = 30; bpy.context.scene.render.fps = FPS
 arm.animation_data_create()

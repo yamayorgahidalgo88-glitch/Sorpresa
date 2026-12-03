@@ -4,3 +4,5 @@ _sp = importlib.util.spec_from_file_location('_base', os.path.join(os.path.dirna
 BONES = _b.BONES; ROOT = getattr(_b, 'ROOT', (0.0, 0.0, 0.0))
 KEEP = ['hand.R', 'hand.L']
 MERGE = 1.2e-3
+
+HEAD_BIAS = .08
