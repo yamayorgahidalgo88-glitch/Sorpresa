@@ -99,3 +99,5 @@
 - 2026-12-02: personajes de las lobbies atrasados (más hacia el fondo de cada plataforma) para que no parezcan al borde.
 - 2026-12-02: PRUEBAS: todos los personajes desbloqueados en todas las cuentas (ALWAYS_UNLOCKED para todos). Al quitarlo, las cuentas nuevas vuelven a sus 6 de los focos.
 - 2026-12-02: js/css/index con Cache-Control no-cache (el móvil guardaba un game.js viejo y no veía los cambios).
+- 2026-12-03: Rogue re-montado con articulaciones (tools/blender/rerig.py + rogue2_rig/anim: codo, rodilla, pesos de Blender por calor sobre copia x10, hombreras mezcladas con el pecho, cabeza bloqueada, escudo rígido). Probado: sin estiramientos.
+- 2026-12-03: Probado el mismo método automático en los demás (bushi, jaspe, sevora, ayew…): NO mejora sin más (brazos fundidos al cuerpo → desgarros). Hace falta trabajo uno a uno (separar brazos en la malla, ajustar animaciones). Herramientas: rerig.py (WEIGHTS heat/old, ARM_LIMIT, KEEP, FORCE, MIX, HEAD_BIAS, MERGE) y repesar.py.

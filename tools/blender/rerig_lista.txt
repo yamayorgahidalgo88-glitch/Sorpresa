@@ -1,0 +1,12 @@
+bushi bushi_anim
+jaspe jaspe_anim
+sevora sevora_anim
+pomona pomona_anim
+wyrex wyrex_anim
+peipo peipo_anim
+orion orion_anim
+ayew ayew_anim
+paira paira3_anim
+jess jess_anim
+lodon lodon_anim
+ogul ogul_anim
