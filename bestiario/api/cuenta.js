@@ -99,12 +99,16 @@ const OPS = {
   async register({ name, token, profile }) {
     if (!validName(name)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números');
     if (!token || String(token).length < 20) throw new Err(400, 'Falta el token');
-    const old = await store.read(pathOf(name));
-    if (old && old.created >= EPOCH) throw new Err(409, 'Ese nombre ya está en uso');
     const code = await claimTag(name.trim());
     const u = { name: name.trim(), code, codeV: CODE_V, tokenHash: hash(token), created: Date.now(), profile: cleanProfile(profile), friends: [], requests: [], sent: [] };
-    // nombre libre (nuevo, de antes de un reinicio o de una cuenta borrada): se guarda encima de lo que hubiera
-    await store.write(pathOf(name), u);
+    // 1) nombre nunca usado: se crea (atómico, nadie más puede quedárselo a la vez)
+    if (!(await store.create(pathOf(name), u))) {
+      // 2) ya hay un archivo con ese nombre: si es una cuenta actual, está en uso; si es de antes del reinicio o de una cuenta borrada, queda libre
+      let old = null;
+      for (let i = 0; i < 4 && !old; i++) { old = await store.read(pathOf(name)); if (!old) await new Promise(r => setTimeout(r, 500)); }
+      if (old && old.created >= EPOCH) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
+      await store.write(pathOf(name), u);
+    }
     return { ok: true, me: meOf(u) };
   },
   async me({ name, token }) { const u = await auth(name, token); try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); } return { ok: true, me: meOf(u) }; },
