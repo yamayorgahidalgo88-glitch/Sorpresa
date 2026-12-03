@@ -41,18 +41,12 @@ const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] 
 const pub = u => ({ name: u.name, code: u.code, profile: u.profile || {} });
 class Err extends Error { constructor(code, msg) { super(msg); this.code = code; } }
 // REINICIO de todas las cuentas: las creadas antes de este momento ya no cuentan (su nombre y su código quedan libres)
-const EPOCH = 1796232176894;
+const EPOCH = 1796320421400;   // 2º reinicio total (3-12-2026)
 async function readUser(name) { const u = await store.read(pathOf(name)); return u && u.created >= EPOCH ? u : null; }
 async function load(name) { const u = await readUser(name); if (!u) throw new Err(404, 'No hay ningún jugador con ese código'); return u; }
 async function auth(name, token) {
   let u = await readUser(name);
   if (!u) {
-    // cuenta de antes del reinicio usada desde el mismo dispositivo (mismo token): se vuelve a dar de alta sola, con código nuevo
-    const old = await store.read(pathOf(name));
-    if (old && old.tokenHash === hash(token)) {
-      u = { name: old.name, code: await claimTag(old.name), codeV: CODE_V, tokenHash: old.tokenHash, created: Date.now(), profile: old.profile || {}, friends: [], requests: [], sent: [] };
-      await store.write(pathOf(u.name), u); return u;
-    }
     throw new Err(404, 'No hay ningún jugador con ese código o nombre');
   }
   if (u.tokenHash !== hash(token)) throw new Err(403, 'Sesión no válida');

@@ -459,7 +459,7 @@ const SKINS = {
   rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2' }],
 };
 const SAVE_KEY = 'bdb_progreso_v1';
-const RESET_ID = 'r1';   // reinicio de todas las cuentas (2-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
+const RESET_ID = 'r2';   // reinicio de todas las cuentas (2-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
 const PROG = (() => {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.chars && s.epoch === RESET_ID) return s; } catch (e) { }   // progreso de antes del reinicio: se descarta
   // cuenta nueva: empieza con 6 personajes al azar (se descubren en el escenario de los focos); el resto se desbloquean jugando
@@ -865,6 +865,7 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
     let r; try { r = await api('me'); } catch (e) {
       // la cuenta no está en el servidor (cuenta muy antigua): se vuelve a registrar con el mismo nombre y el mismo token del dispositivo
       if (!/ningún jugador/i.test(e.message)) throw e;
+      if (PROG.epoch !== RESET_ID) throw e;
       const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: PROG.account.name, token: PROG.account.token, profile: myProfile() }) }).then(x => x.json());
       if (!j.ok) throw new Error(j.msg || 'No se pudo recuperar la cuenta'); r = { me: j.me };
     }
