@@ -104,3 +104,4 @@
 - 2026-12-03: Re-montaje de animaciones medido con tools/blender/medir_estiramiento.py (% de aristas que se estiran >1,5x o encogen <0,5x en ataque/súper/celebrar) y tools/blender/variantes.sh (prueba 5 variantes y elige la que menos estira). Aplicado a Jaspe (6,9→3,7 %), Wyrex (4,2→2,2), Peipo (7,4→4,2), Lodon (12,4→4,4), Ogul (7,4→3,6), Pomona (3,8→2,9), Jess, Bushi. Sevora, Orión, Ayew y Paira se quedan como estaban (eran los mejores).
 - 2026-12-03: cargas robustas: imágenes que fallan se reintentan solas (4 veces), modelos 3D que fallan se reintentan (6 veces, con espera) en vez de quedar invisibles; la moneda 3D libera su contexto WebGL (forceContextLoss) para no agotar el límite del móvil.
 - 2026-12-03: Kairo equilibrado: básico 65 (antes 80), súper a 8 básicos (antes 6), discos 15 (antes 25). Súper 150 y vida 750 sin cambios.
+- 2026-12-03: Ogul equilibrado: vida 550 (antes 420), súper a 5 básicos (antes 6).
