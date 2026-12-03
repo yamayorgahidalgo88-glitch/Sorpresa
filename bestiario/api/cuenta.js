@@ -34,7 +34,8 @@ const store = process.env.BLOB_READ_WRITE_TOKEN ? (() => {
 /* ---------- utilidades ---------- */
 const keyOf = n => String(n || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const validName = n => typeof n === 'string' && /^[\p{L}\p{N} _.-]{3,14}$/u.test(n.trim()) && n.trim() === n.replace(/\s+/g, ' ').trim();
-const pathOf = n => 'users/' + encodeURIComponent(keyOf(n)) + '.json';
+// ruta segura: el almacén no encuentra archivos con espacios o %XX en el nombre (las cuentas con espacio no se podían leer: «Dani Repp»)
+const pathOf = n => 'users/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 const hash = t => crypto.createHash('sha256').update(String(t || '')).digest('hex');
 const PUBLIC = ['avatar', 'frame', 'mastery', 'bg', 'fav', 'favLv', 'streak', 'bestStreak', 'trophies', 'clan', 'wins'];
 const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] !== undefined) o[k] = typeof p[k] === 'number' ? Math.max(0, Math.min(1e6, Math.round(p[k]))) : String(p[k]).slice(0, 40); return o; };
