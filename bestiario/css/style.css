@@ -581,20 +581,40 @@ img{-webkit-user-drag:none}
 .ava.m-plata img{filter:grayscale(1) brightness(1.2) contrast(1.15)}
 .ava.m-oro{background:radial-gradient(circle at 35% 25%,#fff4b8,#e8a917 55%,#7a4d06)}
 .ava.m-oro img{filter:sepia(1) saturate(3.6) hue-rotate(2deg) brightness(1.02) contrast(1.1)}
-.ava.m-bronce::after,.ava.m-plata::after,.ava.m-oro::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:250% 100%;animation:shine 3s linear infinite;pointer-events:none}
+.ava.m-diamante{background:radial-gradient(circle at 35% 25%,#ffffff,#8fe3ff 55%,#1f6a95)}
+.ava.m-diamante img{filter:grayscale(1) sepia(1) hue-rotate(160deg) saturate(2.6) brightness(1.15) contrast(1.1)}
+.ava.m-bronce::after,.ava.m-plata::after,.ava.m-oro::after,.ava.m-diamante::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:250% 100%;animation:shine 3s linear infinite;pointer-events:none}
 @keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
 .afr{position:relative;width:100%;height:100%;container-type:inline-size;border-radius:16%;border:2px solid var(--ink)}
 .afr>.ava{position:absolute;inset:14%;width:auto;height:auto;border-width:2px}
-.afr-nombre{background:#16142e}
 .afr-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .afr-svg text{font-weight:400;letter-spacing:.3px}
-.afr-oro{background:linear-gradient(135deg,#fff3a8,#e0a012 30%,#fff0a0 50%,#b67a08 75%,#ffe27a)}
 .afr-diamante{background:linear-gradient(135deg,#f2feff,#8fe3ff 25%,#ffffff 45%,#5fc0f0 65%,#e6fbff 85%,#9fe7ff);box-shadow:inset 0 0 6cqw rgba(255,255,255,.8)}
 .afr-diamante::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 20% 15%,#fff 0 2%,transparent 3%),radial-gradient(circle at 80% 30%,#fff 0 1.6%,transparent 2.6%),radial-gradient(circle at 70% 85%,#fff 0 2%,transparent 3%);animation:sparkle 1.6s ease-in-out infinite alternate;pointer-events:none}
 @keyframes sparkle{from{opacity:.25}to{opacity:1}}
-.afr-oro>.ava,.afr-diamante>.ava{inset:9% 9% 20% 9%}
+.afr-diamante>.ava{inset:9% 9% 20% 9%}
 .afr-eng{position:absolute;left:0;right:0;bottom:3%;text-align:center;font:400 9cqw/1 'Lilita One',system-ui;letter-spacing:.5cqw;color:#7a4d06;text-shadow:0 .6cqw 0 rgba(255,255,255,.65),0 -.4cqw 0 rgba(60,30,0,.5);white-space:nowrap;overflow:hidden}
 .afr-diamante .afr-eng{color:#1f6a95;text-shadow:0 .6cqw 0 rgba(255,255,255,.9),0 -.4cqw 0 rgba(0,40,80,.45)}
+/* marcos de imagen (bronce, plata, oro) estilo dibujo */
+.afr-img{border:0;border-radius:0;background:none}
+.afr-img::before{content:'';position:absolute;inset:0;background:center/100% 100% no-repeat;z-index:2;pointer-events:none;filter:drop-shadow(0 .8cqw 0 rgba(0,0,0,.35))}
+.afr-img>.ava{z-index:1;border:0;border-radius:2%}
+.afr-img .afr-eng{z-index:3;font-size:9.6cqw;left:19%;right:19%;overflow:hidden;text-overflow:clip}
+.afr-bronce::before{background-image:url(../assets/marcos/bronce.webp)}
+.afr-bronce>.ava{inset:15.5% 17% 20% 16.5%}
+.afr-bronce .afr-eng{bottom:7.5%;color:#fff1de;text-shadow:0 .5cqw 0 #5a2a0c,0 0 1.2cqw #5a2a0c}
+.afr-plata::before{background-image:url(../assets/marcos/plata.webp)}
+.afr-plata>.ava{inset:21% 18.5% 18.5% 18.5%}
+.afr-plata .afr-eng{bottom:9.5%;color:#fff;text-shadow:0 .5cqw 0 #3d4757,0 0 1.2cqw #3d4757}
+.afr-oro::before{background-image:url(../assets/marcos/oro.webp)}
+.afr-oro>.ava{inset:20% 18% 22.5% 18.8%}
+.afr-oro .afr-eng{bottom:8.5%;color:#fff8d6;text-shadow:0 .5cqw 0 #7a4d06,0 0 1.2cqw #7a4d06}
+/* marco de neón (nivel 10): rótulo luminoso con el nombre */
+.afr-nombre{--neon:#ff2bd6;--neon2:#2ff3ff;border:.9cqw solid #05040d;border-radius:12%;background:radial-gradient(circle at 50% 40%,#1d1a3e,#08071a 75%);box-shadow:inset 0 0 0 2.2cqw #0e0c24}
+.afr-nombre::before{content:'';position:absolute;inset:5.5%;border-radius:9%;border:1.6cqw solid #fff;box-shadow:0 0 1.2cqw var(--neon),0 0 3.5cqw var(--neon),inset 0 0 1.2cqw var(--neon),inset 0 0 3cqw var(--neon);border-color:#ffb8f2;animation:neonbuzz 4s linear infinite;pointer-events:none;z-index:2}
+.afr-nombre>.ava{inset:13% 13% 27% 13%;border:0;border-radius:6%;z-index:1;box-shadow:0 0 2.5cqw var(--neon)}
+.afr-neon{position:absolute;left:6%;right:6%;bottom:8%;text-align:center;font:400 10.5cqw/1 'Lilita One',system-ui;letter-spacing:.6cqw;white-space:nowrap;overflow:hidden;z-index:3;color:#d8fdff;text-shadow:0 0 .6cqw var(--neon2),0 0 1.8cqw var(--neon2),0 0 4cqw var(--neon2),0 0 7cqw var(--neon2);animation:neonbuzz 4s linear infinite .7s}
+@keyframes neonbuzz{0%,18%,22%,60%,63%,100%{opacity:1}20%,61.5%{opacity:.45}}
 /* ventana de maestría */
 .mastbtn{width:100%;font-size:19px;padding:9px;margin-bottom:10px;display:flex;justify-content:center;align-items:center;gap:8px}
 .mastbtn small{display:inline;font-size:14px;margin:0}
@@ -616,12 +636,6 @@ img{-webkit-user-drag:none}
 .mrank{font-size:4.6cqw}
 .mrank.r-madera{color:#d9a066}.mrank.r-bronce{color:#e0915a}.mrank.r-plata{color:#e6edf5}.mrank.r-oro{color:#ffd84a}
 .mrank.r-as{background:linear-gradient(90deg,#ff5a5a,#ffd84a,#5affb0,#5ac8ff,#d45aff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 .3cqw 0 var(--ink))}
-.afr-bronce{background:linear-gradient(135deg,#ffd2a1,#b8692f 30%,#f0b37a 50%,#7a3f17 75%,#e0a070)}
-.afr-bronce>.ava{inset:9% 9% 20% 9%}
-.afr-bronce .afr-eng{color:#5a2a0c;text-shadow:0 .6cqw 0 rgba(255,220,190,.6),0 -.4cqw 0 rgba(40,15,0,.5)}
-.afr-plata{background:linear-gradient(135deg,#ffffff,#aeb8c6 30%,#f4f7fb 50%,#6d7889 75%,#dfe5ee)}
-.afr-plata>.ava{inset:9% 9% 20% 9%}
-.afr-plata .afr-eng{color:#3d4757;text-shadow:0 .6cqw 0 rgba(255,255,255,.8),0 -.4cqw 0 rgba(20,25,35,.45)}
 .pftitle{position:absolute;left:52%;width:45%;top:29.6%;text-align:center;font-size:3.6cqw;color:#ffd84a;-webkit-text-stroke:.8cqw var(--ink);paint-order:stroke fill;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* foto y marco junto al nombre en la partida */
 .hava{width:34px;height:34px;flex:none;display:block}
