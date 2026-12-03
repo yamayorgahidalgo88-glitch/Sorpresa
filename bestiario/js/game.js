@@ -651,7 +651,7 @@ const MASTERY = [
   { lv: 10, items: [['marco', 'nombre', 'Marco con su nombre'], ['maestria', '', 'Maestría']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook' };
+const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato' };
 const masteryName = t => MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, nombre: 10, plata: 8, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -848,7 +848,7 @@ function renderFriends() {
   const row = (n, btns, dot) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${dot ? `<i class="dot${ON[n] ? ' on' : ''}" title="${ON[n] ? 'Conectado' : 'Desconectado'}"></i>` : ''}${n}</b><span>${btns}</span></div>`;
   $('#frReqBox').classList.toggle('hide', !FR.requests.length);
   $('#frReq').innerHTML = FR.requests.map(n => row(n, '<button class="btn green frok">Aceptar</button><button class="btn red frno">✕</button>')).join('');
-  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>⚔️ Batalla</button><button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Invita a alguien por su nombre!</p>';
+  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>⚔️ Batalla</button><button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
   $('#frSentBox').classList.toggle('hide', !FR.sent.length);
   $('#frSent').innerHTML = FR.sent.map(n => row(n, '<small>Pendiente</small>')).join('');
   const nameOf = b => b.closest('.frrow').dataset.n;
@@ -962,7 +962,17 @@ async function inviteFriend(n) {
   frMsg(r && r.t === 'busy' ? n + ' está en otra partida' : n + ' no ha recibido la invitación', true);
 }
 async function refreshFriends() { if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
-$('#frInvite').onclick = () => { const n = $('#frName').value.trim(); if (!n) return frMsg('Escribe el código de tu amigo', true); frDo('invite', { to: n }).then(() => { $('#frName').value = ''; }); };
+// buscar por código: primero aparece el jugador encontrado (foto, nombre y código) y desde ahí se le invita
+$('#frInvite').onclick = async () => {
+  const n = $('#frName').value.trim(); if (!n) return frMsg('Escribe el código de tu amigo', true);
+  sfx.click(); frMsg('Buscando…'); $('#frFound').innerHTML = '';
+  try {
+    const { user } = await api('find', { to: n }); frMsg('');
+    const pr = user.profile || {}, already = FR.friends.includes(user.name), sent = FR.sent.includes(user.name);
+    $('#frFound').innerHTML = `<div class="frrow frfound"><span class="frfa">${avatarHtml(pr.avatar, pr.frame)}</span><b class="o">${user.name}<small>#${user.code || ''}</small></b><span>${already ? '<small>Ya sois amigos</small>' : sent ? '<small>Pendiente</small>' : '<button class="btn green" id="frSend">Invitar</button>'}</span></div>`;
+    const b = $('#frSend'); if (b) b.onclick = () => frDo('invite', { to: user.code || user.name }).then(() => { $('#frName').value = ''; $('#frFound').innerHTML = ''; });
+  } catch (e) { frMsg(e.message, true); }
+};
 $('#frName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#frInvite').click(); });
 
 /* =========================================================

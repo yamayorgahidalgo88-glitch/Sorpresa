@@ -57,18 +57,31 @@ async function claimTag(name) {   // reserva un código libre para ese nombre
   }
   throw new Err(500, 'No se pudo generar el código');
 }
-async function ensureCode(u) { if (!u.code) { u.code = await claimTag(u.name); await store.write(pathOf(u.name), u); } return u.code; }
+// CÓDIGOS v2 (3-12-2026): todas las cuentas reciben un código nuevo y se comprueba que el buscador (tags/<código>.json) lo tiene
+const CODE_V = 2;
+async function ensureCode(u) {
+  let ok = u.code && u.codeV === CODE_V;
+  if (ok) { const t = await store.read(tagPath(u.code)); ok = !!(t && keyOf(t.name) === keyOf(u.name)); if (!ok && !t) ok = await store.create(tagPath(u.code), { name: u.name }); }
+  if (!ok) {
+    const oldc = u.code; u.code = await claimTag(u.name); u.codeV = CODE_V; await store.write(pathOf(u.name), u);
+    if (oldc && oldc !== u.code) { const t = await store.read(tagPath(oldc)); if (t && keyOf(t.name) === keyOf(u.name)) await store.remove(tagPath(oldc)); }
+  }
+  return u.code;
+}
 async function resolve(to) {   // acepta el código (con o sin #) o, si no, el nombre
   const c = normTag(to);
-  if (isTag(c)) { const t = await store.read(tagPath(c)); if (t && t.name) { const u = await readUser(t.name); if (u && u.code === c) return u; } }
+  if (isTag(c)) for (let i = 0; i < 2; i++) {   // un reintento por si el índice tarda en verse
+    const t = await store.read(tagPath(c)); if (t && t.name) { const u = await readUser(t.name); if (u && u.code === c) return u; }
+    if (i === 0) await new Promise(r => setTimeout(r, 700));
+  }
   const u = await readUser(to); if (u) return u;
   throw new Err(404, isTag(c) ? `No hay ningún jugador con el código #${c}. Si tu amigo creó la cuenta antes del reinicio, tiene que abrir el juego otra vez para tener su código nuevo.` : 'No hay ningún jugador con ese código o nombre');
 }
 const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {} });   // codes: código de cada amigo (para ver si está conectado y invitarle)
 async function fillCodes(u) {   // guarda el código de cada amigo en tu ficha (los amigos antiguos no lo tenían)
   let ch = false; u.fc = u.fc || {};
-  for (const n of u.friends) if (!u.fc[n]) { try { const f = await load(n); u.fc[n] = await ensureCode(f); ch = true; } catch (e) { } }
-  if (ch) await store.write(pathOf(u.name), u);
+  for (const n of u.friends) if (!u.fc[n] || u.fcV !== CODE_V) { try { const f = await load(n); u.fc[n] = await ensureCode(f); ch = true; } catch (e) { } }
+  if (ch || u.fcV !== CODE_V) { u.fcV = CODE_V; await store.write(pathOf(u.name), u); }
 }
 const uniq = a => [...new Set(a)];
 const same = (a, b) => keyOf(a) === keyOf(b);
@@ -82,13 +95,14 @@ const OPS = {
     const old = await store.read(pathOf(name));
     if (old && old.created >= EPOCH) throw new Err(409, 'Ese nombre ya está en uso');
     const code = await claimTag(name.trim());
-    const u = { name: name.trim(), code, tokenHash: hash(token), created: Date.now(), profile: cleanProfile(profile), friends: [], requests: [], sent: [] };
+    const u = { name: name.trim(), code, codeV: CODE_V, tokenHash: hash(token), created: Date.now(), profile: cleanProfile(profile), friends: [], requests: [], sent: [] };
     if (old) await store.write(pathOf(name), u);   // cuenta de antes del reinicio: se sustituye
     else if (!(await store.create(pathOf(name), u))) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
     return { ok: true, me: meOf(u) };
   },
   async me({ name, token }) { const u = await auth(name, token); try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); } return { ok: true, me: meOf(u) }; },
   async save({ name, token, profile }) { const u = await auth(name, token); u.profile = cleanProfile(profile); await store.write(pathOf(u.name), u); return { ok: true }; },
+  async find({ name, token, to }) { await auth(name, token); const u = await resolve(to); return { ok: true, user: pub(u) }; },
   async invite({ name, token, to }) {
     const u = await auth(name, token);
     const t = await resolve(to);

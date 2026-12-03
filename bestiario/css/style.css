@@ -802,3 +802,4 @@ img{-webkit-user-drag:none}
 .cuprev-txt b{font-size:20px;color:#fff;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cuprev-txt small{font-size:14px;color:#ffd84a}
 .cuprev-txt span{font:600 11px system-ui,sans-serif;color:#cfc8f5}
+#frFound .frfound{background:rgba(255,255,255,.08);border-radius:12px;padding:8px;margin:6px 0}.frfa{width:46px;height:46px;flex:none;display:block}.frfound b{flex:1;margin-left:8px}.frfound b small{display:block;font:600 12px system-ui;color:#ffd84a;-webkit-text-stroke:0}
