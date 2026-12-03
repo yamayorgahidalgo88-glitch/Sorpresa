@@ -48,7 +48,7 @@ async function auth(name, token) { const u = await load(name); if (u.tokenHash !
 /* Código único de jugador (como las etiquetas de Brawl Stars): 8 caracteres del alfabeto 0289PYLQGRJCUV (sin letras que se confundan). Índice: tags/<código>.json */
 const TAGCH = '0289PYLQGRJCUV';
 const tagPath = c => 'tags/' + c + '.json';
-const normTag = t => String(t || '').toUpperCase().replace(/[\s#-]/g, '').replace(/O/g, '0');
+const normTag = t => String(t || '').toUpperCase().replace(/[\s#._-]/g, '').replace(/O/g, '0').replace(/B/g, '8').replace(/Z/g, '2').replace(/D/g, '0');   // letras que se confunden
 const isTag = t => /^[0289PYLQGRJCUV]{5,10}$/.test(t);
 async function claimTag(name) {   // reserva un código libre para ese nombre
   for (let i = 0; i < 30; i++) {
@@ -61,7 +61,8 @@ async function ensureCode(u) { if (!u.code) { u.code = await claimTag(u.name); a
 async function resolve(to) {   // acepta el código (con o sin #) o, si no, el nombre
   const c = normTag(to);
   if (isTag(c)) { const t = await store.read(tagPath(c)); if (t && t.name) { const u = await readUser(t.name); if (u && u.code === c) return u; } }
-  return load(to);
+  const u = await readUser(to); if (u) return u;
+  throw new Err(404, isTag(c) ? `No hay ningún jugador con el código #${c}. Si tu amigo creó la cuenta antes del reinicio, tiene que abrir el juego otra vez para tener su código nuevo.` : 'No hay ningún jugador con ese código o nombre');
 }
 const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {} });   // codes: código de cada amigo (para ver si está conectado y invitarle)
 async function fillCodes(u) {   // guarda el código de cada amigo en tu ficha (los amigos antiguos no lo tenían)
