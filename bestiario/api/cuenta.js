@@ -44,7 +44,20 @@ class Err extends Error { constructor(code, msg) { super(msg); this.code = code;
 const EPOCH = 1796232176894;
 async function readUser(name) { const u = await store.read(pathOf(name)); return u && u.created >= EPOCH ? u : null; }
 async function load(name) { const u = await readUser(name); if (!u) throw new Err(404, 'No hay ningún jugador con ese código'); return u; }
-async function auth(name, token) { const u = await load(name); if (u.tokenHash !== hash(token)) throw new Err(403, 'Sesión no válida'); return u; }
+async function auth(name, token) {
+  let u = await readUser(name);
+  if (!u) {
+    // cuenta de antes del reinicio usada desde el mismo dispositivo (mismo token): se vuelve a dar de alta sola, con código nuevo
+    const old = await store.read(pathOf(name));
+    if (old && old.tokenHash === hash(token)) {
+      u = { name: old.name, code: await claimTag(old.name), codeV: CODE_V, tokenHash: old.tokenHash, created: Date.now(), profile: old.profile || {}, friends: [], requests: [], sent: [] };
+      await store.write(pathOf(u.name), u); return u;
+    }
+    throw new Err(404, 'No hay ningún jugador con ese código o nombre');
+  }
+  if (u.tokenHash !== hash(token)) throw new Err(403, 'Sesión no válida');
+  return u;
+}
 /* Código único de jugador (como las etiquetas de Brawl Stars): 8 caracteres del alfabeto 0289PYLQGRJCUV (sin letras que se confundan). Índice: tags/<código>.json */
 const TAGCH = '0289PYLQGRJCUV';
 const tagPath = c => 'tags/' + c + '.json';
