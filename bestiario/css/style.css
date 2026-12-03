@@ -803,3 +803,9 @@ img{-webkit-user-drag:none}
 .cuprev-txt small{font-size:14px;color:#ffd84a}
 .cuprev-txt span{font:600 11px system-ui,sans-serif;color:#cfc8f5}
 #frFound .frfound{background:rgba(255,255,255,.08);border-radius:12px;padding:8px;margin:6px 0}.frfa{width:46px;height:46px;flex:none;display:block}.frfound b{flex:1;margin-left:8px}.frfound b small{display:block;font:600 12px system-ui;color:#ffd84a;-webkit-text-stroke:0}
+/* mazos: arrastrar una carta encima de otra del mazo */
+.dragghost{position:fixed;z-index:200;pointer-events:none;transform:translate(-50%,-55%) scale(1.08) rotate(-4deg);box-shadow:0 12px 26px rgba(0,0,0,.55);opacity:.95}
+#dcoll .dcard.dragging{opacity:.35}
+#dslots .dropon{outline:4px solid #ffd84a;outline-offset:2px;transform:scale(1.06);border-radius:12px}
+body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
+#dcoll .dcard{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:pan-y}

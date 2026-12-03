@@ -619,9 +619,44 @@ function renderDecks() {
       if (el.classList.contains('dslot')) deck.push(swapT); else deck[deck.indexOf(el.dataset.t)] = swapT;
       sfx.merge(); swapT = null; saveProg(); renderDecks();
     });
-  } else document.querySelectorAll('#dslots .dcard').forEach(el => el.onclick = () => { decksScroll = $('#decks').scrollTop; sfx.click(); openDetail(el.dataset.t, true); });
+  } else document.querySelectorAll('#dslots .dcard').forEach(el => el.onclick = () => { sfx.click(); deck.splice(deck.indexOf(el.dataset.t), 1); saveProg(); renderDecks(); });   // tocar una del mazo: sale del mazo
   // tocar una carta abre su ficha (estadísticas, 3D…); desde ahí, «Usar» la mete en el mazo
-  document.querySelectorAll('#dcoll .dcard').forEach(el => el.onclick = () => { swapT = null; decksScroll = $('#decks').scrollTop; sfx.click(); openDetail(el.dataset.t, true); });
+  document.querySelectorAll('#dcoll .dcard').forEach(el => {
+    el.onclick = () => { if (el.dataset.dragged) { delete el.dataset.dragged; return; } swapT = null; decksScroll = $('#decks').scrollTop; sfx.click(); openDetail(el.dataset.t, true); };
+    if (owns(el.dataset.t) && !deck.includes(el.dataset.t)) dragToDeck(el, deck);
+  });
+}
+// mantener pulsada una carta de abajo y arrastrarla encima de una del mazo (o de un hueco): al soltar se cambian
+function dragToDeck(el, deck) {
+  let hold = null, ghost = null, sx = 0, sy = 0, over = null, auto = null, lastX = 0, lastY = 0;
+  const target = (x, y) => { const e = document.elementFromPoint(x, y); return e && e.closest('#dslots .dcard, #dslots .dslot'); };
+  const end = () => { clearTimeout(hold); hold = null; clearInterval(auto); auto = null; over && over.classList.remove('dropon'); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); };
+  const move = e => {
+    if (!ghost) { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) end(); return; }   // si se mueve antes de tiempo, es un desplazamiento normal
+    e.preventDefault(); ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+    // cerca del borde de arriba / abajo, la lista se desplaza sola (el mazo está arriba)
+    lastY = e.clientY; lastX = e.clientX; if (!auto) auto = setInterval(() => { const sc = $('#decks'), d = lastY < 150 ? -14 : lastY > innerHeight - 170 ? 14 : 0; if (d) { sc.scrollTop += d; const t = target(lastX, lastY); if (t !== over) { over && over.classList.remove('dropon'); over = t; over && over.classList.add('dropon'); } } }, 16);
+    const t = target(e.clientX, e.clientY); if (t !== over) { over && over.classList.remove('dropon'); over = t; over && over.classList.add('dropon'); }
+  };
+  const up = e => {
+    end();
+    if (!ghost) return;
+    const t = target(e.clientX, e.clientY); ghost.remove(); ghost = null; el.classList.remove('dragging'); el.dataset.dragged = 1; setTimeout(() => delete el.dataset.dragged, 50);
+    document.body.classList.remove('nodrag');
+    if (!t) { sfx.no(); return; }
+    if (t.classList.contains('dslot')) deck.push(el.dataset.t); else deck[deck.indexOf(t.dataset.t)] = el.dataset.t;
+    sfx.merge(); saveProg(); renderDecks();
+  };
+  el.addEventListener('pointerdown', e => {
+    sx = e.clientX; sy = e.clientY;
+    document.addEventListener('pointermove', move, { passive: false }); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    hold = setTimeout(() => {   // tras mantener pulsado: la carta se "levanta" y se puede arrastrar
+      const r = el.getBoundingClientRect(); ghost = el.cloneNode(true); ghost.className += ' dragghost'; ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px';
+      ghost.style.left = sx + 'px'; ghost.style.top = sy + 'px'; document.body.appendChild(ghost); el.classList.add('dragging'); document.body.classList.add('nodrag');
+      sfx.click(); if (navigator.vibrate) try { navigator.vibrate(30); } catch (x) { }
+    }, 380);
+  });
+  el.addEventListener('contextmenu', e => e.preventDefault());
 }
 // AZAR: rellena al azar los huecos libres del mazo con personajes que tengas y no estén ya en él
 $('#dkRandom').onclick = () => {
