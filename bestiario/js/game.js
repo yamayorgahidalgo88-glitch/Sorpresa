@@ -488,6 +488,13 @@ const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 // monedas de los marcadores (inicio y tienda): la moneda 3D girando; si no hay WebGL se queda la imagen
 function coinIcons() { document.querySelectorAll('.wallet > img, .shopcoins > img').forEach(im => { const box = document.createElement('span'); box.className = 'coin3d'; im.after(box); if (mountCoin(box, { size: 96 })) im.remove(); else box.remove(); }); }
 coinIcons();
+// imágenes que no llegan a cargar (mala cobertura): se reintentan solas hasta 4 veces
+addEventListener('error', e => {
+  const im = e.target; if (!(im instanceof HTMLImageElement) || !im.src || im.src.startsWith('data:')) return;
+  const n = +(im.dataset.retry || 0); if (n >= 4) return; im.dataset.retry = n + 1;
+  const base = im.src.replace(/([?&])rt=\d+&?/, '$1').replace(/[?&]$/, '');
+  setTimeout(() => { im.src = base + (base.includes('?') ? '&' : '?') + 'rt=' + Date.now(); }, 1200 * (n + 1));
+}, true);
 function renderWallet() { const w = $('#coinNum'); if (w) w.textContent = PROG.coins; }
 
 function rollPack() {

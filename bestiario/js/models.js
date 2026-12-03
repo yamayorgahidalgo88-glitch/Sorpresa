@@ -1039,6 +1039,7 @@ async function fetchGLB(url) {
       if (ok) return buf;
       last = `HTTP ${r.status}, ${buf.byteLength} bytes${buf.byteLength >= 12 ? ', esperados ' + dv.getUint32(8, true) : ''}, empieza por "${new TextDecoder().decode(new Uint8Array(buf, 0, Math.min(24, buf.byteLength))).replace(/[^\x20-\x7e]/g, '.')}"`;
     } catch (e) { last = e.message; }
+    await new Promise(r => setTimeout(r, 700 * (i + 1)));   // espera un poco antes de reintentar
   }
   throw new Error(url.split('/').pop() + ': descarga incompleta (' + last + ')');
 }
@@ -1092,7 +1093,7 @@ function createStatic(type) {
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
 const SKIN = { denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } } };
 const _skin = {};
-const loadSkin = type => _skin[type] || (_skin[type] = new Promise((res, rej) => _loader.load(`assets/models/${SKIN[type].file}.glb`, res, undefined, rej)));
+const loadSkin = type => _skin[type] || (_skin[type] = new Promise((res, rej) => _loader.load(`assets/models/${SKIN[type].file}.glb`, res, undefined, e => { delete _skin[type]; rej(e); })));   // si falla, la próxima vez se reintenta
 const _eyeTex = new Map();
 function eyeTexture(tex) {   // amarillo intenso → morado brillante
   if (_eyeTex.has(tex)) return _eyeTex.get(tex);
@@ -1167,7 +1168,7 @@ function createSkinned(type, skinTex = null) {
       }
     },
   };
-  loadSkin(type).then(g => {
+  const attach = g => {
     const sc = cloneSkinned(g.scene);
     sc.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.castShadow = true; ob.frustumCulled = false;
       if (cfg.eyes && ob.material.map) { const mt = ob.material; mt.userData.baseMap = mt.map; mt.userData.eyeMap = eyeTexture(mt.map); } } });
@@ -1206,7 +1207,9 @@ function createSkinned(type, skinTex = null) {
       if (a2.idle) a2.idle.time = acts.idle.time;
       alt = { sc: s2, mixer: m2, acts: a2, one: null }; rig.flashK = -1; rig.flash(0);
     }, undefined, e => console.error('modelo alternativo', type, e));
-  }).catch(e => console.error('modelo animado', type, e));
+  };
+  // si la descarga falla (mala cobertura), se vuelve a intentar sola unas cuantas veces en vez de quedarse invisible
+  let tries = 0; const go = () => loadSkin(type).then(attach).catch(e => { console.error('modelo animado', type, e); if (++tries < 6) setTimeout(go, 2500 * tries); }); go();
   const _h = new THREE.Vector3(), _t = new THREE.Vector3(), _d = new THREE.Vector3(), _q = new THREE.Quaternion(), X1 = new THREE.Vector3(1, 0, 0);
   function updateTongue(dt) {
     const T = tongue; if (T.t < 0) return;
@@ -1363,6 +1366,6 @@ export function mountCoin(el, o = {}) {
   }, undefined, e => console.error('moneda', e));
   const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent) return; const t = (performance.now() - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); };
   loop();
-  return () => { alive = false; cancelAnimationFrame(raf); r.dispose(); r.domElement.remove(); };
+  return () => { alive = false; cancelAnimationFrame(raf); r.dispose(); try { r.forceContextLoss(); } catch (e) { } r.domElement.remove(); };   // libera el contexto WebGL (el móvil solo admite unos pocos)
 }
 export { THREE };
