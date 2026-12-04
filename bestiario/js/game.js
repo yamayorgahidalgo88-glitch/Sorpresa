@@ -96,10 +96,15 @@ const CHARS = {
     abilName: 'Puño del templo', desc: 'Súper (se carga con 6 básicos): abre los ojos y le rodea un aura amarilla. Bajo el rival más cercano, esté donde esté, aparece un círculo sagrado de 2×2 casillas y a los 0,3 segundos sale de él un puño que golpea hacia arriba a todos los rivales que sigan dentro. Daño alto (150).',
     lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 15 de daño cada disco.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 790, atk: 78, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
-    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (78 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar.',
+  clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 790, atk: 40, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
+    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (40 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar.',
     abilName: 'Tanda dorada', desc: 'Súper (se carga con 6 golpes de martillo): la siguiente tanda son martillos dorados que, además del daño, aturden al rival 0,4 segundos.',
     lv: ['Desbloquea el súper: Tanda dorada (los martillos aturden 0,4 s).', 'Hace malabares con 5 martillos y los lanza cada 0,25 s. La tanda dorada son los 5 siguientes, pero se carga con 10 golpes.', 'La tanda dorada lleva un martillo de diamante (120 de daño, no aturde). Al recuperar los martillos cura un 10%.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  fix: { name: 'Fix', cost: 2, role: 'Pirotécnico', color: '#ff7a2e', hp: 550, atk: 55, range: 5, as: 0.7, ms: 0.75, abil: 'super', charge: 7,
+    atkName: 'Fuegos artificiales', atkDesc: 'su básico cambia con el nivel. Nivel 1: cohete rojo a 5 casillas (55 de daño, cada 0,7 s) contra el rival más lejano que tenga a tiro.',
+    abilName: 'Traca final', desc: 'Súper (se carga con 7 básicos). Nivel 1: lanza 3 cohetes rojos a la vez a rivales distintos.',
+    lv: ['Cohete rojo: alcance 5, 55 de daño cada 0,7 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Cohete azul: alcance 2, 30 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Fuego artificial morado: alcance 3, 50 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rebotes). Súper: el siguiente aturde 2 s a todos los que golpee.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
@@ -122,7 +127,7 @@ const PACE = 1, MOVE_PACE = 1.35;   // PACE: las recargas son exactamente las de
 const LVL_MULT = [0, 1, 1.3, 1.6], LVL_SCALE = [0, 0.66, 0.71, 0.77];
 const FRONT_ROLES = ['Tanque', 'Luchador', 'Defensor', 'Asesino', 'Pistolera'];
 const PAIRA_MIN = .25;
-const rangeOf = (type, L) => { const d = CHARS[type] || SUMMONS[type]; return d.range + (L >= 2 && (type === 'bolab' || type === 'jess') ? 1 : 0) + (L >= 2 && type === 'sevora' ? 2 : 0); };
+const rangeOf = (type, L) => { const d = CHARS[type] || SUMMONS[type]; if (type === 'fix') return [5, 2, 3][clamp(L || 1, 1, 3) - 1]; return d.range + (L >= 2 && (type === 'bolab' || type === 'jess') ? 1 : 0) + (L >= 2 && type === 'sevora' ? 2 : 0); };
 const rangeTxt = (d, r) => d.cone ? `3×${r}` : r === 1 ? 'Melé' : r;
 const rangeTag = (d, r) => d.cone ? 'Corta distancia' : r === 1 ? 'Cuerpo a cuerpo' : 'A distancia';
 const paceTxt = d => +(d.as * PACE).toFixed(2) + 's';
@@ -277,6 +282,11 @@ function drawParts() {
   fx.globalAlpha = 1; fx.globalCompositeOperation = 'lighter';
   for (const f of fxs) {
     const k = f.t / f.dur, [x, y] = gridToScreen(f.gx, f.gy), tw = tileW(f.gy);
+    if (f.img && f.up && fxReady(f.img)) {   // destello de pie (cohetes de Fix): sale de golpe y se apaga
+      const e = 1 - Math.pow(1 - k, 2.5), d = tw * f.r * 2 * (.45 + .65 * e), im = FXIMG[f.img];
+      fx.save(); fx.translate(x, y - (f.h || 0) * tw * .72); fx.rotate((f.rot || 0) * e); fx.globalAlpha = Math.min(1, k * 12) * Math.pow(1 - k, 1.2);
+      fx.drawImage(im, -d / 2, -d / 2, d, d); fx.restore(); continue;
+    }
     if (f.img && fxReady(f.img)) {   // anillo de explosión (imagen): sale rápido, se frena y se desvanece; algo inclinado como el suelo
       const e = 1 - Math.pow(1 - k, 3), sc = .3 + .78 * e, d = tw * f.r * 2 * sc, im = FXIMG[f.img];
       fx.save(); fx.translate(x, y); fx.scale(1, .72); fx.rotate((f.rot || 0) * e); fx.globalAlpha = Math.min(1, k * 14) * Math.pow(1 - k, 1.4) * .9;
@@ -335,7 +345,7 @@ function stats(u) {
   const m = LVL_MULT[u.level];
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los ciervos de Wyrex caen de un golpe
-  u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
+  u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'fix' ? [.7, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (G.state !== 'fight') u.hp = u.maxHp;
 }
 
@@ -1854,7 +1864,7 @@ function startFight() {
 function beginCombat() { return withSimRng(beginCombat0); }
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -2044,7 +2054,7 @@ function drawSummons(time) {
 }
 // imágenes de efectos (rayo y bola láser de Ogul)
 const FXIMG = {};
-for (const n of ['laser', 'bola', 'explo', 'fuego', 'disco', 'aura']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
+for (const n of ['laser', 'bola', 'explo', 'fuego', 'disco', 'aura', 'destello']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
 const fxReady = n => FXIMG[n] && FXIMG[n].complete && FXIMG[n].naturalWidth > 0;
 function drawBeams(dt) {
   for (const b of sim.beams) {
@@ -2599,6 +2609,7 @@ function attack(u, t) {
   if (u.type === 'jess') return pellets(u, t);
   if (u.type === 'sevora') return vineBite(u, t);
   if (u.type === 'osko') return bone(u, t);
+  if (u.type === 'fix') return fixBasic(u, t, u.level, u.atk);
   if (u.range <= 1 || u.def.melee) {
     u.lunge = .42; u.lungeAmp = 0;
     if (u.type === 'peipo') { sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: .14 })); schedule(.16, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: .14, flip: 1 })); }
@@ -2625,6 +2636,7 @@ function doSuper(u, t, cp = null) {
     burstAt(u.gx, u.gy, .5, '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
   }
   if (T === 'bolab') return placaje(u, { A });
+  if (T === 'fix') return fixSuper(u, t, L, A);
   if (T === 'clomny') { for (let i = 0; i < 3; i++) schedule(.12 + i * .2, () => { if (u.alive && t.alive) hammerShot(u, t, 'o', A); }); return; }
   if (T === 'orion') return orionDart(u, t, { A, L, P });
   if (T === 'tanko') return iceCube(u, { L, A });
@@ -2847,11 +2859,97 @@ function hammerShot(u, t, kind, A = u.atk) {
       if (p.p < 1) return;
       p.done = true; dropMesh(p);
       if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
-      if (kind === 'd') { damage(t, A * 120 / 78, u, 'big'); burstAt(t.gx, t.gy, .5, '#bff8ff', 14, { glow: true, spd: 1.8, up: 1.6 }); sfx.boom(); shake = Math.max(shake, 3); return; }
+      if (kind === 'd') { damage(t, A * 120 / CHARS.clomny.atk, u, 'big'); burstAt(t.gx, t.gy, .5, '#bff8ff', 14, { glow: true, spd: 1.8, up: 1.6 }); sfx.boom(); shake = Math.max(shake, 3); return; }
       damage(t, A, u); sfx.hit(); burstAt(t.gx, t.gy, .5, color, kind === 'o' ? 12 : 6, { glow: true, spd: 1.3 });
       if (kind === 'o') { if (t.alive) { t.stun = Math.max(t.stun || 0, .4); t.stunKind = 'daze'; floatText(t, '¡Aturdido!', 'sup'); } }
       else charge(u);
     } });
+}
+// Fix: el básico cambia con el nivel de estrellas. 1: cohete rojo al más lejano a tiro; 2: cohete azul que quema; 3: fuego morado por arriba que rebota de cabeza en cabeza.
+const FIX_LV = [null, { col: 'rojo', c: '#ff5a3a', dmg: 55 }, { col: 'azul', c: '#5a8cff', dmg: 30 }, { col: 'morado', c: '#c07bff', dmg: 50 }];
+const fixDestello = (v, h, r = .5) => fxs.push({ gx: v.gx, gy: v.gy, h, r, img: 'destello', up: true, rot: rand(-.6, .6), t: 0, dur: .42 });
+const _fixUp = new THREE.Vector3(0, 1, 0), _fixV = new THREE.Vector3();
+// vuelo de un cohete: de (ox,oy,oh) a la unidad t (a altura th), con arco; o.done(t) al llegar
+function fixRocket(t, ox, oy, oh, th, col, o) {
+  const len = Math.hypot(t.gx - ox, t.gy - oy) || 1, dur = o.dur || (.18 + len * .09), arc = o.arc ?? .35;
+  const mesh = createProp('fix_cohete_' + col, .26); B3.scene.add(mesh);
+  const color = FIX_LV.find(x => x && x.col === col).c;
+  let lx = ox, ly = oy, lh = oh;
+  sim.proj.push({ free: true, kind: 'rocket', mesh, color, size: .07, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: oh, p: 0,
+    upd(p, dt) {
+      p.p += dt / dur; const k = Math.min(1, p.p);
+      if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+      p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = oh + (th - oh) * k + Math.sin(Math.PI * k) * arc;
+      mesh.position.set(p.x - 2.5, p.h, 4 - p.y);
+      _fixV.set(p.x - lx, p.h - lh, -(p.y - ly)); if (_fixV.lengthSq() > 1e-8) mesh.quaternion.setFromUnitVectors(_fixUp, _fixV.normalize());
+      lx = p.x; ly = p.y; lh = p.h;
+      if (p.p < 1) return;
+      p.done = true; dropMesh(p);
+      if (t.alive && Math.hypot(t.gx - p.tgx, t.gy - p.tgy) <= .8) o.done(t);
+    } });
+}
+function fixBasic(u, t, L, A, o = {}) {
+  L = clamp(L || 1, 1, 3); const F = FIX_LV[L], k = A / CHARS.fix.atk;
+  if (L === 1 && !o.tgt) {   // al rival más lejano que tenga a tiro
+    const far = enemiesOf(u).filter(v => inRange(u, v)).sort((a, b) => manh(u, b) - manh(u, a) || a.id - b.id)[0]; if (far) t = far;
+  }
+  t = o.tgt || t; u.faceT = t;
+  schedule(o.delay ?? .2, () => {
+    if (!u.alive || !t.alive) return;
+    sfx.shoot();
+    if (L === 3) return fixRocket(t, u.gx, u.gy, 1, 1.05, F.col, { arc: 1.5, dur: .55, done: v => fixBounce(u, v, F.dmg * k, o.stun || 0, 3, new Set([v]), !o.noCharge) });
+    fixRocket(t, u.gx, u.gy, .75, .55, F.col, { arc: L === 1 ? .5 : .25, done: v => {
+      damage(v, F.dmg * k, u); sfx.hit(); fixDestello(v, .55, .45); burstAt(v.gx, v.gy, .55, F.c, 8, { glow: true, spd: 1.4 });
+      if (!o.noCharge) charge(u);
+      if (L === 2 && v.alive) fixBurn(u, v, 15 * k, o.boom ? 20 * k : 0);
+    } });
+  });
+}
+// golpe de cabeza del fuego morado y rebote al rival más cercano a 1 casilla (hasta 3 rebotes)
+function fixBounce(u, v, dmg, stun, left, hit, chg) {
+  if (!v.alive) return;
+  damage(v, dmg, u); sfx.hit(); fixDestello(v, 1.05, .4); burstAt(v.gx, v.gy, 1.05, '#c07bff', 8, { glow: true, spd: 1.2, up: 2.4 });
+  if (chg && u.alive) charge(u);
+  if (stun && v.alive) { v.stun = Math.max(v.stun || 0, stun); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); }
+  if (left <= 0) return;
+  const nx = enemiesOf(u).filter(w => !hit.has(w) && cheb(v, w) <= 1).sort((a, b) => manh(v, a) - manh(v, b) || a.id - b.id)[0];
+  if (!nx) return;
+  hit.add(nx);
+  fixRocket(nx, v.gx, v.gy, 1.05, 1.05, 'morado', { arc: .7, dur: .32, done: w => fixBounce(u, w, dmg, stun, left - 1, hit, false) });
+}
+// quemadura del cohete azul: 2,5 s, 15 cada 0,5 s; no se acumula (se renueva). boom: al acabar explota (súper)
+function fixBurn(u, v, dmg, boom) {
+  const b = v.burn;
+  if (b) { b.t = 2.5; b.dmg = Math.max(b.dmg, dmg); b.boom = Math.max(b.boom, boom); b.src = u; return; }
+  v.burn = { t: 2.5, tick: .5, dmg, boom, src: u };
+  floatText(v, '¡Quemado!', 'sup');
+}
+function fixBurns(dt) {
+  for (const v of units) {
+    const b = v.burn; if (!b) continue;
+    if (!v.alive) { v.burn = null; continue; }
+    if (Math.random() < dt * 14) burstAt(v.gx + rand(-.15, .15), v.gy, rand(.2, .7), pick(['#ff8a2a', '#ffcf3a', '#5a8cff']), 1, { spd: .3, up: 1.2, g: -2, life: .45, glow: true });
+    b.t -= dt; b.tick -= dt;
+    if (b.tick <= 1e-6) { b.tick += .5; damage(v, b.dmg, b.src); }
+    if (b.t > 1e-6) continue;
+    v.burn = null;
+    if (b.boom) {   // explosión del súper: al rival y a los que estén justo a su izquierda o derecha
+      fixDestello(v, .5, .7); sfx.boom(); shake = Math.max(shake, 3);
+      fxs.push({ gx: v.gx, gy: v.gy, r: 1.4, color: '#5a8cff', t: 0, dur: .45 });
+      for (const w of units) if (w.alive && w.team === v.team && w.r === v.r && Math.abs(w.c - v.c) <= 1) { damage(w, b.boom, b.src, 'big'); burstAt(w.gx, w.gy, .5, '#8fb4ff', 10, { glow: true, spd: 1.6 }); }
+    }
+  }
+}
+function fixSuper(u, t, L, A) {
+  L = clamp(L || 1, 1, 3);
+  if (L === 1) {   // 3 cohetes a la vez a rivales distintos (los más lejanos a tiro)
+    const inR = enemiesOf(u).filter(v => inRange(u, v)).sort((a, b) => manh(u, b) - manh(u, a) || a.id - b.id);
+    const list = inR.length ? inR : [t];
+    for (let i = 0; i < 3; i++) fixBasic(u, t, 1, A, { tgt: list[i % list.length], delay: .2 + i * .06, noCharge: true });
+    return;
+  }
+  if (L === 2) return fixBasic(u, t, 2, A, { boom: true, noCharge: true });
+  fixBasic(u, t, 3, A, { stun: 2, noCharge: true });
 }
 function rixUpdate(u, dt) {
   const R = u.rx || (u.rx = { st: 'ready', t: 0, bone: null });
@@ -2940,7 +3038,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;

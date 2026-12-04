@@ -144,9 +144,14 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Mucha vida y llega a cualquier rival con hueso+placaje (95 cada ciclo), muerde fuerte de cerca; su súper no hace daño.
 
 ## Clomny — coste 5, vida 790, valoración: Normal
-- Básico: malabares con 3 martillos; los lanza uno a uno (78 cada uno, alcance 2 casillas, 0,4 s entre martillos). Sin martillos tarda 1,1 s en recuperarlos y cura un 5 % a un aliado al azar.
+- Básico: malabares con 3 martillos; los lanza uno a uno (40 cada uno, alcance 2 casillas, 0,4 s entre martillos). Sin martillos tarda 1,1 s en recuperarlos y cura un 5 % a un aliado al azar.
 - Súper: Tanda dorada (pasivo), se carga con 6 golpes de martillo: la tanda siguiente son martillos dorados que además aturden 0,4 s.
 - Habilidad: Sí (la cura al recuperar los martillos)
 - Niveles: N1 Desbloquea el súper. | N2 5 martillos, 0,25 s entre martillos; la tanda dorada son los 5 y se carga con 10 golpes. | N3 La tanda dorada lleva un martillo de diamante (120, no aturde); cura un 10 %.
 - Notas: Payasa. Maestría «Que empiece el show». Los dorados y el de diamante no cargan el súper.
 - Por qué la valoración: mucho daño mientras tiene martillos y cura, pero cuesta 5 y se para 1,1 s en cada recarga.
+
+## Fix — coste 2, vida 550, valoración: Normal
+- Básico según nivel de estrellas: N1 cohete rojo (alcance 5, 55, cada 0,7 s, al más lejano a tiro) | N2 cohete azul (alcance 2, 30, cada 1 s, quema 2,5 s: 15 cada 0,5 s, no se acumula) | N3 fuego morado (alcance 3, 50, cada 1,2 s, por arriba al más cercano, rebota de cabeza a rivales a 1 casilla, máx. 3 rebotes).
+- Súper (7 básicos): N1 3 cohetes a rivales distintos | N2 cohete azul cuya quemadura acaba en explosión de 20 al rival y a izq./der. | N3 fuego morado que aturde 2 s a todos los que golpee.
+- Habilidad: No. Notas: pirotécnico; destello al golpear (assets/fx/destello.webp); cohetes fix_cohete_{rojo,azul,morado}.glb.
