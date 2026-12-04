@@ -14,6 +14,7 @@
 
 export const SOBRE_CONFIG = {
   imagen: new URL('../assets/sobre.png', import.meta.url).href,
+  fondo: new URL('../assets/fondo_sobre.webp', import.meta.url).href,   // bosque de noche con el tronco donde se apoya el sobre
   firstScratchDelay: 250,    // ms tras el toque
   timeBetweenScratches: 750, // ms entre zarpazos
   slashDuration: 140,        // ms que tarda en dibujarse cada zarpazo
@@ -37,23 +38,26 @@ const W = 556, H = 640;
 
 const CSS = `
 .sb-root{position:fixed;inset:0;z-index:200;overflow:hidden;user-select:none;cursor:pointer;touch-action:manipulation;
-  background:radial-gradient(circle at 50% 45%,#a43cff 0%,#6a16d6 40%,#2a0660 100%);
+  background:#12052e;
   font-family:'Lilita One',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:opacity .45s}
 .sb-root *{box-sizing:border-box}
-.sb-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.sb-rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;opacity:0;pointer-events:none;
+.sb-bgblur{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(22px) brightness(.6)}
+/* el fondo ocupa toda la altura (en el móvil se recortan un poco los lados; en el ordenador va en columna) */
+.sb-scene{position:absolute;top:0;bottom:0;left:50%;height:100%;aspect-ratio:941/1672;transform:translateX(-50%);background:center/100% 100% no-repeat}
+.sb-tint{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none}
+.sb-rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:56.6%;margin:-75vmax 0 0 -75vmax;opacity:0;pointer-events:none;
   will-change:transform,opacity;animation:sb-spin 14s linear infinite;transition:opacity .35s}
 @keyframes sb-spin{to{transform:rotate(360deg)}}
-.sb-halo{position:absolute;width:90vmin;height:90vmin;left:50%;top:50%;margin:-45vmin 0 0 -45vmin;border-radius:50%;pointer-events:none;
+.sb-halo{position:absolute;width:90vmin;height:90vmin;left:50%;top:56.6%;margin:-45vmin 0 0 -45vmin;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(240,220,255,.35) 35%,transparent 70%);opacity:0;transition:opacity .35s;will-change:opacity}
-.sb-stage{position:relative;width:min(68vw,52vh);aspect-ratio:556/640;will-change:transform;animation:sb-idle 2.4s ease-in-out infinite}
+.sb-stage{position:absolute;left:22%;width:56%;top:38.5%;aspect-ratio:556/640;transform-origin:50% 100%;will-change:transform;animation:sb-idle 2.4s ease-in-out infinite}
 .sb-stage.sb-opening{animation:none}
-@keyframes sb-idle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2.5%) rotate(1deg)}}
+@keyframes sb-idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,.988)}}   /* respira apoyado en el tronco */
 .sb-glow{position:absolute;left:-20%;top:-20%;width:140%;height:140%;pointer-events:none}
 .sb-pack,.sb-half{position:absolute;inset:0}
 .sb-half{display:none;will-change:transform,opacity}
 .sb-pack img,.sb-half img,.sb-cuts{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.sb-hint{position:absolute;bottom:9vh;left:0;right:0;text-align:center;color:#fff;letter-spacing:.08em;font-size:clamp(18px,4.6vw,28px);
+.sb-hint{position:absolute;bottom:6%;left:0;right:0;text-align:center;color:#fff;letter-spacing:.08em;font-size:clamp(18px,4.6vw,28px);
   text-shadow:0 0 12px #c8ff2e,0 2px 0 #3a0a7a;animation:sb-pulse 1.2s ease-in-out infinite}
 @keyframes sb-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.07);opacity:.75}}
 .sb-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -126,6 +130,7 @@ let imgPromise = null;
 function loadImage() {
   if (!imgPromise) imgPromise = new Promise((res, rej) => {
     const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = SOBRE_CONFIG.imagen;
+    new Image().src = SOBRE_CONFIG.fondo;   // el fondo también, para que no aparezca de golpe
   });
   return imgPromise;
 }
@@ -149,7 +154,9 @@ export async function abrirSobre(opts = {}) {
   const root = document.createElement('div');
   root.className = 'sb-root';
   root.innerHTML = `
+    <div class="sb-bgblur"></div>
     <div class="sb-scene">
+      <div class="sb-tint"></div>
       <div class="sb-halo"></div>
       <canvas class="sb-rays" width="1024" height="1024"></canvas>
       <div class="sb-stage">
@@ -166,6 +173,8 @@ export async function abrirSobre(opts = {}) {
   document.body.appendChild(root);
   const q = s => root.querySelector(s);
   root.querySelectorAll('img').forEach(i => i.src = img.src);
+  q('.sb-scene').style.backgroundImage = q('.sb-bgblur').style.backgroundImage = `url(${C.fondo})`;
+  const tint = q('.sb-tint');
   const stage = q('.sb-stage'), pack = q('.sb-pack'), rays = q('.sb-rays'), halo = q('.sb-halo');
   const hint = q('.sb-hint'), topHalf = q('.sb-top'), botHalf = q('.sb-bot');
   const flash = q('.sb-flash'), whiteout = q('.sb-white'), glow = q('.sb-glow');
@@ -338,7 +347,7 @@ export async function abrirSobre(opts = {}) {
           if (i === 2 && luz) {   // se revela el tipo de cofre: halo, rayos y zarpazos del color de la luz
             halo.style.background = rainbow ? 'conic-gradient(from 0deg,#ff3a3a,#ffb21a,#f6ff3a,#3aff6a,#3ad8ff,#6a5cff,#d43aff,#ff3a3a)' : `radial-gradient(circle,${luz} 0%,${luz}88 35%,transparent 70%)`;
             if (rainbow) { halo.style.borderRadius = '50%'; halo.style.filter = 'blur(30px)'; root.querySelectorAll('.sb-cuts').forEach(cv => cv.classList.add('sb-rainbow')); }
-            root.style.background = rainbow ? 'radial-gradient(circle at 50% 45%,#ff6ad5 0%,#6a5cff 45%,#1a0660 100%)' : `radial-gradient(circle at 50% 45%,${luz} 0%,#6a16d6 55%,#2a0660 100%)`;
+            tint.style.background = rainbow ? 'radial-gradient(circle at 50% 57%,#ff6ad5 0%,#6a5cff88 40%,transparent 75%)' : `radial-gradient(circle at 50% 57%,${luz} 0%,${luz}66 35%,transparent 75%)`; tint.style.opacity = .6;
           }
         }, C.slashDuration * .6);
         await drawing;

@@ -140,3 +140,4 @@
 - 2026-12-04 Sobres: con luz (roja/dorada/arcoíris) se colorea la garra de dentro y el brillo de fuera queda blanco; los zarpazos se acortan (fitInside) para no salirse del sobre. Moneda: el icono se quita cuando la 3D ya se ve (onReady), sin moneda doble. Imports de models.js/sobre.js con ?v=.
 - 2026-12-04 Promo tienda: cofre arcoíris gratis 10 min (tag p3) para probar monedas y garra. La oferta de maestrías ya estaba quitada.
 - 2026-12-04 Sobres: tras la última garra el sobre se hincha 2 s (scale 1→1.04) antes de abrirse.
+- 2026-12-04 Sobres: fondo bosque nocturno (assets/fondo_sobre.webp, 941x1672) a toda la altura; sobre apoyado en el tronco (stage left 22%, width 56%, top 38.5%); en PC columna con el fondo difuminado a los lados; el color del cofre tiñe con capa .sb-tint.
