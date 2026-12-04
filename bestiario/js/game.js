@@ -620,8 +620,7 @@ function renderDecks() {
   $('#dslots').innerHTML = slotsHtml(deck);
   $('#dkInfo').innerHTML = deckInfo(deck);
   const sb = $('#dkSelect'), isSel = editDeck === PROG.deck;
-  sb.textContent = isSel ? '✓ Seleccionado' : 'Seleccionar'; sb.disabled = isSel || !deckFull(deck);
-  sb.className = 'btn ' + (isSel ? 'gold' : 'green');
+  sb.disabled = !isSel && !deckFull(deck); sb.classList.toggle('on', isSel); sb.title = isSel ? 'Mazo en uso' : 'Usar este mazo';
   const SORTS = { coste: (a, b) => CHARS[a].cost - CHARS[b].cost, nivel: (a, b) => cardLv(b) - cardLv(a), nombre: () => 0 };
   const srt = SORTS[PROG.dkSort] ? PROG.dkSort : 'coste';
   document.querySelectorAll('#dksort button').forEach(b => { b.classList.toggle('on', b.dataset.s === srt); b.onclick = () => { sfx.click(); PROG.dkSort = b.dataset.s; saveProg(); renderDecks(); }; });
@@ -685,8 +684,8 @@ function dragToDeck(el, deck) {
 // VACIAR: borra el mazo entero de una vez (toca dos veces para confirmar)
 $('#dkClear').onclick = e => {
   const b = e.currentTarget, deck = PROG.decks[editDeck]; if (!deck.length) return;
-  if (!b.classList.contains('sure')) { sfx.click(); b.classList.add('sure'); b.textContent = '¿Seguro?'; setTimeout(() => { b.classList.remove('sure'); b.textContent = '🗑 Vaciar'; }, 2500); return; }
-  b.classList.remove('sure'); b.textContent = '🗑 Vaciar';
+  if (!b.classList.contains('sure')) { sfx.click(); b.classList.add('sure'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('sure'), 2500); return; }
+  b.classList.remove('sure');
   deck.length = 0; if (editDeck === PROG.deck) swapT = null; saveProg(); sfx.merge(); renderDecks();
 };
 $('#dkRandom').onclick = () => {
@@ -697,6 +696,7 @@ $('#dkRandom').onclick = () => {
   deck.push(...pool.slice(0, free)); saveProg(); sfx.merge(); renderDecks();
 };
 $('#dkSelect').onclick = () => {
+  if (editDeck === PROG.deck) return;
   if (!deckFull(PROG.decks[editDeck])) return sfx.no();
   PROG.deck = editDeck; saveProg(); sfx.merge(); renderDecks();
 };
