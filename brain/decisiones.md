@@ -136,3 +136,4 @@
 - 2026-12-04 Partida: sin botón i en cartas; tocar = ficha, mantener+arrastrar = colocar. Amistoso: el anfitrión elige escenario al azar y lo manda en 'start' (mismo para los dos). Bots: nivel de carta = media exacta de tu mazo (sin redondear). Tic del botón guardar dibujado en CSS.
 - 2026-12-04 Jess: 3 tandas × 8 perdigones de 20 (atk 20, per=jessDmg). Maestría «He venido a por ti». Ficha de carta en partida muestra el nivel al que sube (★★). Ajustes: diagnóstico plegado (<details>), quitado Borrar progreso.
 - 2026-12-04 Partida: tocar carta = colocar (como antes), arrastrar = elegir casilla, tocar la franja de color con el nombre (.band) = ficha.
+- 2026-12-04 Jess (prueba): 9 perdigones por tanda, 3 por columna (izq/centro/der), 20 cada uno, 3 tandas.

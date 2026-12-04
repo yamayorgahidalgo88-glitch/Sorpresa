@@ -52,7 +52,7 @@ const CHARS = {
     lv: ['Desbloquea el súper: invencible 1 segundo, sin poder moverse.', 'El súper también protege a los aliados de alrededor.', 'El súper protege a TODOS los aliados y se carga con 5 golpes.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   jess: { name: 'Jess', cost: 3, role: 'Pistolera', color: '#3fc7c9', hp: 560, atk: 20, range: 1, cone: true, as: 1.3, ms: 0.7, abil: 'clash', sheet: true,
-    atkName: 'Disparo de perdigones', atkDesc: 'dispara con su trabuco 3 tandas seguidas de 8 perdigones en abanico hacia la fila de delante (3 casillas de ancho). Cada perdigón que toca a un rival le hace 20 de daño, así que hace más daño cuantos más le acierten.',
+    atkName: 'Disparo de perdigones', atkDesc: 'dispara con su trabuco 3 tandas seguidas de 9 perdigones hacia la fila de delante: 3 a la izquierda, 3 al centro y 3 a la derecha. Cada perdigón que toca a un rival le hace 20 de daño, así que hace más daño cuantos más le acierten.',
     abilName: 'Furia fantasma', desc: 'No tiene súper. Cada vez que cae un aliado, entra en furia y el daño de su básico sube un 10%. La furia se reinicia en cada ronda.',
     lv: ['Furia fantasma: +10% de daño del básico por cada aliado derrotado en la ronda.', 'El disparo llega a 2 casillas de fondo.', 'La furia sube un 15% por cada aliado derrotado.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -2419,10 +2419,10 @@ function pellets(u, t) {
     u.lunge = .3; u.lungeAmp = -.12;
     sfx.boom(); vfx({ kind: 'star', gx: u.gx, gy: u.gy + dir * .35, h: .55, color: rgb, r: .55, dur: .22 });
     const ox = u.gx, oy = u.gy;
-    // 8 perdigones: cada uno hace un poco de daño al primer rival que toca (según por dónde pase)
+    // 9 perdigones: cada uno hace un poco de daño al primer rival que toca (según por dónde pase)
     const per = jessDmg(u);   // 20 por perdigón (más con el nivel, la carta y la furia)
-    for (let i = 0; i < 8; i++) {
-      const tx = u.c + .5 + (i - 3.5) / 3.5 * 1.3 + rand(-.2, .2), ty = u.r + .5 + dir * rand(u.range * .7, u.range + .45);
+    for (let i = 0; i < 9; i++) {   // 9 por tanda: 3 a la izquierda, 3 al centro y 3 a la derecha
+      const tx = u.c + .5 + (Math.floor(i / 3) - 1) + rand(-.22, .22), ty = u.r + .5 + dir * rand(u.range * .7, u.range + .45);
       const pr = { free: true, color: col, size: .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .55, p: 0, hit: false,
         upd(p, dt) {
           p.p += dt / .2; const k = Math.min(1, p.p); p.x = ox + (tx - ox) * k; p.y = oy + (ty - oy) * k;
