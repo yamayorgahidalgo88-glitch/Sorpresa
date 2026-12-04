@@ -1180,6 +1180,18 @@ function createSkinned(type, skinTex = null) {
     sc.scale.setScalar(cfg.h); all.add(sc); rig.mainSc = sc;
     if (cfg.prop) rig.propBone = sc.getObjectByName(cfg.prop) || null;   // objeto de la mano (bomba de Peipo, hueso de Rix)
     if (skinTex && mats[0]) skinTexture(skinTex, mats[0].map).then(t => mats.forEach(mt => { mt.map = t; mt.needsUpdate = true; })).catch(e => console.error('skin', skinTex, e));
+    // Bolab: modelo con la boca abierta (se ve mientras saca la lengua) y la lengua 3D (se borraron sin querer en un cambio de Paira)
+    if (cfg.alt) _loader.load(`assets/models/${cfg.alt.file}.glb`, ga => {
+      const s2 = cloneSkinned(ga.scene); s2.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
+      s2.scale.setScalar(cfg.h * cfg.alt.scale); s2.visible = false; all.add(s2);
+      const m2 = new THREE.AnimationMixer(s2), a2 = {}; for (const c of ga.animations) a2[c.name] = m2.clipAction(c);
+      for (const n of ['idle', 'walk', 'cheer']) if (a2[n]) a2[n].play();
+      alt = { sc: s2, mixer: m2, acts: a2, one: null }; rig.flashK = -1; rig.flash(0);
+    });
+    if (cfg.tongue) {
+      const g = new THREE.Group(), inner = createProp(cfg.tongue.file, 1, false); inner.scale.set(1, cfg.tongue.width, cfg.tongue.width); g.add(inner); g.visible = false; all.add(g);
+      tongue = { g, t: -1, target: null, dur: .55, o: new THREE.Vector3(...cfg.tongue.origin).multiplyScalar(cfg.h * (cfg.alt ? cfg.alt.scale : 1)) };
+    }
     if (cfg.grip) {   // bate agarrado por el mango: el pivote va pegado al puño y el bate gira alrededor de la mano
       const G = cfg.grip, bone = sc.getObjectByName(G.bone), pivot = new THREE.Group(), bat = createProp(G.file, G.size, false);
       bat.position.y = -G.grip * G.size; pivot.add(bat); all.add(pivot);
