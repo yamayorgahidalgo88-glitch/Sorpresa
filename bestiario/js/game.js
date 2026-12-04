@@ -101,10 +101,10 @@ const CHARS = {
     abilName: 'Tanda dorada', desc: 'Súper (se carga con 6 golpes de martillo): la siguiente tanda son martillos dorados que, además del daño, aturden al rival 0,4 segundos.',
     lv: ['Desbloquea el súper: Tanda dorada (los martillos aturden 0,4 s).', 'Hace malabares con 5 martillos y los lanza cada 0,25 s. La tanda dorada son los 5 siguientes, pero se carga con 10 golpes.', 'La tanda dorada lleva un martillo de diamante (120 de daño, no aturde). Al recuperar los martillos cura un 10%.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  fix: { name: 'Fix', cost: 2, role: 'Pirotécnico', color: '#ff7a2e', hp: 550, atk: 55, range: 5, as: 0.7, ms: 0.75, abil: 'super', charge: 7,
-    atkName: 'Fuegos artificiales', atkDesc: 'su básico cambia con el nivel. Nivel 1: cohete rojo a 5 casillas (55 de daño, cada 0,7 s) contra el rival más lejano que tenga a tiro.',
-    abilName: 'Traca final', desc: 'Súper (se carga con 7 básicos). Nivel 1: lanza 3 cohetes rojos a la vez a rivales distintos.',
-    lv: ['Cohete rojo: alcance 5, 55 de daño cada 0,7 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Cohete azul: alcance 2, 30 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Fuego artificial morado: alcance 3, 50 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rebotes). Súper: el siguiente aturde 2 s a todos los que golpee.'],
+  fix: { name: 'Fix', cost: 2, role: 'Pirotécnico', color: '#ff7a2e', hp: 450, atk: 55, range: 3, as: 1, ms: 0.75, abil: 'super', charge: 7,
+    atkName: 'Fuegos artificiales', atkDesc: 'su básico cambia con el nivel. Nivel 1: cohete azul a 3 casillas (30 de daño, cada 1 s) que quema al rival 2,5 s (15 cada 0,5 s, no se acumula).',
+    abilName: 'Traca final', desc: 'Súper (se carga con 7 básicos). Nivel 1: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.',
+    lv: ['Cohete azul: alcance 3, 30 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Cohete rojo: alcance 5, 55 de daño cada 1 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Fuego artificial morado: alcance 3, 50 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rebotes). Súper: el siguiente aturde 2 s a todos los que golpee.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
@@ -127,7 +127,7 @@ const PACE = 1, MOVE_PACE = 1.35;   // PACE: las recargas son exactamente las de
 const LVL_MULT = [0, 1, 1.3, 1.6], LVL_SCALE = [0, 0.66, 0.71, 0.77];
 const FRONT_ROLES = ['Tanque', 'Luchador', 'Defensor', 'Asesino', 'Pistolera'];
 const PAIRA_MIN = .25;
-const rangeOf = (type, L) => { const d = CHARS[type] || SUMMONS[type]; if (type === 'fix') return [5, 2, 3][clamp(L || 1, 1, 3) - 1]; return d.range + (L >= 2 && (type === 'bolab' || type === 'jess') ? 1 : 0) + (L >= 2 && type === 'sevora' ? 2 : 0); };
+const rangeOf = (type, L) => { const d = CHARS[type] || SUMMONS[type]; if (type === 'fix') return [3, 5, 3][clamp(L || 1, 1, 3) - 1]; return d.range + (L >= 2 && (type === 'bolab' || type === 'jess') ? 1 : 0) + (L >= 2 && type === 'sevora' ? 2 : 0); };
 const rangeTxt = (d, r) => d.cone ? `3×${r}` : r === 1 ? 'Melé' : r;
 const rangeTag = (d, r) => d.cone ? 'Corta distancia' : r === 1 ? 'Cuerpo a cuerpo' : 'A distancia';
 const paceTxt = d => +(d.as * PACE).toFixed(2) + 's';
@@ -345,7 +345,7 @@ function stats(u) {
   const m = LVL_MULT[u.level];
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los ciervos de Wyrex caen de un golpe
-  u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'fix' ? [.7, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
+  u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (G.state !== 'fight') u.hp = u.maxHp;
 }
 
@@ -2604,7 +2604,7 @@ function attack(u, t) {
   if (u.type === 'jess') return pellets(u, t);
   if (u.type === 'sevora') return vineBite(u, t);
   if (u.type === 'osko') return bone(u, t);
-  if (u.type === 'fix') return fixBasic(u, t, u.level, u.atk);
+  if (u.type === 'fix') return fixBasic(u, t, fixKind(u.level), u.atk);
   if (u.range <= 1 || u.def.melee) {
     u.lunge = .42; u.lungeAmp = 0;
     if (u.type === 'peipo') { sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: .14 })); schedule(.16, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: .14, flip: 1 })); }
@@ -2631,7 +2631,7 @@ function doSuper(u, t, cp = null) {
     burstAt(u.gx, u.gy, .5, '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
   }
   if (T === 'bolab') return placaje(u, { A });
-  if (T === 'fix') return fixSuper(u, t, L, A);
+  if (T === 'fix') return fixSuper(u, t, fixKind(L), A);
   if (T === 'clomny') { for (let i = 0; i < 3; i++) schedule(.12 + i * .2, () => { if (u.alive && t.alive) hammerShot(u, t, 'o', A); }); return; }
   if (T === 'orion') return orionDart(u, t, { A, L, P });
   if (T === 'tanko') return iceCube(u, { L, A });
@@ -2860,9 +2860,10 @@ function hammerShot(u, t, kind, A = u.atk) {
       else charge(u);
     } });
 }
-// Fix: el básico cambia con el nivel de estrellas. 1: cohete rojo al más lejano a tiro; 2: cohete azul que quema; 3: fuego morado por arriba que rebota de cabeza en cabeza.
+// Fix: el básico cambia con el nivel de estrellas (fixKind). Dentro de fixBasic/fixSuper, L es el tipo de cohete: 1 rojo al más lejano a tiro; 2 azul que quema; 3 morado por arriba que rebota de cabeza en cabeza.
 const FIX_LV = [null, { col: 'rojo', c: '#ff5a3a', dmg: 55 }, { col: 'azul', c: '#5a8cff', dmg: 30 }, { col: 'morado', c: '#c07bff', dmg: 50 }];
 const fixDestello = (v, h, r = .5) => fxs.push({ gx: v.gx, gy: v.gy, h, r, img: 'destello', up: true, rot: rand(-.6, .6), t: 0, dur: .42 });
+const fixKind = L => [0, 2, 1, 3][clamp(L || 1, 1, 3)];   // nivel de estrellas → cohete: 1 azul (quema), 2 rojo (lejos), 3 morado (rebota)
 const _fixUp = new THREE.Vector3(0, 1, 0), _fixV = new THREE.Vector3();
 // vuelo de un cohete: de (ox,oy,oh) a la unidad t (a altura th), con arco; o.done(t) al llegar
 function fixRocket(t, ox, oy, oh, th, col, o) {
