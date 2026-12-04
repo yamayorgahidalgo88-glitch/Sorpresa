@@ -1091,7 +1091,7 @@ function createStatic(type) {
 }
 /* ---------------- modelos con esqueleto y animaciones (Meshy + Blender) ---------------- */
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
-const SKIN = { denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } } };
+const SKIN = { denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } } };
 const _skin = {};
 const loadSkin = type => _skin[type] || (_skin[type] = new Promise((res, rej) => _loader.load(`assets/models/${SKIN[type].file}.glb`, res, undefined, e => { delete _skin[type]; rej(e); })));   // si falla, la próxima vez se reintenta
 const _eyeTex = new Map();
@@ -1131,6 +1131,8 @@ function createSkinned(type, skinTex = null) {
     hideFeet(dur) { this.feetT = dur; },
     // muestra / esconde el objeto de la mano (el hueso de Rix)
     propShow(on) { if (this.propBone) this.propBone.scale.setScalar(on ? 1 : 1e-3); },
+    // malabares de Clomny: n = martillos totales, have = los que tiene en el aire, gold = cuántos son dorados, dia = uno de diamante
+    juggleSet(o) { if (this.jug) Object.assign(this.jug.st, o); },
     // modelo alternativo durante un rato (Kairo con los ojos abiertos en el súper)
     altFor(sec) { this.altT = sec; },
     // lengua de Bolab: sale de la boca hasta el objetivo (fn da su posición en el mundo; null = hacia delante)
@@ -1158,6 +1160,7 @@ function createSkinned(type, skinTex = null) {
         this.propBone.scale.setScalar(hid ? 1e-3 : g); if (P.t > P.until + .3) { this.propT = null; this.propBone.scale.setScalar(1); } }
       if (plant) updatePlant(dt);
       if (this.grip) updateGrip(this.grip, dt);
+      if (this.jug) updateJuggle(this.jug, dt);
       if (this.feet) {
         if (this.feetT > 0) this.feetT -= dt; this.feet.visible = !(this.feetT > 0);
         if (this.feetBone) { this.feetBone.updateWorldMatrix(true, false); this.feet.position.copy(all.worldToLocal(this.feetBone.localToWorld(this.feetLocal.clone()))); this.feet.position.y += Math.sin(performance.now() / 260) * .012; this.feet.rotation.y += dt * 1.2; }
@@ -1183,6 +1186,12 @@ function createSkinned(type, skinTex = null) {
       sc.updateWorldMatrix(true, true);
       const fistLocal = bone ? bone.worldToLocal(sc.localToWorld(new THREE.Vector3(...G.fist))) : null;
       rig.grip = { pivot, bone, fistLocal, t: -1, dir: 1, rest: G.rest || [-.32, 1, .18] };
+    }
+    if (cfg.juggle) {   // martillos de malabares (normales, dorados y de diamante): vuelan en círculo delante de la cara
+      const J = cfg.juggle, mk = f => { const g = createProp(f, J.size); g.visible = false; all.add(g); return g; };
+      const pool = { n: [], o: [], d: [] };
+      for (let i = 0; i < 5; i++) { pool.n.push(mk(J.file)); pool.o.push(mk(J.file + '_oro')); pool.d.push(mk(J.file + '_diamante')); }
+      rig.jug = { pool, t: Math.random() * 3, h: cfg.h, st: { n: 3, have: 3, gold: 0, dia: false } };
     }
     if (cfg.feet) {   // objeto suelto del modelo (el balón de Ayew, flotando sobre su mano izquierda: sigue a ese hueso)
       const F = cfg.feet, f = createProp(F.file, F.size); f.position.set(...F.pos.map(v => v * cfg.h)); all.add(f); rig.feet = f;
@@ -1243,6 +1252,21 @@ function createSkinned(type, skinTex = null) {
       else G.t = -1;
     }
     _gd.set(d[0], d[1], d[2]).normalize(); G.pivot.quaternion.setFromUnitVectors(_gy, _gd);
+  }
+  function updateJuggle(J, dt) {
+    const S = J.st, k = Math.max(0, Math.min(5, S.have | 0)), h = J.h, spd = S.n > 3 ? 1.25 : 1;
+    J.t += dt * spd;
+    for (let i = 0; i < 5; i++) {
+      const dia = S.dia && i === k - 1, gold = !dia && i < S.gold;
+      const show = i < k ? (dia ? 'd' : gold ? 'o' : 'n') : '';
+      for (const kind of ['n', 'o', 'd']) {
+        const g = J.pool[kind][i], on = kind === show; g.visible = on;
+        if (!on) continue;
+        const ph = (J.t / 1.1 + i / Math.max(1, k)) % 1, a = ph * Math.PI * 2;
+        g.position.set(Math.cos(a) * .3 * h, (.86 + Math.sin(a) * .46) * h, .3 * h);
+        g.rotation.set(.25, 0, -a * 2 - Math.PI / 2);
+      }
+    }
   }
   function updatePlant(dt) {
     const P = plant, B = P.bone, par = B.parent;

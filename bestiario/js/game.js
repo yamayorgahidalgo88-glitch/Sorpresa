@@ -96,6 +96,11 @@ const CHARS = {
     abilName: 'Puño del templo', desc: 'Súper (se carga con 6 básicos): abre los ojos y le rodea un aura amarilla. Bajo el rival más cercano, esté donde esté, aparece un círculo sagrado de 2×2 casillas y a los 0,3 segundos sale de él un puño que golpea hacia arriba a todos los rivales que sigan dentro. Daño alto (150).',
     lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 15 de daño cada disco.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 790, atk: 78, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
+    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (78 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar.',
+    abilName: 'Tanda dorada', desc: 'Súper (se carga con 6 golpes de martillo): la siguiente tanda son martillos dorados que, además del daño, aturden al rival 0,4 segundos.',
+    lv: ['Desbloquea el súper: Tanda dorada (los martillos aturden 0,4 s).', 'Hace malabares con 5 martillos y los lanza cada 0,25 s. La tanda dorada son los 5 siguientes, pero se carga con 10 golpes.', 'La tanda dorada lleva un martillo de diamante (120 de daño, no aturde). Al recuperar los martillos cura un 10%.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
   reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 1, fixedHp: true, atk: 45, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
@@ -686,7 +691,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco con su nombre']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato' };
+const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show' };
 const masteryName = t => MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -1924,6 +1929,7 @@ function updateUnit(u, dt) {
   if (u.bone) return;
   u.cd -= dt;
   if (u.type === 'rix') return rixUpdate(u, dt);
+  if (u.type === 'clomny') clomnyTick(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
@@ -1942,7 +1948,8 @@ function updateUnit(u, dt) {
   }
   if (t) {
     u.faceT = t; if (melee) u.lock = t; u.flip = 0;
-    if (u.cd <= 0) { u.cd = u.as + (u.roared > 0 ? 1 : 0); if (u.def.abil === 'super' && u.energy >= 99.9) { u.energy = 0; doSuper(u, t); } else attack(u, t); }
+    if (u.type === 'clomny') { if (u.cd <= 0) clomnyThrow(u, t); }
+    else if (u.cd <= 0) { u.cd = u.as + (u.roared > 0 ? 1 : 0); if (u.def.abil === 'super' && u.energy >= 99.9) { u.energy = 0; doSuper(u, t); } else attack(u, t); }
   } else {
     if (!s && u.def.fwd && !(u.root > 0)) u.anyDir = true;   // nadie delante: puede disparar hacia atrás
     // nada de pasos raros: no se aleja de su objetivo ni vuelve atrás sin ganar nada; si está bloqueado espera un poco (después sí puede rodear)
@@ -2618,6 +2625,7 @@ function doSuper(u, t, cp = null) {
     burstAt(u.gx, u.gy, .5, '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
   }
   if (T === 'bolab') return placaje(u, { A });
+  if (T === 'clomny') { for (let i = 0; i < 3; i++) schedule(.12 + i * .2, () => { if (u.alive && t.alive) hammerShot(u, t, 'o', A); }); return; }
   if (T === 'orion') return orionDart(u, t, { A, L, P });
   if (T === 'tanko') return iceCube(u, { L, A });
   if (T === 'denton') return windShark(u, { L, A });
@@ -2789,6 +2797,62 @@ function drawOrbs() {
    Sin rival al lado: lanza su hueso al rival más cercano (25). El hueso se queda clavado en esa casilla y, 0,5 s después,
    Rexy corre hacia él (sin golpear a nadie por el camino) y hace un placaje (70) al que esté allí, apartándolo una casilla.
    Al llegar recoge el hueso. Con un rival al lado, Rexy muerde (50) cada 0,8 s. Cada golpe carga el súper (8). */
+// Clomny: malabares con 3 (5) martillos que lanza uno a uno; sin martillos tarda 1,1 s en recuperarlos y cura a un aliado al azar.
+// Súper pasivo: cuando está cargado, la tanda siguiente es dorada (aturde 0,4 s); a nivel 3 lleva además uno de diamante (120, no aturde).
+function clomnyState(u) {
+  const n = u.level >= 2 ? 5 : 3;
+  if (!u.cl) u.cl = { n, have: n, gold: 0, dia: false, refill: 0 };
+  if (u.cl.n !== n) { u.cl.have += n - u.cl.n; u.cl.n = n; }
+  return u.cl;
+}
+function clomnySync(u) { const J = u.cl; if (u.rig.juggleSet) u.rig.juggleSet({ n: J.n, have: J.have, gold: J.gold, dia: J.dia }); }
+function clomnyTick(u, dt) {
+  const J = clomnyState(u);
+  if (J.have > 0) return clomnySync(u);
+  J.refill -= dt; if (J.refill > 0) return clomnySync(u);
+  J.have = J.n; J.gold = 0; J.dia = false;
+  // cura a un aliado al azar (5%, 10% a nivel 3)
+  const al = units.filter(v => v.alive && v.team === u.team && !v.summon && v.hp < v.maxHp), v = al.length ? pick(al) : null;
+  if (v) { const h = Math.min(v.maxHp - v.hp, Math.round(v.maxHp * (u.level >= 3 ? .1 : .05))); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); burstAt(v.gx, v.gy, .5, '#9dffb0', 8, { glow: true, spd: .8, up: 2, g: -2 }); } }
+  if (u.energy >= 99.9) {   // tanda dorada
+    u.energy = 0; J.dia = u.level >= 3; J.gold = J.dia ? J.n - 1 : J.n;
+    floatText(u, '¡Tanda dorada!', 'sup'); sfx.super(); u.rig.play('super'); vfx({ kind: 'pillar', u, color: hexRgb('#ffd84a'), dur: .6 });
+    burstAt(u.gx, u.gy, 1, '#ffd84a', 18, { glow: true, spd: 1.6, up: 2.4 });
+  }
+  clomnySync(u);
+}
+function clomnyThrow(u, t) {
+  const J = clomnyState(u); if (J.have <= 0) return;
+  J.have--;
+  const kind = J.dia && J.have === 0 ? 'd' : J.gold > 0 ? 'o' : 'n';
+  if (kind === 'o') J.gold--;
+  if (kind === 'd') J.dia = false;
+  if (J.have > 0) u.cd = (u.level >= 2 ? .25 : .4) * PACE + (u.roared > 0 ? 1 : 0);
+  else { J.refill = 1.1 * PACE; u.cd = J.refill; }
+  clomnySync(u);
+  u.rig.play('attack');
+  schedule(.12, () => u.alive && hammerShot(u, t, kind));
+}
+function hammerShot(u, t, kind, A = u.atk) {
+  sfx.shoot();
+  const ox = u.gx, oy = u.gy, tx = t.gx, ty = t.gy, len = Math.hypot(tx - ox, ty - oy) || 1, dur = .14 + len * .1;
+  const mesh = createProp('clomny_martillo' + (kind === 'o' ? '_oro' : kind === 'd' ? '_diamante' : ''), .34); B3.scene.add(mesh);
+  const color = kind === 'o' ? '#ffd84a' : kind === 'd' ? '#9ff3ff' : '#ff6a5a';
+  sim.proj.push({ free: true, kind: 'hammer', mesh, color, size: .06, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .9, p: 0, quiet: kind === 'n',
+    upd(p, dt) {
+      p.p += dt / dur; const k = Math.min(1, p.p);
+      if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+      p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .95 + Math.sin(Math.PI * k) * .35 - k * .45;
+      mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.set(0, Math.atan2(p.tgx - ox, -(p.tgy - oy)), -k * 13);
+      if (p.p < 1) return;
+      p.done = true; dropMesh(p);
+      if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
+      if (kind === 'd') { damage(t, A * 120 / 78, u, 'big'); burstAt(t.gx, t.gy, .5, '#bff8ff', 14, { glow: true, spd: 1.8, up: 1.6 }); sfx.boom(); shake = Math.max(shake, 3); return; }
+      damage(t, A, u); sfx.hit(); burstAt(t.gx, t.gy, .5, color, kind === 'o' ? 12 : 6, { glow: true, spd: 1.3 });
+      if (kind === 'o') { if (t.alive) { t.stun = Math.max(t.stun || 0, .4); t.stunKind = 'daze'; floatText(t, '¡Aturdido!', 'sup'); } }
+      else charge(u);
+    } });
+}
 function rixUpdate(u, dt) {
   const R = u.rx || (u.rx = { st: 'ready', t: 0, bone: null });
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (R.st === 'charge') rixArrive(u); } return; }

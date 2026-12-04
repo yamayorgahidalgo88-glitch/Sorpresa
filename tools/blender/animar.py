@@ -68,9 +68,11 @@ def face_lum(bm):
     w_, h_ = img.size; px = np.array(img.pixels[:], dtype=np.float32).reshape(h_, w_, -1)[..., :3] * 255
     uv = np.array([np.mean([l[uvl].uv for l in f.loops], axis=0) for f in bm.faces])
     xi = np.clip((uv[:, 0] % 1 * (w_ - 1)).astype(int), 0, w_ - 1); yi = np.clip((uv[:, 1] % 1 * (h_ - 1)).astype(int), 0, h_ - 1)
+    global FACE_RGB; FACE_RGB = px[yi, xi]
     return px[yi, xi].mean(1)
+FACE_RGB = None
 def call_fn(fn, cen, lum, bm=None):
-    try: m_ = np.asarray(fn(cen, lum), bool)
+    try: m_ = np.asarray(fn(cen, lum, FACE_RGB), bool) if getattr(fn, 'rgb', False) else np.asarray(fn(cen, lum), bool)
     except TypeError: m_ = np.asarray(fn(cen), bool)
     if bm is not None and getattr(R, 'KEEP_LARGEST', False) and m_.any():   # se queda solo con el trozo conectado más grande (sin restos sueltos del cuerpo)
         bm.faces.ensure_lookup_table(); sel = set(np.where(m_)[0].tolist()); seen = set(); best = []
@@ -126,7 +128,18 @@ elif hasattr(R, 'split_faces'):
     bm.free(); print('pieza separada: vertices', int(SPLIT.sum()), 'compartidos', int((SPLIT & other).sum()))
 co = np.zeros(len(ob.data.vertices) * 3); ob.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
 G = np.stack([co[:, 0], co[:, 2], -co[:, 1]], 1)
-names, W = R.weights(G)
+VCOL = None
+if hasattr(R, 'weights_c') or os.environ.get('DUMP'):   # color de la textura en cada vértice (separar piezas por color: falda, piel, pelo…)
+    img = next((n.image for m_ in ob.data.materials for n in m_.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
+    VCOL = np.full((len(G), 3), 128.0)
+    if img is not None and ob.data.uv_layers.active:
+        w_, h_ = img.size; px = np.array(img.pixels[:], dtype=np.float32).reshape(h_, w_, -1)[..., :3] * 255
+        uvd = ob.data.uv_layers.active.data; vi = np.zeros(len(ob.data.loops), int); ob.data.loops.foreach_get('vertex_index', vi)
+        uv = np.zeros(len(uvd) * 2); uvd.foreach_get('uv', uv); uv = uv.reshape(-1, 2)
+        xi = np.clip((uv[:, 0] % 1 * (w_ - 1)).astype(int), 0, w_ - 1); yi = np.clip((uv[:, 1] % 1 * (h_ - 1)).astype(int), 0, h_ - 1)
+        VCOL[vi] = px[yi, xi]
+    if os.environ.get('DUMP'): np.savez(os.environ['DUMP'], G=G, C=VCOL)
+names, W = R.weights_c(G, VCOL) if hasattr(R, 'weights_c') else R.weights(G)
 if hasattr(R, 'SPLITS'):
     allm = np.zeros(len(W), bool)
     for bn, msk in MULTI: j = names.index(bn); W[~msk, j] = 0; W[msk] = 0; W[msk, j] = 1; allm |= msk   # el hueso de la pieza solo mueve la pieza

@@ -142,3 +142,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Niveles: N1 Desbloquea el súper. | N2 El placaje aturde 2 s. | N3 El rugido llega a 2 casillas.
 - Notas: Rix monta a Rexy (T-rex). El placaje no golpea a nadie por el camino; vuelve a lanzar el hueso cuando lo recoge y no tiene a nadie al lado.
 - Por qué la valoración: Mucha vida y llega a cualquier rival con hueso+placaje (95 cada ciclo), muerde fuerte de cerca; su súper no hace daño.
+
+## Clomny — coste 5, vida 790, valoración: Normal
+- Básico: malabares con 3 martillos; los lanza uno a uno (78 cada uno, alcance 2 casillas, 0,4 s entre martillos). Sin martillos tarda 1,1 s en recuperarlos y cura un 5 % a un aliado al azar.
+- Súper: Tanda dorada (pasivo), se carga con 6 golpes de martillo: la tanda siguiente son martillos dorados que además aturden 0,4 s.
+- Habilidad: Sí (la cura al recuperar los martillos)
+- Niveles: N1 Desbloquea el súper. | N2 5 martillos, 0,25 s entre martillos; la tanda dorada son los 5 y se carga con 10 golpes. | N3 La tanda dorada lleva un martillo de diamante (120, no aturde); cura un 10 %.
+- Notas: Payasa. Maestría «Que empiece el show». Los dorados y el de diamante no cargan el súper.
+- Por qué la valoración: mucho daño mientras tiene martillos y cura, pero cuesta 5 y se para 1,1 s en cada recarga.
