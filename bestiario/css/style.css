@@ -829,6 +829,17 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
   :root{--col:min(100vw,calc(100dvh * 941 / 1672))}
   html,body{background:#06051a}
   .page:not(#home){left:calc(50vw - var(--col) / 2);right:auto;width:var(--col);transform:translateZ(0);box-shadow:0 0 50px rgba(0,0,0,.8)}
+  .page:not(#home) .wrap{max-width:100%;box-sizing:border-box}
+  .page:not(#home)::before{inset:0}   /* dentro de la columna el fondo difuminado no debe salirse (si no, la página se desplaza de lado) */
 }
 #peek:disabled{opacity:.45}
 #peek.on{background:linear-gradient(#ff7a7a,#d8323c);color:#fff}
+/* mazos: ordenar y vaciar */
+.dkcollh{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dksort{display:flex;align-items:center;gap:5px;margin:0 2px 8px}
+.dksort span{font:600 12px system-ui;color:#cfc8f5}
+.dksort button{font:400 14px 'Lilita One',system-ui;color:#fff;background:rgba(22,20,46,.7);border:2px solid var(--ink);border-radius:10px;padding:4px 9px;cursor:pointer}
+.dksort button.on{background:linear-gradient(#ffd863,#e09a10);color:var(--ink)}
+.dkclear{font-size:15px;padding:7px 10px}
+.dkclear.sure{background:linear-gradient(#ff6a78,#b8102a)}
+.dkclear:disabled{opacity:.45}

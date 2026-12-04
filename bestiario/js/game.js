@@ -622,7 +622,12 @@ function renderDecks() {
   const sb = $('#dkSelect'), isSel = editDeck === PROG.deck;
   sb.textContent = isSel ? '✓ Seleccionado' : 'Seleccionar'; sb.disabled = isSel || !deckFull(deck);
   sb.className = 'btn ' + (isSel ? 'gold' : 'green');
-  $('#dcoll').innerHTML = TYPES.map(t => miniCard(t, deck.includes(t) ? '<div class="inDeck o">✓</div>' : '')).join('');
+  const SORTS = { coste: (a, b) => CHARS[a].cost - CHARS[b].cost, nivel: (a, b) => cardLv(b) - cardLv(a), nombre: () => 0 };
+  const srt = SORTS[PROG.dkSort] ? PROG.dkSort : 'coste';
+  document.querySelectorAll('#dksort button').forEach(b => { b.classList.toggle('on', b.dataset.s === srt); b.onclick = () => { sfx.click(); PROG.dkSort = b.dataset.s; saveProg(); renderDecks(); }; });
+  const order = TYPES.slice().sort((a, b) => (owns(b) - owns(a)) || SORTS[srt](a, b) || CHARS[a].name.localeCompare(CHARS[b].name, 'es'));   // los que tienes primero
+  $('#dkClear').disabled = !deck.length;
+  $('#dcoll').innerHTML = order.map(t => miniCard(t, deck.includes(t) ? '<div class="inDeck o">✓</div>' : '')).join('');
   document.querySelectorAll('#dcoll .dcard').forEach(el => { if (deck.includes(el.dataset.t)) el.classList.add('used'); });
   document.querySelectorAll('.dtab').forEach(b => b.onclick = () => { sfx.click(); swapT = null; editDeck = +b.dataset.i; renderDecks(); });
   // cambiar: tras pulsar «Usar» en la ficha, se toca la carta del mazo que sale (o un hueco libre)
@@ -646,8 +651,14 @@ function dragToDeck(el, deck) {
   let hold = null, ghost = null, sx = 0, sy = 0, over = null, auto = null, lastX = 0, lastY = 0;
   const target = (x, y) => { const e = document.elementFromPoint(x, y); return e && e.closest('#dslots .dcard, #dslots .dslot'); };
   const end = () => { clearTimeout(hold); hold = null; clearInterval(auto); auto = null; over && over.classList.remove('dropon'); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); };
+  const lift = () => {   // la carta se "levanta" y se puede arrastrar
+    const r = el.getBoundingClientRect(); ghost = el.cloneNode(true); ghost.className += ' dragghost'; ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px';
+    ghost.style.left = sx + 'px'; ghost.style.top = sy + 'px'; document.body.appendChild(ghost); el.classList.add('dragging'); document.body.classList.add('nodrag');
+    sfx.click(); if (navigator.vibrate) try { navigator.vibrate(30); } catch (x) { }
+  };
+  let mouse = false;
   const move = e => {
-    if (!ghost) { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) end(); return; }   // si se mueve antes de tiempo, es un desplazamiento normal
+    if (!ghost) { if (Math.hypot(e.clientX - sx, e.clientY - sy) > (mouse ? 6 : 10)) { if (mouse) { clearTimeout(hold); hold = null; lift(); } else return end(); } else return; }   // ratón: arrastrar ya; dedo: si se mueve antes de tiempo, es un desplazamiento normal   // si se mueve antes de tiempo, es un desplazamiento normal
     e.preventDefault(); ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
     // cerca del borde de arriba / abajo, la lista se desplaza sola (el mazo está arriba)
     lastY = e.clientY; lastX = e.clientX; if (!auto) auto = setInterval(() => { const sc = $('#decks'), d = lastY < 150 ? -14 : lastY > innerHeight - 170 ? 14 : 0; if (d) { sc.scrollTop += d; const t = target(lastX, lastY); if (t !== over) { over && over.classList.remove('dropon'); over = t; over && over.classList.add('dropon'); } } }, 16);
@@ -662,18 +673,22 @@ function dragToDeck(el, deck) {
     if (t.classList.contains('dslot')) deck.push(el.dataset.t); else deck[deck.indexOf(t.dataset.t)] = el.dataset.t;
     sfx.merge(); saveProg(); renderDecks();
   };
+  el.addEventListener('dragstart', e => e.preventDefault());   // sin el arrastre de imágenes del navegador (en PC cortaba el nuestro)
   el.addEventListener('pointerdown', e => {
-    sx = e.clientX; sy = e.clientY;
+    sx = e.clientX; sy = e.clientY; mouse = e.pointerType === 'mouse'; if (mouse && e.button !== 0) return;
     document.addEventListener('pointermove', move, { passive: false }); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
-    hold = setTimeout(() => {   // tras mantener pulsado: la carta se "levanta" y se puede arrastrar
-      const r = el.getBoundingClientRect(); ghost = el.cloneNode(true); ghost.className += ' dragghost'; ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px';
-      ghost.style.left = sx + 'px'; ghost.style.top = sy + 'px'; document.body.appendChild(ghost); el.classList.add('dragging'); document.body.classList.add('nodrag');
-      sfx.click(); if (navigator.vibrate) try { navigator.vibrate(30); } catch (x) { }
-    }, 380);
+    hold = setTimeout(lift, 380);   // tras mantener pulsado
   });
   el.addEventListener('contextmenu', e => e.preventDefault());
 }
 // AZAR: rellena al azar los huecos libres del mazo con personajes que tengas y no estén ya en él
+// VACIAR: borra el mazo entero de una vez (toca dos veces para confirmar)
+$('#dkClear').onclick = e => {
+  const b = e.currentTarget, deck = PROG.decks[editDeck]; if (!deck.length) return;
+  if (!b.classList.contains('sure')) { sfx.click(); b.classList.add('sure'); b.textContent = '¿Seguro?'; setTimeout(() => { b.classList.remove('sure'); b.textContent = '🗑 Vaciar'; }, 2500); return; }
+  b.classList.remove('sure'); b.textContent = '🗑 Vaciar';
+  deck.length = 0; if (editDeck === PROG.deck) swapT = null; saveProg(); sfx.merge(); renderDecks();
+};
 $('#dkRandom').onclick = () => {
   const deck = PROG.decks[editDeck], free = DECK_MAX - deck.length;
   if (free <= 0) { sfx.no(); $('#dkInfo').innerHTML = '<span class="warn">El mazo ya está completo</span>'; return; }
