@@ -1138,7 +1138,7 @@ function buyWith(price, apply) {
 }
 function toastShop(t) { const el = document.createElement('div'); el.className = 'stoast o'; el.textContent = t; $('#shop-page').appendChild(el); setTimeout(() => el.remove(), 1800); }
 // OFERTA TEMPORAL: cofres gratis (uno de cada, por jugador) hasta la hora indicada
-const PROMO = { until: 1796421825000, tiers: [['arcoiris', 'Cofre arcoíris', 'rainbow']], tag: 'p3' };   // regalo de prueba: cofre arcoíris durante 10 minutos
+const PROMO = { until: 1796425566000, tiers: [['normal', 'Cofre normal', '#8b6cff'], ['roja', 'Cofre rojo', '#ff3a4a'], ['dorada', 'Cofre dorado', '#ffc21a'], ['arcoiris', 'Cofre arcoíris', 'rainbow']], tag: 'p4' };   // regalo de prueba: uno de cada durante 10 minutos
 function renderPromo() {
   const box = $('#shopPromo'), left = PROMO.until - Date.now();
   if (left <= 0) { box.innerHTML = ''; return; }
