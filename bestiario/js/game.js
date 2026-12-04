@@ -561,6 +561,7 @@ async function openPendingPacks() {
       const res = rollPack();
       await abrirSobre({ luz: res.tier });
       for (const it of res.items) await showReward(it, res.tier);
+      await showSummary(res.items, res.tier);   // al final: recuento de todo lo que te ha tocado
       cerrarSobre();
       await new Promise(r => setTimeout(r, 500));
     }
@@ -582,13 +583,30 @@ function showReward(res, tier = 'normal') {
       else { title = `+${res.n} cartas`; sub = `de ${ch.name}`; extra = cardBar(res.t); }
     }
     el.className = 'tier-' + tier;
-    el.innerHTML = `<div class="rw-rays"></div><div class="rw-in">${TIER_NAME[tier] ? `<div class="rw-tier o">${TIER_NAME[tier]}</div>` : ''}${res.kind === 'nuevo' ? '<div class="rw-tag o">NUEVO</div>' : ''}${art}
-      <h2 class="o">${title}</h2><p>${sub}</p>${extra}<button class="btn green" id="rwOk">¡Genial!</button></div>`;
+    el.innerHTML = `<div class="rw-bg"></div><div class="rw-rays"></div><div class="rw-in">${res.kind === 'nuevo' ? '<div class="rw-tag o">NUEVO</div>' : ''}${art}
+      <h2 class="o">${title}</h2><p class="o">${sub}</p>${extra}</div><div class="rw-tap o">Toca para continuar</div>`;
     document.body.appendChild(el);
     sfx.merge();
     let stopCoin = null; const rc = el.querySelector('.rw-coin');
     if (rc) { const box = document.createElement('div'); box.className = 'rw-coin3d'; rc.appendChild(box); const im = rc.querySelector('img'); stopCoin = mountCoin(box, { size: 300, onReady: () => im && im.remove() }); }   // el icono se quita justo cuando aparece la moneda 3D (antes se veían las dos un momento)
-    el.querySelector('#rwOk').onclick = () => { sfx.click(); el.classList.add('out'); setTimeout(() => { el.remove(); stopCoin && stopCoin(); }, 350); done(); };
+    tapToClose(el, () => { stopCoin && stopCoin(); done(); });   // tocar en cualquier parte pasa a la siguiente
+  });
+}
+function tapToClose(el, fn) {
+  const t0 = performance.now();
+  el.addEventListener('pointerup', () => { if (performance.now() - t0 < 450 || el.classList.contains('out')) return; sfx.click(); el.classList.add('out'); setTimeout(() => el.remove(), 350); fn(); });
+}
+// recuento final del sobre: monedas, cartas de cada personaje y personajes nuevos
+function showSummary(items, tier = 'normal') {
+  return new Promise(done => {
+    const coins = items.filter(i => i.kind === 'monedas').reduce((a, i) => a + i.n, 0), per = {};
+    for (const i of items) if (i.kind !== 'monedas') { const o = per[i.t] || (per[i.t] = { n: 0, nuevo: false }); if (i.kind === 'nuevo') o.nuevo = true; else o.n += i.n; }
+    const rows = Object.entries(per).map(([t, o]) => `<div class="rws-it" style="--fam:${CHARS[t].color}"><img src="${src(t, 'pose')}" alt=""><b class="o">${CHARS[t].name}</b><span class="o">${o.nuevo ? '¡NUEVO!' + (o.n ? ' +' + o.n : '') : 'x' + o.n}</span></div>`).join('')
+      + (coins ? `<div class="rws-it coin"><img src="assets/moneda.webp" alt=""><b class="o">Monedas</b><span class="o">+${coins}</span></div>` : '');
+    const el = document.createElement('div'); el.id = 'reward'; el.className = 'tier-' + tier + ' rwsum';
+    el.innerHTML = `<div class="rw-bg"></div><div class="rw-in"><h2 class="o">Has conseguido</h2><div class="rws-grid">${rows}</div></div><div class="rw-tap o">Toca para cerrar</div>`;
+    document.body.appendChild(el); sfx.merge();
+    tapToClose(el, done);
   });
 }
 /* =========================================================
@@ -1138,7 +1156,7 @@ function buyWith(price, apply) {
 }
 function toastShop(t) { const el = document.createElement('div'); el.className = 'stoast o'; el.textContent = t; $('#shop-page').appendChild(el); setTimeout(() => el.remove(), 1800); }
 // OFERTA TEMPORAL: cofres gratis (uno de cada, por jugador) hasta la hora indicada
-const PROMO = { until: 1796425566000, tiers: [['normal', 'Cofre normal', '#8b6cff'], ['roja', 'Cofre rojo', '#ff3a4a'], ['dorada', 'Cofre dorado', '#ffc21a'], ['arcoiris', 'Cofre arcoíris', 'rainbow']], tag: 'p4' };   // regalo de prueba: uno de cada durante 10 minutos
+const PROMO = { until: 1796429704000, tiers: [['normal', 'Cofre normal', '#8b6cff'], ['roja', 'Cofre rojo', '#ff3a4a'], ['dorada', 'Cofre dorado', '#ffc21a'], ['arcoiris', 'Cofre arcoíris', 'rainbow']], tag: 'p5' };   // regalo de prueba: uno de cada durante 1 hora
 function renderPromo() {
   const box = $('#shopPromo'), left = PROMO.until - Date.now();
   if (left <= 0) { box.innerHTML = ''; return; }
