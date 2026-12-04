@@ -611,6 +611,7 @@ img{-webkit-user-drag:none}
 .afr-diamante>.ava{inset:27.4% 20.5% 29.4% 20.9%}.afr-diamante .afr-im{background-image:url(../assets/marcos/diamante.webp)}
 .afr-nombre>.ava{inset:26% 19.8% 30.4% 20%}.afr-nombre .afr-im{background-image:url(../assets/marcos/nombre.webp)}
 .afr-eng{position:absolute;left:22%;right:22%;top:76.5%;height:11%;display:grid;place-items:center;font:400 7.5cqw/1 'Lilita One',system-ui;letter-spacing:.3cqw;white-space:nowrap;overflow:hidden;color:#5a2a0c;text-shadow:0 .5cqw 0 rgba(255,220,190,.55)}
+.afr-bronce .afr-eng,.afr-plata .afr-eng,.afr-oro .afr-eng,.afr-diamante .afr-eng{left:15%;right:15%;font-size:11cqw;letter-spacing:.2cqw}
 .afr-plata .afr-eng{color:#3d4757;text-shadow:0 .5cqw 0 rgba(255,255,255,.75)}
 .afr-oro .afr-eng{color:#7a4306;text-shadow:0 .5cqw 0 rgba(255,245,190,.7)}
 .afr-diamante .afr-eng{color:#164f7a;text-shadow:0 .5cqw 0 rgba(255,255,255,.8)}
