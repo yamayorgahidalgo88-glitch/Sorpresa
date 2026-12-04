@@ -27,7 +27,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261204g">
+<link rel="stylesheet" href="css/style.css?v=20261204h">
 </head>
 <body>
 <div id="loading">
@@ -66,6 +66,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div id="hint"></div>
     <div id="panel">
       <div id="sellDrop"><div class="drop o"><b>+0</b></div><span class="o">Suelta para vender</span></div>
+      <div id="planBar" class="hide"><i></i></div>
       <div id="shop"><div class="card" data-i="0"></div><div class="card" data-i="1"></div><div class="card" data-i="2"></div></div>
       <div id="row">
         <div id="elixir"><img src="assets/elixir.webp" alt=""><div class="drop o" id="elixirNum">6</div></div>
@@ -115,7 +116,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
 <div id="shop-page" class="page tabpage hide">
   <div class="wrap">
     <div class="bar"><h2 class="o">Tienda</h2><span class="count shopcoins"><img src="assets/moneda.webp" alt=""><b id="shopCoins">0</b></span></div>
-    <div id="shopPass"></div>
     <div id="shopPromo"></div>
     <div class="shead"><h3 class="sub o first">Ofertas diarias</h3><span class="stimer" id="shopTimer"></span></div>
     <div class="sgrid" id="shopDaily"></div>
@@ -247,6 +247,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261204g"></script>
+<script type="module" src="js/game.js?v=20261204h"></script>
 </body>
 </html>

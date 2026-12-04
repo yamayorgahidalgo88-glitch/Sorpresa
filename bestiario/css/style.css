@@ -809,8 +809,8 @@ img{-webkit-user-drag:none}
 body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 #dcoll .dcard{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 
-/* oferta «Todo desbloqueado» */
-.promo.pass{text-align:center}
-.passtxt{margin:4px 0 8px;font:600 13px system-ui;color:#fff}
-.passart{display:flex;justify-content:center;gap:10px;margin-bottom:10px}.passart>*{width:64px;height:64px}
-#passBtn{font-size:18px;padding:8px 26px}
+/* tiempo de preparación: barra amarilla fina encima de las cartas */
+#planBar{height:7px;margin:0 6px 8px;border-radius:6px;background:rgba(0,0,0,.45);border:1.5px solid var(--ink);overflow:hidden}
+#planBar i{display:block;height:100%;background:linear-gradient(#fff27a,#ffcf1a);transform-origin:left;box-shadow:0 0 6px #ffd84a}
+#planBar.low i{animation:planblink .5s steps(2) infinite}
+@keyframes planblink{50%{opacity:.45}}

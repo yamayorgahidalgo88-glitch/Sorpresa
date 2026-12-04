@@ -122,3 +122,6 @@
 - 2026-12-04: Fix equilibrado: vida 450, niveles 1 y 2 intercambiados (N1 cohete azul que quema con alcance 3, N2 cohete rojo alcance 5 cada 1 s).
 - 2026-12-04: Letra del nombre en los marcos bronce/plata/oro/diamante más grande (11cqw); el de neón se queda igual.
 - 2026-12-04: Oferta de tienda «¡Todo desbloqueado!» (gratis, 5 min desde la primera vez que abres la tienda, PROG.passT): da todas las fotos, marcos y maestrías (PROG.allPass) sin subir niveles. Sin cuentas de desarrollador.
+- 2026-12-04: Quitada la oferta «Todo desbloqueado» (quien la recogió lo conserva: PROG.allPass).
+- 2026-12-04: Preparación de cada ronda = 15 s (barra amarilla fina encima de las cartas; parpadea los últimos 5 s). Al acabar empieza la pelea sola; en la ronda 1, si no tienes a nadie, compra el personaje más caro que puedas pagar.
+- 2026-12-04: Maestrías: Ogul «Premonición de victoria», Lodon «Aquí llegó tiburón», Bolab «Rival pringado».

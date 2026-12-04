@@ -701,13 +701,13 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final' };
+const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Aquí llegó tiburón', bolab: 'Rival pringado' };
 const masteryName = t => MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
 const avatarOk = id => { const [t, v] = String(id || '').split(':'); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
 const frameOk = id => { if (!id) return true; const [t, v] = String(id).split(':'); return !!CHARS[t] && (PROG.allPass ? !!FRAME_LV[v] : owns(t) && cardLv(t) >= (FRAME_LV[v] || 99)); };
-const masteryOk = t => !t || (CHARS[t] && (PROG.allPass || cardLv(t) >= 10) && !!MASTERY_NAMES[t]);   // PROG.allPass: oferta «Todo desbloqueado» de la tienda
+const masteryOk = t => !t || (CHARS[t] && (PROG.allPass || cardLv(t) >= 10) && !!MASTERY_NAMES[t]);   // PROG.allPass: quien recogió la oferta «Todo desbloqueado» (ya retirada) lo conserva
 const frameName = id => { if (!id) return 'Sin marco'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v] + ' · ' + CHARS[t].name; };
 function avatarHtml(av, frame) {
   const [t, v] = String(av || '').split(':');
@@ -1128,25 +1128,8 @@ function renderPromo() {
   });
 }
 setInterval(() => { if (G.screen === 'shop-page') renderPromo(); }, 1000);
-// OFERTA DE 5 MINUTOS: todas las fotos, marcos y maestrías (sin subir niveles). Los 5 minutos cuentan desde la primera vez que abres la tienda.
-const PASS_MS = 5 * 60000;
-let _passT = 0;
-function renderPass() {
-  const box = $('#shopPass'); clearInterval(_passT);
-  if (PROG.allPass) { box.innerHTML = ''; return; }
-  if (!PROG.passT) { PROG.passT = Date.now(); saveProg(); }
-  const left = PROG.passT + PASS_MS - Date.now();
-  if (left <= 0) { box.innerHTML = ''; return; }
-  const m = Math.floor(left / 60000), sec = Math.floor(left / 1000) % 60;
-  box.innerHTML = `<div class="promo pass"><div class="promo-head"><b class="o">¡Todo desbloqueado!</b><small>Termina en ${m}:${String(sec).padStart(2, '0')}</small></div><p class="passtxt">Todas las fotos, todos los marcos y todas las maestrías de todos los personajes.</p><div class="passart">${avatarHtml('fix:diamante', 'fix:nombre')}${avatarHtml('clomny:oro', 'clomny:oro')}${avatarHtml('pomona:plata', 'pomona:diamante')}</div><button class="btn gold" id="passBtn">¡Gratis!</button></div>`;
-  $('#passBtn').onclick = () => {
-    if (Date.now() > PROG.passT + PASS_MS) return renderPass();
-    PROG.allPass = true; saveProg(); sfx.merge(); renderPass(); renderHomeAvatar(); toastShop('¡Ya tienes todas las fotos, marcos y maestrías!');
-  };
-  _passT = setInterval(() => { if (!box.isConnected || !box.offsetParent) return clearInterval(_passT); renderPass(); }, 1000);
-}
 function renderShopPage() {
-  renderPromo(); renderPass();
+  renderPromo();
   $('#shopCoins').textContent = PROG.coins; shopTimers();
   const offers = dailyOffers(), bought = PROG.shop.bought;
   $('#shopDaily').innerHTML = offers.map((o, i) => {
@@ -1864,6 +1847,25 @@ $('#mdJoin').onclick = () => { sfx.click(); friendlyJoin($('#mdCode').value); };
 $('#mdCode').addEventListener('keydown', e => { if (e.key === 'Enter') friendlyJoin(e.target.value); });
 setMode((() => { try { return localStorage.getItem('grevos_modo') === 'amistoso' ? 'amistoso' : 'entreno'; } catch (e) { return 'entreno'; } })());
 
+// TIEMPO DE PREPARACIÓN: 15 s por ronda (barra amarilla encima de las cartas). Al acabar empieza la pelea;
+// en la ronda 1, si no has colocado a nadie, se compra solo el personaje más caro que puedas pagar.
+const PLAN_TIME = 15;
+function planTick(dt) {
+  const bar = $('#planBar'), on = G.state === 'plan' && G.planT != null;
+  bar.classList.toggle('hide', !on); if (!on) return;
+  G.planT = Math.max(0, G.planT - dt);
+  bar.firstElementChild.style.transform = `scaleX(${G.planT / PLAN_TIME})`; bar.classList.toggle('low', G.planT <= 5);
+  if (G.planT > 0) return;
+  G.planT = null;
+  if (drag && drag.u) drag.u.dragging = false; drag = null; hl = null; $('#ghost').style.display = 'none'; showSell(null); closeInfo();
+  if (G.round === 1 && !team('p').length) {
+    let best = -1, bp = -1;
+    G.shop.forEach((t, i) => { if (!t) return; const pr = priceFor(t, null); if (pr <= G.elixir.p && pr > bp) { bp = pr; best = i; } });
+    if (best < 0) { const i = G.shop.findIndex(t => t); if (i >= 0) { G.elixir.p = Math.max(G.elixir.p, priceFor(G.shop[i], null)); best = i; } }
+    if (best >= 0) buy(best);
+  }
+  startFight();
+}
 function startFight() {
   if (G.state !== 'plan') return;
   if (G.round === 1 && !team('p').length) { sfx.no(); hint('Coloca al menos un personaje para poder luchar'); return; }
@@ -3087,7 +3089,7 @@ function resetBoard() {
 function startRound() {
   G.round++;
   for (const s of ['p', 'e']) G.elixir[s] = Math.min(ELIXIR_CAP, G.elixir[s] + (G.lastLoser === s ? 9 : 6));
-  Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1 }); $('#battleHud').classList.remove('frenzy');
+  Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: PLAN_TIME }); $('#battleHud').classList.remove('frenzy');
   banner('Ronda ' + G.round); sfx.round();
   hint(G.round === 1 ? 'Arrastra o toca una carta para colocar criaturas en tu mitad' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
@@ -3338,7 +3340,7 @@ function loop(now) {
       G.acc = Math.min((G.acc || 0) + dt, .5);
       while (G.acc >= STEP && G.state === 'fight') { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); G.acc -= STEP; }
     } else { G.acc = 0; for (const u of units) updateUnitVisual(u, dt); }
-    updateParts(dt);
+    updateParts(dt); planTick(rdt);
     if (shake > .2) { $('#scene').style.transform = `translate(${rand(-1, 1) * shake}px,${rand(-1, 1) * shake}px)`; shake *= Math.pow(.02, rdt); }
     else if (shake) { shake = 0; $('#scene').style.transform = ''; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawBoard();
