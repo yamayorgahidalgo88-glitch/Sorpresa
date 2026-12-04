@@ -1175,7 +1175,7 @@ function createSkinned(type, skinTex = null) {
   };
   const attach = g => {
     const sc = cloneSkinned(g.scene);
-    sc.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map, side: cfg.double ? THREE.DoubleSide : THREE.FrontSide });   // double: sin huecos si la malla tiene caras giradas mats.push(ob.material); ob.castShadow = true; ob.frustumCulled = false;
+    sc.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map, side: cfg.double ? THREE.DoubleSide : THREE.FrontSide }); mats.push(ob.material); ob.castShadow = true; ob.frustumCulled = false;   // double: sin huecos si la malla tiene caras giradas
       if (cfg.eyes && ob.material.map) { const mt = ob.material; mt.userData.baseMap = mt.map; mt.userData.eyeMap = eyeTexture(mt.map); } } });
     sc.scale.setScalar(cfg.h); all.add(sc); rig.mainSc = sc;
     if (cfg.prop) rig.propBone = sc.getObjectByName(cfg.prop) || null;   // objeto de la mano (bomba de Peipo, hueso de Rix)

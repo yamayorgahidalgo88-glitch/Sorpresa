@@ -127,3 +127,6 @@
 - 2026-12-04: Maestrías: Ogul «Premonición de victoria», Lodon «Aquí llegó tiburón», Bolab «Rival pringado».
 - 2026-12-04: Maestrías: Lodon «Aquí llegó tu tiburón» (corregido), Jess «Bala perdida».
 - 2026-12-04: Partida: tras darle a Luchar el botón pone «Esperando…» y tocar una carta de la tienda abre su ficha. Modos y elegir nombre con fondo negro. Amistoso: lista de amigos conectados con botón Invitar. PC: todas las pantallas en la columna central (lados negros). Sevora/Bolab: la planta y la lengua apuntan en coordenadas del mundo (antes fallaban con el tablero girado del invitado en amistoso).
+- 2026-12-04: Marcos: en la placa va el nombre del personaje de tu FOTO; en Personalizar sale un marco de cada tipo (bronce, plata, oro, diamante, neón) si lo tienes con algún personaje.
+- 2026-12-04: Preparación 20 s. Botón «👁 Rival» arriba (junto a Menú): enseña en el tablero la colocación del rival en la ronda anterior (G.lastE).
+- 2026-12-04: Arreglado: un comentario mal puesto en models.js (desde 53f833b) dejaba sin registrar los materiales, así que no se aplicaban skins (Rogue de lava) ni tintes.

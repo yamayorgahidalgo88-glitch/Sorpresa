@@ -708,14 +708,14 @@ const cardLv = t => (COLLECTION[t] || {}).level || 0;
 const avatarOk = id => { const [t, v] = String(id || '').split(':'); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
 const frameOk = id => { if (!id) return true; const [t, v] = String(id).split(':'); return !!CHARS[t] && (PROG.allPass ? !!FRAME_LV[v] : owns(t) && cardLv(t) >= (FRAME_LV[v] || 99)); };
 const masteryOk = t => !t || (CHARS[t] && (PROG.allPass || cardLv(t) >= 10) && !!MASTERY_NAMES[t]);   // PROG.allPass: quien recogió la oferta «Todo desbloqueado» (ya retirada) lo conserva
-const frameName = id => { if (!id) return 'Sin marco'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v] + ' · ' + CHARS[t].name; };
+const frameName = id => { if (!id) return 'Sin marco'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v]; };
 function avatarHtml(av, frame) {
   const [t, v] = String(av || '').split(':');
   if (!CHARS[t]) return '<div class="ava empty">?</div>';
   const img = `<div class="ava${v ? ' m-' + v : ''}" style="--fam:${CHARS[t].color}"><img src="assets/ava/${t}.webp" alt=""></div>`;
   const [ft, fv] = String(frame || '').split(':');
   if (!CHARS[ft]) return img;
-  const nm = CHARS[ft].name.toUpperCase();
+  const nm = CHARS[t].name.toUpperCase();   // en la placa va el personaje de la foto
   return `<div class="afr afr-${fv}">${img}<i class="afr-im"></i><b class="afr-eng">${nm}</b></div>`;   // marco de imagen (assets/marcos) con el nombre en la placa
 }
 // rango de maestría según el nivel del personaje (lo que se ve bajo tu favorito)
@@ -767,7 +767,7 @@ function openCustomize(tab = 'foto') {
       return `<p class="cuhint">Fotos de tus personajes. Las de bronce, plata y oro se ganan en su Maestría</p><div class="dcoll fpgrid">${ids.map(id => { const ok = avatarOk(id); return `<div class="cuava${ok ? '' : ' locked'}${me.avatar === id ? ' on' : ''}" data-id="${id}">${avatarHtml(id, '')}${ok ? '' : '<b class="o">🔒</b>'}</div>`; }).join('')}</div>`;
     }
     if (tab === 'marco') {
-      const ids = ['', ...TYPES.flatMap(t => ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => t + ':' + v)).filter(frameOk)];
+      const ids = ['', ...['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => { const cur = me.frame && me.frame.endsWith(':' + v) && frameOk(me.frame) ? me.frame : null; return cur || TYPES.map(t => t + ':' + v).find(frameOk); }).filter(Boolean)];   // un marco de cada tipo (el que tengas)
       return `<div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div><p class="cuhint">${ids.length > 1 ? '' : 'Aún no tienes marcos. '}Los marcos se ganan subiendo personajes (Maestría, nivel 3, 5, 8, 9 y 10)</p>`;
     }
     const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '» · ' + CHARS[t].name])]) : BACKS;
@@ -1497,7 +1497,8 @@ function renderHud() {
   rr.innerHTML = `↻<small>${G.freeRoll ? 'Gratis' : '1 elíxir'}</small>`;
   const rd = $('#ready');
   rd.disabled = !plan || (G.round === 1 && !team('p').length);
-  rd.classList.toggle('wait', !plan);   // ya le has dado: el botón pone «Esperando»
+  rd.classList.toggle('wait', !plan);
+  const pk = $('#peek'); pk.disabled = !plan || !G.lastE || !G.lastE.length; if (pk.disabled) G.peek = false; pk.classList.toggle('on', !!G.peek);   // ya le has dado: el botón pone «Esperando»
   renderShop();
 }
 const hint = t => { $('#hint').textContent = t; };
@@ -1622,6 +1623,7 @@ addEventListener('pointerup', e => {
 });
 addEventListener('pointercancel', () => { showSell(null); if (drag && drag.u) drag.u.dragging = false; drag = null; hl = null; $('#ghost').style.display = 'none'; });
 $('#reroll').onclick = reroll;
+$('#peek').onclick = () => { if (!G.lastE) return; sfx.click(); G.peek = !G.peek; renderHud(); };
 $('#ready').onclick = () => {
   if (G.state === 'plan') startFight();
 };
@@ -1820,6 +1822,7 @@ function pvpReady() {
 function pvpTry() {
   if (!NET.my || !NET.opp || NET.my.round !== NET.opp.round) return;
   const opp = NET.opp.list; NET.my = NET.opp = null;
+  G.lastE = opp.map(o => ({ type: o.t, level: o.l, hc: COLS - 1 - o.c, hr: ROWS - 1 - o.r }));   // botón 👁: colocación del rival en esta ronda (vista desde tu lado)
   if (NET.host) for (const o of opp) createUnit(o.t, 'e', COLS - 1 - o.c, ROWS - 1 - o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true });
   else {
     for (const u of team('p')) { u.cardLv = (COLLECTION[u.type] || {}).level || 1; u.team = 'e'; u.hc = COLS - 1 - u.hc; u.hr = ROWS - 1 - u.hr; Object.assign(u, { c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5 }); stats(u); }
@@ -1861,9 +1864,9 @@ $('#mdJoin').onclick = () => { sfx.click(); friendlyJoin($('#mdCode').value); };
 $('#mdCode').addEventListener('keydown', e => { if (e.key === 'Enter') friendlyJoin(e.target.value); });
 setMode((() => { try { return localStorage.getItem('grevos_modo') === 'amistoso' ? 'amistoso' : 'entreno'; } catch (e) { return 'entreno'; } })());
 
-// TIEMPO DE PREPARACIÓN: 15 s por ronda (barra amarilla encima de las cartas). Al acabar empieza la pelea;
+// TIEMPO DE PREPARACIÓN: 20 s por ronda (barra amarilla encima de las cartas). Al acabar empieza la pelea;
 // en la ronda 1, si no has colocado a nadie, se compra solo el personaje más caro que puedas pagar.
-const PLAN_TIME = 15;
+const PLAN_TIME = 20;
 function planTick(dt) {
   const bar = $('#planBar'), on = G.state === 'plan' && G.planT != null;
   bar.classList.toggle('hide', !on); if (!on) return;
@@ -1885,6 +1888,7 @@ function startFight() {
   if (G.round === 1 && !team('p').length) { sfx.no(); hint('Coloca al menos un personaje para poder luchar'); return; }
   closeInfo(); G.state = 'prefight'; (G.used = G.used || new Set()); team('p').forEach(u => { if (!u.summon) G.used.add(u.type); }); if (NET.on) return pvpReady(); aiPlan(); aiArrange(G.seenP || []);
   G.seenP = team('p').map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // lo que verá el rival en la ronda siguiente
+  G.lastE = team('e').filter(u => !u.summon).map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // botón 👁: lo que hizo el rival
   renderHud();
   banner('¡A luchar!'); sfx.round(); hint('Combate automático: ¡mira cómo luchan tus criaturas!');
   later(1000, beginCombat);
@@ -3137,7 +3141,7 @@ function newMatch() {
   stopMatch();
   // escenario al azar en cada partida: bosque, templo de la jungla, ciudad o playa (misma rejilla)
   { const A = ['board', 'board2', 'board3', 'board4'].filter(k => IMG[k]); IMG.arenaKey = A[Math.floor(Math.random() * A.length)]; IMG.arena = IMG[IMG.arenaKey]; if (G.screen === 'battle') layout(); }
-  Object.assign(G, { round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, used: new Set(), aiSkin: {}, acc: 0,
+  Object.assign(G, { round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
     aiCardLv: Math.round(deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length)) || 1 });
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
   $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = botName());
@@ -3176,6 +3180,22 @@ function showVersus(done) {
 /* =========================================================
    DIBUJO DE LA BATALLA
    ========================================================= */
+// 👁 Colocación del rival en la ronda anterior: su foto en cada casilla que ocupó (luego puede moverse)
+const _peekImg = {};
+function drawPeek() {
+  ctx.save();
+  for (const o of G.lastE) {
+    ctx.fillStyle = 'rgba(255,60,70,.32)'; quad(o.hc + .06, o.hr + .06, o.hc + .94, o.hr + .94); ctx.fill();
+    const im = _peekImg[o.type] || (_peekImg[o.type] = Object.assign(new Image(), { src: `assets/ava/${o.type}.webp` }));
+    const [x, y] = gridToScreen(o.hc + .5, o.hr + .5), d = tileW(o.hr + .5) * .78;
+    ctx.globalAlpha = .92; ctx.beginPath(); ctx.arc(x, y - d * .18, d / 2, 0, Math.PI * 2); ctx.fillStyle = '#2a1640'; ctx.fill();
+    if (im.complete && im.naturalWidth) { ctx.save(); ctx.clip(); ctx.drawImage(im, x - d / 2, y - d * .68, d, d); ctx.restore(); }
+    ctx.lineWidth = 3; ctx.strokeStyle = '#ff5a5a'; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.font = `400 ${Math.round(d * .26)}px 'Lilita One',system-ui`; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#1b1035'; ctx.fillStyle = '#ffd84a';
+    const st = '★'.repeat(o.level || 1); ctx.strokeText(st, x, y + d * .44); ctx.fillText(st, x, y + d * .44);
+  }
+  ctx.restore();
+}
 function quad(c0, r0, c1, r1) {
   const p = [gridToScreen(c0, r0), gridToScreen(c1, r0), gridToScreen(c1, r1), gridToScreen(c0, r1)];
   ctx.beginPath(); ctx.moveTo(...p[0]); for (let i = 1; i < 4; i++) ctx.lineTo(...p[i]); ctx.closePath();
@@ -3249,6 +3269,7 @@ function drawBoard() {
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
     ctx.beginPath(); ctx.moveTo(...gridToScreen(0, 4)); ctx.lineTo(...gridToScreen(COLS, 4)); ctx.stroke(); ctx.setLineDash([]);
   }
+  if (G.peek && G.state === 'plan' && G.lastE) drawPeek();
   if (hl) for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
     const ok = hl.fn(c, r), hv = hl.t && hl.t.c === c && hl.t.r === r;
     if (!ok && !hv) continue;

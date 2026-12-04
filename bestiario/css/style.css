@@ -830,3 +830,5 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
   html,body{background:#06051a}
   .page:not(#home){left:calc(50vw - var(--col) / 2);right:auto;width:var(--col);transform:translateZ(0);box-shadow:0 0 50px rgba(0,0,0,.8)}
 }
+#peek:disabled{opacity:.45}
+#peek.on{background:linear-gradient(#ff7a7a,#d8323c);color:#fff}
