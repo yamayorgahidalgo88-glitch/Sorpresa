@@ -125,3 +125,5 @@
 - 2026-12-04: Quitada la oferta «Todo desbloqueado» (quien la recogió lo conserva: PROG.allPass).
 - 2026-12-04: Preparación de cada ronda = 15 s (barra amarilla fina encima de las cartas; parpadea los últimos 5 s). Al acabar empieza la pelea sola; en la ronda 1, si no tienes a nadie, compra el personaje más caro que puedas pagar.
 - 2026-12-04: Maestrías: Ogul «Premonición de victoria», Lodon «Aquí llegó tiburón», Bolab «Rival pringado».
+- 2026-12-04: Maestrías: Lodon «Aquí llegó tu tiburón» (corregido), Jess «Bala perdida».
+- 2026-12-04: Partida: tras darle a Luchar el botón pone «Esperando…» y tocar una carta de la tienda abre su ficha. Modos y elegir nombre con fondo negro. Amistoso: lista de amigos conectados con botón Invitar. PC: todas las pantallas en la columna central (lados negros). Sevora/Bolab: la planta y la lengua apuntan en coordenadas del mundo (antes fallaban con el tablero girado del invitado en amistoso).

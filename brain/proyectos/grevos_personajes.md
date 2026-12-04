@@ -14,7 +14,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Placaje: 3 casillas hacia delante, ida y vuelta
 - Niveles: N1 Placaje: al empezar la ronda embiste 3 casillas en vertical, ida y vuelta. Empuja a los rivales golpeados hasta el final. Daño bajo. | N2 El básico pasa a ser un lengüetazo: 2 casillas de alcance y daño medio. | N3 Empieza cada ronda con un escudo del 10 % de su vida.
-- Notas: Sin súper. Habilidad: placaje al empezar la ronda.
+- Notas: Sin súper. Habilidad: placaje al empezar la ronda. Maestría «Rival pringado».
 - Por qué la valoración: Cuesta solo 2 y tiene la vida de un tanque (850), daño correcto (36 por segundo) y placaje gratis cada ronda.
 
 ## Ogul — coste 4, vida 550, valoración: Normal
@@ -22,7 +22,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper: daño 100, alcance Sobre el objetivo; explosión de 2 casillas de radio, recarga 5 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: bola láser que explota en un radio de 2 casillas. | N2 El rayo básico atraviesa a los rivales y puede golpear a varios a la vez. | N3 La explosión deja 3 segundos una superficie de fuego que hace 20 de daño cada segundo a los rivales que estén encima.
-- Notas: Súper: explosión de 2 casillas de radio.
+- Notas: Súper: explosión de 2 casillas de radio. Maestría «Premonición de victoria».
 - Por qué la valoración: Poca vida (420) para coste 4, aunque dispara a 4 casillas y hace unos 69 de daño por segundo; cae rápido.
 
 ## Rogue — coste 3, vida 650, valoración: Fuerte
@@ -61,7 +61,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Tiburón de cuerda: 2 casillas en línea recta
 - Niveles: N1 Tiburón de cuerda al empezar la ronda: empuja 2 casillas al rival golpeado. Sin daño. | N2 El tiburón hace daño medio-bajo. | N3 El tiburón hace daño medio-alto y paraliza 1 segundo.
-- Notas: Sin súper. Habilidad: tiburón de cuerda al empezar la ronda.
+- Notas: Sin súper. Habilidad: tiburón de cuerda al empezar la ronda. Maestría «Aquí llegó tu tiburón».
 - Por qué la valoración: Buena vida (850) pero poco daño, y el tiburón a nivel 1 no hace daño.
 
 ## Pomona — coste 3, vida 560, valoración: Normal
@@ -77,7 +77,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Furia fantasma: pasiva, sobre ella misma (sin alcance)
 - Niveles: N1 Furia fantasma: +10 % de daño del básico por cada aliado derrotado en la ronda. | N2 El disparo llega a 2 casillas de fondo. | N3 La furia sube un 15 % por cada aliado derrotado.
-- Notas: Sin súper. Habilidad: furia fantasma.
+- Notas: Sin súper. Habilidad: furia fantasma. Maestría «Bala perdida».
 - Por qué la valoración: Daño medio pero puede dar a varios a la vez; la furia la mejora si mueren aliados.
 
 ## Ayew — coste 4, vida 650, valoración: Normal

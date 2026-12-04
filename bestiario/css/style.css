@@ -814,3 +814,19 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 #planBar i{display:block;height:100%;background:linear-gradient(#fff27a,#ffcf1a);transform-origin:left;box-shadow:0 0 6px #ffd84a}
 #planBar.low i{animation:planblink .5s steps(2) infinite}
 @keyframes planblink{50%{opacity:.45}}
+/* botón luchar ya pulsado: pone «Esperando» */
+#ready{position:relative}
+#ready .rdwait{display:none;position:absolute;left:16%;right:16%;top:21%;bottom:27%;border-radius:12px;background:linear-gradient(#18a4ff,#0a64e6);place-items:center;font:400 clamp(16px,5.6vw,26px)/1 'Lilita One',system-ui;color:#e8fbff;letter-spacing:.5px;-webkit-text-stroke:3px #0b1446;paint-order:stroke fill}
+#ready.wait .rdwait{display:grid}
+#ready.wait:disabled{filter:drop-shadow(0 5px 6px rgba(0,0,0,.45)) saturate(.75)}
+/* modos de juego y elegir nombre: pantalla aparte con fondo negro (no se ve el lobby) */
+#modes,#nameGate{background:#000;backdrop-filter:none}
+.mdonline h3{margin:8px 0 4px;font-size:18px;font-weight:400;color:#a8ffb0;text-align:left}
+.mdonline .frrow{margin-bottom:6px}
+.mdonline .snote{margin:2px 0;font:600 13px system-ui;color:#cfc8f5}
+/* ordenador: todas las pantallas en la misma columna que el inicio (como Clash Royale en PC); a los lados, negro */
+@media (min-aspect-ratio:3/4){
+  :root{--col:min(100vw,calc(100dvh * 941 / 1672))}
+  html,body{background:#06051a}
+  .page:not(#home){left:calc(50vw - var(--col) / 2);right:auto;width:var(--col);transform:translateZ(0);box-shadow:0 0 50px rgba(0,0,0,.8)}
+}

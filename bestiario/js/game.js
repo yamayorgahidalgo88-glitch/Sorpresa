@@ -701,7 +701,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Aquí llegó tiburón', bolab: 'Rival pringado' };
+const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Aquí llegó tu tiburón', bolab: 'Rival pringado', jess: 'Bala perdida' };
 const masteryName = t => MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -885,7 +885,7 @@ function nameGate() {
 }
 /* ---------- Amigos ---------- */
 let FR = { friends: [], requests: [], sent: [] };
-const frMsg = (t, err) => { const m = $('#frMsg'); m.textContent = t || ''; m.className = 'frmsg' + (err ? ' warn' : ''); };
+let frMsg = (t, err) => { const m = $('#frMsg'); m.textContent = t || ''; m.className = 'frmsg' + (err ? ' warn' : ''); };
 function renderFriends() {
   const code = FR.code || (PROG.account && PROG.account.code) || '';
   $('#frMe').innerHTML = (PROG.name || '') + (code ? ` · <span id="frCode" title="Toca para copiar">#${code}</span>` : (_frErr ? ' · <small>ID: ' + _frErr.slice(0, 40) + '</small>' : ''));
@@ -986,17 +986,28 @@ function showInvite(from, room) {
   el.querySelector('[data-a=n]').onclick = () => { sfx.click(); clearTimeout(tm); el.remove(); };
   el.querySelector('[data-a=y]').onclick = () => { initAudio(); sfx.click(); clearTimeout(tm); el.remove(); setMode('amistoso'); openModes(); friendlyJoin(room); };
 }
-let _probing = false;
+let _probing = false, _probed = false;
 async function probeFriends() {
   if (_probing || !PROG.account || !FR.friends.length) return; _probing = true;
   try {
     await presenceStart(); for (let i = 0; i < 25 && !PRES.ready; i++) await new Promise(r => setTimeout(r, 300));
     if (PRES.ready) await Promise.all(FR.friends.map(async n => { const r = await presenceSend(n, { t: 'ping' }); ON[n] = !!(r && r.t === 'pong'); }));
     if (G.screen === 'friends') renderFriends();
-  } finally { _probing = false; }
+  } finally { _probing = false; _probed = true; renderModesOnline(); }
 }
-setInterval(() => { if (G.screen === 'friends' && !document.hidden) probeFriends(); }, 20000);
-async function inviteFriend(n) {
+setInterval(() => { if ((G.screen === 'friends' || modesFriendOpen()) && !document.hidden) probeFriends(); }, 20000);
+// Amistoso: debajo salen solo los amigos conectados, con un botón para invitarles directamente
+const modesFriendOpen = () => !$('#modes').classList.contains('hide') && G.mode === 'amistoso';
+function renderModesOnline() {
+  const box = $('#mdOnline'); if (!box) return;
+  if (!PROG.account || !FR.friends.length) { box.innerHTML = ''; return; }
+  const on = FR.friends.filter(n => ON[n]);
+  box.innerHTML = `<h3 class="o">Amigos conectados</h3>` + (on.length ? on.map(n => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o"><i class="dot on"></i>${n}</b><span><button class="btn green mdinv">⚔️ Invitar</button></span></div>`).join('')
+    : `<p class="note snote">${_probed ? 'Ningún amigo conectado ahora mismo' : 'Buscando amigos conectados…'}</p>`);
+  box.querySelectorAll('.mdinv').forEach(b => b.onclick = () => inviteFriend(b.closest('.frrow').dataset.n, true));
+}
+async function inviteFriend(n, fromModes = false) {
+  if (fromModes) { const m0 = frMsg; frMsg = (t, err) => { m0(t, err); if (t && err) modesMsg(t, true); }; try { return await inviteFriend(n); } finally { frMsg = m0; } }
   if (!ON[n]) return frMsg(n + ' no está conectado ahora mismo', true);
   if (!deckFull(PROG.decks[PROG.deck])) return frMsg('Tu mazo tiene que tener 6 personajes', true);
   sfx.click(); frMsg('Creando sala…'); setMode('amistoso'); openModes();
@@ -1004,7 +1015,7 @@ async function inviteFriend(n) {
   frMsg('Invitando a ' + n + '…');
   const r = await presenceSend(n, { t: 'invite', from: PROG.name, room: code });
   if (r && r.t === 'ok') { frMsg('Invitación enviada a ' + n + '. En cuanto acepte empieza la batalla.'); $('#mdRoom p').textContent = 'Invitación enviada a ' + n + '. Esperando a que acepte…'; return; }
-  netClose(false); modesMsg(''); closeModes(); ON[n] = false; renderFriends();
+  netClose(false); modesMsg(''); closeModes(); ON[n] = false; renderFriends(); renderModesOnline();
   frMsg(r && r.t === 'busy' ? n + ' está en otra partida' : n + ' no ha recibido la invitación', true);
 }
 async function refreshFriends() { if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
@@ -1486,6 +1497,7 @@ function renderHud() {
   rr.innerHTML = `↻<small>${G.freeRoll ? 'Gratis' : '1 elíxir'}</small>`;
   const rd = $('#ready');
   rd.disabled = !plan || (G.round === 1 && !team('p').length);
+  rd.classList.toggle('wait', !plan);   // ya le has dado: el botón pone «Esperando»
   renderShop();
 }
 const hint = t => { $('#hint').textContent = t; };
@@ -1567,8 +1579,8 @@ function unitAtScreen(x, y) {
 let drag = null, hl = null;
 const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (team('p').some(u => u.type === type)) return true; return !unitAtHome(c, r); };
 cards.forEach((el, i) => el.addEventListener('pointerdown', e => {
-  if (G.state !== 'plan' || !G.shop[i]) return;
-  if (e.target.classList.contains('inf')) { openInfo(G.shop[i]); return; }
+  if (!G.shop[i]) return;
+  if (G.state !== 'plan' || e.target.classList.contains('inf')) { openInfo(G.shop[i]); return; }   // ya le diste a luchar: tocar la carta enseña su ficha
   drag = { kind: 'card', i, sx: e.clientX, sy: e.clientY, moved: false };
 }));
 canvas.addEventListener('pointerdown', e => {
@@ -1830,6 +1842,7 @@ function openModes() {
   $('#modes').classList.remove('hide');
   document.querySelectorAll('#modes .mdopt').forEach(b => b.classList.toggle('on', b.dataset.m === (G.mode || 'entreno')));
   $('#mdFriend').classList.toggle('hide', G.mode !== 'amistoso'); modesMsg('');
+  if (G.mode === 'amistoso') { renderModesOnline(); probeFriends(); }
 }
 function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
@@ -1838,6 +1851,7 @@ function setMode(m) {
   $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : '<span>🤖</span><small>Entreno</small>';
   document.querySelectorAll('#modes .mdopt').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#mdFriend').classList.toggle('hide', m !== 'amistoso');
+  if (m === 'amistoso' && !$('#modes').classList.contains('hide')) { renderModesOnline(); probeFriends(); }
 }
 $('#goModes').onclick = () => { initAudio(); sfx.click(); openModes(); };
 $('#mdClose').onclick = () => { sfx.click(); closeModes(); };
@@ -2410,7 +2424,7 @@ const COPY_START = { bolab: 1, tanko: 1, denton: 1 };
 const copyable = v => !v.summon && v.type !== 'sevora' && (v.def.abil === 'super' || COPY_START[v.type]);
 function vineBite(u, t) {
   const glow = u.glow;
-  if (u.rig.vineTo) u.rig.vineTo(() => { const r = t.rig.root.position; return new THREE.Vector3(r.x, r.y + .32, r.z); });
+  if (u.rig.vineTo) u.rig.vineTo(() => t.rig.root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .32, 0)));   // en el mundo: con el tablero girado (amistoso, invitado) también apunta bien
   else vfx({ kind: 'vine', u, tgt: t, glow, dur: .55 });
   schedule(.24, () => {
     if (!u.alive) return;
@@ -2628,7 +2642,7 @@ function attack(u, t) {
     u.lunge = .42; u.lungeAmp = 0;
     if (u.type === 'peipo') { sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: .14 })); schedule(.16, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: .14, flip: 1 })); }
     if (u.type === 'bushi') { sfx.slash(); schedule(.15, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '93,255,176', dur: .24 })); }
-    if (u.type === 'bolab' && u.level >= 2) { if (u.rig.tongueTo) schedule(.06, () => u.alive && u.rig.tongueTo(() => { const r = t.rig.root.position; return new THREE.Vector3(r.x, r.y + .25, r.z); })); else schedule(.1, () => u.alive && sim.beams.push({ ax: u.gx, ay: u.gy, bx: t.gx, by: t.gy, h: .42, color: '255,110,150', w: .16, t: 0, dur: .2 })); }
+    if (u.type === 'bolab' && u.level >= 2) { if (u.rig.tongueTo) schedule(.06, () => u.alive && u.rig.tongueTo(() => t.rig.root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .25, 0)))); else schedule(.1, () => u.alive && sim.beams.push({ ax: u.gx, ay: u.gy, bx: t.gx, by: t.gy, h: .42, color: '255,110,150', w: .16, t: 0, dur: .2 })); }
     schedule(.19, () => { if (u.alive) { damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, HIT_COLOR[u.type] || '#ffffff', 6, { glow: true, spd: 1.2 }); } });
   } else schedule(.17, () => {
     if (!u.alive) return;

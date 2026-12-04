@@ -27,7 +27,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261204h">
+<link rel="stylesheet" href="css/style.css?v=20261204i">
 </head>
 <body>
 <div id="loading">
@@ -71,7 +71,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
       <div id="row">
         <div id="elixir"><img src="assets/elixir.webp" alt=""><div class="drop o" id="elixirNum">6</div></div>
         <button class="btn blue" id="reroll">↻<small>Gratis</small></button>
-        <button class="imgb" id="ready" aria-label="Luchar"><img src="assets/btn_luchar.webp" alt="Luchar"></button>
+        <button class="imgb" id="ready" aria-label="Luchar"><img src="assets/btn_luchar.webp" alt="Luchar"><span class="rdwait o">Esperando…</span></button>
       </div>
     </div>
   </div>
@@ -223,6 +223,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
       <button class="btn green" id="mdCreate">Crear sala</button>
       <div class="mdjoin"><input id="mdCode" maxlength="6" placeholder="Código" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn blue" id="mdJoin">Unirse</button></div>
       <div id="mdRoom" class="mdroom"></div>
+      <div id="mdOnline" class="mdonline"></div>
     </div>
   </div>
 </div>
@@ -247,6 +248,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261204h"></script>
+<script type="module" src="js/game.js?v=20261204i"></script>
 </body>
 </html>
