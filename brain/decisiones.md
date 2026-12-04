@@ -137,3 +137,4 @@
 - 2026-12-04 Jess: 3 tandas × 8 perdigones de 20 (atk 20, per=jessDmg). Maestría «He venido a por ti». Ficha de carta en partida muestra el nivel al que sube (★★). Ajustes: diagnóstico plegado (<details>), quitado Borrar progreso.
 - 2026-12-04 Partida: tocar carta = colocar (como antes), arrastrar = elegir casilla, tocar la franja de color con el nombre (.band) = ficha.
 - 2026-12-04 Jess (prueba): 9 perdigones por tanda, 3 por columna (izq/centro/der), 20 cada uno, 3 tandas.
+- 2026-12-04 Sobres: con luz (roja/dorada/arcoíris) se colorea la garra de dentro y el brillo de fuera queda blanco; los zarpazos se acortan (fitInside) para no salirse del sobre. Moneda: el icono se quita cuando la 3D ya se ve (onReady), sin moneda doble. Imports de models.js/sobre.js con ?v=.

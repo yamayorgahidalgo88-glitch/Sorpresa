@@ -1391,6 +1391,7 @@ export function mountCoin(el, o = {}) {
     const mat = new THREE.MeshBasicMaterial({ map: me.material.map, color: new THREE.Color(1.12, 1.12, 1.12) }), m = new THREE.Mesh(me.geometry, mat);   // colores claros del modelo, sin oscurecer
     me.geometry.computeBoundingBox(); const c = me.geometry.boundingBox.getCenter(new THREE.Vector3()); m.position.sub(c); pivot.add(m);
     pivot.userData.mat = mat;
+    if (o.onReady) requestAnimationFrame(() => requestAnimationFrame(o.onReady));   // avisa cuando ya se ve la moneda 3D
   }, undefined, e => console.error('moneda', e));
   const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent) return; const t = (performance.now() - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); };
   loop();

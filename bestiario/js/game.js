@@ -1,5 +1,5 @@
-import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js';
+import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261204r';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261204r';
 
 /* =========================================================
    DATOS
@@ -587,7 +587,7 @@ function showReward(res, tier = 'normal') {
     document.body.appendChild(el);
     sfx.merge();
     let stopCoin = null; const rc = el.querySelector('.rw-coin');
-    if (rc) { const box = document.createElement('div'); box.className = 'rw-coin3d'; rc.appendChild(box); stopCoin = mountCoin(box, { size: 300 }); const im = rc.querySelector('img'); if (stopCoin) setTimeout(() => im && im.remove(), 700); }
+    if (rc) { const box = document.createElement('div'); box.className = 'rw-coin3d'; rc.appendChild(box); const im = rc.querySelector('img'); stopCoin = mountCoin(box, { size: 300, onReady: () => im && im.remove() }); }   // el icono se quita justo cuando aparece la moneda 3D (antes se veían las dos un momento)
     el.querySelector('#rwOk').onclick = () => { sfx.click(); el.classList.add('out'); setTimeout(() => { el.remove(); stopCoin && stopCoin(); }, 350); done(); };
   });
 }

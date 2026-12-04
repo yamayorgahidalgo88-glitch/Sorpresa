@@ -182,12 +182,13 @@ export async function abrirSobre(opts = {}) {
     const c = makeCanvas(pw, ph), x = c.getContext('2d'), tinted = luz && scratches.length === 2;
     x.scale(k, k);
     const leak = clawShapes(s, 1.3, true), dark = clawShapes(s, 1, false), inner = clawShapes(s, 0.16, true);
-    if (tinted) { glowFill(x, clawShapes(s, 2.1, true), luz, 34, k, .9); glowFill(x, leak, luz, 16, k, 1); }
-    else glowFill(x, leak, 'rgba(255,255,255,1)', 14, k, .75);
+    glowFill(x, leak, 'rgba(255,255,255,1)', 14, k, .75);
     x.fillStyle = '#1c0628'; x.beginPath(); dark.forEach(c => polyPath(x, c)); x.fill();
     x.strokeStyle = 'rgba(243,217,192,.8)'; x.lineWidth = 1.6; x.lineJoin = 'bevel'; x.stroke();
-    glowFill(x, inner, '#fff', 5, k);
-    x.fillStyle = '#fff'; x.beginPath(); inner.forEach(c => polyPath(x, c)); x.fill();
+    const ic = tinted ? luz : '#fff';   // cofre rojo/dorado/arcoíris: la garra de dentro sale de ese color
+    if (tinted) { glowFill(x, clawShapes(s, 0.3, true), luz, 10, k); glowFill(x, inner, luz, 6, k); }
+    else glowFill(x, inner, '#fff', 5, k);
+    x.fillStyle = ic; x.beginPath(); inner.forEach(c => polyPath(x, c)); x.fill();
     scratches.push(s); cache.push(c); clipShapes.push(clawShapes(s, 2.2, true));
   };
 
@@ -311,7 +312,13 @@ export async function abrirSobre(opts = {}) {
     const last = scratches.length === 2, K = last ? 1.6 : 1;   // el tercero, el que abre el sobre, es mucho más grande
     L = last ? Math.max(C.maxLen * 1.25, L * 1.6) : Math.min(C.maxLen, Math.max(C.minLen, L * 1.4));
     const cx = Math.min(W - 130, Math.max(130, (x0 + x1) / 2)), cy = Math.min(H - 130, Math.max(130, (y0 + y1) / 2));
-    return { cx: last ? W / 2 + (cx - W / 2) * .3 : cx, cy: last ? H / 2 + (cy - H / 2) * .3 : cy, angle: ang, len: L, k: K, curve: (Math.random() < .5 ? -1 : 1) * (26 + Math.random() * 14) * K, reverse: false };
+    return fitInside({ cx: last ? W / 2 + (cx - W / 2) * .3 : cx, cy: last ? H / 2 + (cy - H / 2) * .3 : cy, angle: ang, len: L, k: K, curve: (Math.random() < .5 ? -1 : 1) * (26 + Math.random() * 14) * K, reverse: false });
+  }
+  // acorta (y si hace falta estrecha) el zarpazo hasta que entero, con su brillo, quepa dentro del sobre
+  function fitInside(s) {
+    const M = 10, out = () => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const sh of clawShapes(s, 1.3, true)) for (const p of [...sh.left, ...sh.right]) { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); } return a < M || b > W - M || c < M || d > H - M; };
+    for (let i = 0; i < 40 && out(); i++) { if (s.len > 140) s.len *= .93; else { s.k *= .93; s.curve *= .93; } }
+    return s;
   }
   const opened = new Promise(resolveOpen => {
     const down = e => { if (!root.isConnected || scratches.length >= 3) return; drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; trail.length = 0; trail.push({ x: e.clientX, y: e.clientY, t: performance.now() }); };
