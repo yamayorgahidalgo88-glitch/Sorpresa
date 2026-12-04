@@ -1,5 +1,5 @@
 import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261204r';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261204r';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261204t';
 
 /* =========================================================
    DATOS

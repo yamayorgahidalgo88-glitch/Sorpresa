@@ -352,8 +352,11 @@ export async function abrirSobre(opts = {}) {
   if (!root.isConnected) return;
   const last = scratches[2];
 
-  /* ---------- Rotura ---------- */
+  /* ---------- Tras la última garra: el sobre se hincha un poquito durante 2 s y luego revienta ---------- */
   await wait(120);
+  await stage.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.015)', offset: .5 }, { transform: 'scale(1.04)' }],
+    { duration: 2000, easing: 'ease-in', fill: 'forwards' }).finished;
+  /* ---------- Rotura ---------- */
   [topHalf, botHalf].forEach(h => { h.querySelector('.sb-cuts').getContext('2d').drawImage(cuts, 0, 0); h.style.display = 'block'; });
   const { nx, ny } = splitClips(last);
   pack.style.display = 'none'; glow.style.opacity = 0;

@@ -139,3 +139,4 @@
 - 2026-12-04 Jess (prueba): 9 perdigones por tanda, 3 por columna (izq/centro/der), 20 cada uno, 3 tandas.
 - 2026-12-04 Sobres: con luz (roja/dorada/arcoíris) se colorea la garra de dentro y el brillo de fuera queda blanco; los zarpazos se acortan (fitInside) para no salirse del sobre. Moneda: el icono se quita cuando la 3D ya se ve (onReady), sin moneda doble. Imports de models.js/sobre.js con ?v=.
 - 2026-12-04 Promo tienda: cofre arcoíris gratis 10 min (tag p3) para probar monedas y garra. La oferta de maestrías ya estaba quitada.
+- 2026-12-04 Sobres: tras la última garra el sobre se hincha 2 s (scale 1→1.04) antes de abrirse.
