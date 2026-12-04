@@ -1591,7 +1591,7 @@ let drag = null, hl = null;
 const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (team('p').some(u => u.type === type)) return true; return !unitAtHome(c, r); };
 cards.forEach((el, i) => el.addEventListener('pointerdown', e => {
   if (!G.shop[i]) return;
-  if (G.state !== 'plan') { shopInfo(i); return; }   // ya le diste a luchar: tocar la carta enseña su ficha
+  if (G.state !== 'plan' || e.target.closest('.band')) { shopInfo(i); return; }   // la franja de color con el nombre (o ya le diste a luchar): ficha
   drag = { kind: 'card', i, sx: e.clientX, sy: e.clientY, moved: false };
 }));
 canvas.addEventListener('pointerdown', e => {
@@ -1621,7 +1621,7 @@ addEventListener('pointermove', e => {
 addEventListener('pointerup', e => {
   if (!drag) return;
   const d = drag; drag = null; hl = null; $('#ghost').style.display = 'none';
-  if (d.kind === 'card') { if (!d.moved) shopInfo(d.i); else { const t = tileAt(e.clientX, e.clientY + 10); if (t) buy(d.i, t); } return; }
+  if (d.kind === 'card') { if (!d.moved) buy(d.i); else { const t = tileAt(e.clientX, e.clientY + 10); if (t) buy(d.i, t); } return; }
   d.u.dragging = false; showSell(null);
   if (!d.moved) { openInfo(d.u.type, d.u); return; }
   if (overShop(e.clientY) && G.state === 'plan') { sell(d.u); return; }
@@ -3119,7 +3119,7 @@ function startRound() {
   for (const s of ['p', 'e']) G.elixir[s] = Math.min(ELIXIR_CAP, G.elixir[s] + (G.lastLoser === s ? 9 : 6));
   Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: PLAN_TIME }); $('#battleHud').classList.remove('frenzy');
   banner('Ronda ' + G.round); sfx.round();
-  hint(G.round === 1 ? 'Mantén una carta y arrástrala a tu mitad para colocarla · tócala para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
+  hint(G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }
 function endMatch(w) {
