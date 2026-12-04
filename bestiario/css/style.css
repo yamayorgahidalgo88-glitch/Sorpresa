@@ -477,6 +477,8 @@ img{-webkit-user-drag:none}
 .mdic{grid-row:1/3;font-size:32px;text-align:center}
 .mdopt b{font-weight:400;font-size:21px}
 .mdopt small{font:600 12px system-ui;color:#e6e0ff}
+.mdopt.noic{grid-template-columns:1fr}
+.mdopt.cumast b{color:#ffd84a}
 .mdfriend{display:flex;flex-direction:column;gap:8px;padding-top:4px}
 .mdfriend .btn{font-size:19px;padding:9px}
 .mdjoin{display:flex;gap:8px}

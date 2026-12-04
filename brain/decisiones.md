@@ -131,3 +131,4 @@
 - 2026-12-04: Preparación 20 s. Botón «👁 Rival» arriba (junto a Menú): enseña en el tablero la colocación del rival en la ronda anterior (G.lastE).
 - 2026-12-04: Arreglado: un comentario mal puesto en models.js (desde 53f833b) dejaba sin registrar los materiales, así que no se aplicaban skins (Rogue de lava) ni tintes.
 - 2026-12-04 Mazos: ordenar colección por coste/nivel/A-Z (PROG.dkSort), botón «Vaciar» (2 toques) y arrastre con ratón en PC (sin mantener pulsado). Arreglado desplazamiento lateral de páginas en PC (::before inset:0).
+- 2026-12-04 Personalizar: Maestría sin 🏅 ni nombre del personaje, texto dorado; Lobby solo con el nombre (sin icono).
