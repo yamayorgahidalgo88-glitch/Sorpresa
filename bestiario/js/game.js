@@ -698,7 +698,7 @@ const MASTERY = [
   { lv: 5, items: [['foto', 'plata', 'Foto plateada'], ['marco', 'plata', 'Marco de plata']] },
   { lv: 8, items: [['foto', 'oro', 'Foto dorada'], ['marco', 'oro', 'Marco de oro']] },
   { lv: 9, items: [['foto', 'diamante', 'Foto de diamante'], ['marco', 'diamante', 'Marco de diamante']] },
-  { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco con su nombre']] },
+  { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
 const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show' };
@@ -708,11 +708,7 @@ const cardLv = t => (COLLECTION[t] || {}).level || 0;
 const avatarOk = id => { const [t, v] = String(id || '').split(':'); return !!CHARS[t] && owns(t) && (!v || cardLv(t) >= (MLV[v] || 99)); };
 const frameOk = id => { if (!id) return true; const [t, v] = String(id).split(':'); return !!CHARS[t] && owns(t) && cardLv(t) >= (FRAME_LV[v] || 99); };
 const masteryOk = t => !t || (CHARS[t] && cardLv(t) >= 10 && !!MASTERY_NAMES[t]);
-const frameName = id => { if (!id) return 'Sin marco'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco con su nombre', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v] + ' · ' + CHARS[t].name; };
-function tickerSvg(name, color) {   // el nombre muchas veces alrededor de la foto, girando despacio como un rótulo de noticias
-  const unit = name + ' · ', half = 344, reps = Math.max(2, Math.round(half / (unit.length * 5.6))), txt = unit.repeat(reps);
-  return `<svg class="afr-svg" viewBox="0 0 100 100"><path id="tk" d="M 7 7 H 93 V 93 H 7 Z" fill="none"/><text style="fill:color-mix(in srgb,${color} 55%,#fff)" font-size="8.2" font-family="Lilita One, system-ui" dominant-baseline="middle"><textPath href="#tk" startOffset="0" textLength="${half * 2}" lengthAdjust="spacingAndGlyphs">${txt}${txt}<animate attributeName="startOffset" from="0" to="-${half}" dur="16s" repeatCount="indefinite"/></textPath></text></svg>`;
-}
+const frameName = id => { if (!id) return 'Sin marco'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v] + ' · ' + CHARS[t].name; };
 function avatarHtml(av, frame) {
   const [t, v] = String(av || '').split(':');
   if (!CHARS[t]) return '<div class="ava empty">?</div>';
@@ -720,8 +716,7 @@ function avatarHtml(av, frame) {
   const [ft, fv] = String(frame || '').split(':');
   if (!CHARS[ft]) return img;
   const nm = CHARS[ft].name.toUpperCase();
-  if (fv === 'nombre') return `<div class="afr afr-nombre">${tickerSvg(nm, CHARS[ft].color)}${img}</div>`;
-  return `<div class="afr afr-${fv}">${img}<b class="afr-eng">${nm}</b></div>`;
+  return `<div class="afr afr-${fv}">${img}<i class="afr-im"></i><b class="afr-eng">${nm}</b></div>`;   // marco de imagen (assets/marcos) con el nombre en la placa
 }
 // rango de maestría según el nivel del personaje (lo que se ve bajo tu favorito)
 const RANKS = [{ lv: 10, id: 'as', name: 'As' }, { lv: 9, id: 'oro', name: 'Oro' }, { lv: 8, id: 'plata', name: 'Plata' }, { lv: 5, id: 'bronce', name: 'Bronce' }, { lv: 3, id: 'madera', name: 'Madera' }];
