@@ -1499,7 +1499,7 @@ function renderShop(fresh = false) {
     const price = priceFor(t, ex);
     el.className = 'card' + (G.elixir.p < price ? ' poor' : '') + (fresh ? ' fresh' : '');
     el.style.setProperty('--fam', d.color);
-    el.innerHTML = `<img src="${src(t, 'front')}" alt=""><div class="cost">${price}</div>${ex ? `<div class="up">★${ex.level + 1}</div>` : ''}<div class="inf">i</div><div class="band"><div class="nm">${d.name}</div><div class="role">${d.role}</div></div>`;
+    el.innerHTML = `<img src="${src(t, 'front')}" alt=""><div class="cost">${price}</div>${ex ? `<div class="up">★${ex.level + 1}</div>` : ''}<div class="band"><div class="nm">${d.name}</div><div class="role">${d.role}</div></div>`;
   });
 }
 function renderHud() {
@@ -1596,7 +1596,7 @@ let drag = null, hl = null;
 const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (team('p').some(u => u.type === type)) return true; return !unitAtHome(c, r); };
 cards.forEach((el, i) => el.addEventListener('pointerdown', e => {
   if (!G.shop[i]) return;
-  if (G.state !== 'plan' || e.target.classList.contains('inf')) { openInfo(G.shop[i]); return; }   // ya le diste a luchar: tocar la carta enseña su ficha
+  if (G.state !== 'plan') { openInfo(G.shop[i]); return; }   // ya le diste a luchar: tocar la carta enseña su ficha
   drag = { kind: 'card', i, sx: e.clientX, sy: e.clientY, moved: false };
 }));
 canvas.addEventListener('pointerdown', e => {
@@ -1626,7 +1626,7 @@ addEventListener('pointermove', e => {
 addEventListener('pointerup', e => {
   if (!drag) return;
   const d = drag; drag = null; hl = null; $('#ghost').style.display = 'none';
-  if (d.kind === 'card') { if (!d.moved) buy(d.i); else { const t = tileAt(e.clientX, e.clientY + 10); if (t) buy(d.i, t); } return; }
+  if (d.kind === 'card') { if (!d.moved) openInfo(G.shop[d.i]); else { const t = tileAt(e.clientX, e.clientY + 10); if (t) buy(d.i, t); } return; }
   d.u.dragging = false; showSell(null);
   if (!d.moved) { openInfo(d.u.type, d.u); return; }
   if (overShop(e.clientY) && G.state === 'plan') { sell(d.u); return; }
@@ -1765,8 +1765,8 @@ function netWire(conn) {
   NET.conn = conn;
   conn.on('data', m => {
     if (!m || typeof m !== 'object') return;
-    if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan }); netSend({ t: 'start' }); friendlyStart(); } }
-    else if (m.t === 'start') friendlyStart();
+    if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan }); const ak = randArena(); netSend({ t: 'start', arena: ak }); friendlyStart(ak); } }
+    else if (m.t === 'start') friendlyStart(m.arena);
     else if (m.t === 'ready') { NET.opp = m; pvpTry(); }
     else if (m.t === 'fin') NET.ending = true;   // el amigo ya terminó: su desconexión no es abandono
     else if (m.t === 'bye') { if (!NET.ending) friendlyLost('Tu amigo ha salido de la partida'); }
@@ -1774,8 +1774,8 @@ function netWire(conn) {
   conn.on('close', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Se ha perdido la conexión con tu amigo'); });   // al acabar la partida ya no cuenta como desconexión
   conn.on('error', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Error de conexión'); });
 }
-function friendlyStart() {
-  NET.on = true; closeModes(); G.mode = 'amistoso';
+function friendlyStart(arena) {
+  NET.on = true; NET.arena = arena; closeModes(); G.mode = 'amistoso';
   show('battle'); newMatch();
 }
 function friendlyLost(msg) {
@@ -3124,7 +3124,7 @@ function startRound() {
   for (const s of ['p', 'e']) G.elixir[s] = Math.min(ELIXIR_CAP, G.elixir[s] + (G.lastLoser === s ? 9 : 6));
   Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: PLAN_TIME }); $('#battleHud').classList.remove('frenzy');
   banner('Ronda ' + G.round); sfx.round();
-  hint(G.round === 1 ? 'Arrastra o toca una carta para colocar criaturas en tu mitad' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
+  hint(G.round === 1 ? 'Mantén una carta y arrástrala a tu mitad para colocarla · tócala para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }
 function endMatch(w) {
@@ -3152,12 +3152,14 @@ function stopMatch() {
 const BOT_A = ['Garra', 'Sombra', 'Trueno', 'Colmillo', 'Niebla', 'Brasa', 'Escarcha', 'Rayo', 'Cuervo', 'Lobo', 'Zarza', 'Roca', 'Ceniza', 'Tormenta', 'Vortex', 'Pixel', 'Nova', 'Kraken', 'Fénix', 'Titán'];
 const BOT_B = ['Feroz', 'Oscuro', 'Veloz', 'Salvaje', 'Loco', 'Dorado', 'Rojo', 'Bravo', 'Rey', 'Pro', 'XD', '77', '99', '_GG', 'Max', 'Jr', 'Z', '2000', 'Uno', 'Gamer'];
 const botName = () => { const a = pick(BOT_A), b = pick(BOT_B); return /^[0-9_]/.test(b) ? a + b : Math.random() < .5 ? a + b : a + ' ' + b; };
+const randArena = () => pick(['board', 'board2', 'board3', 'board4'].filter(k => IMG[k]));
 function newMatch() {
   stopMatch();
   // escenario al azar en cada partida: bosque, templo de la jungla, ciudad o playa (misma rejilla)
-  { const A = ['board', 'board2', 'board3', 'board4'].filter(k => IMG[k]); IMG.arenaKey = A[Math.floor(Math.random() * A.length)]; IMG.arena = IMG[IMG.arenaKey]; if (G.screen === 'battle') layout(); }
+  // en amistoso el escenario lo elige el anfitrión y se lo manda al otro: los dos juegan en el mismo toda la partida
+  { const k = NET.on && IMG[NET.arena] ? NET.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k]; if (G.screen === 'battle') layout(); }
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
-    aiCardLv: Math.round(deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length)) || 1 });
+    aiCardLv: deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length) || 1 });
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
   $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = botName());
   // foto y marco junto al nombre: los tuyos, los de tu amigo o, en los bots, una foto normal al azar con un marco al azar

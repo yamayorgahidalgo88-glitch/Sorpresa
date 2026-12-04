@@ -133,3 +133,4 @@
 - 2026-12-04 Mazos: ordenar colección por coste/nivel/A-Z (PROG.dkSort), botón «Vaciar» (2 toques) y arrastre con ratón en PC (sin mantener pulsado). Arreglado desplazamiento lateral de páginas en PC (::before inset:0).
 - 2026-12-04 Personalizar: Maestría sin 🏅 ni nombre del personaje, texto dorado; Lobby solo con el nombre (sin icono).
 - 2026-12-04 Mazos: botones con imagen del usuario (assets/btn_vaciar.webp, btn_guardar.webp) junto a Azar, los 3 a 54px; guardar = seleccionar mazo (✓ verde si está en uso).
+- 2026-12-04 Partida: sin botón i en cartas; tocar = ficha, mantener+arrastrar = colocar. Amistoso: el anfitrión elige escenario al azar y lo manda en 'start' (mismo para los dos). Bots: nivel de carta = media exacta de tu mazo (sin redondear). Tic del botón guardar dibujado en CSS.

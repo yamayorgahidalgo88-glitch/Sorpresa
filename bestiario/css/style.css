@@ -388,8 +388,9 @@ img{-webkit-user-drag:none}
 .dkclear.sure i{display:block}
 .dkclear.sure img{animation:dkpulse .5s ease-in-out infinite alternate}
 @keyframes dkpulse{to{transform:scale(1.1)}}
-.dksave i{right:-4px;top:-6px;width:22px;height:22px;border-radius:50%;background:#3fd16b;border:2px solid var(--ink);display:grid;place-items:center;font-size:13px}
-.dksave.on i{display:grid}
+.dksave i{right:-2px;top:-4px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background:#3fd16b;border:2px solid var(--ink)}
+.dksave i::after{content:'';position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}   /* tic dibujado (el carácter ✓ se ve distinto en cada móvil) */
+.dksave.on i{display:block}
 
 /* ---------- Coste de las cartas: diseño de siempre, en el color de la gota de elíxir ---------- */
 .card .cost,.dcost{background:radial-gradient(circle at 35% 30%,#4fb8ff,#1a6fe0 55%,#0b3a9e)}
