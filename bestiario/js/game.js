@@ -1138,12 +1138,12 @@ function buyWith(price, apply) {
 }
 function toastShop(t) { const el = document.createElement('div'); el.className = 'stoast o'; el.textContent = t; $('#shop-page').appendChild(el); setTimeout(() => el.remove(), 1800); }
 // OFERTA TEMPORAL: cofres gratis (uno de cada, por jugador) hasta la hora indicada
-const PROMO = { until: 1795947268000, tiers: [['normal', 'Cofre normal', '#8b6cff'], ['roja', 'Cofre rojo', '#ff3a4a'], ['dorada', 'Cofre dorado', '#ffc21a'], ['arcoiris', 'Cofre arcoíris', 'rainbow']], tag: 'p2' };
+const PROMO = { until: 1796421825000, tiers: [['arcoiris', 'Cofre arcoíris', 'rainbow']], tag: 'p3' };   // regalo de prueba: cofre arcoíris durante 10 minutos
 function renderPromo() {
   const box = $('#shopPromo'), left = PROMO.until - Date.now();
   if (left <= 0) { box.innerHTML = ''; return; }
   const m = Math.floor(left / 60000), sec = Math.floor(left / 1000) % 60, got = PROG.promos || [];
-  box.innerHTML = `<div class="promo"><div class="promo-head"><b class="o">¡Cofres GRATIS!</b><small>Termina en ${m}:${String(sec).padStart(2, '0')}</small></div><div class="promo-grid">${PROMO.tiers.map(([t, n, c]) => {
+  box.innerHTML = `<div class="promo"><div class="promo-head"><b class="o">¡${PROMO.tiers.length > 1 ? 'Cofres' : 'Cofre'} GRATIS!</b><small>Termina en ${m}:${String(sec).padStart(2, '0')}</small></div><div class="promo-grid">${PROMO.tiers.map(([t, n, c]) => {
     const id = PROMO.tag + ':' + t, done = got.includes(id);
     return `<div class="promo-it"><div class="promo-art" style="--glow:${c === 'rainbow' ? '#fff' : c}"><img src="assets/sobre.png" alt="" class="${c === 'rainbow' ? 'rb' : ''}"></div><span class="o">${n}</span>${done ? '<button class="btn gray" disabled>✓</button>' : `<button class="btn gold promoBtn" data-t="${t}">¡Gratis!</button>`}</div>`; }).join('')}</div></div>`;
   box.querySelectorAll('.promoBtn').forEach(b => b.onclick = () => {
