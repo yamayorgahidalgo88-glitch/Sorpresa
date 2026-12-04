@@ -701,7 +701,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show' };
+const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final' };
 const masteryName = t => MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;

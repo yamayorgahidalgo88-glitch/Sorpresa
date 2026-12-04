@@ -154,4 +154,4 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 ## Fix — coste 2, vida 550, valoración: Normal
 - Básico según nivel de estrellas: N1 cohete rojo (alcance 5, 55, cada 0,7 s, al más lejano a tiro) | N2 cohete azul (alcance 2, 30, cada 1 s, quema 2,5 s: 15 cada 0,5 s, no se acumula) | N3 fuego morado (alcance 3, 50, cada 1,2 s, por arriba al más cercano, rebota de cabeza a rivales a 1 casilla, máx. 3 rebotes).
 - Súper (7 básicos): N1 3 cohetes a rivales distintos | N2 cohete azul cuya quemadura acaba en explosión de 20 al rival y a izq./der. | N3 fuego morado que aturde 2 s a todos los que golpee.
-- Habilidad: No. Notas: pirotécnico; destello al golpear (assets/fx/destello.webp); cohetes fix_cohete_{rojo,azul,morado}.glb.
+- Habilidad: No. Notas: pirotécnico; maestría «Traca final»; destello al golpear (assets/fx/destello.webp); cohetes fix_cohete_{rojo,azul,morado}.glb.
