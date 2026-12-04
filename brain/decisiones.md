@@ -143,3 +143,4 @@
 - 2026-12-04 Sobres: fondo bosque nocturno (assets/fondo_sobre.webp, 941x1672) a toda la altura; sobre apoyado en el tronco (stage left 22%, width 56%, top 38.5%); en PC columna con el fondo difuminado a los lados; el color del cofre tiñe con capa .sb-tint.
 - 2026-12-04 Promo tienda: un cofre de cada tipo gratis 10 min (tag p4).
 - 2026-12-04 Recompensas: fondo de rombos del color del sobre (assets/fondo_rw*.webp; arcoíris con hue-rotate), sin letrero del cofre ni botón: se toca la pantalla para pasar; al final resumen «Has conseguido». Promo: uno de cada tipo 1 hora (tag p5).
+- 2026-12-04 Subir de nivel (bestiario): levelUpFx en el visor 3D: aura dorada en el suelo, columna de luz, 4 anillos, chispas (canvas) y «¡Nivel N!» ~3 s; hecho con CSS/canvas, sin recursos externos. La recompensa de maestría sale después (3 s).

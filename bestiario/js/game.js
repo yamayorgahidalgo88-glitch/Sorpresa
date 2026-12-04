@@ -1394,8 +1394,39 @@ function levelUp(t) {
   const c = COLLECTION[t], next = LEVEL_COST[c.level + 1];
   if (!next || c.cards < next.cards || PROG.coins < next.coins) return sfx.no();
   c.cards -= next.cards; PROG.coins -= next.coins; c.level++;
-  saveProg(); sfx.merge(); openDetail(t);
-  const m = MASTERY.find(x => x.lv === c.level); if (m) showMasteryReward(t, m);
+  saveProg(); sfx.merge(); openDetail(t); levelUpFx(c.level);
+  const m = MASTERY.find(x => x.lv === c.level); if (m) setTimeout(() => showMasteryReward(t, m), 3000);   // primero se ve el aura
+}
+// efecto de subir de nivel en el visor 3D: aura dorada que sale del suelo, anillos, columna de luz y chispas que suben
+function levelUpFx(lv) {
+  const box = $('#viewer'); if (!box) return;
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  box.querySelectorAll('.lvfx').forEach(e => e.remove());
+  const back = document.createElement('div'); back.className = 'lvfx lvback';
+  back.innerHTML = '<i class="lvbeam"></i><i class="lvaura"></i><i class="lvring"></i><i class="lvring r2"></i><i class="lvring r3"></i><i class="lvring r4"></i>';
+  box.insertBefore(back, box.firstChild.nextSibling);   // detrás del personaje (el canvas 3D va después)
+  const front = document.createElement('div'); front.className = 'lvfx lvfront';
+  front.innerHTML = `<canvas></canvas><b class="lvtxt o">¡Nivel ${lv}!</b>`;
+  box.appendChild(front);
+  const cv = front.querySelector('canvas'), dpr = Math.min(2, devicePixelRatio || 1), W = box.clientWidth, H = box.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; const x = cv.getContext('2d'); x.scale(dpr, dpr);
+  const cx = W / 2, by = H * .83, ps = [];
+  const add = n => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, r = Math.random() * W * .3; ps.push({ x: cx + Math.cos(a) * r, y: by + Math.sin(a) * r * .25, vy: -(1.2 + Math.random() * 2.8), vx: (Math.random() - .5) * .5, s: 1.5 + Math.random() * 3.5, life: 1, d: .008 + Math.random() * .012, c: Math.random() < .7 ? '255,216,74' : '255,255,255', star: Math.random() < .3 }); } };
+  add(70); let t0 = performance.now();
+  const star = (px, py, r) => { x.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .35 : r, a = i * Math.PI / 4; x.lineTo(px + Math.cos(a) * rr, py + Math.sin(a) * rr); } x.fill(); };
+  const loop = now => {
+    if (!front.isConnected) return;
+    const el = now - t0; if (el < 2000) add(3);
+    x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
+    for (const p of ps) { p.x += p.vx; p.y += p.vy; p.vy *= .995; p.life -= p.d; if (p.life <= 0) continue;
+      x.fillStyle = `rgba(${p.c},${p.life})`; x.shadowColor = `rgba(${p.c},1)`; x.shadowBlur = 10;
+      if (p.star) star(p.x, p.y, p.s * 2.2); else { x.beginPath(); x.arc(p.x, p.y, p.s, 0, 7); x.fill(); } }
+    if (el < 3400) requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  try { sfx.super(); } catch (e) { }
+  setTimeout(() => { back.classList.add('out'); front.classList.add('out'); }, 2900);
+  setTimeout(() => { back.remove(); front.remove(); }, 3500);
 }
 // pantalla de recompensa de maestría: fondo beis, objeto(s) en grande y el rango alcanzado
 function showMasteryReward(t, m) {
