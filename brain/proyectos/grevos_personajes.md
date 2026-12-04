@@ -72,13 +72,13 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Súper: invencible 1 s (sin daño). Se carga con 6 golpes (5 a nivel 3).
 - Por qué la valoración: A distancia 2, unos 64 de daño por segundo, y su súper protector cada 6 golpes.
 
-## Jess — coste 3, vida 560, valoración: Normal
-- Básico: daño 11 por perdigón (8 perdigones), alcance Fila de delante: 3 de ancho × 1 de fondo (2 de fondo a nivel 2), recarga 1.3 s
+## Jess — coste 3, vida 560, valoración: Fuerte (vigilar)
+- Básico: daño 20 por perdigón (3 tandas de 8 perdigones), alcance Fila de delante: 3 de ancho × 1 de fondo (2 de fondo a nivel 2), recarga 1.3 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Furia fantasma: pasiva, sobre ella misma (sin alcance)
 - Niveles: N1 Furia fantasma: +10 % de daño del básico por cada aliado derrotado en la ronda. | N2 El disparo llega a 2 casillas de fondo. | N3 La furia sube un 15 % por cada aliado derrotado.
-- Notas: Sin súper. Habilidad: furia fantasma. Maestría «Bala perdida».
-- Por qué la valoración: Daño medio pero puede dar a varios a la vez; la furia la mejora si mueren aliados.
+- Notas: Sin súper. Habilidad: furia fantasma. Maestría «He venido a por ti».
+- Por qué la valoración: Hasta 24 perdigones por disparo: a un rival suelto le dan unos 9 (≈180); muy fuerte de cerca.
 
 ## Ayew — coste 4, vida 650, valoración: Normal
 - Básico: daño 130, alcance 4 casillas en línea recta (nunca en diagonal), recarga 1.25 s

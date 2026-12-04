@@ -851,3 +851,10 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .dksort span{font:600 12px system-ui;color:#cfc8f5}
 .dksort button{font:400 14px 'Lilita One',system-ui;color:#fff;background:rgba(22,20,46,.7);border:2px solid var(--ink);border-radius:10px;padding:4px 9px;cursor:pointer}
 .dksort button.on{background:linear-gradient(#ffd863,#e09a10);color:var(--ink)}
+
+/* Ajustes: el diagnóstico va plegado; al tocarlo se abre */
+.diagbox summary{cursor:pointer;list-style:none;font-size:19px;padding:6px 2px;display:flex;justify-content:space-between;align-items:center}
+.diagbox summary::-webkit-details-marker{display:none}
+.diagbox summary::after{content:'▾';transition:transform .2s}
+.diagbox[open] summary::after{transform:rotate(180deg)}
+.diagbox[open] summary{margin-bottom:8px}

@@ -51,8 +51,8 @@ const CHARS = {
     abilName: 'Escudo del Jardín', desc: 'Súper (se carga con 6 golpes): se vuelve invencible 1 segundo, pero no puede moverse mientras dura.',
     lv: ['Desbloquea el súper: invencible 1 segundo, sin poder moverse.', 'El súper también protege a los aliados de alrededor.', 'El súper protege a TODOS los aliados y se carga con 5 golpes.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  jess: { name: 'Jess', cost: 3, role: 'Pistolera', color: '#3fc7c9', hp: 560, atk: 55, range: 1, cone: true, as: 1.3, ms: 0.7, abil: 'clash', sheet: true,
-    atkName: 'Disparo de perdigones', atkDesc: 'dispara con su trabuco 8 perdigones en abanico hacia la fila de delante (3 casillas de ancho). Cada perdigón que toca a un rival le hace un poco de daño (11), así que hace más daño cuantos más le acierten.',
+  jess: { name: 'Jess', cost: 3, role: 'Pistolera', color: '#3fc7c9', hp: 560, atk: 20, range: 1, cone: true, as: 1.3, ms: 0.7, abil: 'clash', sheet: true,
+    atkName: 'Disparo de perdigones', atkDesc: 'dispara con su trabuco 3 tandas seguidas de 8 perdigones en abanico hacia la fila de delante (3 casillas de ancho). Cada perdigón que toca a un rival le hace 20 de daño, así que hace más daño cuantos más le acierten.',
     abilName: 'Furia fantasma', desc: 'No tiene súper. Cada vez que cae un aliado, entra en furia y el daño de su básico sube un 10%. La furia se reinicia en cada ronda.',
     lv: ['Furia fantasma: +10% de daño del básico por cada aliado derrotado en la ronda.', 'El disparo llega a 2 casillas de fondo.', 'La furia sube un 15% por cada aliado derrotado.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -716,7 +716,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Aquí llegó tu tiburón', bolab: 'Rival pringado', jess: 'Bala perdida' };
+const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Aquí llegó tu tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti' };
 const masteryName = t => MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -1198,12 +1198,6 @@ function renderSettings() {
     inp.onchange = () => { saveSet(); initAudio(); if (SET.mute) { SET.mute = false; saveSet(); renderSettings(); return; } sfx[probe](); };
     inp.style.setProperty('--v', inp.value + '%');
   });
-  const rb = $('#resetBtn'); let armed = 0;
-  rb.onclick = () => {
-    if (!armed) { armed = 1; rb.textContent = '¿Seguro?'; sfx.no(); setTimeout(() => { armed = 0; rb.textContent = 'Borrar'; }, 3000); return; }
-    try { localStorage.removeItem(SAVE_KEY); } catch (e) { }
-    location.reload();
-  };
 }
 function openPrebattle() {
   const deck = PROG.decks[PROG.deck];
@@ -1566,8 +1560,8 @@ function sell(u) {
   burstAt(u.gx, u.gy, .3, '#c04dff', 14, { spd: 1.5, up: 2, glow: true });
   removeUnit(u); sfx.click(); bumpElixir(); closeInfo(); renderHud();
 }
-function openInfo(type, u = null) {
-  const d = CHARS[type], lvl = u ? u.level : 1, m = LVL_MULT[lvl];
+function openInfo(type, u = null, lvOver = 0) {
+  const d = CHARS[type], lvl = u ? u.level : lvOver || 1, m = LVL_MULT[lvl];
   let html = `<div class="ihead"><img src="${src(type, 'front')}" alt=""><div>
     <div class="iname">${d.name}</div>
     <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span>${u ? `<span>${u.team === 'p' ? 'Tuyo' : 'Rival'}</span>` : ''}</div>
@@ -1579,6 +1573,7 @@ function openInfo(type, u = null) {
   $('#sheet').innerHTML = html; $('#info').classList.remove('hide');
   $('#iClose').onclick = closeInfo; if ($('#iSell')) $('#iSell').onclick = () => sell(u);
 }
+function shopInfo(i) { const t = G.shop[i], ex = bestUpgrade('p', t); openInfo(t, null, ex ? Math.min(3, ex.level + 1) : 1); }
 function closeInfo() { $('#info').classList.add('hide'); }
 $('#info').addEventListener('pointerdown', e => { if (e.target.id === 'info') closeInfo(); });
 
@@ -1596,7 +1591,7 @@ let drag = null, hl = null;
 const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (team('p').some(u => u.type === type)) return true; return !unitAtHome(c, r); };
 cards.forEach((el, i) => el.addEventListener('pointerdown', e => {
   if (!G.shop[i]) return;
-  if (G.state !== 'plan') { openInfo(G.shop[i]); return; }   // ya le diste a luchar: tocar la carta enseña su ficha
+  if (G.state !== 'plan') { shopInfo(i); return; }   // ya le diste a luchar: tocar la carta enseña su ficha
   drag = { kind: 'card', i, sx: e.clientX, sy: e.clientY, moved: false };
 }));
 canvas.addEventListener('pointerdown', e => {
@@ -1626,7 +1621,7 @@ addEventListener('pointermove', e => {
 addEventListener('pointerup', e => {
   if (!drag) return;
   const d = drag; drag = null; hl = null; $('#ghost').style.display = 'none';
-  if (d.kind === 'card') { if (!d.moved) openInfo(G.shop[d.i]); else { const t = tileAt(e.clientX, e.clientY + 10); if (t) buy(d.i, t); } return; }
+  if (d.kind === 'card') { if (!d.moved) shopInfo(d.i); else { const t = tileAt(e.clientX, e.clientY + 10); if (t) buy(d.i, t); } return; }
   d.u.dragging = false; showSell(null);
   if (!d.moved) { openInfo(d.u.type, d.u); return; }
   if (overShop(e.clientY) && G.state === 'plan') { sell(d.u); return; }
@@ -2419,13 +2414,13 @@ function jadeWave(u) {
 const jessDmg = u => u.atk * (1 + u.rage * (u.level >= 3 ? .15 : .10));
 function pellets(u, t) {
   const dir = Math.sign(t.r - u.r) || fwd(u), col = u.rage > 0 ? '#c77dff' : '#7ff6ff', rgb = u.rage > 0 ? '199,125,255' : '127,246,255';
-  u.lunge = .3; u.lungeAmp = -.12;
-  schedule(.16, () => {
+  for (const w of [.16, .4, .64]) schedule(w, () => {   // 3 tandas seguidas
     if (!u.alive) return;
+    u.lunge = .3; u.lungeAmp = -.12;
     sfx.boom(); vfx({ kind: 'star', gx: u.gx, gy: u.gy + dir * .35, h: .55, color: rgb, r: .55, dur: .22 });
     const ox = u.gx, oy = u.gy;
     // 8 perdigones: cada uno hace un poco de daño al primer rival que toca (según por dónde pase)
-    const per = jessDmg(u) * .2;
+    const per = jessDmg(u);   // 20 por perdigón (más con el nivel, la carta y la furia)
     for (let i = 0; i < 8; i++) {
       const tx = u.c + .5 + (i - 3.5) / 3.5 * 1.3 + rand(-.2, .2), ty = u.r + .5 + dir * rand(u.range * .7, u.range + .45);
       const pr = { free: true, color: col, size: .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .55, p: 0, hit: false,
