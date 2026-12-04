@@ -121,3 +121,4 @@
 - 2026-12-04: Marcos de maestría = imágenes del usuario (assets/marcos: bronce nv3, plata nv5, oro nv8, diamante nv9, neón nv10 = id 'nombre', 'Marco de neón'); la foto va en el hueco y el nombre del personaje en la placa. Se quitó el marco con el nombre girando.
 - 2026-12-04: Fix equilibrado: vida 450, niveles 1 y 2 intercambiados (N1 cohete azul que quema con alcance 3, N2 cohete rojo alcance 5 cada 1 s).
 - 2026-12-04: Letra del nombre en los marcos bronce/plata/oro/diamante más grande (11cqw); el de neón se queda igual.
+- 2026-12-04: Oferta de tienda «¡Todo desbloqueado!» (gratis, 5 min desde la primera vez que abres la tienda, PROG.passT): da todas las fotos, marcos y maestrías (PROG.allPass) sin subir niveles. Sin cuentas de desarrollador.

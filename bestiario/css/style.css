@@ -808,3 +808,9 @@ img{-webkit-user-drag:none}
 #dslots .dropon{outline:4px solid #ffd84a;outline-offset:2px;transform:scale(1.06);border-radius:12px}
 body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 #dcoll .dcard{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+
+/* oferta «Todo desbloqueado» */
+.promo.pass{text-align:center}
+.passtxt{margin:4px 0 8px;font:600 13px system-ui;color:#fff}
+.passart{display:flex;justify-content:center;gap:10px;margin-bottom:10px}.passart>*{width:64px;height:64px}
+#passBtn{font-size:18px;padding:8px 26px}

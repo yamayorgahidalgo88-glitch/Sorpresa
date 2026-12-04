@@ -705,9 +705,9 @@ const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y mu
 const masteryName = t => MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
-const avatarOk = id => { const [t, v] = String(id || '').split(':'); return !!CHARS[t] && owns(t) && (!v || cardLv(t) >= (MLV[v] || 99)); };
-const frameOk = id => { if (!id) return true; const [t, v] = String(id).split(':'); return !!CHARS[t] && owns(t) && cardLv(t) >= (FRAME_LV[v] || 99); };
-const masteryOk = t => !t || (CHARS[t] && cardLv(t) >= 10 && !!MASTERY_NAMES[t]);
+const avatarOk = id => { const [t, v] = String(id || '').split(':'); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
+const frameOk = id => { if (!id) return true; const [t, v] = String(id).split(':'); return !!CHARS[t] && (PROG.allPass ? !!FRAME_LV[v] : owns(t) && cardLv(t) >= (FRAME_LV[v] || 99)); };
+const masteryOk = t => !t || (CHARS[t] && (PROG.allPass || cardLv(t) >= 10) && !!MASTERY_NAMES[t]);   // PROG.allPass: oferta «Todo desbloqueado» de la tienda
 const frameName = id => { if (!id) return 'Sin marco'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v] + ' · ' + CHARS[t].name; };
 function avatarHtml(av, frame) {
   const [t, v] = String(av || '').split(':');
@@ -1128,8 +1128,25 @@ function renderPromo() {
   });
 }
 setInterval(() => { if (G.screen === 'shop-page') renderPromo(); }, 1000);
+// OFERTA DE 5 MINUTOS: todas las fotos, marcos y maestrías (sin subir niveles). Los 5 minutos cuentan desde la primera vez que abres la tienda.
+const PASS_MS = 5 * 60000;
+let _passT = 0;
+function renderPass() {
+  const box = $('#shopPass'); clearInterval(_passT);
+  if (PROG.allPass) { box.innerHTML = ''; return; }
+  if (!PROG.passT) { PROG.passT = Date.now(); saveProg(); }
+  const left = PROG.passT + PASS_MS - Date.now();
+  if (left <= 0) { box.innerHTML = ''; return; }
+  const m = Math.floor(left / 60000), sec = Math.floor(left / 1000) % 60;
+  box.innerHTML = `<div class="promo pass"><div class="promo-head"><b class="o">¡Todo desbloqueado!</b><small>Termina en ${m}:${String(sec).padStart(2, '0')}</small></div><p class="passtxt">Todas las fotos, todos los marcos y todas las maestrías de todos los personajes.</p><div class="passart">${avatarHtml('fix:diamante', 'fix:nombre')}${avatarHtml('clomny:oro', 'clomny:oro')}${avatarHtml('pomona:plata', 'pomona:diamante')}</div><button class="btn gold" id="passBtn">¡Gratis!</button></div>`;
+  $('#passBtn').onclick = () => {
+    if (Date.now() > PROG.passT + PASS_MS) return renderPass();
+    PROG.allPass = true; saveProg(); sfx.merge(); renderPass(); renderHomeAvatar(); toastShop('¡Ya tienes todas las fotos, marcos y maestrías!');
+  };
+  _passT = setInterval(() => { if (!box.isConnected || !box.offsetParent) return clearInterval(_passT); renderPass(); }, 1000);
+}
 function renderShopPage() {
-  renderPromo();
+  renderPromo(); renderPass();
   $('#shopCoins').textContent = PROG.coins; shopTimers();
   const offers = dailyOffers(), bought = PROG.shop.bought;
   $('#shopDaily').innerHTML = offers.map((o, i) => {
@@ -1386,7 +1403,7 @@ function openMastery(t) {
   const draw = () => {
     const me = myProfile();
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Maestría · ${ch.name}</h2><p class="cuhint">${L ? 'Nivel actual: ' + L + '. Sube a ' + ch.name + ' de nivel para desbloquear recompensas.' : 'Aún no tienes a ' + ch.name + '.'}</p>
-      <div class="mastlist">${MASTERY.map(m => { const ok = L >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}</div><div class="mastitems">${m.items.map(([k, v, n]) => {
+      <div class="mastlist">${MASTERY.map(m => { const ok = PROG.allPass || L >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}</div><div class="mastitems">${m.items.map(([k, v, n]) => {
         const prev = k === 'foto' ? avatarHtml(t + ':' + v, '') : k === 'marco' ? avatarHtml(t, t + ':' + v) : `<div class="ava empty">🏅</div>`;
         const id = k === 'foto' ? t + ':' + v : k === 'marco' ? t + ':' + v : t, used = k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id : me.mastery === id;
         const btn = !ok ? '<small>🔒 Bloqueado</small>' : k === 'maestria' && !masteryName(t) ? '<small>Próximamente</small>' : used ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}" data-id="${id}">Usar</button>`;
