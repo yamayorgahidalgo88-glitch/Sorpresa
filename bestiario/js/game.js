@@ -1,5 +1,5 @@
 import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261204y';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261204u';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
    DATOS
@@ -463,10 +463,11 @@ const LEVEL_COST = {
 // COFRES (sobres): 4 tipos según la luz de la garra. % de cada tipo, cartas repartidas entre 2 personajes, monedas y % de personaje nuevo.
 // Si sale personaje nuevo: el nuevo + 5 cartas de otro que ya tengas + las monedas.
 const PACK_TIERS = [
-  { id: 'normal',   p: 75,  cards: 10, coins: [40, 70],   nuevo: 8 },
-  { id: 'roja',     p: 15,  cards: 15, coins: [50, 80],   nuevo: 12 },
-  { id: 'dorada',   p: 9.9, cards: 20, coins: [60, 100],  nuevo: 20 },
-  { id: 'arcoiris', p: 0.1, coins: [100, 150] },   // personaje nuevo seguro (o 25 cartas a uno al azar si los tienes todos) + 15 cartas a uno que tengas
+  { id: 'normal',   p: 50,  cards: 10, coins: [40, 70],   nuevo: 8 },
+  { id: 'azul',     p: 25,  cards: 15, coins: [45, 75],   nuevo: 15 },
+  { id: 'roja',     p: 15,  cards: 20, coins: [50, 80],   nuevo: 17 },
+  { id: 'dorada',   p: 9.9, cards: 25, coins: [60, 100],  nuevo: 20 },
+  { id: 'arcoiris', p: 0.1, cards: 30, coins: [100, 150] },   // personaje nuevo seguro + 30 cartas repartidas entre 1 o 2 que tengas (si los tienes todos, solo las cartas)
 ];
 const NEW_EXTRA_CARDS = 5;
 // SKINS (aspectos). Rarezas: 'especial' = solo cambia el color, no cambia los básicos ni nada de la partida.
@@ -534,24 +535,26 @@ function renderWallet() { const w = $('#coinNum'); if (w) w.textContent = PROG.c
 function rollPack() {
   let r = Math.random() * 100, tier = PACK_TIERS[0];
   for (const T of PACK_TIERS) { if ((r -= T.p) < 0) { tier = T; break; } }
-  const force = (PROG.packQ && PROG.packQ.length ? PROG.packQ.shift() : null) || new URLSearchParams(location.search).get('cofre');   // PRUEBAS: ?cofre=roja|dorada|arcoiris fuerza el tipo
+  const force = (PROG.packQ && PROG.packQ.length ? PROG.packQ.shift() : null) || new URLSearchParams(location.search).get('cofre');   // PRUEBAS: ?cofre=azul|roja|dorada|arcoiris fuerza el tipo
   if (force) tier = PACK_TIERS.find(T => T.id === force) || tier;
   const locked = TYPES.filter(t => !owns(t)), items = [];
   // cartas a personajes que tengas (mejor a los que aún no están al máximo)
   const pool = ex => { const o = TYPES.filter(t => owns(t) && !ex.includes(t)), up = o.filter(t => COLLECTION[t].level < MAX_LEVEL); return up.length ? up : o; };
   const give = (t, n) => { if (!t || n <= 0) return; COLLECTION[t].cards += n; items.push({ kind: 'cartas', t, n }); };
   const newChar = () => { const t = pick(locked); COLLECTION[t] = { level: 1, cards: 0 }; items.push({ kind: 'nuevo', t }); return t; };
+  // reparte n cartas entre k personajes al azar (cada uno al menos 2)
+  const split = (n, k, ex = []) => {
+    const opts = shuffle(pool(ex).slice()).slice(0, k); if (!opts.length) return;
+    const w = opts.map(() => .5 + Math.random()), sw = w.reduce((a, b) => a + b, 0);
+    let left = n; opts.forEach((t, i) => { const c = i === opts.length - 1 ? left : Math.max(2, Math.min(left - 2 * (opts.length - 1 - i), Math.round(n * w[i] / sw))); give(t, c); left -= c; });
+  };
   if (tier.id === 'arcoiris') {
-    let nt = null;
-    if (locked.length) nt = newChar(); else give(pick(pool([])), 25);
-    const used = items.map(i => i.t);
-    give(pick(pool(used)), 15);
+    const nt = locked.length ? newChar() : null;
+    split(tier.cards, randInt(1, 2), nt ? [nt] : []);
   } else if (locked.length && Math.random() * 100 < tier.nuevo) {
     const nt = newChar(); give(pick(pool([nt])), NEW_EXTRA_CARDS);
   } else {
-    const opts = shuffle(pool([]).slice()), n = tier.cards;
-    if (opts.length >= 2) { const a = randInt(Math.round(n * .3), Math.round(n * .7)); give(opts[0], a); give(opts[1], n - a); }
-    else give(opts[0], n);
+    split(tier.cards, randInt(2, 3));
   }
   const coins = randInt(...tier.coins); PROG.coins += coins; items.push({ kind: 'monedas', n: coins });
   PROG.packs = Math.max(0, PROG.packs - 1);
@@ -581,7 +584,7 @@ async function openPendingPacks() {
     }
   } finally { packBusy = false; }
 }
-const TIER_NAME = { roja: 'Cofre rojo', dorada: 'Cofre dorado', arcoiris: 'Cofre arcoíris' };
+const TIER_NAME = { azul: 'Cofre azul', roja: 'Cofre rojo', dorada: 'Cofre dorado', arcoiris: 'Cofre arcoíris' };
 function showReward(res, tier = 'normal') {
   return new Promise(done => {
     const el = document.createElement('div');

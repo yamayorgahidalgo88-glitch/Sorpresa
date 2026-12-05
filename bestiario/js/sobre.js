@@ -186,7 +186,7 @@ export async function abrirSobre(opts = {}) {
   root.querySelectorAll('.sb-cuts').forEach(c => { c.width = pw; c.height = ph; });
   const scratches = [], cache = [], clipShapes = [];
   // Luz de la garra según el tipo de cofre: se revela en el tercer zarpazo (el que abre el sobre)
-  const LUZ = { normal: null, roja: '#ff2438', dorada: '#ffc21a', arcoiris: '#ff3a3a' }, luz = LUZ[C.luz] || null, rainbow = C.luz === 'arcoiris';
+  const LUZ = { normal: null, azul: '#2f86ff', roja: '#ff2438', dorada: '#ffc21a', arcoiris: '#ff3a3a' }, luz = LUZ[C.luz] || null, rainbow = C.luz === 'arcoiris';
   const prepare = s => {
     const c = makeCanvas(pw, ph), x = c.getContext('2d'), tinted = luz && scratches.length === 2;
     x.scale(k, k);
