@@ -145,3 +145,4 @@
 - 2026-12-04 Recompensas: fondo de rombos del color del sobre (assets/fondo_rw*.webp; arcoíris con hue-rotate), sin letrero del cofre ni botón: se toca la pantalla para pasar; al final resumen «Has conseguido». Promo: uno de cada tipo 1 hora (tag p5).
 - 2026-12-04 Subir de nivel (bestiario): levelUpFx en el visor 3D: aura dorada en el suelo, columna de luz, 4 anillos, chispas (canvas) y «¡Nivel N!» ~3 s; hecho con CSS/canvas, sin recursos externos. La recompensa de maestría sale después (3 s).
 - 2026-12-04 Bolab: restaurada la carga de la lengua 3D (bolab_lengua) y del modelo de boca abierta (bolab_boca_anim) en models.js; se habían borrado sin querer en el commit 5091c6b (Paira). Por eso no salía la lengua a partir de nivel 2 (en móvil y PC).
+- 2026-12-05 Promo tienda: uno de cada tipo 5 min (tag p6).
