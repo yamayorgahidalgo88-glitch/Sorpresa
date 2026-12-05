@@ -477,7 +477,8 @@ const SAVE_KEY = 'bdb_progreso_v1';
 const RESET_ID = 'r3';   // reinicio de todas las cuentas (3º, 5-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
 // CUENTAS DE DESARROLLO (por su código): no se reinician, lo tienen todo y en Ajustes pueden pasar a «modo normal» para probar
 const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ'];
-const NORMAL_RESET = 'n2';   // subir para reiniciar el «Modo normal» de las cuentas de desarrollo
+const NORMAL_RESET = 'n3';   // modo normal = otra cuenta distinta (código, nombre, perfil y amigos propios)
+const DEV_SAVE_KEY = 'bdb_dev_guardado', NORMAL_SAVE_KEY = 'bdb_normal_guardado';   // subir para reiniciar el «Modo normal» de las cuentas de desarrollo
 function freshProg() {
   const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const picked = all.slice(0, 6);
@@ -485,7 +486,11 @@ function freshProg() {
 }
 const PROG = (() => {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-    if (s && s.chars && s.devNormal && s.nr !== NORMAL_RESET) { const f = { ...freshProg(), account: s.account, name: s.name, devNormal: true, nr: NORMAL_RESET }; localStorage.setItem(SAVE_KEY, JSON.stringify(f)); return f; }   // modo normal de las cuentas de desarrollo: reiniciado a 0
+    if (s && s.chars && s.devNormal && s.nr !== NORMAL_RESET) {   // modo normal antiguo (compartía la cuenta de desarrollo): se guarda la de desarrollo aparte y el modo normal empieza de cero, sin cuenta
+      if (s.account && DEV_CODES.includes(s.account.code)) localStorage.setItem(DEV_SAVE_KEY, JSON.stringify({ ...s, devNormal: false, epoch: RESET_ID }));
+      localStorage.removeItem(NORMAL_SAVE_KEY);
+      const f = { ...freshProg(), devNormal: true, nr: NORMAL_RESET }; localStorage.setItem(SAVE_KEY, JSON.stringify(f)); return f;
+    }
     if (s && s.chars && s.epoch === RESET_ID) return s;
     if (s && s.chars && s.account && DEV_CODES.includes(s.account.code)) { s.epoch = RESET_ID; return s; }   // las de desarrollo se conservan
   } catch (e) { }   // progreso de antes del reinicio: se descarta
@@ -949,17 +954,26 @@ function showStage() {
   };
   setup();
 }
-// cambia entre «desarrollo» (todo) y «normal» (empieza como un jugador nuevo, con la misma cuenta)
+// cambia entre «desarrollo» (todo) y «normal»: son DOS cuentas distintas (cada una con su código, nombre, perfil y amigos). Se guardan las dos en el móvil.
 function setDevNormal(on) {
-  if (!isDevAcc()) return;
-  if (on) {
-    const fresh = { ...freshProg(), account: PROG.account, name: PROG.name, devNormal: true, nr: NORMAL_RESET };
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(fresh)); } catch (e) { }
-  } else { PROG.devNormal = false; try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } }
+  try {
+    if (on) {
+      if (!isDevAcc()) return;
+      localStorage.setItem(DEV_SAVE_KEY, JSON.stringify(PROG));
+      let n = null; try { n = JSON.parse(localStorage.getItem(NORMAL_SAVE_KEY)); } catch (e) { }
+      if (!(n && n.chars && n.nr === NORMAL_RESET && n.epoch === RESET_ID)) n = { ...freshProg(), devNormal: true, nr: NORMAL_RESET };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(n));
+    } else {
+      if (!PROG.devNormal) return;
+      const d = localStorage.getItem(DEV_SAVE_KEY); if (!d) return;
+      localStorage.setItem(NORMAL_SAVE_KEY, JSON.stringify(PROG));
+      localStorage.setItem(SAVE_KEY, d);
+    }
+  } catch (e) { return; }
   location.reload();
 }
 function nameGate() {
-  devBoost();
+  devBoost(); renderDevBox();
   if (PROG.account) { if (PROG.stage) setTimeout(showStage, 300); return; }
   const g = $('#nameGate'), inp = $('#ngName'), msg = $('#ngMsg'), ok = $('#ngOk'); g.classList.remove('hide');
   inp.value = PROG.name || '';
@@ -979,6 +993,7 @@ function nameGate() {
     busy = false; ok.disabled = false;
   };
   ok.onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+  const back = $('#ngDev'); if (back) { back.classList.toggle('hide', !PROG.devNormal); back.onclick = () => { sfx.click(); setDevNormal(false); }; }
 }
 /* ---------- Amigos ---------- */
 let FR = { friends: [], requests: [], sent: [] };
@@ -1263,7 +1278,7 @@ function renderShopPage() {
 }
 
 function renderDevBox() {
-  const box = $('#devBox'); if (!box) return; const dev = isDevAcc(); box.classList.toggle('hide', !dev); document.querySelectorAll('.devonly').forEach(e => e.classList.toggle('hide', !dev)); if (!dev) return;
+  const box = $('#devBox'); if (!box) return; const dev = isDevAcc() || !!PROG.devNormal; box.classList.toggle('hide', !dev); document.querySelectorAll('.devonly').forEach(e => e.classList.toggle('hide', !dev)); if (!dev) return;
   const sw = $('#devSw'), on = !!PROG.devNormal; sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on);
   sw.onclick = () => { sfx.click(); setDevNormal(!PROG.devNormal); };
 }
