@@ -3441,7 +3441,7 @@ function drawBoard() {
   drawGoo(); drawQuakes(); drawMarks();
   // marca de equipo en el suelo, discreta (el color fuerte va en la barra de vida)
   for (const u of units) {
-    if (u.dying > 0 || u.summon) continue;
+    if (u.dying > 0 || u.summon || u.hidPlan) continue;   // el rival oculto mientras colocas: sin círculo
     const [x, y] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy);
     ctx.save(); ctx.fillStyle = u.team === 'p' ? 'rgba(74,160,255,.22)' : 'rgba(255,77,94,.22)';
     ctx.beginPath(); ctx.ellipse(x, y, tw * .3, tw * .2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -3593,12 +3593,13 @@ function tutShow(s) {
   el.querySelector('.tut-tap').style.display = s.click || s.wait || s.free ? 'none' : '';
   const place = () => {
     const hole = el.querySelector('.tut-hole'), hand = el.querySelector('.tut-hand'), box = el.querySelector('.tut-box');
-    const t = s.rect ? (s.rect() && { getBoundingClientRect: s.rect }) : tutQ(s.sel), W = innerWidth, H = innerHeight;
+    const dz = s.drop && drag && drag.moved ? tutDropRect() : null;   // arrastrando: se ilumina donde hay que soltarlo
+    const t = dz ? { getBoundingClientRect: () => dz } : s.rect ? (s.rect() && { getBoundingClientRect: s.rect }) : tutQ(s.sel), W = innerWidth, H = innerHeight;
     if (!t || s.free) { hole.style.cssText = `left:${W / 2}px;top:${H / 2}px;width:0;height:0`; hand.style.display = 'none'; }
     else {
       const r = t.getBoundingClientRect(), p = 6;
       hole.style.cssText = `left:${r.left - p}px;top:${r.top - p}px;width:${r.width + p * 2}px;height:${r.height + p * 2}px`;
-      hand.style.display = s.hand === false ? 'none' : '';
+      hand.style.display = s.hand === false || dz ? 'none' : '';
       const hw = 96, hh = hw * 189 / 300, tipY = hh * .27;
       let tx = r.width > 220 ? r.left + r.width / 2 : r.left, ty = r.top + Math.min(r.height / 2, 60), flip = tx - hw < 4;
       if (flip) tx = r.width > 220 ? tx : r.right;
@@ -3671,10 +3672,10 @@ const TUT_B = () => [
   { sel: '#shop .card .cost', text: 'El número de cada carta es lo que <b>cuesta</b> en elíxir.' },
   { sel: '#shop .card .band', allow: ['#shop .card .band'], wait: () => !$('#info').classList.contains('hide'), text: 'Toca el <b>nombre</b> de una carta para ver su información.' },
   { sel: '#sheet', text: 'Aquí ves su vida, su ataque, su alcance y su habilidad.', after: closeInfo },
-  { sel: '#shop', allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: 'Ahora <b>toca una carta</b>, o arrástrala a tu mitad del campo, para colocar ese personaje.' },
-  { sel: '#shop', allow: ['#shop .card', '#scene'], text: 'Si te sobra elíxir, puedes poner más. Cuando termines, toca este cuadro para seguir.' },
-  { rect: tutUnitRect, dragTo: '#shop', box: 'top', allow: ['#scene'], do: () => { TUT.n0 = team('p').length; }, wait: () => team('p').length < TUT.n0, text: 'Para <b>vender</b> un personaje, mantenlo pulsado y <b>arrástralo hacia abajo</b>, hasta las cartas. Recuperas elíxir. ¡Pruébalo!' },
-  { sel: '#shop', allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: '¡Vendido! 💰 Ahora vuelve a <b>colocar</b> un personaje.' },
+  { sel: '#shop', drop: true, allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: 'Ahora <b>toca una carta</b>, o arrástrala a tu mitad del campo, para colocar ese personaje.' },
+  { sel: '#shop', drop: true, allow: ['#shop .card', '#scene'], text: 'Si te sobra elíxir, puedes poner más. Cuando termines, toca este cuadro para seguir.' },
+  { rect: tutUnitRect, dragTo: '#shop', box: 'top', drop: true, allow: ['#scene'], do: () => { TUT.n0 = team('p').length; }, wait: () => team('p').length < TUT.n0, text: 'Para <b>vender</b> un personaje, mantenlo pulsado y <b>arrástralo hacia abajo</b>, hasta las cartas. Recuperas elíxir. ¡Pruébalo!' },
+  { sel: '#shop', drop: true, allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: '¡Vendido! 💰 Ahora vuelve a <b>colocar</b> un personaje.' },
   { rect: tutUnitRect, allow: ['#scene'], wait: () => !$('#info').classList.contains('hide'), text: 'También puedes <b>tocar</b> a tu personaje en el campo para ver su información.' },
   { sel: '#iSell', box: 'top', text: 'Desde su ficha también puedes <b>venderlo</b> con este botón rojo.', after: closeInfo },
   { sel: '#reroll', text: 'Este botón <b>cambia las cartas</b>: la primera vez de cada ronda es gratis; después cuesta 1 de elíxir.' },
@@ -3703,6 +3704,11 @@ function tutStart() {
   else if (ph === 'B') tutRun(TUT_B(), () => setTimeout(tutStart, 500));
   else if (ph === 'C') tutRun(TUT_C(), () => { });
   else if (ph === 'D') tutRun(TUT_D(), () => { delete PROG.tut; saveProg(); });
+}
+function tutDropRect() {   // carta: tu mitad del campo · personaje del campo: la barra de vender
+  if (drag.kind === 'unit') { const e = $('#sellDrop'), r = e && e.getBoundingClientRect(); return r && r.width ? r : $('#panel').getBoundingClientRect(); }
+  const pts = [[0, 0], [COLS, 0], [0, 4], [COLS, 4]].map(([x, y]) => gridToScreen(x, y)), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const l = Math.min(...xs), t = Math.min(...ys), w = Math.max(...xs) - l, h = Math.max(...ys) - t; return { left: l, top: t, width: w, height: h, right: l + w, bottom: t + h };
 }
 function tutUnitRect() {   // recuadro alrededor de tu primer personaje en el campo
   const u = team('p').find(u => !u.summon); if (!u || !u.sx) return null;
