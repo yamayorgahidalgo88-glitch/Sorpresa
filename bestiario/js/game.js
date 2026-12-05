@@ -653,10 +653,16 @@ function renderDecks() {
   $('#dkInfo').innerHTML = deckInfo(deck);
   const sb = $('#dkSelect'), isSel = editDeck === PROG.deck;
   sb.disabled = !isSel && !deckFull(deck); sb.classList.toggle('on', isSel); sb.title = isSel ? 'Mazo en uso' : 'Usar este mazo';
-  const SORTS = { coste: (a, b) => CHARS[a].cost - CHARS[b].cost, nivel: (a, b) => cardLv(b) - cardLv(a), nombre: () => 0 };
-  const srt = SORTS[PROG.dkSort] ? PROG.dkSort : 'coste';
-  document.querySelectorAll('#dksort button').forEach(b => { b.classList.toggle('on', b.dataset.s === srt); b.onclick = () => { sfx.click(); PROG.dkSort = b.dataset.s; saveProg(); renderDecks(); }; });
-  const order = TYPES.slice().sort((a, b) => (owns(b) - owns(a)) || SORTS[srt](a, b) || CHARS[a].name.localeCompare(CHARS[b].name, 'es'));   // los que tienes primero
+  const SORTS = { coste: (a, b) => CHARS[a].cost - CHARS[b].cost, nivel: (a, b) => cardLv(a) - cardLv(b), nombre: (a, b) => CHARS[a].name.localeCompare(CHARS[b].name, 'es'), mejora: (a, b) => CHARS[a].cost - CHARS[b].cost };
+  const SORT_LBL = { coste: '💧 Coste', nivel: '⭐ Nivel', nombre: 'A-Z', mejora: '⬆ Mejora' }, SORT_DIR = { coste: 1, nivel: -1, nombre: 1, mejora: 1 };
+  const srt = SORTS[PROG.dkSort] ? PROG.dkSort : 'coste', dir = PROG.dkDir === 1 || PROG.dkDir === -1 ? PROG.dkDir : SORT_DIR[srt];
+  const canUpCards = t => { const c = COLLECTION[t], nx = c && LEVEL_COST[c.level + 1]; return nx && c.cards >= nx.cards ? 1 : 0; };   // tienes cartas para subirlo
+  document.querySelectorAll('#dksort button').forEach(b => {
+    const k = b.dataset.s, on = k === srt; b.classList.toggle('on', on); b.innerHTML = SORT_LBL[k] + (on ? `<i class="sdir">${dir > 0 ? '▲' : '▼'}</i>` : '');
+    b.title = on ? (dir > 0 ? 'De menor a mayor (toca para invertir)' : 'De mayor a menor (toca para invertir)') : '';
+    b.onclick = () => { sfx.click(); if (on) PROG.dkDir = -dir; else { PROG.dkSort = k; PROG.dkDir = SORT_DIR[k]; } saveProg(); renderDecks(); };
+  });
+  const order = TYPES.slice().sort((a, b) => (owns(b) - owns(a)) || (srt === 'mejora' ? canUpCards(b) - canUpCards(a) : 0) || dir * SORTS[srt](a, b) || CHARS[a].name.localeCompare(CHARS[b].name, 'es'));   // los que tienes primero; en «Mejora», arriba los que puedes subir de nivel
   $('#dkClear').disabled = !deck.length;
   $('#dcoll').innerHTML = order.map(t => miniCard(t, deck.includes(t) ? '<div class="inDeck o">✓</div>' : '')).join('');
   document.querySelectorAll('#dcoll .dcard').forEach(el => { if (deck.includes(el.dataset.t)) el.classList.add('used'); });
@@ -1719,9 +1725,9 @@ function tileAt(x, y) {
   return c >= 0 && c < COLS && r >= 0 && r < ROWS ? { c, r } : null;
 }
 function unitAtScreen(x, y) {
-  const hit = units.filter(u => u.alive && u.dying <= 0 && x > u.sx - u.dw / 2 && x < u.sx + u.dw / 2 && y > u.top && y < u.sy + 10).sort((a, b) => b.sy - a.sy)[0];
+  const hit = units.filter(u => u.alive && u.dying <= 0 && !u.hidPlan && x > u.sx - u.dw / 2 && x < u.sx + u.dw / 2 && y > u.top && y < u.sy + 10).sort((a, b) => b.sy - a.sy)[0];
   if (hit) return hit;
-  const t = tileAt(x, y); return t ? unitAtHome(t.c, t.r) : null;
+  const t = tileAt(x, y), h = t ? unitAtHome(t.c, t.r) : null; return h && !h.hidPlan ? h : null;
 }
 let drag = null, hl = null;
 const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (team('p').some(u => u.type === type)) return true; return !unitAtHome(c, r); };
@@ -2016,6 +2022,7 @@ const PLAN_TIME = 20;
 function planTick(dt) {
   const bar = $('#planBar'), on = G.state === 'plan' && G.planT != null;
   bar.classList.toggle('hide', !on); if (!on) return;
+  if (TUT.on && TUT.s && !TUT.s.free) return;   // el tutorial está explicando: el tiempo no corre
   G.planT = Math.max(0, G.planT - dt);
   bar.firstElementChild.style.transform = `scaleX(${G.planT / PLAN_TIME})`; bar.classList.toggle('low', G.planT <= 5);
   if (G.planT > 0) return;
@@ -2032,7 +2039,7 @@ function planTick(dt) {
 function startFight() {
   if (G.state !== 'plan') return;
   if (G.round === 1 && !team('p').length) { sfx.no(); hint('Coloca al menos un personaje para poder luchar'); return; }
-  closeInfo(); G.state = 'prefight'; (G.used = G.used || new Set()); team('p').forEach(u => { if (!u.summon) G.used.add(u.type); }); if (NET.on) return pvpReady(); aiPlan(); aiArrange(G.seenP || []);
+  closeInfo(); G.state = 'prefight'; (G.used = G.used || new Set()); team('p').forEach(u => { if (!u.summon) G.used.add(u.type); }); if (NET.on) return pvpReady(); aiPlan(); aiArrange(G.seenP || []); showEnemies();
   G.seenP = team('p').map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // lo que verá el rival en la ronda siguiente
   G.lastE = team('e').filter(u => !u.summon).map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // botón 👁: lo que hizo el rival
   renderHud();
@@ -2040,8 +2047,10 @@ function startFight() {
   later(1000, beginCombat);
 }
 function beginCombat() { return withSimRng(beginCombat0); }
+function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = false; u.rig.root.visible = true; } }
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
+  showEnemies();
   for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
@@ -3249,7 +3258,7 @@ function endRound(cw) {
 function resetBoard() {
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, energy: 0, lunge: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.rig.root.visible = true; u.rig.tint && u.rig.tint(1, 1, 1); stats(u); }
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, energy: 0, lunge: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); stats(u); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
@@ -3504,7 +3513,7 @@ function drawShields(time) {
 }
 function updateLabels() {
   for (const u of units) {
-    const L = u.lbl, vis = G.screen === 'battle' && u.dying <= 0 && !u.dragging;
+    const L = u.lbl, vis = G.screen === 'battle' && u.dying <= 0 && !u.dragging && !u.hidPlan;
     if (!vis) { if (L.vis !== false) { L.el.style.display = 'none'; L.vis = false; } continue; }
     if (L.vis !== true) { L.el.style.display = ''; L.vis = true; }
     L.el.style.transform = `translate(${u.sx}px,${u.top - 2}px) translate(-50%,-100%)`;
@@ -3584,7 +3593,7 @@ function tutShow(s) {
   el.querySelector('.tut-tap').style.display = s.click || s.wait || s.free ? 'none' : '';
   const place = () => {
     const hole = el.querySelector('.tut-hole'), hand = el.querySelector('.tut-hand'), box = el.querySelector('.tut-box');
-    const t = tutQ(s.sel), W = innerWidth, H = innerHeight;
+    const t = s.rect ? (s.rect() && { getBoundingClientRect: s.rect }) : tutQ(s.sel), W = innerWidth, H = innerHeight;
     if (!t || s.free) { hole.style.cssText = `left:${W / 2}px;top:${H / 2}px;width:0;height:0`; hand.style.display = 'none'; }
     else {
       const r = t.getBoundingClientRect(), p = 6;
@@ -3593,10 +3602,12 @@ function tutShow(s) {
       const hw = 96, hh = hw * 189 / 300, tipY = hh * .27;
       let tx = r.width > 220 ? r.left + r.width / 2 : r.left, ty = r.top + Math.min(r.height / 2, 60), flip = tx - hw < 4;
       if (flip) tx = r.width > 220 ? tx : r.right;
-      hand.className = 'tut-hand' + (flip ? ' flip' : '');
+      hand.className = 'tut-hand' + (flip ? ' flip' : '') + (s.dragTo ? ' drag' : '');
+      if (s.dragTo) { const d = tutQ(s.dragTo); if (d) { const q = d.getBoundingClientRect(); hand.style.setProperty('--dx', (q.left + q.width / 2 - tx) + 'px'); hand.style.setProperty('--dy', (q.top + 20 - ty) + 'px'); } }
       hand.style.left = (flip ? tx : tx - hw) + 'px'; hand.style.top = (ty - tipY) + 'px';
     }
     const r = t && !s.free ? t.getBoundingClientRect() : null;
+    if (s.ttl) el.classList.toggle('notext', Date.now() - TUT.t0 > s.ttl);
     const top = s.box ? s.box === 'top' : r ? r.top + r.height / 2 > H * .5 : false;
     box.style.top = top ? 'max(14px, env(safe-area-inset-top))' : 'auto'; box.style.bottom = top ? 'auto' : 'max(14px, env(safe-area-inset-bottom))';
     if (s.free) { box.style.top = 'auto'; box.style.bottom = '150px'; }
@@ -3605,7 +3616,7 @@ function tutShow(s) {
       if (b.bottom > r.top && b.top < r.bottom) { if (top) { box.style.top = 'auto'; box.style.bottom = Math.max(14, H - r.top + 70) + 'px'; } else { box.style.bottom = 'auto'; box.style.top = Math.min(H - b.height - 10, r.bottom + 70) + 'px'; } }
     }
   };
-  { const t = !s.free && tutQ(s.sel); if (t && !s.noScroll) { const r = t.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 110) t.scrollIntoView({ block: 'center' }); } }
+  { const t = !s.free && !s.rect && tutQ(s.sel); if (t && !s.noScroll) { const r = t.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 110) t.scrollIntoView({ block: 'center' }); } }
   place();
   TUT.poll = setInterval(() => { if (TUT.s !== s) return; place(); if (s.wait && s.wait()) tutNext(); }, 150);
 }
@@ -3637,7 +3648,7 @@ const TUT_A = () => [
   { sel: '#dkRandom', allow: ['#dkRandom'], wait: () => deckFull(PROG.decks[editDeck]), text: 'Para <b>meter</b> uno, mantén pulsada su carta de abajo y arrástrala al hueco. También puedes tocar el <b>dado</b> para rellenar el mazo al azar. ¡Rellénalo!' },
   { sel: '#dkClear', text: 'La <b>papelera</b> vacía el mazo entero (antes te pregunta si estás seguro).' },
   { sel: '#dkSelect', text: 'El botón <b>amarillo</b> elige este mazo para jugar. El mazo que usas lleva un ✓.' },
-  { sel: '#dksort', text: 'Aquí <b>ordenas</b> tus personajes por coste, nivel o nombre. Los grises aún no los tienes: se consiguen en los <b>sobres</b>.' },
+  { sel: '#dksort', text: 'Aquí <b>ordenas</b> tus personajes por coste, nivel o nombre (tócalo otra vez para darle la vuelta ▲▼). Con <b>Mejora</b> salen arriba los que puedes subir de nivel. Los grises aún no los tienes: se consiguen en los <b>sobres</b>.' },
   { sel: '#dcoll .dcard:not(.locked)', click: true, text: 'Toca un personaje para ver toda su <b>información</b>.' },
   { sel: '#viewer', text: 'Aquí lo ves en 3D: gíralo con el dedo. Si tiene <b>skins</b>, se cambian con las flechas.' },
   { sel: '#dInfo .lvup', text: 'Con <b>cartas y monedas</b> le subes de nivel (hasta el 10): cada nivel le da más vida y más daño. Las cartas salen en los sobres y en la tienda.' },
@@ -3662,20 +3673,25 @@ const TUT_B = () => [
   { sel: '#sheet', text: 'Aquí ves su vida, su ataque, su alcance y su habilidad.', after: closeInfo },
   { sel: '#shop', allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: 'Ahora <b>toca una carta</b>, o arrástrala a tu mitad del campo, para colocar ese personaje.' },
   { sel: '#shop', allow: ['#shop .card', '#scene'], text: 'Si te sobra elíxir, puedes poner más. Cuando termines, toca este cuadro para seguir.' },
-  { sel: '#scene', allow: ['#scene'], hand: false, wait: () => !$('#info').classList.contains('hide'), text: 'Toca uno de <b>tus personajes en el campo</b> para ver su ficha.' },
-  { sel: '#sheet', text: 'Desde su ficha puedes <b>venderlo</b>. También se vende si lo arrastras del campo hacia abajo, a las cartas: recuperas elíxir.', after: closeInfo },
+  { rect: tutUnitRect, dragTo: '#shop', box: 'top', allow: ['#scene'], do: () => { TUT.n0 = team('p').length; }, wait: () => team('p').length < TUT.n0, text: 'Para <b>vender</b> un personaje, mantenlo pulsado y <b>arrástralo hacia abajo</b>, hasta las cartas. Recuperas elíxir. ¡Pruébalo!' },
+  { sel: '#shop', allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: '¡Vendido! 💰 Ahora vuelve a <b>colocar</b> un personaje.' },
+  { rect: tutUnitRect, allow: ['#scene'], wait: () => !$('#info').classList.contains('hide'), text: 'También puedes <b>tocar</b> a tu personaje en el campo para ver su información.' },
+  { sel: '#iSell', box: 'top', text: 'Desde su ficha también puedes <b>venderlo</b> con este botón rojo.', after: closeInfo },
   { sel: '#reroll', text: 'Este botón <b>cambia las cartas</b>: la primera vez de cada ronda es gratis; después cuesta 1 de elíxir.' },
   { sel: '#peek', text: 'Con <b>👁 Rival</b> ves cómo colocó el rival sus personajes en la ronda anterior.' },
   { sel: '#top', text: 'Arriba ves las rondas que lleva ganadas cada uno. Gana la partida el primero que gane <b>3 rondas</b>.' },
   { sel: '#ready', click: true, text: '¡Cuando estés listo, toca <b>Luchar</b>!' },
-  { free: true, text: 'Ahora luchan solos: gana la ronda quien deje al rival sin personajes. ¡Mira!', wait: () => G.state === 'plan' && G.round === 2 },
+  { free: true, ttl: 2500, text: 'Ahora luchan solos: gana la ronda quien deje al rival sin personajes. ¡Mira!', wait: () => G.state === 'plan' && G.round === 2 },
   { sel: '#hint', text: '¡Ronda ganada! 🎉 Tus personajes siguen en el campo, y el que pierde una ronda recibe más elíxir para remontar.' },
   { sel: '#shop', text: 'Si compras otra carta de un personaje que ya tienes en el campo, se <b>fusionan</b> y sube a ★2 (y luego a ★3): más vida, más daño y a veces poderes nuevos.' },
-  { free: true, text: 'Ahora tú solo: coloca, mejora y lucha. ¡Gana la partida!', wait: () => G.state !== 'plan' },
+  { free: true, ttl: 2500, text: 'Ahora tú solo: coloca, mejora y lucha. ¡Gana la partida!', wait: () => G.state !== 'plan' },
   { free: true, wait: () => G.state === 'end' },
   { sel: '#endMenu', click: true, delay: 900, text: '¡Has ganado tu <b>primera batalla</b>! Vuelve al menú.' },
 ];
-const TUT_C = () => TUT_GO('Ahora juega una <b>partida de prueba</b> tú solo, sin ayuda, contra «Prueba 1». ¡Si ganas te llevas un <b>sobre</b>!');
+const TUT_C = () => [...TUT_GO('Ahora juega una <b>partida de prueba</b> tú solo, sin ayuda, contra «Prueba 1». ¡Si ganas te llevas un <b>sobre</b>!'),
+  { free: true, wait: () => G.state === 'plan' && G.round === 1 },
+  { sel: '#planBar', text: 'En cada ronda tienes <b>' + PLAN_TIME + ' segundos</b> para colocar tus personajes (esta barra amarilla). Cuando se acaba el tiempo, empieza la lucha. ¡Suerte!' },
+];
 const TUT_D = () => [
   { free: true, wait: () => Date.now() - TUT.t0 > 1500 && !packBusy && !PROG.packs },
   { text: '¡Enhorabuena! 🎉 Ya sabes jugar a GREVOS. Gana batallas, abre sobres y sube de nivel a tus personajes. ¡Mucha suerte!' },
@@ -3687,6 +3703,10 @@ function tutStart() {
   else if (ph === 'B') tutRun(TUT_B(), () => setTimeout(tutStart, 500));
   else if (ph === 'C') tutRun(TUT_C(), () => { });
   else if (ph === 'D') tutRun(TUT_D(), () => { delete PROG.tut; saveProg(); });
+}
+function tutUnitRect() {   // recuadro alrededor de tu primer personaje en el campo
+  const u = team('p').find(u => !u.summon); if (!u || !u.sx) return null;
+  const w = Math.max(50, u.dw || 50); return { left: u.sx - w / 2, top: u.top - 6, width: w, height: u.sy - u.top + 16, right: u.sx + w / 2, bottom: u.sy + 10 };
 }
 // el rival del tutorial es flojo (en la guiada va mejorando un poco, pero siempre ganas)
 const tutWeak = () => G.tut === 'guided' ? [.3, .4, .5][clamp(G.round || 1, 1, 3) - 1] : G.tut === 'test' ? .6 : 1;

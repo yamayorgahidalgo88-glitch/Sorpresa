@@ -849,7 +849,7 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .dkcollh{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .dksort{display:flex;align-items:center;gap:5px;margin:0 2px 8px}
 .dksort span{font:600 12px system-ui;color:#cfc8f5}
-.dksort button{font:400 14px 'Lilita One',system-ui;color:#fff;background:rgba(22,20,46,.7);border:2px solid var(--ink);border-radius:10px;padding:4px 9px;cursor:pointer}
+.dksort button{font:400 14px 'Lilita One',system-ui;color:#fff;background:rgba(22,20,46,.7);border:2px solid var(--ink);border-radius:10px;padding:4px 7px;cursor:pointer}
 .dksort button.on{background:linear-gradient(#ffd863,#e09a10);color:var(--ink)}
 
 /* Ajustes: el diagnóstico va plegado; al tocarlo se abre */
@@ -919,3 +919,6 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 @keyframes tutin{from{opacity:0;transform:translateX(-50%) scale(.9)}}
 #tut .tut-box{pointer-events:auto}
 #tut.free .tut-box{pointer-events:none;opacity:.92}
+#tut .tut-hand.drag img{animation:tutdrag 1.6s ease-in-out infinite}
+@keyframes tutdrag{0%,15%{transform:translate(0,0)}70%,85%{transform:translate(var(--dx,0),var(--dy,0))}100%{transform:translate(0,0);opacity:.2}}
+#dksort .sdir{font-style:normal;font-size:.75em;margin-left:3px}
