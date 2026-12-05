@@ -147,3 +147,4 @@
 - 2026-12-04 Bolab: restaurada la carga de la lengua 3D (bolab_lengua) y del modelo de boca abierta (bolab_boca_anim) en models.js; se habían borrado sin querer en el commit 5091c6b (Paira). Por eso no salía la lengua a partir de nivel 2 (en móvil y PC).
 - 2026-12-05 Promo tienda: uno de cada tipo 5 min (tag p6).
 - 2026-12-05 Regalos por código de cuenta: GIFTS en game.js (id único, code, packs) que claimGifts entrega una vez al cargar la cuenta. g1: 3 arcoíris a #LUVP9LJJ.
+- 2026-12-05: Cuentas de desarrollo LUVP9LJJ y V9UCGRVJ (DEV_CODES en game.js y api/cuenta.js): todo al máximo (nivel 10, maestrías, skins, fondos, monedas); solo ellas ven en Ajustes el interruptor «Modo normal» para probar como jugador nuevo. 3er reinicio (RESET_ID r3 + EPOCH nuevo): el resto de cuentas empieza de cero (focos, 6 personajes) y sus nombres quedan libres. Lobby: solo Fantasía gratis (resto en PROG.bgs, por vender en tienda).

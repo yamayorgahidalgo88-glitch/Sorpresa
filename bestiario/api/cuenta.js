@@ -42,8 +42,10 @@ const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] 
 const pub = u => ({ name: u.name, code: u.code, profile: u.profile || {} });
 class Err extends Error { constructor(code, msg) { super(msg); this.code = code; } }
 // REINICIO de todas las cuentas: las creadas antes de este momento ya no cuentan (su nombre y su código quedan libres)
-const EPOCH = 1796320421400;   // 2º reinicio total (3-12-2026)
-async function readUser(name) { const u = await store.read(pathOf(name)); return u && u.created >= EPOCH ? u : null; }
+const EPOCH = 1796464101000;   // 3º reinicio total (5-12-2026)
+const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ'];   // cuentas de desarrollo: no se reinician
+const alive = u => !!u && (u.created >= EPOCH || DEV_CODES.includes(u.code));
+async function readUser(name) { const u = await store.read(pathOf(name)); return alive(u) ? u : null; }
 async function load(name) { const u = await readUser(name); if (!u) throw new Err(404, 'No hay ningún jugador con ese código'); return u; }
 async function auth(name, token) {
   let u = await readUser(name);
@@ -107,12 +109,20 @@ const OPS = {
       // 2) ya hay un archivo con ese nombre: si es una cuenta actual, está en uso; si es de antes del reinicio o de una cuenta borrada, queda libre
       let old = null;
       for (let i = 0; i < 4 && !old; i++) { old = await store.read(pathOf(name)); if (!old) await new Promise(r => setTimeout(r, 500)); }
-      if (old && old.created >= EPOCH) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
+      if (alive(old)) { await store.remove(tagPath(code)); throw new Err(409, 'Ese nombre ya está en uso'); }
       await store.write(pathOf(name), u);
     }
     return { ok: true, me: meOf(u) };
   },
-  async me({ name, token }) { const u = await auth(name, token); try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); } return { ok: true, me: meOf(u) }; },
+  async me({ name, token }) {
+    const u = await auth(name, token);
+    try {   // quita de sus listas a los jugadores que ya no existen (reinicio)
+      let ch = false;
+      for (const k of ['friends', 'requests', 'sent']) { const keep = []; for (const n of u[k] || []) { if (await readUser(n)) keep.push(n); else ch = true; } u[k] = keep; }
+      if (ch) await store.write(pathOf(u.name), u);
+    } catch (e) { console.error('limpieza', e); }
+    try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); } return { ok: true, me: meOf(u) };
+  },
   async save({ name, token, profile }) { const u = await auth(name, token); u.profile = cleanProfile(profile); await store.write(pathOf(u.name), u); return { ok: true }; },
   async find({ name, token, to }) { await auth(name, token); const u = await resolve(to); return { ok: true, user: pub(u) }; },
   async invite({ name, token, to }) {

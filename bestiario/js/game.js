@@ -449,7 +449,7 @@ $('#again').onclick = () => { $('#end').classList.add('hide'); newMatch(); };
 const STARTER = ['bolab', 'bushi', 'rogue', 'ogul', 'jess', 'sevora'];
 // desbloqueados para todos, también en partidas guardadas de antes
 // PRUEBAS: de momento todos desbloqueados (para volver a bloquearlos, deja aquí solo los que quieras)
-const ALWAYS_UNLOCKED = Object.keys(CHARS);
+const ALWAYS_UNLOCKED = [];   // (pruebas terminadas el 5-12-2026: cada cuenta empieza con sus 6 personajes de los focos)
 // NIVEL DE CARTA (bestiario): del 1 al 10. Cada nivel sube un 6% la vida y el daño (sobre el nivel 1).
 // Con eso, entre dos personajes iguales gana el de más nivel con algo de margen (~8-11% de vida restante).
 const MAX_LEVEL = 10, CARD_STEP = 0.06;
@@ -474,9 +474,14 @@ const SKINS = {
   rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp' }],
 };
 const SAVE_KEY = 'bdb_progreso_v1';
-const RESET_ID = 'r2';   // reinicio de todas las cuentas (2-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
+const RESET_ID = 'r3';   // reinicio de todas las cuentas (3º, 5-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
+// CUENTAS DE DESARROLLO (por su código): no se reinician, lo tienen todo y en Ajustes pueden pasar a «modo normal» para probar
+const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ'];
 const PROG = (() => {
-  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.chars && s.epoch === RESET_ID) return s; } catch (e) { }   // progreso de antes del reinicio: se descarta
+  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if (s && s.chars && s.epoch === RESET_ID) return s;
+    if (s && s.chars && s.account && DEV_CODES.includes(s.account.code)) { s.epoch = RESET_ID; return s; }   // las de desarrollo se conservan
+  } catch (e) { }   // progreso de antes del reinicio: se descarta
   // cuenta nueva: empieza con 6 personajes al azar (se descubren en el escenario de los focos); el resto se desbloquean jugando
   const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const picked = all.slice(0, 6);
@@ -497,8 +502,6 @@ for (const k of ['trophies', 'wins', 'streak', 'bestStreak']) if (!(PROG[k] >= 0
 if (!PROG.plays || typeof PROG.plays !== 'object') PROG.plays = {};
 if (!Array.isArray(PROG.skins)) PROG.skins = [];
 if (!PROG.skinOn || typeof PROG.skinOn !== 'object') PROG.skinOn = {};
-// PRUEBAS: la skin de lava de Rogue ya está desbloqueada
-if (!PROG.skins.includes('rogue:lava')) PROG.skins.push('rogue:lava');
 const skinOf = (t, id) => (SKINS[t] || []).find(k => k.id === id) || null;
 const ownsSkin = (t, id) => !id || PROG.skins.includes(t + ':' + id);
 const activeSkinTex = t => { const k = skinOf(t, PROG.skinOn[t]); return k && ownsSkin(t, k.id) ? k.tex : null; };
@@ -722,7 +725,9 @@ $('#dkSelect').onclick = () => {
    PERFIL
    ========================================================= */
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
-const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // de momento todos los fondos para todo el mundo (pruebas)   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
+const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
+const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
+const backOk = k => !!BACKS[k] && (k === 'fantasia' || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
    Nv.3 foto y marco de bronce · Nv.5 marco de plata · Nv.8 foto plateada + marco de oro · Nv.9 foto dorada + marco de diamante · Nv.10 marco con su nombre girando + maestría (por definir)
    Fotos: "tipo" o "tipo:bronce|plata|oro". Marcos: "" o "tipo:nombre|oro|diamante". Maestrías: "" o "tipo". */
@@ -761,7 +766,7 @@ function autoFav() {   // el favorito elegido o, si no hay, el más jugado
 }
 function myProfile() {
   const own = TYPES.filter(owns), av = avatarOk(PROG.avatar) ? PROG.avatar : (PROG.favPick && owns(PROG.favPick) ? PROG.favPick : own[0]);
-  return { avatar: av, frame: frameOk(PROG.frame) ? PROG.frame || '' : '', mastery: masteryOk(PROG.mastery) ? PROG.mastery || '' : '', bg: PROG.bg && BACKS[PROG.bg] ? PROG.bg : 'fantasia', fav: autoFav(), favLv: autoFav() ? cardLv(autoFav()) : 0, streak: PROG.streak || 0, bestStreak: PROG.bestStreak || 0, trophies: PROG.trophies || 0, clan: 'Sin clan', wins: PROG.wins || 0 };
+  return { avatar: av, frame: frameOk(PROG.frame) ? PROG.frame || '' : '', mastery: masteryOk(PROG.mastery) ? PROG.mastery || '' : '', bg: PROG.bg && backOk(PROG.bg) ? PROG.bg : 'fantasia', fav: autoFav(), favLv: autoFav() ? cardLv(autoFav()) : 0, streak: PROG.streak || 0, bestStreak: PROG.bestStreak || 0, trophies: PROG.trophies || 0, clan: 'Sin clan', wins: PROG.wins || 0 };
 }
 function renderHomeAvatar() { const b = $('#homeAva'); if (b) { const m = myProfile(); b.innerHTML = avatarHtml(m.avatar, m.frame); } }
 let PFVIEW = null;   // null = mi perfil; { name, profile } = perfil de un amigo
@@ -803,7 +808,7 @@ function openCustomize(tab = 'foto') {
       const ids = ['', ...['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => { const cur = me.frame && me.frame.endsWith(':' + v) && frameOk(me.frame) ? me.frame : null; return cur || TYPES.map(t => t + ':' + v).find(frameOk); }).filter(Boolean)];   // un marco de cada tipo (el que tengas)
       return `<div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div><p class="cuhint">${ids.length > 1 ? '' : 'Aún no tienes marcos. '}Los marcos se ganan subiendo personajes (Maestría, nivel 3, 5, 8, 9 y 10)</p>`;
     }
-    const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»'])]) : BACKS;
+    const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
     const cur = tab === 'maestria' ? me.mastery : me.bg;
     return `<div class="culist">${Object.entries(list).map(([k, n]) => `<button class="mdopt cuopt noic${tab === 'maestria' && k ? ' cumast' : ''}${k === cur ? ' on' : ''}" data-k="${k}"><b class="o">${n}</b><small>${k === cur ? 'En uso' : ''}</small></button>`).join('')}</div><p class="cuhint">${tab === 'fondo' ? 'El fondo de tu pantalla de inicio. Más adelante habrá más para elegir' : 'Las maestrías se ganan con un personaje a nivel 10'}</p>`;
   };
@@ -864,10 +869,12 @@ function claimGifts() {
   for (const g of GIFTS) if (g.code === code && !PROG.gifts.includes(g.id)) { PROG.gifts.push(g.id); PROG.packQ = [...(PROG.packQ || []), ...g.packs]; PROG.packs = (PROG.packs || 0) + g.packs.length; n += g.packs.length; }
   if (n) { saveProg(); precargarSobre(); if (G.screen === 'home') openPendingPacks(); }
 }
+// cuenta de desarrollo: todo al máximo (nivel 10 de carta, todos los personajes, maestrías, marcos, fotos, skins, monedas)
 function devBoost() {
-  if (!PROG.account || !DEV_NAMES.includes(devKey(PROG.account.name))) return;
+  if (!isDevAcc() || PROG.devNormal) return;
+  PROG.allPass = true;
   for (const t of TYPES) { COLLECTION[t] = COLLECTION[t] || { level: 1, cards: 0 }; COLLECTION[t].level = MAX_LEVEL; COLLECTION[t].cards = Math.max(COLLECTION[t].cards, 9999); }
-  PROG.coins = Math.max(PROG.coins || 0, 999999);
+  PROG.coins = Math.max(PROG.coins || 0, 999999); delete PROG.stage;
   for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!PROG.skins.includes(t + ':' + k.id)) PROG.skins.push(t + ':' + k.id);
   saveProg(); renderWallet && renderWallet();
 }
@@ -904,9 +911,20 @@ function showStage() {
   };
   setup();
 }
+// cambia entre «desarrollo» (todo) y «normal» (empieza como un jugador nuevo, con la misma cuenta)
+function setDevNormal(on) {
+  if (!isDevAcc()) return;
+  if (on) {
+    const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+    const picked = all.slice(0, 6);
+    const fresh = { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])), account: PROG.account, name: PROG.name, devNormal: true };
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(fresh)); } catch (e) { }
+  } else { PROG.devNormal = false; try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } }
+  location.reload();
+}
 function nameGate() {
   devBoost();
-  if (PROG.account) return;
+  if (PROG.account) { if (PROG.stage) setTimeout(showStage, 300); return; }
   const g = $('#nameGate'), inp = $('#ngName'), msg = $('#ngMsg'), ok = $('#ngOk'); g.classList.remove('hide');
   inp.value = PROG.name || '';
   let busy = false;
@@ -959,7 +977,7 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
     }
     FR = r.me; _frErr = '';
     if (FR.code && PROG.account && PROG.account.code !== FR.code) { PROG.account.code = FR.code; saveProg(); }   // cuentas antiguas: guarda su código nuevo
-    claimGifts();
+    claimGifts(); devBoost(); renderDevBox();
     if (G.screen === 'user') renderProfile();
     const n = FR.requests.length; document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', n > 0);
     document.querySelector('#nav [data-tab=friends]').dataset.n = n;
@@ -1208,8 +1226,13 @@ function renderShopPage() {
   // (la tienda ya no vende personajes: se desbloquean en los cofres)
 }
 
+function renderDevBox() {
+  const box = $('#devBox'); if (!box) return; const dev = isDevAcc(); box.classList.toggle('hide', !dev); document.querySelectorAll('.devonly').forEach(e => e.classList.toggle('hide', !dev)); if (!dev) return;
+  const sw = $('#devSw'), on = !!PROG.devNormal; sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on);
+  sw.onclick = () => { sfx.click(); setDevNormal(!PROG.devNormal); };
+}
 function renderSettings() {
-  renderDiag();
+  renderDiag(); renderDevBox();
   const ds = $('#dmgSw'); ds.classList.toggle('on', SET.dmgNums !== false); ds.setAttribute('aria-checked', SET.dmgNums !== false);
   ds.onclick = () => { SET.dmgNums = SET.dmgNums === false; saveSet(); sfx.click(); renderSettings(); };
   $('#sndBox').innerHTML = `<div class="setrow mute"><div class="stxt"><b>Silenciar todo</b><small>Apaga todos los sonidos del juego</small></div>
