@@ -6,5 +6,4 @@
 ## Cerebro
 - [ ] Probar en sesión nueva: que cargue REGLAS+INDEX y que `/cerebro` funcione.
 - [ ] Documentar `index.html` de `main`.
-- Vender fondos de lobby (Playa, Selva, Ciudad) en la tienda, ~2 al día (al comprar: añadir a PROG.bgs). Ya solo Fantasía es gratis desde el reinicio r3.
 - Animaciones: Sevora, Orión, Ayew y Paira siguen con su montaje anterior (el automático no los mejora); si se quiere más, separar brazos en la malla a mano.

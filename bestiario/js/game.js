@@ -51,8 +51,8 @@ const CHARS = {
     abilName: 'Escudo del Jardín', desc: 'Súper (se carga con 6 golpes): se vuelve invencible 1 segundo, pero no puede moverse mientras dura.',
     lv: ['Desbloquea el súper: invencible 1 segundo, sin poder moverse.', 'El súper también protege a los aliados de alrededor.', 'El súper protege a TODOS los aliados y se carga con 5 golpes.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  jess: { name: 'Jess', cost: 3, role: 'Pistolera', color: '#3fc7c9', hp: 560, atk: 20, range: 1, cone: true, as: 1.3, ms: 0.7, abil: 'clash', sheet: true,
-    atkName: 'Disparo de perdigones', atkDesc: 'dispara con su trabuco 3 tandas seguidas de 9 perdigones hacia la fila de delante: 3 a la izquierda, 3 al centro y 3 a la derecha. Cada perdigón que toca a un rival le hace 20 de daño, así que hace más daño cuantos más le acierten.',
+  jess: { name: 'Jess', cost: 3, role: 'Pistolera', color: '#3fc7c9', hp: 560, atk: 15, range: 1, cone: true, as: 1.8, ms: 0.7, abil: 'clash', sheet: true,
+    atkName: 'Disparo de perdigones', atkDesc: 'dispara con su trabuco 3 tandas seguidas de 9 perdigones hacia la fila de delante: 3 a la izquierda, 3 al centro y 3 a la derecha. Cada perdigón que toca a un rival le hace 15 de daño, así que hace más daño cuantos más le acierten.',
     abilName: 'Furia fantasma', desc: 'No tiene súper. Cada vez que cae un aliado, entra en furia y el daño de su básico sube un 10%. La furia se reinicia en cada ronda.',
     lv: ['Furia fantasma: +10% de daño del básico por cada aliado derrotado en la ronda.', 'El disparo llega a 2 casillas de fondo.', 'La furia sube un 15% por cada aliado derrotado.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -1207,7 +1207,8 @@ $('#diagTest').onclick = () => { sfx.click(); diagTest(); };
 const SHOP = {
   packs: [{ n: 5, price: 50 }, { n: 10, price: 95 }, { n: 20, price: 180 }],   // cartas de un personaje
   gift: { coins: [20, 40], cards: [3, 6] },                                     // regalo gratis diario (hueco 1)
-  skinPrice: { especial: 300 },
+  skinPrice: { especial: 500 },
+  lobbyPrice: 500,                                                              // lobby del día
   charPrice: { 2: 800, 3: 1000, 4: 1300, 5: 1600 },                             // personaje bloqueado, según su coste de elíxir
 };
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
@@ -1225,6 +1226,9 @@ function dailyOffers() {
   for (let i = 0; i < 5 && pool.length; i++) { const pk = SHOP.packs[Math.floor(R() * SHOP.packs.length)]; offers.push({ kind: 'cards', t: pool[i % pool.length], n: pk.n, price: pk.price }); }
   return offers;
 }
+function dailyLobby() {   // un lobby distinto cada día (de los que no son el de inicio)
+  const l = Object.keys(BACKS).filter(k => k !== 'fantasia'); return l.length ? l[Math.floor(seeded('lobby' + dayKey())() * l.length)] : null;
+}
 function weeklySkin() {
   const all = Object.entries(SKINS).flatMap(([t, l]) => l.map(k => ({ t, ...k }))); if (!all.length) return null;
   return all[Math.floor(seeded('skin' + weekKey())() * all.length)];
@@ -1233,7 +1237,7 @@ const fmtLeft = ms => { const h = Math.floor(ms / 3600000), m = Math.floor(ms / 
 function shopTimers() {
   const now = new Date(), tom = new Date(now); tom.setHours(24, 0, 0, 0);
   const mon = new Date(now); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() + 7 - ((mon.getDay() + 6) % 7));
-  $('#shopTimer').textContent = 'Nuevas en ' + fmtLeft(tom - now); $('#skinTimer').textContent = 'Cambia en ' + fmtLeft(mon - now);
+  $('#shopTimer').textContent = 'Nuevas en ' + fmtLeft(tom - now); $('#skinTimer').textContent = 'Cambia en ' + fmtLeft(mon - now); if ($('#lobbyTimer')) $('#lobbyTimer').textContent = 'Cambia en ' + fmtLeft(tom - now);
 }
 setInterval(() => { if (G.screen === 'shop-page') { if (PROG.shop && PROG.shop.day !== dayKey()) renderShopPage(); else shopTimers(); } }, 30000);
 const priceBtn = (price, done, label) => done ? `<button class="btn gray" disabled>${label || '✓ Comprado'}</button>` : price ? `<button class="btn green sbuy"><img src="assets/moneda.webp" alt="">${price}</button>` : '<button class="btn gold sbuy">¡Gratis!</button>';
@@ -1277,9 +1281,19 @@ function renderShopPage() {
   const k = weeklySkin(), box = $('#shopSkin');
   if (!k) box.innerHTML = '<p class="note">Aún no hay skins a la venta.</p>';
   else {
-    const has = ownsSkin(k.t, k.id), r = RARITY[k.rarity], price = SHOP.skinPrice[k.rarity] || 300;
+    const has = ownsSkin(k.t, k.id), r = RARITY[k.rarity], price = SHOP.skinPrice[k.rarity] || 500;
     box.innerHTML = `<div class="sskin"><img src="${k.pose || src(k.t, 'pose')}" alt="" class="${k.pose ? '' : k.t + '-' + k.id}"><div class="sskinfo"><b class="o">${k.name}</b><span class="skrar" style="background:${r.color}">${r.name}</span><small>${r.name === 'Especial' ? 'Solo cambia el aspecto' : ''}</small>${has ? '<button class="btn gray" disabled>✓ Ya la tienes</button>' : priceBtn(price, false)}</div></div>`;
     const b = box.querySelector('.sbuy'); if (b) b.onclick = () => buyWith(price, () => PROG.skins.push(k.t + ':' + k.id));
+  }
+  // lobby del día
+  const lb = dailyLobby(), lbox = $('#shopLobby');
+  if (lbox) {
+    if (!lb) lbox.innerHTML = '';
+    else {
+      const has = backOk(lb);
+      lbox.innerHTML = `<div class="sskin slobby"><img src="${(LOBBIES[lb] || {}).img || ''}" alt=""><div class="sskinfo"><b class="o">${BACKS[lb]}</b><small>Fondo de tu pantalla de inicio. Se cambia en Personalizar → Lobby.</small>${priceBtn(SHOP.lobbyPrice, has, '✓ Ya lo tienes')}</div></div>`;
+      const b = lbox.querySelector('.sbuy'); if (b) b.onclick = () => buyWith(SHOP.lobbyPrice, () => { PROG.bgs = [...new Set([...(PROG.bgs || []), lb])]; });
+    }
   }
   // (la tienda ya no vende personajes: se desbloquean en los cofres)
 }
@@ -1806,7 +1820,7 @@ function aiPlan() {
 
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1 };          // solo atacan en línea recta (sin diagonal)
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1 };          // solo atacan en línea recta (sin diagonal)
 const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0 };
 function aiArrange(P) {
   const E = team('e'); if (E.length < 2 && !P.length) return;
@@ -2074,7 +2088,7 @@ const manh = (a, b) => Math.abs(a.c - b.c) + Math.abs(a.r - b.r);
 const inRange = (u, v, c = u.c, r = u.r) => {
   const dc = Math.abs(v.c - c), dr = Math.abs(v.r - r);
   if (u.def.front3) return u.slid ? Math.max(dc, dr) === 1 : dc <= 1 && (v.r - r) * fwd(u) === 1;   // la de enfrente y las esquinas de delante; tras la deslizada, cualquiera a su lado
-  if (u.def.cone) return dc <= 1 && dr >= 1 && dr <= u.range;   // fila(s) de delante o de detrás, 3 de ancho
+  if (u.def.cone) return dc === 0 && dr >= 1 && dr <= u.range;   // apunta solo en línea recta (no busca la diagonal); los perdigones se abren 3 de ancho
   if (u.def.fwd) return (dc === 0 || dc === dr) && dr >= 1 && dr <= u.range && ((v.r - r) * fwd(u) > 0 || u.anyDir);   // hacia delante: en línea recta o en diagonal
   if (u.def.diag) return Math.max(dc, dr) <= u.range;   // solo quien lo tiene permitido ataca en diagonal
   return (dc === 0 || dr === 0) && dc + dr <= u.range && dc + dr > 0;   // el resto: solo en vertical u horizontal
@@ -2566,7 +2580,7 @@ function pellets(u, t) {
     sfx.boom(); vfx({ kind: 'star', gx: u.gx, gy: u.gy + dir * .35, h: .55, color: rgb, r: .55, dur: .22 });
     const ox = u.gx, oy = u.gy;
     // 9 perdigones: cada uno hace un poco de daño al primer rival que toca (según por dónde pase)
-    const per = jessDmg(u);   // 20 por perdigón (más con el nivel, la carta y la furia)
+    const per = jessDmg(u);   // 15 por perdigón (más con el nivel, la carta y la furia)
     for (let i = 0; i < 9; i++) {   // 9 por tanda: 3 a la izquierda, 3 al centro y 3 a la derecha
       const tx = u.c + .5 + (Math.floor(i / 3) - 1) + rand(-.22, .22), ty = u.r + .5 + dir * rand(u.range * .7, u.range + .45);
       const pr = { free: true, color: col, size: .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .55, p: 0, hit: false,

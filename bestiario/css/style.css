@@ -922,3 +922,5 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 #tut .tut-hand.drag img{animation:tutdrag 1.6s ease-in-out infinite}
 @keyframes tutdrag{0%,15%{transform:translate(0,0)}70%,85%{transform:translate(var(--dx,0),var(--dy,0))}100%{transform:translate(0,0);opacity:.2}}
 #dksort .sdir{font-style:normal;font-size:.75em;margin-left:3px}
+.sskin.slobby{background:linear-gradient(135deg,#2aa8ff,#3a1f7a 70%)}
+.sskin.slobby>img{aspect-ratio:9/16;width:30%;object-fit:cover;background:none;border:2px solid var(--ink)}
