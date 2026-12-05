@@ -5,7 +5,7 @@
 - Web estática (three.js 0.160 por importmap, sin build) en `bestiario/`; se despliega en Vercel (proyecto `batalla-de-bestias`) desde la rama `claude/clash-mini-game-design-dleq7j`.
 - Modelos: Meshy → `tools/reducir_glb.py` → rig+anim en Blender (`tools/blender/animar.py`, un `*_rig.py` y `*_anim.py` por personaje). Piezas que se mueven solas (guantes, puños, bate, manos) se cortan con SPLITS para no romper la malla.
 - Paira: puño+bate en una pieza (batazos parte del modelo). Ayew: balón separado del modelo, flota sobre su mano izquierda y es el proyectil. Orión: rocas del modelo como proyectil (`orion_roca.glb`).
-- Diagonales: todos atacan en diagonal salvo los que el usuario prohibió (Wyrex, Ayew, Orión: línea recta) o con zona fija (Jess, Paira). Mory: delante en línea o diagonal.
+- Diagonales (2026-12-05): NADIE ataca en diagonal salvo que el usuario lo diga. Para apuntar, una unidad a medio paso cuenta ya en la casilla a la que va (cellOf).
 - Recargas exactas del diseño (PACE = 1, se quitó el ×1,5). El movimiento sigue ralentizado (MOVE_PACE 1,35).
 - IA rival (`aiArrange` en game.js): antes de cada combate recoloca sus criaturas según la formación del jugador (búsqueda por puntuación, ~6000 pruebas).
 - Mazos: solo se juega/selecciona con 6 bestias. Todos los personajes desbloqueados para pruebas.

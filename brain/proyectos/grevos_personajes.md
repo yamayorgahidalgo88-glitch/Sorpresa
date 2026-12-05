@@ -49,7 +49,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Daño y vida correctos, pero cuesta 4; su súper es más útil que fuerte.
 
 ## Mory — coste 4, vida 850, valoración: Normal
-- Básico: daño 70, alcance 4 casillas hacia delante (recta o diagonal), recarga 1.5 s
+- Básico: daño 70, alcance 4 casillas hacia delante en línea recta (sin diagonal), recarga 1.5 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Cubo de hielo: hacia delante hasta dar a alguien o salir del tablero
 - Niveles: N1 Cubo de hielo al empezar la ronda: ralentiza 2 segundos al enemigo que golpee. | N2 El cubo congela 1 segundo y después ralentiza 2 segundos. | N3 El hielo también ralentiza 2 segundos a los enemigos cercanos (sin daño).

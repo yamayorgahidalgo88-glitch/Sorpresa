@@ -66,7 +66,7 @@ const CHARS = {
     abilName: 'Deslizada', desc: 'No tiene súper. Al empezar cada ronda se desliza de rodillas, como al llegar a una base, hasta el rival más lejano, y manda por los aires a todos los que se cruzan (sin daño).',
     lv: ['Deslizada hacia el rival más lejano al empezar la ronda.', 'Los que se cruza quedan aturdidos 1 segundo.', 'Los batazos van siempre a la máxima velocidad, pero con daño bajo.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  jaspe: { diag: true, name: 'Jaspe', cost: 3, role: 'Tanque', color: '#9b5cf0', hp: 900, atk: 40, range: 1, as: 1.3, ms: 0.85, abil: 'super', charge: 5,
+  jaspe: { name: 'Jaspe', cost: 3, role: 'Tanque', color: '#9b5cf0', hp: 900, atk: 40, range: 1, as: 1.3, ms: 0.85, abil: 'super', charge: 5,
     atkName: 'Terremoto', atkDesc: 'levanta los dos puños y golpea el suelo: el terremoto alcanza todas las casillas de alrededor. Daño bajo-medio en las de los lados, arriba y abajo, y daño medio en las diagonales.',
     abilName: 'Gran terremoto', desc: 'Súper (se carga con 5 básicos): un golpe al suelo con salto que hace daño medio-alto a todos los rivales de alrededor y los deja aturdidos 1,5 segundos (sin moverse ni atacar).',
     lv: ['Desbloquea el súper: Gran terremoto, con aturdimiento de 1,5 segundos.', 'Furia de amatista: si su vida baja del 30%, golpea cada 1 segundo y sus ojos se vuelven morados.', 'El súper hace daño alto.'],
@@ -1845,13 +1845,13 @@ function aiArrange(P) {
       for (const p of P) {
         const dc = Math.abs(p.hc - c), dr = r - p.hr;
         if (LINE_SHOOTERS[e.type] && dc === 0 && dr <= d.range + 2) s += .9 * imp(p) / 3;
-        if (e.type === 'tanko' && (dc === 0 || dc === dr) && dr <= 4) s += 1 * imp(p) / 3;
+        if (e.type === 'tanko' && dc === 0 && dr <= 4) s += 1 * imp(p) / 3;
         if (e.type === 'bolab' && dc === 0 && dr >= 1 && dr <= 3) s += 1.3;
         if (e.type === 'denton' && dc === 0 && dr <= 3) s += .8;
         if (isFront(e) && !isFront(p)) s += .5 * imp(p) / 3 / (1 + dc);
         // defensa: no dejar a los frágiles en la línea de tiro del jugador
         if (LINE_SHOOTERS[p.type] && dc === 0) s -= 1.1 * frag(e);
-        if (p.type === 'tanko' && (dc === 0 || dc === dr)) { const first = !E.some((o, j) => j !== i && pos[j].c === c && pos[j].r < r && (dc === 0)); s -= (first ? 1.6 : .4) * frag(e); }
+        if (p.type === 'tanko' && dc === 0) { const first = !E.some((o, j) => j !== i && pos[j].c === c && pos[j].r < r && (dc === 0)); s -= (first ? 1.6 : .4) * frag(e); }
         if (p.type === 'bolab' && dc === 0 && dr >= 1 && dr <= 3) s -= 1 * frag(e) + .3;
         if (p.type === 'denton' && dc === 0 && dr <= 3) s -= .6 * frag(e);
         if (p.type === 'jess' && dc <= 1 && dr <= (p.level >= 2 ? 2 : 1)) s -= .7 * frag(e);
@@ -2088,13 +2088,16 @@ function beginCombat0() {
 const DIRS_P = [[0, 1], [-1, 0], [1, 0], [0, -1]], DIRS_E = DIRS_P.map(([c, r]) => [c, -r]);
 const STEP_REST = .12;
 const manh = (a, b) => Math.abs(a.c - b.c) + Math.abs(a.r - b.r);
+// casilla «real» de una unidad: si está a medio paso cuenta ya la casilla a la que va (así nadie ataca a una casilla que ya dejó, que parecía diagonal)
+const cellOf = v => v.move && v.move.t >= .5 ? { c: v.move.c, r: v.move.r } : { c: v.c, r: v.r };
+// NADIE ataca en diagonal (salvo que el usuario lo diga): solo en vertical u horizontal
 const inRange = (u, v, c = u.c, r = u.r) => {
-  const dc = Math.abs(v.c - c), dr = Math.abs(v.r - r);
-  if (u.def.front3) return u.slid ? Math.max(dc, dr) === 1 : dc <= 1 && (v.r - r) * fwd(u) === 1;   // la de enfrente y las esquinas de delante; tras la deslizada, cualquiera a su lado
-  if (u.def.cone) return dc === 0 && dr >= 1 && dr <= u.range;   // apunta solo en línea recta (no busca la diagonal); los perdigones se abren 3 de ancho
-  if (u.def.fwd) return (dc === 0 || dc === dr) && dr >= 1 && dr <= u.range && ((v.r - r) * fwd(u) > 0 || u.anyDir);   // hacia delante: en línea recta o en diagonal
-  if (u.def.diag) return Math.max(dc, dr) <= u.range;   // solo quien lo tiene permitido ataca en diagonal
-  return (dc === 0 || dr === 0) && dc + dr <= u.range && dc + dr > 0;   // el resto: solo en vertical u horizontal
+  const p = cellOf(v), dc = Math.abs(p.c - c), dr = Math.abs(p.r - r);
+  if (dc && dr) return false;   // nunca en diagonal
+  if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
+  if (u.def.cone) return dc === 0 && dr >= 1 && dr <= u.range;   // los perdigones se abren 3 de ancho
+  if (u.def.fwd) return dc === 0 && dr >= 1 && dr <= u.range && ((p.r - r) * fwd(u) > 0 || u.anyDir);   // hacia delante en línea recta
+  return dc + dr <= u.range && dc + dr > 0;
 };
 function nextStep(u, only = null) {
   const en = only ? [only] : enemiesOf(u); if (!en.length) return null;
