@@ -159,3 +159,4 @@
 - 2026-12-05: Jess: 15 por perdigón, recarga 1,8 s, apunta solo en línea recta (sin diagonal). Tienda: skin a 500; nuevo «Lobby del día» (Playa/Selva/Ciudad rotando, 500 monedas → PROG.bgs).
 
 - 2026-12-05: Clomny ya no se cura a sí misma al recuperar martillos; si no hay aliados heridos, no cura a nadie.
+- 2026-12-05: Marcos: en la placa va el nombre del personaje del MARCO (el que subiste), no el de la foto; en Personalizar salen todos los marcos que tienes, cada uno con su personaje.

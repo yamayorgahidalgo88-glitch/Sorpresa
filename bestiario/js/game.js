@@ -770,7 +770,7 @@ function avatarHtml(av, frame) {
   const img = `<div class="ava${v ? ' m-' + v : ''}" style="--fam:${CHARS[t].color}"><img src="assets/ava/${t}.webp" alt=""></div>`;
   const [ft, fv] = String(frame || '').split(':');
   if (!CHARS[ft]) return img;
-  const nm = CHARS[t].name.toUpperCase();   // en la placa va el personaje de la foto
+  const nm = CHARS[ft].name.toUpperCase();   // en la placa va el personaje del marco (el que subiste)
   return `<div class="afr afr-${fv}">${img}<i class="afr-im"></i><b class="afr-eng">${nm}</b></div>`;   // marco de imagen (assets/marcos) con el nombre en la placa
 }
 // rango de maestría según el nivel del personaje (lo que se ve bajo tu favorito)
@@ -856,8 +856,8 @@ function openCustomize(tab = 'foto') {
       return `<p class="cuhint">Fotos de tus personajes. Las de bronce, plata y oro se ganan en su Maestría</p><div class="dcoll fpgrid">${ids.map(id => { const ok = avatarOk(id); return `<div class="cuava${ok ? '' : ' locked'}${me.avatar === id ? ' on' : ''}" data-id="${id}">${avatarHtml(id, '')}${ok ? '' : '<b class="o">🔒</b>'}</div>`; }).join('')}</div>`;
     }
     if (tab === 'marco') {
-      const ids = ['', ...['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => { const cur = me.frame && me.frame.endsWith(':' + v) && frameOk(me.frame) ? me.frame : null; return cur || TYPES.map(t => t + ':' + v).find(frameOk); }).filter(Boolean)];   // un marco de cada tipo (el que tengas)
-      return `<div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div><p class="cuhint">${ids.length > 1 ? '' : 'Aún no tienes marcos. '}Los marcos se ganan subiendo personajes (Maestría, nivel 3, 5, 8, 9 y 10)</p>`;
+      const ids = ['', ...TYPES.flatMap(t => ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => t + ':' + v)).filter(frameOk)];   // cada marco con su personaje: solo los que has subido
+      return `<div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}${id ? ' · ' + CHARS[id.split(':')[0]].name : ''}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div><p class="cuhint">${ids.length > 1 ? '' : 'Aún no tienes marcos. '}Los marcos se ganan subiendo personajes (Maestría, nivel 3, 5, 8, 9 y 10)</p>`;
     }
     const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
     const cur = tab === 'maestria' ? me.mastery : me.bg;
