@@ -477,15 +477,20 @@ const SAVE_KEY = 'bdb_progreso_v1';
 const RESET_ID = 'r3';   // reinicio de todas las cuentas (3º, 5-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
 // CUENTAS DE DESARROLLO (por su código): no se reinician, lo tienen todo y en Ajustes pueden pasar a «modo normal» para probar
 const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ'];
+const NORMAL_RESET = 'n2';   // subir para reiniciar el «Modo normal» de las cuentas de desarrollo
+function freshProg() {
+  const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const picked = all.slice(0, 6);
+  return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
+}
 const PROG = (() => {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if (s && s.chars && s.devNormal && s.nr !== NORMAL_RESET) { const f = { ...freshProg(), account: s.account, name: s.name, devNormal: true, nr: NORMAL_RESET }; localStorage.setItem(SAVE_KEY, JSON.stringify(f)); return f; }   // modo normal de las cuentas de desarrollo: reiniciado a 0
     if (s && s.chars && s.epoch === RESET_ID) return s;
     if (s && s.chars && s.account && DEV_CODES.includes(s.account.code)) { s.epoch = RESET_ID; return s; }   // las de desarrollo se conservan
   } catch (e) { }   // progreso de antes del reinicio: se descarta
   // cuenta nueva: empieza con 6 personajes al azar (se descubren en el escenario de los focos); el resto se desbloquean jugando
-  const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-  const picked = all.slice(0, 6);
-  return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
+  return freshProg();
 })();
 for (const k in PROG.chars) if (!CHARS[k]) delete PROG.chars[k];
 // PRUEBAS (2-12-2026): todos los personajes desbloqueados en todas las cuentas (los 6 de los focos siguen siendo los iniciales)
@@ -861,7 +866,6 @@ const DEV_NAMES = [];   // (antes 'pro 777 g'; quitada a petición del usuario e
 const devKey = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 // REGALOS a una cuenta concreta (por su código): se entregan una sola vez, al abrir el juego con esa cuenta
 const GIFTS = [
-  { id: 'g1', code: 'LUVP9LJJ', packs: ['arcoiris', 'arcoiris', 'arcoiris'] },   // 5-12-2026: 3 sobres arcoíris
 ];
 function claimGifts() {
   const code = (FR && FR.code) || (PROG.account && PROG.account.code); if (!code) return;
@@ -915,9 +919,7 @@ function showStage() {
 function setDevNormal(on) {
   if (!isDevAcc()) return;
   if (on) {
-    const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-    const picked = all.slice(0, 6);
-    const fresh = { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])), account: PROG.account, name: PROG.name, devNormal: true };
+    const fresh = { ...freshProg(), account: PROG.account, name: PROG.name, devNormal: true, nr: NORMAL_RESET };
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(fresh)); } catch (e) { }
   } else { PROG.devNormal = false; try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } }
   location.reload();
