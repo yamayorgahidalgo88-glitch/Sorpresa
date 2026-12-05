@@ -854,6 +854,16 @@ function syncProfile() {   // sube tu perfil público (lo ven tus amigos); agrup
 // CUENTAS DE DESARROLLO: todo al máximo (todos los personajes a nivel 10, monedas y cartas de sobra, todas las skins)
 const DEV_NAMES = [];   // (antes 'pro 777 g'; quitada a petición del usuario el 2-12-2026)
 const devKey = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+// REGALOS a una cuenta concreta (por su código): se entregan una sola vez, al abrir el juego con esa cuenta
+const GIFTS = [
+  { id: 'g1', code: 'LUVP9LJJ', packs: ['arcoiris', 'arcoiris', 'arcoiris'] },   // 5-12-2026: 3 sobres arcoíris
+];
+function claimGifts() {
+  const code = (FR && FR.code) || (PROG.account && PROG.account.code); if (!code) return;
+  PROG.gifts = PROG.gifts || []; let n = 0;
+  for (const g of GIFTS) if (g.code === code && !PROG.gifts.includes(g.id)) { PROG.gifts.push(g.id); PROG.packQ = [...(PROG.packQ || []), ...g.packs]; PROG.packs = (PROG.packs || 0) + g.packs.length; n += g.packs.length; }
+  if (n) { saveProg(); precargarSobre(); if (G.screen === 'home') openPendingPacks(); }
+}
 function devBoost() {
   if (!PROG.account || !DEV_NAMES.includes(devKey(PROG.account.name))) return;
   for (const t of TYPES) { COLLECTION[t] = COLLECTION[t] || { level: 1, cards: 0 }; COLLECTION[t].level = MAX_LEVEL; COLLECTION[t].cards = Math.max(COLLECTION[t].cards, 9999); }
@@ -949,6 +959,7 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
     }
     FR = r.me; _frErr = '';
     if (FR.code && PROG.account && PROG.account.code !== FR.code) { PROG.account.code = FR.code; saveProg(); }   // cuentas antiguas: guarda su código nuevo
+    claimGifts();
     if (G.screen === 'user') renderProfile();
     const n = FR.requests.length; document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', n > 0);
     document.querySelector('#nav [data-tab=friends]').dataset.n = n;
