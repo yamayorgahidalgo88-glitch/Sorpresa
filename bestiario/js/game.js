@@ -975,6 +975,7 @@ function setDevNormal(on) {
 }
 function nameGate() {
   devBoost(); renderDevBox();
+  if ((isDevAcc() || PROG.devNormal) && PROG.devTut !== 't1' && !PROG.stage) { PROG.tut = 'A'; PROG.devTut = 't1'; saveProg(); }   // cuentas de desarrollo: ver el tutorial una vez (5-12-2026)
   if (PROG.account) { if (PROG.stage) setTimeout(showStage, 300); else if (PROG.tut) setTimeout(tutStart, 900); return; }
   const g = $('#nameGate'), inp = $('#ngName'), msg = $('#ngMsg'), ok = $('#ngOk'); g.classList.remove('hide');
   inp.value = PROG.name || '';
