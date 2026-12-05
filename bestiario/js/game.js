@@ -455,9 +455,9 @@ const STARTER = ['bolab', 'bushi', 'rogue', 'ogul', 'jess', 'sevora'];
 // desbloqueados para todos, también en partidas guardadas de antes
 // PRUEBAS: de momento todos desbloqueados (para volver a bloquearlos, deja aquí solo los que quieras)
 const ALWAYS_UNLOCKED = [];   // (pruebas terminadas el 5-12-2026: cada cuenta empieza con sus 6 personajes de los focos)
-// NIVEL DE CARTA (bestiario): del 1 al 10. Cada nivel sube un 1,5% la vida y el daño (sobre el nivel 1).
+// NIVEL DE CARTA (bestiario): del 1 al 10. Cada nivel sube un 3% la vida y el daño (sobre el nivel 1): nv10 = +27%.
 // Con eso, entre dos personajes iguales gana el de más nivel con algo de margen (~8-11% de vida restante).
-const MAX_LEVEL = 10, CARD_STEP = 0.015;
+const MAX_LEVEL = 10, CARD_STEP = 0.03;
 const cardMult = L => 1 + CARD_STEP * (Math.max(1, L || 1) - 1);
 // Coste PROVISIONAL para subir de nivel: [nivel destino] = { cartas, monedas } (cada nivel cuesta más)
 const LEVEL_COST = {

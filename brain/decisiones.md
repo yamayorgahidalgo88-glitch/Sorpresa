@@ -167,3 +167,4 @@
 - 2026-12-05: TORNEO DIARIO (modo «torneo» en Modos de juego): 5 fases contra bots, se reinicia cada día (PROG.tor {day,f}). Cartas del bot por fase: 1-2, 3-4, 5-6, 7-8, 9-10 (TOR_LV). Fases 1-4: un sobre al azar; fase 5: personaje nuevo al azar (si ya los tienes todos, sobre dorado). Si pierdes, repites la fase. Bots: su marco ahora es del mismo personaje que su foto.
 - 2026-12-05: Orión: daño por roca 5 / 5 / 5,5 según estrellas (no le aplica el x1,3/x1,6 de las estrellas al daño; los decimales se acumulan).
 - 2026-12-05: Orión por roca: 5 / 5,5 / 6 según estrellas.
+- 2026-12-05: Nivel de carta: +3% por nivel (1,5% era muy poco: nv10 casi igual que nv1). Mory 850 → 875 nv2, 1080 nv10.
