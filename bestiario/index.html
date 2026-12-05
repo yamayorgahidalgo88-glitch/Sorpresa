@@ -27,7 +27,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261205e">
+<link rel="stylesheet" href="css/style.css?v=20261205f">
 </head>
 <body>
 <div id="loading">
@@ -231,7 +231,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
 <div id="nameGate" class="overlay hide">
   <div class="mdbox">
     <h2 class="o">¡Bienvenido a GREVOS!</h2>
-    <p class="ngtxt">Elige tu nombre de jugador. Será el que vean tus amigos y <b>no podrás cambiarlo</b>.</p>
+    <p class="ngtxt">Elige tu nombre de jugador. Será el que vean tus amigos. La primera vez que lo cambies será gratis.</p>
     <input id="ngName" maxlength="14" placeholder="Tu nombre" autocomplete="off" spellcheck="false">
     <p class="ngmsg" id="ngMsg"></p>
     <button class="btn green" id="ngOk">Confirmar</button>
@@ -247,6 +247,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261205e"></script>
+<script type="module" src="js/game.js?v=20261205f"></script>
 </body>
 </html>

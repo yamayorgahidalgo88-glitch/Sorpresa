@@ -775,10 +775,44 @@ function myProfile() {
 }
 function renderHomeAvatar() { const b = $('#homeAva'); if (b) { const m = myProfile(); b.innerHTML = avatarHtml(m.avatar, m.frame); } }
 let PFVIEW = null;   // null = mi perfil; { name, profile } = perfil de un amigo
+// cambiar de nombre: 1ª vez gratis, luego 500, 1000, 1500… (las cuentas de desarrollo, siempre gratis)
+const renameCost = () => (isDevAcc() && !PROG.devNormal) ? 0 : 500 * (PROG.renames || 0);
+function openRename() {
+  if (PFVIEW || !PROG.account) return;
+  sfx.click(); const cost = renameCost();
+  const el = document.createElement('div'); el.className = 'overlay rename';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Cambiar nombre</h2>
+    <input class="rnin" maxlength="14" placeholder="Nuevo nombre" autocomplete="off" spellcheck="false" value="${(PROG.name || '').replace(/"/g, '&quot;')}">
+    <p class="ngmsg rnmsg">${cost ? `Cuesta <b>${cost}</b> 🪙 (cada cambio cuesta 500 más)` : 'Este cambio es <b>gratis</b>' + (isDevAcc() && !PROG.devNormal ? ' (cuenta de desarrollo)' : '. El siguiente costará 500 🪙')}</p>
+    <button class="btn green rnok">${cost ? 'Cambiar · ' + cost + ' 🪙' : 'Cambiar gratis'}</button></div>`;
+  document.body.appendChild(el);
+  const inp = el.querySelector('.rnin'), msg = el.querySelector('.rnmsg'), ok = el.querySelector('.rnok');
+  const close = () => el.remove();
+  el.querySelector('.mdx').onclick = () => { sfx.click(); close(); }; el.onclick = e => { if (e.target === el) close(); };
+  let busy = false;
+  const go = async () => {
+    const n = inp.value.replace(/\s+/g, ' ').trim();
+    if (!/^[\p{L}\p{N} _.-]{3,14}$/u.test(n)) { msg.className = 'ngmsg rnmsg warn'; msg.textContent = 'Entre 3 y 14 letras o números'; return sfx.no(); }
+    if (n === PROG.name) { msg.className = 'ngmsg rnmsg warn'; msg.textContent = 'Ese ya es tu nombre'; return sfx.no(); }
+    if (PROG.coins < cost) { msg.className = 'ngmsg rnmsg warn'; msg.textContent = `Te faltan ${cost - PROG.coins} 🪙`; return sfx.no(); }
+    if (busy) return; busy = true; ok.disabled = true; msg.className = 'ngmsg rnmsg'; msg.textContent = 'Comprobando…';
+    try {
+      const j = await api('rename', { newName: n });
+      PROG.coins -= cost; PROG.account.name = j.me.name; PROG.name = j.me.name; PROG.renames = j.me.renames; FR = { ...FR, ...j.me };
+      saveProg(); renderWallet(); renderProfile(); sfx.merge(); close();
+      const hn = document.querySelector('#battleHud .side.p .nm'); if (hn) hn.textContent = PROG.name;
+    } catch (e) { msg.className = 'ngmsg rnmsg warn'; msg.textContent = /Failed to fetch|NetworkError|JSON/i.test(e.message) ? 'No hay conexión con el servidor. Inténtalo de nuevo.' : e.message; sfx.no(); }
+    busy = false; ok.disabled = false;
+  };
+  ok.onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+  setTimeout(() => inp.focus(), 50);
+}
+$('#pfName').onclick = () => { if (!PFVIEW && PROG.account) openRename(); };
 function openProfile(view = null) { PFVIEW = view; renderProfile(); show('user'); }
 function renderProfile() {
   const mineV = !PFVIEW, pr = mineV ? myProfile() : PFVIEW.profile || {}, name = mineV ? PROG.name : PFVIEW.name;
   $('#pfName').textContent = name || '—';
+  $('#pfName').classList.toggle('canedit', mineV && !!PROG.account);
   $('#pfTitle').textContent = pr.mastery && masteryName(pr.mastery) ? '«' + masteryName(pr.mastery) + '»' : '';
   $('#pfAva').innerHTML = avatarHtml(pr.avatar, pr.frame);
   const pc = mineV ? (FR.code || (PROG.account && PROG.account.code)) : PFVIEW.code; $('#pfCode').textContent = pc ? '#' + pc : (mineV && _frErr ? 'ID: ' + _frErr.slice(0, 40) : '');
@@ -977,7 +1011,7 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
       const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: PROG.account.name, token: PROG.account.token, profile: myProfile() }) }).then(x => x.json());
       if (!j.ok) throw new Error(j.msg || 'No se pudo recuperar la cuenta'); r = { me: j.me };
     }
-    FR = r.me; _frErr = '';
+    FR = r.me; _frErr = ''; if (r.me.renames != null && PROG.renames !== r.me.renames) { PROG.renames = r.me.renames; saveProg(); }
     if (FR.code && PROG.account && PROG.account.code !== FR.code) { PROG.account.code = FR.code; saveProg(); }   // cuentas antiguas: guarda su código nuevo
     claimGifts(); devBoost(); renderDevBox();
     if (G.screen === 'user') renderProfile();

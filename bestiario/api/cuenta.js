@@ -87,7 +87,7 @@ async function resolve(to) {   // acepta el código (con o sin #) o, si no, el n
   const u = await readUser(to); if (u) return u;
   throw new Err(404, isTag(c) ? `No hay ningún jugador con el código #${c}. Si tu amigo creó la cuenta antes del reinicio, tiene que abrir el juego otra vez para tener su código nuevo.` : 'No hay ningún jugador con ese código o nombre');
 }
-const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {} });   // codes: código de cada amigo (para ver si está conectado y invitarle)
+const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {}, renames: u.renames || 0 });   // codes: código de cada amigo (para ver si está conectado y invitarle)
 async function fillCodes(u) {   // guarda el código de cada amigo en tu ficha (los amigos antiguos no lo tenían)
   let ch = false; u.fc = u.fc || {};
   for (const n of u.friends) if (!u.fc[n] || u.fcV !== CODE_V) { try { const f = await load(n); u.fc[n] = await ensureCode(f); ch = true; } catch (e) { } }
@@ -152,6 +152,26 @@ const OPS = {
     const u = await auth(name, token);
     if (!same(name, of) && !u.friends.some(f => same(f, of))) throw new Err(403, 'Solo puedes ver el perfil de tus amigos');
     return { ok: true, user: pub(await load(of)) };
+  },
+  async rename({ name, token, newName }) {   // cambiar de nombre: mueve la ficha, actualiza el código y las listas de los amigos
+    const u = await auth(name, token), nn = String(newName || '').replace(/\s+/g, ' ').trim();
+    if (!validName(nn)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números');
+    if (nn === u.name) throw new Err(400, 'Ese ya es tu nombre');
+    const old = u.name; u.name = nn; u.renames = (u.renames || 0) + 1;
+    if (!same(old, nn)) {
+      if (!(await store.create(pathOf(nn), u))) { const o = await store.read(pathOf(nn)); if (alive(o)) throw new Err(409, 'Ese nombre ya está en uso'); await store.write(pathOf(nn), u); }
+      await store.remove(pathOf(old));
+    } else await store.write(pathOf(nn), u);
+    if (u.code) await store.write(tagPath(u.code), { name: nn });
+    for (const n of uniq([...(u.friends || []), ...(u.requests || []), ...(u.sent || [])])) {
+      try {
+        const f = await readUser(n); if (!f) continue;
+        for (const k of ['friends', 'requests', 'sent']) f[k] = (f[k] || []).map(x => same(x, old) ? nn : x);
+        if (f.fc) for (const k of Object.keys(f.fc)) if (same(k, old)) { f.fc[nn] = f.fc[k]; delete f.fc[k]; }
+        await store.write(pathOf(f.name), f);
+      } catch (e) { console.error('rename amigo', e); }
+    }
+    return { ok: true, me: meOf(u) };
   },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
