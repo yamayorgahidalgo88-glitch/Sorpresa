@@ -161,3 +161,4 @@
 - 2026-12-05: Clomny ya no se cura a sí misma al recuperar martillos; si no hay aliados heridos, no cura a nadie.
 - 2026-12-05: Marcos: en la placa va el nombre del personaje del MARCO (el que subiste), no el de la foto; en Personalizar salen todos los marcos que tienes, cada uno con su personaje.
 - 2026-12-05: Sobres: nuevo AZUL. Prob: normal 50, azul 25, rojo 15, dorado 9,9, arcoíris 0,1. Cartas: 10/15/20/25/30. Personaje nuevo: 8/15/17/20/seguro. Cartas repartidas entre 2 o 3 personajes al azar (arcoíris: 1 o 2 + el nuevo). Si sale nuevo en los demás: nuevo + 5 cartas de otro + monedas (igual que antes). Fondo assets/fondo_rw_azul.webp.
+- 2026-12-05: Orión 5 por roca. Renos de Wyrex: 50 de vida, 20 de daño. Marcos: solo se pueden usar con la foto de SU personaje (si cambias la foto a otro, ese marco no se ve; en Personalizar solo salen los del personaje de tu foto; «Usar» un marco en Maestría pone también la foto de ese personaje).

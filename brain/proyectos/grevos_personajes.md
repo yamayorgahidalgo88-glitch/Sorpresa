@@ -35,11 +35,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Wyrex — coste 3, vida 500, valoración: Débil
 - Básico: daño 40, alcance 2 casillas en línea recta (ida y vuelta), recarga 0.9 s
-- Súper: daño Invoca reno (45 por cabezazo), alcance Invoca el reno en una casilla libre a su lado, recarga 8 golpes
+- Súper: daño Invoca reno (20 por cabezazo, 50 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 8 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 8 impactos. | N2 El súper se carga con 6 impactos. | N3 El súper invoca 2 renos.
 - Notas: No vuelve a atacar hasta que vuelve el hueso. Súper con 6 impactos a nivel 2.
-- Por qué la valoración: Poca vida (500) y daño bajo (unos 44 por segundo); el reno tarda en salir (8 impactos) y muere de un golpe.
+- Por qué la valoración: Poca vida (500) y daño bajo (unos 44 por segundo); el reno tarda en salir (8 impactos) y solo tiene 50 de vida.
 
 ## Aly — coste 4, vida 650, valoración: Normal
 - Básico: daño 55, alcance 1 casilla (cuerpo a cuerpo), recarga 1 s
@@ -113,12 +113,12 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Ataca muy rápido (unos 60 de daño por segundo), aguanta bien (650) y su súper deja a varios inmovilizados.
 
 ## Orión — coste 2, vida 500, valoración: Fuerte
-- Básico: daño 3, alcance 3 casillas en línea recta (nunca en diagonal), recarga 0.4 s
+- Básico: daño 5 por roca, alcance 3 casillas en línea recta (nunca en diagonal), recarga 0.4 s
 - Súper: daño 18, alcance 5 casillas en línea recta (atraviesa), recarga 100 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos. | N2 La ráfaga lanza 8 rocas. | N3 El básico se recarga en 0,25 segundos.
 - Notas: Daño por roca (5 rocas por ráfaga, 8 a nivel 2). Súper: paraliza 1,5 s. Recarga 0,25 s a nivel 3.
-- Por qué la valoración: Cuesta 2 y la ráfaga hace unos 75 de daño por segundo (120 a nivel 2), pero el dardo paralizante tarda muchísimo en cargarse (100 rocas).
+- Por qué la valoración: Cuesta 2 y la ráfaga hace unos 62 de daño por segundo (100 a nivel 2), pero el dardo paralizante tarda muchísimo en cargarse (100 rocas).
 
 ## Sevora — coste 5, vida 600, valoración: Normal
 - Básico: daño 90, alcance 2 casillas (4 a nivel 2), recarga 0.8 s

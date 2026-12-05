@@ -28,7 +28,7 @@ const CHARS = {
     all: ['pose', 'front', 'side', 'bq', 'back', 'top', 'bottom'] },
   osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 500, atk: 40, range: 2, ortho: true, as: 0.9, ms: 0.7, abil: 'super', charge: 8, charge2: 6, sheet: true,
     atkName: 'Bumerán óseo', atkDesc: 'lanza un hueso en línea recta (nunca en diagonal) que atraviesa a los rivales, llega a 2 casillas y vuelve. Daño bajo. No vuelve a lanzar hasta que el hueso regresa.',
-    abilName: 'Reno fantasma', desc: 'Súper (se carga con 8 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno cae de un solo golpe, pero golpea cada 0,4 segundos.',
+    abilName: 'Reno fantasma', desc: 'Súper (se carga con 8 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 50 de vida y hace 20 de daño cada 0,4 segundos.',
     lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 8 impactos.', 'El súper se carga con 6 impactos.', 'El súper invoca 2 renos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   gloop: { name: 'Aly', cost: 4, role: 'Asesino', color: '#7fbf1f', hp: 650, atk: 55, range: 1, as: 1.0, ms: 0.65, abil: 'super', charge: 5, sheet: true,
@@ -76,7 +76,7 @@ const CHARS = {
     abilName: 'Postre estrella', desc: 'Súper (se carga con 10 básicos): lanza el postre explosivo de su otra mano. Explota en cruz (la casilla donde cae y las 4 de alrededor) con daño medio y deja un charco pringoso 1,5 segundos: los enemigos atrapados no pueden moverse ni atacar.',
     lv: ['Desbloquea el súper: Postre estrella, explosión en cruz y charco pringoso.', 'El básico se recarga en 0,4 segundos.', 'El charco pringoso hace daño bajo cada 0,75 segundos a quien esté dentro.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  orion: { name: 'Orión', cost: 2, role: 'Lanzador', color: '#a46bff', hp: 500, atk: 3, range: 3, ortho: true, as: 0.4, ms: 0.7, abil: 'super', charge: 100,
+  orion: { name: 'Orión', cost: 2, role: 'Lanzador', color: '#a46bff', hp: 500, atk: 5, range: 3, ortho: true, as: 0.4, ms: 0.7, abil: 'super', charge: 100,
     atkName: 'Ráfaga de rocas', atkDesc: 'lanza hacia delante una ráfaga de 5 de las rocas que flotan a su alrededor, hasta 3 casillas en línea recta (nunca en diagonal). Daño bajo por roca. Se recarga en 0,4 segundos.',
     abilName: 'Dardo paralizante', desc: 'Súper (se carga con 100 impactos de roca): lanza un dardo que atraviesa a todos los rivales en línea recta hasta 5 casillas. Daño bajo, pero los deja paralizados 1,5 segundos.',
     lv: ['Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos.', 'La ráfaga lanza 8 rocas.', 'El básico se recarga en 0,25 segundos.'],
@@ -108,7 +108,7 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
-  reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 1, fixedHp: true, atk: 45, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
+  reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 50, fixedHp: true, atk: 20, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
 };
 const PROJ = {
   osko: { kind: 'bone', color: '#5dffb8', size: .1, arc: .25, speed: 6, back: true },
@@ -344,7 +344,7 @@ function removeUnit(u) {
 function stats(u) {
   const m = LVL_MULT[u.level];
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
-  u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los ciervos de Wyrex caen de un golpe
+  u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (50)
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (G.state !== 'fight') u.hp = u.maxHp;
@@ -766,6 +766,7 @@ const cardLv = t => (COLLECTION[t] || {}).level || 0;
 const avatarOk = id => { const [t, v] = String(id || '').split(':'); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
 const frameOk = id => { if (!id) return true; const [t, v] = String(id).split(':'); return !!CHARS[t] && (PROG.allPass ? !!FRAME_LV[v] : owns(t) && cardLv(t) >= (FRAME_LV[v] || 99)); };
 const masteryOk = t => !t || (CHARS[t] && (PROG.allPass || cardLv(t) >= 10) && !!MASTERY_NAMES[t]);   // PROG.allPass: quien recogió la oferta «Todo desbloqueado» (ya retirada) lo conserva
+const sameChar = (a, b) => String(a || '').split(':')[0] === String(b || '').split(':')[0];   // el marco solo vale con la foto de SU personaje
 const frameName = id => { if (!id) return 'Sin marco'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v]; };
 function avatarHtml(av, frame) {
   const [t, v] = String(av || '').split(':');
@@ -786,7 +787,7 @@ function autoFav() {   // el favorito elegido o, si no hay, el más jugado
 }
 function myProfile() {
   const own = TYPES.filter(owns), av = avatarOk(PROG.avatar) ? PROG.avatar : (PROG.favPick && owns(PROG.favPick) ? PROG.favPick : own[0]);
-  return { avatar: av, frame: frameOk(PROG.frame) ? PROG.frame || '' : '', mastery: masteryOk(PROG.mastery) ? PROG.mastery || '' : '', bg: PROG.bg && backOk(PROG.bg) ? PROG.bg : 'fantasia', fav: autoFav(), favLv: autoFav() ? cardLv(autoFav()) : 0, streak: PROG.streak || 0, bestStreak: PROG.bestStreak || 0, trophies: PROG.trophies || 0, clan: 'Sin clan', wins: PROG.wins || 0 };
+  return { avatar: av, frame: frameOk(PROG.frame) && (!PROG.frame || sameChar(PROG.frame, av)) ? PROG.frame || '' : '', mastery: masteryOk(PROG.mastery) ? PROG.mastery || '' : '', bg: PROG.bg && backOk(PROG.bg) ? PROG.bg : 'fantasia', fav: autoFav(), favLv: autoFav() ? cardLv(autoFav()) : 0, streak: PROG.streak || 0, bestStreak: PROG.bestStreak || 0, trophies: PROG.trophies || 0, clan: 'Sin clan', wins: PROG.wins || 0 };
 }
 function renderHomeAvatar() { const b = $('#homeAva'); if (b) { const m = myProfile(); b.innerHTML = avatarHtml(m.avatar, m.frame); } }
 let PFVIEW = null;   // null = mi perfil; { name, profile } = perfil de un amigo
@@ -859,8 +860,8 @@ function openCustomize(tab = 'foto') {
       return `<p class="cuhint">Fotos de tus personajes. Las de bronce, plata y oro se ganan en su Maestría</p><div class="dcoll fpgrid">${ids.map(id => { const ok = avatarOk(id); return `<div class="cuava${ok ? '' : ' locked'}${me.avatar === id ? ' on' : ''}" data-id="${id}">${avatarHtml(id, '')}${ok ? '' : '<b class="o">🔒</b>'}</div>`; }).join('')}</div>`;
     }
     if (tab === 'marco') {
-      const ids = ['', ...TYPES.flatMap(t => ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => t + ':' + v)).filter(frameOk)];   // cada marco con su personaje: solo los que has subido
-      return `<div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}${id ? ' · ' + CHARS[id.split(':')[0]].name : ''}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div><p class="cuhint">${ids.length > 1 ? '' : 'Aún no tienes marcos. '}Los marcos se ganan subiendo personajes (Maestría, nivel 3, 5, 8, 9 y 10)</p>`;
+      const ft = String(me.avatar || '').split(':')[0], ids = ['', ...['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => ft + ':' + v).filter(frameOk)];   // solo los marcos del personaje de tu foto (los que has subido con él)
+      return `<div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}${id ? ' · ' + CHARS[id.split(':')[0]].name : ''}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div><p class="cuhint">${ids.length > 1 ? '' : 'Aún no tienes marcos de ' + (CHARS[ft] ? CHARS[ft].name : 'este personaje') + '. '}Solo puedes usar los marcos del personaje de tu foto. Se ganan subiéndolo (Maestría, nivel 3, 5, 8, 9 y 10)</p>`;
     }
     const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
     const cur = tab === 'maestria' ? me.mastery : me.bg;
@@ -1566,11 +1567,12 @@ function openMastery(t) {
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Maestría · ${ch.name}</h2><p class="cuhint">${L ? 'Nivel actual: ' + L + '. Sube a ' + ch.name + ' de nivel para desbloquear recompensas.' : 'Aún no tienes a ' + ch.name + '.'}</p>
       <div class="mastlist">${MASTERY.map(m => { const ok = PROG.allPass || L >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}</div><div class="mastitems">${m.items.map(([k, v, n]) => {
         const prev = k === 'foto' ? avatarHtml(t + ':' + v, '') : k === 'marco' ? avatarHtml(t, t + ':' + v) : `<div class="ava empty">🏅</div>`;
-        const id = k === 'foto' ? t + ':' + v : k === 'marco' ? t + ':' + v : t, used = k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id : me.mastery === id;
+        const id = k === 'foto' ? t + ':' + v : k === 'marco' ? t + ':' + v : t, used = k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id && sameChar(me.avatar, id) : me.mastery === id;
         const btn = !ok ? '<small>🔒 Bloqueado</small>' : k === 'maestria' && !masteryName(t) ? '<small>Próximamente</small>' : used ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}" data-id="${id}">Usar</button>`;
         return `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${prev}</div><div class="mastname"><b>${k === 'maestria' ? (masteryName(t) ? '«' + masteryName(t) + '»' : 'Maestría (por definir)') : n}</b>${btn}</div></div>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
-    el.querySelectorAll('.mastuse').forEach(b => b.onclick = () => { sfx.merge(); if (b.dataset.k === 'foto') PROG.avatar = b.dataset.id; else if (b.dataset.k === 'maestria') PROG.mastery = b.dataset.id; else PROG.frame = b.dataset.id; saveProg(); renderHomeAvatar(); draw(); });
+    el.querySelectorAll('.mastuse').forEach(b => b.onclick = () => { sfx.merge(); if (b.dataset.k === 'foto') PROG.avatar = b.dataset.id; else if (b.dataset.k === 'maestria') PROG.mastery = b.dataset.id; else { PROG.frame = b.dataset.id; if (!sameChar(myProfile().avatar, b.dataset.id)) PROG.avatar = b.dataset.id.split(':')[0]; }   // el marco va con la foto de su personaje
+      saveProg(); renderHomeAvatar(); draw(); });
   };
   draw(); document.body.appendChild(el); el.onclick = e => { if (e.target === el) el.remove(); };
 }
