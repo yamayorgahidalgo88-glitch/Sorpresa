@@ -509,7 +509,7 @@ img{-webkit-user-drag:none}
 .modesbtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink),0 0 0 3px #3fe86a}
 @media (min-aspect-ratio:3/4){ .fightrow .fightbtn{width:min(74vw,330px,36vh)} .modesbtn{width:min(20vw,88px,10vh)} }
 /* elegir favorito */
-.pfav{cursor:pointer}
+.pfav{cursor:default}
 .pfedit{font-size:.8em;color:var(--gold)}
 .favpick{z-index:46}
 .favpick .mdbox{max-height:86vh;overflow:auto}
@@ -896,7 +896,7 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 
 /* cambiar nombre */
 .pf-name.canedit{cursor:pointer}
-.pf-name.canedit::after{content:' ✏️';font-size:.6em;-webkit-text-stroke:0}
+.pf-name.canedit::before{content:'✏️';position:absolute;right:100%;margin-right:2.5cqw;font-size:.85em;-webkit-text-stroke:0}
 .rename .mdbox{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
 .rename .rnin{font:400 24px 'Lilita One',system-ui;text-align:center;border:3px solid var(--ink);border-radius:14px;padding:8px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
 .rename{z-index:130}

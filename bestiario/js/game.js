@@ -838,9 +838,9 @@ function renderProfile() {
   const fav = $('#pfFav');
   let t = pr.fav && CHARS[pr.fav] ? pr.fav : null;
   if (!t && mineV) { const best = Math.max(0, ...TYPES.map(x => PROG.plays[x] || 0)); if (best) t = pick(TYPES.filter(x => (PROG.plays[x] || 0) === best)); }
-  if (!t) { VW = null; fav.innerHTML = `<div class="pfq o">?</div><div class="pfn o">${mineV ? 'Toca para elegir a tu favorito' : 'Sin favorito'}</div>`; return; }
+  if (!t) { VW = null; fav.innerHTML = `<div class="pfq o">?</div><div class="pfn o">${mineV ? 'Elige tu favorito en Personalizar' : 'Sin favorito'}</div>`; return; }
   const fl = mineV ? cardLv(t) : (pr.favLv || 0), rank = masteryRank(fl);
-  fav.innerHTML = `<div class="pf3d" id="pf3d"></div><div class="pfn o">${CHARS[t].name}${mineV ? ' <span class="pfedit">✎</span>' : ''}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
+  fav.innerHTML = `<div class="pf3d" id="pf3d"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
   VW = { t, yaw: -20, pitch: 8, auto: true, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: mineV ? undefined : null };
 }
 $('#pfBack').onclick = () => { sfx.click(); const back = PFVIEW ? 'friends' : 'home'; PFVIEW = null; show(back); if (back === 'friends') renderFriends(); };
@@ -890,7 +890,6 @@ function openFavPicker() {
   el.querySelector('.fpauto').onclick = () => choose(null);
   el.querySelectorAll('.fpgrid .dcard').forEach(c => c.onclick = () => choose(c.dataset.t));
 }
-$('#pfFav').onclick = () => { if (PFVIEW) return; sfx.click(); openFavPicker(); };
 
 /* ---------- Cuenta: nombre único (no se puede cambiar) y amigos, guardados en el servidor (/api/cuenta) ---------- */
 const API = '/api/cuenta';
@@ -1703,6 +1702,7 @@ function sell(u) {
   removeUnit(u); sfx.click(); bumpElixir(); closeInfo(); renderHud();
 }
 function openInfo(type, u = null, lvOver = 0) {
+  if (TUT.on && TUT.s && !TUT.s.free && !TUT.s.info) return;   // tutorial: solo cuando el paso lo pide
   const d = CHARS[type], lvl = u ? u.level : lvOver || 1, m = LVL_MULT[lvl];
   let html = `<div class="ihead"><img src="${src(type, 'front')}" alt=""><div>
     <div class="iname">${d.name}</div>
@@ -1739,6 +1739,7 @@ cards.forEach((el, i) => el.addEventListener('pointerdown', e => {
 canvas.addEventListener('pointerdown', e => {
   if (G.screen !== 'battle') return;
   const u = unitAtScreen(e.clientX, e.clientY); if (!u) return;
+  if (TUT.on && TUT.s && !TUT.s.free && (TUT.s.onlyUnit ? u !== tutUnit() : !TUT.s.moveOk)) return;   // tutorial: solo el personaje señalado
   if (G.state === 'plan' && u.team === 'p') drag = { kind: 'unit', u, sx: e.clientX, sy: e.clientY, moved: false };
   else if (!u.summon) openInfo(u.type, u);
 });
@@ -3619,7 +3620,7 @@ function tutShow(s) {
   };
   { const t = !s.free && !s.rect && tutQ(s.sel); if (t && !s.noScroll) { const r = t.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 110) t.scrollIntoView({ block: 'center' }); } }
   place();
-  TUT.poll = setInterval(() => { if (TUT.s !== s) return; place(); if (s.wait && s.wait()) tutNext(); }, 150);
+  TUT.poll = setInterval(() => { if (TUT.s !== s) return; place(); if (!s.info && !s.free && G.screen === 'battle' && !$('#info').classList.contains('hide')) closeInfo(); if (s.wait && s.wait()) tutNext(); }, 150);
 }
 // mientras el tutorial está activo solo se puede tocar lo que señala (el resto avanza o no hace nada)
 const tutAllowed = (s, e) => [...(s.allow || []), ...(s.click && s.sel ? [s.sel] : [])].some(sel => e.target.closest && e.target.closest(sel));
@@ -3636,8 +3637,10 @@ const TUT_A = () => [
   { sel: '#homeAva', click: true, text: 'Este es tu <b>perfil</b>. Tócalo para verlo.' },
   { sel: '#pfName', text: 'Aquí está tu nombre. Si lo tocas puedes cambiarlo: <b>la primera vez es gratis</b>.' },
   { sel: '#pfCode', text: 'Este es tu <b>código</b> de jugador. Es único: con él tus amigos te encuentran.' },
-  { sel: '#pfCustom', text: 'En <b>Personalizar</b> eliges tu foto, tu marco, tu maestría y el fondo de tu pantalla de inicio.' },
-  { sel: '#pfFav', text: 'Aquí sale tu <b>personaje favorito</b>: el que más usas, o el que tú elijas.' },
+  { sel: '#pfCustom', click: true, text: 'Toca <b>Personalizar</b>.' },
+  { sel: '.favpick .mdbox', box: 'bottom', text: 'Aquí eliges tu <b>foto</b>, tu <b>marco</b>, tu <b>maestría</b>, el fondo de tu pantalla de inicio (<b>Lobby</b>) y tu personaje <b>favorito</b>. Las fotos y marcos nuevos se ganan subiendo de nivel a tus personajes.' },
+  { sel: '.favpick .mdx', click: true, text: 'Ciérralo.' },
+  { sel: '#pfFav', text: 'Aquí sale tu <b>personaje favorito</b>: el que más usas, o el que elijas en Personalizar.' },
   { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
   { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
@@ -3670,14 +3673,14 @@ const TUT_B = () => [
   { free: true, wait: () => G.state === 'plan' && G.round === 1 },
   { sel: '#elixir', text: 'Esto es tu <b>elíxir</b> 💧. Con él colocas personajes. Cada ronda recibes más, y el que no gastes se guarda.' },
   { sel: '#shop .card .cost', text: 'El número de cada carta es lo que <b>cuesta</b> en elíxir.' },
-  { sel: '#shop .card .band', allow: ['#shop .card .band'], wait: () => !$('#info').classList.contains('hide'), text: 'Toca el <b>nombre</b> de una carta para ver su información.' },
-  { sel: '#sheet', text: 'Aquí ves su vida, su ataque, su alcance y su habilidad.', after: closeInfo },
+  { sel: '#shop .card .band', info: true, allow: ['#shop .card .band'], wait: () => !$('#info').classList.contains('hide'), text: 'Toca el <b>nombre</b> de una carta para ver su información.' },
+  { sel: '#sheet', info: true, text: 'Aquí ves su vida, su ataque, su alcance y su habilidad.', after: closeInfo },
   { sel: '#shop', drop: true, allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: 'Ahora <b>toca una carta</b>, o arrástrala a tu mitad del campo, para colocar ese personaje.' },
   { sel: '#shop', drop: true, allow: ['#shop .card', '#scene'], text: 'Si te sobra elíxir, puedes poner más. Cuando termines, toca este cuadro para seguir.' },
-  { rect: tutUnitRect, dragTo: '#shop', box: 'top', drop: true, allow: ['#scene'], do: () => { TUT.n0 = team('p').length; }, wait: () => team('p').length < TUT.n0, text: 'Para <b>vender</b> un personaje, mantenlo pulsado y <b>arrástralo hacia abajo</b>, hasta las cartas. Recuperas elíxir. ¡Pruébalo!' },
+  { rect: tutUnitRect, dragTo: '#shop', box: 'top', drop: true, onlyUnit: true, allow: ['#scene'], do: () => { TUT.n0 = team('p').length; }, wait: () => team('p').length < TUT.n0, text: 'Para <b>vender</b> un personaje, mantenlo pulsado y <b>arrástralo hacia abajo</b>, hasta las cartas. Recuperas elíxir. ¡Pruébalo!' },
   { sel: '#shop', drop: true, allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: '¡Vendido! 💰 Ahora vuelve a <b>colocar</b> un personaje.' },
-  { rect: tutUnitRect, allow: ['#scene'], wait: () => !$('#info').classList.contains('hide'), text: 'También puedes <b>tocar</b> a tu personaje en el campo para ver su información.' },
-  { sel: '#iSell', box: 'top', text: 'Desde su ficha también puedes <b>venderlo</b> con este botón rojo.', after: closeInfo },
+  { rect: tutUnitRect, info: true, onlyUnit: true, allow: ['#scene'], wait: () => !$('#info').classList.contains('hide'), text: 'También puedes <b>tocar</b> a tu personaje en el campo para ver su información.' },
+  { sel: '#iSell', info: true, box: 'top', text: 'Desde su ficha también puedes <b>venderlo</b> con este botón rojo.', after: closeInfo },
   { sel: '#reroll', text: 'Este botón <b>cambia las cartas</b>: la primera vez de cada ronda es gratis; después cuesta 1 de elíxir.' },
   { sel: '#peek', text: 'Con <b>👁 Rival</b> ves cómo colocó el rival sus personajes en la ronda anterior.' },
   { sel: '#top', text: 'Arriba ves las rondas que lleva ganadas cada uno. Gana la partida el primero que gane <b>3 rondas</b>.' },
@@ -3710,8 +3713,9 @@ function tutDropRect() {   // carta: tu mitad del campo · personaje del campo: 
   const pts = [[0, 0], [COLS, 0], [0, 4], [COLS, 4]].map(([x, y]) => gridToScreen(x, y)), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const l = Math.min(...xs), t = Math.min(...ys), w = Math.max(...xs) - l, h = Math.max(...ys) - t; return { left: l, top: t, width: w, height: h, right: l + w, bottom: t + h };
 }
+const tutUnit = () => team('p').find(u => !u.summon);
 function tutUnitRect() {   // recuadro alrededor de tu primer personaje en el campo
-  const u = team('p').find(u => !u.summon); if (!u || !u.sx) return null;
+  const u = tutUnit(); if (!u || !u.sx) return null;
   const w = Math.max(50, u.dw || 50); return { left: u.sx - w / 2, top: u.top - 6, width: w, height: u.sy - u.top + 16, right: u.sx + w / 2, bottom: u.sy + 10 };
 }
 // el rival del tutorial es flojo (en la guiada va mejorando un poco, pero siempre ganas)

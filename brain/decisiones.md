@@ -155,3 +155,4 @@
 - 2026-12-05: Las cuentas de desarrollo (y su «Modo normal») ven el tutorial una vez (PROG.devTut 't1').
 - 2026-12-05: Tutorial: paso de vender arrastrando (mano animada) + vender desde la ficha; textos durante la lucha solo 2,5 s; en la partida de prueba, aviso de los 20 s por ronda (el tiempo no corre mientras explica). Rival oculto mientras colocas (hidPlan), se ve al empezar la lucha. Bestiario: orden con ▲▼ (tocar otra vez invierte) y botón «Mejora» (arriba los que tienen cartas para subir, luego por coste).
 - 2026-12-05: Tutorial: al arrastrar se ilumina el destino (carta → tu mitad del campo; personaje → barra de vender). Sin círculo rojo del rival oculto al colocar.
+- 2026-12-05: Tutorial estricto: cada paso solo permite lo que pide (ficha solo en pasos de info, solo el personaje señalado). Tutorial pasa por Personalizar. Perfil: lápiz a la izquierda del nombre; favorito solo se elige en Personalizar (sin lápiz).
