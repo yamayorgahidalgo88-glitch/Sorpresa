@@ -35,7 +35,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Wyrex — coste 3, vida 500, valoración: Débil
 - Básico: daño 40, alcance 2 casillas en línea recta (ida y vuelta), recarga 0.9 s
-- Súper: daño Invoca reno (20 por cabezazo, 50 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 8 golpes
+- Súper: daño Invoca reno (30 por cabezazo, 50 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 8 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 8 impactos. | N2 El súper se carga con 6 impactos. | N3 El súper invoca 2 renos.
 - Notas: No vuelve a atacar hasta que vuelve el hueso. Súper con 6 impactos a nivel 2.
