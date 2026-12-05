@@ -27,7 +27,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261205v">
+<link rel="stylesheet" href="css/style.css?v=20261205x">
 </head>
 <body>
 <div id="loading">
@@ -219,6 +219,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <button class="mdx" id="mdClose" aria-label="Cerrar">✕</button>
     <h2 class="o">Modos de juego</h2>
     <button class="mdopt" data-m="entreno"><span class="mdic">🤖</span><b class="o">Entrenamiento</b><small>Contra bots</small></button>
+    <button class="mdopt" data-m="torneo"><span class="mdic">🏆</span><b class="o">Torneo diario</b><small>5 fases contra bots cada vez más fuertes</small></button>
     <button class="mdopt" data-m="amistoso"><span class="mdic">🤝</span><b class="o">Amistoso</b><small>Juega con un amigo con un código de sala</small></button>
     <div id="mdFriend" class="mdfriend hide">
       <button class="btn green" id="mdCreate">Crear sala</button>
@@ -250,6 +251,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261205v"></script>
+<script type="module" src="js/game.js?v=20261205x"></script>
 </body>
 </html>

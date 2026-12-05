@@ -113,7 +113,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Ataca muy rápido (unos 60 de daño por segundo), aguanta bien (650) y su súper deja a varios inmovilizados.
 
 ## Orión — coste 2, vida 500, valoración: Fuerte
-- Básico: daño 5 por roca, alcance 3 casillas en línea recta (nunca en diagonal), recarga 0.4 s
+- Básico: daño 5 por roca (5 a ★2, 5,5 a ★3; las estrellas no le suben más el daño), alcance 3 casillas en línea recta (nunca en diagonal), recarga 0.4 s
 - Súper: daño 18, alcance 5 casillas en línea recta (atraviesa), recarga 100 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos. | N2 La ráfaga lanza 8 rocas. | N3 El básico se recarga en 0,25 segundos.

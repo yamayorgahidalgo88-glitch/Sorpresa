@@ -343,8 +343,10 @@ function removeUnit(u) {
 }
 function stats(u) {
   const m = LVL_MULT[u.level];
+  if (u.team === 'e' && G.tor && u.cardLv == null && !NET.on) u.cardLv = randInt(...TOR_LV[G.tor - 1]);   // torneo: cada carta del bot con su nivel de la fase
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (50)
+  if (u.type === 'orion') u.atk = Math.round([5, 5, 5.5][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5 / 5,5)
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (G.state !== 'fight') u.hp = u.maxHp;
@@ -425,7 +427,9 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
 });
 $('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amistoso' && !PROG.tut) openModes(); else openPrebattle(); };
 $('#pbDecks').onclick = () => { sfx.click(); openDecks(); };
-$('#pbGo').onclick = () => { if (deckTypes().length < DECK_MAX) return sfx.no(); sfx.click(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null; show('battle'); newMatch(); };
+$('#pbGo').onclick = () => { if (deckTypes().length < DECK_MAX) return sfx.no(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null;
+  G.tor = !G.tut && G.mode === 'torneo' ? torFase() : 0; if (G.tor > 5) { sfx.no(); hint('Ya has completado el torneo de hoy. ¡Vuelve mañana!'); openModes(); return; }
+  sfx.click(); show('battle'); newMatch(); };
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
   initAudio(); sfx.click();
   const t = b.dataset.tab;
@@ -438,7 +442,7 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
 });
 $('#exit').onclick = () => { sfx.click(); if (NET.on) netClose(true); stopMatch(); show('home'); };
 $('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
-$('#again').onclick = () => { $('#end').classList.add('hide'); newMatch(); };
+$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.tor) G.tor = torFase(); newMatch(); };
 
 /* =========================================================
    BESTIARIO
@@ -1932,7 +1936,7 @@ function netWire(conn) {
   conn.on('error', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Error de conexión'); });
 }
 function friendlyStart(arena) {
-  NET.on = true; NET.arena = arena; closeModes(); G.mode = 'amistoso'; G.tut = null;
+  NET.on = true; NET.arena = arena; closeModes(); G.mode = 'amistoso'; G.tut = null; G.tor = 0;
   show('battle'); newMatch();
 }
 function friendlyLost(msg) {
@@ -2012,9 +2016,28 @@ function pvpAfterRound() {
   if (!NET.host) { for (const u of units) { u.team = 'p'; u.hc = COLS - 1 - u.hc; u.hr = ROWS - 1 - u.hr; } setMirror(false); }
   simRng = null;
 }
+/* ---------- TORNEO DIARIO: 5 fases contra bots, cada vez más fuertes. Se reinicia cada día ----------
+   Fase 1-4: un sobre al azar al ganar · Fase 5: un personaje nuevo al azar. Si pierdes, repites la fase. */
+const TOR_LV = [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10]];   // nivel de carta de los bots en cada fase
+function torFase() { const d = dayKey(); if (!PROG.tor || PROG.tor.day !== d) { PROG.tor = { day: d, f: 1 }; saveProg(); } return PROG.tor.f; }
+function torWin(f) {
+  torFase(); if (PROG.tor.f !== f) return '';
+  PROG.tor.f = f + 1; let txt = ''; PROG.packs = PROG.packs || 0;
+  if (f === 5) {
+    const locked = TYPES.filter(t => !owns(t));
+    if (locked.length) { const t = pick(locked); COLLECTION[t] = { level: 1, cards: 0 }; txt = `<img src="${src(t, 'pose')}" alt=""><span>¡Torneo completado!<small>Nuevo personaje: ${CHARS[t].name}</small></span>`; }
+    else { PROG.packs++; PROG.packQ = [...(PROG.packQ || []), 'dorada']; precargarSobre(); txt = '<img src="assets/sobre.png" alt=""><span>¡Torneo completado!<small>Ya los tienes todos: te llevas un sobre dorado</small></span>'; }
+  }
+  saveProg(); return txt;
+}
+function renderTorneo() {
+  const b = $('#modes .mdopt[data-m="torneo"] small'); if (!b) return;
+  const f = torFase(), d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, h = Math.floor(m / 36e5), mi = Math.floor(m / 6e4) % 60;
+  b.textContent = f > 5 ? `¡Completado! Nuevo torneo en ${h} h ${mi} min` : `Fase ${f} de 5 · bots de nivel ${TOR_LV[f - 1].join('-')} · se reinicia en ${h} h ${mi} min`;
+}
 /* ---------- Ventana de modos de juego ---------- */
 function openModes() {
-  $('#modes').classList.remove('hide');
+  $('#modes').classList.remove('hide'); renderTorneo();
   document.querySelectorAll('#modes .mdopt').forEach(b => b.classList.toggle('on', b.dataset.m === (G.mode || 'entreno')));
   $('#mdFriend').classList.toggle('hide', G.mode !== 'amistoso'); modesMsg('');
   if (G.mode === 'amistoso') { renderModesOnline(); probeFriends(); }
@@ -2023,18 +2046,18 @@ function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
-  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : '<span>🤖</span><small>Entreno</small>';
+  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : '<span>🤖</span><small>Entreno</small>';
   document.querySelectorAll('#modes .mdopt').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#mdFriend').classList.toggle('hide', m !== 'amistoso');
   if (m === 'amistoso' && !$('#modes').classList.contains('hide')) { renderModesOnline(); probeFriends(); }
 }
 $('#goModes').onclick = () => { initAudio(); sfx.click(); openModes(); };
 $('#mdClose').onclick = () => { sfx.click(); closeModes(); };
-document.querySelectorAll('#modes .mdopt').forEach(b => b.onclick = () => { sfx.click(); setMode(b.dataset.m); if (b.dataset.m === 'entreno') closeModes(); });
+document.querySelectorAll('#modes .mdopt').forEach(b => b.onclick = () => { sfx.click(); setMode(b.dataset.m); if (b.dataset.m !== 'amistoso') closeModes(); });
 $('#mdCreate').onclick = () => { sfx.click(); friendlyCreate(); };
 $('#mdJoin').onclick = () => { sfx.click(); friendlyJoin($('#mdCode').value); };
 $('#mdCode').addEventListener('keydown', e => { if (e.key === 'Enter') friendlyJoin(e.target.value); });
-setMode((() => { try { return localStorage.getItem('grevos_modo') === 'amistoso' ? 'amistoso' : 'entreno'; } catch (e) { return 'entreno'; } })());
+setMode((() => { try { const m = localStorage.getItem('grevos_modo'); return m === 'amistoso' || m === 'torneo' ? m : 'entreno'; } catch (e) { return 'entreno'; } })());
 
 // TIEMPO DE PREPARACIÓN: 20 s por ronda (barra amarilla encima de las cartas). Al acabar empieza la pelea;
 // en la ronda 1, si no has colocado a nadie, se compra solo el personaje más caro que puedas pagar.
@@ -3226,7 +3249,9 @@ function rixArrive(u) {
 function damage(t, amt, source, kind = '') {
   if (!t.alive) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }
-  amt = Math.round(amt); let a = amt;
+  if (source && source.type === 'orion' && amt % 1) { const x = amt + (source.dmgFr || 0); amt = Math.floor(x); source.dmgFr = x - amt; }   // decimales de Orión (5,5): se acumulan
+  else amt = Math.round(amt);
+  let a = amt;
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   t.flash = .12; if (SET.dmgNums !== false) floatText(t, '-' + amt, kind || (t.team === 'p' ? 'e' : ''));
@@ -3302,10 +3327,14 @@ function endMatch(w) {
   if (G.tut === 'guided') PROG.tut = 'C';
   if (G.tut === 'test' && w === 'p') PROG.tut = 'D';
   if (G.tut) saveProg();
-  const pack = w === 'p' && (friendly || G.tut === 'test');   // las batallas contra bots ya no dan cofres (salvo la de prueba del tutorial)
-  if (pack) { PROG.packs++; saveProg(); precargarSobre(); }
-  $('#endPack').classList.toggle('hide', !pack);
+  let pack = w === 'p' && (friendly || G.tut === 'test');   // las batallas contra bots ya no dan cofres (salvo la de prueba del tutorial y el torneo)
+  let torTxt = '';
+  if (G.tor && w === 'p') { torTxt = torWin(G.tor); pack = G.tor < 5; }
+  if (pack) { PROG.packs = (PROG.packs || 0) + 1; saveProg(); precargarSobre(); }
+  $('#endPack').classList.toggle('hide', !pack && !torTxt);
+  $('#endPack').innerHTML = torTxt || '<img src="assets/sobre.png" alt=""><span>¡Has ganado un sobre!<small>Se abrirá al volver al menú</small></span>';
   $('#again').classList.toggle('hide', friendly || G.tut === 'guided' || (G.tut === 'test' && w === 'p')); $('#again').textContent = G.tut === 'test' ? 'Reintentar' : 'Revancha';
+  if (G.tor) { const f = torFase(); $('#again').classList.toggle('hide', f > 5); $('#again').textContent = w === 'p' ? 'Fase ' + f : 'Reintentar'; }
   if (friendly) { NET.ending = true; netSend({ t: 'fin' }); const pr = NET.peer; setTimeout(() => { if (NET.peer === pr) netClose(false); }, 8000); }   // se cierra unos segundos después: el amigo puede ir un pelín por detrás
 }
 function stopMatch() {
@@ -3329,11 +3358,11 @@ function newMatch() {
     aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length) || 1 });
   $('#exit').classList.toggle('hide', !!NET.on || !!G.tut);
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
-  $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : botName());
+  $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : G.tor ? 'Torneo · Fase ' + G.tor : botName());
   // foto y marco junto al nombre: los tuyos, los de tu amigo o, en los bots, una foto normal al azar con un marco al azar
   const me = myProfile(); $('#avaP').innerHTML = avatarHtml(me.avatar, me.frame);
   if (NET.on) $('#avaE').innerHTML = avatarHtml(NET.oppAva, NET.oppFrame);
-  else { const fv = pick(['', 'bronce', 'plata', 'oro', 'diamante', 'nombre']); G.aiAva = pick(TYPES); G.aiFrame = fv ? pick(TYPES) + ':' + fv : ''; $('#avaE').innerHTML = avatarHtml(G.aiAva, G.aiFrame); }
+  else { const fv = pick(['', 'bronce', 'plata', 'oro', 'diamante', 'nombre']); G.aiAva = pick(TYPES); G.aiFrame = fv ? G.aiAva + ':' + fv : ''; $('#avaE').innerHTML = avatarHtml(G.aiAva, G.aiFrame); }
   setMirror(false); simRng = null;
   layout(); showVersus(() => startRound());
 }
