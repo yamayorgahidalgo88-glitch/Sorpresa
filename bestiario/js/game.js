@@ -345,6 +345,7 @@ function stats(u) {
   const m = LVL_MULT[u.level];
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los ciervos de Wyrex caen de un golpe
+  if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (G.state !== 'fight') u.hp = u.maxHp;
 }
@@ -422,9 +423,9 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
   sfx.click();
   if (b.dataset.back === 'decks') { renderDecks(); show('decks'); $('#decks').scrollTop = decksScroll; } else show(b.dataset.back);
 });
-$('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amistoso') openModes(); else openPrebattle(); };
+$('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amistoso' && !PROG.tut) openModes(); else openPrebattle(); };
 $('#pbDecks').onclick = () => { sfx.click(); openDecks(); };
-$('#pbGo').onclick = () => { if (deckTypes().length < DECK_MAX) return sfx.no(); sfx.click(); show('battle'); newMatch(); };
+$('#pbGo').onclick = () => { if (deckTypes().length < DECK_MAX) return sfx.no(); sfx.click(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null; show('battle'); newMatch(); };
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
   initAudio(); sfx.click();
   const t = b.dataset.tab;
@@ -436,7 +437,7 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
   else show(TAB_SCREEN[t]);
 });
 $('#exit').onclick = () => { sfx.click(); if (NET.on) netClose(true); stopMatch(); show('home'); };
-$('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); };
+$('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
 $('#again').onclick = () => { $('#end').classList.add('hide'); newMatch(); };
 
 /* =========================================================
@@ -482,7 +483,7 @@ const DEV_SAVE_KEY = 'bdb_dev_guardado', NORMAL_SAVE_KEY = 'bdb_normal_guardado'
 function freshProg() {
   const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const picked = all.slice(0, 6);
-  return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
+  return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, tut: 'A', picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
 }
 const PROG = (() => {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -950,7 +951,7 @@ function showStage() {
   next.onclick = () => {
     if (!next.classList.contains('show')) return; sfx.click();
     if (i < list.length - 1) { i++; setup(); return; }
-    delete PROG.stage; saveProg(); STG.on = false; VW = null; el.classList.add('out'); setTimeout(() => el.remove(), 500); syncHomeDeck();
+    delete PROG.stage; saveProg(); STG.on = false; VW = null; el.classList.add('out'); setTimeout(() => el.remove(), 500); syncHomeDeck(); setTimeout(tutStart, 900);
   };
   setup();
 }
@@ -974,7 +975,7 @@ function setDevNormal(on) {
 }
 function nameGate() {
   devBoost(); renderDevBox();
-  if (PROG.account) { if (PROG.stage) setTimeout(showStage, 300); return; }
+  if (PROG.account) { if (PROG.stage) setTimeout(showStage, 300); else if (PROG.tut) setTimeout(tutStart, 900); return; }
   const g = $('#nameGate'), inp = $('#ngName'), msg = $('#ngMsg'), ok = $('#ngOk'); g.classList.remove('hide');
   inp.value = PROG.name || '';
   let busy = false;
@@ -1904,7 +1905,7 @@ function netWire(conn) {
   conn.on('error', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Error de conexión'); });
 }
 function friendlyStart(arena) {
-  NET.on = true; NET.arena = arena; closeModes(); G.mode = 'amistoso';
+  NET.on = true; NET.arena = arena; closeModes(); G.mode = 'amistoso'; G.tut = null;
   show('battle'); newMatch();
 }
 function friendlyLost(msg) {
@@ -3235,6 +3236,7 @@ function combatStep(dt) {
   }
 }
 function endRound(cw) {
+  if (G.tut === 'guided') cw = 'p';   // tutorial: siempre ganas
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
   G.state = 'result'; G.score[w]++; G.lastLoser = w === 'p' ? 'e' : 'p'; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; sim.vfx = []; sim.quakes = []; sim.marks = []; sim.trails = []; sim.vfx = []; sim.events = [];
   banner(w === 'p' ? '¡Ronda ganada!' : 'Ronda perdida', w === 'p' ? 'win' : 'lose'); (w === 'p' ? sfx.win : sfx.lose)();
@@ -3251,7 +3253,7 @@ function resetBoard() {
 function startRound() {
   G.round++;
   for (const s of ['p', 'e']) G.elixir[s] = Math.min(ELIXIR_CAP, G.elixir[s] + (G.lastLoser === s ? 9 : 6));
-  Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: PLAN_TIME }); $('#battleHud').classList.remove('frenzy');
+  Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' ? null : PLAN_TIME }); $('#battleHud').classList.remove('frenzy');
   banner('Ronda ' + G.round); sfx.round();
   hint(G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
@@ -3264,10 +3266,13 @@ function endMatch(w) {
   if (!NET.on) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
   const friendly = NET.on;
   saveProg();
-  const pack = w === 'p' && friendly;   // las batallas contra bots ya no dan cofres
+  if (G.tut === 'guided') PROG.tut = 'C';
+  if (G.tut === 'test' && w === 'p') PROG.tut = 'D';
+  if (G.tut) saveProg();
+  const pack = w === 'p' && (friendly || G.tut === 'test');   // las batallas contra bots ya no dan cofres (salvo la de prueba del tutorial)
   if (pack) { PROG.packs++; saveProg(); precargarSobre(); }
   $('#endPack').classList.toggle('hide', !pack);
-  $('#again').classList.toggle('hide', friendly);
+  $('#again').classList.toggle('hide', friendly || G.tut === 'guided' || (G.tut === 'test' && w === 'p')); $('#again').textContent = G.tut === 'test' ? 'Reintentar' : 'Revancha';
   if (friendly) { NET.ending = true; netSend({ t: 'fin' }); const pr = NET.peer; setTimeout(() => { if (NET.peer === pr) netClose(false); }, 8000); }   // se cierra unos segundos después: el amigo puede ir un pelín por detrás
 }
 function stopMatch() {
@@ -3288,9 +3293,10 @@ function newMatch() {
   // en amistoso el escenario lo elige el anfitrión y se lo manda al otro: los dos juegan en el mismo toda la partida
   { const k = NET.on && IMG[NET.arena] ? NET.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k]; if (G.screen === 'battle') layout(); }
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
-    aiCardLv: deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length) || 1 });
+    aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length) || 1 });
+  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut);
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
-  $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = botName());
+  $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : botName());
   // foto y marco junto al nombre: los tuyos, los de tu amigo o, en los bots, una foto normal al azar con un marco al azar
   const me = myProfile(); $('#avaP').innerHTML = avatarHtml(me.avatar, me.frame);
   if (NET.on) $('#avaE').innerHTML = avatarHtml(NET.oppAva, NET.oppFrame);
@@ -3548,3 +3554,139 @@ load(BOARD.src).then(i => {
 
 // gancho para pruebas automáticas
 window.__game = { G, B3, ST, IMG, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
+
+/* =========================================================
+   TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
+   PROG.tut: 'A' recorrido por el menú · 'B' batalla guiada (siempre ganas) · 'C' partida de prueba contra «Prueba 1» (si ganas, sobre) · 'D' mensaje final
+   ========================================================= */
+const TUT = { on: false, steps: [], i: -1, s: null, t0: 0, el: null, poll: null, done: null };
+const tutQ = sel => { if (!sel) return null; for (const e of document.querySelectorAll(sel)) { const r = e.getBoundingClientRect(); if (r.width > 2 && r.height > 2) return e; } return null; };
+function tutBuild() {
+  if (TUT.el) return;
+  const el = document.createElement('div'); el.id = 'tut';
+  el.innerHTML = `<div class="tut-hole"></div><div class="tut-hand"><img src="assets/tut_mano.webp" alt=""></div><div class="tut-box"><p class="tut-txt"></p><small class="tut-tap">Toca para continuar</small></div>`;
+  document.body.appendChild(el); TUT.el = el;
+}
+function tutRun(steps, done) { tutBuild(); TUT.on = true; TUT.steps = steps; TUT.i = -1; TUT.done = done; tutNext(); }
+function tutNext() {
+  clearInterval(TUT.poll); const prev = TUT.s; TUT.s = null; if (prev && prev.after) prev.after();
+  TUT.i++; const s = TUT.steps[TUT.i];
+  if (!s) { TUT.on = false; TUT.el.className = ''; TUT.el.style.display = 'none'; const d = TUT.done; TUT.done = null; if (d) d(); return; }
+  if (s.do) s.do();
+  TUT.el.style.display = 'none';
+  setTimeout(() => { TUT.s = s; TUT.t0 = Date.now(); tutShow(s); }, s.delay ?? 300);
+}
+function tutShow(s) {
+  const el = TUT.el; el.style.display = '';
+  el.className = (s.free ? 'free' : '') + (s.text ? '' : ' notext');
+  el.querySelector('.tut-txt').innerHTML = s.text || '';
+  el.querySelector('.tut-tap').style.display = s.click || s.wait || s.free ? 'none' : '';
+  const place = () => {
+    const hole = el.querySelector('.tut-hole'), hand = el.querySelector('.tut-hand'), box = el.querySelector('.tut-box');
+    const t = tutQ(s.sel), W = innerWidth, H = innerHeight;
+    if (!t || s.free) { hole.style.cssText = `left:${W / 2}px;top:${H / 2}px;width:0;height:0`; hand.style.display = 'none'; }
+    else {
+      const r = t.getBoundingClientRect(), p = 6;
+      hole.style.cssText = `left:${r.left - p}px;top:${r.top - p}px;width:${r.width + p * 2}px;height:${r.height + p * 2}px`;
+      hand.style.display = s.hand === false ? 'none' : '';
+      const hw = 96, hh = hw * 189 / 300, tipY = hh * .27;
+      let tx = r.width > 220 ? r.left + r.width / 2 : r.left, ty = r.top + Math.min(r.height / 2, 60), flip = tx - hw < 4;
+      if (flip) tx = r.width > 220 ? tx : r.right;
+      hand.className = 'tut-hand' + (flip ? ' flip' : '');
+      hand.style.left = (flip ? tx : tx - hw) + 'px'; hand.style.top = (ty - tipY) + 'px';
+    }
+    const r = t && !s.free ? t.getBoundingClientRect() : null;
+    const top = s.box ? s.box === 'top' : r ? r.top + r.height / 2 > H * .5 : false;
+    box.style.top = top ? 'max(14px, env(safe-area-inset-top))' : 'auto'; box.style.bottom = top ? 'auto' : 'max(14px, env(safe-area-inset-bottom))';
+    if (s.free) { box.style.top = 'auto'; box.style.bottom = '150px'; }
+    if (r && !s.free) {   // que la caja no tape lo señalado
+      const b = box.getBoundingClientRect();
+      if (b.bottom > r.top && b.top < r.bottom) { if (top) { box.style.top = 'auto'; box.style.bottom = Math.max(14, H - r.top + 70) + 'px'; } else { box.style.bottom = 'auto'; box.style.top = Math.min(H - b.height - 10, r.bottom + 70) + 'px'; } }
+    }
+  };
+  { const t = !s.free && tutQ(s.sel); if (t && !s.noScroll) { const r = t.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 110) t.scrollIntoView({ block: 'center' }); } }
+  place();
+  TUT.poll = setInterval(() => { if (TUT.s !== s) return; place(); if (s.wait && s.wait()) tutNext(); }, 150);
+}
+// mientras el tutorial está activo solo se puede tocar lo que señala (el resto avanza o no hace nada)
+const tutAllowed = (s, e) => [...(s.allow || []), ...(s.click && s.sel ? [s.sel] : [])].some(sel => e.target.closest && e.target.closest(sel));
+for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) addEventListener(ev, e => {
+  if (!TUT.on) return; const s = TUT.s;
+  if (s && s.free) return;
+  if (s && tutAllowed(s, e)) { if (ev === 'click' && s.click && !s.wait) { const cur = s; setTimeout(() => { if (TUT.s === cur) tutNext(); }, 60); } return; }
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  if (ev === 'pointerdown' && s && !s.click && !s.wait && Date.now() - TUT.t0 > 450) tutNext();
+}, { capture: true, passive: false });
+
+const TUT_A = () => [
+  { text: '¡Bienvenido a <b>GREVOS</b>! 👋 Antes de jugar te voy a enseñar cómo funciona todo.', do: () => { if (G.screen !== 'home') show('home'); } },
+  { sel: '#homeAva', click: true, text: 'Este es tu <b>perfil</b>. Tócalo para verlo.' },
+  { sel: '#pfName', text: 'Aquí está tu nombre. Si lo tocas puedes cambiarlo: <b>la primera vez es gratis</b>.' },
+  { sel: '#pfCode', text: 'Este es tu <b>código</b> de jugador. Es único: con él tus amigos te encuentran.' },
+  { sel: '#pfCustom', text: 'En <b>Personalizar</b> eliges tu foto, tu marco, tu maestría y el fondo de tu pantalla de inicio.' },
+  { sel: '#pfFav', text: 'Aquí sale tu <b>personaje favorito</b>: el que más usas, o el que tú elijas.' },
+  { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
+  { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
+  { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
+  { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
+  { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },
+  { sel: '#nav [data-tab=bestiary]', click: true, text: 'Ahora, el <b>Bestiario</b>: aquí están tus personajes y tus mazos.' },
+  { sel: '#dslots', text: 'Este es tu <b>mazo</b>: los 6 personajes con los que luchas. Puedes tener 5 mazos distintos (las pestañas del 1 al 5).' },
+  { sel: '#dslots .dcard', click: true, text: 'Para <b>sacar</b> un personaje del mazo, tócalo. ¡Prueba!' },
+  { sel: '#dkRandom', allow: ['#dkRandom'], wait: () => deckFull(PROG.decks[editDeck]), text: 'Para <b>meter</b> uno, mantén pulsada su carta de abajo y arrástrala al hueco. También puedes tocar el <b>dado</b> para rellenar el mazo al azar. ¡Rellénalo!' },
+  { sel: '#dkClear', text: 'La <b>papelera</b> vacía el mazo entero (antes te pregunta si estás seguro).' },
+  { sel: '#dkSelect', text: 'El botón <b>amarillo</b> elige este mazo para jugar. El mazo que usas lleva un ✓.' },
+  { sel: '#dksort', text: 'Aquí <b>ordenas</b> tus personajes por coste, nivel o nombre. Los grises aún no los tienes: se consiguen en los <b>sobres</b>.' },
+  { sel: '#dcoll .dcard:not(.locked)', click: true, text: 'Toca un personaje para ver toda su <b>información</b>.' },
+  { sel: '#viewer', text: 'Aquí lo ves en 3D: gíralo con el dedo. Si tiene <b>skins</b>, se cambian con las flechas.' },
+  { sel: '#dInfo .lvup', text: 'Con <b>cartas y monedas</b> le subes de nivel (hasta el 10): cada nivel le da más vida y más daño. Las cartas salen en los sobres y en la tienda.' },
+  { sel: '#mastBtn', text: 'Al subir de nivel ganas premios: <b>fotos y marcos</b> en los niveles 3, 5, 8 y 9, y en el <b>nivel 10</b> (el máximo) una <b>maestría exclusiva</b> que puedes poner en tu perfil.' },
+  { sel: '#detail .bar [data-back]', click: true, text: 'Vuelve atrás.' },
+  { sel: '#nav [data-tab=friends]', click: true, text: 'Ahora, <b>Amigos</b>.' },
+  { sel: '#frMe', text: 'Arriba a la derecha tienes <b>tu código</b>. Pásaselo a un amigo para que te añada.' },
+  { sel: '.frinv', text: 'Y aquí escribes el <b>código de tu amigo</b> para invitarle. Cuando seáis amigos podréis jugar partidas amistosas.' },
+  { sel: '#nav [data-tab=settings]', text: 'En <b>Ajustes</b> cambias el sonido y otras opciones.' },
+  { sel: '#nav [data-tab=battle]', click: true, text: '¡Muy bien! Ahora vamos a jugar tu <b>primera batalla</b>.' },
+];
+const TUT_GO = (txt) => [
+  { sel: '#goBattle', click: true, text: txt, do: () => { if (G.screen !== 'home') show('home'); } },
+  { sel: '#pbGo', click: true, text: 'Este es el mazo con el que vas a jugar. <b>Confirma</b> para empezar.' },
+];
+const TUT_B = () => [
+  ...TUT_GO('Toca aquí para <b>luchar</b>.'),
+  { free: true, wait: () => G.state === 'plan' && G.round === 1 },
+  { sel: '#elixir', text: 'Esto es tu <b>elíxir</b> 💧. Con él colocas personajes. Cada ronda recibes más, y el que no gastes se guarda.' },
+  { sel: '#shop .card .cost', text: 'El número de cada carta es lo que <b>cuesta</b> en elíxir.' },
+  { sel: '#shop .card .band', allow: ['#shop .card .band'], wait: () => !$('#info').classList.contains('hide'), text: 'Toca el <b>nombre</b> de una carta para ver su información.' },
+  { sel: '#sheet', text: 'Aquí ves su vida, su ataque, su alcance y su habilidad.', after: closeInfo },
+  { sel: '#shop', allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: 'Ahora <b>toca una carta</b>, o arrástrala a tu mitad del campo, para colocar ese personaje.' },
+  { sel: '#shop', allow: ['#shop .card', '#scene'], text: 'Si te sobra elíxir, puedes poner más. Cuando termines, toca este cuadro para seguir.' },
+  { sel: '#scene', allow: ['#scene'], hand: false, wait: () => !$('#info').classList.contains('hide'), text: 'Toca uno de <b>tus personajes en el campo</b> para ver su ficha.' },
+  { sel: '#sheet', text: 'Desde su ficha puedes <b>venderlo</b>. También se vende si lo arrastras del campo hacia abajo, a las cartas: recuperas elíxir.', after: closeInfo },
+  { sel: '#reroll', text: 'Este botón <b>cambia las cartas</b>: la primera vez de cada ronda es gratis; después cuesta 1 de elíxir.' },
+  { sel: '#peek', text: 'Con <b>👁 Rival</b> ves cómo colocó el rival sus personajes en la ronda anterior.' },
+  { sel: '#top', text: 'Arriba ves las rondas que lleva ganadas cada uno. Gana la partida el primero que gane <b>3 rondas</b>.' },
+  { sel: '#ready', click: true, text: '¡Cuando estés listo, toca <b>Luchar</b>!' },
+  { free: true, text: 'Ahora luchan solos: gana la ronda quien deje al rival sin personajes. ¡Mira!', wait: () => G.state === 'plan' && G.round === 2 },
+  { sel: '#hint', text: '¡Ronda ganada! 🎉 Tus personajes siguen en el campo, y el que pierde una ronda recibe más elíxir para remontar.' },
+  { sel: '#shop', text: 'Si compras otra carta de un personaje que ya tienes en el campo, se <b>fusionan</b> y sube a ★2 (y luego a ★3): más vida, más daño y a veces poderes nuevos.' },
+  { free: true, text: 'Ahora tú solo: coloca, mejora y lucha. ¡Gana la partida!', wait: () => G.state !== 'plan' },
+  { free: true, wait: () => G.state === 'end' },
+  { sel: '#endMenu', click: true, delay: 900, text: '¡Has ganado tu <b>primera batalla</b>! Vuelve al menú.' },
+];
+const TUT_C = () => TUT_GO('Ahora juega una <b>partida de prueba</b> tú solo, sin ayuda, contra «Prueba 1». ¡Si ganas te llevas un <b>sobre</b>!');
+const TUT_D = () => [
+  { free: true, wait: () => Date.now() - TUT.t0 > 1500 && !packBusy && !PROG.packs },
+  { text: '¡Enhorabuena! 🎉 Ya sabes jugar a GREVOS. Gana batallas, abre sobres y sube de nivel a tus personajes. ¡Mucha suerte!' },
+];
+function tutStart() {
+  if (!PROG.tut || PROG.stage || TUT.on || $('#nameGate').classList.contains('hide') === false) return;
+  const ph = PROG.tut;
+  if (ph === 'A') tutRun(TUT_A(), () => { PROG.tut = 'B'; saveProg(); tutStart(); });
+  else if (ph === 'B') tutRun(TUT_B(), () => setTimeout(tutStart, 500));
+  else if (ph === 'C') tutRun(TUT_C(), () => { });
+  else if (ph === 'D') tutRun(TUT_D(), () => { delete PROG.tut; saveProg(); });
+}
+// el rival del tutorial es flojo (en la guiada va mejorando un poco, pero siempre ganas)
+const tutWeak = () => G.tut === 'guided' ? [.3, .4, .5][clamp(G.round || 1, 1, 3) - 1] : G.tut === 'test' ? .6 : 1;
+window.__tut = TUT;
