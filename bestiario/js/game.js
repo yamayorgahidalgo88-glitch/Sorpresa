@@ -97,7 +97,7 @@ const CHARS = {
     lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 15 de daño cada disco.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 790, atk: 40, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
-    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (40 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar.',
+    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (40 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar (nunca a sí misma).',
     abilName: 'Tanda dorada', desc: 'Súper (se carga con 6 golpes de martillo): la siguiente tanda son martillos dorados que, además del daño, aturden al rival 0,4 segundos.',
     lv: ['Desbloquea el súper: Tanda dorada (los martillos aturden 0,4 s).', 'Hace malabares con 5 martillos y los lanza cada 0,25 s. La tanda dorada son los 5 siguientes, pero se carga con 10 golpes.', 'La tanda dorada lleva un martillo de diamante (120 de daño, no aturde). Al recuperar los martillos cura un 10%.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -3025,8 +3025,8 @@ function clomnyTick(u, dt) {
   if (J.have > 0) return clomnySync(u);
   J.refill -= dt; if (J.refill > 0) return clomnySync(u);
   J.have = J.n; J.gold = 0; J.dia = false;
-  // cura a un aliado al azar (5%, 10% a nivel 3)
-  const al = units.filter(v => v.alive && v.team === u.team && !v.summon && v.hp < v.maxHp), v = al.length ? pick(al) : null;
+  // cura a un aliado al azar (5%, 10% a nivel 3); nunca a sí misma
+  const al = units.filter(v => v !== u && v.alive && v.team === u.team && !v.summon && v.hp < v.maxHp), v = al.length ? pick(al) : null;
   if (v) { const h = Math.min(v.maxHp - v.hp, Math.round(v.maxHp * (u.level >= 3 ? .1 : .05))); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); burstAt(v.gx, v.gy, .5, '#9dffb0', 8, { glow: true, spd: .8, up: 2, g: -2 }); } }
   if (u.energy >= 99.9) {   // tanda dorada
     u.energy = 0; J.dia = u.level >= 3; J.gold = J.dia ? J.n - 1 : J.n;

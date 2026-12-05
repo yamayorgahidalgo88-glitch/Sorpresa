@@ -157,3 +157,5 @@
 - 2026-12-05: Tutorial: al arrastrar se ilumina el destino (carta → tu mitad del campo; personaje → barra de vender). Sin círculo rojo del rival oculto al colocar.
 - 2026-12-05: Tutorial estricto: cada paso solo permite lo que pide (ficha solo en pasos de info, solo el personaje señalado). Tutorial pasa por Personalizar. Perfil: lápiz a la izquierda del nombre; favorito solo se elige en Personalizar (sin lápiz).
 - 2026-12-05: Jess: 15 por perdigón, recarga 1,8 s, apunta solo en línea recta (sin diagonal). Tienda: skin a 500; nuevo «Lobby del día» (Playa/Selva/Ciudad rotando, 500 monedas → PROG.bgs).
+
+- 2026-12-05: Clomny ya no se cura a sí misma al recuperar martillos; si no hay aliados heridos, no cura a nadie.
