@@ -206,3 +206,12 @@
 - 2026-12-06 · Modo historia (idea 8): el nivel 8 de la maestría de trío ya no da la lobby; desbloquea la historia de ese trío (de momento «En mantenimiento»). Plan: ~10 niveles contando la historia del trío, solo con sus 3 personajes (nivel según el nivel de la historia) contra jefes/situaciones. Acceso: Modos → «📖 Modo historia» o la maestría de trío. Las lobbies de trío (Territorio Salvaje, Estadio Nocturno) pasan a la tienda de fragmentos. Cache 20261206z.
 - 2026-12-07 · Lobbies de trío (Territorio Salvaje, Estadio Nocturno) quitadas del juego de momento. Jess vuelve a poder disparar hacia los lados (cone: vertical u horizontal). El modo «Online» pasa a llamarse «Clasificatoria» y es el ÚNICO que da trofeos (+30/-20); los bots ya no dan trofeos. Cache 20261207a.
 - 2026-12-07 · Pase rebajado. Gratis: 10 monedas por nivel; cada 5 niveles un sobre alternando «al azar» (5,15,25) y «mínimo azul» (10,20,30). Élite: 60 monedas por nivel; cada 5 alterna «mínimo azul» (5,15,25) y «mínimo rojo» (10,20); nivel 30 «mínimo dorado» (90 % dorado, 10 % arcoíris) + marco Élite; nivel 15 + marco de temporada. Sobre «mínimo X»: la probabilidad de los peores pasa a X, los mejores igual (packQ 'min:azul|roja|dorada', 'rand').
+
+## 2026-12-06 (3) Modos en cuadrados, historial, mapas, reglas
+- Modos: cuadrícula de 8 cuadrados (Entreno, Torneo, Jefe, Draft, Clasificatoria, Amistoso, Historia, Mapas); al tocar uno sale su info (fases torneo, barras de jefe hoy/semana, vida del draft, liga y trofeos que faltan). Caja con scroll (arregla PC).
+- Creación de mapas: editor de equipos (hasta 6 por lado, ★ y nivel de carta) y una pelea sin premios.
+- ☰ Historial bajo Bronce: últimas 8 partidas (ver/enviar) + pestaña Global (estadísticas semanales vía API statPush/statGet). Perfil: botón Estadísticas.
+- Amistoso con reglas (normal, cuerpo a cuerpo, francotiradores, súper cargada, gigantes), las manda el anfitrión.
+- Pase: Élite también da 60 monedas en niveles de sobre; gratis 300 monedas + 6 sobres; Élite 1800 + 6 sobres + 2 marcos. Moneda con el icono del juego.
+- Liga: premio al subir por primera vez a cada liga, rota cada mes (mes%3). Clubs: pestaña en Amigos (mantenimiento). Amigo en partida: Invitar + Ver.
+- Draft puede dar arcoíris (por ahora sí, a hablar). Caché 20261207c, novedades n7.

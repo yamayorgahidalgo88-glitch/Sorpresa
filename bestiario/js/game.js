@@ -160,7 +160,8 @@ const PACE = 1, MOVE_PACE = 1.35;   // PACE: las recargas son exactamente las de
 const LVL_MULT = [0, 1, 1.3, 1.6], LVL_SCALE = [0, 0.66, 0.71, 0.77];
 const FRONT_ROLES = ['Tanque', 'Luchador', 'Defensor', 'Asesino', 'Pistolera'];
 const PAIRA_MIN = .25;
-const rangeOf = (type, L) => { const d = CHARS[type] || SUMMONS[type]; if (type === 'fix') return [3, 5, 3][clamp(L || 1, 1, 3) - 1]; return d.range + (L >= 2 && (type === 'bolab' || type === 'jess') ? 1 : 0) + (L >= 2 && type === 'sevora' ? 2 : 0); };
+const rangeOf = (type, L) => G.rule === 'cuerpo' && CHARS[type] ? 1 : G.rule === 'tirador' && CHARS[type] ? rangeBase(type, L) + 2 : rangeBase(type, L);
+const rangeBase = (type, L) => { const d = CHARS[type] || SUMMONS[type]; if (type === 'fix') return [3, 5, 3][clamp(L || 1, 1, 3) - 1]; return d.range + (L >= 2 && (type === 'bolab' || type === 'jess') ? 1 : 0) + (L >= 2 && type === 'sevora' ? 2 : 0); };
 const rangeTxt = (d, r) => d.cone ? `3×${r}` : r === 1 ? 'Melé' : r;
 const rangeTag = (d, r) => d.cone ? 'Corta distancia' : r === 1 ? 'Cuerpo a cuerpo' : 'A distancia';
 const paceTxt = d => +(d.as * PACE).toFixed(2) + 's';
@@ -426,6 +427,7 @@ function stats(u) {
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (50)
   if (u.type === 'istian') u.atk = Math.round([70, 40, 40][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
+  if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
   if (u.boss) u.maxHp = Math.round(u.maxHp * BOSS_HP_X);   // el jefe: nivel de carta 100 y el triple de vida
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
@@ -485,7 +487,7 @@ function stageRender(dt) {
 const SCREENS = ['home', 'decks', 'detail', 'prebattle', 'shop-page', 'user', 'friends', 'settings'];
 const TAB_SCREEN = { shop: 'shop-page', bestiary: 'decks', battle: 'home', friends: 'friends', settings: 'settings' };
 function show(screen) {
-  G.screen = screen;
+  G.screen = screen; if (screen !== 'battle') G.sandbox = null;
   for (const id of SCREENS) $('#' + id).classList.toggle('hide', id !== screen);
   const tab = Object.keys(TAB_SCREEN).find(k => TAB_SCREEN[k] === screen);
   $('#nav').classList.toggle('hide', !tab);
@@ -505,9 +507,9 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
   sfx.click();
   if (b.dataset.back === 'decks') { renderDecks(); show('decks'); $('#decks').scrollTop = decksScroll; } else show(b.dataset.back);
 });
-$('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amistoso' && !PROG.tut) openModes(); else if (G.mode === 'draft' && !PROG.tut) openDraft(); else openPrebattle(); };
+$('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amistoso' && !PROG.tut) openModes('amistoso'); else if (G.mode === 'draft' && !PROG.tut) openDraft(); else openPrebattle(); };
 $('#pbDecks').onclick = () => { sfx.click(); openDecks(); };
-$('#pbGo').onclick = () => { G.draft = 0; if (deckTypes().length < DECK_MAX) return sfx.no(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null;
+$('#pbGo').onclick = () => { G.draft = 0; G.rule = ''; if (deckTypes().length < DECK_MAX) return sfx.no(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null;
   G.tor = !G.tut && G.mode === 'torneo' ? torFase() : 0; if (G.tor && (G.tor > 5 || torOut())) { sfx.no(); lobbyWarn(G.tor > 5 ? '¡Ya has completado el torneo de hoy!<small>Vuelve mañana para uno nuevo.</small>' : '¡Has gastado todas tus vidas de hoy!<small>Solo tenías un intento. Vuelve mañana.</small>'); G.tor = 0; return; }
   if (!G.tut && G.mode === 'online') { sfx.click(); show('home'); return onlineSearch(); }
   G.boss = !G.tut && G.mode === 'jefe';
@@ -527,10 +529,8 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
 });
 $('#exit').onclick = () => { sfx.click(); if (SPEC.conn) specLeave(); if (NET.on) netClose(true); stopMatch(); show('home'); };
 $('#endRep').onclick = () => { $('#end').classList.add('hide'); if (NET.on) netClose(false); openReplayMenu(); };
-$('#mdReplay').onclick = () => { closeModes(); openReplayMenu(); };
-$('#mdStory').onclick = () => { sfx.click(); closeModes(); openStoryList(); };
 $('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
-$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.draft) return draftPlay(); if (G.boss) { if (bossUsedToday()) return; bossWeek().day = dayKey(); saveProg(); return newMatch(); } if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
+$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.sandbox) return sandboxPlay(G.sandbox); if (G.draft) return draftPlay(); if (G.boss) { if (bossUsedToday()) return; bossWeek().day = dayKey(); saveProg(); return newMatch(); } if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
 
 /* =========================================================
    BESTIARIO
@@ -602,6 +602,7 @@ while (PROG.decks.length < DECK_COUNT) PROG.decks.push([]);
 PROG.decks = PROG.decks.slice(0, DECK_COUNT).map(d => [...new Set(d)].filter(t => PROG.chars[t]).slice(0, DECK_MAX));
 if (!(PROG.deck >= 0 && PROG.deck < DECK_COUNT)) PROG.deck = 0;
 if (typeof PROG.name !== 'string') PROG.name = '';
+if (!Array.isArray(PROG.hist)) PROG.hist = PROG.lastRep ? [PROG.lastRep] : []; delete PROG.lastRep;
 for (const k of ['trophies', 'wins', 'streak', 'bestStreak']) if (!(PROG[k] >= 0)) PROG[k] = 0;
 if (!PROG.plays || typeof PROG.plays !== 'object') PROG.plays = {};
 if (!Array.isArray(PROG.skins)) PROG.skins = [];
@@ -1005,7 +1006,7 @@ function renderProfile() {
   $('#pfWins').textContent = pr.streak || 0;
   $('#pfStreak').textContent = pr.bestStreak || 0;
   $('#pfClan').textContent = pr.clan || 'Sin clan';
-  $('#pfCustom').classList.toggle('hide', !mineV);
+  $('#pfCustom').classList.toggle('hide', !mineV); $('#pfStats').classList.toggle('hide', !mineV);
   $('#user').classList.toggle('readonly', !mineV);
   // favorito: el elegido; si no hay, el que más batallas has jugado (solo en el mío)
   const fav = $('#pfFav');
@@ -1186,7 +1187,7 @@ function renderFriends() {
   const row = (n, btns, dot) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${dot ? `<i class="dot${ON[n] ? ' on' : ''}" title="${ON[n] ? 'Conectado' : 'Desconectado'}"></i>` : ''}${n}</b><span>${btns}</span></div>`;
   $('#frReqBox').classList.toggle('hide', !FR.requests.length);
   $('#frReq').innerHTML = FR.requests.map(n => row(n, '<button class="btn green frok">Aceptar</button><button class="btn red frno">✕</button>')).join('');
-  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, (ROOM[n] ? `<button class="btn purple frwatch" data-room="${ROOM[n]}">👁 Ver partida</button>` : `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>⚔️ Batalla</button>`) + `<button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
+  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>⚔️ Invitar</button>` + (ROOM[n] ? `<button class="btn purple frwatch" data-room="${ROOM[n]}">👁 Ver</button>` : '') + `<button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
   $('#frSentBox').classList.toggle('hide', !FR.sent.length);
   $('#frSent').innerHTML = FR.sent.map(n => row(n, '<small>Pendiente</small>')).join('');
   const nameOf = b => b.closest('.frrow').dataset.n;
@@ -1279,7 +1280,7 @@ function showInvite(from, room) {
   document.body.appendChild(el); sfx.merge();
   const tm = setTimeout(() => el.remove(), 45000);
   el.querySelector('[data-a=n]').onclick = () => { sfx.click(); clearTimeout(tm); el.remove(); };
-  el.querySelector('[data-a=y]').onclick = () => { initAudio(); sfx.click(); clearTimeout(tm); el.remove(); setMode('amistoso'); openModes(); friendlyJoin(room); };
+  el.querySelector('[data-a=y]').onclick = () => { initAudio(); sfx.click(); clearTimeout(tm); el.remove(); setMode('amistoso'); openModes('amistoso'); friendlyJoin(room); };
 }
 let _probing = false, _probed = false;
 async function probeFriends() {
@@ -1305,7 +1306,7 @@ async function inviteFriend(n, fromModes = false) {
   if (fromModes) { const m0 = frMsg; frMsg = (t, err) => { m0(t, err); if (t && err) modesMsg(t, true); }; try { return await inviteFriend(n); } finally { frMsg = m0; } }
   if (!ON[n]) return frMsg(n + ' no está conectado ahora mismo', true);
   if (!deckFull(PROG.decks[PROG.deck])) return frMsg('Tu mazo tiene que tener 6 personajes', true);
-  sfx.click(); frMsg('Creando sala…'); setMode('amistoso'); openModes();
+  sfx.click(); frMsg('Creando sala…'); setMode('amistoso'); openModes('amistoso');
   const code = await friendlyCreate(); if (!code) return frMsg('');
   frMsg('Invitando a ' + n + '…');
   const r = await presenceSend(n, { t: 'invite', from: PROG.name, room: code });
@@ -1984,7 +1985,7 @@ function renderShop(fresh = false) {
 }
 function renderHud() {
   $('#elixirNum').textContent = G.elixir.p;
-  $('#roundLbl').textContent = G.boss ? 'Jefe semanal' : 'Ronda ' + Math.max(1, G.round); $('#battleHud').classList.toggle('bossm', !!G.boss);
+  $('#roundLbl').textContent = G.boss ? 'Jefe semanal' : 'Ronda ' + Math.max(1, G.round) + (G.rule && RULES[G.rule] ? ' · ' + RULES[G.rule][0] : ''); $('#battleHud').classList.toggle('bossm', !!G.boss);
   document.querySelectorAll('#pipsP i').forEach((p, i) => p.classList.toggle('on', i < G.score.p));
   document.querySelectorAll('#pipsE i').forEach((p, i) => p.classList.toggle('on', i < G.score.e));
   const plan = G.state === 'plan', rr = $('#reroll');
@@ -2258,8 +2259,8 @@ function netWire(conn) {
   NET.conn = conn;
   conn.on('data', m => {
     if (!m || typeof m !== 'object') return;
-    if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan }); const ak = randArena(); netSend({ t: 'start', arena: ak }); friendlyStart(ak); } }
-    else if (m.t === 'start') friendlyStart(m.arena);
+    if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan }); const ak = randArena(); netSend({ t: 'start', arena: ak, rule: NET.rule || '' }); friendlyStart(ak, NET.rule); } }
+    else if (m.t === 'start') friendlyStart(m.arena, m.rule);
     else if (m.t === 'ready') { NET.opp = m; pvpTry(); }
     else if (m.t === 'emo') { if (EMOJIS.includes(m.e)) showEmoji('e', m.e); }
     else if (m.t === 'fin') NET.ending = true;   // el amigo ya terminó: su desconexión no es abandono
@@ -2268,8 +2269,8 @@ function netWire(conn) {
   conn.on('close', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Se ha perdido la conexión con tu amigo'); });   // al acabar la partida ya no cuenta como desconexión
   conn.on('error', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Error de conexión'); });
 }
-function friendlyStart(arena) {
-  NET.on = true; NET.arena = arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0;
+function friendlyStart(arena, rule) {
+  NET.on = true; NET.arena = arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.rule = MM.on || !RULES[rule] ? '' : rule; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0;
   if (MM.on) onlineFound();
   show('battle'); newMatch();
 }
@@ -2284,7 +2285,7 @@ async function friendlyCreate() {   // crea la sala y devuelve su código (o nul
   const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', gen = () => Array.from({ length: 5 }, () => L[Math.floor(Math.random() * L.length)]).join('');
   modesMsg('Creando sala…');
   try {
-    const Peer = await loadPeer(); netClose(false);
+    const Peer = await loadPeer(); netClose(false); NET.rule = ($('#mdRule') || {}).value || '';
     const attempt = code => new Promise(res => {
       const peer = new Peer('grevos-' + code.toLowerCase(), peerOpts()); let open = false;
       Object.assign(NET, { host: true, code, peer });
@@ -2387,14 +2388,14 @@ function onlineFound() { onlineStop(false); }
 function saveReplay(w) {
   if (!G.rec || !G.rec.length || G.tut) return;
   const me = myProfile();
-  PROG.lastRep = { v: 1, when: Date.now(), mode: NET.on ? (NET.online ? 'clasificatoria' : 'amistoso') : G.boss ? 'jefe' : G.tor ? 'torneo' : 'entreno', arena: IMG.arenaKey, win: w === 'p', score: [G.score.p, G.score.e],
-    me: { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame }, opp: NET.on ? { name: NET.oppName || 'Rival', ava: NET.oppAva, frame: NET.oppFrame } : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame }, rounds: G.rec };
+  PROG.hist = [{ v: 1, rule: G.rule || '', when: Date.now(), mode: NET.on ? (NET.online ? 'clasificatoria' : 'amistoso') : G.boss ? 'jefe' : G.tor ? 'torneo' : 'entreno', arena: IMG.arenaKey, win: w === 'p', score: [G.score.p, G.score.e],
+    me: { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame }, opp: NET.on ? { name: NET.oppName || 'Rival', ava: NET.oppAva, frame: NET.oppFrame } : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame }, rounds: G.rec }, ...(PROG.hist || [])].slice(0, 8);
   saveProg();
 }
 function watchStart(rep, live) {
   stopMatch(); closeModes(); document.querySelectorAll('.overlay.repbox').forEach(x => x.remove());
   const k = IMG[rep.arena] ? rep.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k];
-  G.watch = { rep, live, i: 0, busy: false, done: false }; G.boss = false; G.tor = 0; G.tut = null; G.draft = 0;
+  G.watch = { rep, live, i: 0, busy: false, done: false }; G.rule = RULES[rep.rule] ? rep.rule : ''; G.boss = false; G.tor = 0; G.tut = null; G.draft = 0;
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, state: 'watch', speed: 1, st: {}, rec: [] });
   show('battle'); layout(); document.body.classList.add('watching'); $('#exit').classList.remove('hide');
   $('#battleHud .side.p .nm').textContent = rep.me.name; $('#battleHud .side.e .nm').textContent = rep.opp.name;
@@ -2437,7 +2438,7 @@ async function shareReplay(rep) {
   } catch (e) { lobbyWarn('No se pudo compartir<small>' + (e.message || '') + '</small>'); }
 }
 function openReplayMenu() {
-  const rep = PROG.lastRep; sfx.click();
+  const rep = (PROG.hist || [])[0]; sfx.click();
   if (!rep) return lobbyWarn('Aún no tienes ninguna partida guardada<small>Juega una y vuelve aquí</small>');
   const el = document.createElement('div'); el.className = 'overlay repbox';
   const d = new Date(rep.when);
@@ -2457,7 +2458,7 @@ async function openSharedReplay() {
 const SPEC = { conn: null, peer: null };
 function specAdd(conn) {
   NET.specs = NET.specs || []; NET.specs.push(conn);
-  conn.on('open', () => { const me = myProfile(); conn.send({ t: 'specInit', arena: NET.arena, me: { name: PROG.name || 'Anfitrión', ava: me.avatar, frame: me.frame }, opp: { name: NET.oppName || 'Rival', ava: NET.oppAva, frame: NET.oppFrame }, score: [G.score.p, G.score.e] }); });
+  conn.on('open', () => { const me = myProfile(); conn.send({ t: 'specInit', rule: G.rule || '', arena: NET.arena, me: { name: PROG.name || 'Anfitrión', ava: me.avatar, frame: me.frame }, opp: { name: NET.oppName || 'Rival', ava: NET.oppAva, frame: NET.oppFrame }, score: [G.score.p, G.score.e] }); });
   conn.on('close', () => { NET.specs = (NET.specs || []).filter(c => c !== conn); });
 }
 const specSend = m => { for (const c of NET.specs || []) { try { c.open && c.send(m); } catch (e) { } } };
@@ -2469,7 +2470,7 @@ async function specJoin(room, who) {
       const conn = peer.connect('grevos-' + room.toLowerCase(), { reliable: true, metadata: { spec: true } }); SPEC.conn = conn;
       conn.on('data', m => {
         if (!m || typeof m !== 'object') return;
-        if (m.t === 'specInit') { watchStart({ arena: m.arena, me: m.me, opp: m.opp, rounds: [] }, true); G.score.p = m.score[0]; G.score.e = m.score[1]; renderHud(); $('#roundLbl').textContent = '👁 En directo'; }
+        if (m.t === 'specInit') { watchStart({ arena: m.arena, rule: m.rule, me: m.me, opp: m.opp, rounds: [] }, true); G.score.p = m.score[0]; G.score.e = m.score[1]; renderHud(); $('#roundLbl').textContent = '👁 En directo'; }
         else if (m.t === 'specRound' && G.watch && G.watch.live) { G.watch.rep.rounds.push(m); watchNext(); }
         else if (m.t === 'specEnd' && G.watch && G.watch.live) { G.watch.done = true; if (!G.watch.busy) watchNext(); }
       });
@@ -2487,6 +2488,9 @@ const seasonLeft = () => { const d = new Date(), e = new Date(d.getFullYear(), d
 const LEAGUES = [{ n: 'Bronce', t: 0, ic: '🥉' }, { n: 'Plata', t: 300, ic: '🥈' }, { n: 'Oro', t: 800, ic: '🥇' }, { n: 'Diamante', t: 1500, ic: '💎' }, { n: 'Leyenda', t: 2500, ic: '👑' }];
 // premio de fin de temporada según la liga más alta a la que llegaste (los marcos de liga se quedan para siempre)
 const LEAGUE_PRIZE = [{ c: 100 }, { box: 'azul' }, { box: 'roja', sf: 'l-oro' }, { box: 'dorada', sf: 'l-diamante' }, { box: 'arcoiris', sf: 'l-leyenda' }];
+// premio la primera vez que subes a cada liga en la temporada: rota cada mes
+const LEAGUE_UP = [null, [{ c: 100 }, { c: 150 }, { box: 'normal' }], [{ box: 'azul' }, { c: 300 }, { box: 'rand' }], [{ box: 'roja' }, { c: 500 }, { box: 'min:azul' }], [{ box: 'dorada' }, { box: 'min:roja' }, { c: 1000 }]];
+const upPrize = i => LEAGUE_UP[i][new Date().getMonth() % 3];
 const leagueOf = tr => { let i = 0; LEAGUES.forEach((L, j) => { if (tr >= L.t) i = j; }); return i; };
 const TROPHY = { win: 30, loss: -20 };
 function giveReward(r) {
@@ -2496,7 +2500,7 @@ function giveReward(r) {
   if (r.sf) { giveSF(r.sf); out.push(SFRAMES[r.sf][0]); }
   return out.join(' + ');
 }
-const rewardTxt = r => [r.c && r.c + ' 🪙', r.box && DRAFT_PNAME[r.box], r.sf && SFRAMES[r.sf][0]].filter(Boolean).join(' + ');
+const rewardTxt = r => [r.c && r.c + ' <img class="pcoin" src="assets/moneda.webp" alt="">', r.box && DRAFT_PNAME[r.box], r.sf && SFRAMES[r.sf][0]].filter(Boolean).join(' + ');
 function seasonCheck() {   // cambio de mes: premio de la liga, se bajan los trofeos y empieza un pase nuevo
   const k = seasonKey(); if (PROG.season && PROG.season.k === k) return;
   const old = PROG.season; PROG.season = { k, best: PROG.trophies || 0 };
@@ -2513,8 +2517,9 @@ function ladderResult(won) {   // trofeos: SOLO en el modo Clasificatoria (parti
   seasonCheck();
   const d = won ? TROPHY.win : TROPHY.loss;
   const before = leagueOf(PROG.trophies || 0); PROG.trophies = Math.max(0, (PROG.trophies || 0) + d); PROG.season.best = Math.max(PROG.season.best || 0, PROG.trophies);
-  const after = leagueOf(PROG.trophies); saveProg(); renderLeagueBtn();
-  return `🏆 ${d > 0 ? '+' : ''}${d} trofeos (${PROG.trophies})${after > before ? ` · ¡Subes a ${LEAGUES[after].ic} ${LEAGUES[after].n}!` : after < before ? ` · Bajas a ${LEAGUES[after].n}` : ''}`;
+  const after = leagueOf(PROG.trophies); let up = '', S = PROG.season; if (after > (S.rew || 0)) { for (let i = (S.rew || 0) + 1; i <= after; i++) up += ' · 🎁 ' + giveReward(upPrize(i)); S.rew = after; }
+  saveProg(); renderLeagueBtn();
+  return `🏆 ${d > 0 ? '+' : ''}${d} trofeos (${PROG.trophies})${up}${after > before ? ` · ¡Subes a ${LEAGUES[after].ic} ${LEAGUES[after].n}!` : after < before ? ` · Bajas a ${LEAGUES[after].n}` : ''}`;
 }
 function renderLeagueBtn() { const b = $('#homeLeague'); if (!b) return; const L = LEAGUES[leagueOf(PROG.trophies || 0)]; b.innerHTML = `${L.ic}<small>${L.n}</small>`; }
 function openLeagues() {
@@ -2523,7 +2528,7 @@ function openLeagues() {
   const el = document.createElement('div'); el.className = 'overlay misbox lgbox';
   el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Ligas</h2>
     <p class="lgnow o">${LEAGUES[cur].ic} ${LEAGUES[cur].n} · 🏆 ${tr}</p><p class="lgsub">La temporada acaba en ${seasonLeft()} día${seasonLeft() === 1 ? '' : 's'}. Los trofeos solo se ganan en el modo <b>Clasificatoria</b>: ganar da +${TROPHY.win} y perder quita ${-TROPHY.loss}.</p>
-    ${LEAGUES.map((L, i) => { const nx = LEAGUES[i + 1]; return `<div class="lgrow${i === cur ? ' on' : ''}${i <= best ? ' got' : ''}"><span class="lgic">${L.ic}</span><div><b class="o">${L.n}</b><small>${L.t}${nx ? '–' + (nx.t - 1) : '+'} trofeos · premio: ${rewardTxt(LEAGUE_PRIZE[i])}</small></div></div>`; }).join('')}
+    ${LEAGUES.map((L, i) => { const nx = LEAGUES[i + 1]; return `<div class="lgrow${i === cur ? ' on' : ''}${i <= best ? ' got' : ''}"><span class="lgic">${L.ic}</span><div><b class="o">${L.n}</b><small>${L.t}${nx ? '–' + (nx.t - 1) : '+'} trofeos · premio de fin de mes: ${rewardTxt(LEAGUE_PRIZE[i])}${i ? `<br>Al subir (este mes): ${i <= (PROG.season.rew || 0) ? '✓ ' : ''}${rewardTxt(upPrize(i))}` : ''}</small></div></div>`; }).join('')}
     <p class="lgsub">Al acabar el mes recibes el premio de la liga más alta a la que hayas llegado y, si tienes más de 800 trofeos, pierdes la mitad de lo que pase de 800.</p></div>`;
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
   document.body.appendChild(el);
@@ -2533,7 +2538,8 @@ const PASS_LV = 30, PASS_STEP = 100, PASS_PRICE = 1000, PASS_XP = { win: 30, los
 // gratis: 10 monedas cada nivel y cada 5 niveles un sobre, alternando «al azar» y «mínimo azul»
 const passFree = L => L % 5 === 0 ? { c: 10, box: L % 10 === 5 ? 'rand' : 'min:azul' } : { c: 10 };
 // élite: cada 5 niveles alterna «mínimo azul» y «mínimo rojo»; el 30, mínimo dorado (90 % dorado, 10 % arcoíris) + marco Élite
-const passElite = L => L === 30 ? { box: 'min:dorada', sf: 'p-elite' } : L % 5 === 0 ? { box: L % 10 === 5 ? 'min:azul' : 'min:roja', ...(L === 15 ? { sf: 'p-temp' } : {}) } : { c: 60 };
+const passElite = L => L === 30 ? { c: 60, box: 'min:dorada', sf: 'p-elite' } : L % 5 === 0 ? { c: 60, box: L % 10 === 5 ? 'min:azul' : 'min:roja', ...(L === 15 ? { sf: 'p-temp' } : {}) } : { c: 60 };
+const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).reduce((a, b) => a + b, 0), passBoxes = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).box ? 1 : 0).reduce((a, b) => a + b, 0);
 function passGet() { const k = seasonKey(); if (!PROG.pass || PROG.pass.k !== k) { PROG.pass = { k, xp: 0, elite: false, f: [], e: [] }; } return PROG.pass; }
 const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
 function passXp(n) { const P = passGet(), b = passLv(); P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
@@ -2545,6 +2551,7 @@ function openPass() {
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Pase de temporada</h2>
       <p class="lgsub">Nivel <b>${L}</b> de ${PASS_LV}${L < PASS_LV ? ` · ${x}/${PASS_STEP} XP` : ' · ¡completo!'} · acaba en ${seasonLeft()} días<br>XP: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis}, semanal +${PASS_XP.wmis}</p>
       <div class="psbar"><i style="width:${L >= PASS_LV ? 100 : x / PASS_STEP * 100}%"></i></div>
+      <p class="lgsub">Si lo completas: <b>Gratis</b> ${passSum(passFree)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passFree)} sobres · <b>Élite</b> ${passSum(passElite)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passElite)} sobres + 2 marcos</p>
       ${P.elite ? '<p class="lgnow o">⭐ Tienes el pase Élite</p>' : `<button class="btn gold" id="psBuy">⭐ Comprar Élite · ${PASS_PRICE} 🪙</button>`}
       <div class="pshead"><span>Nv.</span><span>Gratis</span><span>⭐ Élite</span></div>
       <div class="pslist">${Array.from({ length: PASS_LV }, (_, i) => i + 1).map(n => {
@@ -2560,6 +2567,82 @@ function openPass() {
 $('#homePass').onclick = () => { initAudio(); openPass(); };
 $('#homeLeague').onclick = () => { initAudio(); openLeagues(); };
 setTimeout(() => { seasonCheck(); renderLeagueBtn(); renderPassBadge(); }, 0);
+
+/* ---------- CREACIÓN DE MAPAS: montas los dos equipos y ves quién gana (una sola pelea, sin premios) ---------- */
+function openMapEditor() {
+  document.querySelectorAll('.overlay.mapbox').forEach(x => x.remove());
+  const S = G.mapSpec || { p: [{ t: deckTypes()[0] || 'bushi', s: 1, l: 1 }], e: [{ t: 'orion', s: 1, l: 3 }] }; G.mapSpec = S;
+  const el = document.createElement('div'); el.className = 'overlay mapbox';
+  const opts = sel => Object.keys(CHARS).map(t => `<option value="${t}"${t === sel ? ' selected' : ''}>${CHARS[t].name}</option>`).join('');
+  const num = (n, sel, pre) => Array.from({ length: n }, (_, i) => `<option value="${i + 1}"${i + 1 === sel ? ' selected' : ''}>${pre}${i + 1}</option>`).join('');
+  const draw = () => {
+    const side = (k, title) => `<h3 class="sub o">${title}</h3>` + S[k].map((o, i) => `<div class="maprow" data-k="${k}" data-i="${i}"><select data-f="t">${opts(o.t)}</select><select data-f="s">${num(3, o.s, '★')}</select><select data-f="l">${num(10, o.l, 'Nv ')}</select><button class="mapdel" aria-label="Quitar">✕</button></div>`).join('') + (S[k].length < 6 ? `<button class="btn blue mapadd" data-k="${k}">+ Añadir</button>` : '');
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Creación de mapas</h2><p class="mdtx small">★ = estrellas · Nv = nivel de la carta. Hasta 6 por equipo. No da premios ni trofeos.</p>${side('p', 'Tu equipo')}${side('e', 'Rival')}<button class="btn green" id="mapGo">⚔️ Luchar</button></div>`;
+    el.querySelector('.mdx').onclick = () => el.remove();
+    el.querySelectorAll('.maprow select').forEach(se => se.onchange = () => { const r = se.closest('.maprow'), o = S[r.dataset.k][+r.dataset.i], f = se.dataset.f; o[f] = f === 't' ? se.value : +se.value; });
+    el.querySelectorAll('.mapdel').forEach(b => b.onclick = () => { const r = b.closest('.maprow'), l = S[r.dataset.k]; if (l.length < 2) return sfx.no(); sfx.click(); l.splice(+r.dataset.i, 1); draw(); });
+    el.querySelectorAll('.mapadd').forEach(b => b.onclick = () => { sfx.click(); S[b.dataset.k].push({ t: 'bushi', s: 1, l: 1 }); draw(); });
+    el.querySelector('#mapGo').onclick = () => { initAudio(); sfx.click(); el.remove(); sandboxPlay(JSON.parse(JSON.stringify(S))); };
+  };
+  draw(); document.body.appendChild(el);
+}
+function sandboxPlay(spec) { G.sandbox = spec; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0; G.rule = ''; closeModes(); show('battle'); newMatch(); }
+/* ---------- MENÚ (☰): historial de tus últimas partidas y estadísticas de todos ---------- */
+const MODE_LBL = { entreno: 'Entreno', torneo: 'Torneo', jefe: 'Jefe', amistoso: 'Amistoso', online: 'Clasificatoria', draft: 'Draft' };
+function openMenuPanel(tab = 'hist') {
+  sfx.click(); document.querySelectorAll('.overlay.menubox').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'overlay misbox menubox';
+  const draw = () => {
+    const H = PROG.hist || [];
+    const hist = H.length ? H.map((r, i) => { const d = new Date(r.when); return `<div class="hrow ${r.win ? 'w' : 'l'}"><div><b class="o">${r.win ? 'Victoria' : 'Derrota'}${r.score ? ' ' + r.score[0] + '-' + r.score[1] : ''}</b><small>vs ${(r.opp && r.opp.name) || '?'} · ${MODE_LBL[r.mode] || r.mode || ''} · ${d.toLocaleDateString('es')} ${d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</small></div><button class="btn green hview" data-i="${i}">🎬</button><button class="btn blue hsend" data-i="${i}">📤</button></div>`; }).join('') : '<p class="mdtx small">Aún no hay partidas guardadas. Juega una y aparecerá aquí.</p>';
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Menú</h2><div class="rktabs" id="mnTabs"><button data-k="hist" class="${tab === 'hist' ? 'on' : ''}">🕘 Historial</button><button data-k="glob" class="${tab === 'glob' ? 'on' : ''}">🌍 Global</button></div><div id="mnBody">${tab === 'hist' ? hist : '<p class="mdtx small">Cargando…</p>'}</div></div>`;
+    el.querySelector('.mdx').onclick = () => el.remove();
+    el.querySelectorAll('#mnTabs button').forEach(b => b.onclick = () => { sfx.click(); tab = b.dataset.k; draw(); });
+    el.querySelectorAll('.hview').forEach(b => b.onclick = () => { sfx.click(); el.remove(); watchStart(PROG.hist[+b.dataset.i], false); });
+    el.querySelectorAll('.hsend').forEach(b => b.onclick = () => { sfx.click(); shareReplay(PROG.hist[+b.dataset.i]); });
+    if (tab === 'glob') globHtml().then(h => { const bd = el.querySelector('#mnBody'); if (bd && tab === 'glob') bd.innerHTML = h; });
+  };
+  draw(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
+}
+async function globHtml() {
+  try {
+    const s = await api('statGet'), ids = Object.keys(s.uses || {}).filter(t => CHARS[t]);
+    if (!ids.length) return '<p class="mdtx small">Aún no hay datos esta semana.</p>';
+    const rate = t => Math.round(100 * (s.wins[t] || 0) / s.uses[t]), top = ids.slice().sort((a, b) => s.uses[b] - s.uses[a]).slice(0, 5);
+    const best = ids.filter(t => s.uses[t] >= Math.max(3, s.games * .02)).sort((a, b) => rate(b) - rate(a)).slice(0, 5);
+    const row = (t, txt) => `<div class="grow"><img src="${src(t, 'pose')}" alt=""><b class="o">${CHARS[t].name}</b><small>${txt}</small></div>`;
+    return `<p class="mdtx small">Esta semana · ${s.games} partidas de todos los jugadores</p><h3 class="sub o">Más usados</h3>${top.map(t => row(t, s.uses[t] + ' partidas')).join('')}<h3 class="sub o">Más victoriosos</h3>${best.map(t => row(t, rate(t) + ' % de victorias')).join('') || '<p class="mdtx small">Faltan partidas</p>'}`;
+  } catch (e) { return '<p class="mdtx small">No se pudo cargar</p>'; }
+}
+$('#homeMenu').onclick = () => { initAudio(); openMenuPanel(); };
+function openMyStats() {
+  sfx.click(); document.querySelectorAll('.overlay.statbox').forEach(x => x.remove());
+  const g = PROG.games || 0, w = PROG.gwins || 0, tr = PROG.trophies || 0, L = LEAGUES[leagueOf(tr)], B = bossWeek();
+  const top = Object.entries(PROG.plays || {}).filter(([t]) => CHARS[t]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const el = document.createElement('div'); el.className = 'overlay misbox statbox';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Tus estadísticas</h2>
+    <div class="stgrid"><div><b class="o">${g}</b><small>Partidas</small></div><div><b class="o">${g ? Math.round(100 * w / g) : 0} %</b><small>Victorias</small></div><div><b class="o">${PROG.bestStreak || 0}</b><small>Mejor racha</small></div><div><b class="o">${L.ic} ${tr}</b><small>${L.n}</small></div><div><b class="o">${B.best} %</b><small>Mejor jefe</small></div><div><b class="o">${Object.keys(PROG.plays || {}).length}</b><small>Personajes usados</small></div></div>
+    <h3 class="sub o">Más usados</h3>${top.length ? top.map(([t, n]) => `<div class="grow"><img src="${src(t, 'pose')}" alt=""><b class="o">${CHARS[t].name}</b><small>${n} partidas</small></div>`).join('') : '<p class="mdtx small">Juega para ver tus favoritos.</p>'}</div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
+}
+$('#pfStats').onclick = openMyStats;
+document.querySelectorAll('#frTabs button').forEach(b => b.onclick = () => { sfx.click(); document.querySelectorAll('#frTabs button').forEach(x => x.classList.toggle('on', x === b)); $('#frMain').classList.toggle('hide', b.dataset.k === 'clubs'); $('#clubsBox').classList.toggle('hide', b.dataset.k !== 'clubs'); });
+function sandboxBegin() {
+  const S = G.sandbox; document.body.classList.add('watching');
+  for (const u of units.slice()) removeUnit(u);
+  const PC = [[2, 2], [1, 3], [3, 3], [0, 3], [4, 3], [2, 1]];
+  S.p.forEach((o, i) => createUnit(o.t, 'p', PC[i][0], PC[i][1], o.s, { cardLv: o.l }));
+  S.e.forEach((o, i) => createUnit(o.t, 'e', PC[i][0], ROWS - 1 - PC[i][1], o.s, { cardLv: o.l }));
+  G.round = 1; $('#roundLbl').textContent = '🗺️ Mapa'; G.state = 'plan'; renderHud();
+  setTimeout(() => beginCombat(), 900);
+}
+function sandboxEnd(cw) {
+  G.state = 'result';
+  setTimeout(() => {
+    G.state = 'end'; $('#endTitle').textContent = cw === 'p' ? '¡GANA TU EQUIPO!' : 'GANA EL RIVAL'; $('#endScore').textContent = '🗺️ Creación de mapas';
+    $('#endPack').classList.add('hide'); $('#endRep').classList.add('hide'); $('#again').classList.remove('hide'); $('#again').textContent = 'Repetir'; $('#end').classList.remove('hide');
+  }, 1800);
+}
 
 /* ---------- DRAFT: pagas la entrada, eliges 6 veces 1 carta de 3 (de todos los personajes, a nivel 5) y juegas hasta 5 partidas.
    Pierdes una y se acaba. Cuantas más ganes, mejor sobre… y más fuerte el rival. ---------- */
@@ -2580,7 +2663,7 @@ function draftResult(won) {
 function draftPlay() {   // siguiente partida del draft (si sales a mitad, cuenta como perdida)
   const d = PROG.draft; if (!d) return;
   d.out = true; saveProg(); closeModes();
-  G.draft = d.w + 1; G.tut = null; G.tor = 0; G.boss = false;
+  G.draft = d.w + 1; G.tut = null; G.tor = 0; G.boss = false; G.rule = '';
   const pool = TYPES.slice().sort(() => Math.random() - .5); G.draftBot = pool.slice(0, DECK_MAX);
   sfx.click(); show('battle'); newMatch();
 }
@@ -2732,7 +2815,12 @@ function renderInstall() {
   const b = $('#appInst'); if (b) b.onclick = async () => { sfx.click(); installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { } installEvt = null; renderInstall(); };
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n6', title: '¡Novedades en GREVOS!', items: [
+const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
+  ['🟦', 'Modos en cuadrados', 'Cada modo enseña su información: fases del torneo, daño al jefe, tu liga…'],
+  ['🗺️', 'Creación de mapas', 'Monta tu equipo y el del bot y mira quién gana.'],
+  ['🕘', 'Historial y estadísticas', 'El botón ☰ del inicio guarda tus últimas partidas y las estadísticas globales. En tu perfil, tus estadísticas.'],
+  ['🎲', 'Amistoso con reglas', 'Elige reglas al crear la sala (cuerpo a cuerpo, francotiradores, súper cargada, gigantes).'],
+  ['🛡️', 'Clubs', 'Nueva pestaña en Amigos (en mantenimiento). Si un amigo juega, puedes invitarle o verle.'],
   ['📖', 'Modo historia', 'Lleva a los 3 personajes de un trío a nivel 8 y desbloqueas su historia (ahora en mantenimiento). '],
   ['🏆', 'Ligas', 'Gana trofeos y sube de Bronce a Leyenda. Cada mes, premio según tu liga (¡con marcos exclusivos!).'],
   ['🎟️', 'Pase de temporada', '30 niveles con premios. Ganas XP jugando y con las misiones. El pase Élite da premios extra.'],
@@ -2805,7 +2893,7 @@ const bossUsedToday = () => !(isDevAcc() && !PROG.devNormal) && bossWeek().day =
 const bossTierOf = pct => BOSS_TIERS.findIndex(t => pct >= t.at);   // índice (0 = el mejor) o -1
 function bossEnd(boss) {
   const pct = boss ? clamp(Math.floor((1 - Math.max(0, boss.hp) / boss.maxHp) * 100), 0, 100) : 0, B = bossWeek(), ti = bossTierOf(pct);
-  B.tries++; B.best = Math.max(B.best, pct);
+  B.tries++; B.best = Math.max(B.best, pct); if (B.dk !== dayKey()) { B.dk = dayKey(); B.today = 0; } B.today = Math.max(B.today, pct);
   let txt = '';
   if (ti >= 0 && (B.tier < 0 || ti < B.tier)) {   // premio nuevo de esta semana
     const T = BOSS_TIERS[ti]; B.tier = ti;
@@ -2827,24 +2915,61 @@ function renderBoss() {
   b.textContent = `${CHARS[bossType()].name} nivel ${BOSS_LV} · ${bossUsedToday() ? 'intento de hoy usado' : '1 intento hoy'} · tu mejor: ${B.best}% · nuevo jefe en ${dd} d ${h} h`;
 }
 /* ---------- Ventana de modos de juego ---------- */
-function openModes() {
-  $('#modes').classList.remove('hide'); renderTorneo(); renderBoss();
-  document.querySelectorAll('#modes .mdopt').forEach(b => b.classList.toggle('on', b.dataset.m === (G.mode || 'entreno')));
-  $('#mdFriend').classList.toggle('hide', G.mode !== 'amistoso'); modesMsg('');
-  if (G.mode === 'amistoso') { renderModesOnline(); probeFriends(); }
+const MODE_NAME = { entreno: 'Entrenamiento', torneo: 'Torneo diario', jefe: 'Jefe semanal', draft: 'Draft', online: 'Clasificatoria', amistoso: 'Amistoso', historia: 'Modo historia', mapas: 'Creación de mapas' };
+const RULES = { '': ['Partida normal', 'Sin cambios'], cuerpo: ['Cuerpo a cuerpo', 'Todos con alcance 1'], tirador: ['Francotiradores', 'Todos con +2 de alcance'], supercarga: ['Súper cargada', 'Todos empiezan cada ronda con la súper lista'], gigantes: ['Gigantes', 'Todos con el doble de vida'] };
+function openModes(m) {
+  $('#modes').classList.remove('hide'); modesMsg('');
+  document.querySelectorAll('#modes .mdtile').forEach(b => b.classList.toggle('on', b.dataset.m === (G.mode || 'entreno')));
+  if (m) showModeInfo(m); else showModeGrid();
+}
+function showModeGrid() { $('#mdGrid').classList.remove('hide'); $('#mdInfo').classList.add('hide'); $('#mdTitle').textContent = 'Modos de juego'; $('#mdFriend').classList.add('hide'); modesMsg(''); }
+function showModeInfo(m) {
+  $('#mdGrid').classList.add('hide'); $('#mdInfo').classList.remove('hide'); $('#mdTitle').textContent = MODE_NAME[m];
+  $('#mdInfoBody').innerHTML = modeInfoHtml(m);
+  const pick = $('#mdPick'); pick.dataset.m = m; pick.classList.toggle('hide', m === 'amistoso');
+  pick.textContent = m === 'historia' ? '📖 Abrir historias' : m === 'mapas' ? '🗺️ Crear partida' : G.mode === m ? '✓ Modo elegido: volver' : 'Elegir este modo';
+  if (m === 'amistoso') { setMode('amistoso'); $('#mdFriend').classList.remove('hide'); renderModesOnline(); probeFriends(); } else $('#mdFriend').classList.add('hide');
+}
+function modeInfoHtml(m) {
+  const coin = '<img class="pcoin" src="assets/moneda.webp" alt="">';
+  if (m === 'entreno') return '<p class="mdtx">Partidas contra bots para practicar. No dan sobres ni trofeos.</p>';
+  if (m === 'torneo') {
+    const f = torFase(), out = torOut(), d = new Date(), ms = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, h = Math.floor(ms / 36e5), mi = Math.floor(ms / 6e4) % 60, won = Math.min(5, f - 1);
+    return `<p class="mdtx">Tienes <b>una sola vida</b> al día: 5 fases contra bots cada vez más fuertes. Ganadas hoy: <b>${won} de 5</b>.</p>
+      <div class="tphases">${TOR_LV.map((lv, i) => { const st = i < won ? 'done' : i === won ? (out ? 'lost' : 'now') : ''; return `<div class="tph ${st}"><b class="o">${st === 'done' ? '✓' : st === 'lost' ? '✗' : i + 1}</b><small>Nv ${[].concat(lv).join('-')}</small></div>`; }).join('')}</div>
+      <p class="mdtx small">${out && f <= 5 ? 'Has gastado tu vida de hoy.' : f > 5 ? '¡Torneo completado!' : 'Siguiente: fase ' + f + '.'} Se reinicia en ${h} h ${mi} min.</p>`;
+  }
+  if (m === 'jefe') {
+    const B = bossWeek(), td = B.dk === dayKey() ? B.today || 0 : 0, bar = v => `<div class="bbar"><i style="width:${v}%"></i>${BOSS_TIERS.map(t => `<u style="left:${t.at}%"></u>`).join('')}</div>`;
+    return `<div class="bossrow"><img src="${src(bossType(), 'pose')}" alt=""><div><b class="o">${CHARS[bossType()].name}</b><small>Nivel ${BOSS_LV} · ${bossUsedToday() ? 'intento de hoy usado' : '1 intento hoy'}</small></div></div>
+      <p class="mdtx small">Daño de hoy: <b>${td} %</b></p>${bar(td)}<p class="mdtx small">Mejor de la semana: <b>${B.best} %</b></p>${bar(B.best)}<p class="mdtx small">Premios al 25, 50, 75 y 100 %. Jefe nuevo cada lunes.</p>`;
+  }
+  if (m === 'draft') {
+    const d = PROG.draft;
+    return (d ? `<p class="mdtx">Draft en curso: <b>${d.w} de 5</b> victorias.</p><p class="mdtx">${d.out ? '💔 <b>Vida gastada</b>: ya perdiste o saliste.' : '❤️ <b>Vida intacta</b>: si pierdes, se acaba.'}</p>`
+      : `<p class="mdtx">Entrada <b>${DRAFT_COST}</b> ${coin}. Eliges 6 cartas entre 3 al azar y juegas hasta 5 partidas con <b>una sola vida</b>. Cuantas más ganes, mejor sobre.</p>`);
+  }
+  if (m === 'online') {
+    const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1], pct = N ? Math.round((tr - L.t) / (N.t - L.t) * 100) : 100;
+    return `<div class="lgnow o">${L.ic} ${L.n} · 🏆 ${tr}</div><div class="bbar"><i style="width:${pct}%"></i></div><p class="mdtx small">${N ? `Te faltan <b>${N.t - tr}</b> trofeos para ${N.ic} ${N.n}` : '¡Liga máxima!'}</p><p class="mdtx">Partidas en directo contra otros jugadores: ganas +${TROPHY.win} 🏆 y un sobre; pierdes ${-TROPHY.loss} 🏆.</p>`;
+  }
+  if (m === 'amistoso') return '<p class="mdtx">Juega con un amigo. Crea una sala con las reglas que quieras y pásale el código, o únete con el suyo.</p>';
+  if (m === 'historia') return '<p class="mdtx">Cada trío tiene su historia, con unos 10 niveles. <b>En mantenimiento.</b></p><p class="mdtx small">📓 Diario del trío: se irá rellenando al avanzar la historia.</p>';
+  return '<p class="mdtx">Monta tu equipo y el del bot (por ejemplo, un Orión nivel 3 contra tu carta) y mira quién gana. Sirve para probar. No da premios ni trofeos.</p>';
 }
 function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
   $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : m === 'jefe' ? '<span>👹</span><small>Jefe</small>' : m === 'online' ? '<span>🏆</span><small>Clasificatoria</small>' : m === 'draft' ? '<span>🃏</span><small>Draft</small>' : '<span>🤖</span><small>Entreno</small>';
-  document.querySelectorAll('#modes .mdopt').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  $('#mdFriend').classList.toggle('hide', m !== 'amistoso');
-  if (m === 'amistoso' && !$('#modes').classList.contains('hide')) { renderModesOnline(); probeFriends(); }
+  document.querySelectorAll('#modes .mdtile').forEach(b => b.classList.toggle('on', b.dataset.m === m));
 }
 $('#goModes').onclick = () => { initAudio(); sfx.click(); openModes(); };
 $('#mdClose').onclick = () => { sfx.click(); closeModes(); };
-document.querySelectorAll('#modes .mdopt').forEach(b => b.onclick = () => { sfx.click(); setMode(b.dataset.m); if (b.dataset.m !== 'amistoso') closeModes(); });
+document.querySelectorAll('#modes .mdtile').forEach(b => b.onclick = () => { sfx.click(); showModeInfo(b.dataset.m); });
+$('#mdBack').onclick = () => { sfx.click(); showModeGrid(); };
+$('#mdPick').onclick = () => { sfx.click(); const m = $('#mdPick').dataset.m; if (m === 'historia') { closeModes(); return openStoryList(); } if (m === 'mapas') { closeModes(); return openMapEditor(); } setMode(m); closeModes(); };
+$('#mdRule').innerHTML = Object.entries(RULES).map(([k, [n, d]]) => `<option value="${k}">${n} — ${d}</option>`).join('');
 $('#mdCreate').onclick = () => { sfx.click(); friendlyCreate(); };
 $('#mdJoin').onclick = () => { sfx.click(); friendlyJoin($('#mdCode').value); };
 $('#mdCode').addEventListener('keydown', e => { if (e.key === 'Enter') friendlyJoin(e.target.value); });
@@ -2903,6 +3028,7 @@ function beginCombat0() {
     else if (u.type === 'ayew') { u.setNext = true; u.hold = .6; schedule(.15, () => serveBalls(u)); }
     else if (u.type === 'paira') { u.batAs = (L >= 3 ? PAIRA_MIN : u.def.as) * PACE; u.as = u.batAs; u.batSide = -1; u.hold = .3; schedule(.1, () => paireSlide(u)); }
   }
+  if (G.rule === 'supercarga') for (const u of units) u.energy = 100;
   G.state = 'fight'; renderHud();
 }
 // se mueven SOLO en vertical y horizontal, de casilla en casilla (nunca en diagonal)
@@ -4139,6 +4265,7 @@ function combatStep(dt) {
 }
 function endRound(cw) {
   if (G.watch) return watchRoundEnd(cw);
+  if (G.sandbox) return sandboxEnd(cw);
   if (G.boss) { const b = units.find(u => u.boss); G.state = 'result'; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; banner(b && b.hp <= 0 ? '¡Jefe derrotado!' : '¡Fin del ataque!', b && b.hp <= 0 ? 'win' : 'lose'); (b && b.hp <= 0 ? sfx.win : sfx.lose)(); for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1; missionEvent('play', 1); later(2000, () => bossEnd(b)); return; }
   if (G.tut === 'guided') cw = 'p';   // tutorial: siempre ganas
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
@@ -4172,6 +4299,7 @@ function endMatch(w) {
   $('#endTitle').textContent = w === 'p' ? '¡VICTORIA!' : 'DERROTA'; $('#endTitle').style.color = w === 'p' ? '#ffd84a' : '#ff9a9a';
   $('#endScore').textContent = `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide');
   for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1;   // personajes con los que has jugado esta batalla
+  if (!G.tut) { PROG.games = (PROG.games || 0) + 1; if (w === 'p') PROG.gwins = (PROG.gwins || 0) + 1; if (PROG.account) api('statPush', { chars: [...(G.used || [])], won: w === 'p' }).catch(() => { }); }
   saveReplay(w);
   missionEvent('play', 1); if (w === 'p') { missionEvent('win', 1); for (const t of (G.used || [])) missionEvent('with', 1, t); }
   if (!NET.on) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
@@ -4201,7 +4329,7 @@ function endMatch(w) {
     if ($('#endPack').classList.contains('hide')) { $('#endPack').innerHTML = ''; $('#endPack').classList.remove('hide'); }
     $('#endPack').insertAdjacentHTML('beforeend', html);
   }
-  showDevStats(); $('#endRep').classList.toggle('hide', !PROG.lastRep || !!G.tut);
+  showDevStats(); $('#endRep').classList.toggle('hide', !(PROG.hist || []).length || !!G.tut);
   if (friendly) { NET.ending = true; netSend({ t: 'fin' }); const pr = NET.peer; setTimeout(() => { if (NET.peer === pr) netClose(false); }, 8000); }   // se cierra unos segundos después: el amigo puede ir un pelín por detrás
 }
 function stopMatch() {
@@ -4233,7 +4361,8 @@ function newMatch() {
   else if (G.boss) { G.aiAva = bossType(); G.aiFrame = ''; $('#avaE').innerHTML = avatarHtml(G.aiAva, G.aiFrame); }
   else { const fv = pick(['', 'bronce', 'plata', 'oro', 'diamante', 'nombre']); G.aiAva = pick(TYPES); G.aiFrame = fv ? G.aiAva + ':' + fv : ''; $('#avaE').innerHTML = avatarHtml(G.aiAva, G.aiFrame); }
   setMirror(false); simRng = null;
-  layout(); showVersus(() => startRound());
+  layout(); if (G.sandbox) return sandboxBegin();
+  showVersus(() => startRound());
 }
 /* Pantalla VS antes de la partida: dividida en diagonal, azul (tú) y rojo (rival), con foto/marco, nombre, copas, maestría y clan. 3 s */
 function showVersus(done) {
@@ -4587,7 +4716,8 @@ const TUT_A = () => [
   { sel: '#homeMis', text: 'Aquí están tus <b>misiones</b>: 3 cada día (50 monedas cada una) y 3 cada semana (una caja cada una). Además, tu <b>primera victoria del día</b> da 100 monedas.' },
   { sel: '#homePass', text: 'Este es el <b>pase de temporada</b> 🎟️: jugando y haciendo misiones ganas XP y subes de nivel (hasta 30) para llevarte premios. Con el pase <b>Élite</b> (1000 monedas) hay premios extra.' },
   { sel: '#homeLeague', text: 'Y esta es tu <b>liga</b>. Ganando en la <b>clasificatoria</b> consigues <b>trofeos</b> y subes de Bronce a Plata, Oro, Diamante y Leyenda. Cada mes acaba la temporada y te llevas un premio según la liga a la que llegaste.' },
-  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>: entrenamiento, <b>torneo diario</b>, el <b>jefe semanal</b> (un personaje gigante, un intento al día), la <b>clasificatoria</b> (contra jugadores de verdad: ahí se ganan los <b>trofeos</b>), el <b>draft</b> (eliges cartas al azar y ganas mejor sobre cuantas más partidas ganes) o amistoso con tus amigos. Ahí también puedes volver a ver <b>tu última partida</b> 🎬 o enviársela a un amigo.' },
+  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>. Cada cuadrado te enseña la información de su modo: <b>torneo diario</b>, <b>jefe semanal</b>, <b>draft</b>, <b>clasificatoria</b> (ahí se ganan los trofeos), <b>amistoso</b> con reglas, <b>historia</b> y <b>creación de mapas</b> para probar combinaciones.' },
+  { sel: '#homeMenu', text: 'Las tres rayas ☰ abren tu <b>historial</b> (vuelve a ver tus últimas partidas o envíalas a un amigo) y las <b>estadísticas globales</b>.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
   { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },

@@ -233,9 +233,17 @@ const OPS = {
     await store.write(savePath(u.code), { t: Date.now(), prog }); return { ok: true };
   },
   async mailInfo({ name, token }) { const u = await auth(name, token); return { ok: true, email: u.email || '', ready: mailReady() }; },
+  async statPush({ name, token, chars, won }) {   // estadísticas globales de la semana
+    await auth(name, token); chars = (Array.isArray(chars) ? chars : []).map(String).filter(c => /^[a-z]{2,12}$/.test(c)).slice(0, 6);
+    const path = 'stats/' + weekId() + '.json', s = (await store.read(path)) || { uses: {}, wins: {}, games: 0 };
+    for (const c of chars) { s.uses[c] = (s.uses[c] || 0) + 1; if (won) s.wins[c] = (s.wins[c] || 0) + 1; }
+    s.games++; await store.write(path, s); return { ok: true };
+  },
+  async statGet() { const s = (await store.read('stats/' + weekId() + '.json')) || { uses: {}, wins: {}, games: 0 }; return { ok: true, week: weekId(), ...s }; },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
 
+const weekId = () => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 const normMail = e => { e = String(e || '').trim().toLowerCase(); return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(e) ? e : ''; };
 const mailIdx = e => 'email/' + hash('idx:' + e) + '.json', mailCodePath = e => 'mailcode/' + hash('code:' + e) + '.json', savePath = c => 'save/' + c + '.json';
 const mailReady = () => !!(process.env.RESEND_API_KEY || process.env.BREVO_API_KEY || (process.env.MAIL_TEST && !process.env.VERCEL));

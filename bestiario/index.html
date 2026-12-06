@@ -27,7 +27,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261207b">
+<link rel="stylesheet" href="css/style.css?v=20261207c">
 </head>
 <body>
 <div id="loading">
@@ -88,6 +88,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   <button class="homemis o" id="homeMis" aria-label="Misiones">📜<small>Misiones</small></button>
   <button class="homemis hpass o" id="homePass" aria-label="Pase de temporada">🎟️<small>Pase</small></button>
   <button class="homemis hleague o" id="homeLeague" aria-label="Ligas">🥉<small>Bronce</small></button>
+  <button class="homemis hmenu o" id="homeMenu" aria-label="Menú">☰<small>Historial</small></button>
   <div class="wrap">
     <div class="htop"><h1 class="logo o logo-img"><img src="assets/logo_grevos.webp" alt="GREVOS"></h1></div>
     <div class="hspace"></div>
@@ -150,6 +151,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div class="pflbl l1 o">Copas</div><div class="pflbl l2 o">Racha actual</div><div class="pflbl l3 o">Clan</div><div class="pflbl l4 o">Mejor racha</div>
     <div class="pfav" id="pfFav"></div>
     <button class="btn purple pfcustom" id="pfCustom">🎨 Personalizar</button>
+    <button class="btn blue pfstats" id="pfStats">📊 Estadísticas</button>
   </div>
 </div>
 
@@ -157,6 +159,9 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
 <div id="friends" class="page tabpage hide">
   <div class="wrap">
     <div class="bar"><h2 class="o">Amigos</h2><span class="count" id="frMe"></span></div>
+    <div class="rktabs frtabs" id="frTabs"><button data-k="fr" class="on">👥 Amigos</button><button data-k="clubs">🛡️ Clubs</button></div>
+    <div id="clubsBox" class="setbox hide"><div class="stmaint o">🚧 En mantenimiento 🚧</div><p class="mdtx small">Pronto podrás crear un club o unirte a uno con tus amigos.</p></div>
+    <div id="frMain">
     <div class="setbox frinv"><input id="frName" maxlength="12" placeholder="Código de tu amigo (sin #)" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase"><button class="btn green" id="frInvite">Buscar</button></div>
     <p class="frmsg" id="frMsg"></p>
     <div id="frFound"></div>
@@ -164,6 +169,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div class="rkhead"><h3 class="sub o">Ranking</h3><div class="rktabs" id="rkTabs"><button data-k="tor" class="on">🏆 Torneo de hoy</button><button data-k="boss">👹 Jefe semanal</button></div></div><div class="setbox" id="rkList"></div>
     <h3 class="sub o">Tus amigos</h3><div class="setbox" id="frList"></div>
     <div id="frSentBox"><h3 class="sub o">Invitaciones enviadas</h3><div class="setbox" id="frSent"></div></div>
+    </div>
   </div>
 </div>
 
@@ -233,21 +239,25 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
 <div id="modes" class="overlay hide">
   <div class="mdbox">
     <button class="mdx" id="mdClose" aria-label="Cerrar">✕</button>
-    <h2 class="o">Modos de juego</h2>
-    <button class="mdopt" data-m="entreno"><span class="mdic">🤖</span><b class="o">Entrenamiento</b><small>Contra bots</small></button>
-    <button class="mdopt" data-m="torneo"><span class="mdic">🏆</span><b class="o">Torneo diario</b><small>5 fases contra bots cada vez más fuertes</small></button>
-    <button class="mdopt" data-m="jefe"><span class="mdic">👹</span><b class="o">Jefe semanal</b><small>Un personaje gigante a nivel 300</small></button>
-    <button class="mdopt" data-m="draft"><span class="mdic">🃏</span><b class="o">Draft</b><small>Entrada 100. Elige cartas al azar y gana hasta 5 partidas: mejor sobre cuantas más ganes</small></button>
-    <button class="mdopt" data-m="online"><span class="mdic">🏆</span><b class="o">Clasificatoria</b><small>En directo contra otros jugadores. Ganas o pierdes trofeos (y si ganas, un sobre)</small></button>
-    <button class="mdopt" data-m="amistoso"><span class="mdic">🤝</span><b class="o">Amistoso</b><small>Juega con un amigo con un código de sala</small></button>
+    <h2 class="o" id="mdTitle">Modos de juego</h2>
+    <div id="mdGrid" class="mdgrid">
+      <button class="mdtile" data-m="entreno"><span>🤖</span><b class="o">Entreno</b></button>
+      <button class="mdtile" data-m="torneo"><span>🏆</span><b class="o">Torneo diario</b></button>
+      <button class="mdtile" data-m="jefe"><span>👹</span><b class="o">Jefe semanal</b></button>
+      <button class="mdtile" data-m="draft"><span>🃏</span><b class="o">Draft</b></button>
+      <button class="mdtile" data-m="online"><span>🏅</span><b class="o">Clasificatoria</b></button>
+      <button class="mdtile" data-m="amistoso"><span>🤝</span><b class="o">Amistoso</b></button>
+      <button class="mdtile" data-m="historia"><span>📖</span><b class="o">Historia</b></button>
+      <button class="mdtile" data-m="mapas"><span>🗺️</span><b class="o">Creación de mapas</b></button>
+    </div>
+    <div id="mdInfo" class="mdinfo hide"><button class="btn gray mdback" id="mdBack">← Todos los modos</button><div id="mdInfoBody"></div><button class="btn green mdpick" id="mdPick">Elegir este modo</button></div>
     <div id="mdFriend" class="mdfriend hide">
+      <label class="mdrule">Reglas de la partida<select id="mdRule"></select></label>
       <button class="btn green" id="mdCreate">Crear sala</button>
       <div class="mdjoin"><input id="mdCode" maxlength="6" placeholder="Código" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn blue" id="mdJoin">Unirse</button></div>
       <div id="mdRoom" class="mdroom"></div>
       <div id="mdOnline" class="mdonline"></div>
     </div>
-    <button class="btn purple mdrep" id="mdStory">📖 Modo historia</button>
-    <button class="btn blue mdrep" id="mdReplay">🎬 Tu última partida</button>
   </div>
 </div>
 
@@ -274,6 +284,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261207b"></script>
+<script type="module" src="js/game.js?v=20261207c"></script>
 </body>
 </html>
