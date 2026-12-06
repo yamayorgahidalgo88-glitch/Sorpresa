@@ -3540,7 +3540,7 @@ function newMatch() {
   { const k = NET.on && IMG[NET.arena] ? NET.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k]; if (G.screen === 'battle') layout(); }
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
     aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length) || 1 });
-  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut);
+  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor);   // en el torneo no se puede salir (sería perder la vida)
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
   $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : G.tor ? 'Torneo · Fase ' + G.tor : botName());
   // foto y marco junto al nombre: los tuyos, los de tu amigo o, en los bots, una foto normal al azar con un marco al azar
