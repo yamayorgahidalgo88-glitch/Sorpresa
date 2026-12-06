@@ -631,7 +631,13 @@ function rollPack() {
   let r = Math.random() * 100, tier = PACK_TIERS[0];
   for (const T of PACK_TIERS) { if ((r -= T.p) < 0) { tier = T; break; } }
   const force = (PROG.packQ && PROG.packQ.length ? PROG.packQ.shift() : null) || new URLSearchParams(location.search).get('cofre');   // PRUEBAS: ?cofre=azul|roja|dorada|arcoiris fuerza el tipo
-  if (force) tier = PACK_TIERS.find(T => T.id === force) || tier;
+  if (force && force.startsWith('min:')) {   // sobre «mínimo X»: las probabilidades de los peores pasan a X; los mejores siguen igual
+    const k = force.slice(4), mi = PACK_TIERS.findIndex(T => T.id === k);
+    const P = k === 'dorada' ? PACK_TIERS.map(T => T.id === 'dorada' ? 90 : T.id === 'arcoiris' ? 10 : 0)   // mínimo dorado: 90 % dorado, 10 % arcoíris
+      : PACK_TIERS.map((T, i) => i < mi ? 0 : i === mi ? PACK_TIERS.slice(0, mi + 1).reduce((a, x) => a + x.p, 0) : T.p);
+    let q = Math.random() * P.reduce((a, b) => a + b, 0); tier = PACK_TIERS[mi];
+    for (let i = 0; i < PACK_TIERS.length; i++) if ((q -= P[i]) < 0) { tier = PACK_TIERS[i]; break; }
+  } else if (force && force !== 'rand') tier = PACK_TIERS.find(T => T.id === force) || tier;
   const locked = TYPES.filter(t => !owns(t)), items = [];
   // cartas a personajes que tengas (mejor a los que aún no están al máximo)
   const pool = ex => { const o = TYPES.filter(t => owns(t) && !ex.includes(t)), up = o.filter(t => COLLECTION[t].level < MAX_LEVEL); return up.length ? up : o; };
@@ -2524,8 +2530,10 @@ function openLeagues() {
 }
 // PASE DE TEMPORADA: 30 niveles, 100 XP cada uno. Gratis para todos; el Élite (1000 monedas) añade más premios
 const PASS_LV = 30, PASS_STEP = 100, PASS_PRICE = 1000, PASS_XP = { win: 30, loss: 10, mis: 50, wmis: 100 };
-const passFree = L => L === 30 ? { box: 'dorada' } : L % 10 === 0 ? { box: 'roja' } : L % 5 === 0 ? { box: 'azul' } : { c: 40 };
-const passElite = L => L === 30 ? { box: 'arcoiris', sf: 'p-elite' } : L === 15 ? { box: 'dorada', sf: 'p-temp' } : L % 5 === 0 ? { box: 'dorada' } : { c: 60 };
+// gratis: 10 monedas cada nivel y cada 5 niveles un sobre, alternando «al azar» y «mínimo azul»
+const passFree = L => L % 5 === 0 ? { c: 10, box: L % 10 === 5 ? 'rand' : 'min:azul' } : { c: 10 };
+// élite: cada 5 niveles alterna «mínimo azul» y «mínimo rojo»; el 30, mínimo dorado (90 % dorado, 10 % arcoíris) + marco Élite
+const passElite = L => L === 30 ? { box: 'min:dorada', sf: 'p-elite' } : L % 5 === 0 ? { box: L % 10 === 5 ? 'min:azul' : 'min:roja', ...(L === 15 ? { sf: 'p-temp' } : {}) } : { c: 60 };
 function passGet() { const k = seasonKey(); if (!PROG.pass || PROG.pass.k !== k) { PROG.pass = { k, xp: 0, elite: false, f: [], e: [] }; } return PROG.pass; }
 const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
 function passXp(n) { const P = passGet(), b = passLv(); P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
@@ -2557,7 +2565,7 @@ setTimeout(() => { seasonCheck(); renderLeagueBtn(); renderPassBadge(); }, 0);
    Pierdes una y se acaba. Cuantas más ganes, mejor sobre… y más fuerte el rival. ---------- */
 const DRAFT_COST = 100, DRAFT_MY_LV = 5, DRAFT_LV = [3, 5, 6, 8, 10];
 const DRAFT_PRIZE = [null, 'normal', 'azul', 'roja', 'dorada', 'arcoiris'];
-const DRAFT_PNAME = { normal: 'Cofre normal', azul: 'Cofre azul', roja: 'Cofre rojo', dorada: 'Cofre dorado', arcoiris: 'Cofre arcoíris' };
+const DRAFT_PNAME = { normal: 'Cofre normal', azul: 'Cofre azul', roja: 'Cofre rojo', dorada: 'Cofre dorado', arcoiris: 'Cofre arcoíris', rand: 'Cofre al azar', 'min:azul': 'Cofre mín. azul', 'min:roja': 'Cofre mín. rojo', 'min:dorada': 'Cofre mín. dorado' };
 function draftPrize(w) {   // da el sobre que toca por las victorias y cierra el draft
   const t = DRAFT_PRIZE[Math.min(5, w)]; PROG.draft = null;
   if (t) { PROG.packs = (PROG.packs || 0) + 1; PROG.packQ = [...(PROG.packQ || []), t]; precargarSobre(); }
@@ -4497,7 +4505,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { G, stats, autoTile, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
+window.__game = { G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

@@ -10,3 +10,4 @@
 - Mazmorra semanal: idea del usuario, la explicará más tarde.
 - Idea 49: código hecho; falta que el usuario active un proveedor de correo (Brevo o Resend) y ponga la clave en Vercel.
 - Modo historia: el usuario irá describiendo los ~10 niveles de cada trío (ahora en mantenimiento).
+- Historia: el usuario contará la historia de cada trío. Estructura propuesta por él: niveles con solo los 3 del trío, puzles/situaciones; niv. 7, 8 y 9 = jefe uno de los 3 personajes del trío (uno cada nivel); niv. 10 = los 3 juntos como jefes. Nivel de jefes a mi criterio.
