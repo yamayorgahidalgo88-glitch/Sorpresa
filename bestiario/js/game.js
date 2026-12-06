@@ -106,7 +106,7 @@ const CHARS = {
     abilName: 'Traca final', desc: 'Súper (se carga con 7 básicos). Nivel 1: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.',
     lv: ['Cohete azul: alcance 3, 30 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Cohete rojo: alcance 5, 55 de daño cada 1 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Fuego artificial morado: alcance 3, 50 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rebotes). Súper: el siguiente aturde 2 s a todos los que golpee.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  istian: { name: 'Istian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 70, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
+  istian: { name: 'Intian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 70, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
     atkName: 'Tiro de baloncesto', atkDesc: 'lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 70 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.',
     abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Istian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (210).',
     lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 210).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 40. El súper se carga con 6 balones (triple: 120).', 'El balón de fuego del súper hace 240.'],
@@ -1806,8 +1806,10 @@ const hint = t => { $('#hint').textContent = t; };
 function bumpElixir(ok = true) { const e = $('#elixir'); e.className = ''; void e.offsetWidth; e.className = ok ? 'bump' : 'no'; }
 
 function autoTile(tm, type) {
-  const front = FRONT_ROLES.includes(CHARS[type].role);
-  const rows = tm === 'p' ? (front ? [3, 2, 1, 0] : [0, 1, 2, 3]) : (front ? [4, 5, 6, 7] : [7, 6, 5, 4]);
+  const front = FRONT_ROLES.includes(CHARS[type].role), rg = Math.max(1, rangeOf(type, 1));
+  const best = tm === 'p' ? Math.max(0, 4 - rg) : Math.min(7, 3 + rg);   // desde aquí su básico llega a la primera fila del rival
+  const reach = tm === 'p' ? [0, 1, 2, 3].filter(r => r >= best) : [7, 6, 5, 4].filter(r => r <= best);   // de más atrás a más adelante
+  const rows = tm === 'p' ? (front ? [3, 2, 1, 0] : [...reach, ...[3, 2, 1, 0].filter(r => !reach.includes(r))]) : (front ? [4, 5, 6, 7] : [...reach, ...[4, 5, 6, 7].filter(r => !reach.includes(r))]);
   for (const r of rows) for (const c of (tm === 'p' ? [2, 1, 3, 0, 4] : shuffle([0, 1, 2, 3, 4]))) if (!unitAtHome(c, r)) return { c, r };
   return null;
 }
@@ -1904,12 +1906,13 @@ addEventListener('pointermove', e => {
   if (!drag.moved) return;
   if (drag.kind === 'card') {
     $('#ghost').style.transform = `translate(${e.clientX - 45}px,${e.clientY - 80}px)`;
-    hl = { fn: cardValid(G.shop[drag.i]), t: tileAt(e.clientX, e.clientY + 10) };
+    const ty = G.shop[drag.i], ex = team('p').find(u => u.type === ty && !u.summon);
+    hl = { fn: cardValid(ty), t: tileAt(e.clientX, e.clientY + 10), rt: ty, rl: ex ? Math.min(3, ex.level + 1) : 1, ro: ex ? { c: ex.hc, r: ex.hr } : null };   // si mejora a uno del tablero, su alcance desde donde está
   } else {
     const sel = overShop(e.clientY); showSell(sel ? drag.u : null);
     if (sel) { hl = null; return; }
     drag.u.dragG = screenToGrid(e.clientX, e.clientY + 26);
-    hl = { fn: (c, r) => isZone('p', r), t: tileAt(e.clientX, e.clientY + 26) };
+    hl = { fn: (c, r) => isZone('p', r), t: tileAt(e.clientX, e.clientY + 26), rt: drag.u.type, rl: drag.u.level };
   }
 });
 addEventListener('pointerup', e => {
@@ -3351,8 +3354,9 @@ function istBall(u, t, A, fire, hoop = null) {
     upd(p, dt) {
       p.p += dt / IST_FLIGHT; const k = Math.min(1, p.p);
       if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
-      p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k;
-      const top = fire ? 3.2 : 2.6; p.h = .95 + Math.sin(Math.PI * k) * top - k * .45;
+      const kx = fire ? Math.min(1, k / .75) : k;   // la súper: llega encima de la canasta al 75 % y luego cae recta por el aro
+      p.x = ox + (p.tgx - ox) * kx; p.y = oy + (p.tgy - oy) * kx;
+      p.h = fire ? (k < .75 ? .95 + 1.35 * kx + 2.2 * Math.sin(Math.PI * kx) : 2.3 - (k - .75) / .25 * 1.75) : .95 + Math.sin(Math.PI * k) * 2.6 - k * .45;
       if (p.hoop) p.hoop.position.set(p.tgx - 2.5, 1.75, 4 - p.tgy);   // la canasta sigue al rival
       mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.x -= dt * 9;
       if (fire && Math.random() < .9) burstAt(p.x, p.y, p.h, Math.random() < .5 ? '#ffb02a' : '#ff4a1a', 2, { spd: .3, up: .4, life: .4, size: .09, g: 0, glow: true });
@@ -3674,6 +3678,15 @@ function drawBoard() {
     ctx.fillStyle = hv ? (ok ? 'rgba(255,255,180,.5)' : 'rgba(255,60,60,.45)') : 'rgba(255,255,255,.14)';
     quad(c + .04, r + .04, c + .96, r + .96); ctx.fill();
   }
+  if (hl && hl.t && hl.rt && hl.fn(hl.t.c, hl.t.r)) {   // alcance de su básico desde la casilla donde lo vas a soltar
+    const D = CHARS[hl.rt], me = { def: D, range: rangeOf(hl.rt, hl.rl), team: 'p', slid: false, level: hl.rl }, O = hl.ro || hl.t;
+    ctx.fillStyle = 'rgba(255,255,255,.42)'; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2;
+    for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+      if (c === O.c && r === O.r) continue;
+      const ok = hl.rt === 'istian' ? r >= 4 : inRange(me, { c, r }, O.c, O.r);   // Intian: alcance infinito (todo el campo rival)
+      if (ok) { quad(c + .08, r + .08, c + .92, r + .92); ctx.fill(); ctx.stroke(); }
+    }
+  }
   drawGoo(); drawQuakes(); drawMarks();
   // marca de equipo en el suelo, discreta (el color fuerte va en la barra de vida)
   for (const u of units) {
@@ -3799,7 +3812,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { G, B3, ST, IMG, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
+window.__game = { G, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

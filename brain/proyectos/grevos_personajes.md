@@ -156,7 +156,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper (7 básicos): N1 cohete azul cuya quemadura acaba en explosión de 20 al rival y a izq./der. | N2 3 cohetes a rivales distintos | N3 fuego morado que aturde 2 s a todos los que golpee.
 - Habilidad: No. Notas: pirotécnico; maestría «Traca final»; destello al golpear (assets/fx/destello.webp); cohetes fix_cohete_{rojo,azul,morado}.glb.
 
-## Istian — coste 4, vida 720, valoración: Normal
+## Intian — coste 4, vida 720, valoración: Normal
 - Básico: balón de baloncesto 70 al rival MÁS ALEJADO (alcance infinito), recarga 0.75 s, el balón tarda 1,5 s en llegar (≈2 balones en el aire). Fija objetivo hasta que muere el rival, muere él o le aturden. No se mueve.
 - Súper: Triple de fuego (se carga con 4 balones que impactan): canasta encima del rival más alejado (le sigue) y balón de fuego x3 = 210.
 - Habilidad: No
