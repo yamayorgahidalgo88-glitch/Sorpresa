@@ -121,11 +121,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Cuesta 2 y la ráfaga hace unos 62 de daño por segundo (100 a nivel 2), pero el dardo paralizante tarda muchísimo en cargarse (100 rocas).
 
 ## Sevora — coste 5, vida 600, valoración: Normal
-- Básico: daño 90, alcance 2 casillas (4 a nivel 2), recarga 0.8 s
+- Básico: daño 90, alcance 2 casillas (4 a nivel 2), recarga 1.2 s
 - Súper: daño Copia el súper del rival (+15 %), alcance Sobre el rival que muerda: 2 casillas (4 a nivel 2), recarga 6 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: copia el súper del rival que muerda, un 15 % más fuerte. | N2 El básico y el súper llegan a 4 casillas. | N3 El súper copiado es un 25 % más fuerte.
-- Por qué la valoración: Cuesta 5; con 600 de vida y unos 113 de daño por segundo es sólida, y su fuerza depende además de qué súper copie.
+- Por qué la valoración: Cuesta 5; con 600 de vida y unos 75 de daño por segundo (recarga 1,2 s desde 2026-12-06) es sólida, y su fuerza depende además de qué súper copie.
 
 ## Kairo — coste 4, vida 750, valoración: Normal
 - Básico: daño 65, alcance 2 casillas en línea recta (nunca en diagonal), recarga 0.8 s

@@ -173,3 +173,4 @@
 - 2026-12-06: Maestría de Istian = «En tu cara» (confirmado por el usuario; trío Los Campeones con Paira y Ayew ya estaba).
 - 2026-12-06: Torneo con una sola vida al día (perder o abandonar = eliminado hasta mañana). Cada fase de cada día tiene un mazo de bot fijo (6 personajes + nivel de carta) sacado de la fecha: igual para todos los jugadores.
 - 2026-12-06: Mazos → botón «👥 Tríos»: filas de 3 por trío con su nombre encima; huecos negros donde falta personaje. Solo La Manada Salvaje tiene botón «Maestría de trío» (progreso nv10 de los 3 + premios propuestos: título «Rey de la Manada», marco del trío, lobby «Territorio Salvaje»; los premios aún no se entregan).
+- 2026-12-06: Sevora: recarga del básico 0,8 → 1,2 s (≈75 de daño por segundo).
