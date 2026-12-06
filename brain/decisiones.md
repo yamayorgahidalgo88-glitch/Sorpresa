@@ -168,3 +168,4 @@
 - 2026-12-05: Orión: daño por roca 5 / 5 / 5,5 según estrellas (no le aplica el x1,3/x1,6 de las estrellas al daño; los decimales se acumulan).
 - 2026-12-05: Orión por roca: 5 / 5,5 / 6 según estrellas.
 - 2026-12-05: Nivel de carta: +3% por nivel (1,5% era muy poco: nv10 casi igual que nv1). Mory 850 → 875 nv2, 1080 nv10.
+- 2026-12-06: Cartas: quitado el rol (Imitadora, Pirotécnico…) de la franja; la franja del nombre usa el color del TRÍO (TRIOS en game.js, CHARS[t].trio/trioColor). Colores: Manada #d07a2a, Sin Descanso #4fae9b, Loto #e0507a, Campeones #2f7de1, Piedra #8a8f99, Visitantes #7fd13b, Selva #2e8b3e, Circo #e8402e, Profundidades #8e5cd9, Ecos #3b3f6e, Fogón #f0a020, Engranajes #b5651d, Circuito #22b8d8.

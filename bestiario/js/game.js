@@ -121,6 +121,15 @@ const HIT_COLOR = { bolab: '#ff8a2a', rogue: '#45f5cf', gloop: '#b6ff2e', bushi:
 const VIEW_NAMES = { pose: 'Pose', left: 'Lateral izquierda', right: 'Lateral derecha', iso: 'Isométrica', front: 'Frente', q: '3/4', bq: '3/4 espalda', side: 'Perfil', back: 'Espalda', top: 'Arriba', top2: 'Arriba 2', bottom: 'Abajo', fronttop: 'Abajo frente', frontbottom: 'Abajo frente' };
 const VIEW_ANGLES = { pose: [-25, 12], left: [-90, 6], right: [90, 6], iso: [-35, 30], front: [0, 6], q: [-45, 6], bq: [-135, 6], side: [-90, 6], back: [180, 6], top: [0, 70], top2: [180, 70], bottom: [0, -35], fronttop: [0, -30], frontbottom: [0, -30] };
 const TYPES = Object.keys(CHARS);
+// TRÍOS: los personajes del mismo trío llevan la franja del nombre (abajo de la carta) del mismo color
+const TRIOS = [
+  ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
+  ['Los Campeones', '#2f7de1', ['paira', 'ayew']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
+  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny']], ['Los de las Profundidades', '#8e5cd9', ['jaspe']],
+  ['Los Ecos', '#3b3f6e', ['orion']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
+];
+for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
+const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
 const COLS = 5, ROWS = 8, MAX_UNITS = 6, WIN_ROUNDS = 3, ROUND_CAP = 60, ELIXIR_CAP = 20;
 // ritmo de combate: todas las recargas x1,5 y los pasos x1,35 (mismas proporciones entre personajes)
 const PACE = 1, MOVE_PACE = 1.35;   // PACE: las recargas son exactamente las del diseño
@@ -599,7 +608,7 @@ function showReward(res, tier = 'normal') {
       title = `+${res.n} monedas`; sub = `Ahora tienes ${PROG.coins}`;
     } else {
       const ch = CHARS[res.t];
-      art = `<div class="bcard rw-card" style="--fam:${ch.color}"><img src="${src(res.t, 'pose')}" alt=""><div class="band"><div class="nm">${ch.name}</div></div>${res.kind === 'cartas' ? `<div class="rw-x o">x${res.n}</div>` : ''}</div>`;
+      art = `<div class="bcard rw-card" style="--fam:${ch.color};--trio:${trioC(res.t)}"><img src="${src(res.t, 'pose')}" alt=""><div class="band"><div class="nm">${ch.name}</div></div>${res.kind === 'cartas' ? `<div class="rw-x o">x${res.n}</div>` : ''}</div>`;
       if (res.kind === 'nuevo') { title = '¡Nuevo personaje!'; sub = `${ch.name} se une a tu bestiario`; }
       else { title = `+${res.n} cartas`; sub = `de ${ch.name}`; extra = cardBar(res.t); }
     }
@@ -638,7 +647,7 @@ let editDeck = 0, swapT = null;
 function miniCard(t, extra = '') {
   const ch = CHARS[t], c = COLLECTION[t];
   const nx = c && LEVEL_COST[c.level + 1], canUp = nx && c.cards >= nx.cards && PROG.coins >= nx.coins;   // borde verde: se puede subir de nivel
-  return `<div class="dcard${c ? '' : ' locked'}${canUp ? ' canup' : ''}" data-t="${t}" style="--fam:${ch.color}"><img src="${src(t, 'pose')}" alt=""><div class="dcost">${ch.cost}</div>${c ? `<div class="dlv">Nv.${c.level}</div>` : '<div class="dlock">🔒</div>'}<div class="band"><div class="nm">${ch.name}</div></div>${extra}</div>`;
+  return `<div class="dcard${c ? '' : ' locked'}${canUp ? ' canup' : ''}" data-t="${t}" style="--fam:${ch.color};--trio:${trioC(t)}"><img src="${src(t, 'pose')}" alt=""><div class="dcost">${ch.cost}</div>${c ? `<div class="dlv">Nv.${c.level}</div>` : '<div class="dlock">🔒</div>'}<div class="band"><div class="nm">${ch.name}</div></div>${extra}</div>`;
 }
 function slotsHtml(deck) {
   return Array.from({ length: DECK_MAX }, (_, i) => deck[i] ? miniCard(deck[i]) : '<div class="dslot"><span>+</span></div>').join('');
@@ -1656,8 +1665,8 @@ function renderShop(fresh = false) {
     const d = CHARS[t], ex = bestUpgrade('p', t);
     const price = priceFor(t, ex);
     el.className = 'card' + (G.elixir.p < price ? ' poor' : '') + (fresh ? ' fresh' : '');
-    el.style.setProperty('--fam', d.color);
-    el.innerHTML = `<img src="${src(t, 'front')}" alt=""><div class="cost">${price}</div>${ex ? `<div class="up">★${ex.level + 1}</div>` : ''}<div class="band"><div class="nm">${d.name}</div><div class="role">${d.role}</div></div>`;
+    el.style.setProperty('--fam', d.color); el.style.setProperty('--trio', trioC(t));
+    el.innerHTML = `<img src="${src(t, 'front')}" alt=""><div class="cost">${price}</div>${ex ? `<div class="up">★${ex.level + 1}</div>` : ''}<div class="band"><div class="nm">${d.name}</div></div>`;
   });
 }
 function renderHud() {

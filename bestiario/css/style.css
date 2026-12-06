@@ -38,7 +38,7 @@ img{-webkit-user-drag:none}
 .card{position:relative;background:radial-gradient(circle at 50% 35%,#fff6e8,#e9d3b0);border:3px solid var(--ink);border-radius:14px;height:122px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--ink);touch-action:none;cursor:grab;transition:transform .12s,filter .2s;box-shadow:0 4px 0 var(--ink);overflow:visible}
 .card:active{transform:translateY(2px)}
 .card img{position:absolute;top:6px;left:50%;transform:translateX(-50%);height:76px;max-width:92%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
-.card .band{width:100%;background:var(--fam);border-top:3px solid var(--ink);border-radius:0 0 10px 10px;text-align:center;padding:2px 2px 3px}
+.card .band{width:100%;background:var(--trio,var(--fam));border-top:3px solid var(--ink);border-radius:0 0 10px 10px;text-align:center;padding:2px 2px 3px}
 .card .nm{font-size:15px;line-height:16px;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;white-space:nowrap}
 .card .role{font:700 9.5px system-ui,sans-serif;color:rgba(22,20,46,.85);line-height:11px}
 .card .cost{position:absolute;top:-9px;left:-9px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6b8ff,#c04dff 55%,#7a1fb0);border:3px solid var(--ink);display:grid;place-items:center;font-size:17px;color:#fff;z-index:2}
@@ -111,7 +111,7 @@ img{-webkit-user-drag:none}
 .bcard{position:relative;border:3px solid var(--ink);border-radius:18px;background:radial-gradient(circle at 50% 40%,#fff6e8,#d9c09a);height:200px;cursor:pointer;box-shadow:0 5px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .bcard:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 .bcard img{position:absolute;left:50%;top:8px;transform:translateX(-50%);height:140px;max-width:94%;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.3))}
-.bcard .band{background:var(--fam);border-top:3px solid var(--ink);text-align:center;padding:4px 4px 6px;position:relative}
+.bcard .band{background:var(--trio,var(--fam));border-top:3px solid var(--ink);text-align:center;padding:4px 4px 6px;position:relative}
 .bcard .nm{font-size:20px;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
 .bcard .lv{position:absolute;top:8px;left:8px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:1px 8px;font-size:13px}
 .note{font:600 12.5px/1.4 system-ui,sans-serif;color:#cfc8f5;text-align:center;margin-top:16px}
@@ -238,7 +238,7 @@ img{-webkit-user-drag:none}
 .dcard{position:relative;aspect-ratio:3/4;border:3px solid var(--ink);border-radius:14px;background:radial-gradient(circle at 50% 40%,#fff6e8,#d9c09a);box-shadow:0 4px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
 .dcard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .dcard img{position:absolute;left:50%;top:6%;transform:translateX(-50%);height:68%;max-width:94%;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
-.dcard .band{background:var(--fam);border-top:3px solid var(--ink);text-align:center;padding:2px 2px 4px}
+.dcard .band{background:var(--trio,var(--fam));border-top:3px solid var(--ink);text-align:center;padding:2px 2px 4px}
 .dcard .nm{font-size:14px;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dcost{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6b8ff,#c04dff 55%,#7a1fb0);border:2px solid var(--ink);display:grid;place-items:center;font-size:13px;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 .dlv{position:absolute;top:4px;right:4px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:0 5px;font-size:11px}
