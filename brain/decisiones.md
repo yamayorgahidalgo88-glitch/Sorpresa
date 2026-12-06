@@ -185,3 +185,4 @@
 - 2026-12-06: Istian se llama ahora «Intian» (el id interno sigue siendo istian). Súper: el balón de fuego llega por encima de la canasta y cae recto por el aro (antes se quedaba corto).
 - 2026-12-06: Al arrastrar un personaje al tablero se marcan en blanco las casillas de su básico desde la casilla donde lo sueltas (si la carta mejora a uno ya colocado, desde donde está; Intian = todo el campo rival).
 - 2026-12-06: Colocación automática (tocar la carta): los de distancia van a la fila más atrasada desde la que su básico llega a la primera fila rival (fila = 4 − alcance; p. ej. Orión alcance 3 → 2.ª fila desde atrás).
+- 2026-12-06: Lodon: mordisco 60/90/95 por estrellas; tiburón de cuerda 50/80/120 (★3 paraliza 1 s); ambos +3% por nivel de carta.

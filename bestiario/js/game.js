@@ -44,7 +44,7 @@ const CHARS = {
   denton: { name: 'Lodon', cost: 3, role: 'Tanque', color: '#4a62c0', hp: 850, atk: 45, range: 1, as: 1.0, ms: 0.75, abil: 'clash', sheet: true,
     atkName: 'Mordisco', atkDesc: 'muerde al enemigo de la casilla de al lado. Daño medio-bajo.',
     abilName: 'Tiburón de cuerda', desc: 'No tiene súper. Al empezar cada ronda lanza un tiburón de cuerda 2 casillas en línea recta: al que golpea lo hace retroceder 2 casillas (1 si hay alguien detrás, ninguna si tampoco puede).',
-    lv: ['Tiburón de cuerda al empezar la ronda: empuja 2 casillas al rival golpeado. Sin daño.', 'El tiburón hace daño medio-bajo.', 'El tiburón hace daño medio-alto y paraliza 1 segundo.'],
+    lv: ['Tiburón de cuerda al empezar la ronda: empuja 2 casillas al rival golpeado y le hace 50 de daño.', 'El tiburón hace 80 de daño.', 'El tiburón hace 120 de daño y paraliza 1 segundo.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   pomona: { name: 'Pomona', cost: 3, role: 'Protectora', color: '#e0a83a', hp: 560, atk: 45, range: 2, as: 0.7, ms: 0.8, abil: 'super', charge: 6, charge3: 5, sheet: true,
     atkName: 'Manzana pétrea', atkDesc: 'lanza una manzana de piedra a 2 casillas. Daño medio-bajo. No atraviesa.',
@@ -380,6 +380,7 @@ function stats(u) {
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (50)
   if (u.type === 'istian') u.atk = Math.round([70, 40, 40][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
+  if (u.type === 'denton') u.atk = Math.round(DENTON_ATK[clamp(u.level || 1, 1, 3) - 1] * cm);   // Lodon: 60 / 90 / 95
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
@@ -2721,6 +2722,7 @@ function iceCube(u, o = { L: u.level, A: u.atk }) {
       } else if (p.y < -.2 || p.y > ROWS + .2) p.done = true;
     } });
 }
+const DENTON_ATK = [60, 90, 95], SHARK_DMG = [50, 80, 120];   // Lodon: mordisco y tiburón de cuerda por estrellas (a nivel de carta 1)
 function windShark(u, o = { L: u.level, A: u.atk }) {
   if (!u.alive) return;
   const f = fwd(u), L = o.L, oy = u.gy; floatText(u, '¡Tiburón de cuerda!', 'sup'); u.rig.play('attack'); sfx.shoot();
@@ -2732,7 +2734,7 @@ function windShark(u, o = { L: u.level, A: u.atk }) {
         p.done = true;
         const ok = n => { const r = v.r + f * n; return r >= 0 && r < ROWS && !occ.has(key(v.c, r)); }, n = ok(1) ? (ok(2) ? 2 : 1) : 0;
         if (n) { v.move = null; setOcc(v, v.c, v.r + f * n); v.r += f * n; }
-        if (L >= 2) damage(v, o.A * (L >= 3 ? 1.67 : 1), u, L >= 3 ? 'big' : '');
+        const Li = clamp(L || 1, 1, 3) - 1; damage(v, SHARK_DMG[Li] * o.A / DENTON_ATK[Li], u, L >= 3 ? 'big' : '');   // escala con el nivel de carta (y con la copia de Sevora)
         if (L >= 3 && v.alive) { v.stun = 1; v.stunKind = 'para'; floatText(v, '¡Paralizado!', 'sup'); }
         vfx({ kind: 'star', gx: v.gx, gy: v.gy, h: .5, color: '110,230,255', r: .9, dur: .35 }); burstAt(v.gx, v.gy, .5, '#bff4ff', 16, { spd: 2.6, up: 1.6, glow: true }); sfx.hit(); shake = Math.max(shake, 4);
       } else if (Math.abs(p.y - oy) >= 2.3) { p.done = true; burstAt(p.x, p.y, .2, '#bff4ff', 6, { spd: 1, up: 1 }); }
