@@ -466,6 +466,8 @@ $('#pbDecks').onclick = () => { sfx.click(); openDecks(); };
 $('#pbGo').onclick = () => { if (deckTypes().length < DECK_MAX) return sfx.no(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null;
   G.tor = !G.tut && G.mode === 'torneo' ? torFase() : 0; if (G.tor && (G.tor > 5 || torOut())) { sfx.no(); lobbyWarn(G.tor > 5 ? '¡Ya has completado el torneo de hoy!<small>Vuelve mañana para uno nuevo.</small>' : '¡Has gastado todas tus vidas de hoy!<small>Solo tenías un intento. Vuelve mañana.</small>'); G.tor = 0; return; }
   G.boss = !G.tut && G.mode === 'jefe';
+  if (G.boss && bossUsedToday()) { sfx.no(); lobbyWarn('¡Ya has usado tu intento de hoy contra el jefe!<small>Tienes uno cada día. Vuelve mañana.</small>'); G.boss = false; return; }
+  if (G.boss) { bossWeek().day = dayKey(); saveProg(); }   // cuenta como usado aunque salgas
   if (G.tor) { G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); }   // una vida: cuenta como perdida hasta que ganes (si sales a mitad, también)
   sfx.click(); show('battle'); newMatch(); };
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
@@ -480,7 +482,7 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
 });
 $('#exit').onclick = () => { sfx.click(); if (NET.on) netClose(true); stopMatch(); show('home'); };
 $('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
-$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.boss) return newMatch(); if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
+$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.boss) return; if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
 
 /* =========================================================
    BESTIARIO
@@ -2282,7 +2284,7 @@ $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stop
 /* ---------- JEFE SEMANAL: un personaje al azar a nivel de carta 100, más grande y con aura. Cada semana (lunes) cambia.
    Tienes 30 de elíxir, una sola pelea y puedes repetir personajes. Premio según el % de vida que le quites (solo el tramo más alto;
    cada tramo se cobra una vez por semana, puedes reintentar las veces que quieras). ---------- */
-const BOSS_LV = 100, BOSS_HP_X = 3, BOSS_ELIXIR = 30, BOSS_PLAN = 45, BOSS_MAX_UNITS = 10, BOSS_SCALE = 1.7;
+const BOSS_LV = 130, BOSS_HP_X = 1, BOSS_ELIXIR = 50, BOSS_PLAN = 60, BOSS_MAX_UNITS = 10, BOSS_SCALE = 1.7;
 const BOSS_TIERS = [   // de mayor a menor: solo te llevas el más alto que alcances
   { at: 100, kind: 'cofre', box: 'dorada', txt: '¡Jefe derrotado! Caja dorada' },
   { at: 75, kind: 'monedas', n: 150, txt: '+150 monedas' },
@@ -2291,6 +2293,7 @@ const BOSS_TIERS = [   // de mayor a menor: solo te llevas el más alto que alca
 ];
 const bossType = () => { const all = TYPES.slice().sort(); return all[Math.floor(seeded('jefe' + weekKey())() * all.length)]; };
 function bossWeek() { const w = weekKey(); if (!PROG.boss || PROG.boss.wk !== w) { PROG.boss = { wk: w, best: 0, tier: -1, tries: 0 }; saveProg(); } return PROG.boss; }
+const bossUsedToday = () => bossWeek().day === dayKey();   // un intento al día (7 por jefe); el día que no juegas se pierde
 const bossTierOf = pct => BOSS_TIERS.findIndex(t => pct >= t.at);   // índice (0 = el mejor) o -1
 function bossEnd(boss) {
   const pct = boss ? clamp(Math.floor((1 - Math.max(0, boss.hp) / boss.maxHp) * 100), 0, 100) : 0, B = bossWeek(), ti = bossTierOf(pct);
@@ -2306,14 +2309,14 @@ function bossEnd(boss) {
   G.state = 'end'; $('#endTitle').textContent = pct >= 100 ? '¡JEFE DERROTADO!' : `${pct}% DE DAÑO`; $('#endTitle').style.color = pct >= 100 ? '#ffd84a' : '#ffb86a';
   $('#endScore').textContent = `Tu mejor marca esta semana: ${B.best}%`; $('#end').classList.remove('hide');
   $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = txt;
-  $('#again').classList.remove('hide'); $('#again').textContent = 'Reintentar';
+  $('#again').classList.add('hide');   // un intento al día
   showDevStats();
 }
 function renderBoss() {
   const b = $('#modes .mdopt[data-m="jefe"] small'); if (!b) return;
   const B = bossWeek(), d = new Date(), nx = new Date(d); nx.setHours(0, 0, 0, 0); nx.setDate(nx.getDate() + 7 - ((nx.getDay() + 6) % 7));
   const m = nx - d, dd = Math.floor(m / 864e5), h = Math.floor(m / 36e5) % 24;
-  b.textContent = `${CHARS[bossType()].name} nivel ${BOSS_LV} · tu mejor: ${B.best}% · cambia en ${dd} d ${h} h`;
+  b.textContent = `${CHARS[bossType()].name} nivel ${BOSS_LV} · ${bossUsedToday() ? 'intento de hoy usado' : '1 intento hoy'} · tu mejor: ${B.best}% · nuevo jefe en ${dd} d ${h} h`;
 }
 /* ---------- Ventana de modos de juego ---------- */
 function openModes() {
@@ -3644,7 +3647,7 @@ function startRound() {
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
   Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' ? null : G.planMax }); $('#battleHud').classList.remove('frenzy');
   banner(G.boss ? '¡Jefe semanal!' : 'Ronda ' + G.round); sfx.round();
-  if (G.boss) { hint(`Tienes ${BOSS_ELIXIR} de elíxir y una sola pelea. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
+  if (G.boss) { hint(`Tienes ${BOSS_ELIXIR} de elíxir y una sola pelea (un intento al día). Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
   hint(G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }
@@ -3691,13 +3694,13 @@ function newMatch() {
   $('#emoBar').classList.add('hide');
   Object.assign(G, { st: {}, round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
     aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length) || 1 });
-  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor);   // en el torneo no se puede salir (sería perder la vida)
+  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor || !!G.boss);   // ni en el torneo ni contra el jefe   // en el torneo no se puede salir (sería perder la vida)
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
-  $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : G.tor ? 'Torneo · Fase ' + G.tor : G.boss ? 'Jefe: ' + CHARS[bossType()].name : botName());
+  $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : G.tor ? 'Torneo · Fase ' + G.tor : G.boss ? 'Jefe final' : botName());
   // foto y marco junto al nombre: los tuyos, los de tu amigo o, en los bots, una foto normal al azar con un marco al azar
   const me = myProfile(); $('#avaP').innerHTML = avatarHtml(me.avatar, me.frame);
   if (NET.on) $('#avaE').innerHTML = avatarHtml(NET.oppAva, NET.oppFrame);
-  else if (G.boss) { G.aiAva = bossType(); G.aiFrame = G.aiAva + ':diamante'; $('#avaE').innerHTML = avatarHtml(G.aiAva, G.aiFrame); }
+  else if (G.boss) { G.aiAva = bossType(); G.aiFrame = ''; $('#avaE').innerHTML = avatarHtml(G.aiAva, G.aiFrame); }
   else { const fv = pick(['', 'bronce', 'plata', 'oro', 'diamante', 'nombre']); G.aiAva = pick(TYPES); G.aiFrame = fv ? G.aiAva + ':' + fv : ''; $('#avaE').innerHTML = avatarHtml(G.aiAva, G.aiFrame); }
   setMirror(false); simRng = null;
   layout(); showVersus(() => startRound());
@@ -3707,7 +3710,7 @@ function showVersus(done) {
   const me = myProfile();
   const A = { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame, cups: me.trophies || 0, mastery: me.mastery, clan: me.clan || 'Sin clan' };
   const B = NET.on ? { name: NET.oppName || 'Amigo', ava: NET.oppAva, frame: NET.oppFrame, cups: NET.oppCups || 0, mastery: NET.oppMastery || '', clan: NET.oppClan || 'Sin clan' }
-    : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame, cups: 0, mastery: Math.random() < .35 ? pick(Object.keys(MASTERY_NAMES)) : '', clan: 'Sin clan' };
+    : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame, cups: 0, mastery: !G.boss && Math.random() < .35 ? pick(Object.keys(MASTERY_NAMES)) : '', clan: 'Sin clan' };
   const card = (P, side) => `<div class="vs-card vs-c-${side}">
     <div class="vs-ava">${avatarHtml(P.ava, P.frame)}</div><div class="vs-name o">${P.name}</div>
     <div class="vs-mast o">${P.mastery && masteryName(P.mastery) ? '«' + masteryName(P.mastery) + '»' : ''}</div>
@@ -3972,7 +3975,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { G, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
+window.__game = { G, stats, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

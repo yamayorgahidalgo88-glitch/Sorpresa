@@ -981,7 +981,10 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .misrow .btn{flex:none;font-size:15px;padding:6px 10px;display:flex;align-items:center;gap:4px}.misrow .btn img{width:18px;height:18px}
 .misok{flex:none;font-size:26px;color:#4dff9a;width:60px;text-align:center}
 /* emojis en partida */
-#emoBar{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:180px;background:rgba(22,20,46,.9);border:2px solid var(--ink);border-radius:12px;padding:5px;margin-top:3px;z-index:20}
+.emowrap{position:relative;flex:none}
+#emoBtn{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:linear-gradient(#ffe27a,#f5b52a);box-shadow:0 3px 0 var(--ink);font-size:24px;line-height:1;padding:0;cursor:pointer}
+#emoBtn:active{transform:scale(.92)}
+#emoBar{position:absolute;left:0;bottom:calc(100% + 8px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:190px;background:rgba(22,20,46,.95);border:3px solid var(--ink);border-radius:14px;padding:6px;z-index:40}
 #emoBar.hide{display:none}
 #emoBar button{font-size:24px;background:none;border:0;padding:2px 4px;cursor:pointer;line-height:1}
 #emoBar button:active{transform:scale(.85)}

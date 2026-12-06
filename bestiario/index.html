@@ -27,7 +27,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261206p">
+<link rel="stylesheet" href="css/style.css?v=20261206q">
 </head>
 <body>
 <div id="loading">
@@ -58,7 +58,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
 <div id="battleHud" class="hide">
   <div id="top">
     <div class="side p"><span class="hava" id="avaP"></span><span class="nm o">Tú</span><div class="pips" id="pipsP"><i></i><i></i><i></i></div></div>
-    <div id="mid"><div id="roundLbl" class="o">Ronda 1</div><div style="display:flex;gap:4px"><button class="mini" id="exit">🏠 Menú</button><button class="mini" id="peek" title="Ver la colocación del rival en la ronda anterior">👁 Rival</button><button class="mini" id="emoBtn" title="Emojis">😀</button></div><div id="emoBar" class="hide"></div></div>
+    <div id="mid"><div id="roundLbl" class="o">Ronda 1</div><div style="display:flex;gap:4px"><button class="mini" id="exit">🏠 Menú</button><button class="mini" id="peek" title="Ver la colocación del rival en la ronda anterior">👁 Rival</button></div></div>
     <div class="side e"><div class="pips" id="pipsE"><i></i><i></i><i></i></div><span class="nm o">Rival</span><span class="hava" id="avaE"></span></div>
   </div>
   <div id="banner" class="o"></div>
@@ -69,6 +69,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
       <div id="planBar" class="hide"><i></i></div>
       <div id="shop"><div class="card" data-i="0"></div><div class="card" data-i="1"></div><div class="card" data-i="2"></div></div>
       <div id="row">
+        <div class="emowrap"><button id="emoBtn" title="Emojis">😀</button><div id="emoBar" class="hide"></div></div>
         <div id="elixir"><img src="assets/elixir.webp" alt=""><div class="drop o" id="elixirNum">6</div></div>
         <button class="btn blue" id="reroll">↻<small>Gratis</small></button>
         <button class="imgb" id="ready" aria-label="Luchar"><img src="assets/btn_luchar.webp" alt="Luchar"><span class="rdwait o">Esperando…</span></button>
@@ -257,6 +258,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261206p"></script>
+<script type="module" src="js/game.js?v=20261206q"></script>
 </body>
 </html>
