@@ -357,7 +357,7 @@ function removeUnit(u) {
 }
 function stats(u) {
   const m = LVL_MULT[u.level];
-  if (u.team === 'e' && G.tor && u.cardLv == null && !NET.on) u.cardLv = randInt(...TOR_LV[G.tor - 1]);   // torneo: cada carta del bot con su nivel de la fase
+  if (u.team === 'e' && G.tor && u.cardLv == null && !NET.on) u.cardLv = G.torD && G.torD.lv[u.type] || randInt(...TOR_LV[G.tor - 1]);   // torneo: cada carta del bot con su nivel del mazo del día
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (50)
   if (u.type === 'istian') u.atk = Math.round([70, 40, 40][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
@@ -443,7 +443,8 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
 $('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amistoso' && !PROG.tut) openModes(); else openPrebattle(); };
 $('#pbDecks').onclick = () => { sfx.click(); openDecks(); };
 $('#pbGo').onclick = () => { if (deckTypes().length < DECK_MAX) return sfx.no(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null;
-  G.tor = !G.tut && G.mode === 'torneo' ? torFase() : 0; if (G.tor > 5) { sfx.no(); hint('Ya has completado el torneo de hoy. ¡Vuelve mañana!'); openModes(); return; }
+  G.tor = !G.tut && G.mode === 'torneo' ? torFase() : 0; if (G.tor && (G.tor > 5 || torOut())) { sfx.no(); hint(G.tor > 5 ? 'Ya has completado el torneo de hoy. ¡Vuelve mañana!' : 'Ya has perdido el torneo de hoy. ¡Vuelve mañana!'); G.tor = 0; openModes(); return; }
+  if (G.tor) { G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); }   // una vida: cuenta como perdida hasta que ganes (si sales a mitad, también)
   sfx.click(); show('battle'); newMatch(); };
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
   initAudio(); sfx.click();
@@ -457,7 +458,7 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
 });
 $('#exit').onclick = () => { sfx.click(); if (NET.on) netClose(true); stopMatch(); show('home'); };
 $('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
-$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.tor) G.tor = torFase(); newMatch(); };
+$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
 
 /* =========================================================
    BESTIARIO
@@ -675,18 +676,24 @@ function renderDecks() {
   $('#dkInfo').innerHTML = deckInfo(deck);
   const sb = $('#dkSelect'), isSel = editDeck === PROG.deck;
   sb.disabled = !isSel && !deckFull(deck); sb.classList.toggle('on', isSel); sb.title = isSel ? 'Mazo en uso' : 'Usar este mazo';
-  const SORTS = { coste: (a, b) => CHARS[a].cost - CHARS[b].cost, nivel: (a, b) => cardLv(a) - cardLv(b), nombre: (a, b) => CHARS[a].name.localeCompare(CHARS[b].name, 'es'), mejora: (a, b) => CHARS[a].cost - CHARS[b].cost };
-  const SORT_LBL = { coste: '💧 Coste', nivel: '⭐ Nivel', nombre: 'A-Z', mejora: '⬆ Mejora' }, SORT_DIR = { coste: 1, nivel: -1, nombre: 1, mejora: 1 };
+  const SORTS = { coste: (a, b) => CHARS[a].cost - CHARS[b].cost, nivel: (a, b) => cardLv(a) - cardLv(b), nombre: (a, b) => CHARS[a].name.localeCompare(CHARS[b].name, 'es'), mejora: (a, b) => CHARS[a].cost - CHARS[b].cost, trio: () => 0 };
+  const SORT_LBL = { coste: '💧 Coste', nivel: '⭐ Nivel', nombre: 'A-Z', mejora: '⬆ Mejora', trio: '👥 Tríos' }, SORT_DIR = { coste: 1, nivel: -1, nombre: 1, mejora: 1, trio: 1 };
   const srt = SORTS[PROG.dkSort] ? PROG.dkSort : 'coste', dir = PROG.dkDir === 1 || PROG.dkDir === -1 ? PROG.dkDir : SORT_DIR[srt];
   const canUpCards = t => { const c = COLLECTION[t], nx = c && LEVEL_COST[c.level + 1]; return nx && c.cards >= nx.cards ? 1 : 0; };   // tienes cartas para subirlo
   document.querySelectorAll('#dksort button').forEach(b => {
     const k = b.dataset.s, on = k === srt; b.classList.toggle('on', on); b.innerHTML = SORT_LBL[k] + (on ? `<i class="sdir">${dir > 0 ? '▲' : '▼'}</i>` : '');
+    if (k === 'trio') { b.innerHTML = SORT_LBL[k]; b.title = ''; b.onclick = () => { sfx.click(); PROG.dkSort = k; saveProg(); renderDecks(); }; return; }
     b.title = on ? (dir > 0 ? 'De menor a mayor (toca para invertir)' : 'De mayor a menor (toca para invertir)') : '';
     b.onclick = () => { sfx.click(); if (on) PROG.dkDir = -dir; else { PROG.dkSort = k; PROG.dkDir = SORT_DIR[k]; } saveProg(); renderDecks(); };
   });
   const order = TYPES.slice().sort((a, b) => (owns(b) - owns(a)) || (srt === 'mejora' ? canUpCards(b) - canUpCards(a) : 0) || dir * SORTS[srt](a, b) || CHARS[a].name.localeCompare(CHARS[b].name, 'es'));   // los que tienes primero; en «Mejora», arriba los que puedes subir de nivel
   $('#dkClear').disabled = !deck.length;
-  $('#dcoll').innerHTML = order.map(t => miniCard(t, deck.includes(t) ? '<div class="inDeck o">✓</div>' : '')).join('');
+  const mc = t => miniCard(t, deck.includes(t) ? '<div class="inDeck o">✓</div>' : '');
+  $('#dcoll').classList.toggle('trios', srt === 'trio');
+  $('#dcoll').innerHTML = srt === 'trio'   // filas de 3 por trío, con su nombre encima; los que faltan, huecos negros
+    ? TRIOS.map(([n, c, l], i) => `<div class="trioH" style="--trio:${c}"><span>${n}</span>${TRIO_MASTERY[i] ? `<button class="trioM" data-i="${i}">🏅 Maestría de trío</button>` : ''}</div>` + [0, 1, 2].map(k => l[k] && CHARS[l[k]] ? mc(l[k]) : '<div class="dhole"></div>').join('')).join('')
+    : order.map(mc).join('');
+  document.querySelectorAll('#dcoll .trioM').forEach(b => b.onclick = () => { sfx.click(); openTrioMastery(+b.dataset.i); });
   document.querySelectorAll('#dcoll .dcard').forEach(el => { if (deck.includes(el.dataset.t)) el.classList.add('used'); });
   document.querySelectorAll('.dtab').forEach(b => b.onclick = () => { sfx.click(); swapT = null; editDeck = +b.dataset.i; renderDecks(); });
   // cambiar: tras pulsar «Usar» en la ficha, se toca la carta del mazo que sale (o un hueco libre)
@@ -704,6 +711,19 @@ function renderDecks() {
     el.onclick = () => { if (el.dataset.dragged) { delete el.dataset.dragged; return; } swapT = null; decksScroll = $('#decks').scrollTop; sfx.click(); openDetail(el.dataset.t, true); };
     if (owns(el.dataset.t) && !deck.includes(el.dataset.t)) dragToDeck(el, deck);
   });
+}
+// MAESTRÍA DE TRÍO: llega a nivel 10 (maestría) con los tres del trío y te llevas una maestría especial. De momento solo el trío 1
+const TRIO_MASTERY = { 0: { name: 'Rey de la Manada', premios: ['Título «Rey de la Manada»', 'Marco del trío (vale con la foto de cualquiera de los tres)', 'Lobby «Territorio Salvaje»'] } };
+function openTrioMastery(i) {
+  const [n, c, l] = TRIOS[i], M = TRIO_MASTERY[i], done = l.filter(t => cardLv(t) >= 10).length;
+  const el = document.createElement('div'); el.className = 'trioPop';
+  el.innerHTML = `<div class="trioBox" style="--trio:${c}"><h3>${n}</h3><p>Llega a <b>nivel 10</b> (maestría) con los tres y consigue la maestría de trío <b>«${M.name}»</b>.</p>
+    <div class="trioProg">${l.map(t => { const L = owns(t) ? cardLv(t) : 0; return `<div class="${L >= 10 ? 'ok' : ''}"><img src="${src(t, 'pose')}" alt=""><b>${CHARS[t].name}</b><i style="width:${Math.min(100, L * 10)}%"></i><small>${owns(t) ? 'Nv. ' + L + '/10' : '🔒 No lo tienes'}</small></div>`; }).join('')}</div>
+    <p class="trioSt">${done >= 3 ? '✅ ¡Maestría de trío conseguida!' : `${done}/3 con maestría`}</p>
+    <ul>${M.premios.map(x => `<li>${x}</li>`).join('')}</ul><button class="btn green">Cerrar</button></div>`;
+  const close = () => { sfx.click(); el.remove(); };
+  el.onclick = e => { if (e.target === el) close(); }; el.querySelector('button').onclick = close;
+  document.body.appendChild(el);
 }
 // mantener pulsada una carta de abajo y arrastrarla encima de una del mazo (o de un hueco): al soltar se cambian
 function dragToDeck(el, deck) {
@@ -1663,7 +1683,7 @@ const bestUpgrade = (tm, type) => team(tm).filter(u => u.type === type && u.leve
 const priceFor = (type, target) => CHARS[type].cost + (target && target.level === 2 ? 1 : 0);
 // El jugador solo recibe en la tienda las bestias de su mazo seleccionado; la máquina puede usar todas.
 // cada jugador solo puede tener un personaje de cada tipo: la tienda no ofrece los que ya tiene al máximo (★3)
-const drawShop = (tm = 'p') => { const base = tm === 'p' ? deckTypes() : TYPES, maxed = t => team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
+const drawShop = (tm = 'p') => { const base = tm === 'p' ? deckTypes() : G.tor && G.torD ? G.torD.deck : TYPES, maxed = t => team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
 function renderShop(fresh = false) {
   cards.forEach((el, i) => {
     const t = G.shop[i];
@@ -2032,12 +2052,21 @@ function pvpAfterRound() {
   simRng = null;
 }
 /* ---------- TORNEO DIARIO: 5 fases contra bots, cada vez más fuertes. Se reinicia cada día ----------
-   Fase 1-4: un sobre al azar al ganar · Fase 5: un personaje nuevo al azar. Si pierdes, repites la fase. */
+   Fase 1-4: un sobre al azar al ganar · Fase 5: un personaje nuevo al azar. Una sola vida al día: si pierdes (o abandonas), se acaba hasta mañana.
+   Cada fase de cada día tiene un mazo de bot fijo (sale de la fecha), así todos los jugadores se enfrentan al mismo. */
 const TOR_LV = [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10]];   // nivel de carta de los bots en cada fase
 function torFase() { const d = dayKey(); if (!PROG.tor || PROG.tor.day !== d) { PROG.tor = { day: d, f: 1 }; saveProg(); } return PROG.tor.f; }
+const torOut = () => { torFase(); return !!PROG.tor.out; };   // ya perdiste hoy
+function torDeck(f) {   // mazo del bot de la fase f de hoy: 6 personajes y su nivel de carta, iguales para todos
+  const R = mulberry(hashStr('torneo:' + dayKey() + ':' + f)), all = TYPES.slice();
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const [a, b] = TOR_LV[f - 1], deck = all.slice(0, DECK_MAX), lv = {};
+  for (const t of deck) lv[t] = a + Math.floor(R() * (b - a + 1));
+  return { deck, lv };
+}
 function torWin(f) {
   torFase(); if (PROG.tor.f !== f) return '';
-  PROG.tor.f = f + 1; let txt = ''; PROG.packs = PROG.packs || 0;
+  PROG.tor.f = f + 1; PROG.tor.out = false; let txt = ''; PROG.packs = PROG.packs || 0;
   if (f === 5) {
     const locked = TYPES.filter(t => !owns(t));
     if (locked.length) { const t = pick(locked); COLLECTION[t] = { level: 1, cards: 0 }; txt = `<img src="${src(t, 'pose')}" alt=""><span>¡Torneo completado!<small>Nuevo personaje: ${CHARS[t].name}</small></span>`; }
@@ -2048,7 +2077,7 @@ function torWin(f) {
 function renderTorneo() {
   const b = $('#modes .mdopt[data-m="torneo"] small'); if (!b) return;
   const f = torFase(), d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, h = Math.floor(m / 36e5), mi = Math.floor(m / 6e4) % 60;
-  b.textContent = f > 5 ? `¡Completado! Nuevo torneo en ${h} h ${mi} min` : `Fase ${f} de 5 · bots de nivel ${TOR_LV[f - 1].join('-')} · se reinicia en ${h} h ${mi} min`;
+  b.textContent = torOut() ? `Eliminado en la fase ${f}. Nuevo torneo en ${h} h ${mi} min` : f > 5 ? `¡Completado! Nuevo torneo en ${h} h ${mi} min` : `Fase ${f} de 5 · bots de nivel ${TOR_LV[f - 1].join('-')} · se reinicia en ${h} h ${mi} min`;
 }
 /* ---------- Ventana de modos de juego ---------- */
 function openModes() {
@@ -3391,7 +3420,7 @@ function endMatch(w) {
   $('#endPack').classList.toggle('hide', !pack && !torTxt);
   $('#endPack').innerHTML = torTxt || '<img src="assets/sobre.png" alt=""><span>¡Has ganado un sobre!<small>Se abrirá al volver al menú</small></span>';
   $('#again').classList.toggle('hide', friendly || G.tut === 'guided' || (G.tut === 'test' && w === 'p')); $('#again').textContent = G.tut === 'test' ? 'Reintentar' : 'Revancha';
-  if (G.tor) { const f = torFase(); $('#again').classList.toggle('hide', f > 5); $('#again').textContent = w === 'p' ? 'Fase ' + f : 'Reintentar'; }
+  if (G.tor) { const f = torFase(); $('#again').classList.toggle('hide', f > 5 || w !== 'p'); $('#again').textContent = 'Fase ' + f; if (w !== 'p') { $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = '<span>Eliminado del torneo<small>Solo hay una vida al día. ¡Vuelve mañana!</small></span>'; } }
   if (friendly) { NET.ending = true; netSend({ t: 'fin' }); const pr = NET.peer; setTimeout(() => { if (NET.peer === pr) netClose(false); }, 8000); }   // se cierra unos segundos después: el amigo puede ir un pelín por detrás
 }
 function stopMatch() {
