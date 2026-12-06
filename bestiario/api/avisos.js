@@ -1,5 +1,4 @@
 // GREVOS · avisos diarios (cron de Vercel): manda una notificación a cada jugador suscrito
-const webpush = require('web-push');
 const { list, get, del } = require('@vercel/blob');
 
 function message(now = new Date()) {
@@ -11,6 +10,7 @@ function message(now = new Date()) {
 module.exports = async (req, res) => {
   if (!process.env.CRON_SECRET || req.headers.authorization !== 'Bearer ' + process.env.CRON_SECRET) { res.statusCode = 401; return res.end('No autorizado'); }
   if (!process.env.VAPID_PUBLIC_KEY || !process.env.VAPID_PRIVATE_KEY) { res.statusCode = 500; return res.end('Faltan las claves VAPID'); }
+  const wp = await import('web-push'), webpush = wp.default || wp;
   webpush.setVapidDetails('https://batalla-de-bestias.vercel.app', process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
   const msg = JSON.stringify(message());
   let sent = 0, gone = 0, failed = 0, cursor;
