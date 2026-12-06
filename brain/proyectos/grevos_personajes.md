@@ -73,7 +73,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: A distancia 2, unos 64 de daño por segundo, y su súper protector cada 6 golpes.
 
 ## Jess — coste 3, vida 560, valoración: Fuerte (vigilar)
-- Básico: daño 15 por perdigón (3 tandas de 9: 3 izquierda, 3 centro, 3 derecha), apunta solo en línea recta (no busca la diagonal); los perdigones se abren 3 de ancho × 1 de fondo (2 de fondo a nivel 2), recarga 1.8 s
+- Básico: daño 15 por perdigón (3 tandas de 9: 3 izquierda, 3 centro, 3 derecha), apunta en línea recta hacia delante, atrás o a los lados (nunca en diagonal); los perdigones se abren 3 de ancho × 1 de fondo (2 de fondo a nivel 2), recarga 1.8 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Furia fantasma: pasiva, sobre ella misma (sin alcance)
 - Niveles: N1 Furia fantasma: +10 % de daño del básico por cada aliado derrotado en la ronda. | N2 El disparo llega a 2 casillas de fondo. | N3 La furia sube un 15 % por cada aliado derrotado.

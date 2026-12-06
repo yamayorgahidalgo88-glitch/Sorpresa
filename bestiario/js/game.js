@@ -894,7 +894,7 @@ $('#dkSelect').onclick = () => {
    ========================================================= */
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
 const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
-const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad', salvaje: 'Territorio Salvaje', estadio: 'Estadio Nocturno' };
+const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // las lobbies de trío (Territorio Salvaje, Estadio Nocturno) se quitaron de momento
 const TRIO_BACKS = ['salvaje', 'estadio'];   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
 const backOk = k => !!BACKS[k] && (k === 'fantasia' || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
@@ -2349,7 +2349,7 @@ function pvpAfterRound() {
 const MM = { on: false, code: '', t0: 0, el: null };
 function onlineUi(txt) {
   if (!MM.el) { MM.el = document.createElement('div'); MM.el.className = 'overlay mmbox'; document.body.appendChild(MM.el); }
-  MM.el.innerHTML = `<div class="mdbox"><h2 class="o">Online</h2><div class="mmspin"></div><p>${txt}</p><button class="btn gray" id="mmCancel">Cancelar</button></div>`;
+  MM.el.innerHTML = `<div class="mdbox"><h2 class="o">Clasificatoria</h2><div class="mmspin"></div><p>${txt}</p><button class="btn gray" id="mmCancel">Cancelar</button></div>`;
   $('#mmCancel').onclick = () => { sfx.click(); onlineStop(true); };
 }
 async function onlineSearch() {
@@ -2381,7 +2381,7 @@ function onlineFound() { onlineStop(false); }
 function saveReplay(w) {
   if (!G.rec || !G.rec.length || G.tut) return;
   const me = myProfile();
-  PROG.lastRep = { v: 1, when: Date.now(), mode: NET.on ? (NET.online ? 'online' : 'amistoso') : G.boss ? 'jefe' : G.tor ? 'torneo' : 'entreno', arena: IMG.arenaKey, win: w === 'p', score: [G.score.p, G.score.e],
+  PROG.lastRep = { v: 1, when: Date.now(), mode: NET.on ? (NET.online ? 'clasificatoria' : 'amistoso') : G.boss ? 'jefe' : G.tor ? 'torneo' : 'entreno', arena: IMG.arenaKey, win: w === 'p', score: [G.score.p, G.score.e],
     me: { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame }, opp: NET.on ? { name: NET.oppName || 'Rival', ava: NET.oppAva, frame: NET.oppFrame } : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame }, rounds: G.rec };
   saveProg();
 }
@@ -2482,7 +2482,7 @@ const LEAGUES = [{ n: 'Bronce', t: 0, ic: '🥉' }, { n: 'Plata', t: 300, ic: '�
 // premio de fin de temporada según la liga más alta a la que llegaste (los marcos de liga se quedan para siempre)
 const LEAGUE_PRIZE = [{ c: 100 }, { box: 'azul' }, { box: 'roja', sf: 'l-oro' }, { box: 'dorada', sf: 'l-diamante' }, { box: 'arcoiris', sf: 'l-leyenda' }];
 const leagueOf = tr => { let i = 0; LEAGUES.forEach((L, j) => { if (tr >= L.t) i = j; }); return i; };
-const TROPHY = { win: 30, loss: -20, onWin: 40, onLoss: -25 };
+const TROPHY = { win: 30, loss: -20 };
 function giveReward(r) {
   const out = [];
   if (r.c) { PROG.coins += r.c; out.push(r.c + ' monedas'); }
@@ -2502,10 +2502,10 @@ function seasonCheck() {   // cambio de mes: premio de la liga, se bajan los tro
   }
   saveProg();
 }
-function ladderResult(won) {   // trofeos: cuentan entrenamiento, torneo y online (no amistoso, jefe, draft ni tutorial)
-  if (G.boss || G.draft || (NET.on && !NET.online)) return '';
+function ladderResult(won) {   // trofeos: SOLO en el modo Clasificatoria (partidas en directo contra jugadores). Los bots no dan trofeos
+  if (!(NET.on && NET.online)) return '';
   seasonCheck();
-  const on = NET.on && NET.online, d = won ? (on ? TROPHY.onWin : TROPHY.win) : (on ? TROPHY.onLoss : TROPHY.loss);
+  const d = won ? TROPHY.win : TROPHY.loss;
   const before = leagueOf(PROG.trophies || 0); PROG.trophies = Math.max(0, (PROG.trophies || 0) + d); PROG.season.best = Math.max(PROG.season.best || 0, PROG.trophies);
   const after = leagueOf(PROG.trophies); saveProg(); renderLeagueBtn();
   return `🏆 ${d > 0 ? '+' : ''}${d} trofeos (${PROG.trophies})${after > before ? ` · ¡Subes a ${LEAGUES[after].ic} ${LEAGUES[after].n}!` : after < before ? ` · Bajas a ${LEAGUES[after].n}` : ''}`;
@@ -2516,7 +2516,7 @@ function openLeagues() {
   const tr = PROG.trophies || 0, cur = leagueOf(tr), best = leagueOf(PROG.season.best || 0);
   const el = document.createElement('div'); el.className = 'overlay misbox lgbox';
   el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Ligas</h2>
-    <p class="lgnow o">${LEAGUES[cur].ic} ${LEAGUES[cur].n} · 🏆 ${tr}</p><p class="lgsub">La temporada acaba en ${seasonLeft()} día${seasonLeft() === 1 ? '' : 's'}. Ganar da +${TROPHY.win} trofeos (online +${TROPHY.onWin}) y perder quita ${-TROPHY.loss} (online ${-TROPHY.onLoss}). Cuentan entrenamiento, torneo y online.</p>
+    <p class="lgnow o">${LEAGUES[cur].ic} ${LEAGUES[cur].n} · 🏆 ${tr}</p><p class="lgsub">La temporada acaba en ${seasonLeft()} día${seasonLeft() === 1 ? '' : 's'}. Los trofeos solo se ganan en el modo <b>Clasificatoria</b>: ganar da +${TROPHY.win} y perder quita ${-TROPHY.loss}.</p>
     ${LEAGUES.map((L, i) => { const nx = LEAGUES[i + 1]; return `<div class="lgrow${i === cur ? ' on' : ''}${i <= best ? ' got' : ''}"><span class="lgic">${L.ic}</span><div><b class="o">${L.n}</b><small>${L.t}${nx ? '–' + (nx.t - 1) : '+'} trofeos · premio: ${rewardTxt(LEAGUE_PRIZE[i])}</small></div></div>`; }).join('')}
     <p class="lgsub">Al acabar el mes recibes el premio de la liga más alta a la que hayas llegado y, si tienes más de 800 trofeos, pierdes la mitad de lo que pase de 800.</p></div>`;
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
@@ -2724,14 +2724,14 @@ function renderInstall() {
   const b = $('#appInst'); if (b) b.onclick = async () => { sfx.click(); installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { } installEvt = null; renderInstall(); };
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n5', title: '¡Novedades en GREVOS!', items: [
-  ['📖', 'Modo historia', 'Lleva a los 3 personajes de un trío a nivel 8 y desbloqueas su historia (ahora en mantenimiento). Sus lobbies pasan a la tienda de fragmentos.'],
+const NEWS = { v: 'n6', title: '¡Novedades en GREVOS!', items: [
+  ['📖', 'Modo historia', 'Lleva a los 3 personajes de un trío a nivel 8 y desbloqueas su historia (ahora en mantenimiento). '],
   ['🏆', 'Ligas', 'Gana trofeos y sube de Bronce a Leyenda. Cada mes, premio según tu liga (¡con marcos exclusivos!).'],
   ['🎟️', 'Pase de temporada', '30 niveles con premios. Ganas XP jugando y con las misiones. El pase Élite da premios extra.'],
   ['🖼️', 'Marcos especiales', 'Marcos animados que valen con cualquier foto: en la tienda de fragmentos, las ligas y el pase.'],
   ['📧', 'Guarda tu partida', 'Vincula tu correo en Ajustes → Cuenta y juega desde cualquier dispositivo.'],
   ['🃏', 'Draft', 'Entrada de 100 monedas: elige 6 cartas entre 3 al azar y gana hasta 5 partidas. Más victorias, mejor sobre (y rival más fuerte).'],
-  ['🌍', 'Modo online', 'Juega en directo contra jugadores desconocidos. Elige «Online» en los modos.'],
+  ['🏆', 'Clasificatoria', 'Juega en directo contra otros jugadores para ganar trofeos y subir de liga. Los bots ya no dan trofeos.'],
   ['🎬', 'Repeticiones', 'Vuelve a ver tu última partida o envíasela a un amigo con un enlace.'],
   ['👁', 'Ver partidas de amigos', 'Si un amigo está jugando, en Amigos sale «Ver partida» para verla en directo.'],
   ['🔔', 'Avisos', 'Actívalos en Ajustes → Partida: te avisamos del jefe nuevo y de las misiones.'],
@@ -2829,7 +2829,7 @@ function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
-  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : m === 'jefe' ? '<span>👹</span><small>Jefe</small>' : m === 'online' ? '<span>🌍</span><small>Online</small>' : m === 'draft' ? '<span>🃏</span><small>Draft</small>' : '<span>🤖</span><small>Entreno</small>';
+  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : m === 'jefe' ? '<span>👹</span><small>Jefe</small>' : m === 'online' ? '<span>🏆</span><small>Clasificatoria</small>' : m === 'draft' ? '<span>🃏</span><small>Draft</small>' : '<span>🤖</span><small>Entreno</small>';
   document.querySelectorAll('#modes .mdopt').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#mdFriend').classList.toggle('hide', m !== 'amistoso');
   if (m === 'amistoso' && !$('#modes').classList.contains('hide')) { renderModesOnline(); probeFriends(); }
@@ -2908,7 +2908,7 @@ const inRange = (u, v, c = u.c, r = u.r) => {
   const p = cellOf(v), dc = Math.abs(p.c - c), dr = Math.abs(p.r - r);
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
-  if (u.def.cone) return dc === 0 && dr >= 1 && dr <= u.range;   // los perdigones se abren 3 de ancho
+  if (u.def.cone) return (dc === 0 && dr >= 1 && dr <= u.range) || (dr === 0 && dc >= 1 && dc <= u.range);   // los perdigones se abren 3 de ancho; también dispara hacia los lados
   if (u.def.fwd) return dc === 0 && dr >= 1 && dr <= u.range && ((p.r - r) * fwd(u) > 0 || u.anyDir);   // hacia delante en línea recta
   return dc + dr <= u.range && dc + dr > 0;
 };
@@ -3394,16 +3394,17 @@ function jadeWave(u) {
 // Jess: ráfaga de perdigones sobre la zona de delante (3 de ancho)
 const jessDmg = u => u.atk * (1 + u.rage * (u.level >= 3 ? .15 : .10));
 function pellets(u, t) {
-  const dir = Math.sign(t.r - u.r) || fwd(u), col = u.rage > 0 ? '#c77dff' : '#7ff6ff', rgb = u.rage > 0 ? '199,125,255' : '127,246,255';
+  const side = t.r === u.r && t.c !== u.c, dir = side ? Math.sign(t.c - u.c) : Math.sign(t.r - u.r) || fwd(u), col = u.rage > 0 ? '#c77dff' : '#7ff6ff', rgb = u.rage > 0 ? '199,125,255' : '127,246,255';
   for (const w of [.16, .4, .64]) schedule(w, () => {   // 3 tandas seguidas
     if (!u.alive) return;
     u.lunge = .3; u.lungeAmp = -.12;
-    sfx.boom(); vfx({ kind: 'star', gx: u.gx, gy: u.gy + dir * .35, h: .55, color: rgb, r: .55, dur: .22 });
+    sfx.boom(); vfx({ kind: 'star', gx: u.gx + (side ? dir * .35 : 0), gy: u.gy + (side ? 0 : dir * .35), h: .55, color: rgb, r: .55, dur: .22 });
     const ox = u.gx, oy = u.gy;
     // 9 perdigones: cada uno hace un poco de daño al primer rival que toca (según por dónde pase)
     const per = jessDmg(u);   // 15 por perdigón (más con el nivel, la carta y la furia)
     for (let i = 0; i < 9; i++) {   // 9 por tanda: 3 a la izquierda, 3 al centro y 3 a la derecha
-      const tx = u.c + .5 + (Math.floor(i / 3) - 1) + rand(-.22, .22), ty = u.r + .5 + dir * rand(u.range * .7, u.range + .45);
+      const spread = (Math.floor(i / 3) - 1) + rand(-.22, .22), reach = dir * rand(u.range * .7, u.range + .45);
+      const tx = u.c + .5 + (side ? reach : spread), ty = u.r + .5 + (side ? spread : reach);
       const pr = { free: true, color: col, size: .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .55, p: 0, hit: false,
         upd(p, dt) {
           p.p += dt / .2; const k = Math.min(1, p.p); p.x = ox + (tx - ox) * k; p.y = oy + (ty - oy) * k;
@@ -4577,8 +4578,8 @@ const TUT_A = () => [
   { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
   { sel: '#homeMis', text: 'Aquí están tus <b>misiones</b>: 3 cada día (50 monedas cada una) y 3 cada semana (una caja cada una). Además, tu <b>primera victoria del día</b> da 100 monedas.' },
   { sel: '#homePass', text: 'Este es el <b>pase de temporada</b> 🎟️: jugando y haciendo misiones ganas XP y subes de nivel (hasta 30) para llevarte premios. Con el pase <b>Élite</b> (1000 monedas) hay premios extra.' },
-  { sel: '#homeLeague', text: 'Y esta es tu <b>liga</b>. Ganando consigues <b>trofeos</b> y subes de Bronce a Plata, Oro, Diamante y Leyenda. Cada mes acaba la temporada y te llevas un premio según la liga a la que llegaste.' },
-  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>: entrenamiento, <b>torneo diario</b>, el <b>jefe semanal</b> (un personaje gigante, un intento al día), <b>online</b> contra jugadores de todo el mundo, el <b>draft</b> (eliges cartas al azar y ganas mejor sobre cuantas más partidas ganes) o amistoso con tus amigos. Ahí también puedes volver a ver <b>tu última partida</b> 🎬 o enviársela a un amigo.' },
+  { sel: '#homeLeague', text: 'Y esta es tu <b>liga</b>. Ganando en la <b>clasificatoria</b> consigues <b>trofeos</b> y subes de Bronce a Plata, Oro, Diamante y Leyenda. Cada mes acaba la temporada y te llevas un premio según la liga a la que llegaste.' },
+  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>: entrenamiento, <b>torneo diario</b>, el <b>jefe semanal</b> (un personaje gigante, un intento al día), la <b>clasificatoria</b> (contra jugadores de verdad: ahí se ganan los <b>trofeos</b>), el <b>draft</b> (eliges cartas al azar y ganas mejor sobre cuantas más partidas ganes) o amistoso con tus amigos. Ahí también puedes volver a ver <b>tu última partida</b> 🎬 o enviársela a un amigo.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
   { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },
