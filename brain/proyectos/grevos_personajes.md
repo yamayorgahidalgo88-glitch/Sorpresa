@@ -155,3 +155,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Básico según nivel de estrellas: N1 cohete azul (alcance 3, 30, cada 1 s, quema 2,5 s: 15 cada 0,5 s, no se acumula) | N2 cohete rojo (alcance 5, 55, cada 1 s, al más lejano a tiro) | N3 fuego morado (alcance 3, 50, cada 1,2 s, por arriba al más cercano, rebota de cabeza a rivales a 1 casilla, máx. 3 rebotes).
 - Súper (7 básicos): N1 cohete azul cuya quemadura acaba en explosión de 20 al rival y a izq./der. | N2 3 cohetes a rivales distintos | N3 fuego morado que aturde 2 s a todos los que golpee.
 - Habilidad: No. Notas: pirotécnico; maestría «Traca final»; destello al golpear (assets/fx/destello.webp); cohetes fix_cohete_{rojo,azul,morado}.glb.
+
+## Istian — coste 4, vida 720, valoración: Normal
+- Básico: balón de baloncesto 70 al rival MÁS ALEJADO (alcance infinito), recarga 0.75 s, el balón tarda 1,5 s en llegar (≈2 balones en el aire). Fija objetivo hasta que muere el rival, muere él o le aturden. No se mueve.
+- Súper: Triple de fuego (se carga con 4 balones que impactan): canasta encima del rival más alejado (le sigue) y balón de fuego x3 = 210.
+- Habilidad: No
+- Niveles: N1 Desbloquea el súper. | N2 Recarga 0,5 s (hasta 3 balones), 40 por balón, súper con 6 balones (120). | N3 El balón de fuego hace 240.
+- Notas: Trío Los Campeones (con Paira y Ayew). Modelo de Drive: cuerpo + balón (istian_balon) + canasta (istian_canasta). Maestría provisional «Triple de la victoria».
+- Por qué la valoración: llega a cualquiera, pero el balón tarda y no elige al más débil.

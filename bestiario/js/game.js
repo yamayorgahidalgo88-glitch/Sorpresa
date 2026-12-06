@@ -106,6 +106,11 @@ const CHARS = {
     abilName: 'Traca final', desc: 'Súper (se carga con 7 básicos). Nivel 1: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.',
     lv: ['Cohete azul: alcance 3, 30 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Cohete rojo: alcance 5, 55 de daño cada 1 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Fuego artificial morado: alcance 3, 50 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rebotes). Súper: el siguiente aturde 2 s a todos los que golpee.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  istian: { name: 'Istian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 70, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
+    atkName: 'Tiro de baloncesto', atkDesc: 'lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 70 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.',
+    abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Istian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (210).',
+    lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 210).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 40. El súper se carga con 6 balones (triple: 120).', 'El balón de fuego del súper hace 240.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
   reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 50, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
@@ -124,7 +129,7 @@ const TYPES = Object.keys(CHARS);
 // TRÍOS: los personajes del mismo trío llevan la franja del nombre (abajo de la carta) del mismo color
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
-  ['Los Campeones', '#2f7de1', ['paira', 'ayew']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
+  ['Los Campeones', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny']], ['Los de las Profundidades', '#8e5cd9', ['jaspe']],
   ['Los Ecos', '#3b3f6e', ['orion']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
@@ -355,9 +360,10 @@ function stats(u) {
   if (u.team === 'e' && G.tor && u.cardLv == null && !NET.on) u.cardLv = randInt(...TOR_LV[G.tor - 1]);   // torneo: cada carta del bot con su nivel de la fase
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (50)
+  if (u.type === 'istian') u.atk = Math.round([70, 40, 40][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
-  u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
+  u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (G.state !== 'fight') u.hp = u.maxHp;
 }
 
@@ -772,7 +778,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Aquí llegó tu tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti' };
+const MASTERY_NAMES = { istian: 'Triple de la victoria', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Aquí llegó tu tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti' };
 const masteryName = t => MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -2173,7 +2179,7 @@ function updateUnit(u, dt) {
     if (fury !== !!u.fury) { u.fury = fury; u.as = fury ? 1 * PACE : u.baseAs; u.rig.eyes && u.rig.eyes(fury); if (fury) { floatText(u, '¡Furia de amatista!', 'sup'); burstAt(u.gx, u.gy, .7, '#c77dff', 20, { spd: 1.6, up: 2.2, glow: true }); } }
   }
   if (u.root > 0) u.root -= dt;
-  if (u.stun > 0) { u.stun -= dt; return; }
+  if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; return; }   // aturdido: Istian elige objetivo de nuevo
   if (u.goo > 0) { u.goo -= dt; return; }   // pegado en el charco de Peipo: ni se mueve ni ataca
   if (u.roared > 0) u.roared -= dt;
   if (u.slow > 0) { u.slow -= dt; dt *= .5; }
@@ -2181,6 +2187,7 @@ function updateUnit(u, dt) {
   if (u.bone) return;
   u.cd -= dt;
   if (u.type === 'rix') return rixUpdate(u, dt);
+  if (u.type === 'istian') return istianUpdate(u, dt);
   if (u.type === 'clomny') clomnyTick(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
@@ -2221,7 +2228,7 @@ function updateUnit(u, dt) {
     const en = enemiesOf(u); if (en.length) u.faceT = en.reduce((a, b) => manh(u, a) <= manh(u, b) ? a : b);
   }
 }
-function dropMesh(p) { if (p.mesh) { B3.scene.remove(p.mesh); p.mesh.userData.dispose && p.mesh.userData.dispose(); p.mesh = null; } }
+function dropMesh(p) { if (p.hoop) { B3.scene.remove(p.hoop); p.hoop.userData.dispose && p.hoop.userData.dispose(); p.hoop = null; } if (p.mesh) { B3.scene.remove(p.mesh); p.mesh.userData.dispose && p.mesh.userData.dispose(); p.mesh = null; } }
 const dropAllMeshes = () => sim.proj.forEach(dropMesh);
 function shoot(u, t, o) { sim.proj.push({ gx: u.gx, gy: u.gy, t, tgx: t.gx, tgy: t.gy, p: 0, dur: Math.max(.2, Math.hypot(t.gx - u.gx, t.gy - u.gy) / (o.speed || 6)), ...o }); }
 function updateProjectiles(dt) {
@@ -2879,6 +2886,7 @@ function doSuper(u, t, cp = null) {
   }
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'fix') return fixSuper(u, t, fixKind(L), A);
+  if (T === 'istian') return istianSuper(u, A, L);
   if (T === 'clomny') { for (let i = 0; i < 3; i++) schedule(.12 + i * .2, () => { if (u.alive && t.alive) hammerShot(u, t, 'o', A); }); return; }
   if (T === 'orion') return orionDart(u, t, { A, L, P });
   if (T === 'tanko') return iceCube(u, { L, A });
@@ -3193,6 +3201,46 @@ function fixSuper(u, t, L, A) {
   }
   if (L === 2) return fixBasic(u, t, 2, A, { boom: true, noCharge: true });
   fixBasic(u, t, 3, A, { stun: 2, noCharge: true });
+}
+// ISTIAN: tira el balón al rival MÁS ALEJADO (alcance infinito, 1,5 s de vuelo) y no cambia de objetivo hasta que
+// el rival muere, muere él o le aturden. No se mueve. Súper: canasta sobre el rival más alejado (le sigue) + balón de fuego x3.
+const IST_FLIGHT = 1.5;
+const istFar = u => enemiesOf(u).filter(v => !v.summon || true).sort((a, b) => manh(u, b) - manh(u, a) || a.id - b.id)[0] || null;
+function istianUpdate(u, dt) {
+  const S = u.ist || (u.ist = { t: null });
+  if (!S.t || !S.t.alive || S.t.team === u.team) S.t = istFar(u);
+  const t = S.t; if (!t) return;
+  u.faceT = t;
+  if (u.cd > 0) return;
+  u.cd = u.as + (u.roared > 0 ? 1 : 0);
+  if (u.energy >= 99.9) { u.energy = 0; doSuper(u, t); return; }
+  u.rig.play('attack'); u.rig.hideFeet && u.rig.hideFeet(.35);
+  schedule(.2, () => u.alive && t.alive && istBall(u, t, u.atk, false));
+}
+function istBall(u, t, A, fire, hoop = null) {
+  sfx.shoot();
+  const ox = u.gx, oy = u.gy, mesh = createProp('istian_balon', fire ? .3 : .24); B3.scene.add(mesh);
+  sim.proj.push({ free: true, kind: 'ball', mesh, hoop, color: fire ? '#ff7a1a' : '#ff4a3a', size: fire ? .09 : .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: 1, p: 0, quiet: !fire,
+    upd(p, dt) {
+      p.p += dt / IST_FLIGHT; const k = Math.min(1, p.p);
+      if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+      p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k;
+      const top = fire ? 3.2 : 2.6; p.h = .95 + Math.sin(Math.PI * k) * top - k * .45;
+      if (p.hoop) p.hoop.position.set(p.tgx - 2.5, 1.75, 4 - p.tgy);   // la canasta sigue al rival
+      mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.x -= dt * 9;
+      if (fire && Math.random() < .9) burstAt(p.x, p.y, p.h, Math.random() < .5 ? '#ffb02a' : '#ff4a1a', 2, { spd: .3, up: .4, life: .4, size: .09, g: 0, glow: true });
+      if (p.p < 1) return;
+      p.done = true; dropMesh(p);
+      if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
+      if (fire) { damage(t, A, u, 'big'); burstAt(t.gx, t.gy, .6, '#ff8a2a', 22, { glow: true, spd: 2, up: 2 }); sfx.boom(); shake = Math.max(shake, 4); floatText(t, '¡Triple!', 'sup'); return; }
+      damage(t, A, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#ff6a3a', 6, { glow: true, spd: 1.2 });
+    } });
+}
+function istianSuper(u, A, L) {
+  const t = istFar(u); if (!t) return;
+  const dmg = A * (L >= 3 ? 6 : 3);   // ★1: 70x3 = 210 · ★2: 40x3 = 120 · ★3: 240
+  u.rig.hideFeet && u.rig.hideFeet(.5);
+  schedule(.3, () => { if (!u.alive || !t.alive) return; const hoop = createProp('istian_canasta', .55); hoop.position.set(t.gx - 2.5, 1.75, 4 - t.gy); B3.scene.add(hoop); istBall(u, t, dmg, true, hoop); });
 }
 function rixUpdate(u, dt) {
   const R = u.rx || (u.rx = { st: 'ready', t: 0, bone: null });
