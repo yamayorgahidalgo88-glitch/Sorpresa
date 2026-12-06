@@ -2284,7 +2284,7 @@ $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stop
 /* ---------- JEFE SEMANAL: un personaje al azar a nivel de carta 100, más grande y con aura. Cada semana (lunes) cambia.
    Tienes 30 de elíxir, una sola pelea y puedes repetir personajes. Premio según el % de vida que le quites (solo el tramo más alto;
    cada tramo se cobra una vez por semana, puedes reintentar las veces que quieras). ---------- */
-const BOSS_LV = 130, BOSS_HP_X = 1, BOSS_ELIXIR = 50, BOSS_PLAN = 60, BOSS_MAX_UNITS = 10, BOSS_SCALE = 1.7;
+const BOSS_LV = 300, BOSS_HP_X = 1, BOSS_ELIXIR = 60, BOSS_PLAN = 60, BOSS_MAX_UNITS = 10, BOSS_SCALE = 1.7;
 const BOSS_TIERS = [   // de mayor a menor: solo te llevas el más alto que alcances
   { at: 100, kind: 'cofre', box: 'dorada', txt: '¡Jefe derrotado! Caja dorada' },
   { at: 75, kind: 'monedas', n: 150, txt: '+150 monedas' },
