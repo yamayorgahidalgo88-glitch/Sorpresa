@@ -41,7 +41,7 @@ const CHARS = {
     abilName: 'Cubo de hielo', desc: 'No tiene súper. Al empezar cada ronda lanza un cubo de hielo hacia delante que avanza hasta dar a alguien o salir del tablero, y ralentiza 2 segundos al enemigo golpeado. Daño muy bajo.',
     lv: ['Cubo de hielo al empezar la ronda: ralentiza 2 segundos al enemigo que golpee.', 'El cubo congela 1 segundo y después ralentiza 2 segundos.', 'El hielo también ralentiza 2 segundos a los enemigos cercanos (sin daño).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  denton: { name: 'Lodon', cost: 3, role: 'Tanque', color: '#4a62c0', hp: 850, atk: 45, range: 1, as: 1.0, ms: 0.75, abil: 'clash', sheet: true,
+  denton: { name: 'Lodon', cost: 3, role: 'Tanque', color: '#4a62c0', hp: 850, atk: 60, range: 1, as: 0.9, ms: 0.75, abil: 'clash', sheet: true,
     atkName: 'Mordisco', atkDesc: 'muerde al enemigo de la casilla de al lado. Daño medio-bajo.',
     abilName: 'Tiburón de cuerda', desc: 'No tiene súper. Al empezar cada ronda lanza un tiburón de cuerda 2 casillas en línea recta: al que golpea lo hace retroceder 2 casillas (1 si hay alguien detrás, ninguna si tampoco puede).',
     lv: ['Tiburón de cuerda al empezar la ronda: empuja 2 casillas al rival golpeado y le hace 50 de daño.', 'El tiburón hace 80 de daño.', 'El tiburón hace 120 de daño y paraliza 1 segundo.'],
@@ -380,7 +380,6 @@ function stats(u) {
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (50)
   if (u.type === 'istian') u.atk = Math.round([70, 40, 40][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
-  if (u.type === 'denton') u.atk = Math.round(DENTON_ATK[clamp(u.level || 1, 1, 3) - 1] * cm);   // Lodon: 60 / 90 / 95
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
@@ -2722,7 +2721,7 @@ function iceCube(u, o = { L: u.level, A: u.atk }) {
       } else if (p.y < -.2 || p.y > ROWS + .2) p.done = true;
     } });
 }
-const DENTON_ATK = [60, 90, 95], SHARK_DMG = [50, 80, 120];   // Lodon: mordisco y tiburón de cuerda por estrellas (a nivel de carta 1)
+const DENTON_ATK = [60, 78, 96], SHARK_DMG = [50, 80, 120];   // Lodon: mordisco y tiburón de cuerda por estrellas (a nivel de carta 1)
 function windShark(u, o = { L: u.level, A: u.atk }) {
   if (!u.alive) return;
   const f = fwd(u), L = o.L, oy = u.gy; floatText(u, '¡Tiburón de cuerda!', 'sup'); u.rig.play('attack'); sfx.shoot();

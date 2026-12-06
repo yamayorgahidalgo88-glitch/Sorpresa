@@ -57,12 +57,12 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Mucha vida (850) y alcance de 4 casillas, pero ahora hace unos 47 de daño por segundo; el hielo ralentiza.
 
 ## Lodon — coste 3, vida 850, valoración: Normal
-- Básico: daño 60 (★2 90, ★3 95), alcance 1 casilla (cuerpo a cuerpo), recarga 1 s
+- Básico: daño 60 (★2 78, ★3 96), alcance 1 casilla (cuerpo a cuerpo), recarga 0,9 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Tiburón de cuerda: 2 casillas en línea recta
 - Niveles: N1 Tiburón de cuerda al empezar la ronda: empuja 2 casillas y hace 50 de daño. | N2 El tiburón hace 80. | N3 El tiburón hace 120 y paraliza 1 segundo.
 - Notas: Sin súper. Habilidad: tiburón de cuerda al empezar la ronda. Maestría «Aquí llegó tu tiburón».
-- Por qué la valoración: Buena vida (850), mordisco 60/90/95 y tiburón 50/80/120.
+- Por qué la valoración: Buena vida (850), mordisco 60 cada 0,9 s y tiburón 50/80/120.
 
 ## Pomona — coste 3, vida 560, valoración: Normal
 - Básico: daño 45, alcance 2 casillas, recarga 0.7 s
