@@ -176,3 +176,4 @@
 - 2026-12-06: Sevora: recarga del básico 0,8 → 1,2 s (≈75 de daño por segundo).
 - 2026-12-06: Torneo: si ya perdiste (o lo completaste) y le das a Luchar en modo torneo, sale un aviso rojo en el lobby («¡Has gastado todas tus vidas de hoy! Solo tenías un intento»).
 - 2026-12-06: Maestría de trío con escalera como la de personajes, cada nivel «con los 3»: Nv3 foto especial del trío, Nv5 marco del trío, Nv8 lobby, Nv10 maestría «Rey de la Manada». Solo se ve; aún no se entrega nada.
+- 2026-12-06: Sevora: vida 600 → 700 (compensa la recarga de 1,2 s; queda cerca de Clomny).
