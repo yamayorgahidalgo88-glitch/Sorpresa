@@ -964,3 +964,52 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .swside.get small{background:#2fa14a}
 .swside .sx{position:absolute;top:6px;right:8px}
 .swarrow{font-size:34px;color:#fff}
+/* misiones (botón debajo de tu foto en el inicio) */
+.homemis{position:absolute;top:calc(env(safe-area-inset-top) + 68px);right:6px;z-index:3;width:62px;padding:4px 0 3px;border:3px solid var(--ink);border-radius:14px;background:linear-gradient(#7b4dff,#4a2bb8);box-shadow:0 3px 0 var(--ink);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.homemis small{font:400 11px 'Lilita One',system-ui;margin-top:2px}
+.homemis:active{transform:scale(.94)}
+.homemis.badge::after{content:'!';position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e8283c;border:2px solid #fff;font:400 14px/16px 'Lilita One',system-ui;text-align:center}
+@media (min-aspect-ratio: 3/4){#home .homemis{right:calc((100vw - var(--col)) / 2 + 6px);top:calc(env(safe-area-inset-top) + 8px + min(54px,7.5vh) + 6px)}}
+.misbox .mdbox{max-width:420px}
+.mistime{margin:-4px 0 10px;color:#cfc6ff;font-size:14px;text-align:center}
+.misrow{display:flex;align-items:center;gap:10px;background:rgba(22,20,46,.72);border:3px solid var(--ink);border-radius:14px;padding:8px 10px;margin:8px 0;text-align:left}
+.misrow.got{opacity:.55}
+.mistx{flex:1;min-width:0}.mistx b{display:block;font-weight:400;font-size:15px;color:#fff}
+.mistx small{color:#cfc6ff;font-size:12px}
+.misbar{height:10px;border:2px solid var(--ink);border-radius:6px;background:#2a2550;overflow:hidden;margin:4px 0 2px}
+.misbar i{display:block;height:100%;background:linear-gradient(90deg,#4dff9a,#2bd46a)}
+.misrow .btn{flex:none;font-size:15px;padding:6px 10px;display:flex;align-items:center;gap:4px}.misrow .btn img{width:18px;height:18px}
+.misok{flex:none;font-size:26px;color:#4dff9a;width:60px;text-align:center}
+/* emojis en partida */
+#emoBar{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:180px;background:rgba(22,20,46,.9);border:2px solid var(--ink);border-radius:12px;padding:5px;margin-top:3px;z-index:20}
+#emoBar.hide{display:none}
+#emoBar button{font-size:24px;background:none;border:0;padding:2px 4px;cursor:pointer;line-height:1}
+#emoBar button:active{transform:scale(.85)}
+.hava{position:relative}
+.emob{position:absolute;top:100%;font-size:30px;line-height:1;z-index:30;pointer-events:none;filter:drop-shadow(0 2px 0 #1b1035);animation:emoIn 2.4s ease-out forwards}
+.emob.p{left:0}.emob.e{right:0}
+@keyframes emoIn{0%{transform:scale(0) translateY(0);opacity:0}12%{transform:scale(1.3) translateY(6px);opacity:1}25%{transform:scale(1) translateY(6px)}80%{opacity:1}100%{transform:scale(1) translateY(14px);opacity:0}}
+/* estadísticas (cuentas de desarrollo) */
+.endstats{max-height:34vh;overflow:auto;margin:-4px 0 12px;font-size:13px;color:#fff}
+.endstats.hide{display:none}
+.endstats table{width:100%;border-collapse:collapse}
+.endstats th{color:#ffd84a;font-weight:400;padding:2px 4px}
+.endstats td{padding:2px 4px;text-align:center;border-top:1px solid rgba(255,255,255,.12)}
+.endstats td:first-child{text-align:left;white-space:nowrap}
+.endstats td img{width:20px;height:20px;vertical-align:middle;margin-right:4px;border-radius:50%}
+.endstats tr.p td:first-child{color:#8fc4ff}.endstats tr.e td:first-child{color:#ff9a9a}
+.endstats small{display:block;color:#aaa;margin-top:4px}
+/* ranking de amigos */
+.rkhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rktabs{display:flex;gap:4px}
+.rktabs button{background:rgba(22,20,46,.72);border:2px solid var(--ink);border-radius:10px;color:#fff;font:400 13px 'Lilita One',system-ui;padding:4px 8px;cursor:pointer}
+.rktabs button.on{background:#7b4dff}
+.rkrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.rkrow:last-of-type{border-bottom:0}
+.rkrow.me .rknm{color:#ffd84a}
+.rkpos{width:22px;text-align:center;font-size:18px;color:#fff}
+.rkava{width:34px;height:34px;flex:none;display:block}
+.rknm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.rkval{color:#ffd84a;font-size:15px}
+.frnone{color:#cfc6ff;font-size:14px;margin:8px 0;text-align:center}
+#battleHud.bossm .pips,#battleHud.bossm #peek{display:none}

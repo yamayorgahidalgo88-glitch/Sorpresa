@@ -37,7 +37,7 @@ const validName = n => typeof n === 'string' && /^[\p{L}\p{N} _.-]{3,14}$/u.test
 // ruta segura: el almacén no encuentra archivos con espacios o %XX en el nombre (las cuentas con espacio no se podían leer: «Dani Repp»)
 const pathOf = n => 'users/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 const hash = t => crypto.createHash('sha256').update(String(t || '')).digest('hex');
-const PUBLIC = ['avatar', 'frame', 'mastery', 'bg', 'fav', 'favLv', 'streak', 'bestStreak', 'trophies', 'clan', 'wins'];
+const PUBLIC = ['avatar', 'frame', 'mastery', 'bg', 'fav', 'favLv', 'streak', 'bestStreak', 'trophies', 'clan', 'wins', 'torDay', 'torF', 'bossWk', 'bossPct'];
 const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] !== undefined) o[k] = typeof p[k] === 'number' ? Math.max(0, Math.min(1e6, Math.round(p[k]))) : String(p[k]).slice(0, 40); return o; };
 const pub = u => ({ name: u.name, code: u.code, profile: u.profile || {} });
 class Err extends Error { constructor(code, msg) { super(msg); this.code = code; } }
@@ -172,6 +172,11 @@ const OPS = {
       } catch (e) { console.error('rename amigo', e); }
     }
     return { ok: true, me: meOf(u) };
+  },
+  async ranking({ name, token }) {   // tú y tus amigos: torneo de hoy y jefe de la semana (cada uno guarda su marca en su perfil)
+    const u = await auth(name, token), out = [];
+    for (const n of uniq([u.name, ...(u.friends || [])])) { try { const f = same(n, u.name) ? u : await readUser(n); if (f) { const p = f.profile || {}; out.push({ name: f.name, avatar: p.avatar || '', frame: p.frame || '', torDay: p.torDay || '', torF: p.torF || 0, bossWk: p.bossWk || '', bossPct: p.bossPct || 0 }); } } catch (e) { } }
+    return { ok: true, list: out };
   },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
