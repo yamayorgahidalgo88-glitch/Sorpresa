@@ -443,7 +443,7 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
 $('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amistoso' && !PROG.tut) openModes(); else openPrebattle(); };
 $('#pbDecks').onclick = () => { sfx.click(); openDecks(); };
 $('#pbGo').onclick = () => { if (deckTypes().length < DECK_MAX) return sfx.no(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null;
-  G.tor = !G.tut && G.mode === 'torneo' ? torFase() : 0; if (G.tor && (G.tor > 5 || torOut())) { sfx.no(); hint(G.tor > 5 ? 'Ya has completado el torneo de hoy. ¡Vuelve mañana!' : 'Ya has perdido el torneo de hoy. ¡Vuelve mañana!'); G.tor = 0; openModes(); return; }
+  G.tor = !G.tut && G.mode === 'torneo' ? torFase() : 0; if (G.tor && (G.tor > 5 || torOut())) { sfx.no(); lobbyWarn(G.tor > 5 ? '¡Ya has completado el torneo de hoy!<small>Vuelve mañana para uno nuevo.</small>' : '¡Has gastado todas tus vidas de hoy!<small>Solo tenías un intento. Vuelve mañana.</small>'); G.tor = 0; return; }
   if (G.tor) { G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); }   // una vida: cuenta como perdida hasta que ganes (si sales a mitad, también)
   sfx.click(); show('battle'); newMatch(); };
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
@@ -713,16 +713,23 @@ function renderDecks() {
   });
 }
 // MAESTRÍA DE TRÍO: llega a nivel 10 (maestría) con los tres del trío y te llevas una maestría especial. De momento solo el trío 1
-const TRIO_MASTERY = { 0: { name: 'Rey de la Manada', premios: ['Título «Rey de la Manada»', 'Marco del trío (vale con la foto de cualquiera de los tres)', 'Lobby «Territorio Salvaje»'] } };
-function openTrioMastery(i) {
-  const [n, c, l] = TRIOS[i], M = TRIO_MASTERY[i], done = l.filter(t => cardLv(t) >= 10).length;
-  const el = document.createElement('div'); el.className = 'trioPop';
-  el.innerHTML = `<div class="trioBox" style="--trio:${c}"><h3>${n}</h3><p>Llega a <b>nivel 10</b> (maestría) con los tres y consigue la maestría de trío <b>«${M.name}»</b>.</p>
-    <div class="trioProg">${l.map(t => { const L = owns(t) ? cardLv(t) : 0; return `<div class="${L >= 10 ? 'ok' : ''}"><img src="${src(t, 'pose')}" alt=""><b>${CHARS[t].name}</b><i style="width:${Math.min(100, L * 10)}%"></i><small>${owns(t) ? 'Nv. ' + L + '/10' : '🔒 No lo tienes'}</small></div>`; }).join('')}</div>
-    <p class="trioSt">${done >= 3 ? '✅ ¡Maestría de trío conseguida!' : `${done}/3 con maestría`}</p>
-    <ul>${M.premios.map(x => `<li>${x}</li>`).join('')}</ul><button class="btn green">Cerrar</button></div>`;
-  const close = () => { sfx.click(); el.remove(); };
-  el.onclick = e => { if (e.target === el) close(); }; el.querySelector('button').onclick = close;
+const TRIO_MASTERY = { 0: { name: 'Rey de la Manada', lv: [
+  { lv: 3, items: [['foto', 'Foto especial del trío']] },
+  { lv: 5, items: [['marco', 'Marco del trío']] },
+  { lv: 8, items: [['fondo', 'Lobby «Territorio Salvaje»']] },
+  { lv: 10, items: [['maestria', 'Maestría «Rey de la Manada»']] },
+] } };
+function openTrioMastery(i) {   // como la maestría de un personaje, pero cada nivel hay que tenerlo con LOS TRES
+  const [n, c, l] = TRIOS[i], M = TRIO_MASTERY[i], lv = t => owns(t) ? cardLv(t) : 0, minL = Math.min(...l.map(lv));
+  const ICON = { foto: '🖼️', marco: '🔲', fondo: '🌋', maestria: '🏅' };
+  const el = document.createElement('div'); el.className = 'overlay favpick';
+  el.innerHTML = `<div class="mdbox trioBox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Maestría de trío · ${n}</h2>
+    <p class="cuhint">Cada recompensa se consigue al llegar a ese nivel <b>con los tres</b> personajes del trío.</p>
+    <div class="trioProg">${l.map(t => `<div class="${lv(t) >= 10 ? 'ok' : ''}"><img src="${src(t, 'pose')}" alt=""><b>${CHARS[t].name}</b><i style="width:${lv(t) * 10}%"></i><small>${owns(t) ? 'Nv. ' + lv(t) : '🔒 No lo tienes'}</small></div>`).join('')}</div>
+    <div class="mastlist">${M.lv.map(m => { const ok = minL >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}<small>con los 3</small></div><div class="mastitems">${m.items.map(([k, nm]) =>
+      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}"><div class="ava empty">${ICON[k]}</div></div><div class="mastname"><b>${nm}</b><small>${ok ? '✓ Conseguido (próximamente)' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
+  el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
+  el.onclick = e => { if (e.target === el) el.remove(); };
   document.body.appendChild(el);
 }
 // mantener pulsada una carta de abajo y arrastrarla encima de una del mazo (o de un hueco): al soltar se cambian
@@ -2073,6 +2080,11 @@ function torWin(f) {
     else { PROG.packs++; PROG.packQ = [...(PROG.packQ || []), 'dorada']; precargarSobre(); txt = '<img src="assets/sobre.png" alt=""><span>¡Torneo completado!<small>Ya los tienes todos: te llevas un sobre dorado</small></span>'; }
   }
   saveProg(); return txt;
+}
+function lobbyWarn(html) {   // aviso rojo en el lobby
+  document.querySelectorAll('.lobbyWarn').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'lobbyWarn o'; el.innerHTML = html; document.body.appendChild(el);
+  el.onclick = () => el.remove(); setTimeout(() => el.classList.add('out'), 3200); setTimeout(() => el.remove(), 3700);
 }
 function renderTorneo() {
   const b = $('#modes .mdopt[data-m="torneo"] small'); if (!b) return;

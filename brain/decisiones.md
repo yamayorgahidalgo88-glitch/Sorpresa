@@ -174,3 +174,5 @@
 - 2026-12-06: Torneo con una sola vida al día (perder o abandonar = eliminado hasta mañana). Cada fase de cada día tiene un mazo de bot fijo (6 personajes + nivel de carta) sacado de la fecha: igual para todos los jugadores.
 - 2026-12-06: Mazos → botón «👥 Tríos»: filas de 3 por trío con su nombre encima; huecos negros donde falta personaje. Solo La Manada Salvaje tiene botón «Maestría de trío» (progreso nv10 de los 3 + premios propuestos: título «Rey de la Manada», marco del trío, lobby «Territorio Salvaje»; los premios aún no se entregan).
 - 2026-12-06: Sevora: recarga del básico 0,8 → 1,2 s (≈75 de daño por segundo).
+- 2026-12-06: Torneo: si ya perdiste (o lo completaste) y le das a Luchar en modo torneo, sale un aviso rojo en el lobby («¡Has gastado todas tus vidas de hoy! Solo tenías un intento»).
+- 2026-12-06: Maestría de trío con escalera como la de personajes, cada nivel «con los 3»: Nv3 foto especial del trío, Nv5 marco del trío, Nv8 lobby, Nv10 maestría «Rey de la Manada». Solo se ve; aún no se entrega nada.

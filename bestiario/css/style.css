@@ -932,16 +932,19 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .dcoll .trioH{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:5px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--trio);color:#fff;font:400 16px 'Lilita One',system-ui;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 .dcoll .trioM{font:400 12px 'Lilita One',system-ui;color:var(--ink);background:linear-gradient(#ffd863,#e09a10);border:2px solid var(--ink);border-radius:8px;padding:3px 7px;cursor:pointer;text-shadow:none;white-space:nowrap}
 .dcoll .dhole{aspect-ratio:3/4;border:3px solid var(--ink);border-radius:14px;background:#000;box-shadow:0 4px 0 var(--ink)}
-.trioPop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}
-.trioBox{width:min(380px,100%);max-height:90vh;overflow:auto;background:#1b1838;border:3px solid var(--trio);border-radius:16px;padding:14px;color:#fff;font:14px system-ui;text-align:center}
-.trioBox h3{font:400 22px 'Lilita One',system-ui;color:var(--trio);margin:0 0 6px;text-shadow:0 2px 0 #000}
-.trioBox p{margin:6px 0}
-.trioProg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.trioProg div{position:relative;background:rgba(255,255,255,.06);border:2px solid #444;border-radius:10px;padding:4px 4px 16px;overflow:hidden}
+.trioBox{border-color:var(--trio)!important}
+.trioBox h2{color:#fff;text-shadow:0 2px 0 var(--trio),0 3px 0 #000}
+.trioProg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.trioProg div{position:relative;background:rgba(255,255,255,.08);border:2px solid #444;border-radius:10px;padding:4px 4px 14px;overflow:hidden;text-align:center;color:#fff}
 .trioProg div.ok{border-color:#5fd35f}
 .trioProg img{width:100%;aspect-ratio:1;object-fit:contain}
 .trioProg b{display:block;font:400 13px 'Lilita One',system-ui}
 .trioProg small{display:block;font-size:11px;color:#cfc8f5}
 .trioProg i{position:absolute;left:0;bottom:0;height:5px;background:var(--trio)}
-.trioBox ul{text-align:left;margin:6px 0 12px;padding-left:20px;color:#ffe7a0}
-.trioSt{font-weight:700}
+.mastlv small{display:block;font:600 9px system-ui;opacity:.85}
+.lobbyWarn{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:95;width:min(330px,calc(100% - 32px));background:linear-gradient(#ff4b4b,#b81414);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink),0 0 30px rgba(255,40,40,.5);color:#fff;font:400 20px 'Lilita One',system-ui;text-align:center;padding:14px 12px;animation:lwIn .25s ease-out;transition:opacity .4s}
+.lobbyWarn small{display:block;font:600 13px system-ui;margin-top:4px;opacity:.95}
+.lobbyWarn.out{opacity:0}
+@keyframes lwIn{from{transform:translate(-50%,-50%) scale(.7);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.trioBox .mastname{flex-direction:column;align-items:flex-start;gap:3px}
+.trioBox .mastname small{font-size:11px}
