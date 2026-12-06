@@ -954,3 +954,13 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .afr-tmanada .afr-eng,.afr-tminuto .afr-eng{left:13%;right:13%;top:75%;font-size:9cqw}
 .afr-tmanada .afr-eng{color:#5e2c06;text-shadow:0 .5cqw 0 rgba(255,230,180,.6)}
 .afr-tminuto .afr-eng{color:#0c1a3a;font-size:7.5cqw;text-shadow:0 .5cqw 0 rgba(255,250,200,.7)}
+/* intercambio de cartas (tienda) */
+.sswap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(135deg,#3ad1a0,#1f4a7a 70%);box-shadow:0 4px 0 var(--ink)}
+.sswap .btn{grid-column:1/-1;width:100%;font-size:17px;padding:7px}
+.swside{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border:3px solid var(--ink);border-radius:14px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--fam) 45%,#fff),var(--fam))}
+.swside img{width:100%;aspect-ratio:1;object-fit:contain}
+.swside span{font:400 16px 'Lilita One',system-ui;color:#fff}
+.swside small{font:700 11px system-ui;color:#fff;background:rgba(0,0,0,.45);padding:1px 8px;border-radius:8px}
+.swside.get small{background:#2fa14a}
+.swside .sx{position:absolute;top:6px;right:8px}
+.swarrow{font-size:34px;color:#fff}

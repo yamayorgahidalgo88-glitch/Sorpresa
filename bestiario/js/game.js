@@ -1318,7 +1318,7 @@ function shopTimers() {
   const mon = new Date(now); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() + 7 - ((mon.getDay() + 6) % 7));
   $('#shopTimer').textContent = 'Nuevas en ' + fmtLeft(tom - now); $('#skinTimer').textContent = 'Cambia en ' + fmtLeft(mon - now); if ($('#lobbyTimer')) $('#lobbyTimer').textContent = 'Cambia en ' + fmtLeft(tom - now);
 }
-setInterval(() => { if (G.screen === 'shop-page') { if (PROG.shop && PROG.shop.day !== dayKey()) renderShopPage(); else shopTimers(); } }, 30000);
+setInterval(() => { if (G.screen === 'shop-page') { if (PROG.shop && PROG.shop.day !== dayKey() || PROG.swap && PROG.swap.k !== halfKey()) renderShopPage(); else { shopTimers(); renderSwap(); } } }, 30000);
 const priceBtn = (price, done, label) => done ? `<button class="btn gray" disabled>${label || '✓ Comprado'}</button>` : price ? `<button class="btn green sbuy"><img src="assets/moneda.webp" alt="">${price}</button>` : '<button class="btn gold sbuy">¡Gratis!</button>';
 function buyWith(price, apply) {
   if (PROG.coins < price) { sfx.no(); toastShop('Te faltan ' + (price - PROG.coins) + ' monedas'); return false; }
@@ -1374,7 +1374,47 @@ function renderShopPage() {
       const b = lbox.querySelector('.sbuy'); if (b) b.onclick = () => buyWith(SHOP.lobbyPrice, () => { PROG.bgs = [...new Set([...(PROG.bgs || []), lb])]; });
     }
   }
+  renderSwap();
   // (la tienda ya no vende personajes: se desbloquean en los cofres)
+}
+/* ---------- INTERCAMBIO: cada 12 h, cambia las cartas que tienes de un personaje (uno al azar) por las mismas de otro.
+   El que RECIBE se elige con más probabilidad cuanto más te gusta: tu favorito (x12), los de tu mazo y tus 6 más jugados (x4), el resto (x1).
+   Solo cuentan las cartas que tienes ahora (las gastadas al subir de nivel ya no están). Máximo 15. */
+const SWAP_MAX = 15;
+const halfKey = (d = new Date()) => dayKey(d) + (d.getHours() < 12 ? 'a' : 'b');
+function swapOffer() {
+  const k = halfKey();
+  if (PROG.swap && PROG.swap.k === k) return PROG.swap;
+  const Rr = seeded('swap' + k + ((PROG.account && PROG.account.code) || PROG.name || '')), own = TYPES.filter(owns);
+  const fav = autoFav(), deck = PROG.decks[PROG.deck] || [], top = own.slice().sort((a, b) => (PROG.plays[b] || 0) - (PROG.plays[a] || 0)).filter(t => PROG.plays[t]).slice(0, 6);
+  const w = t => t === fav ? 12 : deck.includes(t) || top.includes(t) ? 4 : 1;
+  const recvs = own.filter(t => LEVEL_COST[cardLv(t) + 1]);   // que aún pueda subir de nivel
+  let off = { k, done: false };
+  for (let tries = 0; tries < 6 && recvs.length; tries++) {
+    let r = Rr() * recvs.reduce((a, t) => a + w(t), 0), recv = recvs[0];
+    for (const t of recvs) { r -= w(t); if (r <= 0) { recv = t; break; } }
+    const gives = own.filter(t => t !== recv && (COLLECTION[t].cards || 0) > 0);
+    if (!gives.length) continue;
+    const give = gives[Math.floor(Rr() * gives.length)];
+    off = { k, done: false, give, recv, n: Math.min(SWAP_MAX, COLLECTION[give].cards) }; break;
+  }
+  PROG.swap = off; saveProg(); return off;
+}
+function renderSwap() {
+  const box = $('#shopSwap'); if (!box) return;
+  const o = swapOffer(), now = new Date(), nx = new Date(now); nx.setHours(now.getHours() < 12 ? 12 : 24, 0, 0, 0);
+  $('#swapTimer').textContent = 'Nuevo en ' + fmtLeft(nx - now);
+  if (!o.give) { box.innerHTML = '<p class="note">Hoy no hay intercambio: necesitas cartas sobrantes de algún personaje.</p>'; return; }
+  const have = Math.min(o.n, (COLLECTION[o.give] || {}).cards || 0), A = CHARS[o.give], B = CHARS[o.recv];
+  box.innerHTML = `<div class="sswap"><div class="swside" style="--fam:${A.color}"><img src="${src(o.give, 'pose')}" alt=""><b class="sx o">x${o.done ? o.n : have}</b><span class="o">${A.name}</span><small>Das</small></div>
+    <div class="swarrow o">⇄</div>
+    <div class="swside get" style="--fam:${B.color}"><img src="${src(o.recv, 'pose')}" alt=""><b class="sx o">x${o.done ? o.n : have}</b><span class="o">${B.name}</span><small>Recibes</small></div>
+    ${o.done ? '<button class="btn gray" disabled>✓ Intercambiado</button>' : have ? '<button class="btn gold" id="swapGo">Intercambiar</button>' : `<button class="btn gray" disabled>Ya no tienes cartas de ${A.name}</button>`}</div>`;
+  const b = $('#swapGo'); if (b) b.onclick = () => {
+    const n = Math.min(o.n, COLLECTION[o.give].cards || 0); if (!n) return sfx.no();
+    COLLECTION[o.give].cards -= n; COLLECTION[o.recv].cards += n; o.n = n; o.done = true; saveProg(); sfx.merge();
+    toastShop(`+${n} cartas de ${B.name}`); renderShopPage();
+  };
 }
 
 function renderDevBox() {
