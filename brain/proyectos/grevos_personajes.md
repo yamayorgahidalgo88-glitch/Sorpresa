@@ -161,5 +161,5 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper: Triple de fuego (se carga con 4 balones que impactan): canasta encima del rival más alejado (le sigue) y balón de fuego x3 = 210.
 - Habilidad: No
 - Niveles: N1 Desbloquea el súper. | N2 Recarga 0,5 s (hasta 3 balones), 40 por balón, súper con 6 balones (120). | N3 El balón de fuego hace 240.
-- Notas: Trío Los Campeones (con Paira y Ayew). Modelo de Drive: cuerpo + balón (istian_balon) + canasta (istian_canasta). Maestría «En tu cara».
+- Notas: Trío Los del Último Minuto (con Paira y Ayew). Modelo de Drive: cuerpo + balón (istian_balon) + canasta (istian_canasta). Maestría «En tu cara».
 - Por qué la valoración: llega a cualquiera, pero el balón tarda y no elige al más débil.

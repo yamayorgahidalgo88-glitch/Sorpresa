@@ -129,7 +129,7 @@ const TYPES = Object.keys(CHARS);
 // TRÍOS: los personajes del mismo trío llevan la franja del nombre (abajo de la carta) del mismo color
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
-  ['Los Campeones', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
+  ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny']], ['Los de las Profundidades', '#8e5cd9', ['jaspe']],
   ['Los Ecos', '#3b3f6e', ['orion']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
@@ -713,12 +713,18 @@ function renderDecks() {
   });
 }
 // MAESTRÍA DE TRÍO: llega a nivel 10 (maestría) con los tres del trío y te llevas una maestría especial. De momento solo el trío 1
-const TRIO_MASTERY = { 0: { name: 'Rey de la Manada', lv: [
+const TRIO_LADDER = lobby => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
-  { lv: 8, items: [['fondo', 'Lobby «Territorio Salvaje»']] },
-  { lv: 10, items: [['maestria', 'Maestría «Rey de la Manada»']] },
-] } };
+  { lv: 8, items: [['fondo', 'Lobby «' + lobby + '»']] },
+  { lv: 10, items: [['maestria', '']] },
+];
+const TRIO_MASTERY = {
+  0: { key: 'manada', name: 'Rey de la Manada', plate: 'MANADA', lv: TRIO_LADDER('Territorio Salvaje') },
+  3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', lv: TRIO_LADDER('Estadio Nocturno') },
+};
+const trioPhoto = (M, c) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
+const trioFrame = (M, c) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 function openTrioMastery(i) {   // como la maestría de un personaje, pero cada nivel hay que tenerlo con LOS TRES
   const [n, c, l] = TRIOS[i], M = TRIO_MASTERY[i], lv = t => owns(t) ? cardLv(t) : 0, minL = Math.min(...l.map(lv));
   const ICON = { foto: '🖼️', marco: '🔲', fondo: '🌋', maestria: '🏅' };
@@ -727,7 +733,7 @@ function openTrioMastery(i) {   // como la maestría de un personaje, pero cada 
     <p class="cuhint">Cada recompensa se consigue al llegar a ese nivel <b>con los tres</b> personajes del trío.</p>
     <div class="trioProg">${l.map(t => `<div class="${lv(t) >= 10 ? 'ok' : ''}"><img src="${src(t, 'pose')}" alt=""><b>${CHARS[t].name}</b><i style="width:${lv(t) * 10}%"></i><small>${owns(t) ? 'Nv. ' + lv(t) : '🔒 No lo tienes'}</small></div>`).join('')}</div>
     <div class="mastlist">${M.lv.map(m => { const ok = minL >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}<small>con los 3</small></div><div class="mastitems">${m.items.map(([k, nm]) =>
-      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}"><div class="ava empty">${ICON[k]}</div></div><div class="mastname"><b>${nm}</b><small>${ok ? '✓ Conseguido (próximamente)' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
+      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${k === 'foto' ? trioPhoto(M, c) : k === 'marco' ? trioFrame(M, c) : `<div class="ava empty">${ICON[k]}</div>`}</div><div class="mastname"><b>${k === 'maestria' ? 'Maestría «' + M.name + '»' : nm}</b><small>${ok ? '✓ Conseguido (próximamente)' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
   el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
   el.onclick = e => { if (e.target === el) el.remove(); };
   document.body.appendChild(el);

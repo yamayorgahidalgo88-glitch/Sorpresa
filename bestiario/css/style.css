@@ -948,3 +948,9 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 @keyframes lwIn{from{transform:translate(-50%,-50%) scale(.7);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .trioBox .mastname{flex-direction:column;align-items:flex-start;gap:3px}
 .trioBox .mastname small{font-size:11px}
+.afr-tmanada>.ava,.afr-tminuto>.ava{inset:25.6% 19.7% 25.3% 19.7%}
+.afr-tmanada .afr-im{background-image:url(../assets/marcos/trio_manada.webp)}
+.afr-tminuto .afr-im{background-image:url(../assets/marcos/trio_minuto.webp)}
+.afr-tmanada .afr-eng,.afr-tminuto .afr-eng{left:13%;right:13%;top:75%;font-size:9cqw}
+.afr-tmanada .afr-eng{color:#5e2c06;text-shadow:0 .5cqw 0 rgba(255,230,180,.6)}
+.afr-tminuto .afr-eng{color:#0c1a3a;font-size:7.5cqw;text-shadow:0 .5cqw 0 rgba(255,250,200,.7)}

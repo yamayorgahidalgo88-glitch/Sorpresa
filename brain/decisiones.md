@@ -177,3 +177,4 @@
 - 2026-12-06: Torneo: si ya perdiste (o lo completaste) y le das a Luchar en modo torneo, sale un aviso rojo en el lobby («¡Has gastado todas tus vidas de hoy! Solo tenías un intento»).
 - 2026-12-06: Maestría de trío con escalera como la de personajes, cada nivel «con los 3»: Nv3 foto especial del trío, Nv5 marco del trío, Nv8 lobby, Nv10 maestría «Rey de la Manada». Solo se ve; aún no se entrega nada.
 - 2026-12-06: Sevora: vida 600 → 700 (compensa la recarga de 1,2 s; queda cerca de Clomny).
+- 2026-12-06: Trío «Los Campeones» renombrado a «Los del Último Minuto»; su maestría de trío es «MVP» (lobby «Estadio Nocturno»). Diseñados foto y marco de trío para Manada (madera, hueso con huella, colmillos) y Último Minuto (azul, medalla de oro, balones): assets/ava/trio_*.webp y assets/marcos/trio_*.webp. Se ven en la escalera de maestría de trío; aún no se pueden usar.
