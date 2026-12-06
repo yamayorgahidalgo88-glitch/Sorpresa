@@ -7,3 +7,5 @@
 - [ ] Probar en sesión nueva: que cargue REGLAS+INDEX y que `/cerebro` funcione.
 - [ ] Documentar `index.html` de `main`.
 - Animaciones: Sevora, Orión, Ayew y Paira siguen con su montaje anterior (el automático no los mejora); si se quiere más, separar brazos en la malla a mano.
+- Mazmorra semanal: idea del usuario, la explicará más tarde.
+- Modo Draft: le gusta; confirmar detalles antes de hacerlo.
