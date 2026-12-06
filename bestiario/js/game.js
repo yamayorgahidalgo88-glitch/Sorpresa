@@ -134,6 +134,25 @@ const TRIOS = [
   ['Los Ecos', '#3b3f6e', ['orion']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
+const TRIO_LADDER = lobby => [
+  { lv: 3, items: [['foto', 'Foto especial del trío']] },
+  { lv: 5, items: [['marco', 'Marco del trío']] },
+  { lv: 8, items: [['fondo', 'Lobby «' + lobby + '»']] },
+  { lv: 10, items: [['maestria', '']] },
+];
+const TRIO_MASTERY = {
+  0: { key: 'manada', name: 'Rey de la Manada', plate: 'MANADA', bg: 'salvaje', lv: TRIO_LADDER('Territorio Salvaje') },
+  3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER('Estadio Nocturno') },
+};
+// MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
+const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
+const trioOf = id => { const [a, k] = String(id || '').split(':'); return a === 'trio' && k in TRIO_KEYS ? TRIO_KEYS[k] : null; };
+const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0));
+const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || trioMinLv(i) >= lv);
+const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
+const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
+const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
+const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
 const COLS = 5, ROWS = 8, MAX_UNITS = 6, WIN_ROUNDS = 3, ROUND_CAP = 60, ELIXIR_CAP = 20;
 // ritmo de combate: todas las recargas x1,5 y los pasos x1,35 (mismas proporciones entre personajes)
@@ -713,30 +732,26 @@ function renderDecks() {
   });
 }
 // MAESTRÍA DE TRÍO: llega a nivel 10 (maestría) con los tres del trío y te llevas una maestría especial. De momento solo el trío 1
-const TRIO_LADDER = lobby => [
-  { lv: 3, items: [['foto', 'Foto especial del trío']] },
-  { lv: 5, items: [['marco', 'Marco del trío']] },
-  { lv: 8, items: [['fondo', 'Lobby «' + lobby + '»']] },
-  { lv: 10, items: [['maestria', '']] },
-];
-const TRIO_MASTERY = {
-  0: { key: 'manada', name: 'Rey de la Manada', plate: 'MANADA', lv: TRIO_LADDER('Territorio Salvaje') },
-  3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', lv: TRIO_LADDER('Estadio Nocturno') },
-};
-const trioPhoto = (M, c) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
-const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
-const trioFrame = (M, c) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 function openTrioMastery(i) {   // como la maestría de un personaje, pero cada nivel hay que tenerlo con LOS TRES
   const [n, c, l] = TRIOS[i], M = TRIO_MASTERY[i], lv = t => owns(t) ? cardLv(t) : 0, minL = Math.min(...l.map(lv));
-  const ICON = { foto: '🖼️', marco: '🔲', fondo: '🌋', maestria: '🏅' };
+  const ICON = { foto: '🖼️', marco: '🔲', fondo: '🌋', maestria: '🏅' }, id = 'trio:' + M.key;
+  const used = k => { const me = myProfile(); return k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id : k === 'fondo' ? me.bg === M.bg : me.mastery === id; };
   const el = document.createElement('div'); el.className = 'overlay favpick';
+  const draw = () => {
   el.innerHTML = `<div class="mdbox trioBox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Maestría de trío · ${n}</h2>
     <p class="cuhint">Cada recompensa se consigue al llegar a ese nivel <b>con los tres</b> personajes del trío.</p>
     <div class="trioProg">${l.map(t => `<div class="${lv(t) >= 10 ? 'ok' : ''}"><img src="${src(t, 'pose')}" alt=""><b>${CHARS[t].name}</b><i style="width:${lv(t) * 10}%"></i><small>${owns(t) ? 'Nv. ' + lv(t) : '🔒 No lo tienes'}</small></div>`).join('')}</div>
     <div class="mastlist">${M.lv.map(m => { const ok = minL >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}<small>con los 3</small></div><div class="mastitems">${m.items.map(([k, nm]) =>
-      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${k === 'foto' ? trioPhoto(M, c) : k === 'marco' ? trioFrame(M, c) : k === 'fondo' ? trioLobby(M) : `<div class="ava empty">${ICON[k]}</div>`}</div><div class="mastname"><b>${k === 'maestria' ? 'Maestría «' + M.name + '»' : nm}</b><small>${ok ? '✓ Conseguido (próximamente)' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
+      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${k === 'foto' ? trioPhoto(M, c) : k === 'marco' ? trioFrame(M, c) : k === 'fondo' ? trioLobby(M) : `<div class="ava empty">${ICON[k]}</div>`}</div><div class="mastname"><b>${k === 'maestria' ? 'Maestría «' + M.name + '»' : nm}</b>${!ok ? '' : used(k) ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}">Usar</button>`}<small>${ok ? '' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
   el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
-  el.onclick = e => { if (e.target === el) el.remove(); };
+  el.querySelectorAll('.mastuse').forEach(b => b.onclick = () => { sfx.merge(); const k = b.dataset.k;
+    if (k === 'foto') { PROG.avatar = id; if (!frameFits(PROG.frame, id)) PROG.frame = ''; }
+    else if (k === 'marco') { PROG.frame = id; if (!frameFits(id, myProfile().avatar)) PROG.avatar = id; }   // el marco de trío va con la foto del trío (o de uno de los tres)
+    else if (k === 'fondo') { PROG.bg = M.bg; applyLobby(M.bg); }
+    else PROG.mastery = id;
+    saveProg(); renderHomeAvatar(); draw(); });
+  };
+  draw(); el.onclick = e => { if (e.target === el) el.remove(); };
   document.body.appendChild(el);
 }
 // mantener pulsada una carta de abajo y arrastrarla encima de una del mazo (o de un hueco): al soltar se cambian
@@ -801,7 +816,7 @@ $('#dkSelect').onclick = () => {
 const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
 const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad', salvaje: 'Territorio Salvaje', estadio: 'Estadio Nocturno' };
 const TRIO_BACKS = ['salvaje', 'estadio'];   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
-const backOk = k => !!BACKS[k] && (k === 'fantasia' || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
+const backOk = k => !!BACKS[k] && (k === 'fantasia' || TRIO_BACKS.includes(k) && trioHas(+Object.keys(TRIO_MASTERY).find(i => TRIO_MASTERY[i].bg === k), 8) || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
    Nv.3 foto y marco de bronce · Nv.5 marco de plata · Nv.8 foto plateada + marco de oro · Nv.9 foto dorada + marco de diamante · Nv.10 marco con su nombre girando + maestría (por definir)
    Fotos: "tipo" o "tipo:bronce|plata|oro". Marcos: "" o "tipo:nombre|oro|diamante". Maestrías: "" o "tipo". */
@@ -814,15 +829,21 @@ const MASTERY = [
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
 const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Aquí llegó tu tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti' };
-const masteryName = t => MASTERY_NAMES[t] || null;
+const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
-const avatarOk = id => { const [t, v] = String(id || '').split(':'); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
-const frameOk = id => { if (!id) return true; const [t, v] = String(id).split(':'); return !!CHARS[t] && (PROG.allPass ? !!FRAME_LV[v] : owns(t) && cardLv(t) >= (FRAME_LV[v] || 99)); };
-const masteryOk = t => !t || (CHARS[t] && (PROG.allPass || cardLv(t) >= 10) && !!MASTERY_NAMES[t]);   // PROG.allPass: quien recogió la oferta «Todo desbloqueado» (ya retirada) lo conserva
+const avatarOk = id => { if (trioOf(id) != null) return trioHas(trioOf(id), 3); const [t, v] = String(id || '').split(':'); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
+const frameOk = id => { if (!id) return true; if (trioOf(id) != null) return trioHas(trioOf(id), 5); const [t, v] = String(id).split(':'); return !!CHARS[t] && (PROG.allPass ? !!FRAME_LV[v] : owns(t) && cardLv(t) >= (FRAME_LV[v] || 99)); };
+const masteryOk = t => !t || trioOf(t) != null && trioHas(trioOf(t), 10) || (CHARS[t] && (PROG.allPass || cardLv(t) >= 10) && !!MASTERY_NAMES[t]);   // PROG.allPass: quien recogió la oferta «Todo desbloqueado» (ya retirada) lo conserva
 const sameChar = (a, b) => String(a || '').split(':')[0] === String(b || '').split(':')[0];   // el marco solo vale con la foto de SU personaje
-const frameName = id => { if (!id) return 'Sin marco'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v]; };
+const frameFits = (fr, av) => { if (!fr) return true; const ti = trioOf(fr); if (ti != null) return trioOf(av) === ti || TRIOS[ti][2].includes(String(av || '').split(':')[0]); return trioOf(av) == null && sameChar(fr, av); };   // el marco de trío vale con la foto del trío o de cualquiera de los tres
+const frameName = id => { if (!id) return 'Sin marco'; if (trioOf(id) != null) return 'Marco del trío'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v]; };
 function avatarHtml(av, frame) {
+  const ti = trioOf(av), tf = trioOf(frame);
+  if (ti != null || tf != null) {   // foto y/o marco de trío
+    const img = ti != null ? trioPhoto(TRIO_MASTERY[ti]) : avatarHtml(av, '');
+    return tf != null ? `<div class="afr afr-t${TRIO_MASTERY[tf].key}">${img}<i class="afr-im"></i><b class="afr-eng">${TRIO_MASTERY[tf].plate}</b></div>` : img;
+  }
   const [t, v] = String(av || '').split(':');
   if (!CHARS[t]) return '<div class="ava empty">?</div>';
   const img = `<div class="ava${v ? ' m-' + v : ''}" style="--fam:${CHARS[t].color}"><img src="assets/ava/${t}.webp" alt=""></div>`;
@@ -841,7 +862,7 @@ function autoFav() {   // el favorito elegido o, si no hay, el más jugado
 }
 function myProfile() {
   const own = TYPES.filter(owns), av = avatarOk(PROG.avatar) ? PROG.avatar : (PROG.favPick && owns(PROG.favPick) ? PROG.favPick : own[0]);
-  return { avatar: av, frame: frameOk(PROG.frame) && (!PROG.frame || sameChar(PROG.frame, av)) ? PROG.frame || '' : '', mastery: masteryOk(PROG.mastery) ? PROG.mastery || '' : '', bg: PROG.bg && backOk(PROG.bg) ? PROG.bg : 'fantasia', fav: autoFav(), favLv: autoFav() ? cardLv(autoFav()) : 0, streak: PROG.streak || 0, bestStreak: PROG.bestStreak || 0, trophies: PROG.trophies || 0, clan: 'Sin clan', wins: PROG.wins || 0 };
+  return { avatar: av, frame: frameOk(PROG.frame) && frameFits(PROG.frame, av) ? PROG.frame || '' : '', mastery: masteryOk(PROG.mastery) ? PROG.mastery || '' : '', bg: PROG.bg && backOk(PROG.bg) ? PROG.bg : 'fantasia', fav: autoFav(), favLv: autoFav() ? cardLv(autoFav()) : 0, streak: PROG.streak || 0, bestStreak: PROG.bestStreak || 0, trophies: PROG.trophies || 0, clan: 'Sin clan', wins: PROG.wins || 0 };
 }
 function renderHomeAvatar() { const b = $('#homeAva'); if (b) { const m = myProfile(); b.innerHTML = avatarHtml(m.avatar, m.frame); } }
 let PFVIEW = null;   // null = mi perfil; { name, profile } = perfil de un amigo
@@ -910,14 +931,14 @@ function openCustomize(tab = 'foto') {
   const body = () => {
     const me = myProfile();
     if (tab === 'foto') {
-      const ids = TYPES.flatMap(t => [t, ...['bronce', 'plata', 'oro', 'diamante'].map(v => t + ':' + v).filter(avatarOk)]);
+      const ids = [...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(avatarOk), ...TYPES.flatMap(t => [t, ...['bronce', 'plata', 'oro', 'diamante'].map(v => t + ':' + v).filter(avatarOk)])];
       return `<p class="cuhint">Fotos de tus personajes. Las de bronce, plata y oro se ganan en su Maestría</p><div class="dcoll fpgrid">${ids.map(id => { const ok = avatarOk(id); return `<div class="cuava${ok ? '' : ' locked'}${me.avatar === id ? ' on' : ''}" data-id="${id}">${avatarHtml(id, '')}${ok ? '' : '<b class="o">🔒</b>'}</div>`; }).join('')}</div>`;
     }
     if (tab === 'marco') {
-      const ft = String(me.avatar || '').split(':')[0], ids = ['', ...['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => ft + ':' + v).filter(frameOk)];   // solo los marcos del personaje de tu foto (los que has subido con él)
-      return `<div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}${id ? ' · ' + CHARS[id.split(':')[0]].name : ''}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div><p class="cuhint">${ids.length > 1 ? '' : 'Aún no tienes marcos de ' + (CHARS[ft] ? CHARS[ft].name : 'este personaje') + '. '}Solo puedes usar los marcos del personaje de tu foto. Se ganan subiéndolo (Maestría, nivel 3, 5, 8, 9 y 10)</p>`;
+      const ft = String(me.avatar || '').split(':')[0], ids = ['', ...(CHARS[ft] ? ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => ft + ':' + v) : []), ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key)].filter(id => !id || frameOk(id) && frameFits(id, me.avatar));   // solo los marcos del personaje de tu foto (los que has subido con él)
+      return `<div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}${id && CHARS[id.split(':')[0]] ? ' · ' + CHARS[id.split(':')[0]].name : ''}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div><p class="cuhint">${ids.length > 1 ? '' : 'Aún no tienes marcos de ' + (CHARS[ft] ? CHARS[ft].name : 'esta foto') + '. '}Solo puedes usar los marcos del personaje de tu foto (los de trío, con la foto del trío o de cualquiera de los tres). Se ganan en la Maestría</p>`;
     }
-    const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
+    const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(masteryOk).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
     const cur = tab === 'maestria' ? me.mastery : me.bg;
     return `<div class="culist">${Object.entries(list).map(([k, n]) => `<button class="mdopt cuopt noic${tab === 'maestria' && k ? ' cumast' : ''}${k === cur ? ' on' : ''}" data-k="${k}"><b class="o">${n}</b><small>${k === cur ? 'En uso' : ''}</small></button>`).join('')}</div><p class="cuhint">${tab === 'fondo' ? 'El fondo de tu pantalla de inicio. Más adelante habrá más para elegir' : 'Las maestrías se ganan con un personaje a nivel 10'}</p>`;
   };
@@ -1565,6 +1586,8 @@ function levelUp(t) {
   c.cards -= next.cards; PROG.coins -= next.coins; c.level++;
   saveProg(); sfx.merge(); openDetail(t); levelUpFx(c.level);
   const m = MASTERY.find(x => x.lv === c.level); if (m) setTimeout(() => showMasteryReward(t, m), 3000);   // primero se ve el aura
+  const ti = trioOfChar(t), M = TRIO_MASTERY[ti], tm = M && M.lv.find(x => x.lv === c.level);
+  if (tm && trioMinLv(ti) === c.level) setTimeout(() => showTrioReward(ti, tm), m ? 5200 : 3000);   // este era el que faltaba: premio de trío
 }
 // efecto de subir de nivel en el visor 3D: aura dorada que sale del suelo, anillos, columna de luz y chispas que suben
 function levelUpFx(lv) {
@@ -1598,6 +1621,16 @@ function levelUpFx(lv) {
   setTimeout(() => { back.remove(); front.remove(); }, 3500);
 }
 // pantalla de recompensa de maestría: fondo beis, objeto(s) en grande y el rango alcanzado
+function showTrioReward(i, m) {
+  const M = TRIO_MASTERY[i], [n] = TRIOS[i], [k, nm] = m.items[0];
+  const art = k === 'foto' ? trioPhoto(M) : k === 'marco' ? trioFrame(M) : k === 'fondo' ? trioLobby(M) : '<div class="ava empty mrbig-medal">🏅</div>';
+  const el = document.createElement('div'); el.id = 'mreward';
+  el.innerHTML = `<div class="mrrays"></div><div class="mrin"><div class="mrtop o">¡Maestría de trío!</div><div class="mrrank o">${n}</div>
+    <div class="mritems"><div class="mritem"><div class="mrart">${art}</div><div class="mrname o">${k === 'maestria' ? '«' + M.name + '»' : nm}</div></div></div>
+    <p class="mrnote">Úsalo desde Mazos → Tríos → Maestría de trío, o en Perfil → Personalizar</p><button class="btn green" id="mrOk">¡Genial!</button></div>`;
+  document.body.appendChild(el); sfx.win();
+  el.querySelector('#mrOk').onclick = () => { sfx.click(); el.classList.add('out'); setTimeout(() => el.remove(), 350); };
+}
 function showMasteryReward(t, m) {
   const ch = CHARS[t], rank = masteryRank(m.lv);
   const big = ([k, v, n]) => {
@@ -1626,7 +1659,7 @@ function openMastery(t) {
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Maestría · ${ch.name}</h2><p class="cuhint">${L ? 'Nivel actual: ' + L + '. Sube a ' + ch.name + ' de nivel para desbloquear recompensas.' : 'Aún no tienes a ' + ch.name + '.'}</p>
       <div class="mastlist">${MASTERY.map(m => { const ok = PROG.allPass || L >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}</div><div class="mastitems">${m.items.map(([k, v, n]) => {
         const prev = k === 'foto' ? avatarHtml(t + ':' + v, '') : k === 'marco' ? avatarHtml(t, t + ':' + v) : `<div class="ava empty">🏅</div>`;
-        const id = k === 'foto' ? t + ':' + v : k === 'marco' ? t + ':' + v : t, used = k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id && sameChar(me.avatar, id) : me.mastery === id;
+        const id = k === 'foto' ? t + ':' + v : k === 'marco' ? t + ':' + v : t, used = k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id && frameFits(id, me.avatar) : me.mastery === id;
         const btn = !ok ? '<small>🔒 Bloqueado</small>' : k === 'maestria' && !masteryName(t) ? '<small>Próximamente</small>' : used ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}" data-id="${id}">Usar</button>`;
         return `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${prev}</div><div class="mastname"><b>${k === 'maestria' ? (masteryName(t) ? '«' + masteryName(t) + '»' : 'Maestría (por definir)') : n}</b>${btn}</div></div>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
