@@ -196,3 +196,5 @@
 - 2026-12-06: Jefe final: nivel 300 (★3) y 60 de elíxir (media simulada ~46%).
 - 2026-12-06: Jefe final definitivo: nivel 300, 50 de elíxir (dejarlo así). Cuentas de desarrollo: intentos sin límite (botón Reintentar).
 - 2026-12-06: Jefe: sin límite de tiempo para colocar; pantalla VS con la mitad del rival morada en vez de roja.
+- 2026-12-06 · Lote de ideas (20,16,25,28,29,34,43,44,45,46,47,50,48): misiones semanales, 1ª victoria del día (+100), repeticiones (última partida, enlace ?rep= guardado en Blob replays/), ver partida de un amigo en directo (espectador vía sala PeerJS), frases rápidas, tienda de fragmentos, PWA (sw.js), online con desconocidos (cola mm/queue.json en la API), música por escenario, avisos push (VAPID en env de Vercel, cron diario /api/avisos 17:13 UTC, suscripciones en Blob push/), modo daltónico, pantalla de novedades (n2), vídeo de cada personaje al final de la ficha (assets/videos/*.webm). Tutorial actualizado. Cache 20261206v.
+- 2026-12-06 · Idea 49 (guardado en la nube con correo) pendiente: necesita un proveedor de correo (p. ej. Resend) y su clave en Vercel.

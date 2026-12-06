@@ -27,7 +27,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261206t">
+<link rel="stylesheet" href="css/style.css?v=20261206v">
 </head>
 <body>
 <div id="loading">
@@ -127,6 +127,8 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div id="shopLobby"></div>
     <div class="shead"><h3 class="sub o">Intercambio</h3><span class="stimer" id="swapTimer"></span></div>
     <div id="shopSwap"></div>
+    <div class="shead"><h3 class="sub o">Tienda de fragmentos</h3><span class="stimer">💎 <b id="fragNum">0</b></span></div>
+    <div id="shopFrag"></div>
   </div>
 </div>
 
@@ -173,8 +175,12 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div class="setbox hide" id="devBox">
       <div class="setrow"><div class="stxt"><b>Modo normal</b><small>Juega como una persona normal: empiezas de cero con 6 personajes. Apágalo para volver a tenerlo todo.</small></div><button class="switch" id="devSw" role="switch"><i></i></button></div>
     </div>
+    <h3 class="sub o">App</h3>
+    <div class="setbox" id="appBox"></div>
     <h3 class="sub o">Partida</h3>
     <div class="setbox">
+      <div class="setrow"><div class="stxt"><b>Avisos</b><small>Te avisa cuando hay jefe nuevo y cuando se renuevan las misiones</small></div><button class="switch" id="pushSw" role="switch"><i></i></button></div>
+      <div class="setrow"><div class="stxt"><b>Modo daltónico</b><small>El rival se ve en naranja con rayas en vez de rojo</small></div><button class="switch" id="cbSw" role="switch"><i></i></button></div>
       <div class="setrow"><div class="stxt"><b>Números de daño</b><small>Muestra el daño que hace cada golpe en la batalla</small></div><button class="switch" id="dmgSw" role="switch"><i></i></button></div>
     </div>
     <details class="setbox diagbox"><summary class="o">🔧 Diagnóstico</summary><pre class="diag" id="diag"></pre><button class="btn blue" id="diagTest" style="margin:4px 0 8px">Hacer prueba</button><canvas id="diagCv" width="160" height="160" style="display:none;width:160px;height:160px;border:2px solid #000;border-radius:10px;background:#fff"></canvas><pre class="diag" id="diag2"></pre></details>
@@ -215,6 +221,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div class="dpanel" id="dInfo"></div>
     <p class="vlabel">Diseño original (toca para girar el modelo a esa vista)</p>
     <div class="views" id="views"></div>
+    <div class="dvideo" id="dVideo"></div>
   </div>
 </div>
 
@@ -225,7 +232,8 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <h2 class="o">Modos de juego</h2>
     <button class="mdopt" data-m="entreno"><span class="mdic">🤖</span><b class="o">Entrenamiento</b><small>Contra bots</small></button>
     <button class="mdopt" data-m="torneo"><span class="mdic">🏆</span><b class="o">Torneo diario</b><small>5 fases contra bots cada vez más fuertes</small></button>
-    <button class="mdopt" data-m="jefe"><span class="mdic">👹</span><b class="o">Jefe semanal</b><small>Un personaje gigante a nivel 100</small></button>
+    <button class="mdopt" data-m="jefe"><span class="mdic">👹</span><b class="o">Jefe semanal</b><small>Un personaje gigante a nivel 300</small></button>
+    <button class="mdopt" data-m="online"><span class="mdic">🌍</span><b class="o">Online</b><small>Contra un jugador desconocido en directo. Si ganas, un sobre</small></button>
     <button class="mdopt" data-m="amistoso"><span class="mdic">🤝</span><b class="o">Amistoso</b><small>Juega con un amigo con un código de sala</small></button>
     <div id="mdFriend" class="mdfriend hide">
       <button class="btn green" id="mdCreate">Crear sala</button>
@@ -233,6 +241,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
       <div id="mdRoom" class="mdroom"></div>
       <div id="mdOnline" class="mdonline"></div>
     </div>
+    <button class="btn blue mdrep" id="mdReplay">🎬 Tu última partida</button>
   </div>
 </div>
 
@@ -254,10 +263,10 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div class="score o" id="endScore">3 - 1</div>
     <div class="endpack hide" id="endPack"><img src="assets/sobre.png" alt=""><span>¡Has ganado un sobre!<small>Se abrirá al volver al menú</small></span></div>
     <div class="endstats hide" id="endStats"></div>
-    <div class="btns"><button class="btn gray" id="endMenu">Menú</button><button class="btn green" id="again">Revancha</button></div>
+    <div class="btns"><button class="btn gray" id="endMenu">Menú</button><button class="btn blue hide" id="endRep">🎬 Repetición</button><button class="btn green" id="again">Revancha</button></div>
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261206t"></script>
+<script type="module" src="js/game.js?v=20261206v"></script>
 </body>
 </html>

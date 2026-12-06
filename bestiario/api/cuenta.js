@@ -178,6 +178,23 @@ const OPS = {
     for (const n of uniq([u.name, ...(u.friends || [])])) { try { const f = same(n, u.name) ? u : await readUser(n); if (f) { const p = f.profile || {}; out.push({ name: f.name, avatar: p.avatar || '', frame: p.frame || '', torDay: p.torDay || '', torF: p.torF || 0, bossWk: p.bossWk || '', bossPct: p.bossPct || 0 }); } } catch (e) { } }
     return { ok: true, list: out };
   },
+  async mm({ name, token, code }) {   // cola online: si alguien espera (hace <15 s), te emparejas con él; si no, esperas tú
+    await auth(name, token); code = String(code || '').slice(0, 12);
+    const q = await store.read('mm/queue.json'), now = Date.now();
+    if (q && q.code && q.name !== name && now - q.t < 15000) { await store.write('mm/queue.json', {}); return { ok: true, match: q.code }; }
+    await store.write('mm/queue.json', { code, name, t: now }); return { ok: true, match: null };
+  },
+  async mmCancel({ name, token, code }) { await auth(name, token); const q = await store.read('mm/queue.json'); if (q && q.code === code) await store.write('mm/queue.json', {}); return { ok: true }; },
+  async repSave({ name, token, rep }) {   // repetición compartida: se guarda con un id corto
+    await auth(name, token); const txt = JSON.stringify(rep || {}); if (txt.length > 200000) throw new Err(400, 'Repetición demasiado grande');
+    const id = require('crypto').randomBytes(6).toString('base64url'); await store.write('replays/' + id + '.json', rep); return { ok: true, id };
+  },
+  async repGet({ id }) { if (!/^[\w-]{6,12}$/.test(String(id || ''))) throw new Err(400, 'Enlace no válido'); const rep = await store.read('replays/' + id + '.json'); if (!rep) throw new Err(404, 'No existe'); return { ok: true, rep }; },
+  async pushSub({ name, token, sub }) {   // guarda la suscripción a avisos del móvil/navegador
+    await auth(name, token); if (!sub || !/^https:\/\//.test(String(sub.endpoint || '')) || !sub.keys) throw new Err(400, 'Suscripción no válida');
+    await store.write('push/' + encodeURIComponent(name.toLowerCase()) + '.json', { endpoint: sub.endpoint, keys: { p256dh: String(sub.keys.p256dh), auth: String(sub.keys.auth) }, t: Date.now() }); return { ok: true };
+  },
+  async pushUnsub({ name, token }) { await auth(name, token); await store.remove('push/' + encodeURIComponent(name.toLowerCase()) + '.json'); return { ok: true }; },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
 

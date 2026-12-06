@@ -210,6 +210,8 @@ let ac = null;
 const SET_KEY = 'bdb_ajustes_v1';
 const SET = Object.assign({ dmgNums: true, mute: false, master: 100, music: 100, battle: 100, chars: 100, ui: 100 },
   (() => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })());
+const applyCb = () => document.body.classList.toggle('cb', !!SET.cb);   // modo daltónico: el rival en naranja (en vez de rojo) y con rayas
+applyCb();
 const saveSet = () => { try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) { } };
 let sfxCat = 'ui';
 function tone(f, d = 0.08, type = 'square', v = 0.04, slide = 1, delay = 0) {
@@ -239,7 +241,48 @@ const sfx = {
 // cada sonido pertenece a una categoría de los ajustes
 const SFX_CAT = { click: 'ui', place: 'ui', merge: 'ui', no: 'ui', hit: 'battle', boom: 'battle', die: 'battle', win: 'battle', lose: 'battle', round: 'battle', slash: 'chars', shoot: 'chars', super: 'chars' };
 for (const k in sfx) { const f = sfx[k]; sfx[k] = (...a) => { sfxCat = SFX_CAT[k] || 'ui'; f(...a); }; }
-function initAudio() { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } }
+function initAudio() { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } if (ac && ac.state === 'suspended') ac.resume(); if (ac && MUS.want && !MUS.timer) musicPlay(MUS.want); }
+/* ---------- MÚSICA: hecha por el propio juego (sin archivos), una por escenario. Volumen en Ajustes → Música de fondo ----------
+   Cada tema: tempo, escala (notas MIDI de la tónica), progresión de acordes (grados), timbres y si lleva percusión. */
+const THEMES = {
+  lobby:  { bpm: 92,  root: 60, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 5, 3, 4], lead: 'triangle', bass: 'sine', drums: 0, mel: [4, 2, 0, 2, 4, 4, 4, -1, 2, 2, 2, -1, 4, 7, 7, -1] },
+  board:  { bpm: 108, root: 57, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 2, 6], lead: 'triangle', bass: 'triangle', drums: 1, mel: [0, 2, 4, 2, 7, -1, 4, 2, 0, 2, 4, 4, 2, -1, 0, -1] },          // bosque
+  board2: { bpm: 116, root: 62, scale: [0, 2, 3, 5, 7, 9, 10], prog: [0, 6, 3, 4], lead: 'square', bass: 'triangle', drums: 2, mel: [0, -1, 3, 4, 7, -1, 4, 3, 0, -1, 3, 4, 3, 1, 0, -1] },            // templo de la jungla
+  board3: { bpm: 124, root: 52, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 3, 5, 4], lead: 'sawtooth', bass: 'square', drums: 3, mel: [7, 7, 4, -1, 7, 9, 7, 4, 2, 2, 0, -1, 2, 4, 2, -1] },        // ciudad
+  board4: { bpm: 104, root: 65, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 3, 4, 3], lead: 'triangle', bass: 'sine', drums: 1, mel: [4, -1, 4, 5, 7, -1, 5, 4, 2, -1, 2, 4, 2, 0, 0, -1] },             // playa
+  boss:   { bpm: 136, root: 48, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 5, 6, 4], lead: 'sawtooth', bass: 'sawtooth', drums: 3, mel: [0, 3, 7, 3, 8, 7, 3, 0, 6, 4, 2, 4, 7, -1, 7, -1] },
+};
+const MUS = { want: null, cur: null, timer: null, gain: null, step: 0, next: 0 };
+const musVol = () => SET.mute ? 0 : (SET.master / 100) * (SET.music / 100) * .55;
+function musicSetVol() { if (MUS.gain && ac) MUS.gain.gain.setTargetAtTime(musVol(), ac.currentTime, .1); }
+function musNote(f, t, d, type, v, dest) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(dest); o.start(t); o.stop(t + d + .05); }
+function musNoise(t, d, v, hp, dest) { const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), a = b.getChannelData(0); for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = v; s.connect(f).connect(g).connect(dest); s.start(t); }
+const midi = m => 440 * Math.pow(2, (m - 69) / 12);
+function musicTick() {
+  const T = THEMES[MUS.cur]; if (!T || !ac) return;
+  const s16 = 60 / T.bpm / 4;
+  while (MUS.next < ac.currentTime + .25) {
+    const st = MUS.step, t = MUS.next, bar = Math.floor(st / 16) % T.prog.length, deg = T.prog[bar], pos = st % 16, sc = T.scale, nt = d => T.root + sc[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);
+    if (pos % 8 === 0) musNote(midi(nt(deg) - 12), t, s16 * 7.5, T.bass, .16, MUS.gain);                                     // bajo
+    if (pos % 2 === 0) musNote(midi(nt(deg + [0, 2, 4, 2][(pos / 2) % 4])), t, s16 * 1.8, 'triangle', .045, MUS.gain);        // arpegio
+    const m = T.mel[pos]; if (m >= 0 && (bar % 2 === 1 || pos < 8)) musNote(midi(nt(deg + m) + 12), t, s16 * 1.9, T.lead, T.lead === 'sawtooth' ? .03 : .05, MUS.gain);   // melodía
+    if (T.drums) {
+      if (pos % 4 === 0 && (T.drums > 1 || pos % 8 === 0)) musNote(T.drums === 3 ? 55 : 70, t, .18, 'sine', .35, MUS.gain);    // bombo
+      if (pos % 8 === 4) musNoise(t, .12, .12, 1500, MUS.gain);                                                                  // caja
+      if (pos % 2 === 1 && T.drums >= 2) musNoise(t, .04, .05, 7000, MUS.gain);                                                  // charles
+    }
+    MUS.step++; MUS.next += s16;
+  }
+}
+function musicPlay(key) {
+  MUS.want = key; if (!ac || !THEMES[key]) return;
+  if (MUS.cur === key && MUS.timer) return;
+  if (MUS.gain) { const g = MUS.gain; g.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => g.disconnect(), 900); }
+  MUS.gain = ac.createGain(); MUS.gain.gain.value = 0; MUS.gain.connect(ac.destination); MUS.gain.gain.setTargetAtTime(musVol(), ac.currentTime + .2, .4);
+  MUS.cur = key; MUS.step = 0; MUS.next = ac.currentTime + .25;
+  clearInterval(MUS.timer); MUS.timer = setInterval(musicTick, 60);
+}
+document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else ac.resume(); });
 
 /* =========================================================
    LIENZOS Y PROYECCIÓN DEL TABLERO
@@ -364,7 +407,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
     if (tm === 'p') tex = activeSkinTex(type);
     else { G.aiSkin = G.aiSkin || {}; if (!(type in G.aiSkin)) { const o = [null, ...(SKINS[type] || []).map(k => k.tex)]; G.aiSkin[type] = o[Math.floor(Math.random() * o.length)]; } tex = G.aiSkin[type]; }
   }
-  if (o.cardLv) u.cardLv = o.cardLv; if (o.opp) u.opp = true;
+  if (o.cardLv) u.cardLv = o.cardLv; if (o.opp) u.opp = true; u.tex = tex;
   u.rig = createCharacter(type, tex); B3.scene.add(u.rig.root);
   u.lbl = makeLabel(u); units.push(u); stats(u);
   burstAt(u.gx, u.gy, .2, '#ffffff', 10, { spd: 1.5, up: 1.6, size: .06 });
@@ -446,7 +489,7 @@ function show(screen) {
   const tab = Object.keys(TAB_SCREEN).find(k => TAB_SCREEN[k] === screen);
   $('#nav').classList.toggle('hide', !tab);
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  const battle = screen === 'battle';
+  const battle = screen === 'battle'; if (!battle) musicPlay('lobby');
   $('#battleHud').classList.toggle('hide', !battle);
   $('#scene').style.visibility = labelsEl.style.visibility = battle ? 'visible' : 'hidden';
   if (screen !== 'detail' && screen !== 'user') VW = null;
@@ -454,7 +497,7 @@ function show(screen) {
   if (screen === 'detail') stageMount(screen);
   if (screen === 'user' && VW && $('#pf3d')) stageMount('profile');
   if (battle) layout();
-  if (screen === 'home') { applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
+  if (screen === 'home') { applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(() => openNews(), 900); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
 }
 let decksScroll = 0;
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
@@ -465,6 +508,7 @@ $('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amist
 $('#pbDecks').onclick = () => { sfx.click(); openDecks(); };
 $('#pbGo').onclick = () => { if (deckTypes().length < DECK_MAX) return sfx.no(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null;
   G.tor = !G.tut && G.mode === 'torneo' ? torFase() : 0; if (G.tor && (G.tor > 5 || torOut())) { sfx.no(); lobbyWarn(G.tor > 5 ? '¡Ya has completado el torneo de hoy!<small>Vuelve mañana para uno nuevo.</small>' : '¡Has gastado todas tus vidas de hoy!<small>Solo tenías un intento. Vuelve mañana.</small>'); G.tor = 0; return; }
+  if (!G.tut && G.mode === 'online') { sfx.click(); show('home'); return onlineSearch(); }
   G.boss = !G.tut && G.mode === 'jefe';
   if (G.boss && bossUsedToday()) { sfx.no(); lobbyWarn('¡Ya has usado tu intento de hoy contra el jefe!<small>Tienes uno cada día. Vuelve mañana.</small>'); G.boss = false; return; }
   if (G.boss) { bossWeek().day = dayKey(); saveProg(); }   // cuenta como usado aunque salgas
@@ -480,7 +524,9 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
   else if (t === 'shop') { renderShopPage(); show('shop-page'); }
   else show(TAB_SCREEN[t]);
 });
-$('#exit').onclick = () => { sfx.click(); if (NET.on) netClose(true); stopMatch(); show('home'); };
+$('#exit').onclick = () => { sfx.click(); if (SPEC.conn) specLeave(); if (NET.on) netClose(true); stopMatch(); show('home'); };
+$('#endRep').onclick = () => { $('#end').classList.add('hide'); if (NET.on) netClose(false); openReplayMenu(); };
+$('#mdReplay').onclick = () => { closeModes(); openReplayMenu(); };
 $('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
 $('#again').onclick = () => { $('#end').classList.add('hide'); if (G.boss) { if (bossUsedToday()) return; bossWeek().day = dayKey(); saveProg(); return newMatch(); } if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
 
@@ -562,7 +608,8 @@ const skinOf = (t, id) => (SKINS[t] || []).find(k => k.id === id) || null;
 const ownsSkin = (t, id) => !id || PROG.skins.includes(t + ':' + id);
 const activeSkinTex = t => { const k = skinOf(t, PROG.skinOn[t]); return k && ownsSkin(t, k.id) ? k.tex : null; };
 const owns = t => !!COLLECTION[t];
-function saveProg() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); }
+function toFrags() { for (const t in COLLECTION) { const c = COLLECTION[t]; if (c && c.level >= MAX_LEVEL && c.cards > 0) { PROG.frag = (PROG.frag || 0) + c.cards; c.cards = 0; } } }   // cartas de personajes a nivel 10 → fragmentos
+function saveProg() { toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); }
 const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 // monedas de los marcadores (inicio y tienda): la moneda 3D girando; si no hay WebGL se queda la imagen
 function coinIcons() { document.querySelectorAll('.wallet > img, .shopcoins > img').forEach(im => { const box = document.createElement('span'); box.className = 'coin3d'; im.after(box); if (mountCoin(box, { size: 96 })) im.remove(); else box.remove(); }); }
@@ -1097,10 +1144,11 @@ function renderFriends() {
   const row = (n, btns, dot) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${dot ? `<i class="dot${ON[n] ? ' on' : ''}" title="${ON[n] ? 'Conectado' : 'Desconectado'}"></i>` : ''}${n}</b><span>${btns}</span></div>`;
   $('#frReqBox').classList.toggle('hide', !FR.requests.length);
   $('#frReq').innerHTML = FR.requests.map(n => row(n, '<button class="btn green frok">Aceptar</button><button class="btn red frno">✕</button>')).join('');
-  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>⚔️ Batalla</button><button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
+  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, (ROOM[n] ? `<button class="btn purple frwatch" data-room="${ROOM[n]}">👁 Ver partida</button>` : `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>⚔️ Batalla</button>`) + `<button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
   $('#frSentBox').classList.toggle('hide', !FR.sent.length);
   $('#frSent').innerHTML = FR.sent.map(n => row(n, '<small>Pendiente</small>')).join('');
   const nameOf = b => b.closest('.frrow').dataset.n;
+  document.querySelectorAll('#frList .frwatch').forEach(b => b.onclick = () => { initAudio(); sfx.click(); specJoin(b.dataset.room, nameOf(b)); });
   document.querySelectorAll('#frReq .frok').forEach(b => b.onclick = () => frDo('respond', { from: nameOf(b), accept: true }, '¡Ahora sois amigos!'));
   document.querySelectorAll('#frReq .frno').forEach(b => b.onclick = () => frDo('respond', { from: nameOf(b), accept: false }, 'Solicitud rechazada'));
   document.querySelectorAll('#frList .frfight').forEach(b => b.onclick = () => inviteFriend(nameOf(b)));
@@ -1143,7 +1191,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) poll
 /* ---------- Amigos conectados e invitaciones directas a batalla ----------
    Cada jugador con sesión abre un punto de encuentro PeerJS con su código ('grevosu-<código>'). Un amigo está conectado si ese punto responde,
    y una invitación es un mensaje directo con el código de la sala. Sin servidor propio ni escrituras en la base de datos. */
-const PRES = window.__pres = { peer: null, ready: false, wait: new Map(), starting: false, blocked: 0 }, ON = {};
+const PRES = window.__pres = { peer: null, ready: false, wait: new Map(), starting: false, blocked: 0 }, ON = {}, ROOM = {};
 const presId = c => 'grevosu-' + String(c).toLowerCase();
 async function presenceStart() {
   const code = FR.code || (PROG.account && PROG.account.code);
@@ -1175,7 +1223,7 @@ function presenceSend(friend, msg) {   // manda un mensaje al punto de encuentro
 }
 function presenceMsg(conn, m) {
   if (!m || typeof m !== 'object') return;
-  if (m.t === 'ping') return conn.send({ t: 'pong' });
+  if (m.t === 'ping') return conn.send({ t: 'pong', room: NET.on && G.state !== 'end' ? NET.code : '' });
   if (m.t !== 'invite') return;
   const from = String(m.from || '').slice(0, 14), room = String(m.room || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
   if (!room || !FR.friends.some(f => devKey(f) === devKey(from))) return conn.send({ t: 'no' });   // solo aceptamos invitaciones de amigos
@@ -1196,7 +1244,7 @@ async function probeFriends() {
   if (_probing || !PROG.account || !FR.friends.length) return; _probing = true;
   try {
     await presenceStart(); for (let i = 0; i < 25 && !PRES.ready; i++) await new Promise(r => setTimeout(r, 300));
-    if (PRES.ready) await Promise.all(FR.friends.map(async n => { const r = await presenceSend(n, { t: 'ping' }); ON[n] = !!(r && r.t === 'pong'); }));
+    if (PRES.ready) await Promise.all(FR.friends.map(async n => { const r = await presenceSend(n, { t: 'ping' }); ON[n] = !!(r && r.t === 'pong'); ROOM[n] = r && r.room || ''; }));
     if (G.screen === 'friends') renderFriends();
   } finally { _probing = false; _probed = true; renderModesOnline(); }
 }
@@ -1255,7 +1303,7 @@ $('#frName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#frInv
    ========================================================= */
 const SND_ROWS = [
   ['master', '🔊', 'Volumen general', 'Todo el juego a la vez', 'click'],
-  ['music', '🎵', 'Música de fondo', 'Aún no hay música; el ajuste ya queda guardado', 'click'],
+  ['music', '🎵', 'Música de fondo', 'Una canción distinta en el menú, en cada escenario y contra el jefe', 'click'],
   ['battle', '⚔️', 'Sonidos de batalla', 'Golpes, explosiones, victoria y derrota', 'hit'],
   ['chars', '🐾', 'Sonidos de personajes', 'Ataques, disparos y trucos', 'slash'],
   ['ui', '👆', 'Botones y menús', 'Clics, colocar y subir de nivel', 'click'],
@@ -1393,8 +1441,24 @@ function renderShopPage() {
       const b = lbox.querySelector('.sbuy'); if (b) b.onclick = () => buyWith(SHOP.lobbyPrice, () => { PROG.bgs = [...new Set([...(PROG.bgs || []), lb])]; });
     }
   }
-  renderSwap();
+  renderSwap(); renderFragShop();
   // (la tienda ya no vende personajes: se desbloquean en los cofres)
+}
+/* ---------- TIENDA DE FRAGMENTOS: las cartas que te salen de personajes a nivel 10 se convierten en fragmentos 💎; con ellos compras skins, lobbies o cajas doradas ---------- */
+const FRAG_PRICE = { skin: 400, lobby: 250, caja: 150 };
+function renderFragShop() {
+  const box = $('#shopFrag'); if (!box) return; const f = PROG.frag || 0; $('#fragNum').textContent = f;
+  const items = [];
+  for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!ownsSkin(t, k.id)) items.push({ kind: 'skin', t, k, name: k.name, img: k.pose || src(t, 'pose'), price: FRAG_PRICE.skin });
+  for (const b of Object.keys(BACKS)) if (!TRIO_BACKS.includes(b) && !backOk(b) && LOBBIES[b]) items.push({ kind: 'lobby', b, name: 'Lobby ' + BACKS[b], img: LOBBIES[b].img, price: FRAG_PRICE.lobby });
+  items.push({ kind: 'caja', name: 'Caja dorada', img: 'assets/sobre.png', price: FRAG_PRICE.caja });
+  box.innerHTML = `<p class="note fragnote">Cuando un personaje está a nivel 10, sus cartas nuevas se convierten en fragmentos.</p><div class="sgrid">` + items.map((o, i) => `<div class="sitem frag" data-i="${i}"><div class="sart"><img src="${o.img}" alt=""></div><div class="sname o">${o.name}</div><button class="btn ${f >= o.price ? 'purple' : 'gray'} fbuy">💎 ${o.price}</button></div>`).join('') + '</div>';
+  box.querySelectorAll('.sitem').forEach(el => el.querySelector('.fbuy').onclick = () => {
+    const o = items[+el.dataset.i]; if ((PROG.frag || 0) < o.price) { sfx.no(); return toastShop('Te faltan ' + (o.price - (PROG.frag || 0)) + ' fragmentos'); }
+    PROG.frag -= o.price;
+    if (o.kind === 'skin') PROG.skins.push(o.t + ':' + o.k.id); else if (o.kind === 'lobby') PROG.bgs = [...new Set([...(PROG.bgs || []), o.b])]; else { PROG.packs = (PROG.packs || 0) + 1; PROG.packQ = [...(PROG.packQ || []), 'dorada']; precargarSobre(); toastShop('¡Caja dorada! Se abre en el inicio'); }
+    saveProg(); sfx.merge(); renderShopPage();
+  });
 }
 /* ---------- INTERCAMBIO: cada 12 h, cambia las cartas que tienes de un personaje (uno al azar) por las mismas de otro.
    El que RECIBE se elige con más probabilidad cuanto más te gusta: tu favorito (x12), los de tu mazo y tus 6 más jugados (x4), el resto (x1).
@@ -1441,8 +1505,32 @@ function renderDevBox() {
   const sw = $('#devSw'), on = !!PROG.devNormal; sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on);
   sw.onclick = () => { sfx.click(); setDevNormal(!PROG.devNormal); };
 }
+/* ---------- AVISOS (notificaciones push): nuevo jefe, misiones renovadas. Las manda el servidor una vez al día ---------- */
+const VAPID_PUB = 'BPk8uh0rBFjcwlClbQCwt2ir_v_aR7Zl4wx_jc-GUj6MTOWhe4d7Un_r0KhVWYSWMt6KGYc01a4zugPxDvWxt_E';
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+async function setPush(on) {
+  try {
+    if (on) {
+      if (!PROG.account) { lobbyWarn('Necesitas una cuenta para recibir avisos'); return; }
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { lobbyWarn('Este navegador no admite avisos<small>En iPhone: instala el juego en la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y actívalos desde ahí.</small>'); return; }
+      const perm = await Notification.requestPermission(); if (perm !== 'granted') { lobbyWarn('Has bloqueado los avisos<small>Actívalos en los permisos del navegador para este sitio.</small>'); return; }
+      const reg = await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB) });
+      await api('pushSub', { sub: sub.toJSON() }); SET.push = true;
+    } else {
+      SET.push = false; try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) { }
+      if (PROG.account) api('pushUnsub').catch(() => { });
+    }
+  } catch (e) { lobbyWarn('No se pudieron activar los avisos<small>' + (e.message || '') + '</small>'); }
+  saveSet(); renderSettings();
+}
 function renderSettings() {
   renderDiag(); renderDevBox();
+  renderInstall();
+  const cb = $('#cbSw'); cb.classList.toggle('on', !!SET.cb); cb.setAttribute('aria-checked', !!SET.cb);
+  cb.onclick = () => { SET.cb = !SET.cb; saveSet(); applyCb(); sfx.click(); renderSettings(); };
+  const ps = $('#pushSw'); ps.classList.toggle('on', !!SET.push); ps.setAttribute('aria-checked', !!SET.push);
+  ps.onclick = () => { sfx.click(); setPush(!SET.push); };
   const ds = $('#dmgSw'); ds.classList.toggle('on', SET.dmgNums !== false); ds.setAttribute('aria-checked', SET.dmgNums !== false);
   ds.onclick = () => { SET.dmgNums = SET.dmgNums === false; saveSet(); sfx.click(); renderSettings(); };
   $('#sndBox').innerHTML = `<div class="setrow mute"><div class="stxt"><b>Silenciar todo</b><small>Apaga todos los sonidos del juego</small></div>
@@ -1452,11 +1540,11 @@ function renderSettings() {
   const refresh = () => $('#sndBox').classList.toggle('muted', !!SET.mute);
   refresh();
   $('#muteAll').onclick = e => {
-    SET.mute = !SET.mute; saveSet(); e.currentTarget.classList.toggle('on', SET.mute); e.currentTarget.setAttribute('aria-checked', SET.mute); refresh(); initAudio(); sfx.click();
+    SET.mute = !SET.mute; saveSet(); musicSetVol(); e.currentTarget.classList.toggle('on', SET.mute); e.currentTarget.setAttribute('aria-checked', SET.mute); refresh(); initAudio(); sfx.click();
   };
   document.querySelectorAll('#sndBox .vol').forEach(row => {
     const k = row.dataset.k, inp = row.querySelector('input'), out = row.querySelector('output'), probe = SND_ROWS.find(r => r[0] === k)[4];
-    inp.oninput = () => { SET[k] = +inp.value; out.textContent = inp.value; inp.style.setProperty('--v', inp.value + '%'); };
+    inp.oninput = () => { SET[k] = +inp.value; out.textContent = inp.value; inp.style.setProperty('--v', inp.value + '%'); musicSetVol(); };
     inp.onchange = () => { saveSet(); initAudio(); if (SET.mute) { SET.mute = false; saveSet(); renderSettings(); return; } sfx[probe](); };
     inp.style.setProperty('--v', inp.value + '%');
   });
@@ -1743,10 +1831,22 @@ function openDetail(t, fromDecks = false) {
   VW = { t, yaw: -20, pitch: 8, auto: true, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: PROG.skinOn[t] && ownsSkin(t, PROG.skinOn[t]) ? PROG.skinOn[t] : null };
   renderSkinBar();
   show('detail'); setAnim('idle'); $('#detail').scrollTop = 0;
+  renderCharVideo(t);
   const lb = $('#lvBtn'); if (lb) lb.onclick = () => levelUp(t);
   $('#mastBtn').onclick = () => { sfx.click(); openMastery(t); };
   document.querySelectorAll('#anims .btn').forEach(b => b.onclick = () => { sfx.click(); setAnim(b.dataset.a); });
   document.querySelectorAll('#views button').forEach(b => b.onclick = () => { const [y, p] = VIEW_ANGLES[b.dataset.v] || [0, 6]; VW.auto = false; VW.vel = 0; VW.goal = { yaw: y, pitch: p }; $('#detail').scrollTo({ top: 0, behavior: 'smooth' }); });
+}
+/* ---------- VÍDEO de cada personaje (abajo del todo en su ficha): grabado del propio juego, con su básico, su inicio de ronda y su súper ---------- */
+const VIDEO_V = 1;
+function renderCharVideo(t) {
+  const box = $('#dVideo'); if (!box) return; const ch = CHARS[t];
+  const parts = [];
+  if (ch.atkName || ch.atkDesc) parts.push(['⚔️ Básico', (ch.atkName ? ch.atkName + ': ' : '') + (ch.atkDesc || '')]);
+  else parts.push(['⚔️ Básico', `Ataca cada ${paceTxt(ch)} a ${rangeTxt(ch, rangeOf(t, 1)).toLowerCase()}.`]);
+  parts.push([ch.abil === 'super' ? '💥 Súper' : '✨ Habilidad', `<b>${ch.abilName}</b>: ${ch.desc}`]);
+  box.innerHTML = `<h3 class="sub o">Vídeo: así lucha ${ch.name}</h3><div class="dvid"><video src="assets/videos/${t}.webm?v=${VIDEO_V}" autoplay loop muted playsinline preload="metadata"></video></div>` + parts.map(([h, d]) => `<p class="idesc"><b>${h}</b> · ${d}</p>`).join('');
+  const v = box.querySelector('video'); v.onerror = () => { box.querySelector('.dvid').innerHTML = '<p class="note">Vídeo en preparación.</p>'; };
 }
 /* ---------- Skins en la ficha: flechas a los lados del personaje ---------- */
 function skinList(t) { return [null, ...(SKINS[t] || []).map(k => k.id)]; }
@@ -2075,7 +2175,8 @@ function peerOpts() { const q = new URLSearchParams(location.search).get('peer')
 const netSend = m => { try { NET.conn && NET.conn.open && NET.conn.send(m); } catch (e) { } };
 function netClose(notify) {
   if (notify) netSend({ t: 'bye' });
-  const c = NET.conn, p = NET.peer; Object.assign(NET, { on: false, ending: false, conn: null, peer: null, my: null, opp: null });
+  for (const c of NET.specs || []) { try { c.send({ t: 'specEnd' }); c.close(); } catch (e) { } }
+  const c = NET.conn, p = NET.peer; Object.assign(NET, { on: false, ending: false, conn: null, peer: null, my: null, opp: null, specs: [], online: false });
   setTimeout(() => { try { c && c.close(); } catch (e) { } try { p && p.destroy(); } catch (e) { } }, 300);
 }
 function netWire(conn) {
@@ -2093,7 +2194,8 @@ function netWire(conn) {
   conn.on('error', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Error de conexión'); });
 }
 function friendlyStart(arena) {
-  NET.on = true; NET.arena = arena; closeModes(); G.mode = 'amistoso'; G.tut = null; G.tor = 0; G.boss = false;
+  NET.on = true; NET.arena = arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.tut = null; G.tor = 0; G.boss = false;
+  if (MM.on) onlineFound();
   show('battle'); newMatch();
 }
 function friendlyLost(msg) {
@@ -2113,7 +2215,7 @@ async function friendlyCreate() {   // crea la sala y devuelve su código (o nul
       Object.assign(NET, { host: true, code, peer });
       const tm = setTimeout(() => { if (!open) { try { peer.destroy(); } catch (e) { } res('timeout'); } }, 12000);
       peer.on('open', () => { open = true; clearTimeout(tm); res('ok'); });
-      peer.on('connection', conn => { if (NET.conn) { conn.close(); return; } netWire(conn); });
+      peer.on('connection', conn => { if (conn.metadata && conn.metadata.spec) return specAdd(conn); if (NET.conn) { conn.close(); return; } netWire(conn); });
       peer.on('disconnected', () => { if (NET.peer === peer && !peer.destroyed) try { peer.reconnect(); } catch (e) { } });   // si se cae el servidor de salas, la sala sigue viva
       peer.on('error', e => { if (!open) { clearTimeout(tm); try { peer.destroy(); } catch (x) { } res(e.type === 'unavailable-id' ? 'dup' : (e.type || e.message || 'error')); } else if (NET.peer === peer && e.type !== 'peer-unavailable') modesMsg('Se ha perdido la sala (' + (e.type || e.message) + ')', true); });
     });
@@ -2163,7 +2265,7 @@ function pvpTry() {
     setMirror(true);
   }
   units.sort((a, b) => (a.team === b.team ? 0 : a.team === 'p' ? -1 : 1) || a.hr - b.hr || a.hc - b.hc);
-  simRng = mulberry(hashStr(NET.code + ':' + G.round));
+  G.rseed = hashStr(NET.code + ':' + G.round); simRng = mulberry(G.rseed); G.ownRng = false;
   G.state = 'prefight'; renderHud();
   banner('¡A luchar!'); sfx.round(); hint('Combate automático: ¡mira cómo luchan!');
   later(1000, beginCombat);
@@ -2173,6 +2275,137 @@ function pvpAfterRound() {
   if (!NET.host) { for (const u of units) { u.team = 'p'; u.hc = COLS - 1 - u.hc; u.hr = ROWS - 1 - u.hr; } setMirror(false); }
   simRng = null;
 }
+/* ---------- ONLINE: partida en directo contra un desconocido. Creas una sala y te apuntas a la cola del servidor;
+   si ya había alguien esperando, te unes a su sala. Mismas reglas que el amistoso (se gana un sobre). ---------- */
+const MM = { on: false, code: '', t0: 0, el: null };
+function onlineUi(txt) {
+  if (!MM.el) { MM.el = document.createElement('div'); MM.el.className = 'overlay mmbox'; document.body.appendChild(MM.el); }
+  MM.el.innerHTML = `<div class="mdbox"><h2 class="o">Online</h2><div class="mmspin"></div><p>${txt}</p><button class="btn gray" id="mmCancel">Cancelar</button></div>`;
+  $('#mmCancel').onclick = () => { sfx.click(); onlineStop(true); };
+}
+async function onlineSearch() {
+  if (!PROG.account) { sfx.no(); return lobbyWarn('Necesitas una cuenta para jugar online'); }
+  if (!deckFull(PROG.decks[PROG.deck])) { sfx.no(); return lobbyWarn('Tu mazo tiene que tener 6 personajes'); }
+  if (MM.on) return; MM.on = true; MM.t0 = Date.now(); onlineUi('Buscando rival…');
+  while (MM.on && !NET.on) {
+    if (!NET.peer || !NET.host) { MM.code = await friendlyCreate(); if (!MM.on) return; if (!MM.code) { onlineUi('No se pudo conectar. Reintentando…'); await new Promise(r => setTimeout(r, 3000)); continue; } }
+    let r = null; try { r = await api('mm', { code: MM.code }); } catch (e) { onlineUi('Sin conexión con el servidor. Reintentando…'); }
+    if (!MM.on || NET.on) return;
+    if (r && r.match) {
+      onlineUi('¡Rival encontrado! Conectando…'); MM.code = ''; netClose(false); friendlyJoin(r.match);
+      for (let i = 0; i < 30 && MM.on && !NET.on; i++) await new Promise(r => setTimeout(r, 400));
+      if (!MM.on || NET.on) return; netClose(false); onlineUi('Buscando rival…'); continue;   // no conectó: seguir buscando
+    }
+    const secs = Math.round((Date.now() - MM.t0) / 1000); onlineUi(`Buscando rival… ${secs} s`);
+    if (secs > 120) { onlineStop(true); return lobbyWarn('No hay nadie buscando partida ahora mismo<small>Prueba un poco más tarde.</small>'); }
+    await new Promise(r => setTimeout(r, 3000));
+  }
+}
+function onlineStop(cancel) {
+  const code = MM.code; MM.on = false; MM.code = ''; if (MM.el) { MM.el.remove(); MM.el = null; }
+  if (code) api('mmCancel', { code }).catch(() => { });
+  if (cancel && !NET.on) netClose(false);
+}
+function onlineFound() { onlineStop(false); }
+
+/* ---------- REPETICIONES: cada ronda guarda quién estaba dónde y la semilla del azar; la última partida se puede volver a ver o compartir ---------- */
+function saveReplay(w) {
+  if (!G.rec || !G.rec.length || G.tut) return;
+  const me = myProfile();
+  PROG.lastRep = { v: 1, when: Date.now(), mode: NET.on ? (NET.online ? 'online' : 'amistoso') : G.boss ? 'jefe' : G.tor ? 'torneo' : 'entreno', arena: IMG.arenaKey, win: w === 'p', score: [G.score.p, G.score.e],
+    me: { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame }, opp: NET.on ? { name: NET.oppName || 'Rival', ava: NET.oppAva, frame: NET.oppFrame } : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame }, rounds: G.rec };
+  saveProg();
+}
+function watchStart(rep, live) {
+  stopMatch(); closeModes(); document.querySelectorAll('.overlay.repbox').forEach(x => x.remove());
+  const k = IMG[rep.arena] ? rep.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k];
+  G.watch = { rep, live, i: 0, busy: false, done: false }; G.boss = false; G.tor = 0; G.tut = null;
+  Object.assign(G, { round: 0, score: { p: 0, e: 0 }, state: 'watch', speed: 1, st: {}, rec: [] });
+  show('battle'); layout(); document.body.classList.add('watching'); $('#exit').classList.remove('hide');
+  $('#battleHud .side.p .nm').textContent = rep.me.name; $('#battleHud .side.e .nm').textContent = rep.opp.name;
+  $('#avaP').innerHTML = avatarHtml(rep.me.ava, rep.me.frame); $('#avaE').innerHTML = avatarHtml(rep.opp.ava, rep.opp.frame);
+  musicPlay(k); renderHud(); $('#roundLbl').textContent = live ? '👁 En directo' : '🎬 Repetición';
+  hint(live ? 'Viendo la partida en directo' : 'Repetición de la partida'); watchNext();
+}
+function watchNext() {
+  const W = G.watch; if (!W || W.busy) return;
+  const r = W.rep.rounds[W.i];
+  if (!r) { if (W.live && !W.done) { hint('Esperando a la siguiente ronda…'); return; } return watchEnd(); }
+  W.busy = true; W.i++;
+  for (const u of units.slice()) removeUnit(u);
+  setMirror(!!r.mirror);
+  for (const o of r.units) { const u = createUnit(o.t, o.tm, o.c, o.r, o.l, { tex: o.tex, cardLv: o.cl }); if (o.b) { u.boss = true; stats(u); } u.maxHp = u.hp = o.hp; u.atk = o.atk; }
+  G.round = r.round; G.rseed = r.seed; simRng = mulberry(r.seed); G.ownRng = false; G.state = 'prefight';
+  banner('Ronda ' + r.round); sfx.round();
+  later(1000, () => { G.state = 'plan'; beginCombat(); });
+}
+function watchRoundEnd(cw) {
+  const W = G.watch, r = W.rep.rounds[W.i - 1], w = r && r.mirror ? (cw === 'p' ? 'e' : 'p') : cw;
+  G.state = 'result'; G.score[w]++; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; sim.beams = []; sim.domes = [];
+  banner(w === 'p' ? 'Ronda para ' + W.rep.me.name : 'Ronda para ' + W.rep.opp.name, w === 'p' ? 'win' : 'lose');
+  for (const u of units) { u.move = null; if (u.alive && u.team === cw) u.cheer = 2; }
+  renderHud(); $('#roundLbl').textContent = W.live ? '👁 En directo' : '🎬 Repetición';
+  later(2300, () => { W.busy = false; simRng = null; watchNext(); });
+}
+function watchEnd() {
+  const W = G.watch; G.state = 'end';
+  $('#endTitle').textContent = W.live ? 'FIN DE LA PARTIDA' : 'FIN DE LA REPETICIÓN'; $('#endTitle').style.color = '#ffd84a';
+  $('#endScore').textContent = `${W.rep.me.name} ${G.score.p} - ${G.score.e} ${W.rep.opp.name}`;
+  $('#endPack').classList.add('hide'); $('#endStats').classList.add('hide'); $('#again').classList.add('hide'); $('#endRep').classList.add('hide'); $('#end').classList.remove('hide');
+  if (SPEC.conn) specLeave();
+}
+async function shareReplay(rep) {
+  try {
+    const { id } = await api('repSave', { rep }); const url = location.origin + location.pathname + '?rep=' + id;
+    if (navigator.share) { try { await navigator.share({ title: 'GREVOS', text: 'Mira mi partida en GREVOS', url }); return; } catch (e) { } }
+    try { await navigator.clipboard.writeText(url); } catch (e) { } lobbyWarn('Enlace copiado<small>Pégaselo a tu amigo para que vea la partida</small>');
+  } catch (e) { lobbyWarn('No se pudo compartir<small>' + (e.message || '') + '</small>'); }
+}
+function openReplayMenu() {
+  const rep = PROG.lastRep; sfx.click();
+  if (!rep) return lobbyWarn('Aún no tienes ninguna partida guardada<small>Juega una y vuelve aquí</small>');
+  const el = document.createElement('div'); el.className = 'overlay repbox';
+  const d = new Date(rep.when);
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Tu última partida</h2><p class="reptx">${rep.me.name} <b>${rep.score[0]} - ${rep.score[1]}</b> ${rep.opp.name}<br><small>${rep.win ? 'Victoria' : 'Derrota'} · ${rep.mode} · ${d.toLocaleDateString('es')} ${d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</small></p><button class="btn green" id="repPlay">🎬 Ver repetición</button><button class="btn blue" id="repShare">📤 Enviar a un amigo</button></div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
+  el.querySelector('#repPlay').onclick = () => { sfx.click(); el.remove(); watchStart(rep, false); };
+  el.querySelector('#repShare').onclick = () => { sfx.click(); shareReplay(rep); };
+  document.body.appendChild(el);
+}
+async function openSharedReplay() {
+  const id = new URLSearchParams(location.search).get('rep'); if (!id || G.repOpened) return; G.repOpened = true;
+  history.replaceState(null, '', location.pathname);
+  try { const { rep } = await api('repGet', { id }); if (rep) watchStart(rep, false); } catch (e) { lobbyWarn('No se encontró esa repetición'); }
+}
+
+/* ---------- VER LA PARTIDA DE UN AMIGO EN DIRECTO: te conectas a su sala como espectador; el anfitrión te manda cada ronda ---------- */
+const SPEC = { conn: null, peer: null };
+function specAdd(conn) {
+  NET.specs = NET.specs || []; NET.specs.push(conn);
+  conn.on('open', () => { const me = myProfile(); conn.send({ t: 'specInit', arena: NET.arena, me: { name: PROG.name || 'Anfitrión', ava: me.avatar, frame: me.frame }, opp: { name: NET.oppName || 'Rival', ava: NET.oppAva, frame: NET.oppFrame }, score: [G.score.p, G.score.e] }); });
+  conn.on('close', () => { NET.specs = (NET.specs || []).filter(c => c !== conn); });
+}
+const specSend = m => { for (const c of NET.specs || []) { try { c.open && c.send(m); } catch (e) { } } };
+async function specJoin(room, who) {
+  try {
+    lobbyWarn('Conectando con la partida de ' + who + '…');
+    const Peer = await loadPeer(); specLeave(); const peer = new Peer(undefined, peerOpts()); SPEC.peer = peer;
+    peer.on('open', () => {
+      const conn = peer.connect('grevos-' + room.toLowerCase(), { reliable: true, metadata: { spec: true } }); SPEC.conn = conn;
+      conn.on('data', m => {
+        if (!m || typeof m !== 'object') return;
+        if (m.t === 'specInit') { watchStart({ arena: m.arena, me: m.me, opp: m.opp, rounds: [] }, true); G.score.p = m.score[0]; G.score.e = m.score[1]; renderHud(); $('#roundLbl').textContent = '👁 En directo'; }
+        else if (m.t === 'specRound' && G.watch && G.watch.live) { G.watch.rep.rounds.push(m); watchNext(); }
+        else if (m.t === 'specEnd' && G.watch && G.watch.live) { G.watch.done = true; if (!G.watch.busy) watchNext(); }
+      });
+      conn.on('close', () => { if (G.watch && G.watch.live) { G.watch.done = true; if (!G.watch.busy) watchNext(); } });
+      setTimeout(() => { if (!G.watch && SPEC.conn === conn) { specLeave(); lobbyWarn('No se pudo ver la partida<small>Puede que ya haya terminado</small>'); } }, 9000);
+    });
+    peer.on('error', () => { if (!G.watch) lobbyWarn('No se pudo ver la partida<small>Puede que ya haya terminado</small>'); });
+  } catch (e) { lobbyWarn('No se pudo conectar'); }
+}
+function specLeave() { try { SPEC.conn && SPEC.conn.close(); } catch (e) { } try { SPEC.peer && SPEC.peer.destroy(); } catch (e) { } SPEC.conn = SPEC.peer = null; }
+
 /* ---------- TORNEO DIARIO: 5 fases contra bots, cada vez más fuertes. Se reinicia cada día ----------
    Fase 1-4: un sobre al azar al ganar · Fase 5: un personaje nuevo al azar. Una sola vida al día: si pierdes (o abandonas), se acaba hasta mañana.
    Cada fase de cada día tiene un mazo de bot fijo (sale de la fecha), así todos los jugadores se enfrentan al mismo. */
@@ -2207,7 +2440,7 @@ function renderTorneo() {
   b.textContent = torOut() ? `Eliminado en la fase ${f}. Nuevo torneo en ${h} h ${mi} min` : f > 5 ? `¡Completado! Nuevo torneo en ${h} h ${mi} min` : `Fase ${f} de 5 · bots de nivel ${TOR_LV[f - 1].join('-')} · se reinicia en ${h} h ${mi} min`;
 }
 /* ---------- MISIONES DIARIAS: 3 al día (botón debajo de tu foto en el inicio). Cada una da 50 monedas al reclamarla ---------- */
-const MISSION_COINS = 50;
+const MISSION_COINS = 50, FIRST_WIN = 100;
 const MISSION_POOL = [
   { id: 'win', ev: 'win', goal: 1, txt: 'Gana 1 partida' },
   { id: 'win2', ev: 'win', goal: 2, txt: 'Gana 2 partidas' },
@@ -2232,26 +2465,82 @@ function missions() {
 const misDef = m => MISSION_POOL.find(x => x.id === m.id);
 const misTxt = m => misDef(m).txt.replace('{X}', m.x && CHARS[m.x] ? CHARS[m.x].name : '');
 function missionEvent(ev, n = 1, type = null) {
-  if (G.tut) return; let ch = false;
+  if (G.tut || G.watch) return; let ch = false;
   for (const m of missions()) { const d = misDef(m); if (!d || d.ev !== ev || m.n >= d.goal) continue; if (ev === 'with' && m.x !== type) continue; m.n = Math.min(d.goal, m.n + n); ch = true; }
+  for (const m of weekMissions()) { const d = wDef(m); if (!d || d.ev !== ev || m.n >= d.goal) continue; m.n = Math.min(d.goal, m.n + n); ch = true; }
   if (ch) { saveProg(); renderMisBadge(); }
 }
-function renderMisBadge() { const b = $('#homeMis'); if (b) b.classList.toggle('badge', missions().some(m => !m.got && m.n >= misDef(m).goal)); }
+function renderMisBadge() { const b = $('#homeMis'); if (b) b.classList.toggle('badge', missions().some(m => !m.got && m.n >= misDef(m).goal) || weekMissions().some(m => !m.got && m.n >= wDef(m).goal)); }
+/* MISIONES SEMANALES: 3 por semana (lunes), más largas; cada una da una caja */
+const WEEK_POOL = [
+  { id: 'wwin', ev: 'win', goal: 10, txt: 'Gana 10 partidas' },
+  { id: 'wplay', ev: 'play', goal: 20, txt: 'Juega 20 partidas' },
+  { id: 'wdmg', ev: 'dmg', goal: 40000, txt: 'Haz 40.000 de daño' },
+  { id: 'wsuper', ev: 'super', goal: 40, txt: 'Lanza 40 súperes' },
+  { id: 'wkill', ev: 'kill', goal: 120, txt: 'Derrota a 120 personajes rivales' },
+  { id: 'wflaw', ev: 'flaw', goal: 5, txt: 'Gana 5 rondas sin perder a ningún personaje' },
+  { id: 'wboss', ev: 'boss', goal: 4, txt: 'Ataca al jefe semanal 4 días' },
+  { id: 'wtor', ev: 'tor', goal: 8, txt: 'Gana 8 fases del torneo diario' },
+];
+function weekMissions() {
+  const w = weekKey();
+  if (!PROG.wmis || PROG.wmis.wk !== w) { const R = seeded('wmis' + w + (PROG.name || '')), pool = WEEK_POOL.slice(), list = []; while (list.length < 3) list.push({ id: pool.splice(Math.floor(R() * pool.length), 1)[0].id, n: 0, got: false }); PROG.wmis = { wk: w, list }; saveProg(); }
+  return PROG.wmis.list;
+}
+const wDef = m => WEEK_POOL.find(x => x.id === m.id);
 function openMissions() {
   sfx.click(); document.querySelectorAll('.overlay.misbox').forEach(x => x.remove());
   const el = document.createElement('div'); el.className = 'overlay misbox';
+  const row = (x, i, def, txt, w) => { const g = def.goal, k = Math.min(1, x.n / g); return `<div class="misrow${x.got ? ' got' : ''}"><div class="mistx"><b>${txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${Math.min(x.n, g).toLocaleString('es')} / ${g.toLocaleString('es')}</small></div>` +
+    (x.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-${w ? 'w' : 'i'}="${i}"${k >= 1 ? '' : ' disabled'}>${w ? '<img src="assets/sobre.png" alt="" class="misbox-ico">Caja' : MISSION_COINS + ' <img src="assets/moneda.webp" alt="">'}</button>`) + '</div>'; };
   const draw = () => {
-    const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d;
-    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Misiones</h2><p class="mistime">Nuevas en ${Math.floor(m / 36e5)} h ${Math.floor(m / 6e4) % 60} min</p>` +
-      missions().map((x, i) => { const g = misDef(x).goal, k = Math.min(1, x.n / g); return `<div class="misrow${x.got ? ' got' : ''}"><div class="mistx"><b>${misTxt(x)}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${Math.min(x.n, g)} / ${g}</small></div>` +
-        (x.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-i="${i}"${k >= 1 ? '' : ' disabled'}>${MISSION_COINS} <img src="assets/moneda.webp" alt=""></button>`) + '</div>'; }).join('') + '</div>';
+    const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, nx = new Date(d); nx.setHours(0, 0, 0, 0); nx.setDate(nx.getDate() + 7 - ((nx.getDay() + 6) % 7)); const wm = nx - d;
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Misiones</h2>` +
+      `<div class="mishead"><h3 class="o">Diarias</h3><span>Nuevas en ${Math.floor(m / 36e5)} h ${Math.floor(m / 6e4) % 60} min</span></div>` + missions().map((x, i) => row(x, i, misDef(x), misTxt(x), false)).join('') +
+      `<div class="mishead"><h3 class="o">Semanales</h3><span>Nuevas en ${Math.floor(wm / 864e5)} d ${Math.floor(wm / 36e5) % 24} h</span></div>` + weekMissions().map((x, i) => row(x, i, wDef(x), wDef(x).txt, true)).join('') + '</div>';
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
     el.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const x = missions()[+b.dataset.i]; if (x.got || x.n < misDef(x).goal) return; x.got = true; PROG.coins += MISSION_COINS; saveProg(); renderWallet(); sfx.merge(); renderMisBadge(); draw(); });
+    el.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => { const x = weekMissions()[+b.dataset.w]; if (x.got || x.n < wDef(x).goal) return; x.got = true; PROG.packs = (PROG.packs || 0) + 1; precargarSobre(); saveProg(); sfx.merge(); renderMisBadge(); draw(); });
   };
   el.onclick = e => { if (e.target === el) el.remove(); };
   draw(); document.body.appendChild(el);
 }
 $('#homeMis').onclick = () => { initAudio(); openMissions(); };
+/* ---------- APP INSTALABLE (PWA): service worker + botón «Instalar» en Ajustes ---------- */
+let installEvt = null;
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1')) { try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { } }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (G.screen === 'settings') renderInstall(); });
+addEventListener('appinstalled', () => { installEvt = null; if (G.screen === 'settings') renderInstall(); });
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function renderInstall() {
+  const box = $('#appBox'); if (!box) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  box.innerHTML = `<div class="setrow"><div class="stxt"><b>Instalar GREVOS</b><small>${isStandalone() ? '✓ Ya lo estás usando como app' : installEvt ? 'Ponlo en tu pantalla de inicio: se abre a pantalla completa y los modos contra bots funcionan sin conexión' : ios ? 'En iPhone: toca el botón Compartir de Safari (□↑) y luego «Añadir a pantalla de inicio»' : 'Desde el menú del navegador: «Instalar aplicación» o «Añadir a pantalla de inicio»'}</small></div>${installEvt && !isStandalone() ? '<button class="btn green" id="appInst">Instalar</button>' : ''}</div>`;
+  const b = $('#appInst'); if (b) b.onclick = async () => { sfx.click(); installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { } installEvt = null; renderInstall(); };
+}
+/* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
+const NEWS = { v: 'n2', title: '¡Novedades en GREVOS!', items: [
+  ['🌍', 'Modo online', 'Juega en directo contra jugadores desconocidos. Elige «Online» en los modos.'],
+  ['🎬', 'Repeticiones', 'Vuelve a ver tu última partida o envíasela a un amigo con un enlace.'],
+  ['👁', 'Ver partidas de amigos', 'Si un amigo está jugando, en Amigos sale «Ver partida» para verla en directo.'],
+  ['🔔', 'Avisos', 'Actívalos en Ajustes → Partida: te avisamos del jefe nuevo y de las misiones.'],
+  ['👹', 'Jefe semanal', 'Un personaje gigante a nivel 300. Un intento al día con 50 de elíxir y personajes repetidos.'],
+  ['📜', 'Misiones', '3 diarias (50 monedas) y 3 semanales (una caja cada una). Botón debajo de tu foto.'],
+  ['🥇', 'Primera victoria del día', '+100 monedas por tu primera victoria cada día.'],
+  ['💬', 'Emojis y frases', 'Botón 😀 abajo, junto al elíxir.'],
+  ['💎', 'Tienda de fragmentos', 'Las cartas de personajes a nivel 10 se convierten en fragmentos para skins, lobbies y cajas.'],
+  ['🏅', 'Ranking', 'Torneo de hoy y jefe semanal contra tus amigos, en la pestaña Amigos.'],
+  ['🎵', 'Música', 'Cada escenario tiene su música. Ajústala en Ajustes → Sonido.'],
+  ['🎨', 'Modo daltónico', 'En Ajustes → Partida: el rival se ve en naranja.'],
+  ['🎬', 'Vídeo de cada personaje', 'En el Bestiario, abajo del todo en la ficha de cada personaje.'],
+] };
+function openNews(force) {
+  if (!force && (PROG.tut || PROG.news === NEWS.v)) return; PROG.news = NEWS.v; saveProg();
+  const el = document.createElement('div'); el.className = 'overlay newsbox';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">${NEWS.title}</h2>${NEWS.items.map(([i, t, d]) => `<div class="newsrow"><span class="newsic">${i}</span><div><b class="o">${t}</b><small>${d}</small></div></div>`).join('')}<button class="btn green newsok">¡Vamos!</button></div>`;
+  const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.querySelector('.newsok').onclick = close; el.onclick = e => { if (e.target === el) close(); };
+  document.body.appendChild(el);
+}
 const myTm = () => NET.on && !NET.host ? 'e' : 'p';   // en el amistoso, el invitado ve la simulación al revés
 
 /* ---------- ESTADÍSTICAS DE LA PARTIDA (solo cuentas de desarrollo): daño, curación recibida y bajas de cada personaje ---------- */
@@ -2266,11 +2555,11 @@ function showDevStats() {
 }
 
 /* ---------- EMOJIS en partida: tú eliges uno y sale encima de tu foto (en el amistoso también lo ve tu amigo; los bots a veces contestan) ---------- */
-const EMOJIS = ['😀', '😂', '😎', '😡', '😭', '👍', '🔥', '👏'];
+const EMOJIS = ['😀', '😂', '😎', '😡', '😭', '👍', '🔥', '👏', '¡Hola!', '¡Buena!', '¡Uf!', '¡GG!', '¡Revancha!', '¡Suerte!'];
 function showEmoji(side, e) {
   const host = $(side === 'p' ? '#avaP' : '#avaE'); if (!host) return;
   host.querySelectorAll('.emob').forEach(x => x.remove());
-  const b = document.createElement('span'); b.className = 'emob ' + side; b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), 2400);
+  const b = document.createElement('span'); b.className = 'emob ' + side + (e.length > 2 ? ' txt o' : ''); b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), 2400);
 }
 function sendEmoji(e) {
   if (!EMOJIS.includes(e)) return; $('#emoBar').classList.add('hide'); sfx.click(); showEmoji('p', e);
@@ -2278,7 +2567,7 @@ function sendEmoji(e) {
   else if (Math.random() < .35) setTimeout(() => { if (G.screen === 'battle') showEmoji('e', pick(EMOJIS)); }, 900 + Math.random() * 900);
 }
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); $('#emoBar').classList.toggle('hide'); };
-$('#emoBar').innerHTML = EMOJIS.map(e => `<button>${e}</button>`).join('');
+$('#emoBar').innerHTML = EMOJIS.map(e => `<button class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('');
 $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.textContent); });
 
 /* ---------- JEFE SEMANAL: un personaje al azar a nivel de carta 100, más grande y con aura. Cada semana (lunes) cambia.
@@ -2329,7 +2618,7 @@ function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
-  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : m === 'jefe' ? '<span>👹</span><small>Jefe</small>' : '<span>🤖</span><small>Entreno</small>';
+  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : m === 'jefe' ? '<span>👹</span><small>Jefe</small>' : m === 'online' ? '<span>🌍</span><small>Online</small>' : '<span>🤖</span><small>Entreno</small>';
   document.querySelectorAll('#modes .mdopt').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#mdFriend').classList.toggle('hide', m !== 'amistoso');
   if (m === 'amistoso' && !$('#modes').classList.contains('hide')) { renderModesOnline(); probeFriends(); }
@@ -2340,7 +2629,7 @@ document.querySelectorAll('#modes .mdopt').forEach(b => b.onclick = () => { sfx.
 $('#mdCreate').onclick = () => { sfx.click(); friendlyCreate(); };
 $('#mdJoin').onclick = () => { sfx.click(); friendlyJoin($('#mdCode').value); };
 $('#mdCode').addEventListener('keydown', e => { if (e.key === 'Enter') friendlyJoin(e.target.value); });
-setMode((() => { try { const m = localStorage.getItem('grevos_modo'); return m === 'amistoso' || m === 'torneo' || m === 'jefe' ? m : 'entreno'; } catch (e) { return 'entreno'; } })());
+setMode((() => { try { const m = localStorage.getItem('grevos_modo'); return ['amistoso', 'torneo', 'jefe', 'online'].includes(m) ? m : 'entreno'; } catch (e) { return 'entreno'; } })());
 
 // TIEMPO DE PREPARACIÓN: 20 s por ronda (barra amarilla encima de las cartas). Al acabar empieza la pelea;
 // en la ronda 1, si no has colocado a nadie, se compra solo el personaje más caro que puedas pagar.
@@ -2372,7 +2661,12 @@ function startFight() {
   banner('¡A luchar!'); sfx.round(); hint('Combate automático: ¡mira cómo luchan tus criaturas!');
   later(1000, beginCombat);
 }
-function beginCombat() { return withSimRng(beginCombat0); }
+function beginCombat() {
+  if (!simRng) { G.rseed = (Math.random() * 2147483647) | 0; simRng = mulberry(G.rseed); G.ownRng = true; }   // cada ronda con su semilla: así se puede repetir igual
+  const snap = { round: G.round, seed: G.rseed, mirror: MIRROR, units: units.filter(u => !u.summon && CHARS[u.type]).map(u => ({ t: u.type, tm: u.team, l: u.level, c: u.hc, r: u.hr, cl: u.cardLv, hp: u.maxHp, atk: u.atk, tex: u.tex || null, b: u.boss ? 1 : 0 })) };
+  if (!G.watch) { (G.rec = G.rec || []).push(snap); if (NET.on && NET.host) specSend({ t: 'specRound', ...snap, mirror: false }); }
+  return withSimRng(beginCombat0);
+}
 function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = false; u.rig.root.visible = true; } }
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
@@ -3624,6 +3918,7 @@ function combatStep(dt) {
   }
 }
 function endRound(cw) {
+  if (G.watch) return watchRoundEnd(cw);
   if (G.boss) { const b = units.find(u => u.boss); G.state = 'result'; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; banner(b && b.hp <= 0 ? '¡Jefe derrotado!' : '¡Fin del ataque!', b && b.hp <= 0 ? 'win' : 'lose'); (b && b.hp <= 0 ? sfx.win : sfx.lose)(); for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1; missionEvent('play', 1); later(2000, () => bossEnd(b)); return; }
   if (G.tut === 'guided') cw = 'p';   // tutorial: siempre ganas
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
@@ -3636,6 +3931,7 @@ function endRound(cw) {
   later(2300, () => { if (G.score[w] >= WIN_ROUNDS) return endMatch(w); resetBoard(); startRound(); });
 }
 function resetBoard() {
+  if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
   for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, energy: 0, lunge: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); stats(u); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
@@ -3656,6 +3952,7 @@ function endMatch(w) {
   $('#endTitle').textContent = w === 'p' ? '¡VICTORIA!' : 'DERROTA'; $('#endTitle').style.color = w === 'p' ? '#ffd84a' : '#ff9a9a';
   $('#endScore').textContent = `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide');
   for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1;   // personajes con los que has jugado esta batalla
+  saveReplay(w);
   missionEvent('play', 1); if (w === 'p') { missionEvent('win', 1); for (const t of (G.used || [])) missionEvent('with', 1, t); }
   if (!NET.on) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
   const friendly = NET.on;
@@ -3671,11 +3968,16 @@ function endMatch(w) {
   $('#endPack').innerHTML = torTxt || '<img src="assets/sobre.png" alt=""><span>¡Has ganado un sobre!<small>Se abrirá al volver al menú</small></span>';
   $('#again').classList.toggle('hide', friendly || G.tut === 'guided' || (G.tut === 'test' && w === 'p')); $('#again').textContent = G.tut === 'test' ? 'Reintentar' : 'Revancha';
   if (G.tor) { const f = torFase(); $('#again').classList.toggle('hide', f > 5 || w !== 'p'); $('#again').textContent = 'Fase ' + f; if (w !== 'p') { $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = '<span>Eliminado del torneo<small>Solo hay una vida al día. ¡Vuelve mañana!</small></span>'; } }
-  showDevStats();
+  if (w === 'p' && !G.tut && PROG.fwin !== dayKey()) {   // primera victoria del día: +100 monedas
+    PROG.fwin = dayKey(); PROG.coins += FIRST_WIN; saveProg();
+    $('#endPack').classList.remove('hide'); $('#endPack').insertAdjacentHTML('afterbegin', `<div class="fwin"><img src="assets/moneda.webp" alt=""><span>¡Primera victoria del día!<small>+${FIRST_WIN} monedas</small></span></div>`);
+    if (!pack && !torTxt) $('#endPack').querySelectorAll(':scope > :not(.fwin)').forEach(x => x.remove());
+  }
+  showDevStats(); $('#endRep').classList.toggle('hide', !PROG.lastRep || !!G.tut);
   if (friendly) { NET.ending = true; netSend({ t: 'fin' }); const pr = NET.peer; setTimeout(() => { if (NET.peer === pr) netClose(false); }, 8000); }   // se cierra unos segundos después: el amigo puede ir un pelín por detrás
 }
 function stopMatch() {
-  setMirror(false); simRng = null;
+  setMirror(false); simRng = null; G.ownRng = false; G.watch = null; document.body.classList.remove('watching');
   timers.forEach(clearTimeout); timers = [];
   for (const u of [...units]) removeUnit(u);
   $('#exit').classList.toggle('hide', !!NET.on);   // salir de la batalla: solo contra bots
@@ -3690,9 +3992,9 @@ function newMatch() {
   stopMatch();
   // escenario al azar en cada partida: bosque, templo de la jungla, ciudad o playa (misma rejilla)
   // en amistoso el escenario lo elige el anfitrión y se lo manda al otro: los dos juegan en el mismo toda la partida
-  { const k = NET.on && IMG[NET.arena] ? NET.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k]; if (G.screen === 'battle') layout(); }
+  { const k = NET.on && IMG[NET.arena] ? NET.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k]; if (G.screen === 'battle') layout(); musicPlay(G.boss ? 'boss' : k); }
   $('#emoBar').classList.add('hide');
-  Object.assign(G, { st: {}, round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
+  Object.assign(G, { rec: [], st: {}, round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
     aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length) || 1 });
   $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor || !!G.boss);   // ni en el torneo ni contra el jefe   // en el torneo no se puede salir (sería perder la vida)
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
@@ -3975,7 +4277,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { G, stats, autoTile, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
+window.__game = { G, stats, autoTile, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
@@ -4054,9 +4356,12 @@ const TUT_A = () => [
   { sel: '#pfFav', text: 'Aquí sale tu <b>personaje favorito</b>: el que más usas, o el que elijas en Personalizar.' },
   { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
   { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
+  { sel: '#homeMis', text: 'Aquí están tus <b>misiones</b>: 3 cada día (50 monedas cada una) y 3 cada semana (una caja cada una). Además, tu <b>primera victoria del día</b> da 100 monedas.' },
+  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>: entrenamiento, <b>torneo diario</b>, el <b>jefe semanal</b> (un personaje gigante, un intento al día), <b>online</b> contra jugadores de todo el mundo o amistoso con tus amigos. Ahí también puedes volver a ver <b>tu última partida</b> 🎬 o enviársela a un amigo.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
   { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },
+  { sel: '#shopFrag', text: 'Cuando un personaje llega a <b>nivel 10</b>, sus cartas nuevas se convierten en <b>fragmentos</b> 💎. Aquí los cambias por skins, lobbies o cajas doradas.' },
   { sel: '#nav [data-tab=bestiary]', click: true, text: 'Ahora, el <b>Bestiario</b>: aquí están tus personajes y tus mazos.' },
   { sel: '#dslots', text: 'Este es tu <b>mazo</b>: los 6 personajes con los que luchas. Puedes tener 5 mazos distintos (las pestañas del 1 al 5).' },
   { sel: '#dslots .dcard', click: true, text: 'Para <b>sacar</b> un personaje del mazo, tócalo. ¡Prueba!' },
@@ -4068,11 +4373,13 @@ const TUT_A = () => [
   { sel: '#viewer', text: 'Aquí lo ves en 3D: gíralo con el dedo. Si tiene <b>skins</b>, se cambian con las flechas.' },
   { sel: '#dInfo .lvup', text: 'Con <b>cartas y monedas</b> le subes de nivel (hasta el 10): cada nivel le da más vida y más daño. Las cartas salen en los sobres y en la tienda.' },
   { sel: '#mastBtn', text: 'Al subir de nivel ganas premios: <b>fotos y marcos</b> en los niveles 3, 5, 8 y 9, y en el <b>nivel 10</b> (el máximo) una <b>maestría exclusiva</b> que puedes poner en tu perfil.' },
+  { sel: '#dVideo', text: 'Abajo del todo tienes un <b>vídeo</b> de cada personaje luchando: su básico, lo que hace al empezar la ronda y su súper.' },
   { sel: '#detail .bar [data-back]', click: true, text: 'Vuelve atrás.' },
   { sel: '#nav [data-tab=friends]', click: true, text: 'Ahora, <b>Amigos</b>.' },
   { sel: '#frMe', text: 'Arriba a la derecha tienes <b>tu código</b>. Pásaselo a un amigo para que te añada.' },
-  { sel: '.frinv', text: 'Y aquí escribes el <b>código de tu amigo</b> para invitarle. Cuando seáis amigos podréis jugar partidas amistosas.' },
-  { sel: '#nav [data-tab=settings]', text: 'En <b>Ajustes</b> cambias el sonido y otras opciones.' },
+  { sel: '.frinv', text: 'Y aquí escribes el <b>código de tu amigo</b> para invitarle. Cuando seáis amigos podréis jugar partidas amistosas, y si un amigo está jugando, con <b>👁 Ver partida</b> la ves en directo.' },
+  { sel: '.rkhead', text: 'Y aquí está el <b>ranking</b> entre tus amigos: el torneo de hoy y el jefe de la semana.' },
+  { sel: '#nav [data-tab=settings]', text: 'En <b>Ajustes</b> cambias el sonido y la música, activas los <b>avisos</b> (jefe nuevo, misiones), el <b>modo daltónico</b> o <b>instalas el juego</b> como app en tu móvil.' },
   { sel: '#nav [data-tab=battle]', click: true, text: '¡Muy bien! Ahora vamos a jugar tu <b>primera batalla</b>.' },
 ];
 const TUT_GO = (txt) => [
@@ -4094,6 +4401,7 @@ const TUT_B = () => [
   { sel: '#iSell', info: true, box: 'top', text: 'Desde su ficha también puedes <b>venderlo</b> con este botón rojo.', after: closeInfo },
   { sel: '#reroll', text: 'Este botón <b>cambia las cartas</b>: la primera vez de cada ronda es gratis; después cuesta 1 de elíxir.' },
   { sel: '#peek', text: 'Con <b>👁 Rival</b> ves cómo colocó el rival sus personajes en la ronda anterior.' },
+  { sel: '#emoBtn', text: 'Con este botón mandas <b>emojis y frases</b> durante la partida.' },
   { sel: '#top', text: 'Arriba ves las rondas que lleva ganadas cada uno. Gana la partida el primero que gane <b>3 rondas</b>.' },
   { sel: '#ready', click: true, text: '¡Cuando estés listo, toca <b>Luchar</b>!' },
   { free: true, ttl: 2500, text: 'Ahora luchan solos: gana la ronda quien deje al rival sin personajes. ¡Mira!', wait: () => G.state === 'plan' && G.round === 2 },
@@ -4109,7 +4417,7 @@ const TUT_C = () => [...TUT_GO('Ahora juega una <b>partida de prueba</b> tú sol
 ];
 const TUT_D = () => [
   { free: true, wait: () => Date.now() - TUT.t0 > 1500 && !packBusy && !PROG.packs },
-  { text: '¡Enhorabuena! 🎉 Ya sabes jugar a GREVOS. Gana batallas, abre sobres y sube de nivel a tus personajes. ¡Mucha suerte!' },
+  { text: '¡Enhorabuena! 🎉 Ya sabes jugar a GREVOS. Gana batallas, abre sobres, completa tus <b>misiones</b> y prueba el <b>torneo diario</b> y el <b>jefe semanal</b>. ¡Mucha suerte!' },
 ];
 function tutStart() {
   if (!PROG.tut || PROG.stage || TUT.on || $('#nameGate').classList.contains('hide') === false) return;
