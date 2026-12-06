@@ -52,7 +52,7 @@ async function auth(name, token) {
   if (!u) {
     throw new Err(404, 'No hay ningún jugador con ese código o nombre');
   }
-  if (u.tokenHash !== hash(token)) throw new Err(403, 'Sesión no válida');
+  if (u.tokenHash !== hash(token) && !(u.tokenHashes || []).includes(hash(token))) throw new Err(403, 'Sesión no válida');   // tokenHashes: otros dispositivos que entraron con el correo
   return u;
 }
 /* Código único de jugador (como las etiquetas de Brawl Stars): 8 caracteres del alfabeto 0289PYLQGRJCUV (sin letras que se confundan). Índice: tags/<código>.json */
@@ -195,8 +195,58 @@ const OPS = {
     await store.write('push/' + encodeURIComponent(name.toLowerCase()) + '.json', { endpoint: sub.endpoint, keys: { p256dh: String(sub.keys.p256dh), auth: String(sub.keys.auth) }, t: Date.now() }); return { ok: true };
   },
   async pushUnsub({ name, token }) { await auth(name, token); await store.remove('push/' + encodeURIComponent(name.toLowerCase()) + '.json'); return { ok: true }; },
+  /* ---------- CORREO: vincular la cuenta a un correo (código de 6 cifras) y entrar desde otro dispositivo + guardado en la nube ---------- */
+  async mailSend({ email, name, token }) {
+    email = normMail(email); if (!email) throw new Err(400, 'Ese correo no es válido');
+    if (!mailReady()) throw new Err(503, 'El inicio de sesión con correo aún no está activado');
+    if (name) await auth(name, token);   // vincular: hay que tener la sesión abierta
+    else if (!(await store.read(mailIdx(email)))) throw new Err(404, 'Ese correo no está vinculado a ninguna cuenta');
+    const old = await store.read(mailCodePath(email)); if (old && Date.now() - old.t < 45000) throw new Err(429, 'Espera un poco antes de pedir otro código');
+    const code = String(require('crypto').randomInt(0, 1e6)).padStart(6, '0');
+    await store.write(mailCodePath(email), { h: hash(code + email), t: Date.now(), exp: Date.now() + 10 * 60000, tries: 0 });
+    await sendMail(email, 'Tu código de GREVOS: ' + code, `<div style="font-family:sans-serif;text-align:center"><h2>GREVOS</h2><p>Tu código para entrar es:</p><p style="font-size:34px;letter-spacing:6px;font-weight:bold">${code}</p><p style="color:#888">Caduca en 10 minutos. Si no lo has pedido tú, ignora este correo.</p></div>`);
+    return { ok: true };
+  },
+  async mailVerify({ email, code, name, token }) {
+    email = normMail(email); const rec = email && await store.read(mailCodePath(email));
+    if (!rec || Date.now() > rec.exp || rec.tries >= 5) throw new Err(400, 'El código ha caducado. Pide otro');
+    if (rec.h !== hash(String(code || '').trim() + email)) { rec.tries++; await store.write(mailCodePath(email), rec); throw new Err(400, 'Código incorrecto'); }
+    await store.remove(mailCodePath(email));
+    if (name) {   // vincular este correo a la cuenta
+      const u = await auth(name, token), idx = await store.read(mailIdx(email));
+      if (idx && idx.code && idx.code !== u.code) throw new Err(409, 'Ese correo ya está vinculado a otra cuenta');
+      if (u.email && u.email !== email) await store.remove(mailIdx(u.email));
+      u.email = email; await store.write(pathOf(u.name), u); await store.write(mailIdx(email), { code: u.code, name: u.name });
+      return { ok: true, linked: true };
+    }
+    const idx = await store.read(mailIdx(email)); if (!idx) throw new Err(404, 'Ese correo no está vinculado a ninguna cuenta');
+    let u = await readUser(idx.name); if (!u || u.code !== idx.code) { const t = idx.code && await store.read(tagPath(idx.code)); u = t && t.name ? await readUser(t.name) : null; }
+    if (!u) throw new Err(404, 'No se encuentra la cuenta de ese correo');
+    const tok = require('crypto').randomBytes(24).toString('base64url');
+    u.tokenHashes = [hash(tok), ...(u.tokenHashes || [])].slice(0, 6); await store.write(pathOf(u.name), u);
+    const save = u.code ? await store.read(savePath(u.code)) : null;
+    return { ok: true, name: u.name, token: tok, me: meOf(u), save: save && save.prog || null };
+  },
+  async cloudSave({ name, token, prog }) {
+    const u = await auth(name, token); if (!u.email || !u.code) return { ok: true, skipped: true };
+    const txt = JSON.stringify(prog || {}); if (txt.length > 400000) throw new Err(400, 'Partida demasiado grande');
+    await store.write(savePath(u.code), { t: Date.now(), prog }); return { ok: true };
+  },
+  async mailInfo({ name, token }) { const u = await auth(name, token); return { ok: true, email: u.email || '', ready: mailReady() }; },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
+
+const normMail = e => { e = String(e || '').trim().toLowerCase(); return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(e) ? e : ''; };
+const mailIdx = e => 'email/' + hash('idx:' + e) + '.json', mailCodePath = e => 'mailcode/' + hash('code:' + e) + '.json', savePath = c => 'save/' + c + '.json';
+const mailReady = () => !!(process.env.RESEND_API_KEY || process.env.BREVO_API_KEY || (process.env.MAIL_TEST && !process.env.VERCEL));
+async function sendMail(to, subject, html) {   // Resend o Brevo, el que tenga clave en Vercel
+  const from = process.env.MAIL_FROM || 'GREVOS <onboarding@resend.dev>';
+  if (process.env.MAIL_TEST && !process.env.VERCEL) return store.write('mailtest.json', { to, subject });   // solo pruebas en local
+  let r;
+  if (process.env.RESEND_API_KEY) r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject, html }) });
+  else { const m = from.match(/^(.*?)\s*<(.+)>$/); r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ sender: m ? { name: m[1] || 'GREVOS', email: m[2] } : { name: 'GREVOS', email: from }, to: [{ email: to }], subject, htmlContent: html }) }); }
+  if (!r.ok) { console.error('correo', r.status, await r.text().catch(() => '')); throw new Err(502, 'No se pudo enviar el correo'); }
+}
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');

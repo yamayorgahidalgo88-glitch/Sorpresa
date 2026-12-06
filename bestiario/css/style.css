@@ -1062,3 +1062,48 @@ body.watching #panel{display:none}
 .dfdeck.small{opacity:.8;transform:scale(.9)}
 .dftab{width:100%;border-collapse:collapse;font-size:14px}.dftab th,.dftab td{padding:4px;border-bottom:1px solid rgba(255,255,255,.15)}
 .dfcoin{width:20px;vertical-align:middle}
+/* inicio: pase y liga debajo de misiones */
+.homemis.hpass{top:calc(env(safe-area-inset-top) + 132px);background:linear-gradient(#ffcf4a,#e08a12)}
+.homemis.hleague{top:calc(env(safe-area-inset-top) + 196px);background:linear-gradient(#5ec8ff,#2d6fd6)}
+@media (min-aspect-ratio: 3/4){#home .homemis.hpass{top:calc(env(safe-area-inset-top) + 8px + min(54px,7.5vh) + 70px)}#home .homemis.hleague{top:calc(env(safe-area-inset-top) + 8px + min(54px,7.5vh) + 134px)}}
+/* marcos especiales (valen con cualquier foto) */
+.afr-sp{border-radius:26%;overflow:hidden;border:3px solid var(--ink);box-sizing:border-box;background:#222}
+.afr-sp>.ava{position:absolute;inset:11%;width:auto;height:auto;border:2px solid var(--ink);border-radius:20%}
+.sp-ring{position:absolute;inset:-60%;animation:sbspin 4s linear infinite}
+@keyframes sbspin{to{transform:rotate(360deg)}}
+.sp-fuego .sp-ring{background:conic-gradient(#ff2a00,#ffb300,#ff5a00,#ffe600,#ff2a00)}
+.sp-hielo .sp-ring{background:conic-gradient(#e8fbff,#5fd3ff,#ffffff,#2a8cff,#e8fbff)}
+.sp-galaxia .sp-ring{background:conic-gradient(#1a0b4a,#7b3dff,#ff5ad8,#2a1a8a,#00d4ff,#1a0b4a)}
+.sp-arcoiris .sp-ring{background:conic-gradient(red,orange,yellow,lime,cyan,blue,violet,red)}
+.sp-sombra .sp-ring{background:conic-gradient(#000,#4b4b5a,#000,#7a00ff,#000)}
+.sp-toxico .sp-ring{background:conic-gradient(#1c3d00,#8dff2a,#2a6b00,#d9ff4a,#1c3d00)}
+.sp-l-oro .sp-ring{background:conic-gradient(#8a5a00,#ffe27a,#c88a00,#fff4b8,#8a5a00);animation-duration:6s}
+.sp-l-diamante .sp-ring{background:conic-gradient(#0b5a8a,#b8f3ff,#3ab0ff,#ffffff,#0b5a8a);animation-duration:3s}
+.sp-l-leyenda .sp-ring{background:conic-gradient(#ff00a8,#ffd700,#00ffd5,#a100ff,#ff00a8);animation-duration:2s}
+.sp-p-temp .sp-ring{background:repeating-conic-gradient(#ffcf4a 0 15deg,#e05a12 15deg 30deg)}
+.sp-p-elite .sp-ring{background:conic-gradient(#3a0070,#ffcf4a,#ff3ac8,#ffcf4a,#3a0070);animation-duration:2.5s}
+.sfart{display:flex;align-items:center;justify-content:center}.sfart .afr-sp{width:70%;height:auto;aspect-ratio:1}
+/* ligas y pase */
+.lgnow{text-align:center;font-size:22px;margin:0}
+.lgsub{text-align:center;font-size:13px;opacity:.85;margin:0}
+.lgrow{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:rgba(0,0,0,.2);border:2px solid transparent;text-align:left}
+.lgrow.on{border-color:#ffd84a}.lgrow:not(.got) .lgic{filter:grayscale(1);opacity:.6}
+.lgic{font-size:30px}.lgrow small{display:block;font-size:12px;opacity:.85}
+.passbox .mdbox,.lgbox .mdbox{max-height:90vh;overflow:auto}
+.psbar{height:12px;border-radius:8px;background:rgba(0,0,0,.35);overflow:hidden;border:2px solid var(--ink);flex:none}.psbar i{display:block;height:100%;background:linear-gradient(90deg,#ffcf4a,#ff8a12)}
+.pshead,.psrow{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;align-items:center}
+.pshead{font-size:12px;opacity:.8;text-align:center}
+.pslist{display:flex;flex-direction:column;gap:5px}
+.psrow b{text-align:center;font-size:16px;opacity:.6}.psrow.reached b{opacity:1;color:#ffd84a}
+.pscell{min-height:38px;border-radius:10px;border:2px solid var(--ink);background:rgba(255,255,255,.12);color:#fff;font:400 11px 'Lilita One',system-ui;padding:4px;cursor:pointer}
+.pscell.can{background:linear-gradient(#86e866,#3fae2a);animation:pulse 1.4s ease-in-out infinite}
+.pscell.got{background:rgba(0,0,0,.35);opacity:.6}
+.pscell:disabled:not(.got){opacity:.45}
+.ladrow{font-size:14px;margin-top:4px}
+/* correo */
+.overlay.mailbox{z-index:9000}
+.mailbox .mdbox{align-items:stretch;text-align:center}
+#mlMail,#mlCode{font:400 20px 'Lilita One',system-ui;text-align:center;border:3px solid var(--ink);border-radius:14px;padding:8px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;min-width:0}
+#mlCode{letter-spacing:6px;font-size:26px}
+.sbtn{flex:none;padding:8px 12px;font-size:14px}
+#ngMail{font-size:14px}

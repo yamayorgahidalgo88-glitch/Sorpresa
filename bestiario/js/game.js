@@ -610,7 +610,9 @@ const ownsSkin = (t, id) => !id || PROG.skins.includes(t + ':' + id);
 const activeSkinTex = t => { const k = skinOf(t, PROG.skinOn[t]); return k && ownsSkin(t, k.id) ? k.tex : null; };
 const owns = t => !!COLLECTION[t];
 function toFrags() { for (const t in COLLECTION) { const c = COLLECTION[t]; if (c && c.level >= MAX_LEVEL && c.cards > 0) { PROG.frag = (PROG.frag || 0) + c.cards; c.cards = 0; } } }   // cartas de personajes a nivel 10 → fragmentos
-function saveProg() { toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); }
+function saveProg() { toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); if (PROG.mail) cloudQueue(); }
+let cloudT = null;   // guardado en la nube (si la cuenta tiene correo): como mucho una vez cada 20 s
+function cloudQueue() { if (cloudT || !PROG.account || isDevAcc()) return; cloudT = setTimeout(() => { cloudT = null; api('cloudSave', { prog: PROG }).catch(() => { }); }, 20000); }
 const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 // monedas de los marcadores (inicio y tienda): la moneda 3D girando; si no hay WebGL se queda la imagen
 function coinIcons() { document.querySelectorAll('.wallet > img, .shopcoins > img').forEach(im => { const box = document.createElement('span'); box.className = 'coin3d'; im.after(box); if (mountCoin(box, { size: 96 })) im.remove(); else box.remove(); }); }
@@ -886,12 +888,19 @@ const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MAST
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
 const avatarOk = id => { if (trioOf(id) != null) return trioHas(trioOf(id), 3); const [t, v] = String(id || '').split(':'); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
-const frameOk = id => { if (!id) return true; if (trioOf(id) != null) return trioHas(trioOf(id), 5); const [t, v] = String(id).split(':'); return !!CHARS[t] && (PROG.allPass ? !!FRAME_LV[v] : owns(t) && cardLv(t) >= (FRAME_LV[v] || 99)); };
+/* ---------- MARCOS ESPECIALES: valen con cualquier foto. Se consiguen con fragmentos, en las ligas y en el pase de temporada ---------- */
+const SFRAMES = { fuego: ['Marco de fuego', 'frag'], hielo: ['Marco de hielo', 'frag'], galaxia: ['Marco galaxia', 'frag'], arcoiris: ['Marco arcoíris', 'frag'], sombra: ['Marco de sombras', 'frag'], toxico: ['Marco tóxico', 'frag'],
+  'l-oro': ['Marco Liga Oro', 'liga'], 'l-diamante': ['Marco Liga Diamante', 'liga'], 'l-leyenda': ['Marco Leyenda', 'liga'], 'p-temp': ['Marco de temporada', 'pase'], 'p-elite': ['Marco Élite', 'pase'] };
+const isSF = id => String(id || '').startsWith('sp:');
+const sfOwned = k => !!SFRAMES[k] && ((PROG.sframes || []).includes(k) || (isDevAcc() && !PROG.devNormal));
+const giveSF = k => { PROG.sframes = [...new Set([...(PROG.sframes || []), k])]; };
+const frameOk = id => { if (!id) return true; if (isSF(id)) return sfOwned(id.slice(3)); if (trioOf(id) != null) return trioHas(trioOf(id), 5); const [t, v] = String(id).split(':'); return !!CHARS[t] && (PROG.allPass ? !!FRAME_LV[v] : owns(t) && cardLv(t) >= (FRAME_LV[v] || 99)); };
 const masteryOk = t => !t || trioOf(t) != null && trioHas(trioOf(t), 10) || (CHARS[t] && (PROG.allPass || cardLv(t) >= 10) && !!MASTERY_NAMES[t]);   // PROG.allPass: quien recogió la oferta «Todo desbloqueado» (ya retirada) lo conserva
 const sameChar = (a, b) => String(a || '').split(':')[0] === String(b || '').split(':')[0];   // el marco solo vale con la foto de SU personaje
-const frameFits = (fr, av) => { if (!fr) return true; const ti = trioOf(fr); if (ti != null) return trioOf(av) === ti || TRIOS[ti][2].includes(String(av || '').split(':')[0]); return trioOf(av) == null && sameChar(fr, av); };   // el marco de trío vale con la foto del trío o de cualquiera de los tres
-const frameName = id => { if (!id) return 'Sin marco'; if (trioOf(id) != null) return 'Marco del trío'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v]; };
+const frameFits = (fr, av) => { if (!fr || isSF(fr)) return true; const ti = trioOf(fr); if (ti != null) return trioOf(av) === ti || TRIOS[ti][2].includes(String(av || '').split(':')[0]); return trioOf(av) == null && sameChar(fr, av); };   // el marco de trío vale con la foto del trío o de cualquiera de los tres
+const frameName = id => { if (!id) return 'Sin marco'; if (isSF(id)) return (SFRAMES[id.slice(3)] || ['Marco'])[0]; if (trioOf(id) != null) return 'Marco del trío'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v]; };
 function avatarHtml(av, frame) {
+  if (isSF(frame)) return `<div class="afr afr-sp sp-${frame.slice(3)}"><i class="sp-ring"></i>${avatarHtml(av, '')}</div>`;
   const ti = trioOf(av), tf = trioOf(frame);
   if (ti != null || tf != null) {   // foto y/o marco de trío
     const img = ti != null ? trioPhoto(TRIO_MASTERY[ti]) : avatarHtml(av, '');
@@ -989,7 +998,7 @@ function openCustomize(tab = 'foto') {
       return `<p class="cuhint">Fotos de tus personajes. Las de bronce, plata y oro se ganan en su Maestría</p><div class="dcoll fpgrid">${ids.map(id => { const ok = avatarOk(id); return `<div class="cuava${ok ? '' : ' locked'}${me.avatar === id ? ' on' : ''}" data-id="${id}">${avatarHtml(id, '')}${ok ? '' : '<b class="o">🔒</b>'}</div>`; }).join('')}</div>`;
     }
     if (tab === 'marco') {
-      const ft = String(me.avatar || '').split(':')[0], ids = ['', ...(CHARS[ft] ? ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => ft + ':' + v) : []), ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key)].filter(id => !id || frameOk(id) && frameFits(id, me.avatar));   // solo los marcos del personaje de tu foto (los que has subido con él)
+      const ft = String(me.avatar || '').split(':')[0], ids = ['', ...(CHARS[ft] ? ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => ft + ':' + v) : []), ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key), ...Object.keys(SFRAMES).map(k => 'sp:' + k)].filter(id => !id || frameOk(id) && frameFits(id, me.avatar));   // solo los marcos del personaje de tu foto (los que has subido con él)
       return `<div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}${id && CHARS[id.split(':')[0]] ? ' · ' + CHARS[id.split(':')[0]].name : ''}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div><p class="cuhint">${ids.length > 1 ? '' : 'Aún no tienes marcos de ' + (CHARS[ft] ? CHARS[ft].name : 'esta foto') + '. '}Solo puedes usar los marcos del personaje de tu foto (los de trío, con la foto del trío o de cualquiera de los tres). Se ganan en la Maestría</p>`;
     }
     const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(masteryOk).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
@@ -1133,6 +1142,7 @@ function nameGate() {
     busy = false; ok.disabled = false;
   };
   ok.onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+  const ml = $('#ngMail'); if (ml) ml.onclick = () => { sfx.click(); openMail('login'); };
   const back = $('#ngDev'); if (back) { back.classList.toggle('hide', !PROG.devNormal); back.onclick = () => { sfx.click(); setDevNormal(false); }; }
 }
 /* ---------- Amigos ---------- */
@@ -1446,18 +1456,18 @@ function renderShopPage() {
   // (la tienda ya no vende personajes: se desbloquean en los cofres)
 }
 /* ---------- TIENDA DE FRAGMENTOS: las cartas que te salen de personajes a nivel 10 se convierten en fragmentos 💎; con ellos compras skins, lobbies o cajas doradas ---------- */
-const FRAG_PRICE = { skin: 400, lobby: 250, caja: 150 };
+const FRAG_PRICE = { skin: 400, lobby: 250, marco: 300 };
 function renderFragShop() {
   const box = $('#shopFrag'); if (!box) return; const f = PROG.frag || 0; $('#fragNum').textContent = f;
   const items = [];
   for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!ownsSkin(t, k.id)) items.push({ kind: 'skin', t, k, name: k.name, img: k.pose || src(t, 'pose'), price: FRAG_PRICE.skin });
   for (const b of Object.keys(BACKS)) if (!TRIO_BACKS.includes(b) && !backOk(b) && LOBBIES[b]) items.push({ kind: 'lobby', b, name: 'Lobby ' + BACKS[b], img: LOBBIES[b].img, price: FRAG_PRICE.lobby });
-  items.push({ kind: 'caja', name: 'Caja dorada', img: 'assets/sobre.png', price: FRAG_PRICE.caja });
-  box.innerHTML = `<p class="note fragnote">Cuando un personaje está a nivel 10, sus cartas nuevas se convierten en fragmentos.</p><div class="sgrid">` + items.map((o, i) => `<div class="sitem frag" data-i="${i}"><div class="sart"><img src="${o.img}" alt=""></div><div class="sname o">${o.name}</div><button class="btn ${f >= o.price ? 'purple' : 'gray'} fbuy">💎 ${o.price}</button></div>`).join('') + '</div>';
+  for (const [k, [n, from]] of Object.entries(SFRAMES)) if (from === 'frag' && !(PROG.sframes || []).includes(k)) items.push({ kind: 'marco', k, name: n, html: avatarHtml(myProfile().avatar || 'bushi', 'sp:' + k), price: FRAG_PRICE.marco });
+  box.innerHTML = `<p class="note fragnote">Cuando un personaje está a nivel 10, sus cartas nuevas se convierten en fragmentos.</p><div class="sgrid">` + items.map((o, i) => `<div class="sitem frag" data-i="${i}"><div class="sart${o.html ? ' sfart' : ''}">${o.html || `<img src="${o.img}" alt="">`}</div><div class="sname o">${o.name}</div><button class="btn ${f >= o.price ? 'purple' : 'gray'} fbuy">💎 ${o.price}</button></div>`).join('') + '</div>';
   box.querySelectorAll('.sitem').forEach(el => el.querySelector('.fbuy').onclick = () => {
     const o = items[+el.dataset.i]; if ((PROG.frag || 0) < o.price) { sfx.no(); return toastShop('Te faltan ' + (o.price - (PROG.frag || 0)) + ' fragmentos'); }
     PROG.frag -= o.price;
-    if (o.kind === 'skin') PROG.skins.push(o.t + ':' + o.k.id); else if (o.kind === 'lobby') PROG.bgs = [...new Set([...(PROG.bgs || []), o.b])]; else { PROG.packs = (PROG.packs || 0) + 1; PROG.packQ = [...(PROG.packQ || []), 'dorada']; precargarSobre(); toastShop('¡Caja dorada! Se abre en el inicio'); }
+    if (o.kind === 'skin') PROG.skins.push(o.t + ':' + o.k.id); else if (o.kind === 'lobby') PROG.bgs = [...new Set([...(PROG.bgs || []), o.b])]; else { giveSF(o.k); toastShop('¡' + o.name + '! Póntelo en Personalizar → Marco'); }
     saveProg(); sfx.merge(); renderShopPage();
   });
 }
@@ -1525,8 +1535,41 @@ async function setPush(on) {
   } catch (e) { lobbyWarn('No se pudieron activar los avisos<small>' + (e.message || '') + '</small>'); }
   saveSet(); renderSettings();
 }
+/* ---------- CORREO: vincular la cuenta y entrar con el correo en otro dispositivo ---------- */
+function renderMailBox() {
+  const box = $('#mailBox'); if (!box) return;
+  box.innerHTML = PROG.mail ? `<div class="setrow"><div class="stxt"><b>Correo vinculado</b><small>${PROG.mail} · tu partida se guarda en la nube. En otro móvil, entra con «Entrar con mi correo».</small></div></div>`
+    : `<div class="setrow"><div class="stxt"><b>Guardar en la nube</b><small>Vincula tu correo para no perder tu partida y poder jugar desde otro dispositivo.</small></div><button class="btn blue sbtn" id="mailLink">Vincular</button></div>`;
+  const b = $('#mailLink'); if (b) b.onclick = () => { sfx.click(); if (!PROG.account) return lobbyWarn('Primero necesitas una cuenta'); openMail('link'); };
+}
+function openMail(mode) {
+  document.querySelectorAll('.overlay.mailbox').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'overlay mailbox'; let email = '';
+  const step1 = () => {
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">${mode === 'link' ? 'Vincular correo' : 'Entrar con mi correo'}</h2><p class="ngtxt">${mode === 'link' ? 'Te mandaremos un código de 6 cifras para comprobar que el correo es tuyo.' : 'Escribe el correo que vinculaste a tu cuenta y te mandaremos un código.'}</p><input id="mlMail" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" value="${email}"><p class="ngmsg" id="mlMsg"></p><button class="btn green" id="mlGo">Enviar código</button></div>`;
+    el.querySelector('.mdx').onclick = () => el.remove();
+    el.querySelector('#mlGo').onclick = async () => {
+      email = el.querySelector('#mlMail').value.trim(); const m = el.querySelector('#mlMsg'); m.textContent = 'Enviando…';
+      try { await (mode === 'link' ? api('mailSend', { email }) : api('mailSend', { email, name: undefined, token: undefined })); step2(); } catch (e) { m.textContent = e.message; sfx.no(); }
+    };
+  };
+  const step2 = () => {
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Revisa tu correo</h2><p class="ngtxt">Hemos mandado un código a <b>${email}</b> (mira también en spam).</p><input id="mlCode" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"><p class="ngmsg" id="mlMsg"></p><button class="btn green" id="mlOk">Confirmar</button><button class="btn gray" id="mlBack">Cambiar correo</button></div>`;
+    el.querySelector('.mdx').onclick = () => el.remove(); el.querySelector('#mlBack').onclick = step1;
+    el.querySelector('#mlOk').onclick = async () => {
+      const code = el.querySelector('#mlCode').value.trim(), m = el.querySelector('#mlMsg'); m.textContent = 'Comprobando…';
+      try {
+        if (mode === 'link') { await api('mailVerify', { email, code }); PROG.mail = email; saveProg(); api('cloudSave', { prog: PROG }).catch(() => { }); el.remove(); sfx.merge(); renderMailBox(); lobbyWarn('¡Correo vinculado!<small>Tu partida ya se guarda en la nube</small>'); return; }
+        const j = await api('mailVerify', { email, code, name: undefined, token: undefined });
+        const np = j.save || {}; np.account = { name: j.name, token: j.token, code: j.me.code }; np.name = j.name; np.mail = email; if (!j.save) np.tut = null;
+        localStorage.setItem(SAVE_KEY, JSON.stringify(np)); m.textContent = '¡Listo! Cargando tu partida…'; setTimeout(() => location.reload(), 600);
+      } catch (e) { m.textContent = e.message; sfx.no(); }
+    };
+  };
+  step1(); document.body.appendChild(el);
+}
 function renderSettings() {
-  renderDiag(); renderDevBox();
+  renderDiag(); renderDevBox(); renderMailBox();
   renderInstall();
   const cb = $('#cbSw'); cb.classList.toggle('on', !!SET.cb); cb.setAttribute('aria-checked', !!SET.cb);
   cb.onclick = () => { SET.cb = !SET.cb; saveSet(); applyCb(); sfx.click(); renderSettings(); };
@@ -2407,6 +2450,84 @@ async function specJoin(room, who) {
 }
 function specLeave() { try { SPEC.conn && SPEC.conn.close(); } catch (e) { } try { SPEC.peer && SPEC.peer.destroy(); } catch (e) { } SPEC.conn = SPEC.peer = null; }
 
+/* ---------- TEMPORADA (un mes): LIGAS por trofeos + PASE DE TEMPORADA ---------- */
+const seasonKey = (d = new Date()) => d.getFullYear() + '-' + (d.getMonth() + 1);
+const seasonLeft = () => { const d = new Date(), e = new Date(d.getFullYear(), d.getMonth() + 1, 1); return Math.max(1, Math.ceil((e - d) / 864e5)); };
+const LEAGUES = [{ n: 'Bronce', t: 0, ic: '🥉' }, { n: 'Plata', t: 300, ic: '🥈' }, { n: 'Oro', t: 800, ic: '🥇' }, { n: 'Diamante', t: 1500, ic: '💎' }, { n: 'Leyenda', t: 2500, ic: '👑' }];
+// premio de fin de temporada según la liga más alta a la que llegaste (los marcos de liga se quedan para siempre)
+const LEAGUE_PRIZE = [{ c: 100 }, { box: 'azul' }, { box: 'roja', sf: 'l-oro' }, { box: 'dorada', sf: 'l-diamante' }, { box: 'arcoiris', sf: 'l-leyenda' }];
+const leagueOf = tr => { let i = 0; LEAGUES.forEach((L, j) => { if (tr >= L.t) i = j; }); return i; };
+const TROPHY = { win: 30, loss: -20, onWin: 40, onLoss: -25 };
+function giveReward(r) {
+  const out = [];
+  if (r.c) { PROG.coins += r.c; out.push(r.c + ' monedas'); }
+  if (r.box) { PROG.packs = (PROG.packs || 0) + 1; PROG.packQ = [...(PROG.packQ || []), r.box]; precargarSobre(); out.push(DRAFT_PNAME[r.box]); }
+  if (r.sf) { giveSF(r.sf); out.push(SFRAMES[r.sf][0]); }
+  return out.join(' + ');
+}
+const rewardTxt = r => [r.c && r.c + ' 🪙', r.box && DRAFT_PNAME[r.box], r.sf && SFRAMES[r.sf][0]].filter(Boolean).join(' + ');
+function seasonCheck() {   // cambio de mes: premio de la liga, se bajan los trofeos y empieza un pase nuevo
+  const k = seasonKey(); if (PROG.season && PROG.season.k === k) return;
+  const old = PROG.season; PROG.season = { k, best: PROG.trophies || 0 };
+  if (old && old.k) {
+    const lg = leagueOf(old.best || 0), txt = giveReward(LEAGUE_PRIZE[lg]);
+    if (PROG.trophies > 800) PROG.trophies = 800 + Math.floor((PROG.trophies - 800) / 2);
+    PROG.season.best = PROG.trophies;
+    setTimeout(() => lobbyWarn(`¡Nueva temporada!<small>Llegaste a la liga ${LEAGUES[lg].ic} ${LEAGUES[lg].n}. Premio: ${txt}</small>`), 1500);
+  }
+  saveProg();
+}
+function ladderResult(won) {   // trofeos: cuentan entrenamiento, torneo y online (no amistoso, jefe, draft ni tutorial)
+  if (G.boss || G.draft || (NET.on && !NET.online)) return '';
+  seasonCheck();
+  const on = NET.on && NET.online, d = won ? (on ? TROPHY.onWin : TROPHY.win) : (on ? TROPHY.onLoss : TROPHY.loss);
+  const before = leagueOf(PROG.trophies || 0); PROG.trophies = Math.max(0, (PROG.trophies || 0) + d); PROG.season.best = Math.max(PROG.season.best || 0, PROG.trophies);
+  const after = leagueOf(PROG.trophies); saveProg(); renderLeagueBtn();
+  return `🏆 ${d > 0 ? '+' : ''}${d} trofeos (${PROG.trophies})${after > before ? ` · ¡Subes a ${LEAGUES[after].ic} ${LEAGUES[after].n}!` : after < before ? ` · Bajas a ${LEAGUES[after].n}` : ''}`;
+}
+function renderLeagueBtn() { const b = $('#homeLeague'); if (!b) return; const L = LEAGUES[leagueOf(PROG.trophies || 0)]; b.innerHTML = `${L.ic}<small>${L.n}</small>`; }
+function openLeagues() {
+  seasonCheck(); sfx.click();
+  const tr = PROG.trophies || 0, cur = leagueOf(tr), best = leagueOf(PROG.season.best || 0);
+  const el = document.createElement('div'); el.className = 'overlay misbox lgbox';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Ligas</h2>
+    <p class="lgnow o">${LEAGUES[cur].ic} ${LEAGUES[cur].n} · 🏆 ${tr}</p><p class="lgsub">La temporada acaba en ${seasonLeft()} día${seasonLeft() === 1 ? '' : 's'}. Ganar da +${TROPHY.win} trofeos (online +${TROPHY.onWin}) y perder quita ${-TROPHY.loss} (online ${-TROPHY.onLoss}). Cuentan entrenamiento, torneo y online.</p>
+    ${LEAGUES.map((L, i) => { const nx = LEAGUES[i + 1]; return `<div class="lgrow${i === cur ? ' on' : ''}${i <= best ? ' got' : ''}"><span class="lgic">${L.ic}</span><div><b class="o">${L.n}</b><small>${L.t}${nx ? '–' + (nx.t - 1) : '+'} trofeos · premio: ${rewardTxt(LEAGUE_PRIZE[i])}</small></div></div>`; }).join('')}
+    <p class="lgsub">Al acabar el mes recibes el premio de la liga más alta a la que hayas llegado y, si tienes más de 800 trofeos, pierdes la mitad de lo que pase de 800.</p></div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
+  document.body.appendChild(el);
+}
+// PASE DE TEMPORADA: 30 niveles, 100 XP cada uno. Gratis para todos; el Élite (1000 monedas) añade más premios
+const PASS_LV = 30, PASS_STEP = 100, PASS_PRICE = 1000, PASS_XP = { win: 30, loss: 10, mis: 50, wmis: 100 };
+const passFree = L => L === 30 ? { box: 'dorada' } : L % 10 === 0 ? { box: 'roja' } : L % 5 === 0 ? { box: 'azul' } : { c: 40 };
+const passElite = L => L === 30 ? { box: 'arcoiris', sf: 'p-elite' } : L === 15 ? { box: 'dorada', sf: 'p-temp' } : L % 5 === 0 ? { box: 'dorada' } : { c: 60 };
+function passGet() { const k = seasonKey(); if (!PROG.pass || PROG.pass.k !== k) { PROG.pass = { k, xp: 0, elite: false, f: [], e: [] }; } return PROG.pass; }
+const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
+function passXp(n) { const P = passGet(), b = passLv(); P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
+function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = false; for (let i = 1; i <= L; i++) if (!P.f.includes(i) || (P.elite && !P.e.includes(i))) can = true; b.classList.toggle('badge', can); }
+function openPass() {
+  seasonCheck(); sfx.click(); const el = document.createElement('div'); el.className = 'overlay misbox passbox';
+  const draw = () => {
+    const P = passGet(), L = passLv(), x = P.xp - L * PASS_STEP;
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Pase de temporada</h2>
+      <p class="lgsub">Nivel <b>${L}</b> de ${PASS_LV}${L < PASS_LV ? ` · ${x}/${PASS_STEP} XP` : ' · ¡completo!'} · acaba en ${seasonLeft()} días<br>XP: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis}, semanal +${PASS_XP.wmis}</p>
+      <div class="psbar"><i style="width:${L >= PASS_LV ? 100 : x / PASS_STEP * 100}%"></i></div>
+      ${P.elite ? '<p class="lgnow o">⭐ Tienes el pase Élite</p>' : `<button class="btn gold" id="psBuy">⭐ Comprar Élite · ${PASS_PRICE} 🪙</button>`}
+      <div class="pshead"><span>Nv.</span><span>Gratis</span><span>⭐ Élite</span></div>
+      <div class="pslist">${Array.from({ length: PASS_LV }, (_, i) => i + 1).map(n => {
+        const cell = (tr, r, got, lock) => `<button class="pscell${got ? ' got' : n <= L && !lock ? ' can' : ''}" data-tr="${tr}" data-n="${n}"${got || n > L || lock ? ' disabled' : ''}>${rewardTxt(r)}${got ? ' ✓' : ''}</button>`;
+        return `<div class="psrow${n <= L ? ' reached' : ''}"><b class="o">${n}</b>${cell('f', passFree(n), P.f.includes(n), false)}${cell('e', passElite(n), P.e.includes(n), !P.elite)}</div>`; }).join('')}</div></div>`;
+    el.querySelector('.mdx').onclick = () => el.remove();
+    const buy = el.querySelector('#psBuy'); if (buy) buy.onclick = () => { if (PROG.coins < PASS_PRICE) { sfx.no(); return lobbyWarn('Te faltan monedas<small>El pase Élite cuesta ' + PASS_PRICE + '</small>'); } PROG.coins -= PASS_PRICE; P.elite = true; saveProg(); sfx.merge(); renderPassBadge(); draw(); };
+    el.querySelectorAll('.pscell.can').forEach(b => b.onclick = () => { const n = +b.dataset.n, tr = b.dataset.tr; if (P[tr].includes(n)) return; P[tr].push(n); const t = giveReward(tr === 'f' ? passFree(n) : passElite(n)); saveProg(); sfx.merge(); lobbyWarn('¡Premio!<small>' + t + (/Cofre/.test(t) ? '. El cofre se abre en el inicio' : '') + '</small>'); renderPassBadge(); draw(); });
+    const fst = el.querySelector('.pscell.can') || el.querySelector('.psrow.reached:last-of-type'); if (fst) fst.scrollIntoView({ block: 'center' });
+  };
+  draw(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
+}
+$('#homePass').onclick = () => { initAudio(); openPass(); };
+$('#homeLeague').onclick = () => { initAudio(); openLeagues(); };
+setTimeout(() => { seasonCheck(); renderLeagueBtn(); renderPassBadge(); }, 0);
+
 /* ---------- DRAFT: pagas la entrada, eliges 6 veces 1 carta de 3 (de todos los personajes, a nivel 5) y juegas hasta 5 partidas.
    Pierdes una y se acaba. Cuantas más ganes, mejor sobre… y más fuerte el rival. ---------- */
 const DRAFT_COST = 100, DRAFT_MY_LV = 5, DRAFT_LV = [3, 5, 6, 8, 10];
@@ -2558,8 +2679,8 @@ function openMissions() {
       `<div class="mishead"><h3 class="o">Diarias</h3><span>Nuevas en ${Math.floor(m / 36e5)} h ${Math.floor(m / 6e4) % 60} min</span></div>` + missions().map((x, i) => row(x, i, misDef(x), misTxt(x), false)).join('') +
       `<div class="mishead"><h3 class="o">Semanales</h3><span>Nuevas en ${Math.floor(wm / 864e5)} d ${Math.floor(wm / 36e5) % 24} h</span></div>` + weekMissions().map((x, i) => row(x, i, wDef(x), wDef(x).txt, true)).join('') + '</div>';
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
-    el.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const x = missions()[+b.dataset.i]; if (x.got || x.n < misDef(x).goal) return; x.got = true; PROG.coins += MISSION_COINS; saveProg(); renderWallet(); sfx.merge(); renderMisBadge(); draw(); });
-    el.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => { const x = weekMissions()[+b.dataset.w]; if (x.got || x.n < wDef(x).goal) return; x.got = true; PROG.packs = (PROG.packs || 0) + 1; precargarSobre(); saveProg(); sfx.merge(); renderMisBadge(); draw(); });
+    el.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const x = missions()[+b.dataset.i]; if (x.got || x.n < misDef(x).goal) return; x.got = true; PROG.coins += MISSION_COINS; passXp(PASS_XP.mis); saveProg(); renderWallet(); sfx.merge(); renderMisBadge(); draw(); });
+    el.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => { const x = weekMissions()[+b.dataset.w]; if (x.got || x.n < wDef(x).goal) return; x.got = true; passXp(PASS_XP.wmis); PROG.packs = (PROG.packs || 0) + 1; precargarSobre(); saveProg(); sfx.merge(); renderMisBadge(); draw(); });
   };
   el.onclick = e => { if (e.target === el) el.remove(); };
   draw(); document.body.appendChild(el);
@@ -2578,7 +2699,11 @@ function renderInstall() {
   const b = $('#appInst'); if (b) b.onclick = async () => { sfx.click(); installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { } installEvt = null; renderInstall(); };
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n3', title: '¡Novedades en GREVOS!', items: [
+const NEWS = { v: 'n4', title: '¡Novedades en GREVOS!', items: [
+  ['🏆', 'Ligas', 'Gana trofeos y sube de Bronce a Leyenda. Cada mes, premio según tu liga (¡con marcos exclusivos!).'],
+  ['🎟️', 'Pase de temporada', '30 niveles con premios. Ganas XP jugando y con las misiones. El pase Élite da premios extra.'],
+  ['🖼️', 'Marcos especiales', 'Marcos animados que valen con cualquier foto: en la tienda de fragmentos, las ligas y el pase.'],
+  ['📧', 'Guarda tu partida', 'Vincula tu correo en Ajustes → Cuenta y juega desde cualquier dispositivo.'],
   ['🃏', 'Draft', 'Entrada de 100 monedas: elige 6 cartas entre 3 al azar y gana hasta 5 partidas. Más victorias, mejor sobre (y rival más fuerte).'],
   ['🌍', 'Modo online', 'Juega en directo contra jugadores desconocidos. Elige «Online» en los modos.'],
   ['🎬', 'Repeticiones', 'Vuelve a ver tu última partida o envíasela a un amigo con un enlace.'],
@@ -2588,7 +2713,7 @@ const NEWS = { v: 'n3', title: '¡Novedades en GREVOS!', items: [
   ['📜', 'Misiones', '3 diarias (50 monedas) y 3 semanales (una caja cada una). Botón debajo de tu foto.'],
   ['🥇', 'Primera victoria del día', '+100 monedas por tu primera victoria cada día.'],
   ['💬', 'Emojis y frases', 'Botón 😀 abajo, junto al elíxir.'],
-  ['💎', 'Tienda de fragmentos', 'Las cartas de personajes a nivel 10 se convierten en fragmentos para skins, lobbies y cajas.'],
+  ['💎', 'Tienda de fragmentos', 'Las cartas de personajes a nivel 10 se convierten en fragmentos para skins, lobbies y marcos especiales.'],
   ['🏅', 'Ranking', 'Torneo de hoy y jefe semanal contra tus amigos, en la pestaña Amigos.'],
   ['🎵', 'Música', 'Cada escenario tiene su música. Ajústala en Ajustes → Sonido.'],
   ['🎨', 'Modo daltónico', 'En Ajustes → Partida: el rival se ve en naranja.'],
@@ -4035,6 +4160,12 @@ function endMatch(w) {
     $('#endPack').classList.remove('hide'); $('#endPack').insertAdjacentHTML('afterbegin', `<div class="fwin"><img src="assets/moneda.webp" alt=""><span>¡Primera victoria del día!<small>+${FIRST_WIN} monedas</small></span></div>`);
     if (!pack && !torTxt) $('#endPack').querySelectorAll(':scope > :not(.fwin)').forEach(x => x.remove());
   }
+  if (!G.tut && !G.watch) {   // trofeos/liga y experiencia del pase
+    const lad = ladderResult(w === 'p'), xp = passXp(w === 'p' ? PASS_XP.win : PASS_XP.loss);
+    const html = (lad ? `<div class="ladrow">${lad}</div>` : '') + `<div class="ladrow">🎟️ Pase +${w === 'p' ? PASS_XP.win : PASS_XP.loss} XP${xp ? ' · ¡nivel ' + xp + '!' : ''}</div>`;
+    if ($('#endPack').classList.contains('hide')) { $('#endPack').innerHTML = ''; $('#endPack').classList.remove('hide'); }
+    $('#endPack').insertAdjacentHTML('beforeend', html);
+  }
   showDevStats(); $('#endRep').classList.toggle('hide', !PROG.lastRep || !!G.tut);
   if (friendly) { NET.ending = true; netSend({ t: 'fin' }); const pr = NET.peer; setTimeout(() => { if (NET.peer === pr) netClose(false); }, 8000); }   // se cierra unos segundos después: el amigo puede ir un pelín por detrás
 }
@@ -4419,11 +4550,13 @@ const TUT_A = () => [
   { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
   { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
   { sel: '#homeMis', text: 'Aquí están tus <b>misiones</b>: 3 cada día (50 monedas cada una) y 3 cada semana (una caja cada una). Además, tu <b>primera victoria del día</b> da 100 monedas.' },
+  { sel: '#homePass', text: 'Este es el <b>pase de temporada</b> 🎟️: jugando y haciendo misiones ganas XP y subes de nivel (hasta 30) para llevarte premios. Con el pase <b>Élite</b> (1000 monedas) hay premios extra.' },
+  { sel: '#homeLeague', text: 'Y esta es tu <b>liga</b>. Ganando consigues <b>trofeos</b> y subes de Bronce a Plata, Oro, Diamante y Leyenda. Cada mes acaba la temporada y te llevas un premio según la liga a la que llegaste.' },
   { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>: entrenamiento, <b>torneo diario</b>, el <b>jefe semanal</b> (un personaje gigante, un intento al día), <b>online</b> contra jugadores de todo el mundo, el <b>draft</b> (eliges cartas al azar y ganas mejor sobre cuantas más partidas ganes) o amistoso con tus amigos. Ahí también puedes volver a ver <b>tu última partida</b> 🎬 o enviársela a un amigo.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
   { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },
-  { sel: '#shopFrag', text: 'Cuando un personaje llega a <b>nivel 10</b>, sus cartas nuevas se convierten en <b>fragmentos</b> 💎. Aquí los cambias por skins, lobbies o cajas doradas.' },
+  { sel: '#shopFrag', text: 'Cuando un personaje llega a <b>nivel 10</b>, sus cartas nuevas se convierten en <b>fragmentos</b> 💎. Aquí los cambias por skins, lobbies y <b>marcos especiales</b> que valen con cualquier foto.' },
   { sel: '#nav [data-tab=bestiary]', click: true, text: 'Ahora, el <b>Bestiario</b>: aquí están tus personajes y tus mazos.' },
   { sel: '#dslots', text: 'Este es tu <b>mazo</b>: los 6 personajes con los que luchas. Puedes tener 5 mazos distintos (las pestañas del 1 al 5).' },
   { sel: '#dslots .dcard', click: true, text: 'Para <b>sacar</b> un personaje del mazo, tócalo. ¡Prueba!' },

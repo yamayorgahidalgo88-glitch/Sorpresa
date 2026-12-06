@@ -8,4 +8,4 @@
 - [ ] Documentar `index.html` de `main`.
 - Animaciones: Sevora, Orión, Ayew y Paira siguen con su montaje anterior (el automático no los mejora); si se quiere más, separar brazos en la malla a mano.
 - Mazmorra semanal: idea del usuario, la explicará más tarde.
-- Idea 49: inicio de sesión con correo + guardado en la nube (falta elegir proveedor de correo y que el usuario ponga la clave en Vercel).
+- Idea 49: código hecho; falta que el usuario active un proveedor de correo (Brevo o Resend) y ponga la clave en Vercel.
