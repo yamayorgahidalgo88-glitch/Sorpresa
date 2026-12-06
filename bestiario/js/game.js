@@ -482,7 +482,7 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
 });
 $('#exit').onclick = () => { sfx.click(); if (NET.on) netClose(true); stopMatch(); show('home'); };
 $('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
-$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.boss) return; if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
+$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.boss) { if (bossUsedToday()) return; bossWeek().day = dayKey(); saveProg(); return newMatch(); } if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
 
 /* =========================================================
    BESTIARIO
@@ -2284,7 +2284,7 @@ $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stop
 /* ---------- JEFE SEMANAL: un personaje al azar a nivel de carta 100, más grande y con aura. Cada semana (lunes) cambia.
    Tienes 30 de elíxir, una sola pelea y puedes repetir personajes. Premio según el % de vida que le quites (solo el tramo más alto;
    cada tramo se cobra una vez por semana, puedes reintentar las veces que quieras). ---------- */
-const BOSS_LV = 300, BOSS_HP_X = 1, BOSS_ELIXIR = 60, BOSS_PLAN = 60, BOSS_MAX_UNITS = 10, BOSS_SCALE = 1.7;
+const BOSS_LV = 300, BOSS_HP_X = 1, BOSS_ELIXIR = 50, BOSS_PLAN = 60, BOSS_MAX_UNITS = 10, BOSS_SCALE = 1.7;
 const BOSS_TIERS = [   // de mayor a menor: solo te llevas el más alto que alcances
   { at: 100, kind: 'cofre', box: 'dorada', txt: '¡Jefe derrotado! Caja dorada' },
   { at: 75, kind: 'monedas', n: 150, txt: '+150 monedas' },
@@ -2293,7 +2293,7 @@ const BOSS_TIERS = [   // de mayor a menor: solo te llevas el más alto que alca
 ];
 const bossType = () => { const all = TYPES.slice().sort(); return all[Math.floor(seeded('jefe' + weekKey())() * all.length)]; };
 function bossWeek() { const w = weekKey(); if (!PROG.boss || PROG.boss.wk !== w) { PROG.boss = { wk: w, best: 0, tier: -1, tries: 0 }; saveProg(); } return PROG.boss; }
-const bossUsedToday = () => bossWeek().day === dayKey();   // un intento al día (7 por jefe); el día que no juegas se pierde
+const bossUsedToday = () => !(isDevAcc() && !PROG.devNormal) && bossWeek().day === dayKey();   // las cuentas de desarrollo: intentos sin límite   // un intento al día (7 por jefe); el día que no juegas se pierde
 const bossTierOf = pct => BOSS_TIERS.findIndex(t => pct >= t.at);   // índice (0 = el mejor) o -1
 function bossEnd(boss) {
   const pct = boss ? clamp(Math.floor((1 - Math.max(0, boss.hp) / boss.maxHp) * 100), 0, 100) : 0, B = bossWeek(), ti = bossTierOf(pct);
@@ -2309,7 +2309,7 @@ function bossEnd(boss) {
   G.state = 'end'; $('#endTitle').textContent = pct >= 100 ? '¡JEFE DERROTADO!' : `${pct}% DE DAÑO`; $('#endTitle').style.color = pct >= 100 ? '#ffd84a' : '#ffb86a';
   $('#endScore').textContent = `Tu mejor marca esta semana: ${B.best}%`; $('#end').classList.remove('hide');
   $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = txt;
-  $('#again').classList.add('hide');   // un intento al día
+  $('#again').classList.toggle('hide', bossUsedToday()); $('#again').textContent = 'Reintentar';   // un intento al día (dev: sin límite)
   showDevStats();
 }
 function renderBoss() {
