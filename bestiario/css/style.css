@@ -1054,3 +1054,11 @@ body.cb .lbl.e .hp{border-color:#5a2a00}
 body.watching #panel{display:none}
 .frwatch{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
+/* draft */
+.draftbox .mdbox{max-height:90vh;overflow:auto;align-items:stretch;text-align:center}
+.dftx{margin:0;font-size:15px}
+.dfopts,.dfdeck{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dfopts .dcard{cursor:pointer}
+.dfdeck.small{opacity:.8;transform:scale(.9)}
+.dftab{width:100%;border-collapse:collapse;font-size:14px}.dftab th,.dftab td{padding:4px;border-bottom:1px solid rgba(255,255,255,.15)}
+.dfcoin{width:20px;vertical-align:middle}

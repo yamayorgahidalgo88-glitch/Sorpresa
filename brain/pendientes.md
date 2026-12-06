@@ -8,5 +8,4 @@
 - [ ] Documentar `index.html` de `main`.
 - Animaciones: Sevora, Orión, Ayew y Paira siguen con su montaje anterior (el automático no los mejora); si se quiere más, separar brazos en la malla a mano.
 - Mazmorra semanal: idea del usuario, la explicará más tarde.
-- Modo Draft: le gusta; confirmar detalles antes de hacerlo.
 - Idea 49: inicio de sesión con correo + guardado en la nube (falta elegir proveedor de correo y que el usuario ponga la clave en Vercel).

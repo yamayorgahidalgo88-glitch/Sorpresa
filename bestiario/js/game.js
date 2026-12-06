@@ -420,6 +420,7 @@ function removeUnit(u) {
 }
 function stats(u) {
   const m = LVL_MULT[u.level];
+  if (G.draft && u.cardLv == null && !NET.on) u.cardLv = u.team === 'p' ? DRAFT_MY_LV : DRAFT_LV[G.draft - 1];   // draft: tus cartas a nivel 5, el rival sube con cada partida
   if (u.team === 'e' && G.tor && u.cardLv == null && !NET.on) u.cardLv = G.torD && G.torD.lv[u.type] || randInt(...TOR_LV[G.tor - 1]);   // torneo: cada carta del bot con su nivel del mazo del día
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (50)
@@ -504,9 +505,9 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
   sfx.click();
   if (b.dataset.back === 'decks') { renderDecks(); show('decks'); $('#decks').scrollTop = decksScroll; } else show(b.dataset.back);
 });
-$('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amistoso' && !PROG.tut) openModes(); else openPrebattle(); };
+$('#goBattle').onclick = () => { initAudio(); sfx.click(); if (G.mode === 'amistoso' && !PROG.tut) openModes(); else if (G.mode === 'draft' && !PROG.tut) openDraft(); else openPrebattle(); };
 $('#pbDecks').onclick = () => { sfx.click(); openDecks(); };
-$('#pbGo').onclick = () => { if (deckTypes().length < DECK_MAX) return sfx.no(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null;
+$('#pbGo').onclick = () => { G.draft = 0; if (deckTypes().length < DECK_MAX) return sfx.no(); G.tut = PROG.tut === 'B' ? 'guided' : PROG.tut === 'C' ? 'test' : null;
   G.tor = !G.tut && G.mode === 'torneo' ? torFase() : 0; if (G.tor && (G.tor > 5 || torOut())) { sfx.no(); lobbyWarn(G.tor > 5 ? '¡Ya has completado el torneo de hoy!<small>Vuelve mañana para uno nuevo.</small>' : '¡Has gastado todas tus vidas de hoy!<small>Solo tenías un intento. Vuelve mañana.</small>'); G.tor = 0; return; }
   if (!G.tut && G.mode === 'online') { sfx.click(); show('home'); return onlineSearch(); }
   G.boss = !G.tut && G.mode === 'jefe';
@@ -528,7 +529,7 @@ $('#exit').onclick = () => { sfx.click(); if (SPEC.conn) specLeave(); if (NET.on
 $('#endRep').onclick = () => { $('#end').classList.add('hide'); if (NET.on) netClose(false); openReplayMenu(); };
 $('#mdReplay').onclick = () => { closeModes(); openReplayMenu(); };
 $('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
-$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.boss) { if (bossUsedToday()) return; bossWeek().day = dayKey(); saveProg(); return newMatch(); } if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
+$('#again').onclick = () => { $('#end').classList.add('hide'); if (G.draft) return draftPlay(); if (G.boss) { if (bossUsedToday()) return; bossWeek().day = dayKey(); saveProg(); return newMatch(); } if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
 
 /* =========================================================
    BESTIARIO
@@ -720,7 +721,7 @@ function showSummary(items, tier = 'normal') {
 /* =========================================================
    MAZOS Y PANTALLA PREVIA A LA BATALLA
    ========================================================= */
-const deckTypes = () => PROG.decks[PROG.deck].filter(owns);
+const deckTypes = () => G.draft && PROG.draft ? PROG.draft.deck : PROG.decks[PROG.deck].filter(owns);
 let editDeck = 0, swapT = null;
 function miniCard(t, extra = '') {
   const ch = CHARS[t], c = COLLECTION[t];
@@ -1895,7 +1896,7 @@ const bestUpgrade = (tm, type) => team(tm).filter(u => u.type === type && u.leve
 const priceFor = (type, target) => CHARS[type].cost + (target && target.level === 2 ? 1 : 0);
 // El jugador solo recibe en la tienda las bestias de su mazo seleccionado; la máquina puede usar todas.
 // cada jugador solo puede tener un personaje de cada tipo: la tienda no ofrece los que ya tiene al máximo (★3)
-const drawShop = (tm = 'p') => { const base = tm === 'p' ? deckTypes() : G.tor && G.torD ? G.torD.deck : TYPES, maxed = t => !(G.boss && tm === 'p') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
+const drawShop = (tm = 'p') => { const base = tm === 'p' ? deckTypes() : G.tor && G.torD ? G.torD.deck : G.draft && G.draftBot ? G.draftBot : TYPES, maxed = t => !(G.boss && tm === 'p') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
 function renderShop(fresh = false) {
   cards.forEach((el, i) => {
     const t = G.shop[i];
@@ -2194,7 +2195,7 @@ function netWire(conn) {
   conn.on('error', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Error de conexión'); });
 }
 function friendlyStart(arena) {
-  NET.on = true; NET.arena = arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.tut = null; G.tor = 0; G.boss = false;
+  NET.on = true; NET.arena = arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0;
   if (MM.on) onlineFound();
   show('battle'); newMatch();
 }
@@ -2319,7 +2320,7 @@ function saveReplay(w) {
 function watchStart(rep, live) {
   stopMatch(); closeModes(); document.querySelectorAll('.overlay.repbox').forEach(x => x.remove());
   const k = IMG[rep.arena] ? rep.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k];
-  G.watch = { rep, live, i: 0, busy: false, done: false }; G.boss = false; G.tor = 0; G.tut = null;
+  G.watch = { rep, live, i: 0, busy: false, done: false }; G.boss = false; G.tor = 0; G.tut = null; G.draft = 0;
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, state: 'watch', speed: 1, st: {}, rec: [] });
   show('battle'); layout(); document.body.classList.add('watching'); $('#exit').classList.remove('hide');
   $('#battleHud .side.p .nm').textContent = rep.me.name; $('#battleHud .side.e .nm').textContent = rep.opp.name;
@@ -2405,6 +2406,64 @@ async function specJoin(room, who) {
   } catch (e) { lobbyWarn('No se pudo conectar'); }
 }
 function specLeave() { try { SPEC.conn && SPEC.conn.close(); } catch (e) { } try { SPEC.peer && SPEC.peer.destroy(); } catch (e) { } SPEC.conn = SPEC.peer = null; }
+
+/* ---------- DRAFT: pagas la entrada, eliges 6 veces 1 carta de 3 (de todos los personajes, a nivel 5) y juegas hasta 5 partidas.
+   Pierdes una y se acaba. Cuantas más ganes, mejor sobre… y más fuerte el rival. ---------- */
+const DRAFT_COST = 100, DRAFT_MY_LV = 5, DRAFT_LV = [3, 5, 6, 8, 10];
+const DRAFT_PRIZE = [null, 'normal', 'azul', 'roja', 'dorada', 'arcoiris'];
+const DRAFT_PNAME = { normal: 'Cofre normal', azul: 'Cofre azul', roja: 'Cofre rojo', dorada: 'Cofre dorado', arcoiris: 'Cofre arcoíris' };
+function draftPrize(w) {   // da el sobre que toca por las victorias y cierra el draft
+  const t = DRAFT_PRIZE[Math.min(5, w)]; PROG.draft = null;
+  if (t) { PROG.packs = (PROG.packs || 0) + 1; PROG.packQ = [...(PROG.packQ || []), t]; precargarSobre(); }
+  saveProg(); return t;
+}
+function draftResult(won) {
+  const d = PROG.draft; if (!d) return '';
+  if (won) { d.w++; d.out = false; saveProg(); if (d.w < 5) return `<span>¡Victoria ${d.w} de 5!<small>Si paras ahora o pierdes la siguiente te llevas: ${DRAFT_PNAME[DRAFT_PRIZE[d.w]]}</small></span>`; }
+  const w = d.w, t = draftPrize(w);
+  return t ? `<img src="assets/sobre.png" alt=""><span>${w === 5 ? '¡Draft completado!' : 'Fin del draft'} · ${w} victoria${w === 1 ? '' : 's'}<small>Te llevas: ${DRAFT_PNAME[t]}. Se abrirá al volver al menú</small></span>` : '<span>Fin del draft<small>Sin victorias no hay premio. ¡Prueba otra vez!</small></span>';
+}
+function draftPlay() {   // siguiente partida del draft (si sales a mitad, cuenta como perdida)
+  const d = PROG.draft; if (!d) return;
+  d.out = true; saveProg(); closeModes();
+  G.draft = d.w + 1; G.tut = null; G.tor = 0; G.boss = false;
+  const pool = TYPES.slice().sort(() => Math.random() - .5); G.draftBot = pool.slice(0, DECK_MAX);
+  sfx.click(); show('battle'); newMatch();
+}
+function draftBox(html) {
+  document.querySelectorAll('.overlay.draftbox').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'overlay draftbox'; el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button>${html}</div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); document.body.appendChild(el); return el;
+}
+function draftCard(t) { const ch = CHARS[t]; return `<div class="dcard" data-t="${t}" style="--fam:${ch.color};--trio:${trioC(t)}"><img src="${src(t, 'pose')}" alt=""><div class="dcost">${ch.cost}</div><div class="dlv">Nv.${DRAFT_MY_LV}</div><div class="band"><div class="nm">${ch.name}</div></div></div>`; }
+function openDraft() {
+  const d = PROG.draft;
+  if (d && d.out) {   // saliste a mitad de una partida: cuenta como perdida
+    const w = d.w, t = draftPrize(w); lobbyWarn(t ? `Draft terminado con ${w} victoria${w === 1 ? '' : 's'}<small>Te llevas: ${DRAFT_PNAME[t]}</small>` : 'Draft terminado sin victorias'); renderWallet(); return;
+  }
+  if (d && d.deck.length === DECK_MAX) {
+    const el = draftBox(`<h2 class="o">Draft</h2><p class="dftx">Llevas <b>${d.w}</b> de 5 victorias · rival a nivel <b>${DRAFT_LV[d.w]}</b></p><div class="dfdeck">${d.deck.map(draftCard).join('')}</div><button class="btn green" id="dfGo">Jugar partida ${d.w + 1}</button><button class="btn gray" id="dfStop">Retirarme y cobrar</button>`);
+    el.querySelector('#dfGo').onclick = () => { el.remove(); draftPlay(); };
+    el.querySelector('#dfStop').onclick = () => { sfx.click(); el.remove(); const t = draftPrize(d.w); lobbyWarn(t ? `Te llevas: ${DRAFT_PNAME[t]}<small>Se abrirá en el inicio</small>` : 'Draft cancelado sin premio'); };
+    return;
+  }
+  if (d) return draftPick();
+  const rows = DRAFT_PRIZE.slice(1).map((t, i) => `<tr><td>${i + 1}</td><td>${DRAFT_PNAME[t]}</td><td>Nv. ${DRAFT_LV[i]}</td></tr>`).join('');
+  const el = draftBox(`<h2 class="o">Draft</h2><p class="dftx">Elige 6 veces 1 carta entre 3, de <b>todos</b> los personajes (a nivel ${DRAFT_MY_LV}). Luego juega hasta 5 partidas: si pierdes una, se acaba.</p>
+    <table class="dftab"><tr><th>Victorias</th><th>Premio</th><th>Rival</th></tr>${rows}</table>
+    <button class="btn gold" id="dfPay"><img src="assets/moneda.webp" alt="" class="dfcoin"> Entrar por ${DRAFT_COST}</button>`);
+  el.querySelector('#dfPay').onclick = () => {
+    if (PROG.coins < DRAFT_COST) { sfx.no(); return lobbyWarn('No tienes monedas suficientes<small>La entrada cuesta ' + DRAFT_COST + '</small>'); }
+    PROG.coins -= DRAFT_COST; PROG.draft = { deck: [], w: 0, out: false }; saveProg(); renderWallet(); sfx.merge(); el.remove(); draftPick();
+  };
+}
+function draftPick() {
+  const d = PROG.draft; if (!d) return;
+  if (d.deck.length >= DECK_MAX) return openDraft();
+  if (!d.opts) { d.opts = TYPES.filter(t => !d.deck.includes(t)).sort(() => Math.random() - .5).slice(0, 3); saveProg(); }   // las 3 opciones se guardan: recargar no cambia la elección
+  const el = draftBox(`<h2 class="o">Elige carta ${d.deck.length + 1} de ${DECK_MAX}</h2><div class="dfopts">${d.opts.map(draftCard).join('')}</div>${d.deck.length ? `<div class="dfdeck small">${d.deck.map(draftCard).join('')}</div>` : ''}`);
+  el.querySelectorAll('.dfopts .dcard').forEach(c => c.onclick = () => { sfx.click(); d.deck.push(c.dataset.t); d.opts = null; saveProg(); el.remove(); draftPick(); });
+}
 
 /* ---------- TORNEO DIARIO: 5 fases contra bots, cada vez más fuertes. Se reinicia cada día ----------
    Fase 1-4: un sobre al azar al ganar · Fase 5: un personaje nuevo al azar. Una sola vida al día: si pierdes (o abandonas), se acaba hasta mañana.
@@ -2519,7 +2578,8 @@ function renderInstall() {
   const b = $('#appInst'); if (b) b.onclick = async () => { sfx.click(); installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { } installEvt = null; renderInstall(); };
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n2', title: '¡Novedades en GREVOS!', items: [
+const NEWS = { v: 'n3', title: '¡Novedades en GREVOS!', items: [
+  ['🃏', 'Draft', 'Entrada de 100 monedas: elige 6 cartas entre 3 al azar y gana hasta 5 partidas. Más victorias, mejor sobre (y rival más fuerte).'],
   ['🌍', 'Modo online', 'Juega en directo contra jugadores desconocidos. Elige «Online» en los modos.'],
   ['🎬', 'Repeticiones', 'Vuelve a ver tu última partida o envíasela a un amigo con un enlace.'],
   ['👁', 'Ver partidas de amigos', 'Si un amigo está jugando, en Amigos sale «Ver partida» para verla en directo.'],
@@ -2618,7 +2678,7 @@ function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
-  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : m === 'jefe' ? '<span>👹</span><small>Jefe</small>' : m === 'online' ? '<span>🌍</span><small>Online</small>' : '<span>🤖</span><small>Entreno</small>';
+  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : m === 'jefe' ? '<span>👹</span><small>Jefe</small>' : m === 'online' ? '<span>🌍</span><small>Online</small>' : m === 'draft' ? '<span>🃏</span><small>Draft</small>' : '<span>🤖</span><small>Entreno</small>';
   document.querySelectorAll('#modes .mdopt').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   $('#mdFriend').classList.toggle('hide', m !== 'amistoso');
   if (m === 'amistoso' && !$('#modes').classList.contains('hide')) { renderModesOnline(); probeFriends(); }
@@ -2629,7 +2689,7 @@ document.querySelectorAll('#modes .mdopt').forEach(b => b.onclick = () => { sfx.
 $('#mdCreate').onclick = () => { sfx.click(); friendlyCreate(); };
 $('#mdJoin').onclick = () => { sfx.click(); friendlyJoin($('#mdCode').value); };
 $('#mdCode').addEventListener('keydown', e => { if (e.key === 'Enter') friendlyJoin(e.target.value); });
-setMode((() => { try { const m = localStorage.getItem('grevos_modo'); return ['amistoso', 'torneo', 'jefe', 'online'].includes(m) ? m : 'entreno'; } catch (e) { return 'entreno'; } })());
+setMode((() => { try { const m = localStorage.getItem('grevos_modo'); return ['amistoso', 'torneo', 'jefe', 'online', 'draft'].includes(m) ? m : 'entreno'; } catch (e) { return 'entreno'; } })());
 
 // TIEMPO DE PREPARACIÓN: 20 s por ronda (barra amarilla encima de las cartas). Al acabar empieza la pelea;
 // en la ronda 1, si no has colocado a nadie, se compra solo el personaje más caro que puedas pagar.
@@ -3963,10 +4023,12 @@ function endMatch(w) {
   let pack = w === 'p' && (friendly || G.tut === 'test');   // las batallas contra bots ya no dan cofres (salvo la de prueba del tutorial y el torneo)
   let torTxt = '';
   if (G.tor && w === 'p') { torTxt = torWin(G.tor); pack = G.tor < 5; }
+  if (G.draft) torTxt = draftResult(w === 'p');
   if (pack) { PROG.packs = (PROG.packs || 0) + 1; saveProg(); precargarSobre(); }
   $('#endPack').classList.toggle('hide', !pack && !torTxt);
   $('#endPack').innerHTML = torTxt || '<img src="assets/sobre.png" alt=""><span>¡Has ganado un sobre!<small>Se abrirá al volver al menú</small></span>';
   $('#again').classList.toggle('hide', friendly || G.tut === 'guided' || (G.tut === 'test' && w === 'p')); $('#again').textContent = G.tut === 'test' ? 'Reintentar' : 'Revancha';
+  if (G.draft) { const d = PROG.draft; $('#again').classList.toggle('hide', !d); if (d) $('#again').textContent = 'Partida ' + (d.w + 1); }
   if (G.tor) { const f = torFase(); $('#again').classList.toggle('hide', f > 5 || w !== 'p'); $('#again').textContent = 'Fase ' + f; if (w !== 'p') { $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = '<span>Eliminado del torneo<small>Solo hay una vida al día. ¡Vuelve mañana!</small></span>'; } }
   if (w === 'p' && !G.tut && PROG.fwin !== dayKey()) {   // primera victoria del día: +100 monedas
     PROG.fwin = dayKey(); PROG.coins += FIRST_WIN; saveProg();
@@ -3995,10 +4057,10 @@ function newMatch() {
   { const k = NET.on && IMG[NET.arena] ? NET.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k]; if (G.screen === 'battle') layout(); musicPlay(G.boss ? 'boss' : k); }
   $('#emoBar').classList.add('hide');
   Object.assign(G, { rec: [], st: {}, round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
-    aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + COLLECTION[t].level, 0) / Math.max(1, deckTypes().length) || 1 });
-  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor || !!G.boss);   // ni en el torneo ni contra el jefe   // en el torneo no se puede salir (sería perder la vida)
+    aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + ((COLLECTION[t] || {}).level || DRAFT_MY_LV), 0) / Math.max(1, deckTypes().length) || 1 });
+  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor || !!G.boss || !!G.draft);   // ni en el torneo ni contra el jefe   // en el torneo no se puede salir (sería perder la vida)
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
-  $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : G.tor ? 'Torneo · Fase ' + G.tor : G.boss ? 'Jefe final' : botName());
+  $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : G.tor ? 'Torneo · Fase ' + G.tor : G.draft ? 'Draft · Partida ' + G.draft : G.boss ? 'Jefe final' : botName());
   // foto y marco junto al nombre: los tuyos, los de tu amigo o, en los bots, una foto normal al azar con un marco al azar
   const me = myProfile(); $('#avaP').innerHTML = avatarHtml(me.avatar, me.frame);
   if (NET.on) $('#avaE').innerHTML = avatarHtml(NET.oppAva, NET.oppFrame);
@@ -4357,7 +4419,7 @@ const TUT_A = () => [
   { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
   { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
   { sel: '#homeMis', text: 'Aquí están tus <b>misiones</b>: 3 cada día (50 monedas cada una) y 3 cada semana (una caja cada una). Además, tu <b>primera victoria del día</b> da 100 monedas.' },
-  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>: entrenamiento, <b>torneo diario</b>, el <b>jefe semanal</b> (un personaje gigante, un intento al día), <b>online</b> contra jugadores de todo el mundo o amistoso con tus amigos. Ahí también puedes volver a ver <b>tu última partida</b> 🎬 o enviársela a un amigo.' },
+  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>: entrenamiento, <b>torneo diario</b>, el <b>jefe semanal</b> (un personaje gigante, un intento al día), <b>online</b> contra jugadores de todo el mundo, el <b>draft</b> (eliges cartas al azar y ganas mejor sobre cuantas más partidas ganes) o amistoso con tus amigos. Ahí también puedes volver a ver <b>tu última partida</b> 🎬 o enviársela a un amigo.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
   { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },
