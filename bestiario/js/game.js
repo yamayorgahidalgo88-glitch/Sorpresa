@@ -3645,9 +3645,9 @@ function startRound() {
   for (const s of ['p', 'e']) G.elixir[s] = Math.min(ELIXIR_CAP, G.elixir[s] + (G.lastLoser === s ? 9 : 6));
   if (G.boss) { G.elixir.p = BOSS_ELIXIR; if (!team('e').length) { const b = createUnit(bossType(), 'e', 2, 6, 3, { cardLv: BOSS_LV }); b.boss = true; stats(b); } }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
-  Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' ? null : G.planMax }); $('#battleHud').classList.remove('frenzy');
+  Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
   banner(G.boss ? '¡Jefe semanal!' : 'Ronda ' + G.round); sfx.round();
-  if (G.boss) { hint(`Tienes ${BOSS_ELIXIR} de elíxir y una sola pelea (un intento al día). Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
+  if (G.boss) { hint(`Tienes ${BOSS_ELIXIR} de elíxir, sin límite de tiempo, y una sola pelea (un intento al día). Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
   hint(G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }
@@ -3717,7 +3717,7 @@ function showVersus(done) {
     <div class="vs-row"><span class="o">🏆 ${P.cups}</span><span class="o">🛡️ ${P.clan}</span></div></div>`;
   // fondo: la imagen del VS partida por su diagonal en dos mitades (azul = tú, roja = rival) que se juntan al entrar y se separan al salir
   const stage = side => `<div class="vs-half vs-${side}"><div class="vs-stage"><img src="assets/vs_fondo.webp" alt=""></div></div>`;
-  const el = document.createElement('div'); el.id = 'versus';
+  const el = document.createElement('div'); el.id = 'versus'; if (G.boss) el.className = 'boss';   // jefe: la mitad roja pasa a morada
   // chispas del choque: salen en todas direcciones desde el punto de impacto
   const cols = ['#ffffff', '#fff3a0', '#ffd84a', '#ffb02e', '#7fd8ff', '#ff6a5a'];
   const sr = n => { const x = Math.sin(n * 91.7) * 10000; return x - Math.floor(x); };   // pseudo-aleatorio propio (no toca el Math.random de la partida)

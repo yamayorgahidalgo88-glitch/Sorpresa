@@ -1016,3 +1016,4 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .rkval{color:#ffd84a;font-size:15px}
 .frnone{color:#cfc6ff;font-size:14px;margin:8px 0;text-align:center}
 #battleHud.bossm .pips,#battleHud.bossm #peek{display:none}
+#versus.boss .vs-red img{filter:hue-rotate(-80deg) saturate(1.15)}

@@ -195,3 +195,4 @@
 - 2026-12-06: Simulación jefe nivel 300 (media de Intian, Bolab, Ogul y Mory): 50 elíxir 32%, 60 → 46%, 70 → 61%, 100 → 87%. Para ~60% de media: 70 de elíxir.
 - 2026-12-06: Jefe final: nivel 300 (★3) y 60 de elíxir (media simulada ~46%).
 - 2026-12-06: Jefe final definitivo: nivel 300, 50 de elíxir (dejarlo así). Cuentas de desarrollo: intentos sin límite (botón Reintentar).
+- 2026-12-06: Jefe: sin límite de tiempo para colocar; pantalla VS con la mitad del rival morada en vez de roja.
