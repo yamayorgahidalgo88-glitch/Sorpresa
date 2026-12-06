@@ -12,6 +12,7 @@
 - `pendientes.md` — tareas abiertas
 - `../entregables/escenario_focos.mp4` — vídeo del escenario de los focos (cuenta nueva)
 - `../entregables/trios_marcos_fotos.png` — vista de fotos y marcos de trío (Manada y Último Minuto)
+- `../entregables/trios_lobbies.png` — lobbies de trío Territorio Salvaje y Estadio Nocturno
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen

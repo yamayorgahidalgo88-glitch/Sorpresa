@@ -724,6 +724,7 @@ const TRIO_MASTERY = {
   3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', lv: TRIO_LADDER('Estadio Nocturno') },
 };
 const trioPhoto = (M, c) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
+const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 function openTrioMastery(i) {   // como la maestría de un personaje, pero cada nivel hay que tenerlo con LOS TRES
   const [n, c, l] = TRIOS[i], M = TRIO_MASTERY[i], lv = t => owns(t) ? cardLv(t) : 0, minL = Math.min(...l.map(lv));
@@ -733,7 +734,7 @@ function openTrioMastery(i) {   // como la maestría de un personaje, pero cada 
     <p class="cuhint">Cada recompensa se consigue al llegar a ese nivel <b>con los tres</b> personajes del trío.</p>
     <div class="trioProg">${l.map(t => `<div class="${lv(t) >= 10 ? 'ok' : ''}"><img src="${src(t, 'pose')}" alt=""><b>${CHARS[t].name}</b><i style="width:${lv(t) * 10}%"></i><small>${owns(t) ? 'Nv. ' + lv(t) : '🔒 No lo tienes'}</small></div>`).join('')}</div>
     <div class="mastlist">${M.lv.map(m => { const ok = minL >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}<small>con los 3</small></div><div class="mastitems">${m.items.map(([k, nm]) =>
-      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${k === 'foto' ? trioPhoto(M, c) : k === 'marco' ? trioFrame(M, c) : `<div class="ava empty">${ICON[k]}</div>`}</div><div class="mastname"><b>${k === 'maestria' ? 'Maestría «' + M.name + '»' : nm}</b><small>${ok ? '✓ Conseguido (próximamente)' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
+      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${k === 'foto' ? trioPhoto(M, c) : k === 'marco' ? trioFrame(M, c) : k === 'fondo' ? trioLobby(M) : `<div class="ava empty">${ICON[k]}</div>`}</div><div class="mastname"><b>${k === 'maestria' ? 'Maestría «' + M.name + '»' : nm}</b><small>${ok ? '✓ Conseguido (próximamente)' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
   el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
   el.onclick = e => { if (e.target === el) el.remove(); };
   document.body.appendChild(el);
@@ -798,7 +799,8 @@ $('#dkSelect').onclick = () => {
    ========================================================= */
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
 const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
-const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
+const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad', salvaje: 'Territorio Salvaje', estadio: 'Estadio Nocturno' };
+const TRIO_BACKS = ['salvaje', 'estadio'];   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
 const backOk = k => !!BACKS[k] && (k === 'fantasia' || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
    Nv.3 foto y marco de bronce · Nv.5 marco de plata · Nv.8 foto plateada + marco de oro · Nv.9 foto dorada + marco de diamante · Nv.10 marco con su nombre girando + maestría (por definir)
@@ -1283,7 +1285,7 @@ function dailyOffers() {
   return offers;
 }
 function dailyLobby() {   // un lobby distinto cada día (de los que no son el de inicio)
-  const l = Object.keys(BACKS).filter(k => k !== 'fantasia'); return l.length ? l[Math.floor(seeded('lobby' + dayKey())() * l.length)] : null;
+  const l = Object.keys(BACKS).filter(k => k !== 'fantasia' && !TRIO_BACKS.includes(k)); return l.length ? l[Math.floor(seeded('lobby' + dayKey())() * l.length)] : null;
 }
 function weeklySkin() {
   const all = Object.entries(SKINS).flatMap(([t, l]) => l.map(k => ({ t, ...k }))); if (!all.length) return null;
@@ -1432,6 +1434,11 @@ const LOBBIES = {
     falls: [], glow: [[345, 215, '255,220,120', 110], [950, 300, '255,210,120', 60], [30, 560, '255,210,120', 50]],
     flies: 10, stars: [380, 110, 500, 240], ripple: null,
     palms: [{ box: [0, 0, 380, 300], piv: [150, 330], amp: .025, ph: 0 }, { box: [370, 270, 170, 110], piv: [450, 380], amp: .03, ph: 1.1 }, { box: [0, 890, 240, 200], piv: [110, 1080], amp: .03, ph: 2.1 }, { box: [840, 930, 152, 180], piv: [930, 1100], amp: .03, ph: .6 }] },
+  // lobbies de maestría de trío (mismas 6 plataformas que la Ciudad)
+  salvaje: { img: 'assets/lobby_salvaje.webp', w: 992, h: 1946, rocks: [[503, 444], [258, 728], [740, 728], [497, 954], [250, 1298], [748, 1298]],
+    falls: [], glow: [[380, 230, '255,140,60', 90], [760, 150, '255,240,200', 80]], flies: 14, stars: [0, 1500, 992, 440], glints: true, ripple: [500, 1700] },
+  estadio: { img: 'assets/lobby_estadio.webp', w: 992, h: 1946, rocks: [[503, 444], [258, 728], [740, 728], [497, 954], [250, 1298], [748, 1298]],
+    falls: [], glow: [[70, 75, '255,250,220', 130], [922, 75, '255,250,220', 130], [496, 185, '255,220,90', 70]], flies: 0, stars: [0, 0, 992, 260], ripple: null },
 };
 let LOBBY = LOBBIES.fantasia;
 function applyLobby(id) {
