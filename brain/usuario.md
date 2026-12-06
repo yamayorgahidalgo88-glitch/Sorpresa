@@ -6,4 +6,4 @@
 - Le gustan instrucciones paso a paso, al pie de la letra.
 - Permiso permanente para desplegar en Vercel sin preguntar. Autoriza subir a `main` solo cuando lo pide.
 - Su email es privado: nunca enviarlo a servicios externos. No crear PRs salvo que lo pida.
-- Cuando el usuario diga «historia» se refiere a la idea 8: modo historia (mapa de ~30 combates contra bots con reglas especiales y jefe al final de cada zona, hasta 3 estrellas por combate que abren zonas y premios).
+- «historia» = idea 8, modo historia por trío: se desbloquea con los 3 del trío a nivel 8; ~10 niveles con jefes, solo los 3 personajes del trío. Ahora en mantenimiento: el usuario irá diciendo los niveles.

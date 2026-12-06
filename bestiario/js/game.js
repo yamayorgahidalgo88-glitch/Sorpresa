@@ -137,7 +137,7 @@ for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio 
 const TRIO_LADDER = lobby => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
-  { lv: 8, items: [['fondo', 'Lobby «' + lobby + '»']] },
+  { lv: 8, items: [['historia', 'Modo historia del trío']] },   // antes era su lobby (ahora la lobby se compra con fragmentos)
   { lv: 10, items: [['maestria', '']] },
 ];
 const TRIO_MASTERY = {
@@ -528,6 +528,7 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
 $('#exit').onclick = () => { sfx.click(); if (SPEC.conn) specLeave(); if (NET.on) netClose(true); stopMatch(); show('home'); };
 $('#endRep').onclick = () => { $('#end').classList.add('hide'); if (NET.on) netClose(false); openReplayMenu(); };
 $('#mdReplay').onclick = () => { closeModes(); openReplayMenu(); };
+$('#mdStory').onclick = () => { sfx.click(); closeModes(); openStoryList(); };
 $('#endMenu').onclick = () => { $('#end').classList.add('hide'); stopMatch(); show('home'); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
 $('#again').onclick = () => { $('#end').classList.add('hide'); if (G.draft) return draftPlay(); if (G.boss) { if (bossUsedToday()) return; bossWeek().day = dayKey(); saveProg(); return newMatch(); } if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
 
@@ -786,20 +787,44 @@ function renderDecks() {
     if (owns(el.dataset.t) && !deck.includes(el.dataset.t)) dragToDeck(el, deck);
   });
 }
+/* ---------- MODO HISTORIA (idea 8): se desbloquea con los 3 personajes de un trío a nivel 8. Unos 10 niveles que cuentan la historia del trío,
+   solo con sus 3 personajes y contra jefes y situaciones especiales. De momento, EN MANTENIMIENTO (el usuario irá diciendo los niveles) ---------- */
+const storyOpen = i => trioHas(i, 8);
+function openStory(i) {
+  const [n, c, l] = TRIOS[i], ok = storyOpen(i);
+  document.querySelectorAll('.overlay.storybox').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'overlay storybox';
+  el.innerHTML = `<div class="mdbox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">📖 Historia · ${n}</h2>
+    <div class="stchars">${l.map(t => `<img src="${src(t, 'pose')}" alt="">`).join('')}</div>
+    ${ok ? `<div class="stmaint o">🚧 En mantenimiento 🚧</div><p class="cuhint">Pronto: unos 10 niveles que cuentan la historia de ${n}. Solo podrás usar a sus 3 personajes y lucharás contra jefes y situaciones especiales.</p>`
+      : `<div class="stmaint lock o">🔒 Bloqueado</div><p class="cuhint">Se desbloquea al tener a <b>los 3 personajes</b> del trío a <b>nivel 8</b> (${l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length}/3).</p>`}
+    <div class="stlevels">${Array.from({ length: 10 }, (_, k) => `<div class="stlv">${k + 1}</div>`).join('')}</div></div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
+  document.body.appendChild(el);
+}
+function openStoryList() {
+  document.querySelectorAll('.overlay.storybox').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'overlay storybox';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">📖 Modo historia</h2><p class="cuhint">Cada trío tiene su historia. Se desbloquea con sus 3 personajes a nivel 8.</p>
+    ${Object.keys(TRIO_MASTERY).map(i => { const [n, c, l] = TRIOS[i]; return `<button class="mdopt sttrio" data-i="${i}" style="--trio:${c}"><span class="mdic">${storyOpen(+i) ? '📖' : '🔒'}</span><b class="o">${n}</b><small>${storyOpen(+i) ? 'En mantenimiento' : l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length + '/3 personajes a nivel 8'}</small></button>`; }).join('')}</div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
+  el.querySelectorAll('.sttrio').forEach(b => b.onclick = () => { sfx.click(); el.remove(); openStory(+b.dataset.i); });
+  document.body.appendChild(el);
+}
 // MAESTRÍA DE TRÍO: llega a nivel 10 (maestría) con los tres del trío y te llevas una maestría especial. De momento solo el trío 1
 function openTrioMastery(i) {   // como la maestría de un personaje, pero cada nivel hay que tenerlo con LOS TRES
   const [n, c, l] = TRIOS[i], M = TRIO_MASTERY[i], lv = t => owns(t) ? cardLv(t) : 0, minL = Math.min(...l.map(lv));
-  const ICON = { foto: '🖼️', marco: '🔲', fondo: '🌋', maestria: '🏅' }, id = 'trio:' + M.key;
-  const used = k => { const me = myProfile(); return k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id : k === 'fondo' ? me.bg === M.bg : me.mastery === id; };
+  const ICON = { foto: '🖼️', marco: '🔲', fondo: '🌋', maestria: '🏅', historia: '📖' }, id = 'trio:' + M.key;
+  const used = k => { if (k === 'historia') return false; const me = myProfile(); return k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id : k === 'fondo' ? me.bg === M.bg : me.mastery === id; };
   const el = document.createElement('div'); el.className = 'overlay favpick';
   const draw = () => {
   el.innerHTML = `<div class="mdbox trioBox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Maestría de trío · ${n}</h2>
     <p class="cuhint">Cada recompensa se consigue al llegar a ese nivel <b>con los tres</b> personajes del trío.</p>
     <div class="trioProg">${l.map(t => `<div class="${lv(t) >= 10 ? 'ok' : ''}"><img src="${src(t, 'pose')}" alt=""><b>${CHARS[t].name}</b><i style="width:${lv(t) * 10}%"></i><small>${owns(t) ? 'Nv. ' + lv(t) : '🔒 No lo tienes'}</small></div>`).join('')}</div>
     <div class="mastlist">${M.lv.map(m => { const ok = minL >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}<small>con los 3</small></div><div class="mastitems">${m.items.map(([k, nm]) =>
-      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${k === 'foto' ? trioPhoto(M, c) : k === 'marco' ? trioFrame(M, c) : k === 'fondo' ? trioLobby(M) : `<div class="ava empty">${ICON[k]}</div>`}</div><div class="mastname"><b>${k === 'maestria' ? 'Maestría «' + M.name + '»' : nm}</b>${!ok ? '' : used(k) ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}">Usar</button>`}<small>${ok ? '' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
+      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${k === 'foto' ? trioPhoto(M, c) : k === 'marco' ? trioFrame(M, c) : k === 'fondo' ? trioLobby(M) : `<div class="ava empty">${ICON[k]}</div>`}</div><div class="mastname"><b>${k === 'maestria' ? 'Maestría «' + M.name + '»' : nm}</b>${!ok ? '' : k === 'historia' ? `<button class="btn purple mastuse" data-k="historia">📖 Abrir</button>` : used(k) ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}">Usar</button>`}<small>${ok ? '' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
   el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
-  el.querySelectorAll('.mastuse').forEach(b => b.onclick = () => { sfx.merge(); const k = b.dataset.k;
+  el.querySelectorAll('.mastuse').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'historia') { sfx.click(); return openStory(i); } sfx.merge();
     if (k === 'foto') { PROG.avatar = id; if (!frameFits(PROG.frame, id)) PROG.frame = ''; }
     else if (k === 'marco') { PROG.frame = id; if (!frameFits(id, myProfile().avatar)) PROG.avatar = id; }   // el marco de trío va con la foto del trío (o de uno de los tres)
     else if (k === 'fondo') { PROG.bg = M.bg; applyLobby(M.bg); }
@@ -871,7 +896,7 @@ $('#dkSelect').onclick = () => {
 const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
 const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad', salvaje: 'Territorio Salvaje', estadio: 'Estadio Nocturno' };
 const TRIO_BACKS = ['salvaje', 'estadio'];   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
-const backOk = k => !!BACKS[k] && (k === 'fantasia' || TRIO_BACKS.includes(k) && trioHas(+Object.keys(TRIO_MASTERY).find(i => TRIO_MASTERY[i].bg === k), 8) || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
+const backOk = k => !!BACKS[k] && (k === 'fantasia' || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
    Nv.3 foto y marco de bronce · Nv.5 marco de plata · Nv.8 foto plateada + marco de oro · Nv.9 foto dorada + marco de diamante · Nv.10 marco con su nombre girando + maestría (por definir)
    Fotos: "tipo" o "tipo:bronce|plata|oro". Marcos: "" o "tipo:nombre|oro|diamante". Maestrías: "" o "tipo". */
@@ -1461,7 +1486,7 @@ function renderFragShop() {
   const box = $('#shopFrag'); if (!box) return; const f = PROG.frag || 0; $('#fragNum').textContent = f;
   const items = [];
   for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!ownsSkin(t, k.id)) items.push({ kind: 'skin', t, k, name: k.name, img: k.pose || src(t, 'pose'), price: FRAG_PRICE.skin });
-  for (const b of Object.keys(BACKS)) if (!TRIO_BACKS.includes(b) && !backOk(b) && LOBBIES[b]) items.push({ kind: 'lobby', b, name: 'Lobby ' + BACKS[b], img: LOBBIES[b].img, price: FRAG_PRICE.lobby });
+  for (const b of Object.keys(BACKS)) if (!backOk(b) && LOBBIES[b]) items.push({ kind: 'lobby', b, name: 'Lobby ' + BACKS[b], img: LOBBIES[b].img, price: FRAG_PRICE.lobby });
   for (const [k, [n, from]] of Object.entries(SFRAMES)) if (from === 'frag' && !(PROG.sframes || []).includes(k)) items.push({ kind: 'marco', k, name: n, html: avatarHtml(myProfile().avatar || 'bushi', 'sp:' + k), price: FRAG_PRICE.marco });
   box.innerHTML = `<p class="note fragnote">Cuando un personaje está a nivel 10, sus cartas nuevas se convierten en fragmentos.</p><div class="sgrid">` + items.map((o, i) => `<div class="sitem frag" data-i="${i}"><div class="sart${o.html ? ' sfart' : ''}">${o.html || `<img src="${o.img}" alt="">`}</div><div class="sname o">${o.name}</div><button class="btn ${f >= o.price ? 'purple' : 'gray'} fbuy">💎 ${o.price}</button></div>`).join('') + '</div>';
   box.querySelectorAll('.sitem').forEach(el => el.querySelector('.fbuy').onclick = () => {
@@ -2699,7 +2724,8 @@ function renderInstall() {
   const b = $('#appInst'); if (b) b.onclick = async () => { sfx.click(); installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { } installEvt = null; renderInstall(); };
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n4', title: '¡Novedades en GREVOS!', items: [
+const NEWS = { v: 'n5', title: '¡Novedades en GREVOS!', items: [
+  ['📖', 'Modo historia', 'Lleva a los 3 personajes de un trío a nivel 8 y desbloqueas su historia (ahora en mantenimiento). Sus lobbies pasan a la tienda de fragmentos.'],
   ['🏆', 'Ligas', 'Gana trofeos y sube de Bronce a Leyenda. Cada mes, premio según tu liga (¡con marcos exclusivos!).'],
   ['🎟️', 'Pase de temporada', '30 niveles con premios. Ganas XP jugando y con las misiones. El pase Élite da premios extra.'],
   ['🖼️', 'Marcos especiales', 'Marcos animados que valen con cualquier foto: en la tienda de fragmentos, las ligas y el pase.'],

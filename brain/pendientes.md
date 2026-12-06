@@ -9,3 +9,4 @@
 - Animaciones: Sevora, Orión, Ayew y Paira siguen con su montaje anterior (el automático no los mejora); si se quiere más, separar brazos en la malla a mano.
 - Mazmorra semanal: idea del usuario, la explicará más tarde.
 - Idea 49: código hecho; falta que el usuario active un proveedor de correo (Brevo o Resend) y ponga la clave en Vercel.
+- Modo historia: el usuario irá describiendo los ~10 niveles de cada trío (ahora en mantenimiento).

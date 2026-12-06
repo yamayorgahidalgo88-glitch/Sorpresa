@@ -1107,3 +1107,11 @@ body.watching #panel{display:none}
 #mlCode{letter-spacing:6px;font-size:26px}
 .sbtn{flex:none;padding:8px 12px;font-size:14px}
 #ngMail{font-size:14px}
+/* modo historia */
+.storybox .mdbox{text-align:center;max-height:90vh;overflow:auto}
+.stchars{display:flex;justify-content:center;gap:6px}.stchars img{width:28%;max-width:100px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.stmaint{font-size:22px;padding:10px;border-radius:14px;border:3px solid var(--ink);background:repeating-linear-gradient(45deg,#ffcf1a 0 14px,#222 14px 28px);color:#fff;text-shadow:0 2px 0 #000}
+.stmaint.lock{background:rgba(0,0,0,.35)}
+.stlevels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;opacity:.5}
+.stlv{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:3px solid var(--ink);background:var(--trio,#555);font:400 18px 'Lilita One',system-ui;color:#fff}
+.sttrio{border-left:8px solid var(--trio)}
