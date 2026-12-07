@@ -2384,8 +2384,8 @@ async function onlineSearch() {
     if (!MM.on || NET.on) return;
     if (r && r.match) {
       onlineUi('¡Rival encontrado! Conectando…'); MM.code = ''; netClose(false); friendlyJoin(r.match);
-      for (let i = 0; i < 30 && MM.on && !NET.on; i++) await new Promise(r => setTimeout(r, 400));
-      if (!MM.on || NET.on) return; netClose(false); onlineUi('Buscando rival…'); continue;   // no conectó: seguir buscando
+      for (let i = 0; i < 60 && MM.on && !NET.on; i++) await new Promise(r => setTimeout(r, 400));   // hasta 24 s: por el relé puede tardar más
+      if (!MM.on || NET.on) return; netClose(false); MM.fails = (MM.fails || 0) + 1; onlineUi('Se encontró un rival pero no se pudo conectar. Buscando otro…'); await new Promise(r => setTimeout(r, 2500)); continue;   // no conectó: seguir buscando
     }
     const secs = Math.round((Date.now() - MM.t0) / 1000); onlineUi(`Buscando rival… ${secs} s`);
     if (secs > 120) { onlineStop(true); return lobbyWarn('No hay nadie buscando partida ahora mismo<small>Prueba un poco más tarde.</small>'); }

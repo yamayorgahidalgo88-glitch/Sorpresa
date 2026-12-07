@@ -223,3 +223,4 @@
 - Online/amistoso entre redes distintas: el relé TURN público (openrelay) ya no funciona. Nuevo api/turn.js pide credenciales a Cloudflare TURN (variables CF_TURN_KEY_ID y CF_TURN_TOKEN en Vercel, pendientes de que el usuario cree la cuenta). Caché 20261207i.
 - api/turn.js acepta también TURN fijo sin tarjeta: TURN_URLS, TURN_USER, TURN_PASS (ExpressTURN o Metered).
 - TURN ExpressTURN configurado en Vercel por Claude (TURN_URLS/USER/PASS). La contraseña se leyó de una captura (dudas I/l): TURN_PASS lleva 8 variantes separadas por |; cuando se sepa cuál funciona, dejar solo esa.
+- Clasificatoria: el servidor empareja bien (probado en producción); el fallo es la conexión entre redes. Espera de conexión 12→24 s y aviso 'Se encontró un rival pero no se pudo conectar'. Caché 20261207j.
