@@ -37,7 +37,7 @@ const CHARS = {
     lv: ['Desbloquea el súper: trae a su lado al rival con menos vida y le da un puñetazo de daño medio-alto.', 'Los básicos pasan a hacer daño medio-alto.', 'El portal quita además un 10% de la vida del rival antes del golpe.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   tanko: { name: 'Mory', cost: 4, role: 'Artillero', color: '#7d86c8', hp: 850, atk: 70, range: 4, fwd: true, as: 1.5, ms: 0.9, abil: 'clash', sheet: true,
-    atkName: 'Cañonazo', atkDesc: 'dispara una bala de cañón hacia delante (en línea recta o en diagonal), hasta 4 casillas. Daño alto. No atraviesa.',
+    atkName: 'Cañonazo', atkDesc: 'dispara una bala de cañón hacia delante en línea recta (nunca en diagonal), hasta 4 casillas. Daño alto. No atraviesa.',
     abilName: 'Cubo de hielo', desc: 'No tiene súper. Al empezar cada ronda lanza un cubo de hielo hacia delante que avanza hasta dar a alguien o salir del tablero, y ralentiza 2 segundos al enemigo golpeado. Daño muy bajo.',
     lv: ['Cubo de hielo al empezar la ronda: ralentiza 2 segundos al enemigo que golpee.', 'El cubo congela 1 segundo y después ralentiza 2 segundos.', 'El hielo también ralentiza 2 segundos a los enemigos cercanos (sin daño).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -3156,7 +3156,7 @@ function updateUnit(u, dt) {
   if (t) {
     u.faceT = t; if (melee) u.lock = t; u.flip = 0;
     if (u.type === 'clomny') { if (u.cd <= 0) clomnyThrow(u, t); }
-    else if (u.cd <= 0) { u.cd = u.as + (u.roared > 0 ? 1 : 0); if (u.def.abil === 'super' && u.energy >= 99.9) { u.energy = 0; doSuper(u, t); } else attack(u, t); }
+    else if (u.cd <= 0) { u.cd = u.as + (u.roared > 0 ? 1 : 0); if (u.def.abil === 'super' && u.energy >= 99.9) { u.energy = 0; doSuper(u, t); } else attack(u, t); if (window.__atkHook) window.__atkHook(u, t); }
   } else {
     if (!s && u.def.fwd && !(u.root > 0)) u.anyDir = true;   // nadie delante: puede disparar hacia atrás
     // nada de pasos raros: no se aleja de su objetivo ni vuelve atrás sin ganar nada; si está bloqueado espera un poco (después sí puede rodear)
@@ -4675,7 +4675,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim };
+window.__game = { G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
