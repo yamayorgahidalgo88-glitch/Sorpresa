@@ -1896,7 +1896,7 @@ function openMastery(t) {
 }
 function openDetail(t, fromDecks = false) {
   const ch = CHARS[t], lvl = (COLLECTION[t] || { level: 1 }).level, m = cardMult(lvl);
-  { const bg = TRIO_BG[ch.trio]; $('#viewer').style.backgroundImage = bg ? `url(assets/fondos/${bg}.webp)` : ''; $('#viewer').classList.toggle('hasbg', !!bg); }
+  { const bg = TRIO_BG[ch.trio]; $('#detail').style.setProperty('--dbg', bg ? `linear-gradient(rgba(10,12,40,.1),rgba(10,12,40,.5)), url(${new URL('assets/fondos/' + bg + '.webp', location.href).href})` : 'none'); $('#detail').classList.toggle('hasbg', !!bg); $('#viewer').classList.toggle('hasbg', !!bg); }
   const ub = $('#dUse'), inDeck = PROG.decks[editDeck].includes(t);
   ub.classList.toggle('hide', !fromDecks || !owns(t)); ub.disabled = inDeck; ub.textContent = inDeck ? '✓ En el mazo' : 'Usar';
   ub.onclick = () => { if (inDeck) return; sfx.click(); swapT = t; renderDecks(); show('decks'); $('#decks').scrollTop = 0; };
