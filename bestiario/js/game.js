@@ -134,6 +134,9 @@ const TRIOS = [
   ['Los Ecos', '#3b3f6e', ['orion']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
+// fondo del visor 3D del bestiario según el trío
+const TRIO_BG = { 'El Gran Circo': 'circo', 'Los del Último Minuto': 'estadio', 'Guardianes de Piedra': 'piedra', 'La Brigada del Fogón': 'fogon', 'Los Ecos': 'ecos', 'Los Engranajes': 'engranajes',
+  'Los Sin Descanso': 'sindescanso', 'Hijos de la Selva': 'selva', 'Clan del Loto': 'loto', 'La Manada Salvaje': 'manada', 'Los de las Profundidades': 'profundidades', 'Los Visitantes': 'visitantes' };
 const TRIO_LADDER = lobby => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
@@ -1893,6 +1896,7 @@ function openMastery(t) {
 }
 function openDetail(t, fromDecks = false) {
   const ch = CHARS[t], lvl = (COLLECTION[t] || { level: 1 }).level, m = cardMult(lvl);
+  { const bg = TRIO_BG[ch.trio]; $('#viewer').style.backgroundImage = bg ? `url(assets/fondos/${bg}.webp)` : ''; $('#viewer').classList.toggle('hasbg', !!bg); }
   const ub = $('#dUse'), inDeck = PROG.decks[editDeck].includes(t);
   ub.classList.toggle('hide', !fromDecks || !owns(t)); ub.disabled = inDeck; ub.textContent = inDeck ? '✓ En el mazo' : 'Usar';
   ub.onclick = () => { if (inDeck) return; sfx.click(); swapT = t; renderDecks(); show('decks'); $('#decks').scrollTop = 0; };
