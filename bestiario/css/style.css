@@ -1154,6 +1154,5 @@ body.watching #panel{display:none}
 .mdtile.badge{position:relative}.mdtile.badge::after{content:'!';position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e8283c;border:2px solid #fff;font:400 14px/16px 'Lilita One',system-ui;text-align:center}
 
 #detail.hasbg::before{background:var(--dcol);filter:none;inset:0}
-#viewer.hasbg{background-size:cover;background-position:center bottom}
 #viewer.hasbg .plat{opacity:.55}
 #viewer.hasbg .tip{text-shadow:0 1px 3px #000,0 0 6px #000;padding-bottom:4px}

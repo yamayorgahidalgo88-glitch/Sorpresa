@@ -136,8 +136,18 @@ const TRIOS = [
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
 const TRIO_BG = { 'El Gran Circo': 'circo', 'Los del Último Minuto': 'estadio', 'Guardianes de Piedra': 'piedra', 'La Brigada del Fogón': 'fogon', 'Los Ecos': 'ecos', 'Los Engranajes': 'engranajes',
-  'Los Sin Descanso': 'sindescanso', 'Hijos de la Selva': 'selva', 'Clan del Loto': 'loto', 'La Manada Salvaje': 'manada', 'Los de las Profundidades': 'profundidades', 'Los Visitantes': 'visitantes' };
-const BG_COL = {"circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
+  'Los Sin Descanso': 'sindescanso', 'Hijos de la Selva': 'selva', 'Clan del Loto': 'loto', 'La Manada Salvaje': 'manada', 'Los de las Profundidades': 'profundidades', 'Los Visitantes': 'visitantes', 'Circuito Prime': 'circuito' };
+// dónde está el suelo en cada foto (f: 0 arriba, 1 abajo) y cuánto se amplía (z): así el personaje parece estar de pie en él
+const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25] };
+function placeBg(bg) {   // coloca la foto para que el suelo quede justo donde pisa el personaje (82 % del alto del visor)
+  const v = $('#viewer'); if (!bg) { v.style.backgroundImage = ''; return; }
+  const h = v.clientHeight; if (!h) return requestAnimationFrame(() => placeBg(bg));
+  const [f, z] = BG_POS[bg] || [.85, 1.25], col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
+  v.style.backgroundColor = col; v.style.backgroundImage = `linear-gradient(to bottom, transparent 75%, ${col}), url(${u})`;
+  v.style.backgroundSize = `100% 100%, auto ${Math.round(z * h)}px`; v.style.backgroundRepeat = 'no-repeat';
+  v.style.backgroundPosition = `0 0, center ${Math.round(.82 * h - f * z * h)}px`;
+}
+const BG_COL = {"circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
 const TRIO_LADDER = lobby => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
@@ -1897,7 +1907,7 @@ function openMastery(t) {
 }
 function openDetail(t, fromDecks = false) {
   const ch = CHARS[t], lvl = (COLLECTION[t] || { level: 1 }).level, m = cardMult(lvl);
-  { const bg = TRIO_BG[ch.trio]; const u = bg && new URL('assets/fondos/' + bg + '.webp', location.href).href, col = bg && BG_COL[bg]; $('#detail').style.setProperty('--dcol', col || 'transparent'); $('#viewer').style.backgroundImage = bg ? `linear-gradient(to bottom, transparent 72%, ${col}), url(${u})` : ''; $('#detail').classList.toggle('hasbg', !!bg); $('#viewer').classList.toggle('hasbg', !!bg); }
+  { const bg = TRIO_BG[ch.trio], col = bg && BG_COL[bg]; $('#detail').style.setProperty('--dcol', col || 'transparent'); $('#detail').classList.toggle('hasbg', !!bg); $('#viewer').classList.toggle('hasbg', !!bg); placeBg(bg); }
   const ub = $('#dUse'), inDeck = PROG.decks[editDeck].includes(t);
   ub.classList.toggle('hide', !fromDecks || !owns(t)); ub.disabled = inDeck; ub.textContent = inDeck ? '✓ En el mazo' : 'Usar';
   ub.onclick = () => { if (inDeck) return; sfx.click(); swapT = t; renderDecks(); show('decks'); $('#decks').scrollTop = 0; };

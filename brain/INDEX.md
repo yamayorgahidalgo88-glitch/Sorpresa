@@ -13,6 +13,7 @@
 - `../entregables/escenario_focos.mp4` — vídeo del escenario de los focos (cuenta nueva)
 - `../entregables/trios_marcos_fotos.png` — vista de fotos y marcos de trío (Manada y Último Minuto)
 - `../entregables/trios_lobbies.png` — lobbies de trío Territorio Salvaje y Estadio Nocturno
+- `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen
