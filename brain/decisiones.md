@@ -219,3 +219,4 @@
 - Inicio: solo perfil, monedas y ☰ (arriba a la derecha bajo el perfil). ☰ abre Menú con Pase, Liga, Historial y Misiones (los botones viejos quedan ocultos). Caché 20261207e.
 - Bestiario: fondo del visor 3D según el trío (assets/fondos/*.webp, TRIO_BG en game.js). Robot/fábrica asignado a Los Engranajes y sombras a Los Ecos (a confirmar); Circuito Prime sin fondo de momento. Caché 20261207f.
 - Fondo del trío ahora a pantalla completa en la ficha (#detail::before con --dbg), imágenes ampliadas x3. Caché 20261207g.
+- Ficha: la foto del trío solo en el cuadro del visor (de borde a borde) y debajo un color liso sacado del borde inferior de la foto (BG_COL). Caché 20261207h.
