@@ -8,16 +8,20 @@ function msg(attrs, key) {
   return Buffer.concat([head(body.length), body]);
 }
 function parse(b) { const out = { type: b.readUInt16BE(0), a: {} }; let i = 20; const len = b.readUInt16BE(2); while (i < 20 + len) { const t = b.readUInt16BE(i), l = b.readUInt16BE(i + 2); out.a[t] = b.slice(i + 4, i + 4 + l); i += 4 + l + ((4 - l % 4) % 4); } return out; }
-function send(host, port, buf) { return new Promise((res, rej) => { const s = net.connect(port, host); let d = Buffer.alloc(0); const tm = setTimeout(() => { s.destroy(); rej(new Error('timeout')); }, 6000); s.on('connect', () => s.write(buf)); s.on('data', c => { d = Buffer.concat([d, c]); if (d.length >= 20 && d.length >= 20 + d.readUInt16BE(2)) { clearTimeout(tm); s.destroy(); res(parse(d)); } }); s.on('error', e => { clearTimeout(tm); rej(e); }); }); }
+function conn(host, port) {   // una sola conexión TCP para las dos peticiones (el nonce va ligado a la conexión)
+  return new Promise((res, rej) => { const s = net.connect(port, host); let d = Buffer.alloc(0), wait = null;
+    s.on('data', c => { d = Buffer.concat([d, c]); if (wait && d.length >= 20 && d.length >= 20 + d.readUInt16BE(2)) { const n = 20 + d.readUInt16BE(2), m = d.slice(0, n); d = d.slice(n); const w = wait; wait = null; w(parse(m)); } });
+    s.on('error', rej); s.on('connect', () => res({ ask: buf => new Promise((ok, ko) => { wait = ok; setTimeout(() => ko(new Error('timeout')), 6000); s.write(buf); }), end: () => s.destroy() })); });
+}
 module.exports = async (req, res) => {
   const U = (process.env.TURN_URLS || '').split(',')[0].replace(/^turns?:/, '').split('?')[0], [host, port] = U.split(':'), user = process.env.TURN_USER || '';
   const pws = (process.env.TURN_PASS || '').split('|'), rt = attr(0x0019, Buffer.from([17, 0, 0, 0])), out = [];
   for (let i = 0; i < pws.length; i++) {
     try {
-      const r1 = await send(host, +port || 3478, msg([rt]));
+      const c = await conn(host, +port || 3478), r1 = await c.ask(msg([rt]));
       const realm = r1.a[0x0014], nonce = r1.a[0x0015]; if (!realm) { out.push({ i, r: 'sin realm ' + r1.type.toString(16) }); continue; }
       const key = crypto.createHash('md5').update(user + ':' + realm.toString() + ':' + pws[i]).digest();
-      const r2 = await send(host, +port || 3478, msg([rt, attr(0x0006, Buffer.from(user)), attr(0x0014, realm), attr(0x0015, nonce)], key));
+      const r2 = await c.ask(msg([rt, attr(0x0006, Buffer.from(user)), attr(0x0014, realm), attr(0x0015, nonce)], key)); c.end();
       const ec = r2.a[0x0009]; out.push({ i, r: r2.type === 0x0103 ? 'OK' : 'error ' + (ec ? ec[2] * 100 + ec[3] : r2.type.toString(16)) });
     } catch (e) { out.push({ i, r: e.message }); }
   }
