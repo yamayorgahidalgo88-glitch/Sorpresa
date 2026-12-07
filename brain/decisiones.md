@@ -222,3 +222,4 @@
 - Ficha: la foto del trío solo en el cuadro del visor (de borde a borde) y debajo un color liso sacado del borde inferior de la foto (BG_COL). Caché 20261207h.
 - Online/amistoso entre redes distintas: el relé TURN público (openrelay) ya no funciona. Nuevo api/turn.js pide credenciales a Cloudflare TURN (variables CF_TURN_KEY_ID y CF_TURN_TOKEN en Vercel, pendientes de que el usuario cree la cuenta). Caché 20261207i.
 - api/turn.js acepta también TURN fijo sin tarjeta: TURN_URLS, TURN_USER, TURN_PASS (ExpressTURN o Metered).
+- TURN ExpressTURN configurado en Vercel por Claude (TURN_URLS/USER/PASS). La contraseña se leyó de una captura (dudas I/l): TURN_PASS lleva 8 variantes separadas por |; cuando se sepa cuál funciona, dejar solo esa.
