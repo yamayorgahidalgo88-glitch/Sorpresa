@@ -216,3 +216,4 @@
 - Liga: premio al subir por primera vez a cada liga, rota cada mes (mes%3). Clubs: pestaña en Amigos (mantenimiento). Amigo en partida: Invitar + Ver.
 - Draft puede dar arcoíris (por ahora sí, a hablar). Caché 20261207c, novedades n7.
 - Sevora: recarga del básico 1,2 → 1 s (pedido del usuario). Caché 20261207d.
+- Inicio: solo perfil, monedas y ☰ (arriba a la derecha bajo el perfil). ☰ abre Menú con Pase, Liga, Historial y Misiones (los botones viejos quedan ocultos). Caché 20261207e.

@@ -2543,7 +2543,7 @@ const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).
 function passGet() { const k = seasonKey(); if (!PROG.pass || PROG.pass.k !== k) { PROG.pass = { k, xp: 0, elite: false, f: [], e: [] }; } return PROG.pass; }
 const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
 function passXp(n) { const P = passGet(), b = passLv(); P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
-function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = false; for (let i = 1; i <= L; i++) if (!P.f.includes(i) || (P.elite && !P.e.includes(i))) can = true; b.classList.toggle('badge', can); }
+function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = false; for (let i = 1; i <= L; i++) if (!P.f.includes(i) || (P.elite && !P.e.includes(i))) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
 function openPass() {
   seasonCheck(); sfx.click(); const el = document.createElement('div'); el.className = 'overlay misbox passbox';
   const draw = () => {
@@ -2589,13 +2589,13 @@ function openMapEditor() {
 function sandboxPlay(spec) { G.sandbox = spec; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0; G.rule = ''; closeModes(); show('battle'); newMatch(); }
 /* ---------- MENÚ (☰): historial de tus últimas partidas y estadísticas de todos ---------- */
 const MODE_LBL = { entreno: 'Entreno', torneo: 'Torneo', jefe: 'Jefe', amistoso: 'Amistoso', online: 'Clasificatoria', draft: 'Draft' };
-function openMenuPanel(tab = 'hist') {
+function openHistPanel(tab = 'hist') {
   sfx.click(); document.querySelectorAll('.overlay.menubox').forEach(x => x.remove());
   const el = document.createElement('div'); el.className = 'overlay misbox menubox';
   const draw = () => {
     const H = PROG.hist || [];
     const hist = H.length ? H.map((r, i) => { const d = new Date(r.when); return `<div class="hrow ${r.win ? 'w' : 'l'}"><div><b class="o">${r.win ? 'Victoria' : 'Derrota'}${r.score ? ' ' + r.score[0] + '-' + r.score[1] : ''}</b><small>vs ${(r.opp && r.opp.name) || '?'} · ${MODE_LBL[r.mode] || r.mode || ''} · ${d.toLocaleDateString('es')} ${d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</small></div><button class="btn green hview" data-i="${i}">🎬</button><button class="btn blue hsend" data-i="${i}">📤</button></div>`; }).join('') : '<p class="mdtx small">Aún no hay partidas guardadas. Juega una y aparecerá aquí.</p>';
-    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Menú</h2><div class="rktabs" id="mnTabs"><button data-k="hist" class="${tab === 'hist' ? 'on' : ''}">🕘 Historial</button><button data-k="glob" class="${tab === 'glob' ? 'on' : ''}">🌍 Global</button></div><div id="mnBody">${tab === 'hist' ? hist : '<p class="mdtx small">Cargando…</p>'}</div></div>`;
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Historial</h2><div class="rktabs" id="mnTabs"><button data-k="hist" class="${tab === 'hist' ? 'on' : ''}">🕘 Historial</button><button data-k="glob" class="${tab === 'glob' ? 'on' : ''}">🌍 Global</button></div><div id="mnBody">${tab === 'hist' ? hist : '<p class="mdtx small">Cargando…</p>'}</div></div>`;
     el.querySelector('.mdx').onclick = () => el.remove();
     el.querySelectorAll('#mnTabs button').forEach(b => b.onclick = () => { sfx.click(); tab = b.dataset.k; draw(); });
     el.querySelectorAll('.hview').forEach(b => b.onclick = () => { sfx.click(); el.remove(); watchStart(PROG.hist[+b.dataset.i], false); });
@@ -2614,7 +2614,21 @@ async function globHtml() {
     return `<p class="mdtx small">Esta semana · ${s.games} partidas de todos los jugadores</p><h3 class="sub o">Más usados</h3>${top.map(t => row(t, s.uses[t] + ' partidas')).join('')}<h3 class="sub o">Más victoriosos</h3>${best.map(t => row(t, rate(t) + ' % de victorias')).join('') || '<p class="mdtx small">Faltan partidas</p>'}`;
   } catch (e) { return '<p class="mdtx small">No se pudo cargar</p>'; }
 }
-$('#homeMenu').onclick = () => { initAudio(); openMenuPanel(); };
+function syncMenuBadge() { $('#homeMenu').classList.toggle('badge', $('#homeMis').classList.contains('badge') || $('#homePass').classList.contains('badge')); }
+function openHomeMenu() {
+  sfx.click(); document.querySelectorAll('.overlay.homemenu').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'overlay misbox homemenu';
+  const bd = id => $(id).classList.contains('badge') ? ' badge' : '';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Menú</h2><div class="mdgrid hmgrid">
+    <button class="mdtile${bd('#homePass')}" data-k="pass"><span>🎟️</span><b class="o">Pase</b></button>
+    <button class="mdtile" data-k="league"><span>${LEAGUES[leagueOf(PROG.trophies || 0)].ic}</span><b class="o">Liga</b></button>
+    <button class="mdtile" data-k="hist"><span>🕘</span><b class="o">Historial</b></button>
+    <button class="mdtile${bd('#homeMis')}" data-k="mis"><span>📜</span><b class="o">Misiones</b></button></div></div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
+  el.querySelectorAll('.mdtile').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'pass') openPass(); else if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else openHistPanel(); });
+  document.body.appendChild(el);
+}
+$('#homeMenu').onclick = () => { initAudio(); openHomeMenu(); };
 function openMyStats() {
   sfx.click(); document.querySelectorAll('.overlay.statbox').forEach(x => x.remove());
   const g = PROG.games || 0, w = PROG.gwins || 0, tr = PROG.trophies || 0, L = LEAGUES[leagueOf(tr)], B = bossWeek();
@@ -2766,7 +2780,7 @@ function missionEvent(ev, n = 1, type = null) {
   for (const m of weekMissions()) { const d = wDef(m); if (!d || d.ev !== ev || m.n >= d.goal) continue; m.n = Math.min(d.goal, m.n + n); ch = true; }
   if (ch) { saveProg(); renderMisBadge(); }
 }
-function renderMisBadge() { const b = $('#homeMis'); if (b) b.classList.toggle('badge', missions().some(m => !m.got && m.n >= misDef(m).goal) || weekMissions().some(m => !m.got && m.n >= wDef(m).goal)); }
+function renderMisBadge() { const b = $('#homeMis'); if (b) { b.classList.toggle('badge', missions().some(m => !m.got && m.n >= misDef(m).goal) || weekMissions().some(m => !m.got && m.n >= wDef(m).goal)); if ($('#homeMenu')) syncMenuBadge(); } }
 /* MISIONES SEMANALES: 3 por semana (lunes), más largas; cada una da una caja */
 const WEEK_POOL = [
   { id: 'wwin', ev: 'win', goal: 10, txt: 'Gana 10 partidas' },
@@ -4713,11 +4727,8 @@ const TUT_A = () => [
   { sel: '#pfFav', text: 'Aquí sale tu <b>personaje favorito</b>: el que más usas, o el que elijas en Personalizar.' },
   { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
   { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
-  { sel: '#homeMis', text: 'Aquí están tus <b>misiones</b>: 3 cada día (50 monedas cada una) y 3 cada semana (una caja cada una). Además, tu <b>primera victoria del día</b> da 100 monedas.' },
-  { sel: '#homePass', text: 'Este es el <b>pase de temporada</b> 🎟️: jugando y haciendo misiones ganas XP y subes de nivel (hasta 30) para llevarte premios. Con el pase <b>Élite</b> (1000 monedas) hay premios extra.' },
-  { sel: '#homeLeague', text: 'Y esta es tu <b>liga</b>. Ganando en la <b>clasificatoria</b> consigues <b>trofeos</b> y subes de Bronce a Plata, Oro, Diamante y Leyenda. Cada mes acaba la temporada y te llevas un premio según la liga a la que llegaste.' },
+  { sel: '#homeMenu', text: 'Las tres rayas ☰ abren el <b>menú</b>: tus <b>misiones</b> (3 al día y 3 a la semana, y tu primera victoria del día da 100 monedas), el <b>pase de temporada</b> 🎟️ (ganas XP jugando y subes hasta el nivel 30; el pase <b>Élite</b> cuesta 1000 monedas y da más premios), tu <b>liga</b> (los trofeos se ganan en la clasificatoria) y el <b>historial</b> de tus partidas.' },
   { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>. Cada cuadrado te enseña la información de su modo: <b>torneo diario</b>, <b>jefe semanal</b>, <b>draft</b>, <b>clasificatoria</b> (ahí se ganan los trofeos), <b>amistoso</b> con reglas, <b>historia</b> y <b>creación de mapas</b> para probar combinaciones.' },
-  { sel: '#homeMenu', text: 'Las tres rayas ☰ abren tu <b>historial</b> (vuelve a ver tus últimas partidas o envíalas a un amigo) y las <b>estadísticas globales</b>.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
   { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },
