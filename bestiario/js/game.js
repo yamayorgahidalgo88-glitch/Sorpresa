@@ -2247,11 +2247,21 @@ const schedule = (delay, fn) => sim.events.push({ at: sim.t + delay, fn });
 const NET = { on: false, host: false, code: '', peer: null, conn: null, oppName: '', my: null, opp: null };
 const hashStr = str => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
 let _peerLib = null;
+let _turnAt = 0;
+async function loadTurn() {   // pide al servidor credenciales TURN (Cloudflare) para conectar entre redes distintas; se renuevan cada 12 h
+  if (Date.now() - _turnAt < 432e5) return;
+  try { const j = await (await fetch('/api/turn', { cache: 'no-store' })).json(); if (j.iceServers && j.iceServers.length) { ICE.iceServers = [...ICE_BASE, ...j.iceServers]; _turnAt = Date.now(); } } catch (e) { }
+}
 function loadPeer() {
+  loadTurnP = loadTurn();
+  return Promise.all([loadTurnP, _peerLib0()]).then(r => r[1]);
+}
+let loadTurnP = null;
+function _peerLib0() {
   return _peerLib || (_peerLib = new Promise((res, rej) => { if (window.Peer) return res(window.Peer); const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'; sc.onload = () => res(window.Peer); sc.onerror = () => { _peerLib = null; rej(new Error('No se pudo cargar la conexión')); }; document.head.appendChild(sc); }));
 }
-// STUN de Google + relé TURN público (openrelay): sin relé, dos móviles con datos o redes estrictas no llegan a conectarse entre sí
-const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }] };
+// STUN de Google + relé TURN (Cloudflare, vía /api/turn): sin relé, dos móviles con datos o redes distintas no llegan a conectarse entre sí
+const ICE_BASE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }], ICE = { iceServers: ICE_BASE.slice() };   // + relé TURN de Cloudflare (loadTurn)
 function peerOpts() { const q = new URLSearchParams(location.search).get('peer'); if (!q) return { debug: 1, config: ICE }; const [host, port] = q.split(':'); return { host, port: +port || 9000, path: '/', secure: false, debug: 1 }; }
 const netSend = m => { try { NET.conn && NET.conn.open && NET.conn.send(m); } catch (e) { } };
 function netClose(notify) {
