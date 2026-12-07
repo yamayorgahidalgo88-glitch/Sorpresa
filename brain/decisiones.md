@@ -225,3 +225,4 @@
 - TURN ExpressTURN configurado en Vercel por Claude (TURN_URLS/USER/PASS). La contraseña se leyó de una captura (dudas I/l): TURN_PASS lleva 8 variantes separadas por |; cuando se sepa cuál funciona, dejar solo esa.
 - Clasificatoria: el servidor empareja bien (probado en producción); el fallo es la conexión entre redes. Espera de conexión 12→24 s y aviso 'Se encontró un rival pero no se pudo conectar'. Caché 20261207j.
 - TURN ExpressTURN funcionando (contraseña correcta puesta en Vercel; el servidor la acepta). Prueba temporal turncheck borrada.
+- Arreglado: el juego se quedaba en 'Cargando 90%' por un comentario que rompía modesMsg. Caché 20261207l. Lección: tras cada cambio abrir el juego en el navegador de prueba, no solo node --check.
