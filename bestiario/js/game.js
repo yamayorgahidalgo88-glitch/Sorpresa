@@ -2313,6 +2313,7 @@ async function friendlyCreate() {   // crea la sala y devuelve su código (o nul
     for (let i = 0; i < 4; i++) {
       const code = gen(), r = await attempt(code);   // código repetido: prueba con otro
       if (r === 'ok') {
+        if (MM.on) return code;
         $('#mdRoom').innerHTML = `<div class="mdcode o">${code}</div><p>Pásale este código a tu amigo. Esperando a que se una…</p><button class="btn gray" id="mdCancel">Cancelar</button>`;
         $('#mdCancel').onclick = () => { sfx.click(); netClose(false); modesMsg(''); };
         return code;
@@ -2987,7 +2988,7 @@ function modeInfoHtml(m) {
   return '<p class="mdtx">Monta tu equipo y el del bot (por ejemplo, un Orión nivel 3 contra tu carta) y mira quién gana. Sirve para probar. No da premios ni trofeos.</p>';
 }
 function closeModes() { $('#modes').classList.add('hide'); }
-function modesMsg(t, err) { const r = $('#mdRoom'); if (!r) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
+function modesMsg(t, err) { const r = $('#mdRoom'); if (!r || MM.on) return;   // en la clasificatoria los avisos van en su propia ventana, no se abre la de amistoso r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
   $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : m === 'jefe' ? '<span>👹</span><small>Jefe</small>' : m === 'online' ? '<span>🏆</span><small>Clasificatoria</small>' : m === 'draft' ? '<span>🃏</span><small>Draft</small>' : '<span>🤖</span><small>Entreno</small>';
