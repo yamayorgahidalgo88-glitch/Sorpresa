@@ -239,3 +239,5 @@
 - 2026-12-08 (4): marcos especiales de la tienda de fragmentos = 17 marcos de imagen (assets/marcos2, sin oro/plata/bronce), 5 al día rotando; sustituyen a los animados antiguos. Clubs ahora en Amigos → pestaña Clubs (quitado del menú ☰).
 - 2026-12-08 (5): sobre: carta de personaje al máximo sale tachada con ✕ y 💎. Marcos de trío (deportes=trio_minuto, animales=trio_manada) y botón Cancelar nuevos (assets/marcos, btn_cancelar). PvP: Luchar→Cancelar mientras el rival no haya dado (mensajes cancel/cancelok/cancelno); en combate no hay botón. Club: escudo personalizable (forma/color/símbolo, solo líder; op clubShield).
 - 2026-12-08 (6): Umbra: cuerpo a cuerpo vida 700, francotirador 500 y daño 60; cuadros de alcance en el arrastre respetan el modo francotirador; virutas con ~40 % del movimiento (umbra_anim.glb reducido).
+
+- 2026-12-08: ataque francotirador de Umbra y sombras francotiradoras = bola de energía de sombra (modelo Blender `tools/blender/umbra_bola.py` → `assets/models/umbra_bola.glb`; tamaño .5 Umbra, .36 clones). Blender 5 exporta COLOR_0 blanco + COLOR_1 real: el script renombra COLOR_1→COLOR_0.
