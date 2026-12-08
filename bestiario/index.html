@@ -27,7 +27,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261208h">
+<link rel="stylesheet" href="css/style.css?v=20261208i">
 </head>
 <body>
 <div id="loading">
@@ -72,7 +72,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
         <div class="emowrap"><button id="emoBtn" title="Emojis">😀</button><div id="emoBar" class="hide"></div></div>
         <div id="elixir"><img src="assets/elixir.webp" alt=""><div class="drop o" id="elixirNum">6</div></div>
         <button class="btn blue" id="reroll">↻<small>Gratis</small></button>
-        <button class="imgb" id="ready" aria-label="Luchar"><img src="assets/btn_luchar.webp" alt="Luchar"><span class="rdwait o">Esperando…</span></button>
+        <button class="imgb" id="ready" aria-label="Luchar"><img src="assets/btn_luchar.webp" alt="Luchar"><img class="rdcancel" src="assets/btn_cancelar.webp" alt="Cancelar"><span class="rdwait o">Esperando…</span></button>
       </div>
     </div>
   </div>
@@ -284,6 +284,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261208h"></script>
+<script type="module" src="js/game.js?v=20261208i"></script>
 </body>
 </html>

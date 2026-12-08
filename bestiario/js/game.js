@@ -1,4 +1,4 @@
-import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208h';
+import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -676,7 +676,7 @@ function rollPack() {
   const locked = TYPES.filter(t => !owns(t)), items = [];
   // cartas a personajes que tengas (mejor a los que aún no están al máximo)
   const pool = ex => { const o = TYPES.filter(t => owns(t) && !ex.includes(t)), up = o.filter(t => COLLECTION[t].level < MAX_LEVEL); return up.length ? up : o; };
-  const give = (t, n) => { if (!t || n <= 0) return; COLLECTION[t].cards += n; items.push({ kind: 'cartas', t, n }); };
+  const give = (t, n) => { if (!t || n <= 0) return; items.push({ kind: 'cartas', t, n, max: COLLECTION[t].level >= MAX_LEVEL }); COLLECTION[t].cards += n; };   // max: ya está a nivel 10, las cartas se convierten en fragmentos
   const newChar = () => { const t = pick(locked); COLLECTION[t] = { level: 1, cards: 0 }; items.push({ kind: 'nuevo', t }); return t; };
   // reparte n cartas entre k personajes al azar (cada uno al menos 2)
   const split = (n, k, ex = []) => {
@@ -731,8 +731,9 @@ function showReward(res, tier = 'normal') {
       title = `+${res.n} monedas`; sub = `Ahora tienes ${PROG.coins}`;
     } else {
       const ch = CHARS[res.t];
-      art = `<div class="bcard rw-card" style="--fam:${ch.color};--trio:${trioC(res.t)}"><img src="${src(res.t, 'pose')}" alt=""><div class="band"><div class="nm">${ch.name}</div></div>${res.kind === 'cartas' ? `<div class="rw-x o">x${res.n}</div>` : ''}</div>`;
+      art = `<div class="bcard rw-card" style="--fam:${ch.color};--trio:${trioC(res.t)}"><img src="${src(res.t, 'pose')}" alt=""><div class="band"><div class="nm">${ch.name}</div></div>${res.kind === 'cartas' ? (res.max ? `<div class="rw-x rw-frag o">💎 +${res.n}</div>` : `<div class="rw-x o">x${res.n}</div>`) : ''}${res.kind === 'cartas' && res.max ? '<div class="rw-cross">✕</div>' : ''}</div>`;
       if (res.kind === 'nuevo') { title = '¡Nuevo personaje!'; sub = `${ch.name} se une a tu bestiario`; }
+      else if (res.max) { title = `+${res.n} 💎 fragmentos`; sub = `${ch.name} ya está al máximo: sus cartas se convierten en fragmentos`; }
       else { title = `+${res.n} cartas`; sub = `de ${ch.name}`; extra = cardBar(res.t); }
     }
     el.className = 'tier-' + tier;
@@ -2029,8 +2030,9 @@ function renderHud() {
   rr.disabled = !plan || (!G.freeRoll && G.elixir.p < 1);
   rr.innerHTML = `↻<small>${G.freeRoll ? 'Gratis' : '1 elíxir'}</small>`;
   const rd = $('#ready');
-  rd.disabled = !plan || (G.round === 1 && !team('p').length);
-  rd.classList.toggle('wait', !plan);
+  const wt = G.state === 'waiting' && NET.on;
+  rd.disabled = wt ? false : (!plan || (G.round === 1 && !team('p').length));
+  rd.classList.toggle('wait', !plan && !wt); rd.classList.toggle('cancel', wt); rd.classList.toggle('gone', !plan && !wt);
   const pk = $('#peek'); pk.disabled = !plan || !G.lastE || !G.lastE.length; if (pk.disabled) G.peek = false; pk.classList.toggle('on', !!G.peek);   // ya le has dado: el botón pone «Esperando»
   renderShop();
 }
@@ -2175,7 +2177,10 @@ $('#reroll').onclick = reroll;
 $('#peek').onclick = () => { if (!G.lastE) return; sfx.click(); G.peek = !G.peek; renderHud(); };
 $('#ready').onclick = () => {
   if (G.state === 'plan') startFight();
+  else if (G.state === 'waiting' && NET.on && !NET.cancelling) { sfx.click(); NET.cancelling = true; netSend({ t: 'cancel', round: G.round }); }
 };
+// «Cancelar»: vuelves a colocar solo si el rival aún no había dado a Luchar (el rival responde si ya había empezado la ronda)
+function pvpUncancel() { NET.cancelling = false; NET.my = null; for (const u of team('p')) if (u.type === 'umbra' && !u.summon && !u.opp) u.uc = Math.max(0, (u.uc || 0) - 1); G.state = 'plan'; hint('Cancelado: puedes recolocar'); renderHud(); }
 
 /* =========================================================
    IA DEL RIVAL
@@ -2313,6 +2318,9 @@ function netWire(conn) {
     if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan }); const ak = randArena(); netSend({ t: 'start', arena: ak, rule: NET.rule || '' }); friendlyStart(ak, NET.rule); } }
     else if (m.t === 'start') friendlyStart(m.arena, m.rule);
     else if (m.t === 'ready') { NET.opp = m; pvpTry(); }
+    else if (m.t === 'cancel') { if (NET.opp && NET.opp.round === m.round && !(NET.my && NET.my.round === m.round) && G.state === 'plan') { NET.opp = null; hint('Tu rival ha cancelado, espera a que vuelva a dar a Luchar'); netSend({ t: 'cancelok' }); } else if (!NET.my && !NET.opp && G.state === 'plan') netSend({ t: 'cancelok' }); else netSend({ t: 'cancelno' }); }
+    else if (m.t === 'cancelok') { if (NET.cancelling && G.state === 'waiting') pvpUncancel(); NET.cancelling = false; }
+    else if (m.t === 'cancelno') NET.cancelling = false;
     else if (m.t === 'emo') { if (EMOJIS.includes(m.e)) showEmoji('e', m.e); }
     else if (m.t === 'fin') NET.ending = true;   // el amigo ya terminó: su desconexión no es abandono
     else if (m.t === 'bye') { if (!NET.ending) friendlyLost('Tu amigo ha salido de la partida'); }
@@ -2871,6 +2879,8 @@ function openMissions() {
   draw(); document.body.appendChild(el);
 }
 
+const SHIELD_S = ['escudo', 'redondo', 'hexagono', 'rombo', 'estrella'], SHIELD_C = ['#e03a3a', '#ef8a1c', '#f2c71f', '#3fb950', '#2fb5c9', '#3a6df0', '#8b4be0', '#e04aa8', '#444a5a', '#f2f2f2'], SHIELD_I = ['⚔️', '🐺', '🦁', '🔥', '⭐', '👑', '💎', '🐉', '🌙', '⚡', '🛡️', '💀', '🦅', '🌿'];
+const shieldHtml = (sh, px = 48) => { sh = sh || {}; return `<span class="cshield sh-${SHIELD_S.includes(sh.s) ? sh.s : 'escudo'}" style="--c:${SHIELD_C.includes(sh.c) ? sh.c : '#3a6df0'};width:${px}px;height:${px}px;font-size:${Math.round(px * .5)}px"><i>${SHIELD_I.includes(sh.i) ? sh.i : '🛡️'}</i></span>`; };
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
 async function openClub() {
   const el = $('#clubsBox'); el.classList.add('clubbox');
@@ -2887,10 +2897,12 @@ async function openClub() {
     if (c) {
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
       const inv = (FR.friends || []).filter(n => !c.members.some(m => m.name.toLowerCase() === n.toLowerCase()));
-      shell(`<div class="clhead"><b class="o">🛡️ ${esc(c.name)}</b><span class="o">🏆 ${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros</small></div>
+      shell(`<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o">🏆 ${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros</small></div>
         <div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o">🏆 ${m.trophies}</b></div>`).join('') +
         `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span><button class="btn green" data-inv="${esc(n)}">Invitar</button></span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
+        (mine ? `<div class="mishead"><h3 class="o">Escudo del club</h3></div><div class="clshield"><div class="clopts" data-k="s">${SHIELD_S.map(x => `<button data-v="${x}" class="${c.shield.s === x ? 'on' : ''}">${shieldHtml({ ...c.shield, s: x }, 38)}</button>`).join('')}</div><div class="clopts" data-k="c">${SHIELD_C.map(x => `<button data-v="${x}" class="${c.shield.c === x ? 'on' : ''}"><i class="clsw" style="background:${x}"></i></button>`).join('')}</div><div class="clopts" data-k="i">${SHIELD_I.map(x => `<button data-v="${x}" class="${c.shield.i === x ? 'on' : ''}">${x}</button>`).join('')}</div></div>` : '') +
         `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button>`);
+      el.querySelectorAll('.clopts button').forEach(b => b.onclick = () => { sfx.click(); act('clubShield', { shield: { ...c.shield, [b.parentNode.dataset.k]: b.dataset.v } }); });
       el.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvite', { friend: b.dataset.inv }, 'Invitación enviada<small>' + esc(b.dataset.inv) + ' la verá en su menú Club</small>'); });
       el.querySelector('#clLeave').onclick = () => { if (confirm('¿Salir del club' + (mine ? ' (tú eres el líder)' : '') + '?')) act('clubLeave', {}); };
       return;
@@ -2902,7 +2914,7 @@ async function openClub() {
     el.querySelector('#clMake').onclick = () => { sfx.click(); act('clubCreate', { club: el.querySelector('#clName').value }, '¡Club creado!'); };
     el.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.yes }, '¡Te has unido!'); });
     el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvNo', { club: b.dataset.no }); });
-    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${i + 1}. ${esc(x.name)} <small>🏆 ${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">Unirme</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.join }, '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
+    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small>🏆 ${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">Unirme</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.join }, '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
   draw();
@@ -4807,7 +4819,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

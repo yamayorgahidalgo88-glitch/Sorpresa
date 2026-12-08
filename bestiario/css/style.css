@@ -948,10 +948,10 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 @keyframes lwIn{from{transform:translate(-50%,-50%) scale(.7);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .trioBox .mastname{flex-direction:column;align-items:flex-start;gap:3px}
 .trioBox .mastname small{font-size:11px}
-.afr-tmanada>.ava,.afr-tminuto>.ava{inset:25.6% 19.7% 25.3% 19.7%}
+.afr-tminuto>.ava{inset:28.8% 24.5% 19.1% 22.9%}.afr-tmanada>.ava{inset:26% 19.9% 22.6% 18.6%}
 .afr-tmanada .afr-im{background-image:url(../assets/marcos/trio_manada.webp)}
 .afr-tminuto .afr-im{background-image:url(../assets/marcos/trio_minuto.webp)}
-.afr-tmanada .afr-eng,.afr-tminuto .afr-eng{left:13%;right:13%;top:75%;font-size:9cqw}
+.afr-tmanada .afr-eng,.afr-tminuto .afr-eng{display:none}
 .afr-tmanada .afr-eng{color:#5e2c06;text-shadow:0 .5cqw 0 rgba(255,230,180,.6)}
 .afr-tminuto .afr-eng{color:#0c1a3a;font-size:7.5cqw;text-shadow:0 .5cqw 0 rgba(255,250,200,.7)}
 /* intercambio de cartas (tienda) */
@@ -1202,3 +1202,24 @@ body.watching #panel{display:none}
 .afr-m-estandarte>.ava{inset:32.3% 28.299999999999997% 22.799999999999997% 27.2%}.afr-m-estandarte .afr-im{background-image:url(../assets/marcos2/estandarte.webp)}
 .afr-m-neon>.ava,.afr-m-selva>.ava,.afr-m-deporte>.ava,.afr-m-tigre>.ava,.afr-m-mago>.ava,.afr-m-espacio>.ava,.afr-m-madera>.ava,.afr-m-hielo>.ava,.afr-m-lava>.ava,.afr-m-arcoiris>.ava,.afr-m-realeza>.ava,.afr-m-slime>.ava,.afr-m-caballero>.ava,.afr-m-dulce>.ava,.afr-m-cadenas>.ava,.afr-m-tecno>.ava,.afr-m-estandarte>.ava{border-radius:8%}
 .sfart .afr{width:78%;height:auto;aspect-ratio:1}
+
+/* Luchar → Cancelar mientras esperas al rival; durante el combate no hay botón */
+#ready .rdcancel{display:none;width:100%;height:auto}
+#ready.cancel>img:not(.rdcancel){display:none}#ready.cancel .rdcancel{display:block}
+#ready.gone{visibility:hidden;pointer-events:none}
+
+/* carta de un personaje al máximo: tachada con ✕ y los fragmentos que da */
+.rw-cross{position:absolute;inset:0;display:grid;place-items:center;font-size:150px;line-height:1;color:#ff3b4e;text-shadow:0 4px 0 #1c1740,0 0 18px rgba(0,0,0,.6);pointer-events:none;font-family:system-ui,sans-serif;font-weight:900}
+.rw-card:has(.rw-cross)>img{filter:grayscale(.7) brightness(.6)}
+.rw-frag{color:#9be8ff}
+
+/* escudo del club: forma + color + símbolo */
+.cshield{--cl:polygon(50% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);position:relative;display:inline-grid;place-items:center;vertical-align:middle;flex:none;background:#1c1740;clip-path:var(--cl)}
+.cshield::before{content:"";position:absolute;inset:7%;background:linear-gradient(color-mix(in srgb,var(--c) 70%,#fff),var(--c));clip-path:var(--cl)}
+.cshield i{position:relative;font-style:normal;line-height:1;margin-top:-6%}
+.sh-redondo{--cl:circle(50%)}.sh-hexagono{--cl:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}.sh-rombo{--cl:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.sh-estrella{--cl:polygon(50% 0,62% 36%,100% 38%,70% 60%,81% 97%,50% 75%,19% 97%,30% 60%,0 38%,38% 36%)}
+.clshield{display:flex;flex-direction:column;gap:8px}.clopts{display:flex;flex-wrap:wrap;gap:6px}
+.clopts button{min-width:44px;height:44px;border-radius:12px;border:2px solid #1c1740;background:rgba(0,0,0,.3);font-size:22px;cursor:pointer;display:grid;place-items:center;padding:2px}
+.clopts button.on{border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a}.clsw{width:26px;height:26px;border-radius:50%;border:2px solid #fff}
+.clhead .cshield{margin-right:2px}

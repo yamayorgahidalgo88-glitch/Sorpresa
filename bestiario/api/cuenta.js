@@ -241,10 +241,10 @@ const OPS = {
   },
   async statGet() { const s = (await store.read('stats/' + weekId() + '.json')) || { uses: {}, wins: {}, games: 0 }; return { ok: true, week: weekId(), ...s }; },
   /* ---------- CLUBES: crear, unirse, invitar amigos; las copas del club = suma de las de sus miembros ---------- */
-  async clubCreate({ name, token, club }) {
+  async clubCreate({ name, token, club, shield }) {
     const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club. Sal primero');
     club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del club debe tener de 3 a 16 letras, números o espacios');
-    const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now() };
+    const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now(), shield: cleanShield(shield) };
     if (!(await store.create(clubPath(club), c))) throw new Err(409, 'Ya existe un club con ese nombre');
     u.club = club; await store.write(pathOf(u.name), u); await idxEdit(a => { if (!a.includes(club)) a.push(club); });
     return { ok: true, club: await clubView(c) };
@@ -257,7 +257,7 @@ const OPS = {
   async clubList({ q }) {
     const idx = (await store.read('clubidx.json')) || { names: [] }, out = [];
     q = keyOf(q || '');
-    for (const n of idx.names.slice(0, 80)) { if (q && !keyOf(n).includes(q)) continue; const c = await store.read(clubPath(n)); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0 }); }
+    for (const n of idx.names.slice(0, 80)) { if (q && !keyOf(n).includes(q)) continue; const c = await store.read(clubPath(n)); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield) }); }
     out.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)); return { ok: true, list: out.slice(0, 30) };
   },
   async clubJoin({ name, token, club }) {
@@ -285,10 +285,18 @@ const OPS = {
     f.clubInv = (f.clubInv || []).filter(i => keyOf(i.club) !== keyOf(u.club)); f.clubInv.unshift({ club: u.club, from: u.name }); f.clubInv = f.clubInv.slice(0, 10);
     await store.write(pathOf(f.name), f); return { ok: true };
   },
+  async clubShield({ name, token, shield }) {   // solo el líder cambia el escudo
+    const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún club');
+    const c = await store.read(clubPath(u.club)); if (!c) throw new Err(404, 'Ese club ya no existe');
+    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder puede cambiar el escudo');
+    c.shield = cleanShield(shield); await store.write(clubPath(c.name), c); return { ok: true, shield: c.shield };
+  },
   async clubInvNo({ name, token, club }) { const u = await auth(name, token); u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(club)); await store.write(pathOf(u.name), u); return { ok: true }; },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
 
+const SHIELD_S = ['escudo', 'redondo', 'hexagono', 'rombo', 'estrella'], SHIELD_C = ['#e03a3a', '#ef8a1c', '#f2c71f', '#3fb950', '#2fb5c9', '#3a6df0', '#8b4be0', '#e04aa8', '#444a5a', '#f2f2f2'], SHIELD_I = ['⚔️', '🐺', '🦁', '🔥', '⭐', '👑', '💎', '🐉', '🌙', '⚡', '🛡️', '💀', '🦅', '🌿'];
+const cleanShield = x => ({ s: SHIELD_S.includes(x && x.s) ? x.s : 'escudo', c: SHIELD_C.includes(x && x.c) ? x.c : '#3a6df0', i: SHIELD_I.includes(x && x.i) ? x.i : '🛡️' });
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,16}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }
@@ -297,7 +305,7 @@ async function clubView(c) {   // miembros con sus copas; la suma se guarda en e
   for (const n of c.members) { const m = await readUser(n); const t = m && m.profile ? +m.profile.trophies || 0 : 0; total += t; members.push({ name: n, trophies: t, avatar: m && m.profile ? m.profile.avatar || '' : '', frame: m && m.profile ? m.profile.frame || '' : '' }); }
   members.sort((a, b) => b.trophies - a.trophies);
   if (c.total !== total) { c.total = total; await store.write(clubPath(c.name), c); }
-  return { name: c.name, owner: c.owner, total, max: CLUB_MAX, members };
+  return { name: c.name, owner: c.owner, total, max: CLUB_MAX, members, shield: cleanShield(c.shield) };
 }
 
 const weekId = () => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
