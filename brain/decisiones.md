@@ -232,3 +232,4 @@
 - 2026-12-08: Súper de Rix: el radio del rugido lo marca un anillo de colmillos 3D (assets/models/rix_colmillo.glb, sacado del 2º modelo de Umbra) que sale del suelo y se hunde (~1,2 s).
 - 2026-12-08: Sombras de Umbra: escalan solo con el nivel de carta (no con las estrellas) y no llevan estrellas encima.
 - 2026-12-08: Umbra: la ronda en que se coloca no genera sombra (sombras = rondas ya luchadas = uc-1). ★2: velocidad x(sombras vivas+1).
+- 2026-12-08: Umbra animada de verdad: cola de 3 huesos (onda fantasma) y 10 huesos de sector para las virutas sueltas (islas de la malla, detectadas en tools/blender/animar.py con weights_i). Animaciones generadas con ondas en umbra_anim.py.

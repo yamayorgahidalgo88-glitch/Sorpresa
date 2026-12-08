@@ -139,7 +139,19 @@ if hasattr(R, 'weights_c') or os.environ.get('DUMP'):   # color de la textura en
         xi = np.clip((uv[:, 0] % 1 * (w_ - 1)).astype(int), 0, w_ - 1); yi = np.clip((uv[:, 1] % 1 * (h_ - 1)).astype(int), 0, h_ - 1)
         VCOL[vi] = px[yi, xi]
     if os.environ.get('DUMP'): np.savez(os.environ['DUMP'], G=G, C=VCOL)
-names, W = R.weights_c(G, VCOL) if hasattr(R, 'weights_c') else R.weights(G)
+LAB = None
+if hasattr(R, 'weights_i'):   # piezas sueltas de la malla (virutas): etiqueta de isla por vértice (se sueldan los vértices duplicados por UV)
+    _, wid = np.unique(np.round(G * 1e4).astype(np.int64), axis=0, return_inverse=True); wid = wid.reshape(-1)
+    par = list(range(wid.max() + 1))
+    def _f(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    for pg in ob.data.polygons:
+        vs = [wid[v] for v in pg.vertices]
+        for v in vs[1:]: par[_f(v)] = _f(vs[0])
+    root_ = np.array([_f(i) for i in range(len(par))]); LAB = root_[wid]
+    print('islas', len(np.unique(LAB)))
+names, W = R.weights_i(G, LAB) if hasattr(R, 'weights_i') else R.weights_c(G, VCOL) if hasattr(R, 'weights_c') else R.weights(G)
 if hasattr(R, 'SPLITS'):
     allm = np.zeros(len(W), bool)
     for bn, msk in MULTI: j = names.index(bn); W[~msk, j] = 0; W[msk] = 0; W[msk, j] = 1; allm |= msk   # el hueso de la pieza solo mueve la pieza
