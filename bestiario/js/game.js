@@ -113,7 +113,7 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 650, atk: 70, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
     atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 650, zarpazo de 70 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 500, disparo de sombra de 70 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
-    abilName: 'Sombras', desc: 'No tiene súper. Cada ronda que sigue en la partida acumula una sombra (en la ronda 4, si está desde el principio, tiene 4). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con su nivel y estrellas.',
+    abilName: 'Sombras', desc: 'No tiene súper. Cada ronda que sigue en la partida acumula una sombra (en la ronda 4, si está desde el principio, tiene 4). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con el nivel de carta de Umbra (no con sus estrellas).',
     lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Se mueve tantas veces más rápido como sombras vivas tenga (4 sombras = x4; baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
@@ -3968,14 +3968,14 @@ let _auraTex = null;
 // UMBRA: sombras (clones grises) que salen al empezar cada ronda, una por cada ronda que lleva en la partida
 function umbraShadows(u) {
   const front = u.team === 'p' ? [2, 3] : [4, 5], back = u.team === 'p' ? [0, 1] : [6, 7];
-  const kHp = u.maxHp / (u.um ? 500 : 650), kAtk = u.atk / 70;   // mejoran igual que Umbra (nivel de carta, estrellas, reglas)
+  const lm = LVL_MULT[u.level] || 1, kHp = u.maxHp / ((u.um ? 500 : 650) * lm), kAtk = u.atk / (70 * lm);   // mejoran con el nivel de carta de Umbra, NO con sus estrellas
   for (let i = 0; i < u.uc; i++) {
     const sniper = Math.random() < .5, rows = sniper ? back : front;
     let free = []; for (const r of rows) for (let c = 0; c < COLS; c++) if (!occ.has(key(c, r))) free.push({ c, r });
     if (!free.length) for (let r = 0; r < ROWS; r++) if (isZone(u.team, r)) for (let c = 0; c < COLS; c++) if (!occ.has(key(c, r))) free.push({ c, r });
     if (!free.length) break;
-    const s = pick(free), d = createUnit(sniper ? 'sombraT' : 'sombra', u.team, s.c, s.r, u.level);
-    d.summon = true; d.usrc = u; d.maxHp = d.hp = Math.round(d.def.hp * kHp); d.atk = Math.round(d.def.atk * kAtk); d.cd = rand(.3, .8); setOcc(d, s.c, s.r);
+    const s = pick(free), d = createUnit(sniper ? 'sombraT' : 'sombra', u.team, s.c, s.r, 1);
+    d.summon = true; d.usrc = u; d.lbl.st.style.display = 'none';   // sin estrellas encima d.maxHp = d.hp = Math.round(d.def.hp * kHp); d.atk = Math.round(d.def.atk * kAtk); d.cd = rand(.3, .8); setOcc(d, s.c, s.r);
     vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '150,150,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .4, '#8d8d9e', 16, { spd: 2, up: 1.8 });
   }
 }

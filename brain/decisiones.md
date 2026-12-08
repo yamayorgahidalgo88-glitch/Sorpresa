@@ -230,3 +230,4 @@
 - Revisión 2026-12-07: 60 combates al azar (6 vs 6, ★ y niveles aleatorios), 6027 ataques: 0 en diagonal y ningún personaje bloqueado. Corregida la descripción de Mory (decía 'o en diagonal').
 - 2026-12-08: Nuevo personaje Umbra (umbra), coste 3, trío Los Ecos (elegido por mí: sombras/espíritus, con Orión). Dos modos (u.um: 0 cuerpo a cuerpo, 1 francotirador; botones 🐾/mira en la ficha solo en colocación). Sombras = invocaciones sombra/sombraT (u.usrc), u.uc = rondas acumuladas (se suma en startFight, viaja en la lista PvP y en las repeticiones). Sin brillo verde de invocación. Modelo de relieve del Drive; el otro (plano) solo se usó para sacar un colmillo.
 - 2026-12-08: Súper de Rix: el radio del rugido lo marca un anillo de colmillos 3D (assets/models/rix_colmillo.glb, sacado del 2º modelo de Umbra) que sale del suelo y se hunde (~1,2 s).
+- 2026-12-08: Sombras de Umbra: escalan solo con el nivel de carta (no con las estrellas) y no llevan estrellas encima.
