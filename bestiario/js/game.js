@@ -1,4 +1,4 @@
-import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208f';
+import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2585,8 +2585,8 @@ function openLeagues() {
 }
 // PASE DE TEMPORADA: 30 niveles, 100 XP cada uno. Gratis para todos; el Élite (1000 monedas) añade más premios
 const PASS_LV = 30, PASS_STEP = 100, PASS_PRICE = 1000, PASS_XP = { win: 30, loss: 10, mis: 50, wmis: 100 };
-// gratis: 10 monedas cada nivel y cada 5 niveles un sobre, alternando «al azar» y «mínimo azul»
-const passFree = L => L % 5 === 0 ? { c: 10, box: L % 10 === 5 ? 'rand' : 'min:azul' } : { c: 10 };
+// gratis: 10 monedas por nivel; en el 3 y luego cada 5 niveles (8, 13, 18…) un sobre en lugar de las monedas, alternando «al azar» y «mínimo azul»
+const passFree = L => L % 5 === 3 ? { box: (L - 3) / 5 % 2 === 0 ? 'rand' : 'min:azul' } : { c: 10 };   // niveles 3, 8, 13…: solo sobre, sin monedas
 // élite: cada 5 niveles alterna «mínimo azul» y «mínimo rojo»; el 30, mínimo dorado (90 % dorado, 10 % arcoíris) + marco Élite
 const passElite = L => L === 30 ? { c: 60, box: 'min:dorada', sf: 'p-elite' } : L % 5 === 0 ? { c: 60, box: L % 10 === 5 ? 'min:azul' : 'min:roja', ...(L === 15 ? { sf: 'p-temp' } : {}) } : { c: 60 };
 const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).reduce((a, b) => a + b, 0), passBoxes = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).box ? 1 : 0).reduce((a, b) => a + b, 0);
