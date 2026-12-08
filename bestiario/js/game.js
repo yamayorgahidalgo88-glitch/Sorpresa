@@ -113,8 +113,8 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 650, atk: 70, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
     atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 650, zarpazo de 70 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 500, disparo de sombra de 70 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
-    abilName: 'Sombras', desc: 'No tiene súper. Cada ronda que sigue en la partida acumula una sombra (en la ronda 4, si está desde el principio, tiene 4). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con el nivel de carta de Umbra (no con sus estrellas).',
-    lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Se mueve tantas veces más rápido como sombras vivas tenga (4 sombras = x4; baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
+    abilName: 'Sombras', desc: 'No tiene súper. Por cada ronda que ya ha luchado acumula una sombra (la ronda en que lo colocas no cuenta: si está desde la ronda 1, en la 2 sale 1 sombra y en la 4 salen 3). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con el nivel de carta de Umbra (no con sus estrellas).',
+    lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Velocidad según sombras vivas: 1 = x2, 2 = x3, 3 = x4, 4 = x5 (baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
@@ -3081,7 +3081,7 @@ function beginCombat0() {
     else if (u.type === 'denton') { u.hold = .8; schedule(.15, () => windShark(u)); }
     else if (u.type === 'bushi' && L >= 3) { u.hold = .7; schedule(.15, () => jadeWave(u)); }
     else if (u.type === 'ayew') { u.setNext = true; u.hold = .6; schedule(.15, () => serveBalls(u)); }
-    else if (u.type === 'umbra' && u.uc > 0) umbraShadows(u);
+    else if (u.type === 'umbra' && u.uc > 1) umbraShadows(u);   // u.uc cuenta también la ronda actual: sombras = rondas ya luchadas
     else if (u.type === 'paira') { u.batAs = (L >= 3 ? PAIRA_MIN : u.def.as) * PACE; u.as = u.batAs; u.batSide = -1; u.hold = .3; schedule(.1, () => paireSlide(u)); }
   }
   if (G.rule === 'supercarga') for (const u of units) u.energy = 100;
@@ -3969,7 +3969,7 @@ let _auraTex = null;
 function umbraShadows(u) {
   const front = u.team === 'p' ? [2, 3] : [4, 5], back = u.team === 'p' ? [0, 1] : [6, 7];
   const lm = LVL_MULT[u.level] || 1, kHp = u.maxHp / ((u.um ? 500 : 650) * lm), kAtk = u.atk / (70 * lm);   // mejoran con el nivel de carta de Umbra, NO con sus estrellas
-  for (let i = 0; i < u.uc; i++) {
+  for (let i = 0; i < u.uc - 1; i++) {
     const sniper = Math.random() < .5, rows = sniper ? back : front;
     let free = []; for (const r of rows) for (let c = 0; c < COLS; c++) if (!occ.has(key(c, r))) free.push({ c, r });
     if (!free.length) for (let r = 0; r < ROWS; r++) if (isZone(u.team, r)) for (let c = 0; c < COLS; c++) if (!occ.has(key(c, r))) free.push({ c, r });
@@ -3981,7 +3981,7 @@ function umbraShadows(u) {
 }
 function umbraSpeed(u) {
   let n = 0; for (const v of units) if (v.usrc === u && v.alive) n++;
-  const k = n < 1 ? 1 : u.level >= 2 ? Math.max(2, n) : 2;   // ★1: x2 con alguna sombra · ★2: x nº de sombras vivas
+  const k = n < 1 ? 1 : u.level >= 2 ? n + 1 : 2;   // ★1: x2 con alguna sombra · ★2: x(sombras vivas + 1): 1→x2, 2→x3, 3→x4, 4→x5
   u.ms = u.def.ms * MOVE_PACE / k;
 }
 function umbraAtk(u, t) {

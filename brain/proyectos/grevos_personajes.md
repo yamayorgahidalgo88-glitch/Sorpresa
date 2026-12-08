@@ -167,6 +167,6 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 ## Umbra — coste 3, vida 650 (500 francotirador), valoración: Fuerte (a partir de la ronda 3)
 - Básico: dos modos (se cambia en su ficha solo durante la colocación; empieza siempre en cuerpo a cuerpo). Cuerpo a cuerpo 🐾: zarpazo 70, alcance 1, cada 1,2 s. Francotirador ⌖: disparo de sombra 70, alcance 4 (línea recta), cada 1,4 s.
 - Súper: no tiene.
-- Habilidad: Sí. Sombras: cada ronda que sigue en la partida acumula una (ronda 4 desde el principio = 4). Al empezar la ronda salen todas, grises y de tipo al azar: cuerpo a cuerpo (150 vida, 50 daño, 1,2 s, alcance 1, en las 2 filas de delante) o francotirador (100, 30, 1,2 s, alcance 4, en las 2 de atrás). Escalan solo con el nivel de carta (no con las estrellas); sin estrellas encima.
-- Niveles: N1 con alguna sombra se mueve x2. | N2 se mueve x nº de sombras vivas. | N3 cuando muere una sombra, su siguiente ataque hace +30.
+- Habilidad: Sí. Sombras: una por cada ronda ya luchada (la ronda en que se coloca no cuenta: desde ronda 1 → 1 sombra en la 2, 3 en la 4). Al empezar la ronda salen todas, grises y de tipo al azar: cuerpo a cuerpo (150 vida, 50 daño, 1,2 s, alcance 1, en las 2 filas de delante) o francotirador (100, 30, 1,2 s, alcance 4, en las 2 de atrás). Escalan solo con el nivel de carta (no con las estrellas); sin estrellas encima.
+- Niveles: N1 con alguna sombra se mueve x2. | N2 velocidad x(sombras vivas + 1): 1→x2, 2→x3, 3→x4, 4→x5. | N3 cuando muere una sombra, su siguiente ataque hace +30.
 - Notas: Trío Los Ecos (con Orión). Modelo de Drive (el de relieve): umbra_anim.glb (rig tools/blender/umbra_rig.py + umbra_anim.py); las sombras usan el mismo modelo en gris.
