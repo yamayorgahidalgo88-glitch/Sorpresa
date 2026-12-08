@@ -163,3 +163,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Niveles: N1 Desbloquea el súper. | N2 Recarga 0,5 s (hasta 3 balones), 40 por balón, súper con 6 balones (120). | N3 El balón de fuego hace 240.
 - Notas: Trío Los del Último Minuto (con Paira y Ayew). Modelo de Drive: cuerpo + balón (istian_balon) + canasta (istian_canasta). Maestría «En tu cara».
 - Por qué la valoración: llega a cualquiera, pero el balón tarda y no elige al más débil.
+
+## Umbra — coste 3, vida 650 (500 francotirador), valoración: Fuerte (a partir de la ronda 3)
+- Básico: dos modos (se cambia en su ficha solo durante la colocación; empieza siempre en cuerpo a cuerpo). Cuerpo a cuerpo 🐾: zarpazo 70, alcance 1, cada 1,2 s. Francotirador ⌖: disparo de sombra 70, alcance 4 (línea recta), cada 1,4 s.
+- Súper: no tiene.
+- Habilidad: Sí. Sombras: cada ronda que sigue en la partida acumula una (ronda 4 desde el principio = 4). Al empezar la ronda salen todas, grises y de tipo al azar: cuerpo a cuerpo (150 vida, 50 daño, 1,2 s, alcance 1, en las 2 filas de delante) o francotirador (100, 30, 1,2 s, alcance 4, en las 2 de atrás). Escalan con nivel de carta y estrellas.
+- Niveles: N1 con alguna sombra se mueve x2. | N2 se mueve x nº de sombras vivas. | N3 cuando muere una sombra, su siguiente ataque hace +30.
+- Notas: Trío Los Ecos (con Orión). Modelo de Drive (el de relieve): umbra_anim.glb (rig tools/blender/umbra_rig.py + umbra_anim.py); las sombras usan el mismo modelo en gris.

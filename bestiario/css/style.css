@@ -1156,3 +1156,8 @@ body.watching #panel{display:none}
 #detail.hasbg::before{background:var(--dcol);filter:none;inset:0}
 #viewer.hasbg .plat{opacity:.55}
 #viewer.hasbg .tip{text-shadow:0 1px 3px #000,0 0 6px #000;padding-bottom:4px}
+/* Umbra: cambiar de modo en su ficha (solo colocando) */
+.umode{display:flex;gap:8px;margin:10px 0 2px}
+.umode button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border-radius:14px;border:2px solid #d9c8a0;background:#fff7e3;color:#5b4a2c;font:inherit;font-weight:800;font-size:20px;cursor:pointer}
+.umode button span{font-size:12px}
+.umode button.on{background:#5b4f8a;border-color:#3b3266;color:#fff;box-shadow:0 3px 0 #2c2550}

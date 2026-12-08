@@ -1,4 +1,4 @@
-import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261204y';
+import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -111,8 +111,15 @@ const CHARS = {
     abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Istian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (210).',
     lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 210).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 40. El súper se carga con 6 balones (triple: 120).', 'El balón de fuego del súper hace 240.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 650, atk: 70, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
+    atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 650, zarpazo de 70 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 500, disparo de sombra de 70 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
+    abilName: 'Sombras', desc: 'No tiene súper. Cada ronda que sigue en la partida acumula una sombra (en la ronda 4, si está desde el principio, tiene 4). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con su nivel y estrellas.',
+    lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Se mueve tantas veces más rápido como sombras vivas tenga (4 sombras = x4; baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
+  sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
+  sombraT: { name: 'Sombra francotiradora', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 100, atk: 30, range: 4, ortho: true, as: 1.2, ms: 0.7, abil: 'none', proj: '#b9b9c8' },
   reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 50, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
 };
 const PROJ = {
@@ -121,6 +128,7 @@ const PROJ = {
   denton: { kind: 'shark', color: '#6fe8ff', size: .12, arc: .02, speed: 4.5 },
   pomona: { kind: 'apple', color: '#ffc54a', size: .1, arc: .45, speed: 6.5 },
   kairo: { kind: 'disc', color: '#ffb43a', size: .1, arc: .05, speed: 6, low: true },   // sale del suelo, bajo él
+  sombraT: { color: '#c4c4d2', size: .08, arc: .08, speed: 8 },
 };
 const HIT_COLOR = { bolab: '#ff8a2a', rogue: '#45f5cf', gloop: '#b6ff2e', bushi: '#5dffb0' };
 const VIEW_NAMES = { pose: 'Pose', left: 'Lateral izquierda', right: 'Lateral derecha', iso: 'Isométrica', front: 'Frente', q: '3/4', bq: '3/4 espalda', side: 'Perfil', back: 'Espalda', top: 'Arriba', top2: 'Arriba 2', bottom: 'Abajo', fronttop: 'Abajo frente', frontbottom: 'Abajo frente' };
@@ -131,7 +139,7 @@ const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny']], ['Los de las Profundidades', '#8e5cd9', ['jaspe']],
-  ['Los Ecos', '#3b3f6e', ['orion']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
+  ['Los Ecos', '#3b3f6e', ['orion', 'umbra']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -422,8 +430,9 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
     if (tm === 'p') tex = activeSkinTex(type);
     else { G.aiSkin = G.aiSkin || {}; if (!(type in G.aiSkin)) { const o = [null, ...(SKINS[type] || []).map(k => k.tex)]; G.aiSkin[type] = o[Math.floor(Math.random() * o.length)]; } tex = G.aiSkin[type]; }
   }
-  if (o.cardLv) u.cardLv = o.cardLv; if (o.opp) u.opp = true; u.tex = tex;
+  if (o.cardLv) u.cardLv = o.cardLv; if (o.opp) u.opp = true; u.tex = tex; if (o.um) u.um = o.um; if (o.uc) u.uc = o.uc;   // Umbra: modo (1 = francotirador) y sombras acumuladas
   u.rig = createCharacter(type, tex); B3.scene.add(u.rig.root);
+  if (type === 'rix') createProp('rix_colmillo', 1);   // precarga los colmillos de su súper
   u.lbl = makeLabel(u); units.push(u); stats(u);
   burstAt(u.gx, u.gy, .2, '#ffffff', 10, { spd: 1.5, up: 1.6, size: .06 });
   return u;
@@ -445,6 +454,7 @@ function stats(u) {
   if (u.boss) u.maxHp = Math.round(u.maxHp * BOSS_HP_X);   // el jefe: nivel de carta 100 y el triple de vida
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
+  if (u.type === 'umbra' && u.um) { u.maxHp = Math.round(u.maxHp * 500 / 650); u.range = G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0); u.as = u.baseAs = 1.4 * PACE; }   // Umbra francotirador
   if (G.state !== 'fight') u.hp = u.maxHp;
 }
 
@@ -2077,13 +2087,16 @@ function openInfo(type, u = null, lvOver = 0) {
     <div class="iname">${d.name}</div>
     <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span>${u ? `<span>${u.team === 'p' ? 'Tuyo' : 'Rival'}</span>` : ''}</div>
     <div class="istars">${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div></div></div>
-    <div class="istats"><div>Vida<b>${u ? u.maxHp : Math.round(d.hp * m)}</b></div><div>Ataque<b>${u ? u.atk : Math.round(d.atk * m)}</b></div><div>Alcance<b>${rangeTxt(d, rangeOf(type, lvl))}</b></div><div>Ritmo<b>${paceTxt(d)}</b></div></div>
+    <div class="istats"><div>Vida<b>${u ? u.maxHp : Math.round(d.hp * m)}</b></div><div>Ataque<b>${u ? u.atk : Math.round(d.atk * m)}</b></div><div>Alcance<b>${rangeTxt(d, u ? u.range : rangeOf(type, lvl))}</b></div><div>Ritmo<b>${u && type === 'umbra' ? +u.as.toFixed(2) + 's' : paceTxt(d)}</b></div></div>
     <p class="idesc"><b>${d.abilName}</b> · ${d.desc}</p>${d.lv ? `<div class="ilv">${d.lv.map((x, i) => `<p class="${i < lvl ? 'on' : ''}"><b>${'★'.repeat(i + 1)}</b>${x}</p>`).join('')}</div>` : ''}<div class="ibtns">`;
+  if (u && type === 'umbra' && u.team === 'p' && G.state === 'plan' && !u.opp) html = html.replace('<div class="ibtns">', `<div class="umode"><button class="${u.um ? '' : 'on'}" data-m="0">🐾<span>Cuerpo a cuerpo</span></button><button class="${u.um ? 'on' : ''}" data-m="1">${SCOPE_SVG}<span>Francotirador</span></button></div><div class="ibtns">`);
   if (u && u.team === 'p' && G.state === 'plan') html += `<button class="btn red" id="iSell">Vender +${sellValue(u)}</button>`;
   html += '<button class="btn gray" id="iClose">Cerrar</button></div>';
   $('#sheet').innerHTML = html; $('#info').classList.remove('hide');
   $('#iClose').onclick = closeInfo; if ($('#iSell')) $('#iSell').onclick = () => sell(u);
+  document.querySelectorAll('#sheet .umode button').forEach(b => b.onclick = () => { if (G.state !== 'plan') return; u.um = +b.dataset.m; stats(u); sfx.click && sfx.click(); openInfo(type, u); });
 }
+const SCOPE_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>';
 function shopInfo(i) { const t = G.shop[i], ex = bestUpgrade('p', t); openInfo(t, null, ex ? Math.min(3, ex.level + 1) : 1); }
 function closeInfo() { $('#info').classList.add('hide'); }
 $('#info').addEventListener('pointerdown', e => { if (e.target.id === 'info') closeInfo(); });
@@ -2352,7 +2365,7 @@ async function friendlyJoin(code) {
 }
 function pvpReady() {
   G.state = 'waiting'; renderHud();
-  const list = team('p').filter(u => !u.summon).map(u => ({ t: u.type, l: u.level, c: u.hc, r: u.hr, lv: (COLLECTION[u.type] || {}).level || 1, tex: activeSkinTex(u.type) }));
+  const list = team('p').filter(u => !u.summon).map(u => ({ t: u.type, l: u.level, c: u.hc, r: u.hr, lv: (COLLECTION[u.type] || {}).level || 1, tex: activeSkinTex(u.type), um: u.um || 0, uc: u.uc || 0 }));
   NET.my = { round: G.round, list }; netSend({ t: 'ready', round: G.round, list });
   hint('Esperando a ' + (NET.oppName || 'tu amigo') + '…'); pvpTry();
 }
@@ -2360,10 +2373,10 @@ function pvpTry() {
   if (!NET.my || !NET.opp || NET.my.round !== NET.opp.round) return;
   const opp = NET.opp.list; NET.my = NET.opp = null;
   G.lastE = opp.map(o => ({ type: o.t, level: o.l, hc: COLS - 1 - o.c, hr: ROWS - 1 - o.r }));   // botón 👁: colocación del rival en esta ronda (vista desde tu lado)
-  if (NET.host) for (const o of opp) createUnit(o.t, 'e', COLS - 1 - o.c, ROWS - 1 - o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true });
+  if (NET.host) for (const o of opp) createUnit(o.t, 'e', COLS - 1 - o.c, ROWS - 1 - o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true, um: o.um, uc: o.uc });
   else {
     for (const u of team('p')) { u.cardLv = (COLLECTION[u.type] || {}).level || 1; u.team = 'e'; u.hc = COLS - 1 - u.hc; u.hr = ROWS - 1 - u.hr; Object.assign(u, { c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5 }); stats(u); }
-    for (const o of opp) createUnit(o.t, 'p', o.c, o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true });
+    for (const o of opp) createUnit(o.t, 'p', o.c, o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true, um: o.um, uc: o.uc });
     setMirror(true);
   }
   units.sort((a, b) => (a.team === b.team ? 0 : a.team === 'p' ? -1 : 1) || a.hr - b.hr || a.hc - b.hc);
@@ -2436,7 +2449,7 @@ function watchNext() {
   W.busy = true; W.i++;
   for (const u of units.slice()) removeUnit(u);
   setMirror(!!r.mirror);
-  for (const o of r.units) { const u = createUnit(o.t, o.tm, o.c, o.r, o.l, { tex: o.tex, cardLv: o.cl }); if (o.b) { u.boss = true; stats(u); } u.maxHp = u.hp = o.hp; u.atk = o.atk; }
+  for (const o of r.units) { const u = createUnit(o.t, o.tm, o.c, o.r, o.l, { tex: o.tex, cardLv: o.cl, um: o.um, uc: o.uc }); if (o.b) { u.boss = true; stats(u); } u.maxHp = u.hp = o.hp; u.atk = o.atk; }
   G.round = r.round; G.rseed = r.seed; simRng = mulberry(r.seed); G.ownRng = false; G.state = 'prefight';
   banner('Ronda ' + r.round); sfx.round();
   later(1000, () => { G.state = 'plan'; beginCombat(); });
@@ -3039,7 +3052,7 @@ function planTick(dt) {
 function startFight() {
   if (G.state !== 'plan') return;
   if (G.round === 1 && !team('p').length) { sfx.no(); hint('Coloca al menos un personaje para poder luchar'); return; }
-  closeInfo(); G.state = 'prefight'; (G.used = G.used || new Set()); team('p').forEach(u => { if (!u.summon) G.used.add(u.type); }); if (NET.on) return pvpReady(); if (!G.boss) { aiPlan(); aiArrange(G.seenP || []); } showEnemies();
+  closeInfo(); G.state = 'prefight'; (G.used = G.used || new Set()); team('p').forEach(u => { if (!u.summon) G.used.add(u.type); }); umbraCount('p'); if (NET.on) return pvpReady(); if (!G.boss) { aiPlan(); aiArrange(G.seenP || []); } umbraCount('e'); showEnemies();
   G.seenP = team('p').map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // lo que verá el rival en la ronda siguiente
   G.lastE = team('e').filter(u => !u.summon).map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // botón 👁: lo que hizo el rival
   renderHud();
@@ -3048,10 +3061,11 @@ function startFight() {
 }
 function beginCombat() {
   if (!simRng) { G.rseed = (Math.random() * 2147483647) | 0; simRng = mulberry(G.rseed); G.ownRng = true; }   // cada ronda con su semilla: así se puede repetir igual
-  const snap = { round: G.round, seed: G.rseed, mirror: MIRROR, units: units.filter(u => !u.summon && CHARS[u.type]).map(u => ({ t: u.type, tm: u.team, l: u.level, c: u.hc, r: u.hr, cl: u.cardLv, hp: u.maxHp, atk: u.atk, tex: u.tex || null, b: u.boss ? 1 : 0 })) };
+  const snap = { round: G.round, seed: G.rseed, mirror: MIRROR, units: units.filter(u => !u.summon && CHARS[u.type]).map(u => ({ t: u.type, tm: u.team, l: u.level, c: u.hc, r: u.hr, cl: u.cardLv, hp: u.maxHp, atk: u.atk, tex: u.tex || null, b: u.boss ? 1 : 0, um: u.um || 0, uc: u.uc || 0 })) };
   if (!G.watch) { (G.rec = G.rec || []).push(snap); if (NET.on && NET.host) specSend({ t: 'specRound', ...snap, mirror: false }); }
   return withSimRng(beginCombat0);
 }
+function umbraCount(tm) { for (const u of team(tm)) if (u.type === 'umbra' && !u.summon && !u.opp) u.uc = (u.uc || 0) + 1; }
 function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = false; u.rig.root.visible = true; } }
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
@@ -3067,9 +3081,11 @@ function beginCombat0() {
     else if (u.type === 'denton') { u.hold = .8; schedule(.15, () => windShark(u)); }
     else if (u.type === 'bushi' && L >= 3) { u.hold = .7; schedule(.15, () => jadeWave(u)); }
     else if (u.type === 'ayew') { u.setNext = true; u.hold = .6; schedule(.15, () => serveBalls(u)); }
+    else if (u.type === 'umbra' && u.uc > 0) umbraShadows(u);
     else if (u.type === 'paira') { u.batAs = (L >= 3 ? PAIRA_MIN : u.def.as) * PACE; u.as = u.batAs; u.batSide = -1; u.hold = .3; schedule(.1, () => paireSlide(u)); }
   }
   if (G.rule === 'supercarga') for (const u of units) u.energy = 100;
+  for (const u of units) if (u.type === 'umbra') u.ubonus = 0;
   G.state = 'fight'; renderHud();
 }
 // se mueven SOLO en vertical y horizontal, de casilla en casilla (nunca en diagonal)
@@ -3136,6 +3152,7 @@ function updateUnit(u, dt) {
   u.cd -= dt;
   if (u.type === 'rix') return rixUpdate(u, dt);
   if (u.type === 'istian') return istianUpdate(u, dt);
+  if (u.type === 'umbra') umbraSpeed(u);
   if (u.type === 'clomny') clomnyTick(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
@@ -3240,7 +3257,7 @@ function drawDeer(r, run) {
 }
 function drawSummons(time) {
   for (const u of units) {
-    if (!u.summon || u.dying >= 1) continue;
+    if (!u.summon || u.usrc || u.dying >= 1) continue;   // las sombras de Umbra: sin el brillo verde de los renos
     const [x, y] = gridToScreen(u.gx + u.lx, u.gy + u.ly), tw = tileW(u.gy), r = tw * .2 * (u.pop > 0 ? Math.min(1, u.pop) : 1);
     const dir = u.faceT ? (gridToScreen(u.faceT.gx, u.faceT.gy)[0] >= x ? 1 : -1) : 1;
     fx.save(); fx.translate(x, y - tw * .3 + Math.sin(time * 5 + u.id) * tw * .03); fx.globalAlpha = u.dying > 0 ? 1 - u.dying : (u.flash > 0 ? 1 : .92);
@@ -3809,6 +3826,7 @@ function attack(u, t) {
   if (u.type === 'sevora') return vineBite(u, t);
   if (u.type === 'osko') return bone(u, t);
   if (u.type === 'fix') return fixBasic(u, t, fixKind(u.level), u.atk);
+  if (u.type === 'umbra') return umbraAtk(u, t);
   if (u.range <= 1 || u.def.melee) {
     u.lunge = .42; u.lungeAmp = 0;
     if (u.type === 'peipo') { sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: .14 })); schedule(.16, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: .14, flip: 1 })); }
@@ -3926,6 +3944,7 @@ function doSuper(u, t, cp = null) {
     // Rugido de Rexy: los rivales cercanos tardan 1 s más en recargar sus básicos durante 3 s
     const rad = L >= 3 ? 2 : 1; sfx.boom(); shake = Math.max(shake, 5);
     fxs.push({ gx: u.gx, gy: u.gy, r: rad + .5, color: '#c9a8ff', t: 0, dur: .6 }); fxs.push({ gx: u.gx, gy: u.gy, r: rad + .2, color: '#ffffff', t: 0, dur: .45 });
+    rixFangs(u, rad + .5);
     for (const v of enemiesOf(u)) if (Math.max(Math.abs(v.c - u.c), Math.abs(v.r - u.r)) <= rad) { v.roared = 3 * P; v.cd += 1; floatText(v, '¡Lento!', 'sup'); burstAt(v.gx, v.gy, .5, '#c9a8ff', 8, { spd: 1, up: 1.5 }); }
   } else if (T === 'kairo') {
     // Puño del templo: abre los ojos con un aura amarilla; bajo el rival más cercano (a cualquier distancia) sale el círculo sagrado
@@ -3946,6 +3965,53 @@ function doSuper(u, t, cp = null) {
 // círculo sagrado que cubre 2×2 casillas, centrado en la esquina (cx, cy); a los 0,3 s sale el puño (modelo 3D) y golpea a los que sigan dentro
 setTimeout(() => { try { createProp('kairo_puno', 1); } catch (e) { } }, 3000);   // precarga el puño (si no, el primer súper sale tarde o sin puño)
 let _auraTex = null;
+// UMBRA: sombras (clones grises) que salen al empezar cada ronda, una por cada ronda que lleva en la partida
+function umbraShadows(u) {
+  const front = u.team === 'p' ? [2, 3] : [4, 5], back = u.team === 'p' ? [0, 1] : [6, 7];
+  const kHp = u.maxHp / (u.um ? 500 : 650), kAtk = u.atk / 70;   // mejoran igual que Umbra (nivel de carta, estrellas, reglas)
+  for (let i = 0; i < u.uc; i++) {
+    const sniper = Math.random() < .5, rows = sniper ? back : front;
+    let free = []; for (const r of rows) for (let c = 0; c < COLS; c++) if (!occ.has(key(c, r))) free.push({ c, r });
+    if (!free.length) for (let r = 0; r < ROWS; r++) if (isZone(u.team, r)) for (let c = 0; c < COLS; c++) if (!occ.has(key(c, r))) free.push({ c, r });
+    if (!free.length) break;
+    const s = pick(free), d = createUnit(sniper ? 'sombraT' : 'sombra', u.team, s.c, s.r, u.level);
+    d.summon = true; d.usrc = u; d.maxHp = d.hp = Math.round(d.def.hp * kHp); d.atk = Math.round(d.def.atk * kAtk); d.cd = rand(.3, .8); setOcc(d, s.c, s.r);
+    vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '150,150,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .4, '#8d8d9e', 16, { spd: 2, up: 1.8 });
+  }
+}
+function umbraSpeed(u) {
+  let n = 0; for (const v of units) if (v.usrc === u && v.alive) n++;
+  const k = n < 1 ? 1 : u.level >= 2 ? Math.max(2, n) : 2;   // ★1: x2 con alguna sombra · ★2: x nº de sombras vivas
+  u.ms = u.def.ms * MOVE_PACE / k;
+}
+function umbraAtk(u, t) {
+  const bonus = u.ubonus || 0; u.ubonus = 0; if (bonus) floatText(u, '¡+' + bonus + '!', 'sup');
+  if (u.range <= 1) {
+    u.lunge = .42; u.lungeAmp = 0; sfx.slash();
+    schedule(.12, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '170,150,230', dur: .2 }));
+    schedule(.19, () => { if (u.alive) { damage(t, basicDmg(u) + bonus, u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#8f7dd6', 8, { glow: true, spd: 1.2 }); } });
+  } else schedule(.17, () => {
+    if (!u.alive) return; sfx.shoot();
+    shoot(u, t, { color: '#7b68c8', size: .11, arc: .1, speed: 8, onHit: () => { damage(t, u.atk + bonus, u); burstAt(t.gx, t.gy, .5, '#8f7dd6', 8, { glow: true, spd: 1.2 }); } });
+  });
+}
+// súper de Rix: un círculo de colmillos (rix_colmillo.glb) sale del suelo alrededor de él, del tamaño del radio del rugido
+function rixFangs(u, R) {
+  const g = new THREE.Group(), n = Math.round(R * 5.5), cx = u.gx, cy = u.gy; g.position.set(cx - 2.5, 0, 4 - cy); B3.scene.add(g);
+  const fangs = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a), f = createProp('rix_colmillo', .75, false);
+    f.position.set(dx * R, 0, dz * R); f.rotation.order = 'YXZ'; f.rotation.y = Math.atan2(dx, dz); f.rotation.x = .18; f.scale.set(1, .01, 1); g.add(f); fangs.push(f);
+  }
+  g.userData.dispose = () => fangs.forEach(f => f.userData.dispose && f.userData.dispose());
+  sim.proj.push({ free: true, quiet: true, kind: 'fangs', mesh: g, color: '#c9a8ff', size: .05, x: cx, y: cy, h: .1, tt: 0,
+    upd(p, dt) {
+      p.tt += dt; const t = p.tt;
+      const up = t < .16 ? Math.max(.01, 1 - Math.pow(1 - t / .16, 3)) * 1.15 : t < .26 ? 1.15 - (t - .16) / .1 * .15 : 1, out = t > .95 ? Math.max(.01, 1 - (t - .95) / .25) : 1;
+      for (const f of fangs) { f.scale.set(1, up * out, 1); if (!f.userData.tinted && f.children[0]) { f.userData.tinted = true; f.children[0].material.color.setRGB(.85, .7, .58); } }
+      if (t >= 1.2) { p.done = true; dropMesh(p); }
+    } });
+}
 function kairoAura(u, dur) {
   if (!_auraTex) { _auraTex = new THREE.TextureLoader().load('assets/fx/aura.webp'); _auraTex.colorSpace = THREE.SRGBColorSpace; }
   const mat = new THREE.SpriteMaterial({ map: _auraTex, transparent: true, depthWrite: false, opacity: 0 });   // mezcla normal: se ve también sobre suelos claros
@@ -4271,6 +4337,7 @@ function die(t) {
   t.alive = false; t.hp = 0; t.dying = .0001;
   if (!t.summon && G.state === 'fight' && t.team !== myTm()) missionEvent('kill', 1);
   if (occ.get(t.occKey) === t) occ.delete(t.occKey);
+  if (t.usrc && t.usrc.alive && t.usrc.level >= 3) { t.usrc.ubonus = (t.usrc.ubonus || 0) + 30; floatText(t.usrc, '+30', 'sup'); }
   burstAt(t.gx, t.gy, .5, '#ffffff', 16, { spd: 2, up: 2.2, size: .09 });
   burstAt(t.gx, t.gy, .5, t.team === 'p' ? '#3d8bfd' : '#ff4d5e', 8, { spd: 2, up: 2, glow: true });
   sfx.die();
