@@ -1091,7 +1091,7 @@ body.watching #panel{display:none}
 .lgic{font-size:30px}.lgrow small{display:block;font-size:12px;opacity:.85}
 .passbox .mdbox,.lgbox .mdbox{max-height:90vh;overflow:auto}
 .psbar{height:12px;border-radius:8px;background:rgba(0,0,0,.35);overflow:hidden;border:2px solid var(--ink);flex:none}.psbar i{display:block;height:100%;background:linear-gradient(90deg,#ffcf4a,#ff8a12)}
-.pshead,.psrow{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;align-items:center}
+.pshead,.psrow{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:center}
 .pshead{font-size:12px;opacity:.8;text-align:center}
 .pslist{display:flex;flex-direction:column;gap:5px}
 .psrow b{text-align:center;font-size:16px;opacity:.6}.psrow.reached b{opacity:1;color:#ffd84a}
@@ -1181,3 +1181,11 @@ body.watching #panel{display:none}
 #mdGrid .mdtile span{grid-row:1 / span 2;font-size:30px;width:42px;text-align:center}
 #mdGrid .mdtile b{font-size:17px;text-align:left}
 #mdGrid .mdtile .mdsub{margin-top:2px;font-size:12px;line-height:1.2;color:#d8d4f5;font-weight:600;text-align:left;font-family:system-ui,sans-serif}
+
+.misrow.mega{border:2px solid #ffd23f;background:linear-gradient(#5a3f12,#3a2a0c);box-shadow:0 0 14px rgba(255,210,63,.45)}
+.mistx small .pcoin{height:1em;vertical-align:-2px}
+
+.clhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.28);margin-bottom:6px}
+.clhead b{font-size:22px}.clhead span{font-size:20px;color:#ffd84a}.clhead small{width:100%;opacity:.75}
+.clnew{display:flex;gap:8px;margin:6px 0}.clnew input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:2px solid #1c1740;background:#fff;color:#222;font:inherit;font-size:16px}
+.clubbox .frrow small{opacity:.7;font-weight:600}.clubbox .frrow span{display:flex;gap:6px}

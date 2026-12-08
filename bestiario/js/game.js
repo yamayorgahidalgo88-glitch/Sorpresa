@@ -1,4 +1,4 @@
-import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208e';
+import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -76,10 +76,10 @@ const CHARS = {
     abilName: 'Postre estrella', desc: 'Súper (se carga con 10 básicos): lanza el postre explosivo de su otra mano. Explota en cruz (la casilla donde cae y las 4 de alrededor) con daño medio y deja un charco pringoso 1,5 segundos: los enemigos atrapados no pueden moverse ni atacar.',
     lv: ['Desbloquea el súper: Postre estrella, explosión en cruz y charco pringoso.', 'El básico se recarga en 0,4 segundos.', 'El charco pringoso hace daño bajo cada 0,75 segundos a quien esté dentro.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  orion: { name: 'Orión', cost: 2, role: 'Lanzador', color: '#a46bff', hp: 500, atk: 5, range: 3, ortho: true, as: 0.4, ms: 0.7, abil: 'super', charge: 100,
-    atkName: 'Ráfaga de rocas', atkDesc: 'lanza hacia delante una ráfaga de 5 de las rocas que flotan a su alrededor, hasta 3 casillas en línea recta (nunca en diagonal). Daño bajo por roca. Se recarga en 0,4 segundos.',
+  orion: { name: 'Orión', cost: 2, role: 'Lanzador', color: '#a46bff', hp: 500, atk: 5, range: 3, ortho: true, as: 0.6, ms: 0.7, abil: 'super', charge: 100,
+    atkName: 'Ráfaga de rocas', atkDesc: 'lanza hacia delante una ráfaga de 5 de las rocas que flotan a su alrededor, hasta 3 casillas en línea recta (nunca en diagonal). Daño bajo por roca. Se recarga en 0,6 segundos.',
     abilName: 'Dardo paralizante', desc: 'Súper (se carga con 100 impactos de roca): lanza un dardo que atraviesa a todos los rivales en línea recta hasta 5 casillas. Daño bajo, pero los deja paralizados 1,5 segundos.',
-    lv: ['Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos.', 'La ráfaga lanza 8 rocas.', 'El básico se recarga en 0,25 segundos.'],
+    lv: ['Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos.', 'La ráfaga lanza 8 rocas.', 'El básico se recarga en 0,4 segundos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   sevora: { name: 'Sevora', cost: 5, role: 'Imitadora', color: '#8fd23a', hp: 700, atk: 90, range: 2, as: 1, ms: 0.75, abil: 'super', charge: 6, sheet: true,
     atkName: 'Mordida de raíz', atkDesc: 'la planta carnívora de su brazo se estira con su raíz y muerde a 2 casillas. Daño medio.',
@@ -453,7 +453,7 @@ function stats(u) {
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
   if (u.boss) u.maxHp = Math.round(u.maxHp * BOSS_HP_X);   // el jefe: nivel de carta 100 y el triple de vida
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
-  u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .25 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
+  u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .4 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (u.type === 'umbra' && u.um) { u.maxHp = Math.round(u.maxHp * 500 / 650); u.range = G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0); u.as = u.baseAs = 1.4 * PACE; }   // Umbra francotirador
   if (G.state !== 'fight') u.hp = u.maxHp;
 }
@@ -990,7 +990,7 @@ function autoFav() {   // el favorito elegido o, si no hay, el más jugado
 }
 function myProfile() {
   const own = TYPES.filter(owns), av = avatarOk(PROG.avatar) ? PROG.avatar : (PROG.favPick && owns(PROG.favPick) ? PROG.favPick : own[0]);
-  return { avatar: av, frame: frameOk(PROG.frame) && frameFits(PROG.frame, av) ? PROG.frame || '' : '', mastery: masteryOk(PROG.mastery) ? PROG.mastery || '' : '', bg: PROG.bg && backOk(PROG.bg) ? PROG.bg : 'fantasia', fav: autoFav(), favLv: autoFav() ? cardLv(autoFav()) : 0, streak: PROG.streak || 0, bestStreak: PROG.bestStreak || 0, trophies: PROG.trophies || 0, clan: 'Sin clan', wins: PROG.wins || 0,
+  return { avatar: av, frame: frameOk(PROG.frame) && frameFits(PROG.frame, av) ? PROG.frame || '' : '', mastery: masteryOk(PROG.mastery) ? PROG.mastery || '' : '', bg: PROG.bg && backOk(PROG.bg) ? PROG.bg : 'fantasia', fav: autoFav(), favLv: autoFav() ? cardLv(autoFav()) : 0, streak: PROG.streak || 0, bestStreak: PROG.bestStreak || 0, trophies: PROG.trophies || 0, clan: PROG.clubName || 'Sin clan', wins: PROG.wins || 0,
     torDay: PROG.tor ? PROG.tor.day : '', torF: PROG.tor ? Math.max(0, (PROG.tor.f || 1) - 1) : 0, bossWk: PROG.boss ? PROG.boss.wk : '', bossPct: PROG.boss ? PROG.boss.best : 0 };
 }
 function renderHomeAvatar() { const b = $('#homeAva'); if (b) { const m = myProfile(); b.innerHTML = avatarHtml(m.avatar, m.frame); } }
@@ -1361,7 +1361,7 @@ function renderRanking() {
 const same2 = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
 async function refreshRanking() { if (!PROG.account) return; try { RK.list = (await api('ranking')).list; } catch (e) { RK.list = RK.list || []; } renderRanking(); }
 document.querySelectorAll('#rkTabs button').forEach(b => b.onclick = () => { sfx.click(); RK.k = b.dataset.k; renderRanking(); });
-async function refreshFriends() { refreshRanking(); if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
+async function refreshFriends() { refreshRanking(); if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; PROG.clubName = FR.club || ''; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
 // buscar por código: primero aparece el jugador encontrado (foto, nombre y código) y desde ahí se le invita
 $('#frInvite').onclick = async () => {
   const n = $('#frName').value.trim(); if (!n) return frMsg('Escribe el código de tu amigo', true);
@@ -2593,7 +2593,7 @@ const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).
 function passGet() { const k = seasonKey(); if (!PROG.pass || PROG.pass.k !== k) { PROG.pass = { k, xp: 0, elite: false, f: [], e: [] }; } return PROG.pass; }
 const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
 function passXp(n) { const P = passGet(), b = passLv(); P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
-function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = false; for (let i = 1; i <= L; i++) if (!P.f.includes(i) || (P.elite && !P.e.includes(i))) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
+function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = false; for (let i = 1; i <= L; i++) if (!P.f.includes(i)) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
 function openPass() {
   seasonCheck(); sfx.click(); const el = document.createElement('div'); el.className = 'overlay misbox passbox';
   const draw = () => {
@@ -2601,14 +2601,12 @@ function openPass() {
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Pase de temporada</h2>
       <p class="lgsub">Nivel <b>${L}</b> de ${PASS_LV}${L < PASS_LV ? ` · ${x}/${PASS_STEP} XP` : ' · ¡completo!'} · acaba en ${seasonLeft()} días<br>XP: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis}, semanal +${PASS_XP.wmis}</p>
       <div class="psbar"><i style="width:${L >= PASS_LV ? 100 : x / PASS_STEP * 100}%"></i></div>
-      <p class="lgsub">Si lo completas: <b>Gratis</b> ${passSum(passFree)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passFree)} sobres · <b>Élite</b> ${passSum(passElite)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passElite)} sobres + 2 marcos</p>
-      ${P.elite ? '<p class="lgnow o">⭐ Tienes el pase Élite</p>' : `<button class="btn gold" id="psBuy">⭐ Comprar Élite · ${PASS_PRICE} 🪙</button>`}
-      <div class="pshead"><span>Nv.</span><span>Gratis</span><span>⭐ Élite</span></div>
+      <p class="lgsub">Si lo completas: ${passSum(passFree)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passFree)} sobres</p>
+      <div class="pshead"><span>Nv.</span><span>Premio</span></div>
       <div class="pslist">${Array.from({ length: PASS_LV }, (_, i) => i + 1).map(n => {
         const cell = (tr, r, got, lock) => `<button class="pscell${got ? ' got' : n <= L && !lock ? ' can' : ''}" data-tr="${tr}" data-n="${n}"${got || n > L || lock ? ' disabled' : ''}>${rewardTxt(r)}${got ? ' ✓' : ''}</button>`;
-        return `<div class="psrow${n <= L ? ' reached' : ''}"><b class="o">${n}</b>${cell('f', passFree(n), P.f.includes(n), false)}${cell('e', passElite(n), P.e.includes(n), !P.elite)}</div>`; }).join('')}</div></div>`;
+        return `<div class="psrow${n <= L ? ' reached' : ''}"><b class="o">${n}</b>${cell('f', passFree(n), P.f.includes(n), false)}</div>`; }).join('')}</div></div>`;
     el.querySelector('.mdx').onclick = () => el.remove();
-    const buy = el.querySelector('#psBuy'); if (buy) buy.onclick = () => { if (PROG.coins < PASS_PRICE) { sfx.no(); return lobbyWarn('Te faltan monedas<small>El pase Élite cuesta ' + PASS_PRICE + '</small>'); } PROG.coins -= PASS_PRICE; P.elite = true; saveProg(); sfx.merge(); renderPassBadge(); draw(); };
     el.querySelectorAll('.pscell.can').forEach(b => b.onclick = () => { const n = +b.dataset.n, tr = b.dataset.tr; if (P[tr].includes(n)) return; P[tr].push(n); const t = giveReward(tr === 'f' ? passFree(n) : passElite(n)); saveProg(); sfx.merge(); lobbyWarn('¡Premio!<small>' + t + (/Cofre/.test(t) ? '. El cofre se abre en el inicio' : '') + '</small>'); renderPassBadge(); draw(); });
     const fst = el.querySelector('.pscell.can') || el.querySelector('.psrow.reached:last-of-type'); if (fst) fst.scrollIntoView({ block: 'center' });
   };
@@ -2670,13 +2668,14 @@ function openHomeMenu() {
   const el = document.createElement('div'); el.className = 'dropscrim';
   const bd = id => $(id).classList.contains('badge') ? '<i class="dot"></i>' : '';
   const r = $('#homeMenu').getBoundingClientRect();
-  el.innerHTML = `<div class="dropmenu" style="top:${Math.round(r.bottom + 8)}px">
+  el.innerHTML = `<div class="dropmenu" style="top:${Math.round(r.bottom + 8)}px;right:${Math.max(10, Math.round(innerWidth - r.right))}px">
     <button data-k="pass"><span>🎟️</span><b class="o">Pase</b>${bd('#homePass')}</button>
     <button data-k="league"><span>${LEAGUES[leagueOf(PROG.trophies || 0)].ic}</span><b class="o">Liga</b></button>
     <button data-k="hist"><span>🕘</span><b class="o">Historial</b></button>
-    <button data-k="mis"><span>📜</span><b class="o">Misiones</b>${bd('#homeMis')}</button></div>`;
+    <button data-k="mis"><span>📜</span><b class="o">Misiones</b>${bd('#homeMis')}</button>
+    <button data-k="club"><span>🛡️</span><b class="o">Club</b>${FR && FR.clubInv && FR.clubInv.length && !PROG.clubName ? '<i class="dot"></i>' : ''}</button></div>`;
   el.onclick = e => { if (e.target === el) el.remove(); };
-  el.querySelectorAll('.dropmenu button').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'pass') openPass(); else if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else openHistPanel(); });
+  el.querySelectorAll('.dropmenu button').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'pass') openPass(); else if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else if (k === 'club') openClub(); else openHistPanel(); });
   document.body.appendChild(el);
 }
 $('#homeMenu').onclick = () => { initAudio(); openHomeMenu(); };
@@ -2801,7 +2800,7 @@ function renderTorneo() {
   b.textContent = torOut() ? `Eliminado en la fase ${f}. Nuevo torneo en ${h} h ${mi} min` : f > 5 ? `¡Completado! Nuevo torneo en ${h} h ${mi} min` : `Fase ${f} de 5 · bots de nivel ${TOR_LV[f - 1].join('-')} · se reinicia en ${h} h ${mi} min`;
 }
 /* ---------- MISIONES DIARIAS: 3 al día (botón debajo de tu foto en el inicio). Cada una da 50 monedas al reclamarla ---------- */
-const MISSION_COINS = 50, FIRST_WIN = 100;
+const MISSION_COINS = 20, FIRST_WIN = 100;
 const MISSION_POOL = [
   { id: 'win', ev: 'win', goal: 1, txt: 'Gana 1 partida' },
   { id: 'win2', ev: 'win', goal: 2, txt: 'Gana 2 partidas' },
@@ -2829,10 +2828,11 @@ function missionEvent(ev, n = 1, type = null) {
   if (G.tut || G.watch) return; let ch = false;
   for (const m of missions()) { const d = misDef(m); if (!d || d.ev !== ev || m.n >= d.goal) continue; if (ev === 'with' && m.x !== type) continue; m.n = Math.min(d.goal, m.n + n); ch = true; }
   for (const m of weekMissions()) { const d = wDef(m); if (!d || d.ev !== ev || m.n >= d.goal) continue; m.n = Math.min(d.goal, m.n + n); ch = true; }
+  { const M = megaGet(); if (ev === MEGA.ev && M.n < MEGA.goal) { M.n = Math.min(MEGA.goal, M.n + n); ch = true; } }
   if (ch) { saveProg(); renderMisBadge(); }
 }
-function renderMisBadge() { const b = $('#homeMis'); if (b) { b.classList.toggle('badge', missions().some(m => !m.got && m.n >= misDef(m).goal) || weekMissions().some(m => !m.got && m.n >= wDef(m).goal)); if ($('#homeMenu')) syncMenuBadge(); } }
-/* MISIONES SEMANALES: 3 por semana (lunes), más largas; cada una da una caja */
+function renderMisBadge() { const b = $('#homeMis'); if (b) { b.classList.toggle('badge', missions().some(m => !m.got && m.n >= misDef(m).goal) || weekMissions().some(m => !m.got && m.n >= wDef(m).goal) || (megaGet().n >= MEGA.goal && !megaGet().got)); if ($('#homeMenu')) syncMenuBadge(); } }
+/* MISIONES SEMANALES: 7 por semana (lunes), más largas; cada una da WEEK_COINS monedas + 1 megamisión semanal (MEGA) */
 const WEEK_POOL = [
   { id: 'wwin', ev: 'win', goal: 10, txt: 'Gana 10 partidas' },
   { id: 'wplay', ev: 'play', goal: 20, txt: 'Juega 20 partidas' },
@@ -2845,26 +2845,67 @@ const WEEK_POOL = [
 ];
 function weekMissions() {
   const w = weekKey();
-  if (!PROG.wmis || PROG.wmis.wk !== w) { const R = seeded('wmis' + w + (PROG.name || '')), pool = WEEK_POOL.slice(), list = []; while (list.length < 3) list.push({ id: pool.splice(Math.floor(R() * pool.length), 1)[0].id, n: 0, got: false }); PROG.wmis = { wk: w, list }; saveProg(); }
+  if (!PROG.wmis || PROG.wmis.wk !== w) { const R = seeded('wmis' + w + (PROG.name || '')), pool = WEEK_POOL.slice(), list = []; while (list.length < 7) list.push({ id: pool.splice(Math.floor(R() * pool.length), 1)[0].id, n: 0, got: false }); PROG.wmis = { wk: w, list }; saveProg(); }
   return PROG.wmis.list;
 }
+const WEEK_COINS = 40, MEGA = { goal: 15, ev: 'win', txt: '¡MEGAMISIÓN! Gana 15 partidas esta semana', coins: 100, box: 'min:azul' };
+function megaGet() { weekMissions(); if (!PROG.wmis.mega) PROG.wmis.mega = { n: 0, got: false }; return PROG.wmis.mega; }
 const wDef = m => WEEK_POOL.find(x => x.id === m.id);
 function openMissions() {
   sfx.click(); document.querySelectorAll('.overlay.misbox').forEach(x => x.remove());
   const el = document.createElement('div'); el.className = 'overlay misbox';
   const row = (x, i, def, txt, w) => { const g = def.goal, k = Math.min(1, x.n / g); return `<div class="misrow${x.got ? ' got' : ''}"><div class="mistx"><b>${txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${Math.min(x.n, g).toLocaleString('es')} / ${g.toLocaleString('es')}</small></div>` +
-    (x.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-${w ? 'w' : 'i'}="${i}"${k >= 1 ? '' : ' disabled'}>${w ? '<img src="assets/sobre.png" alt="" class="misbox-ico">Caja' : MISSION_COINS + ' <img src="assets/moneda.webp" alt="">'}</button>`) + '</div>'; };
+    (x.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-${w ? 'w' : 'i'}="${i}"${k >= 1 ? '' : ' disabled'}>${w ? WEEK_COINS + ' <img src="assets/moneda.webp" alt="">' : MISSION_COINS + ' <img src="assets/moneda.webp" alt="">'}</button>`) + '</div>'; };
   const draw = () => {
     const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, nx = new Date(d); nx.setHours(0, 0, 0, 0); nx.setDate(nx.getDate() + 7 - ((nx.getDay() + 6) % 7)); const wm = nx - d;
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Misiones</h2>` +
       `<div class="mishead"><h3 class="o">Diarias</h3><span>Nuevas en ${Math.floor(m / 36e5)} h ${Math.floor(m / 6e4) % 60} min</span></div>` + missions().map((x, i) => row(x, i, misDef(x), misTxt(x), false)).join('') +
-      `<div class="mishead"><h3 class="o">Semanales</h3><span>Nuevas en ${Math.floor(wm / 864e5)} d ${Math.floor(wm / 36e5) % 24} h</span></div>` + weekMissions().map((x, i) => row(x, i, wDef(x), wDef(x).txt, true)).join('') + '</div>';
+      `<div class="mishead"><h3 class="o">Semanales</h3><span>Nuevas en ${Math.floor(wm / 864e5)} d ${Math.floor(wm / 36e5) % 24} h</span></div>` + weekMissions().map((x, i) => row(x, i, wDef(x), wDef(x).txt, true)).join('') + (() => { const M = megaGet(), k = Math.min(1, M.n / MEGA.goal); return `<div class="misrow mega${M.got ? ' got' : ''}"><div class="mistx"><b>${MEGA.txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${M.n} / ${MEGA.goal} · Premio: ${MEGA.coins} <img class="pcoin" src="assets/moneda.webp" alt=""> + cofre mínimo azul</small></div>` + (M.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-mega="1"${k >= 1 ? '' : ' disabled'}>Reclamar</button>`) + '</div>'; })() + '</div>';
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
     el.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const x = missions()[+b.dataset.i]; if (x.got || x.n < misDef(x).goal) return; x.got = true; PROG.coins += MISSION_COINS; passXp(PASS_XP.mis); saveProg(); renderWallet(); sfx.merge(); renderMisBadge(); draw(); });
-    el.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => { const x = weekMissions()[+b.dataset.w]; if (x.got || x.n < wDef(x).goal) return; x.got = true; passXp(PASS_XP.wmis); PROG.packs = (PROG.packs || 0) + 1; precargarSobre(); saveProg(); sfx.merge(); renderMisBadge(); draw(); });
+    el.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => { const x = weekMissions()[+b.dataset.w]; if (x.got || x.n < wDef(x).goal) return; x.got = true; passXp(PASS_XP.wmis); PROG.coins += WEEK_COINS; saveProg(); renderWallet(); sfx.merge(); renderMisBadge(); draw(); });
+    el.querySelectorAll('button[data-mega]').forEach(b => b.onclick = () => { const M = megaGet(); if (M.got || M.n < MEGA.goal) return; M.got = true; passXp(PASS_XP.wmis * 2); PROG.coins += MEGA.coins; giveReward({ box: MEGA.box }); saveProg(); renderWallet(); sfx.merge(); lobbyWarn('¡Megamisión!<small>' + MEGA.coins + ' monedas y un cofre mínimo azul. El cofre se abre en el inicio</small>'); renderMisBadge(); draw(); });
   };
   el.onclick = e => { if (e.target === el) el.remove(); };
   draw(); document.body.appendChild(el);
+}
+
+/* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
+async function openClub() {
+  sfx.click(); document.querySelectorAll('.overlay.clubbox').forEach(x => x.remove());
+  if (!PROG.account) return lobbyWarn('Primero elige tu nombre<small>Los clubes necesitan cuenta</small>');
+  const el = document.createElement('div'); el.className = 'overlay misbox clubbox'; el.onclick = e => { if (e.target === el) el.remove(); };
+  const esc = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+  const shell = body => { el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Club</h2>${body}<p class="note snote clmsg" id="clMsg"></p></div>`; el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); }; };
+  const msg = (t, bad) => { const m = el.querySelector('#clMsg'); if (m) { m.textContent = t; m.style.color = bad ? '#ff8a8a' : ''; } };
+  const act = async (op, data, ok) => { try { const j = await api(op, data); if (ok) lobbyWarn(ok); await draw(); return j; } catch (e) { msg(e.message, true); sfx.no(); } };
+  const draw = async () => {
+    shell('<p class="note snote">Cargando…</p>');
+    let me, info;
+    try { me = (await api('me')).me; FR = { ...FR, ...me }; info = await api('clubInfo'); } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
+    const c = info.club; PROG.clubName = c ? c.name : ''; syncProfile();
+    if (c) {
+      const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
+      const inv = (FR.friends || []).filter(n => !c.members.some(m => m.name.toLowerCase() === n.toLowerCase()));
+      shell(`<div class="clhead"><b class="o">🛡️ ${esc(c.name)}</b><span class="o">🏆 ${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros</small></div>
+        <div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o">🏆 ${m.trophies}</b></div>`).join('') +
+        `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span><button class="btn green" data-inv="${esc(n)}">Invitar</button></span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
+        `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button>`);
+      el.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvite', { friend: b.dataset.inv }, 'Invitación enviada<small>' + esc(b.dataset.inv) + ' la verá en su menú Club</small>'); });
+      el.querySelector('#clLeave').onclick = () => { if (confirm('¿Salir del club' + (mine ? ' (tú eres el líder)' : '') + '?')) act('clubLeave', {}); };
+      return;
+    }
+    const invs = FR.clubInv || [];
+    shell(`<div class="mishead"><h3 class="o">Crear un club (gratis)</h3></div><div class="clnew"><input id="clName" maxlength="16" placeholder="Nombre del club" autocomplete="off"><button class="btn green" id="clMake">Crear</button></div>` +
+      (invs.length ? `<div class="mishead"><h3 class="o">Invitaciones</h3></div>` + invs.map(i => `<div class="frrow"><b class="o">${esc(i.club)} <small>de ${esc(i.from)}</small></b><span><button class="btn green" data-yes="${esc(i.club)}">Unirme</button><button class="btn red" data-no="${esc(i.club)}">✕</button></span></div>`).join('') : '') +
+      `<div class="mishead"><h3 class="o">Clubes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar club"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
+    el.querySelector('#clMake').onclick = () => { sfx.click(); act('clubCreate', { club: el.querySelector('#clName').value }, '¡Club creado!'); };
+    el.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.yes }, '¡Te has unido!'); });
+    el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvNo', { club: b.dataset.no }); });
+    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${i + 1}. ${esc(x.name)} <small>🏆 ${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">Unirme</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.join }, '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
+    el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
+  };
+  document.body.appendChild(el); draw();
 }
 $('#homeMis').onclick = () => { initAudio(); openMissions(); };
 /* ---------- APP INSTALABLE (PWA): service worker + botón «Instalar» en Ajustes ---------- */
@@ -2888,7 +2929,7 @@ const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
   ['🛡️', 'Clubs', 'Nueva pestaña en Amigos (en mantenimiento). Si un amigo juega, puedes invitarle o verle.'],
   ['📖', 'Modo historia', 'Lleva a los 3 personajes de un trío a nivel 8 y desbloqueas su historia (ahora en mantenimiento). '],
   ['🏆', 'Ligas', 'Gana trofeos y sube de Bronce a Leyenda. Cada mes, premio según tu liga (¡con marcos exclusivos!).'],
-  ['🎟️', 'Pase de temporada', '30 niveles con premios. Ganas XP jugando y con las misiones. El pase Élite da premios extra.'],
+  ['🎟️', 'Pase de temporada', '30 niveles con premios. Ganas XP jugando y con las misiones.'],
   ['🖼️', 'Marcos especiales', 'Marcos animados que valen con cualquier foto: en la tienda de fragmentos, las ligas y el pase.'],
   ['📧', 'Guarda tu partida', 'Vincula tu correo en Ajustes → Cuenta y juega desde cualquier dispositivo.'],
   ['🃏', 'Draft', 'Entrada de 100 monedas: elige 6 cartas entre 3 al azar y gana hasta 5 partidas. Más victorias, mejor sobre (y rival más fuerte).'],
@@ -2993,13 +3034,13 @@ function modeSub(m) {
   if (m === 'entreno') return 'Practica contra bots · sin premios';
   if (m === 'torneo') { const f = torFase(), out = torOut(), won = Math.min(5, f - 1); return f > 5 ? '¡Completado! 5 de 5 fases' : `Fase ${Math.min(5, f)} de 5 · ${won} ganada${won === 1 ? '' : 's'} · ${out ? '💔 sin vidas' : '❤️ 1 vida'}`; }
   if (m === 'jefe') { const B = bossWeek(); return `${CHARS[bossType()].name} · tu daño máximo: ${B.best} %${bossUsedToday() ? ' · intento de hoy usado' : ''}`; }
-  if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(5, d.w + 1)} de 5 · ${d.w} victorias · ${d.out ? '💔 sin vida' : '❤️ 1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} 🪙`; }
+  if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(5, d.w + 1)} de 5 · ${d.w} victorias · ${d.out ? '💔 sin vida' : '❤️ 1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} <img class="pcoin" src="assets/moneda.webp" alt="">`; }
   if (m === 'online') { const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1]; return `${L.ic} ${L.n} · 🏆 ${tr}${N ? ` · te faltan ${N.t - tr} para ${N.n}` : ' · liga máxima'}`; }
   if (m === 'amistoso') return 'Juega con un amigo por código';
   if (m === 'historia') return 'En mantenimiento';
   return 'Monta tu propio combate de prueba';
 }
-function modeSubs() { document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.textContent = modeSub(b.dataset.m); }); }
+function modeSubs() { document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
 function showModeInfo(m) {
   $('#mdGrid').classList.add('hide'); $('#mdInfo').classList.remove('hide'); $('#mdTitle').textContent = MODE_NAME[m];
   $('#mdInfoBody').innerHTML = modeInfoHtml(m);
@@ -4505,7 +4546,7 @@ function showVersus(done) {
   const card = (P, side) => `<div class="vs-card vs-c-${side}">
     <div class="vs-ava">${avatarHtml(P.ava, P.frame)}</div><div class="vs-name o">${P.name}</div>
     <div class="vs-mast o">${P.mastery && masteryName(P.mastery) ? '«' + masteryName(P.mastery) + '»' : ''}</div>
-    <div class="vs-row"><span class="o">🏆 ${P.cups}</span><span class="o">🛡️ ${P.clan}</span></div></div>`;
+    ${G.boss ? '' : `<div class="vs-row"><span class="o">🏆 ${P.cups}</span><span class="o">🛡️ ${P.clan}</span></div>`}</div>`;
   // fondo: la imagen del VS partida por su diagonal en dos mitades (azul = tú, roja = rival) que se juntan al entrar y se separan al salir
   const stage = side => `<div class="vs-half vs-${side}"><div class="vs-stage"><img src="assets/vs_fondo.webp" alt=""></div></div>`;
   const el = document.createElement('div'); el.id = 'versus'; if (G.boss) el.className = 'boss';   // jefe: la mitad roja pasa a morada
@@ -4845,7 +4886,7 @@ const TUT_A = () => [
   { sel: '#pfFav', text: 'Aquí sale tu <b>personaje favorito</b>: el que más usas, o el que elijas en Personalizar.' },
   { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
   { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
-  { sel: '#homeMenu', text: 'Las tres rayas ☰ abren el <b>menú</b>: tus <b>misiones</b> (3 al día y 3 a la semana, y tu primera victoria del día da 100 monedas), el <b>pase de temporada</b> 🎟️ (ganas XP jugando y subes hasta el nivel 30; el pase <b>Élite</b> cuesta 1000 monedas y da más premios), tu <b>liga</b> (los trofeos se ganan en la clasificatoria) y el <b>historial</b> de tus partidas.' },
+  { sel: '#homeMenu', text: 'Las tres rayas ☰ abren el <b>menú</b>: tus <b>misiones</b> (3 al día, 7 a la semana y una megamisión, y tu primera victoria del día da 100 monedas), el <b>pase de temporada</b> 🎟️ (ganas XP jugando y subes hasta el nivel 30), tu <b>liga</b> (los trofeos se ganan en la clasificatoria) y el <b>historial</b> de tus partidas.' },
   { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>. Cada cuadrado te enseña la información de su modo: <b>torneo diario</b>, <b>jefe semanal</b>, <b>draft</b>, <b>clasificatoria</b> (ahí se ganan los trofeos), <b>amistoso</b> con reglas, <b>historia</b> y <b>creación de mapas</b> para probar combinaciones.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },

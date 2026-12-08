@@ -113,12 +113,12 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Ataca muy rápido (unos 60 de daño por segundo), aguanta bien (650) y su súper deja a varios inmovilizados.
 
 ## Orión — coste 2, vida 500, valoración: Fuerte
-- Básico: daño 5 por roca (5,5 a ★2, 6 a ★3; las estrellas no le suben más el daño), alcance 3 casillas en línea recta (nunca en diagonal), recarga 0.4 s
+- Básico: daño 5 por roca (5,5 a ★2, 6 a ★3; las estrellas no le suben más el daño), alcance 3 casillas en línea recta (nunca en diagonal), recarga 0.6 s
 - Súper: daño 18, alcance 5 casillas en línea recta (atraviesa), recarga 100 golpes
 - Habilidad: No; alcance — (no tiene)
-- Niveles: N1 Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos. | N2 La ráfaga lanza 8 rocas. | N3 El básico se recarga en 0,25 segundos.
-- Notas: Daño por roca (5 rocas por ráfaga, 8 a nivel 2). Súper: paraliza 1,5 s. Recarga 0,25 s a nivel 3.
-- Por qué la valoración: Cuesta 2 y la ráfaga hace unos 62 de daño por segundo (100 a nivel 2), pero el dardo paralizante tarda muchísimo en cargarse (100 rocas).
+- Niveles: N1 Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos. | N2 La ráfaga lanza 8 rocas. | N3 El básico se recarga en 0,4 segundos.
+- Notas: Daño por roca (5 rocas por ráfaga, 8 a nivel 2). Súper: paraliza 1,5 s. Recarga 0,4 s a nivel 3.
+- Por qué la valoración: Cuesta 2 y la ráfaga hace unos 42 de daño por segundo (67 a nivel 2, recarga 0,6 s desde 2026-12-08), pero el dardo paralizante tarda muchísimo en cargarse (100 rocas).
 
 ## Sevora — coste 5, vida 700, valoración: Normal
 - Básico: daño 90, alcance 2 casillas (4 a nivel 2), recarga 1.2 s

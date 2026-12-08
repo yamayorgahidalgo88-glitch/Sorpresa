@@ -87,7 +87,7 @@ async function resolve(to) {   // acepta el código (con o sin #) o, si no, el n
   const u = await readUser(to); if (u) return u;
   throw new Err(404, isTag(c) ? `No hay ningún jugador con el código #${c}. Si tu amigo creó la cuenta antes del reinicio, tiene que abrir el juego otra vez para tener su código nuevo.` : 'No hay ningún jugador con ese código o nombre');
 }
-const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {}, renames: u.renames || 0 });   // codes: código de cada amigo (para ver si está conectado y invitarle)
+const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {}, renames: u.renames || 0, club: u.club || '', clubInv: u.clubInv || [] });   // codes: código de cada amigo (para ver si está conectado y invitarle)
 async function fillCodes(u) {   // guarda el código de cada amigo en tu ficha (los amigos antiguos no lo tenían)
   let ch = false; u.fc = u.fc || {};
   for (const n of u.friends) if (!u.fc[n] || u.fcV !== CODE_V) { try { const f = await load(n); u.fc[n] = await ensureCode(f); ch = true; } catch (e) { } }
@@ -240,8 +240,65 @@ const OPS = {
     s.games++; await store.write(path, s); return { ok: true };
   },
   async statGet() { const s = (await store.read('stats/' + weekId() + '.json')) || { uses: {}, wins: {}, games: 0 }; return { ok: true, week: weekId(), ...s }; },
+  /* ---------- CLUBES: crear, unirse, invitar amigos; las copas del club = suma de las de sus miembros ---------- */
+  async clubCreate({ name, token, club }) {
+    const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club. Sal primero');
+    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del club debe tener de 3 a 16 letras, números o espacios');
+    const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now() };
+    if (!(await store.create(clubPath(club), c))) throw new Err(409, 'Ya existe un club con ese nombre');
+    u.club = club; await store.write(pathOf(u.name), u); await idxEdit(a => { if (!a.includes(club)) a.push(club); });
+    return { ok: true, club: await clubView(c) };
+  },
+  async clubInfo({ name, token, club }) {
+    const u = await auth(name, token); const c = await store.read(clubPath(club || u.club || ''));
+    if (!c) { if (u.club && !club) { u.club = ''; await store.write(pathOf(u.name), u); } return { ok: true, club: null }; }
+    return { ok: true, club: await clubView(c), mine: c.members.some(m => keyOf(m) === keyOf(u.name)) };
+  },
+  async clubList({ q }) {
+    const idx = (await store.read('clubidx.json')) || { names: [] }, out = [];
+    q = keyOf(q || '');
+    for (const n of idx.names.slice(0, 80)) { if (q && !keyOf(n).includes(q)) continue; const c = await store.read(clubPath(n)); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0 }); }
+    out.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)); return { ok: true, list: out.slice(0, 30) };
+  },
+  async clubJoin({ name, token, club }) {
+    const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club');
+    const c = await store.read(clubPath(club)); if (!c) throw new Err(404, 'Ese club ya no existe');
+    if (c.members.length >= CLUB_MAX) throw new Err(400, 'El club está lleno');
+    c.members.push(u.name); await store.write(clubPath(c.name), c);
+    u.club = c.name; u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(c.name)); await store.write(pathOf(u.name), u);
+    return { ok: true, club: await clubView(c) };
+  },
+  async clubLeave({ name, token }) {
+    const u = await auth(name, token); if (!u.club) return { ok: true };
+    const c = await store.read(clubPath(u.club)); u.club = ''; await store.write(pathOf(u.name), u);
+    if (c) {
+      c.members = c.members.filter(m => keyOf(m) !== keyOf(u.name));
+      if (!c.members.length) { await store.remove(clubPath(c.name)); await idxEdit(a => { const i = a.indexOf(c.name); if (i >= 0) a.splice(i, 1); }); }
+      else { if (keyOf(c.owner) === keyOf(u.name)) c.owner = c.members[0]; await store.write(clubPath(c.name), c); }
+    }
+    return { ok: true };
+  },
+  async clubInvite({ name, token, friend }) {
+    const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún club');
+    if (!(u.friends || []).some(f => keyOf(f) === keyOf(friend))) throw new Err(400, 'Solo puedes invitar a tus amigos');
+    const f = await readUser(friend); if (!f) throw new Err(404, 'Ese jugador no existe'); if (f.club) throw new Err(400, f.name + ' ya está en un club');
+    f.clubInv = (f.clubInv || []).filter(i => keyOf(i.club) !== keyOf(u.club)); f.clubInv.unshift({ club: u.club, from: u.name }); f.clubInv = f.clubInv.slice(0, 10);
+    await store.write(pathOf(f.name), f); return { ok: true };
+  },
+  async clubInvNo({ name, token, club }) { const u = await auth(name, token); u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(club)); await store.write(pathOf(u.name), u); return { ok: true }; },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
+
+const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,16}$/u.test(n);
+const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
+async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }
+async function clubView(c) {   // miembros con sus copas; la suma se guarda en el club
+  const members = []; let total = 0;
+  for (const n of c.members) { const m = await readUser(n); const t = m && m.profile ? +m.profile.trophies || 0 : 0; total += t; members.push({ name: n, trophies: t, avatar: m && m.profile ? m.profile.avatar || '' : '', frame: m && m.profile ? m.profile.frame || '' : '' }); }
+  members.sort((a, b) => b.trophies - a.trophies);
+  if (c.total !== total) { c.total = total; await store.write(clubPath(c.name), c); }
+  return { name: c.name, owner: c.owner, total, max: CLUB_MAX, members };
+}
 
 const weekId = () => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 const normMail = e => { e = String(e || '').trim().toLowerCase(); return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(e) ? e : ''; };
