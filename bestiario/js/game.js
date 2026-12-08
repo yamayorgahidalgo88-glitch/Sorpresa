@@ -1,4 +1,4 @@
-import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208i';
+import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208j';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -111,8 +111,8 @@ const CHARS = {
     abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Istian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (210).',
     lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 210).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 40. El súper se carga con 6 balones (triple: 120).', 'El balón de fuego del súper hace 240.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 650, atk: 70, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
-    atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 650, zarpazo de 70 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 500, disparo de sombra de 70 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
+  umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 700, atk: 70, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
+    atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 700, zarpazo de 70 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 500, disparo de sombra de 60 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
     abilName: 'Sombras', desc: 'No tiene súper. Por cada ronda que ya ha luchado acumula una sombra (la ronda en que lo colocas no cuenta: si está desde la ronda 1, en la 2 sale 1 sombra y en la 4 salen 3). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con el nivel de carta de Umbra (no con sus estrellas).',
     lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Velocidad según sombras vivas: 1 = x2, 2 = x3, 3 = x4, 4 = x5 (baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -454,7 +454,7 @@ function stats(u) {
   if (u.boss) u.maxHp = Math.round(u.maxHp * BOSS_HP_X);   // el jefe: nivel de carta 100 y el triple de vida
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .4 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
-  if (u.type === 'umbra' && u.um) { u.maxHp = Math.round(u.maxHp * 500 / 650); u.range = G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0); u.as = u.baseAs = 1.4 * PACE; }   // Umbra francotirador
+  if (u.type === 'umbra' && u.um) { u.maxHp = Math.round(u.maxHp * 500 / 700); u.atk = Math.round(u.atk * 60 / 70); u.range = G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0); u.as = u.baseAs = 1.4 * PACE; }   // Umbra francotirador
   if (G.state !== 'fight') u.hp = u.maxHp;
 }
 
@@ -2156,7 +2156,7 @@ addEventListener('pointermove', e => {
     const sel = overShop(e.clientY); showSell(sel ? drag.u : null);
     if (sel) { hl = null; return; }
     drag.u.dragG = screenToGrid(e.clientX, e.clientY + 26);
-    hl = { fn: (c, r) => isZone('p', r), t: tileAt(e.clientX, e.clientY + 26), rt: drag.u.type, rl: drag.u.level };
+    hl = { fn: (c, r) => isZone('p', r), t: tileAt(e.clientX, e.clientY + 26), rt: drag.u.type, rl: drag.u.level, um: drag.u.um || 0 };
   }
 });
 addEventListener('pointerup', e => {
@@ -4045,7 +4045,7 @@ let _auraTex = null;
 // UMBRA: sombras (clones grises) que salen al empezar cada ronda, una por cada ronda que lleva en la partida
 function umbraShadows(u) {
   const front = u.team === 'p' ? [2, 3] : [4, 5], back = u.team === 'p' ? [0, 1] : [6, 7];
-  const lm = LVL_MULT[u.level] || 1, kHp = u.maxHp / ((u.um ? 500 : 650) * lm), kAtk = u.atk / (70 * lm);   // mejoran con el nivel de carta de Umbra, NO con sus estrellas
+  const lm = LVL_MULT[u.level] || 1, kHp = u.maxHp / ((u.um ? 500 : 700) * lm), kAtk = u.atk / ((u.um ? 60 : 70) * lm);   // mejoran con el nivel de carta de Umbra, NO con sus estrellas
   for (let i = 0; i < u.uc - 1; i++) {
     const sniper = Math.random() < .5, rows = sniper ? back : front;
     let free = []; for (const r of rows) for (let c = 0; c < COLS; c++) if (!occ.has(key(c, r))) free.push({ c, r });
@@ -4674,7 +4674,7 @@ function drawBoard() {
     quad(c + .04, r + .04, c + .96, r + .96); ctx.fill();
   }
   if (hl && hl.t && hl.rt && hl.fn(hl.t.c, hl.t.r)) {   // alcance de su básico desde la casilla donde lo vas a soltar
-    const D = CHARS[hl.rt], me = { def: D, range: rangeOf(hl.rt, hl.rl), team: 'p', slid: false, level: hl.rl }, O = hl.ro || hl.t;
+    const D = CHARS[hl.rt], me = { def: D, range: hl.rt === 'umbra' && hl.um ? (G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0)) : rangeOf(hl.rt, hl.rl), team: 'p', slid: false, level: hl.rl }, O = hl.ro || hl.t;
     ctx.fillStyle = 'rgba(255,255,255,.42)'; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2;
     for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
       if (c === O.c && r === O.r) continue;

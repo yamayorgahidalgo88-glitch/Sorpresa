@@ -67,7 +67,7 @@ def make(base, Pt, Ps, T, step=0.1):
             _add(pose, 'tail%d' % (i + 1), ax_ * math.sin(ph + 1.5), 0, az * math.sin(ph))
         for k in range(NSH):                                              # virutas: cada una con su fase y su ritmo (1 o 2 vueltas)
             m = 1 + (k % 2); ph = w * m / Ps + k * 0.83
-            _add(pose, 'shard%d' % k, 17 * math.sin(ph), 28 * math.sin(w / Ps + k * 0.5), 17 * math.sin(ph + 1 + k * 0.7))
+            _add(pose, 'shard%d' % k, 7 * math.sin(ph), 11 * math.sin(w / Ps + k * 0.5), 7 * math.sin(ph + 1 + k * 0.7))
         keys.append((t, pose))
     return keys
 CLIPS = {n: make(v[3], v[1], v[2], v[0]) for n, v in BASE.items()}   # BASE[n] = (duración, periodo cola, periodo virutas, poses)
