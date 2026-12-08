@@ -1,4 +1,4 @@
-import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208g';
+import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -955,8 +955,9 @@ const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
 const avatarOk = id => { if (trioOf(id) != null) return trioHas(trioOf(id), 3); const [t, v] = String(id || '').split(':'); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
 /* ---------- MARCOS ESPECIALES: valen con cualquier foto. Se consiguen con fragmentos, en las ligas y en el pase de temporada ---------- */
-const SFRAMES = { fuego: ['Marco de fuego', 'frag'], hielo: ['Marco de hielo', 'frag'], galaxia: ['Marco galaxia', 'frag'], arcoiris: ['Marco arcoíris', 'frag'], sombra: ['Marco de sombras', 'frag'], toxico: ['Marco tóxico', 'frag'],
+const SFRAMES = { neon: ['Marco neón', 'frag'], selva: ['Marco selva', 'frag'], deporte: ['Marco deportivo', 'frag'], tigre: ['Marco tigre', 'frag'], mago: ['Marco mago', 'frag'], espacio: ['Marco espacial', 'frag'], madera: ['Marco de madera', 'frag'], hielo: ['Marco de hielo', 'frag'], lava: ['Marco de lava', 'frag'], arcoiris: ['Marco arcoíris', 'frag'], realeza: ['Marco real', 'frag'], slime: ['Marco de slime', 'frag'], caballero: ['Marco de caballero', 'frag'], dulce: ['Marco de caramelo', 'frag'], cadenas: ['Marco de cadenas', 'frag'], tecno: ['Marco tecno', 'frag'], estandarte: ['Marco estandarte', 'frag'],
   'l-oro': ['Marco Liga Oro', 'liga'], 'l-diamante': ['Marco Liga Diamante', 'liga'], 'l-leyenda': ['Marco Leyenda', 'liga'], 'p-temp': ['Marco de temporada', 'pase'], 'p-elite': ['Marco Élite', 'pase'] };
+const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
 const isSF = id => String(id || '').startsWith('sp:');
 const sfOwned = k => !!SFRAMES[k] && ((PROG.sframes || []).includes(k) || (isDevAcc() && !PROG.devNormal));
 const giveSF = k => { PROG.sframes = [...new Set([...(PROG.sframes || []), k])]; };
@@ -966,7 +967,7 @@ const sameChar = (a, b) => String(a || '').split(':')[0] === String(b || '').spl
 const frameFits = (fr, av) => { if (!fr || isSF(fr)) return true; const ti = trioOf(fr); if (ti != null) return trioOf(av) === ti || TRIOS[ti][2].includes(String(av || '').split(':')[0]); return trioOf(av) == null && sameChar(fr, av); };   // el marco de trío vale con la foto del trío o de cualquiera de los tres
 const frameName = id => { if (!id) return 'Sin marco'; if (isSF(id)) return (SFRAMES[id.slice(3)] || ['Marco'])[0]; if (trioOf(id) != null) return 'Marco del trío'; const [t, v] = id.split(':'); return { bronce: 'Marco de bronce', plata: 'Marco de plata', nombre: 'Marco de neón', oro: 'Marco de oro', diamante: 'Marco de diamante' }[v]; };
 function avatarHtml(av, frame) {
-  if (isSF(frame)) return `<div class="afr afr-sp sp-${frame.slice(3)}"><i class="sp-ring"></i>${avatarHtml(av, '')}</div>`;
+  if (isSF(frame)) { const k = frame.slice(3); return MARCOS2[k] ? `<div class="afr afr-m-${k}">${avatarHtml(av, '')}<i class="afr-im"></i></div>` : `<div class="afr afr-sp sp-${k}"><i class="sp-ring"></i>${avatarHtml(av, '')}</div>`; }
   const ti = trioOf(av), tf = trioOf(frame);
   if (ti != null || tf != null) {   // foto y/o marco de trío
     const img = ti != null ? trioPhoto(TRIO_MASTERY[ti]) : avatarHtml(av, '');
@@ -1528,8 +1529,9 @@ function renderFragShop() {
   const items = [];
   for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!ownsSkin(t, k.id)) items.push({ kind: 'skin', t, k, name: k.name, img: k.pose || src(t, 'pose'), price: FRAG_PRICE.skin });
   for (const b of Object.keys(BACKS)) if (!backOk(b) && LOBBIES[b]) items.push({ kind: 'lobby', b, name: 'Lobby ' + BACKS[b], img: LOBBIES[b].img, price: FRAG_PRICE.lobby });
-  for (const [k, [n, from]] of Object.entries(SFRAMES)) if (from === 'frag' && !(PROG.sframes || []).includes(k)) items.push({ kind: 'marco', k, name: n, html: avatarHtml(myProfile().avatar || 'bushi', 'sp:' + k), price: FRAG_PRICE.marco });
-  box.innerHTML = `<p class="note fragnote">Cuando un personaje está a nivel 10, sus cartas nuevas se convierten en fragmentos.</p><div class="sgrid">` + items.map((o, i) => `<div class="sitem frag" data-i="${i}"><div class="sart${o.html ? ' sfart' : ''}">${o.html || `<img src="${o.img}" alt="">`}</div><div class="sname o">${o.name}</div><button class="btn ${f >= o.price ? 'purple' : 'gray'} fbuy">💎 ${o.price}</button></div>`).join('') + '</div>';
+  { const R = seeded('marcos' + dayKey()), pool = Object.entries(SFRAMES).filter(([k, [n, from]]) => from === 'frag' && !(PROG.sframes || []).includes(k)).sort((x, y) => x[0] < y[0] ? -1 : 1); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  for (const [k, [n]] of pool.slice(0, 5)) items.push({ kind: 'marco', k, name: n, html: avatarHtml(myProfile().avatar || 'bushi', 'sp:' + k), price: FRAG_PRICE.marco }); }
+  box.innerHTML = `<p class="note fragnote">Cuando un personaje está a nivel 10, sus cartas nuevas se convierten en fragmentos. Cada día hay 5 marcos distintos a la venta.</p><div class="sgrid">` + items.map((o, i) => `<div class="sitem frag" data-i="${i}"><div class="sart${o.html ? ' sfart' : ''}">${o.html || `<img src="${o.img}" alt="">`}</div><div class="sname o">${o.name}</div><button class="btn ${f >= o.price ? 'purple' : 'gray'} fbuy">💎 ${o.price}</button></div>`).join('') + '</div>';
   box.querySelectorAll('.sitem').forEach(el => el.querySelector('.fbuy').onclick = () => {
     const o = items[+el.dataset.i]; if ((PROG.frag || 0) < o.price) { sfx.no(); return toastShop('Te faltan ' + (o.price - (PROG.frag || 0)) + ' fragmentos'); }
     PROG.frag -= o.price;
@@ -2672,10 +2674,9 @@ function openHomeMenu() {
     <button data-k="pass"><span>🎟️</span><b class="o">Pase</b>${bd('#homePass')}</button>
     <button data-k="league"><span>${LEAGUES[leagueOf(PROG.trophies || 0)].ic}</span><b class="o">Liga</b></button>
     <button data-k="hist"><span>🕘</span><b class="o">Historial</b></button>
-    <button data-k="mis"><span>📜</span><b class="o">Misiones</b>${bd('#homeMis')}</button>
-    <button data-k="club"><span>🛡️</span><b class="o">Club</b>${FR && FR.clubInv && FR.clubInv.length && !PROG.clubName ? '<i class="dot"></i>' : ''}</button></div>`;
+    <button data-k="mis"><span>📜</span><b class="o">Misiones</b>${bd('#homeMis')}</button></div>`;
   el.onclick = e => { if (e.target === el) el.remove(); };
-  el.querySelectorAll('.dropmenu button').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'pass') openPass(); else if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else if (k === 'club') openClub(); else openHistPanel(); });
+  el.querySelectorAll('.dropmenu button').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'pass') openPass(); else if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else openHistPanel(); });
   document.body.appendChild(el);
 }
 $('#homeMenu').onclick = () => { initAudio(); openHomeMenu(); };
@@ -2690,7 +2691,7 @@ function openMyStats() {
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
 }
 $('#pfStats').onclick = openMyStats;
-document.querySelectorAll('#frTabs button').forEach(b => b.onclick = () => { sfx.click(); document.querySelectorAll('#frTabs button').forEach(x => x.classList.toggle('on', x === b)); $('#frMain').classList.toggle('hide', b.dataset.k === 'clubs'); $('#clubsBox').classList.toggle('hide', b.dataset.k !== 'clubs'); });
+document.querySelectorAll('#frTabs button').forEach(b => b.onclick = () => { sfx.click(); document.querySelectorAll('#frTabs button').forEach(x => x.classList.toggle('on', x === b)); $('#frMain').classList.toggle('hide', b.dataset.k === 'clubs'); $('#clubsBox').classList.toggle('hide', b.dataset.k !== 'clubs'); if (b.dataset.k === 'clubs') openClub(); });
 function sandboxBegin() {
   const S = G.sandbox; document.body.classList.add('watching');
   for (const u of units.slice()) removeUnit(u);
@@ -2872,11 +2873,10 @@ function openMissions() {
 
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
 async function openClub() {
-  sfx.click(); document.querySelectorAll('.overlay.clubbox').forEach(x => x.remove());
-  if (!PROG.account) return lobbyWarn('Primero elige tu nombre<small>Los clubes necesitan cuenta</small>');
-  const el = document.createElement('div'); el.className = 'overlay misbox clubbox'; el.onclick = e => { if (e.target === el) el.remove(); };
+  const el = $('#clubsBox'); el.classList.add('clubbox');
+  if (!PROG.account) { el.innerHTML = '<p class="note snote">Primero elige tu nombre: los clubs necesitan cuenta.</p>'; return; }
   const esc = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-  const shell = body => { el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Club</h2>${body}<p class="note snote clmsg" id="clMsg"></p></div>`; el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); }; };
+  const shell = body => { el.innerHTML = `${body}<p class="note snote clmsg" id="clMsg"></p>`; };
   const msg = (t, bad) => { const m = el.querySelector('#clMsg'); if (m) { m.textContent = t; m.style.color = bad ? '#ff8a8a' : ''; } };
   const act = async (op, data, ok) => { try { const j = await api(op, data); if (ok) lobbyWarn(ok); await draw(); return j; } catch (e) { msg(e.message, true); sfx.no(); } };
   const draw = async () => {
@@ -2905,7 +2905,7 @@ async function openClub() {
     const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${i + 1}. ${esc(x.name)} <small>🏆 ${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">Unirme</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.join }, '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
-  document.body.appendChild(el); draw();
+  draw();
 }
 $('#homeMis').onclick = () => { initAudio(); openMissions(); };
 /* ---------- APP INSTALABLE (PWA): service worker + botón «Instalar» en Ajustes ---------- */
@@ -2926,7 +2926,7 @@ const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
   ['🗺️', 'Creación de mapas', 'Monta tu equipo y el del bot y mira quién gana.'],
   ['🕘', 'Historial y estadísticas', 'El botón ☰ del inicio guarda tus últimas partidas y las estadísticas globales. En tu perfil, tus estadísticas.'],
   ['🎲', 'Amistoso con reglas', 'Elige reglas al crear la sala (cuerpo a cuerpo, francotiradores, súper cargada, gigantes).'],
-  ['🛡️', 'Clubs', 'Nueva pestaña en Amigos (en mantenimiento). Si un amigo juega, puedes invitarle o verle.'],
+  ['🛡️', 'Clubs', 'Pestaña Clubs dentro de Amigos: crea un club gratis, únete a uno o invita a tus amigos. Las copas del club son la suma de las de sus miembros.'],
   ['📖', 'Modo historia', 'Lleva a los 3 personajes de un trío a nivel 8 y desbloqueas su historia (ahora en mantenimiento). '],
   ['🏆', 'Ligas', 'Gana trofeos y sube de Bronce a Leyenda. Cada mes, premio según tu liga (¡con marcos exclusivos!).'],
   ['🎟️', 'Pase de temporada', '30 niveles con premios. Ganas XP jugando y con las misiones.'],
@@ -4807,7 +4807,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
