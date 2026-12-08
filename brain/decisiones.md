@@ -233,3 +233,4 @@
 - 2026-12-08: Sombras de Umbra: escalan solo con el nivel de carta (no con las estrellas) y no llevan estrellas encima.
 - 2026-12-08: Umbra: la ronda en que se coloca no genera sombra (sombras = rondas ya luchadas = uc-1). ★2: velocidad x(sombras vivas+1).
 - 2026-12-08: Umbra animada de verdad: cola de 3 huesos (onda fantasma) y 10 huesos de sector para las virutas sueltas (islas de la malla, detectadas en tools/blender/animar.py con weights_i). Animaciones generadas con ondas en umbra_anim.py.
+- 2026-12-08: menú ☰ del lobby = desplegable bajo el botón con filas rectangulares; Modos = filas con info (trofeos/liga, daño máx. jefe, fase y vidas torneo, fase draft); ficha en partida muestra nivel de carta arriba a la derecha; visor 3D autocentrado (fitStage). Pendiente: preguntar qué personajes siguen "descuadrados".

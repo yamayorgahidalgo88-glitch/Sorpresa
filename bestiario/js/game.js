@@ -1,4 +1,4 @@
-import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208d';
+import { createCharacter, createProp, setupScene, mountCoin, THREE } from './models.js?v=20261208e';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -479,8 +479,18 @@ function stageMount(mode) {
   ST.mode = mode; ST.w = 0;
   // solo se carga el modelo de la criatura que se está viendo (ahorra memoria en el móvil)
   for (const t of Object.keys(ST.rigs)) if (!VW || t !== VW.t) { ST.scene.remove(ST.rigs[t].pv); for (const m of Object.values(ST.rigs[t].rig.mats)) m.dispose && m.dispose(); delete ST.rigs[t]; }
-  if (VW && !ST.rigs[VW.t]) { const pv = new THREE.Group(), rig = createCharacter(VW.t, VW.skin !== undefined ? (skinOf(VW.t, VW.skin) || {}).tex || null : activeSkinTex(VW.t)); pv.add(rig.root); ST.scene.add(pv); ST.rigs[VW.t] = { rig, pv, next: 2 }; }
+  if (VW && !ST.rigs[VW.t]) { const pv = new THREE.Group(), adj = new THREE.Group(), rig = createCharacter(VW.t, VW.skin !== undefined ? (skinOf(VW.t, VW.skin) || {}).tex || null : activeSkinTex(VW.t)); adj.add(rig.root); pv.add(adj); ST.scene.add(pv); ST.rigs[VW.t] = { rig, pv, adj, next: 2, fr: 0 }; }
   if (VW) { const { pv, rig } = ST.rigs[VW.t]; rig.atkT = rig.supT = -1; pv.visible = true; pv.position.set(0, 0, 0); }
+}
+// Encuadre automático en las fichas: se mide la caja real del modelo animado y se centra (para que gire sobre su centro) y, si es muy grande, se reduce.
+const FIT = {};
+function fitStage(r, type) {
+  if (FIT[type]) { r.adj.position.set(...FIT[type].p); r.adj.scale.setScalar(FIT[type].s); return; }
+  r.fr++; if (r.fr < 6) return;
+  r.adj.position.set(0, 0, 0); r.adj.scale.setScalar(1); r.pv.rotation.set(0, 0, 0); r.pv.updateWorldMatrix(true, true);
+  const b = new THREE.Box3().setFromObject(r.rig.root, true); if (!isFinite(b.min.x) || b.isEmpty()) { r.fr = 0; return; }
+  const sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), s = Math.min(1, 1.55 / sz.y, 1.9 / Math.max(sz.x, sz.z));
+  FIT[type] = { p: [-c.x * s, -Math.min(0, b.min.y) * s, -c.z * s], s, dbg: [+c.x.toFixed(2), +c.z.toFixed(2), +sz.x.toFixed(2), +sz.y.toFixed(2), +sz.z.toFixed(2)] };
 }
 function stageRender(dt) {
   const { renderer, scene, camera, rigs } = ST, box = renderer.domElement.parentNode; if (!box) return;
@@ -495,7 +505,7 @@ function stageRender(dt) {
       r.rig.update(dt);
     }
   } else if (VW) {
-    const r = rigs[VW.t]; if (!r) return; const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
+    const r = rigs[VW.t]; if (!r) return; fitStage(r, VW.t); const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
     camera.position.set(0, 0.68 + Math.sin(p) * dist, Math.cos(p) * dist); camera.lookAt(0, 0.68, 0);
     r.pv.rotation.set(0, VW.yaw * Math.PI / 180, 0);
     if (VW.anim === 'attack' || VW.anim === 'super') { VW.loop -= dt; if (VW.loop <= 0) { r.rig.play(VW.anim); if (VW.anim === 'attack' && r.rig.tongueTo) setTimeout(() => r.rig.tongueTo(null), 60); VW.loop = 1.35; } }
@@ -2083,7 +2093,8 @@ function sell(u) {
 function openInfo(type, u = null, lvOver = 0) {
   if (TUT.on && TUT.s && !TUT.s.free && !TUT.s.info) return;   // tutorial: solo cuando el paso lo pide
   const d = CHARS[type], lvl = u ? u.level : lvOver || 1, m = LVL_MULT[lvl];
-  let html = `<div class="ihead"><img src="${src(type, 'front')}" alt=""><div>
+  const cl = Math.round(u ? (u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv) ?? 1) : (COLLECTION[type] || {}).level || 0);   // nivel de carta (1-10): así se ve lo fuerte que es el rival
+  let html = `<div class="ihead">${cl ? `<div class="icardlv"><small>Nivel</small><b class="o">${cl}</b></div>` : ''}<img src="${src(type, 'front')}" alt=""><div>
     <div class="iname">${d.name}</div>
     <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span>${u ? `<span>${u.team === 'p' ? 'Tuyo' : 'Rival'}</span>` : ''}</div>
     <div class="istars">${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div></div></div>
@@ -2655,16 +2666,17 @@ async function globHtml() {
 }
 function syncMenuBadge() { $('#homeMenu').classList.toggle('badge', $('#homeMis').classList.contains('badge') || $('#homePass').classList.contains('badge')); }
 function openHomeMenu() {
-  sfx.click(); document.querySelectorAll('.overlay.homemenu').forEach(x => x.remove());
-  const el = document.createElement('div'); el.className = 'overlay misbox homemenu';
-  const bd = id => $(id).classList.contains('badge') ? ' badge' : '';
-  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Menú</h2><div class="mdgrid hmgrid">
-    <button class="mdtile${bd('#homePass')}" data-k="pass"><span>🎟️</span><b class="o">Pase</b></button>
-    <button class="mdtile" data-k="league"><span>${LEAGUES[leagueOf(PROG.trophies || 0)].ic}</span><b class="o">Liga</b></button>
-    <button class="mdtile" data-k="hist"><span>🕘</span><b class="o">Historial</b></button>
-    <button class="mdtile${bd('#homeMis')}" data-k="mis"><span>📜</span><b class="o">Misiones</b></button></div></div>`;
-  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
-  el.querySelectorAll('.mdtile').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'pass') openPass(); else if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else openHistPanel(); });
+  sfx.click(); const old = document.querySelector('.dropscrim'); if (old) { old.remove(); return; }
+  const el = document.createElement('div'); el.className = 'dropscrim';
+  const bd = id => $(id).classList.contains('badge') ? '<i class="dot"></i>' : '';
+  const r = $('#homeMenu').getBoundingClientRect();
+  el.innerHTML = `<div class="dropmenu" style="top:${Math.round(r.bottom + 8)}px">
+    <button data-k="pass"><span>🎟️</span><b class="o">Pase</b>${bd('#homePass')}</button>
+    <button data-k="league"><span>${LEAGUES[leagueOf(PROG.trophies || 0)].ic}</span><b class="o">Liga</b></button>
+    <button data-k="hist"><span>🕘</span><b class="o">Historial</b></button>
+    <button data-k="mis"><span>📜</span><b class="o">Misiones</b>${bd('#homeMis')}</button></div>`;
+  el.onclick = e => { if (e.target === el) el.remove(); };
+  el.querySelectorAll('.dropmenu button').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'pass') openPass(); else if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else openHistPanel(); });
   document.body.appendChild(el);
 }
 $('#homeMenu').onclick = () => { initAudio(); openHomeMenu(); };
@@ -2975,7 +2987,19 @@ function openModes(m) {
   document.querySelectorAll('#modes .mdtile').forEach(b => b.classList.toggle('on', b.dataset.m === (G.mode || 'entreno')));
   if (m) showModeInfo(m); else showModeGrid();
 }
-function showModeGrid() { $('#mdGrid').classList.remove('hide'); $('#mdInfo').classList.add('hide'); $('#mdTitle').textContent = 'Modos de juego'; $('#mdFriend').classList.add('hide'); modesMsg(''); }
+function showModeGrid() { modeSubs(); $('#mdGrid').classList.remove('hide'); $('#mdInfo').classList.add('hide'); $('#mdTitle').textContent = 'Modos de juego'; $('#mdFriend').classList.add('hide'); modesMsg(''); }
+// línea de información de cada modo en la lista (filas rectangulares)
+function modeSub(m) {
+  if (m === 'entreno') return 'Practica contra bots · sin premios';
+  if (m === 'torneo') { const f = torFase(), out = torOut(), won = Math.min(5, f - 1); return f > 5 ? '¡Completado! 5 de 5 fases' : `Fase ${Math.min(5, f)} de 5 · ${won} ganada${won === 1 ? '' : 's'} · ${out ? '💔 sin vidas' : '❤️ 1 vida'}`; }
+  if (m === 'jefe') { const B = bossWeek(); return `${CHARS[bossType()].name} · tu daño máximo: ${B.best} %${bossUsedToday() ? ' · intento de hoy usado' : ''}`; }
+  if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(5, d.w + 1)} de 5 · ${d.w} victorias · ${d.out ? '💔 sin vida' : '❤️ 1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} 🪙`; }
+  if (m === 'online') { const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1]; return `${L.ic} ${L.n} · 🏆 ${tr}${N ? ` · te faltan ${N.t - tr} para ${N.n}` : ' · liga máxima'}`; }
+  if (m === 'amistoso') return 'Juega con un amigo por código';
+  if (m === 'historia') return 'En mantenimiento';
+  return 'Monta tu propio combate de prueba';
+}
+function modeSubs() { document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.textContent = modeSub(b.dataset.m); }); }
 function showModeInfo(m) {
   $('#mdGrid').classList.add('hide'); $('#mdInfo').classList.remove('hide'); $('#mdTitle').textContent = MODE_NAME[m];
   $('#mdInfoBody').innerHTML = modeInfoHtml(m);
@@ -4742,7 +4766,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

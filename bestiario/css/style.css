@@ -1161,3 +1161,23 @@ body.watching #panel{display:none}
 .umode button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border-radius:14px;border:2px solid #d9c8a0;background:#fff7e3;color:#5b4a2c;font:inherit;font-weight:800;font-size:20px;cursor:pointer}
 .umode button span{font-size:12px}
 .umode button.on{background:#5b4f8a;border-color:#3b3266;color:#fff;box-shadow:0 3px 0 #2c2550}
+/* Menú ☰: se desglosa debajo del botón, en filas rectangulares */
+.dropscrim{position:fixed;inset:0;z-index:60}
+.dropmenu{position:absolute;right:max(10px,env(safe-area-inset-right));width:min(250px,72vw);display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;background:linear-gradient(#4a3f86,#2c2557);border:3px solid #1c1740;box-shadow:0 10px 26px rgba(0,0,0,.5);transform-origin:top right;animation:dropIn .18s ease-out}
+@keyframes dropIn{from{opacity:0;transform:translateY(-10px) scaleY(.85)}to{opacity:1;transform:none}}
+.dropmenu button{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:12px;border:2px solid #1c1740;background:linear-gradient(#6a5fc0,#4b4296);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 3px 0 #1c1740}
+.dropmenu button:active{transform:translateY(2px);box-shadow:0 1px 0 #1c1740}
+.dropmenu button span{font-size:24px;width:30px;text-align:center}
+.dropmenu button b{font-size:19px;flex:1}
+.dropmenu .dot{width:12px;height:12px;border-radius:50%;background:#ff3b4e;border:2px solid #fff}
+/* nivel de carta en la ficha de partida */
+.ihead{position:relative}
+.icardlv{position:absolute;top:-4px;right:-2px;display:flex;flex-direction:column;align-items:center;min-width:52px;padding:3px 9px 4px;border-radius:12px;border:2.5px solid #1c1740;background:linear-gradient(#ffd24a,#f0a020);color:#3a2300;box-shadow:0 2px 0 #1c1740;line-height:1}
+.icardlv small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.icardlv b{font-size:24px;color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 0 #1c1740,0 0 3px #1c1740}
+/* Modos: filas rectangulares con su información */
+#mdGrid.mdgrid{grid-template-columns:1fr;gap:9px}
+#mdGrid .mdtile{aspect-ratio:auto;display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;column-gap:12px;align-content:center;align-items:center;justify-items:start;padding:10px 14px;text-align:left;min-height:64px}
+#mdGrid .mdtile span{grid-row:1 / span 2;font-size:30px;width:42px;text-align:center}
+#mdGrid .mdtile b{font-size:17px;text-align:left}
+#mdGrid .mdtile .mdsub{margin-top:2px;font-size:12px;line-height:1.2;color:#d8d4f5;font-weight:600;text-align:left;font-family:system-ui,sans-serif}
