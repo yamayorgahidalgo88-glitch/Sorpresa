@@ -1,4 +1,4 @@
-import { createCharacter, createProp, createOrb, setupScene, mountCoin, THREE } from './models.js?v=20261209c';
+import { createCharacter, createProp, createOrb, setupScene, mountCoin, THREE } from './models.js?v=20261209d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3913,7 +3913,7 @@ function attack(u, t) {
     schedule(.19, () => { if (u.alive) { damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, HIT_COLOR[u.type] || '#ffffff', 6, { glow: true, spd: 1.2 }); } });
   } else schedule(.17, () => {
     if (!u.alive) return;
-    if (u.type === 'sombraT') { return schedule(.15, () => { if (!u.alive) return; sfx.shoot(); umbraBolt(u, t, .24, () => { if (t.alive) damage(t, u.atk, u); burstAt(t.gx, t.gy, .5, '#6a5cff', 6, { glow: true, spd: 1.2 }); }); }); }   // sale con el empujón de la animación de lanzar
+    if (u.type === 'sombraT') { return schedule(.15, () => { if (!u.alive) return; sfx.shoot(); umbraBolt(u, t, .18, () => { if (t.alive) damage(t, u.atk, u); burstAt(t.gx, t.gy, .5, '#6a5cff', 6, { glow: true, spd: 1.2 }); }); }); }   // sale con el empujón de la animación de lanzar
     const P = PROJ[u.type] || { color: u.def.proj, size: .09, arc: .3 };
     if (P.kind === 'ball') { sfx.boom(); burstAt(u.gx, u.gy, .6, '#c8c8d8', 6, { spd: .8, up: .8, g: 0, life: .5 }); } else sfx.shoot();
     shoot(u, t, { ...P, onHit: () => { if (t.alive) charge(u); damage(t, u.atk, u); if (P.kind) burstAt(t.gx, t.gy, .5, P.color, 6, { glow: true, spd: 1.2 }); if (P.back && u.alive) shoot(t, u, { ...P, onHit() { } }); } });
@@ -4083,7 +4083,7 @@ function umbraAtk(u, t) {
     schedule(.19, () => { if (u.alive) { damage(t, basicDmg(u) + bonus, u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#8f7dd6', 8, { glow: true, spd: 1.2 }); } });
   } else schedule(.17, () => {
     if (!u.alive) return; sfx.shoot();
-    umbraBolt(u, t, .33, () => { damage(t, u.atk + bonus, u); burstAt(t.gx, t.gy, .5, '#6a5cff', 10, { glow: true, spd: 1.3 }); });
+    umbraBolt(u, t, .24, () => { damage(t, u.atk + bonus, u); burstAt(t.gx, t.gy, .5, '#6a5cff', 10, { glow: true, spd: 1.3 }); });
   });
 }
 // súper de Rix: un círculo de colmillos (rix_colmillo.glb) sale del suelo alrededor de él, del tamaño del radio del rugido
