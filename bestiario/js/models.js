@@ -1398,6 +1398,21 @@ export function createProp(file, size, center = true) {
   g.userData.dispose = () => mat.dispose();
   return g;
 }
+/* Bola de energía de sombra de Umbra (umbra_bola.glb, por capas hechas en Blender). Cada capa tiene su material y su giro:
+   transparentes (halo, embudo, espirales) con alfa en los vértices; núcleo, cuchillas y cristales opacos. g.userData.tick(t) la anima. */
+let _orb = null;
+const ORB_ADD = { halo: 1, funnel: 2, arms: 3 }, ORB_SPIN = { funnel: 2.2, arms: 4.2, blades: 1.3, shards: -.55, halo: 0, core: 0 };
+export function createOrb(size) {
+  const g = new THREE.Group(), mats = [], parts = [];
+  (_orb || (_orb = new Promise((res, rej) => _loader.load('assets/models/umbra_bola.glb', r => res(r.scene), undefined, rej))))
+    .then(sc => { sc.traverse(o => { if (!o.isMesh) return; let nm = o.name; for (let p = o; p; p = p.parent) if (ORB_SPIN[p.name] !== undefined) { nm = p.name; break; }
+        const add = !!ORB_ADD[nm], m = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: add, depthWrite: !add });
+        const me = new THREE.Mesh(o.geometry, m); me.name = nm; me.renderOrder = ORB_ADD[nm] || 0; me.scale.setScalar(size); mats.push(m); parts.push(me); g.add(me); }); })
+    .catch(e => console.error('bola', e));
+  g.userData.tick = t => { for (const p of parts) { p.rotation.z = -t * ORB_SPIN[p.name]; if (p.name === 'halo') p.scale.setScalar(size * (1 + Math.sin(t * 9) * .06)); } };
+  g.userData.dispose = () => mats.forEach(m => m.dispose());
+  return g;
+}
 /* Moneda 3D (assets/models/moneda.glb, colores en los vértices): se monta en un elemento con su propio lienzo y gira sobre su eje.
    Devuelve una función para liberarla. o.spin = false la deja quieta en o.rot (radianes). */
 export function mountCoin(el, o = {}) {
