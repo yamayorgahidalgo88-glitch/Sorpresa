@@ -1,5 +1,5 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209g';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4116,7 +4116,7 @@ function batBuff(v, amt) {   // baja la recarga amt segundos durante 5 s
 }
 function barnyBats(u, w) {
   const W = BAT_WAVES[w], f = fwd(u), lv = u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv), dmg = Math.round(W.dmg * (1 + .1 * (Math.max(1, lv || 1) - 1)));
-  const spd = w === 0 && u.level >= 2 ? W.spd2 : W.spd, y0 = u.team === 'p' ? .5 : ROWS - .5;
+  const spd = w === 0 && u.level >= 2 ? W.spd2 : W.spd, y0 = u.team === 'p' ? 0 : ROWS;   // salen del borde del tablero: a los de la última fila se les ve chocar
   for (let c = 0; c < COLS; c++) {
     const mesh = createBat(.42, W.tint); mesh.rotation.y = f > 0 ? Math.PI : 0; B3.scene.add(mesh); const ph = Math.random() * 6;
     burstAt(c + .5, y0, .5, W.col, 6, { glow: true, spd: 1, up: 1 });
@@ -4136,7 +4136,7 @@ function barnyBats(u, w) {
           }
           p.done = true; dropMesh(p); return;
         }
-        if (p.y < 0 || p.y > ROWS) { p.done = true; dropMesh(p); }
+        if (p.y < -.01 || p.y > ROWS + .01) { p.done = true; dropMesh(p); }
       } });
   }
 }
