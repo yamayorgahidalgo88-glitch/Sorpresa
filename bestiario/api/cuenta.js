@@ -288,15 +288,20 @@ const OPS = {
   async clubShield({ name, token, shield }) {   // solo el líder cambia el escudo
     const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún club');
     const c = await store.read(clubPath(u.club)); if (!c) throw new Err(404, 'Ese club ya no existe');
-    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder puede cambiar el escudo');
+    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el creador del club puede cambiar el escudo');
     c.shield = cleanShield(shield); await store.write(clubPath(c.name), c); return { ok: true, shield: c.shield };
   },
   async clubInvNo({ name, token, club }) { const u = await auth(name, token); u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(club)); await store.write(pathOf(u.name), u); return { ok: true }; },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
 
-const SHIELD_S = ['escudo', 'redondo', 'hexagono', 'rombo', 'estrella'], SHIELD_C = ['#e03a3a', '#ef8a1c', '#f2c71f', '#3fb950', '#2fb5c9', '#3a6df0', '#8b4be0', '#e04aa8', '#444a5a', '#f2f2f2'], SHIELD_I = ['⚔️', '🐺', '🦁', '🔥', '⭐', '👑', '💎', '🐉', '🌙', '⚡', '🛡️', '💀', '🦅', '🌿'];
-const cleanShield = x => ({ s: SHIELD_S.includes(x && x.s) ? x.s : 'escudo', c: SHIELD_C.includes(x && x.c) ? x.c : '#3a6df0', i: SHIELD_I.includes(x && x.i) ? x.i : '🛡️' });
+// escudo del club: marco, dibujo y 3 colores (misma lista que js/escudos.js)
+const SH_FRAMES = ['cuadrado', 'escudo', 'circulo', 'rombo', 'joya', 'hexagono', 'estrella', 'trebol', 'placa', 'estandarte'];
+const SH_DRAWS = ['rayas', 'cuadros', 'espiral', 'camuflaje', 'corona', 'llama', 'calavera', 'olas', 'dragon', 'huella', 'rayo', 'barras', 'hojas', 'montana', 'corazon', 'destello', 'copo', 'rosa', 'luna', 'galones', 'espadas', 'biopeligro'];
+const hexC = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
+const cleanShield = x => { x = x || {}; const o = { f: 'escudo', d: 'corona', fc: '#f2b21f', pc: '#f2b21f', sc: '#2a2045' };
+  if (SH_FRAMES.includes(x.f)) o.f = x.f; else if (x.s) o.f = { redondo: 'circulo', hexagono: 'hexagono', rombo: 'rombo', estrella: 'estrella' }[x.s] || 'escudo';
+  if (SH_DRAWS.includes(x.d)) o.d = x.d; for (const k of ['fc', 'pc', 'sc']) if (hexC(x[k])) o[k] = x[k].toLowerCase(); if (!x.pc && hexC(x.c)) o.pc = x.c; return o; };
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,16}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }

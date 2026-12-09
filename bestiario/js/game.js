@@ -1,4 +1,5 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209f';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2888,8 +2889,7 @@ function openMissions() {
   draw(); document.body.appendChild(el);
 }
 
-const SHIELD_S = ['escudo', 'redondo', 'hexagono', 'rombo', 'estrella'], SHIELD_C = ['#e03a3a', '#ef8a1c', '#f2c71f', '#3fb950', '#2fb5c9', '#3a6df0', '#8b4be0', '#e04aa8', '#444a5a', '#f2f2f2'], SHIELD_I = ['⚔️', '🐺', '🦁', '🔥', '⭐', '👑', '💎', '🐉', '🌙', '⚡', '🛡️', '💀', '🦅', '🌿'];
-const shieldHtml = (sh, px = 48) => { sh = sh || {}; return `<span class="cshield sh-${SHIELD_S.includes(sh.s) ? sh.s : 'escudo'}" style="--c:${SHIELD_C.includes(sh.c) ? sh.c : '#3a6df0'};width:${px}px;height:${px}px;font-size:${Math.round(px * .5)}px"><i>${SHIELD_I.includes(sh.i) ? sh.i : '🛡️'}</i></span>`; };
+const shieldHtml = (sh, px = 48) => shieldSvg(sh, px);
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
 async function openClub() {
   const el = $('#clubsBox'); el.classList.add('clubbox');
@@ -2909,9 +2909,21 @@ async function openClub() {
       shell(`<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o">🏆 ${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros</small></div>
         <div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o">🏆 ${m.trophies}</b></div>`).join('') +
         `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span><button class="btn green" data-inv="${esc(n)}">Invitar</button></span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
-        (mine ? `<div class="mishead"><h3 class="o">Escudo del club</h3></div><div class="clshield"><div class="clopts" data-k="s">${SHIELD_S.map(x => `<button data-v="${x}" class="${c.shield.s === x ? 'on' : ''}">${shieldHtml({ ...c.shield, s: x }, 38)}</button>`).join('')}</div><div class="clopts" data-k="c">${SHIELD_C.map(x => `<button data-v="${x}" class="${c.shield.c === x ? 'on' : ''}"><i class="clsw" style="background:${x}"></i></button>`).join('')}</div><div class="clopts" data-k="i">${SHIELD_I.map(x => `<button data-v="${x}" class="${c.shield.i === x ? 'on' : ''}">${x}</button>`).join('')}</div></div>` : '') +
+        (mine ? `<div class="mishead"><h3 class="o">Escudo del club</h3></div><div class="clshield" id="clSh"></div>` : '') +
         `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button>`);
-      el.querySelectorAll('.clopts button').forEach(b => b.onclick = () => { sfx.click(); act('clubShield', { shield: { ...c.shield, [b.parentNode.dataset.k]: b.dataset.v } }); });
+      if (mine) {   // editor del escudo (solo el creador): flechas de marco y dibujo + 3 colores; se guarda con «Guardar»
+        const box = el.querySelector('#clSh'), E = cleanSh(c.shield), CL = [['fc', 'Color del marco'], ['pc', 'Color principal'], ['sc', 'Color secundario']];
+        const ed = () => {
+          const same = JSON.stringify(E) === JSON.stringify(cleanSh(c.shield));
+          box.innerHTML = `<div class="shed"><div class="sharr"><button data-a="f" data-s="-1">◀</button><small>Marco</small><button data-a="f" data-s="1">▶</button></div>${shieldSvg(E, 120)}<div class="sharr"><button data-a="d" data-s="-1">◀</button><small>Dibujo</small><button data-a="d" data-s="1">▶</button></div></div>`
+            + CL.map(([k, t]) => `<small class="shlab">${t}</small><div class="clopts shcols">${SH_COLORS.map(x => `<button data-k="${k}" data-v="${x}" class="${E[k] === x ? 'on' : ''}"><i class="clsw" style="background:${x}"></i></button>`).join('')}</div>`).join('')
+            + `<button class="btn green" id="shSave" ${same ? 'disabled' : ''}>Guardar escudo</button>`;
+          box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); const L = b.dataset.a === 'f' ? SH_FRAMES : SH_DRAWS; E[b.dataset.a] = L[(L.indexOf(E[b.dataset.a]) + +b.dataset.s + L.length) % L.length]; ed(); });
+          box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { sfx.click(); E[b.dataset.k] = b.dataset.v; ed(); });
+          box.querySelector('#shSave').onclick = () => { sfx.click(); act('clubShield', { shield: E }, 'Escudo guardado'); };
+        };
+        ed();
+      }
       el.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvite', { friend: b.dataset.inv }, 'Invitación enviada<small>' + esc(b.dataset.inv) + ' la verá en su menú Club</small>'); });
       el.querySelector('#clLeave').onclick = () => { if (confirm('¿Salir del club' + (mine ? ' (tú eres el líder)' : '') + '?')) act('clubLeave', {}); };
       return;
