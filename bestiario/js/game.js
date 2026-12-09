@@ -1,4 +1,4 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209e';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -145,8 +145,8 @@ const TYPES = Object.keys(CHARS);
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
-  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny']], ['Los de las Profundidades', '#8e5cd9', ['jaspe']],
-  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'barny']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
+  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
+  ['Los Ecos', '#3b3f6e', ['orion', 'umbra']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío

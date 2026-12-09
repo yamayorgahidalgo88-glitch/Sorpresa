@@ -176,4 +176,4 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper: no tiene.
 - Habilidad: Sí. Murciélagos al empezar la ronda, uno por columna desde tu última fila, avanzan recto y chocan a media casilla; desaparecen al chocar o al salir. Daño +10% por nivel de carta (no con estrellas).
 - Niveles: N1 1 casilla/s; aliado −0,25 s recarga 5 s + cura 15% vida; enemigo 60. | N2 van a 1,5/s; a los 5 s tanda roja (0,75/s, 80 daño, −0,5 s, sin curar). | N3 a los 5 s de la roja, tanda morada (0,5/s, 100 daño, −0,75 s, sin curar).
-- Notas: Trío Los Ecos (con Orión y Umbra). Modelo Meshy "Bat Explorer": barny_anim.glb (tools/blender/barny_rig.py + barny_anim.py); murciélago barny_bat.glb (tools/barny_murcielago.py). Tandas 2 y 3 solo si Barny vive.
+- Notas: Trío Los de las Profundidades (con Jaspe). Modelo Meshy "Bat Explorer": barny_anim.glb (tools/blender/barny_rig.py + barny_anim.py); murciélago barny_bat.glb (tools/barny_murcielago.py). Tandas 2 y 3 solo si Barny vive.
