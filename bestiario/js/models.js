@@ -1091,7 +1091,7 @@ function createStatic(type) {
 }
 /* ---------------- modelos con esqueleto y animaciones (Meshy + Blender) ---------------- */
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
-const SKIN = { denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
+const SKIN = { barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
 const _skin = {};
 const loadSkin = type => _skin[type] || (_skin[type] = new Promise((res, rej) => _loader.load(`assets/models/${SKIN[type].file}.glb`, res, undefined, e => { delete _skin[type]; rej(e); })));   // si falla, la próxima vez se reintenta
 const _grayTex = new Map();
@@ -1410,6 +1410,22 @@ export function createOrb(size) {
         const me = new THREE.Mesh(o.geometry, m); me.name = nm; me.renderOrder = ORB_ADD[nm] || 0; me.scale.setScalar(size); mats.push(m); parts.push(me); g.add(me); }); })
     .catch(e => console.error('bola', e));
   g.userData.tick = t => { for (const p of parts) { p.rotation.z = -t * ORB_SPIN[p.name]; if (p.name === 'halo') p.scale.setScalar(size * (1 + Math.sin(t * 9) * .06)); } };
+  g.userData.dispose = () => mats.forEach(m => m.dispose());
+  return g;
+}
+/* Murciélago de Barny (barny_bat.glb: 'body', 'wingR', 'wingL' con colores en los vértices). tint = [r, g, b] multiplica
+   sus colores (tandas roja y morada). g.userData.tick(t) aletea. Mira hacia +z. */
+let _bat = null;
+export function createBat(size, tint = null) {
+  const g = new THREE.Group(), mats = [], wings = [];
+  (_bat || (_bat = new Promise((res, rej) => _loader.load('assets/models/barny_bat.glb', r => res(r.scene), undefined, rej))))
+    .then(sc => { sc.traverse(o => { if (!o.isMesh) return;
+        const m = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }); if (tint) m.color.setRGB(...tint); mats.push(m);
+        const me = new THREE.Mesh(o.geometry, m), nm = o.name || (o.parent && o.parent.name) || '';
+        if (/wing/.test(nm)) { const px = /R/.test(nm) ? -.12 : .12, piv = new THREE.Group(); piv.position.x = px * size; me.position.x = -px * size; me.scale.setScalar(size); piv.add(me); piv.userData.s = /R/.test(nm) ? 1 : -1; wings.push(piv); g.add(piv); }
+        else { me.scale.setScalar(size); g.add(me); } }); })
+    .catch(e => console.error('murciélago', e));
+  g.userData.tick = t => { const a = Math.sin(t * 22) * .7; for (const w of wings) w.rotation.z = a * w.userData.s; };
   g.userData.dispose = () => mats.forEach(m => m.dispose());
   return g;
 }

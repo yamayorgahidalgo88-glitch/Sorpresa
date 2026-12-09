@@ -1,4 +1,4 @@
-import { createCharacter, createProp, createOrb, setupScene, mountCoin, THREE } from './models.js?v=20261209d';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209e';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -116,6 +116,13 @@ const CHARS = {
     abilName: 'Sombras', desc: 'No tiene súper. Por cada ronda que ya ha luchado acumula una sombra (la ronda en que lo colocas no cuenta: si está desde la ronda 1, en la 2 sale 1 sombra y en la 4 salen 3). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con el nivel de carta de Umbra (no con sus estrellas).',
     lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Velocidad según sombras vivas: 1 = x2, 2 = x3, 3 = x4, 4 = x5 (baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  barny: { name: 'Barny', cost: 3, role: 'Explorador', color: '#7a3fb8', hp: 650, atk: 55, range: 1, aura: true, as: 0.7, ms: 0.75, abil: 'barny',
+    atkName: 'Ondas de eco', atkDesc: 'lanza ondas con sus orejas a una casilla a su alrededor (también en diagonal): 55 de daño a cada rival y cura 35 a cada aliado. Recarga 0,7 s.',
+    abilName: 'Murciélagos', desc: 'No tiene súper. Al empezar cada ronda sale un murciélago en cada casilla de la última fila de tu lado y avanzan siempre hacia delante. Si tocan a un aliado le bajan la recarga y le curan; si tocan a un rival le hacen daño. Desaparecen al tocar a alguien o al llegar al final. Chocan al llegar a la mitad de la casilla del personaje. Su daño no sube con las estrellas, pero sí un 10 % por cada nivel de carta.',
+    lv: ['Murciélagos (1 casilla por segundo): a un aliado le bajan la recarga 0,25 s durante 5 s y le curan un 15 % de su vida; a un rival le hacen 60 de daño.',
+         'Los murciélagos van a 1,5 casillas por segundo. A los 5 s sale una tanda de murciélagos rojos (0,75 casillas por segundo): 80 de daño a los rivales y a los aliados les bajan la recarga 0,5 s durante 5 s, sin curar.',
+         'A los 5 s de la tanda roja sale una tanda de murciélagos morados (0,5 casillas por segundo): 100 de daño y a los aliados les bajan la recarga 0,75 s durante 5 s, sin curar.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
   sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
@@ -139,7 +146,7 @@ const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny']], ['Los de las Profundidades', '#8e5cd9', ['jaspe']],
-  ['Los Ecos', '#3b3f6e', ['orion', 'umbra']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
+  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'barny']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -434,6 +441,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   u.rig = createCharacter(type, tex); B3.scene.add(u.rig.root);
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
   if (type === 'rix') createProp('rix_colmillo', 1);   // precarga los colmillos de su súper
+  if (type === 'barny') createBat(1);   // precarga sus murciélagos
   u.lbl = makeLabel(u); units.push(u); stats(u);
   burstAt(u.gx, u.gy, .2, '#ffffff', 10, { spd: 1.5, up: 1.6, size: .06 });
   return u;
@@ -3159,7 +3167,8 @@ function beginCombat0() {
     else if (u.type === 'denton') { u.hold = .8; schedule(.15, () => windShark(u)); }
     else if (u.type === 'bushi' && L >= 3) { u.hold = .7; schedule(.15, () => jadeWave(u)); }
     else if (u.type === 'ayew') { u.setNext = true; u.hold = .6; schedule(.15, () => serveBalls(u)); }
-    else if (u.type === 'umbra' && u.uc > 1) umbraShadows(u);   // u.uc cuenta también la ronda actual: sombras = rondas ya luchadas
+    else if (u.type === 'umbra' && u.uc > 1) umbraShadows(u);
+    else if (u.type === 'barny') { u.rig.play('super'); barnyBats(u, 0); if (L >= 2) schedule(5, () => u.alive && barnyBats(u, 1)); if (L >= 3) schedule(10, () => u.alive && barnyBats(u, 2)); }   // u.uc cuenta también la ronda actual: sombras = rondas ya luchadas
     else if (u.type === 'paira') { u.batAs = (L >= 3 ? PAIRA_MIN : u.def.as) * PACE; u.as = u.batAs; u.batSide = -1; u.hold = .3; schedule(.1, () => paireSlide(u)); }
   }
   if (G.rule === 'supercarga') for (const u of units) u.energy = 100;
@@ -3175,6 +3184,7 @@ const cellOf = v => v.move && v.move.t >= .5 ? { c: v.move.c, r: v.move.r } : { 
 // NADIE ataca en diagonal (salvo que el usuario lo diga): solo en vertical u horizontal
 const inRange = (u, v, c = u.c, r = u.r) => {
   const p = cellOf(v), dc = Math.abs(p.c - c), dr = Math.abs(p.r - r);
+  if (u.def.aura) return Math.max(dc, dr) === 1;   // Barny: las 8 casillas de alrededor (también en diagonal)
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
   if (u.def.cone) return (dc === 0 && dr >= 1 && dr <= u.range) || (dr === 0 && dc >= 1 && dc <= u.range);   // los perdigones se abren 3 de ancho; también dispara hacia los lados
@@ -3467,6 +3477,11 @@ function drawVfx(dt, time) {
       const pg = fx.createLinearGradient(0, y, 0, y - H); pg.addColorStop(0, C(.6 * a)); pg.addColorStop(1, C(0));
       fx.fillStyle = pg; fx.fillRect(x - R, y - H, R * 2, H);
       fx.strokeStyle = C(a); fx.lineWidth = Math.max(2, tw * .06); fx.beginPath(); fx.ellipse(x, y, tw * (.3 + k * .7), tw * (.3 + k * .7) * .66, 0, 0, Math.PI * 2); fx.stroke();
+    } else if (e.kind === 'sonar') {   // ondas de eco de Barny: anillos que se abren hasta la casilla de alrededor
+      fx.translate(x, y - tw * .3); fx.scale(1, .62);
+      for (let i = 0; i < 3; i++) { const kk = k * 1.25 - i * .14; if (kk <= 0 || kk >= 1) continue; const R = tw * (.3 + kk * 1.25), a = (1 - kk) * .9;
+        fx.strokeStyle = C(a); fx.lineWidth = tw * .09 * (1 - kk * .5); fx.beginPath(); fx.arc(0, 0, R, 0, Math.PI * 2); fx.stroke();
+        fx.strokeStyle = `rgba(255,255,255,${a * .7})`; fx.lineWidth = tw * .025; fx.beginPath(); fx.arc(0, 0, R, 0, Math.PI * 2); fx.stroke(); }
     } else if (e.kind === 'spin') {
       const a1 = k * Math.PI * 4, R = tw * e.r, fade = Math.min(1, (1 - k) / .3);
       fx.translate(x, y - tw * .35); fx.scale(1, .66);
@@ -3895,6 +3910,7 @@ function paireSlide(u) {   // deslizada de rodillas hasta el rival más lejano
 function attack(u, t) {
   if (u.def.abil === 'super' && !u.def.charge) u.energy = Math.min(100, u.energy + 22);
   u.rig.play((u.type === 'umbra' && u.range > 1) || u.type === 'sombraT' ? 'cast' : 'attack');   // Umbra francotirador y sus clones: lanzan la bola
+  if (u.type === 'barny') return barnyWave(u);
   if (u.type === 'ogul') return laser(u, t);
   if (u.type === 'jaspe') return quake(u, false);
   if (u.type === 'ayew') return volley(u, t);
@@ -4062,6 +4078,55 @@ function umbraSpeed(u) {
   let n = 0; for (const v of units) if (v.usrc === u && v.alive) n++;
   const k = n < 1 ? 1 : u.level >= 2 ? n + 1 : 2;   // ★1: x2 con alguna sombra · ★2: x(sombras vivas + 1): 1→x2, 2→x3, 3→x4, 4→x5
   u.ms = u.def.ms * MOVE_PACE / k;
+}
+// BARNY: ondas de eco (básico) a las 8 casillas de alrededor: daño a los rivales y cura a los aliados (sale con el gesto de la animación, ~0,2 s)
+function barnyWave(u) {
+  schedule(.18, () => {
+    if (!u.alive) return; const p = cellOf(u), heal = Math.round(35 * u.atk / 55);
+    vfx({ kind: 'sonar', gx: u.gx, gy: u.gy, color: '176,110,255', dur: .5 }); sfx.shoot();
+    for (const v of units) {
+      if (!v.alive || v === u) continue; const q = cellOf(v); if (Math.max(Math.abs(q.c - p.c), Math.abs(q.r - p.r)) !== 1) continue;
+      if (v.team !== u.team) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .5, '#b06eff', 6, { glow: true, spd: 1 }); }
+      else { const h = Math.min(v.maxHp - v.hp, heal); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); burstAt(v.gx, v.gy, .5, '#9dffb0', 6, { glow: true, spd: .8, up: 2, g: -2 }); } }
+    }
+  });
+}
+// tandas de murciélagos: 0 normales, 1 rojos (★2, a los 5 s), 2 morados (★3, a los 10 s). Uno por columna desde la última fila de su lado,
+// siempre hacia delante; chocan con el primero (aliado o rival) cuya casilla cruzan por la mitad. Daño: +10 % por nivel de carta (no por estrellas)
+const BAT_WAVES = [
+  { spd: 1, spd2: 1.5, dmg: 60, cdr: .25, heal: .15, tint: null, col: '#b06eff' },
+  { spd: .75, dmg: 80, cdr: .5, heal: 0, tint: [2.6, .5, .4], col: '#ff4a4a' },
+  { spd: .5, dmg: 100, cdr: .75, heal: 0, tint: [1.9, 1.05, 3], col: '#c86bff' },
+];
+function batBuff(v, amt) {   // baja la recarga amt segundos durante 5 s
+  const d = Math.min(amt * PACE, Math.max(0, v.as - .1)); v.as -= d; v.batCdr = (v.batCdr || 0) + d;
+  schedule(5, () => { v.as += d; v.batCdr -= d; });
+}
+function barnyBats(u, w) {
+  const W = BAT_WAVES[w], f = fwd(u), lv = u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv), dmg = Math.round(W.dmg * (1 + .1 * (Math.max(1, lv || 1) - 1)));
+  const spd = w === 0 && u.level >= 2 ? W.spd2 : W.spd, y0 = u.team === 'p' ? .5 : ROWS - .5;
+  for (let c = 0; c < COLS; c++) {
+    const mesh = createBat(.42, W.tint); mesh.rotation.y = f > 0 ? Math.PI : 0; B3.scene.add(mesh); const ph = Math.random() * 6;
+    burstAt(c + .5, y0, .5, W.col, 6, { glow: true, spd: 1, up: 1 });
+    sim.proj.push({ free: true, quiet: true, kind: 'bat', mesh, color: W.col, size: .05, x: c + .5, y: y0, h: .55, gx: c + .5, gy: y0, py: y0 - f, p: 0,
+      upd(p, dt) {
+        p.py = p.y; p.y += f * spd * dt; p.h = .55 + Math.sin((sim.t + ph) * 5) * .06;
+        mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.userData.tick(sim.t + ph);
+        if (Math.random() < .25) burstAt(p.x, p.y, p.h, W.col, 1, { spd: .1, up: .1, life: .3, size: .04, g: 0, glow: true });
+        let hit = null;
+        for (const v of units) if (v.alive && Math.abs(v.gx - p.x) < .5 && (v.gy - p.y) * f <= 0 && (v.gy - p.py) * f >= 0) { hit = v; break; }   // cruza la mitad de su casilla
+        if (hit) {
+          if (hit.team !== u.team) { damage(hit, dmg, u, 'bat'); burstAt(hit.gx, hit.gy, .5, W.col, 10, { glow: true, spd: 1.3 }); }
+          else {
+            batBuff(hit, W.cdr); floatText(hit, '⚡-' + String(W.cdr).replace('.', ',') + 's', 'sup');
+            if (W.heal) { const h = Math.min(hit.maxHp - hit.hp, Math.round(hit.maxHp * W.heal)); if (h > 0) { hit.hp += h; floatText(hit, '+' + h, 'heal'); } }
+            burstAt(hit.gx, hit.gy, .5, '#9dffb0', 8, { glow: true, spd: .8, up: 2, g: -2 });
+          }
+          p.done = true; dropMesh(p); return;
+        }
+        if (p.y < 0 || p.y > ROWS) { p.done = true; dropMesh(p); }
+      } });
+  }
 }
 // bola de energía de sombra (umbra_bola.glb, hecha en Blender): vuela hasta el objetivo girando de cara a la cámara. Del francotirador de Umbra y de sus sombras francotiradoras
 function umbraBolt(u, t, size, onHit) {

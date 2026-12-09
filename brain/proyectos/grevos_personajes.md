@@ -170,3 +170,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Habilidad: Sí. Sombras: una por cada ronda ya luchada (la ronda en que se coloca no cuenta: desde ronda 1 → 1 sombra en la 2, 3 en la 4). Al empezar la ronda salen todas, grises y de tipo al azar: cuerpo a cuerpo (150 vida, 50 daño, 1,2 s, alcance 1, en las 2 filas de delante) o francotirador (100, 30, 1,2 s, alcance 4, en las 2 de atrás). Escalan solo con el nivel de carta (no con las estrellas); sin estrellas encima.
 - Niveles: N1 con alguna sombra se mueve x2. | N2 velocidad x(sombras vivas + 1): 1→x2, 2→x3, 3→x4, 4→x5. | N3 cuando muere una sombra, su siguiente ataque hace +30.
 - Notas: Trío Los Ecos (con Orión). Modelo de Drive (el de relieve): umbra_anim.glb (rig tools/blender/umbra_rig.py + umbra_anim.py); las sombras usan el mismo modelo en gris.
+
+## Barny — coste 3, vida 650, valoración: Media
+- Básico: ondas de eco 55 a los enemigos de alrededor (también diagonal) y cura 35 a los aliados de alrededor (no a sí mismo); cada 0,7 s.
+- Súper: no tiene.
+- Habilidad: Sí. Murciélagos al empezar la ronda, uno por columna desde tu última fila, avanzan recto y chocan a media casilla; desaparecen al chocar o al salir. Daño +10% por nivel de carta (no con estrellas).
+- Niveles: N1 1 casilla/s; aliado −0,25 s recarga 5 s + cura 15% vida; enemigo 60. | N2 van a 1,5/s; a los 5 s tanda roja (0,75/s, 80 daño, −0,5 s, sin curar). | N3 a los 5 s de la roja, tanda morada (0,5/s, 100 daño, −0,75 s, sin curar).
+- Notas: Trío Los Ecos (con Orión y Umbra). Modelo Meshy "Bat Explorer": barny_anim.glb (tools/blender/barny_rig.py + barny_anim.py); murciélago barny_bat.glb (tools/barny_murcielago.py). Tandas 2 y 3 solo si Barny vive.
