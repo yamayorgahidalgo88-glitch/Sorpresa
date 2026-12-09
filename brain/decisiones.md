@@ -247,3 +247,4 @@
 - 2026-12-09: escudos de club nuevos en SVG (`bestiario/js/escudos.js`): 10 marcos × 22 dibujos, color de marco/principal/secundario (18 colores); editor con flechas + Guardar, solo el creador (el servidor también lo comprueba). Escudos antiguos {s,c,i} se convierten solos.
 - 2026-12-09: murciélagos de Barny salen del borde del tablero (y=0 / ROWS), no del centro de la última fila: antes golpeaban a los de esa fila en el mismo instante de aparecer y no se veía (v. 20261209h).
 - 2026-12-09: Jaspe recarga 1,3→0,9 s; su furia (<30% vida) pasa de 1 s a 0,7 s (con 1 s sería más lenta que el básico). El daño en ficha = base×(1+0,03×(nivel carta−1)): 40 a nv.1, 51 a nv.10.
+- 2026-12-09: bug del terremoto de Jaspe pegado en la pantalla de colocar (tras salir de un combate de mapas sin terminar): drawQuakes vacía sim.quakes cuando el estado no es fight/watch (v. 20261209j).

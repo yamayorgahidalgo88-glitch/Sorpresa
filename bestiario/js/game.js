@@ -1,5 +1,5 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209i';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209i';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209j';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209j';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4705,6 +4705,7 @@ function drawMarks() {
   sim.trails = sim.trails.filter(tr => sim.t - tr.t0 < tr.dur);
 }
 function drawQuakes() {
+  if (G.state !== 'fight' && G.state !== 'watch' && sim.quakes.length) sim.quakes = [];   // fuera del combate no se queda ningún terremoto pegado (bug: salía en la pantalla de colocar)
   for (const q of sim.quakes) {
     q.t = sim.t - q.t0;
     const k = q.t / q.dur, pop = Math.min(1, q.t / .08), a = Math.min(1, (1 - k) / .35);
