@@ -1,4 +1,4 @@
-import { createCharacter, createProp, createOrb, setupScene, mountCoin, THREE } from './models.js?v=20261209a';
+import { createCharacter, createProp, createOrb, setupScene, mountCoin, THREE } from './models.js?v=20261209b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================

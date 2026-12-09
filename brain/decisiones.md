@@ -241,3 +241,4 @@
 - 2026-12-08 (6): Umbra: cuerpo a cuerpo vida 700, francotirador 500 y daño 60; cuadros de alcance en el arrastre respetan el modo francotirador; virutas con ~40 % del movimiento (umbra_anim.glb reducido).
 
 - 2026-12-09: bola de sombra de Umbra (francotirador y sombras francotiradoras) rehecha de cero en Blender por capas (`tools/blender/umbra_bola.py`): núcleo, embudo, espirales, 11 cuchillas con grosor, halo y 16 cristales. `createOrb()` en models.js da a cada capa su material y giro. Colores de vértice en lineal; sin brillo aditivo (se quema sobre el césped). Tamaño .42 Umbra, .3 clones.
+- 2026-12-09: "grietas" de Umbra = mipmaps de su textura mezclando virutas grises/huecos UV con el cuerpo al verse pequeño. Arreglo: `tools/umbra_costuras.py` rellena huecos con el color de la pieza y pone minFilter LINEAR (sin mipmaps) en umbra_anim.glb. Si otro personaje Meshy muestra líneas al verse pequeño, aplicar lo mismo.
