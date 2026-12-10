@@ -1,7 +1,9 @@
 # Canal Shorts/TikTok con mini agentes (desde 2026-12-10)
-- Objetivo: ingresos extra con canal faceless producido por IA. Principal YouTube Shorts, resubida a TikTok.
-- Idea inicial del usuario: historias inventadas con Roblox. Informe lo desaconseja como principal (RPM ~0,09$, público infantil, marca Roblox, política "contenido inauténtico").
-- Recomendación del informe: misterios/curiosidades/historia hispana con presentador ilustrado propio; 30-45 s YT, 61-75 s TikTok.
-- Pipeline: animación 2D (FLUX schnell + ffmpeg), no Blender (sin GPU). Voz comercial: Azure o ElevenLabs (edge-tts no da derechos comerciales).
-- YPP se endurece el 1-feb-2027 (20M vistas/90 días para canales nuevos).
-- Pendiente: que el usuario elija nicho y crear mini agentes + flujo.
+- Objetivo: ingresos extra con canal faceless producido por IA. Principal YouTube Shorts (30-45 s), TikTok versión 61-75 s.
+- Nicho elegido (el usuario delegó en mí): misterios/curiosidades/historia hispana, presentador búho "Lumen". Roblox descartado (RPM bajo, marca, política inauténtico).
+- Identidad y reglas: `canal/BIBLIA.md`. Registro y lecciones: `canal/registro.md`.
+- Agentes en `.claude/agents/`: investigador, guionista, director-arte, ilustrador, locutor, montador, revisor, publicador, analista.
+- Flujos: `/producir-short [tema]` y `/analizar-canal` (`.claude/skills/`).
+- Herramientas `canal/herramientas/` (README): imágenes FLUX Space→Pollinations, voz Piper local, montaje ffmpeg. Probado OK.
+- Bloqueos: Space FLUX sin cuota; edge-tts no va (proxy WebSocket). Para monetizar: voz y API de imagen de pago, música en canal/recursos/musica/.
+- YPP se endurece el 1-feb-2027 (20M vistas/90 días canales nuevos).

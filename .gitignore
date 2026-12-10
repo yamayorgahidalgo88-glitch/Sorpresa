@@ -6,3 +6,8 @@ node_modules/
 *.pem
 *.key
 .DS_Store
+canal/herramientas/voces/
+canal/videos/*/_clips/
+canal/videos/*/*.mp4
+canal/videos/*/*.mp3
+canal/videos/*/img/

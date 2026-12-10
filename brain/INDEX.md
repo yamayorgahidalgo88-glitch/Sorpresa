@@ -17,6 +17,7 @@
 - `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
 - `proyectos/canal_shorts.md` — proyecto canal Shorts/TikTok con mini agentes IA
 - `../entregables/Nichos para Shorts con IA.md` — informe de nichos, monetización y pipeline
+- `../entregables/prueba_pipeline_short.mp4` — vídeo de prueba del pipeline del canal
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen
