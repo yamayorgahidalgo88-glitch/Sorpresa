@@ -15,6 +15,7 @@
 - `../entregables/trios_lobbies.png` — lobbies de trío Territorio Salvaje y Estadio Nocturno
 - `../entregables/umbra_bola.png` — primer plano de la bola de sombra de Umbra
 - `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
+- `../casiopea-web/` — web de Casiopea (centro de terapias, Alcorcón); captura en `../entregables/casiopea_web_hero.png`
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen
