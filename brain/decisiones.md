@@ -257,3 +257,4 @@
 - 2026-12-10 (4): online: el temporizador de colocar sigue corriendo mientras esperas al rival; al cancelar vuelves con el tiempo que quedaba.
 - 2026-12-10 (5): copa nueva (imagen del usuario) en assets/copa.webp; en el VS siempre salen tus copas/club/maestría (bots nada, sin maestría).
 - 2026-12-10 (6): copa grande en el botón de modo del lobby y sin aplastar en el resultado; botón 📊 Stats en el fin de partida para todas las cuentas.
+- 2026-12-10 (7): caritas redondas de cada personaje en assets/emo/<tipo>.webp (generadas de assets/ava); el modo Jefe semanal usa la cara del jefe de la semana (bossType, cambia cada lunes).
