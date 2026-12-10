@@ -18,6 +18,7 @@
 - `proyectos/canal_shorts.md` — proyecto canal Shorts/TikTok con mini agentes IA
 - `../entregables/Nichos para Shorts con IA.md` — informe de nichos, monetización y pipeline
 - `../entregables/prueba_pipeline_short.mp4` — vídeo de prueba del pipeline del canal
+- `../entregables/garbo_youtube_corto.mp4`, `garbo_tiktok_largo.mp4`, `garbo_portada.png` — primer Short del canal (Garbo), listo para subir
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen

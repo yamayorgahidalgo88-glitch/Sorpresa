@@ -21,25 +21,46 @@ def duracion(f):
                                           "-of", "csv=p=0", f]).decode())
 
 
-def movimiento(tipo, frames):
-    """Expresiones zoompan (sobre imagen escalada al doble)."""
+MAX_PLANO = 4.0      # s: ningún plano puede durar más (se parte en varios)
+COLA_FINAL = 0.25    # s de silencio tras la última palabra (bucle "sin respiración", <=0,3)
+# movimiento del 2.º trozo cuando un plano largo se parte: distinto del primero
+SEGUNDO_MOV = {"zoom_in": "pan_right", "zoom_out": "pan_left", "pan_left": "zoom_in", "pan_right": "zoom_out",
+               "pan_up": "zoom_out", "pan_down": "zoom_in", "shake": "zoom_out", "parallax": "zoom_out"}
+
+
+def fin_voz(voz, palabras):
+    """Instante en que deja de sonar la voz (silencedetect), con la última palabra como respaldo."""
+    total = duracion(voz)
+    log = subprocess.run(["ffmpeg", "-i", voz, "-af", "silencedetect=n=-40dB:d=0.15", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    ini = [float(l.split("silence_start:")[1]) for l in log.splitlines() if "silence_start:" in l]
+    fins = [float(l.split("silence_end:")[1].split("|")[0]) for l in log.splitlines() if "silence_end:" in l]
+    ultima = palabras[-1]["fin"] if palabras else total
+    if ini and (len(fins) < len(ini) or fins[-1] >= total - 0.1):  # el último silencio llega al final
+        return min(ini[-1], ultima)
+    return min(total, ultima)
+
+
+def movimiento(tipo, frames, recorte=0.0):
+    """Expresiones zoompan (sobre imagen escalada al doble). `recorte` acerca el encuadre base."""
     d = max(frames - 1, 1)
-    z_in, z_out = f"1+0.18*on/{d}", f"1.18-0.18*on/{d}"
+    r = recorte
+    z_in, z_out = f"{1+r:.3f}+0.18*on/{d}", f"{1.18+r:.3f}-0.18*on/{d}"
     cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
     return {
         "zoom_in": (z_in, cx, cy),
         "zoom_out": (z_out, cx, cy),
-        "pan_left": ("1.15", f"(iw-iw/zoom)*(1-on/{d})", cy),
-        "pan_right": ("1.15", f"(iw-iw/zoom)*on/{d}", cy),
-        "pan_up": ("1.15", cx, f"(ih-ih/zoom)*(1-on/{d})"),
-        "pan_down": ("1.15", cx, f"(ih-ih/zoom)*on/{d}"),
+        "pan_left": (f"{1.15+r:.3f}", f"(iw-iw/zoom)*(1-on/{d})", cy),
+        "pan_right": (f"{1.15+r:.3f}", f"(iw-iw/zoom)*on/{d}", cy),
+        "pan_up": (f"{1.15+r:.3f}", cx, f"(ih-ih/zoom)*(1-on/{d})"),
+        "pan_down": (f"{1.15+r:.3f}", cx, f"(ih-ih/zoom)*on/{d}"),
         "shake": (f"1.12+0.04*on/{d}", f"{cx}+18*sin(on*1.9)", f"{cy}+14*cos(on*2.3)"),
     }.get(tipo, (z_in, cx, cy))
 
 
-def clip_imagen(img, salida, frames, mov, trans_in, trans_out):
+def clip_imagen(img, salida, frames, mov, trans_in, trans_out, recorte=0.0):
     frames = max(frames, 2); seg = frames / FPS
-    z, x, y = movimiento(mov, frames)
+    z, x, y = movimiento(mov, frames, recorte)
     vf = (f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},"
           f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS},setsar=1")
     if trans_in == "flash":
@@ -123,7 +144,8 @@ def main():
     esc = json.load(open(os.path.join(carpeta, "escenas.json"), encoding="utf-8"))
     palabras = json.load(open(os.path.join(carpeta, f"palabras_{version}.json"), encoding="utf-8"))
     voz = os.path.join(carpeta, f"voz_{version}.mp3")
-    total = duracion(voz) + 0.4
+    voz_fin = fin_voz(voz, palabras)
+    total = voz_fin + COLA_FINAL  # cola corta: la última frase enlaza con la primera (bucle)
     escenas = [e for e in esc["escenas"] if version == "largo" or not e.get("solo_largo")]
 
     # inicio de cada frase según la voz
@@ -144,23 +166,38 @@ def main():
         for k, e in enumerate(lst):
             tramos.append((e, a + (b - a) * k / len(lst), a + (b - a) * (k + 1) / len(lst)))
 
-    tmp = os.path.join(carpeta, "_clips"); os.makedirs(tmp, exist_ok=True)
+    # planos de más de MAX_PLANO s: se parten en trozos iguales (misma imagen, otro movimiento y recorte)
+    max_f = int(MAX_PLANO * FPS)
+    planos = []
+    for e, a, b in tramos:
+        fa, fb = int(round(a * FPS)), int(round(b * FPS))
+        partes = -(-(fb - fa) // max_f)  # techo
+        cortes = [fa + (fb - fa) * k // partes for k in range(partes + 1)]
+        for k in range(partes):
+            planos.append((e, k, cortes[k], cortes[k + 1]))
+
+    tmp = os.path.join(carpeta, f"_clips_{version}"); os.makedirs(tmp, exist_ok=True)
     lista = []
-    for i, (e, a, b) in enumerate(tramos):
-        seg = int(round(b * FPS)) - int(round(a * FPS))  # frames por límites acumulados: sin deriva
+    for i, (e, parte, fa, fb) in enumerate(planos):
+        seg = fb - fa  # frames por límites acumulados: sin deriva
         out = os.path.join(tmp, f"{i:03d}.mp4")
         n = e["n"]
         # sin fundido a negro al final: el último fotograma debe enlazar con el primero (bucle)
         trans_out = ""
         fondo = os.path.join(carpeta, "img", f"escena_{n}_fondo.png")
         frente = os.path.join(carpeta, "img", f"escena_{n}_frente.png")
-        if e.get("movimiento") == "parallax" and os.path.exists(fondo) and os.path.exists(frente):
+        img = os.path.join(carpeta, "img", f"escena_{n}.png")
+        if not os.path.exists(img):
+            img = fondo
+        mov = e.get("movimiento", "zoom_in")
+        if parte == 0 and mov == "parallax" and os.path.exists(fondo) and os.path.exists(frente):
             clip_parallax(fondo, frente, out, seg, e.get("transicion"), trans_out)
+        elif parte == 0:
+            clip_imagen(img, out, seg, mov, e.get("transicion"), trans_out)
         else:
-            img = os.path.join(carpeta, "img", f"escena_{n}.png")
-            if not os.path.exists(img):
-                img = fondo
-            clip_imagen(img, out, seg, e.get("movimiento", "zoom_in"), e.get("transicion"), trans_out)
+            # trozo extra: sin flash/shake (solo en el giro), otro movimiento y encuadre más cerrado
+            mov2 = SEGUNDO_MOV.get(mov, "pan_left") if parte % 2 else mov.replace("shake", "zoom_in")
+            clip_imagen(img, out, seg, mov2, "corte", trans_out, recorte=0.12)
         lista.append(out)
     concat = os.path.join(tmp, "lista.txt")
     open(concat, "w").write("".join(f"file '{os.path.abspath(l)}'\n" for l in lista))
@@ -190,8 +227,9 @@ def main():
     # sfx: whoosh en cada cambio de plano, impacto en los giros (flash/shake), si existen
     sfx = lambda nombre: sorted(glob.glob(os.path.join(RECURSOS, "sfx", f"*{nombre}*")))
     eventos = []
-    for i, (e, a, b) in enumerate(tramos):
-        giro = e.get("transicion") == "flash" or e.get("movimiento") == "shake"
+    for i, (e, parte, fa, fb) in enumerate(planos):
+        a = fa / FPS
+        giro = parte == 0 and (e.get("transicion") == "flash" or e.get("movimiento") == "shake")
         if giro and sfx("impacto"):
             eventos.append((random.choice(sfx("impacto")), a, -6))
         elif i > 0 and sfx("whoosh"):
@@ -210,7 +248,9 @@ def main():
             "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", salida]
     sh(cmd)
     for l in lista: os.remove(l)
-    print(f"OK {salida} duracion={duracion(salida):.1f}s escenas={len(tramos)}")
+    largo = max((fb - fa) / FPS for _, _, fa, fb in planos)
+    print(f"OK {salida} duracion={duracion(salida):.2f}s escenas={len(tramos)} planos={len(planos)} "
+          f"plano_max={largo:.2f}s voz_fin={voz_fin:.2f}s cola={total - voz_fin:.2f}s")
 
 
 if __name__ == "__main__":
