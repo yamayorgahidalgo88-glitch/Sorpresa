@@ -243,7 +243,7 @@ const OPS = {
   /* ---------- CLUBES: crear, unirse, invitar amigos; las copas del club = suma de las de sus miembros ---------- */
   async clubCreate({ name, token, club, shield, open }) {
     const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club. Sal primero');
-    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del club debe tener de 3 a 12 letras, números o espacios');
+    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del club debe tener de 3 a 10 letras, números o espacios');
     const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now(), shield: cleanShield(shield), open: open !== false, reqs: [], chat: [] };
     if (!(await store.create(clubPath(club), c))) throw new Err(409, 'Ya existe un club con ese nombre');
     u.club = club; await store.write(pathOf(u.name), u); await idxEdit(a => { if (!a.includes(club)) a.push(club); });
@@ -332,7 +332,7 @@ const hexC = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
 const cleanShield = x => { x = x || {}; const o = { f: 'escudo', d: 'corona', fc: '#f2b21f', pc: '#f2b21f', sc: '#2a2045' };
   if (SH_FRAMES.includes(x.f)) o.f = x.f; else if (x.s) o.f = { redondo: 'circulo', hexagono: 'hexagono', rombo: 'rombo', estrella: 'estrella' }[x.s] || 'escudo';
   if (SH_DRAWS.includes(x.d)) o.d = x.d; for (const k of ['fc', 'pc', 'sc']) if (hexC(x[k])) o[k] = x[k].toLowerCase(); if (!x.pc && hexC(x.c)) o.pc = x.c; return o; };
-const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,12}$/u.test(n);
+const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,10}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }
 async function clubView(c) {   // miembros con sus copas; la suma se guarda en el club

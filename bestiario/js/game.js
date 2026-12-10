@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209v';
-import { FICHA } from './fichas.js?v=20261209v';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209v';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209w';
+import { FICHA } from './fichas.js?v=20261209w';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209w';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1062,8 +1062,8 @@ function renderProfile() {
   if (!t && mineV) { const best = Math.max(0, ...TYPES.map(x => PROG.plays[x] || 0)); if (best) t = pick(TYPES.filter(x => (PROG.plays[x] || 0) === best)); }
   if (!t) { VW = null; fav.innerHTML = `<div class="pfq o">?</div><div class="pfn o">${mineV ? 'Elige tu favorito en Personalizar' : 'Sin favorito'}</div>`; return; }
   const fl = mineV ? cardLv(t) : (pr.favLv || 0), rank = masteryRank(fl);
-  fav.innerHTML = `<div class="pf3d" id="pf3d"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
-  VW = { t, yaw: -20, pitch: 8, auto: true, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: mineV ? undefined : null };
+  fav.innerHTML = `<div class="pf3d" id="pf3d"><img class="pfimg" src="${src(t, 'front')}" alt="" onerror="this.onerror=null;this.src='assets/${t}_pose.webp'"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
+  VW = null;   // foto fija de frente: sin 3D que tarde en cargar ni dé vueltas
 }
 $('#pfBack').onclick = () => { sfx.click(); const back = PFVIEW ? 'friends' : 'home'; PFVIEW = null; show(back); if (back === 'friends') renderFriends(); };
 $('#homeAva').onclick = () => { initAudio(); sfx.click(); openProfile(null); };
@@ -1508,7 +1508,7 @@ function renderShopPage() {
     const done = bought.includes(i);
     if (o.kind === 'gift' && o.coins) return `<div class="sitem gift" data-i="${i}"><div class="stag o">Regalo</div><div class="sart coin"><img src="assets/moneda.webp" alt=""></div><div class="sname o">+${o.coins} monedas</div>${priceBtn(0, done, '✓ Recogido')}</div>`;
     const ch = CHARS[o.t];
-    return `<div class="sitem${o.kind === 'gift' ? ' gift' : ''}" data-i="${i}" style="--fam:${ch.color}">${o.kind === 'gift' ? '<div class="stag o">Regalo</div>' : ''}<div class="sart"><img src="${src(o.t, 'pose')}" alt=""><b class="sx o">x${o.n}</b></div><div class="sname o">${ch.name}</div>${priceBtn(o.price, done, o.price ? null : '✓ Recogido')}</div>`;
+    return `<div class="sitem${o.kind === 'gift' ? ' gift' : ''}" data-i="${i}" style="--fam:${ch.color}">${o.kind === 'gift' ? '<div class="stag o">Regalo</div>' : ''}<div class="sart"><img src="assets/ava/${o.t}.webp" alt=""></div><div class="sname o">${ch.name}</div><b class="sx2 o">${o.n} cartas</b>${priceBtn(o.price, done, o.price ? null : '✓ Recogido')}</div>`;
   }).join('');
   document.querySelectorAll('#shopDaily .sitem').forEach(el => { const b = el.querySelector('.sbuy'); if (!b) return; b.onclick = () => {
     const i = +el.dataset.i, o = offers[i];
@@ -2971,7 +2971,7 @@ async function openClub() {
       return;
     }
     const invs = FR.clubInv || [];
-    shell(`<div class="mishead"><h3 class="o">Crear un club (gratis)</h3></div><div class="clnew"><input id="clName" maxlength="12" placeholder="Nombre (máx. 12 letras)" autocomplete="off"><button class="btn green" id="clMake">Crear</button></div><div class="clopts clopen" id="clOpenNew"><button data-o="1" class="on">🔓 Abierto</button><button data-o="0">🔒 Por invitación</button></div>` +
+    shell(`<div class="mishead"><h3 class="o">Crear un club (gratis)</h3></div><div class="clnew"><input id="clName" maxlength="10" placeholder="Nombre (máx. 10 letras)" autocomplete="off"><button class="btn green" id="clMake">Crear</button></div><div class="clopts clopen" id="clOpenNew"><button data-o="1" class="on">🔓 Abierto</button><button data-o="0">🔒 Por invitación</button></div>` +
       (invs.length ? `<div class="mishead"><h3 class="o">Invitaciones</h3></div>` + invs.map(i => `<div class="frrow"><b class="o">${esc(i.club)} <small>de ${esc(i.from)}</small></b><span><button class="btn green" data-yes="${esc(i.club)}">Unirme</button><button class="btn red" data-no="${esc(i.club)}">✕</button></span></div>`).join('') : '') +
       `<div class="mishead"><h3 class="o">Clubes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar club"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
     el.querySelectorAll('#clOpenNew button').forEach(b => b.onclick = () => { sfx.click(); el.querySelectorAll('#clOpenNew button').forEach(x => x.classList.toggle('on', x === b)); });
