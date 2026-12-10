@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210f';
-import { FICHA } from './fichas.js?v=20261210f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210f';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210g';
+import { FICHA } from './fichas.js?v=20261210g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -243,7 +243,7 @@ let ac = null;
 const SET_KEY = 'bdb_ajustes_v1';
 const SET = Object.assign({ dmgNums: true, mute: false, master: 100, music: 100, battle: 100, chars: 100, ui: 100 },
   (() => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })());
-const applyCb = () => document.body.classList.toggle('cb', !!SET.cb);   // modo daltónico: el rival en naranja (en vez de rojo) y con rayas
+const applyCb = () => document.body.classList.toggle('cb', !!SET.cb);   // modo daltónico: paleta azul/naranja (rival con rayas), curación en celeste, derrota en violeta y más saturación
 applyCb();
 const saveSet = () => { try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) { } };
 let sfxCat = 'ui';
@@ -3042,7 +3042,7 @@ const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
   ['💎', 'Tienda de fragmentos', 'Las cartas de personajes a nivel 10 se convierten en fragmentos para skins, lobbies y marcos especiales.'],
   ['🏅', 'Ranking', 'Torneo de hoy y jefe semanal contra tus amigos, en la pestaña Amigos.'],
   ['🎵', 'Música', 'Cada escenario tiene su música. Ajústala en Ajustes → Sonido.'],
-  ['🎨', 'Modo daltónico', 'En Ajustes → Partida: el rival se ve en naranja.'],
+  ['🎨', 'Modo daltónico', 'En Ajustes → Partida: colores más distinguibles (azul / naranja con rayas, curación en celeste, derrota en violeta).'],
   ['🎬', 'Vídeo de cada personaje', 'En el Bestiario, abajo del todo en la ficha de cada personaje.'],
 ] };
 function openNews(force) {
@@ -4747,7 +4747,7 @@ const _peekImg = {};
 function drawPeek() {
   ctx.save();
   for (const o of G.lastE) {
-    ctx.fillStyle = 'rgba(255,60,70,.32)'; quad(o.hc + .06, o.hr + .06, o.hc + .94, o.hr + .94); ctx.fill();
+    ctx.fillStyle = SET.cb ? 'rgba(255,154,31,.4)' : 'rgba(255,60,70,.32)'; quad(o.hc + .06, o.hr + .06, o.hc + .94, o.hr + .94); ctx.fill();
     const im = _peekImg[o.type] || (_peekImg[o.type] = Object.assign(new Image(), { src: `assets/ava/${o.type}.webp` }));
     const [x, y] = gridToScreen(o.hc + .5, o.hr + .5), d = tileW(o.hr + .5) * .78;
     ctx.globalAlpha = .92; ctx.beginPath(); ctx.arc(x, y - d * .18, d / 2, 0, Math.PI * 2); ctx.fillStyle = '#2a1640'; ctx.fill();
@@ -4836,7 +4836,7 @@ function drawBoard() {
   if (hl) for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
     const ok = hl.fn(c, r), hv = hl.t && hl.t.c === c && hl.t.r === r;
     if (!ok && !hv) continue;
-    ctx.fillStyle = hv ? (ok ? 'rgba(255,255,180,.5)' : 'rgba(255,60,60,.45)') : 'rgba(255,255,255,.14)';
+    ctx.fillStyle = hv ? (ok ? 'rgba(255,255,180,.5)' : SET.cb ? 'rgba(130,90,255,.55)' : 'rgba(255,60,60,.45)') : 'rgba(255,255,255,.14)';
     quad(c + .04, r + .04, c + .96, r + .96); ctx.fill();
   }
   if (hl && hl.t && hl.rt && hl.fn(hl.t.c, hl.t.r)) {   // alcance de su básico desde la casilla donde lo vas a soltar

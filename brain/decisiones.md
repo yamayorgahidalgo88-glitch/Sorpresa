@@ -283,3 +283,6 @@ Bestiario: el personaje sale de cara y quieto (yaw 0, sin auto-giro ni inercia; 
 
 ## 2026-12-10 (16)
 Lobbies de trío: solo las 4 que el usuario pasó ya en vertical (Manada, Sin Descanso, Loto, Visitantes), tools/lobbies_trio.py las adapta a 992x1946. Quitadas las otras 8 adaptadas por mí (el usuario no las quiso). TRIO_LOBBY: salvaje, t_sindescanso, t_loto, estadio, t_visitantes. Esperar más lobbies ya adaptadas del usuario.
+
+## 2026-12-10 (17)
+Modo daltónico ampliado: paleta azul (tú) / naranja con rayas (rival), curación en celeste, daño en amarillo, derrota en violeta, casillas inválidas en violeta, aviso del rival previo en naranja, +saturación y contraste del 3D (body.cb en style.css).

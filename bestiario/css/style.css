@@ -1040,7 +1040,15 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .newsrow b{display:block;font-weight:400;font-size:16px;color:#ffd84a}.newsrow small{color:#e8e3ff;font-size:13px}
 .newsok{margin-top:8px;width:100%}
 /* modo daltónico */
+/* paleta segura para daltónicos: azul (tú) frente a naranja con rayas (rival); curación en celeste, daño en amarillo anaranjado, derrota en violeta; algo más de saturación y contraste */
+body.cb{--p:#2f8bff;--e:#ff9a1f}
 body.cb .lbl.e .hp i{background:repeating-linear-gradient(135deg,#ff9a1f 0 4px,#c46a00 4px 7px)}
+body.cb .lbl.p .hp i{background:#2f8bff}
+body.cb .lbl.p .hp{border-color:#fff}
+body.cb .ft.heal{color:#9fe8ff}
+body.cb .ft.e{color:#ffd48a}
+body.cb #banner.lose{color:#c9b8ff}
+body.cb #scene,body.cb #gl,body.cb #hGL{filter:saturate(1.18) contrast(1.06)}
 body.cb .lbl.e .hp{border-color:#5a2a00}
 .dvideo{margin:14px 0 24px}
 .dvid{border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 4px 0 var(--ink);aspect-ratio:3/4;max-width:420px;margin:0 auto 8px}
