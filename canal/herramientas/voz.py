@@ -16,6 +16,14 @@ VOZ = "es_ES-davefx-medium"
 URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/"
 PAUSA = 0.25  # segundos entre frases
 LIMPIA = ".,;:¡!¿?\"'()…—-"
+# Solo afecta a la síntesis (los subtítulos conservan la grafía original)
+PRONUNCIA = {"Calais": "Calé", "Glasgow": "Glásgou"}
+
+
+def pronunciar(f):
+    for k, v in PRONUNCIA.items():
+        f = re.sub(rf"\b{k}\b", v, f)
+    return f
 
 
 def modelo():
@@ -48,7 +56,7 @@ def main():
     for n, f in enumerate(frases, 1):
         wav = os.path.join(tmp, f"{n:02d}.wav")
         with wave.open(wav, "wb") as w:
-            voz.synthesize_wav(f.replace("*", ""), w, syn_config=cfg)
+            voz.synthesize_wav(pronunciar(f.replace("*", "")), w, syn_config=cfg)
         with wave.open(wav) as w:
             dur = w.getnframes() / w.getframerate()
         lista.append(wav)
@@ -64,11 +72,22 @@ def main():
         t += dur + PAUSA
     # concatena con pausas y normaliza
     filtro = "".join(f"[{i}:a]apad=pad_dur={PAUSA}[a{i}];" for i in range(len(lista)))
-    filtro += "".join(f"[a{i}]" for i in range(len(lista))) + f"concat=n={len(lista)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11[o]"
+    filtro += "".join(f"[a{i}]" for i in range(len(lista))) + f"concat=n={len(lista)}:v=0:a=1,alimiter=limit=0.5:level=false[o]"
     final = os.path.join(x.salida, f"voz_{x.version}.mp3")
+    junto = os.path.join(tmp, "junto.wav")
     cmd = ["ffmpeg", "-y", "-loglevel", "error"] + sum((["-i", l] for l in lista), []) + \
-          ["-filter_complex", filtro, "-map", "[o]", "-ar", "44100", "-b:a", "192k", final]
+          ["-filter_complex", filtro, "-map", "[o]", junto]
     subprocess.run(cmd, check=True)
+    # normalización -14 LUFS en dos pasadas (una sola pasada se queda ~2 dB corta en voz)
+    ln = "loudnorm=I=-14:TP=-1.5:LRA=11"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", junto, "-af", ln + ":print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True, check=True).stderr
+    m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
+    ln += (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+           f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", junto, "-af", ln, "-ar", "44100", "-b:a", "192k", final],
+                   check=True)
+    os.remove(junto)
     for l in lista: os.remove(l)
     os.rmdir(tmp)
     json.dump(palabras, open(os.path.join(x.salida, f"palabras_{x.version}.json"), "w", encoding="utf-8"),
