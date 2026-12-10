@@ -275,3 +275,5 @@ Lobbies de trío nuevas (tools/lobbies_trio.py adapta la cuadrícula 4x3 a 992x1
 
 ## 2026-12-10 (14)
 Perfil: botón pincel (assets/btn_pincel.webp, #pfRename) junto al nombre abre el cambio de nombre. Lobbies de trío: se desbloquean con los 3 del trío (trío de 3 miembros) a nivel 9 de maestría (TRIO_LOBBY + backOk, no salen en la tienda); nivel 9 añadido a TRIO_LADDER con item fondo.
+
+Lobbies corregidas: cueva de cristales = Profundidades, fantasmas = Ecos (archivos intercambiados).
