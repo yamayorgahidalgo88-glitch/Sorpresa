@@ -898,7 +898,7 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 
 /* cambiar nombre */
 .pf-name.canedit{cursor:pointer}
-.pf-name.canedit::before{content:'✏️';position:absolute;right:100%;margin-right:2.5cqw;font-size:.85em;-webkit-text-stroke:0}
+.pfrename{position:absolute;left:37.5%;top:26%;width:14.5cqw;height:14.5cqw;transform:translateY(-50%);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}.pfrename img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 .6cqw 0 rgba(0,0,20,.4));transition:transform .12s}.pfrename:active img{transform:scale(.92)}
 .rename .mdbox{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
 .rename .rnin{font:400 24px 'Lilita One',system-ui;text-align:center;border:3px solid var(--ink);border-radius:14px;padding:8px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
 .rename{z-index:130}

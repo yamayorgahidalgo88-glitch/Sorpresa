@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210a';
-import { FICHA } from './fichas.js?v=20261210a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210a';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210b';
+import { FICHA } from './fichas.js?v=20261210b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -168,7 +168,8 @@ const BG_COL = {"circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "e
 const TRIO_LADDER = lobby => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
-  { lv: 8, items: [['historia', 'Modo historia del trío']] },   // antes era su lobby (ahora la lobby se compra con fragmentos)
+  { lv: 8, items: [['historia', 'Modo historia del trío']] },
+  { lv: 9, items: [['fondo', 'Lobby ' + lobby]] },   // la lobby del trío se desbloquea con los tres en nivel 9
   { lv: 10, items: [['maestria', '']] },
 ];
 const TRIO_MASTERY = {
@@ -949,9 +950,12 @@ $('#dkSelect').onclick = () => {
    ========================================================= */
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
 const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
+// lobbies de trío: se desbloquean con los 3 personajes del trío (trío completo) a nivel 9 de maestría; índice del trío en TRIOS
+const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, estadio: 3, t_piedra: 4, t_visitantes: 5, t_selva: 6, t_circo: 7, t_profundidades: 8, t_ecos: 9, t_fogon: 10, t_engranajes: 11, t_circuito: 12 };
 const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // las lobbies de trío (Territorio Salvaje, Estadio Nocturno) se quitaron de momento
-const TRIO_BACKS = ['salvaje', 'estadio'];   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
-const backOk = k => !!BACKS[k] && (k === 'fantasia' || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
+for (const [k, i] of Object.entries(TRIO_LOBBY)) BACKS[k] = k === 'salvaje' ? 'Territorio Salvaje' : k === 'estadio' ? 'Estadio Nocturno' : TRIOS[i][0];
+const TRIO_BACKS = Object.keys(TRIO_LOBBY);   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
+const backOk = k => !!BACKS[k] && (k === 'fantasia' || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k) || (k in TRIO_LOBBY && TRIOS[TRIO_LOBBY[k]][2].length >= 3 && (PROG.allPass || trioMinLv(TRIO_LOBBY[k]) >= 9)));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
    Nv.3 foto y marco de bronce · Nv.5 marco de plata · Nv.8 foto plateada + marco de oro · Nv.9 foto dorada + marco de diamante · Nv.10 marco con su nombre girando + maestría (por definir)
    Fotos: "tipo" o "tipo:bronce|plata|oro". Marcos: "" o "tipo:nombre|oro|diamante". Maestrías: "" o "tipo". */
@@ -1042,12 +1046,12 @@ function openRename() {
   ok.onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
   setTimeout(() => inp.focus(), 50);
 }
-$('#pfName').onclick = () => { if (!PFVIEW && PROG.account) openRename(); };
+$('#pfName').onclick = $('#pfRename').onclick = () => { if (!PFVIEW && PROG.account) openRename(); };
 function openProfile(view = null) { PFVIEW = view; renderProfile(); show('user'); }
 function renderProfile() {
   const mineV = !PFVIEW, pr = mineV ? myProfile() : PFVIEW.profile || {}, name = mineV ? PROG.name : PFVIEW.name;
   $('#pfName').textContent = name || '—';
-  $('#pfName').classList.toggle('canedit', mineV && !!PROG.account);
+  $('#pfName').classList.toggle('canedit', mineV && !!PROG.account); $('#pfRename').classList.toggle('hide', !(mineV && PROG.account));
   $('#pfTitle').textContent = pr.mastery && masteryName(pr.mastery) ? '«' + masteryName(pr.mastery) + '»' : '';
   $('#pfAva').innerHTML = avatarHtml(pr.avatar, pr.frame);
   const pc = mineV ? (FR.code || (PROG.account && PROG.account.code)) : PFVIEW.code; $('#pfCode').textContent = pc ? '#' + pc : (mineV && _frErr ? 'ID: ' + _frErr.slice(0, 40) : '');
@@ -1545,7 +1549,7 @@ function renderFragShop() {
   const box = $('#shopFrag'); if (!box) return; const f = PROG.frag || 0; $('#fragNum').textContent = f;
   const items = [];
   for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!ownsSkin(t, k.id)) items.push({ kind: 'skin', t, k, name: k.name, img: k.pose || src(t, 'pose'), price: FRAG_PRICE.skin });
-  for (const b of Object.keys(BACKS)) if (!backOk(b) && LOBBIES[b]) items.push({ kind: 'lobby', b, name: 'Lobby ' + BACKS[b], img: LOBBIES[b].img, price: FRAG_PRICE.lobby });
+  for (const b of Object.keys(BACKS)) if (!backOk(b) && LOBBIES[b] && !TRIO_BACKS.includes(b)) items.push({ kind: 'lobby', b, name: 'Lobby ' + BACKS[b], img: LOBBIES[b].img, price: FRAG_PRICE.lobby });
   { const R = seeded('marcos' + dayKey()), pool = Object.entries(SFRAMES).filter(([k, [n, from]]) => from === 'frag' && !(PROG.sframes || []).includes(k)).sort((x, y) => x[0] < y[0] ? -1 : 1); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   for (const [k, [n]] of pool.slice(0, 5)) items.push({ kind: 'marco', k, name: n, html: avatarHtml(myProfile().avatar || 'bushi', 'sp:' + k), price: FRAG_PRICE.marco }); }
   box.innerHTML = `<p class="note fragnote">Cuando un personaje está a nivel 10, sus cartas nuevas se convierten en fragmentos. Cada día hay 5 marcos distintos a la venta.</p><div class="sgrid">` + items.map((o, i) => `<div class="sitem frag" data-i="${i}"><div class="sart${o.html ? ' sfart' : ''}">${o.html || `<img src="${o.img}" alt="">`}</div><div class="sname o">${o.name}</div><button class="btn ${f >= o.price ? 'purple' : 'gray'} fbuy">💎 ${o.price}</button></div>`).join('') + '</div>';
@@ -4989,7 +4993,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { VW: () => VW, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
@@ -5060,7 +5064,7 @@ for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) addEventLi
 const TUT_A = () => [
   { text: '¡Bienvenido a <b>GREVOS</b>! 👋 Antes de jugar te voy a enseñar cómo funciona todo.', do: () => { if (G.screen !== 'home') show('home'); } },
   { sel: '#homeAva', click: true, text: 'Este es tu <b>perfil</b>. Tócalo para verlo.' },
-  { sel: '#pfName', text: 'Aquí está tu nombre. Si lo tocas puedes cambiarlo: <b>la primera vez es gratis</b>.' },
+  { sel: '#pfName', text: 'Aquí está tu nombre. Con el pincel puedes cambiarlo: <b>la primera vez es gratis</b>.' },
   { sel: '#pfCode', text: 'Este es tu <b>código</b> de jugador. Es único: con él tus amigos te encuentran.' },
   { sel: '#pfCustom', click: true, text: 'Toca <b>Personalizar</b>.' },
   { sel: '.favpick .mdbox', box: 'bottom', text: 'Aquí eliges tu <b>foto</b>, tu <b>marco</b>, tu <b>maestría</b>, el fondo de tu pantalla de inicio (<b>Lobby</b>) y tu personaje <b>favorito</b>. Las fotos y marcos nuevos se ganan subiendo de nivel a tus personajes.' },
