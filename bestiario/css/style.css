@@ -1240,3 +1240,17 @@ body.watching #panel{display:none}
 .vs-row span{display:inline-flex;align-items:center}.vs-row svg{margin-right:5px}
 .dksort{display:none!important}
 .fmodes{display:flex;gap:6px;margin:0 0 8px}.fmodes button{flex:1;font:400 15px 'Lilita One',system-ui;color:#fff;background:rgba(22,20,46,.75);border:2px solid var(--ink);border-radius:12px;padding:7px 4px;cursor:pointer}.fmodes button.on{background:linear-gradient(#ffd863,#e09a10);color:var(--ink)}
+#end .btns{flex-wrap:wrap}#end .btns .btn{font-size:clamp(14px,4.4vw,20px);padding:9px clamp(8px,3vw,16px);white-space:nowrap}
+#goModes span{font-size:30px}
+#goModes .cupi,.mdtile .cupi{height:1.15em;margin:0}
+.mdrule{display:none!important}.mdtile.hide{display:none}
+.sgrid{align-items:stretch}.sitem{min-width:0}.sart img{width:92%;height:92%}.sitem .btn{margin-top:auto}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.shgrid button{height:auto;min-width:0;padding:4px;border-radius:12px;border:2px solid #1c1740;background:rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center}
+.shgrid button.on{border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a}
+.shed{display:grid;place-items:center;padding:6px 0}
+.clopen button{flex:1;font:400 15px 'Lilita One',system-ui;color:#fff;height:auto;padding:9px 6px}
+.clchat{max-height:190px;overflow:auto;background:rgba(0,0,0,.28);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:14px;color:#fff}
+.clchat p{margin:3px 0;word-break:break-word}.clchat b{color:#ffd863}
+.clhead .btn{margin-top:6px;font-size:16px;padding:7px 12px}
+.pf-clan{font-size:4.2cqw!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

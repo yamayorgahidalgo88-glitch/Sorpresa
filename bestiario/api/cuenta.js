@@ -241,10 +241,10 @@ const OPS = {
   },
   async statGet() { const s = (await store.read('stats/' + weekId() + '.json')) || { uses: {}, wins: {}, games: 0 }; return { ok: true, week: weekId(), ...s }; },
   /* ---------- CLUBES: crear, unirse, invitar amigos; las copas del club = suma de las de sus miembros ---------- */
-  async clubCreate({ name, token, club, shield }) {
+  async clubCreate({ name, token, club, shield, open }) {
     const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club. Sal primero');
-    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del club debe tener de 3 a 16 letras, números o espacios');
-    const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now(), shield: cleanShield(shield) };
+    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del club debe tener de 3 a 12 letras, números o espacios');
+    const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now(), shield: cleanShield(shield), open: open !== false, reqs: [], chat: [] };
     if (!(await store.create(clubPath(club), c))) throw new Err(409, 'Ya existe un club con ese nombre');
     u.club = club; await store.write(pathOf(u.name), u); await idxEdit(a => { if (!a.includes(club)) a.push(club); });
     return { ok: true, club: await clubView(c) };
@@ -252,18 +252,25 @@ const OPS = {
   async clubInfo({ name, token, club }) {
     const u = await auth(name, token); const c = await store.read(clubPath(club || u.club || ''));
     if (!c) { if (u.club && !club) { u.club = ''; await store.write(pathOf(u.name), u); } return { ok: true, club: null }; }
-    return { ok: true, club: await clubView(c), mine: c.members.some(m => keyOf(m) === keyOf(u.name)) };
+    const mine = c.members.some(m => keyOf(m) === keyOf(u.name)), v = await clubView(c); v.open = c.open !== false;
+    if (mine) { v.chat = (c.chat || []).slice(-40); if (keyOf(c.owner) === keyOf(u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
+    return { ok: true, club: v, mine };
   },
   async clubList({ q }) {
     const idx = (await store.read('clubidx.json')) || { names: [] }, out = [];
     q = keyOf(q || '');
-    for (const n of idx.names.slice(0, 80)) { if (q && !keyOf(n).includes(q)) continue; const c = await store.read(clubPath(n)); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield) }); }
+    for (const n of idx.names.slice(0, 80)) { if (q && !keyOf(n).includes(q)) continue; const c = await store.read(clubPath(n)); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false }); }
     out.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)); return { ok: true, list: out.slice(0, 30) };
   },
   async clubJoin({ name, token, club }) {
     const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club');
     const c = await store.read(clubPath(club)); if (!c) throw new Err(404, 'Ese club ya no existe');
     if (c.members.length >= CLUB_MAX) throw new Err(400, 'El club está lleno');
+    const invited = (u.clubInv || []).some(i => keyOf(i.club) === keyOf(c.name));
+    if (c.open === false && !invited) {   // por invitación: el creador tiene que aceptar
+      c.reqs = (c.reqs || []).filter(r => keyOf(r.name) !== keyOf(u.name)); c.reqs.push({ name: u.name, t: Date.now() }); c.reqs = c.reqs.slice(-30);
+      await store.write(clubPath(c.name), c); return { ok: true, pending: true };
+    }
     c.members.push(u.name); await store.write(clubPath(c.name), c);
     u.club = c.name; u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(c.name)); await store.write(pathOf(u.name), u);
     return { ok: true, club: await clubView(c) };
@@ -291,6 +298,29 @@ const OPS = {
     if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el creador del club puede cambiar el escudo');
     c.shield = cleanShield(shield); await store.write(clubPath(c.name), c); return { ok: true, shield: c.shield };
   },
+  async clubOpen({ name, token, open }) {   // solo el líder: abierto o por invitación
+    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
+    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el creador del club puede cambiarlo');
+    c.open = !!open; await store.write(clubPath(c.name), c); return { ok: true, open: c.open };
+  },
+  async clubReq({ name, token, who, accept }) {   // solo el líder: aceptar o rechazar una solicitud
+    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
+    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el creador del club puede aceptar');
+    c.reqs = c.reqs || []; if (!c.reqs.some(r => keyOf(r.name) === keyOf(who))) return { ok: true };
+    c.reqs = c.reqs.filter(r => keyOf(r.name) !== keyOf(who));
+    if (accept) {
+      const f = await readUser(who); if (!f) { await store.write(clubPath(c.name), c); throw new Err(404, 'Ese jugador ya no existe'); }
+      if (f.club) { await store.write(clubPath(c.name), c); throw new Err(400, f.name + ' ya está en otro club'); }
+      if (c.members.length >= CLUB_MAX) throw new Err(400, 'El club está lleno');
+      c.members.push(f.name); f.club = c.name; await store.write(pathOf(f.name), f);
+    }
+    await store.write(clubPath(c.name), c); return { ok: true };
+  },
+  async clubChat({ name, token, text }) {   // chat del club: solo miembros
+    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
+    text = String(text || '').trim().slice(0, 140); if (!text) throw new Err(400, 'Escribe algo');
+    c.chat = (c.chat || []).slice(-59); c.chat.push({ n: u.name, t: Date.now(), m: text }); await store.write(clubPath(c.name), c); return { ok: true };
+  },
   async clubInvNo({ name, token, club }) { const u = await auth(name, token); u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(club)); await store.write(pathOf(u.name), u); return { ok: true }; },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
@@ -302,7 +332,7 @@ const hexC = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
 const cleanShield = x => { x = x || {}; const o = { f: 'escudo', d: 'corona', fc: '#f2b21f', pc: '#f2b21f', sc: '#2a2045' };
   if (SH_FRAMES.includes(x.f)) o.f = x.f; else if (x.s) o.f = { redondo: 'circulo', hexagono: 'hexagono', rombo: 'rombo', estrella: 'estrella' }[x.s] || 'escudo';
   if (SH_DRAWS.includes(x.d)) o.d = x.d; for (const k of ['fc', 'pc', 'sc']) if (hexC(x[k])) o[k] = x[k].toLowerCase(); if (!x.pc && hexC(x.c)) o.pc = x.c; return o; };
-const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,16}$/u.test(n);
+const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,12}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }
 async function clubView(c) {   // miembros con sus copas; la suma se guarda en el club

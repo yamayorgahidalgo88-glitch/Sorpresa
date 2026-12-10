@@ -27,7 +27,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261209p">
+<link rel="stylesheet" href="css/style.css?v=20261209q">
 </head>
 <body>
 <div id="loading">
@@ -243,10 +243,10 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
       <button class="mdtile" data-m="torneo"><span>🏆</span><b class="o">Torneo diario</b><small class="mdsub"></small></button>
       <button class="mdtile" data-m="jefe"><span>👹</span><b class="o">Jefe semanal</b><small class="mdsub"></small></button>
       <button class="mdtile" data-m="draft"><span>🃏</span><b class="o">Draft</b><small class="mdsub"></small></button>
-      <button class="mdtile" data-m="online"><span>🏅</span><b class="o">Clasificatoria</b><small class="mdsub"></small></button>
+      <button class="mdtile" data-m="online"><span><img class="cupi" src="assets/copa.webp" alt=""></span><b class="o">Clasificatoria</b><small class="mdsub"></small></button>
       <button class="mdtile" data-m="amistoso"><span>🤝</span><b class="o">Amistoso</b><small class="mdsub"></small></button>
       <button class="mdtile" data-m="historia"><span>📖</span><b class="o">Historia</b><small class="mdsub"></small></button>
-      <button class="mdtile" data-m="mapas"><span>🗺️</span><b class="o">Creación de mapas</b><small class="mdsub"></small></button>
+      <button class="mdtile" data-m="mapas" id="mdMapas"><span>🗺️</span><b class="o">Creación de mapas</b><small class="mdsub"></small></button>
     </div>
     <div id="mdInfo" class="mdinfo hide"><button class="btn gray mdback" id="mdBack">← Todos los modos</button><div id="mdInfoBody"></div><button class="btn green mdpick" id="mdPick">Elegir este modo</button></div>
     <div id="mdFriend" class="mdfriend hide">
@@ -278,10 +278,10 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div class="score o" id="endScore">3 - 1</div>
     <div class="endpack hide" id="endPack"><img src="assets/sobre.png" alt=""><span>¡Has ganado un sobre!<small>Se abrirá al volver al menú</small></span></div>
     <div class="endstats hide" id="endStats"></div>
-    <div class="btns"><button class="btn gray" id="endMenu">Menú</button><button class="btn blue hide" id="endRep">🎬 Repetición</button><button class="btn green" id="again">Revancha</button></div>
+    <div class="btns"><button class="btn gray" id="endMenu">Menú</button><button class="btn gold hide" id="endStatBtn">📊 Stats</button><button class="btn blue hide" id="endRep">🎬 Repetición</button><button class="btn green" id="again">Revancha</button></div>
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261209p"></script>
+<script type="module" src="js/game.js?v=20261209q"></script>
 </body>
 </html>

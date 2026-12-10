@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209p';
-import { FICHA } from './fichas.js?v=20261209p';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209p';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209q';
+import { FICHA } from './fichas.js?v=20261209q';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209q';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2346,7 +2346,7 @@ function _peerLib0() {
 const ICE_BASE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }], ICE = { iceServers: ICE_BASE.slice() };   // + relé TURN de Cloudflare (loadTurn)
 function peerOpts() { const q = new URLSearchParams(location.search).get('peer'); if (!q) return { debug: 1, config: ICE }; const [host, port] = q.split(':'); return { host, port: +port || 9000, path: '/', secure: false, debug: 1 }; }
 const netSend = m => { try { NET.conn && NET.conn.open && NET.conn.send(m); } catch (e) { } };
-function netClose(notify) {
+function netClose(notify) { NET.hostRes = null;
   if (notify) netSend({ t: 'bye' });
   for (const c of NET.specs || []) { try { c.send({ t: 'specEnd' }); c.close(); } catch (e) { } }
   const c = NET.conn, p = NET.peer; Object.assign(NET, { on: false, ending: false, conn: null, peer: null, my: null, opp: null, specs: [], online: false });
@@ -2363,6 +2363,7 @@ function netWire(conn) {
     else if (m.t === 'cancelok') { if (NET.cancelling && G.state === 'waiting') pvpUncancel(); NET.cancelling = false; }
     else if (m.t === 'cancelno') NET.cancelling = false;
     else if (m.t === 'emo') { if (EMOJIS.includes(m.e)) showEmoji('e', m.e); }
+    else if (m.t === 'rr') NET.hostRes = { round: +m.round, w: m.w === 'e' ? 'e' : 'p', sc: Array.isArray(m.sc) ? [+m.sc[0] || 0, +m.sc[1] || 0] : null };
     else if (m.t === 'fin') NET.ending = true;   // el amigo ya terminó: su desconexión no es abandono
     else if (m.t === 'bye') { if (!NET.ending) friendlyLost('Tu amigo ha salido de la partida'); }
   });
@@ -2385,7 +2386,7 @@ async function friendlyCreate() {   // crea la sala y devuelve su código (o nul
   const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', gen = () => Array.from({ length: 5 }, () => L[Math.floor(Math.random() * L.length)]).join('');
   modesMsg('Creando sala…');
   try {
-    const Peer = await loadPeer(); netClose(false); NET.rule = ($('#mdRule') || {}).value || '';
+    const Peer = await loadPeer(); netClose(false); NET.rule = '';
     const attempt = code => new Promise(res => {
       const peer = new Peer('grevos-' + code.toLowerCase(), peerOpts()); let open = false;
       Object.assign(NET, { host: true, code, peer });
@@ -2937,19 +2938,29 @@ async function openClub() {
     if (c) {
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
       const inv = (FR.friends || []).filter(n => !c.members.some(m => m.name.toLowerCase() === n.toLowerCase()));
-      shell(`<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o">🏆 ${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros</small></div>
-        <div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o">🏆 ${m.trophies}</b></div>`).join('') +
+      shell(`<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? '🔓 Abierto' : '🔒 Por invitación'}</small>${mine ? '<button class="btn gold" id="clShBtn">🎨 Personalizar escudo</button>' : ''}</div>
+        ${mine ? '<div class="clshield hide" id="clSh"></div>' : ''}`
+        + (mine ? `<div class="mishead"><h3 class="o">Entrada al club</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">🔓 Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">🔒 Por invitación</button></div><p class="note snote">${c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.'}</p>` : '')
+        + (mine && (c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
+        + `<div class="mishead"><h3 class="o">Chat del club</h3></div><div class="clchat" id="clChat">${(c.chat || []).length ? c.chat.map(x => `<p><b>${esc(x.n)}</b> ${esc(x.m)}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>'}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div>`
+        + `<div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b></div>`).join('') +
         `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span><button class="btn green" data-inv="${esc(n)}">Invitar</button></span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
-        (mine ? `<div class="mishead"><h3 class="o">Escudo del club</h3></div><div class="clshield" id="clSh"></div>` : '') +
         `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button>`);
-      if (mine) {   // editor del escudo (solo el creador): flechas de marco y dibujo + 3 colores; se guarda con «Guardar»
+      { const ch = el.querySelector('#clChat'); if (ch) ch.scrollTop = ch.scrollHeight; const send = () => { const t = el.querySelector('#clMsg').value.trim(); if (t) { sfx.click(); act('clubChat', { text: t }); } }; el.querySelector('#clSend').onclick = send; el.querySelector('#clMsg').onkeydown = e => { if (e.key === 'Enter') send(); }; }
+      el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { sfx.click(); act('clubOpen', { open: b.dataset.open === '1' }); });
+      el.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { sfx.click(); act('clubReq', { who: b.dataset.acc, accept: true }, '¡Aceptado!'); });
+      el.querySelectorAll('[data-rej]').forEach(b => b.onclick = () => { sfx.click(); act('clubReq', { who: b.dataset.rej, accept: false }); });
+      if (mine) {   // editor del escudo (solo el creador): todas las formas y dibujos a la vista + 3 colores; se guarda con «Guardar»
         const box = el.querySelector('#clSh'), E = cleanSh(c.shield), CL = [['fc', 'Color del marco'], ['pc', 'Color principal'], ['sc', 'Color secundario']];
+        el.querySelector('#clShBtn').onclick = () => { sfx.click(); box.classList.toggle('hide'); };
         const ed = () => {
           const same = JSON.stringify(E) === JSON.stringify(cleanSh(c.shield));
-          box.innerHTML = `<div class="shed"><div class="sharr"><button data-a="f" data-s="-1">◀</button><small>Marco</small><button data-a="f" data-s="1">▶</button></div>${shieldSvg(E, 120)}<div class="sharr"><button data-a="d" data-s="-1">◀</button><small>Dibujo</small><button data-a="d" data-s="1">▶</button></div></div>`
+          box.innerHTML = `<div class="shed">${shieldSvg(E, 110)}</div>`
+            + `<small class="shlab">Forma del marco</small><div class="shgrid">${SH_FRAMES.map(f => `<button data-a="f" data-v="${f}" class="${E.f === f ? 'on' : ''}">${shieldSvg({ ...E, f }, 46)}</button>`).join('')}</div>`
+            + `<small class="shlab">Símbolo</small><div class="shgrid">${SH_DRAWS.map(d => `<button data-a="d" data-v="${d}" class="${E.d === d ? 'on' : ''}">${shieldSvg({ ...E, d }, 46)}</button>`).join('')}</div>`
             + CL.map(([k, t]) => `<small class="shlab">${t}</small><div class="clopts shcols">${SH_COLORS.map(x => `<button data-k="${k}" data-v="${x}" class="${E[k] === x ? 'on' : ''}"><i class="clsw" style="background:${x}"></i></button>`).join('')}</div>`).join('')
             + `<button class="btn green" id="shSave" ${same ? 'disabled' : ''}>Guardar escudo</button>`;
-          box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); const L = b.dataset.a === 'f' ? SH_FRAMES : SH_DRAWS; E[b.dataset.a] = L[(L.indexOf(E[b.dataset.a]) + +b.dataset.s + L.length) % L.length]; ed(); });
+          box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); E[b.dataset.a] = b.dataset.v; ed(); });
           box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { sfx.click(); E[b.dataset.k] = b.dataset.v; ed(); });
           box.querySelector('#shSave').onclick = () => { sfx.click(); act('clubShield', { shield: E }, 'Escudo guardado'); };
         };
@@ -2960,13 +2971,14 @@ async function openClub() {
       return;
     }
     const invs = FR.clubInv || [];
-    shell(`<div class="mishead"><h3 class="o">Crear un club (gratis)</h3></div><div class="clnew"><input id="clName" maxlength="16" placeholder="Nombre del club" autocomplete="off"><button class="btn green" id="clMake">Crear</button></div>` +
+    shell(`<div class="mishead"><h3 class="o">Crear un club (gratis)</h3></div><div class="clnew"><input id="clName" maxlength="12" placeholder="Nombre (máx. 12 letras)" autocomplete="off"><button class="btn green" id="clMake">Crear</button></div><div class="clopts clopen" id="clOpenNew"><button data-o="1" class="on">🔓 Abierto</button><button data-o="0">🔒 Por invitación</button></div>` +
       (invs.length ? `<div class="mishead"><h3 class="o">Invitaciones</h3></div>` + invs.map(i => `<div class="frrow"><b class="o">${esc(i.club)} <small>de ${esc(i.from)}</small></b><span><button class="btn green" data-yes="${esc(i.club)}">Unirme</button><button class="btn red" data-no="${esc(i.club)}">✕</button></span></div>`).join('') : '') +
       `<div class="mishead"><h3 class="o">Clubes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar club"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
-    el.querySelector('#clMake').onclick = () => { sfx.click(); act('clubCreate', { club: el.querySelector('#clName').value }, '¡Club creado!'); };
+    el.querySelectorAll('#clOpenNew button').forEach(b => b.onclick = () => { sfx.click(); el.querySelectorAll('#clOpenNew button').forEach(x => x.classList.toggle('on', x === b)); });
+    el.querySelector('#clMake').onclick = () => { sfx.click(); act('clubCreate', { club: el.querySelector('#clName').value, open: el.querySelector('#clOpenNew .on').dataset.o === '1' }, '¡Club creado!'); };
     el.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.yes }, '¡Te has unido!'); });
     el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvNo', { club: b.dataset.no }); });
-    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small>🏆 ${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">Unirme</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.join }, '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
+    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small>🏆 ${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = async () => { sfx.click(); const j = await act('clubJoin', { club: b.dataset.join }); if (j) lobbyWarn(j.pending ? 'Solicitud enviada<small>El creador del club tiene que aceptarla</small>' : '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
   draw();
@@ -3023,12 +3035,12 @@ const myTm = () => NET.on && !NET.host ? 'e' : 'p';   // en el amistoso, el invi
 /* ---------- ESTADÍSTICAS DE LA PARTIDA (solo cuentas de desarrollo): daño, curación recibida y bajas de cada personaje ---------- */
 function statOf(u) { G.st = G.st || {}; return G.st[u.id] || (G.st[u.id] = { type: u.type, team: u.team, lv: u.level, dmg: 0, heal: 0, kills: 0 }); }
 function showDevStats() {
-  const box = $('#endStats'); if (!box) return; box.innerHTML = ''; box.classList.add('hide');
+  const box = $('#endStats'); if (!box) return; box.innerHTML = ''; box.classList.add('hide'); { const sb = $('#endStatBtn'); if (sb) sb.classList.add('hide'); }
   if (!isDevAcc() || !G.st) return;
   const me = myTm(), rows = Object.values(G.st).filter(x => CHARS[x.type]).sort((a, b) => (a.team !== b.team ? (a.team === me ? -1 : 1) : b.dmg - a.dmg));
   if (!rows.length) return;
   box.innerHTML = '<table><tr><th></th><th>Daño</th><th>Curación</th><th>Bajas</th></tr>' + rows.map(x => `<tr class="${x.team === me ? 'p' : 'e'}"><td><img src="assets/ava/${x.type}.webp" alt="">${CHARS[x.type].name} ${'★'.repeat(x.lv)}</td><td>${Math.round(x.dmg)}</td><td>${Math.round(x.heal)}</td><td>${x.kills}</td></tr>`).join('') + '</table><small>Solo lo ven las cuentas de desarrollo</small>';
-  box.classList.remove('hide');
+  const sb = $('#endStatBtn'); if (sb) { sb.classList.remove('hide'); sb.onclick = () => { sfx.click(); box.classList.toggle('hide'); }; }   // la tabla solo se abre al pulsar «Stats»
 }
 
 /* ---------- EMOJIS en partida: tú eliges uno y sale encima de tu foto (en el amistoso también lo ve tu amigo; los bots a veces contestan) ---------- */
@@ -3104,7 +3116,7 @@ function modeSub(m) {
   if (m === 'historia') return 'En mantenimiento';
   return 'Monta tu propio combate de prueba';
 }
-function modeSubs() { document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
+function modeSubs() { { const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
 function showModeInfo(m) {
   $('#mdGrid').classList.add('hide'); $('#mdInfo').classList.remove('hide'); $('#mdTitle').textContent = MODE_NAME[m];
   $('#mdInfoBody').innerHTML = modeInfoHtml(m);
@@ -3144,7 +3156,7 @@ function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r || MM.on) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
-  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span><small>Amistoso</small>' : m === 'torneo' ? '<span>🏆</span><small>Torneo</small>' : m === 'jefe' ? '<span>👹</span><small>Jefe</small>' : m === 'online' ? '<span>🏆</span><small>Clasificatoria</small>' : m === 'draft' ? '<span>🃏</span><small>Draft</small>' : '<span>🤖</span><small>Entreno</small>';
+  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span>' : m === 'torneo' ? '<span>🏆</span>' : m === 'jefe' ? '<span>👹</span>' : m === 'online' ? '<span><img class="cupi" src="assets/copa.webp" alt=""></span>' : m === 'draft' ? '<span>🃏</span>' : '<span>🤖</span>';
   document.querySelectorAll('#modes .mdtile').forEach(b => b.classList.toggle('on', b.dataset.m === m));
 }
 $('#goModes').onclick = () => { initAudio(); sfx.click(); openModes(); };
@@ -4563,7 +4575,9 @@ function combatStep(dt) {
     if (z.tick <= 0) { z.tick += z.every ?? .5; for (const v of units) if (v.alive && v.team !== z.team && Math.hypot(v.gx - z.gx, v.gy - z.gy) <= z.rad + .05) damage(v, z.dmg, z.src); }
   }
   sim.zones = sim.zones.filter(z => z.t < z.dur);
+  if (NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round) return endRound(NET.hostRes.w);   // online: manda el anfitrión; el invitado adopta SU resultado de la ronda (el combate puede diferir un pelín entre dispositivos)
   const pA = units.some(u => u.team === 'p' && u.alive), eA = units.some(u => u.team === 'e' && u.alive);
+  if (NET.on && !NET.host && (!pA || !eA || sim.t > ROUND_CAP) && sim.t < ROUND_CAP + 12) return;   // espera el resultado del anfitrión
   if (!pA || !eA || sim.t > ROUND_CAP) {
     let w; if (pA && !eA) w = 'p'; else if (eA && !pA) w = 'e';
     else { const f = tm => team(tm).reduce((s, u) => s + Math.max(0, u.hp), 0) / Math.max(1, team(tm).reduce((s, u) => s + u.maxHp, 0)); const a = f('p'), b = f('e'); w = a === b ? pick(['p', 'e']) : a > b ? 'p' : 'e'; }
@@ -4576,8 +4590,9 @@ function endRound(cw) {
   if (G.boss) { const b = units.find(u => u.boss); G.state = 'result'; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; banner(b && b.hp <= 0 ? '¡Jefe derrotado!' : '¡Fin del ataque!', b && b.hp <= 0 ? 'win' : 'lose'); (b && b.hp <= 0 ? sfx.win : sfx.lose)(); for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1; missionEvent('play', 1); later(2000, () => bossEnd(b)); return; }
   if (G.tut === 'guided') cw = 'p';   // tutorial: siempre ganas
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
+  const hres = NET.on && !NET.host ? NET.hostRes : null; if (NET.on) { if (NET.host) netSend({ t: 'rr', round: G.round, w: cw, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] }); else NET.hostRes = null; }
   if (w === 'p' && units.filter(u => u.team === myTm() && !u.summon).every(u => u.alive)) missionEvent('flaw', 1);
-  G.state = 'result'; G.score[w]++; G.lastLoser = w === 'p' ? 'e' : 'p'; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; sim.vfx = []; sim.quakes = []; sim.marks = []; sim.trails = []; sim.vfx = []; sim.events = [];
+  G.state = 'result'; G.score[w]++; if (hres && hres.sc) { G.score.p = hres.sc[1]; G.score.e = hres.sc[0]; } G.lastLoser = w === 'p' ? 'e' : 'p'; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; sim.vfx = []; sim.quakes = []; sim.marks = []; sim.trails = []; sim.vfx = []; sim.events = [];
   banner(w === 'p' ? '¡Ronda ganada!' : 'Ronda perdida', w === 'p' ? 'win' : 'lose'); (w === 'p' ? sfx.win : sfx.lose)();
   for (const u of units) { u.move = null; if (u.alive && u.team === cw) u.cheer = 2; }
   hint(w === 'p' ? '¡Bien hecho! El perdedor recibe más elíxir: ¡prepárate!' : 'Recibes 9 de elíxir para remontar');
