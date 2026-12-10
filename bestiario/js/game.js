@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209s';
-import { FICHA } from './fichas.js?v=20261209s';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209s';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209t';
+import { FICHA } from './fichas.js?v=20261209t';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209t';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3036,7 +3036,7 @@ const myTm = () => NET.on && !NET.host ? 'e' : 'p';   // en el amistoso, el invi
 function statOf(u) { G.st = G.st || {}; return G.st[u.id] || (G.st[u.id] = { type: u.type, team: u.team, lv: u.level, dmg: 0, heal: 0, kills: 0 }); }
 function showDevStats() {
   const box = $('#endStats'); if (!box) return; box.innerHTML = ''; box.classList.add('hide'); { const sb = $('#endStatBtn'); if (sb) sb.classList.add('hide'); }
-  if (!isDevAcc() || !G.st) return;
+  if (!G.st) return;
   const me = myTm(), rows = Object.values(G.st).filter(x => CHARS[x.type]).sort((a, b) => (a.team !== b.team ? (a.team === me ? -1 : 1) : b.dmg - a.dmg));
   if (!rows.length) return;
   box.innerHTML = '<table><tr><th></th><th>Daño</th><th>Curación</th><th>Bajas</th></tr>' + rows.map(x => `<tr class="${x.team === me ? 'p' : 'e'}"><td><img src="assets/ava/${x.type}.webp" alt="">${CHARS[x.type].name} ${'★'.repeat(x.lv)}</td><td>${Math.round(x.dmg)}</td><td>${Math.round(x.heal)}</td><td>${x.kills}</td></tr>`).join('') + '</table><small>Solo lo ven las cuentas de desarrollo</small>';

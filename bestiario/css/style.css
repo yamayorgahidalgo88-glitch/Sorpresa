@@ -1254,3 +1254,7 @@ body.watching #panel{display:none}
 .clchat p{margin:3px 0;word-break:break-word}.clchat b{color:#ffd863}
 .clhead .btn{margin-top:6px;font-size:16px;padding:7px 12px}
 .pf-clan{font-size:4.2cqw!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cupi{width:1.25em;height:1.25em;object-fit:contain;flex:none}
+#goModes .cupi{width:66px;height:66px;margin:0;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+.mdtile .cupi{width:1.3em;height:1.3em}
+.ladrow .cupi{width:1.6em;height:1.6em}
