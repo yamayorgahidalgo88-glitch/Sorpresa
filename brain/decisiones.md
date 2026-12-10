@@ -263,3 +263,6 @@
 
 ## 2026-12-10 (10)
 Perfil: favorito vuelve a 3D, de cara (yaw 0), se gira arrastrando, al soltar se queda quieto; al reentrar vuelve de cara.
+
+## 2026-12-10 (11)
+Clubes: botón «Personalizar nombre» (líder, op clubRename, máx 10). Clubes antiguos >10 letras se recortan solos (shrinkClub en clubInfo/clubList). Fix favorito desaparece: renderProfile (sondeo de amigos) borraba el canvas 3D; ahora no toca el 3D si es el mismo favorito + remonta si se pierde.

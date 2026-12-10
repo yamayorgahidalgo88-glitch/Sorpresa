@@ -250,7 +250,7 @@ const OPS = {
     return { ok: true, club: await clubView(c) };
   },
   async clubInfo({ name, token, club }) {
-    const u = await auth(name, token); const c = await store.read(clubPath(club || u.club || ''));
+    const u = await auth(name, token); let c = await store.read(clubPath(club || u.club || '')); if (c) c = await shrinkClub(c);
     if (!c) { if (u.club && !club) { u.club = ''; await store.write(pathOf(u.name), u); } return { ok: true, club: null }; }
     const mine = c.members.some(m => keyOf(m) === keyOf(u.name)), v = await clubView(c); v.open = c.open !== false;
     if (mine) { v.chat = (c.chat || []).slice(-40); if (keyOf(c.owner) === keyOf(u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
@@ -259,7 +259,7 @@ const OPS = {
   async clubList({ q }) {
     const idx = (await store.read('clubidx.json')) || { names: [] }, out = [];
     q = keyOf(q || '');
-    for (const n of idx.names.slice(0, 80)) { if (q && !keyOf(n).includes(q)) continue; const c = await store.read(clubPath(n)); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false }); }
+    for (const n of idx.names.slice(0, 80)) { if (q && !keyOf(n).includes(q)) continue; let c = await store.read(clubPath(n)); if (c) c = await shrinkClub(c); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false }); }
     out.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)); return { ok: true, list: out.slice(0, 30) };
   },
   async clubJoin({ name, token, club }) {
@@ -303,6 +303,12 @@ const OPS = {
     if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el creador del club puede cambiarlo');
     c.open = !!open; await store.write(clubPath(c.name), c); return { ok: true, open: c.open };
   },
+  async clubRename({ name, token, club }) {   // solo el líder: cambia el nombre del club
+    const u = await auth(name, token); let c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
+    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el creador del club puede cambiar el nombre');
+    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del club debe tener de 3 a 10 letras, números o espacios');
+    c = await renameClub(c, club); return { ok: true, name: c.name };
+  },
   async clubReq({ name, token, who, accept }) {   // solo el líder: aceptar o rechazar una solicitud
     const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
     if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el creador del club puede aceptar');
@@ -332,6 +338,23 @@ const hexC = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
 const cleanShield = x => { x = x || {}; const o = { f: 'escudo', d: 'corona', fc: '#f2b21f', pc: '#f2b21f', sc: '#2a2045' };
   if (SH_FRAMES.includes(x.f)) o.f = x.f; else if (x.s) o.f = { redondo: 'circulo', hexagono: 'hexagono', rombo: 'rombo', estrella: 'estrella' }[x.s] || 'escudo';
   if (SH_DRAWS.includes(x.d)) o.d = x.d; for (const k of ['fc', 'pc', 'sc']) if (hexC(x[k])) o[k] = x[k].toLowerCase(); if (!x.pc && hexC(x.c)) o.pc = x.c; return o; };
+
+// Renombra un club: crea el nuevo, actualiza a los miembros y el índice, borra el viejo
+async function renameClub(c, nuevo) {
+  const old = c.name; if (keyOf(old) === keyOf(nuevo) && old === nuevo) return c;
+  const same = keyOf(old) === keyOf(nuevo); const n = { ...c, name: nuevo };
+  if (same) await store.write(clubPath(old), n); else { if (!(await store.create(clubPath(nuevo), n))) throw new Err(409, 'Ya existe un club con ese nombre'); await store.remove(clubPath(old)); }
+  for (const m of c.members) { const f = await readUser(m); if (f && f.club && keyOf(f.club) === keyOf(old)) { f.club = nuevo; await store.write(pathOf(f.name), f); } }
+  await idxEdit(a => { const i = a.indexOf(old); if (i >= 0) a.splice(i, 1); if (!a.includes(nuevo)) a.push(nuevo); });
+  return n;
+}
+// Clubes antiguos con más de 10 letras: se recortan solos a 10 (si ya existe uno igual, se cambia la última letra por un número)
+async function shrinkClub(c) {
+  if ([...c.name].length <= 10) return c;
+  const base = [...c.name].slice(0, 10).join('').trim();
+  for (let i = 0; i < 10; i++) { const cand = i ? [...base].slice(0, 9).join('') + i : base; try { return await renameClub(c, cand); } catch (e) { if (!(e instanceof Err) || e.code !== 409 && e.status !== 409) throw e; } }
+  return c;
+}
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,10}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }

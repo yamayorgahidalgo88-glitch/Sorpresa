@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209x';
-import { FICHA } from './fichas.js?v=20261209x';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209x';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209y';
+import { FICHA } from './fichas.js?v=20261209y';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209y';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -516,6 +516,7 @@ function stageRender(dt) {
       r.rig.update(dt);
     }
   } else if (VW) {
+    if (ST.mode === 'profile' && G.screen === 'user' && $('#pf3d') && !$('#pf3d').contains(renderer.domElement)) stageMount('profile');   // por si el lienzo se ha perdido
     const r = rigs[VW.t]; if (!r) return; fitStage(r, VW.t); const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
     camera.position.set(0, 0.68 + Math.sin(p) * dist, Math.cos(p) * dist); camera.lookAt(0, 0.68, 0);
     r.pv.rotation.set(0, VW.yaw * Math.PI / 180, 0);
@@ -1062,6 +1063,9 @@ function renderProfile() {
   if (!t && mineV) { const best = Math.max(0, ...TYPES.map(x => PROG.plays[x] || 0)); if (best) t = pick(TYPES.filter(x => (PROG.plays[x] || 0) === best)); }
   if (!t) { VW = null; fav.innerHTML = `<div class="pfq o">?</div><div class="pfn o">${mineV ? 'Elige tu favorito en Personalizar' : 'Sin favorito'}</div>`; return; }
   const fl = mineV ? cardLv(t) : (pr.favLv || 0), rank = masteryRank(fl);
+  // si ya se ve el mismo favorito en 3D (p. ej. al refrescarse el perfil por el sondeo de amigos), no se toca: así no desaparece ni se resetea el giro
+  const pfOld = fav.querySelector('#pf3d');
+  if (pfOld && VW && VW.t === t && ST.renderer && pfOld.contains(ST.renderer.domElement)) { const n = fav.querySelector('.pfn'), m = fav.querySelector('.pfs'); if (n) n.textContent = CHARS[t].name; if (m) { m.className = 'pfs o mrank ' + (rank ? 'r-' + rank.id : ''); m.textContent = rank ? 'Maestría: ' + rank.name : 'Sin maestría'; } return; }
   fav.innerHTML = `<div class="pf3d" id="pf3d"><img class="pfimg" src="${src(t, 'front')}" alt="" onerror="this.onerror=null;this.src='assets/${t}_pose.webp'"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
   VW = { t, yaw: 0, pitch: 8, auto: false, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: mineV ? undefined : null };   // de cara; solo gira si lo arrastras y se queda donde lo sueltes
 }
@@ -2946,8 +2950,8 @@ async function openClub() {
     if (c) {
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
       const inv = (FR.friends || []).filter(n => !c.members.some(m => m.name.toLowerCase() === n.toLowerCase()));
-      shell(`<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? '🔓 Abierto' : '🔒 Por invitación'}</small>${mine ? '<button class="btn gold" id="clShBtn">🎨 Personalizar escudo</button>' : ''}</div>
-        ${mine ? '<div class="clshield hide" id="clSh"></div>' : ''}`
+      shell(`<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? '🔓 Abierto' : '🔒 Por invitación'}</small>${mine ? '<button class="btn gold" id="clShBtn">🎨 Personalizar escudo</button><button class="btn gold" id="clNmBtn">✏️ Personalizar nombre</button>' : ''}</div>
+        ${mine ? `<div class="clnew hide" id="clNm"><input id="clNmIn" maxlength="10" value="${esc(c.name)}" autocomplete="off"><button class="btn green" id="clNmSave">Guardar</button></div><div class="clshield hide" id="clSh"></div>` : ''}`
         + (mine ? `<div class="mishead"><h3 class="o">Entrada al club</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">🔓 Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">🔒 Por invitación</button></div><p class="note snote">${c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.'}</p>` : '')
         + (mine && (c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
         + `<div class="mishead"><h3 class="o">Chat del club</h3></div><div class="clchat" id="clChat">${(c.chat || []).length ? c.chat.map(x => `<p><b>${esc(x.n)}</b> ${esc(x.m)}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>'}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div>`
@@ -2961,6 +2965,8 @@ async function openClub() {
       if (mine) {   // editor del escudo (solo el creador): todas las formas y dibujos a la vista + 3 colores; se guarda con «Guardar»
         const box = el.querySelector('#clSh'), E = cleanSh(c.shield), CL = [['fc', 'Color del marco'], ['pc', 'Color principal'], ['sc', 'Color secundario']];
         el.querySelector('#clShBtn').onclick = () => { sfx.click(); box.classList.toggle('hide'); };
+        el.querySelector('#clNmBtn').onclick = () => { sfx.click(); el.querySelector('#clNm').classList.toggle('hide'); };
+        el.querySelector('#clNmSave').onclick = () => { const v = el.querySelector('#clNmIn').value.trim(); if (v && v !== c.name) { sfx.click(); act('clubRename', { club: v }, 'Nombre cambiado'); } };
         const ed = () => {
           const same = JSON.stringify(E) === JSON.stringify(cleanSh(c.shield));
           box.innerHTML = `<div class="shed">${shieldSvg(E, 110)}</div>`
@@ -4971,7 +4977,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { VW: () => VW, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { VW: () => VW, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
