@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209r';
-import { FICHA } from './fichas.js?v=20261209r';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209r';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209s';
+import { FICHA } from './fichas.js?v=20261209s';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209s';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2629,7 +2629,7 @@ function openLeagues() {
   const tr = PROG.trophies || 0, cur = leagueOf(tr), best = leagueOf(PROG.season.best || 0);
   const el = document.createElement('div'); el.className = 'overlay misbox lgbox';
   el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Ligas</h2>
-    <p class="lgnow o">${LEAGUES[cur].ic} ${LEAGUES[cur].n} · 🏆 ${tr}</p><p class="lgsub">La temporada acaba en ${seasonLeft()} día${seasonLeft() === 1 ? '' : 's'}. Los trofeos solo se ganan en el modo <b>Clasificatoria</b>: ganar da +${TROPHY.win} y perder quita ${-TROPHY.loss}.</p>
+    <p class="lgnow o">${LEAGUES[cur].ic} ${LEAGUES[cur].n} · <img class="cupi" src="assets/copa.webp" alt="">${tr}</p><p class="lgsub">La temporada acaba en ${seasonLeft()} día${seasonLeft() === 1 ? '' : 's'}. Los trofeos solo se ganan en el modo <b>Clasificatoria</b>: ganar da +${TROPHY.win} y perder quita ${-TROPHY.loss}.</p>
     ${LEAGUES.map((L, i) => { const nx = LEAGUES[i + 1]; return `<div class="lgrow${i === cur ? ' on' : ''}${i <= best ? ' got' : ''}"><span class="lgic">${L.ic}</span><div><b class="o">${L.n}</b><small>${L.t}${nx ? '–' + (nx.t - 1) : '+'} trofeos · premio de fin de mes: ${rewardTxt(LEAGUE_PRIZE[i])}${i ? `<br>Al subir (este mes): ${i <= (PROG.season.rew || 0) ? '✓ ' : ''}${rewardTxt(upPrize(i))}` : ''}</small></div></div>`; }).join('')}
     <p class="lgsub">Al acabar el mes recibes el premio de la liga más alta a la que hayas llegado y, si tienes más de 800 trofeos, pierdes la mitad de lo que pase de 800.</p></div>`;
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
@@ -2978,7 +2978,7 @@ async function openClub() {
     el.querySelector('#clMake').onclick = () => { sfx.click(); act('clubCreate', { club: el.querySelector('#clName').value, open: el.querySelector('#clOpenNew .on').dataset.o === '1' }, '¡Club creado!'); };
     el.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.yes }, '¡Te has unido!'); });
     el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvNo', { club: b.dataset.no }); });
-    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small>🏆 ${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = async () => { sfx.click(); const j = await act('clubJoin', { club: b.dataset.join }); if (j) lobbyWarn(j.pending ? 'Solicitud enviada<small>El creador del club tiene que aceptarla</small>' : '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
+    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small><img class="cupi" src="assets/copa.webp" alt="">${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = async () => { sfx.click(); const j = await act('clubJoin', { club: b.dataset.join }); if (j) lobbyWarn(j.pending ? 'Solicitud enviada<small>El creador del club tiene que aceptarla</small>' : '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
   draw();
@@ -3111,7 +3111,7 @@ function modeSub(m) {
   if (m === 'torneo') { const f = torFase(), out = torOut(), won = Math.min(5, f - 1); return f > 5 ? '¡Completado! 5 de 5 fases' : `Fase ${Math.min(5, f)} de 5 · ${won} ganada${won === 1 ? '' : 's'} · ${out ? '💔 sin vidas' : '❤️ 1 vida'}`; }
   if (m === 'jefe') { const B = bossWeek(); return `${CHARS[bossType()].name} · tu daño máximo: ${B.best} %${bossUsedToday() ? ' · intento de hoy usado' : ''}`; }
   if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(5, d.w + 1)} de 5 · ${d.w} victorias · ${d.out ? '💔 sin vida' : '❤️ 1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} <img class="pcoin" src="assets/moneda.webp" alt="">`; }
-  if (m === 'online') { const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1]; return `${L.ic} ${L.n} · 🏆 ${tr}${N ? ` · te faltan ${N.t - tr} para ${N.n}` : ' · liga máxima'}`; }
+  if (m === 'online') { const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1]; return `${L.ic} ${L.n} · <img class="cupi" src="assets/copa.webp" alt="">${tr}${N ? ` · te faltan ${N.t - tr} para ${N.n}` : ' · liga máxima'}`; }
   if (m === 'amistoso') return 'Juega con un amigo por código';
   if (m === 'historia') return 'En mantenimiento';
   return 'Monta tu propio combate de prueba';
@@ -3145,7 +3145,7 @@ function modeInfoHtml(m) {
   }
   if (m === 'online') {
     const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1], pct = N ? Math.round((tr - L.t) / (N.t - L.t) * 100) : 100;
-    return `<div class="lgnow o">${L.ic} ${L.n} · 🏆 ${tr}</div><div class="bbar"><i style="width:${pct}%"></i></div><p class="mdtx small">${N ? `Te faltan <b>${N.t - tr}</b> trofeos para ${N.ic} ${N.n}` : '¡Liga máxima!'}</p><p class="mdtx">Partidas en directo contra otros jugadores: ganas +${TROPHY.win} 🏆 y un sobre; pierdes ${-TROPHY.loss} 🏆.</p>`;
+    return `<div class="lgnow o">${L.ic} ${L.n} · <img class="cupi" src="assets/copa.webp" alt="">${tr}</div><div class="bbar"><i style="width:${pct}%"></i></div><p class="mdtx small">${N ? `Te faltan <b>${N.t - tr}</b> trofeos para ${N.ic} ${N.n}` : '¡Liga máxima!'}</p><p class="mdtx">Partidas en directo contra otros jugadores: ganas +${TROPHY.win} 🏆 y un sobre; pierdes ${-TROPHY.loss} 🏆.</p>`;
   }
   if (m === 'amistoso') return '<p class="mdtx">Juega con un amigo. Crea una sala con las reglas que quieras y pásale el código, o únete con el suyo.</p>';
   if (m === 'historia') return '<p class="mdtx">Cada trío tiene su historia, con unos 10 niveles. <b>En mantenimiento.</b></p><p class="mdtx small">📓 Diario del trío: se irá rellenando al avanzar la historia.</p>';
@@ -4690,9 +4690,9 @@ function newMatch() {
 /* Pantalla VS antes de la partida: dividida en diagonal, azul (tú) y rojo (rival), con foto/marco, nombre, copas, maestría y clan. 3 s */
 function showVersus(done) {
   const me = myProfile();
-  const A = { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame, cups: me.trophies || 0, mastery: me.mastery, clan: me.clan || 'Sin clan', shield: PROG.clubShield, show: !!(NET.on) };
+  const A = { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame, cups: me.trophies || 0, mastery: me.mastery, clan: me.clan || 'Sin clan', shield: PROG.clubShield, show: true };
   const B = NET.on ? { name: NET.oppName || 'Amigo', ava: NET.oppAva, frame: NET.oppFrame, cups: NET.oppCups || 0, mastery: NET.oppMastery || '', clan: NET.oppClan || 'Sin clan', shield: NET.oppShield, show: true }
-    : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame, cups: 0, show: false, mastery: !G.boss && Math.random() < .35 ? pick(Object.keys(MASTERY_NAMES)) : '', clan: 'Sin clan' };
+    : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame, cups: 0, show: false, mastery: '', clan: 'Sin clan' };
   const card = (P, side) => `<div class="vs-card vs-c-${side}">
     <div class="vs-ava">${avatarHtml(P.ava, P.frame)}</div><div class="vs-name o">${P.name}</div>
     <div class="vs-mast o">${P.mastery && masteryName(P.mastery) ? '«' + masteryName(P.mastery) + '»' : ''}</div>
