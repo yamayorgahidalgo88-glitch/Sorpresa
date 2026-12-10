@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209n';
-import { FICHA } from './fichas.js?v=20261209n';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209n';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209o';
+import { FICHA } from './fichas.js?v=20261209o';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209o';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1944,7 +1944,7 @@ function openDetail(t, fromDecks = false) {
   const ch = CHARS[t], lvl = (COLLECTION[t] || { level: 1 }).level, m = cardMult(lvl);
   { const bg = TRIO_BG[ch.trio], col = bg && BG_COL[bg]; $('#detail').style.setProperty('--dcol', col || 'transparent'); $('#detail').classList.toggle('hasbg', !!bg); $('#viewer').classList.toggle('hasbg', !!bg); placeBg(bg); }
   const ub = $('#dUse'), inDeck = PROG.decks[editDeck].includes(t);
-  ub.classList.toggle('hide', !fromDecks || !owns(t)); ub.disabled = false; ub.classList.toggle('red', inDeck); ub.classList.toggle('green', !inDeck); ub.textContent = inDeck ? 'Quitar del mazo' : 'Usar';
+  ub.classList.toggle('hide', !fromDecks || !owns(t)); ub.disabled = false; ub.classList.toggle('red', inDeck); ub.classList.toggle('green', !inDeck); ub.textContent = inDeck ? 'Quitar' : 'Usar';
   ub.onclick = () => {
     sfx.click();
     if (inDeck) { const dk = PROG.decks[editDeck]; dk.splice(dk.indexOf(t), 1); saveProg(); swapT = null; renderDecks(); show('decks'); $('#decks').scrollTop = decksScroll || 0; return; }   // solo si está en el mazo: sale del mazo
@@ -1964,7 +1964,7 @@ function openDetail(t, fromDecks = false) {
   document.querySelectorAll('#anims .btn').forEach(b => b.onclick = () => { sfx.click(); setAnim(b.dataset.a); });
 }
 /* ---------- VÍDEO de cada personaje (abajo del todo en su ficha): grabado del propio juego, con su básico, su inicio de ronda y su súper ---------- */
-const VIDEO_V = 1;
+const VIDEO_V = 2;
 function renderCharVideo(t) {
   const box = $('#dVideo'); if (!box) return; const ch = CHARS[t], sup = ch.abil === 'super';
   // el vídeo dura 10 s: 0-2,6 s inicio de ronda y primeros golpes; 2,6-7 s el súper (o el básico si no tiene)
@@ -2128,9 +2128,9 @@ function openInfo(type, u = null, lvOver = 0) {
   const d = CHARS[type], lvl = u ? u.level : lvOver || 1, m = LVL_MULT[lvl];
   const cl = Math.round(u ? (u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv) ?? 1) : (COLLECTION[type] || {}).level || 0);   // nivel de carta (1-10): así se ve lo fuerte que es el rival
   const oAtk = u ? u.atk : atkAt(type, lvl, cardMult(cl || 1)), oAs = u ? +(u.baseAs ?? u.as).toFixed(2) : +(d.as * PACE).toFixed(2);
-  let html = `<div class="ihead"><img src="${src(type, 'front')}" alt=""><div>
+  let html = `<div class="ihead">${cl ? `<div class="icardlv"><small>Nivel</small><b class="o">${cl}</b></div>` : ''}<img src="${src(type, 'front')}" alt=""><div>
     <div class="iname">${d.name}</div>
-    <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span>${cl ? `<span class="icl">Nivel ${cl}</span>` : ''}</div>
+    <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span></div>
     <div class="istars">${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div></div></div>`
     + fichaHtml(type, { lvl, hp: u ? u.maxHp : Math.round(d.hp * LVL_MULT[lvl] * cardMult(cl || 1)), atk: oAtk, as: oAs, range: u ? u.range : rangeOf(type, lvl), cl, live: true }) + `<div class="ibtns">`;
   if (u && type === 'umbra' && u.team === 'p' && G.state === 'plan' && !u.opp) html = html.replace('<div class="ibtns">', `<div class="umode"><button class="${u.um ? '' : 'on'}" data-m="0">🐾<span>Cuerpo a cuerpo</span></button><button class="${u.um ? 'on' : ''}" data-m="1">${SCOPE_SVG}<span>Francotirador</span></button></div><div class="ibtns">`);
