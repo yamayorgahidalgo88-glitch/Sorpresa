@@ -280,3 +280,6 @@ Lobbies corregidas: cueva de cristales = Profundidades, fantasmas = Ecos (archiv
 
 ## 2026-12-10 (15)
 Bestiario: el personaje sale de cara y quieto (yaw 0, sin auto-giro ni inercia; gira solo al arrastrar y se queda). Lobbies de trío rehechas (tools/lobbies_trio.py): foto ampliada sin deformar, arriba degradado oscuro bajo el HUD, abajo plaza de adoquines pintada con el color del suelo; plataformas nuevas [[493,681],[244,852],[742,852],[493,1014],[205,1146],[784,1146]].
+
+## 2026-12-10 (16)
+Lobbies de trío: solo las 4 que el usuario pasó ya en vertical (Manada, Sin Descanso, Loto, Visitantes), tools/lobbies_trio.py las adapta a 992x1946. Quitadas las otras 8 adaptadas por mí (el usuario no las quiso). TRIO_LOBBY: salvaje, t_sindescanso, t_loto, estadio, t_visitantes. Esperar más lobbies ya adaptadas del usuario.

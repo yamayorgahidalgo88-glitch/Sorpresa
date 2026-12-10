@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210e';
-import { FICHA } from './fichas.js?v=20261210e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210e';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210f';
+import { FICHA } from './fichas.js?v=20261210f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -951,7 +951,7 @@ $('#dkSelect').onclick = () => {
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
 const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
 // lobbies de trío: se desbloquean con los 3 personajes del trío (trío completo) a nivel 9 de maestría; índice del trío en TRIOS
-const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, estadio: 3, t_piedra: 4, t_visitantes: 5, t_selva: 6, t_circo: 7, t_profundidades: 8, t_ecos: 9, t_fogon: 10, t_engranajes: 11, t_circuito: 12 };
+const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, estadio: 3, t_visitantes: 5 };
 const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // las lobbies de trío (Territorio Salvaje, Estadio Nocturno) se quitaron de momento
 for (const [k, i] of Object.entries(TRIO_LOBBY)) BACKS[k] = k === 'salvaje' ? 'Territorio Salvaje' : k === 'estadio' ? 'Estadio Nocturno' : TRIOS[i][0];
 const TRIO_BACKS = Object.keys(TRIO_LOBBY);   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
@@ -1736,22 +1736,14 @@ const LOBBIES = {
     flies: 10, stars: [380, 110, 500, 240], ripple: null,
     palms: [{ box: [0, 0, 380, 300], piv: [150, 330], amp: .025, ph: 0 }, { box: [370, 270, 170, 110], piv: [450, 380], amp: .03, ph: 1.1 }, { box: [0, 890, 240, 200], piv: [110, 1080], amp: .03, ph: 2.1 }, { box: [840, 930, 152, 180], piv: [930, 1100], amp: .03, ph: .6 }] },
   // lobbies de maestría de trío (mismas 6 plataformas que la Ciudad)
-  salvaje: { img: 'assets/lobby_salvaje.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]],
+  salvaje: { img: 'assets/lobby_salvaje.webp', w: 992, h: 1946, rocks: [[517, 856], [292, 1057], [742, 1057], [517, 1231], [246, 1387], [776, 1387]],
     falls: [], glow: [[110, 760, '255,170,70', 70], [880, 760, '255,170,70', 70]], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   estadio: { img: 'assets/lobby_estadio.webp', w: 992, h: 1946, rocks: [[503, 444], [258, 728], [740, 728], [497, 954], [250, 1298], [748, 1298]],
     falls: [], glow: [[70, 75, '255,250,220', 130], [922, 75, '255,250,220', 130], [496, 185, '255,220,90', 70]], flies: 0, stars: [0, 0, 992, 260], ripple: null },
-  // lobbies de los demás tríos (aún sin enlazar: se activan cuando el trío esté completo; mismas 6 plataformas que Territorio Salvaje)
-  t_sindescanso: { img: 'assets/lobby_t_sindescanso.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_loto: { img: 'assets/lobby_t_loto.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_piedra: { img: 'assets/lobby_t_piedra.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_visitantes: { img: 'assets/lobby_t_visitantes.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_selva: { img: 'assets/lobby_t_selva.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_circo: { img: 'assets/lobby_t_circo.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_ecos: { img: 'assets/lobby_t_ecos.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_profundidades: { img: 'assets/lobby_t_profundidades.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_fogon: { img: 'assets/lobby_t_fogon.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_engranajes: { img: 'assets/lobby_t_engranajes.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_circuito: { img: 'assets/lobby_t_circuito.webp', w: 992, h: 1946, rocks: [[493, 681], [244, 852], [742, 852], [493, 1014], [205, 1146], [784, 1146]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  // lobbies de otros tríos ya adaptadas (se desbloquean cuando el trío esté completo y a nivel 9; las demás se irán añadiendo)
+  t_sindescanso: { img: 'assets/lobby_t_sindescanso.webp', w: 992, h: 1946, rocks: [[511, 865], [295, 1111], [730, 1105], [511, 1267], [265, 1411], [761, 1405]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_loto: { img: 'assets/lobby_t_loto.webp', w: 992, h: 1946, rocks: [[520, 655], [307, 856], [727, 856], [520, 1021], [271, 1186], [776, 1186]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_visitantes: { img: 'assets/lobby_t_visitantes.webp', w: 992, h: 1946, rocks: [[502, 751], [292, 1006], [742, 1006], [502, 1177], [249, 1342], [752, 1342]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
 };
 let LOBBY = LOBBIES.fantasia;
 function applyLobby(id) {
