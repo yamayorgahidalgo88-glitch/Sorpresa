@@ -1,5 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209j';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209j';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209m';
+import { FICHA } from './fichas.js?v=20261209m';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209m';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1947,11 +1948,8 @@ function openDetail(t, fromDecks = false) {
   $('#dName').textContent = ch.name; $('#dLevel').textContent = COLLECTION[t] ? 'Nivel ' + lvl : 'Bloqueado';
   const anims = [['idle', 'Reposo'], ['walk', 'Andar'], ['attack', 'Atacar']]; if (ch.abil === 'super') anims.push(['super', 'Truco']);
   $('#anims').innerHTML = anims.map(([a, n]) => `<button class="btn blue" data-a="${a}">${n}</button>`).join('');
-  $('#views').innerHTML = ch.all.map(v => `<button data-v="${v}" title="${VIEW_NAMES[v]}"><img src="${src(t, v)}" alt="${VIEW_NAMES[v]}"></button>`).join('');
   $('#dInfo').innerHTML = `<button class="btn gold mastbtn" id="mastBtn">🏅 Maestría <small>${COLLECTION[t] ? MASTERY.filter(m => cardLv(t) >= m.lv).length + '/' + MASTERY.length : '🔒'}</small></button>` + levelPanel(t) + `
-    <div class="itags"><span style="background:${ch.color};color:#fff">${ch.role}</span><span>${ch.cost} de elíxir</span><span>${rangeTag(ch, rangeOf(t, 1))}</span></div>
-    <div class="istats"><div>Vida<b>${Math.round(ch.hp * m)}</b></div><div>Ataque<b>${Math.round(ch.atk * m)}</b></div><div>Alcance<b>${rangeTxt(ch, rangeOf(t, 1))}</b></div><div>Ritmo<b>${paceTxt(ch)}</b></div></div>
-    <p class="idesc"><b>${ch.abilName}</b> · ${ch.desc}<br><em>Estadísticas provisionales.</em></p>${ch.lv ? `<div class="ilv"><p class="ilvh">Mejoras al fusionar en batalla</p>${ch.lv.map((x, i) => `<p class="on"><b>${'★'.repeat(i + 1)}</b>${x}</p>`).join('')}</div>` : ''}${ch.atkName ? `<p class="idesc"><b>Ataque básico: ${ch.atkName}</b> · ${ch.atkDesc}</p>` : ''}${ch.sheet ? `<img class="atkimg" src="assets/${t}_ataques.webp" alt="Ataques">` : ''}`;
+    <div class="itags"><span style="background:${ch.color};color:#fff">${ch.role}</span><span>${ch.cost} de elíxir</span></div>` + fichaHtml(t, { lvl: 1, hp: Math.round(ch.hp * m), atk: atkAt(t, 1, m), as: +(ch.as * PACE).toFixed(2), range: rangeOf(t, 1), cl: lvl, live: false });
   VW = { t, yaw: -20, pitch: 8, auto: true, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: PROG.skinOn[t] && ownsSkin(t, PROG.skinOn[t]) ? PROG.skinOn[t] : null };
   renderSkinBar();
   show('detail'); setAnim('idle'); $('#detail').scrollTop = 0;
@@ -1959,18 +1957,20 @@ function openDetail(t, fromDecks = false) {
   const lb = $('#lvBtn'); if (lb) lb.onclick = () => levelUp(t);
   $('#mastBtn').onclick = () => { sfx.click(); openMastery(t); };
   document.querySelectorAll('#anims .btn').forEach(b => b.onclick = () => { sfx.click(); setAnim(b.dataset.a); });
-  document.querySelectorAll('#views button').forEach(b => b.onclick = () => { const [y, p] = VIEW_ANGLES[b.dataset.v] || [0, 6]; VW.auto = false; VW.vel = 0; VW.goal = { yaw: y, pitch: p }; $('#detail').scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 /* ---------- VÍDEO de cada personaje (abajo del todo en su ficha): grabado del propio juego, con su básico, su inicio de ronda y su súper ---------- */
 const VIDEO_V = 1;
 function renderCharVideo(t) {
-  const box = $('#dVideo'); if (!box) return; const ch = CHARS[t];
-  const parts = [];
-  if (ch.atkName || ch.atkDesc) parts.push(['⚔️ Básico', (ch.atkName ? ch.atkName + ': ' : '') + (ch.atkDesc || '')]);
-  else parts.push(['⚔️ Básico', `Ataca cada ${paceTxt(ch)} a ${rangeTxt(ch, rangeOf(t, 1)).toLowerCase()}.`]);
-  parts.push([ch.abil === 'super' ? '💥 Súper' : '✨ Habilidad', `<b>${ch.abilName}</b>: ${ch.desc}`]);
-  box.innerHTML = `<h3 class="sub o">Vídeo: así lucha ${ch.name}</h3><div class="dvid"><video src="assets/videos/${t}.webm?v=${VIDEO_V}" autoplay loop muted playsinline preload="metadata"></video></div>` + parts.map(([h, d]) => `<p class="idesc"><b>${h}</b> · ${d}</p>`).join('');
-  const v = box.querySelector('video'); v.onerror = () => { box.querySelector('.dvid').innerHTML = '<p class="note">Vídeo en preparación.</p>'; };
+  const box = $('#dVideo'); if (!box) return; const ch = CHARS[t], sup = ch.abil === 'super';
+  // el vídeo dura 10 s: 0-2,6 s inicio de ronda y primeros golpes; 2,6-7 s el súper (o el básico si no tiene)
+  const clips = sup ? [['⚔️ Básico', 0.3, 2.5], ['💥 Súper', 2.7, 7]] : [['⚔️ Básico', 3, 7], ['✨ Habilidad', 0.3, 2.6]];
+  box.innerHTML = `<h3 class="sub o">Así lucha ${ch.name}</h3><div class="dvid"><video src="assets/videos/${t}.webm?v=${VIDEO_V}" autoplay loop muted playsinline preload="metadata"></video></div><div class="vclips">${clips.map(([n], i) => `<button class="btn ${i ? 'gold' : 'blue'}" data-i="${i}">${n}</button>`).join('')}</div>`;
+  const v = box.querySelector('video'); let cur = clips[0];
+  const pick = i => { cur = clips[i]; box.querySelectorAll('.vclips .btn').forEach((b, k) => b.classList.toggle('on', k === i)); v.currentTime = cur[1]; v.play().catch(() => { }); };
+  v.ontimeupdate = () => { if (v.currentTime >= cur[2] || v.currentTime < cur[1] - .3) v.currentTime = cur[1]; };
+  v.onloadedmetadata = () => pick(0);
+  box.querySelectorAll('.vclips .btn').forEach(b => b.onclick = () => { sfx.click(); pick(+b.dataset.i); });
+  v.onerror = () => { box.querySelector('.dvid').innerHTML = '<p class="note">Vídeo en preparación.</p>'; };
 }
 /* ---------- Skins en la ficha: flechas a los lados del personaje ---------- */
 function skinList(t) { return [null, ...(SKINS[t] || []).map(k => k.id)]; }
@@ -2104,16 +2104,30 @@ function sell(u) {
   burstAt(u.gx, u.gy, .3, '#c04dff', 14, { spd: 1.5, up: 2, glow: true });
   removeUnit(u); sfx.click(); bumpElixir(); closeInfo(); renderHud();
 }
+/* ---------- FICHA visual (partida y bestiario): vida, básico, súper, habilidad y tabla de ★ ---------- */
+const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Math.round([70, 40, 40][L - 1] * cm); if (t === 'orion') return Math.round([5, 5.5, 6][L - 1] * cm * 10) / 10; return Math.round(d.atk * LVL_MULT[L] * cm); };
+const fmtN = v => String(typeof v === 'number' ? +v.toFixed(1) : v).replace(/(\d)\.(\d)/g, '$1,$2');
+function fichaHtml(t, o) {   // o: { lvl (★), hp, atk, as, range, cl (nivel de carta), live (en partida) }
+  const d = CHARS[t], f = FICHA[t] || {}, L = o.lvl, A = o.atk, chip = (ic, v, lb) => `<div class="fchip"><i>${ic}</i><b>${fmtN(v)}</b><small>${lb}</small></div>`;
+  const rng = f.br || (o.range === 1 ? 'Cuerpo a cuerpo' : o.range + ' casillas');
+  const bd = f.bd ? f.bd(A, L) : A, cd = (f.sc || [])[L - 1] ?? d.charge;
+  let h = `<div class="fhp"><i>❤️</i><b class="o">${o.hp}</b><small>Vida</small></div>
+    <div class="fbox fbasic"><h4>⚔️ Básico</h4><div class="fchips">${chip('💥', bd, 'Daño')}${chip('⏱️', o.as + 's', 'Recarga')}${chip('🎯', rng, 'Alcance')}</div><p>${f.b || d.atkDesc || ''}</p></div>`;
+  if (f.s) h += `<div class="fbox fsuper"><h4>💥 Súper</h4><div class="fchips">${chip('💥', f.sd ? f.sd(A, L) : '—', 'Daño')}${chip('🎯', f.sr || '—', 'Alcance')}${chip('⚡', cd + ' golpes', 'Carga')}</div><p>${f.s}</p></div>`;
+  if (f.h) h += `<div class="fbox fabil"><h4>✨ Habilidad · ${f.h[0]}</h4><p>${f.h[1]}</p></div>`;
+  if (f.st) h += `<div class="fbox fstars"><h4>⭐ Estrellas en partida</h4>${f.st.map((x, i) => `<div class="fst${!o.live || i < L ? ' on' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${x}</span></div>`).join('')}</div>`;
+  return h;
+}
 function openInfo(type, u = null, lvOver = 0) {
   if (TUT.on && TUT.s && !TUT.s.free && !TUT.s.info) return;   // tutorial: solo cuando el paso lo pide
   const d = CHARS[type], lvl = u ? u.level : lvOver || 1, m = LVL_MULT[lvl];
   const cl = Math.round(u ? (u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv) ?? 1) : (COLLECTION[type] || {}).level || 0);   // nivel de carta (1-10): así se ve lo fuerte que es el rival
-  let html = `<div class="ihead">${cl ? `<div class="icardlv"><small>Nivel</small><b class="o">${cl}</b></div>` : ''}<img src="${src(type, 'front')}" alt=""><div>
+  const oAtk = u ? u.atk : atkAt(type, lvl, cardMult(cl || 1)), oAs = u ? +(u.baseAs ?? u.as).toFixed(2) : +(d.as * PACE).toFixed(2);
+  let html = `<div class="ihead"><img src="${src(type, 'front')}" alt=""><div>
     <div class="iname">${d.name}</div>
-    <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span>${u ? `<span>${u.team === 'p' ? 'Tuyo' : 'Rival'}</span>` : ''}</div>
-    <div class="istars">${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div></div></div>
-    <div class="istats"><div>Vida<b>${u ? u.maxHp : Math.round(d.hp * m)}</b></div><div>Ataque<b>${u ? u.atk : Math.round(d.atk * m)}</b></div><div>Alcance<b>${rangeTxt(d, u ? u.range : rangeOf(type, lvl))}</b></div><div>Ritmo<b>${u && type === 'umbra' ? +u.as.toFixed(2) + 's' : paceTxt(d)}</b></div></div>
-    <p class="idesc"><b>${d.abilName}</b> · ${d.desc}</p>${d.lv ? `<div class="ilv">${d.lv.map((x, i) => `<p class="${i < lvl ? 'on' : ''}"><b>${'★'.repeat(i + 1)}</b>${x}</p>`).join('')}</div>` : ''}<div class="ibtns">`;
+    <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span>${cl ? `<span class="icl">Nivel ${cl}</span>` : ''}</div>
+    <div class="istars">${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div></div></div>`
+    + fichaHtml(type, { lvl, hp: u ? u.maxHp : Math.round(d.hp * LVL_MULT[lvl] * cardMult(cl || 1)), atk: oAtk, as: oAs, range: u ? u.range : rangeOf(type, lvl), cl, live: true }) + `<div class="ibtns">`;
   if (u && type === 'umbra' && u.team === 'p' && G.state === 'plan' && !u.opp) html = html.replace('<div class="ibtns">', `<div class="umode"><button class="${u.um ? '' : 'on'}" data-m="0">🐾<span>Cuerpo a cuerpo</span></button><button class="${u.um ? 'on' : ''}" data-m="1">${SCOPE_SVG}<span>Francotirador</span></button></div><div class="ibtns">`);
   if (u && u.team === 'p' && G.state === 'plan') html += `<button class="btn red" id="iSell">Vender +${sellValue(u)}</button>`;
   html += '<button class="btn gray" id="iClose">Cerrar</button></div>';
@@ -2647,9 +2661,9 @@ function openMapEditor() {
     const side = (k, title) => `<h3 class="sub o">${title}</h3>` + S[k].map((o, i) => `<div class="maprow" data-k="${k}" data-i="${i}"><select data-f="t">${opts(o.t)}</select><select data-f="s">${num(3, o.s, '★')}</select><select data-f="l">${num(10, o.l, 'Nv ')}</select><button class="mapdel" aria-label="Quitar">✕</button></div>`).join('') + (S[k].length < 6 ? `<button class="btn blue mapadd" data-k="${k}">+ Añadir</button>` : '');
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Creación de mapas</h2><p class="mdtx small">★ = estrellas · Nv = nivel de la carta. Hasta 6 por equipo. No da premios ni trofeos.</p>${side('p', 'Tu equipo')}${side('e', 'Rival')}<button class="btn green" id="mapGo">⚔️ Luchar</button></div>`;
     el.querySelector('.mdx').onclick = () => el.remove();
-    el.querySelectorAll('.maprow select').forEach(se => se.onchange = () => { const r = se.closest('.maprow'), o = S[r.dataset.k][+r.dataset.i], f = se.dataset.f; o[f] = f === 't' ? se.value : +se.value; });
+    el.querySelectorAll('.maprow select').forEach(se => se.onchange = () => { const r = se.closest('.maprow'), o = S[r.dataset.k][+r.dataset.i], f = se.dataset.f; o[f] = f === 't' ? se.value : +se.value; if (f === 't' && r.dataset.k === 'p') { o.l = cardLv(o.t) || 1; draw(); } });   // tu equipo: arranca con el nivel de carta que tienes en el bestiario
     el.querySelectorAll('.mapdel').forEach(b => b.onclick = () => { const r = b.closest('.maprow'), l = S[r.dataset.k]; if (l.length < 2) return sfx.no(); sfx.click(); l.splice(+r.dataset.i, 1); draw(); });
-    el.querySelectorAll('.mapadd').forEach(b => b.onclick = () => { sfx.click(); S[b.dataset.k].push({ t: 'bushi', s: 1, l: 1 }); draw(); });
+    el.querySelectorAll('.mapadd').forEach(b => b.onclick = () => { sfx.click(); S[b.dataset.k].push({ t: 'bushi', s: 1, l: b.dataset.k === 'p' ? (cardLv('bushi') || 1) : 1 }); draw(); });
     el.querySelector('#mapGo').onclick = () => { initAudio(); sfx.click(); el.remove(); sandboxPlay(JSON.parse(JSON.stringify(S))); };
   };
   draw(); document.body.appendChild(el);
@@ -3168,7 +3182,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -4557,7 +4571,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, energy: 0, lunge: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); stats(u); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); stats(u); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
@@ -4911,7 +4925,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

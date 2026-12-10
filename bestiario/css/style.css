@@ -1224,3 +1224,15 @@ body.watching #panel{display:none}
 .shed{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}.sharr{display:flex;flex-direction:column;align-items:center;gap:4px}.sharr small{font-size:11px;opacity:.85}
 .sharr button{width:42px;height:42px;border-radius:12px;border:2px solid #1c1740;background:#ffd84a;color:#1c1740;font-size:18px;font-weight:900;cursor:pointer}
 .shlab{display:block;font-size:12px;opacity:.85;margin:6px 0 4px}.shcols{gap:5px}.shcols button{min-width:34px;height:34px;border-radius:10px}.shcols .clsw{width:22px;height:22px}#shSave{margin-top:10px;width:100%}#shSave:disabled{opacity:.5}
+/* ficha visual de personaje */
+.fhp{display:flex;align-items:center;gap:8px;background:#ffe3e3;border:2.5px solid var(--ink);border-radius:14px;padding:6px 12px;margin:10px 0 8px;box-shadow:0 3px 0 var(--ink)}
+.fhp i{font-style:normal;font-size:26px;line-height:1}.fhp b{font-size:26px;color:#d62a2a;-webkit-text-stroke:0}.fhp small{font:700 12px system-ui;color:#7a2a2a;margin-left:auto}
+.fbox{border:2.5px solid var(--ink);border-radius:14px;padding:8px 10px;margin:8px 0;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.fbox h4{margin:0 0 6px;font:400 17px 'Lilita One',system-ui;color:var(--ink)}.fbox p{margin:6px 2px 0;font:600 13px/1.35 system-ui,sans-serif}
+.fbasic{background:#eaf3ff}.fsuper{background:#fff0d6}.fabil{background:#efe6ff}.fstars{background:#fff8d8}
+.fchips{display:flex;gap:6px}.fchip{flex:1;min-width:0;background:rgba(255,255,255,.85);border:2px solid var(--ink);border-radius:10px;padding:4px 3px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.fchip i{font-style:normal;font-size:16px;line-height:1}.fchip b{font:400 15px/1.15 'Lilita One',system-ui;word-break:break-word}.fchip small{font:700 10.5px system-ui;opacity:.7}
+.fst{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:9px;background:rgba(0,0,0,.06);opacity:.5;margin-top:4px;font:600 12.5px/1.3 system-ui,sans-serif}
+.fst.on{opacity:1;background:#fff3c4;border:1.5px solid #e0b93a}.fst b{color:#d99a00;font:400 14px 'Lilita One',system-ui;white-space:nowrap;min-width:42px}
+.icl{background:#ffd84a!important;color:var(--ink)!important;font-weight:800}
+.vclips{display:flex;gap:8px;max-width:420px;margin:8px auto 0}.vclips .btn{flex:1}.vclips .btn.on{outline:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
