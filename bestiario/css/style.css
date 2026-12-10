@@ -1236,3 +1236,7 @@ body.watching #panel{display:none}
 .fst.on{opacity:1;background:#fff3c4;border:1.5px solid #e0b93a}.fst b{color:#d99a00;font:400 14px 'Lilita One',system-ui;white-space:nowrap;min-width:42px}
 .icl{background:#ffd84a!important;color:var(--ink)!important;font-weight:800}
 .vclips{display:flex;gap:8px;max-width:420px;margin:8px auto 0}.vclips .btn{flex:1}.vclips .btn.on{outline:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
+.cupi{height:1.25em;width:auto;vertical-align:-.28em;margin-right:.25em;display:inline-block}
+.vs-row span{display:inline-flex;align-items:center}.vs-row svg{margin-right:5px}
+.dksort{display:none!important}
+.fmodes{display:flex;gap:6px;margin:0 0 8px}.fmodes button{flex:1;font:400 15px 'Lilita One',system-ui;color:#fff;background:rgba(22,20,46,.75);border:2px solid var(--ink);border-radius:12px;padding:7px 4px;cursor:pointer}.fmodes button.on{background:linear-gradient(#ffd863,#e09a10);color:var(--ink)}

@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209o';
-import { FICHA } from './fichas.js?v=20261209o';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209o';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209p';
+import { FICHA } from './fichas.js?v=20261209p';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209p';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -806,7 +806,7 @@ function renderDecks() {
   sb.disabled = !isSel && !deckFull(deck); sb.classList.toggle('on', isSel); sb.title = isSel ? 'Mazo en uso' : 'Usar este mazo';
   const SORTS = { coste: (a, b) => CHARS[a].cost - CHARS[b].cost, nivel: (a, b) => cardLv(a) - cardLv(b), nombre: (a, b) => CHARS[a].name.localeCompare(CHARS[b].name, 'es'), mejora: (a, b) => CHARS[a].cost - CHARS[b].cost, trio: () => 0 };
   const SORT_LBL = { coste: '💧 Coste', nivel: '⭐ Nivel', nombre: 'A-Z', mejora: '⬆ Mejora', trio: '👥 Tríos' }, SORT_DIR = { coste: 1, nivel: -1, nombre: 1, mejora: 1, trio: 1 };
-  const srt = SORTS[PROG.dkSort] ? PROG.dkSort : 'coste', dir = PROG.dkDir === 1 || PROG.dkDir === -1 ? PROG.dkDir : SORT_DIR[srt];
+  const srt = 'trio', dir = PROG.dkDir === 1 || PROG.dkDir === -1 ? PROG.dkDir : SORT_DIR[srt];
   const canUpCards = t => { const c = COLLECTION[t], nx = c && LEVEL_COST[c.level + 1]; return nx && c.cards >= nx.cards ? 1 : 0; };   // tienes cartas para subirlo
   document.querySelectorAll('#dksort button').forEach(b => {
     const k = b.dataset.s, on = k === srt; b.classList.toggle('on', on); b.innerHTML = SORT_LBL[k] + (on ? `<i class="sdir">${dir > 0 ? '▲' : '▼'}</i>` : '');
@@ -1375,7 +1375,7 @@ function renderRanking() {
 const same2 = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
 async function refreshRanking() { if (!PROG.account) return; try { RK.list = (await api('ranking')).list; } catch (e) { RK.list = RK.list || []; } renderRanking(); }
 document.querySelectorAll('#rkTabs button').forEach(b => b.onclick = () => { sfx.click(); RK.k = b.dataset.k; renderRanking(); });
-async function refreshFriends() { refreshRanking(); if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; PROG.clubName = FR.club || ''; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
+async function refreshFriends() { refreshRanking(); if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; PROG.clubName = FR.club || ''; if (FR.club) api('clubInfo').then(j => { PROG.clubShield = j.club ? j.club.shield : null; saveProg(); }).catch(() => { }); else PROG.clubShield = null; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
 // buscar por código: primero aparece el jugador encontrado (foto, nombre y código) y desde ahí se le invita
 $('#frInvite').onclick = async () => {
   const n = $('#frName').value.trim(); if (!n) return frMsg('Escribe el código de tu amigo', true);
@@ -1954,7 +1954,19 @@ function openDetail(t, fromDecks = false) {
   const anims = [['idle', 'Reposo'], ['walk', 'Andar'], ['attack', 'Atacar']]; if (ch.abil === 'super') anims.push(['super', 'Truco']);
   $('#anims').innerHTML = anims.map(([a, n]) => `<button class="btn blue" data-a="${a}">${n}</button>`).join('');
   $('#dInfo').innerHTML = `<button class="btn gold mastbtn" id="mastBtn">🏅 Maestría <small>${COLLECTION[t] ? MASTERY.filter(m => cardLv(t) >= m.lv).length + '/' + MASTERY.length : '🔒'}</small></button>` + levelPanel(t) + `
-    <div class="itags"><span style="background:${ch.color};color:#fff">${ch.role}</span><span>${ch.cost} de elíxir</span></div>` + fichaHtml(t, { lvl: 1, hp: Math.round(ch.hp * m), atk: atkAt(t, 1, m), as: +(ch.as * PACE).toFixed(2), range: rangeOf(t, 1), cl: lvl, live: false });
+    <div class="itags"><span style="background:${ch.color};color:#fff">${ch.role}</span><span>${ch.cost} de elíxir</span></div>` + `<div id="fichaBox"></div>`;
+  { // Fix (según ★) y Umbra (según modo): selector para ver las estadísticas de cada versión
+    const MODES = t === 'fix' ? [['★1 Azul', 1], ['★2 Rojo', 2], ['★3 Morado', 3]] : t === 'umbra' ? [['🐾 Cuerpo a cuerpo', 0], ['🎯 Francotirador', 1]] : null;
+    const FIXB = ['🎆 Cohete azul: 30 de daño y quema 2,5 s.', '🎆 Cohete rojo: pega fuerte al rival más lejano.', '🎆 Fuego morado: rebota hasta 3 veces.'];
+    const draw = k => {
+      let o = { lvl: 1, hp: Math.round(ch.hp * m), atk: atkAt(t, 1, m), as: +(ch.as * PACE).toFixed(2), range: rangeOf(t, 1), cl: lvl, live: false };
+      if (t === 'fix') o = { ...o, lvl: k, hp: Math.round(ch.hp * LVL_MULT[k] * m), atk: atkAt(t, k, m), as: +([1, 1, 1.2][k - 1] * PACE).toFixed(2), range: rangeOf(t, k), bt: FIXB[k - 1], br: ['3 casillas', '5 casillas', '3 casillas'][k - 1] };
+      if (t === 'umbra') o = k ? { ...o, hp: Math.round(ch.hp * m * 500 / 700), atk: Math.round(atkAt(t, 1, m) * 60 / 70), as: +(1.4 * PACE).toFixed(2), range: 4, br: '4 casillas', bt: '🎯 Disparo de sombra a 4 casillas.' } : { ...o, br: '1 casilla', bt: '🐾 Zarpazo al de al lado.' };
+      $('#fichaBox').innerHTML = (MODES ? `<div class="fmodes">${MODES.map(([n, v]) => `<button class="${v === k ? 'on' : ''}" data-k="${v}">${n}</button>`).join('')}</div>` : '') + fichaHtml(t, o);
+      document.querySelectorAll('#fichaBox .fmodes button').forEach(b => b.onclick = () => { sfx.click(); draw(+b.dataset.k); });
+    };
+    draw(MODES ? MODES[0][1] : 0);
+  }
   VW = { t, yaw: -20, pitch: 8, auto: true, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: PROG.skinOn[t] && ownsSkin(t, PROG.skinOn[t]) ? PROG.skinOn[t] : null };
   renderSkinBar();
   show('detail'); setAnim('idle'); $('#detail').scrollTop = 0;
@@ -1964,7 +1976,7 @@ function openDetail(t, fromDecks = false) {
   document.querySelectorAll('#anims .btn').forEach(b => b.onclick = () => { sfx.click(); setAnim(b.dataset.a); });
 }
 /* ---------- VÍDEO de cada personaje (abajo del todo en su ficha): grabado del propio juego, con su básico, su inicio de ronda y su súper ---------- */
-const VIDEO_V = 2;
+const VIDEO_V = 3;
 function renderCharVideo(t) {
   const box = $('#dVideo'); if (!box) return; const ch = CHARS[t], sup = ch.abil === 'super';
   // el vídeo dura 10 s: 0-2,6 s inicio de ronda y primeros golpes; 2,6-7 s el súper (o el básico si no tiene)
@@ -2114,10 +2126,10 @@ const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Mat
 const fmtN = v => String(typeof v === 'number' ? +v.toFixed(1) : v).replace(/(\d)\.(\d)/g, '$1,$2');
 function fichaHtml(t, o) {   // o: { lvl (★), hp, atk, as, range, cl (nivel de carta), live (en partida) }
   const d = CHARS[t], f = FICHA[t] || {}, L = o.lvl, A = o.atk, chip = (ic, v, lb) => `<div class="fchip"><i>${ic}</i><b>${fmtN(v)}</b><small>${lb}</small></div>`;
-  const rng = f.br || (o.range === 1 ? 'Cuerpo a cuerpo' : o.range + ' casillas');
+  const rng = o.br || f.br || (o.range === 1 ? 'Cuerpo a cuerpo' : o.range + ' casillas');
   const bd = f.bd ? f.bd(A, L) : A, cd = (f.sc || [])[L - 1] ?? d.charge;
   let h = `<div class="fhp"><i>❤️</i><b class="o">${o.hp}</b><small>Vida</small></div>
-    <div class="fbox fbasic"><h4>⚔️ Básico</h4><div class="fchips">${chip('💥', bd, 'Daño')}${chip('⏱️', o.as + 's', 'Recarga')}${chip('🎯', rng, 'Alcance')}</div><p>${f.b || d.atkDesc || ''}</p></div>`;
+    <div class="fbox fbasic"><h4>⚔️ Básico</h4><div class="fchips">${chip('💥', bd, 'Daño')}${chip('⏱️', o.as + 's', 'Recarga')}${chip('🎯', rng, 'Alcance')}</div><p>${o.bt || f.b || d.atkDesc || ''}</p></div>`;
   if (f.s) h += `<div class="fbox fsuper"><h4>💥 Súper</h4><div class="fchips">${chip('💥', f.sd ? f.sd(A, L) : '—', 'Daño')}${chip('🎯', f.sr || '—', 'Alcance')}${chip('⚡', cd + ' golpes', 'Carga')}</div><p>${f.s}</p></div>`;
   if (f.h) h += `<div class="fbox fabil"><h4>✨ Habilidad · ${f.h[0]}</h4><p>${f.h[1]}</p></div>`;
   if (f.st) h += `<div class="fbox fstars"><h4>⭐ Estrellas en partida</h4>${f.st.map((x, i) => `<div class="fst${!o.live || i < L ? ' on' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${x}</span></div>`).join('')}</div>`;
@@ -2344,7 +2356,7 @@ function netWire(conn) {
   NET.conn = conn;
   conn.on('data', m => {
     if (!m || typeof m !== 'object') return;
-    if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan }); const ak = randArena(); netSend({ t: 'start', arena: ak, rule: NET.rule || '' }); friendlyStart(ak, NET.rule); } }
+    if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); NET.oppShield = m.shield || null; if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan, shield: PROG.clubShield || null }); const ak = randArena(); netSend({ t: 'start', arena: ak, rule: NET.rule || '' }); friendlyStart(ak, NET.rule); } }
     else if (m.t === 'start') friendlyStart(m.arena, m.rule);
     else if (m.t === 'ready') { NET.opp = m; pvpTry(); }
     else if (m.t === 'cancel') { if (NET.opp && NET.opp.round === m.round && !(NET.my && NET.my.round === m.round) && G.state === 'plan') { NET.opp = null; hint('Tu rival ha cancelado, espera a que vuelva a dar a Luchar'); netSend({ t: 'cancelok' }); } else if (!NET.my && !NET.opp && G.state === 'plan') netSend({ t: 'cancelok' }); else netSend({ t: 'cancelno' }); }
@@ -2407,7 +2419,7 @@ async function friendlyJoin(code) {
     Object.assign(NET, { host: false, code, peer });
     peer.on('open', () => {
       const conn = peer.connect('grevos-' + code.toLowerCase(), { reliable: true });
-      netWire(conn); conn.on('open', () => { netSend({ t: 'hello', name: PROG.name || 'Invitado', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan }); modesMsg('¡Conectado! Empezando…'); });
+      netWire(conn); conn.on('open', () => { netSend({ t: 'hello', name: PROG.name || 'Invitado', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan, shield: PROG.clubShield || null }); modesMsg('¡Conectado! Empezando…'); });
       setTimeout(() => { if (!NET.on && NET.peer === peer) modesMsg('No se encuentra esa sala', true); }, 9000);
     });
     peer.on('error', e => modesMsg(e.type === 'peer-unavailable' ? 'No existe ninguna sala con ese código' : 'No se pudo conectar (' + (e.type || e.message) + ')', true));
@@ -2608,7 +2620,7 @@ function ladderResult(won) {   // trofeos: SOLO en el modo Clasificatoria (parti
   const before = leagueOf(PROG.trophies || 0); PROG.trophies = Math.max(0, (PROG.trophies || 0) + d); PROG.season.best = Math.max(PROG.season.best || 0, PROG.trophies);
   const after = leagueOf(PROG.trophies); let up = '', S = PROG.season; if (after > (S.rew || 0)) { for (let i = (S.rew || 0) + 1; i <= after; i++) up += ' · 🎁 ' + giveReward(upPrize(i)); S.rew = after; }
   saveProg(); renderLeagueBtn();
-  return `🏆 ${d > 0 ? '+' : ''}${d} trofeos (${PROG.trophies})${up}${after > before ? ` · ¡Subes a ${LEAGUES[after].ic} ${LEAGUES[after].n}!` : after < before ? ` · Bajas a ${LEAGUES[after].n}` : ''}`;
+  return `<img class="cupi" src="assets/copa.webp" alt="">${d > 0 ? '+' : ''}${d} trofeos (${PROG.trophies})${up}${after > before ? ` · ¡Subes a ${LEAGUES[after].ic} ${LEAGUES[after].n}!` : after < before ? ` · Bajas a ${LEAGUES[after].n}` : ''}`;
 }
 function renderLeagueBtn() { const b = $('#homeLeague'); if (!b) return; const L = LEAGUES[leagueOf(PROG.trophies || 0)]; b.innerHTML = `${L.ic}<small>${L.n}</small>`; }
 function openLeagues() {
@@ -2921,7 +2933,7 @@ async function openClub() {
     shell('<p class="note snote">Cargando…</p>');
     let me, info;
     try { me = (await api('me')).me; FR = { ...FR, ...me }; info = await api('clubInfo'); } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
-    const c = info.club; PROG.clubName = c ? c.name : ''; syncProfile();
+    const c = info.club; PROG.clubName = c ? c.name : ''; PROG.clubShield = c ? c.shield : null; saveProg(); syncProfile();
     if (c) {
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
       const inv = (FR.friends || []).filter(n => !c.members.some(m => m.name.toLowerCase() === n.toLowerCase()));
@@ -4662,13 +4674,13 @@ function newMatch() {
 /* Pantalla VS antes de la partida: dividida en diagonal, azul (tú) y rojo (rival), con foto/marco, nombre, copas, maestría y clan. 3 s */
 function showVersus(done) {
   const me = myProfile();
-  const A = { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame, cups: me.trophies || 0, mastery: me.mastery, clan: me.clan || 'Sin clan' };
-  const B = NET.on ? { name: NET.oppName || 'Amigo', ava: NET.oppAva, frame: NET.oppFrame, cups: NET.oppCups || 0, mastery: NET.oppMastery || '', clan: NET.oppClan || 'Sin clan' }
-    : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame, cups: 0, mastery: !G.boss && Math.random() < .35 ? pick(Object.keys(MASTERY_NAMES)) : '', clan: 'Sin clan' };
+  const A = { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame, cups: me.trophies || 0, mastery: me.mastery, clan: me.clan || 'Sin clan', shield: PROG.clubShield, show: !!(NET.on) };
+  const B = NET.on ? { name: NET.oppName || 'Amigo', ava: NET.oppAva, frame: NET.oppFrame, cups: NET.oppCups || 0, mastery: NET.oppMastery || '', clan: NET.oppClan || 'Sin clan', shield: NET.oppShield, show: true }
+    : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame, cups: 0, show: false, mastery: !G.boss && Math.random() < .35 ? pick(Object.keys(MASTERY_NAMES)) : '', clan: 'Sin clan' };
   const card = (P, side) => `<div class="vs-card vs-c-${side}">
     <div class="vs-ava">${avatarHtml(P.ava, P.frame)}</div><div class="vs-name o">${P.name}</div>
     <div class="vs-mast o">${P.mastery && masteryName(P.mastery) ? '«' + masteryName(P.mastery) + '»' : ''}</div>
-    ${G.boss ? '' : `<div class="vs-row"><span class="o">🏆 ${P.cups}</span><span class="o">🛡️ ${P.clan}</span></div>`}</div>`;
+    ${G.boss || !P.show ? '' : `<div class="vs-row"><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${P.cups}</span><span class="o">${P.clan && P.clan !== 'Sin clan' ? shieldSvg(cleanSh(P.shield), 26) : ''}${P.clan}</span></div>`}</div>`;
   // fondo: la imagen del VS partida por su diagonal en dos mitades (azul = tú, roja = rival) que se juntan al entrar y se separan al salir
   const stage = side => `<div class="vs-half vs-${side}"><div class="vs-stage"><img src="assets/vs_fondo.webp" alt=""></div></div>`;
   const el = document.createElement('div'); el.id = 'versus'; if (G.boss) el.className = 'boss';   // jefe: la mitad roja pasa a morada
