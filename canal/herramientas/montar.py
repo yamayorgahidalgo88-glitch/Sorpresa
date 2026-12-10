@@ -37,8 +37,8 @@ def movimiento(tipo, frames):
     }.get(tipo, (z_in, cx, cy))
 
 
-def clip_imagen(img, salida, seg, mov, trans_in, trans_out):
-    frames = max(int(round(seg * FPS)), 2)
+def clip_imagen(img, salida, frames, mov, trans_in, trans_out):
+    frames = max(frames, 2); seg = frames / FPS
     z, x, y = movimiento(mov, frames)
     vf = (f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},"
           f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS},setsar=1")
@@ -50,9 +50,9 @@ def clip_imagen(img, salida, seg, mov, trans_in, trans_out):
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", salida])
 
 
-def clip_parallax(fondo, frente, salida, seg, trans_in, trans_out):
+def clip_parallax(fondo, frente, salida, frames, trans_in, trans_out):
     """Fondo con paneo lento + sujeto (fondo verde quitado) con zoom más rápido."""
-    frames = max(int(round(seg * FPS)), 2)
+    frames = max(frames, 2); seg = frames / FPS
     d = frames - 1
     fc = (f"[0:v]scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},"
           f"zoompan=z='1.12':x='(iw-iw/zoom)*on/{d}':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}[bg];"
@@ -97,9 +97,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         sig = palabras[i + 1] if i + 1 < len(palabras) else None
         if len(g) == 3 or not sig or sig["frase"] != p["frase"] or p["palabra"][-1] in ".,;:!?…":
             grupos.append(g); g = []
-    for g in grupos:
+    for gi, g in enumerate(grupos):
+        sig_ini = grupos[gi + 1][0]["inicio"] if gi + 1 < len(grupos) else None
         for k, p in enumerate(g):
             fin = g[k + 1]["inicio"] if k + 1 < len(g) else p["fin"] + 0.12
+            if sig_ini is not None:
+                fin = min(fin, sig_ini)  # nunca dos eventos a la vez (libass los apilaría)
             partes = []
             for j, q in enumerate(g):
                 txt = q["palabra"].upper()
@@ -142,10 +145,11 @@ def main():
     tmp = os.path.join(carpeta, "_clips"); os.makedirs(tmp, exist_ok=True)
     lista = []
     for i, (e, a, b) in enumerate(tramos):
-        seg = b - a
+        seg = int(round(b * FPS)) - int(round(a * FPS))  # frames por límites acumulados: sin deriva
         out = os.path.join(tmp, f"{i:03d}.mp4")
         n = e["n"]
-        trans_out = "fundido" if i == len(tramos) - 1 and e.get("transicion") == "fundido" else ""
+        # sin fundido a negro al final: el último fotograma debe enlazar con el primero (bucle)
+        trans_out = ""
         fondo = os.path.join(carpeta, "img", f"escena_{n}_fondo.png")
         frente = os.path.join(carpeta, "img", f"escena_{n}_frente.png")
         if e.get("movimiento") == "parallax" and os.path.exists(fondo) and os.path.exists(frente):
@@ -167,19 +171,39 @@ def main():
     ass = os.path.join(tmp, "subs.ass")
     subtitulos_ass(palabras, gancho, ass)
 
-    # música: primera pista del mood (si hay) con ducking bajo la voz
+    # música: una pista al azar del mood (si hay) con ducking bajo la voz
     musicas = sorted(glob.glob(os.path.join(RECURSOS, "musica", esc.get("musica_mood", ""), "*.mp3")))
     salida = os.path.join(carpeta, f"final_{version}.mp4")
     vf = f"ass={ass}:fontsdir={FUENTES}"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", voz]
+    fc, mezcla, idx = f"[0:v]{vf}[v];", ["[vz]"], 2
     if musicas:
-        cmd += ["-stream_loop", "-1", "-i", random.choice(musicas),
-                "-filter_complex",
-                f"[0:v]{vf}[v];[2:a]volume=0.35[m];[m][1:a]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[md];"
-                f"[1:a][md]amix=inputs=2:duration=first:normalize=0[a]",
-                "-map", "[v]", "-map", "[a]"]
+        # base -14 dB; el ducking (ratio 8) la baja ~10 dB más mientras habla: ~-24 dB bajo la voz
+        cmd += ["-stream_loop", "-1", "-i", random.choice(musicas)]
+        fc += (f"[1:a]asplit[vs][vsc];[vs]apad[vz];[{idx}:a]volume=-14dB[m];"
+               f"[m][vsc]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=300[md];")
+        mezcla.append("[md]"); idx += 1
     else:
-        cmd += ["-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-map", "1:a"]
+        fc += "[1:a]apad[vz];"
+    # sfx: whoosh en cada cambio de plano, impacto en los giros (flash/shake), si existen
+    sfx = lambda nombre: sorted(glob.glob(os.path.join(RECURSOS, "sfx", f"*{nombre}*")))
+    eventos = []
+    for i, (e, a, b) in enumerate(tramos):
+        giro = e.get("transicion") == "flash" or e.get("movimiento") == "shake"
+        if giro and sfx("impacto"):
+            eventos.append((random.choice(sfx("impacto")), a, -6))
+        elif i > 0 and sfx("whoosh"):
+            eventos.append((random.choice(sfx("whoosh")), max(a - 0.15, 0), -14))
+    for k, (f, t, db) in enumerate(eventos):
+        cmd += ["-i", f]
+        ms = int(t * 1000)
+        fc += f"[{idx}:a]volume={db}dB,adelay={ms}|{ms}[s{k}];"
+        mezcla.append(f"[s{k}]"); idx += 1
+    if len(mezcla) > 1:
+        fc += f"{''.join(mezcla)}amix=inputs={len(mezcla)}:duration=first:normalize=0[a]"
+    else:
+        fc += "[vz]anull[a]"
+    cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]"]
     cmd += ["-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
             "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", salida]
     sh(cmd)
