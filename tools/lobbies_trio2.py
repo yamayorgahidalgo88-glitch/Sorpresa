@@ -4,7 +4,7 @@ import sys
 from PIL import Image, ImageFilter, ImageDraw, ImageEnhance
 DEBUG = '--debug' in sys.argv
 U = '/root/.claude/uploads/7b46ee4b-5a96-5c33-9673-34c34d3f4f5f/'
-W, H = 992, 1946; TOP = 110; TH = H - TOP - 150
+W, H = 992, 1946; TOP = 10; TH = H - TOP - 250   # escena más arriba: las plataformas de abajo no quedan bajo el botón Luchar
 # (archivo, posición en la cuadrícula, nombre, plataformas en la celda de 470x835: arriba, par 2, centro, par 4)
 L = [(U + 'ece9c022-image.png', 2, 't_fogon', [(237,350),(110,475),(355,475),(237,565),(110,685),(355,685)]),
      (U + 'ece9c022-image.png', 3, 't_profundidades', [(230,350),(120,470),(355,470),(230,570),(120,680),(360,680)]),
