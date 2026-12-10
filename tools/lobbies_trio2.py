@@ -26,4 +26,4 @@ for f, i, n, P in L:
         d = ImageDraw.Draw(cv)
         for x, y in pts: d.ellipse((x - 14, y - 14, x + 14, y + 14), outline=(255, 0, 0), width=5)
         cv.resize((330, 648)).save(f'/tmp/lobby_{n}.png')
-    else: cv.save(f'bestiario/assets/lobby_{n}.webp', quality=76)
+    else: cv.save(f'bestiario/assets/lobby_{n}_2.webp', quality=76)

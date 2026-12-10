@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210k';
-import { FICHA } from './fichas.js?v=20261210k';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210k';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210l';
+import { FICHA } from './fichas.js?v=20261210l';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210l';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1742,15 +1742,15 @@ const LOBBIES = {
     falls: [], glow: [[70, 75, '255,250,220', 130], [922, 75, '255,250,220', 130], [496, 185, '255,220,90', 70]], flies: 0, stars: [0, 0, 992, 260], ripple: null },
   t_sindescanso: { img: 'assets/lobby_t_sindescanso.webp', w: 992, h: 1946, rocks: [[511, 865], [295, 1111], [730, 1105], [511, 1267], [265, 1411], [761, 1405]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   t_loto: { img: 'assets/lobby_t_loto.webp', w: 992, h: 1946, rocks: [[520, 655], [307, 856], [727, 856], [520, 1021], [271, 1186], [776, 1186]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_fogon: { img: 'assets/lobby_t_fogon.webp', w: 992, h: 1946, rocks: [[500, 717],  [232, 969],  [749, 969],  [500, 1151],  [232, 1393],  [749, 1393]],
+  t_fogon: { img: 'assets/lobby_t_fogon_2.webp', w: 992, h: 1946, rocks: [[500, 717],  [232, 969],  [749, 969],  [500, 1151],  [232, 1393],  [749, 1393]],
     falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_profundidades: { img: 'assets/lobby_t_profundidades.webp', w: 992, h: 1946, rocks: [[485, 717],  [253, 959],  [749, 959],  [485, 1161],  [253, 1383],  [760, 1383]],
+  t_profundidades: { img: 'assets/lobby_t_profundidades_2.webp', w: 992, h: 1946, rocks: [[485, 717],  [253, 959],  [749, 959],  [485, 1161],  [253, 1383],  [760, 1383]],
     falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_ecos: { img: 'assets/lobby_t_ecos.webp', w: 992, h: 1946, rocks: [[500, 686],  [249, 959],  [749, 959],  [500, 1161],  [232, 1373],  [760, 1373]],
+  t_ecos: { img: 'assets/lobby_t_ecos_2.webp', w: 992, h: 1946, rocks: [[500, 686],  [249, 959],  [749, 959],  [500, 1161],  [232, 1373],  [760, 1373]],
     falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_engranajes: { img: 'assets/lobby_t_engranajes.webp', w: 992, h: 1946, rocks: [[500, 656],  [249, 939],  [749, 939],  [500, 1141],  [232, 1373],  [760, 1373]],
+  t_engranajes: { img: 'assets/lobby_t_engranajes_2.webp', w: 992, h: 1946, rocks: [[500, 656],  [249, 939],  [749, 939],  [500, 1141],  [232, 1373],  [760, 1373]],
     falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_selva: { img: 'assets/lobby_t_selva.webp', w: 992, h: 1946, rocks: [[485, 656],  [253, 939],  [760, 939],  [485, 1141],  [253, 1373],  [760, 1373]],
+  t_selva: { img: 'assets/lobby_t_selva_2.webp', w: 992, h: 1946, rocks: [[485, 656],  [253, 939],  [760, 939],  [485, 1141],  [253, 1373],  [760, 1373]],
     falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   t_visitantes: { img: 'assets/lobby_t_visitantes.webp', w: 992, h: 1946, rocks: [[502, 751], [292, 1006], [742, 1006], [502, 1177], [249, 1342], [752, 1342]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
 };
