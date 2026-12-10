@@ -60,13 +60,18 @@ if __name__ == "__main__":
     p.add_argument("prompt"); p.add_argument("salida")
     p.add_argument("--seed", type=int); p.add_argument("--ancho", type=int, default=768)
     p.add_argument("--alto", type=int, default=1344)
+    p.add_argument("--motor", choices=["auto", "pollinations"], default="pollinations",
+                   help="pollinations (gratis, por defecto) o auto (prueba antes la Space FLUX)")
     a = p.parse_args()
-    try:
+    if a.motor == "pollinations":
+        pass
+    else:
+      try:
         s = generar(a.prompt, a.salida, a.seed, a.ancho, a.alto)
         print(f"OK flux-space {a.salida} semilla={s}")
         sys.exit(0)
-    except Exception as e:
-        print(f"Space FLUX no disponible ({e}); uso la reserva Pollinations", file=sys.stderr)
+      except Exception as e:
+        print(f"Space FLUX no disponible ({e}); uso Pollinations", file=sys.stderr)
     for intento in range(3):
         try:
             generar_pollinations(a.prompt, a.salida, a.seed, a.ancho, a.alto)
