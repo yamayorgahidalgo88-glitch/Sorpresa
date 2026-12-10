@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209q';
-import { FICHA } from './fichas.js?v=20261209q';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209q';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209r';
+import { FICHA } from './fichas.js?v=20261209r';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209r';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3174,6 +3174,7 @@ setMode((() => { try { const m = localStorage.getItem('grevos_modo'); return ['a
 // en la ronda 1, si no has colocado a nadie, se compra solo el personaje más caro que puedas pagar.
 const PLAN_TIME = 20;
 function planTick(dt) {
+  if (NET.on && G.state === 'waiting' && G.planT != null) { G.planT = Math.max(0, G.planT - dt); return; }   // online: el tiempo sigue corriendo mientras esperas al rival; si cancelas, vuelves con lo que quedaba (partida justa)
   const bar = $('#planBar'), on = G.state === 'plan' && G.planT != null;
   bar.classList.toggle('hide', !on); if (!on) return;
   if (TUT.on && TUT.s && !TUT.s.free) return;   // el tutorial está explicando: el tiempo no corre
