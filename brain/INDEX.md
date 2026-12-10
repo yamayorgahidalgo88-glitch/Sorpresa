@@ -15,6 +15,8 @@
 - `../entregables/trios_lobbies.png` — lobbies de trío Territorio Salvaje y Estadio Nocturno
 - `../entregables/umbra_bola.png` — primer plano de la bola de sombra de Umbra
 - `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
+- `proyectos/canal_shorts.md` — proyecto canal Shorts/TikTok con mini agentes IA
+- `../entregables/Nichos para Shorts con IA.md` — informe de nichos, monetización y pipeline
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen
