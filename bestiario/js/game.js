@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209w';
-import { FICHA } from './fichas.js?v=20261209w';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209w';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209x';
+import { FICHA } from './fichas.js?v=20261209x';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209x';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1063,7 +1063,7 @@ function renderProfile() {
   if (!t) { VW = null; fav.innerHTML = `<div class="pfq o">?</div><div class="pfn o">${mineV ? 'Elige tu favorito en Personalizar' : 'Sin favorito'}</div>`; return; }
   const fl = mineV ? cardLv(t) : (pr.favLv || 0), rank = masteryRank(fl);
   fav.innerHTML = `<div class="pf3d" id="pf3d"><img class="pfimg" src="${src(t, 'front')}" alt="" onerror="this.onerror=null;this.src='assets/${t}_pose.webp'"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
-  VW = null;   // foto fija de frente: sin 3D que tarde en cargar ni dé vueltas
+  VW = { t, yaw: 0, pitch: 8, auto: false, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: mineV ? undefined : null };   // de cara; solo gira si lo arrastras y se queda donde lo sueltes
 }
 $('#pfBack').onclick = () => { sfx.click(); const back = PFVIEW ? 'friends' : 'home'; PFVIEW = null; show(back); if (back === 'friends') renderFriends(); };
 $('#homeAva').onclick = () => { initAudio(); sfx.click(); openProfile(null); };
@@ -2011,11 +2011,19 @@ function stepSkin(d) {
 for (const [id, d] of [['#skPrev', -1], ['#skNext', 1]]) { const b = $(id); b.addEventListener('pointerdown', e => e.stopPropagation()); b.onclick = e => { e.stopPropagation(); stepSkin(d); }; }
 function viewerTick() {
   if (!VW) return;
+  if (ST.mode === 'profile' && FIT[VW.t]) { const im = document.querySelector('#pf3d .pfimg'); if (im) im.remove(); }   // la foto fija sirve de relleno hasta que el 3D está listo
   if (VW.goal) { VW.yaw += angDiff(VW.goal.yaw, VW.yaw) * .12; VW.pitch += (VW.goal.pitch - VW.pitch) * .12; if (Math.abs(angDiff(VW.goal.yaw, VW.yaw)) < .3 && Math.abs(VW.goal.pitch - VW.pitch) < .3) VW.goal = null; }
   else if (!VW.dragging) { VW.yaw += VW.auto ? -0.3 : VW.vel; VW.vel *= 0.94; }
 }
 (function viewerInput() {
   const box = $('#viewer'); let d = null;
+  { // perfil: arrastra el favorito para girarlo; al soltar se queda como lo dejas (sin inercia)
+    const pf = $('#pfFav'); let pd = null;
+    pf.addEventListener('pointerdown', e => { if (!VW || !e.target.closest('#pf3d')) return; pd = { x: e.clientX, y: e.clientY }; VW.dragging = true; VW.vel = 0; VW.goal = null; pf.setPointerCapture(e.pointerId); });
+    pf.addEventListener('pointermove', e => { if (!pd || !VW) return; VW.yaw += (e.clientX - pd.x) * 0.6; pd = { x: e.clientX, y: e.clientY }; });
+    const pup = () => { pd = null; if (VW) { VW.dragging = false; VW.vel = 0; } };
+    pf.addEventListener('pointerup', pup); pf.addEventListener('pointercancel', pup);
+  }
   box.addEventListener('pointerdown', e => { if (!VW) return; d = { x: e.clientX, y: e.clientY }; Object.assign(VW, { auto: false, goal: null, dragging: true, vel: 0 }); box.setPointerCapture(e.pointerId); });
   box.addEventListener('pointermove', e => {
     if (!d || !VW) return;
@@ -4963,7 +4971,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { VW: () => VW, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

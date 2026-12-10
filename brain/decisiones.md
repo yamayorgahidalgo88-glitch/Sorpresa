@@ -260,3 +260,6 @@
 - 2026-12-10 (7): caritas redondas de cada personaje en assets/emo/<tipo>.webp (generadas de assets/ava); el modo Jefe semanal usa la cara del jefe de la semana (bossType, cambia cada lunes).
 - 2026-12-10 (8): maestrías nuevas: Lodon «Mentalidad de tiburón», Umbra «Soy tu sombra», Barny «No te escucho», Jaspe «Duro de roer», Aly «De otro mundo», Sevora «Copia y pega», Rix «Rexy, ataca», Kairo «Zensei», Bushi «Honor y acero». Foto de Barny de frente (barny_front). Emojis de partida: además los de siempre, la carita de cada personaje del mazo activo (face:<tipo>).
 - 2026-12-10 (9): perfil: caja del clan igual que la del nombre (sin escudo; perfil.webp editado), nombre de club máx. 10 letras; favorito del perfil = foto fija de frente (sin 3D); tienda: fotos cuadradas de perfil + «N cartas» + precio.
+
+## 2026-12-10 (10)
+Perfil: favorito vuelve a 3D, de cara (yaw 0), se gira arrastrando, al soltar se queda quieto; al reentrar vuelve de cara.
