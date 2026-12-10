@@ -1,0 +1,772 @@
+[
+ {
+  "palabra": "Os",
+  "inicio": 0.05,
+  "fin": 0.241,
+  "clave": false,
+  "frase": 1
+ },
+ {
+  "palabra": "lo",
+  "inicio": 0.241,
+  "fin": 0.432,
+  "clave": false,
+  "frase": 1
+ },
+ {
+  "palabra": "juro:",
+  "inicio": 0.432,
+  "fin": 0.815,
+  "clave": false,
+  "frase": 1
+ },
+ {
+  "palabra": "ninguno",
+  "inicio": 0.815,
+  "fin": 1.325,
+  "clave": false,
+  "frase": 1
+ },
+ {
+  "palabra": "de",
+  "inicio": 1.325,
+  "fin": 1.516,
+  "clave": false,
+  "frase": 1
+ },
+ {
+  "palabra": "sus",
+  "inicio": 1.516,
+  "fin": 1.771,
+  "clave": false,
+  "frase": 1
+ },
+ {
+  "palabra": "espías",
+  "inicio": 1.771,
+  "fin": 2.217,
+  "clave": false,
+  "frase": 1
+ },
+ {
+  "palabra": "existía.",
+  "inicio": 2.217,
+  "fin": 2.791,
+  "clave": true,
+  "frase": 1
+ },
+ {
+  "palabra": "Se",
+  "inicio": 3.191,
+  "fin": 3.374,
+  "clave": false,
+  "frase": 2
+ },
+ {
+  "palabra": "llamaba",
+  "inicio": 3.374,
+  "fin": 3.861,
+  "clave": false,
+  "frase": 2
+ },
+ {
+  "palabra": "Juan",
+  "inicio": 3.861,
+  "fin": 4.165,
+  "clave": false,
+  "frase": 2
+ },
+ {
+  "palabra": "Pujol,",
+  "inicio": 4.165,
+  "fin": 4.592,
+  "clave": true,
+  "frase": 2
+ },
+ {
+  "palabra": "de",
+  "inicio": 4.592,
+  "fin": 4.774,
+  "clave": false,
+  "frase": 2
+ },
+ {
+  "palabra": "Barcelona.",
+  "inicio": 4.774,
+  "fin": 5.444,
+  "clave": false,
+  "frase": 2
+ },
+ {
+  "palabra": "En",
+  "inicio": 5.844,
+  "fin": 6.075,
+  "clave": false,
+  "frase": 3
+ },
+ {
+  "palabra": "1941,",
+  "inicio": 6.075,
+  "fin": 6.538,
+  "clave": false,
+  "frase": 3
+ },
+ {
+  "palabra": "los",
+  "inicio": 6.538,
+  "fin": 6.847,
+  "clave": false,
+  "frase": 3
+ },
+ {
+  "palabra": "británicos",
+  "inicio": 6.847,
+  "fin": 7.695,
+  "clave": false,
+  "frase": 3
+ },
+ {
+  "palabra": "lo",
+  "inicio": 7.695,
+  "fin": 7.926,
+  "clave": false,
+  "frase": 3
+ },
+ {
+  "palabra": "rechazaron",
+  "inicio": 7.926,
+  "fin": 8.774,
+  "clave": true,
+  "frase": 3
+ },
+ {
+  "palabra": "como",
+  "inicio": 8.774,
+  "fin": 9.16,
+  "clave": false,
+  "frase": 3
+ },
+ {
+  "palabra": "espía.",
+  "inicio": 9.16,
+  "fin": 9.7,
+  "clave": false,
+  "frase": 3
+ },
+ {
+  "palabra": "Así",
+  "inicio": 10.1,
+  "fin": 10.326,
+  "clave": false,
+  "frase": 4
+ },
+ {
+  "palabra": "que",
+  "inicio": 10.326,
+  "fin": 10.553,
+  "clave": false,
+  "frase": 4
+ },
+ {
+  "palabra": "probó",
+  "inicio": 10.553,
+  "fin": 10.892,
+  "clave": false,
+  "frase": 4
+ },
+ {
+  "palabra": "con",
+  "inicio": 10.892,
+  "fin": 11.119,
+  "clave": false,
+  "frase": 4
+ },
+ {
+  "palabra": "los",
+  "inicio": 11.119,
+  "fin": 11.345,
+  "clave": false,
+  "frase": 4
+ },
+ {
+  "palabra": "alemanes.",
+  "inicio": 11.345,
+  "fin": 11.912,
+  "clave": true,
+  "frase": 4
+ },
+ {
+  "palabra": "Le",
+  "inicio": 12.312,
+  "fin": 12.457,
+  "clave": false,
+  "frase": 5
+ },
+ {
+  "palabra": "pidieron",
+  "inicio": 12.457,
+  "fin": 12.895,
+  "clave": false,
+  "frase": 5
+ },
+ {
+  "palabra": "ir",
+  "inicio": 12.895,
+  "fin": 13.041,
+  "clave": false,
+  "frase": 5
+ },
+ {
+  "palabra": "a",
+  "inicio": 13.041,
+  "fin": 13.138,
+  "clave": false,
+  "frase": 5
+ },
+ {
+  "palabra": "Inglaterra,",
+  "inicio": 13.138,
+  "fin": 13.721,
+  "clave": false,
+  "frase": 5
+ },
+ {
+  "palabra": "pero",
+  "inicio": 13.721,
+  "fin": 13.964,
+  "clave": false,
+  "frase": 5
+ },
+ {
+  "palabra": "se",
+  "inicio": 13.964,
+  "fin": 14.11,
+  "clave": false,
+  "frase": 5
+ },
+ {
+  "palabra": "quedó",
+  "inicio": 14.11,
+  "fin": 14.402,
+  "clave": false,
+  "frase": 5
+ },
+ {
+  "palabra": "en",
+  "inicio": 14.402,
+  "fin": 14.548,
+  "clave": false,
+  "frase": 5
+ },
+ {
+  "palabra": "Lisboa.",
+  "inicio": 14.548,
+  "fin": 14.936,
+  "clave": true,
+  "frase": 5
+ },
+ {
+  "palabra": "Inventaba",
+  "inicio": 15.336,
+  "fin": 15.898,
+  "clave": false,
+  "frase": 6
+ },
+ {
+  "palabra": "informes",
+  "inicio": 15.898,
+  "fin": 16.404,
+  "clave": false,
+  "frase": 6
+ },
+ {
+  "palabra": "con",
+  "inicio": 16.404,
+  "fin": 16.629,
+  "clave": false,
+  "frase": 6
+ },
+ {
+  "palabra": "una",
+  "inicio": 16.629,
+  "fin": 16.853,
+  "clave": false,
+  "frase": 6
+ },
+ {
+  "palabra": "guía",
+  "inicio": 16.853,
+  "fin": 17.134,
+  "clave": true,
+  "frase": 6
+ },
+ {
+  "palabra": "turística.",
+  "inicio": 17.134,
+  "fin": 17.752,
+  "clave": true,
+  "frase": 6
+ },
+ {
+  "palabra": "Y",
+  "inicio": 18.152,
+  "fin": 18.269,
+  "clave": false,
+  "frase": 7
+ },
+ {
+  "palabra": "los",
+  "inicio": 18.269,
+  "fin": 18.503,
+  "clave": false,
+  "frase": 7
+ },
+ {
+  "palabra": "alemanes",
+  "inicio": 18.503,
+  "fin": 19.03,
+  "clave": false,
+  "frase": 7
+ },
+ {
+  "palabra": "le",
+  "inicio": 19.03,
+  "fin": 19.206,
+  "clave": false,
+  "frase": 7
+ },
+ {
+  "palabra": "pagaban.",
+  "inicio": 19.206,
+  "fin": 19.732,
+  "clave": true,
+  "frase": 7
+ },
+ {
+  "palabra": "Al",
+  "inicio": 20.132,
+  "fin": 20.295,
+  "clave": false,
+  "frase": 8
+ },
+ {
+  "palabra": "final,",
+  "inicio": 20.295,
+  "fin": 20.676,
+  "clave": false,
+  "frase": 8
+ },
+ {
+  "palabra": "los",
+  "inicio": 20.676,
+  "fin": 20.894,
+  "clave": false,
+  "frase": 8
+ },
+ {
+  "palabra": "británicos",
+  "inicio": 20.894,
+  "fin": 21.492,
+  "clave": false,
+  "frase": 8
+ },
+ {
+  "palabra": "lo",
+  "inicio": 21.492,
+  "fin": 21.656,
+  "clave": false,
+  "frase": 8
+ },
+ {
+  "palabra": "ficharon.",
+  "inicio": 21.656,
+  "fin": 22.2,
+  "clave": true,
+  "frase": 8
+ },
+ {
+  "palabra": "Su",
+  "inicio": 22.6,
+  "fin": 22.756,
+  "clave": false,
+  "frase": 9
+ },
+ {
+  "palabra": "red",
+  "inicio": 22.756,
+  "fin": 22.964,
+  "clave": false,
+  "frase": 9
+ },
+ {
+  "palabra": "llegó",
+  "inicio": 22.964,
+  "fin": 23.276,
+  "clave": false,
+  "frase": 9
+ },
+ {
+  "palabra": "a",
+  "inicio": 23.276,
+  "fin": 23.38,
+  "clave": false,
+  "frase": 9
+ },
+ {
+  "palabra": "más",
+  "inicio": 23.38,
+  "fin": 23.588,
+  "clave": false,
+  "frase": 9
+ },
+ {
+  "palabra": "de",
+  "inicio": 23.588,
+  "fin": 23.744,
+  "clave": false,
+  "frase": 9
+ },
+ {
+  "palabra": "veinte",
+  "inicio": 23.744,
+  "fin": 24.108,
+  "clave": true,
+  "frase": 9
+ },
+ {
+  "palabra": "espías",
+  "inicio": 24.108,
+  "fin": 24.472,
+  "clave": false,
+  "frase": 9
+ },
+ {
+  "palabra": "inventados.",
+  "inicio": 24.472,
+  "fin": 25.097,
+  "clave": false,
+  "frase": 9
+ },
+ {
+  "palabra": "Con",
+  "inicio": 25.497,
+  "fin": 25.706,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "ellos,",
+  "inicio": 25.706,
+  "fin": 26.072,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "Hitler",
+  "inicio": 26.072,
+  "fin": 26.437,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "creyó",
+  "inicio": 26.437,
+  "fin": 26.751,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "que",
+  "inicio": 26.751,
+  "fin": 26.96,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "el",
+  "inicio": 26.96,
+  "fin": 27.117,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "Día",
+  "inicio": 27.117,
+  "fin": 27.326,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "D",
+  "inicio": 27.326,
+  "fin": 27.43,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "sería",
+  "inicio": 27.43,
+  "fin": 27.744,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "en",
+  "inicio": 27.744,
+  "fin": 27.901,
+  "clave": false,
+  "frase": 10
+ },
+ {
+  "palabra": "Calais.",
+  "inicio": 27.901,
+  "fin": 28.319,
+  "clave": true,
+  "frase": 10
+ },
+ {
+  "palabra": "Fue",
+  "inicio": 28.719,
+  "fin": 28.985,
+  "clave": false,
+  "frase": 11
+ },
+ {
+  "palabra": "en",
+  "inicio": 28.985,
+  "fin": 29.184,
+  "clave": false,
+  "frase": 11
+ },
+ {
+  "palabra": "Normandía.",
+  "inicio": 29.184,
+  "fin": 29.916,
+  "clave": true,
+  "frase": 11
+ },
+ {
+  "palabra": "En",
+  "inicio": 30.316,
+  "fin": 30.561,
+  "clave": false,
+  "frase": 12
+ },
+ {
+  "palabra": "1944",
+  "inicio": 30.561,
+  "fin": 30.971,
+  "clave": false,
+  "frase": 12
+ },
+ {
+  "palabra": "lo",
+  "inicio": 30.971,
+  "fin": 31.216,
+  "clave": false,
+  "frase": 12
+ },
+ {
+  "palabra": "condecoraron",
+  "inicio": 31.216,
+  "fin": 32.281,
+  "clave": false,
+  "frase": 12
+ },
+ {
+  "palabra": "los",
+  "inicio": 32.281,
+  "fin": 32.608,
+  "clave": false,
+  "frase": 12
+ },
+ {
+  "palabra": "dos",
+  "inicio": 32.608,
+  "fin": 32.936,
+  "clave": true,
+  "frase": 12
+ },
+ {
+  "palabra": "bandos.",
+  "inicio": 32.936,
+  "fin": 33.591,
+  "clave": false,
+  "frase": 12
+ },
+ {
+  "palabra": "Después",
+  "inicio": 33.991,
+  "fin": 34.434,
+  "clave": false,
+  "frase": 13
+ },
+ {
+  "palabra": "fingió",
+  "inicio": 34.434,
+  "fin": 34.822,
+  "clave": false,
+  "frase": 13
+ },
+ {
+  "palabra": "su",
+  "inicio": 34.822,
+  "fin": 34.988,
+  "clave": false,
+  "frase": 13
+ },
+ {
+  "palabra": "muerte",
+  "inicio": 34.988,
+  "fin": 35.377,
+  "clave": true,
+  "frase": 13
+ },
+ {
+  "palabra": "y",
+  "inicio": 35.377,
+  "fin": 35.487,
+  "clave": false,
+  "frase": 13
+ },
+ {
+  "palabra": "desapareció",
+  "inicio": 35.487,
+  "fin": 36.153,
+  "clave": false,
+  "frase": 13
+ },
+ {
+  "palabra": "en",
+  "inicio": 36.153,
+  "fin": 36.319,
+  "clave": false,
+  "frase": 13
+ },
+ {
+  "palabra": "Venezuela.",
+  "inicio": 36.319,
+  "fin": 36.929,
+  "clave": false,
+  "frase": 13
+ },
+ {
+  "palabra": "En",
+  "inicio": 37.329,
+  "fin": 37.551,
+  "clave": false,
+  "frase": 14
+ },
+ {
+  "palabra": "1984",
+  "inicio": 37.551,
+  "fin": 37.922,
+  "clave": false,
+  "frase": 14
+ },
+ {
+  "palabra": "reapareció",
+  "inicio": 37.922,
+  "fin": 38.737,
+  "clave": true,
+  "frase": 14
+ },
+ {
+  "palabra": "en",
+  "inicio": 38.737,
+  "fin": 38.96,
+  "clave": false,
+  "frase": 14
+ },
+ {
+  "palabra": "las",
+  "inicio": 38.96,
+  "fin": 39.256,
+  "clave": false,
+  "frase": 14
+ },
+ {
+  "palabra": "playas",
+  "inicio": 39.256,
+  "fin": 39.775,
+  "clave": false,
+  "frase": 14
+ },
+ {
+  "palabra": "de",
+  "inicio": 39.775,
+  "fin": 39.997,
+  "clave": false,
+  "frase": 14
+ },
+ {
+  "palabra": "Normandía.",
+  "inicio": 39.997,
+  "fin": 40.813,
+  "clave": false,
+  "frase": 14
+ },
+ {
+  "palabra": "Y",
+  "inicio": 41.213,
+  "fin": 41.319,
+  "clave": false,
+  "frase": 15
+ },
+ {
+  "palabra": "yo",
+  "inicio": 41.319,
+  "fin": 41.478,
+  "clave": false,
+  "frase": 15
+ },
+ {
+  "palabra": "lo",
+  "inicio": 41.478,
+  "fin": 41.637,
+  "clave": false,
+  "frase": 15
+ },
+ {
+  "palabra": "repito,",
+  "inicio": 41.637,
+  "fin": 42.06,
+  "clave": false,
+  "frase": 15
+ },
+ {
+  "palabra": "porque",
+  "inicio": 42.06,
+  "fin": 42.431,
+  "clave": false,
+  "frase": 15
+ },
+ {
+  "palabra": "nadie",
+  "inicio": 42.431,
+  "fin": 42.749,
+  "clave": false,
+  "frase": 15
+ },
+ {
+  "palabra": "se",
+  "inicio": 42.749,
+  "fin": 42.908,
+  "clave": false,
+  "frase": 15
+ },
+ {
+  "palabra": "lo",
+  "inicio": 42.908,
+  "fin": 43.067,
+  "clave": false,
+  "frase": 15
+ },
+ {
+  "palabra": "cree:",
+  "inicio": 43.067,
+  "fin": 43.385,
+  "clave": true,
+  "frase": 15
+ }
+]

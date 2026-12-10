@@ -11,3 +11,5 @@ canal/videos/*/_clips/
 canal/videos/*/*.mp4
 canal/videos/*/*.mp3
 canal/videos/*/img/
+canal/videos/*/_tmp/
+canal/videos/*/*.wav
