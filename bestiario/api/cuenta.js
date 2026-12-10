@@ -150,8 +150,9 @@ const OPS = {
   },
   async profile({ name, token, of }) {   // solo puedes ver el perfil de tus amigos
     const u = await auth(name, token);
-    if (!same(name, of) && !u.friends.some(f => same(f, of))) throw new Err(403, 'Solo puedes ver el perfil de tus amigos');
-    return { ok: true, user: pub(await load(of)) };
+    const t = await load(of);
+    if (!same(name, of) && !u.friends.some(f => same(f, of)) && !(u.club && t.club && keyOf(u.club) === keyOf(t.club))) throw new Err(403, 'Solo puedes ver el perfil de tus amigos y de tu club');
+    return { ok: true, user: pub(t) };
   },
   async rename({ name, token, newName }) {   // cambiar de nombre: mueve la ficha, actualiza el código y las listas de los amigos
     const u = await auth(name, token), nn = String(newName || '').replace(/\s+/g, ' ').trim();
@@ -322,10 +323,14 @@ const OPS = {
     }
     await store.write(clubPath(c.name), c); return { ok: true };
   },
-  async clubChat({ name, token, text }) {   // chat del club: solo miembros
+  async clubChatDel({ name, token, t }) {   // borrar un mensaje propio del chat
+    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
+    c.chat = (c.chat || []).filter(x => !(x.t === +t && keyOf(x.n) === keyOf(u.name))); await store.write(clubPath(c.name), c); return { ok: true };
+  },
+  async clubChat({ name, token, text, inv }) {   // chat del club: solo miembros
     const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
     text = String(text || '').trim().slice(0, 140); if (!text) throw new Err(400, 'Escribe algo');
-    c.chat = (c.chat || []).slice(-59); c.chat.push({ n: u.name, t: Date.now(), m: text }); await store.write(clubPath(c.name), c); return { ok: true };
+    c.chat = (c.chat || []).slice(-59); const msg = { n: u.name, t: Date.now(), m: text }; if (/^[A-Z0-9]{4,8}$/.test(String(inv || ''))) msg.inv = inv; c.chat.push(msg); await store.write(clubPath(c.name), c); return { ok: true };
   },
   async clubInvNo({ name, token, club }) { const u = await auth(name, token); u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(club)); await store.write(pathOf(u.name), u); return { ok: true }; },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },

@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210h';
-import { FICHA } from './fichas.js?v=20261210h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210h';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210i';
+import { FICHA } from './fichas.js?v=20261210i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -173,13 +173,13 @@ const TRIO_LADDER = lobby => [
 ].concat(lobby ? [{ lv: 9, items: [['fondo', 'Lobby ' + lobby]] }] : []).sort((a, b) => a.lv - b.lv);   // la lobby del trío se desbloquea con los tres en nivel 9 (solo si ya hay lobby)
 const TRIO_MASTERY = {
   0: { key: 'manada', name: 'Rey de la Manada', plate: 'MANADA', bg: 'salvaje', lv: TRIO_LADDER('Territorio Salvaje') },
-  3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER(null) },
+  3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER('Estadio Nocturno') },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
 const trioOf = id => { const [a, k] = String(id || '').split(':'); return a === 'trio' && k in TRIO_KEYS ? TRIO_KEYS[k] : null; };
 const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0));
-const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || trioMinLv(i) >= lv);
+const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
 const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
 const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
@@ -533,7 +533,7 @@ function stageRender(dt) {
 const SCREENS = ['home', 'decks', 'detail', 'prebattle', 'shop-page', 'user', 'friends', 'settings'];
 const TAB_SCREEN = { shop: 'shop-page', bestiary: 'decks', battle: 'home', friends: 'friends', settings: 'settings' };
 function show(screen) {
-  G.screen = screen; if (screen !== 'battle') G.sandbox = null;
+  G.screen = screen; if (screen !== 'battle') { G.sandbox = null; const sb = $('#sbStart'); if (sb) sb.remove(); }
   for (const id of SCREENS) $('#' + id).classList.toggle('hide', id !== screen);
   const tab = Object.keys(TAB_SCREEN).find(k => TAB_SCREEN[k] === screen);
   $('#nav').classList.toggle('hide', !tab);
@@ -950,7 +950,7 @@ $('#dkSelect').onclick = () => {
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
 const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
 // lobbies de trío: se desbloquean con los 3 personajes del trío (trío completo) a nivel 9 de maestría; índice del trío en TRIOS
-const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, t_visitantes: 5 };
+const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, estadio: 3, t_visitantes: 5, t_selva: 6, t_profundidades: 8, t_ecos: 9, t_fogon: 10, t_engranajes: 11 };
 const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // las lobbies de trío (Territorio Salvaje, Estadio Nocturno) se quitaron de momento
 for (const [k, i] of Object.entries(TRIO_LOBBY)) BACKS[k] = k === 'salvaje' ? 'Territorio Salvaje' : k === 'estadio' ? 'Estadio Nocturno' : TRIOS[i][0];
 const TRIO_BACKS = Object.keys(TRIO_LOBBY);   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
@@ -1738,8 +1738,20 @@ const LOBBIES = {
   salvaje: { img: 'assets/lobby_salvaje.webp', w: 992, h: 1946, rocks: [[517, 856], [292, 1057], [742, 1057], [517, 1231], [246, 1387], [776, 1387]],
     falls: [], glow: [[110, 760, '255,170,70', 70], [880, 760, '255,170,70', 70]], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   // lobbies de otros tríos ya adaptadas (se desbloquean cuando el trío esté completo y a nivel 9; las demás se irán añadiendo)
+  estadio: { img: 'assets/lobby_estadio.webp', w: 992, h: 1946, rocks: [[503, 444], [258, 728], [740, 728], [497, 954], [250, 1298], [748, 1298]],
+    falls: [], glow: [[70, 75, '255,250,220', 130], [922, 75, '255,250,220', 130], [496, 185, '255,220,90', 70]], flies: 0, stars: [0, 0, 992, 260], ripple: null },
   t_sindescanso: { img: 'assets/lobby_t_sindescanso.webp', w: 992, h: 1946, rocks: [[511, 865], [295, 1111], [730, 1105], [511, 1267], [265, 1411], [761, 1405]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   t_loto: { img: 'assets/lobby_t_loto.webp', w: 992, h: 1946, rocks: [[520, 655], [307, 856], [727, 856], [520, 1021], [271, 1186], [776, 1186]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_fogon: { img: 'assets/lobby_t_fogon.webp', w: 992, h: 1946, rocks: [[500, 817], [232, 1069], [749, 1069], [500, 1251], [232, 1493], [749, 1493]],
+    falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_profundidades: { img: 'assets/lobby_t_profundidades.webp', w: 992, h: 1946, rocks: [[485, 817], [253, 1059], [749, 1059], [485, 1261], [253, 1483], [760, 1483]],
+    falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_ecos: { img: 'assets/lobby_t_ecos.webp', w: 992, h: 1946, rocks: [[500, 786], [249, 1059], [749, 1059], [500, 1261], [232, 1473], [760, 1473]],
+    falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_engranajes: { img: 'assets/lobby_t_engranajes.webp', w: 992, h: 1946, rocks: [[500, 756], [249, 1039], [749, 1039], [500, 1241], [232, 1473], [760, 1473]],
+    falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_selva: { img: 'assets/lobby_t_selva.webp', w: 992, h: 1946, rocks: [[485, 756], [253, 1039], [760, 1039], [485, 1241], [253, 1473], [760, 1473]],
+    falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   t_visitantes: { img: 'assets/lobby_t_visitantes.webp', w: 992, h: 1946, rocks: [[502, 751], [292, 1006], [742, 1006], [502, 1177], [249, 1342], [752, 1342]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
 };
 let LOBBY = LOBBIES.fantasia;
@@ -2203,7 +2215,7 @@ canvas.addEventListener('pointerdown', e => {
   if (G.screen !== 'battle') return;
   const u = unitAtScreen(e.clientX, e.clientY); if (!u) return;
   if (TUT.on && TUT.s && !TUT.s.free && (TUT.s.onlyUnit ? u !== tutUnit() : !TUT.s.moveOk)) return;   // tutorial: solo el personaje señalado
-  if (G.state === 'plan' && u.team === 'p') drag = { kind: 'unit', u, sx: e.clientX, sy: e.clientY, moved: false };
+  if (G.state === 'plan' && (u.team === 'p' || G.sandbox)) drag = { kind: 'unit', u, sx: e.clientX, sy: e.clientY, moved: false };
   else if (!u.summon) openInfo(u.type, u);
 });
 addEventListener('pointermove', e => {
@@ -2219,10 +2231,10 @@ addEventListener('pointermove', e => {
     const ty = G.shop[drag.i], ex = team('p').find(u => u.type === ty && !u.summon);
     hl = { fn: cardValid(ty), t: tileAt(e.clientX, e.clientY + 10), rt: ty, rl: ex ? Math.min(3, ex.level + 1) : 1, ro: ex ? { c: ex.hc, r: ex.hr } : null };   // si mejora a uno del tablero, su alcance desde donde está
   } else {
-    const sel = overShop(e.clientY); showSell(sel ? drag.u : null);
+    const sel = !G.sandbox && overShop(e.clientY); showSell(sel ? drag.u : null);
     if (sel) { hl = null; return; }
     drag.u.dragG = screenToGrid(e.clientX, e.clientY + 26);
-    hl = { fn: (c, r) => isZone('p', r), t: tileAt(e.clientX, e.clientY + 26), rt: drag.u.type, rl: drag.u.level, um: drag.u.um || 0 };
+    hl = { fn: (c, r) => G.sandbox || isZone('p', r), t: tileAt(e.clientX, e.clientY + 26), rt: drag.u.type, rl: drag.u.level, um: drag.u.um || 0 };
   }
 });
 addEventListener('pointerup', e => {
@@ -2231,9 +2243,9 @@ addEventListener('pointerup', e => {
   if (d.kind === 'card') { if (!d.moved) buy(d.i); else { const t = tileAt(e.clientX, e.clientY + 10); if (t) buy(d.i, t); } return; }
   d.u.dragging = false; showSell(null);
   if (!d.moved) { openInfo(d.u.type, d.u); return; }
-  if (overShop(e.clientY) && G.state === 'plan') { sell(d.u); return; }
+  if (!G.sandbox && overShop(e.clientY) && G.state === 'plan') { sell(d.u); return; }
   const t = tileAt(e.clientX, e.clientY + 26);
-  if (!t || !isZone('p', t.r)) return;
+  if (!t || !(G.sandbox || isZone('p', t.r))) return;   // creación de mapas: cualquier casilla
   const o = unitAtHome(t.c, t.r); if (o === d.u) return;
   if (o) { o.hc = d.u.hc; o.hr = d.u.hr; o.c = o.hc; o.r = o.hr; }
   d.u.hc = d.u.c = t.c; d.u.hr = d.u.r = t.r; sfx.place();
@@ -2774,7 +2786,10 @@ function sandboxBegin() {
   S.p.forEach((o, i) => createUnit(o.t, 'p', PC[i][0], PC[i][1], o.s, { cardLv: o.l }));
   S.e.forEach((o, i) => createUnit(o.t, 'e', PC[i][0], ROWS - 1 - PC[i][1], o.s, { cardLv: o.l }));
   G.round = 1; $('#roundLbl').textContent = '🗺️ Mapa'; G.state = 'plan'; renderHud();
-  setTimeout(() => beginCombat(), 900);
+  hint('Arrastra los personajes (tuyos y del rival) a la casilla que quieras');
+  let b = $('#sbStart'); if (b) b.remove();
+  b = document.createElement('button'); b.id = 'sbStart'; b.className = 'btn green'; b.textContent = '▶ Empezar';
+  b.onclick = () => { sfx.click(); b.remove(); hint(''); beginCombat(); }; document.body.appendChild(b);
 }
 function sandboxEnd(cw) {
   G.state = 'result';
@@ -2786,7 +2801,7 @@ function sandboxEnd(cw) {
 
 /* ---------- DRAFT: pagas la entrada, eliges 6 veces 1 carta de 3 (de todos los personajes, a nivel 5) y juegas hasta 5 partidas.
    Pierdes una y se acaba. Cuantas más ganes, mejor sobre… y más fuerte el rival. ---------- */
-const DRAFT_COST = 100, DRAFT_MY_LV = 5, DRAFT_LV = [3, 5, 6, 8, 10];
+const DRAFT_COST = 200, DRAFT_MY_LV = 5, DRAFT_LV = [3, 5, 6, 8, 10];
 const DRAFT_PRIZE = [null, 'normal', 'azul', 'roja', 'dorada', 'arcoiris'];
 const DRAFT_PNAME = { normal: 'Cofre normal', azul: 'Cofre azul', roja: 'Cofre rojo', dorada: 'Cofre dorado', arcoiris: 'Cofre arcoíris', rand: 'Cofre al azar', 'min:azul': 'Cofre mín. azul', 'min:roja': 'Cofre mín. rojo', 'min:dorada': 'Cofre mín. dorado' };
 function draftPrize(w) {   // da el sobre que toca por las victorias y cierra el draft
@@ -2876,7 +2891,7 @@ function renderTorneo() {
   b.textContent = torOut() ? `Eliminado en la fase ${f}. Nuevo torneo en ${h} h ${mi} min` : f > 5 ? `¡Completado! Nuevo torneo en ${h} h ${mi} min` : `Fase ${f} de 5 · bots de nivel ${TOR_LV[f - 1].join('-')} · se reinicia en ${h} h ${mi} min`;
 }
 /* ---------- MISIONES DIARIAS: 3 al día (botón debajo de tu foto en el inicio). Cada una da 50 monedas al reclamarla ---------- */
-const MISSION_COINS = 20, FIRST_WIN = 100;
+const MISSION_COINS = 20;
 const MISSION_POOL = [
   { id: 'win', ev: 'win', goal: 1, txt: 'Gana 1 partida' },
   { id: 'win2', ev: 'win', goal: 2, txt: 'Gana 2 partidas' },
@@ -2952,8 +2967,9 @@ async function openClub() {
   const el = $('#clubsBox'); el.classList.add('clubbox');
   if (!PROG.account) { el.innerHTML = '<p class="note snote">Primero elige tu nombre: los clubs necesitan cuenta.</p>'; return; }
   const esc = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-  const shell = body => { el.innerHTML = `${body}<p class="note snote clmsg" id="clMsg"></p>`; };
-  const msg = (t, bad) => { const m = el.querySelector('#clMsg'); if (m) { m.textContent = t; m.style.color = bad ? '#ff8a8a' : ''; } };
+  let clTab = 'mem';   // pestaña abierta: miembros o chat
+  const shell = body => { el.innerHTML = `${body}<p class="note snote clmsg" id="clStatus"></p>`; };
+  const msg = (t, bad) => { const m = el.querySelector('#clStatus'); if (m) { m.textContent = t; m.style.color = bad ? '#ff8a8a' : ''; } };
   const act = async (op, data, ok) => { try { const j = await api(op, data); if (ok) lobbyWarn(ok); await draw(); return j; } catch (e) { msg(e.message, true); sfx.no(); } };
   const draw = async () => {
     shell('<p class="note snote">Cargando…</p>');
@@ -2967,11 +2983,24 @@ async function openClub() {
         ${mine ? `<div class="clnew hide" id="clNm"><input id="clNmIn" maxlength="10" value="${esc(c.name)}" autocomplete="off"><button class="btn green" id="clNmSave">Guardar</button></div><div class="clshield hide" id="clSh"></div>` : ''}`
         + (mine ? `<div class="mishead"><h3 class="o">Entrada al club</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">🔓 Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">🔒 Por invitación</button></div><p class="note snote">${c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.'}</p>` : '')
         + (mine && (c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
-        + `<div class="mishead"><h3 class="o">Chat del club</h3></div><div class="clchat" id="clChat">${(c.chat || []).length ? c.chat.map(x => `<p><b>${esc(x.n)}</b> ${esc(x.m)}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>'}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div>`
-        + `<div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b></div>`).join('') +
+        + `<div class="clopts cltabs" id="clTabs"><button data-tab="mem" class="${clTab === 'mem' ? 'on' : ''}">👥 Miembros</button><button data-tab="chat" class="${clTab === 'chat' ? 'on' : ''}">💬 Chat</button></div>`
+        + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${(c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && Date.now() - x.t < 300000 && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">⚔️ Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">🗑️</button>` : ''}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>'}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">⚔️ Invitar a un amistoso</button></div>`
+        + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">👤 Perfil</button>${isFr ? '' : `<button class="btn green" data-add="${esc(m.name)}">➕ Amigo</button>`}</span>`}</div>`; }).join('') +
         `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span><button class="btn green" data-inv="${esc(n)}">Invitar</button></span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
-        `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button>`);
-      { const ch = el.querySelector('#clChat'); if (ch) ch.scrollTop = ch.scrollHeight; const send = () => { const t = el.querySelector('#clMsg').value.trim(); if (t) { sfx.click(); act('clubChat', { text: t }); } }; el.querySelector('#clSend').onclick = send; el.querySelector('#clMsg').onkeydown = e => { if (e.key === 'Enter') send(); }; }
+        `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button></div>`);
+      { const ch = el.querySelector('#clChat'), pane = t => { clTab = t; el.querySelectorAll('#clTabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); el.querySelector('#clPaneChat').classList.toggle('hide', t !== 'chat'); el.querySelector('#clPaneMem').classList.toggle('hide', t !== 'mem'); if (t === 'chat' && ch) ch.scrollTop = ch.scrollHeight; };
+        el.querySelectorAll('#clTabs button').forEach(b => b.onclick = () => { sfx.click(); pane(b.dataset.tab); }); pane(clTab);
+        const send = () => { const t = el.querySelector('#clMsg').value.trim(); if (t) { sfx.click(); act('clubChat', { text: t }); } }; el.querySelector('#clSend').onclick = send; el.querySelector('#clMsg').onkeydown = e => { if (e.key === 'Enter') send(); };
+        el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sfx.click(); act('clubChatDel', { t: +b.dataset.del }); });
+        el.querySelectorAll('[data-join]').forEach(b => b.onclick = () => { initAudio(); sfx.click(); setMode('amistoso'); openModes('amistoso'); friendlyJoin(b.dataset.join); });
+        el.querySelector('#clBattle').onclick = async () => {   // crea una sala de amistoso y manda el código al chat: el primero que pulse «Unirme» juega contra ti
+          if (!deckFull(PROG.decks[PROG.deck])) { sfx.no(); return msg('Tu mazo tiene que tener 6 personajes', true); }
+          sfx.click(); setMode('amistoso'); openModes('amistoso'); const code = await friendlyCreate(); if (!code) return;
+          try { await api('clubChat', { text: '⚔️ ¡Quién se atreve a un amistoso!', inv: code }); } catch (e) { }
+          $('#mdRoom p').textContent = 'Invitación enviada al chat del club. Esperando a que alguien se una…';
+        };
+        el.querySelectorAll('[data-see]').forEach(b => b.onclick = async () => { sfx.click(); try { const j = await api('profile', { of: b.dataset.see }); openProfile(j.user); } catch (e) { msg(e.message, true); sfx.no(); } });
+        el.querySelectorAll('[data-add]').forEach(b => b.onclick = async () => { sfx.click(); try { const j = await api('invite', { to: b.dataset.add }); FR = { ...FR, ...j.me }; msg(j.msg || 'Solicitud enviada a ' + b.dataset.add); b.disabled = true; b.textContent = '✓ Enviada'; } catch (e) { msg(e.message, true); sfx.no(); } }); }
       el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { sfx.click(); act('clubOpen', { open: b.dataset.open === '1' }); });
       el.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { sfx.click(); act('clubReq', { who: b.dataset.acc, accept: true }, '¡Aceptado!'); });
       el.querySelectorAll('[data-rej]').forEach(b => b.onclick = () => { sfx.click(); act('clubReq', { who: b.dataset.rej, accept: false }); });
@@ -3042,7 +3071,6 @@ const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
   ['🔔', 'Avisos', 'Actívalos en Ajustes → Partida: te avisamos del jefe nuevo y de las misiones.'],
   ['👹', 'Jefe semanal', 'Un personaje gigante a nivel 300. Un intento al día con 50 de elíxir y personajes repetidos.'],
   ['📜', 'Misiones', '3 diarias (50 monedas) y 3 semanales (una caja cada una). Botón debajo de tu foto.'],
-  ['🥇', 'Primera victoria del día', '+100 monedas por tu primera victoria cada día.'],
   ['💬', 'Emojis y frases', 'Botón 😀 abajo, junto al elíxir.'],
   ['💎', 'Tienda de fragmentos', 'Las cartas de personajes a nivel 10 se convierten en fragmentos para skins, lobbies y marcos especiales.'],
   ['🏅', 'Ranking', 'Torneo de hoy y jefe semanal contra tus amigos, en la pestaña Amigos.'],
@@ -4656,14 +4684,15 @@ function endMatch(w) {
   for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1;   // personajes con los que has jugado esta batalla
   if (!G.tut) { PROG.games = (PROG.games || 0) + 1; if (w === 'p') PROG.gwins = (PROG.gwins || 0) + 1; if (PROG.account) api('statPush', { chars: [...(G.used || [])], won: w === 'p' }).catch(() => { }); }
   saveReplay(w);
-  missionEvent('play', 1); if (w === 'p') { missionEvent('win', 1); for (const t of (G.used || [])) missionEvent('with', 1, t); }
+  const amis = NET.on && !NET.online;   // amistoso: no se gana nada (ni sobre, ni misiones, ni pase)
+  if (!amis) missionEvent('play', 1); if (w === 'p' && !amis) { missionEvent('win', 1); for (const t of (G.used || [])) missionEvent('with', 1, t); }
   if (!NET.on) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
   const friendly = NET.on;
   saveProg();
   if (G.tut === 'guided') PROG.tut = 'C';
   if (G.tut === 'test' && w === 'p') PROG.tut = 'D';
   if (G.tut) saveProg();
-  let pack = w === 'p' && (friendly || G.tut === 'test');   // las batallas contra bots ya no dan cofres (salvo la de prueba del tutorial y el torneo)
+  let pack = w === 'p' && ((NET.on && NET.online) || G.tut === 'test');   // las batallas contra bots ya no dan cofres (salvo la de prueba del tutorial y el torneo)
   let torTxt = '';
   if (G.tor && w === 'p') { torTxt = torWin(G.tor); pack = G.tor < 5; }
   if (G.draft) torTxt = draftResult(w === 'p');
@@ -4673,12 +4702,7 @@ function endMatch(w) {
   $('#again').classList.toggle('hide', friendly || G.tut === 'guided' || (G.tut === 'test' && w === 'p')); $('#again').textContent = G.tut === 'test' ? 'Reintentar' : 'Revancha';
   if (G.draft) { const d = PROG.draft; $('#again').classList.toggle('hide', !d); if (d) $('#again').textContent = 'Partida ' + (d.w + 1); }
   if (G.tor) { const f = torFase(); $('#again').classList.toggle('hide', f > 5 || w !== 'p'); $('#again').textContent = 'Fase ' + f; if (w !== 'p') { $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = '<span>Eliminado del torneo<small>Solo hay una vida al día. ¡Vuelve mañana!</small></span>'; } }
-  if (w === 'p' && !G.tut && PROG.fwin !== dayKey()) {   // primera victoria del día: +100 monedas
-    PROG.fwin = dayKey(); PROG.coins += FIRST_WIN; saveProg();
-    $('#endPack').classList.remove('hide'); $('#endPack').insertAdjacentHTML('afterbegin', `<div class="fwin"><img src="assets/moneda.webp" alt=""><span>¡Primera victoria del día!<small>+${FIRST_WIN} monedas</small></span></div>`);
-    if (!pack && !torTxt) $('#endPack').querySelectorAll(':scope > :not(.fwin)').forEach(x => x.remove());
-  }
-  if (!G.tut && !G.watch) {   // trofeos/liga y experiencia del pase
+  if (!G.tut && !G.watch && !amis) {   // trofeos/liga y experiencia del pase
     const lad = ladderResult(w === 'p'), xp = passXp(w === 'p' ? PASS_XP.win : PASS_XP.loss);
     const html = (lad ? `<div class="ladrow">${lad}</div>` : '') + `<div class="ladrow">🎟️ Pase +${w === 'p' ? PASS_XP.win : PASS_XP.loss} XP${xp ? ' · ¡nivel ' + xp + '!' : ''}</div>`;
     if ($('#endPack').classList.contains('hide')) { $('#endPack').innerHTML = ''; $('#endPack').classList.remove('hide'); }
@@ -5069,7 +5093,7 @@ const TUT_A = () => [
   { sel: '#pfFav', text: 'Aquí sale tu <b>personaje favorito</b>: el que más usas, o el que elijas en Personalizar.' },
   { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
   { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
-  { sel: '#homeMenu', text: 'Las tres rayas ☰ abren el <b>menú</b>: tus <b>misiones</b> (3 al día, 7 a la semana y una megamisión, y tu primera victoria del día da 100 monedas), el <b>pase de temporada</b> 🎟️ (ganas XP jugando y subes hasta el nivel 30), tu <b>liga</b> (los trofeos se ganan en la clasificatoria) y el <b>historial</b> de tus partidas.' },
+  { sel: '#homeMenu', text: 'Las tres rayas ☰ abren el <b>menú</b>: tus <b>misiones</b> (3 al día, 7 a la semana y una megamisión), el <b>pase de temporada</b> 🎟️ (ganas XP jugando y subes hasta el nivel 30), tu <b>liga</b> (los trofeos se ganan en la clasificatoria) y el <b>historial</b> de tus partidas.' },
   { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>. Cada cuadrado te enseña la información de su modo: <b>torneo diario</b>, <b>jefe semanal</b>, <b>draft</b>, <b>clasificatoria</b> (ahí se ganan los trofeos), <b>amistoso</b> con reglas, <b>historia</b> y <b>creación de mapas</b> para probar combinaciones.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },

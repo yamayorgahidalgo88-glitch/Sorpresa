@@ -1271,3 +1271,8 @@ body.watching #panel{display:none}
 .sx2{font-size:15px;color:#ffd863;line-height:1}
 .sart img{border-radius:10px}
 .pf3d{touch-action:none;cursor:grab}
+.cltabs{display:flex;gap:6px;width:100%;margin:6px 0}.cltabs .btn{flex:1;opacity:.6}.cltabs .btn.on{opacity:1}
+.clmact{display:flex;gap:6px;width:100%;justify-content:flex-end}.clmact .btn{font-size:14px;padding:5px 10px}
+.rkrow{flex-wrap:wrap}.clinv .btn{font-size:14px;padding:3px 10px;margin-left:6px}
+.clx{background:none;border:0;cursor:pointer;margin-left:6px;padding:0;font-size:14px}
+#sbStart{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;font-size:22px;padding:12px 34px}
