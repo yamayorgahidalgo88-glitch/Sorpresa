@@ -289,3 +289,4 @@ Modo daltónico ampliado: paleta azul (tú) / naranja con rayas (rival), curaci�
 
 ## 2026-12-10 (18)
 Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin item de nivel 9). Carga de lobbies: la nueva se pone al estar decodificada (sin negro), precarga de las desbloqueadas, caché del SW para lobby_* y cabecera de caché en assets/*.webp, imágenes recomprimidas (~170 KB).
+- (19) 2026-12-10: Lobby del Último Minuto (estadio) restaurada. Lobbies de otros tríos preparadas (fogon, profundidades, ecos, engranajes, selva); se desbloquean solas al completar trío (≥3 miembros nv9); cielo/infierno/postres ignoradas. Amistosos sin premios (solo clasificatoria). Quitada 1ª victoria del día; Draft cuesta 200. Club: pestañas Miembros/Chat, borrar mensajes, invitar a amistoso, perfil/amigo. Mapas dev: mover personajes antes de «Empezar». Dev: maestrías de trío desbloqueadas.
