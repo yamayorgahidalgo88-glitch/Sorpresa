@@ -1258,3 +1258,4 @@ body.watching #panel{display:none}
 #goModes .cupi{width:66px;height:66px;margin:0;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
 .mdtile .cupi{width:1.3em;height:1.3em}
 .ladrow .cupi{width:1.6em;height:1.6em}
+#emoBar button.face{padding:0;display:grid;place-items:center}#emoBar button.face img{width:36px;height:36px}

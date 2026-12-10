@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209u';
-import { FICHA } from './fichas.js?v=20261209u';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209u';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209v';
+import { FICHA } from './fichas.js?v=20261209v';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209v';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -962,7 +962,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto', ayew: 'Juego, set y partido', peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Aquí llegó tu tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti' };
+const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -2362,7 +2362,7 @@ function netWire(conn) {
     else if (m.t === 'cancel') { if (NET.opp && NET.opp.round === m.round && !(NET.my && NET.my.round === m.round) && G.state === 'plan') { NET.opp = null; hint('Tu rival ha cancelado, espera a que vuelva a dar a Luchar'); netSend({ t: 'cancelok' }); } else if (!NET.my && !NET.opp && G.state === 'plan') netSend({ t: 'cancelok' }); else netSend({ t: 'cancelno' }); }
     else if (m.t === 'cancelok') { if (NET.cancelling && G.state === 'waiting') pvpUncancel(); NET.cancelling = false; }
     else if (m.t === 'cancelno') NET.cancelling = false;
-    else if (m.t === 'emo') { if (EMOJIS.includes(m.e)) showEmoji('e', m.e); }
+    else if (m.t === 'emo') { if (isEmo(m.e)) showEmoji('e', m.e); }
     else if (m.t === 'rr') NET.hostRes = { round: +m.round, w: m.w === 'e' ? 'e' : 'p', sc: Array.isArray(m.sc) ? [+m.sc[0] || 0, +m.sc[1] || 0] : null };
     else if (m.t === 'fin') NET.ending = true;   // el amigo ya terminó: su desconexión no es abandono
     else if (m.t === 'bye') { if (!NET.ending) friendlyLost('Tu amigo ha salido de la partida'); }
@@ -3048,16 +3048,21 @@ const EMOJIS = ['😀', '😂', '😎', '😡', '😭', '👍', '🔥', '👏', 
 function showEmoji(side, e) {
   const host = $(side === 'p' ? '#avaP' : '#avaE'); if (!host) return;
   host.querySelectorAll('.emob').forEach(x => x.remove());
-  const b = document.createElement('span'); b.className = 'emob ' + side + (e.length > 2 ? ' txt o' : ''); b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), 2400);
+  const face = /^face:/.test(e), b = document.createElement('span'); b.className = 'emob ' + side + (!face && e.length > 2 ? ' txt o' : ''); if (face) b.innerHTML = `<img src="assets/emo/${e.slice(5)}.webp" alt="" style="width:44px;height:44px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), 2400);
 }
+const isEmo = e => EMOJIS.includes(e) || (/^face:[a-z]+$/.test(e) && !!CHARS[String(e).slice(5)]);   // + la carita de los personajes de tu mazo
 function sendEmoji(e) {
-  if (!EMOJIS.includes(e)) return; $('#emoBar').classList.add('hide'); sfx.click(); showEmoji('p', e);
+  if (!isEmo(e)) return; $('#emoBar').classList.add('hide'); sfx.click(); showEmoji('p', e);
   if (NET.on) netSend({ t: 'emo', e });
   else if (Math.random() < .35) setTimeout(() => { if (G.screen === 'battle') showEmoji('e', pick(EMOJIS)); }, 900 + Math.random() * 900);
 }
-$('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); $('#emoBar').classList.toggle('hide'); };
-$('#emoBar').innerHTML = EMOJIS.map(e => `<button class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('');
-$('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.textContent); });
+$('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
+function buildEmoBar() {   // los emojis de siempre + la carita de cada personaje de tu mazo activo
+  const faces = [...new Set(deckTypes())].filter(t => CHARS[t]);
+  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp" alt="${CHARS[t].name}"></button>`).join('');
+  $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
+}
+buildEmoBar();
 
 /* ---------- JEFE SEMANAL: un personaje al azar a nivel de carta 100, más grande y con aura. Cada semana (lunes) cambia.
    Tienes 30 de elíxir, una sola pelea y puedes repetir personajes. Premio según el % de vida que le quites (solo el tramo más alto;
