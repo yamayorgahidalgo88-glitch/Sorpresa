@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210g';
-import { FICHA } from './fichas.js?v=20261210g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210g';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210h';
+import { FICHA } from './fichas.js?v=20261210h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -169,12 +169,11 @@ const TRIO_LADDER = lobby => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
   { lv: 8, items: [['historia', 'Modo historia del trío']] },
-  { lv: 9, items: [['fondo', 'Lobby ' + lobby]] },   // la lobby del trío se desbloquea con los tres en nivel 9
   { lv: 10, items: [['maestria', '']] },
-];
+].concat(lobby ? [{ lv: 9, items: [['fondo', 'Lobby ' + lobby]] }] : []).sort((a, b) => a.lv - b.lv);   // la lobby del trío se desbloquea con los tres en nivel 9 (solo si ya hay lobby)
 const TRIO_MASTERY = {
   0: { key: 'manada', name: 'Rey de la Manada', plate: 'MANADA', bg: 'salvaje', lv: TRIO_LADDER('Territorio Salvaje') },
-  3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER('Estadio Nocturno') },
+  3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER(null) },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
@@ -951,7 +950,7 @@ $('#dkSelect').onclick = () => {
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
 const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
 // lobbies de trío: se desbloquean con los 3 personajes del trío (trío completo) a nivel 9 de maestría; índice del trío en TRIOS
-const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, estadio: 3, t_visitantes: 5 };
+const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, t_visitantes: 5 };
 const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // las lobbies de trío (Territorio Salvaje, Estadio Nocturno) se quitaron de momento
 for (const [k, i] of Object.entries(TRIO_LOBBY)) BACKS[k] = k === 'salvaje' ? 'Territorio Salvaje' : k === 'estadio' ? 'Estadio Nocturno' : TRIOS[i][0];
 const TRIO_BACKS = Object.keys(TRIO_LOBBY);   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
@@ -1738,16 +1737,22 @@ const LOBBIES = {
   // lobbies de maestría de trío (mismas 6 plataformas que la Ciudad)
   salvaje: { img: 'assets/lobby_salvaje.webp', w: 992, h: 1946, rocks: [[517, 856], [292, 1057], [742, 1057], [517, 1231], [246, 1387], [776, 1387]],
     falls: [], glow: [[110, 760, '255,170,70', 70], [880, 760, '255,170,70', 70]], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  estadio: { img: 'assets/lobby_estadio.webp', w: 992, h: 1946, rocks: [[503, 444], [258, 728], [740, 728], [497, 954], [250, 1298], [748, 1298]],
-    falls: [], glow: [[70, 75, '255,250,220', 130], [922, 75, '255,250,220', 130], [496, 185, '255,220,90', 70]], flies: 0, stars: [0, 0, 992, 260], ripple: null },
   // lobbies de otros tríos ya adaptadas (se desbloquean cuando el trío esté completo y a nivel 9; las demás se irán añadiendo)
   t_sindescanso: { img: 'assets/lobby_t_sindescanso.webp', w: 992, h: 1946, rocks: [[511, 865], [295, 1111], [730, 1105], [511, 1267], [265, 1411], [761, 1405]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   t_loto: { img: 'assets/lobby_t_loto.webp', w: 992, h: 1946, rocks: [[520, 655], [307, 856], [727, 856], [520, 1021], [271, 1186], [776, 1186]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   t_visitantes: { img: 'assets/lobby_t_visitantes.webp', w: 992, h: 1946, rocks: [[502, 751], [292, 1006], [742, 1006], [502, 1177], [249, 1342], [752, 1342]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
 };
 let LOBBY = LOBBIES.fantasia;
-function applyLobby(id) {
+let LOB_REQ = null; const LOB_OK = {};
+function applyLobby(id) {   // la lobby nueva se pone cuando su imagen ya está lista (mientras tanto se ve la anterior, nunca pantalla negra)
   const L = LOBBIES[id] || LOBBIES.fantasia; if (L === LOBBY && HS.lobbyOk) return;
+  LOB_REQ = L; if (LOB_OK[L.img]) return applyLobbyNow(L);
+  const pre = new Image(); pre.src = L.img;
+  (pre.decode ? pre.decode() : Promise.resolve()).catch(() => { }).then(() => { LOB_OK[L.img] = 1; if (LOB_REQ === L) applyLobbyNow(L); });
+}
+function preloadLobbies() { for (const k of Object.keys(BACKS)) if (backOk(k) && LOBBIES[k] && !LOB_OK[LOBBIES[k].img]) { const im = new Image(); im.src = LOBBIES[k].img; (im.decode ? im.decode() : Promise.resolve()).catch(() => { }).then(() => { LOB_OK[LOBBIES[k].img] = 1; }); } }
+setTimeout(preloadLobbies, 2500);
+function applyLobbyNow(L) {
   LOBBY = L; HS.lobbyOk = true;
   HIMG = { w: L.w, h: L.h }; HROCKS = L.rocks; HFALLS = L.falls; HGLOW = L.glow;
   const im = $('.hb-img'); if (im && !im.src.endsWith(L.img)) im.src = L.img;

@@ -36,6 +36,15 @@
       ]
     },
     {
+      "source": "/assets/(.*)\\.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
       "source": "/sw.js",
       "headers": [
         {

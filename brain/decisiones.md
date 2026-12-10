@@ -286,3 +286,6 @@ Lobbies de trío: solo las 4 que el usuario pasó ya en vertical (Manada, Sin De
 
 ## 2026-12-10 (17)
 Modo daltónico ampliado: paleta azul (tú) / naranja con rayas (rival), curación en celeste, daño en amarillo, derrota en violeta, casillas inválidas en violeta, aviso del rival previo en naranja, +saturación y contraste del 3D (body.cb en style.css).
+
+## 2026-12-10 (18)
+Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin item de nivel 9). Carga de lobbies: la nueva se pone al estar decodificada (sin negro), precarga de las desbloqueadas, caché del SW para lobby_* y cabecera de caché en assets/*.webp, imágenes recomprimidas (~170 KB).

@@ -27,7 +27,7 @@ for i, n in enumerate(NAMES):
         d = ImageDraw.Draw(cv)
         for x, y in pts: d.ellipse((x - 14, y - 14, x + 14, y + 14), outline=(255, 0, 0), width=5)
         cv.save(f'/tmp/lobby_{n}.png')
-    else: cv.save(f'bestiario/assets/lobby_{n}.webp', quality=86)
+    else: cv.save(f'bestiario/assets/lobby_{n}.webp', quality=76)
 if DEBUG:
     m = Image.new('RGB', (4 * 330, 648))
     for i, n in enumerate(NAMES): m.paste(Image.open(f'/tmp/lobby_{n}.png').resize((330, 648)), (i * 330, 0))
