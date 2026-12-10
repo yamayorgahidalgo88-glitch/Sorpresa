@@ -97,10 +97,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Empieza lento (1,5 s) y es caro (5), pero acelera hasta 0,25 s: en combates largos se vuelve fuerte.
 
 ## Jaspe — coste 3, vida 900, valoración: Normal
-- Básico: daño 40, alcance Las 8 casillas de alrededor (radio 1), recarga 0.9 s
+- Básico: daño 40, alcance Las 8 casillas de alrededor (radio 1), recarga 1.0 s
 - Súper: daño 75, alcance Las 8 casillas de alrededor (radio 1), recarga 5 golpes
 - Habilidad: Sí; alcance Nivel 2: furia de amatista, pasiva (sin alcance)
-- Niveles: N1 Desbloquea el súper: Gran terremoto, con aturdimiento de 1,5 segundos. | N2 Furia de amatista: si su vida baja del 30 %, golpea cada 0,7 segundos y sus ojos se vuelven morados. | N3 El súper hace daño alto.
+- Niveles: N1 Desbloquea el súper: Gran terremoto, con aturdimiento de 1,5 segundos. | N2 Furia de amatista: si su vida baja del 40 %, golpea cada 0,7 segundos y sus ojos se vuelven morados. | N3 El súper hace daño alto.
 - Notas: Básico: 55 en las diagonales. Súper: aturde 1,5 s y hace 100 a nivel 3. Habilidad a nivel 2: furia de amatista.
 - Por qué la valoración: La que más vida tiene (900) pero hace poco daño; compensa con el terremoto en área y el aturdimiento.
 
