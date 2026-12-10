@@ -35,11 +35,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Wyrex — coste 3, vida 500, valoración: Débil
 - Básico: daño 40, alcance 2 casillas en línea recta (ida y vuelta), recarga 0.9 s
-- Súper: daño Invoca reno (30 por cabezazo, 50 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 8 golpes
+- Súper: daño Invoca reno (30 por cabezazo, 150 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 6 golpes (★2: 5, ★3: 4)
 - Habilidad: No; alcance — (no tiene)
-- Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 8 impactos. | N2 El súper se carga con 6 impactos. | N3 El súper invoca 2 renos.
-- Notas: No vuelve a atacar hasta que vuelve el hueso. Súper con 6 impactos a nivel 2.
-- Por qué la valoración: Poca vida (500) y daño bajo (unos 44 por segundo); el reno tarda en salir (8 impactos) y solo tiene 50 de vida.
+- Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos. | N2 Se carga con 5. | N3 Se carga con 4 e invoca 2 renos.
+- Notas: No vuelve a atacar hasta que vuelve el hueso. Al que está en la casilla del final el hueso lo golpea dos veces (ida y vuelta).
+- Por qué la valoración: Poca vida (500) y daño bajo (unos 44 por segundo); el reno tarda en salir (6 impactos) y tiene 150 de vida.
 
 ## Aly — coste 4, vida 650, valoración: Normal
 - Básico: daño 55, alcance 1 casilla (cuerpo a cuerpo), recarga 1 s
@@ -172,8 +172,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Trío Los Ecos (con Orión). Modelo de Drive (el de relieve): umbra_anim.glb (rig tools/blender/umbra_rig.py + umbra_anim.py); las sombras usan el mismo modelo en gris.
 
 ## Barny — coste 3, vida 650, valoración: Media
-- Básico: ondas de eco 55 a los enemigos de alrededor (también diagonal) y cura 35 a los aliados de alrededor (no a sí mismo); cada 0,7 s.
+- Básico: ondas de eco 45 a los enemigos de alrededor (también diagonal) y cura 35 a los aliados de alrededor (no a sí mismo); cada 1 s.
 - Súper: no tiene.
 - Habilidad: Sí. Murciélagos al empezar la ronda, uno por columna desde tu última fila, avanzan recto y chocan a media casilla; desaparecen al chocar o al salir. Daño +10% por nivel de carta (no con estrellas).
-- Niveles: N1 1 casilla/s; aliado −0,25 s recarga 5 s + cura 15% vida; enemigo 60. | N2 van a 1,5/s; a los 5 s tanda roja (0,75/s, 80 daño, −0,5 s, sin curar). | N3 a los 5 s de la roja, tanda morada (0,5/s, 100 daño, −0,75 s, sin curar).
+- Niveles: N1 1 casilla/s; aliado −0,25 s recarga 3 s + cura 15% vida; enemigo 60. | N2 van a 1,5/s; a los 5 s tanda roja (0,75/s, 80 daño, −0,5 s, sin curar). | N3 a los 5 s de la roja, tanda morada (0,5/s, 100 daño, −0,75 s, sin curar).
 - Notas: Trío Los de las Profundidades (con Jaspe). Modelo Meshy "Bat Explorer": barny_anim.glb (tools/blender/barny_rig.py + barny_anim.py); murciélago barny_bat.glb (tools/barny_murcielago.py). Tandas 2 y 3 solo si Barny vive.

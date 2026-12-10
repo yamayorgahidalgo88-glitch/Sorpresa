@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209y';
-import { FICHA } from './fichas.js?v=20261209y';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209y';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209z';
+import { FICHA } from './fichas.js?v=20261209z';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209z';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -28,10 +28,10 @@ const CHARS = {
     abilName: 'Ráfaga de puños', desc: 'Súper (se carga con 6 golpes): lanza puñetazos a bocajarro sobre las 3 casillas en horizontal que tiene delante. Daño medio-alto.',
     lv: ['Desbloquea el súper: ráfaga de puñetazos sobre las 3 casillas de delante.', 'Al empezar cada ronda gana un escudo del 10% de su vida.', 'Cada súper le da un escudo del 25% de su vida actual, y se carga con 4 golpes.'],
     all: ['pose', 'front', 'side', 'bq', 'back', 'top', 'bottom'] },
-  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 500, atk: 40, range: 2, ortho: true, as: 0.9, ms: 0.7, abil: 'super', charge: 8, charge2: 6, sheet: true,
-    atkName: 'Bumerán óseo', atkDesc: 'lanza un hueso en línea recta (nunca en diagonal) que atraviesa a los rivales, llega a 2 casillas y vuelve. Daño bajo. No vuelve a lanzar hasta que el hueso regresa.',
-    abilName: 'Reno fantasma', desc: 'Súper (se carga con 8 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 50 de vida y hace 30 de daño cada 0,4 segundos.',
-    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 8 impactos.', 'El súper se carga con 6 impactos.', 'El súper invoca 2 renos.'],
+  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 500, atk: 40, range: 2, ortho: true, as: 0.9, ms: 0.7, abil: 'super', charge: 6, charge2: 5, charge3: 4, sheet: true,
+    atkName: 'Bumerán óseo', atkDesc: 'lanza un hueso en línea recta (nunca en diagonal) que atraviesa a los rivales, llega a 2 casillas y vuelve; al que está en la casilla del final lo golpea dos veces (ida y vuelta). Daño bajo. No vuelve a lanzar hasta que el hueso regresa.',
+    abilName: 'Reno fantasma', desc: 'Súper (se carga con 6 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 150 de vida y hace 30 de daño cada 0,4 segundos.',
+    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos.', 'El súper se carga con 5 impactos.', 'El súper se carga con 4 impactos e invoca 2 renos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   gloop: { name: 'Aly', cost: 4, role: 'Asesino', color: '#7fbf1f', hp: 650, atk: 55, range: 1, as: 1.0, ms: 0.65, abil: 'super', charge: 5, sheet: true,
     atkName: 'Puñetazo radiactivo', atkDesc: 'golpea al enemigo de la casilla de al lado. Daño medio.',
@@ -118,18 +118,18 @@ const CHARS = {
     abilName: 'Sombras', desc: 'No tiene súper. Por cada ronda que ya ha luchado acumula una sombra (la ronda en que lo colocas no cuenta: si está desde la ronda 1, en la 2 sale 1 sombra y en la 4 salen 3). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con el nivel de carta de Umbra (no con sus estrellas).',
     lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Velocidad según sombras vivas: 1 = x2, 2 = x3, 3 = x4, 4 = x5 (baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  barny: { name: 'Barny', cost: 3, role: 'Explorador', color: '#7a3fb8', hp: 650, atk: 55, range: 1, aura: true, as: 0.7, ms: 0.75, abil: 'barny',
-    atkName: 'Ondas de eco', atkDesc: 'lanza ondas con sus orejas a una casilla a su alrededor (también en diagonal): 55 de daño a cada rival y cura 35 a cada aliado. Recarga 0,7 s.',
+  barny: { name: 'Barny', cost: 3, role: 'Explorador', color: '#7a3fb8', hp: 650, atk: 45, range: 1, aura: true, as: 1, ms: 0.75, abil: 'barny',
+    atkName: 'Ondas de eco', atkDesc: 'lanza ondas con sus orejas a una casilla a su alrededor (también en diagonal): 45 de daño a cada rival y cura 35 a cada aliado. Recarga 1 s.',
     abilName: 'Murciélagos', desc: 'No tiene súper. Al empezar cada ronda sale un murciélago en cada casilla de la última fila de tu lado y avanzan siempre hacia delante. Si tocan a un aliado le bajan la recarga y le curan; si tocan a un rival le hacen daño. Desaparecen al tocar a alguien o al llegar al final. Chocan al llegar a la mitad de la casilla del personaje. Su daño no sube con las estrellas, pero sí un 10 % por cada nivel de carta.',
-    lv: ['Murciélagos (1 casilla por segundo): a un aliado le bajan la recarga 0,25 s durante 5 s y le curan un 15 % de su vida; a un rival le hacen 60 de daño.',
-         'Los murciélagos van a 1,5 casillas por segundo. A los 5 s sale una tanda de murciélagos rojos (0,75 casillas por segundo): 80 de daño a los rivales y a los aliados les bajan la recarga 0,5 s durante 5 s, sin curar.',
-         'A los 5 s de la tanda roja sale una tanda de murciélagos morados (0,5 casillas por segundo): 100 de daño y a los aliados les bajan la recarga 0,75 s durante 5 s, sin curar.'],
+    lv: ['Murciélagos (1 casilla por segundo): a un aliado le bajan la recarga 0,25 s durante 3 s y le curan un 15 % de su vida; a un rival le hacen 60 de daño.',
+         'Los murciélagos van a 1,5 casillas por segundo. A los 5 s sale una tanda de murciélagos rojos (0,75 casillas por segundo): 80 de daño a los rivales y a los aliados les bajan la recarga 0,5 s durante 3 s, sin curar.',
+         'A los 5 s de la tanda roja sale una tanda de murciélagos morados (0,5 casillas por segundo): 100 de daño y a los aliados les bajan la recarga 0,75 s durante 3 s, sin curar.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
   sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
   sombraT: { name: 'Sombra francotiradora', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 100, atk: 30, range: 4, ortho: true, as: 1.2, ms: 0.7, abil: 'none', proj: '#b9b9c8' },
-  reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 50, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
+  reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 150, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
 };
 const PROJ = {
   osko: { kind: 'bone', color: '#5dffb8', size: .1, arc: .25, speed: 6, back: true },
@@ -458,7 +458,7 @@ function stats(u) {
   if (G.draft && u.cardLv == null && !NET.on) u.cardLv = u.team === 'p' ? DRAFT_MY_LV : DRAFT_LV[G.draft - 1];   // draft: tus cartas a nivel 5, el rival sube con cada partida
   if (u.team === 'e' && G.tor && u.cardLv == null && !NET.on) u.cardLv = G.torD && G.torD.lv[u.type] || randInt(...TOR_LV[G.tor - 1]);   // torneo: cada carta del bot con su nivel del mazo del día
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
-  u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (50)
+  u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (150)
   if (u.type === 'istian') u.atk = Math.round([70, 40, 40][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
@@ -4157,7 +4157,7 @@ function umbraSpeed(u) {
 // BARNY: ondas de eco (básico) a las 8 casillas de alrededor: daño a los rivales y cura a los aliados (sale con el gesto de la animación, ~0,2 s)
 function barnyWave(u) {
   schedule(.18, () => {
-    if (!u.alive) return; const p = cellOf(u), heal = Math.round(35 * u.atk / 55);
+    if (!u.alive) return; const p = cellOf(u), heal = Math.round(35 * u.atk / 45);
     vfx({ kind: 'sonar', gx: u.gx, gy: u.gy, color: '176,110,255', dur: .5 }); sfx.shoot();
     for (const v of units) {
       if (!v.alive || v === u) continue; const q = cellOf(v); if (Math.max(Math.abs(q.c - p.c), Math.abs(q.r - p.r)) !== 1) continue;
@@ -4173,9 +4173,9 @@ const BAT_WAVES = [
   { spd: .75, dmg: 80, cdr: .5, heal: 0, tint: [2.6, .5, .4], col: '#ff4a4a' },
   { spd: .5, dmg: 100, cdr: .75, heal: 0, tint: [1.9, 1.05, 3], col: '#c86bff' },
 ];
-function batBuff(v, amt) {   // baja la recarga amt segundos durante 5 s
+function batBuff(v, amt) {   // baja la recarga amt segundos durante 3 s
   const d = Math.min(amt * PACE, Math.max(0, v.as - .1)); v.as -= d; v.batCdr = (v.batCdr || 0) + d;
-  schedule(5, () => { v.as += d; v.batCdr -= d; });
+  schedule(3, () => { v.as += d; v.batCdr -= d; });
 }
 function barnyBats(u, w) {
   const W = BAT_WAVES[w], f = fwd(u), lv = u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv), dmg = Math.round(W.dmg * (1 + .1 * (Math.max(1, lv || 1) - 1)));

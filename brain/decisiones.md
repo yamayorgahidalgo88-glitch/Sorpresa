@@ -266,3 +266,6 @@ Perfil: favorito vuelve a 3D, de cara (yaw 0), se gira arrastrando, al soltar se
 
 ## 2026-12-10 (11)
 Clubes: botón «Personalizar nombre» (líder, op clubRename, máx 10). Clubes antiguos >10 letras se recortan solos (shrinkClub en clubInfo/clubList). Fix favorito desaparece: renderProfile (sondeo de amigos) borraba el canvas 3D; ahora no toca el 3D si es el mismo favorito + remonta si se pierde.
+
+## 2026-12-10 (12)
+Equilibrio aplicado: Barny recarga 1 s, daño 45 (cura 35), efecto murciélagos 3 s. Wyrex: reno 150 vida, súper 6/5/4 golpes; hueso golpea dos veces al de la última casilla (ya lo hacía el código: sets por tramo). Probado: Wyrex gana a Bushi/Ogul, pierde con Jaspe; Barny gana a Bushi, pierde con Jaspe/Ogul.
