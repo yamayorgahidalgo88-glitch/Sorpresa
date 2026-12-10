@@ -82,7 +82,7 @@ PlayResY: {H}
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,Anton,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,7,3,2,60,60,520,1
-Style: Gancho,Anton,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,9,4,8,60,60,260,1
+Style: Gancho,Anton,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,9,4,8,60,60,260,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -106,8 +106,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             partes = []
             for j, q in enumerate(g):
                 txt = q["palabra"].upper()
+                # amarillo SOLO para la palabra clave; la que suena se marca con tamaño
+                color = "{\\c&H00E5FF&}" if q["clave"] else ""
                 if j == k:
-                    partes.append("{\\c&H00E5FF&\\fscx112\\fscy112}" + txt + "{\\c&HFFFFFF&\\fscx100\\fscy100}")
+                    partes.append(color + "{\\fscx118\\fscy118}" + txt + "{\\c&HFFFFFF&\\fscx100\\fscy100}")
                 elif q["clave"]:
                     partes.append("{\\c&H00E5FF&}" + txt + "{\\c&HFFFFFF&}")
                 else:
