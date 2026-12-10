@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210m';
-import { FICHA } from './fichas.js?v=20261210m';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210m';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210n';
+import { FICHA } from './fichas.js?v=20261210n';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210n';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -950,7 +950,7 @@ $('#dkSelect').onclick = () => {
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
 const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
 // lobbies de trío: se desbloquean con los 3 personajes del trío (trío completo) a nivel 9 de maestría; índice del trío en TRIOS
-const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, estadio: 3, t_visitantes: 5, t_selva: 6, t_profundidades: 8, t_ecos: 9, t_fogon: 10, t_engranajes: 11 };
+const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, estadio: 3, t_visitantes: 5, t_piedra: 4, t_selva: 6, t_circo: 7, t_circuito: 12, t_profundidades: 8, t_ecos: 9, t_fogon: 10, t_engranajes: 11 };
 const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // las lobbies de trío (Territorio Salvaje, Estadio Nocturno) se quitaron de momento
 for (const [k, i] of Object.entries(TRIO_LOBBY)) BACKS[k] = k === 'salvaje' ? 'Territorio Salvaje' : k === 'estadio' ? 'Estadio Nocturno' : TRIOS[i][0];
 const TRIO_BACKS = Object.keys(TRIO_LOBBY);   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
@@ -1750,7 +1750,13 @@ const LOBBIES = {
     falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   t_engranajes: { img: 'assets/lobby_t_engranajes_2.webp', w: 992, h: 1946, rocks: [[500, 656],  [249, 939],  [749, 939],  [500, 1141],  [232, 1373],  [760, 1373]],
     falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
-  t_selva: { img: 'assets/lobby_t_selva_2.webp', w: 992, h: 1946, rocks: [[485, 656],  [253, 939],  [760, 939],  [485, 1141],  [253, 1373],  [760, 1373]],
+  t_selva: { img: 'assets/lobby_t_selva_3.webp', w: 992, h: 1946, rocks: [[500, 717],  [257, 969],  [749, 969],  [500, 1171],  [232, 1393],  [770, 1393]],
+    falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_circo: { img: 'assets/lobby_t_circo_3.webp', w: 992, h: 1946, rocks: [[507, 747],  [253, 975],  [749, 975],  [507, 1171],  [232, 1393],  [760, 1393]],
+    falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_circuito: { img: 'assets/lobby_t_circuito_3.webp', w: 992, h: 1946, rocks: [[500, 707],  [249, 919],  [749, 919],  [500, 1121],  [232, 1353],  [760, 1353]],
+    falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
+  t_piedra: { img: 'assets/lobby_t_piedra_3.webp', w: 992, h: 1946, rocks: [[485, 656],  [253, 939],  [760, 939],  [485, 1141],  [253, 1373],  [760, 1373]],
     falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
   t_visitantes: { img: 'assets/lobby_t_visitantes.webp', w: 992, h: 1946, rocks: [[502, 751], [292, 1006], [742, 1006], [502, 1177], [249, 1342], [752, 1342]], falls: [], glow: [], flies: 0, stars: [0, 0, 1, 1], ripple: null },
 };
