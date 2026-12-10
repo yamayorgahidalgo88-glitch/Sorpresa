@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209m';
-import { FICHA } from './fichas.js?v=20261209m';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209m';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261209n';
+import { FICHA } from './fichas.js?v=20261209n';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261209n';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -833,8 +833,8 @@ function renderDecks() {
       if (el.classList.contains('dslot')) deck.push(swapT); else deck[deck.indexOf(el.dataset.t)] = swapT;
       sfx.merge(); swapT = null; saveProg(); renderDecks();
     });
-  } else document.querySelectorAll('#dslots .dcard').forEach(el => el.onclick = () => { sfx.click(); deck.splice(deck.indexOf(el.dataset.t), 1); saveProg(); renderDecks(); });   // tocar una del mazo: sale del mazo
-  // tocar una carta abre su ficha (estadísticas, 3D…); desde ahí, «Usar» la mete en el mazo
+  } else document.querySelectorAll('#dslots .dcard').forEach(el => el.onclick = () => { sfx.click(); decksScroll = $('#decks').scrollTop; openDetail(el.dataset.t, true); });   // tocar una del mazo: abre su ficha (ahí está «Quitar del mazo»)
+  // tocar una carta abre su ficha (estadísticas, 3D…); desde ahí, «Usar» la mete en el mazo y «Quitar del mazo» la saca
   document.querySelectorAll('#dcoll .dcard').forEach(el => {
     el.onclick = () => { if (el.dataset.dragged) { delete el.dataset.dragged; return; } swapT = null; decksScroll = $('#decks').scrollTop; sfx.click(); openDetail(el.dataset.t, true); };
     if (owns(el.dataset.t) && !deck.includes(el.dataset.t)) dragToDeck(el, deck);
@@ -891,13 +891,14 @@ function openTrioMastery(i) {   // como la maestría de un personaje, pero cada 
 function dragToDeck(el, deck) {
   let hold = null, ghost = null, sx = 0, sy = 0, over = null, auto = null, lastX = 0, lastY = 0;
   const target = (x, y) => { const e = document.elementFromPoint(x, y); return e && e.closest('#dslots .dcard, #dslots .dslot'); };
-  const end = () => { clearTimeout(hold); hold = null; clearInterval(auto); auto = null; over && over.classList.remove('dropon'); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); };
+  const end = () => { clearTimeout(hold); hold = null; clearInterval(auto); auto = null; over && over.classList.remove('dropon'); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); document.removeEventListener('touchmove', tm); };
   const lift = () => {   // la carta se "levanta" y se puede arrastrar
     const r = el.getBoundingClientRect(); ghost = el.cloneNode(true); ghost.className += ' dragghost'; ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px';
     ghost.style.left = sx + 'px'; ghost.style.top = sy + 'px'; document.body.appendChild(ghost); el.classList.add('dragging'); document.body.classList.add('nodrag');
     sfx.click(); if (navigator.vibrate) try { navigator.vibrate(30); } catch (x) { }
   };
   let mouse = false;
+  const tm = e => { if (ghost && e.cancelable) e.preventDefault(); };   // móvil: una vez levantada la carta, el dedo no desplaza la lista (si no, el navegador cancelaba el arrastre)
   const move = e => {
     if (!ghost) { if (Math.hypot(e.clientX - sx, e.clientY - sy) > (mouse ? 6 : 10)) { if (mouse) { clearTimeout(hold); hold = null; lift(); } else return end(); } else return; }   // ratón: arrastrar ya; dedo: si se mueve antes de tiempo, es un desplazamiento normal   // si se mueve antes de tiempo, es un desplazamiento normal
     e.preventDefault(); ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
@@ -908,7 +909,7 @@ function dragToDeck(el, deck) {
   const up = e => {
     end();
     if (!ghost) return;
-    const t = target(e.clientX, e.clientY); ghost.remove(); ghost = null; el.classList.remove('dragging'); el.dataset.dragged = 1; setTimeout(() => delete el.dataset.dragged, 50);
+    const t = e.type === 'pointercancel' ? null : target(e.clientX, e.clientY); ghost.remove(); ghost = null; el.classList.remove('dragging'); el.dataset.dragged = 1; setTimeout(() => delete el.dataset.dragged, 50);
     document.body.classList.remove('nodrag');
     if (!t) { sfx.no(); return; }
     if (t.classList.contains('dslot')) deck.push(el.dataset.t); else deck[deck.indexOf(t.dataset.t)] = el.dataset.t;
@@ -917,7 +918,7 @@ function dragToDeck(el, deck) {
   el.addEventListener('dragstart', e => e.preventDefault());   // sin el arrastre de imágenes del navegador (en PC cortaba el nuestro)
   el.addEventListener('pointerdown', e => {
     sx = e.clientX; sy = e.clientY; mouse = e.pointerType === 'mouse'; if (mouse && e.button !== 0) return;
-    document.addEventListener('pointermove', move, { passive: false }); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    document.addEventListener('pointermove', move, { passive: false }); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up); document.addEventListener('touchmove', tm, { passive: false });
     hold = setTimeout(lift, 380);   // tras mantener pulsado
   });
   el.addEventListener('contextmenu', e => e.preventDefault());
@@ -1943,8 +1944,12 @@ function openDetail(t, fromDecks = false) {
   const ch = CHARS[t], lvl = (COLLECTION[t] || { level: 1 }).level, m = cardMult(lvl);
   { const bg = TRIO_BG[ch.trio], col = bg && BG_COL[bg]; $('#detail').style.setProperty('--dcol', col || 'transparent'); $('#detail').classList.toggle('hasbg', !!bg); $('#viewer').classList.toggle('hasbg', !!bg); placeBg(bg); }
   const ub = $('#dUse'), inDeck = PROG.decks[editDeck].includes(t);
-  ub.classList.toggle('hide', !fromDecks || !owns(t)); ub.disabled = inDeck; ub.textContent = inDeck ? '✓ En el mazo' : 'Usar';
-  ub.onclick = () => { if (inDeck) return; sfx.click(); swapT = t; renderDecks(); show('decks'); $('#decks').scrollTop = 0; };
+  ub.classList.toggle('hide', !fromDecks || !owns(t)); ub.disabled = false; ub.classList.toggle('red', inDeck); ub.classList.toggle('green', !inDeck); ub.textContent = inDeck ? 'Quitar del mazo' : 'Usar';
+  ub.onclick = () => {
+    sfx.click();
+    if (inDeck) { const dk = PROG.decks[editDeck]; dk.splice(dk.indexOf(t), 1); saveProg(); swapT = null; renderDecks(); show('decks'); $('#decks').scrollTop = decksScroll || 0; return; }   // solo si está en el mazo: sale del mazo
+    swapT = t; renderDecks(); show('decks'); $('#decks').scrollTop = 0;
+  };
   $('#dName').textContent = ch.name; $('#dLevel').textContent = COLLECTION[t] ? 'Nivel ' + lvl : 'Bloqueado';
   const anims = [['idle', 'Reposo'], ['walk', 'Andar'], ['attack', 'Atacar']]; if (ch.abil === 'super') anims.push(['super', 'Truco']);
   $('#anims').innerHTML = anims.map(([a, n]) => `<button class="btn blue" data-a="${a}">${n}</button>`).join('');
