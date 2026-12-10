@@ -128,7 +128,8 @@ def main():
     # reparte: escenas de la misma frase se dividen su tramo
     por_frase = {}
     for e in escenas:
-        por_frase.setdefault(e["frase"], []).append(e)
+        f = e.get("frase_largo", e["frase"]) if version == "largo" else e["frase"]
+        por_frase.setdefault(f, []).append(e)
     frases = sorted(por_frase)
     tramos = []
     for i, f in enumerate(frases):
@@ -160,7 +161,9 @@ def main():
     video = os.path.join(tmp, "video.mp4")
     sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", concat, "-c", "copy", video])
 
-    gancho = next((e.get("texto_pantalla") for e in escenas if e.get("texto_pantalla")), "")
+    campo = "texto_pantalla_largo" if version == "largo" else "texto_pantalla"
+    gancho = next((e.get(campo) or e.get("texto_pantalla") for e in escenas
+                   if e.get(campo) or e.get("texto_pantalla")), "")
     ass = os.path.join(tmp, "subs.ass")
     subtitulos_ass(palabras, gancho, ass)
 
