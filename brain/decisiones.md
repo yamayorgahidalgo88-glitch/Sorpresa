@@ -269,3 +269,6 @@ Clubes: botón «Personalizar nombre» (líder, op clubRename, máx 10). Clubes 
 
 ## 2026-12-10 (12)
 Equilibrio aplicado: Barny recarga 1 s, daño 45 (cura 35), efecto murciélagos 3 s. Wyrex: reno 150 vida, súper 6/5/4 golpes; hueso golpea dos veces al de la última casilla (ya lo hacía el código: sets por tramo). Probado: Wyrex gana a Bushi/Ogul, pierde con Jaspe; Barny gana a Bushi, pierde con Jaspe/Ogul.
+
+## 2026-12-10 (13)
+Lobbies de trío nuevas (tools/lobbies_trio.py adapta la cuadrícula 4x3 a 992x1946, mismas 6 plataformas): salvaje (Manada) sustituida; 11 nuevas lobby_t_<trío>.webp en LOBBIES sin enlazar (se activan al completar cada trío: foto, marco, maestría y lobby). Estadio (Último Minuto) sin cambios. Mapeo supuesto: sindescanso=calavera, profundidades=fantasmas, ecos=cueva de cristales.
