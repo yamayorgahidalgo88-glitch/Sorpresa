@@ -4,6 +4,7 @@
 |---|---|---|
 | `generar_imagen.py "<prompt>" salida.png [--seed N]` | Imagen 768x1344 | FLUX schnell (Space HF) → reserva Pollinations |
 | `voz.py guion.md corto\|largo carpeta [--velocidad 1.08]` | Voz mp3 -14 LUFS + tiempos por palabra | Piper local `es_ES-davefx-medium` |
+| `estilo_comic.py entrada.png salida.png [--intensidad 0.75]` | Filtro novela gráfica (posterizado + líneas de tinta). Aplicarlo siempre tras generar, guardando antes el original en `img/originales/` | PIL |
 | `montar.py carpeta corto\|largo` | Vídeo final 1080x1920 con movimiento, subtítulos karaoke y música | ffmpeg |
 
 Dependencias: `pip install piper-tts requests pillow` + ffmpeg con libass. La voz Piper (63 MB) se descarga sola.
