@@ -32,6 +32,7 @@
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font-family:Inter,system-ui,sans-serif;color:#fff;background:var(--night);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
@@ -99,10 +100,10 @@ section{position:relative}
 .hero-img{position:absolute;inset:0;background:url(img/cielo.webp) center/cover no-repeat;transform-origin:50% 40%}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,41,.55),rgba(15,16,41,.1) 45%,rgba(15,16,41,.65))}
 #stars{position:absolute;inset:0;pointer-events:none}
-.hero-copy{position:relative;z-index:2;padding:0 5vw}
+.hero-copy{position:relative;z-index:2;padding:96px 5vw 120px}  /* hueco bajo el botón para «Desliza» */
 .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;font-size:.85rem}
 .eyebrow b{background:var(--peach);color:var(--night);padding:3px 10px;border-radius:99px;font-size:.75rem}
-.hero h1{margin:26px auto 22px;max-width:14ch}
+.hero h1{margin:26px auto 22px;max-width:14ch;font-size:clamp(2.6rem,min(9vw,12vh),8.6rem)}
 .hero h1 .it{color:var(--peach-soft)}
 .hero .lead{margin:0 auto}
 .hero-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -391,7 +392,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
     <p class="lead">Logopedia, atención temprana, terapia ocupacional, psicología y Lengua de Signos. Para la infancia, sus familias y personas adultas.</p>
     <div class="hero-ctas">
       <a href="#contacto" class="btn btn-peach">Reserva una valoración <span class="dot" aria-hidden="true">→</span></a>
-      <a href="#voz" class="btn btn-ghost glass">Empieza la historia</a>
     </div>
   </div>
   <div class="hero-after"><p>Cinco estrellas, <span class="it">un mismo cielo.</span> Así trabajamos: cada especialidad brilla sola, pero juntas forman Casiopea.</p></div>
