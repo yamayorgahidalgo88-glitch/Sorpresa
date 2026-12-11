@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/cielo.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1029'/%3E%3Cpath d='M8 22 L21 41 L32 27 L43 43 L56 18' stroke='%23ffb996' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='8' cy='22' r='4.5'/%3E%3Ccircle cx='21' cy='41' r='4'/%3E%3Ccircle cx='32' cy='27' r='5'/%3E%3Ccircle cx='43' cy='43' r='4'/%3E%3Ccircle cx='56' cy='18' r='4.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/logo.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MedicalClinic","name":"Casiopea Estimulación y Accesibilidad",
 "address":{"@type":"PostalAddress","streetAddress":"Plaza de la Toja, 7","postalCode":"28924","addressLocality":"Alcorcón","addressRegion":"Madrid","addressCountry":"ES"},
@@ -52,13 +53,14 @@ a{color:inherit;text-decoration:none}
 /* ---------- Loader ---------- */
 .loader{position:fixed;inset:0;z-index:300;background:var(--night);display:grid;place-items:center}
 .loader svg{width:min(280px,60vw)}
+.loader-logo{position:absolute;bottom:12vh;left:50%;width:110px;height:110px;margin-left:-55px;border-radius:50%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .loader p{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 
 /* ---------- Nav ---------- */
 .nav{position:fixed;top:16px;left:0;right:0;z-index:100;display:flex;justify-content:center;pointer-events:none}
 .nav-in{pointer-events:auto;display:flex;align-items:center;gap:26px;padding:9px 9px 9px 20px;color:#fff;background:rgba(15,16,41,.45)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
-.brand svg{width:28px;height:28px}
+.brand img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 .nav-links{display:flex;gap:22px;font-size:.9rem}
 .nav-links a{opacity:.8;transition:opacity .2s}.nav-links a:hover{opacity:1}
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
@@ -256,10 +258,11 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--peach)
 form textarea{min-height:110px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .legal{font-size:.82rem;color:rgba(255,255,255,.5)}
-.big-word{font-family:"Instrument Serif",serif;font-size:clamp(5rem,23vw,22rem);line-height:.78;letter-spacing:-.05em;text-align:center;color:var(--ink);opacity:.9;padding-top:6vh;user-select:none;overflow:hidden}
+.big-word{font-family:"Instrument Serif",serif;font-size:clamp(5rem,23vw,22rem);line-height:1.08;letter-spacing:-.05em;text-align:center;color:var(--ink);opacity:.9;padding-top:4vh;padding-bottom:.04em;user-select:none;overflow:hidden}
 .big-word span{display:inline-block}
 footer{color:var(--muted);padding:26px 0 40px;font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.f-brand{display:flex;align-items:center;gap:14px}.f-brand img{width:56px;height:56px;border-radius:50%}
 
 .wa{position:fixed;right:20px;bottom:20px;z-index:95;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);transition:transform .25s}
 .wa:hover{transform:scale(1.08)}
@@ -321,12 +324,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="loader" id="loader" aria-hidden="true">
   <svg viewBox="0 0 400 220"><path id="lpath" d="M20 70 L110 170 L200 95 L285 185 L380 40" stroke="#ffb996" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <g fill="#fff"><circle cx="20" cy="70" r="6"/><circle cx="110" cy="170" r="5"/><circle cx="200" cy="95" r="8"/><circle cx="285" cy="185" r="5"/><circle cx="380" cy="40" r="7"/></g></svg>
-  <p>Casiopea</p>
+  <img class="loader-logo" src="img/logo.webp" alt="" width="110" height="110">
 </div>
 
 <header class="nav" id="nav">
   <div class="nav-in glass">
-    <a href="#inicio" class="brand" aria-label="Casiopea, inicio"><svg color="#fff"><use href="#logo"/></svg>Casiopea</a>
+    <a href="#inicio" class="brand" aria-label="Casiopea, inicio"><img src="img/logo.webp" alt="" width="34" height="34">Casiopea</a>
     <nav class="nav-links" id="navlinks" aria-label="Principal">
       <a href="#voz">Logopedia</a>
       <a href="#servicios">Servicios</a>
@@ -564,7 +567,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
   <div class="big-word" aria-hidden="true" id="bigWord">Casiopea</div>
   <footer>
-    <div class="wrap"><span>Casiopea · Estimulación y Accesibilidad</span><span>© <span id="y"></span> · Alcorcón, Madrid</span></div>
+    <div class="wrap"><span class="f-brand"><img src="img/logo.webp" alt="Logo de Casiopea, estimulación y accesibilidad" width="56" height="56" loading="lazy">Casiopea · Estimulación y Accesibilidad</span><span>© <span id="y"></span> · Alcorcón, Madrid</span></div>
   </footer>
 </div>
 </main>
@@ -630,6 +633,7 @@ const heroSplit=SplitText.create('#heroTitle',{type:'words,chars',mask:'words'})
 const intro=gsap.timeline({onComplete:()=>lenis.start()});
 intro.from('#loader circle',{scale:0,transformOrigin:'center',stagger:.12,duration:.5,ease:'back.out(3)'})
   .to(lp,{strokeDashoffset:0,duration:.9,ease:'power2.inOut'},'-=.3')
+  .from('.loader-logo',{scale:0,opacity:0,duration:.6,ease:'back.out(2)'},'-=.5')
   .to('#loader',{clipPath:'circle(0% at 50% 50%)',duration:1,ease:'expo.inOut'},'+=.15')
   .set('#loader',{display:'none'})
   .from('.hero-img',{scale:1.35,duration:2.2,ease:'expo.out'},'-=.9')
