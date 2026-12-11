@@ -297,3 +297,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (24) 2026-12-11: Sevora: el súper copiado se lanza al instante al morder (antes esperaba ~0,3 s a que volviera la planta).
 - (25) 2026-12-11: Aly rediseñada: vida 800, básico 75, súper Abducción (teletransporte al rival de menos vida + halo 60 en área), N2 5º puñetazo 90, N3 quema 4 s a 30/s. Dev por nombre ('Pro 777 GRV' en DEV_NAMES). Perfil: modelo oculto hasta medir FIT (sin flash grande).
 - (26) 2026-12-11: Draft: elección tipo FIFA (3 cartas boca abajo, se miran las 3, se toca una y Confirmar). Hasta 10 victorias, una vida, rival a tu mismo nivel (5). Premio al terminar: probabilidades de sobre (normal/azul/rojo/dorado/arcoíris) de 50/30/15/4/1 con 0 victorias a 0/0/62/30/8 con 10 (mínimo rojo), subiendo lineal.
+- (27) 2026-12-11: Draft: todas las cartas (tuyas y del rival) a nivel 10.

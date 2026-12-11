@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210s';
-import { FICHA } from './fichas.js?v=20261210s';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210s';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210t';
+import { FICHA } from './fichas.js?v=20261210t';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210t';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2808,7 +2808,7 @@ function sandboxEnd(cw) {
 
 /* ---------- DRAFT: pagas la entrada, eliges 6 veces 1 carta de 3 (de todos los personajes, a nivel 5) y juegas hasta 5 partidas.
    Pierdes una y se acaba. Cuantas más ganes, mejor sobre… y más fuerte el rival. ---------- */
-const DRAFT_COST = 200, DRAFT_MY_LV = 5, DRAFT_MAX = 10, DRAFT_LV = Array(DRAFT_MAX).fill(DRAFT_MY_LV);   // el rival tiene tu mismo nivel
+const DRAFT_COST = 200, DRAFT_MY_LV = 10, DRAFT_MAX = 10, DRAFT_LV = Array(DRAFT_MAX).fill(DRAFT_MY_LV);   // el rival tiene tu mismo nivel
 const DRAFT_PRIZE = [null, 'normal', 'azul', 'roja', 'dorada', 'arcoiris'];
 const DRAFT_W0 = [50, 30, 15, 4, 1], DRAFT_W10 = [0, 0, 62, 30, 8];   // % de normal/azul/roja/dorada/arcoíris con 0 y con 10 victorias (entre medias sube poco a poco)
 const draftOdds = w => { const k = Math.min(1, w / DRAFT_MAX); return DRAFT_W0.map((a, i) => a + (DRAFT_W10[i] - a) * k); };
