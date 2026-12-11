@@ -665,6 +665,10 @@ gsap.set('.cstar',{opacity:0,scale:0,transformOrigin:'center',transformBox:'fill
 /* Timeline in "beats" (1 beat ≈ one screen of scroll). Every text gets a quiet hold
    before anything else moves, and the closing text only appears once the
    constellation has moved up out of its way. */
+/* la constelación se encoge hasta caber entre la barra de arriba y el texto de abajo */
+function constFit(){const sv=$('.const-big svg'),hh=sv.getBoundingClientRect().height/(gsap.getProperty('.const-big','scale')||1),
+  af=$('.hero-after'),top=96,bot=innerHeight-parseFloat(getComputedStyle(af).bottom)-af.offsetHeight-24,
+  sc=Math.min(.62,(bot-top)/hh);return {s:sc,y:top+sc*hh/2-innerHeight/2}}
 const h=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:()=>'+='+innerHeight*4.4,scrub:TEST||1,pin:true,invalidateOnRefresh:true}});
 h.to({},{duration:.7})                                                        // read the cover
  .to(heroSplit.chars,{yPercent:-120,opacity:0,stagger:.004,ease:'power2.in',duration:.35},.7)
@@ -674,7 +678,7 @@ h.to({},{duration:.7})                                                        //
  .to('.cstar',{opacity:1,scale:1,stagger:.16,duration:.2,ease:'back.out(2)'},1.05) // stars light up
  .to(cpath,{strokeDashoffset:0,duration:.75,ease:'none'},1.1)
  .to({},{duration:.5})                                                        // hold the full constellation
- .to('.const-big',{y:()=>-innerHeight*(innerWidth<981?.16:.2),scale:.62,duration:.4,ease:'power2.inOut'})
+ .to('.const-big',{y:()=>constFit().y,scale:()=>constFit().s,duration:.4,ease:'power2.inOut'})
  .fromTo('.hero-after',{opacity:0,y:30},{opacity:1,y:0,duration:.25},'-=.1')
  .to({},{duration:1});                                                        // read the closing line
 
