@@ -191,6 +191,7 @@ section{position:relative}
 .path-steps{position:absolute;inset:0}
 .pstep{position:absolute;width:min(250px,40vw);opacity:.18;transition:opacity .5s,transform .5s;transform:translateY(10px)}
 .pstep.on{opacity:1;transform:none}
+.pstep.up{display:flex;flex-direction:column}.pstep.up b{order:3;margin:12px 0 0}
 .pstep b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-family:"Instrument Serif",serif;font-style:italic;font-size:1.4rem;font-weight:400;margin-bottom:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
 .pstep.on b{background:var(--peach);color:var(--night);border-color:var(--peach)}
 .pstep h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
@@ -738,13 +739,33 @@ const D_WIDE='M-40 740 C 220 740, 260 540, 460 590 S 760 800, 900 660 S 1180 470
       AT_WIDE=[.12,.36,.62,.86],AT_NARROW=[.01,.26,.5,.74];
 const road=$('#roadLit'),roadBg=$('#road'),svg=$('#pathSvg'),trav=$('#traveler'),steps=$$('.pstep');
 let rlen=1,at=AT_WIDE,pathP=0,narrow=null;
-function setupPath(){const n=innerWidth<=980;if(n!==narrow){narrow=n;const d=n?D_NARROW:D_WIDE;road.setAttribute('d',d);roadBg.setAttribute('d',d);at=n?AT_NARROW:AT_WIDE;rlen=road.getTotalLength()}
-  const r=svg.getBoundingClientRect(),sx=r.width/1440,sy=r.height/900;
-  steps.forEach((s,i)=>{const p=road.getPointAtLength(rlen*at[i]),px=p.x*sx,py=p.y*sy,w=s.offsetWidth,h=s.offsetHeight;
-    if(narrow){s.style.left='84px';s.style.top=(py-18)+'px'}
-    else{s.style.left=Math.min(Math.max(px-w/2,12),r.width-w-12)+'px';s.style.top=(i%2===0?py+34:py-h-34)+'px'}});
+let VW=1440,VH=900;
+function setupPath(){const n=innerWidth<=980;narrow=n;
+  const r=svg.getBoundingClientRect();
+  if(n){VW=1440;VH=900;svg.setAttribute('viewBox','0 0 1440 900');svg.setAttribute('preserveAspectRatio','none');
+    road.setAttribute('d',D_NARROW);roadBg.setAttribute('d',D_NARROW);at=AT_NARROW;rlen=road.getTotalLength();
+    const sx=r.width/1440,sy=r.height/900;
+    steps.forEach((s,i)=>{s.classList.remove('up');const p=road.getPointAtLength(rlen*at[i]);s.style.left='84px';s.style.top=(p.y*sy-18)+'px'});
+  }else{
+    /* ordenador: la línea ondula en la franja libre bajo el título; cada círculo cae sobre la línea
+       y su texto va hacia fuera (abajo en los valles, arriba en las crestas), así nunca se cruzan */
+    const W=r.width,H=r.height;VW=W;VH=H;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const head=$('.path-head').getBoundingClientRect(),top=head.bottom-r.top+24,bot=H-28;
+    steps.forEach(s=>s.classList.remove('up'));
+    const txt=Math.max(...steps.map(s=>s.offsetHeight))-23;          // texto + medio círculo
+    const c=(top+bot)/2,A=Math.max(14,Math.min(90,(bot-top)/2-txt-8));
+    const sw=steps[0].offsetWidth,xs=[.07,.33,.58,.8].map(f=>f*W);xs[3]=Math.min(xs[3],W-sw-90+23);xs[2]=Math.min(xs[2],xs[3]-120),ys=xs.map((x,i)=>i%2?c-A:c+A);
+    const P=[[-40,c],...xs.map((x,i)=>[x,ys[i]]),[W+40,c-A*.3]];
+    let d=`M${P[0][0]} ${P[0][1]}`;const cum=[];
+    for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];
+      d+=` C ${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6}, ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6}, ${p2[0]} ${p2[1]}`;
+      road.setAttribute('d',d);cum.push(road.getTotalLength())}
+    roadBg.setAttribute('d',d);rlen=road.getTotalLength();at=cum.slice(0,4).map(l=>l/rlen);
+    steps.forEach((s,i)=>{const up=i%2===1;s.classList.toggle('up',up);s.style.left=(xs[i]-23)+'px';
+      s.style.top=(up?ys[i]+23-s.offsetHeight:ys[i]-23)+'px'});
+  }
   gsap.set(road,{strokeDasharray:rlen,strokeDashoffset:rlen*(1-pathP)});moveTrav()}
-function moveTrav(){const r=svg.getBoundingClientRect(),p=road.getPointAtLength(rlen*pathP);gsap.set(trav,{x:p.x*r.width/1440-22,y:p.y*r.height/900-22})}
+function moveTrav(){const r=svg.getBoundingClientRect(),p=road.getPointAtLength(rlen*pathP);gsap.set(trav,{x:p.x*r.width/VW-22,y:p.y*r.height/VH-22})}
 setupPath();
 ScrollTrigger.create({trigger:'.path',start:'top top',end:()=>'+='+innerHeight*(innerWidth<981?2.3:2.8),scrub:TEST||1,pin:true,invalidateOnRefresh:true,
   onUpdate:s=>{pathP=Math.min(1,s.progress/.8);gsap.set(road,{strokeDashoffset:rlen*(1-pathP)});moveTrav();steps.forEach((st,i)=>st.classList.toggle('on',pathP>=at[i]-.06))},
