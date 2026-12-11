@@ -107,8 +107,8 @@ section{position:relative}
 .hero h1 .it{color:var(--peach-soft)}
 .hero .lead{margin:0 auto}
 .hero-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
-.const-big{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
-.const-big svg{width:min(1000px,92vw);overflow:visible}
+.const-big{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;padding-top:60px}
+.const-big svg{width:min(1000px,92vw,calc((100vh - 200px)*1.667));overflow:visible} /* cabe entera bajo la barra de arriba */
 .const-big .label{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;fill:rgba(255,255,255,.85)}
 .hero-after{pointer-events:none;position:absolute;z-index:3;left:0;right:0;bottom:12vh;text-align:center;padding:0 6vw;opacity:0}
 .hero-after p{font-size:clamp(1.4rem,3vw,2.6rem);line-height:1.15;letter-spacing:-.02em;max-width:24ch;margin:0 auto;font-weight:500}
@@ -661,26 +661,29 @@ gsap.set('#loader',{clipPath:'circle(100% at 50% 50%)'});
 /* ---- I · HERO: zoom into the sky, Casiopea lights up ---- */
 const cpath=$('.cpath'),clen=cpath.getTotalLength();
 gsap.set(cpath,{strokeDasharray:clen,strokeDashoffset:clen});
-gsap.set('.cstar',{opacity:0,scale:0,transformOrigin:'center',transformBox:'fill-box'});
+/* cada estrella hace «pop» en su sitio: escala desde su propio centro (no desde la caja del grupo) */
+gsap.set('.cstar circle,.cstar image',{scale:0,transformOrigin:'50% 50%'});   // círculo e imagen están centrados en la estrella
+gsap.set('.cstar text',{opacity:0});
 /* Timeline in "beats" (1 beat ≈ one screen of scroll). Every text gets a quiet hold
    before anything else moves, and the closing text only appears once the
    constellation has moved up out of its way. */
 /* la constelación se encoge hasta caber entre la barra de arriba y el texto de abajo */
 function constFit(){const sv=$('.const-big svg'),hh=sv.getBoundingClientRect().height/(gsap.getProperty('.const-big','scale')||1),
   af=$('.hero-after'),top=96,bot=innerHeight-parseFloat(getComputedStyle(af).bottom)-af.offsetHeight-24,
-  sc=Math.min(.62,(bot-top)/hh);return {s:sc,y:top+sc*hh/2-innerHeight/2}}
+  sc=Math.min(.62,(bot-top)/hh),c0=30+innerHeight/2;return {s:sc,y:top+sc*hh/2-innerHeight/2-(c0-innerHeight/2)*sc}}
 const h=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:()=>'+='+innerHeight*4.4,scrub:TEST||1,pin:true,invalidateOnRefresh:true}});
 h.to({},{duration:.7})                                                        // read the cover
  .to(heroSplit.chars,{yPercent:-120,opacity:0,stagger:.004,ease:'power2.in',duration:.35},.7)
  .to(['.eyebrow','.hero .lead','.hero-ctas','.scroll-cue'],{y:-40,opacity:0,stagger:.03,duration:.3},.7)
  .to('.hero-img',{scale:1.45,yPercent:6,duration:3.6,ease:'none'},0)
  .to('#stars',{scale:1.25,duration:3.6,ease:'none'},0)
- .to('.cstar',{opacity:1,scale:1,stagger:.16,duration:.2,ease:'back.out(2)'},1.05) // stars light up
+ .to('.cstar text',{opacity:1,stagger:.16,duration:.15},1.15)
  .to(cpath,{strokeDashoffset:0,duration:.75,ease:'none'},1.1)
  .to({},{duration:.5})                                                        // hold the full constellation
  .to('.const-big',{y:()=>constFit().y,scale:()=>constFit().s,duration:.4,ease:'power2.inOut'})
  .fromTo('.hero-after',{opacity:0,y:30},{opacity:1,y:0,duration:.25},'-=.1')
  .to({},{duration:1});                                                        // read the closing line
+$$('.cstar').forEach((g,i)=>h.to(g.querySelectorAll('circle,image'),{scale:1,duration:.2,ease:'back.out(2.5)'},1.05+i*.16)); // pop en su sitio
 
 /* ---- Manifesto: words light up one by one ---- */
 const mSplit=SplitText.create('#manifesto',{type:'words'});
