@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* en móvil, a la versión para móvil (con ?pc se puede ver esta igualmente) */if(matchMedia('(max-width: 900px)').matches&&!/[?&]pc\b/.test(location.search))location.replace('movil.html'+location.hash)</script>
+<link rel="alternate" media="only screen and (max-width: 900px)" href="https://casiopea-alcorcon.vercel.app/movil">
 <title>Casiopea · Estimulación y Accesibilidad · Alcorcón</title>
 <meta name="description" content="Centro de terapias y atención integral en Alcorcón (Madrid): logopedia, atención temprana, terapia ocupacional, psicología infantil y adultos, e interpretación en Lengua de Signos.">
 <meta property="og:title" content="Casiopea · Estimulación y Accesibilidad">
@@ -53,18 +55,15 @@ a{color:inherit;text-decoration:none}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.05) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 
 /* ---------- Loader ---------- */
-.loader{position:fixed;inset:0;z-index:300;background:var(--night);display:grid;place-items:center}
-.loader svg{width:min(280px,60vw)}
-.loader-logo{position:absolute;bottom:12vh;left:50%;width:110px;height:110px;margin-left:-55px;border-radius:50%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-.loader p{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 
 /* ---------- Nav ---------- */
 .nav{position:fixed;top:16px;left:0;right:0;z-index:100;display:flex;justify-content:center;pointer-events:none}
 .nav-in{pointer-events:auto;display:flex;align-items:center;gap:26px;padding:9px 9px 9px 20px;color:#fff;background:rgba(15,16,41,.45)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
 .brand img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.nav-links{display:flex;gap:22px;font-size:.9rem}
-.nav-links a{opacity:.8;transition:opacity .2s}.nav-links a:hover{opacity:1}
+.nav-links{display:flex;gap:4px;font-size:.9rem}
+.nav-links a{opacity:.75;padding:7px 13px;border-radius:99px;transition:opacity .25s,background .25s,color .25s}.nav-links a:hover{opacity:1}
+.nav-links a.active{opacity:1;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)} /* sección en la que estás */
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
 .btn-peach{background:var(--peach);color:var(--night)}
@@ -338,12 +337,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 <div class="sky" aria-hidden="true"><div class="sky-night"></div><div class="sun"></div></div>
 <div class="glow" aria-hidden="true"></div>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <svg viewBox="0 0 400 220"><path id="lpath" d="M47 15 L120.5 105 L198.1 96.7 L264 204.9 L352.8 121.4" stroke="#ffb996" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <g><image class="lstar" href="img/star.png" x="32.6" y="0.6" width="28.8" height="28.8"/><image class="lstar" href="img/star.png" x="108.5" y="93" width="24" height="24"/><image class="lstar" href="img/star.png" x="178.9" y="77.5" width="38.4" height="38.4"/><image class="lstar" href="img/star.png" x="252" y="192.9" width="24" height="24"/><image class="lstar" href="img/star.png" x="336" y="104.6" width="33.6" height="33.6"/></g></svg>
-  <img class="loader-logo" src="img/logo.webp" alt="" width="110" height="110">
-</div>
-
 <header class="nav" id="nav">
   <div class="nav-in glass">
     <a href="#inicio" class="brand" aria-label="Casiopea, inicio"><img src="img/logo.webp" alt="" width="34" height="34">Casiopea</a>
@@ -605,6 +598,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const nav=$('#nav'),mb=$('#menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 
+/* ---- Menú: se ilumina la sección en la que estás ---- */
+const navMap=$$('#navlinks a').map(a=>[a,document.querySelector(a.getAttribute('href'))]);
+function markNav(){const mid=innerHeight*.45;let cur=null;
+  for(const [a,sec] of navMap){const box=(sec.parentElement.classList.contains('pin-spacer')?sec.parentElement:sec).getBoundingClientRect();
+    if(box.top<=mid&&box.bottom>mid)cur=a}
+  navMap.forEach(([a])=>{a.classList.toggle('active',a===cur);a.toggleAttribute('aria-current',a===cur)})}
+addEventListener('scroll',markNav,{passive:true});addEventListener('resize',markNav);markNav();
+
 /* ---- Contact form → mailto ---- */
 $('#form').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
   const body=`Nombre: ${d.get('nombre')}\nTeléfono: ${d.get('tel')||'-'}\nCorreo: ${d.get('email')}\nServicio: ${d.get('servicio')}\n\n${d.get('msg')||''}`;
@@ -623,7 +624,7 @@ function frame(t){cx.clearRect(0,0,W,H);
 size();addEventListener('resize',size);requestAnimationFrame(frame);
 
 /* ---- Fallback without animation ---- */
-function staticMode(){document.documentElement.classList.add('static');$('#loader').remove();
+function staticMode(){document.documentElement.classList.add('static');
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')}))}
 if(reduce||!window.gsap){staticMode()}else{story()}
 
@@ -635,28 +636,14 @@ const TEST=/[?&]test/.test(location.search);
 const lenis=new Lenis({lerp:.09,smoothWheel:true});
 lenis.on('scroll',ScrollTrigger.update);
 gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-lenis.stop();
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;e.preventDefault();nav.classList.remove('open');mb.setAttribute('aria-expanded',false);lenis.scrollTo(id==='#inicio'?0:id,{duration:1.6})}));
 
 /* Cursor glow */
 const glow=$('.glow');const gx=gsap.quickTo(glow,'x',{duration:.6,ease:'power3'}),gy=gsap.quickTo(glow,'y',{duration:.6,ease:'power3'});
 addEventListener('pointermove',e=>{gx(e.clientX);gy(e.clientY)});
 
-/* ---- Loader: the constellation draws itself ---- */
-const lp=$('#lpath'),len=lp.getTotalLength();
-gsap.set(lp,{strokeDasharray:len,strokeDashoffset:len});
+/* Sin pantalla de carga: al entrar ya estás en el inicio */
 const heroSplit=SplitText.create('#heroTitle',{type:'words,chars',mask:'words'});
-const intro=gsap.timeline({onComplete:()=>lenis.start()});
-intro.from('#loader .lstar',{scale:0,transformOrigin:'center',transformBox:'fill-box',stagger:.12,duration:.5,ease:'back.out(3)'})
-  .to(lp,{strokeDashoffset:0,duration:.9,ease:'power2.inOut'},'-=.3')
-  .from('.loader-logo',{scale:0,opacity:0,duration:.6,ease:'back.out(2)'},'-=.5')
-  .to('#loader',{clipPath:'circle(0% at 50% 50%)',duration:1,ease:'expo.inOut'},'+=.15')
-  .set('#loader',{display:'none'})
-  .from('.hero-img',{scale:1.35,duration:2.2,ease:'expo.out'},'-=.9')
-  .from('.eyebrow',{y:20,opacity:0,duration:.8,ease:'power3.out'},'-=1.8')
-  .from(heroSplit.chars,{yPercent:110,duration:1,stagger:.018,ease:'expo.out'},'-=1.6')
-  .from(['.hero .lead','.hero-ctas','.scroll-cue'],{y:24,opacity:0,stagger:.1,duration:.9,ease:'power3.out'},'-=1');
-gsap.set('#loader',{clipPath:'circle(100% at 50% 50%)'});
 
 /* ---- I · HERO: zoom into the sky, Casiopea lights up ---- */
 const cpath=$('.cpath'),clen=cpath.getTotalLength();

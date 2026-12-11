@@ -15,7 +15,7 @@
 - `../entregables/trios_lobbies.png` — lobbies de trío Territorio Salvaje y Estadio Nocturno
 - `../entregables/umbra_bola.png` — primer plano de la bola de sombra de Umbra
 - `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
-- `../casiopea-web/` — web de Casiopea (scroll que cuenta una historia), publicada en casiopea-alcorcon.vercel.app; capturas en `../entregables/casiopea_*.png`
+- `../casiopea-web/` — web de Casiopea: `index.html` (ordenador, scrollytelling) y `movil.html` (móvil, ≤900px redirige). casiopea-alcorcon.vercel.app; capturas en `../entregables/casiopea_*.png`
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen
