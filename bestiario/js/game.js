@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210q';
-import { FICHA } from './fichas.js?v=20261210q';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210q';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210r';
+import { FICHA } from './fichas.js?v=20261210r';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210r';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -616,7 +616,7 @@ const SKINS = {
 const SAVE_KEY = 'bdb_progreso_v1';
 const RESET_ID = 'r3';   // reinicio de todas las cuentas (3º, 5-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
 // CUENTAS DE DESARROLLO (por su código): no se reinician, lo tienen todo y en Ajustes pueden pasar a «modo normal» para probar
-const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ'];
+const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ', 'G9CYCJPL', '2VQ9YRL9'];
 const DEV_NAMES = ['pro 777 grv'];   // también por nombre: al pasar las cuentas a otro almacén cada una recibió un código nuevo y el de desarrollo ya no coincidía
 const devKey = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const devAccOf = a => !!a && (DEV_CODES.includes(a.code) || DEV_NAMES.includes(devKey(a.name)));
