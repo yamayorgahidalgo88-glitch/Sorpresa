@@ -797,7 +797,13 @@ function buildGloop() {
   b.animate = (rig, t, st) => {
     const g = rig.g, w = st.walk, sn = Math.sin(rig.walkT * 10);
     let pR = Math.sin(t * 1.5) * 0.05, pL = 0, twist = 0, lean = 0, bob = Math.abs(sn) * 0.035 * w, hot = 0;
-    if (st.atk >= 0) { const a = st.atk; pR = kf(a, [[0, 0], [0.22, 0.8], [0.4, -1.7], [0.6, -1.45], [1, 0]]); twist = kf(a, [[0, 0], [0.22, 0.5], [0.4, -0.55], [1, 0]]); lean = kf(a, [[0, 0], [0.4, 0.28], [1, 0]]); hot = kf(a, [[0.1, 0], [0.4, 1], [0.9, 0]]); }
+    let hotL = 0;
+    if (st.atk >= 0) {   // puñetazos alternando puño derecho / izquierdo; el cargado (quinto) brilla en verde
+      const a = st.atk, left = rig.side === 1, k = left ? -1 : 1, pa = kf(a, [[0, 0], [0.22, 0.8], [0.4, -1.7], [0.6, -1.45], [1, 0]]);
+      if (left) pL = pa; else pR = pa;
+      twist = k * kf(a, [[0, 0], [0.22, 0.5], [0.4, -0.55], [1, 0]]); lean = kf(a, [[0, 0], [0.4, 0.28], [1, 0]]);
+      hot = kf(a, [[0.1, 0], [0.4, 1], [0.9, 0]]) * (rig.charged ? 1.7 : 1); if (left) { hotL = hot; hot = 0; }
+    }
     if (st.sup >= 0) { const a = st.sup; pR = pL = kf(a, [[0, 0], [0.3, 0.7], [0.48, -1.65], [0.8, -1.5], [1, 0]]); lean = kf(a, [[0, 0], [0.3, -0.15], [0.48, 0.4], [1, 0]]); hot = kf(a, [[0, 0], [0.3, 1], [0.8, 1], [1, 0]]) * 1.4; }
     if (st.cheer > 0) { pR = pL = -2.7 + Math.sin(t * 12) * 0.2; bob += Math.abs(Math.sin(t * 8)) * 0.09; }
     g.all.position.y = bob;
@@ -807,8 +813,8 @@ function buildGloop() {
     g.blob.scale.set(1 + Math.sin(t * 2.6) * 0.05, 1 - Math.sin(t * 2.6) * 0.06, 1); g.blob.rotation.y = Math.sin(t * 0.9) * 0.4 - twist;
     const pulse = 0.5 + 0.5 * Math.sin(t * 3);
     rig.sp.fistR.material.opacity = 0.15 + 0.1 * pulse + 0.7 * Math.min(1, hot);
-    rig.sp.fistL.material.opacity = 0.15 + 0.1 * pulse + (st.sup >= 0 ? 0.7 * Math.min(1, hot) : 0);
-    rig.sp.fistR.scale.setScalar(0.45 + 0.35 * Math.min(1.4, hot)); rig.sp.fistL.scale.setScalar(0.45 + (st.sup >= 0 ? 0.35 * Math.min(1.4, hot) : 0));
+    rig.sp.fistL.material.opacity = 0.15 + 0.1 * pulse + (st.sup >= 0 ? 0.7 * Math.min(1, hot) : 0.7 * Math.min(1, hotL));
+    rig.sp.fistR.scale.setScalar(0.45 + 0.35 * Math.min(1.4, hot)); rig.sp.fistL.scale.setScalar(0.45 + (st.sup >= 0 ? 0.35 * Math.min(1.4, hot) : 0.35 * Math.min(1.4, hotL)));
     rig.sp.dome.material.opacity = 0.2 + 0.08 * pulse + 0.2 * Math.min(1, hot);
   };
   return b.bake();

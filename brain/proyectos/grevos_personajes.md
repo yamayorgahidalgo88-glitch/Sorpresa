@@ -41,12 +41,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: No vuelve a atacar hasta que vuelve el hueso. Al que está en la casilla del final el hueso lo golpea dos veces (ida y vuelta).
 - Por qué la valoración: Poca vida (500) y daño bajo (unos 44 por segundo); el reno tarda en salir (6 impactos) y tiene 150 de vida.
 
-## Aly — coste 4, vida 650, valoración: Normal
-- Básico: daño 55, alcance 1 casilla (cuerpo a cuerpo), recarga 1 s
-- Súper: daño 75, alcance Cualquier distancia (trae al rival con menos vida a su lado), recarga 5 golpes
-- Habilidad: No; alcance — (no tiene)
-- Niveles: N1 Desbloquea el súper: trae a su lado al rival con menos vida y le da un puñetazo de daño medio-alto. | N2 Los básicos pasan a hacer daño medio-alto. | N3 El portal quita además un 10 % de la vida del rival antes del golpe.
-- Por qué la valoración: Daño y vida correctos, pero cuesta 4; su súper es más útil que fuerte.
+## Aly — coste 4, vida 800, valoración: Normal
+- Básico: puñetazo, daño 75, alcance 1 casilla (vertical/horizontal), recarga 1 s
+- Súper: Abducción, daño 60 en área (1 casilla de radio, 0,5 s tras marcarse), se teletransporta junto al rival con menos vida (si no hay hueco, empuja a quien ocupe una casilla de alrededor), recarga 5 golpes
+- Niveles: N1 Desbloquea el súper. | N2 Cada 5º puñetazo (puño verde) hace 90. | N3 El súper quema al rival con menos vida 4 s (30/s).
+- Antes: vida 650, básico 55 (≈75 en N2), súper puñetazo 75 trayendo al rival, N3 −10 % vida.
 
 ## Mory — coste 4, vida 850, valoración: Normal
 - Básico: daño 70, alcance 4 casillas hacia delante en línea recta (sin diagonal), recarga 1.5 s

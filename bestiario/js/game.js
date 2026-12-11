@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210p';
-import { FICHA } from './fichas.js?v=20261210p';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210p';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210q';
+import { FICHA } from './fichas.js?v=20261210q';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210q';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -33,10 +33,10 @@ const CHARS = {
     abilName: 'Reno fantasma', desc: 'Súper (se carga con 6 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 150 de vida y hace 30 de daño cada 0,4 segundos.',
     lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos.', 'El súper se carga con 5 impactos.', 'El súper se carga con 4 impactos e invoca 2 renos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  gloop: { name: 'Aly', cost: 4, role: 'Asesino', color: '#7fbf1f', hp: 650, atk: 55, range: 1, as: 1.0, ms: 0.65, abil: 'super', charge: 5, sheet: true,
-    atkName: 'Puñetazo radiactivo', atkDesc: 'golpea al enemigo de la casilla de al lado. Daño medio.',
-    abilName: 'Portal radiactivo', desc: 'Súper (se carga con 5 básicos): teletransporta a su lado al rival con menos vida y le asesta un puñetazo radiactivo de daño medio-alto.',
-    lv: ['Desbloquea el súper: trae a su lado al rival con menos vida y le da un puñetazo de daño medio-alto.', 'Los básicos pasan a hacer daño medio-alto.', 'El portal quita además un 10% de la vida del rival antes del golpe.'],
+  gloop: { name: 'Aly', cost: 4, role: 'Asesino', color: '#7fbf1f', hp: 800, atk: 75, range: 1, as: 1.0, ms: 0.65, abil: 'super', charge: 5, sheet: true,
+    atkName: 'Puñetazo radiactivo', atkDesc: 'golpea con el puño al enemigo de la casilla de al lado (arriba, abajo, izquierda o derecha), alternando los dos puños. Daño medio-alto.',
+    abilName: 'Abducción', desc: 'Súper (se carga con 5 básicos): se teletransporta junto al rival con menos vida (en una casilla libre de alrededor; si no hay ninguna, empuja a quien la ocupe). Allí se marca un halo de luz verde de 1 casilla de radio que, en 0,5 segundos, hace daño medio a todos los rivales dentro.',
+    lv: ['Desbloquea el súper: Abducción, con halo de luz verde que hace daño en 1 casilla de radio.', 'Cada quinto puñetazo se carga (el puño se pone verde) y hace daño alto.', 'El súper además quema al rival con menos vida durante 4 segundos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   tanko: { name: 'Mory', cost: 4, role: 'Artillero', color: '#7d86c8', hp: 850, atk: 70, range: 4, fwd: true, as: 1.5, ms: 0.9, abil: 'clash', sheet: true,
     atkName: 'Cañonazo', atkDesc: 'dispara una bala de cañón hacia delante en línea recta (nunca en diagonal), hasta 4 casillas. Daño alto. No atraviesa.',
@@ -517,7 +517,7 @@ function stageRender(dt) {
     }
   } else if (VW) {
     if (ST.mode === 'profile' && G.screen === 'user' && $('#pf3d') && !$('#pf3d').contains(renderer.domElement)) stageMount('profile');   // por si el lienzo se ha perdido
-    const r = rigs[VW.t]; if (!r) return; fitStage(r, VW.t); const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
+    const r = rigs[VW.t]; if (!r) return; fitStage(r, VW.t); r.pv.visible = !!FIT[VW.t];   /* oculto hasta medir el modelo: así no se ve un instante en grande */ const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
     camera.position.set(0, 0.68 + Math.sin(p) * dist, Math.cos(p) * dist); camera.lookAt(0, 0.68, 0);
     r.pv.rotation.set(0, VW.yaw * Math.PI / 180, 0);
     if (VW.anim === 'attack' || VW.anim === 'super') { VW.loop -= dt; if (VW.loop <= 0) { r.rig.play(VW.anim); if (VW.anim === 'attack' && r.rig.tongueTo) setTimeout(() => r.rig.tongueTo(null), 60); VW.loop = 1.35; } }
@@ -617,6 +617,9 @@ const SAVE_KEY = 'bdb_progreso_v1';
 const RESET_ID = 'r3';   // reinicio de todas las cuentas (3º, 5-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
 // CUENTAS DE DESARROLLO (por su código): no se reinician, lo tienen todo y en Ajustes pueden pasar a «modo normal» para probar
 const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ'];
+const DEV_NAMES = ['pro 777 grv'];   // también por nombre: al pasar las cuentas a otro almacén cada una recibió un código nuevo y el de desarrollo ya no coincidía
+const devKey = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const devAccOf = a => !!a && (DEV_CODES.includes(a.code) || DEV_NAMES.includes(devKey(a.name)));
 const NORMAL_RESET = 'n3';   // modo normal = otra cuenta distinta (código, nombre, perfil y amigos propios)
 const DEV_SAVE_KEY = 'bdb_dev_guardado', NORMAL_SAVE_KEY = 'bdb_normal_guardado';   // subir para reiniciar el «Modo normal» de las cuentas de desarrollo
 function freshProg() {
@@ -627,12 +630,12 @@ function freshProg() {
 const PROG = (() => {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY));
     if (s && s.chars && s.devNormal && s.nr !== NORMAL_RESET) {   // modo normal antiguo (compartía la cuenta de desarrollo): se guarda la de desarrollo aparte y el modo normal empieza de cero, sin cuenta
-      if (s.account && DEV_CODES.includes(s.account.code)) localStorage.setItem(DEV_SAVE_KEY, JSON.stringify({ ...s, devNormal: false, epoch: RESET_ID }));
+      if (devAccOf(s.account)) localStorage.setItem(DEV_SAVE_KEY, JSON.stringify({ ...s, devNormal: false, epoch: RESET_ID }));
       localStorage.removeItem(NORMAL_SAVE_KEY);
       const f = { ...freshProg(), devNormal: true, nr: NORMAL_RESET }; localStorage.setItem(SAVE_KEY, JSON.stringify(f)); return f;
     }
     if (s && s.chars && s.epoch === RESET_ID) return s;
-    if (s && s.chars && s.account && DEV_CODES.includes(s.account.code)) { s.epoch = RESET_ID; return s; }   // las de desarrollo se conservan
+    if (s && s.chars && devAccOf(s.account)) { s.epoch = RESET_ID; return s; }   // las de desarrollo se conservan
   } catch (e) { }   // progreso de antes del reinicio: se descarta
   // cuenta nueva: empieza con 6 personajes al azar (se descubren en el escenario de los focos); el resto se desbloquean jugando
   return freshProg();
@@ -948,7 +951,7 @@ $('#dkSelect').onclick = () => {
    PERFIL
    ========================================================= */
 /* ---------- Perfil: foto, marco, maestría, fondo, favorito, rachas, clan y copas ---------- */
-const isDevAcc = () => !!PROG.account && DEV_CODES.includes(PROG.account.code);   // (el código se actualiza desde el servidor al conectar)
+const isDevAcc = () => devAccOf(PROG.account);   // (el código se actualiza desde el servidor al conectar)
 // lobbies de trío: se desbloquean con los 3 personajes del trío (trío completo) a nivel 9 de maestría; índice del trío en TRIOS
 const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, estadio: 3, t_visitantes: 5, t_piedra: 4, t_selva: 6, t_circo: 7, t_circuito: 12, t_profundidades: 8, t_ecos: 9, t_fogon: 10, t_engranajes: 11 };
 const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // las lobbies de trío (Territorio Salvaje, Estadio Nocturno) se quitaron de momento
@@ -1136,8 +1139,6 @@ function syncProfile() {   // sube tu perfil público (lo ven tus amigos); agrup
   _syncT = setTimeout(() => { const p = JSON.stringify(myProfile()); if (p === _lastSync) return; api('save', { profile: myProfile() }).then(() => { _lastSync = p; }).catch(() => { }); }, 1500);
 }
 // CUENTAS DE DESARROLLO: todo al máximo (todos los personajes a nivel 10, monedas y cartas de sobra, todas las skins)
-const DEV_NAMES = [];   // (antes 'pro 777 g'; quitada a petición del usuario el 2-12-2026)
-const devKey = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 // REGALOS a una cuenta concreta (por su código): se entregan una sola vez, al abrir el juego con esa cuenta
 const GIFTS = [
 ];
@@ -3278,7 +3279,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -3693,7 +3694,7 @@ function drawFrozen() {
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
   }
 }
-const basicDmg = u => u.atk * ((u.type === 'gloop' || u.type === 'bolab') && u.level >= 2 ? 1.36 : 1);
+const basicDmg = u => u.atk * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
 // carga del súper por número de básicos / impactos
 function charge(u, n = 1) {
   if (!u.def.charge || !u.alive || u.glow) return;
@@ -4043,6 +4044,7 @@ function attack(u, t) {
   if (u.type === 'umbra') return umbraAtk(u, t);
   if (u.range <= 1 || u.def.melee) {
     u.lunge = .42; u.lungeAmp = 0;
+    if (u.type === 'gloop') { u.punchN = (u.punchN || 0) + 1; u.charged = u.level >= 2 && u.punchN % 5 === 0; u.rig.side = u.punchN % 2; u.rig.charged = u.charged; if (u.charged) { floatText(u, '¡Puño cargado!', 'sup'); burstAt(u.gx, u.gy, .6, '#b6ff2e', 10, { spd: 1.4, up: 1.6, glow: true }); } }
     if (u.type === 'peipo') { sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: .14 })); schedule(.16, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: .14, flip: 1 })); }
     if (u.type === 'bushi') { sfx.slash(); schedule(.15, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '93,255,176', dur: .24 })); }
     if (u.type === 'bolab' && u.level >= 2) { if (u.rig.tongueTo) schedule(.06, () => u.alive && u.rig.tongueTo(() => t.rig.root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .25, 0)))); else schedule(.1, () => u.alive && sim.beams.push({ ax: u.gx, ay: u.gy, bx: t.gx, by: t.gy, h: .42, color: '255,110,150', w: .16, t: 0, dur: .2 })); }
@@ -4097,20 +4099,36 @@ function doSuper(u, t, cp = null) {
       sfx.boom();
     });
   } else if (T === 'gloop') {
-    // trae a su lado al rival con menos vida y le da un puñetazo
-    const v = enemiesOf(u).sort((a, b) => a.hp - b.hp)[0] || t; let tgt = v;
-    const portal = (gx, gy) => { vfx({ kind: 'portal', gx, gy, color: '182,255,46', dur: .9 }); burstAt(gx, gy, .5, '#b6ff2e', 18, { spd: 2.2, up: 1.5, glow: true }); };
-    if (cheb(u, v) > 1 || v.move) {
-      const opts = [];
-      for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) { const c = u.c + dc, r = u.r + dr; if ((dc || dr) && c >= 0 && c < COLS && r >= 0 && r < ROWS && !occ.has(key(c, r))) opts.push({ c, r }); }
-      if (opts.length) {
-        const fw = u.team === 'p' ? 1 : -1, s = opts.sort((a, b) => ((b.r - u.r) * fw - Math.abs(b.c - u.c) * .5) - ((a.r - u.r) * fw - Math.abs(a.c - u.c) * .5))[0];
-        portal(v.gx, v.gy); vfx({ kind: 'link', ax: v.gx, ay: v.gy, bx: s.c + .5, by: s.r + .5, color: '182,255,46', dur: .45 }); v.move = null; setOcc(v, s.c, s.r); v.c = s.c; v.r = s.r; v.gx = s.c + .5; v.gy = s.r + .5; v.pop = .0001; portal(v.gx, v.gy);
-      } else if (cheb(u, v) > 1) tgt = t;
-    } else portal(v.gx, v.gy);
-    if (tgt === v && L >= 3) damage(v, v.maxHp * .1 * P, u, 'sup');
-    u.faceT = tgt; u.lunge = .7; u.lungeAmp = .25;
-    schedule(.42, () => { if (!u.alive) return; damage(tgt, A * 1.36, u, 'big'); vfx({ kind: 'star', gx: tgt.gx, gy: tgt.gy, h: .55, color: '182,255,46', r: 1.3, dur: .4 }); burstAt(tgt.gx, tgt.gy, .5, '#b6ff2e', 22, { spd: 3, up: 1.8, glow: true }); sfx.boom(); shake = Math.max(shake, 7); });
+    // Abducción: se teletransporta junto al rival con menos vida y marca un halo verde (1 casilla de radio) que en 0,5 s hace daño
+    const v = enemiesOf(u).sort((a, b) => a.hp - b.hp || a.id - b.id)[0] || t; if (!v) return;
+    const portal = (gx, gy, s = 1, dur = .9) => { vfx({ kind: 'portal', gx, gy, color: '182,255,46', dur, s }); burstAt(gx, gy, .5, '#b6ff2e', 18, { spd: 2.2, up: 1.5, glow: true }); };
+    const inb = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS;
+    const around = (c, r) => { const o = []; for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) if ((dc || dr) && inb(c + dc, r + dr)) o.push({ c: c + dc, r: r + dr }); return o; };
+    const place = (w, c, r) => { w.move = null; setOcc(w, c, r); w.c = c; w.r = r; w.gx = c + .5; w.gy = r + .5; w.pop = .0001; };
+    const vc = v.c, vr = v.r;
+    if (cheb(u, v) > 1) {   // si ya está pegada al rival, no se mueve
+      const nb = around(vc, vr), dist = o => Math.max(Math.abs(o.c - u.c), Math.abs(o.r - u.r));
+      const free = nb.filter(o => !occ.has(key(o.c, o.r))).sort((a, b) => dist(a) - dist(b));
+      let dest = free[0];
+      if (!dest) {   // ninguna libre: aparece en una de las de alrededor y empuja a quien esté allí a un lado o hacia atrás
+        for (const o of nb.filter(o => occ.get(key(o.c, o.r)) !== u).sort((a, b) => dist(a) - dist(b))) {
+          const w = occ.get(key(o.c, o.r)); if (!w) continue;
+          const away = around(o.c, o.r).filter(q => !occ.has(key(q.c, q.r)) && (q.c !== vc || q.r !== vr)).sort((a, b) => Math.max(Math.abs(b.c - vc), Math.abs(b.r - vr)) - Math.max(Math.abs(a.c - vc), Math.abs(a.r - vr)))[0];
+          if (away) { place(w, away.c, away.r); floatText(w, '¡Empujado!', 'sup'); dest = o; break; }
+        }
+      }
+      if (dest) { portal(u.gx, u.gy, .8, .6); vfx({ kind: 'link', gx: u.gx, gy: u.gy, bx: dest.c + .5, by: dest.r + .5, color: '182,255,46', dur: .35 }); place(u, dest.c, dest.r); portal(u.gx, u.gy, .8, .6); }
+    }
+    u.faceT = v; u.lunge = .5; u.lungeAmp = .1;
+    portal(vc + .5, vr + .5, 1.7, .8);   // halo de luz verde: se va marcando y en 0,5 s hace el daño
+    const dmg = 60 * A / 75;
+    schedule(.5, () => {
+      if (!u.alive) return;
+      let any = false;
+      for (const w of enemiesOf(u)) if (Math.max(Math.abs(w.c - vc), Math.abs(w.r - vr)) <= 1) { damage(w, dmg, u, 'big'); any = true; burstAt(w.gx, w.gy, .5, '#b6ff2e', 12, { spd: 2.2, up: 1.8, glow: true }); }
+      if (any) { vfx({ kind: 'star', gx: vc + .5, gy: vr + .5, h: .3, color: '182,255,46', r: 1.6, dur: .4 }); sfx.boom(); shake = Math.max(shake, 6); }
+      if (L >= 3 && v.alive) fixBurn(u, v, 15, 0, 4);   // nivel 3: quema 4 s, 30 de daño por segundo (15 cada 0,5 s)
+    });
   } else if (T === 'pomona') {
     // onda sanadora dorada que sale de ella; cada aliado dentro del radio recibe el escudo cuando la onda le llega
     schedule(.22, () => {
@@ -4462,10 +4480,10 @@ function fixBounce(u, v, dmg, stun, left, hit, chg) {
   fixRocket(nx, v.gx, v.gy, 1.05, 1.05, 'morado', { arc: .7, dur: .32, done: w => fixBounce(u, w, dmg, stun, left - 1, hit, false) });
 }
 // quemadura del cohete azul: 2,5 s, 15 cada 0,5 s; no se acumula (se renueva). boom: al acabar explota (súper)
-function fixBurn(u, v, dmg, boom) {
+function fixBurn(u, v, dmg, boom, dur = 2.5) {
   const b = v.burn;
-  if (b) { b.t = 2.5; b.dmg = Math.max(b.dmg, dmg); b.boom = Math.max(b.boom, boom); b.src = u; return; }
-  v.burn = { t: 2.5, tick: .5, dmg, boom, src: u };
+  if (b) { b.t = Math.max(b.t, dur); b.dmg = Math.max(b.dmg, dmg); b.boom = Math.max(b.boom, boom); b.src = u; return; }
+  v.burn = { t: dur, tick: .5, dmg, boom, src: u };
   floatText(v, '¡Quemado!', 'sup');
 }
 function fixBurns(dt) {
@@ -5018,7 +5036,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
