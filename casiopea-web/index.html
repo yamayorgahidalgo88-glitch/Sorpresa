@@ -106,8 +106,8 @@ section{position:relative}
 .hero .lead{margin:0 auto}
 .hero-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
 .const-big{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;padding-top:60px}
-.const-big svg{width:min(1000px,92vw,calc((100vh - 200px)*1.667));overflow:visible} /* cabe entera bajo la barra de arriba */
-.const-big .label{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;fill:rgba(255,255,255,.85)}
+.const-big svg{width:min(1300px,94vw,calc((100vh - 170px)*2.167));overflow:visible} /* cabe entera bajo la barra de arriba */
+.const-big .label{font-family:"Instrument Serif",serif;font-style:italic;font-size:32px;fill:#fff;paint-order:stroke;stroke:rgba(15,16,41,.35);stroke-width:4px}
 .hero-after{pointer-events:none;position:absolute;z-index:3;left:0;right:0;bottom:12vh;text-align:center;padding:0 6vw;opacity:0}
 .hero-after p{font-size:clamp(1.4rem,3vw,2.6rem);line-height:1.15;letter-spacing:-.02em;max-width:24ch;margin:0 auto;font-weight:500}
 .hero-after .it{color:var(--peach)}
@@ -370,14 +370,14 @@ img[src*="signos"]{object-position:40% 20%}
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="const-big" aria-hidden="true">
-    <svg viewBox="0 0 1000 600">
+    <svg viewBox="0 0 1300 600">
       <defs><filter id="bloom" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-      <path class="cpath" d="M136 85 L311 299.2 L495.8 279.6 L652.6 537.2 L864 338.4" stroke="#ffe1cf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
-      <g class="cstar" data-i="0"><circle cx="136" cy="85" r="20" fill="#ffd88a" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="113" y="62" width="46" height="46"/><text class="label" x="136" y="43" text-anchor="middle">Logopedia</text></g>
-      <g class="cstar" data-i="1"><circle cx="311" cy="299.2" r="18" fill="#b9a7ff" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="290.5" y="278.7" width="41" height="41"/><text class="label" x="311" y="355.2" text-anchor="middle">Atención temprana</text></g>
-      <g class="cstar" data-i="2"><circle cx="495.8" cy="279.6" r="24" fill="#ffb996" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="468.3" y="252.1" width="55" height="55"/><text class="label" x="495.8" y="237.6" text-anchor="middle">Psicología</text></g>
-      <g class="cstar" data-i="3"><circle cx="652.6" cy="537.2" r="18" fill="#a8e0cf" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="632.1" y="516.7" width="41" height="41"/><text class="label" x="652.6" y="593.2" text-anchor="middle">Terapia ocupacional</text></g>
-      <g class="cstar" data-i="4"><circle cx="864" cy="338.4" r="22" fill="#ffd9e4" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="838.5" y="312.9" width="51" height="51"/><text class="label" x="864" y="296.4" text-anchor="middle">Lengua de Signos</text></g>
+      <path class="cpath" d="M176.8 85 L404.3 299.2 L644.5 279.6 L848.4 537.2 L1123.2 338.4" stroke="#ffe1cf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+      <g class="cstar" data-i="0"><circle cx="176.8" cy="85" r="20" fill="#ffd88a" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="149.2" y="57.4" width="55.2" height="55.2"/><text class="label" x="176.8" y="35" text-anchor="middle">Logopedia</text></g>
+      <g class="cstar" data-i="1"><circle cx="404.3" cy="299.2" r="18" fill="#b9a7ff" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="379.7" y="274.6" width="49.2" height="49.2"/><text class="label" x="404.3" y="358" text-anchor="middle">Atención temprana</text></g>
+      <g class="cstar" data-i="2"><circle cx="644.5" cy="279.6" r="24" fill="#ffb996" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="611.5" y="246.6" width="66" height="66"/><text class="label" x="644.5" y="228" text-anchor="middle">Psicología</text></g>
+      <g class="cstar" data-i="3"><circle cx="848.4" cy="537.2" r="18" fill="#a8e0cf" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="823.8" y="512.6" width="49.2" height="49.2"/><text class="label" x="848.4" y="593.2" text-anchor="middle">Terapia ocupacional</text></g>
+      <g class="cstar" data-i="4"><circle cx="1123.2" cy="338.4" r="22" fill="#ffd9e4" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="1092.6" y="307.8" width="61.2" height="61.2"/><text class="label" x="1123.2" y="287" text-anchor="middle">Lengua de Signos</text></g>
     </svg>
   </div>
   <div class="hero-copy">
