@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- Common ---------- */
 section{position:relative}
-.chapter{font-size:.75rem;text-transform:uppercase;letter-spacing:.28em;font-weight:600;display:inline-flex;align-items:center;gap:12px;opacity:.75}
+.chapter{font-size:.82rem;text-transform:uppercase;letter-spacing:.28em;font-weight:600;display:inline-flex;align-items:center;gap:12px;opacity:.75}
 .chapter svg{width:14px;height:14px;color:var(--peach)}
 .h-xl{font-size:clamp(3rem,9vw,8.6rem);line-height:.92;letter-spacing:-.05em;font-weight:500}
 .h-l{font-size:clamp(2.4rem,6vw,5.4rem);line-height:.95;letter-spacing:-.045em;font-weight:500}
@@ -106,7 +106,7 @@ section{position:relative}
 .const-big{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
 .const-big svg{width:min(1000px,92vw);overflow:visible}
 .const-big .label{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;fill:rgba(255,255,255,.85)}
-.hero-after{position:absolute;z-index:3;left:0;right:0;bottom:12vh;text-align:center;padding:0 6vw;opacity:0}
+.hero-after{pointer-events:none;position:absolute;z-index:3;left:0;right:0;bottom:12vh;text-align:center;padding:0 6vw;opacity:0}
 .hero-after p{font-size:clamp(1.4rem,3vw,2.6rem);line-height:1.15;letter-spacing:-.02em;max-width:24ch;margin:0 auto;font-weight:500}
 .hero-after .it{color:var(--peach)}
 .scroll-cue{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.7}
@@ -137,9 +137,9 @@ section{position:relative}
 .hz-head h2 .it{color:var(--lav)}
 .hz-count{font-family:"Instrument Serif",serif;font-size:clamp(3rem,7vw,6rem);line-height:1;opacity:.9}
 .hz-count small{font-size:.35em;opacity:.5}
-.track{display:flex;gap:22px;padding-left:5vw;width:max-content;will-change:transform}
+.track{display:flex;gap:22px;padding-left:max(5vw,calc(50vw - 210px));width:max-content;will-change:transform}
 .card{width:min(420px,78vw);height:min(56vh,480px);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;position:relative;overflow:hidden;flex:none;color:var(--ink)}
-.card .n{font-family:"Instrument Serif",serif;font-style:italic;font-size:1.3rem;opacity:.5}
+.card .n{font-family:"Instrument Serif",serif;font-style:italic;font-size:1.3rem;opacity:.7}
 .card .ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.55);margin:18px 0 auto}
 .card .ico svg{width:28px;height:28px}
 .card h3{font-size:clamp(1.6rem,2.4vw,2.1rem);letter-spacing:-.03em;font-weight:600;line-height:1.05;margin-bottom:10px}
@@ -147,7 +147,7 @@ section{position:relative}
 .card.photo{color:#fff;padding:0}
 .card.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card.photo .in{position:relative;z-index:1;margin-top:auto;padding:28px;background:linear-gradient(transparent,rgba(15,16,41,.85))}
-.card .orbit{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1.5px dashed rgba(37,35,63,.18)}
+.card .orbit{pointer-events:none;position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1.5px dashed rgba(37,35,63,.18)}
 .c1{background:var(--peach-soft)}.c2{background:var(--lav-soft)}.c3{background:#fff2d1}.c4{background:#dcf3ea}.c5{background:#ffd9e4}.c6{background:#e3ecff}
 .card.cta{background:linear-gradient(135deg,var(--violet),var(--coral));color:#fff;justify-content:center}
 .card.cta h3{font-size:clamp(2rem,3vw,2.8rem)}
@@ -162,12 +162,13 @@ section{position:relative}
 .ton-copy{position:relative;z-index:3;text-align:center;padding:0 6vw}
 .ton-copy h2{margin:16px 0 18px}
 .ton-copy h2 .it{color:var(--peach-soft)}
-.ton-copy .lead{margin:0 auto}
+.ton-copy .lead{margin:0 auto;text-shadow:0 2px 14px rgba(15,16,41,.85)}
+.ton-copy h2{text-shadow:0 2px 20px rgba(15,16,41,.6)}
 .ton-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
 .ton-tags span{padding:10px 18px;font-size:.9rem}
 .notes{position:absolute;inset:0;z-index:2;pointer-events:none}
 .notes svg{position:absolute;width:clamp(30px,4vw,60px)}
-.ton-title-out{position:absolute;z-index:2;inset:0;display:grid;place-items:center;pointer-events:none}
+.ton-title-out{pointer-events:none;position:absolute;z-index:2;inset:0;display:grid;place-items:center;pointer-events:none}
 .ton-title-out span{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(4rem,14vw,14rem);line-height:.9;letter-spacing:-.03em;color:#fff;white-space:nowrap}
 
 /* ---------- 6 · Signos ---------- */
@@ -201,7 +202,7 @@ section{position:relative}
 .room .before{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;z-index:2;pointer-events:none}
 .room .before span{font-size:clamp(2.2rem,6vw,5.6rem);letter-spacing:-.04em;font-weight:500;line-height:1}
 .room .before .it{color:var(--peach-soft)}
-.room .after{position:absolute;left:0;right:0;bottom:10vh;z-index:3;text-align:center;opacity:0;padding:0 6vw}
+.room .after{pointer-events:none;position:absolute;left:0;right:0;bottom:10vh;z-index:3;text-align:center;opacity:0;padding:0 6vw}
 .room .after h2{font-size:clamp(2.4rem,5.6vw,5rem);line-height:1;letter-spacing:-.04em;font-weight:500}
 .room .after .it{color:var(--peach-soft)}
 
@@ -223,7 +224,7 @@ section{position:relative}
 .tcard h3{font-size:1.3rem;font-weight:600;letter-spacing:-.01em;margin:14px 0 6px}
 .tcard p{color:var(--muted)}
 .day h2 .it{color:var(--violet)}
-.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.28em;color:var(--muted);font-weight:600}
+.kicker{font-size:.82rem;text-transform:uppercase;letter-spacing:.28em;color:var(--muted);font-weight:600}
 
 .faq{padding:6vh 0 14vh}
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw}
@@ -254,7 +255,7 @@ form select option{color:var(--ink)}
 form input:focus,form select:focus,form textarea:focus{border-color:var(--peach);background:rgba(255,255,255,.1)}
 form textarea{min-height:110px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.legal{font-size:.78rem;color:rgba(255,255,255,.5)}
+.legal{font-size:.82rem;color:rgba(255,255,255,.5)}
 .big-word{font-family:"Instrument Serif",serif;font-size:clamp(5rem,23vw,22rem);line-height:.78;letter-spacing:-.05em;text-align:center;color:var(--ink);opacity:.9;padding-top:6vh;user-select:none;overflow:hidden}
 .big-word span{display:inline-block}
 footer{color:var(--muted);padding:26px 0 40px;font-size:.9rem}
@@ -262,6 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 .wa{position:fixed;right:20px;bottom:20px;z-index:95;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);transition:transform .25s}
 .wa:hover{transform:scale(1.08)}
+.wa.away{transform:scale(0);pointer-events:none}
 
 /* ---------- Responsive ---------- */
 @media (max-width:980px){
@@ -280,6 +282,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .pstep h3{font-size:1.05rem;margin-bottom:2px}
   .pstep p{font-size:.85rem;line-height:1.4}
   .glow{display:none}
+  .ton-frame::after{background:linear-gradient(180deg,rgba(15,16,41,.6),rgba(15,16,41,.85))}
+  .room .before{flex-direction:column;justify-content:space-between;padding:13vh 0 10vh}
 }
 @media (max-width:620px){.row2{grid-template-columns:1fr}.hz-count{display:none}}
 
@@ -606,6 +610,7 @@ if(reduce||!window.gsap){staticMode()}else{story()}
 
 function story(){
 gsap.registerPlugin(ScrollTrigger,SplitText);
+const TEST=/[?&]test/.test(location.search);
 
 /* Smooth scroll (Lenis) synced to ScrollTrigger */
 const lenis=new Lenis({lerp:.09,smoothWheel:true});
@@ -637,39 +642,46 @@ gsap.set('#loader',{clipPath:'circle(100% at 50% 50%)'});
 const cpath=$('.cpath'),clen=cpath.getTotalLength();
 gsap.set(cpath,{strokeDasharray:clen,strokeDashoffset:clen});
 gsap.set('.cstar',{opacity:0,scale:0,transformOrigin:'center',transformBox:'fill-box'});
-const h=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=220%',scrub:1,pin:true}});
-h.to(heroSplit.chars,{yPercent:-120,opacity:0,stagger:.006,ease:'power2.in',duration:.35},0)
- .to(['.eyebrow','.hero .lead','.hero-ctas','.scroll-cue'],{y:-40,opacity:0,stagger:.03,duration:.25},0)
- .to('.hero-img',{scale:1.45,yPercent:6,duration:1,ease:'none'},0)
- .to('#stars',{scale:1.25,duration:1,ease:'none'},0)
- .to('.cstar',{opacity:1,scale:1,stagger:.1,duration:.18,ease:'back.out(2)'},.3)
- .to(cpath,{strokeDashoffset:0,duration:.55,ease:'none'},.32)
- .to('.hero-after',{opacity:1,y:0,duration:.2},.78)
- .fromTo('.const-big svg',{y:0},{y:-60,duration:.3},.72);
-gsap.set('.hero-after',{y:30});
+/* Timeline in "beats" (1 beat ≈ one screen of scroll). Every text gets a quiet hold
+   before anything else moves, and the closing text only appears once the
+   constellation has moved up out of its way. */
+const h=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:()=>'+='+innerHeight*4.4,scrub:TEST||1,pin:true,invalidateOnRefresh:true}});
+h.to({},{duration:.7})                                                        // read the cover
+ .to(heroSplit.chars,{yPercent:-120,opacity:0,stagger:.004,ease:'power2.in',duration:.35},.7)
+ .to(['.eyebrow','.hero .lead','.hero-ctas','.scroll-cue'],{y:-40,opacity:0,stagger:.03,duration:.3},.7)
+ .to('.hero-img',{scale:1.45,yPercent:6,duration:3.6,ease:'none'},0)
+ .to('#stars',{scale:1.25,duration:3.6,ease:'none'},0)
+ .to('.cstar',{opacity:1,scale:1,stagger:.16,duration:.2,ease:'back.out(2)'},1.05) // stars light up
+ .to(cpath,{strokeDashoffset:0,duration:.75,ease:'none'},1.1)
+ .to({},{duration:.5})                                                        // hold the full constellation
+ .to('.const-big',{y:()=>-innerHeight*(innerWidth<981?.16:.2),scale:.62,duration:.4,ease:'power2.inOut'})
+ .fromTo('.hero-after',{opacity:0,y:30},{opacity:1,y:0,duration:.25},'-=.1')
+ .to({},{duration:1});                                                        // read the closing line
 
 /* ---- Manifesto: words light up one by one ---- */
 const mSplit=SplitText.create('#manifesto',{type:'words'});
-gsap.to(mSplit.words,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.manifesto',start:'top 70%',end:'bottom 60%',scrub:true}});
+gsap.to(mSplit.words,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#manifesto',start:'top 80%',end:'center center',scrub:true}});
+ScrollTrigger.create({trigger:'#manifesto',start:'center center',end:()=>'+='+innerHeight*1.1,pin:'.manifesto',invalidateOnRefresh:true});
 
 /* ---- II · LA VOZ: the image opens from a star ---- */
 const vSplit=SplitText.create('#voiceTitle',{type:'words,chars',mask:'words'});
 const mq=gsap.matchMedia();
 mq.add({d:'(min-width: 981px)',m:'(max-width: 980px)'},ctx=>{
   const at=ctx.conditions.d?'72% 50%':'50% 30%';
-  const v=gsap.timeline({scrollTrigger:{trigger:'.voice',start:'top top',end:'+=180%',scrub:1,pin:true}});
+  const v=gsap.timeline({scrollTrigger:{trigger:'.voice',start:'top top',end:()=>'+='+innerHeight*3,scrub:TEST||1,pin:true,invalidateOnRefresh:true}});
   v.fromTo('.voice .bg',{clipPath:`circle(7% at ${at})`},{clipPath:`circle(150% at ${at})`,ease:'power2.in',duration:1},0)
    .fromTo('.voice .bg img',{scale:1.5},{scale:1,ease:'none',duration:1},0)
    .fromTo('.ring',{scale:1,opacity:1},{scale:9,opacity:0,duration:.6},0)
    .from('.voice .chapter',{y:30,opacity:0,duration:.15},.05)
    .from(vSplit.chars,{yPercent:110,stagger:.01,duration:.3,ease:'power3.out'},.1)
    .from('.voice .lead',{y:30,opacity:0,duration:.2},.4)
-   .from('.voice .chips span',{y:30,opacity:0,scale:.8,stagger:.04,duration:.15},.55);
+   .from('.voice .chips span',{y:30,opacity:0,scale:.8,stagger:.04,duration:.15},.55)
+   .to({},{duration:.9});                                                     // read
 
   /* ---- III · Horizontal services ---- */
   const track=$('#track');
   const dist=()=>track.scrollWidth-innerWidth;
-  const hz=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.hz',start:'top top',end:()=>'+='+dist(),scrub:1,pin:true,invalidateOnRefresh:true,
+  const hz=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.hz',start:'top top',end:()=>'+='+dist()*1.3,scrub:TEST||1,pin:true,invalidateOnRefresh:true,
     onUpdate:s=>{$('#hzNum').textContent=String(Math.min(9,1+Math.floor(s.progress*9))).padStart(2,'0');gsap.set('#hzBar',{scaleX:s.progress})}}});
   $$('.card').forEach(c=>{
     gsap.fromTo(c,{rotate:5,y:60,scale:.9},{rotate:0,y:0,scale:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hz,start:'left 100%',end:'left 55%',scrub:true}});
@@ -679,44 +691,46 @@ mq.add({d:'(min-width: 981px)',m:'(max-width: 980px)'},ctx=>{
 });
 
 /* ---- IV · Con Ton y Son: the window opens to the whole screen ---- */
-const tonT=gsap.timeline({scrollTrigger:{trigger:'.ton',start:'top top',end:'+=200%',scrub:1,pin:true}});
-tonT.fromTo('#tonFrame',{width:'34vw',height:'46vh',borderRadius:200},{width:'100vw',height:'100vh',borderRadius:0,ease:'power2.inOut',duration:.5},0)
-  .fromTo('#tonFrame img',{scale:1.4},{scale:1,duration:.5},0)
-  .fromTo('#tonBig',{scale:.6,opacity:1},{scale:2.4,opacity:0,duration:.4,ease:'power1.in'},0)
-  .from('.ton-copy > *',{y:50,opacity:0,stagger:.06,duration:.2},.45)
-  .to('.ton-copy',{y:-40,duration:.3},.8);
-$$('.notes svg').forEach((n,i)=>{tonT.fromTo(n,{y:200+i*40,rotate:-30,opacity:0},{y:-200-i*60,rotate:30,opacity:1,duration:1,ease:'none'},0)});
+const tonT=gsap.timeline({scrollTrigger:{trigger:'.ton',start:'top top',end:()=>'+='+innerHeight*3.2,scrub:TEST||1,pin:true,invalidateOnRefresh:true}});
+tonT.set('#tonFrame',{width:'34vw',height:'46vh',borderRadius:200},0)
+  .fromTo('#tonBig',{scale:.6,opacity:1},{scale:.6,opacity:1,duration:.35},0)        // read the title
+  .to('#tonFrame',{width:'100vw',height:'100vh',borderRadius:0,ease:'power2.inOut',duration:.55},.35)
+  .fromTo('#tonFrame img',{scale:1.4},{scale:1,duration:.55},.35)
+  .to('#tonBig',{scale:2.4,opacity:0,duration:.4,ease:'power1.in'},.35)
+  .from('.ton-copy > *',{y:50,opacity:0,stagger:.06,duration:.25},.8)
+  .to({},{duration:1});                                                           // read
+$$('.notes svg').forEach((n,i)=>{tonT.fromTo(n,{y:200+i*40,rotate:-30,opacity:0},{y:-200-i*60,rotate:30,opacity:1,duration:tonT.duration(),ease:'none'},0)});
 gsap.set('.ton-copy > *',{});
 
 /* ---- Signos: letters gather from scattered ---- */
 const sSplit=SplitText.create('#signsTitle',{type:'chars,words'});
 gsap.from(sSplit.chars,{x:()=>gsap.utils.random(-300,300),y:()=>gsap.utils.random(-200,200),rotate:()=>gsap.utils.random(-90,90),opacity:0,stagger:.01,ease:'power2.out',
-  scrollTrigger:{trigger:'.signs',start:'top 85%',end:'top 25%',scrub:1}});
-gsap.from(['.signs .lead','.signs-badges'],{y:40,opacity:0,stagger:.1,scrollTrigger:{trigger:'.signs',start:'top 50%',end:'top 15%',scrub:1}});
+  scrollTrigger:{trigger:'.signs',start:'top 95%',end:'top 45%',scrub:TEST||1}});
+gsap.from(['.signs .lead','.signs-badges'],{y:40,opacity:0,stagger:.1,scrollTrigger:{trigger:'.signs',start:'top 75%',end:'top 45%',scrub:TEST||1}});
 gsap.fromTo('.signs-img img',{yPercent:-12},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.signs-img',start:'top bottom',end:'bottom top',scrub:true}});
-gsap.from('.signs-img',{clipPath:'inset(100% 0 0 0 round 28px)',ease:'power2.out',scrollTrigger:{trigger:'.signs-img',start:'top 90%',end:'top 40%',scrub:1}});
+gsap.from('.signs-img',{clipPath:'inset(100% 0 0 0 round 28px)',ease:'power2.out',scrollTrigger:{trigger:'.signs-img',start:'top 90%',end:'top 40%',scrub:TEST||1}});
 
 /* ---- V · EL CAMINO: a star travels the path ---- */
 const D_WIDE='M-40 740 C 220 740, 260 540, 460 590 S 760 800, 900 660 S 1180 470, 1480 530',
-      D_NARROW='M170 290 C 420 360, -60 420, 170 480 S 420 600, 170 660 S -60 780, 170 840 S 300 900, 170 960',
-      AT_WIDE=[.12,.36,.62,.86],AT_NARROW=[.02,.27,.52,.77];
+      D_NARROW='M150 270 C 260 330, 40 380, 150 430 S 260 530, 150 580 S 40 680, 150 730 S 220 800, 150 900',
+      AT_WIDE=[.12,.36,.62,.86],AT_NARROW=[.01,.26,.5,.74];
 const road=$('#roadLit'),roadBg=$('#road'),svg=$('#pathSvg'),trav=$('#traveler'),steps=$$('.pstep');
 let rlen=1,at=AT_WIDE,pathP=0,narrow=null;
 function setupPath(){const n=innerWidth<=980;if(n!==narrow){narrow=n;const d=n?D_NARROW:D_WIDE;road.setAttribute('d',d);roadBg.setAttribute('d',d);at=n?AT_NARROW:AT_WIDE;rlen=road.getTotalLength()}
   const r=svg.getBoundingClientRect(),sx=r.width/1440,sy=r.height/900;
   steps.forEach((s,i)=>{const p=road.getPointAtLength(rlen*at[i]),px=p.x*sx,py=p.y*sy,w=s.offsetWidth,h=s.offsetHeight;
-    if(narrow){s.style.left=Math.max(px+30,92)+'px';s.style.top=(py-18)+'px'}
+    if(narrow){s.style.left='84px';s.style.top=(py-18)+'px'}
     else{s.style.left=Math.min(Math.max(px-w/2,12),r.width-w-12)+'px';s.style.top=(i%2===0?py+34:py-h-34)+'px'}});
   gsap.set(road,{strokeDasharray:rlen,strokeDashoffset:rlen*(1-pathP)});moveTrav()}
 function moveTrav(){const r=svg.getBoundingClientRect(),p=road.getPointAtLength(rlen*pathP);gsap.set(trav,{x:p.x*r.width/1440-22,y:p.y*r.height/900-22})}
 setupPath();
-ScrollTrigger.create({trigger:'.path',start:'top top',end:'+=220%',scrub:1,pin:true,
-  onUpdate:s=>{pathP=s.progress;gsap.set(road,{strokeDashoffset:rlen*(1-s.progress)});moveTrav();steps.forEach((st,i)=>st.classList.toggle('on',s.progress>=at[i]-.04))},
+ScrollTrigger.create({trigger:'.path',start:'top top',end:()=>'+='+innerHeight*2.8,scrub:TEST||1,pin:true,invalidateOnRefresh:true,
+  onUpdate:s=>{pathP=Math.min(1,s.progress/.8);gsap.set(road,{strokeDashoffset:rlen*(1-pathP)});moveTrav();steps.forEach((st,i)=>st.classList.toggle('on',pathP>=at[i]-.06))},
   onRefresh:setupPath});
 gsap.from('.path-head > *',{y:40,opacity:0,stagger:.1,scrollTrigger:{trigger:'.path',start:'top 70%',end:'top top',scrub:true}});
 
 /* ---- La sala: we walk through the window, and the sun rises ---- */
-const room=gsap.timeline({scrollTrigger:{trigger:'.room',start:'top top',end:'+=200%',scrub:1,pin:true}});
+const room=gsap.timeline({scrollTrigger:{trigger:'.room',start:'top top',end:'+=200%',scrub:TEST||1,pin:true}});
 room.fromTo('.room .bg',{clipPath:'inset(22% 32% 22% 32% round 240px 240px 30px 30px)'},{clipPath:'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',ease:'power2.inOut',duration:.55},0)
   .fromTo('.room .bg img',{scale:1.5},{scale:1,ease:'none',duration:1},0)
   .to('.room .before span:first-child',{xPercent:-120,opacity:0,duration:.4},0)
@@ -737,6 +751,8 @@ $$('.team .kicker,.team h2,.tcard,.faq .kicker,.faq h2,details,.contact-card').f
 gsap.from('.contact-grid > *',{y:60,opacity:0,stagger:.15,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.contact-grid',start:'top 85%'}});
 const bw=SplitText.create('#bigWord',{type:'chars'});
 gsap.from(bw.chars,{yPercent:100,stagger:.04,ease:'none',scrollTrigger:{trigger:'#bigWord',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+ScrollTrigger.create({trigger:'#contacto',start:'top 80%',end:'bottom 20%',toggleClass:{targets:'.wa',className:'away'}});
 
 /* ---- Progress stars ---- */
 const dots=$$('.progress a');
