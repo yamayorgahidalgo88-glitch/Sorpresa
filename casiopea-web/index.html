@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/cielo.webp">
+<link rel="preload" as="image" href="img/star.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <script type="application/ld+json">
@@ -337,7 +338,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 
 <div class="loader" id="loader" aria-hidden="true">
   <svg viewBox="0 0 400 220"><path id="lpath" d="M20 70 L110 170 L200 95 L285 185 L380 40" stroke="#ffb996" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <g fill="#fff"><circle cx="20" cy="70" r="6"/><circle cx="110" cy="170" r="5"/><circle cx="200" cy="95" r="8"/><circle cx="285" cy="185" r="5"/><circle cx="380" cy="40" r="7"/></g></svg>
+    <g><image class="lstar" href="img/star.png" x="5.6" y="55.6" width="28.8" height="28.8"/><image class="lstar" href="img/star.png" x="98" y="158" width="24" height="24"/><image class="lstar" href="img/star.png" x="180.8" y="75.8" width="38.4" height="38.4"/><image class="lstar" href="img/star.png" x="273" y="173" width="24" height="24"/><image class="lstar" href="img/star.png" x="363.2" y="23.2" width="33.6" height="33.6"/></g></svg>
   <img class="loader-logo" src="img/logo.webp" alt="" width="110" height="110">
 </div>
 
@@ -377,11 +378,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
     <svg viewBox="0 0 1000 600">
       <defs><filter id="bloom" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7"/></filter></defs>
       <path class="cpath" d="M70 190 L290 440 L500 250 L715 470 L930 110" stroke="#ffe1cf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
-      <g class="cstar" data-i="0"><circle cx="70" cy="190" r="20" fill="#ffd88a" filter="url(#bloom)"/><circle cx="70" cy="190" r="8" fill="#fff"/><text class="label" x="70" y="150" text-anchor="middle">Logopedia</text></g>
-      <g class="cstar" data-i="1"><circle cx="290" cy="440" r="18" fill="#b9a7ff" filter="url(#bloom)"/><circle cx="290" cy="440" r="7" fill="#fff"/><text class="label" x="290" y="495" text-anchor="middle">Atención temprana</text></g>
-      <g class="cstar" data-i="2"><circle cx="500" cy="250" r="24" fill="#ffb996" filter="url(#bloom)"/><circle cx="500" cy="250" r="10" fill="#fff"/><text class="label" x="500" y="205" text-anchor="middle">Psicología</text></g>
-      <g class="cstar" data-i="3"><circle cx="715" cy="470" r="18" fill="#a8e0cf" filter="url(#bloom)"/><circle cx="715" cy="470" r="7" fill="#fff"/><text class="label" x="715" y="525" text-anchor="middle">Terapia ocupacional</text></g>
-      <g class="cstar" data-i="4"><circle cx="930" cy="110" r="22" fill="#ffd9e4" filter="url(#bloom)"/><circle cx="930" cy="110" r="9" fill="#fff"/><text class="label" x="930" y="70" text-anchor="middle">Lengua de Signos</text></g>
+      <g class="cstar" data-i="0"><circle cx="70" cy="190" r="20" fill="#ffd88a" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="47" y="167" width="46" height="46"/><text class="label" x="70" y="150" text-anchor="middle">Logopedia</text></g>
+      <g class="cstar" data-i="1"><circle cx="290" cy="440" r="18" fill="#b9a7ff" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="269.5" y="419.5" width="41" height="41"/><text class="label" x="290" y="495" text-anchor="middle">Atención temprana</text></g>
+      <g class="cstar" data-i="2"><circle cx="500" cy="250" r="24" fill="#ffb996" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="472.5" y="222.5" width="55" height="55"/><text class="label" x="500" y="205" text-anchor="middle">Psicología</text></g>
+      <g class="cstar" data-i="3"><circle cx="715" cy="470" r="18" fill="#a8e0cf" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="694.5" y="449.5" width="41" height="41"/><text class="label" x="715" y="525" text-anchor="middle">Terapia ocupacional</text></g>
+      <g class="cstar" data-i="4"><circle cx="930" cy="110" r="22" fill="#ffd9e4" filter="url(#bloom)" opacity=".85"/><image href="img/star.png" x="904.5" y="84.5" width="51" height="51"/><text class="label" x="930" y="70" text-anchor="middle">Lengua de Signos</text></g>
     </svg>
   </div>
   <div class="hero-copy">
@@ -645,7 +646,7 @@ const lp=$('#lpath'),len=lp.getTotalLength();
 gsap.set(lp,{strokeDasharray:len,strokeDashoffset:len});
 const heroSplit=SplitText.create('#heroTitle',{type:'words,chars',mask:'words'});
 const intro=gsap.timeline({onComplete:()=>lenis.start()});
-intro.from('#loader circle',{scale:0,transformOrigin:'center',stagger:.12,duration:.5,ease:'back.out(3)'})
+intro.from('#loader .lstar',{scale:0,transformOrigin:'center',transformBox:'fill-box',stagger:.12,duration:.5,ease:'back.out(3)'})
   .to(lp,{strokeDashoffset:0,duration:.9,ease:'power2.inOut'},'-=.3')
   .from('.loader-logo',{scale:0,opacity:0,duration:.6,ease:'back.out(2)'},'-=.5')
   .to('#loader',{clipPath:'circle(0% at 50% 50%)',duration:1,ease:'expo.inOut'},'+=.15')
