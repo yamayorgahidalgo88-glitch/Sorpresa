@@ -64,12 +64,11 @@ a{color:inherit;text-decoration:none}
 .nav-links{display:flex;gap:4px;font-size:.9rem}
 .nav-links a{opacity:.75;padding:7px 13px;border-radius:99px;transition:opacity .25s,background .25s,color .25s}.nav-links a:hover{opacity:1}
 .nav-links a.active{opacity:1;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)} /* sección en la que estás */
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:10px;font-weight:600;font-size:.95rem;line-height:1.2;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
 .btn-peach{background:var(--peach);color:var(--night)}
 .btn-peach:hover{box-shadow:0 10px 30px -8px rgba(255,185,150,.8)}
 .btn-ghost{color:#fff}
-.btn .dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--night);color:var(--peach)}
 .menu-btn{display:none;background:none;border:0;color:#fff;padding:8px;cursor:pointer}
 
 /* ---------- Story progress (5 stars) ---------- */
@@ -347,7 +346,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <a href="#camino">Cómo trabajamos</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a href="#contacto" class="btn btn-peach">Pide cita <span class="dot" aria-hidden="true">→</span></a>
+    <a href="#contacto" class="btn btn-peach">Pide cita</a>
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
@@ -385,7 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
     <h1 class="h-xl" id="heroTitle">Cada niño tiene <span class="it">su propio cielo.</span></h1>
     <p class="lead">Logopedia, atención temprana, terapia ocupacional, psicología y Lengua de Signos. Para la infancia, sus familias y personas adultas.</p>
     <div class="hero-ctas">
-      <a href="#contacto" class="btn btn-peach">Reserva una valoración <span class="dot" aria-hidden="true">→</span></a>
+      <a href="#contacto" class="btn btn-peach">Reserva una valoración</a>
     </div>
   </div>
   <div class="hero-after"><p>Cinco estrellas, <span class="it">un mismo cielo.</span> Así trabajamos: cada especialidad brilla sola, pero juntas forman Casiopea.</p></div>
@@ -566,7 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
             </label>
             <label>Cuéntanos brevemente<textarea name="msg" placeholder="Edad, qué os preocupa, disponibilidad…"></textarea></label>
             <label style="display:flex;gap:10px;align-items:flex-start;font-size:.8rem"><input type="checkbox" required style="margin-top:3px"> Acepto que Casiopea use mis datos solo para responder a esta consulta.</label>
-            <button class="btn btn-peach" type="submit" style="justify-self:start">Enviar mensaje <span class="dot" aria-hidden="true">→</span></button>
+            <button class="btn btn-peach" type="submit" style="justify-self:start">Enviar mensaje</button>
             <p class="legal">Se abrirá tu aplicación de correo con el mensaje preparado.</p>
           </form>
         </div>
