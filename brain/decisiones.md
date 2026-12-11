@@ -293,3 +293,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (20) 2026-12-10: Jaspe: recarga del básico 0,9→1,0 s; furia de amatista ahora por debajo del 40 % de vida (antes 30 %).
 - (21) 2026-12-10: Lobbies Selva (nueva), Circo, Circuito Prime y Guardianes de Piedra añadidas (preparadas); ya hay lobby para 13/13 tríos. Fantasmas con corona no se usa.
 - (22) 2026-12-11: Blob bloqueado (403, plan gratuito agotado). Almacén abstraído en bestiario/api/_store.js: usa Supabase (SUPABASE_URL+SUPABASE_KEY, tabla kv) si existen, si no Blob, si no carpeta local. R2 descartado (pide tarjeta). Pasos en entregables/migrar_a_supabase.md. Datos viejos del Blob no copiados (inaccesibles).
+- (23) 2026-12-11: Perfil: quitada la foto grande de relleno antes del 3D del favorito. Almacén ya en Supabase (proyecto grevos, tabla kv); claves SUPABASE_URL/KEY en Vercel (no guardar la clave aquí).

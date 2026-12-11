@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210n';
-import { FICHA } from './fichas.js?v=20261210n';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210n';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210o';
+import { FICHA } from './fichas.js?v=20261210o';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210o';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1069,7 +1069,7 @@ function renderProfile() {
   // si ya se ve el mismo favorito en 3D (p. ej. al refrescarse el perfil por el sondeo de amigos), no se toca: así no desaparece ni se resetea el giro
   const pfOld = fav.querySelector('#pf3d');
   if (pfOld && VW && VW.t === t && ST.renderer && pfOld.contains(ST.renderer.domElement)) { const n = fav.querySelector('.pfn'), m = fav.querySelector('.pfs'); if (n) n.textContent = CHARS[t].name; if (m) { m.className = 'pfs o mrank ' + (rank ? 'r-' + rank.id : ''); m.textContent = rank ? 'Maestría: ' + rank.name : 'Sin maestría'; } return; }
-  fav.innerHTML = `<div class="pf3d" id="pf3d"><img class="pfimg" src="${src(t, 'front')}" alt="" onerror="this.onerror=null;this.src='assets/${t}_pose.webp'"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
+  fav.innerHTML = `<div class="pf3d" id="pf3d"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
   VW = { t, yaw: 0, pitch: 8, auto: false, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: mineV ? undefined : null };   // de cara; solo gira si lo arrastras y se queda donde lo sueltes
 }
 $('#pfBack').onclick = () => { sfx.click(); const back = PFVIEW ? 'friends' : 'home'; PFVIEW = null; show(back); if (back === 'friends') renderFriends(); };
