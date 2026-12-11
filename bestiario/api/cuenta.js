@@ -1,35 +1,10 @@
 // GREVOS · cuentas y amigos. Una sola función: POST /api/cuenta  { op, ... }
-// Guarda un JSON por jugador en Vercel Blob (privado): users/<clave>.json
+// Guarda un JSON por jugador (Supabase / Vercel Blob / carpeta local, ver _store.js): users/<clave>.json
 // Sin contraseña: cada dispositivo guarda un token secreto; aquí solo se guarda su hash.
 const crypto = require('crypto');
 
-/* ---------- almacenamiento: Vercel Blob en producción, carpeta local para pruebas ---------- */
-const store = process.env.BLOB_READ_WRITE_TOKEN ? (() => {
-  const { put, get, del } = require('@vercel/blob');
-  return {
-    async read(path) {
-      const r = await get(path, { access: 'private', useCache: false }).catch(e => { if (/not.?found/i.test(e.name + e.message)) return null; throw e; });
-      if (!r || !r.stream) return null;
-      return JSON.parse(await new Response(r.stream).text());
-    },
-    async create(path, data) {   // falla si ya existe
-      try { await put(path, JSON.stringify(data), { access: 'private', addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json' }); return true; }
-      catch (e) { if (/exist|already|precondition|conflict/i.test(e.name + e.message)) return false; throw e; }
-    },
-    async write(path, data) { await put(path, JSON.stringify(data), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' }); },
-    async remove(path) { await del(path); },
-  };
-})() : (() => {
-  const fs = require('fs'), dir = process.env.GREVOS_DATA || '/tmp/grevos-data';
-  const f = p => require('path').join(dir, p.replace(/\//g, '__'));
-  fs.mkdirSync(dir, { recursive: true });
-  return {
-    async read(p) { try { return JSON.parse(fs.readFileSync(f(p), 'utf8')); } catch (e) { return null; } },
-    async create(p, d) { try { fs.writeFileSync(f(p), JSON.stringify(d), { flag: 'wx' }); return true; } catch (e) { return false; } },
-    async write(p, d) { fs.writeFileSync(f(p), JSON.stringify(d)); },
-    async remove(p) { try { fs.unlinkSync(f(p)); } catch (e) { } },
-  };
-})();
+/* ---------- almacenamiento: ver api/_store.js (Supabase, Vercel Blob o carpeta local) ---------- */
+const store = require('./_store');
 
 /* ---------- utilidades ---------- */
 const keyOf = n => String(n || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();

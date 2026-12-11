@@ -1,0 +1,53 @@
+// GREVOS · almacén de datos (un JSON por clave). Elige solo:
+//  1) Supabase (gratis, sin tarjeta) si hay SUPABASE_URL y SUPABASE_KEY  → tabla «kv» (path text primary key, data jsonb)
+//  2) Vercel Blob si hay BLOB_READ_WRITE_TOKEN
+//  3) carpeta local (pruebas)
+// Operaciones: read, create (falla si existe), write, remove, list(prefijo).
+const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, ''), SB_KEY = process.env.SUPABASE_KEY || '';
+
+module.exports = SB_URL && SB_KEY ? (() => {
+  const H = (extra = {}) => ({ apikey: SB_KEY, ...(SB_KEY.startsWith('eyJ') ? { Authorization: 'Bearer ' + SB_KEY } : {}), 'Content-Type': 'application/json', ...extra });
+  const T = SB_URL + '/rest/v1/kv', q = p => encodeURIComponent(p);
+  const call = async (url, opt) => { const r = await fetch(url, opt); if (!r.ok) throw new Error('Supabase ' + r.status + ' ' + (await r.text()).slice(0, 200)); return r; };
+  return {
+    async read(path) { const rows = await (await call(`${T}?path=eq.${q(path)}&select=data`, { headers: H() })).json(); return rows.length ? rows[0].data : null; },
+    async create(path, data) {   // falla (false) si ya existe
+      const rows = await (await call(T, { method: 'POST', headers: H({ Prefer: 'resolution=ignore-duplicates,return=representation' }), body: JSON.stringify({ path, data }) })).json();
+      return rows.length > 0;
+    },
+    async write(path, data) { await call(T, { method: 'POST', headers: H({ Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify({ path, data }) }); },
+    async remove(path) { await call(`${T}?path=eq.${q(path)}`, { method: 'DELETE', headers: H({ Prefer: 'return=minimal' }) }); },
+    async list(prefix) { return (await (await call(`${T}?path=like.${q(prefix)}*&select=path,data`, { headers: H() })).json()); },
+  };
+})() : process.env.BLOB_READ_WRITE_TOKEN ? (() => {
+  const { put, get, del, list } = require('@vercel/blob');
+  return {
+    async read(path) {
+      const r = await get(path, { access: 'private', useCache: false }).catch(e => { if (/not.?found/i.test(e.name + e.message)) return null; throw e; });
+      if (!r || !r.stream) return null;
+      return JSON.parse(await new Response(r.stream).text());
+    },
+    async create(path, data) {
+      try { await put(path, JSON.stringify(data), { access: 'private', addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json' }); return true; }
+      catch (e) { if (/exist|already|precondition|conflict/i.test(e.name + e.message)) return false; throw e; }
+    },
+    async write(path, data) { await put(path, JSON.stringify(data), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' }); },
+    async remove(path) { await del(path); },
+    async list(prefix) {
+      const out = []; let cursor;
+      do { const pg = await list({ prefix, cursor, limit: 1000 }); cursor = pg.hasMore ? pg.cursor : null; for (const b of pg.blobs) out.push({ path: b.pathname, data: await this.read(b.pathname) }); } while (cursor);
+      return out;
+    },
+  };
+})() : (() => {
+  const fs = require('fs'), dir = process.env.GREVOS_DATA || '/tmp/grevos-data';
+  const f = p => require('path').join(dir, p.replace(/\//g, '__'));
+  fs.mkdirSync(dir, { recursive: true });
+  return {
+    async read(p) { try { return JSON.parse(fs.readFileSync(f(p), 'utf8')); } catch (e) { return null; } },
+    async create(p, d) { try { fs.writeFileSync(f(p), JSON.stringify(d), { flag: 'wx' }); return true; } catch (e) { return false; } },
+    async write(p, d) { fs.writeFileSync(f(p), JSON.stringify(d)); },
+    async remove(p) { try { fs.unlinkSync(f(p)); } catch (e) { } },
+    async list(prefix) { const k = prefix.replace(/\//g, '__'); return fs.readdirSync(dir).filter(n => n.startsWith(k)).map(n => ({ path: n.replace(/__/g, '/'), data: JSON.parse(fs.readFileSync(require('path').join(dir, n), 'utf8')) })); },
+  };
+})();
