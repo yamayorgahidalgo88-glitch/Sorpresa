@@ -206,6 +206,7 @@ section{position:relative}
 .room .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,41,0) 40%,rgba(15,16,41,.55))}
 .room .before{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;z-index:2;pointer-events:none}
 .room .before span{font-size:clamp(2.2rem,6vw,5.6rem);letter-spacing:-.04em;font-weight:500;line-height:1}
+@media (min-width:981px){.room .before{padding:0}.room .before span{width:32%;text-align:center;font-size:clamp(2.2rem,4.4vw,5.6rem);white-space:nowrap}} /* cada frase centrada en el hueco a cada lado de la ventana */
 .room .before .it{color:var(--peach-soft)}
 .room .after{pointer-events:none;position:absolute;left:0;right:0;bottom:10vh;z-index:3;text-align:center;opacity:0;padding:0 6vw}
 .room .after h2{font-size:clamp(2.4rem,5.6vw,5rem);line-height:1;letter-spacing:-.04em;font-weight:500}
