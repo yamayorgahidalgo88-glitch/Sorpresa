@@ -283,10 +283,23 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   .pstep{width:min(260px,66vw)}
   .pstep b{width:36px;height:36px;font-size:1.1rem;margin-bottom:6px}
   .pstep h3{font-size:1.05rem;margin-bottom:2px}
-  .pstep p{font-size:.85rem;line-height:1.4}
+  .pstep p{line-height:1.4}
   .glow{display:none}
   .ton-frame::after{background:linear-gradient(180deg,rgba(15,16,41,.6),rgba(15,16,41,.85))}
   .room .before{flex-direction:column;justify-content:space-between;padding:13vh 0 10vh}
+  /* servicios: tarjetas en vertical en lugar del carrusel horizontal */
+  .hz.pin{height:auto;overflow:visible;padding:16vh 0 8vh;gap:28px}
+  .track{flex-direction:column;width:auto;padding:0 5vw;gap:16px}
+  .track>div:last-child,.hz .hz-bar,.hz-count{display:none}
+  .card{width:100%;height:auto;min-height:0;padding:24px}
+  .card .ico{width:50px;height:50px;margin:14px 0 18px}
+  .card h3{font-size:1.6rem}
+  .card p{font-size:1rem;opacity:.85}
+  .card.photo{min-height:300px}
+  .card.photo .in{padding:24px}
+  .card.cta{padding:30px 24px}
+  .chips span,.signs-badges span,.ton-tags span{font-size:.92rem}
+  .pstep p{font-size:.92rem}
 }
 @media (max-width:620px){.row2{grid-template-columns:1fr}.hz-count{display:none}}
 
@@ -672,7 +685,7 @@ const vSplit=SplitText.create('#voiceTitle',{type:'words,chars',mask:'words'});
 const mq=gsap.matchMedia();
 mq.add({d:'(min-width: 981px)',m:'(max-width: 980px)'},ctx=>{
   const at=ctx.conditions.d?'72% 50%':'50% 30%';
-  const v=gsap.timeline({scrollTrigger:{trigger:'.voice',start:'top top',end:()=>'+='+innerHeight*3,scrub:TEST||1,pin:true,invalidateOnRefresh:true}});
+  const v=gsap.timeline({scrollTrigger:{trigger:'.voice',start:'top top',end:()=>'+='+innerHeight*(ctx.conditions.d?3:2.3),scrub:TEST||1,pin:true,invalidateOnRefresh:true}});
   v.fromTo('.voice .bg',{clipPath:`circle(7% at ${at})`},{clipPath:`circle(150% at ${at})`,ease:'power2.in',duration:1},0)
    .fromTo('.voice .bg img',{scale:1.5},{scale:1,ease:'none',duration:1},0)
    .fromTo('.ring',{scale:1,opacity:1},{scale:9,opacity:0,duration:.6},0)
@@ -682,7 +695,12 @@ mq.add({d:'(min-width: 981px)',m:'(max-width: 980px)'},ctx=>{
    .from('.voice .chips span',{y:30,opacity:0,scale:.8,stagger:.04,duration:.15},.55)
    .to({},{duration:.9});                                                     // read
 
-  /* ---- III · Horizontal services ---- */
+  /* ---- III · Servicios: en móvil, tarjetas en vertical que aparecen al bajar ---- */
+  if(ctx.conditions.m){
+    $$('.card').forEach(c=>gsap.from(c,{y:50,opacity:0,scale:.96,duration:.7,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 90%',toggleActions:'play none none none'}}));
+    gsap.from('.hz-head > *',{y:30,opacity:0,stagger:.1,duration:.7,scrollTrigger:{trigger:'.hz',start:'top 80%'}});
+    return;
+  }
   const track=$('#track');
   const dist=()=>track.scrollWidth-innerWidth;
   const hz=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.hz',start:'top top',end:()=>'+='+dist()*1.3,scrub:TEST||1,pin:true,invalidateOnRefresh:true,
@@ -695,7 +713,7 @@ mq.add({d:'(min-width: 981px)',m:'(max-width: 980px)'},ctx=>{
 });
 
 /* ---- IV · Con Ton y Son: the window opens to the whole screen ---- */
-const tonT=gsap.timeline({scrollTrigger:{trigger:'.ton',start:'top top',end:()=>'+='+innerHeight*3.2,scrub:TEST||1,pin:true,invalidateOnRefresh:true}});
+const tonT=gsap.timeline({scrollTrigger:{trigger:'.ton',start:'top top',end:()=>'+='+innerHeight*(innerWidth<981?2.5:3.2),scrub:TEST||1,pin:true,invalidateOnRefresh:true}});
 tonT.set('#tonFrame',{width:'34vw',height:'46vh',borderRadius:200},0)
   .fromTo('#tonBig',{scale:.6,opacity:1},{scale:.6,opacity:1,duration:.35},0)        // read the title
   .to('#tonFrame',{width:'100vw',height:'100vh',borderRadius:0,ease:'power2.inOut',duration:.55},.35)
@@ -728,7 +746,7 @@ function setupPath(){const n=innerWidth<=980;if(n!==narrow){narrow=n;const d=n?D
   gsap.set(road,{strokeDasharray:rlen,strokeDashoffset:rlen*(1-pathP)});moveTrav()}
 function moveTrav(){const r=svg.getBoundingClientRect(),p=road.getPointAtLength(rlen*pathP);gsap.set(trav,{x:p.x*r.width/1440-22,y:p.y*r.height/900-22})}
 setupPath();
-ScrollTrigger.create({trigger:'.path',start:'top top',end:()=>'+='+innerHeight*2.8,scrub:TEST||1,pin:true,invalidateOnRefresh:true,
+ScrollTrigger.create({trigger:'.path',start:'top top',end:()=>'+='+innerHeight*(innerWidth<981?2.3:2.8),scrub:TEST||1,pin:true,invalidateOnRefresh:true,
   onUpdate:s=>{pathP=Math.min(1,s.progress/.8);gsap.set(road,{strokeDashoffset:rlen*(1-pathP)});moveTrav();steps.forEach((st,i)=>st.classList.toggle('on',pathP>=at[i]-.06))},
   onRefresh:setupPath});
 gsap.from('.path-head > *',{y:40,opacity:0,stagger:.1,scrollTrigger:{trigger:'.path',start:'top 70%',end:'top top',scrub:true}});
