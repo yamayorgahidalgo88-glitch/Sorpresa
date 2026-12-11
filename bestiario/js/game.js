@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210o';
-import { FICHA } from './fichas.js?v=20261210o';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210o';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210p';
+import { FICHA } from './fichas.js?v=20261210p';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210p';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -85,7 +85,7 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   sevora: { name: 'Sevora', cost: 5, role: 'Imitadora', color: '#8fd23a', hp: 700, atk: 90, range: 2, as: 1, ms: 0.75, abil: 'super', charge: 6, sheet: true,
     atkName: 'Mordida de raíz', atkDesc: 'la planta carnívora de su brazo se estira con su raíz y muerde a 2 casillas. Daño medio.',
-    abilName: 'Mordida radiante', desc: 'Súper (se carga con 8 básicos): sus raíces brillan en verde hasta su siguiente mordisco. Al rival que muerda le copia el súper, un 15% más fuerte, y lo lanza en cuanto vuelve la planta.',
+    abilName: 'Mordida radiante', desc: 'Súper (se carga con 8 básicos): sus raíces brillan en verde hasta su siguiente mordisco. Al rival que muerda le copia el súper, un 15% más fuerte, y lo lanza al instante.',
     lv: ['Desbloquea el súper: copia el súper del rival que muerda, un 15% más fuerte.', 'El básico y el súper llegan a 4 casillas.', 'El súper copiado es un 25% más fuerte.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   rix: { name: 'Rix', cost: 4, role: 'Jinete', color: '#8a6db0', hp: 750, atk: 50, range: 1, as: 0.8, ms: 0.6, abil: 'super', charge: 8,
@@ -3836,12 +3836,10 @@ function vineBite(u, t) {
     if (!copyable(t)) return;   // a quien no tiene súper no se le copia nada: sigue brillando
     const cp = { type: t.type, level: t.level, atk: t.atk, pow: u.level >= 3 ? 1.25 : 1.15 };
     vfx({ kind: 'link', ax: t.gx, ay: t.gy, bx: u.gx, by: u.gy, color: '182,255,46', dur: .35 });
-    schedule(.3, () => {   // la planta ha vuelto: lanza el súper copiado
-      if (!u.alive) return;
-      u.glow = false; u.rig.tint && u.rig.tint(1, 1, 1);
-      const tg = t.alive ? t : enemiesOf(u).sort((a, b) => cheb(u, a) - cheb(u, b))[0];
-      if (tg) doSuper(u, tg, cp);
-    });
+    // en cuanto muerde y copia, lanza el súper copiado al instante (sin esperar)
+    u.glow = false; u.rig.tint && u.rig.tint(1, 1, 1);
+    const tg = t.alive ? t : enemiesOf(u).sort((a, b) => cheb(u, a) - cheb(u, b))[0];
+    if (tg) doSuper(u, tg, cp);
   });
 }
 // Jaspe: golpe al suelo; terremoto en las 8 casillas de alrededor
