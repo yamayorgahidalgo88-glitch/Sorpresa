@@ -1276,3 +1276,14 @@ body.watching #panel{display:none}
 .rkrow{flex-wrap:wrap}.clinv .btn{font-size:14px;padding:3px 10px;margin-left:6px}
 .clx{background:none;border:0;cursor:pointer;margin-left:6px;padding:0;font-size:14px}
 #sbStart{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;font-size:22px;padding:12px 34px}
+
+.dflip{perspective:700px;aspect-ratio:3/4;cursor:pointer}
+.dfin{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.dflip.open .dfin{transform:rotateY(180deg)}
+.dface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dff{transform:rotateY(180deg)}
+.dff .dcard{width:100%;height:100%}
+.dback{width:100%;height:100%;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;background:repeating-linear-gradient(45deg,#3b2a7a,#3b2a7a 10px,#4d3a99 10px,#4d3a99 20px)}
+.dback span{font-size:44px;color:#ffd84a;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.dflip.sel .dcard{outline:4px solid #ffd84a;box-shadow:0 0 18px 4px rgba(255,216,74,.8)}
+.dflip.sel{transform:translateY(-6px)}

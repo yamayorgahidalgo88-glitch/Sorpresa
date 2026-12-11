@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210r';
-import { FICHA } from './fichas.js?v=20261210r';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210r';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210s';
+import { FICHA } from './fichas.js?v=20261210s';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210s';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2808,19 +2808,22 @@ function sandboxEnd(cw) {
 
 /* ---------- DRAFT: pagas la entrada, eliges 6 veces 1 carta de 3 (de todos los personajes, a nivel 5) y juegas hasta 5 partidas.
    Pierdes una y se acaba. Cuantas más ganes, mejor sobre… y más fuerte el rival. ---------- */
-const DRAFT_COST = 200, DRAFT_MY_LV = 5, DRAFT_LV = [3, 5, 6, 8, 10];
+const DRAFT_COST = 200, DRAFT_MY_LV = 5, DRAFT_MAX = 10, DRAFT_LV = Array(DRAFT_MAX).fill(DRAFT_MY_LV);   // el rival tiene tu mismo nivel
 const DRAFT_PRIZE = [null, 'normal', 'azul', 'roja', 'dorada', 'arcoiris'];
+const DRAFT_W0 = [50, 30, 15, 4, 1], DRAFT_W10 = [0, 0, 62, 30, 8];   // % de normal/azul/roja/dorada/arcoíris con 0 y con 10 victorias (entre medias sube poco a poco)
+const draftOdds = w => { const k = Math.min(1, w / DRAFT_MAX); return DRAFT_W0.map((a, i) => a + (DRAFT_W10[i] - a) * k); };
+const draftRoll = w => { if (w < 1) return null; const o = draftOdds(w); let r = Math.random() * 100; for (let i = 0; i < 5; i++) { r -= o[i]; if (r < 0) return DRAFT_PRIZE[i + 1]; } return 'roja'; };
 const DRAFT_PNAME = { normal: 'Cofre normal', azul: 'Cofre azul', roja: 'Cofre rojo', dorada: 'Cofre dorado', arcoiris: 'Cofre arcoíris', rand: 'Cofre al azar', 'min:azul': 'Cofre mín. azul', 'min:roja': 'Cofre mín. rojo', 'min:dorada': 'Cofre mín. dorado' };
 function draftPrize(w) {   // da el sobre que toca por las victorias y cierra el draft
-  const t = DRAFT_PRIZE[Math.min(5, w)]; PROG.draft = null;
+  const t = draftRoll(w); PROG.draft = null;
   if (t) { PROG.packs = (PROG.packs || 0) + 1; PROG.packQ = [...(PROG.packQ || []), t]; precargarSobre(); }
   saveProg(); return t;
 }
 function draftResult(won) {
   const d = PROG.draft; if (!d) return '';
-  if (won) { d.w++; d.out = false; saveProg(); if (d.w < 5) return `<span>¡Victoria ${d.w} de 5!<small>Si paras ahora o pierdes la siguiente te llevas: ${DRAFT_PNAME[DRAFT_PRIZE[d.w]]}</small></span>`; }
+  if (won) { d.w++; d.out = false; saveProg(); if (d.w < DRAFT_MAX) return `<span>¡Victoria ${d.w} de ${DRAFT_MAX}!<small>Cada victoria mejora tu sobre. Si paras o pierdes ahora: ${Math.round(draftOdds(d.w).slice(2).reduce((a, b) => a + b))} % de sobre rojo o mejor</small></span>`; }
   const w = d.w, t = draftPrize(w);
-  return t ? `<img src="assets/sobre.png" alt=""><span>${w === 5 ? '¡Draft completado!' : 'Fin del draft'} · ${w} victoria${w === 1 ? '' : 's'}<small>Te llevas: ${DRAFT_PNAME[t]}. Se abrirá al volver al menú</small></span>` : '<span>Fin del draft<small>Sin victorias no hay premio. ¡Prueba otra vez!</small></span>';
+  return t ? `<img src="assets/sobre.png" alt=""><span>${w >= DRAFT_MAX ? '¡Draft completado!' : 'Fin del draft'} · ${w} victoria${w === 1 ? '' : 's'}<small>Te llevas: ${DRAFT_PNAME[t]}. Se abrirá al volver al menú</small></span>` : '<span>Fin del draft<small>Sin victorias no hay premio. ¡Prueba otra vez!</small></span>';
 }
 function draftPlay() {   // siguiente partida del draft (si sales a mitad, cuenta como perdida)
   const d = PROG.draft; if (!d) return;
@@ -2841,15 +2844,15 @@ function openDraft() {
     const w = d.w, t = draftPrize(w); lobbyWarn(t ? `Draft terminado con ${w} victoria${w === 1 ? '' : 's'}<small>Te llevas: ${DRAFT_PNAME[t]}</small>` : 'Draft terminado sin victorias'); renderWallet(); return;
   }
   if (d && d.deck.length === DECK_MAX) {
-    const el = draftBox(`<h2 class="o">Draft</h2><p class="dftx">Llevas <b>${d.w}</b> de 5 victorias · rival a nivel <b>${DRAFT_LV[d.w]}</b></p><div class="dfdeck">${d.deck.map(draftCard).join('')}</div><button class="btn green" id="dfGo">Jugar partida ${d.w + 1}</button><button class="btn gray" id="dfStop">Retirarme y cobrar</button>`);
+    const el = draftBox(`<h2 class="o">Draft</h2><p class="dftx">Llevas <b>${d.w}</b> de ${DRAFT_MAX} victorias · rival a tu mismo nivel (<b>${DRAFT_MY_LV}</b>)</p><div class="dfdeck">${d.deck.map(draftCard).join('')}</div><button class="btn green" id="dfGo">Jugar partida ${d.w + 1}</button><button class="btn gray" id="dfStop">Retirarme y cobrar</button>`);
     el.querySelector('#dfGo').onclick = () => { el.remove(); draftPlay(); };
     el.querySelector('#dfStop').onclick = () => { sfx.click(); el.remove(); const t = draftPrize(d.w); lobbyWarn(t ? `Te llevas: ${DRAFT_PNAME[t]}<small>Se abrirá en el inicio</small>` : 'Draft cancelado sin premio'); };
     return;
   }
   if (d) return draftPick();
-  const rows = DRAFT_PRIZE.slice(1).map((t, i) => `<tr><td>${i + 1}</td><td>${DRAFT_PNAME[t]}</td><td>Nv. ${DRAFT_LV[i]}</td></tr>`).join('');
-  const el = draftBox(`<h2 class="o">Draft</h2><p class="dftx">Elige 6 veces 1 carta entre 3, de <b>todos</b> los personajes (a nivel ${DRAFT_MY_LV}). Luego juega hasta 5 partidas: si pierdes una, se acaba.</p>
-    <table class="dftab"><tr><th>Victorias</th><th>Premio</th><th>Rival</th></tr>${rows}</table>
+  const pc = w => draftOdds(w).map(x => Math.round(x)), rows = [1, 3, 5, 7, 9, 10].map(w => `<tr><td>${w}</td>${pc(w).map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
+  const el = draftBox(`<h2 class="o">Draft</h2><p class="dftx">Elige 6 veces 1 carta entre 3, de <b>todos</b> los personajes (a nivel ${DRAFT_MY_LV}). Luego juega hasta ${DRAFT_MAX} partidas contra bots de tu mismo nivel: si pierdes una, se acaba. Cuantas más ganes, más probabilidad de sobres mejores; con ${DRAFT_MAX} victorias, <b>mínimo rojo</b>.</p>
+    <table class="dftab"><tr><th>Vict.</th><th>Normal</th><th>Azul</th><th>Rojo</th><th>Dorado</th><th>Arcoíris</th></tr>${rows}</table><p class="dftx"><small>Porcentajes (%) del sobre que te llevas al terminar.</small></p>
     <button class="btn gold" id="dfPay"><img src="assets/moneda.webp" alt="" class="dfcoin"> Entrar por ${DRAFT_COST}</button>`);
   el.querySelector('#dfPay').onclick = () => {
     if (PROG.coins < DRAFT_COST) { sfx.no(); return lobbyWarn('No tienes monedas suficientes<small>La entrada cuesta ' + DRAFT_COST + '</small>'); }
@@ -2860,8 +2863,17 @@ function draftPick() {
   const d = PROG.draft; if (!d) return;
   if (d.deck.length >= DECK_MAX) return openDraft();
   if (!d.opts) { d.opts = TYPES.filter(t => !d.deck.includes(t)).sort(() => Math.random() - .5).slice(0, 3); saveProg(); }   // las 3 opciones se guardan: recargar no cambia la elección
-  const el = draftBox(`<h2 class="o">Elige carta ${d.deck.length + 1} de ${DECK_MAX}</h2><div class="dfopts">${d.opts.map(draftCard).join('')}</div>${d.deck.length ? `<div class="dfdeck small">${d.deck.map(draftCard).join('')}</div>` : ''}`);
-  el.querySelectorAll('.dfopts .dcard').forEach(c => c.onclick = () => { sfx.click(); d.deck.push(c.dataset.t); d.opts = null; saveProg(); el.remove(); draftPick(); });
+  const back = `<div class="dback"><span>?</span></div>`;
+  const el = draftBox(`<h2 class="o">Elige carta ${d.deck.length + 1} de ${DECK_MAX}</h2><p class="dftx" id="dfHint">Toca las 3 cartas para darles la vuelta</p><div class="dfopts">${d.opts.map(t => `<div class="dflip" data-t="${t}"><div class="dfin"><div class="dface dfb">${back}</div><div class="dface dff">${draftCard(t)}</div></div></div>`).join('')}</div><button class="btn green hide" id="dfOk">Confirmar</button>${d.deck.length ? `<div class="dfdeck small">${d.deck.map(draftCard).join('')}</div>` : ''}`);
+  const fl = [...el.querySelectorAll('.dflip')], hint = el.querySelector('#dfHint'), ok = el.querySelector('#dfOk'); let sel = null;
+  const upd = () => { const n = fl.filter(f => f.classList.contains('open')).length; if (sel) { hint.textContent = '¿Seguro que quieres a ' + CHARS[sel].name + '?'; } else hint.textContent = n < 3 ? `Toca las 3 cartas para darles la vuelta (${n}/3)` : 'Toca la carta que quieras y confirma'; ok.classList.toggle('hide', !sel); };
+  fl.forEach(f => f.onclick = () => {
+    sfx.click();
+    if (!f.classList.contains('open')) { f.classList.add('open'); return upd(); }
+    if (fl.filter(x => x.classList.contains('open')).length < 3) return;   // primero se miran las 3
+    sel = f.dataset.t; fl.forEach(x => x.classList.toggle('sel', x === f)); upd();
+  });
+  ok.onclick = () => { if (!sel) return; sfx.merge(); d.deck.push(sel); d.opts = null; saveProg(); el.remove(); draftPick(); };
 }
 
 /* ---------- TORNEO DIARIO: 5 fases contra bots, cada vez más fuertes. Se reinicia cada día ----------
@@ -3071,7 +3083,7 @@ const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
   ['🎟️', 'Pase de temporada', '30 niveles con premios. Ganas XP jugando y con las misiones.'],
   ['🖼️', 'Marcos especiales', 'Marcos animados que valen con cualquier foto: en la tienda de fragmentos, las ligas y el pase.'],
   ['📧', 'Guarda tu partida', 'Vincula tu correo en Ajustes → Cuenta y juega desde cualquier dispositivo.'],
-  ['🃏', 'Draft', 'Entrada de 100 monedas: elige 6 cartas entre 3 al azar y gana hasta 5 partidas. Más victorias, mejor sobre (y rival más fuerte).'],
+  ['🃏', 'Draft', 'Entrada de 200 monedas: elige 6 cartas entre 3 al azar y gana hasta 10 partidas. Más victorias, más probabilidad de mejor sobre (rival de tu mismo nivel).'],
   ['🏆', 'Clasificatoria', 'Juega en directo contra otros jugadores para ganar trofeos y subir de liga. Los bots ya no dan trofeos.'],
   ['🎬', 'Repeticiones', 'Vuelve a ver tu última partida o envíasela a un amigo con un enlace.'],
   ['👁', 'Ver partidas de amigos', 'Si un amigo está jugando, en Amigos sale «Ver partida» para verla en directo.'],
@@ -3177,7 +3189,7 @@ function modeSub(m) {
   if (m === 'entreno') return 'Practica contra bots · sin premios';
   if (m === 'torneo') { const f = torFase(), out = torOut(), won = Math.min(5, f - 1); return f > 5 ? '¡Completado! 5 de 5 fases' : `Fase ${Math.min(5, f)} de 5 · ${won} ganada${won === 1 ? '' : 's'} · ${out ? '💔 sin vidas' : '❤️ 1 vida'}`; }
   if (m === 'jefe') { const B = bossWeek(); return `${CHARS[bossType()].name} · tu daño máximo: ${B.best} %${bossUsedToday() ? ' · intento de hoy usado' : ''}`; }
-  if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(5, d.w + 1)} de 5 · ${d.w} victorias · ${d.out ? '💔 sin vida' : '❤️ 1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} <img class="pcoin" src="assets/moneda.webp" alt="">`; }
+  if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(DRAFT_MAX, d.w + 1)} de ${DRAFT_MAX} · ${d.w} victorias · ${d.out ? '💔 sin vida' : '❤️ 1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} <img class="pcoin" src="assets/moneda.webp" alt="">`; }
   if (m === 'online') { const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1]; return `${L.ic} ${L.n} · <img class="cupi" src="assets/copa.webp" alt="">${tr}${N ? ` · te faltan ${N.t - tr} para ${N.n}` : ' · liga máxima'}`; }
   if (m === 'amistoso') return 'Juega con un amigo por código';
   if (m === 'historia') return 'En mantenimiento';
@@ -3207,8 +3219,8 @@ function modeInfoHtml(m) {
   }
   if (m === 'draft') {
     const d = PROG.draft;
-    return (d ? `<p class="mdtx">Draft en curso: <b>${d.w} de 5</b> victorias.</p><p class="mdtx">${d.out ? '💔 <b>Vida gastada</b>: ya perdiste o saliste.' : '❤️ <b>Vida intacta</b>: si pierdes, se acaba.'}</p>`
-      : `<p class="mdtx">Entrada <b>${DRAFT_COST}</b> ${coin}. Eliges 6 cartas entre 3 al azar y juegas hasta 5 partidas con <b>una sola vida</b>. Cuantas más ganes, mejor sobre.</p>`);
+    return (d ? `<p class="mdtx">Draft en curso: <b>${d.w} de ${DRAFT_MAX}</b> victorias.</p><p class="mdtx">${d.out ? '💔 <b>Vida gastada</b>: ya perdiste o saliste.' : '❤️ <b>Vida intacta</b>: si pierdes, se acaba.'}</p>`
+      : `<p class="mdtx">Entrada <b>${DRAFT_COST}</b> ${coin}. Eliges 6 cartas entre 3 al azar y juegas hasta ${DRAFT_MAX} partidas con <b>una sola vida</b>. Cuantas más ganes, más probabilidad de mejor sobre (con ${DRAFT_MAX}: mínimo rojo).</p>`);
   }
   if (m === 'online') {
     const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1], pct = N ? Math.round((tr - L.t) / (N.t - L.t) * 100) : 100;
@@ -5036,7 +5048,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
