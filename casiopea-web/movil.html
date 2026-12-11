@@ -58,7 +58,7 @@ section{padding:72px 0}
 .sheet.open{transform:none}
 .sheet .close{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;margin-bottom:14px;cursor:pointer}
 .sheet a{font-size:1.12rem;font-weight:500;padding:14px 16px;border-radius:14px;opacity:.75;transition:opacity .25s,background .25s}
-.sheet a.active{opacity:1;background:rgba(255,255,255,.13)}
+.sheet a{color:#fff}.sheet a.active{opacity:1;background:rgba(255,255,255,.13)}
 .sheet a .it{color:var(--peach)}
 .sheet .btn{margin-top:auto;opacity:1;width:100%}
 
@@ -104,7 +104,7 @@ section{padding:72px 0}
 .card .orbit{position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;border:1.5px dashed rgba(37,35,63,.16);pointer-events:none}
 .card.ph{color:#fff;padding:0;display:block;min-height:250px}
 .card.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card.ph .in{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(15,16,41,.88))}
+.card.ph .in{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 22px;background:linear-gradient(rgba(15,16,41,0),rgba(15,16,41,.82) 38%,rgba(15,16,41,.95));text-shadow:0 1px 8px rgba(15,16,41,.5)}
 .card.ph h3{font-size:1.45rem}
 .card.cta{background:linear-gradient(135deg,var(--violet),var(--coral));color:#fff;display:block;padding:26px}
 .card.cta h3{font-size:1.7rem;margin-bottom:6px}
@@ -139,19 +139,19 @@ section{padding:72px 0}
 .room{padding-top:30px}
 .room .win{border-radius:180px 180px var(--r) var(--r);overflow:hidden;aspect-ratio:3/4;position:relative}
 .room .win img{width:100%;height:100%;object-fit:cover}
-.room .win::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,41,0) 45%,rgba(15,16,41,.7))}
+.room .win::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,41,0) 40%,rgba(15,16,41,.55) 65%,rgba(15,16,41,.85))}
 .room .win h2{z-index:2}
 .room h2{color:#fff;text-align:center;margin-top:0;position:absolute;left:18px;right:18px;bottom:24px;text-shadow:0 2px 18px rgba(15,16,41,.6)}
-.room h2 .it{color:var(--peach-soft)}
+.day .room h2 .it{color:var(--peach-soft)}
 .values{padding:56px 0 20px;overflow:hidden}
 .vrow{display:flex;gap:28px;white-space:nowrap;width:max-content;font-size:2.6rem;letter-spacing:-.04em;line-height:1.15;font-weight:500;animation:mq 26s linear infinite}
 .vrow.r2{animation-direction:reverse;margin-top:4px}
 .vrow span{display:flex;align-items:center;gap:28px}
-.vrow .it{color:var(--coral)}
-.vrow.r2 .it{color:var(--violet)}
+.vrow .it{color:#c4532a}
+.vrow.r2 .it{color:#5b3fd0}
 .vrow svg{width:.4em;height:.4em;color:var(--violet)}
 @keyframes mq{to{transform:translateX(-50%)}}
-.day h2 .it{color:var(--violet)}
+.day h2 .it{color:#5b3fd0}
 .day .kicker{color:var(--muted);opacity:1}
 .tcards{display:grid;gap:12px;margin-top:26px}
 .tcard{border-radius:var(--r);padding:22px;background:rgba(255,255,255,.7);border:1px solid rgba(37,35,63,.08)}
@@ -228,7 +228,7 @@ footer a{text-decoration:underline}
   <a href="#voz">Logopedia</a>
   <a href="#servicios">Servicios</a>
   <a href="#talleres">Talleres</a>
-  <a href="#camino">Cómo <span class="it">trabajamos</span></a>
+  <a href="#camino">Cómo trabajamos</a>
   <a href="#contacto">Contacto</a>
   <a href="#contacto" class="btn btn-peach">Pide cita</a>
 </nav>
