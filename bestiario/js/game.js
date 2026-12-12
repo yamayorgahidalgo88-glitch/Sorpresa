@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212b';
-import { FICHA } from './fichas.js?v=20261212b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212b';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212c';
+import { FICHA } from './fichas.js?v=20261212c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212c';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -430,10 +430,10 @@ const isZone = (tm, r) => tm === 'p' ? r <= 3 : r >= 4;
 
 function makeLabel(u) {
   const d = document.createElement('div'); d.className = 'lbl ' + ((u.team === 'p') !== MIRROR ? 'p' : 'e');
-  d.innerHTML = '<div class="row"><div class="st"></div><div class="hp"><b></b><i></i></div></div><div class="en"><i></i></div>';
+  d.innerHTML = '<div class="row"><div class="st"></div><div class="hp"><b></b><i></i></div></div><div class="en"><i></i></div><div class="zp"><i></i></div>';
   labelsEl.appendChild(d);
   const en = d.querySelector('.en'); if (u.def.abil !== 'super') en.style.visibility = 'hidden';
-  return { el: d, st: d.querySelector('.st'), hp: d.querySelector('.hp i'), sh: d.querySelector('.hp b'), en: en.firstChild };
+  return { el: d, st: d.querySelector('.st'), hp: d.querySelector('.hp i'), sh: d.querySelector('.hp b'), en: en.firstChild, zp: d.querySelector('.zp'), zpi: d.querySelector('.zp i') };
 }
 function createUnit(type, tm, c, r, level = 1, o = {}) {
   const u = { id: ++uid, type, def: CHARS[type] || SUMMONS[type], team: tm, level, hc: c, hr: r, c, r, gx: c + .5, gy: r + .5, alive: true, hp: 1, maxHp: 1, atk: 1,
@@ -5056,6 +5056,8 @@ function updateLabels() {
     L.sh.style.width = Math.min(100, u.shield / u.maxHp * 100) + '%';
     L.en.style.width = u.energy + '%';
     L.el.classList.toggle('full', u.energy >= 100);
+    let zn = 0; for (const d of units) if (d.type === 'duno' && d.alive && d.team !== u.team && d.zipN) zn = Math.max(zn, d.zipN[u.id] || 0);   // golpes de Zip que lleva (de 4)
+    if (L.zn !== zn) { L.zn = zn; L.zp.style.display = zn ? 'block' : ''; L.zpi.style.width = zn / 4 * 100 + '%'; }
   }
 }
 let last = performance.now(), time = 0;
