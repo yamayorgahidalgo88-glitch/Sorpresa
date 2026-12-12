@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212d';
-import { FICHA } from './fichas.js?v=20261212d';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212d';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212e';
+import { FICHA } from './fichas.js?v=20261212e';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212e';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -125,6 +125,11 @@ const CHARS = {
          'Los murciélagos van a 1,5 casillas por segundo. A los 5 s sale una tanda de murciélagos rojos (0,75 casillas por segundo): 80 de daño a los rivales y a los aliados les bajan la recarga 0,5 s durante 3 s, sin curar.',
          'A los 5 s de la tanda roja sale una tanda de murciélagos morados (0,5 casillas por segundo): 100 de daño y a los aliados les bajan la recarga 0,75 s durante 3 s, sin curar.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  barwinn: { name: 'Barwinn', cost: 2, role: 'Domador', color: '#c8102e', hp: 666, atk: 55, range: 1, as: 0.6, ms: 0.7, abil: 'super', charge: 13, charge3: 9,
+    atkName: 'Latigazo', atkDesc: 'restalla el látigo sobre las 3 casillas de delante (la de enfrente y sus dos lados): 55 de daño a cada rival. Recarga 0,6 s.',
+    abilName: '¡Salta, tigre!', desc: 'Súper (se carga con 13 impactos del látigo): Barwinn retrocede una casilla y donde estaba aparece su tigre saltando a través de un aro. El tigre paraliza al rival de enfrente 1,2 s y le hace 120 de daño repartido. Si Barwinn no puede retroceder, el tigre aparece detrás del rival. Mientras está el tigre, Barwinn no ataca ni se mueve y recibe un 10 % menos de daño. Los rivales no pueden atacar al tigre ni pasar por su casilla. Si el rival muere, el tigre se va antes.',
+    lv: ['Desbloquea el súper: ¡Salta, tigre! (parálisis 1,2 s y 120 de daño).', 'El tigre paraliza 1,6 s y hace 160 de daño.', 'Mientras está el tigre, Barwinn recibe un 50 % menos de daño, y el súper se carga con 9 impactos.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 4 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
@@ -152,7 +157,7 @@ const TYPES = Object.keys(CHARS);
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
-  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
+  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
@@ -974,7 +979,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero' };
+const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -2361,7 +2366,7 @@ function aiArrange(P) {
 /* =========================================================
    COMBATE
    ========================================================= */
-const newSim = () => ({ t: 0, events: [], proj: [], domes: [], beams: [], zones: [], vfx: [], quakes: [], marks: [], trails: [] });
+const newSim = () => ({ t: 0, events: [], proj: [], domes: [], beams: [], zones: [], vfx: [], quakes: [], marks: [], trails: [], blocks: new Map() });
 const fwd = u => u.team === 'p' ? 1 : -1;
 const vfx = o => sim.vfx.push({ t: 0, dur: .6, ...o });
 let occ = new Map(), sim = newSim(), timers = [];
@@ -3296,13 +3301,14 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
       if (L >= 3) { u.shield = Math.round(u.maxHp * .1); burstAt(u.gx, u.gy, .4, '#ff8a2a', 12, { glow: true, spd: 1, up: 1.5 }); }
       u.hold = 1; schedule(.12, () => placaje(u));
     } else if (u.type === 'rogue' && L >= 2) { u.shield = Math.round(u.maxHp * .1); burstAt(u.gx, u.gy, .4, '#45f5cf', 12, { glow: true, spd: 1, up: 1.5 }); }
+    else if (u.type === 'barwinn') createProp('barwinn_tigre', .1, false).userData.dispose();   // precarga el tigre
     else if (u.type === 'tanko') { u.hold = .7; schedule(.2, () => iceCube(u)); }
     else if (u.type === 'denton') { u.hold = .8; schedule(.15, () => windShark(u)); }
     else if (u.type === 'bushi' && L >= 3) { u.hold = .7; schedule(.15, () => jadeWave(u)); }
@@ -3342,7 +3348,7 @@ function nextStep(u, only = null) {
     }
     for (const [dc, dr] of dirs) {
       const nc = c + dc, nr = r + dr; if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
-      const nk = key(nc, nr); if (prev.has(nk) || occ.has(nk)) continue; prev.set(nk, k); q.push([nc, nr]);
+      const nk = key(nc, nr); if (prev.has(nk) || occ.has(nk) || sim.blocks.has(nk)) continue; prev.set(nk, k); q.push([nc, nr]);
     }
   }
   return null;
@@ -3371,6 +3377,7 @@ function updateUnit(u, dt) {
     if (fury !== !!u.fury) { u.fury = fury; u.as = fury ? .7 * PACE : u.baseAs; u.rig.eyes && u.rig.eyes(fury); if (fury) { floatText(u, '¡Furia de amatista!', 'sup'); burstAt(u.gx, u.gy, .7, '#c77dff', 20, { spd: 1.6, up: 2.2, glow: true }); } }
   }
   if (u.root > 0) u.root -= dt;
+  if (u.tigerT > 0) u.tigerT -= dt;
   if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; return; }   // aturdido: Istian elige objetivo de nuevo
   if (u.goo > 0) { u.goo -= dt; return; }   // pegado en el charco de Peipo: ni se mueve ni ataca
   if (u.roared > 0) u.roared -= dt;
@@ -4002,6 +4009,64 @@ function orionDart(u, t, { A, L, P }) {
       } });
   });
 }
+// ---------- Barwinn ----------
+const frontTiles = (u, t) => {   // la de enfrente y sus dos lados (como la ráfaga de Rogue)
+  const dr0 = t.r - u.r, dy = dr0 ? Math.sign(dr0) : 0, dx = dy ? 0 : Math.sign(t.c - u.c);
+  return { dx, dy, tiles: [0, -1, 1].map(k => ({ c: u.c + dx + (dy ? k : 0), r: u.r + dy + (dx ? k : 0) })) };
+};
+function whipLash(u, t) {
+  const { tiles } = frontTiles(u, t);
+  u.faceT = t; u.lunge = .3; u.lungeAmp = .1; sfx.slash();
+  schedule(.2, () => {
+    if (!u.alive) return;
+    vfx({ kind: 'slash', u, tgt: { gx: tiles[1].c + .5, gy: tiles[1].r + .5 }, color: '255,90,70', dur: .18 });
+    vfx({ kind: 'slash', u, tgt: { gx: tiles[2].c + .5, gy: tiles[2].r + .5 }, color: '255,210,120', dur: .18, flip: 1 });
+    let n = 0;
+    for (const v of enemiesOf(u)) { const p = cellOf(v); if (tiles.some(q => q.c === p.c && q.r === p.r)) { n++; damage(v, u.atk, u); burstAt(v.gx, v.gy, .55, '#ff5a46', 8, { glow: true, spd: 1.8 }); } }
+    if (n) { sfx.hit(); charge(u, n); }   // cada impacto carga el súper
+  });
+}
+function tigerHoop(u, t, L, P) {
+  if (!t || !t.alive) return;
+  const dur = L >= 2 ? 1.6 : 1.2, total = (L >= 2 ? 160 : 120) * P, inB = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS;
+  const tc = cellOf(t), dc = Math.sign(tc.c - u.c), dr = dc && tc.r !== u.r ? 0 : Math.sign(tc.r - u.r) || (dc ? 0 : fwd(u)), bc = u.c - dc, br = u.r - dr;
+  let spot, from;
+  if (inB(bc, br) && !occ.has(key(bc, br)) && !sim.blocks.has(key(bc, br))) {   // retrocede y el tigre sale donde estaba
+    spot = { c: u.c, r: u.r }; from = { gx: bc + .5, gy: br + .5 };
+    setOcc(u, bc, br); u.move = { fc: u.c, fr: u.r, c: bc, r: br, t: 0, dur: .22 }; u.lock = null;
+  } else {   // no puede retroceder: detrás del rival (o en otra casilla libre a su lado)
+    const cand = [[dc, dr], [dr, dc], [-dr, -dc]].map(([a, b]) => ({ c: tc.c + a, r: tc.r + b })).filter(q => inB(q.c, q.r) && !occ.has(key(q.c, q.r)) && !sim.blocks.has(key(q.c, q.r)));
+    spot = cand[0] || null; from = spot && { gx: spot.c + .5 + (spot.c - tc.c) * .8, gy: spot.r + .5 + (spot.r - tc.r) * .8 };
+  }
+  u.tigerT = dur + .25; u.cd = Math.max(u.cd, .3);
+  if (u.move) schedule(.24, () => { if (u.alive && u.tigerT > 0) u.hold = u.tigerT; }); else u.hold = dur + .25;   // primero termina el paso atrás
+  const bk = spot && key(spot.c, spot.r); if (bk) sim.blocks.set(bk, u.team);
+  const sx = spot ? spot.c + .5 : t.gx, sy = spot ? spot.r + .5 : t.gy, f0 = from || { gx: sx, gy: sy };
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.32, .035, 8, 32), new THREE.MeshBasicMaterial({ color: 0xe8b84a, transparent: true }));
+  ring.position.set(sx - 2.5, .5, 4 - sy); ring.rotation.y = Math.atan2(t.gx - f0.gx, -(t.gy - f0.gy)); B3.scene.add(ring);
+  ring.userData.dispose = () => { ring.geometry.dispose(); ring.material.dispose(); };
+  const tiger = createProp('barwinn_tigre', .62, false); B3.scene.add(tiger);
+  const ticks = Math.max(1, Math.round(dur / .2)); let ti = 0, tk = 0, gone = false, stunned = false;
+  sim.proj.push({ free: true, quiet: true, kind: 'tigre', mesh: tiger, hoop: ring, color: '#ff9a3c', size: .1, gx: f0.gx, gy: f0.gy, x: sx, y: sy, h: 0, p: 0,
+    upd(p, dt) {
+      p.p += dt; const T = p.p, jump = .35;
+      const yaw = Math.atan2(t.gx - sx, -(t.gy - sy)); tiger.rotation.y = yaw;
+      if (T < jump) {   // salto a través del aro
+        const k = T / jump; tiger.position.set(f0.gx + (sx - f0.gx) * k - 2.5, Math.sin(Math.PI * k) * .45, 4 - (f0.gy + (sy - f0.gy) * k)); tiger.scale.setScalar(.6 + .4 * k);
+      } else {
+        if (!stunned) { stunned = true; if (t.alive) { t.stun = Math.max(t.stun || 0, dur); t.stunKind = 'para'; t.move = null; floatText(t, '¡Paralizado!', 'sup'); } sfx.boom(); shake = Math.max(shake, 4); burstAt(sx, sy, .4, '#ffb347', 14, { spd: 2, up: 1.6, glow: true }); }
+        const lt = T - jump, bite = Math.abs(Math.sin(lt * 9));
+        tiger.position.set(sx + (t.gx - sx) * .18 * bite - 2.5, 0, 4 - (sy + (t.gy - sy) * .18 * bite)); tiger.scale.setScalar(1 + bite * .06);
+        tk += dt; while (tk >= .2 && ti < ticks && !gone) { tk -= .2; ti++; if (t.alive) { damage(t, total / ticks, u); burstAt(t.gx, t.gy, .5, '#ff7a3c', 5, { spd: 1.5, glow: true }); } }
+        ring.material.opacity = Math.max(0, 1 - lt * 2.5); ring.visible = ring.material.opacity > 0;
+        if (!gone && (!t.alive || lt >= dur || !u.alive)) gone = true;
+      }
+      if (gone) {   // se va: encoge y desaparece
+        p.out = (p.out || 0) + dt; tiger.scale.setScalar(Math.max(.01, 1 - p.out * 4));
+        if (p.out >= .25) { p.done = true; dropMesh(p); if (bk && sim.blocks.get(bk) === u.team) sim.blocks.delete(bk); u.hold = Math.min(u.hold, 0); u.tigerT = 0; }
+      }
+    } });
+}
 // ---------- Paira ----------
 function batSwing(u, t) {
   const side = u.batSide = -(u.batSide || -1);   // alterna una esquina y la otra
@@ -4056,6 +4121,7 @@ function attack(u, t) {
   u.rig.play((u.type === 'umbra' && u.range > 1) || u.type === 'sombraT' ? 'cast' : 'attack');   // Umbra francotirador y sus clones: lanzan la bola
   if (u.type === 'barny') return barnyWave(u);
   if (u.type === 'duno') return dunoZip(u, t);
+  if (u.type === 'barwinn') return whipLash(u, t);
   if (u.type === 'ogul') return laser(u, t);
   if (u.type === 'jaspe') return quake(u, false);
   if (u.type === 'ayew') return volley(u, t);
@@ -4095,6 +4161,7 @@ function doSuper(u, t, cp = null) {
     burstAt(u.gx, u.gy, .5, '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
   }
   if (T === 'bolab') return placaje(u, { A });
+  if (T === 'barwinn') return tigerHoop(u, t, L, P);
   if (T === 'fix') return fixSuper(u, t, fixKind(L), A);
   if (T === 'istian') return istianSuper(u, A, L);
   if (T === 'clomny') { for (let i = 0; i < 3; i++) schedule(.12 + i * .2, () => { if (u.alive && t.alive) hammerShot(u, t, 'o', A); }); return; }
@@ -4682,6 +4749,7 @@ function damage(t, amt, source, kind = '') {
   if (source && source.type === 'orion' && amt % 1) { const x = amt + (source.dmgFr || 0); amt = Math.floor(x); source.dmgFr = x - amt; }   // decimales de Orión (5,5 a ★2): se acumulan
   else amt = Math.round(amt);
   let a = amt;
+  if (t.tigerT > 0) a = Math.round(a * (t.level >= 3 ? .5 : .9));   // Barwinn con el tigre fuera: 10 % menos de daño (50 % a ★3)
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) so.kills++; if (source.team === myTm()) missionEvent('dmg', amt); }

@@ -9,4 +9,4 @@ Cuando diga "este es Barwinn" (también lo puede llamar "Baldwin" por voz), es e
   - Los rivales no atacan al tigre ni pueden pasar por su casilla; sí pueden atacar a Barwinn.
 - N2: el tigre paraliza 1,6 s y hace 160.
 - N3: reducción de daño del 50 % mientras está el tigre; la ulti se carga con 9 impactos.
-- Maestría: «Domador domado».
+- Maestría: «Búscale tres pies al gato» (antes «Domador domado»).

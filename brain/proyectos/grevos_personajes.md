@@ -183,3 +183,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Habilidad: Sí. Reacción en cadena cada 4 golpes al mismo rival: lo paraliza y un rayo rojo encadena y paraliza a todos los rivales pegados (vertical/horizontal), uno tras otro, todos a la vez.
 - Niveles: N1 parálisis 1 s. | N2 parálisis 2 s. | N3 los encadenados se queman mientras están paralizados (30/s, 60 en total).
 - Notas: Trío Los Engranajes (con Fix). Modelo Meshy "Ember Warden": duno_anim.glb (tools/blender/duno_rig.py + duno_anim.py); Zip aparte duno_zip.glb (se lanza; flota sobre la mano izquierda).
+
+## Barwinn — coste 2, vida 666, valoración: Media
+- Básico: latigazo a las 3 casillas de delante (enfrente y sus dos lados), 55 de daño a cada rival, cada 0,6 s.
+- Súper «¡Salta, tigre!» (13 impactos; 9 a N3): retrocede una casilla y su tigre salta por un aro donde estaba (detrás del rival si no puede retroceder); paraliza al rival de enfrente y le hace daño repartido. Barwinn no ataca ni se mueve mientras, pero recibe menos daño. El tigre no se puede atacar ni atravesar; si el rival muere se va antes.
+- Niveles: N1 1,2 s y 120, −10 % daño. | N2 1,6 s y 160. | N3 −50 % daño y carga con 9 impactos.
+- Notas: Trío El Gran Circo (con Clomny). Maestría «Búscale tres pies al gato». Modelo Meshy "Crimson Ringmaster and Tiger" partido en barwinn_anim.glb (tools/blender/barwinn_rig.py + barwinn_anim.py, OX=0.045) y barwinn_tigre.glb (prop).

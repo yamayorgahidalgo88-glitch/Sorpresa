@@ -1,5 +1,5 @@
 # Animaciones de Barwinn (esqueleto de barwinn_rig.py). Ejes glTF: X = izquierda del personaje, Y = arriba, Z = delante.
-#   attack: latigazo con la mano derecha (golpea a ~0,2 s).   super: da un salto atrás y señala al frente (sale el tigre).
+#   attack: latigazo con la mano derecha (golpea a ~0,2 s).   super: salta atrás, adelanta el aro y chasquea el látigo (sale el tigre).
 # (sin piezas sueltas)
 import math
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
@@ -7,36 +7,37 @@ def P(dy=0.0, **b):
     d = {k: list(v) for k, v in b.items()}; d['loc'] = (0.0, dy, 0.0); return d
 CLIPS0 = {
  'idle': (1.2, [
-   (0.0, P(0.0, chest=[(X, 1)])),
-   (0.6, P(-0.01, chest=[(X, 3), (Y, 3)], head=[(Z, 4)], **{'arm.R': [(Z, -4)], 'arm.L': [(Z, 4)]})),
-   (1.2, P(0.0, chest=[(X, 1)])),
+   (0.0, P(0.0, **{'arm.R': [(Z, 8)], 'arm.L': [(Z, -8)]})),
+   (0.6, P(-0.012, chest=[(X, 3)], head=[(Z, 3)], **{'arm.R': [(Z, 14)], 'arm.L': [(Z, -14)], 'hand.R': [(Z, -6)]})),
+   (1.2, P(0.0, **{'arm.R': [(Z, 8)], 'arm.L': [(Z, -8)]})),
  ]),
  'walk': (0.6, [
-   (0.0,  P(0.0, hips=[(Y, 6)], **{'leg.R': [(X, -28)], 'leg.L': [(X, 28)], 'arm.L': [(X, -18)], 'arm.R': [(X, 18)]})),
+   (0.0,  P(0.0, hips=[(Y, 6)], **{'leg.R': [(X, -28)], 'leg.L': [(X, 28)], 'arm.L': [(Y, -15), (Z, -10)], 'arm.R': [(Y, -15), (Z, 10)]})),
    (0.15, P(0.035)),
-   (0.3,  P(0.0, hips=[(Y, -6)], **{'leg.R': [(X, 28)], 'leg.L': [(X, -28)], 'arm.L': [(X, 18)], 'arm.R': [(X, -18)]})),
+   (0.3,  P(0.0, hips=[(Y, -6)], **{'leg.R': [(X, 28)], 'leg.L': [(X, -28)], 'arm.L': [(Y, 15), (Z, -10)], 'arm.R': [(Y, 15), (Z, 10)]})),
    (0.45, P(0.035)),
-   (0.6,  P(0.0, hips=[(Y, 6)], **{'leg.R': [(X, -28)], 'leg.L': [(X, 28)], 'arm.L': [(X, -18)], 'arm.R': [(X, 18)]})),
+   (0.6,  P(0.0, hips=[(Y, 6)], **{'leg.R': [(X, -28)], 'leg.L': [(X, 28)], 'arm.L': [(Y, -15), (Z, -10)], 'arm.R': [(Y, -15), (Z, 10)]})),
  ]),
  'attack': (0.45, [
    (0.0,  P()),
-   (0.1,  P(0.01, chest=[(Y, -18), (X, -6)], head=[(Y, 6)], **{'arm.R': [(Z, -95), (X, 20)], 'hand.R': [(Z, -20)]})),
-   (0.2,  P(-0.02, chest=[(Y, 20), (X, 10)], **{'arm.R': [(X, -75), (Z, -10)], 'hand.R': [(X, -25)], 'leg.R': [(X, -10)]})),
-   (0.3,  P(-0.01, chest=[(Y, 10), (X, 6)], **{'arm.R': [(X, -55)], 'hand.R': [(X, -10)]})),
+   (0.1,  P(0.01, chest=[(Y, -15)], head=[(Y, 5)], **{'arm.R': [(Z, -55), (Y, -25)], 'hand.R': [(X, 30)]})),
+   (0.2,  P(-0.02, chest=[(Y, 18), (X, 8)], **{'arm.R': [(Y, 75), (Z, 15)], 'hand.R': [(X, -45)], 'leg.R': [(X, -10)]})),
+   (0.3,  P(-0.01, chest=[(Y, 10), (X, 5)], **{'arm.R': [(Y, 60), (Z, 20)], 'hand.R': [(X, -25)]})),
    (0.45, P()),
  ]),
  'super': (0.8, [
    (0.0,  P()),
-   (0.12, P(0.08, hips=[(X, -10)], **{'leg.R': [(X, -25)], 'leg.L': [(X, -25)], 'arm.R': [(Z, -30)], 'arm.L': [(Z, 30)]})),
-   (0.3,  P(0.0, chest=[(X, 6)], **{'arm.R': [(X, -85)], 'hand.R': [(X, -10)], 'arm.L': [(Z, 40)]})),
-   (0.6,  P(0.0, chest=[(X, 6)], **{'arm.R': [(X, -80)], 'arm.L': [(Z, 35)]})),
+   (0.12, P(0.07, hips=[(X, -8)], **{'leg.R': [(X, -22)], 'leg.L': [(X, -22)], 'arm.R': [(Z, -40)], 'arm.L': [(Z, 30)]})),
+   (0.3,  P(0.0, chest=[(X, 5)], **{'arm.L': [(Y, -70)], 'hand.L': [(Y, -15)], 'arm.R': [(Z, -75)], 'hand.R': [(X, 30)]})),
+   (0.45, P(0.0, chest=[(X, 5)], **{'arm.L': [(Y, -70)], 'arm.R': [(Y, 50), (Z, 10)], 'hand.R': [(X, -40)]})),
+   (0.65, P(0.0, **{'arm.L': [(Y, -65)], 'arm.R': [(Z, 10)]})),
    (0.8,  P()),
  ]),
  'cheer': (0.9, [
    (0.0,  P()),
-   (0.2,  P(0.12, head=[(X, -10)], **{'arm.R': [(Z, -120)], 'arm.L': [(Z, 120)], 'leg.R': [(X, -18)], 'leg.L': [(X, 10)]})),
-   (0.45, P(0.0, **{'arm.R': [(Z, -110)], 'arm.L': [(Z, 110)]})),
-   (0.65, P(0.1, head=[(X, -8)], **{'arm.R': [(Z, -120)], 'arm.L': [(Z, 120)]})),
+   (0.2,  P(0.12, head=[(X, -10)], **{'arm.R': [(Z, -70)], 'arm.L': [(Z, 70)], 'leg.R': [(X, -18)], 'leg.L': [(X, 10)]})),
+   (0.45, P(0.0, **{'arm.R': [(Z, -60)], 'arm.L': [(Z, 60)]})),
+   (0.65, P(0.1, head=[(X, -8)], **{'arm.R': [(Z, -70)], 'arm.L': [(Z, 70)]})),
    (0.9,  P()),
  ]),
 }

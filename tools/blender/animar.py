@@ -29,6 +29,7 @@ _YAW = math.radians(float(os.environ.get('YAW', '0')))
 co = np.zeros(len(ob.data.vertices) * 3); ob.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
 if _YAW: _c, _s = math.cos(_YAW), math.sin(_YAW); co[:, :2] = np.c_[co[:, 0] * _c - co[:, 1] * _s, co[:, 0] * _s + co[:, 1] * _c]
 lo, hi = co.min(0), co.max(0); co -= [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]; co /= (hi[2] - lo[2])
+co[:, 0] -= float(os.environ.get('OX', '0'))   # cuerpo descentrado por un objeto en la mano (látigo, aro...)
 ob.data.vertices.foreach_set('co', co.ravel()); ob.data.update()
 # aligerar
 nt = sum(len(p.vertices) - 2 for p in ob.data.polygons)
