@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212f';
-import { FICHA } from './fichas.js?v=20261212f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212f';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212g';
+import { FICHA } from './fichas.js?v=20261212g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -125,7 +125,7 @@ const CHARS = {
          'Los murciélagos van a 1,5 casillas por segundo. A los 5 s sale una tanda de murciélagos rojos (0,75 casillas por segundo): 80 de daño a los rivales y a los aliados les bajan la recarga 0,5 s durante 3 s, sin curar.',
          'A los 5 s de la tanda roja sale una tanda de murciélagos morados (0,5 casillas por segundo): 100 de daño y a los aliados les bajan la recarga 0,75 s durante 3 s, sin curar.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  cromwan: { name: 'Cromwan', cost: 3, role: 'Rey de piedra', color: '#c9a227', hp: 780, atk: 70, range: 1, as: 1, ms: 0.65, abil: 'super', charge: 5, charge3: 6,
+  cromwan: { name: 'Crowan', cost: 3, role: 'Rey de piedra', color: '#c9a227', hp: 780, atk: 70, range: 1, as: 1, ms: 0.65, abil: 'super', charge: 5, charge3: 6,
     atkName: 'Espadazo', atkDesc: 'golpea con su espada al rival de al lado: 70 de daño. Recarga 1 s.',
     abilName: 'Rey del jardín', desc: 'Súper (se carga con 5 golpes): durante 3 segundos sube 5 niveles de carta (vida y daño; puede pasar del nivel 10, hasta 15) y se hace más grande. Mientras dura, no carga el súper.',
     lv: ['Desbloquea el súper: +5 niveles durante 3 s.', 'Sube 7 niveles y los aliados de alrededor 1 nivel (3 s). Además gana un escudo del 10 % de su vida actual y los aliados del 5 %.', 'Sube 10 niveles durante 4,5 s, pero mientras su básico recarga cada 1,5 s. El súper se carga con 6 golpes.'],
@@ -3735,7 +3735,7 @@ function drawFrozen() {
 const basicDmg = u => u.atk * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
 // carga del súper por número de básicos / impactos
 function charge(u, n = 1) {
-  if (!u.def.charge || !u.alive || u.glow || u.cwT > 0) return;   // Cromwan: durante su súper no carga más súper
+  if (!u.def.charge || !u.alive || u.glow || u.cwT > 0) return;   // Crowan: durante su súper no carga más súper
   const d = u.def, need = (u.level >= 3 && d.charge3) || (u.level >= 2 && (d.charge3 ? 0 : d.charge2)) || (u.level >= 2 && d.charge2) || d.charge;
   u.energy = Math.min(100, u.energy + 100 / need * n);
 }
@@ -4017,7 +4017,7 @@ function orionDart(u, t, { A, L, P }) {
       } });
   });
 }
-// ---------- Cromwan ----------
+// ---------- Crowan ----------
 const cardLvOf = u => u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv) ?? 1;
 function lvBoost(v, k, dur) {   // sube k niveles de carta durante dur s (vida y daño)
   if (!v.alive) return;
@@ -5097,7 +5097,7 @@ function updateUnitVisual(u, dt) {
   u.face += angDiff(want, u.face) * Math.min(1, dt * 9);
   if (u.flash > 0) u.flash -= dt;
   let sc = LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : 1);
-  if (u.gs != null) { const g = u.lvB && fighting ? (u.cwT > 0 ? 1.35 : 1.1) : 1; u.gs += (g - u.gs) * Math.min(1, dt * 6); sc *= u.gs; }   // Cromwan (y aliados) crecen con los niveles extra
+  if (u.gs != null) { const g = u.lvB && fighting ? (u.cwT > 0 ? 1.35 : 1.1) : 1; u.gs += (g - u.gs) * Math.min(1, dt * 6); sc *= u.gs; }   // Crowan (y aliados) crecen con los niveles extra
   if (u.pop > 0) { u.pop += dt * 3; const p = Math.min(1, u.pop); sc *= 1 + Math.sin(p * Math.PI) * .3 - (p < .25 ? (1 - p * 4) * .5 : 0); if (u.pop >= 1) u.pop = 0; }
   let spin = 0;
   if (u.dying > 0) { u.dying += dt * 2.6; sc *= Math.max(0.001, 1 - u.dying); spin = u.dying * 6; if (u.dying >= 1) u.rig.root.visible = false; }

@@ -190,8 +190,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Niveles: N1 1,2 s y 120, −10 % daño. | N2 1,6 s y 160. | N3 −50 % daño y carga con 6 impactos.
 - Notas: Trío El Gran Circo (con Clomny). Maestría «Búscale tres pies al gato». Modelo Meshy "Crimson Ringmaster and Tiger" partido en barwinn_anim.glb (tools/blender/barwinn_rig.py + barwinn_anim.py, OX=0.045) y barwinn_tigre.glb (prop).
 
-## Cromwan — coste 3, vida 780, valoración: Fuerte
+## Crowan — coste 3, vida 780, valoración: Fuerte
 - Básico: espadazo, 70 de daño, alcance 1, cada 1 s.
 - Súper «Rey del jardín» (5 golpes; 6 a N3): sube niveles de carta (vida y daño, puede pasar de 10) y crece. Mientras dura no carga súper.
 - Niveles: N1 +5 niveles 3 s. | N2 +7, aliados de alrededor +1 nivel 3 s, escudo 10 % de su vida actual (5 % a aliados). | N3 +10 niveles 4,5 s, básico cada 1,5 s mientras.
-- Notas: Trío Guardianes de Piedra (Rogue, Pomona, Cromwan; maestría de trío «Me has dejado de piedra», foto y marco de piedra). Maestría «El rey del jardín». Modelo cromwan_anim.glb (tools/blender/cromwan_rig.py + cromwan_anim.py, OX=0.02).
+- Notas: Trío Guardianes de Piedra (Rogue, Pomona, Crowan; maestría de trío «Me has dejado de piedra», foto y marco de piedra). Maestría «El rey del jardín». Modelo cromwan_anim.glb (tools/blender/cromwan_rig.py + cromwan_anim.py, OX=0.02).
