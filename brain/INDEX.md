@@ -16,6 +16,7 @@
 - `../entregables/umbra_bola.png` — primer plano de la bola de sombra de Umbra
 - `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
 - `../entregables/migrar_a_supabase.md` — pasos para pasar el almacén de Blob a Supabase
+- `proyectos/barwinn_pendiente.md` — ficha de Barwinn/"Baldwin" (personaje futuro, sin modelo aún)
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen
