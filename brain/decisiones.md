@@ -301,3 +301,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (28) 2026-12-11: Aly lanza el súper en cuanto la barra está cargada, sin necesitar rival cerca.
 - (29) 2026-12-12: Nuevo personaje Duno (coste 3, vida 650, trío Los Engranajes con Fix). Zip (duno_zip.glb) flota sobre la mano izquierda (SKIN.feet) y se lanza: 65, alcance 3 ortogonal, 1 s. Cada 4 golpes al mismo rival (u.zipN por id): dunoChain = BFS por casillas vecinas ortogonales, stunKind 'zap' (parálisis roja) 1 s (N2 2 s), N3 fixBurn 15/0,5 s durante la parálisis; vfx 'bolt' rayo rojo entre encadenados. Versión 20261212a.
 - (30) 2026-12-12: Duno: barra roja bajo la barra de vida/súper del rival con los golpes de Zip que lleva (de 4); se vacía al paralizar.
+- (31) 2026-12-12: Jefe semanal: reroll de la tienda siempre gratis.

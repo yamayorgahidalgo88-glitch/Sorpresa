@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212c';
-import { FICHA } from './fichas.js?v=20261212c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212c';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212d';
+import { FICHA } from './fichas.js?v=20261212d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2103,8 +2103,8 @@ function renderHud() {
   document.querySelectorAll('#pipsP i').forEach((p, i) => p.classList.toggle('on', i < G.score.p));
   document.querySelectorAll('#pipsE i').forEach((p, i) => p.classList.toggle('on', i < G.score.e));
   const plan = G.state === 'plan', rr = $('#reroll');
-  rr.disabled = !plan || (!G.freeRoll && G.elixir.p < 1);
-  rr.innerHTML = `↻<small>${G.freeRoll ? 'Gratis' : '1 elíxir'}</small>`;
+  rr.disabled = !plan || (!G.freeRoll && !G.boss && G.elixir.p < 1);
+  rr.innerHTML = `↻<small>${G.freeRoll || G.boss ? 'Gratis' : '1 elíxir'}</small>`;
   const rd = $('#ready');
   const wt = G.state === 'waiting' && NET.on;
   rd.disabled = wt ? false : (!plan || (G.round === 1 && !team('p').length));
@@ -2154,7 +2154,7 @@ function buy(i, tile = null) {
 }
 function reroll() {
   if (G.state !== 'plan') return;
-  if (!G.freeRoll) { if (G.elixir.p < 1) return; G.elixir.p -= 1; } else G.freeRoll = 0;
+  if (G.boss) { /* jefe semanal: reroll siempre gratis */ } else if (!G.freeRoll) { if (G.elixir.p < 1) return; G.elixir.p -= 1; } else G.freeRoll = 0;
   G.shop = drawShop(); sfx.click(); renderHud(); renderShop(true);
 }
 const sellValue = u => Math.max(1, u.def.cost * u.level - 1);
