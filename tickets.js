@@ -64,7 +64,8 @@ export const TICKETS = [
   ]},
   /* 13 */ {titulo: 'TikTok', bloques: [
     {texto: 'Desliza a la derecha lo que te guste y a la izquierda lo que no 👉👈'},
-    {desliza: ['Receta 1', 'Receta 2', 'Receta 3', 'Receta 4', 'Receta 5'], pendiente: 'imágenes'},
+    {desliza: ['Cookies de cheesecake', 'Calzone casera', 'Sushi casero', 'Pasta especial', 'Pizza 😜'],
+     iconos: ['🍪', '🥟', '🍣', '🍝', '🍕']},
     {texto: 'Mucha carpeta de recetitas, pero está cogiendo polvo...'},
     {vale: 'comida casera'},
   ]},

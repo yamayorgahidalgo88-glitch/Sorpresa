@@ -126,13 +126,13 @@ function game(done) {
   };
   return box;
 }
-function swipe(cards, done) {
+function swipe(cards, done, icons = []) {
   const box = h(`<div class="swipe"><div class="sw-stack"></div><div class="sw-btns"><button class="sw-no" aria-label="No">✕</button><button class="sw-yes" aria-label="Sí">♥</button></div></div>`);
   const stack = box.querySelector('.sw-stack'), likes = [], nopes = []; let k = 0;
   const show = () => {
     stack.innerHTML = '';
     if (k >= cards.length) return done({likes, nopes});
-    const c = h(`<div class="sw-card"><div class="sw-pic">🍳</div><b>${esc(cards[k])}</b><small>${k + 1} / ${cards.length}</small><i class="sw-tag yes">SÍ</i><i class="sw-tag no">NO</i></div>`);
+    const c = h(`<div class="sw-card"><div class="sw-pic">${icons[k] || '🍳'}</div><b>${esc(cards[k])}</b><small>${k + 1} / ${cards.length}</small><i class="sw-tag yes">SÍ</i><i class="sw-tag no">NO</i></div>`);
     stack.append(c);
     let x0 = null, dx = 0;
     c.addEventListener('pointerdown', e => { x0 = e.clientX; c.setPointerCapture?.(e.pointerId); c.style.transition = 'none'; });
@@ -188,7 +188,7 @@ export function renderContent(n, el) {
       st.done[i] = true; st.data[i] = data; saveP(); renderContent(n, el); el.dispatchEvent(new CustomEvent('paso', {bubbles: true})); };
     const isStep = b.calendario || b.juego || b.desliza || b.elige || b.clave;
     if (isStep && !st.done[i]) {
-      el.append(b.calendario ? calendar(b.calendario, st, finish) : b.juego ? game(finish) : b.desliza ? swipe(b.desliza, finish)
+      el.append(b.calendario ? calendar(b.calendario, st, finish) : b.juego ? game(finish) : b.desliza ? swipe(b.desliza, finish, b.iconos)
         : b.elige ? choose(b.elige, finish) : password(b.clave, finish));
       return;                                   // the rest stays hidden until this step is done
     }
