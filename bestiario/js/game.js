@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212g';
-import { FICHA } from './fichas.js?v=20261212g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212g';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212h';
+import { FICHA } from './fichas.js?v=20261212h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -751,6 +751,12 @@ async function openPendingPacks() {
     }
   } finally { packBusy = false; }
 }
+// al cerrarse cualquier ventana (misiones, novedades, perfil…) estando en Inicio, se abren los sobres pendientes sin tener que cambiar de pestaña
+let packWatch = 0;
+new MutationObserver(muts => {
+  if (!muts.some(m => [...m.removedNodes].some(n => n.nodeType === 1 && (n.classList.contains('overlay') || n.classList.contains('mdbox'))))) return;
+  clearTimeout(packWatch); packWatch = setTimeout(() => { if (PROG && PROG.packs > 0 && G.screen === 'home' && !packBusy && !document.querySelector('.overlay:not(.hide):not(#nameGate)')) openPendingPacks(); }, 350);
+}).observe(document.body, { childList: true });
 const TIER_NAME = { azul: 'Cofre azul', roja: 'Cofre rojo', dorada: 'Cofre dorado', arcoiris: 'Cofre arcoíris' };
 function showReward(res, tier = 'normal') {
   return new Promise(done => {
@@ -4839,6 +4845,7 @@ function endRound(cw) {
   if (G.tut === 'guided') cw = 'p';   // tutorial: siempre ganas
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
   const hres = NET.on && !NET.host ? NET.hostRes : null; if (NET.on) { if (NET.host) netSend({ t: 'rr', round: G.round, w: cw, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] }); else NET.hostRes = null; }
+  if (hres) for (const v of units) if (v.alive && v.team !== cw) { v.alive = false; v.hp = 0; v.dying = .0001; v.stun = 0; if (occ.get(v.occKey) === v) occ.delete(v.occKey); burstAt(v.gx, v.gy, .5, '#ffffff', 10, { spd: 2, up: 2 }); }   // online: el invitado adopta el resultado del anfitrión, así que los del bando perdedor que aún le quedaban en pie caen (si no, se veía «ronda ganada» con el rival todavía con vida)
   if (w === 'p' && units.filter(u => u.team === myTm() && !u.summon).every(u => u.alive)) missionEvent('flaw', 1);
   G.state = 'result'; G.score[w]++; if (hres && hres.sc) { G.score.p = hres.sc[1]; G.score.e = hres.sc[0]; } G.lastLoser = w === 'p' ? 'e' : 'p'; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; sim.vfx = []; sim.quakes = []; sim.marks = []; sim.trails = []; sim.vfx = []; sim.events = [];
   banner(w === 'p' ? '¡Ronda ganada!' : 'Ronda perdida', w === 'p' ? 'win' : 'lose'); (w === 'p' ? sfx.win : sfx.lose)();

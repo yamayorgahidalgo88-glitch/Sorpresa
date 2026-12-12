@@ -297,11 +297,10 @@ img{-webkit-user-drag:none}
 /* ---------- Barra inferior ---------- */
 #nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);z-index:22;display:flex;align-items:flex-end;padding:14px 0 env(safe-area-inset-bottom);background:linear-gradient(180deg,rgba(10,6,45,0),rgba(10,6,45,.94) 38%);pointer-events:none}
 #nav button{flex:1 1 0;min-width:0;border:0;background:none;padding:0;margin:0 -1.5%;cursor:pointer;pointer-events:auto;position:relative;transition:transform .16s cubic-bezier(.3,1.5,.5,1),filter .16s;touch-action:manipulation}
-#nav button img{display:block;width:100%;height:auto;aspect-ratio:1;filter:brightness(.82) saturate(.85);transition:filter .16s;pointer-events:none}
+#nav button img{display:block;width:100%;height:auto;aspect-ratio:1;pointer-events:none}
 #nav button:active{transform:scale(.94)}
-#nav button.on{transform:scale(1.2) translateY(-7%);z-index:2}
-#nav button.on:active{transform:scale(1.14) translateY(-7%)}
-#nav button.on img{filter:brightness(1.05) saturate(1.1) drop-shadow(0 0 10px rgba(90,200,255,.65))}
+#nav button.on{transform:scale(1.18);z-index:2}
+#nav button.on:active{transform:scale(1.12)}
 .tabpage .wrap,#home .wrap,#decks .wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 112px)}
 
 /* ---------- Bestiario fusionado ---------- */
@@ -346,7 +345,7 @@ img{-webkit-user-drag:none}
 .switch.on{background:#e04a5a}.switch.on i{transform:translateX(28px)}
 .setbox.muted .vol{opacity:.45}
 .setrow .btn{font-size:17px;padding:8px 14px;flex:none}
-#nav button:first-child{transform-origin:0 100%}#nav button:last-child{transform-origin:100% 100%}
+#nav button{transform-origin:50% 100%}
 
 /* ---------- Botón Luchar (imagen) ---------- */
 .fightbtn{display:block;width:min(92vw,400px);margin:0 auto;padding:0;border:0;background:none;cursor:pointer;animation:fpulse 1.7s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
@@ -401,7 +400,6 @@ img{-webkit-user-drag:none}
 #top{max-width:640px;margin:0 auto}
 #user .pstage{width:min(100%,560px,calc(100dvh * 941 / 1671))}
 @media (hover:hover) and (pointer:fine){
-  #nav button:hover img{filter:brightness(1) saturate(1)}
   .imgb:not(:disabled):hover,.fightbtn:hover{filter:brightness(1.08) drop-shadow(0 5px 6px rgba(0,0,0,.45))}
   .btn:not(:disabled):hover{filter:brightness(1.08)}
   .dcard:hover{transform:translateY(-2px)}
