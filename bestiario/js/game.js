@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261210u';
-import { FICHA } from './fichas.js?v=20261210u';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261210u';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212a';
+import { FICHA } from './fichas.js?v=20261212a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -125,6 +125,11 @@ const CHARS = {
          'Los murciélagos van a 1,5 casillas por segundo. A los 5 s sale una tanda de murciélagos rojos (0,75 casillas por segundo): 80 de daño a los rivales y a los aliados les bajan la recarga 0,5 s durante 3 s, sin curar.',
          'A los 5 s de la tanda roja sale una tanda de murciélagos morados (0,5 casillas por segundo): 100 de daño y a los aliados les bajan la recarga 0,75 s durante 3 s, sin curar.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
+    atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
+    abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 4 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
+    lv: ['Cada 4 golpes al mismo rival: reacción en cadena que paraliza 1 segundo.', 'La parálisis dura 2 segundos.', 'Los encadenados además se queman mientras están paralizados: 30 de daño por segundo (60 en total).'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
   sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
@@ -148,7 +153,7 @@ const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
-  ['Los Ecos', '#3b3f6e', ['orion', 'umbra']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix']], ['Circuito Prime', '#22b8d8', ['ogul']],
+  ['Los Ecos', '#3b3f6e', ['orion', 'umbra']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -3291,7 +3296,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -3605,6 +3610,11 @@ function drawVfx(dt, time) {
       }
       fx.fillStyle = e.glow ? '#eaff7a' : '#c6ff4a'; fx.beginPath(); fx.arc(-R * .1, -R * .12, R * .1, 0, Math.PI * 2); fx.arc(R * .25, -R * .12, R * .1, 0, Math.PI * 2); fx.fill();
       if (ext >= .98 && k < .62) { fx.globalCompositeOperation = 'lighter'; fx.fillStyle = `rgba(${e.glow ? '200,255,80' : '220,255,150'},.7)`; for (let i = 0; i < 8; i++) { const an = i * .785; fx.beginPath(); fx.moveTo(R, 0); fx.lineTo(R + Math.cos(an) * R * 1.4, Math.sin(an) * R * 1.4); fx.lineTo(R + Math.cos(an + .2) * R * .5, Math.sin(an + .2) * R * .5); fx.fill(); } }
+    } else if (e.kind === 'bolt') {   // rayo rojo de Duno entre dos rivales encadenados (en zigzag, cambia cada fotograma)
+      const [x1, y1] = gridToScreen(e.bx, e.by), sy = y - tw * .45, ey = y1 - tileW(e.by) * .45, dx = x1 - x, dy = ey - sy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, a = 1 - k * k;
+      const pts = [[x, sy]]; for (let i = 1; i < 7; i++) { const f = i / 7, j = (Math.random() - .5) * tw * .32; pts.push([x + dx * f + nx * j, sy + dy * f + ny * j]); } pts.push([x1, ey]);
+      fx.globalCompositeOperation = 'lighter'; fx.lineJoin = 'round';
+      for (const [w, c] of [[.16, C(a * .35)], [.07, C(a * .95)], [.025, `rgba(255,235,225,${a})`]]) { fx.strokeStyle = c; fx.lineWidth = w * tw; fx.beginPath(); pts.forEach(([px, py], i) => i ? fx.lineTo(px, py) : fx.moveTo(px, py)); fx.stroke(); }
     } else if (e.kind === 'link') {
       const [x1, y1] = gridToScreen(e.bx, e.by), mx = (x + x1) / 2, my = Math.min(y, y1) - tw * 1.6;
       for (const [w, a] of [[.22, .25], [.1, .7], [.04, 1]]) { fx.strokeStyle = w < .05 ? `rgba(255,255,255,${1 - k})` : C(a * (1 - k)); fx.lineWidth = w * tw; fx.beginPath(); fx.moveTo(x, y - tw * .4); fx.quadraticCurveTo(mx, my, x1, y1 - tw * .4); fx.stroke(); }
@@ -3692,8 +3702,8 @@ function drawStatus(time) {
         for (let k = 0; k < 10; k++) { const a2 = k * Math.PI / 5 - Math.PI / 2, rr = k % 2 ? r * .45 : r; fx.lineTo(px + Math.cos(a2) * rr, py + Math.sin(a2) * rr); } fx.closePath(); fx.fill(); fx.stroke(); }
       fx.restore();
     }
-    if (u.stun > 0 && u.stunKind === 'para') {
-      fx.save(); fx.globalCompositeOperation = 'lighter'; fx.strokeStyle = 'rgba(255,235,90,.95)'; fx.lineWidth = 2.5; fx.lineJoin = 'round';
+    if (u.stun > 0 && (u.stunKind === 'para' || u.stunKind === 'zap')) {
+      fx.save(); fx.globalCompositeOperation = 'lighter'; fx.strokeStyle = u.stunKind === 'zap' ? 'rgba(255,70,50,.95)' : 'rgba(255,235,90,.95)'; fx.lineWidth = 2.5; fx.lineJoin = 'round';
       for (let i = 0; i < 3; i++) { const an = time * 6 + i * 2.094, px = cx + Math.cos(an) * u.dw * .42, py = u.top + h * .12 + Math.sin(an) * h * .08, z = u.dw * .12; fx.beginPath(); fx.moveTo(px - z, py - z); fx.lineTo(px + z * .2, py - z * .1); fx.lineTo(px - z * .2, py + z * .1); fx.lineTo(px + z, py + z); fx.stroke(); }
       fx.restore();
     }
@@ -3701,7 +3711,7 @@ function drawStatus(time) {
 }
 function drawFrozen() {
   for (const u of units) {
-    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'daze' || u.stunKind === 'air') continue;
+    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'zap' || u.stunKind === 'daze' || u.stunKind === 'air') continue;
     const h = u.sy - u.top, w = u.dw * .95;
     fx.save(); fx.globalAlpha = .55; fx.fillStyle = '#a8dcff'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
@@ -4045,6 +4055,7 @@ function attack(u, t) {
   if (u.def.abil === 'super' && !u.def.charge) u.energy = Math.min(100, u.energy + 22);
   u.rig.play((u.type === 'umbra' && u.range > 1) || u.type === 'sombraT' ? 'cast' : 'attack');   // Umbra francotirador y sus clones: lanzan la bola
   if (u.type === 'barny') return barnyWave(u);
+  if (u.type === 'duno') return dunoZip(u, t);
   if (u.type === 'ogul') return laser(u, t);
   if (u.type === 'jaspe') return quake(u, false);
   if (u.type === 'ayew') return volley(u, t);
@@ -4231,6 +4242,43 @@ function umbraSpeed(u) {
   u.ms = u.def.ms * MOVE_PACE / k;
 }
 // BARNY: ondas de eco (básico) a las 8 casillas de alrededor: daño a los rivales y cura a los aliados (sale con el gesto de la animación, ~0,2 s)
+// DUNO: lanza a Zip (la chispa de su mano izquierda). Cada 4 golpes al mismo rival: reacción en cadena roja que paraliza
+// a ese rival y a todos los rivales encadenados por casillas vecinas (vertical/horizontal), todos a la vez.
+function dunoZip(u, t) {
+  u.rig.hideFeet && u.rig.hideFeet(.75);
+  schedule(.2, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot();
+    const ox = u.gx, oy = u.gy, dur = Math.max(.25, Math.hypot(t.gx - ox, t.gy - oy) / 7), mesh = createProp('duno_zip', .3); B3.scene.add(mesh);
+    sim.proj.push({ free: true, kind: 'zip', mesh, color: '#ff3a2a', size: .06, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .9, p: 0, quiet: true,
+      upd(p, dt) {
+        p.p += dt / dur; const k = Math.min(1, p.p);
+        if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+        p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .9 - .35 * k + Math.sin(Math.PI * k) * .35;
+        mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y += dt * 10;
+        if (Math.random() < .7) burstAt(p.x, p.y, p.h, Math.random() < .5 ? '#ff3a2a' : '#ffb0a0', 1, { spd: .3, up: .3, life: .3, size: .06, g: 0, glow: true });
+        if (p.p < 1) return;
+        p.done = true; dropMesh(p);
+        if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
+        damage(t, u.atk, u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#ff4a3a', 8, { glow: true, spd: 1.4 });
+        const n = ((u.zipN || (u.zipN = {}))[t.id] || 0) + 1; u.zipN[t.id] = n % 4;
+        if (n >= 4) dunoChain(u, t);
+      } });
+  });
+}
+function dunoChain(u, t) {
+  const dur = u.level >= 2 ? 2 : 1, chain = [t], links = [], seen = new Set([t]);
+  for (let i = 0; i < chain.length; i++) {   // se va encadenando de uno a otro mientras haya rivales pegados (vertical u horizontal)
+    const a = chain[i], pa = cellOf(a);
+    for (const v of enemiesOf(u)) { if (seen.has(v)) continue; const q = cellOf(v); if (Math.abs(q.c - pa.c) + Math.abs(q.r - pa.r) === 1) { seen.add(v); chain.push(v); links.push([a, v]); } }
+  }
+  for (const v of chain) {   // todos a la vez
+    v.stun = Math.max(v.stun || 0, dur); v.stunKind = 'zap'; v.move = null; floatText(v, '¡Paralizado!', 'sup');
+    if (u.level >= 3) fixBurn(u, v, 15, 0, dur);   // ★3: 30 de daño por segundo mientras dura la parálisis
+    vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: .8, color: '255,60,40', dur: .3 }); burstAt(v.gx, v.gy, .5, '#ff5a4a', 12, { glow: true, spd: 2 });
+  }
+  for (const [a, b] of links) vfx({ kind: 'bolt', gx: a.gx, gy: a.gy, bx: b.gx, by: b.gy, color: '255,50,40', dur: .6 });
+  sfx.boom(); shake = Math.max(shake, links.length ? 5 : 3);
+}
 function barnyWave(u) {
   schedule(.18, () => {
     if (!u.alive) return; const p = cellOf(u), heal = Math.round(35 * u.atk / 45);

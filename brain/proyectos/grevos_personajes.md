@@ -176,3 +176,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Habilidad: Sí. Murciélagos al empezar la ronda, uno por columna desde tu última fila, avanzan recto y chocan a media casilla; desaparecen al chocar o al salir. Daño +10% por nivel de carta (no con estrellas).
 - Niveles: N1 1 casilla/s; aliado −0,25 s recarga 3 s + cura 15% vida; enemigo 60. | N2 van a 1,5/s; a los 5 s tanda roja (0,75/s, 80 daño, −0,5 s, sin curar). | N3 a los 5 s de la roja, tanda morada (0,5/s, 100 daño, −0,75 s, sin curar).
 - Notas: Trío Los de las Profundidades (con Jaspe). Modelo Meshy "Bat Explorer": barny_anim.glb (tools/blender/barny_rig.py + barny_anim.py); murciélago barny_bat.glb (tools/barny_murcielago.py). Tandas 2 y 3 solo si Barny vive.
+
+## Duno — coste 3, vida 650, valoración: Media
+- Básico: lanza a Zip (chispa roja de su mano izquierda), 65 de daño, alcance 3 en vertical/horizontal (sin diagonal), cada 1 s.
+- Súper: no tiene.
+- Habilidad: Sí. Reacción en cadena cada 4 golpes al mismo rival: lo paraliza y un rayo rojo encadena y paraliza a todos los rivales pegados (vertical/horizontal), uno tras otro, todos a la vez.
+- Niveles: N1 parálisis 1 s. | N2 parálisis 2 s. | N3 los encadenados se queman mientras están paralizados (30/s, 60 en total).
+- Notas: Trío Los Engranajes (con Fix). Modelo Meshy "Ember Warden": duno_anim.glb (tools/blender/duno_rig.py + duno_anim.py); Zip aparte duno_zip.glb (se lanza; flota sobre la mano izquierda).
