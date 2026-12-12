@@ -170,7 +170,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Niveles: N1 con alguna sombra se mueve x2. | N2 velocidad x(sombras vivas + 1): 1→x2, 2→x3, 3→x4, 4→x5. | N3 cuando muere una sombra, su siguiente ataque hace +30.
 - Notas: Trío Los Ecos (con Orión). Modelo de Drive (el de relieve): umbra_anim.glb (rig tools/blender/umbra_rig.py + umbra_anim.py); las sombras usan el mismo modelo en gris.
 
-## Barny — coste 3, vida 650, valoración: Media
+## Barny — coste 4, vida 650, valoración: Media
 - Básico: ondas de eco 45 a los enemigos de alrededor (también diagonal) y cura 35 a los aliados de alrededor (no a sí mismo); cada 1 s.
 - Súper: no tiene.
 - Habilidad: Sí. Murciélagos al empezar la ronda, uno por columna desde tu última fila, avanzan recto y chocan a media casilla; desaparecen al chocar o al salir. Daño +10% por nivel de carta (no con estrellas).
@@ -186,6 +186,12 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Barwinn — coste 2, vida 666, valoración: Media
 - Básico: latigazo a las 3 casillas de delante (enfrente y sus dos lados), 55 de daño a cada rival, cada 0,6 s.
-- Súper «¡Salta, tigre!» (13 impactos; 9 a N3): retrocede una casilla y su tigre salta por un aro donde estaba (detrás del rival si no puede retroceder); paraliza al rival de enfrente y le hace daño repartido. Barwinn no ataca ni se mueve mientras, pero recibe menos daño. El tigre no se puede atacar ni atravesar; si el rival muere se va antes.
-- Niveles: N1 1,2 s y 120, −10 % daño. | N2 1,6 s y 160. | N3 −50 % daño y carga con 9 impactos.
+- Súper «¡Salta, tigre!» (8 impactos; 6 a N3): retrocede una casilla y su tigre salta por un aro donde estaba (detrás del rival si no puede retroceder); paraliza al rival de enfrente y le hace daño repartido. Barwinn no ataca ni se mueve mientras, pero recibe menos daño. El tigre no se puede atacar ni atravesar; si el rival muere se va antes.
+- Niveles: N1 1,2 s y 120, −10 % daño. | N2 1,6 s y 160. | N3 −50 % daño y carga con 6 impactos.
 - Notas: Trío El Gran Circo (con Clomny). Maestría «Búscale tres pies al gato». Modelo Meshy "Crimson Ringmaster and Tiger" partido en barwinn_anim.glb (tools/blender/barwinn_rig.py + barwinn_anim.py, OX=0.045) y barwinn_tigre.glb (prop).
+
+## Cromwan — coste 3, vida 780, valoración: Fuerte
+- Básico: espadazo, 70 de daño, alcance 1, cada 1 s.
+- Súper «Rey del jardín» (5 golpes; 6 a N3): sube niveles de carta (vida y daño, puede pasar de 10) y crece. Mientras dura no carga súper.
+- Niveles: N1 +5 niveles 3 s. | N2 +7, aliados de alrededor +1 nivel 3 s, escudo 10 % de su vida actual (5 % a aliados). | N3 +10 niveles 4,5 s, básico cada 1,5 s mientras.
+- Notas: Trío Guardianes de Piedra (Rogue, Pomona, Cromwan; maestría de trío «Me has dejado de piedra», foto y marco de piedra). Maestría «El rey del jardín». Modelo cromwan_anim.glb (tools/blender/cromwan_rig.py + cromwan_anim.py, OX=0.02).

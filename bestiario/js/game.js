@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212e';
-import { FICHA } from './fichas.js?v=20261212e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212e';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212f';
+import { FICHA } from './fichas.js?v=20261212f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -118,17 +118,22 @@ const CHARS = {
     abilName: 'Sombras', desc: 'No tiene súper. Por cada ronda que ya ha luchado acumula una sombra (la ronda en que lo colocas no cuenta: si está desde la ronda 1, en la 2 sale 1 sombra y en la 4 salen 3). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con el nivel de carta de Umbra (no con sus estrellas).',
     lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Velocidad según sombras vivas: 1 = x2, 2 = x3, 3 = x4, 4 = x5 (baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  barny: { name: 'Barny', cost: 3, role: 'Explorador', color: '#7a3fb8', hp: 650, atk: 45, range: 1, aura: true, as: 1, ms: 0.75, abil: 'barny',
+  barny: { name: 'Barny', cost: 4, role: 'Explorador', color: '#7a3fb8', hp: 650, atk: 45, range: 1, aura: true, as: 1, ms: 0.75, abil: 'barny',
     atkName: 'Ondas de eco', atkDesc: 'lanza ondas con sus orejas a una casilla a su alrededor (también en diagonal): 45 de daño a cada rival y cura 35 a cada aliado. Recarga 1 s.',
     abilName: 'Murciélagos', desc: 'No tiene súper. Al empezar cada ronda sale un murciélago en cada casilla de la última fila de tu lado y avanzan siempre hacia delante. Si tocan a un aliado le bajan la recarga y le curan; si tocan a un rival le hacen daño. Desaparecen al tocar a alguien o al llegar al final. Chocan al llegar a la mitad de la casilla del personaje. Su daño no sube con las estrellas, pero sí un 10 % por cada nivel de carta.',
     lv: ['Murciélagos (1 casilla por segundo): a un aliado le bajan la recarga 0,25 s durante 3 s y le curan un 15 % de su vida; a un rival le hacen 60 de daño.',
          'Los murciélagos van a 1,5 casillas por segundo. A los 5 s sale una tanda de murciélagos rojos (0,75 casillas por segundo): 80 de daño a los rivales y a los aliados les bajan la recarga 0,5 s durante 3 s, sin curar.',
          'A los 5 s de la tanda roja sale una tanda de murciélagos morados (0,5 casillas por segundo): 100 de daño y a los aliados les bajan la recarga 0,75 s durante 3 s, sin curar.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  barwinn: { name: 'Barwinn', cost: 2, role: 'Domador', color: '#c8102e', hp: 666, atk: 55, range: 1, as: 0.6, ms: 0.7, abil: 'super', charge: 13, charge3: 9,
+  cromwan: { name: 'Cromwan', cost: 3, role: 'Rey de piedra', color: '#c9a227', hp: 780, atk: 70, range: 1, as: 1, ms: 0.65, abil: 'super', charge: 5, charge3: 6,
+    atkName: 'Espadazo', atkDesc: 'golpea con su espada al rival de al lado: 70 de daño. Recarga 1 s.',
+    abilName: 'Rey del jardín', desc: 'Súper (se carga con 5 golpes): durante 3 segundos sube 5 niveles de carta (vida y daño; puede pasar del nivel 10, hasta 15) y se hace más grande. Mientras dura, no carga el súper.',
+    lv: ['Desbloquea el súper: +5 niveles durante 3 s.', 'Sube 7 niveles y los aliados de alrededor 1 nivel (3 s). Además gana un escudo del 10 % de su vida actual y los aliados del 5 %.', 'Sube 10 niveles durante 4,5 s, pero mientras su básico recarga cada 1,5 s. El súper se carga con 6 golpes.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  barwinn: { name: 'Barwinn', cost: 2, role: 'Domador', color: '#c8102e', hp: 666, atk: 55, range: 1, as: 0.6, ms: 0.7, abil: 'super', charge: 8, charge3: 6,
     atkName: 'Latigazo', atkDesc: 'restalla el látigo sobre las 3 casillas de delante (la de enfrente y sus dos lados): 55 de daño a cada rival. Recarga 0,6 s.',
-    abilName: '¡Salta, tigre!', desc: 'Súper (se carga con 13 impactos del látigo): Barwinn retrocede una casilla y donde estaba aparece su tigre saltando a través de un aro. El tigre paraliza al rival de enfrente 1,2 s y le hace 120 de daño repartido. Si Barwinn no puede retroceder, el tigre aparece detrás del rival. Mientras está el tigre, Barwinn no ataca ni se mueve y recibe un 10 % menos de daño. Los rivales no pueden atacar al tigre ni pasar por su casilla. Si el rival muere, el tigre se va antes.',
-    lv: ['Desbloquea el súper: ¡Salta, tigre! (parálisis 1,2 s y 120 de daño).', 'El tigre paraliza 1,6 s y hace 160 de daño.', 'Mientras está el tigre, Barwinn recibe un 50 % menos de daño, y el súper se carga con 9 impactos.'],
+    abilName: '¡Salta, tigre!', desc: 'Súper (se carga con 8 impactos del látigo): Barwinn retrocede una casilla y donde estaba aparece su tigre saltando a través de un aro. El tigre paraliza al rival de enfrente 1,2 s y le hace 120 de daño repartido. Si Barwinn no puede retroceder, el tigre aparece detrás del rival. Mientras está el tigre, Barwinn no ataca ni se mueve y recibe un 10 % menos de daño. Los rivales no pueden atacar al tigre ni pasar por su casilla. Si el rival muere, el tigre se va antes.',
+    lv: ['Desbloquea el súper: ¡Salta, tigre! (parálisis 1,2 s y 120 de daño).', 'El tigre paraliza 1,6 s y hace 160 de daño.', 'Mientras está el tigre, Barwinn recibe un 50 % menos de daño, y el súper se carga con 6 impactos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
@@ -156,7 +161,7 @@ const TYPES = Object.keys(CHARS);
 // TRÍOS: los personajes del mismo trío llevan la franja del nombre (abajo de la carta) del mismo color
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
-  ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona']], ['Los Visitantes', '#7fd13b', ['gloop']],
+  ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
@@ -184,6 +189,7 @@ const TRIO_LADDER = lobby => [
 const TRIO_MASTERY = {
   0: { key: 'manada', name: 'Rey de la Manada', plate: 'MANADA', bg: 'salvaje', lv: TRIO_LADDER('Territorio Salvaje') },
   3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER('Estadio Nocturno') },
+  4: { key: 'piedra', name: 'Me has dejado de piedra', plate: 'PIEDRA', bg: 't_piedra', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
@@ -192,7 +198,7 @@ const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0)
 const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
 const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
-const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
+const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
 const COLS = 5, ROWS = 8, MAX_UNITS = 6, WIN_ROUNDS = 3, ROUND_CAP = 60, ELIXIR_CAP = 20;
@@ -979,7 +985,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato' };
+const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3301,7 +3307,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { Object.assign(u, { chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -3378,6 +3384,8 @@ function updateUnit(u, dt) {
   }
   if (u.root > 0) u.root -= dt;
   if (u.tigerT > 0) u.tigerT -= dt;
+  if (u.cwT > 0) u.cwT -= dt;
+  if (u.lvB && (u.lvB.t -= dt) <= 0) lvRevert(u);
   if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; return; }   // aturdido: Istian elige objetivo de nuevo
   if (u.goo > 0) { u.goo -= dt; return; }   // pegado en el charco de Peipo: ni se mueve ni ataca
   if (u.roared > 0) u.roared -= dt;
@@ -3727,7 +3735,7 @@ function drawFrozen() {
 const basicDmg = u => u.atk * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
 // carga del súper por número de básicos / impactos
 function charge(u, n = 1) {
-  if (!u.def.charge || !u.alive || u.glow) return;
+  if (!u.def.charge || !u.alive || u.glow || u.cwT > 0) return;   // Cromwan: durante su súper no carga más súper
   const d = u.def, need = (u.level >= 3 && d.charge3) || (u.level >= 2 && (d.charge3 ? 0 : d.charge2)) || (u.level >= 2 && d.charge2) || d.charge;
   u.energy = Math.min(100, u.energy + 100 / need * n);
 }
@@ -4009,6 +4017,32 @@ function orionDart(u, t, { A, L, P }) {
       } });
   });
 }
+// ---------- Cromwan ----------
+const cardLvOf = u => u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv) ?? 1;
+function lvBoost(v, k, dur) {   // sube k niveles de carta durante dur s (vida y daño)
+  if (!v.alive) return;
+  if (v.lvB) { v.lvB.t = Math.max(v.lvB.t, dur); return; }
+  const cl = cardLvOf(v), r = cardMult(cl + k) / cardMult(cl);
+  v.lvB = { t: dur, r, k, atk0: v.atk, max0: v.maxHp, as0: null };
+  v.atk = Math.round(v.atk * r); v.maxHp = Math.round(v.maxHp * r); v.hp = Math.round(v.hp * r);
+  floatText(v, '+' + k + (k === 1 ? ' nivel' : ' niveles'), 'sup'); burstAt(v.gx, v.gy, .5, '#ffd34a', 12, { glow: true, spd: 1.2, up: 2 });
+}
+function lvRevert(v) {
+  const B = v.lvB; if (!B) return; v.lvB = null;
+  v.atk = B.atk0; if (B.as0 != null) v.as = B.as0;
+  if (v.alive) v.hp = Math.max(1, Math.min(B.max0, Math.round(v.hp / B.r))); v.maxHp = B.max0;
+}
+function cromwanSuper(u, L) {
+  const k = L >= 3 ? 10 : L >= 2 ? 7 : 5, dur = L >= 3 ? 4.5 : 3, hp0 = u.hp;
+  sfx.boom(); shake = Math.max(shake, 5); vfx({ kind: 'flash', gx: u.gx, gy: u.gy, r: 1.2, color: '255,210,90', dur: .4 });
+  if (u.lvB) lvRevert(u);
+  lvBoost(u, k, dur); u.cwT = dur;
+  if (L >= 3) { u.lvB.as0 = u.as; u.as = 1.5 * PACE; }   // a ★3 su básico recarga cada 1,5 s mientras dura
+  if (L >= 2) {
+    u.shield += Math.round(hp0 * .1);
+    for (const v of units) if (v !== u && v.alive && v.team === u.team && !v.summon && cheb(u, v) <= 1) { lvBoost(v, 1, 3); v.shield += Math.round(hp0 * .05); }
+  }
+}
 // ---------- Barwinn ----------
 const frontTiles = (u, t) => {   // la de enfrente y sus dos lados (como la ráfaga de Rogue)
   const dr0 = t.r - u.r, dy = dr0 ? Math.sign(dr0) : 0, dx = dy ? 0 : Math.sign(t.c - u.c);
@@ -4136,6 +4170,7 @@ function attack(u, t) {
     u.lunge = .42; u.lungeAmp = 0;
     if (u.type === 'gloop') { u.punchN = (u.punchN || 0) + 1; u.charged = u.level >= 2 && u.punchN % 5 === 0; u.rig.side = u.punchN % 2; u.rig.charged = u.charged; if (u.charged) { floatText(u, '¡Puño cargado!', 'sup'); burstAt(u.gx, u.gy, .6, '#b6ff2e', 10, { spd: 1.4, up: 1.6, glow: true }); } }
     if (u.type === 'peipo') { sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: .14 })); schedule(.16, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: .14, flip: 1 })); }
+    if (u.type === 'cromwan') { sfx.slash(); schedule(.2, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,200,80', dur: .2 })); }
     if (u.type === 'bushi') { sfx.slash(); schedule(.15, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '93,255,176', dur: .24 })); }
     if (u.type === 'bolab' && u.level >= 2) { if (u.rig.tongueTo) schedule(.06, () => u.alive && u.rig.tongueTo(() => t.rig.root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .25, 0)))); else schedule(.1, () => u.alive && sim.beams.push({ ax: u.gx, ay: u.gy, bx: t.gx, by: t.gy, h: .42, color: '255,110,150', w: .16, t: 0, dur: .2 })); }
     schedule(.19, () => { if (u.alive) { damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, HIT_COLOR[u.type] || '#ffffff', 6, { glow: true, spd: 1.2 }); } });
@@ -4162,6 +4197,7 @@ function doSuper(u, t, cp = null) {
   }
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
+  if (T === 'cromwan') return cromwanSuper(u, L);
   if (T === 'fix') return fixSuper(u, t, fixKind(L), A);
   if (T === 'istian') return istianSuper(u, A, L);
   if (T === 'clomny') { for (let i = 0; i < 3; i++) schedule(.12 + i * .2, () => { if (u.alive && t.alive) hammerShot(u, t, 'o', A); }); return; }
@@ -5061,6 +5097,7 @@ function updateUnitVisual(u, dt) {
   u.face += angDiff(want, u.face) * Math.min(1, dt * 9);
   if (u.flash > 0) u.flash -= dt;
   let sc = LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : 1);
+  if (u.gs != null) { const g = u.lvB && fighting ? (u.cwT > 0 ? 1.35 : 1.1) : 1; u.gs += (g - u.gs) * Math.min(1, dt * 6); sc *= u.gs; }   // Cromwan (y aliados) crecen con los niveles extra
   if (u.pop > 0) { u.pop += dt * 3; const p = Math.min(1, u.pop); sc *= 1 + Math.sin(p * Math.PI) * .3 - (p < .25 ? (1 - p * 4) * .5 : 0); if (u.pop >= 1) u.pop = 0; }
   let spin = 0;
   if (u.dying > 0) { u.dying += dt * 2.6; sc *= Math.max(0.001, 1 - u.dying); spin = u.dying * 6; if (u.dying >= 1) u.rig.root.visible = false; }
@@ -5167,7 +5204,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

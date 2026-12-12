@@ -17,7 +17,6 @@
 - `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
 - `../entregables/migrar_a_supabase.md` — pasos para pasar el almacén de Blob a Supabase
 - `proyectos/barwinn_pendiente.md` — ficha original de Barwinn (ya creado el 2026-12-12)
-- `proyectos/cromwan_pendiente.md` — ficha de Cromwan (personaje siguiente, modelo en Drive)
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen

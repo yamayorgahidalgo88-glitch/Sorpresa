@@ -953,6 +953,7 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .afr-tminuto>.ava{inset:28.8% 24.5% 19.1% 22.9%}.afr-tmanada>.ava{inset:26% 19.9% 22.6% 18.6%}
 .afr-tmanada .afr-im{background-image:url(../assets/marcos/trio_manada.webp)}
 .afr-tminuto .afr-im{background-image:url(../assets/marcos/trio_minuto.webp)}
+.afr-tpiedra>.ava{inset:25.6% 19.4% 21.9% 19.4%}.afr-tpiedra .afr-im{background-image:url(../assets/marcos/trio_piedra.webp)}.afr-tpiedra .afr-eng{display:none}
 .afr-tmanada .afr-eng,.afr-tminuto .afr-eng{display:none}
 .afr-tmanada .afr-eng{color:#5e2c06;text-shadow:0 .5cqw 0 rgba(255,230,180,.6)}
 .afr-tminuto .afr-eng{color:#0c1a3a;font-size:7.5cqw;text-shadow:0 .5cqw 0 rgba(255,250,200,.7)}
