@@ -151,7 +151,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: mucho daño mientras tiene martillos y cura, pero cuesta 5 y se para 1,1 s en cada recarga.
 
 ## Fix — coste 2, vida 450, valoración: Normal
-- Básico según nivel de estrellas: N1 cohete azul (alcance 3, 30, cada 1 s, quema 2,5 s: 15 cada 0,5 s, no se acumula) | N2 cohete rojo (alcance 5, 55, cada 1 s, al más lejano a tiro) | N3 fuego morado (alcance 3, 50, cada 1,2 s, por arriba al más cercano, rebota de cabeza a rivales a 1 casilla, máx. 3 rebotes).
+- Básico según nivel de estrellas: N1 cohete azul (alcance 3, 30, cada 1 s, quema 2,5 s: 15 cada 0,5 s, no se acumula) | N2 cohete rojo (alcance 5, 55, cada 1 s, al más lejano a tiro) | N3 fuego morado (alcance 3, 50, cada 1,2 s, por arriba al más cercano, rebota de cabeza a rivales a 1 casilla, máx. 3 rivales en total, diagonal incluida).
 - Súper (7 básicos): N1 cohete azul cuya quemadura acaba en explosión de 20 al rival y a izq./der. | N2 3 cohetes a rivales distintos | N3 fuego morado que aturde 2 s a todos los que golpee.
 - Habilidad: No. Notas: pirotécnico; maestría «Traca final»; destello al golpear (assets/fx/destello.webp); cohetes fix_cohete_{rojo,azul,morado}.glb.
 
@@ -213,3 +213,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper (5 básicos): Torbellino de espadas: vuela al rival y en 2×2 hace 40 y manda a los rivales al fondo de su campo.
 - Niveles: N1 desbloquea el súper (marca +10 %); N2 marca +15 %; N3 marca +20 %.
 - Notas: clave 'artur'. Trío Los Sin Descanso (Wyrex, Jess, Artur: completo; maestría de trío «Por encima de mi cadáver»). Maestría «Hasta la muerte». Modelo artur_anim.glb (tools/blender/artur_rig.py + artur_anim.py).
+
+## Mauna — coste 4, vida 730, valoración: Alta
+- Básico: roca de lava a 2 casillas (60, recarga 1,2 s) que rebota de cabeza en un rival pegado (diagonal incluida), hasta 3 rivales en total. Si toca a 3, los 3 se queman 3 s (30/s).
+- Súper (7 básicos): Lluvia de meteoritos sobre un rival: fuego en 1 casilla (120) → al segundo 2×2 (80) → al otro 3×3 (60). Cada rival recibe daño una sola vez.
+- Niveles: N1 desbloquea el súper; N2 la primera roca de la ronda rebota sí o sí en 3 rivales (los más cercanos); N3 la roca siempre quema (10/s a 1, 20/s a 2, 30/s a 3).
+- Notas: clave 'mauna'. Trío Hijos de la Selva (Sevora, Bolab, Mauna: completo; el trío aún no tiene maestría). Sin maestría propia todavía. Modelo mauna_anim.glb sin las 3 piedras de la cabeza (mauna_roca.glb = la más grande, para la roca y los meteoritos; las 3 originales en bestiario/_ver/mauna_rocas3_raw.glb).

@@ -11,4 +11,3 @@
 - Idea 49: código hecho; falta que el usuario active un proveedor de correo (Brevo o Resend) y ponga la clave en Vercel.
 - Modo historia: el usuario irá describiendo los ~10 niveles de cada trío (ahora en mantenimiento).
 - Historia: el usuario contará la historia de cada trío. Estructura propuesta por él: niveles con solo los 3 del trío, puzles/situaciones; niv. 7, 8 y 9 = jefe uno de los 3 personajes del trío (uno cada nivel); niv. 10 = los 3 juntos como jefes. Nivel de jefes a mi criterio.
-- 2026-12-13: Personaje nuevo pendiente de datos (gigante de roca volcánica con camisa hawaiana roja, falda de hojas, volcán de lava en la cabeza). Modelo: Drive 1ZOlrEZ5lg41hKGPA9rQ3mgE6m_o6Slda (copia sin subir en bestiario/_ver/nuevo_raw.glb). Esperar a que el usuario diga nombre, coste, vida, básico, súper, trío.

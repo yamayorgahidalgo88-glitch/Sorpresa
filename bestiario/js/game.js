@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212x';
-import { FICHA } from './fichas.js?v=20261212x';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212x';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212y';
+import { FICHA } from './fichas.js?v=20261212y';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212y';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -106,7 +106,7 @@ const CHARS = {
   fix: { name: 'Fix', cost: 2, role: 'Pirotécnico', color: '#ff7a2e', hp: 450, atk: 55, range: 3, as: 1, ms: 0.75, abil: 'super', charge: 7,
     atkName: 'Fuegos artificiales', atkDesc: 'su básico cambia con el nivel. Nivel 1: cohete azul a 3 casillas (30 de daño, cada 1 s) que quema al rival 2,5 s (15 cada 0,5 s, no se acumula).',
     abilName: 'Traca final', desc: 'Súper (se carga con 7 básicos). Nivel 1: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.',
-    lv: ['Cohete azul: alcance 3, 30 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Cohete rojo: alcance 5, 55 de daño cada 1 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Fuego artificial morado: alcance 3, 50 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rebotes). Súper: el siguiente aturde 2 s a todos los que golpee.'],
+    lv: ['Cohete azul: alcance 3, 30 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Cohete rojo: alcance 5, 55 de daño cada 1 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Fuego artificial morado: alcance 3, 50 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rivales en total). Súper: el siguiente aturde 2 s a todos los que golpee.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   istian: { name: 'Intian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 70, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
     atkName: 'Tiro de baloncesto', atkDesc: 'lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 70 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.',
@@ -150,6 +150,11 @@ const CHARS = {
     abilName: 'Maldición', desc: 'No tiene súper. Cada pinchazo de tenedor maldice al rival. Si un rival maldito muere, en su casilla aparece una sombra gris de él que lucha para ti (con su súper y sus habilidades) hasta que acaba la ronda.',
     lv: ['Las sombras tienen el 15 % de la vida y del daño del rival, sin estrellas.', 'Las sombras tienen el 25 % de la vida y del daño.', 'Las sombras tienen las estrellas del rival.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  mauna: { name: 'Mauna', cost: 4, role: 'Gigante volcánico', color: '#e2452c', hp: 730, atk: 60, range: 2, as: 1.2, ms: 0.75, abil: 'super', charge: 7,
+    atkName: 'Roca de lava', atkDesc: 'lanza una roca de su volcán a un rival hasta a 2 casillas (60 de daño, recarga 1,2 s) que rebota en la cabeza a un rival pegado, hasta 3 rivales en total. Si la roca golpea a 3 rivales, los 3 se queman 3 segundos (30 de daño por segundo).',
+    abilName: 'Lluvia de meteoritos', desc: 'Súper (se carga con 7 básicos): sobre un rival empiezan a caer meteoritos. El fuego quema primero 1 casilla (120 de daño), al segundo se agranda a 2×2 (80) y al otro segundo a 3×3 (60). Cada rival solo recibe daño una vez.',
+    lv: ['Desbloquea el súper: Lluvia de meteoritos.', 'La primera roca de cada ronda rebota sí o sí en 3 rivales (los más cercanos, estén donde estén).', 'La roca siempre quema: 10 por segundo si golpea a 1 rival, 20 si golpea a 2 y 30 si golpea a 3 (3 segundos).'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   artur: { name: 'Artur', cost: 2, role: 'Caballero fantasma', color: '#4aa8ff', hp: 600, atk: 50, range: 3, as: 1.3, ms: 0.7, abil: 'super', charge: 5,
     atkName: 'Hacha errante', atkDesc: 'lanza su hacha a un rival hasta a 3 casillas (50 de daño, recarga 1,3 s). Cada 5 hachas, la quinta se queda clavada y marca al rival 3 segundos: mientras dura, recibe un 10 % más de daño de Artur y de sus aliados.',
     abilName: 'Torbellino de espadas', desc: 'Súper (se carga con 5 básicos): lanza un torbellino de espadas hacia el rival; en un área de 2×2 casillas hace 40 de daño y manda a los rivales que pilla al fondo de su campo.',
@@ -177,7 +182,7 @@ const TYPES = Object.keys(CHARS);
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop']],
-  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
+  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
@@ -3389,7 +3394,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, axeN: 0, markT: 0, markK: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -4251,6 +4256,7 @@ function attack(u, t) {
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
   if (u.type === 'artur') return arturAxe(u, t);
+  if (u.type === 'mauna') return maunaRock(u, t);
   if (u.type === 'barwinn') return whipLash(u, t);
   if (u.type === 'ogul') return laser(u, t);
   if (u.type === 'jaspe') return quake(u, false);
@@ -4402,6 +4408,9 @@ function doSuper(u, t, cp = null) {
     fxs.push({ gx: u.gx, gy: u.gy, r: rad + .5, color: '#c9a8ff', t: 0, dur: .6 }); fxs.push({ gx: u.gx, gy: u.gy, r: rad + .2, color: '#ffffff', t: 0, dur: .45 });
     rixFangs(u, rad + .5);
     for (const v of enemiesOf(u)) if (Math.max(Math.abs(v.c - u.c), Math.abs(v.r - u.r)) <= rad) { v.roared = 3 * P; v.cd += 1; floatText(v, '¡Lento!', 'sup'); burstAt(v.gx, v.gy, .5, '#c9a8ff', 8, { spd: 1, up: 1.5 }); }
+  } else if (T === 'mauna') {
+    const v = t && t.alive ? t : enemiesOf(u).sort((a, b) => Math.hypot(a.gx - u.gx, a.gy - u.gy) - Math.hypot(b.gx - u.gx, b.gy - u.gy))[0];
+    if (v) schedule(.45, () => u.alive && meteorRain(u, v.c, v.r, A / 60));
   } else if (T === 'artur') {
     const v = t && t.alive ? t : enemiesOf(u).sort((a, b) => Math.hypot(a.gx - u.gx, a.gy - u.gy) - Math.hypot(b.gx - u.gx, b.gy - u.gy))[0];
     if (v) { const cx = clamp(Math.round(v.gx), 1, COLS - 1), cy = clamp(Math.round(v.gy), 1, ROWS - 1); schedule(.4, () => u.alive && swordWhirl(u, cx, cy, A * 40 / 50)); }
@@ -4470,6 +4479,83 @@ function dunoZip(u, t) {
 // DIRK: ráfaga de 3 dagas (0,12 s entre una y otra). La 3.ª puede ser especial; con el globo (★3) todas lo son durante 3 s.
 const DIRK_FX = { burn: ['¡Quemado!', '#ff8a2a'], bleed: ['¡Desangre!', '#b0101c'], para: ['¡Paralizado!', '#ffe14a'], boom: ['¡Explosión!', '#ff5a2a'] };
 let _knifeGeo = null;
+// MAUNA: roca de lava que rebota de cabeza en rivales pegados (3 en total). Si toca a 3, los 3 se queman (★3: siempre, según cuántos toque)
+function maunaRock(u, t) {
+  const first = !u.mShots; u.mShots = (u.mShots || 0) + 1;
+  const forced = first && u.level >= 2;   // ★2: la primera roca de la ronda rebota sí o sí en 3 rivales
+  schedule(.3, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot && sfx.shoot();
+    const hit = [t];
+    maunaFly(t, u.gx, u.gy, 1.35, .6, 1.4, () => maunaHit(u, t, hit, forced, true));
+  });
+}
+function maunaFly(t, ox, oy, h0, dur, arc, done) {
+  const mesh = createProp('mauna_roca', .38); B3.scene.add(mesh);
+  const ax = new THREE.Vector3(rand(-1, 1), rand(-1, 1), rand(-1, 1)).normalize();
+  sim.proj.push({ free: true, kind: 'rock', mesh, color: '#ff6a2a', size: .08, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: h0, p: 0, quiet: true,
+    upd(p, dt) {
+      p.p += dt / dur; const k = Math.min(1, p.p);
+      if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+      p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = h0 + (1.05 - h0) * k + Math.sin(Math.PI * k) * arc;
+      mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotateOnAxis(ax, dt * 8);
+      if (Math.random() < .5) burstAt(p.x, p.y, p.h, Math.random() < .5 ? '#ff7a2a' : '#ffc23a', 1, { spd: .3, up: .3, life: .35, size: .06, g: 0, glow: true });
+      if (p.p < 1) return;
+      p.done = true; dropMesh(p); done();
+    } });
+}
+function maunaHit(u, v, hit, forced, chg) {
+  if (v.alive) {
+    damage(v, u.atk, u); sfx.hit(); burstAt(v.gx, v.gy, 1.05, '#ff7a2a', 10, { glow: true, spd: 1.6, up: 2.2 }); burstAt(v.gx, v.gy, 1.05, '#3a2420', 6, { spd: 1.4, up: 1.6, size: .07 });
+    if (chg && u.alive) charge(u);
+  }
+  const nx = hit.length >= 3 ? null : enemiesOf(u).filter(w => !hit.includes(w) && (forced || cheb(v, w) <= 1)).sort((a, b) => Math.hypot(a.gx - v.gx, a.gy - v.gy) - Math.hypot(b.gx - v.gx, b.gy - v.gy) || a.id - b.id)[0];
+  if (nx) { hit.push(nx); return maunaFly(nx, v.gx, v.gy, 1.05, forced ? .45 : .32, .7, () => maunaHit(u, nx, hit, forced, false)); }
+  // fin de la cadena: quemadura (3 s, cada 0,5 s)
+  const n = hit.length, dps = n >= 3 ? 30 : u.level >= 3 ? (n === 2 ? 20 : 10) : 0;
+  if (dps) for (const w of hit) if (w.alive) fixBurn(u, w, dps / 2 * u.atk / 60, 0, 3);
+}
+// súper: lluvia de meteoritos sobre la casilla (c, r): fuego de 1 casilla (120), luego 2×2 (80) y luego 3×3 (60); cada rival solo una vez
+let _fireTex = null;
+function meteorRain(u, c, r, k) {
+  if (!_fireTex) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'), gr = g.createRadialGradient(32, 32, 4, 32, 32, 34);
+    gr.addColorStop(0, 'rgba(255,210,90,.95)'); gr.addColorStop(.5, 'rgba(255,80,20,.85)'); gr.addColorStop(.85, 'rgba(170,25,5,.55)'); gr.addColorStop(1, 'rgba(120,10,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); _fireTex = new THREE.CanvasTexture(cv); }
+  const c2 = Math.min(c, COLS - 2), r2 = Math.min(r, ROWS - 2);
+  const phases = [
+    { dmg: 120, tiles: [[c, r]] },
+    { dmg: 80, tiles: [[c2, r2], [c2 + 1, r2], [c2, r2 + 1], [c2 + 1, r2 + 1]] },
+    { dmg: 60, tiles: [] },
+  ];
+  for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) { const a = c + dc, b = r + dr; if (a >= 0 && a < COLS && b >= 0 && b < ROWS) phases[2].tiles.push([a, b]); }
+  const grp = new THREE.Group(); B3.scene.add(grp); const tileM = new Map();
+  grp.userData.dispose = () => grp.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  const hitSet = new Set(); let ph = -1;
+  sim.proj.push({ free: true, kind: 'meteor', mesh: grp, color: '#ff6a2a', size: .08, x: c + .5, y: r + .5, h: .1, tt: 0,
+    upd(p, dt) {
+      p.tt += dt; const np = Math.min(2, Math.floor(p.tt));
+      if (np !== ph && p.tt < 3) {
+        ph = np; sfx.boom(); shake = Math.max(shake, 4);
+        for (const [a, b] of phases[ph].tiles) { const key2 = a + ',' + b; if (tileM.has(key2)) continue;
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.05), new THREE.MeshBasicMaterial({ map: _fireTex, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
+          m.renderOrder = 2; m.rotation.x = -Math.PI / 2; m.position.set(a + .5 - 2.5, .06, 4 - (b + .5)); grp.add(m); tileM.set(key2, m); }
+      }
+      const P = phases[ph], fade = p.tt > 2.8 ? Math.max(0, 1 - (p.tt - 2.8) / .3) : 1;
+      for (const m of tileM.values()) m.material.opacity = Math.min(1, m.material.opacity + dt * 5) * fade * (.85 + Math.sin(p.tt * 18 + m.position.x * 3) * .15);
+      if (p.tt < 3) {
+        for (const e of enemiesOf(u)) if (!hitSet.has(e) && P.tiles.some(([a, b]) => e.c === a && e.r === b)) {
+          hitSet.add(e); damage(e, P.dmg * k, u, 'big'); burstAt(e.gx, e.gy, .4, '#ff6a2a', 12, { spd: 2, up: 2.2, glow: true });
+        }
+        if (Math.random() < dt * (6 + ph * 5)) {   // meteorito: cae del cielo en una casilla del área
+          const [a, b] = P.tiles[Math.floor(Math.random() * P.tiles.length)], x = a + rand(.2, .8), y = b + rand(.2, .8), rk = createProp('mauna_roca', rand(.16, .26));
+          B3.scene.add(rk); const st = { t: 0, tint: 0 };
+          sim.proj.push({ free: true, kind: 'meteorite', mesh: rk, color: '#ff6a2a', size: .05, x, y, h: 4, p: 0, quiet: true,
+            upd(q, dt2) { if (!st.tint) rk.traverse(o => { if (o.isMesh) { o.material.color.setRGB(1, .42, .28); st.tint = 1; } }); st.t += dt2 / .35; q.h = 4 * (1 - st.t); rk.position.set(x - 2.5 + (1 - st.t) * .8, Math.max(0, q.h), 4 - y); rk.rotation.x += dt2 * 9;
+              if (Math.random() < .8) burstAt(q.x + (1 - st.t) * .8, q.y, q.h, '#ff8a3a', 1, { spd: .2, up: .2, life: .3, size: .07, g: 0, glow: true });
+              if (st.t >= 1) { q.done = true; dropMesh(q); burstAt(x, y, .1, '#ff6a2a', 8, { spd: 1.6, up: 1.8, glow: true }); burstAt(x, y, .1, '#3a2420', 4, { spd: 1.2, up: 1.4, size: .06 }); } } });
+        }
+      }
+      if (p.tt >= 3.1) { p.done = true; dropMesh(p); }
+    } });
+}
 // ARTUR: hacha a 3 casillas; cada 5 hachas la quinta se queda clavada y marca 3 s (+10/15/20 % de daño recibido)
 const ARTUR_MARK = [.1, .15, .2];
 let _axeGeo = null;
@@ -4977,7 +5063,7 @@ function fixBasic(u, t, L, A, o = {}) {
   schedule(o.delay ?? .2, () => {
     if (!u.alive || !t.alive) return;
     sfx.shoot();
-    if (L === 3) return fixRocket(t, u.gx, u.gy, 1, 1.05, F.col, { arc: 1.5, dur: .55, done: v => fixBounce(u, v, F.dmg * k, o.stun || 0, 3, new Set([v]), !o.noCharge) });
+    if (L === 3) return fixRocket(t, u.gx, u.gy, 1, 1.05, F.col, { arc: 1.5, dur: .55, done: v => fixBounce(u, v, F.dmg * k, o.stun || 0, 2, new Set([v]), !o.noCharge) });
     fixRocket(t, u.gx, u.gy, .75, .55, F.col, { arc: L === 1 ? .5 : .25, done: v => {
       damage(v, F.dmg * k, u); sfx.hit(); fixDestello(v, .55, .45); burstAt(v.gx, v.gy, .55, F.c, 8, { glow: true, spd: 1.4 });
       if (!o.noCharge) charge(u);
@@ -4985,7 +5071,7 @@ function fixBasic(u, t, L, A, o = {}) {
     } });
   });
 }
-// golpe de cabeza del fuego morado y rebote al rival más cercano a 1 casilla (hasta 3 rebotes)
+// golpe de cabeza del fuego morado y rebote al rival más cercano a 1 casilla (3 rivales en total: el primero y 2 rebotes)
 function fixBounce(u, v, dmg, stun, left, hit, chg) {
   if (!v.alive) return;
   damage(v, dmg, u); sfx.hit(); fixDestello(v, 1.05, .4); burstAt(v.gx, v.gy, 1.05, '#c07bff', 8, { glow: true, spd: 1.2, up: 2.4 });
