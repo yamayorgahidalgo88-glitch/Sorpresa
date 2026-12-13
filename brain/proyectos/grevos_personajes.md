@@ -195,3 +195,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper «Rey del jardín» (5 golpes; 6 a N3): sube niveles de carta (vida y daño, puede pasar de 10) y crece. Mientras dura no carga súper.
 - Niveles: N1 +5 niveles 3 s. | N2 +7, aliados de alrededor +1 nivel 3 s, escudo 10 % de su vida actual (5 % a aliados). | N3 +10 niveles 4,5 s, básico cada 1,5 s mientras.
 - Notas: Trío Guardianes de Piedra (Rogue, Pomona, Crowan; maestría de trío «Me has dejado de piedra», foto y marco de piedra). Maestría «El rey del jardín». Modelo cromwan_anim.glb (tools/blender/cromwan_rig.py + cromwan_anim.py, OX=0.02).
+
+## Dirk — coste 4, vida 660, valoración: Media
+- Básico: ráfaga de 3 dagas (20 cada una) a 2 casillas, recarga 1,3 s, con el brazo izquierdo. Sin súper.
+- Daga de la suerte: la 3.ª daga puede quemar (20/s 2 s), desangrar (40), paralizar 1,5 s o explotar (20 a rivales pegados). N1: 20 % cada una + 20 % nada. N2: 25 % cada especial.
+- N3: globo al inicio y cada 8 s en casilla al azar (flota, no ocupa casilla, 1 de vida, solo lo atacan sus aliados). Al explotarlo, 3 s en que cada daga es especial al azar.
+- Notas: Trío El Gran Circo (Clomny, Barwinn, Dirk: completo). Maestría «Te tengo a tiro». Modelo dirk_anim.glb (tools/blender/dirk_rig.py + dirk_anim.py), del Meshy «Starblade Ringmaster».

@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212h';
-import { FICHA } from './fichas.js?v=20261212h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212h';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212i';
+import { FICHA } from './fichas.js?v=20261212i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -135,6 +135,11 @@ const CHARS = {
     abilName: '¡Salta, tigre!', desc: 'Súper (se carga con 8 impactos del látigo): Barwinn retrocede una casilla y donde estaba aparece su tigre saltando a través de un aro. El tigre paraliza al rival de enfrente 1,2 s y le hace 120 de daño repartido. Si Barwinn no puede retroceder, el tigre aparece detrás del rival. Mientras está el tigre, Barwinn no ataca ni se mueve y recibe un 10 % menos de daño. Los rivales no pueden atacar al tigre ni pasar por su casilla. Si el rival muere, el tigre se va antes.',
     lv: ['Desbloquea el súper: ¡Salta, tigre! (parálisis 1,2 s y 120 de daño).', 'El tigre paraliza 1,6 s y hace 160 de daño.', 'Mientras está el tigre, Barwinn recibe un 50 % menos de daño, y el súper se carga con 6 impactos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  dirk: { name: 'Dirk', cost: 4, role: 'Lanzacuchillos', color: '#d4202c', hp: 660, atk: 20, range: 2, as: 1.3, ms: 0.7, abil: 'dirk',
+    atkName: 'Ráfaga de dagas', atkDesc: 'lanza una ráfaga de 3 dagas al rival a 2 casillas (20 de daño cada una), moviendo el brazo izquierdo hacia delante. Recarga 1,3 s.',
+    abilName: 'Daga de la suerte', desc: 'No tiene súper. La tercera daga de cada ráfaga puede hacer algo especial: quemar (20 por segundo durante 2 s), desangrar (hace el doble de daño), paralizar 1,5 s o explotar (20 de daño a los rivales pegados al objetivo).',
+    lv: ['Tercera daga: 20 % quemar, 20 % desangre, 20 % parálisis, 20 % explosión y 20 % nada.', 'Siempre hace algo especial: 25 % cada una.', 'Al empezar la ronda, y después cada 8 s, aparece un globo flotando en una casilla al azar. Solo tus personajes van a por él (1 de vida). Al explotarlo, durante 3 s cada daga de Dirk hace una especial al azar.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 4 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
@@ -162,7 +167,7 @@ const TYPES = Object.keys(CHARS);
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop']],
-  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
+  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
@@ -991,7 +996,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín' };
+const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3313,7 +3318,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'bolab') {
@@ -3408,6 +3413,11 @@ function updateUnit(u, dt) {
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
   const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || resting;
+  const bal = dirkBalloonFor(u);   // globo de Dirk (★3): sus aliados van a por él
+  if (bal) {
+    if (inRange(u, bal) || (bal.c === u.c && bal.r === u.r)) { u.faceT = bal; if (u.cd <= 0) popBalloonBy(u, bal); return; }
+    if (!still && !anyInRange(u)) { const s2 = nextStep(u, bal); if (s2) { u.prevStep = { c: u.c, r: u.r }; setOcc(u, s2.c, s2.r); u.move = { fc: u.c, fr: u.r, c: s2.c, r: s2.r, t: 0 }; u.faceT = bal; return; } }
+  }
   let t = null, s = null;
   // cuerpo a cuerpo: si ya está golpeando a alguien, no cambia de objetivo hasta acabar con él (si se aleja, lo persigue)
   if (melee && u.lock && u.lock.alive && u.lock.team !== u.team) {
@@ -4161,6 +4171,7 @@ function attack(u, t) {
   u.rig.play((u.type === 'umbra' && u.range > 1) || u.type === 'sombraT' ? 'cast' : 'attack');   // Umbra francotirador y sus clones: lanzan la bola
   if (u.type === 'barny') return barnyWave(u);
   if (u.type === 'duno') return dunoZip(u, t);
+  if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'barwinn') return whipLash(u, t);
   if (u.type === 'ogul') return laser(u, t);
   if (u.type === 'jaspe') return quake(u, false);
@@ -4372,6 +4383,111 @@ function dunoZip(u, t) {
         const n = ((u.zipN || (u.zipN = {}))[t.id] || 0) + 1; u.zipN[t.id] = n % 4;
         if (n >= 4) dunoChain(u, t);
       } });
+  });
+}
+// DIRK: ráfaga de 3 dagas (0,12 s entre una y otra). La 3.ª puede ser especial; con el globo (★3) todas lo son durante 3 s.
+const DIRK_FX = { burn: ['¡Quemado!', '#ff8a2a'], bleed: ['¡Desangre!', '#b0101c'], para: ['¡Paralizado!', '#ffe14a'], boom: ['¡Explosión!', '#ff5a2a'] };
+let _knifeGeo = null;
+function knifeMesh(col) {
+  if (!_knifeGeo) {
+    const blade = new THREE.ConeGeometry(.032, .2, 4); blade.translate(0, .14, 0);
+    const hilt = new THREE.CylinderGeometry(.018, .018, .08, 6); const guard = new THREE.BoxGeometry(.09, .016, .03); guard.translate(0, .04, 0);
+    _knifeGeo = { blade, hilt, guard, steel: new THREE.MeshStandardMaterial({ color: 0xd8dce6, metalness: .8, roughness: .25 }), grip: new THREE.MeshStandardMaterial({ color: 0x5a1018, roughness: .6 }), gold: new THREE.MeshStandardMaterial({ color: 0xd4a640, metalness: .7, roughness: .3 }) };
+  }
+  const G = _knifeGeo, g = new THREE.Group();
+  const bm = col ? new THREE.MeshStandardMaterial({ color: 0xd8dce6, metalness: .6, roughness: .3, emissive: new THREE.Color(col), emissiveIntensity: .9 }) : G.steel;
+  g.add(new THREE.Mesh(G.blade, bm), new THREE.Mesh(G.hilt, G.grip), new THREE.Mesh(G.guard, G.gold));
+  g.userData.dispose = () => { if (bm !== G.steel) bm.dispose(); };
+  return g;
+}
+function dirkPick(u) {
+  const L = u.level || 1;
+  return pick(L >= 2 ? ['burn', 'bleed', 'para', 'boom'] : ['burn', 'bleed', 'para', 'boom', null]);
+}
+function dirkVolley(u, t) {
+  for (let i = 0; i < 3; i++) schedule(.2 + i * .12, () => {
+    if (!u.alive || !t.alive) return;
+    const sp = u.dirkT > 0 ? pick(['burn', 'bleed', 'para', 'boom']) : i === 2 ? dirkPick(u) : null;
+    dirkKnife(u, t, sp);
+  });
+}
+function dirkKnife(u, t, sp) {
+  sfx.shoot();
+  const ox = u.gx, oy = u.gy, len = Math.hypot(t.gx - ox, t.gy - oy) || 1, dur = .12 + len * .08, col = sp ? DIRK_FX[sp][1] : null;
+  const mesh = knifeMesh(col); B3.scene.add(mesh);
+  let lx = ox, ly = oy, lh = .85;
+  sim.proj.push({ free: true, kind: 'knife', mesh, color: col || '#e6e8f0', size: .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .85, p: 0, quiet: !sp,
+    upd(p, dt) {
+      p.p += dt / dur; const k = Math.min(1, p.p);
+      if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+      p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .85 - .3 * k + Math.sin(Math.PI * k) * .15;
+      mesh.position.set(p.x - 2.5, p.h, 4 - p.y);
+      _fixV.set(p.x - lx, p.h - lh, -(p.y - ly)); if (_fixV.lengthSq() > 1e-8) mesh.quaternion.setFromUnitVectors(_fixUp, _fixV.normalize());
+      lx = p.x; ly = p.y; lh = p.h;
+      if (p.p < 1) return;
+      p.done = true; dropMesh(p);
+      if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
+      dirkHit(u, t, sp);
+    } });
+}
+function dirkHit(u, t, sp) {
+  const A = u.atk, k = A / CHARS.dirk.atk;
+  if (!sp) { damage(t, A, u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#e6e8f0', 5, { glow: true, spd: 1.1 }); return; }
+  const [txt, col] = DIRK_FX[sp];
+  if (sp === 'bleed') { damage(t, A * 2, u, 'big'); floatText(t, txt, 'sup'); burstAt(t.gx, t.gy, .5, col, 14, { spd: 1.6, up: 1.2 }); sfx.hit(); return; }
+  damage(t, A, u); sfx.hit(); burstAt(t.gx, t.gy, .5, col, 8, { glow: true, spd: 1.3 });
+  if (sp === 'burn') { if (t.alive) fixBurn(u, t, 10 * k, 0, 2); return; }
+  if (sp === 'para') { if (t.alive) { t.stun = Math.max(t.stun || 0, 1.5); t.stunKind = 'para'; t.move = null; floatText(t, txt, 'sup'); } return; }
+  if (sp === 'boom') {
+    sfx.boom(); shake = Math.max(shake, 3); fxs.push({ gx: t.gx, gy: t.gy, r: 1.3, color: col, t: 0, dur: .4 }); burstAt(t.gx, t.gy, .5, '#ffcf3a', 14, { glow: true, spd: 2, up: 1.6 });
+    const c = cellOf(t);
+    for (const w of enemiesOf(u)) { if (w === t) continue; const q = cellOf(w); if (Math.max(Math.abs(q.c - c.c), Math.abs(q.r - c.r)) <= 1) { damage(w, 20 * k, u, 'big'); burstAt(w.gx, w.gy, .5, col, 8, { glow: true, spd: 1.5 }); } }
+  }
+}
+// globo de Dirk ★3: flota sobre una casilla al azar (no la ocupa). Es un «proyectil libre» que no se mueve: se limpia solo al acabar la ronda.
+function dirkTick(dt) {
+  for (const u of units) {
+    if (!u.alive || u.type !== 'dirk') continue;
+    if (u.dirkT > 0) { u.dirkT -= dt; if (Math.random() < dt * 10) burstAt(u.gx, u.gy, rand(.4, 1), pick(['#ff5a2a', '#ffe14a', '#b0101c']), 1, { spd: .3, up: 1, g: -1, life: .4, glow: true }); }
+    if (u.level < 3) continue;
+    u.balT -= dt; if (u.balT > 0) continue;
+    u.balT = 8;
+    if (!sim.proj.some(p => p.balloon && p.owner === u && !p.done)) dirkBalloon(u);
+  }
+}
+function dirkBalloon(u) {
+  const c = randInt(0, COLS - 1), r = randInt(0, ROWS - 1), g = new THREE.Group();
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(.17, 18, 14), new THREE.MeshStandardMaterial({ color: 0xe8402e, roughness: .35, metalness: .1, emissive: 0x3a0806 }));
+  ball.scale.set(1, 1.18, 1); const knot = new THREE.Mesh(new THREE.ConeGeometry(.035, .05, 8), ball.material); knot.position.y = -.21; knot.rotation.x = Math.PI;
+  const str = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .55, 4), new THREE.MeshBasicMaterial({ color: 0xf2f2f2 })); str.position.y = -.5;
+  const star = new THREE.Mesh(new THREE.CircleGeometry(.05, 5), new THREE.MeshBasicMaterial({ color: 0xffd84a })); star.position.set(0, .02, .171);
+  g.add(ball, knot, str, star); g.scale.setScalar(1.45); B3.scene.add(g);
+  g.userData.dispose = () => g.traverse(o => { o.geometry && o.geometry.dispose(); o.material && o.material.dispose && o.material.dispose(); });
+  const b = { free: true, balloon: true, owner: u, team: u.team, mesh: g, c, r, gx: c + .5, gy: r + .5, x: c + .5, y: r + .5, h: 1.75, p: 0, quiet: true, color: '#e8402e', size: .05, t0: sim.t,
+    upd(p) { p.h = 1.75 + Math.sin((sim.t - p.t0) * 2.4) * .07; g.position.set(p.gx - 2.5, p.h, 4 - p.gy); g.rotation.y = Math.sin((sim.t - p.t0) * 1.3) * .4; } };
+  b.upd(b); sim.proj.push(b);
+  burstAt(b.gx, b.gy, 1.7, '#ffd84a', 10, { glow: true, spd: 1, up: .5, g: 0 });
+}
+function dirkBalloonFor(u) {
+  if (!sim.proj.length) return null;
+  for (const p of sim.proj) if (p.balloon && !p.done && p.team === u.team && !(p.claim > sim.t)) return p;
+  return null;
+}
+function popBalloonBy(u, b) {
+  u.cd = u.as; b.claim = sim.t + 1; u.rig.play(u.type === 'umbra' && u.range > 1 ? 'cast' : 'attack');
+  schedule(.2, () => {
+    if (b.done) return;
+    if (!u.alive) { b.claim = 0; return; }
+    const pop = () => {
+      if (b.done) return; b.done = true; dropMesh(b); sfx.boom();
+      burstAt(b.gx, b.gy, b.h, '#e8402e', 14, { spd: 2, up: 1, glow: true }); burstAt(b.gx, b.gy, b.h, '#ffd84a', 12, { spd: 2.2, up: 1.4, g: 2 });
+      const o = b.owner;
+      if (o.alive) { o.dirkT = 3; floatText(o, '¡Dagas de la suerte!', 'sup'); burstAt(o.gx, o.gy, .8, '#ffe14a', 16, { glow: true, spd: 1.4, up: 2 }); sfx.super(); }
+    };
+    if (u.range <= 1) return pop();
+    const ox = u.gx, oy = u.gy, dur = .12 + Math.hypot(b.gx - ox, b.gy - oy) * .07;
+    sim.proj.push({ free: true, kind: 'spark', color: '#ffe9a8', size: .05, gx: ox, gy: oy, tgx: b.gx, tgy: b.gy, x: ox, y: oy, h: .8, p: 0,
+      upd(p, dt) { p.p += dt / dur; const k = Math.min(1, p.p); p.x = ox + (b.gx - ox) * k; p.y = oy + (b.gy - oy) * k; p.h = .8 + (b.h - .8) * k; if (p.p >= 1) { p.done = true; pop(); } } });
   });
 }
 function dunoChain(u, t) {
@@ -4817,7 +4933,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
