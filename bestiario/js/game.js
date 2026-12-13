@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212o';
-import { FICHA } from './fichas.js?v=20261212o';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212o';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212p';
+import { FICHA } from './fichas.js?v=20261212p';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212p';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -701,7 +701,8 @@ function renderWallet() { const w = $('#coinNum'); if (w) w.textContent = PROG.c
 function rollPack() {
   let r = Math.random() * 100, tier = PACK_TIERS[0];
   for (const T of PACK_TIERS) { if ((r -= T.p) < 0) { tier = T; break; } }
-  const force = (PROG.packQ && PROG.packQ.length ? PROG.packQ.shift() : null) || new URLSearchParams(location.search).get('cofre');   // PRUEBAS: ?cofre=azul|roja|dorada|arcoiris fuerza el tipo
+  let force = (PROG.packQ && PROG.packQ.length ? PROG.packQ.shift() : null) || new URLSearchParams(location.search).get('cofre');   // PRUEBAS: ?cofre=azul|roja|dorada|arcoiris fuerza el tipo
+  const forceNew = force && force.startsWith('nuevo:') ? force.slice(6) : null; if (forceNew) force = null;   // sobre que da ese personaje (sobre de prueba)
   if (force && force.startsWith('min:')) {   // sobre «mínimo X»: las probabilidades de los peores pasan a X; los mejores siguen igual
     const k = force.slice(4), mi = PACK_TIERS.findIndex(T => T.id === k);
     const P = k === 'dorada' ? PACK_TIERS.map(T => T.id === 'dorada' ? 90 : T.id === 'arcoiris' ? 10 : 0)   // mínimo dorado: 90 % dorado, 10 % arcoíris
@@ -720,7 +721,11 @@ function rollPack() {
     const w = opts.map(() => .5 + Math.random()), sw = w.reduce((a, b) => a + b, 0);
     let left = n; opts.forEach((t, i) => { const c = i === opts.length - 1 ? left : Math.max(2, Math.min(left - 2 * (opts.length - 1 - i), Math.round(n * w[i] / sw))); give(t, c); left -= c; });
   };
-  if (tier.id === 'arcoiris') {
+  if (forceNew && CHARS[forceNew]) {
+    tier = PACK_TIERS[0]; if (!owns(forceNew)) { COLLECTION[forceNew] = { level: 1, cards: 0 }; items.push({ kind: 'nuevo', t: forceNew }); }
+    if (forceNew === TEST_BOX.t) PROG.gifts = [...(PROG.gifts || []), TEST_BOX.id + ':abierto'];
+    give(pick(pool([forceNew])), NEW_EXTRA_CARDS);
+  } else if (tier.id === 'arcoiris') {
     const nt = locked.length ? newChar() : null;
     split(tier.cards, randInt(1, 2), nt ? [nt] : []);
   } else if (locked.length && Math.random() * 100 < tier.nuevo) {
@@ -768,7 +773,7 @@ function showNewBox(res, tier) {
   return new Promise(done => {
     const ch = CHARS[res.t], el = document.createElement('div');
     el.id = 'reward'; el.className = 'tier-' + tier + ' rwbox';
-    el.innerHTML = `<div class="rw-bg"></div><div class="rw-rays"></div><div class="rw-in"><div class="rw-tag o">NUEVO</div><div class="rw-box"></div>
+    el.innerHTML = `<div class="rw-bg"></div><div class="rw-rays"></div><div class="rw-in"><div class="rw-box"></div>
       <h2 class="o">¡Nuevo personaje!</h2><p class="o">${ch.name} se une a tu bestiario</p></div><div class="rw-tap o">Toca la caja para darle la vuelta</div>`;
     document.body.appendChild(el); sfx.merge();
     let flipped = false, ready = false;
@@ -1187,12 +1192,21 @@ function syncProfile() {   // sube tu perfil público (lo ven tus amigos); agrup
   _syncT = setTimeout(() => { const p = JSON.stringify(myProfile()); if (p === _lastSync) return; api('save', { profile: myProfile() }).then(() => { _lastSync = p; }).catch(() => { }); }, 1500);
 }
 // CUENTAS DE DESARROLLO: todo al máximo (todos los personajes a nivel 10, monedas y cartas de sobra, todas las skins)
+// SOBRE DE PRUEBA para una cuenta concreta (YHM #2VQ9YRL9): se le quita el personaje y en la tienda tiene un sobre gratis que se lo da (para ver la caja de personaje nuevo)
+const TEST_BOX = { code: '2VQ9YRL9', id: 'cajadirk1', t: 'dirk' };
+const testBoxMine = () => ((FR && FR.code) || (PROG.account && PROG.account.code)) === TEST_BOX.code;
+const testBoxHas = k => (PROG.gifts || []).includes(TEST_BOX.id + ':' + k);
+const testBoxPending = () => testBoxMine() && !testBoxHas('abierto');
+function testBoxPrep() {   // le quita el personaje una sola vez
+  if (!testBoxPending() || testBoxHas('quitado')) return;
+  PROG.gifts = [...(PROG.gifts || []), TEST_BOX.id + ':quitado']; delete COLLECTION[TEST_BOX.t]; saveProg();
+}
 // REGALOS a una cuenta concreta (por su código): se entregan una sola vez, al abrir el juego con esa cuenta
 const GIFTS = [
 ];
 function claimGifts() {
   const code = (FR && FR.code) || (PROG.account && PROG.account.code); if (!code) return;
-  PROG.gifts = PROG.gifts || []; let n = 0;
+  PROG.gifts = PROG.gifts || []; let n = 0; testBoxPrep();
   for (const g of GIFTS) if (g.code === code && !PROG.gifts.includes(g.id)) { PROG.gifts.push(g.id); PROG.packQ = [...(PROG.packQ || []), ...g.packs]; PROG.packs = (PROG.packs || 0) + g.packs.length; n += g.packs.length; }
   if (n) { saveProg(); precargarSobre(); if (G.screen === 'home') openPendingPacks(); }
 }
@@ -1200,7 +1214,7 @@ function claimGifts() {
 function devBoost() {
   if (!isDevAcc() || PROG.devNormal) return;
   PROG.allPass = true;
-  for (const t of TYPES) { COLLECTION[t] = COLLECTION[t] || { level: 1, cards: 0 }; COLLECTION[t].level = MAX_LEVEL; COLLECTION[t].cards = Math.max(COLLECTION[t].cards, 9999); }
+  for (const t of TYPES) { if (t === TEST_BOX.t && testBoxPending()) continue; COLLECTION[t] = COLLECTION[t] || { level: 1, cards: 0 }; COLLECTION[t].level = MAX_LEVEL; COLLECTION[t].cards = Math.max(COLLECTION[t].cards, 9999); }
   PROG.coins = Math.max(PROG.coins || 0, 999999); delete PROG.stage;
   for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!PROG.skins.includes(t + ':' + k.id)) PROG.skins.push(t + ':' + k.id);
   saveProg(); renderWallet && renderWallet();
@@ -1543,6 +1557,16 @@ function toastShop(t) { const el = document.createElement('div'); el.className =
 const PROMO = { until: 1796463623000, tiers: [['normal', 'Cofre normal', '#8b6cff'], ['roja', 'Cofre rojo', '#ff3a4a'], ['dorada', 'Cofre dorado', '#ffc21a'], ['arcoiris', 'Cofre arcoíris', 'rainbow']], tag: 'p6' };   // regalo de prueba: uno de cada durante 5 minutos
 function renderPromo() {
   const box = $('#shopPromo'), left = PROMO.until - Date.now();
+  if (testBoxPending() && !testBoxHas('recogido')) {   // sobre de prueba (solo esa cuenta)
+    if ($('#testBoxBtn')) return;
+    box.innerHTML = `<div class="promo"><div class="promo-head"><b class="o">¡Sobre de prueba!</b><small>Solo para ti</small></div><div class="promo-grid"><div class="promo-it"><div class="promo-art" style="--glow:#b14dff"><img src="assets/sobre.png" alt=""></div><span class="o">Sobre</span><button class="btn gold" id="testBoxBtn">¡Gratis!</button></div></div></div>`;
+    $('#testBoxBtn').onclick = () => {
+      if (testBoxHas('recogido')) return;
+      PROG.gifts = [...(PROG.gifts || []), TEST_BOX.id + ':recogido']; PROG.packQ = [...(PROG.packQ || []), 'nuevo:' + TEST_BOX.t]; PROG.packs = (PROG.packs || 0) + 1;
+      saveProg(); sfx.merge(); precargarSobre(); renderPromo(); toastShop('¡Sobre recogido! Se abre en el inicio');
+    };
+    return;
+  }
   if (left <= 0) { box.innerHTML = ''; return; }
   const m = Math.floor(left / 60000), sec = Math.floor(left / 1000) % 60, got = PROG.promos || [];
   box.innerHTML = `<div class="promo"><div class="promo-head"><b class="o">¡${PROMO.tiers.length > 1 ? 'Cofres' : 'Cofre'} GRATIS!</b><small>Termina en ${m}:${String(sec).padStart(2, '0')}</small></div><div class="promo-grid">${PROMO.tiers.map(([t, n, c]) => {
