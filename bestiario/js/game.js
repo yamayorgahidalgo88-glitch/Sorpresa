@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212z';
-import { FICHA } from './fichas.js?v=20261212z';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212z';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261213a';
+import { FICHA } from './fichas.js?v=20261213a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261213a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1234,7 +1234,16 @@ function claimGifts() {
   if (n) { saveProg(); precargarSobre(); if (G.screen === 'home') openPendingPacks(); }
 }
 // cuenta de desarrollo: todo al máximo (nivel 10 de carta, todos los personajes, maestrías, marcos, fotos, skins, monedas)
+// CUENTAS CON TODO AL MÁXIMO (sin ser de desarrollo): todos los personajes desbloqueados y a nivel 10
+const MAXED_CODES = ['GJYUYL2G'];
+function maxedBoost() {
+  if (!PROG.account || !MAXED_CODES.includes(PROG.account.code) || isDevAcc()) return;
+  let ch = false;
+  for (const t of TYPES) { const c = COLLECTION[t] || (COLLECTION[t] = { level: 1, cards: 0 }); if (c.level < MAX_LEVEL) { c.level = MAX_LEVEL; ch = true; } }
+  if (ch) { saveProg(); renderWallet && renderWallet(); }
+}
 function devBoost() {
+  maxedBoost();
   if (!isDevAcc() || PROG.devNormal) return;
   PROG.allPass = true;
   for (const t of TYPES) { if (TEST_BOX.on && testBoxMine()) break; COLLECTION[t] = COLLECTION[t] || { level: 1, cards: 0 }; COLLECTION[t].level = MAX_LEVEL; COLLECTION[t].cards = Math.max(COLLECTION[t].cards, 9999); }
