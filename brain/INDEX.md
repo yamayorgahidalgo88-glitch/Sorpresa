@@ -18,6 +18,7 @@
 - `../entregables/migrar_a_supabase.md` — pasos para pasar el almacén de Blob a Supabase
 - `proyectos/barwinn_pendiente.md` — ficha original de Barwinn (ya creado el 2026-12-12)
 - `proyectos/glop_pendiente.md` — Glop (trío Los Ecos): enlace del modelo guardado, sin stats aún
+- `../entregables/caja_personaje_nuevo.png` — capturas de la caja de juguete del personaje nuevo (dorso, giro, Dirk, Crowan)
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen

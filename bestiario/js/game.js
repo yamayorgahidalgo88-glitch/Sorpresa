@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212n';
-import { FICHA } from './fichas.js?v=20261212n';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212n';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212o';
+import { FICHA } from './fichas.js?v=20261212o';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212o';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -763,7 +763,28 @@ new MutationObserver(muts => {
   clearTimeout(packWatch); packWatch = setTimeout(() => { if (PROG && PROG.packs > 0 && G.screen === 'home' && !packBusy && !document.querySelector('.overlay:not(.hide):not(#nameGate)')) openPendingPacks(); }, 350);
 }).observe(document.body, { childList: true });
 const TIER_NAME = { azul: 'Cofre azul', roja: 'Cofre rojo', dorada: 'Cofre dorado', arcoiris: 'Cofre arcoíris' };
+// personaje nuevo: caja de juguete de espaldas; al tocarla da la vuelta y dentro del plástico está el personaje en 3D
+function showNewBox(res, tier) {
+  return new Promise(done => {
+    const ch = CHARS[res.t], el = document.createElement('div');
+    el.id = 'reward'; el.className = 'tier-' + tier + ' rwbox';
+    el.innerHTML = `<div class="rw-bg"></div><div class="rw-rays"></div><div class="rw-in"><div class="rw-tag o">NUEVO</div><div class="rw-box"></div>
+      <h2 class="o">¡Nuevo personaje!</h2><p class="o">${ch.name} se une a tu bestiario</p></div><div class="rw-tap o">Toca la caja para darle la vuelta</div>`;
+    document.body.appendChild(el); sfx.merge();
+    let flipped = false, ready = false;
+    const B = mountBlister(el.querySelector('.rw-box'), res.t, { onFlip: () => { ready = true; el.classList.add('open'); el.querySelector('.rw-tap').textContent = 'Toca para continuar'; sfx.merge(); } });
+    if (!B) { el.remove(); return showReward({ ...res, nobox: true }, tier).then(done); }
+    const t0 = performance.now();
+    el.addEventListener('pointerup', () => {
+      if (performance.now() - t0 < 450 || el.classList.contains('out')) return;
+      if (!flipped) { flipped = true; sfx.click(); B.flip(); return; }
+      if (!ready) return;
+      sfx.click(); el.classList.add('out'); setTimeout(() => { B.stop(); el.remove(); }, 350); done();
+    });
+  });
+}
 function showReward(res, tier = 'normal') {
+  if (res.kind === 'nuevo' && !res.nobox) return showNewBox(res, tier);
   return new Promise(done => {
     const el = document.createElement('div');
     el.id = 'reward';

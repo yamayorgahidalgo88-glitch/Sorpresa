@@ -29,6 +29,7 @@ if (SKIN_COMPAT) {
 #endif`;
 }
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 
@@ -1455,5 +1456,57 @@ export function mountCoin(el, o = {}) {
   const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent) return; const t = (performance.now() - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); };
   loop();
   return () => { alive = false; cancelAnimationFrame(raf); r.dispose(); try { r.forceContextLoss(); } catch (e) { } r.domElement.remove(); };   // libera el contexto WebGL (el móvil solo admite unos pocos)
+}
+/* Caja de juguete (blíster) de personaje nuevo: se ve de espaldas; al llamar a flip() da la vuelta y dentro del plástico
+   está el personaje en 3D. Frente y dorso: assets/caja/frente.webp y dorso.webp (recortes de la imagen del usuario, 646x940).
+   La ventana de plástico ocupa en la imagen u 0,031–0,974 y v 0,184–0,913. Devuelve { flip, stop }. */
+export function mountBlister(el, type, o = {}) {
+  const W = o.w || 330, H = o.h || 480, dpr = Math.min(2, window.devicePixelRatio || 1);
+  let r; try { r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: !!o.keep }); } catch (e) { return null; }
+  r.setPixelRatio(dpr); r.setSize(W, H); r.setClearColor(0, 0); r.domElement.style.cssText = 'width:100%;height:100%;display:block';
+  el.appendChild(r.domElement);
+  const sc = new THREE.Scene(); setupScene(r, sc, { shadows: false });
+  const cam = new THREE.PerspectiveCamera(30, W / H, .1, 40); cam.position.set(0, 0, 6.6); cam.lookAt(0, 0, 0);
+  const CH = 3, CW = CH * 646 / 940, box = new THREE.Group(), pivot = new THREE.Group(); pivot.add(box); sc.add(pivot);
+  const tl = new THREE.TextureLoader(), tex = f => { const t = tl.load('assets/caja/' + f + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  const plane = (f, back) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ map: tex(f), alphaTest: .5, side: THREE.FrontSide }));
+    if (back) { m.rotation.y = Math.PI; m.position.z = -.012; } return m; };
+  box.add(plane('frente'), plane('dorso', true));
+  // canto de cartón (fino) para que al girar no desaparezca
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(CW * .985, CH * .985, .009), new THREE.MeshBasicMaterial({ color: 0x4a1f8c })); edge.position.z = -.006; box.add(edge);
+  // ventana de plástico
+  const wx = (.031 + .974) / 2 * CW - CW / 2, wy = CH / 2 - (.184 + .913) / 2 * CH, ww = (.974 - .031) * CW, wh = (.913 - .184) * CH, depth = .62;
+  const blister = new THREE.Mesh(new RoundedBoxGeometry(ww * .955, wh * .96, depth, 6, .2), new THREE.MeshPhysicalMaterial({
+    color: 0xf4f0ff, metalness: 0, roughness: .04, transparent: true, opacity: .16, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 3, specularIntensity: 1, depthWrite: false }));
+  blister.position.set(wx, wy, depth / 2 + .005); blister.renderOrder = 5; box.add(blister);
+  // brillo del plástico: una franja diagonal que recorre la ventana
+  const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const shine = new THREE.Mesh(new THREE.PlaneGeometry(.28, wh * .8), shineMat); shine.rotation.z = -.5; shine.renderOrder = 6;
+  const shineClip = new THREE.Group(); shineClip.position.set(wx, wy, depth + .012); shineClip.add(shine); box.add(shineClip);
+  // personaje dentro (de pie sobre el fondo de la ventana)
+  const rig = createCharacter(type), holder = new THREE.Group(); holder.add(rig.root); box.add(holder);
+  const s = (wh * .86) / (rig.height || 1); holder.scale.setScalar(s); holder.position.set(wx, wy - wh * .46, depth * .42);
+  let alive = true, raf = 0, last = performance.now(), flipT = -1, t = 0, cheer = 0, shineT = -1;
+  pivot.rotation.y = Math.PI;   // empieza de espaldas
+  const loop = () => {
+    if (!alive) return; raf = requestAnimationFrame(loop);
+    const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    if (flipT >= 0 && flipT < 1) {
+      flipT = Math.min(1, flipT + dt / .9); const k = 1 - Math.pow(1 - flipT, 3);
+      pivot.rotation.y = Math.PI * (1 - k) + Math.sin(k * Math.PI) * .25; pivot.position.z = Math.sin(k * Math.PI) * 1.2; pivot.rotation.x = Math.sin(k * Math.PI) * -.12;
+      if (flipT >= 1) { cheer = 1.6; shineT = 0; o.onFlip && o.onFlip(); }
+    } else if (flipT < 0) { pivot.rotation.y = Math.PI + Math.sin(t * 1.6) * .08; pivot.position.y = Math.sin(t * 2.2) * .05; }
+    else { pivot.rotation.y = Math.sin(t * .9) * .16; pivot.rotation.x = Math.sin(t * .7) * .04; pivot.position.y = Math.sin(t * 1.4) * .04; }
+    if (shineT >= 0) { shineT += dt; const k = (shineT % 3.2) / 1.1; shine.position.x = -ww * .38 + k * ww * .76; shineMat.opacity = k < 1 ? Math.sin(k * Math.PI) * .35 : 0; }
+    shineClip.visible = flipT >= 1; holder.visible = Math.cos(pivot.rotation.y) > 0;   // de espaldas no se ve (algunas piezas del modelo se transparentaban a través del cartón)
+    if (cheer > 0) cheer -= dt;
+    rig.update(dt, { cheer: cheer > 0 });
+    r.render(sc, cam);
+  };
+  loop();
+  return {
+    flip() { if (flipT < 0) flipT = 0; },
+    stop() { alive = false; cancelAnimationFrame(raf); r.dispose(); try { r.forceContextLoss(); } catch (e) { } r.domElement.remove(); },
+  };
 }
 export { THREE };
