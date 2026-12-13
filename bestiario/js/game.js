@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212v';
-import { FICHA } from './fichas.js?v=20261212v';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212v';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212w';
+import { FICHA } from './fichas.js?v=20261212w';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212w';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -149,6 +149,11 @@ const CHARS = {
     atkName: 'Tenedor y cuchillo', atkDesc: 'con un rival pegado le pincha con el tenedor (30 de daño, recarga 0,6 s). Si no hay nadie a 1 casilla, lanza el cuchillo a 2 casillas (40 de daño); el cuchillo se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.',
     abilName: 'Maldición', desc: 'No tiene súper. Cada pinchazo de tenedor maldice al rival. Si un rival maldito muere, en su casilla aparece una sombra gris de él que lucha para ti (con su súper y sus habilidades) hasta que acaba la ronda.',
     lv: ['Las sombras tienen el 15 % de la vida y del daño del rival, sin estrellas.', 'Las sombras tienen el 25 % de la vida y del daño.', 'Las sombras tienen las estrellas del rival.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  artur: { name: 'Artur', cost: 2, role: 'Caballero fantasma', color: '#4aa8ff', hp: 600, atk: 50, range: 3, as: 1.3, ms: 0.7, abil: 'super', charge: 5,
+    atkName: 'Hacha errante', atkDesc: 'lanza su hacha a un rival hasta a 3 casillas (50 de daño, recarga 1,3 s). Cada 5 hachas, la quinta se queda clavada y marca al rival 3 segundos: mientras dura, recibe un 10 % más de daño de Artur y de sus aliados.',
+    abilName: 'Torbellino de espadas', desc: 'Súper (se carga con 5 básicos): lanza un torbellino de espadas hacia el rival; en un área de 2×2 casillas hace 40 de daño y manda a los rivales que pilla al fondo de su campo.',
+    lv: ['Desbloquea el súper: Torbellino de espadas (40 de daño en 2×2 y los manda al fondo de su campo).', 'El rival marcado recibe un 15 % más de daño.', 'El rival marcado recibe un 20 % más de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
@@ -3383,7 +3388,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, axeN: 0, markT: 0, markK: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3465,6 +3470,7 @@ function updateUnit(u, dt) {
   }
   if (u.root > 0) u.root -= dt;
   if (u.tigerT > 0) u.tigerT -= dt;
+  if (u.markT > 0) u.markT -= dt;   // marca del hacha de Artur
   if (u.cwT > 0) u.cwT -= dt;
   if (u.lvB && (u.lvB.t -= dt) <= 0) lvRevert(u);
   if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; return; }   // aturdido: Istian elige objetivo de nuevo
@@ -4243,6 +4249,7 @@ function attack(u, t) {
   if (u.type === 'duno') return dunoZip(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
+  if (u.type === 'artur') return arturAxe(u, t);
   if (u.type === 'barwinn') return whipLash(u, t);
   if (u.type === 'ogul') return laser(u, t);
   if (u.type === 'jaspe') return quake(u, false);
@@ -4394,6 +4401,9 @@ function doSuper(u, t, cp = null) {
     fxs.push({ gx: u.gx, gy: u.gy, r: rad + .5, color: '#c9a8ff', t: 0, dur: .6 }); fxs.push({ gx: u.gx, gy: u.gy, r: rad + .2, color: '#ffffff', t: 0, dur: .45 });
     rixFangs(u, rad + .5);
     for (const v of enemiesOf(u)) if (Math.max(Math.abs(v.c - u.c), Math.abs(v.r - u.r)) <= rad) { v.roared = 3 * P; v.cd += 1; floatText(v, '¡Lento!', 'sup'); burstAt(v.gx, v.gy, .5, '#c9a8ff', 8, { spd: 1, up: 1.5 }); }
+  } else if (T === 'artur') {
+    const v = t && t.alive ? t : enemiesOf(u).sort((a, b) => Math.hypot(a.gx - u.gx, a.gy - u.gy) - Math.hypot(b.gx - u.gx, b.gy - u.gy))[0];
+    if (v) { const cx = clamp(Math.round(v.gx), 1, COLS - 1), cy = clamp(Math.round(v.gy), 1, ROWS - 1); schedule(.4, () => u.alive && swordWhirl(u, cx, cy, A * 40 / 50)); }
   } else if (T === 'kairo') {
     // Puño del templo: abre los ojos con un aura amarilla; bajo el rival más cercano (a cualquier distancia) sale el círculo sagrado
     if (u.rig.altFor) u.rig.altFor(1.25);
@@ -4459,6 +4469,78 @@ function dunoZip(u, t) {
 // DIRK: ráfaga de 3 dagas (0,12 s entre una y otra). La 3.ª puede ser especial; con el globo (★3) todas lo son durante 3 s.
 const DIRK_FX = { burn: ['¡Quemado!', '#ff8a2a'], bleed: ['¡Desangre!', '#b0101c'], para: ['¡Paralizado!', '#ffe14a'], boom: ['¡Explosión!', '#ff5a2a'] };
 let _knifeGeo = null;
+// ARTUR: hacha a 3 casillas; cada 5 hachas la quinta se queda clavada y marca 3 s (+10/15/20 % de daño recibido)
+const ARTUR_MARK = [.1, .15, .2];
+let _axeGeo = null;
+function axeMesh() {
+  if (!_axeGeo) {
+    const sh = new THREE.Shape(); sh.moveTo(0, .02); sh.quadraticCurveTo(.13, .1, .14, .2); sh.quadraticCurveTo(.07, .15, 0, .15); sh.lineTo(0, .02);
+    const blade = new THREE.ExtrudeGeometry(sh, { depth: .02, bevelEnabled: true, bevelThickness: .006, bevelSize: .006, bevelSegments: 1 }); blade.translate(.012, -.02, -.01);
+    _axeGeo = { blade, handle: new THREE.CylinderGeometry(.014, .016, .32, 6), metal: new THREE.MeshStandardMaterial({ color: 0x9fd8ff, metalness: .7, roughness: .25, emissive: 0x2a7fd0, emissiveIntensity: .7 }), wood: new THREE.MeshStandardMaterial({ color: 0x5a3a24, roughness: .7 }) };
+  }
+  const g = new THREE.Group(), inner = new THREE.Group(); g.add(inner);
+  const h = new THREE.Mesh(_axeGeo.handle, _axeGeo.wood); h.position.y = 0; inner.add(h);
+  const b = new THREE.Mesh(_axeGeo.blade, _axeGeo.metal); b.position.y = .08; inner.add(b);
+  g.userData.inner = inner; g.scale.setScalar(1.5); return g;
+}
+function arturAxe(u, t) {
+  schedule(.24, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot();
+    u.axeN = (u.axeN || 0) + 1; const big = u.axeN % 5 === 0;
+    const ox = u.gx, oy = u.gy, len = Math.hypot(t.gx - ox, t.gy - oy) || 1, dur = .18 + len * .09, mesh = axeMesh(); B3.scene.add(mesh);
+    sim.proj.push({ free: true, kind: 'axe', mesh, color: '#9fd8ff', size: .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .85, p: 0, quiet: true, stuck: 0,
+      upd(p, dt) {
+        if (p.stuck > 0) {   // clavada en el rival marcado
+          p.stuck -= dt; if (p.stuck <= 0 || !t.alive || !(t.markT > 0)) { p.done = true; dropMesh(p); return; }
+          mesh.position.set(t.gx - 2.5 + .14, .8, 4 - t.gy + .12); if (Math.random() < .25) burstAt(t.gx, t.gy, .9, '#4aa8ff', 1, { spd: .4, up: .6, life: .4, size: .05, glow: true }); return;
+        }
+        p.p += dt / dur; const k = Math.min(1, p.p);
+        if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+        p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .85 - .15 * k + Math.sin(Math.PI * k) * .35;
+        mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y = Math.atan2(p.tgx - ox, p.tgy - oy) + Math.PI / 2; mesh.userData.inner.rotation.z -= dt * 18;
+        if (p.p < 1) return;
+        if (!t.alive) { p.done = true; dropMesh(p); return; }
+        damage(t, u.atk, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .6, '#9fd8ff', 7, { spd: 1.5, up: 1.4, size: .05, glow: true });
+        if (big && t.alive) {
+          t.markT = 3; t.markK = ARTUR_MARK[(u.level || 1) - 1] || .1; floatText(t, '¡Marcado!', 'sup');
+          burstAt(t.gx, t.gy, .8, '#4aa8ff', 16, { spd: 1.4, up: 2, glow: true });
+          p.stuck = 3; mesh.userData.inner.rotation.z = -.6; mesh.rotation.y = 0;
+        } else { p.done = true; dropMesh(p); }
+      } });
+  });
+}
+// súper: torbellino de espadas que vuela hasta la esquina (cx, cy) y golpea el bloque de 2×2; manda a los rivales al fondo de su campo
+function swordWhirl(u, cx, cy, dmg) {
+  const g = new THREE.Group(), N = 7;
+  for (let i = 0; i < N; i++) { const k = knifeMesh('#4aa8ff'); k.scale.setScalar(2.4); const a = i / N * Math.PI * 2; k.position.set(Math.cos(a) * .55, .15 + (i % 3) * .18, Math.sin(a) * .55); k.rotation.set(Math.PI / 2, 0, -a); g.add(k); }
+  B3.scene.add(g); sfx.slash && sfx.slash();
+  const ox = u.gx, oy = u.gy, fly = .35;
+  sim.proj.push({ free: true, kind: 'whirl', mesh: g, color: '#4aa8ff', size: .08, x: ox, y: oy, h: .2, tt: 0, hit: false,
+    upd(p, dt) {
+      p.tt += dt; const k = Math.min(1, p.tt / fly);
+      p.x = ox + (cx - ox) * k; p.y = oy + (cy - oy) * k; g.position.set(p.x - 2.5, .05, 4 - p.y); g.rotation.y += dt * 16;
+      const s = p.tt < fly ? .6 + .4 * k : p.tt > fly + .5 ? Math.max(.001, 1 - (p.tt - fly - .5) / .2) : 1; g.scale.setScalar(s);
+      if (Math.random() < .8) burstAt(p.x + rand(-.8, .8), p.y + rand(-.8, .8), .4, Math.random() < .5 ? '#4aa8ff' : '#dff2ff', 1, { spd: .8, up: 1.2, life: .4, size: .05, glow: true });
+      if (!p.hit && p.tt >= fly) {
+        p.hit = true; sfx.boom(); shake = Math.max(shake, 6);
+        fxs.push({ gx: cx, gy: cy, r: 1.3, color: '#4aa8ff', t: 0, dur: .45 }); vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.5, color: '120,190,255', dur: .4 });
+        for (const e of enemiesOf(u)) if (Math.abs(e.gx - cx) < 1 && Math.abs(e.gy - cy) < 1) { damage(e, dmg, u, 'big'); if (e.alive) pushToBack(e); }
+      }
+      if (p.tt >= fly + .7) { p.done = true; dropMesh(p); }
+    } });
+}
+function pushToBack(v) {
+  if (v.boss) return;
+  const rows = v.team === 'p' ? [0, 1, 2, 3] : [7, 6, 5, 4];
+  for (const r of rows) {
+    if ((v.team === 'p' && r >= v.r) || (v.team !== 'p' && r <= v.r)) break;   // ya está al fondo
+    const cols = [...Array(COLS).keys()].sort((a, b) => Math.abs(a - v.c) - Math.abs(b - v.c));
+    for (const c of cols) if (!occ.has(key(c, r))) {
+      setOcc(v, c, r); v.move = null; v.c = c; v.r = r; v.chase = null; v.lock = null; v.air = .7;   // sale volando (se desliza hasta la casilla)
+      floatText(v, '¡Al fondo!', 'sup'); burstAt(v.gx, v.gy, .4, '#9fd8ff', 10, { spd: 2, up: 2, glow: true }); return;
+    }
+  }
+}
 // BLOB: tenedor (pegado) o cuchillo (a 2 casillas). El cuchillo se queda clavado en el rival: Blob va a por él, lo recupera
 // (al pinchar a ese rival) y mientras tanto solo usa el tenedor. Cada pinchazo de tenedor maldice; si un maldito muere, sale su sombra gris en tu equipo.
 const GLOP_K = [.15, .25, .25];
@@ -5056,6 +5138,7 @@ function damage(t, amt, source, kind = '') {
   if (source && source.type === 'orion' && amt % 1) { const x = amt + (source.dmgFr || 0); amt = Math.floor(x); source.dmgFr = x - amt; }   // decimales de Orión (5,5 a ★2): se acumulan
   else amt = Math.round(amt * (source && source.dmgK || 1));
   if (!Number.isFinite(amt)) return;   // por si algún cálculo sale mal: nunca vida NaN   // sombras de Blob: un % del daño del original (súper y habilidades incluidas)
+  if (t.markT > 0 && source && source.team !== t.team) amt = Math.round(amt * (1 + (t.markK || .1)));   // marcado por el hacha de Artur: recibe un % más
   let a = amt;
   if (t.tigerT > 0) a = Math.round(a * (t.level >= 3 ? .5 : .9));   // Barwinn con el tigre fuera: 10 % menos de daño (50 % a ★3)
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }

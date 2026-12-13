@@ -207,3 +207,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Habilidad (sin súper): Maldición. Cada pinchazo maldice; si un maldito muere, sale su sombra gris en tu equipo (súper y habilidades incluidas) hasta el final de la ronda.
 - Niveles: N1 sombras al 15 % de vida y daño, sin estrellas · N2 al 25 % · N3 con las estrellas del rival.
 - Notas: clave interna 'glop' (antes «Glop»). Trío Los Ecos (Orión, Umbra, Blob: completo). Maestría «Buen provecho». Modelo glop_anim.glb (tools/blender/glop_rig.py + glop_anim.py).
+
+## Artur — coste 2, vida 600, valoración: Media
+- Básico: lanza el hacha a un rival hasta a 3 casillas (50, recarga 1,3 s). Cada 5 hachas, la 5.ª se queda clavada y marca al rival 3 s: recibe un % más de daño de Artur y sus aliados.
+- Súper (5 básicos): Torbellino de espadas: vuela al rival y en 2×2 hace 40 y manda a los rivales al fondo de su campo.
+- Niveles: N1 desbloquea el súper (marca +10 %); N2 marca +15 %; N3 marca +20 %.
+- Notas: clave 'artur'. Sin trío ni maestría todavía. Modelo artur_anim.glb (tools/blender/artur_rig.py + artur_anim.py).
