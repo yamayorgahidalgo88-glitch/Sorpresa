@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212t';
-import { FICHA } from './fichas.js?v=20261212t';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212t';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212u';
+import { FICHA } from './fichas.js?v=20261212u';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212u';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -201,7 +201,7 @@ const TRIO_MASTERY = {
   3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER('Estadio Nocturno') },
   4: { key: 'piedra', name: 'Me has dejado de piedra', plate: 'PIEDRA', bg: 't_piedra', lv: TRIO_LADDER() },
   7: { key: 'circo', name: 'Que empiece el show', plate: 'CIRCO', bg: 't_circo', lv: TRIO_LADDER() },
-  9: { key: 'ecos', name: 'Ecos del abismo', plate: 'ECOS', bg: 't_ecos', lv: TRIO_LADDER() },
+  9: { key: 'ecos', name: 'Tu peor pesadilla', plate: 'ECOS', bg: 't_ecos', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
@@ -1031,7 +1031,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Payaso de remate', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3336,7 +3336,10 @@ setMode((() => { try { const m = localStorage.getItem('grevos_modo'); return ['a
 // en la ronda 1, si no has colocado a nadie, se compra solo el personaje más caro que puedas pagar.
 const PLAN_TIME = 20;
 function planTick(dt) {
-  if (NET.on && G.state === 'waiting' && G.planT != null) { G.planT = Math.max(0, G.planT - dt); return; }   // online: el tiempo sigue corriendo mientras esperas al rival; si cancelas, vuelves con lo que quedaba (partida justa)
+  if (NET.on && G.state === 'waiting' && G.planT != null) {   // la barra sigue bajando a la vista mientras esperas (con «Cancelar» disponible)
+    G.planT = Math.max(0, G.planT - dt); const bar = $('#planBar'); bar.classList.remove('hide');
+    bar.firstElementChild.style.transform = `scaleX(${G.planT / (G.planMax || PLAN_TIME)})`; bar.classList.toggle('low', G.planT <= 5); return;
+  }   // online: el tiempo sigue corriendo mientras esperas al rival; si cancelas, vuelves con lo que quedaba (partida justa)
   const bar = $('#planBar'), on = G.state === 'plan' && G.planT != null;
   bar.classList.toggle('hide', !on); if (!on) return;
   if (TUT.on && TUT.s && !TUT.s.free) return;   // el tutorial está explicando: el tiempo no corre

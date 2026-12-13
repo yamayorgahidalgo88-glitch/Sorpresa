@@ -147,7 +147,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper: Tanda dorada (pasivo), se carga con 6 golpes de martillo: la tanda siguiente son martillos dorados que además aturden 0,4 s.
 - Habilidad: Sí (la cura al recuperar los martillos)
 - Niveles: N1 Desbloquea el súper. | N2 5 martillos, 0,25 s entre martillos; la tanda dorada son los 5 y se carga con 10 golpes. | N3 La tanda dorada lleva un martillo de diamante (120, no aturde); cura un 10 %.
-- Notas: Payasa. Maestría «Que empiece el show». Los dorados y el de diamante no cargan el súper.
+- Notas: Payasa. Maestría «La última en reír» (la del trío Circo es «Que empiece el show»). Los dorados y el de diamante no cargan el súper.
 - Por qué la valoración: mucho daño mientras tiene martillos y cura, pero cuesta 5 y se para 1,1 s en cada recarga.
 
 ## Fix — coste 2, vida 450, valoración: Normal
@@ -206,4 +206,4 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Básico: tenedor a 1 casilla (30, recarga 0,6 s). Si no hay nadie pegado, lanza el cuchillo a 2 casillas (40): se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.
 - Habilidad (sin súper): Maldición. Cada pinchazo maldice; si un maldito muere, sale su sombra gris en tu equipo (súper y habilidades incluidas) hasta el final de la ronda.
 - Niveles: N1 sombras al 15 % de vida y daño, sin estrellas · N2 al 25 % · N3 con las estrellas del rival.
-- Notas: clave interna 'glop' (antes «Glop»). Trío Los Ecos (Orión, Umbra, Blob: completo). Maestría «Buen provecho» (propuesta). Modelo glop_anim.glb (tools/blender/glop_rig.py + glop_anim.py).
+- Notas: clave interna 'glop' (antes «Glop»). Trío Los Ecos (Orión, Umbra, Blob: completo). Maestría «Buen provecho». Modelo glop_anim.glb (tools/blender/glop_rig.py + glop_anim.py).
