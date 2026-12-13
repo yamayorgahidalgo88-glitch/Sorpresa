@@ -201,3 +201,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Daga de la suerte: la 3.ª daga puede quemar (20/s 2 s), desangrar (40), paralizar 1,5 s o explotar (20 a rivales pegados). N1: 20 % cada una + 20 % nada. N2: 25 % cada especial.
 - N3: globo al inicio y cada 8 s en casilla al azar (flota, no ocupa casilla, 1 de vida, solo lo atacan sus aliados). Al explotarlo, 3 s en que cada daga es especial al azar.
 - Notas: Trío El Gran Circo (Clomny, Barwinn, Dirk: completo). Maestría «Te tengo a tiro». Modelo dirk_anim.glb (tools/blender/dirk_rig.py + dirk_anim.py), del Meshy «Starblade Ringmaster».
+
+## Blob — coste 3, vida 840, valoración: Media
+- Básico: tenedor a 1 casilla (30, recarga 0,6 s). Si no hay nadie pegado, lanza el cuchillo a 2 casillas (40): se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.
+- Habilidad (sin súper): Maldición. Cada pinchazo maldice; si un maldito muere, sale su sombra gris en tu equipo (súper y habilidades incluidas) hasta el final de la ronda.
+- Niveles: N1 sombras al 15 % de vida y daño, sin estrellas · N2 al 25 % · N3 con las estrellas del rival.
+- Notas: clave interna 'glop' (antes «Glop»). Trío Los Ecos (Orión, Umbra, Blob: completo). Maestría «Buen provecho» (propuesta). Modelo glop_anim.glb (tools/blender/glop_rig.py + glop_anim.py).

@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212s';
-import { FICHA } from './fichas.js?v=20261212s';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212s';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212t';
+import { FICHA } from './fichas.js?v=20261212t';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212t';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -145,6 +145,11 @@ const CHARS = {
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 4 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
     lv: ['Cada 4 golpes al mismo rival: reacción en cadena que paraliza 1 segundo.', 'La parálisis dura 2 segundos.', 'Los encadenados además se queman mientras están paralizados: 30 de daño por segundo (60 en total).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  glop: { name: 'Blob', cost: 3, role: 'Glotón maldito', color: '#5b3f8c', hp: 840, atk: 30, range: 2, ortho: true, as: 0.6, ms: 0.7, abil: 'glop',
+    atkName: 'Tenedor y cuchillo', atkDesc: 'con un rival pegado le pincha con el tenedor (30 de daño, recarga 0,6 s). Si no hay nadie a 1 casilla, lanza el cuchillo a 2 casillas (40 de daño); el cuchillo se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.',
+    abilName: 'Maldición', desc: 'No tiene súper. Cada pinchazo de tenedor maldice al rival. Si un rival maldito muere, en su casilla aparece una sombra gris de él que lucha para ti (con su súper y sus habilidades) hasta que acaba la ronda.',
+    lv: ['Las sombras tienen el 15 % de la vida y del daño del rival, sin estrellas.', 'Las sombras tienen el 25 % de la vida y del daño.', 'Las sombras tienen las estrellas del rival.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
   sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
@@ -168,7 +173,7 @@ const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
-  ['Los Ecos', '#3b3f6e', ['orion', 'umbra']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno']], ['Circuito Prime', '#22b8d8', ['ogul']],
+  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -195,6 +200,8 @@ const TRIO_MASTERY = {
   0: { key: 'manada', name: 'Rey de la Manada', plate: 'MANADA', bg: 'salvaje', lv: TRIO_LADDER('Territorio Salvaje') },
   3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER('Estadio Nocturno') },
   4: { key: 'piedra', name: 'Me has dejado de piedra', plate: 'PIEDRA', bg: 't_piedra', lv: TRIO_LADDER() },
+  7: { key: 'circo', name: 'Que empiece el show', plate: 'CIRCO', bg: 't_circo', lv: TRIO_LADDER() },
+  9: { key: 'ecos', name: 'Ecos del abismo', plate: 'ECOS', bg: 't_ecos', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
@@ -203,7 +210,7 @@ const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0)
 const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
 const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
-const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
+const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
 const COLS = 5, ROWS = 8, MAX_UNITS = 6, WIN_ROUNDS = 3, ROUND_CAP = 60, ELIXIR_CAP = 20;
@@ -1024,7 +1031,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Que empiece el show', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro' };
+const MASTERY_NAMES = { istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'Payaso de remate', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3367,9 +3374,10 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
+    if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
     if (u.type === 'bolab') {
       if (L >= 3) { u.shield = Math.round(u.maxHp * .1); burstAt(u.gx, u.gy, .4, '#ff8a2a', 12, { glow: true, spd: 1, up: 1.5 }); }
       u.hold = 1; schedule(.12, () => placaje(u));
@@ -3570,7 +3578,7 @@ function drawDeer(r, run) {
 }
 function drawSummons(time) {
   for (const u of units) {
-    if (!u.summon || u.usrc || u.dying >= 1) continue;   // las sombras de Umbra: sin el brillo verde de los renos
+    if (!u.summon || u.usrc || u.ghost || u.dying >= 1) continue;   // las sombras de Umbra y de Blob: sin el brillo verde de los renos
     const [x, y] = gridToScreen(u.gx + u.lx, u.gy + u.ly), tw = tileW(u.gy), r = tw * .2 * (u.pop > 0 ? Math.min(1, u.pop) : 1);
     const dir = u.faceT ? (gridToScreen(u.faceT.gx, u.faceT.gy)[0] >= x ? 1 : -1) : 1;
     fx.save(); fx.translate(x, y - tw * .3 + Math.sin(time * 5 + u.id) * tw * .03); fx.globalAlpha = u.dying > 0 ? 1 - u.dying : (u.flash > 0 ? 1 : .92);
@@ -4225,6 +4233,7 @@ function attack(u, t) {
   if (u.type === 'barny') return barnyWave(u);
   if (u.type === 'duno') return dunoZip(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
+  if (u.type === 'glop') return glopAttack(u, t);
   if (u.type === 'barwinn') return whipLash(u, t);
   if (u.type === 'ogul') return laser(u, t);
   if (u.type === 'jaspe') return quake(u, false);
@@ -4441,6 +4450,81 @@ function dunoZip(u, t) {
 // DIRK: ráfaga de 3 dagas (0,12 s entre una y otra). La 3.ª puede ser especial; con el globo (★3) todas lo son durante 3 s.
 const DIRK_FX = { burn: ['¡Quemado!', '#ff8a2a'], bleed: ['¡Desangre!', '#b0101c'], para: ['¡Paralizado!', '#ffe14a'], boom: ['¡Explosión!', '#ff5a2a'] };
 let _knifeGeo = null;
+// BLOB: tenedor (pegado) o cuchillo (a 2 casillas). El cuchillo se queda clavado en el rival: Blob va a por él, lo recupera
+// (al pinchar a ese rival) y mientras tanto solo usa el tenedor. Cada pinchazo de tenedor maldice; si un maldito muere, sale su sombra gris en tu equipo.
+const GLOP_K = [.15, .25, .25];
+function glopAttack(u, t) {
+  if (manh(u, t) <= 1) {   // tenedor
+    schedule(.18, () => {
+      if (!u.alive || !t.alive) return; sfx.hit && sfx.hit();
+      damage(t, u.atk, u); burstAt(t.gx, t.gy, .55, '#b9b9c8', 6, { spd: 1.2, up: 1.2, size: .05 });
+      if (t.alive && !t.summon && t.cursed !== u) { t.cursed = u; floatText(t, '¡Maldito!', 'sup'); burstAt(t.gx, t.gy, .8, '#8a5cff', 14, { spd: 1.2, up: 2.2, glow: true }); }
+      if (u.knifeIn === t) glopKnifeBack(u, true);
+    });
+    return;
+  }
+  if (u.knifeIn) return;   // sin cuchillo no puede lanzar
+  u.rig.play('super'); u.cd = Math.max(u.cd, u.as * 1.6);
+  schedule(.22, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot();
+    const ox = u.gx, oy = u.gy, len = Math.hypot(t.gx - ox, t.gy - oy) || 1, dur = .14 + len * .08, mesh = knifeMesh(null); mesh.scale.setScalar(1.7); B3.scene.add(mesh);
+    let lx = ox, ly = oy, lh = .9;
+    u.knifeIn = t; glopRange(u);
+    sim.proj.push({ free: true, kind: 'knife', mesh, color: '#e6e8f0', size: .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .9, p: 0, quiet: true, stuck: false, owner: u,
+      upd(p, dt) {
+        if (p.stuck) {   // clavado: va con el rival hasta que Blob lo recupere
+          if (u.knifeIn !== t || !t.alive || !u.alive) { p.done = true; dropMesh(p); if (u.knifeIn === t) glopKnifeBack(u, false); return; }
+          mesh.position.set(t.gx - 2.5 + .12, .75, 4 - t.gy + .1); return;
+        }
+        p.p += dt / dur; const k = Math.min(1, p.p);
+        if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+        p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .9 - .2 * k + Math.sin(Math.PI * k) * .25;
+        mesh.position.set(p.x - 2.5, p.h, 4 - p.y);
+        _fixV.set(p.x - lx, p.h - lh, -(p.y - ly)); if (_fixV.lengthSq() > 1e-8) mesh.quaternion.setFromUnitVectors(_fixUp, _fixV.normalize());
+        lx = p.x; ly = p.y; lh = p.h;
+        if (p.p < 1) return;
+        if (!t.alive) { p.done = true; dropMesh(p); glopKnifeBack(u, false); return; }
+        damage(t, u.atk * 40 / 30, u); burstAt(t.gx, t.gy, .6, '#e6e8f0', 8, { spd: 1.5, up: 1.4, size: .05 });
+        p.stuck = true;
+      } });
+  });
+}
+function glopRange(u) { u.range = u.knifeIn ? 1 : rangeOf(u.type, u.level); if (u.knifeIn) { u.lock = u.knifeIn; u.chase = u.knifeIn; } }
+function glopKnifeBack(u, grabbed) {
+  u.knifeIn = null; glopRange(u);
+  if (grabbed) { floatText(u, '¡Mi cuchillo!', ''); burstAt(u.gx, u.gy, .8, '#e6e8f0', 6, { spd: 1, up: 1.2, size: .04 }); }
+}
+// sombra gris del rival maldito que ha muerto (para el equipo de Blob, hasta que acaba la ronda)
+function glopShadow(dead) {
+  const src = dead.cursed; if (!src || dead.summon || !CHARS[dead.type] || G.state !== 'fight') return;
+  const L = src.level || 1, k = GLOP_K[L - 1] || .15, c0 = dead.c, r0 = dead.r, lvl = L >= 3 ? dead.level : 1, cl = dead.cardLv, team = src.team;
+  schedule(.45, () => {
+    if (G.state !== 'fight') return;
+    let cell = !occ.has(key(c0, r0)) ? { c: c0, r: r0 } : null;
+    for (let d = 1; !cell && d <= 3; d++) for (let dc = -d; dc <= d && !cell; dc++) for (let dr = -d; dr <= d && !cell; dr++) {
+      const c = c0 + dc, r = r0 + dr; if (c >= 0 && c < COLS && r >= 0 && r < ROWS && !occ.has(key(c, r))) cell = { c, r };
+    }
+    if (!cell) return;
+    const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    d.summon = true; d.ghost = true; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
+    if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
+    floatText(d, '¡Sombra!', 'sup'); vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '130,110,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .5, '#6f6a80', 18, { spd: 2, up: 2 });
+  });
+}
+// tiñe de gris un personaje (la sombra): sin color, un poco azulado. El modelo carga aparte: se repite hasta que tiene mallas
+function greyRig(u) {
+  let n = 0;
+  u.rig.root.traverse(o => {
+    if (!o.material) return; n++;
+    for (const m of [].concat(o.material)) {
+      if (m.userData.grey) continue; m.userData.grey = 1;
+      m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = vec3(dot(diffuseColor.rgb, vec3(.3, .59, .11))) * vec3(.78, .78, .88);'); };
+      m.customProgramCacheKey = () => 'grey'; m.needsUpdate = true;
+    }
+  });
+  return n;
+}
 function knifeMesh(col) {
   if (!_knifeGeo) {
     const blade = new THREE.ConeGeometry(.032, .2, 4); blade.translate(0, .14, 0);
@@ -4961,7 +5045,8 @@ function damage(t, amt, source, kind = '') {
   if (!t.alive) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }
   if (source && source.type === 'orion' && amt % 1) { const x = amt + (source.dmgFr || 0); amt = Math.floor(x); source.dmgFr = x - amt; }   // decimales de Orión (5,5 a ★2): se acumulan
-  else amt = Math.round(amt);
+  else amt = Math.round(amt * (source && source.dmgK || 1));
+  if (!Number.isFinite(amt)) return;   // por si algún cálculo sale mal: nunca vida NaN   // sombras de Blob: un % del daño del original (súper y habilidades incluidas)
   let a = amt;
   if (t.tigerT > 0) a = Math.round(a * (t.level >= 3 ? .5 : .9));   // Barwinn con el tigre fuera: 10 % menos de daño (50 % a ★3)
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
@@ -4972,6 +5057,7 @@ function damage(t, amt, source, kind = '') {
 }
 function die(t) {
   t.alive = false; t.hp = 0; t.dying = .0001;
+  if (t.cursed) { glopShadow(t); t.cursed = null; }
   if (!t.summon && G.state === 'fight' && t.team !== myTm()) missionEvent('kill', 1);
   if (occ.get(t.occKey) === t) occ.delete(t.occKey);
   if (t.usrc && t.usrc.alive && t.usrc.level >= 3) { t.usrc.ubonus = (t.usrc.ubonus || 0) + 30; floatText(t.usrc, '+30', 'sup'); }
@@ -5253,6 +5339,7 @@ function drawBoard() {
   }
 }
 function updateUnitVisual(u, dt) {
+  if (u.ghost) greyRig(u);   // sombra de Blob: gris (se repite: el modelo puede cargar después)
   const fighting = G.state === 'fight' || G.state === 'result';
   let lift = 0;
   if (u.dragging && u.dragG) { u.gx += (u.dragG[0] - u.gx) * .5; u.gy += (u.dragG[1] - u.gy) * .5; lift = .4; }
