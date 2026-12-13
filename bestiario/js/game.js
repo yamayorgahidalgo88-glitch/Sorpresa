@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212y';
-import { FICHA } from './fichas.js?v=20261212y';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212y';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212z';
+import { FICHA } from './fichas.js?v=20261212z';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212z';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -211,6 +211,7 @@ const TRIO_MASTERY = {
   1: { key: 'sindescanso', name: 'Por encima de mi cadáver', plate: 'SIN DESCANSO', bg: 't_sindescanso', lv: TRIO_LADDER() },
   3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER('Estadio Nocturno') },
   4: { key: 'piedra', name: 'Me has dejado de piedra', plate: 'PIEDRA', bg: 't_piedra', lv: TRIO_LADDER() },
+  6: { key: 'selva', name: 'La ley de la jungla', plate: 'SELVA', bg: 't_selva', lv: TRIO_LADDER() },
   7: { key: 'circo', name: 'Que empiece el show', plate: 'CIRCO', bg: 't_circo', lv: TRIO_LADDER() },
   9: { key: 'ecos', name: 'Tu peor pesadilla', plate: 'ECOS', bg: 't_ecos', lv: TRIO_LADDER() },
 };
@@ -221,7 +222,7 @@ const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0)
 const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
 const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
-const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
+const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
 const COLS = 5, ROWS = 8, MAX_UNITS = 6, WIN_ROUNDS = 3, ROUND_CAP = 60, ELIXIR_CAP = 20;
@@ -1042,7 +1043,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
