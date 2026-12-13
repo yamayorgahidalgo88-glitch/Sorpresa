@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212q';
-import { FICHA } from './fichas.js?v=20261212q';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212q';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212r';
+import { FICHA } from './fichas.js?v=20261212r';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212r';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -721,9 +721,11 @@ function rollPack() {
     const w = opts.map(() => .5 + Math.random()), sw = w.reduce((a, b) => a + b, 0);
     let left = n; opts.forEach((t, i) => { const c = i === opts.length - 1 ? left : Math.max(2, Math.min(left - 2 * (opts.length - 1 - i), Math.round(n * w[i] / sw))); give(t, c); left -= c; });
   };
-  if (forceNew && CHARS[forceNew]) {
+  if (forceNew === 'todos') {   // sobre de prueba: todos los personajes que no tengas, uno detrás de otro
+    tier = PACK_TIERS[0]; for (const t of locked) { COLLECTION[t] = { level: 1, cards: 0 }; items.push({ kind: 'nuevo', t }); }
+    PROG.gifts = [...(PROG.gifts || []), TEST_BOX.id + ':abierto'];
+  } else if (forceNew && CHARS[forceNew]) {
     tier = PACK_TIERS[0]; if (!owns(forceNew)) { COLLECTION[forceNew] = { level: 1, cards: 0 }; items.push({ kind: 'nuevo', t: forceNew }); }
-    if (forceNew === TEST_BOX.t) PROG.gifts = [...(PROG.gifts || []), TEST_BOX.id + ':abierto'];
     give(pick(pool([forceNew])), NEW_EXTRA_CARDS);
   } else if (tier.id === 'arcoiris') {
     const nt = locked.length ? newChar() : null;
@@ -1193,13 +1195,15 @@ function syncProfile() {   // sube tu perfil público (lo ven tus amigos); agrup
 }
 // CUENTAS DE DESARROLLO: todo al máximo (todos los personajes a nivel 10, monedas y cartas de sobra, todas las skins)
 // SOBRE DE PRUEBA para una cuenta concreta (YHM #2VQ9YRL9): se le quita el personaje y en la tienda tiene un sobre gratis que se lo da (para ver la caja de personaje nuevo)
-const TEST_BOX = { code: '2VQ9YRL9', id: 'cajadirk1', t: 'dirk' };
+const TEST_BOX = { code: '2VQ9YRL9', id: 'cajatodos1', t: 'todos', on: true };   // on: mientras esté, esa cuenta no recibe el «todo al máximo» de desarrollo en los personajes
 const testBoxMine = () => ((FR && FR.code) || (PROG.account && PROG.account.code)) === TEST_BOX.code;
 const testBoxHas = k => (PROG.gifts || []).includes(TEST_BOX.id + ':' + k);
-const testBoxPending = () => testBoxMine() && !testBoxHas('abierto');
+const testBoxPending = () => TEST_BOX.on && testBoxMine() && !testBoxHas('abierto');
 function testBoxPrep() {   // le quita el personaje una sola vez
   if (!testBoxPending() || testBoxHas('quitado')) return;
-  PROG.gifts = [...(PROG.gifts || []), TEST_BOX.id + ':quitado']; delete COLLECTION[TEST_BOX.t]; saveProg();
+  PROG.gifts = [...(PROG.gifts || []), TEST_BOX.id + ':quitado'];
+  for (const t of Object.keys(COLLECTION)) delete COLLECTION[t];   // sin ningún personaje
+  delete PROG.stage; PROG.tut = null; PROG.devTut = 't1'; saveProg();   // sin la presentación de los 6 ni el tutorial
 }
 // REGALOS a una cuenta concreta (por su código): se entregan una sola vez, al abrir el juego con esa cuenta
 const GIFTS = [
@@ -1214,7 +1218,7 @@ function claimGifts() {
 function devBoost() {
   if (!isDevAcc() || PROG.devNormal) return;
   PROG.allPass = true;
-  for (const t of TYPES) { if (t === TEST_BOX.t && testBoxPending()) continue; COLLECTION[t] = COLLECTION[t] || { level: 1, cards: 0 }; COLLECTION[t].level = MAX_LEVEL; COLLECTION[t].cards = Math.max(COLLECTION[t].cards, 9999); }
+  for (const t of TYPES) { if (TEST_BOX.on && testBoxMine()) break; COLLECTION[t] = COLLECTION[t] || { level: 1, cards: 0 }; COLLECTION[t].level = MAX_LEVEL; COLLECTION[t].cards = Math.max(COLLECTION[t].cards, 9999); }
   PROG.coins = Math.max(PROG.coins || 0, 999999); delete PROG.stage;
   for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!PROG.skins.includes(t + ':' + k.id)) PROG.skins.push(t + ':' + k.id);
   saveProg(); renderWallet && renderWallet();
@@ -1559,7 +1563,7 @@ function renderPromo() {
   const box = $('#shopPromo'), left = PROMO.until - Date.now();
   if (testBoxPending() && !testBoxHas('recogido')) {   // sobre de prueba (solo esa cuenta)
     if ($('#testBoxBtn')) return;
-    box.innerHTML = `<div class="promo"><div class="promo-head"><b class="o">¡Sobre de prueba!</b><small>Solo para ti</small></div><div class="promo-grid"><div class="promo-it"><div class="promo-art" style="--glow:#b14dff"><img src="assets/sobre.png" alt=""></div><span class="o">Sobre</span><button class="btn gold" id="testBoxBtn">¡Gratis!</button></div></div></div>`;
+    box.innerHTML = `<div class="promo"><div class="promo-head"><b class="o">¡Sobre de prueba!</b><small>Solo para ti</small></div><div class="promo-grid"><div class="promo-it"><div class="promo-art" style="--glow:#b14dff"><img src="assets/sobre.png" alt=""></div><span class="o">Todos los personajes</span><button class="btn gold" id="testBoxBtn">¡Gratis!</button></div></div></div>`;
     $('#testBoxBtn').onclick = () => {
       if (testBoxHas('recogido')) return;
       PROG.gifts = [...(PROG.gifts || []), TEST_BOX.id + ':recogido']; PROG.packQ = [...(PROG.packQ || []), 'nuevo:' + TEST_BOX.t]; PROG.packs = (PROG.packs || 0) + 1;
