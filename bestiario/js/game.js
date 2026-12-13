@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212k';
-import { FICHA } from './fichas.js?v=20261212k';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212k';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212l';
+import { FICHA } from './fichas.js?v=20261212l';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212l';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3347,7 +3347,10 @@ const cellOf = v => v.move && v.move.t >= .5 ? { c: v.move.c, r: v.move.r } : { 
 // NADIE ataca en diagonal (salvo que el usuario lo diga): solo en vertical u horizontal
 const inRange = (u, v, c = u.c, r = u.r) => {
   const p = cellOf(v), dc = Math.abs(p.c - c), dr = Math.abs(p.r - r);
-  if (v.balloon) return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);   // globo de Dirk: solo en vertical u horizontal (también desde su misma casilla)
+  if (v.balloon) {   // globo de Dirk: solo en vertical u horizontal (también desde su misma casilla)…
+    if (u.def.aura || u.type === 'jaspe' || u.type === 'barwinn') return Math.max(dc, dr) <= 1;   // …salvo los de daño en área (Barny, Jaspe, el látigo de Barwinn): si está en su área, cuenta
+    return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);
+  }
   if (u.def.aura) return Math.max(dc, dr) === 1;   // Barny: las 8 casillas de alrededor (también en diagonal)
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
