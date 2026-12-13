@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212l';
-import { FICHA } from './fichas.js?v=20261212l';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212l';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212m';
+import { FICHA } from './fichas.js?v=20261212m';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212m';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4108,7 +4108,7 @@ function tigerHoop(u, t, L, P) {
       if (T < jump) {   // salto a través del aro
         const k = T / jump; tiger.position.set(f0.gx + (sx - f0.gx) * k - 2.5, Math.sin(Math.PI * k) * .45, 4 - (f0.gy + (sy - f0.gy) * k)); tiger.scale.setScalar(.6 + .4 * k);
       } else {
-        if (!stunned) { stunned = true; if (t.alive) { t.stun = Math.max(t.stun || 0, dur); t.stunKind = 'para'; t.move = null; floatText(t, '¡Paralizado!', 'sup'); } sfx.boom(); shake = Math.max(shake, 4); burstAt(sx, sy, .4, '#ffb347', 14, { spd: 2, up: 1.6, glow: true }); }
+        if (!stunned) { stunned = true; if (t.alive) { t.stun = Math.max(t.stun || 0, dur); t.stunKind = 'para'; floatText(t, '¡Paralizado!', 'sup'); } sfx.boom(); shake = Math.max(shake, 4); burstAt(sx, sy, .4, '#ffb347', 14, { spd: 2, up: 1.6, glow: true }); }
         const lt = T - jump, bite = Math.abs(Math.sin(lt * 9));
         tiger.position.set(sx + (t.gx - sx) * .18 * bite - 2.5, 0, 4 - (sy + (t.gy - sy) * .18 * bite)); tiger.scale.setScalar(1 + bite * .06);
         tk += dt; while (tk >= .2 && ti < ticks && !gone) { tk -= .2; ti++; if (t.alive) { damage(t, total / ticks, u); burstAt(t.gx, t.gy, .5, '#ff7a3c', 5, { spd: 1.5, glow: true }); } }
@@ -4441,7 +4441,7 @@ function dirkHit(u, t, sp) {
   if (sp === 'bleed') { damage(t, A * 2, u, 'big'); floatText(t, txt, 'sup'); burstAt(t.gx, t.gy, .5, col, 14, { spd: 1.6, up: 1.2 }); sfx.hit(); return; }
   damage(t, A, u); sfx.hit(); burstAt(t.gx, t.gy, .5, col, 8, { glow: true, spd: 1.3 });
   if (sp === 'burn') { if (t.alive) fixBurn(u, t, 10 * k, 0, 2); return; }
-  if (sp === 'para') { if (t.alive) { t.stun = Math.max(t.stun || 0, 1.5); t.stunKind = 'para'; t.move = null; floatText(t, txt, 'sup'); } return; }
+  if (sp === 'para') { if (t.alive) { t.stun = Math.max(t.stun || 0, 1.5); t.stunKind = 'para'; floatText(t, txt, 'sup'); } return; }
   if (sp === 'boom') {
     sfx.boom(); shake = Math.max(shake, 3); fxs.push({ gx: t.gx, gy: t.gy, r: 1.3, color: col, t: 0, dur: .4 }); burstAt(t.gx, t.gy, .5, '#ffcf3a', 14, { glow: true, spd: 2, up: 1.6 });
     const c = cellOf(t);
@@ -4504,7 +4504,7 @@ function dunoChain(u, t) {
     for (const v of enemiesOf(u)) { if (seen.has(v)) continue; const q = cellOf(v); if (Math.abs(q.c - pa.c) + Math.abs(q.r - pa.r) === 1) { seen.add(v); chain.push(v); links.push([a, v]); } }
   }
   for (const v of chain) {   // todos a la vez
-    v.stun = Math.max(v.stun || 0, dur); v.stunKind = 'zap'; v.move = null; floatText(v, '¡Paralizado!', 'sup');
+    v.stun = Math.max(v.stun || 0, dur); v.stunKind = 'zap'; floatText(v, '¡Paralizado!', 'sup');
     if (u.level >= 3) fixBurn(u, v, 15, 0, dur);   // ★3: 30 de daño por segundo mientras dura la parálisis
     vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: .8, color: '255,60,40', dur: .3 }); burstAt(v.gx, v.gy, .5, '#ff5a4a', 12, { glow: true, spd: 2 });
   }
