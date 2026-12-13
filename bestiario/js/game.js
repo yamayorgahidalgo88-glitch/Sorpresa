@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212r';
-import { FICHA } from './fichas.js?v=20261212r';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212r';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212s';
+import { FICHA } from './fichas.js?v=20261212s';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212s';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1195,7 +1195,7 @@ function syncProfile() {   // sube tu perfil público (lo ven tus amigos); agrup
 }
 // CUENTAS DE DESARROLLO: todo al máximo (todos los personajes a nivel 10, monedas y cartas de sobra, todas las skins)
 // SOBRE DE PRUEBA para una cuenta concreta (YHM #2VQ9YRL9): se le quita el personaje y en la tienda tiene un sobre gratis que se lo da (para ver la caja de personaje nuevo)
-const TEST_BOX = { code: '2VQ9YRL9', id: 'cajatodos1', t: 'todos', on: true };   // on: mientras esté, esa cuenta no recibe el «todo al máximo» de desarrollo en los personajes
+const TEST_BOX = { code: '2VQ9YRL9', id: 'cajatodos1', t: 'todos', on: false };   // on: mientras esté, esa cuenta no recibe el «todo al máximo» de desarrollo en los personajes
 const testBoxMine = () => ((FR && FR.code) || (PROG.account && PROG.account.code)) === TEST_BOX.code;
 const testBoxHas = k => (PROG.gifts || []).includes(TEST_BOX.id + ':' + k);
 const testBoxPending = () => TEST_BOX.on && testBoxMine() && !testBoxHas('abierto');
