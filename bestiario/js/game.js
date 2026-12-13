@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212j';
-import { FICHA } from './fichas.js?v=20261212j';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212j';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, THREE } from './models.js?v=20261212k';
+import { FICHA } from './fichas.js?v=20261212k';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212k';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3347,6 +3347,7 @@ const cellOf = v => v.move && v.move.t >= .5 ? { c: v.move.c, r: v.move.r } : { 
 // NADIE ataca en diagonal (salvo que el usuario lo diga): solo en vertical u horizontal
 const inRange = (u, v, c = u.c, r = u.r) => {
   const p = cellOf(v), dc = Math.abs(p.c - c), dr = Math.abs(p.r - r);
+  if (v.balloon) return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);   // globo de Dirk: solo en vertical u horizontal (también desde su misma casilla)
   if (u.def.aura) return Math.max(dc, dr) === 1;   // Barny: las 8 casillas de alrededor (también en diagonal)
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
@@ -3415,7 +3416,7 @@ function updateUnit(u, dt) {
   const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || resting;
   const bal = dirkBalloonFor(u);   // globo de Dirk (★3): sus aliados van a por él
   if (bal) {
-    if (inRange(u, bal) || (bal.c === u.c && bal.r === u.r)) { u.faceT = bal; if (u.cd <= 0) popBalloonBy(u, bal); return; }
+    if (inRange(u, bal)) { u.faceT = bal; if (u.cd <= 0) popBalloonBy(u, bal); return; }
     if (!still && !anyInRange(u)) { const s2 = nextStep(u, bal); if (s2) { u.prevStep = { c: u.c, r: u.r }; setOcc(u, s2.c, s2.r); u.move = { fc: u.c, fr: u.r, c: s2.c, r: s2.r, t: 0 }; u.faceT = bal; return; } }
   }
   let t = null, s = null;
@@ -4461,10 +4462,13 @@ function dirkBalloon(u) {
   ball.scale.set(1, 1.18, 1); const knot = new THREE.Mesh(new THREE.ConeGeometry(.035, .05, 8), ball.material); knot.position.y = -.21; knot.rotation.x = Math.PI;
   const str = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .55, 4), new THREE.MeshBasicMaterial({ color: 0xf2f2f2 })); str.position.y = -.5;
   const star = new THREE.Mesh(new THREE.CircleGeometry(.05, 5), new THREE.MeshBasicMaterial({ color: 0xffd84a })); star.position.set(0, .02, .171);
-  g.add(ball, knot, str, star); g.scale.setScalar(1.45); B3.scene.add(g);
+  const gb = new THREE.Group(); gb.add(ball, knot, str, star); gb.scale.setScalar(1.45);
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(.3, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .5, depthWrite: false }));
+  sh.rotation.x = -Math.PI / 2; sh.position.y = .015; sh.scale.set(1, .8, 1);   // sombra en el suelo de su casilla
+  g.add(gb, sh); B3.scene.add(g);
   g.userData.dispose = () => g.traverse(o => { o.geometry && o.geometry.dispose(); o.material && o.material.dispose && o.material.dispose(); });
-  const b = { free: true, balloon: true, owner: u, team: u.team, mesh: g, c, r, gx: c + .5, gy: r + .5, x: c + .5, y: r + .5, h: 1.75, p: 0, quiet: true, color: '#e8402e', size: .05, t0: sim.t,
-    upd(p) { p.h = 1.75 + Math.sin((sim.t - p.t0) * 2.4) * .07; g.position.set(p.gx - 2.5, p.h, 4 - p.gy); g.rotation.y = Math.sin((sim.t - p.t0) * 1.3) * .4; } };
+  const b = { free: true, balloon: true, owner: u, team: u.team, mesh: g, c, r, gx: c + .5, gy: r + .5, x: c + .5, y: r + .5, h: 1.35, p: 0, quiet: true, color: '#e8402e', size: .05, t0: sim.t,
+    upd(p) { p.h = 1.35 + Math.sin((sim.t - p.t0) * 2.4) * .07; g.position.set(p.gx - 2.5, 0, 4 - p.gy); gb.position.y = p.h; gb.rotation.y = Math.sin((sim.t - p.t0) * 1.3) * .4; const k = 1 - (p.h - 1.35) * 2; sh.scale.set(k, .8 * k, 1); } };
   b.upd(b); sim.proj.push(b);
   burstAt(b.gx, b.gy, 1.7, '#ffd84a', 10, { glow: true, spd: 1, up: .5, g: 0 });
 }
@@ -5327,7 +5331,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay };
+window.__game = { openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay, inRange };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
