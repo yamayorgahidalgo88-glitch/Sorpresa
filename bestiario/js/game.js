@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212p';
-import { FICHA } from './fichas.js?v=20261212p';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212p';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212q';
+import { FICHA } from './fichas.js?v=20261212q';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212q';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -5379,7 +5379,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
 
 // gancho para pruebas automáticas
-window.__game = { openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay, inRange };
+window.__game = { TYPES, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay, inRange };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

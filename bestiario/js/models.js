@@ -29,7 +29,6 @@ if (SKIN_COMPAT) {
 #endif`;
 }
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 
@@ -1474,31 +1473,37 @@ export function mountBlister(el, type, o = {}) {
   box.add(plane('frente'), plane('dorso', true));
   // canto de cartón (fino) para que al girar no desaparezca
   const edge = new THREE.Mesh(new THREE.BoxGeometry(CW * .985, CH * .985, .009), new THREE.MeshBasicMaterial({ color: 0x4a1f8c })); edge.position.z = -.006; box.add(edge);
-  // ventana de plástico
+  // ventana: el personaje va dentro, sin plástico dibujado
   const wx = (.031 + .974) / 2 * CW - CW / 2, wy = CH / 2 - (.184 + .913) / 2 * CH, ww = (.974 - .031) * CW, wh = (.913 - .184) * CH, depth = .62;
-  const blister = new THREE.Mesh(new RoundedBoxGeometry(ww * .955, wh * .96, depth, 6, .2), new THREE.MeshPhysicalMaterial({
-    color: 0xf4f0ff, metalness: 0, roughness: .04, transparent: true, opacity: .16, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 3, specularIntensity: 1, depthWrite: false }));
-  blister.position.set(wx, wy, depth / 2 + .005); blister.renderOrder = 5; box.add(blister);
-  // brillo del plástico: una franja diagonal que recorre la ventana
-  const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .0, blending: THREE.AdditiveBlending, depthWrite: false });
-  const shine = new THREE.Mesh(new THREE.PlaneGeometry(.28, wh * .8), shineMat); shine.rotation.z = -.5; shine.renderOrder = 6;
-  const shineClip = new THREE.Group(); shineClip.position.set(wx, wy, depth + .012); shineClip.add(shine); box.add(shineClip);
   // personaje dentro (de pie sobre el fondo de la ventana)
   const rig = createCharacter(type), holder = new THREE.Group(); holder.add(rig.root); box.add(holder);
-  const s = (wh * .86) / (rig.height || 1); holder.scale.setScalar(s); holder.position.set(wx, wy - wh * .46, depth * .42);
-  let alive = true, raf = 0, last = performance.now(), flipT = -1, t = 0, cheer = 0, shineT = -1;
+  // se mide el personaje (alto, ancho y fondo, ya en su pose) y se escala para que quepa entero en la ventana
+  // (el modelo se carga aparte: se mide cuando ya está y lleva un par de fotogramas animándose)
+  let fitted = false, seen = 0;
+  const fit = () => {
+    let has = false; rig.root.traverse(m => { if (m.isMesh) has = true; }); if (!has || ++seen < 3) return;
+    holder.scale.setScalar(1); holder.position.set(0, 0, 0); holder.updateMatrixWorld(true);
+    const inv = holder.matrixWorld.clone().invert(), bb = new THREE.Box3(), vis = o => { for (; o && o !== holder; o = o.parent) if (!o.visible) return false; return true; };
+    rig.root.traverse(m => { if ((m.isMesh || m.isSkinnedMesh) && !m.isSprite && vis(m)) bb.union(new THREE.Box3().setFromObject(m, true)); });   // solo lo que se ve (sin efectos ocultos)
+    bb.applyMatrix4(inv);
+    const sz = bb.getSize(new THREE.Vector3()), cn = bb.getCenter(new THREE.Vector3()); if (!(sz.y > 0)) return;
+    // lo que sobresale hacia la cámara se ve más grande (perspectiva): se compensa con la parte más cercana
+    let s = Math.min(wh * .82 / sz.y, ww * .82 / sz.x);
+    for (let i = 0; i < 3; i++) s = Math.min(wh * .82 / sz.y, ww * .82 / sz.x) * (cam.position.z - .05 - sz.z * s) / cam.position.z;
+    holder.scale.setScalar(s); holder.position.set(wx - cn.x * s, wy - wh * .43 - bb.min.y * s, .05 - bb.min.z * s); fitted = true;   // por delante del cartón
+  };
+  let alive = true, raf = 0, last = performance.now(), flipT = -1, t = 0, cheer = 0;
   pivot.rotation.y = Math.PI;   // empieza de espaldas
   const loop = () => {
     if (!alive) return; raf = requestAnimationFrame(loop);
     const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
     if (flipT >= 0 && flipT < 1) {
-      flipT = Math.min(1, flipT + dt / .9); const k = 1 - Math.pow(1 - flipT, 3);
+      flipT = Math.min(1, flipT + dt / .3); const k = 1 - Math.pow(1 - flipT, 3);
       pivot.rotation.y = Math.PI * (1 - k) + Math.sin(k * Math.PI) * .25; pivot.position.z = Math.sin(k * Math.PI) * 1.2; pivot.rotation.x = Math.sin(k * Math.PI) * -.12;
-      if (flipT >= 1) { cheer = 1.6; shineT = 0; o.onFlip && o.onFlip(); }
+      if (flipT >= 1) { cheer = 1.6; o.onFlip && o.onFlip(); }
     } else if (flipT < 0) { pivot.rotation.y = Math.PI + Math.sin(t * 1.6) * .08; pivot.position.y = Math.sin(t * 2.2) * .05; }
     else { pivot.rotation.y = Math.sin(t * .9) * .16; pivot.rotation.x = Math.sin(t * .7) * .04; pivot.position.y = Math.sin(t * 1.4) * .04; }
-    if (shineT >= 0) { shineT += dt; const k = (shineT % 3.2) / 1.1; shine.position.x = -ww * .38 + k * ww * .76; shineMat.opacity = k < 1 ? Math.sin(k * Math.PI) * .35 : 0; }
-    shineClip.visible = flipT >= 1; holder.visible = Math.cos(pivot.rotation.y) > 0;   // de espaldas no se ve (algunas piezas del modelo se transparentaban a través del cartón)
+    if (!fitted) fit(); holder.visible = fitted && Math.cos(pivot.rotation.y) > 0;   // de espaldas no se ve (algunas piezas del modelo se transparentaban a través del cartón)
     if (cheer > 0) cheer -= dt;
     rig.update(dt, { cheer: cheer > 0 });
     r.render(sc, cam);
