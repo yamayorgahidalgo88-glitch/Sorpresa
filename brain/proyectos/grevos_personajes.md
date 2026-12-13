@@ -212,4 +212,4 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Básico: lanza el hacha a un rival hasta a 3 casillas (50, recarga 1,3 s). Cada 5 hachas, la 5.ª se queda clavada y marca al rival 3 s: recibe un % más de daño de Artur y sus aliados.
 - Súper (5 básicos): Torbellino de espadas: vuela al rival y en 2×2 hace 40 y manda a los rivales al fondo de su campo.
 - Niveles: N1 desbloquea el súper (marca +10 %); N2 marca +15 %; N3 marca +20 %.
-- Notas: clave 'artur'. Sin trío ni maestría todavía. Modelo artur_anim.glb (tools/blender/artur_rig.py + artur_anim.py).
+- Notas: clave 'artur'. Trío Los Sin Descanso (Wyrex, Jess, Artur: completo; maestría de trío «Por encima de mi cadáver»). Maestría «Hasta la muerte». Modelo artur_anim.glb (tools/blender/artur_rig.py + artur_anim.py).
