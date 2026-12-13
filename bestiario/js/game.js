@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212u';
-import { FICHA } from './fichas.js?v=20261212u';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212u';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261212v';
+import { FICHA } from './fichas.js?v=20261212v';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261212v';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1859,6 +1859,7 @@ function applyLobbyNow(L) {
   HIMG = { w: L.w, h: L.h }; HROCKS = L.rocks; HFALLS = L.falls; HGLOW = L.glow;
   const im = $('.hb-img'); if (im && !im.src.endsWith(L.img)) im.src = L.img;
   $('.hbg').style.setProperty('--hbg', `url("${new URL(L.img, location.href).href}")`);
+  $(".hbg").classList.add("ok");
   // sprites: flotadores y copas de palmera (recortadas de la imagen con borde suave, para mecerlas)
   L.sp = L.sp || {};
   for (const f of L.floats || []) if (!f.im) { f.im = new Image(); f.im.src = f.src; }
@@ -2490,7 +2491,12 @@ function netWire(conn) {
     else if (m.t === 'cancelok') { if (NET.cancelling && G.state === 'waiting') pvpUncancel(); NET.cancelling = false; }
     else if (m.t === 'cancelno') NET.cancelling = false;
     else if (m.t === 'emo') { if (isEmo(m.e)) showEmoji('e', m.e); }
-    else if (m.t === 'rr') NET.hostRes = { round: +m.round, w: m.w === 'e' ? 'e' : 'p', sc: Array.isArray(m.sc) ? [+m.sc[0] || 0, +m.sc[1] || 0] : null };
+    else if (m.t === 'rr') {
+      const r = { round: +m.round, w: m.w === 'e' ? 'e' : 'p', sc: Array.isArray(m.sc) ? [+m.sc[0] || 0, +m.sc[1] || 0] : null };
+      if (r.round < G.round || (r.round === G.round && G.state !== 'fight' && G.state !== 'prefight')) {   // llega tarde (esta ronda ya la cerré yo): solo corrige el marcador con el del anfitrión
+        if (r.sc && G.state !== 'end') { G.score.p = r.sc[1]; G.score.e = r.sc[0]; renderHud(); if (G.state === 'plan' || G.state === 'waiting') { const top = G.score.p >= WIN_ROUNDS ? 'p' : G.score.e >= WIN_ROUNDS ? 'e' : null; if (top) endMatch(top); } }
+      } else NET.hostRes = r;
+    }
     else if (m.t === 'fin') NET.ending = true;   // el amigo ya terminó: su desconexión no es abandono
     else if (m.t === 'bye') { if (!NET.ending) friendlyLost('Tu amigo ha salido de la partida'); }
   });
@@ -5105,7 +5111,8 @@ function endRound(cw) {
   if (G.boss) { const b = units.find(u => u.boss); G.state = 'result'; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; banner(b && b.hp <= 0 ? '¡Jefe derrotado!' : '¡Fin del ataque!', b && b.hp <= 0 ? 'win' : 'lose'); (b && b.hp <= 0 ? sfx.win : sfx.lose)(); for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1; missionEvent('play', 1); later(2000, () => bossEnd(b)); return; }
   if (G.tut === 'guided') cw = 'p';   // tutorial: siempre ganas
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
-  const hres = NET.on && !NET.host ? NET.hostRes : null; if (NET.on) { if (NET.host) netSend({ t: 'rr', round: G.round, w: cw, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] }); else NET.hostRes = null; }
+  // online: solo vale el resultado del anfitrión de ESTA ronda (uno atrasado cambiaba el marcador: 2-0 → 3-0)
+  const hres = NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round ? NET.hostRes : null; if (NET.on) { if (NET.host) netSend({ t: 'rr', round: G.round, w: cw, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] }); else NET.hostRes = null; }
   if (hres) for (const v of units) if (v.alive && v.team !== cw) { v.alive = false; v.hp = 0; v.dying = .0001; v.stun = 0; if (occ.get(v.occKey) === v) occ.delete(v.occKey); burstAt(v.gx, v.gy, .5, '#ffffff', 10, { spd: 2, up: 2 }); }   // online: el invitado adopta el resultado del anfitrión, así que los del bando perdedor que aún le quedaban en pie caen (si no, se veía «ronda ganada» con el rival todavía con vida)
   if (w === 'p' && units.filter(u => u.team === myTm() && !u.summon).every(u => u.alive)) missionEvent('flaw', 1);
   G.state = 'result'; G.score[w]++; if (hres && hres.sc) { G.score.p = hres.sc[1]; G.score.e = hres.sc[0]; } G.lastLoser = w === 'p' ? 'e' : 'p'; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; sim.vfx = []; sim.quakes = []; sim.marks = []; sim.trails = []; sim.vfx = []; sim.events = [];
@@ -5113,7 +5120,11 @@ function endRound(cw) {
   for (const u of units) { u.move = null; if (u.alive && u.team === cw) u.cheer = 2; }
   hint(w === 'p' ? '¡Bien hecho! El perdedor recibe más elíxir: ¡prepárate!' : 'Recibes 9 de elíxir para remontar');
   renderHud();
-  later(2300, () => { if (G.score[w] >= WIN_ROUNDS) return endMatch(w); resetBoard(); startRound(); });
+  later(2300, () => {   // gana el que llegue a 3 según el marcador (que en online es el del anfitrión)
+    if (G.state === 'end') return;
+    const top = G.score.p >= WIN_ROUNDS ? 'p' : G.score.e >= WIN_ROUNDS ? 'e' : null; if (top) return endMatch(top);
+    resetBoard(); startRound();
+  });
 }
 function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }

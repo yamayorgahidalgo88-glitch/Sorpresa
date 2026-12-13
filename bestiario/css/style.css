@@ -275,6 +275,8 @@ img{-webkit-user-drag:none}
 #home{background:#101538}
 #home::before,#home::after{display:none}
 .hbg .hb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hbg .hb-img:not([src]){visibility:hidden}
+.hbg:not(.ok) canvas{visibility:hidden}
 .hbg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #home .wrap{justify-content:space-between;gap:6px;padding-top:calc(env(safe-area-inset-top) + 10px)}
 #home .logo{font-size:clamp(26px,7.4vw,40px);transform:rotate(-2deg);margin:4px 0 0;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
@@ -409,7 +411,7 @@ img{-webkit-user-drag:none}
   .bar h2{font-size:34px}
 }
 @media (min-aspect-ratio:3/4){
-  .hbg::before{content:'';position:absolute;inset:-40px;background:var(--hbg,url(../assets/inicio.webp)) center/cover;filter:blur(18px) brightness(.5) saturate(1.2)}
+  .hbg::before{content:'';position:absolute;inset:-40px;background:var(--hbg,none) center/cover;filter:blur(18px) brightness(.5) saturate(1.2)}
   .hbg .hb-img{object-fit:contain}
 }
 
