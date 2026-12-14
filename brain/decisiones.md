@@ -328,3 +328,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (55) 2026-12-13: Cuenta #GJYUYL2G (no es de desarrollo): MAXED_CODES → maxedBoost() le da todos los personajes desbloqueados a nivel 10 al abrir el juego (solo personajes, sin monedas ni skins ni opciones de desarrollo). Versión 20261213a.
 - (56) 2026-12-14: Mauna estaba muy fuerte (simulación: 1.275 de daño medio, 30 % más que Kairo). Su roca ya solo rebota a rivales pegados en vertical u horizontal, no en diagonal (simulado: ~980, a la par de Kairo/Sevora/Ogul). Fix se queda con diagonal. El ★2 (primera roca forzada a 3) no cambia. Versión 20261214a.
 - (57) 2026-12-14: Mauna seguía fuerte: recarga del básico de 1,2 s a 1,4 s (≈14 % menos daño por segundo y su súper carga algo más despacio). Versión 20261214b.
+- (58) 2026-12-14: Quemadura de Mauna al tocar a 3 rivales: 30/s → 20/s (N1-N2). El ★3 sigue 10/20/30 según a cuántos toque. Versión 20261214c.
