@@ -219,3 +219,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper (7 básicos): Lluvia de meteoritos sobre un rival: fuego en 1 casilla (120) → al segundo 2×2 (80) → al otro 3×3 (60). Cada rival recibe daño una sola vez.
 - Niveles: N1 desbloquea el súper; N2 la primera roca de la ronda rebota sí o sí en 3 rivales (los más cercanos); N3 la roca siempre quema (10/s a 1, 20/s a 2, 30/s a 3).
 - Notas: clave 'mauna'. Trío Hijos de la Selva (Sevora, Bolab, Mauna: completo; maestría de trío «La ley de la jungla»). Maestría «Aloha... y adiós». Modelo mauna_anim.glb sin las 3 piedras de la cabeza (mauna_roca.glb = la más grande, para la roca y los meteoritos; las 3 originales en bestiario/_ver/mauna_rocas3_raw.glb).
+
+## Kogi — coste 3, vida 620, valoración: Media
+- Básico: 3 rayos azules a la vez (68 cada uno, recarga 1,25 s): a la casilla de delante en diagonal izquierda, a la de delante en diagonal derecha y recto hasta 2 casillas hacia delante. No atraviesan (golpean al primer rival).
+- Sin súper. Casillas doradas: una casilla al azar del campo se vuelve dorada hasta la siguiente; rivales encima sufren daño, aliados se curan. Nadie la busca ni la esquiva.
+- Niveles: N1 cada 3,8 s 1 casilla (30/s daño, 20/s cura); N2 cada 3,5 s 2 casillas; N3 cura 30/s, daña 40/s y los aliados encima cargan el súper el doble.
+- Notas: clave 'kogi'. Trío Los Engranajes (Fix, Duno, Kogi: completo; maestría de trío provisional «Todo encaja»). Maestría provisional «Ojo clínico». Coste/vida propuestos por Claude (el usuario dijo 3 o 4). Modelo kogi_anim.glb (brazos mecánicos con huesos propios; pinzas cortadas aparte porque tocaban el pelo).

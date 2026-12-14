@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214c';
-import { FICHA } from './fichas.js?v=20261214c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214c';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214d';
+import { FICHA } from './fichas.js?v=20261214d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -140,6 +140,11 @@ const CHARS = {
     abilName: 'Daga de la suerte', desc: 'No tiene súper. La tercera daga de cada ráfaga puede hacer algo especial: quemar (20 por segundo durante 2 s), desangrar (hace el doble de daño), paralizar 1,5 s o explotar (20 de daño a los rivales pegados al objetivo).',
     lv: ['Tercera daga: 20 % quemar, 20 % desangre, 20 % parálisis, 20 % explosión y 20 % nada.', 'Siempre hace algo especial: 25 % cada una.', 'Al empezar la ronda, y después cada 8 s, aparece un globo flotando en una casilla al azar. Solo tus personajes van a por él (1 de vida). Al explotarlo, durante 3 s cada daga de Dirk hace una especial al azar.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  kogi: { name: 'Kogi', cost: 3, role: 'Ingeniera', color: '#3ab8e8', hp: 620, atk: 68, range: 2, tri: true, as: 1.25, ms: 0.7, abil: 'kogi',
+    atkName: 'Rayos triples', atkDesc: 'dispara 3 rayos azules a la vez, uno por cada pinza y otro por el monóculo: a la casilla de delante en diagonal a su izquierda, a la de delante en diagonal a su derecha y en línea recta hacia delante hasta 2 casillas. Cada rayo hace 68 de daño y no atraviesa: golpea solo al primer rival. Recarga 1,25 s.',
+    abilName: 'Casillas doradas', desc: 'No tiene súper. Cada cierto tiempo una casilla al azar del campo se vuelve dorada. Los rivales que estén encima sufren daño cada segundo y tus personajes se curan. Nadie la busca ni la esquiva.',
+    lv: ['Cada 3,8 s se vuelve dorada 1 casilla al azar: 30 de daño por segundo a los rivales encima y 20 de curación por segundo a tus personajes.', 'Cada 3,5 s se vuelven doradas 2 casillas en vez de 1.', 'La casilla cura 30 por segundo, hace 40 de daño por segundo y tus personajes encima cargan el súper el doble de rápido.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 4 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
@@ -183,7 +188,7 @@ const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
-  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno']], ['Circuito Prime', '#22b8d8', ['ogul']],
+  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -214,6 +219,7 @@ const TRIO_MASTERY = {
   6: { key: 'selva', name: 'La ley de la jungla', plate: 'SELVA', bg: 't_selva', lv: TRIO_LADDER() },
   7: { key: 'circo', name: 'Que empiece el show', plate: 'CIRCO', bg: 't_circo', lv: TRIO_LADDER() },
   9: { key: 'ecos', name: 'Tu peor pesadilla', plate: 'ECOS', bg: 't_ecos', lv: TRIO_LADDER() },
+  11: { key: 'engranajes', name: 'Todo encaja', plate: 'ENGRANAJES', bg: 't_engranajes', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
@@ -222,7 +228,7 @@ const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0)
 const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
 const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
-const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
+const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : M.key === 'engranajes' ? 't_engranajes_2' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
 const COLS = 5, ROWS = 8, MAX_UNITS = 6, WIN_ROUNDS = 3, ROUND_CAP = 60, ELIXIR_CAP = 20;
@@ -1043,7 +1049,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3404,7 +3410,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3439,6 +3445,7 @@ const inRange = (u, v, c = u.c, r = u.r) => {
     return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);
   }
   if (u.def.aura) return Math.max(dc, dr) === 1;   // Barny: las 8 casillas de alrededor (también en diagonal)
+  if (u.def.tri) { const f = (p.r - r) * fwd(u); return (dc === 1 && f === 1) || (dc === 0 && f >= 1 && f <= 2); }   // Kogi: las 2 diagonales de delante y 2 casillas hacia delante
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
   if (u.def.cone) return (dc === 0 && dr >= 1 && dr <= u.range) || (dr === 0 && dc >= 1 && dc <= u.range);   // los perdigones se abren 3 de ancho; también dispara hacia los lados
@@ -3845,6 +3852,7 @@ const basicDmg = u => u.atk * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.typ
 function charge(u, n = 1) {
   if (!u.def.charge || !u.alive || u.glow || u.cwT > 0) return;   // Crowan: durante su súper no carga más súper
   const d = u.def, need = (u.level >= 3 && d.charge3) || (u.level >= 2 && (d.charge3 ? 0 : d.charge2)) || (u.level >= 2 && d.charge2) || d.charge;
+  if (sim.proj.some(p => p.gold && !p.done && p.lv >= 3 && p.team === u.team && p.tiles.some(q => q.c === u.c && q.r === u.r))) n *= 2;   // casilla dorada de Kogi ★3: carga el doble
   u.energy = Math.min(100, u.energy + 100 / need * n);
 }
 function segDist(px, py, ax, ay, bx, by) {
@@ -4263,6 +4271,7 @@ function attack(u, t) {
   u.rig.play((u.type === 'umbra' && u.range > 1) || u.type === 'sombraT' ? 'cast' : 'attack');   // Umbra francotirador y sus clones: lanzan la bola
   if (u.type === 'barny') return barnyWave(u);
   if (u.type === 'duno') return dunoZip(u, t);
+  if (u.type === 'kogi') return kogiRays(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
   if (u.type === 'artur') return arturAxe(u, t);
@@ -4489,6 +4498,60 @@ function dunoZip(u, t) {
 // DIRK: ráfaga de 3 dagas (0,12 s entre una y otra). La 3.ª puede ser especial; con el globo (★3) todas lo son durante 3 s.
 const DIRK_FX = { burn: ['¡Quemado!', '#ff8a2a'], bleed: ['¡Desangre!', '#b0101c'], para: ['¡Paralizado!', '#ffe14a'], boom: ['¡Explosión!', '#ff5a2a'] };
 let _knifeGeo = null;
+// KOGI: 3 rayos azules (pinzas y monóculo) a las 2 diagonales de delante y hasta 2 casillas hacia delante; no atraviesan
+function kogiRays(u, t) {
+  schedule(.22, () => {
+    if (!u.alive) return; sfx.shoot();
+    const f = fwd(u), at = (c, r) => enemiesOf(u).find(v => { const p = cellOf(v); return p.c === c && p.r === r; });
+    const rays = [[at(u.c - 1, u.r + f), u.c - 1, u.r + f], [at(u.c + 1, u.r + f), u.c + 1, u.r + f]];
+    const f1 = at(u.c, u.r + f); rays.push(f1 ? [f1] : [at(u.c, u.r + 2 * f), u.c, u.r + 2 * f]);
+    for (const [v, c, r] of rays) {
+      if (!v && (c < 0 || c >= COLS)) continue;
+      const bx = v ? v.gx : c + .5, by = v ? v.gy : r + .5;
+      sim.beams.push({ ax: u.gx, ay: u.gy, bx, by, h: .85, color: '60,190,255', w: .07, t: 0, dur: .22 });
+      if (v && v.alive) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, '#5ac8ff', 7, { glow: true, spd: 1.4 }); }
+    }
+  });
+}
+// casillas doradas: cada 3,8 s (★2+: 2 casillas cada 3,5 s) hasta las siguientes. Rivales encima: 30/s (★3: 40/s); aliados: +20/s (★3: +30/s)
+let _goldTex = null;
+function kogiTick(dt) {
+  for (const p of sim.proj) if (p.gold && !p.fade && !p.owner.alive) p.fade = 1;   // si cae Kogi, sus casillas se apagan
+  for (const u of units) {
+    if (!u.alive || u.type !== 'kogi') continue;
+    const per = u.level >= 2 ? 3.5 : 3.8;
+    if (!u.goldNext) u.goldNext = sim.t + per;
+    if (sim.t < u.goldNext) continue;
+    u.goldNext += per;
+    for (const p of sim.proj) if (p.gold && p.owner === u) p.fade = 1;
+    kogiGold(u, u.level >= 2 ? 2 : 1, per);
+  }
+}
+function kogiGold(u, n, per) {
+  if (!_goldTex) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'), gr = g.createRadialGradient(32, 32, 4, 32, 32, 40);
+    gr.addColorStop(0, 'rgba(255,236,120,1)'); gr.addColorStop(.5, 'rgba(250,180,20,1)'); gr.addColorStop(1, 'rgba(205,120,0,1)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    g.strokeStyle = 'rgba(255,250,210,.95)'; g.lineWidth = 4; g.strokeRect(3, 3, 58, 58); _goldTex = new THREE.CanvasTexture(cv); }
+  const free = []; for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!sim.blocks.has(key(c, r))) free.push({ c, r });
+  const tiles = []; while (tiles.length < n && free.length) tiles.push(free.splice(Math.floor(Math.random() * free.length), 1)[0]);
+  const grp = new THREE.Group(); B3.scene.add(grp);
+  grp.userData.dispose = () => grp.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  for (const q of tiles) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.96, .96), new THREE.MeshBasicMaterial({ map: _goldTex, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
+    m.renderOrder = 2; m.rotation.x = -Math.PI / 2; m.position.set(q.c + .5 - 2.5, .05, 4 - (q.r + .5)); grp.add(m); burstAt(q.c + .5, q.r + .5, .1, '#ffd84a', 10, { spd: 1, up: 1.6, glow: true }); }
+  const lv = u.level, k = u.atk / 68, dmg = (lv >= 3 ? 20 : 15) * k, heal = Math.round((lv >= 3 ? 15 : 10) * k);
+  sim.proj.push({ free: true, gold: true, owner: u, team: u.team, lv, tiles, mesh: grp, color: '#ffd84a', size: .05, x: tiles[0] ? tiles[0].c + .5 : 0, y: tiles[0] ? tiles[0].r + .5 : 0, h: .1, quiet: true, tt: 0, tick: .5, fade: 0,
+    upd(p, dt) {
+      p.tt += dt; const a = p.fade ? 2 - (p.fade += dt * 3) : Math.min(1, p.tt * 4);   // al cambiar de casillas, se apaga en 1/3 s
+      for (const m of grp.children) m.material.opacity = Math.max(0, a) * (.9 + Math.sin(p.tt * 6 + m.position.x) * .1);
+      if (p.fade) { if (a <= 0) { p.done = true; dropMesh(p); } return; }
+      if (Math.random() < dt * 3 * tiles.length) { const q = tiles[Math.floor(Math.random() * tiles.length)]; burstAt(q.c + rand(.15, .85), q.r + rand(.15, .85), .05, '#ffe27a', 1, { spd: .2, up: 1, g: -1, life: .5, glow: true }); }
+      p.tick -= dt; if (p.tick > 1e-6) return; p.tick += .5;
+      for (const v of units) {
+        if (!v.alive || !tiles.some(q => q.c === v.c && q.r === v.r)) continue;
+        if (v.team !== p.team) damage(v, dmg, u);
+        else { const h = Math.min(v.maxHp - v.hp, heal); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); } }
+      }
+    } });
+}
 // MAUNA: roca de lava que rebota de cabeza en rivales pegados (3 en total). Si toca a 3, los 3 se queman (★3: siempre, según cuántos toque)
 function maunaRock(u, t) {
   const first = !u.mShots; u.mShots = (u.mShots || 0) + 1;
@@ -5264,7 +5327,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
@@ -5534,6 +5597,8 @@ function drawBoard() {
 }
 function updateUnitVisual(u, dt) {
   if (u.ghost) greyRig(u);   // sombra de Blob: gris (se repite: el modelo puede cargar después)
+  if (u.type === 'artur' && u.alive && G.screen === 'battle' && Math.random() < dt * 16)   // ARTUR flota sobre una nube de humo azulado que se mueve sin parar
+    burstAt(u.gx + rand(-.22, .22), u.gy + rand(-.12, .12), rand(.02, .12), pick(['#b9cfe8', '#8fb0d8', '#dce8f6', '#6f9ad0']), 1, { spd: .22, up: .18, g: -.25, life: rand(.7, 1.1), size: rand(.09, .15) });
   const fighting = G.state === 'fight' || G.state === 'result';
   let lift = 0;
   if (u.dragging && u.dragG) { u.gx += (u.dragG[0] - u.gx) * .5; u.gy += (u.dragG[1] - u.gy) * .5; lift = .4; }

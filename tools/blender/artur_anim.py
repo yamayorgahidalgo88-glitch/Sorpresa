@@ -55,6 +55,13 @@ def _at(keys, t):
     return keys[-1][1]
 def make(T, base, step=0.0334):
     times = sorted(set([round(i * step, 4) for i in range(int(round(T / step)) + 1)] + [round(t, 4) for t, _ in base]))
-    return [(t, dict(_at(base, t))) for t in times]
+    keys = []
+    for t in times:   # la cola de humo ondula sin parar y todo el cuerpo sube y baja un poco (flota)
+        pose = dict(_at(base, t)); w = 2 * math.pi * t / T; n = max(1, round(T / 0.8)); w2 = w * n
+        v = _vec(pose, 'tail.a'); pose['tail.a'] = [(X, v[0] + 7 * math.sin(w2)), (Y, v[1] + 10 * math.sin(w2 + 1)), (Z, v[2] + 6 * math.sin(w2 + 2))]
+        v = _vec(pose, 'tail.b'); pose['tail.b'] = [(X, v[0] + 12 * math.sin(w2 + 1.4)), (Y, v[1] + 14 * math.sin(w2 + 2.2)), (Z, v[2] + 12 * math.sin(w2 + 3))]
+        l = pose.get('loc', (0, 0.05, 0)); pose['loc'] = (l[0], l[1] + 0.02 + 0.015 * math.sin(w2), l[2])
+        keys.append((t, pose))
+    return keys
 CLIPS = {n: make(T, b) for n, (T, b) in CLIPS0.items()}
 INTERP = {}

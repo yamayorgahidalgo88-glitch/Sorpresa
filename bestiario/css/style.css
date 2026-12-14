@@ -954,6 +954,7 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .afr-tmanada .afr-im{background-image:url(../assets/marcos/trio_manada.webp)}
 .afr-tminuto .afr-im{background-image:url(../assets/marcos/trio_minuto.webp)}
 .afr-tpiedra>.ava{inset:25.6% 19.4% 21.9% 19.4%}.afr-tpiedra .afr-im{background-image:url(../assets/marcos/trio_piedra.webp)}.afr-tpiedra .afr-eng{display:none}
+.afr-tengranajes>.ava{inset:25% 19% 22% 19%}.afr-tengranajes .afr-im{background-image:url(../assets/marcos/trio_engranajes.webp)}.afr-tengranajes .afr-eng{display:none}
 .afr-tselva>.ava{inset:25% 19% 22% 19%}.afr-tselva .afr-im{background-image:url(../assets/marcos/trio_selva.webp)}.afr-tselva .afr-eng{display:none}
 .afr-tsindescanso>.ava{inset:25% 19% 22% 19%}.afr-tsindescanso .afr-im{background-image:url(../assets/marcos/trio_sindescanso.webp)}.afr-tsindescanso .afr-eng{display:none}
 .afr-tcirco>.ava,.afr-tecos>.ava{inset:25% 19% 22% 19%}.afr-tcirco .afr-im{background-image:url(../assets/marcos/trio_circo.webp)}.afr-tecos .afr-im{background-image:url(../assets/marcos/trio_ecos.webp)}.afr-tcirco .afr-eng,.afr-tecos .afr-eng{display:none}
