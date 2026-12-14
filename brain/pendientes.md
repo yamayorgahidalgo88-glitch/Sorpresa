@@ -11,4 +11,3 @@
 - Idea 49: código hecho; falta que el usuario active un proveedor de correo (Brevo o Resend) y ponga la clave en Vercel.
 - Modo historia: el usuario irá describiendo los ~10 niveles de cada trío (ahora en mantenimiento).
 - Historia: el usuario contará la historia de cada trío. Estructura propuesta por él: niveles con solo los 3 del trío, puzles/situaciones; niv. 7, 8 y 9 = jefe uno de los 3 personajes del trío (uno cada nivel); niv. 10 = los 3 juntos como jefes. Nivel de jefes a mi criterio.
-- Clan del Loto, 3.er integrante (2026-12-14): dragón chino rosa con flores de loto (sostiene una flor de loto en la mano, cuernos dorados, bigotes, cola de pétalos, flota). Modelo en Drive id 1eWU-m4QYhHo7v0UC74KD6yLqttT6wcks (glb 52 MB; copia local bestiario/_ver/loto3_raw.glb, fuera de git). Nombre elegido: Nelu (de Nelumbo, el loto). Faltan los básicos.

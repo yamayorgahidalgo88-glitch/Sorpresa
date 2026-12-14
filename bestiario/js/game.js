@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214h';
-import { FICHA } from './fichas.js?v=20261214h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214h';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214i';
+import { FICHA } from './fichas.js?v=20261214i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -145,6 +145,11 @@ const CHARS = {
     abilName: 'Casillas doradas', desc: 'No tiene súper. Cada cierto tiempo una casilla al azar del campo se vuelve dorada. Los rivales que estén encima sufren daño cada segundo y tus personajes se curan. Nadie la busca ni la esquiva.',
     lv: ['Cada 3,8 s se vuelve dorada 1 casilla al azar: 30 de daño por segundo a los rivales encima y 20 de curación por segundo a tus personajes.', 'Cada 3,5 s se vuelven doradas 2 casillas en vez de 1.', 'La casilla cura 30 por segundo, hace 40 de daño por segundo y tus personajes encima cargan el súper el doble de rápido.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  nelu: { name: 'Nelu', cost: 5, role: 'Dragón del loto', color: '#ff5fa8', hp: 760, atk: 65, range: 3, as: 1.5, ms: 0.7, abil: 'super', charge: 7,
+    atkName: 'Flor de loto', atkDesc: 'lanza la flor de loto que lleva en la mano, que va flotando hasta el rival (alcance 3): 65 de daño. Al golpear salen 4 pétalos desde la casilla del rival hacia sus 4 diagonales (1 casilla): cada pétalo hace 30 de daño a un rival o cura 30 a un aliado. Recarga 1,5 s.',
+    abilName: 'Jardín de loto', desc: 'Súper (se carga con 7 básicos): aparecen 2 flores de loto gigantes, cada una ocupando un cuadrado de 2×2 casillas al azar del campo. A los 0,2 s explotan: 100 de daño a los rivales que haya dentro y 80 de curación a tus personajes.',
+    lv: ['Desbloquea el súper: Jardín de loto (2 flores gigantes).', 'El súper hace salir 3 flores en vez de 2.', 'Cuando un pétalo choca con alguien, de esa casilla salen otros 4 pétalos en vertical y horizontal (1 casilla), que también hacen daño y curan.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 4 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
@@ -185,7 +190,7 @@ const VIEW_ANGLES = { pose: [-25, 12], left: [-90, 6], right: [90, 6], iso: [-35
 const TYPES = Object.keys(CHARS);
 // TRÍOS: los personajes del mismo trío llevan la franja del nombre (abajo de la carta) del mismo color
 const TRIOS = [
-  ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi']],
+  ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi', 'nelu']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul']],
@@ -220,6 +225,7 @@ const TRIO_MASTERY = {
   7: { key: 'circo', name: 'Que empiece el show', plate: 'CIRCO', bg: 't_circo', lv: TRIO_LADDER() },
   9: { key: 'ecos', name: 'Tu peor pesadilla', plate: 'ECOS', bg: 't_ecos', lv: TRIO_LADDER() },
   11: { key: 'engranajes', name: 'Todo encaja', plate: 'ENGRANAJES', bg: 't_engranajes', lv: TRIO_LADDER() },
+  2: { key: 'loto', name: 'Flor de un día', plate: 'LOTO', bg: 't_loto', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
@@ -228,7 +234,7 @@ const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0)
 const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
 const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
-const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : M.key === 'engranajes' ? 't_engranajes_2' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
+const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : M.key === 'engranajes' ? 't_engranajes_2' : M.key === 'loto' ? 't_loto' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
 const COLS = 5, ROWS = 8, MAX_UNITS = 6, WIN_ROUNDS = 3, ROUND_CAP = 60, ELIXIR_CAP = 20;
@@ -1049,7 +1055,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -4272,6 +4278,7 @@ function attack(u, t) {
   if (u.type === 'barny') return barnyWave(u);
   if (u.type === 'duno') return dunoZip(u, t);
   if (u.type === 'kogi') return kogiRays(u, t);
+  if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
   if (u.type === 'artur') return arturAxe(u, t);
@@ -4316,6 +4323,7 @@ function doSuper(u, t, cp = null) {
     u.glow = true; u.rig.tint && u.rig.tint(.75, 1.55, .6); u.cd = Math.min(u.cd, .6);
     burstAt(u.gx, u.gy, .5, '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
   }
+  if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
   if (T === 'cromwan') return cromwanSuper(u, L);
@@ -4494,6 +4502,72 @@ function dunoZip(u, t) {
         if (n >= 4) dunoChain(u, t);
       } });
   });
+}
+// NELU: flor de loto que flota hasta el rival (65); al golpear, 4 pétalos a sus diagonales (1 casilla): 30 de daño a rivales / +30 a aliados.
+// ★3: cada pétalo que choca con alguien suelta otros 4 en vertical y horizontal desde esa casilla.
+function neluLotus(u, t) {
+  schedule(.24, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot();
+    const ox = u.gx, oy = u.gy, dur = Math.max(.35, Math.hypot(t.gx - ox, t.gy - oy) / 4), mesh = createProp('nelu_loto', .3); B3.scene.add(mesh); const ph = Math.random() * 6;
+    sim.proj.push({ free: true, kind: 'loto', mesh, color: '#ff8fc8', size: .06, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .75, p: 0, quiet: true,
+      upd(p, dt) {
+        p.p += dt / dur; const k = Math.min(1, p.p);
+        if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+        p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .75 - .25 * k + Math.sin(Math.PI * k) * .25 + Math.sin(sim.t * 7 + ph) * .04;   // flota
+        mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y += dt * 2.5;
+        if (Math.random() < .35) burstAt(p.x, p.y, p.h, Math.random() < .5 ? '#ff8fc8' : '#ffe0f0', 1, { spd: .2, up: .2, life: .45, size: .06, g: -.4 });
+        if (p.p < 1) return;
+        p.done = true; dropMesh(p);
+        if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
+        damage(t, u.atk, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#ff6fb5', 10, { glow: true, spd: 1.4 });
+        const c = t.c, r = t.r;
+        for (const [dc, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) neluPetal(u, c, r, dc, dr, u.level >= 3);
+      } });
+  });
+}
+function neluPetal(u, c, r, dc, dr, chain) {
+  const k = u.atk / 65, dmg = 30 * k, heal = Math.round(30 * k), dur = .3;
+  const mesh = createProp('nelu_loto', .12); B3.scene.add(mesh);
+  sim.proj.push({ free: true, kind: 'petal', mesh, color: '#ffb0d8', size: .04, x: c + .5, y: r + .5, h: .5, p: 0, quiet: true,
+    upd(p, dt) {
+      p.p += dt / dur; const q = Math.min(1, p.p);
+      p.x = c + .5 + dc * q; p.y = r + .5 + dr * q; p.h = .5 + Math.sin(Math.PI * q) * .25;
+      mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y += dt * 9; mesh.rotation.z = Math.sin(p.p * 9) * .4;
+      if (p.p < 1) return;
+      p.done = true; dropMesh(p);
+      const v = units.find(w => w.alive && w.c === c + dc && w.r === r + dr);
+      burstAt(c + dc + .5, r + dr + .5, .4, '#ffb0d8', 5, { spd: .8, up: .8, g: -.5 });
+      if (!v) return;
+      if (v.team !== u.team) damage(v, dmg, u);
+      else { const h = Math.min(v.maxHp - v.hp, heal); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); } burstAt(v.gx, v.gy, .5, '#9dffb0', 6, { glow: true, spd: .8, up: 2, g: -2 }); }
+      if (chain) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) neluPetal(u, v.c, v.r, a, b, false);
+    } });
+}
+// súper: 2 (★2+: 3) flores gigantes en cuadrados de 2×2 al azar que explotan a los 0,2 s: 100 a rivales, +80 a aliados
+function neluGarden(u, L, A) {
+  const k = A / 65, n = L >= 2 ? 3 : 2, sq = [];
+  for (let tries = 0; sq.length < n && tries < 60; tries++) {
+    const c = Math.floor(Math.random() * (COLS - 1)), r = Math.floor(Math.random() * (ROWS - 1));
+    if (sq.some(q => Math.abs(q.c - c) < 2 && Math.abs(q.r - r) < 2)) continue; sq.push({ c, r });
+  }
+  for (const q of sq) {
+    const mesh = createProp('nelu_loto', 1.1); mesh.position.set(q.c + 1 - 2.5, .3, 4 - (q.r + 1)); mesh.scale.setScalar(.01); B3.scene.add(mesh);
+    const P = { free: true, kind: 'lotoXL', mesh, color: '#ff8fc8', size: .05, x: q.c + 1, y: q.r + 1, h: .3, tt: 0, quiet: true, boom: false,
+      upd(p, dt) {
+        p.tt += dt; mesh.scale.setScalar(Math.min(1, p.tt / .18)); mesh.rotation.y += dt * 2;
+        if (!p.boom && p.tt >= .2) {
+          p.boom = true; sfx.boom(); shake = Math.max(shake, 3);
+          for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; burstAt(q.c + 1 + Math.cos(a) * .7, q.r + 1 + Math.sin(a) * .7, .3, i % 2 ? '#ff6fb5' : '#ffe0f0', 3, { spd: 1.8, up: 1.4, glow: true }); }
+          for (const v of units) {
+            if (!v.alive || v.c < q.c || v.c > q.c + 1 || v.r < q.r || v.r > q.r + 1) continue;
+            if (v.team !== u.team) damage(v, 100 * k, u, 'big');
+            else { const h = Math.min(v.maxHp - v.hp, Math.round(80 * k)); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); } }
+          }
+        }
+        if (p.boom) { const s = Math.max(0, 1 - (p.tt - .2) / .3); mesh.scale.setScalar(1 + (1 - s) * .4); mesh.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = s; } }); if (s <= 0) { p.done = true; dropMesh(p); } }
+      } };
+    sim.proj.push(P);
+  }
 }
 // DIRK: ráfaga de 3 dagas (0,12 s entre una y otra). La 3.ª puede ser especial; con el globo (★3) todas lo son durante 3 s.
 const DIRK_FX = { burn: ['¡Quemado!', '#ff8a2a'], bleed: ['¡Desangre!', '#b0101c'], para: ['¡Paralizado!', '#ffe14a'], boom: ['¡Explosión!', '#ff5a2a'] };

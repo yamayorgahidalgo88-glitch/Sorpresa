@@ -225,3 +225,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Sin súper. Casillas doradas: una casilla al azar del campo se pinta de dorado durante 8 s (pueden coincidir varias; siguen aunque caiga Kogi); rivales encima sufren daño, aliados se curan. Nadie la busca ni la esquiva.
 - Niveles: N1 cada 3,8 s 1 casilla (30/s daño, 20/s cura); N2 cada 3,5 s 2 casillas; N3 cura 30/s, daña 40/s y los aliados encima cargan el súper el doble.
 - Notas: clave 'kogi'. Trío Los Engranajes (Fix, Duno, Kogi: completo; maestría de trío provisional «Todo encaja»). Maestría provisional «Ojo clínico». Coste/vida propuestos por Claude (el usuario dijo 3 o 4). Modelo kogi_anim.glb (brazos mecánicos con huesos propios; pinzas cortadas aparte porque tocaban el pelo).
+
+## Nelu — coste 5, vida 760, valoración: Alta
+- Básico: flor de loto que flota hasta el rival a 3 casillas (65, recarga 1,5 s). Al golpear salen 4 pétalos a las diagonales del rival (1 casilla): 30 de daño a rivales y +30 a aliados.
+- Súper (7 básicos) «Jardín de loto»: 2 flores de 2×2 en sitios al azar que explotan a los 0,2 s: 100 de daño a rivales y +80 a aliados.
+- Niveles: N1 desbloquea el súper; N2 3 flores; N3 cada pétalo que choca suelta otros 4 en vertical/horizontal (1 casilla), que también dañan y curan.
+- Notas: clave 'nelu'. Dragón chino rosa. Trío Clan del Loto (Kairo, Bushi, Nelu: completo; maestría de trío provisional «Flor de un día»). Maestría provisional «Florecer». Modelo nelu_anim.glb (tools/blender/nelu_rig.py + nelu_anim.py; raw _ver/loto3_raw.glb, Drive 1eWU-m4QYhHo7v0UC74KD6yLqttT6wcks); flor nelu_loto.glb.
