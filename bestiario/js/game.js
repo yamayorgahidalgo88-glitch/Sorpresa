@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214e';
-import { FICHA } from './fichas.js?v=20261214e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214e';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214f';
+import { FICHA } from './fichas.js?v=20261214f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4513,37 +4513,30 @@ function kogiRays(u, t) {
     }
   });
 }
-// casillas doradas: cada 3,8 s (★2+: 2 casillas cada 3,5 s) hasta las siguientes. Rivales encima: 30/s (★3: 40/s); aliados: +20/s (★3: +30/s)
-let _goldTex = null;
+// casillas doradas: cada 3,8 s (★2+: 2 casillas cada 3,5 s). Se acumulan toda la ronda (aunque caiga Kogi). Rivales encima: 30/s (★3: 40/s); aliados: +20/s (★3: +30/s)
 function kogiTick(dt) {
-  for (const p of sim.proj) if (p.gold && !p.fade && !p.owner.alive) p.fade = 1;   // si cae Kogi, sus casillas se apagan
   for (const u of units) {
     if (!u.alive || u.type !== 'kogi') continue;
     const per = u.level >= 2 ? 3.5 : 3.8;
     if (!u.goldNext) u.goldNext = sim.t + per;
     if (sim.t < u.goldNext) continue;
     u.goldNext += per;
-    for (const p of sim.proj) if (p.gold && p.owner === u) p.fade = 1;
-    kogiGold(u, u.level >= 2 ? 2 : 1, per);
+    kogiGold(u, u.level >= 2 ? 2 : 1);
   }
 }
-function kogiGold(u, n, per) {
-  if (!_goldTex) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'), gr = g.createRadialGradient(32, 32, 4, 32, 32, 40);
-    gr.addColorStop(0, 'rgba(255,236,120,1)'); gr.addColorStop(.5, 'rgba(250,180,20,1)'); gr.addColorStop(1, 'rgba(205,120,0,1)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
-    g.strokeStyle = 'rgba(255,250,210,.95)'; g.lineWidth = 4; g.strokeRect(3, 3, 58, 58); _goldTex = new THREE.CanvasTexture(cv); }
-  const free = []; for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!sim.blocks.has(key(c, r))) free.push({ c, r });
+function kogiGold(u, n) {
+  const taken = new Set(); for (const p of sim.proj) if (p.gold) for (const q of p.tiles) taken.add(key(q.c, q.r));
+  const free = []; for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!sim.blocks.has(key(c, r)) && !taken.has(key(c, r))) free.push({ c, r });
   const tiles = []; while (tiles.length < n && free.length) tiles.push(free.splice(Math.floor(Math.random() * free.length), 1)[0]);
+  if (!tiles.length) return;
   const grp = new THREE.Group(); B3.scene.add(grp);
   grp.userData.dispose = () => grp.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
-  for (const q of tiles) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.96, .96), new THREE.MeshBasicMaterial({ map: _goldTex, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
-    m.renderOrder = 2; m.rotation.x = -Math.PI / 2; m.position.set(q.c + .5 - 2.5, .05, 4 - (q.r + .5)); grp.add(m); burstAt(q.c + .5, q.r + .5, .1, '#ffd84a', 10, { spd: 1, up: 1.6, glow: true }); }
+  for (const q of tiles) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xe9a90e, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
+    m.renderOrder = 2; m.rotation.x = -Math.PI / 2; m.position.set(q.c + .5 - 2.5, .05, 4 - (q.r + .5)); grp.add(m); }
   const lv = u.level, k = u.atk / 68, dmg = (lv >= 3 ? 20 : 15) * k, heal = Math.round((lv >= 3 ? 15 : 10) * k);
-  sim.proj.push({ free: true, gold: true, owner: u, team: u.team, lv, tiles, mesh: grp, color: '#ffd84a', size: .05, x: tiles[0] ? tiles[0].c + .5 : 0, y: tiles[0] ? tiles[0].r + .5 : 0, h: .1, quiet: true, tt: 0, tick: .5, fade: 0,
+  sim.proj.push({ free: true, gold: true, owner: u, team: u.team, lv, tiles, mesh: grp, color: '#ffd84a', size: .05, x: tiles[0].c + .5, y: tiles[0].r + .5, h: .1, quiet: true, tt: 0, tick: .5,
     upd(p, dt) {
-      p.tt += dt; const a = p.fade ? 2 - (p.fade += dt * 3) : Math.min(1, p.tt * 4);   // al cambiar de casillas, se apaga en 1/3 s
-      for (const m of grp.children) m.material.opacity = Math.max(0, a) * (.9 + Math.sin(p.tt * 6 + m.position.x) * .1);
-      if (p.fade) { if (a <= 0) { p.done = true; dropMesh(p); } return; }
-      if (Math.random() < dt * 3 * tiles.length) { const q = tiles[Math.floor(Math.random() * tiles.length)]; burstAt(q.c + rand(.15, .85), q.r + rand(.15, .85), .05, '#ffe27a', 1, { spd: .2, up: 1, g: -1, life: .5, glow: true }); }
+      if (p.tt < .25) { p.tt += dt; for (const m of grp.children) m.material.opacity = Math.min(1, p.tt * 4); }   // casilla pintada de dorado
       p.tick -= dt; if (p.tick > 1e-6) return; p.tick += .5;
       for (const v of units) {
         if (!v.alive || !tiles.some(q => q.c === v.c && q.r === v.r)) continue;
@@ -4914,7 +4907,7 @@ const BAT_WAVES = [
   { spd: .5, dmg: 100, cdr: .75, heal: 0, tint: [1.9, 1.05, 3], col: '#c86bff' },
 ];
 function batBuff(v, amt) {   // baja la recarga amt segundos durante 3 s
-  const d = Math.min(amt * PACE, Math.max(0, v.as - .1)); v.as -= d; v.batCdr = (v.batCdr || 0) + d;
+  const d = Math.min(amt * PACE, Math.max(0, v.as - .2 * PACE)); v.as -= d; v.batCdr = (v.batCdr || 0) + d;   // recarga mínima 0,2 s
   schedule(3, () => { v.as += d; v.batCdr -= d; });
 }
 function barnyBats(u, w) {

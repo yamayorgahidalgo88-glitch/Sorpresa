@@ -173,7 +173,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 ## Barny — coste 4, vida 650, valoración: Media
 - Básico: ondas de eco 45 a los enemigos de alrededor (también diagonal) y cura 35 a los aliados de alrededor (no a sí mismo); cada 1 s.
 - Súper: no tiene.
-- Habilidad: Sí. Murciélagos al empezar la ronda, uno por columna desde tu última fila, avanzan recto y chocan a media casilla; desaparecen al chocar o al salir. Daño +10% por nivel de carta (no con estrellas).
+- Habilidad: Sí. Murciélagos al empezar la ronda, uno por columna desde tu última fila, avanzan recto y chocan a media casilla; desaparecen al chocar o al salir. Daño +10% por nivel de carta (no con estrellas). La recarga de un aliado nunca baja de 0,2 s.
 - Niveles: N1 1 casilla/s; aliado −0,25 s recarga 3 s + cura 15% vida; enemigo 60. | N2 van a 1,5/s; a los 5 s tanda roja (0,75/s, 80 daño, −0,5 s, sin curar). | N3 a los 5 s de la roja, tanda morada (0,5/s, 100 daño, −0,75 s, sin curar).
 - Notas: Trío Los de las Profundidades (con Jaspe). Modelo Meshy "Bat Explorer": barny_anim.glb (tools/blender/barny_rig.py + barny_anim.py); murciélago barny_bat.glb (tools/barny_murcielago.py). Tandas 2 y 3 solo si Barny vive.
 
@@ -222,6 +222,6 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Kogi — coste 3, vida 620, valoración: Media
 - Básico: 3 rayos azules a la vez (68 cada uno, recarga 1,25 s): a la casilla de delante en diagonal izquierda, a la de delante en diagonal derecha y recto hasta 2 casillas hacia delante. No atraviesan (golpean al primer rival).
-- Sin súper. Casillas doradas: una casilla al azar del campo se vuelve dorada hasta la siguiente; rivales encima sufren daño, aliados se curan. Nadie la busca ni la esquiva.
+- Sin súper. Casillas doradas: una casilla al azar del campo se pinta de dorado y se acumulan toda la ronda (aunque caiga Kogi; se reinician cada ronda); rivales encima sufren daño, aliados se curan. Nadie la busca ni la esquiva.
 - Niveles: N1 cada 3,8 s 1 casilla (30/s daño, 20/s cura); N2 cada 3,5 s 2 casillas; N3 cura 30/s, daña 40/s y los aliados encima cargan el súper el doble.
 - Notas: clave 'kogi'. Trío Los Engranajes (Fix, Duno, Kogi: completo; maestría de trío provisional «Todo encaja»). Maestría provisional «Ojo clínico». Coste/vida propuestos por Claude (el usuario dijo 3 o 4). Modelo kogi_anim.glb (brazos mecánicos con huesos propios; pinzas cortadas aparte porque tocaban el pelo).

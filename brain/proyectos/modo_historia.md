@@ -1,4 +1,5 @@
 # Modo historia (IDEA, sin implementar) — 2026-12-14
+> **Cuando el usuario vuelva a pedir el modo historia:** enseñarle de nuevo estas mismas ideas (o una versión más detallada) antes de implementar nada. De momento solo guardado.
 
 ## Estructura acordada (usuario)
 - Cada trío = un capítulo de 10 niveles. Cada personaje del trío tiene 3 niveles:
