@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261213a';
-import { FICHA } from './fichas.js?v=20261213a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261213a';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214a';
+import { FICHA } from './fichas.js?v=20261214a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -151,7 +151,7 @@ const CHARS = {
     lv: ['Las sombras tienen el 15 % de la vida y del daño del rival, sin estrellas.', 'Las sombras tienen el 25 % de la vida y del daño.', 'Las sombras tienen las estrellas del rival.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   mauna: { name: 'Mauna', cost: 4, role: 'Gigante volcánico', color: '#e2452c', hp: 730, atk: 60, range: 2, as: 1.2, ms: 0.75, abil: 'super', charge: 7,
-    atkName: 'Roca de lava', atkDesc: 'lanza una roca de su volcán a un rival hasta a 2 casillas (60 de daño, recarga 1,2 s) que rebota en la cabeza a un rival pegado, hasta 3 rivales en total. Si la roca golpea a 3 rivales, los 3 se queman 3 segundos (30 de daño por segundo).',
+    atkName: 'Roca de lava', atkDesc: 'lanza una roca de su volcán a un rival hasta a 2 casillas (60 de daño, recarga 1,2 s) que rebota en la cabeza a un rival pegado en vertical u horizontal (no en diagonal), hasta 3 rivales en total. Si la roca golpea a 3 rivales, los 3 se queman 3 segundos (30 de daño por segundo).',
     abilName: 'Lluvia de meteoritos', desc: 'Súper (se carga con 7 básicos): sobre un rival empiezan a caer meteoritos. El fuego quema primero 1 casilla (120 de daño), al segundo se agranda a 2×2 (80) y al otro segundo a 3×3 (60). Cada rival solo recibe daño una vez.',
     lv: ['Desbloquea el súper: Lluvia de meteoritos.', 'La primera roca de cada ronda rebota sí o sí en 3 rivales (los más cercanos, estén donde estén).', 'La roca siempre quema: 10 por segundo si golpea a 1 rival, 20 si golpea a 2 y 30 si golpea a 3 (3 segundos).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -4518,7 +4518,7 @@ function maunaHit(u, v, hit, forced, chg) {
     damage(v, u.atk, u); sfx.hit(); burstAt(v.gx, v.gy, 1.05, '#ff7a2a', 10, { glow: true, spd: 1.6, up: 2.2 }); burstAt(v.gx, v.gy, 1.05, '#3a2420', 6, { spd: 1.4, up: 1.6, size: .07 });
     if (chg && u.alive) charge(u);
   }
-  const nx = hit.length >= 3 ? null : enemiesOf(u).filter(w => !hit.includes(w) && (forced || cheb(v, w) <= 1)).sort((a, b) => Math.hypot(a.gx - v.gx, a.gy - v.gy) - Math.hypot(b.gx - v.gx, b.gy - v.gy) || a.id - b.id)[0];
+  const nx = hit.length >= 3 ? null : enemiesOf(u).filter(w => !hit.includes(w) && (forced || manh(v, w) <= 1)).sort((a, b) => Math.hypot(a.gx - v.gx, a.gy - v.gy) - Math.hypot(b.gx - v.gx, b.gy - v.gy) || a.id - b.id)[0];
   if (nx) { hit.push(nx); return maunaFly(nx, v.gx, v.gy, 1.05, forced ? .45 : .32, .7, () => maunaHit(u, nx, hit, forced, false)); }
   // fin de la cadena: quemadura (3 s, cada 0,5 s)
   const n = hit.length, dps = n >= 3 ? 30 : u.level >= 3 ? (n === 2 ? 20 : 10) : 0;
