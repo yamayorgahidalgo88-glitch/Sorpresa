@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214j';
-import { FICHA } from './fichas.js?v=20261214j';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214j';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214k';
+import { FICHA } from './fichas.js?v=20261214k';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214k';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4521,18 +4521,19 @@ function neluLotus(u, t) {
         if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
         damage(t, u.atk, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#ff6fb5', 10, { glow: true, spd: 1.4 });
         const c = t.c, r = t.r;
-        for (const [dc, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) neluPetal(u, c, r, dc, dr, u.level >= 3);
+        for (const [dc, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) neluPetal(u, c, r, dc, dr, true);
       } });
   });
 }
 function neluPetal(u, c, r, dc, dr, chain) {
-  const k = u.atk / 65, dmg = 30 * k, heal = Math.round(30 * k), dur = .3;
-  const mesh = createProp('nelu_loto', .12); B3.scene.add(mesh);
+  const k = u.atk / 65, dmg = 30 * k, heal = Math.round(30 * k), dur = .22 * Math.hypot(dc, dr);
+  const mesh = createProp('nelu_petalo', 3.6); mesh.rotation.y = Math.atan2(dc, -dr); B3.scene.add(mesh);   // pétalo del modelo, con la punta hacia donde vuela
   sim.proj.push({ free: true, kind: 'petal', mesh, color: '#ffb0d8', size: .04, x: c + .5, y: r + .5, h: .5, p: 0, quiet: true,
     upd(p, dt) {
       p.p += dt / dur; const q = Math.min(1, p.p);
-      p.x = c + .5 + dc * q; p.y = r + .5 + dr * q; p.h = .5 + Math.sin(Math.PI * q) * .25;
-      mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y += dt * 9; mesh.rotation.z = Math.sin(p.p * 9) * .4;
+      p.x = c + .5 + dc * q; p.y = r + .5 + dr * q; p.h = .5;   // recto, como una flecha
+      mesh.position.set(p.x - 2.5, p.h, 4 - p.y);
+      if (Math.random() < .5) burstAt(p.x - dc * .15, p.y - dr * .15, p.h, '#ffd0e8', 1, { spd: .1, up: .1, life: .25, size: .04, g: 0 });
       if (p.p < 1) return;
       p.done = true; dropMesh(p);
       const v = units.find(w => w.alive && w.c === c + dc && w.r === r + dr);
@@ -4543,28 +4544,29 @@ function neluPetal(u, c, r, dc, dr, chain) {
       if (chain) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) neluPetal(u, v.c, v.r, a, b, false);
     } });
 }
-// súper: 2 (★2+: 3) flores gigantes en cuadrados de 2×2 al azar que explotan a los 0,2 s: 100 a rivales, +80 a aliados
+// súper: 2 (★2+: 3) flores de loto gigantes de 2×2 (★3: 2×3) al azar que explotan a los 0,2 s: 100 a rivales, +80 a aliados
 function neluGarden(u, L, A) {
-  const k = A / 65, n = L >= 2 ? 3 : 2, sq = [];
-  for (let tries = 0; sq.length < n && tries < 60; tries++) {
-    const c = Math.floor(Math.random() * (COLS - 1)), r = Math.floor(Math.random() * (ROWS - 1));
-    if (sq.some(q => Math.abs(q.c - c) < 2 && Math.abs(q.r - r) < 2)) continue; sq.push({ c, r });
+  const k = A / 65, n = L >= 2 ? 3 : 2, H = L >= 3 ? 3 : 2, sq = [];
+  for (let tries = 0; sq.length < n && tries < 80; tries++) {
+    const c = Math.floor(Math.random() * (COLS - 1)), r = Math.floor(Math.random() * (ROWS - H + 1));
+    if (sq.some(q => Math.abs(q.c - c) < 2 && Math.abs(q.r - r) < H)) continue; sq.push({ c, r });
   }
   for (const q of sq) {
-    const mesh = createProp('nelu_loto', 1.1); mesh.position.set(q.c + 1 - 2.5, .3, 4 - (q.r + 1)); mesh.scale.setScalar(.01); B3.scene.add(mesh);
-    const P = { free: true, kind: 'lotoXL', mesh, color: '#ff8fc8', size: .05, x: q.c + 1, y: q.r + 1, h: .3, tt: 0, quiet: true, boom: false,
+    const cx = q.c + 1, cy = q.r + H / 2, SX = 2 / .175, sc = (a) => mesh.scale.set(a, a * .45, a * H / 2);   // el modelo mide 0,175: ocupa 2 casillas de ancho y H de largo
+    const mesh = createProp('nelu_loto', SX); mesh.position.set(cx - 2.5, .42, 4 - cy); sc(.01); B3.scene.add(mesh);
+    const P = { free: true, kind: 'lotoXL', mesh, color: '#ff8fc8', size: .05, x: cx, y: cy, h: .3, tt: 0, quiet: true, boom: false,
       upd(p, dt) {
-        p.tt += dt; mesh.scale.setScalar(Math.min(1, p.tt / .18)); mesh.rotation.y += dt * 2;
+        p.tt += dt; if (!p.boom) sc(Math.min(1, p.tt / .12)); mesh.rotation.y = Math.sin(p.tt * 6) * .05;
         if (!p.boom && p.tt >= .2) {
           p.boom = true; sfx.boom(); shake = Math.max(shake, 3);
-          for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; burstAt(q.c + 1 + Math.cos(a) * .7, q.r + 1 + Math.sin(a) * .7, .3, i % 2 ? '#ff6fb5' : '#ffe0f0', 3, { spd: 1.8, up: 1.4, glow: true }); }
+          for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2; burstAt(cx + Math.cos(a) * .9, cy + Math.sin(a) * .45 * H, .3, i % 2 ? '#ff6fb5' : '#ffe0f0', 3, { spd: 1.8, up: 1.4, glow: true }); }
           for (const v of units) {
-            if (!v.alive || v.c < q.c || v.c > q.c + 1 || v.r < q.r || v.r > q.r + 1) continue;
+            if (!v.alive || v.c < q.c || v.c > q.c + 1 || v.r < q.r || v.r > q.r + H - 1) continue;
             if (v.team !== u.team) damage(v, 100 * k, u, 'big');
             else { const h = Math.min(v.maxHp - v.hp, Math.round(80 * k)); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); } }
           }
         }
-        if (p.boom) { const s = Math.max(0, 1 - (p.tt - .2) / .3); mesh.scale.setScalar(1 + (1 - s) * .4); mesh.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = s; } }); if (s <= 0) { p.done = true; dropMesh(p); } }
+        if (p.boom) { const s = Math.max(0, 1 - (p.tt - .2) / .3); sc(1 + (1 - s) * .35); mesh.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = s; } }); if (s <= 0) { p.done = true; dropMesh(p); } }
       } };
     sim.proj.push(P);
   }
