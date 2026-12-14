@@ -1,9 +1,9 @@
-# Animaciones de Artur (artur_rig.py). LEVITA siempre (fantasma sobre llamas). Ejes glTF: X = izquierda, Y = arriba, Z = delante.
+# Animaciones de Artur (artur_rig.py). La base de humo SIEMPRE apoyada en el suelo (nunca se separa). Ejes glTF: X = izquierda, Y = arriba, Z = delante.
 #   attack: lanza el hacha con el brazo izquierdo (suelta a ~0,24 s).   super: alza el hacha y la baja señalando al rival (torbellino a ~0,4 s).
 import math
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 def P(dy=0.0, **b):
-    d = {k: list(v) for k, v in b.items()}; d['loc'] = (0.0, 0.05 + dy, 0.0); return d
+    d = {k: list(v) for k, v in b.items()}; d['loc'] = (0.0, 0.0, 0.0); return d   # sin subir ni bajar: pegado al suelo
 CLIPS0 = {
  'idle': (2.0, [
    (0.0, P(0.0, hips=[(Z, 1.5)])),
@@ -56,11 +56,11 @@ def _at(keys, t):
 def make(T, base, step=0.0334):
     times = sorted(set([round(i * step, 4) for i in range(int(round(T / step)) + 1)] + [round(t, 4) for t, _ in base]))
     keys = []
-    for t in times:   # la cola de humo ondula sin parar y todo el cuerpo sube y baja un poco (flota)
+    for t in times:   # la cola de humo ondula sin parar (girando sobre sí misma, sin levantar la base del suelo)
         pose = dict(_at(base, t)); w = 2 * math.pi * t / T; n = max(1, round(T / 0.8)); w2 = w * n
-        v = _vec(pose, 'tail.a'); pose['tail.a'] = [(X, v[0] + 7 * math.sin(w2)), (Y, v[1] + 10 * math.sin(w2 + 1)), (Z, v[2] + 6 * math.sin(w2 + 2))]
-        v = _vec(pose, 'tail.b'); pose['tail.b'] = [(X, v[0] + 12 * math.sin(w2 + 1.4)), (Y, v[1] + 14 * math.sin(w2 + 2.2)), (Z, v[2] + 12 * math.sin(w2 + 3))]
-        l = pose.get('loc', (0, 0.05, 0)); pose['loc'] = (l[0], l[1] + 0.02 + 0.015 * math.sin(w2), l[2])
+        v = _vec(pose, 'tail.a'); pose['tail.a'] = [(X, v[0] + 2 * math.sin(w2)), (Y, v[1] + 12 * math.sin(w2 + 1)), (Z, v[2] + 2 * math.sin(w2 + 2))]
+        v = _vec(pose, 'tail.b'); pose['tail.b'] = [(X, v[0] + 4 * math.sin(w2 + 1.4)), (Y, v[1] + 18 * math.sin(w2 + 2.2)), (Z, v[2] + 4 * math.sin(w2 + 3))]
+        pose['loc'] = (0.0, 0.0, 0.0)
         keys.append((t, pose))
     return keys
 CLIPS = {n: make(T, b) for n, (T, b) in CLIPS0.items()}
