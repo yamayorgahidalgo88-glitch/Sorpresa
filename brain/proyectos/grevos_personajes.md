@@ -215,7 +215,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: clave 'artur'. Trío Los Sin Descanso (Wyrex, Jess, Artur: completo; maestría de trío «Por encima de mi cadáver»). Maestría «Hasta la muerte». Modelo artur_anim.glb (tools/blender/artur_rig.py + artur_anim.py).
 
 ## Mauna — coste 4, vida 730, valoración: Alta
-- Básico: roca de lava a 2 casillas (60, recarga 1,2 s) que rebota de cabeza en un rival pegado en vertical u horizontal (no en diagonal), hasta 3 rivales en total. Si toca a 3, los 3 se queman 3 s (30/s).
+- Básico: roca de lava a 2 casillas (60, recarga 1,4 s) que rebota de cabeza en un rival pegado en vertical u horizontal (no en diagonal), hasta 3 rivales en total. Si toca a 3, los 3 se queman 3 s (30/s).
 - Súper (7 básicos): Lluvia de meteoritos sobre un rival: fuego en 1 casilla (120) → al segundo 2×2 (80) → al otro 3×3 (60). Cada rival recibe daño una sola vez.
 - Niveles: N1 desbloquea el súper; N2 la primera roca de la ronda rebota sí o sí en 3 rivales (los más cercanos); N3 la roca siempre quema (10/s a 1, 20/s a 2, 30/s a 3).
 - Notas: clave 'mauna'. Trío Hijos de la Selva (Sevora, Bolab, Mauna: completo; maestría de trío «La ley de la jungla»). Maestría «Aloha... y adiós». Modelo mauna_anim.glb sin las 3 piedras de la cabeza (mauna_roca.glb = la más grande, para la roca y los meteoritos; las 3 originales en bestiario/_ver/mauna_rocas3_raw.glb).

@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214a';
-import { FICHA } from './fichas.js?v=20261214a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214a';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214b';
+import { FICHA } from './fichas.js?v=20261214b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -150,8 +150,8 @@ const CHARS = {
     abilName: 'Maldición', desc: 'No tiene súper. Cada pinchazo de tenedor maldice al rival. Si un rival maldito muere, en su casilla aparece una sombra gris de él que lucha para ti (con su súper y sus habilidades) hasta que acaba la ronda.',
     lv: ['Las sombras tienen el 15 % de la vida y del daño del rival, sin estrellas.', 'Las sombras tienen el 25 % de la vida y del daño.', 'Las sombras tienen las estrellas del rival.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  mauna: { name: 'Mauna', cost: 4, role: 'Gigante volcánico', color: '#e2452c', hp: 730, atk: 60, range: 2, as: 1.2, ms: 0.75, abil: 'super', charge: 7,
-    atkName: 'Roca de lava', atkDesc: 'lanza una roca de su volcán a un rival hasta a 2 casillas (60 de daño, recarga 1,2 s) que rebota en la cabeza a un rival pegado en vertical u horizontal (no en diagonal), hasta 3 rivales en total. Si la roca golpea a 3 rivales, los 3 se queman 3 segundos (30 de daño por segundo).',
+  mauna: { name: 'Mauna', cost: 4, role: 'Gigante volcánico', color: '#e2452c', hp: 730, atk: 60, range: 2, as: 1.4, ms: 0.75, abil: 'super', charge: 7,
+    atkName: 'Roca de lava', atkDesc: 'lanza una roca de su volcán a un rival hasta a 2 casillas (60 de daño, recarga 1,4 s) que rebota en la cabeza a un rival pegado en vertical u horizontal (no en diagonal), hasta 3 rivales en total. Si la roca golpea a 3 rivales, los 3 se queman 3 segundos (30 de daño por segundo).',
     abilName: 'Lluvia de meteoritos', desc: 'Súper (se carga con 7 básicos): sobre un rival empiezan a caer meteoritos. El fuego quema primero 1 casilla (120 de daño), al segundo se agranda a 2×2 (80) y al otro segundo a 3×3 (60). Cada rival solo recibe daño una vez.',
     lv: ['Desbloquea el súper: Lluvia de meteoritos.', 'La primera roca de cada ronda rebota sí o sí en 3 rivales (los más cercanos, estén donde estén).', 'La roca siempre quema: 10 por segundo si golpea a 1 rival, 20 si golpea a 2 y 30 si golpea a 3 (3 segundos).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
