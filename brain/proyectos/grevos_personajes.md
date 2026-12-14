@@ -222,6 +222,6 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Kogi — coste 3, vida 620, valoración: Media
 - Básico: 3 rayos azules a la vez (68 cada uno, recarga 1,25 s): a la casilla de delante en diagonal izquierda, a la de delante en diagonal derecha y recto hasta 2 casillas hacia delante. No atraviesan (golpean al primer rival).
-- Sin súper. Casillas doradas: una casilla al azar del campo se pinta de dorado y se acumulan toda la ronda (aunque caiga Kogi; se reinician cada ronda); rivales encima sufren daño, aliados se curan. Nadie la busca ni la esquiva.
+- Sin súper. Casillas doradas: una casilla al azar del campo se pinta de dorado durante 8 s (pueden coincidir varias; siguen aunque caiga Kogi); rivales encima sufren daño, aliados se curan. Nadie la busca ni la esquiva.
 - Niveles: N1 cada 3,8 s 1 casilla (30/s daño, 20/s cura); N2 cada 3,5 s 2 casillas; N3 cura 30/s, daña 40/s y los aliados encima cargan el súper el doble.
 - Notas: clave 'kogi'. Trío Los Engranajes (Fix, Duno, Kogi: completo; maestría de trío provisional «Todo encaja»). Maestría provisional «Ojo clínico». Coste/vida propuestos por Claude (el usuario dijo 3 o 4). Modelo kogi_anim.glb (brazos mecánicos con huesos propios; pinzas cortadas aparte porque tocaban el pelo).

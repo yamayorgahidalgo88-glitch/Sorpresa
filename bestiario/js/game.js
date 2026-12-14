@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214f';
-import { FICHA } from './fichas.js?v=20261214f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214f';
+import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214g';
+import { FICHA } from './fichas.js?v=20261214g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3238,7 +3238,7 @@ const EMOJIS = ['😀', '😂', '😎', '😡', '😭', '👍', '🔥', '👏', 
 function showEmoji(side, e) {
   const host = $(side === 'p' ? '#avaP' : '#avaE'); if (!host) return;
   host.querySelectorAll('.emob').forEach(x => x.remove());
-  const face = /^face:/.test(e), b = document.createElement('span'); b.className = 'emob ' + side + (!face && e.length > 2 ? ' txt o' : ''); if (face) b.innerHTML = `<img src="assets/emo/${e.slice(5)}.webp" alt="" style="width:44px;height:44px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), 2400);
+  const face = /^face:/.test(e), b = document.createElement('span'); b.className = 'emob ' + side + (!face && e.length > 2 ? ' txt o' : ''); if (face) b.innerHTML = `<img src="assets/emo/${e.slice(5)}.webp?v=2" alt="" style="width:44px;height:44px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), 2400);
 }
 const isEmo = e => EMOJIS.includes(e) || (/^face:[a-z]+$/.test(e) && !!CHARS[String(e).slice(5)]);   // + la carita de los personajes de tu mazo
 function sendEmoji(e) {
@@ -3249,7 +3249,7 @@ function sendEmoji(e) {
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
 function buildEmoBar() {   // los emojis de siempre + la carita de cada personaje de tu mazo activo
   const faces = [...new Set(deckTypes())].filter(t => CHARS[t]);
-  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp" alt="${CHARS[t].name}"></button>`).join('');
+  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp?v=2" alt="${CHARS[t].name}"></button>`).join('');
   $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
 }
 buildEmoBar();
@@ -3311,7 +3311,7 @@ function modeSub(m) {
   if (m === 'historia') return 'En mantenimiento';
   return 'Monta tu propio combate de prueba';
 }
-function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="cupi" src="assets/emo/${bossType()}.webp" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
+function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="cupi" src="assets/emo/${bossType()}.webp?v=2" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
 function showModeInfo(m) {
   $('#mdGrid').classList.add('hide'); $('#mdInfo').classList.remove('hide'); $('#mdTitle').textContent = MODE_NAME[m];
   $('#mdInfoBody').innerHTML = modeInfoHtml(m);
@@ -3351,7 +3351,7 @@ function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r || MM.on) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
-  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span>' : m === 'torneo' ? '<span>🏆</span>' : m === 'jefe' ? `<span><img class="cupi" src="assets/emo/${bossType()}.webp" alt=""></span>` : m === 'online' ? '<span><img class="cupi" src="assets/copa.webp" alt=""></span>' : m === 'draft' ? '<span>🃏</span>' : '<span>🤖</span>';
+  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span>' : m === 'torneo' ? '<span>🏆</span>' : m === 'jefe' ? `<span><img class="cupi" src="assets/emo/${bossType()}.webp?v=2" alt=""></span>` : m === 'online' ? '<span><img class="cupi" src="assets/copa.webp" alt=""></span>' : m === 'draft' ? '<span>🃏</span>' : '<span>🤖</span>';
   document.querySelectorAll('#modes .mdtile').forEach(b => b.classList.toggle('on', b.dataset.m === m));
 }
 $('#goModes').onclick = () => { initAudio(); sfx.click(); openModes(); };
@@ -4513,7 +4513,9 @@ function kogiRays(u, t) {
     }
   });
 }
-// casillas doradas: cada 3,8 s (★2+: 2 casillas cada 3,5 s). Se acumulan toda la ronda (aunque caiga Kogi). Rivales encima: 30/s (★3: 40/s); aliados: +20/s (★3: +30/s)
+// casillas doradas: cada 3,8 s (★2+: 2 casillas cada 3,5 s). Cada una dura 8 s (aunque caiga Kogi) y pueden coincidir varias.
+// Rivales encima: 30/s (★3: 40/s); aliados: +20/s (★3: +30/s)
+const GOLD_LIFE = 8;
 function kogiTick(dt) {
   for (const u of units) {
     if (!u.alive || u.type !== 'kogi') continue;
@@ -4525,18 +4527,20 @@ function kogiTick(dt) {
   }
 }
 function kogiGold(u, n) {
-  const taken = new Set(); for (const p of sim.proj) if (p.gold) for (const q of p.tiles) taken.add(key(q.c, q.r));
+  const taken = new Set(); for (const p of sim.proj) if (p.gold && !p.done) for (const q of p.tiles) taken.add(key(q.c, q.r));
   const free = []; for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!sim.blocks.has(key(c, r)) && !taken.has(key(c, r))) free.push({ c, r });
   const tiles = []; while (tiles.length < n && free.length) tiles.push(free.splice(Math.floor(Math.random() * free.length), 1)[0]);
   if (!tiles.length) return;
   const grp = new THREE.Group(); B3.scene.add(grp);
   grp.userData.dispose = () => grp.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
-  for (const q of tiles) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xe9a90e, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
-    m.renderOrder = 2; m.rotation.x = -Math.PI / 2; m.position.set(q.c + .5 - 2.5, .05, 4 - (q.r + .5)); grp.add(m); }
+  for (const q of tiles) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xe9a90e, transparent: true, depthWrite: false, opacity: 0 }));
+    m.rotation.x = -Math.PI / 2; m.position.set(q.c + .5 - 2.5, .03, 4 - (q.r + .5)); grp.add(m); }   // con depthTest: los personajes que pisan la casilla se ven por encima
   const lv = u.level, k = u.atk / 68, dmg = (lv >= 3 ? 20 : 15) * k, heal = Math.round((lv >= 3 ? 15 : 10) * k);
   sim.proj.push({ free: true, gold: true, owner: u, team: u.team, lv, tiles, mesh: grp, color: '#ffd84a', size: .05, x: tiles[0].c + .5, y: tiles[0].r + .5, h: .1, quiet: true, tt: 0, tick: .5,
     upd(p, dt) {
-      if (p.tt < .25) { p.tt += dt; for (const m of grp.children) m.material.opacity = Math.min(1, p.tt * 4); }   // casilla pintada de dorado
+      p.tt += dt; const a = p.tt < .25 ? p.tt * 4 : p.tt > GOLD_LIFE - .3 ? (GOLD_LIFE - p.tt) / .3 : 1;   // casilla pintada de dorado durante 8 s
+      for (const m of grp.children) m.material.opacity = Math.max(0, a);
+      if (p.tt >= GOLD_LIFE) { p.done = true; dropMesh(p); return; }
       p.tick -= dt; if (p.tick > 1e-6) return; p.tick += .5;
       for (const v of units) {
         if (!v.alive || !tiles.some(q => q.c === v.c && q.r === v.r)) continue;
@@ -5590,7 +5594,7 @@ function drawBoard() {
 }
 function updateUnitVisual(u, dt) {
   if (u.ghost) greyRig(u);   // sombra de Blob: gris (se repite: el modelo puede cargar después)
-  if (u.type === 'artur' && u.alive && G.screen === 'battle' && Math.random() < dt * 16)   // ARTUR flota sobre una nube de humo azulado que se mueve sin parar
+  if (u.type === 'artur' && u.alive && G.screen === 'battle' && G.state === 'fight' && Math.random() < dt * 16)   // ARTUR flota sobre una nube de humo azulado que se mueve sin parar
     burstAt(u.gx + rand(-.22, .22), u.gy + rand(-.12, .12), rand(.02, .12), pick(['#b9cfe8', '#8fb0d8', '#dce8f6', '#6f9ad0']), 1, { spd: .22, up: .18, g: -.25, life: rand(.7, 1.1), size: rand(.09, .15) });
   const fighting = G.state === 'fight' || G.state === 'result';
   let lift = 0;
