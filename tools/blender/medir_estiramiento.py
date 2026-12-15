@@ -12,10 +12,11 @@ arm.animation_data.action = None
 for pb in arm.pose.bones: pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0)
 bpy.context.view_layer.update(); P0 = pos(); L0 = np.linalg.norm(P0[E_[:, 0]] - P0[E_[:, 1]], axis=1) + 1e-9
 res = []
+import os; ONLY = os.environ.get('CLIPS', 'attack,super,cheer,walk,attack2,slide,set').split(',')
 print('ACTS', [a.name for a in bpy.data.actions])
 for act in bpy.data.actions:
     nm = act.name.replace('_rig', '')
-    if nm not in ('attack', 'super', 'cheer', 'walk', 'attack2', 'slide', 'set'): continue
+    if nm not in ONLY: continue
     arm.animation_data.action = act; f0, f1 = act.frame_range; bad = []
     for fr in np.linspace(f0, f1, 8):
         bpy.context.scene.frame_set(int(fr)); dg.update(); P = pos()

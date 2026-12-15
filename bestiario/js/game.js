@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215a';
-import { FICHA } from './fichas.js?v=20261215a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215a';
+import { createCharacter, createProp, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215b';
+import { FICHA } from './fichas.js?v=20261215b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -564,8 +564,10 @@ function stageRender(dt) {
     camera.position.set(0, 3.9, d * 0.92); camera.lookAt(0, 0.55, -0.35);
     for (const t of Object.keys(rigs)) {
       const r = rigs[t]; r.next -= dt;
-      if (r.next <= 0) { r.rig.play(t === 'ogul' && Math.random() < .4 ? 'super' : 'attack'); r.next = rand(2.5, 5.5); }
-      r.rig.update(dt);
+      // en el lobby no repiten ataques ni súper (deformaban el cuerpo): respiran y de vez en cuando dan unos saltitos de alegría
+      if (r.next <= 0) { r.hop = 1.1; r.next = rand(4, 8); }
+      if (r.hop > 0) r.hop -= dt;
+      r.rig.update(dt, { cheer: r.hop > 0 });
     }
   } else if (VW) {
     if (ST.mode === 'profile' && G.screen === 'user' && $('#pf3d') && !$('#pf3d').contains(renderer.domElement)) stageMount('profile');   // por si el lienzo se ha perdido

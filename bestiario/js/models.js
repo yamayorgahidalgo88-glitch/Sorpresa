@@ -993,6 +993,10 @@ function createStatic(type) {
   rig.update(0); return rig;
 }
 /* ---------------- modelos con esqueleto y animaciones (Meshy + Blender) ---------------- */
+// Animaciones de adorno (celebración / lobby): en estos personajes el clip 'cheer' estiraba la malla (brazos que se pegan al pecho,
+// medido con tools/blender/medir_estiramiento.py: >1 % de aristas estiradas). En su lugar dan saltitos con un pequeño giro, sin mover los brazos.
+const SOFT_CHEER = { bolab: 1, rogue: 1, peipo: 1, sevora: 1, denton: 1, bushi: 1, ogul: 1, glop: 1, jaspe: 1, barny: 1, gloop: 1, istian: 1, orion: 1, mauna: 1, umbra: 1, sombra: 1, sombraT: 1 };
+const IDLE_K = { barny: .55 };   // reposo más suave (su respiración estiraba un poco los hombros)
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
 const SKIN = { gloop: { file: 'aly_anim', h: 1.3 }, nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
 const _skin = {};
@@ -1064,9 +1068,14 @@ function createSkinned(type, skinTex = null) {
       this.walkW += ((o.moving ? 1 : 0) - this.walkW) * f;
       this.cheerW += ((o.cheer ? 1 : 0) - this.cheerW) * f;
       this.baseW += ((busy ? 0 : 1) - this.baseW) * Math.min(1, dt * 18);
-      acts.idle.setEffectiveWeight(this.baseW * (1 - this.walkW) * (1 - this.cheerW));
-      acts.walk.setEffectiveWeight(this.baseW * this.walkW * (1 - this.cheerW));
-      if (acts.cheer) acts.cheer.setEffectiveWeight(this.baseW * this.cheerW);
+      const soft = SOFT_CHEER[type] || !acts.cheer, cw = soft ? 0 : this.cheerW;
+      acts.idle.setEffectiveWeight(this.baseW * (1 - this.walkW) * (1 - cw) * (IDLE_K[type] || 1));
+      acts.walk.setEffectiveWeight(this.baseW * this.walkW * (1 - cw));
+      if (acts.cheer) acts.cheer.setEffectiveWeight(this.baseW * cw);
+      if (soft) {   // celebración suave: saltitos y un pequeño giro (el cuerpo no se deforma)
+        this.hopT = (this.hopT || 0) + dt; const k = this.cheerW;
+        all.position.y = Math.abs(Math.sin(this.hopT * 7)) * .06 * cfg.h * k; all.rotation.y = Math.sin(this.hopT * 3.5) * .2 * k;
+      }
       mixer.update(dt);
       if (this.propT && this.propBone) { const P = this.propT; P.t += dt; const hid = P.t >= P.at && P.t < P.until; const g = P.t >= P.until ? Math.min(1, (P.t - P.until) / .25) : 1;
         this.propBone.scale.setScalar(hid ? 1e-3 : g); if (P.t > P.until + .3) { this.propT = null; this.propBone.scale.setScalar(1); } }
