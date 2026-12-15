@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215e';
-import { FICHA } from './fichas.js?v=20261215e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215f';
+import { FICHA } from './fichas.js?v=20261215f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -150,10 +150,10 @@ const CHARS = {
     abilName: 'Jardín de loto', desc: 'Súper (se carga con 7 básicos): aparecen 2 flores de loto gigantes, cada una ocupando un cuadrado de 2×2 casillas al azar del campo. A los 0,2 s explotan: 100 de daño a los rivales que haya dentro y 80 de curación a tus personajes.',
     lv: ['Desbloquea el súper: Jardín de loto (2 flores gigantes).', 'El súper hace salir 3 flores en vez de 2.', 'Cuando un pétalo choca con alguien, de esa casilla salen otros 4 pétalos en vertical y horizontal (1 casilla), que también hacen daño y curan.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 70, range: 3, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
-    atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 70 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
+  feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 70, range: 2, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
+    atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 2 casillas: 70 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
     abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 3 s (no se mueve ni ataca). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo en la casilla de alrededor: los rivales se queman 3 s (25 de daño por segundo).',
-    lv: ['Desbloquea el súper: A la olla.', 'El súper le cura 150.', 'Cada 7 s aparece un ingrediente en una casilla al azar (sal, patata o pimentón). Solo tus personajes lo recogen al pasar por encima (van a por él si no tienen un rival más cerca). Sal: +10 % de daño de sus básicos durante 3 s. Patata: su siguiente básico paraliza 2 s. Pimentón: su siguiente básico hace estornudar al rival, cuya siguiente recarga tarda 0,5 s más.'],
+    lv: ['Desbloquea el súper: A la olla.', 'El súper le cura 150.', 'Cada 7 s aparece un ingrediente en una casilla al azar de tu lado del campo (sal, patata o pimentón). Solo tus personajes lo recogen al pasar por encima (van a por él si no tienen un rival más cerca). Sal: +10 % de daño de sus básicos durante 3 s. Patata: su siguiente básico paraliza 2 s. Pimentón: su siguiente básico hace estornudar al rival, cuya siguiente recarga tarda 0,5 s más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
@@ -231,6 +231,7 @@ const TRIO_MASTERY = {
   9: { key: 'ecos', name: 'Tu peor pesadilla', plate: 'ECOS', bg: 't_ecos', lv: TRIO_LADDER() },
   11: { key: 'engranajes', name: 'Todo encaja', plate: 'ENGRANAJES', bg: 't_engranajes', lv: TRIO_LADDER() },
   2: { key: 'loto', name: 'Flor de un día', plate: 'LOTO', bg: 't_loto', lv: TRIO_LADDER() },
+  10: { key: 'fogon', name: 'Menú del día: tú', plate: 'FOGÓN', bg: 't_fogon', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
@@ -239,7 +240,7 @@ const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0)
 const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
 const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
-const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : M.key === 'engranajes' ? 't_engranajes_2' : M.key === 'loto' ? 't_loto' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
+const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : M.key === 'engranajes' ? 't_engranajes_2' : M.key === 'loto' ? 't_loto' : M.key === 'fogon' ? 't_fogon_2' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
 const COLS = 5, ROWS = 8, MAX_UNITS = 6, WIN_ROUNDS = 3, ROUND_CAP = 60, ELIXIR_CAP = 20;
@@ -3679,11 +3680,11 @@ function drawZones(time) {
     const [x, y] = gridToScreen(z.gx, z.gy), rx = Math.abs(gridToScreen(z.gx + z.rad, z.gy)[0] - x), ry = Math.abs(gridToScreen(z.gx, z.gy + z.rad)[1] - y);
     const a = Math.min(1, z.t / .25, (z.dur - z.t) / .4) * (.8 + Math.sin(time * 9) * .12);
     fx.save(); fx.globalCompositeOperation = 'lighter'; fx.translate(x, y); fx.scale(1, ry / rx);
-    const g = fx.createRadialGradient(0, 0, rx * .1, 0, 0, rx); g.addColorStop(0, `rgba(255,190,70,${.34 * a})`); g.addColorStop(.7, `rgba(255,100,30,${.3 * a})`); g.addColorStop(1, 'rgba(255,60,20,0)');
+    const g = fx.createRadialGradient(0, 0, rx * .1, 0, 0, rx); g.addColorStop(0, `rgba(255,190,70,${(z.fire ? .16 : .34) * a})`); g.addColorStop(.7, `rgba(255,100,30,${(z.fire ? .12 : .3) * a})`); g.addColorStop(1, 'rgba(255,60,20,0)');
     fx.fillStyle = g; fx.beginPath(); fx.arc(0, 0, rx, 0, Math.PI * 2); fx.fill();
-    if (z.fire && fxReady('fuego')) { const d = rx * 2.1 * (1 + Math.sin(time * 7) * .025); fx.rotate(Math.sin(time * 1.7) * .08); fx.globalCompositeOperation = 'source-over'; fx.globalAlpha = Math.min(1, a) * .92; fx.drawImage(FXIMG.fuego, -d / 2, -d / 2, d, d); }
+    if (z.fireImg && fxReady('fuego')) { const d = rx * 2.1 * (1 + Math.sin(time * 7) * .025); fx.rotate(Math.sin(time * 1.7) * .08); fx.globalCompositeOperation = 'source-over'; fx.globalAlpha = Math.min(1, a) * .92; fx.drawImage(FXIMG.fuego, -d / 2, -d / 2, d, d); }
     fx.restore();
-    if (Math.random() < .8) { const an = Math.random() * 6.283, d = Math.sqrt(Math.random()) * z.rad; burstAt(z.gx + Math.cos(an) * d, z.gy + Math.sin(an) * d, .05, pick(['#ff9a3c', '#ffd24a', '#ff5a2a']), 1, { spd: .2, up: 1.6, g: -1, life: .5, size: .06, glow: true }); }
+    if (Math.random() < (z.fire ? .12 : .8)) { const an = Math.random() * 6.283, d = Math.sqrt(Math.random()) * z.rad; burstAt(z.gx + Math.cos(an) * d, z.gy + Math.sin(an) * d, .05, pick(['#ff9a3c', '#ffd24a', '#ff5a2a']), 1, { spd: .2, up: 1.6, g: -1, life: .5, size: .06, glow: true }); }
   }
 }
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
@@ -3892,11 +3893,42 @@ function laser(u, t) {
       bx = u.gx + dx / l * L; by = u.gy + dy / l * L;
       hits = enemiesOf(u).filter(v => v === t || segDist(v.gx, v.gy, u.gx, u.gy, bx, by) < .45);
     }
-    sim.beams.push({ ax: u.gx, ay: u.gy, bx, by, h: .78, color: '255,60,90', w: .1, t: 0, dur: .26, img: 'laser', hh: .8 }); sfx.shoot();
+    ogulLaser(u, t, bx, by); sfx.shoot();
     let any = false;
     for (const v of hits) if (v.alive) { any = true; damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, '#ff5a7a', 7, { glow: true, spd: 1.4 }); }
     if (any) charge(u);
   });
+}
+// rayo rojo en 3D que sale del ojo de Ogul (se tapa con la capucha y con los personajes como un objeto más)
+const _cyl = new THREE.CylinderGeometry(1, 1, 1, 14, 1, true).rotateX(Math.PI / 2).translate(0, 0, .5), _ball = new THREE.SphereGeometry(1, 16, 12);
+function ogulLaser(u, t, bx, by) {
+  const A = muzzleOf(u, t, .78), B = (bx === t.gx && by === t.gy) ? chestOf(t, .38) : W3(bx, by, .38), L = A.distanceTo(B), g = new THREE.Group();
+  const M = (c, o, add = true) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending });
+  const glow = new THREE.Mesh(_cyl, M(0xff1020, .35)), mid = new THREE.Mesh(_cyl, M(0xff2a2a, .85)), core = new THREE.Mesh(_cyl, M(0xffe0e0, 1, false));
+  const eye = new THREE.Mesh(_ball, M(0xff3030, .9)), hitB = new THREE.Mesh(_ball, M(0xff5040, .8)), hitC = new THREE.Mesh(_ball, M(0xfff0f0, 1, false));
+  g.add(glow, mid, core); B3.scene.add(g, eye, hitB, hitC); g.position.copy(A); g.lookAt(B); eye.position.copy(A); hitB.position.copy(B); hitC.position.copy(B);
+  const mesh = new THREE.Group(); mesh.userData.dispose = () => { for (const o of [glow, mid, core, eye, hitB, hitC]) o.material.dispose(); B3.scene.remove(g, eye, hitB, hitC); };
+  const dur = .28;
+  sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {
+    p.t += dt; const k = Math.min(1, p.t / dur), on = Math.min(1, p.t / .04), off = k < .6 ? 1 : 1 - (k - .6) / .4, w = on * off, fl = 1 + Math.sin(p.t * 90) * .08;
+    glow.scale.set(.075 * w * fl, .075 * w * fl, L); mid.scale.set(.035 * w, .035 * w, L); core.scale.set(.014 * w, .014 * w, L);
+    eye.scale.setScalar(.07 * w * fl); hitB.scale.setScalar(.13 * w * fl); hitC.scale.setScalar(.05 * w);
+    if (k >= 1) { p.done = true; dropMesh(p); }
+  } });
+  burstAt(bx, by, .38, '#ff3a3a', 6, { glow: true, spd: 1.2, up: 1 });
+}
+// explosión del súper de Ogul: marca de quemado en el suelo + llamas 3D que brotan y se apagan (fire > 0: se quedan ardiendo esos segundos)
+function ogulBlast(gx, gy, fire) {
+  fxDecal('fx_quemado', gx, gy, 1.2, 2.6 + fire, { hold: .6, grow: .1, alpha: .6, y: .011 });
+  const n = fire ? 16 : 11;
+  for (let i = 0; i < n; i++) {
+    const an = Math.random() * 6.283, d = Math.sqrt(Math.random()) * (i < 4 ? .4 : 1.15), x = gx + Math.cos(an) * d, y = gy + Math.sin(an) * d, s = rand(.11, .2) * (1 - d * .2), ph = Math.random() * 6, del = d * .07;
+    const life = fire ? fire + rand(-.3, .2) : rand(.55, .85);
+    fx3('fx_llama', { dur: life + del, tick(p, m, k) {
+      const tt = Math.max(0, p.t - del), g = Math.min(1, tt / .12), out = Math.min(1, (life + del - p.t) / .3), f = 1 + Math.sin(p.t * 14 + ph) * .12;
+      m.position.copy(W3(x, y, .01)); m.rotation.set(0, ph + p.t * .8, 0); m.scale.set(s * g * out, s * g * out * f * (fire ? 1 : 1.25), s * g * out); m.material.opacity = Math.min(1, out * 1.4);
+    } });
+  }
 }
 function bone(u, t) {
   const dc = Math.sign(t.c - u.c), dr = dc ? 0 : Math.sign(t.r - u.r);
@@ -4483,7 +4515,7 @@ function doSuper(u, t, cp = null) {
   } else if (T === 'ogul') {
     schedule(.26, () => u.alive && shoot(u, t, { kind: 'orb', color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
       for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.tgx, v.gy - p.tgy) <= 2.05) damage(v, 100 * P, u, 'big');   // súper: 100 de daño
-      fxs.push({ gx: p.tgx, gy: p.tgy, r: 2.2, color: '#ff9a3c', t: 0, dur: .55 }); fxs.push({ gx: p.tgx, gy: p.tgy, r: 2.2, img: 'explo', rot: .5, t: 0, dur: .6 }); vfx({ kind: 'flash', gx: p.tgx, gy: p.tgy, r: 2, color: '255,150,70', dur: .5 });
+      ogulBlast(p.tgx, p.tgy, L >= 3 ? 3 : 0); vfx({ kind: 'flash', gx: p.tgx, gy: p.tgy, r: 1.6, color: '255,150,70', dur: .35 });
       burstAt(p.tgx, p.tgy, .3, '#ff6a4a', 30, { spd: 4, up: 2.2, glow: true }); sfx.boom(); shake = Math.max(shake, 7);
       if (L >= 3) sim.zones.push({ gx: p.tgx, gy: p.tgy, rad: 2, t: 0, dur: 3, tick: 1, every: 1, team: u.team, dmg: 20, src: u, fire: 1 });   // fuego: 20 de daño cada segundo
     } }));
@@ -4949,26 +4981,59 @@ function dirkHit(u, t, sp) {
     for (const w of enemiesOf(u)) { if (w === t) continue; const q = cellOf(w); if (Math.max(Math.abs(q.c - c.c), Math.abs(q.r - c.r)) <= 1) { damage(w, 20 * k, u, 'big'); burstAt(w.gx, w.gy, .5, col, 8, { glow: true, spd: 1.5 }); } }
   }
 }
+// ── EFECTOS 3D (modelos de Blender en assets/models/fx): van en la escena 3D, así se tapan bien con los personajes
+const W3 = (gx, gy, h = 0) => new THREE.Vector3(gx - 2.5, h, 4 - gy);
+function fx3(name, o) {   // o.tick(p, mesh, k, dt) cada frame; k = 0..1 del tiempo de vida (o.dur)
+  const mesh = createFx(name, o.add); B3.scene.add(mesh);
+  const p = { free: true, quiet: true, mesh, t: 0, fx3: true, upd(p, dt) { p.t += dt; const k = Math.min(1, p.t / o.dur); if (p.mesh) o.tick(p, p.mesh, k, dt); if (k >= 1 || p.kill) { p.done = true; dropMesh(p); if (o.end) o.end(p); } } };
+  sim.proj.push(p); o.tick(p, mesh, 0, 0); return p;
+}
+// mancha en el suelo que aparece de golpe y se desvanece
+function fxDecal(name, gx, gy, size, dur, o = {}) {
+  const rot = o.rot ?? Math.random() * 6.283, hold = o.hold ?? .35, y = o.y ?? (.012 + Math.random() * .004);
+  return fx3(name, { dur, tick(p, m, k) {
+    const g = Math.min(1, p.t / (o.grow ?? .08)); m.position.copy(W3(gx, gy, y)); m.rotation.set(0, rot, 0);
+    m.scale.setScalar(size * (.55 + .45 * (1 - Math.pow(1 - g, 3))));
+    m.material.opacity = (o.alpha ?? 1) * (k < hold ? 1 : 1 - (k - hold) / (1 - hold));
+  } });
+}
+// gota que vuela en parábola con la punta hacia atrás; al tocar el suelo deja una manchita
+function fxDrop(name, from, vel, size, splat, splatSize) {
+  const pos = from.clone(), v = vel.clone(), look = new THREE.Vector3();
+  return fx3(name, { dur: 2, tick(p, m, k, dt) {
+    v.y -= 9.5 * dt; pos.addScaledVector(v, dt);
+    m.position.copy(pos); m.lookAt(look.copy(pos).add(v)); const st = Math.min(1.6, 1 + v.length() * .08); m.scale.set(size, size, size * st);
+    if (pos.y <= .02 && p.t > .02) { p.kill = true; if (splat) fxDecal(splat, pos.x + 2.5, 4 - pos.z, splatSize, .5, { hold: .3 }); }
+  } });
+}
+// punto de salida del ataque (ojo de Ogul, boca de Feirón) en la escena; si el modelo aún no tiene, a media altura delante de él
+function muzzleOf(u, t, h = .55) {
+  const v = new THREE.Vector3(); if (u.rig.muzzle) return u.rig.muzzle(v);
+  const d = t ? Math.atan2(t.gx - u.gx, t.gy - u.gy) : 0; return W3(u.gx + Math.sin(d) * .25, u.gy + Math.cos(d) * .25, h);
+}
+// pecho del objetivo (en la escena)
+function chestOf(v, h = .35) { return W3(v.gx, v.gy, h); }
 // FEIRÓN: chorro de tinta (70, alcance 3) que frena el movimiento del rival un 30 % durante 2 s.
 function feironInk(u, t) {
   schedule(.2, () => {
     if (!u.alive || !t.alive) return; sfx.shoot();
-    const ox = u.gx, oy = u.gy, dur = Math.max(.18, Math.hypot(t.gx - ox, t.gy - oy) / 7);
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 10), new THREE.MeshBasicMaterial({ color: 0x15101e }));
-    mesh.scale.set(1, .8, 1.6); B3.scene.add(mesh); mesh.userData.dispose = () => { mesh.geometry.dispose(); mesh.material.dispose(); };
-    sim.proj.push({ free: true, kind: 'tinta', mesh, color: '#1a1424', size: .05, x: ox, y: oy, h: .8, p: 0, quiet: true, tgx: t.gx, tgy: t.gy,
-      upd(p, dt) {
-        p.p += dt / dur; const k = Math.min(1, p.p);
-        if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
-        p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .8 - .3 * k + Math.sin(Math.PI * k) * .15;
-        mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y = Math.atan2(p.tgx - ox, -(p.tgy - oy));
-        burstAt(p.x, p.y, p.h, Math.random() < .7 ? '#1a1424' : '#3a2f52', 1, { spd: .2, up: .1, life: .35, size: .06, g: 1.5 });
-        if (p.p < 1) return;
-        p.done = true; dropMesh(p);
-        if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
-        damage(t, basicDmg(u), u); charge(u); sfx.hit();
-        t.inkT = 2; burstAt(t.gx, t.gy, .5, '#1a1424', 12, { spd: 1.3, up: 1, g: 3, size: .08 });
-      } });
+    const A = muzzleOf(u, t, .5), B = chestOf(t, .32), dir = B.clone().sub(A), L = dir.length(); dir.normalize();
+    const T1 = .11, T2 = .26;   // la cabeza del chorro llega a los 0,11 s; luego la cola se despega y se recoge
+    let hit = false;
+    fx3('fx_chorro_tinta', { dur: T2, tick(p, m, k) {
+      const tt = p.t, head = Math.min(1, tt / T1), tail = tt < T1 ? 0 : Math.min(1, (tt - T1) / (T2 - T1));
+      const s0 = L * Math.pow(tail, 1.4), s1 = L * (1 - Math.pow(1 - head, 2)), len = Math.max(.02, s1 - s0);
+      m.position.copy(A).addScaledVector(dir, s0); m.lookAt(B); const w = .15 * (1 - tail * .45);
+      m.scale.set(w, w, len); m.material.opacity = 1;
+      if (!hit && tt >= T1) {
+        hit = true;
+        if (!t.alive) return;
+        damage(t, basicDmg(u), u); charge(u); sfx.hit(); t.inkT = 2;
+        fxDecal('fx_mancha_tinta', t.gx + rand(-.08, .08), t.gy + rand(-.08, .08), .26, 1.1, { hold: .45 });
+        for (let i = 0; i < 7; i++) { const an = Math.random() * 6.283, sp = rand(.8, 1.7); fxDrop('fx_gota_tinta', B, new THREE.Vector3(Math.cos(an) * sp - dir.x * .6, rand(1.2, 2.4), Math.sin(an) * sp - dir.z * .6), rand(.022, .035), i < 4 ? 'fx_mancha_tinta' : null, rand(.05, .08)); }
+      }
+    } });
+    for (let i = 0; i < 3; i++) schedule(i * .03, () => fxDrop('fx_gota_tinta', A, dir.clone().multiplyScalar(rand(3.5, 5)).add(new THREE.Vector3(rand(-.4, .4), rand(.2, .9), rand(-.4, .4))), rand(.018, .026), null, 0));
   });
 }
 // súper: se esconde en su olla 3 s (no se mueve ni ataca). Si sigue vivo: se cura 100 (★2: 150), sale y salpica agua hirviendo
@@ -4982,7 +5047,10 @@ function feironOut(u) {
   const k = u.potK || 1, h = Math.min(u.maxHp - u.hp, Math.round((u.potL >= 2 ? 150 : 100) * k));
   if (h > 0) { u.hp += h; floatText(u, '+' + h, 'heal'); }
   sfx.boom(); shake = Math.max(shake, 3);
-  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; burstAt(u.gx + Math.cos(a) * .7, u.gy + Math.sin(a) * .7, .5, i % 3 ? '#8fd6ff' : '#ffffff', 2, { spd: 1.6, up: 2.4, g: 4 }); }
+  const O = W3(u.gx, u.gy, .62);
+  for (let i = 0; i < 26; i++) { const an = i / 26 * 6.283 + rand(-.12, .12), sp = rand(1.1, 2.6); fxDrop('fx_gota', O, new THREE.Vector3(Math.cos(an) * sp, rand(2.2, 3.6), Math.sin(an) * sp), rand(.028, .045), 'fx_charco', rand(.07, .12)); }
+  for (let i = 0; i < 8; i++) { const an = i / 8 * 6.283; fxDecal('fx_charco', u.gx + Math.cos(an) * rand(.75, 1.05), u.gy + Math.sin(an) * rand(.75, 1.05), rand(.16, .22), .6, { hold: .35 }); }
+  burstAt(u.gx, u.gy, .7, '#ffffff', 10, { spd: .8, up: 1.6, g: -1.5, life: .6 });   // vapor
   for (const v of enemiesOf(u)) if (cheb(u, v) <= 1) { fixBurn(u, v, 12.5 * k, 0, 3); burstAt(v.gx, v.gy, .5, '#8fd6ff', 8, { spd: 1.2, up: 1.6 }); }
 }
 // ★3: cada 7 s aparece un ingrediente (sal, patata o pimentón) en una casilla libre al azar; solo uno a la vez.
@@ -4992,7 +5060,7 @@ function feironTick(dt) {
     if (u.type === 'feiron' && u.alive && u.level >= 3) {
       u.ingT -= dt; if (u.ingT > 0) continue; u.ingT = 7;
       const old = sim.proj.find(p => p.ingr && p.owner === u && !p.done), free = [];
-      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!occ.has(key(c, r)) && !sim.blocks.has(key(c, r)) && !(old && old.c === c && old.r === r)) free.push([c, r]);
+      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (isZone(u.team, r) && !occ.has(key(c, r)) && !sim.blocks.has(key(c, r)) && !(old && old.c === c && old.r === r)) free.push([c, r]);
       if (old) { old.done = true; dropMesh(old); burstAt(old.gx, old.gy, .3, '#ffffff', 6, { spd: .8, up: 1 }); }
       if (free.length) feironIngr(u, ...pick(free), pick(Object.keys(INGR)));
     }

@@ -998,7 +998,7 @@ function createStatic(type) {
 const SOFT_CHEER = { bolab: 1, rogue: 1, peipo: 1, sevora: 1, denton: 1, bushi: 1, ogul: 1, glop: 1, jaspe: 1, barny: 1, gloop: 1, istian: 1, orion: 1, mauna: 1, umbra: 1, sombra: 1, sombraT: 1 };
 const IDLE_K = { barny: .55 };   // reposo más suave (su respiración estiraba un poco los hombros)
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
-const SKIN = { feiron: { file: 'feiron_anim', h: 1.3, pot: 'feiron_olla' }, gloop: { file: 'aly_anim', h: 1.3 }, nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
+const SKIN = { feiron: { file: 'feiron_anim', h: 1.3, pot: 'feiron_olla', muzzle: { pos: [0, .52, .3], bone: 'body' } }, gloop: { file: 'aly_anim', h: 1.3 }, nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3, muzzle: { pos: [0, .597, .2], bone: 'head' } }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
 const _skin = {};
 const loadSkin = type => _skin[type] || (_skin[type] = new Promise((res, rej) => _loader.load(`assets/models/${SKIN[type].file}.glb`, res, undefined, e => { delete _skin[type]; rej(e); })));   // si falla, la próxima vez se reintenta
 const _grayTex = new Map();
@@ -1131,6 +1131,11 @@ function createSkinned(type, skinTex = null) {
       const F = cfg.feet, f = createProp(F.file, F.size); f.position.set(...F.pos.map(v => v * cfg.h)); all.add(f); rig.feet = f;
       const bone = F.bone && sc.getObjectByName(F.bone);
       if (bone) { sc.updateWorldMatrix(true, true); rig.feetBone = bone; rig.feetLocal = bone.worldToLocal(sc.localToWorld(new THREE.Vector3(...F.pos))); }
+    }
+    if (cfg.muzzle) {   // punto del que sale el ataque (ojo de Ogul, boca de Feirón): sigue al hueso con la animación
+      const M = cfg.muzzle, bone = sc.getObjectByName(M.bone); sc.updateWorldMatrix(true, true);
+      const loc = bone ? bone.worldToLocal(sc.localToWorld(new THREE.Vector3(...M.pos))) : null;
+      rig.muzzle = v => { if (bone) { bone.updateWorldMatrix(true, false); return bone.localToWorld(v.copy(loc)); } sc.updateWorldMatrix(true, false); return sc.localToWorld(v.set(...M.pos)); };
     }
     if (cfg.pot) {   // Feirón: olla cerrada (se esconde dentro durante el súper)
       const pot = createProp(cfg.pot, cfg.h, false); pot.visible = false; all.add(pot);
@@ -1303,6 +1308,19 @@ export function setupScene(renderer, scene, { shadows = true } = {}) {
   const rim = new THREE.DirectionalLight(0x9fb4ff, 0.9); rim.position.set(3, 4, -6); scene.add(rim);
   return sun;
 }
+// efectos 3D hechos en Blender (assets/models/fx, tools/blender/fx_efectos.py): colores en los vértices; transparentes para poder desvanecerse
+const _fx = {};
+export function createFx(name, add = false) {
+  const mat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending });
+  const m = new THREE.Mesh(new THREE.BufferGeometry(), mat); m.frustumCulled = false;
+  (_fx[name] || (_fx[name] = new Promise((res, rej) => _loader.load(`assets/models/fx/${name}.glb`, r => { let g = null; r.scene.traverse(o => { if (o.isMesh && !g) g = o.geometry; });
+      const c = g.attributes.color; if (c) { const L = v => v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4), a = new Float32Array(c.count * 4); for (let i = 0; i < c.count; i++) { a[i * 4] = L(c.getX(i)); a[i * 4 + 1] = L(c.getY(i)); a[i * 4 + 2] = L(c.getZ(i)); a[i * 4 + 3] = c.itemSize > 3 ? c.getW(i) : 1; } g.setAttribute('color', new THREE.BufferAttribute(a, 4)); }   // los colores se pintaron pensando en pantalla (sRGB)
+      res(g); }, undefined, rej))))
+    .then(g => { m.geometry = g; }).catch(e => console.error('fx', name, e));
+  m.userData.dispose = () => mat.dispose();
+  return m;
+}
+setTimeout(() => { for (const n of ['fx_gota', 'fx_gota_tinta', 'fx_chorro_tinta', 'fx_charco', 'fx_mancha_tinta', 'fx_quemado', 'fx_llama']) createFx(n); }, 2500);   // precarga
 // objetos sueltos en 3D (p. ej. el hueso bumerán de Wyrex)
 const _prop = {};
 export function createProp(file, size, center = true) {
