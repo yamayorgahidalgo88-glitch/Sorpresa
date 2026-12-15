@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215f';
-import { FICHA } from './fichas.js?v=20261215f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215f';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215g';
+import { FICHA } from './fichas.js?v=20261215g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -150,9 +150,9 @@ const CHARS = {
     abilName: 'Jardín de loto', desc: 'Súper (se carga con 7 básicos): aparecen 2 flores de loto gigantes, cada una ocupando un cuadrado de 2×2 casillas al azar del campo. A los 0,2 s explotan: 100 de daño a los rivales que haya dentro y 80 de curación a tus personajes.',
     lv: ['Desbloquea el súper: Jardín de loto (2 flores gigantes).', 'El súper hace salir 3 flores en vez de 2.', 'Cuando un pétalo choca con alguien, de esa casilla salen otros 4 pétalos en vertical y horizontal (1 casilla), que también hacen daño y curan.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 70, range: 2, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
-    atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 2 casillas: 70 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
-    abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 3 s (no se mueve ni ataca). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo en la casilla de alrededor: los rivales se queman 3 s (25 de daño por segundo).',
+  feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 70, range: 3, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
+    atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 70 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
+    abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 3 s (no se mueve ni ataca y recibe un 5 % menos de daño). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo en la casilla de alrededor: los rivales se queman 3 s (25 de daño por segundo).',
     lv: ['Desbloquea el súper: A la olla.', 'El súper le cura 150.', 'Cada 7 s aparece un ingrediente en una casilla al azar de tu lado del campo (sal, patata o pimentón). Solo tus personajes lo recogen al pasar por encima (van a por él si no tienen un rival más cerca). Sal: +10 % de daño de sus básicos durante 3 s. Patata: su siguiente básico paraliza 2 s. Pimentón: su siguiente básico hace estornudar al rival, cuya siguiente recarga tarda 0,5 s más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
@@ -3585,8 +3585,8 @@ function updateProjectiles(dt) {
     if (p.free) { p.upd(p, dt); if (!p.quiet && Math.random() < (p.mesh ? .25 : .7)) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true }); continue; }
     p.p += dt / p.dur; if (p.t.alive) { p.tgx = p.t.gx; p.tgy = p.t.gy; }
     const k = Math.min(1, p.p); p.x = p.gx + (p.tgx - p.gx) * k; p.y = p.gy + (p.tgy - p.gy) * k; p.h = (p.low ? .06 : .75) + Math.sin(Math.PI * k) * (p.arc ?? .6);
-    if (Math.random() < .7) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true });
-    if (p.p >= 1) { p.done = true; p.onHit(p); }
+    if (p.mtick) p.mtick(p, dt); else if (Math.random() < .7) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true });
+    if (p.p >= 1) { p.done = true; p.onHit(p); dropMesh(p); }
   }
   sim.proj = sim.proj.filter(p => !p.done);
 }
@@ -3900,22 +3900,74 @@ function laser(u, t) {
   });
 }
 // rayo rojo en 3D que sale del ojo de Ogul (se tapa con la capucha y con los personajes como un objeto más)
-const _cyl = new THREE.CylinderGeometry(1, 1, 1, 14, 1, true).rotateX(Math.PI / 2).translate(0, 0, .5), _ball = new THREE.SphereGeometry(1, 16, 12);
-function ogulLaser(u, t, bx, by) {
-  const A = muzzleOf(u, t, .78), B = (bx === t.gx && by === t.gy) ? chestOf(t, .38) : W3(bx, by, .38), L = A.distanceTo(B), g = new THREE.Group();
-  const M = (c, o, add = true) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending });
-  const glow = new THREE.Mesh(_cyl, M(0xff1020, .35)), mid = new THREE.Mesh(_cyl, M(0xff2a2a, .85)), core = new THREE.Mesh(_cyl, M(0xffe0e0, 1, false));
-  const eye = new THREE.Mesh(_ball, M(0xff3030, .9)), hitB = new THREE.Mesh(_ball, M(0xff5040, .8)), hitC = new THREE.Mesh(_ball, M(0xfff0f0, 1, false));
-  g.add(glow, mid, core); B3.scene.add(g, eye, hitB, hitC); g.position.copy(A); g.lookAt(B); eye.position.copy(A); hitB.position.copy(B); hitC.position.copy(B);
-  const mesh = new THREE.Group(); mesh.userData.dispose = () => { for (const o of [glow, mid, core, eye, hitB, hitC]) o.material.dispose(); B3.scene.remove(g, eye, hitB, hitC); };
-  const dur = .28;
+// LÁSER 3D (piezas de tools/blender/fx_laser.py): haz con brillo + núcleo blanco + espiral de energía que gira,
+// destello en la salida, y en el impacto destello, onda que se abre y chispas. o: { col, core, w, dur }
+const _camQ = () => B3.camera.quaternion;
+function fxm(name, col, add = true, op = 1) { const m = createFx(name, add); m.material.color.set(col); m.material.opacity = op; return m; }
+function laserBeam(A, B, o) {
+  const L = Math.max(.05, A.distanceTo(B)), w = o.w || .06, dur = o.dur || .3, col = o.col, core = o.core || 0xffffff;
+  const g = new THREE.Group(); g.position.copy(A); g.lookAt(B);
+  const glow = fxm('fx_laser_haz', col, true, .9), glow2 = fxm('fx_laser_haz', col, true, .55), nuc = fxm('fx_laser_nucleo', core, true, 1), esp = fxm('fx_laser_espiral', core, true, 1);
+  glow2.rotation.z = .4; g.add(glow, glow2, nuc, esp);
+  const rings = [0, 1, 2, 3].map(() => { const r = fxm('fx_anillo', core, true, .9); g.add(r); return r; });
+  const fA = fxm('fx_destello', col, true, 1), fA2 = fxm('fx_destello', core, true, 1), fB = fxm('fx_destello', col, true, 1), fB2 = fxm('fx_destello', core, true, 1), ond = fxm('fx_onda', col, true, .9);
+  fA.position.copy(A); fA2.position.copy(A); for (const f of [fA, fA2]) { f.material.depthTest = false; f.renderOrder = 5; } fB.position.copy(B); fB2.position.copy(B); ond.position.copy(B);
+  const all = [glow, glow2, nuc, esp, ...rings, fA, fA2, fB, fB2, ond]; B3.scene.add(g, fA, fA2, fB, fB2, ond);
+  const mesh = new THREE.Group(); mesh.userData.dispose = () => { for (const m of all) m.material.dispose(); B3.scene.remove(g, fA, fA2, fB, fB2, ond); };
+  const sp = Math.random() * 6.28;
   sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {
-    p.t += dt; const k = Math.min(1, p.t / dur), on = Math.min(1, p.t / .04), off = k < .6 ? 1 : 1 - (k - .6) / .4, w = on * off, fl = 1 + Math.sin(p.t * 90) * .08;
-    glow.scale.set(.075 * w * fl, .075 * w * fl, L); mid.scale.set(.035 * w, .035 * w, L); core.scale.set(.014 * w, .014 * w, L);
-    eye.scale.setScalar(.07 * w * fl); hitB.scale.setScalar(.13 * w * fl); hitC.scale.setScalar(.05 * w);
+    p.t += dt; const k = Math.min(1, p.t / dur), head = Math.min(1, p.t / .06), on = Math.min(1, p.t / .03), off = k < .55 ? 1 : Math.pow(1 - (k - .55) / .45, 1.5);
+    const fl = 1 + Math.sin(p.t * 95) * .09 + Math.sin(p.t * 37) * .05, W = w * on * off, Lz = L * head, q = _camQ();
+    glow.scale.set(W * 3.2 * fl, W * 3.2 * fl, Lz); glow2.scale.set(W * 5.5, W * 5.5, Lz); nuc.scale.set(W * .5, W * .5, Lz);
+    esp.scale.set(W * 1.25, W * 1.25, Lz); esp.rotation.z = sp + p.t * 38;
+    rings.forEach((r, i) => { const f = ((p.t * 3.6 + i / 4) % 1); r.position.z = Lz * f; r.scale.setScalar(W * (1.3 + Math.sin(f * Math.PI) * 1.1)); r.rotation.z = p.t * 20 + i; r.material.opacity = .9 * Math.sin(f * Math.PI) * off; });
+    for (const f of [fA, fA2, fB, fB2, ond]) f.quaternion.copy(q);
+    const pa = on * off; fA.scale.setScalar(w * 5.2 * fl * pa); fA2.scale.setScalar(w * 2.4 * pa); fA.rotateZ(p.t * 3); fA2.rotateZ(-p.t * 2);
+    const hb = head >= 1 ? Math.min(1, (p.t - .06) / .03) : 0; fB.scale.setScalar(w * 7 * fl * hb * off); fB2.scale.setScalar(w * 3.2 * hb * off); fB.rotateZ(-p.t * 4);
+    const ok = Math.max(0, (p.t - .06) / .25); ond.scale.setScalar(w * (2 + ok * 9)); ond.material.opacity = .9 * Math.max(0, 1 - ok) * hb;
     if (k >= 1) { p.done = true; dropMesh(p); }
   } });
-  burstAt(bx, by, .38, '#ff3a3a', 6, { glow: true, spd: 1.2, up: 1 });
+  schedule(.06, () => laserSparks(B, col, o.sparks ?? 7));
+}
+// chispas del impacto: salen disparadas, caen un poco y se apagan
+function laserSparks(B, col, n) {
+  for (let i = 0; i < n; i++) {
+    const pos = B.clone(), v = new THREE.Vector3(Math.random() - .5, Math.random() * .8 + .1, Math.random() - .5).normalize().multiplyScalar(rand(1.6, 3.2)), look = new THREE.Vector3(), s = rand(.06, .1);
+    fx3('fx_chispa', { add: true, dur: rand(.22, .34), tick(p, m, k, dt) {
+      if (!p.c) { m.material.color.set(col); p.c = 1; }
+      v.y -= 6 * dt; pos.addScaledVector(v, dt); m.position.copy(pos); m.lookAt(look.copy(pos).add(v));
+      m.scale.set(s * .8, s * .8, s * (1 + v.length() * .5)); m.material.opacity = 1 - k * k;
+    } });
+  }
+}
+// GRANADA LÁSER del súper de Ogul: núcleo blanco-rosa, coraza de cristal de energía que gira, dos anillos con estela y halo; deja estela de brillos
+function ogulGrenade(p) {
+  const COL = 0xff1a3a, g = new THREE.Group(), nuc = fxm('fx_granada_nucleo', 0xffffff, false, 1), capa = fxm('fx_granada_capa', 0xe0102c, false, 1), capa2 = fxm('fx_granada_capa', 0xff7a8a, true, .6);
+  const r1 = fxm('fx_anillo', COL, true, 1), r2 = fxm('fx_anillo', 0xff6a80, true, 1), halo = fxm('fx_destello', COL, true, .9), halo2 = fxm('fx_destello', 0xffd0d8, true, .8);
+  const parts = [nuc, capa, capa2, r1, r2, halo, halo2]; g.add(...parts); nuc.material.transparent = false; nuc.material.depthWrite = true; B3.scene.add(g);
+  nuc.scale.setScalar(.1); capa.scale.setScalar(.15); capa2.scale.setScalar(.19); r1.scale.setScalar(.27); r2.scale.setScalar(.23); r2.rotation.x = 1.2;
+  g.userData.dispose = () => { for (const m of parts) m.material.dispose(); };
+  let tr = 0;
+  p.mtick = (p, dt) => {
+    const T = sim.t, pos = W3(p.x, p.y, p.h); g.position.copy(pos); const pu = 1 + Math.sin(T * 30) * .08;
+    capa.rotation.set(T * 2.1, T * 3.3, 0); capa2.rotation.set(-T * 1.4, T * 1.1, T); capa2.scale.setScalar(.19 * pu);
+    r1.rotation.set(Math.PI / 2 + Math.sin(T * 3) * .5, 0, T * 9); r2.rotation.set(1.2, T * 2, -T * 11);
+    halo.quaternion.copy(_camQ()); halo.rotateZ(T * 4); halo.scale.setScalar(.3 * pu); halo2.quaternion.copy(_camQ()); halo2.rotateZ(-T * 3); halo2.scale.setScalar(.12 * pu);
+    if ((tr -= dt) <= 0) { tr = .028; const at = pos.clone(), sz = rand(.1, .16), rz = Math.random() * 6;   // estela de brillos que se apagan
+      fx3('fx_destello', { add: true, dur: .32, tick(q, m, k) { if (!q.c) { m.material.color.set(Math.random() < .5 ? COL : 0xff7a90); q.c = 1; } m.position.copy(at); m.quaternion.copy(_camQ()); m.rotateZ(rz); m.scale.setScalar(sz * (1 - k * .7)); m.material.opacity = .8 * (1 - k); } }); }
+  };
+  return g;
+}
+// estallido de la granada: destello grande, onda de choque por el suelo y chispas rojas
+function grenadePop(gx, gy) {
+  const C = W3(gx, gy, .35);
+  for (const [col, sz, d] of [[0xff1a3a, 1.6, .3], [0xffe0e6, .8, .22]]) fx3('fx_destello', { add: true, dur: d, tick(q, m, k) { if (!q.c) { m.material.color.set(col); q.c = 1; } m.position.copy(C); m.quaternion.copy(_camQ()); m.rotateZ(k * 2); m.scale.setScalar(sz * (.6 + k * .6)); m.material.opacity = 1 - k * k; } });
+  fx3('fx_onda', { add: true, dur: .45, tick(q, m, k) { if (!q.c) { m.material.color.set(0xff3a4a); q.c = 1; } m.position.copy(W3(gx, gy, .05)); m.rotation.set(-Math.PI / 2, 0, 0); m.scale.setScalar(.4 + 1.9 * (1 - Math.pow(1 - k, 2.5))); m.material.opacity = .95 * (1 - k); } });
+  laserSparks(C, 0xff2a40, 16);
+}
+function ogulLaser(u, t, bx, by) {
+  const A = muzzleOf(u, t, .78), B = (bx === t.gx && by === t.gy) ? chestOf(t, .38) : W3(bx, by, .38);
+  laserBeam(A, B, { col: 0xff1428, core: 0xfff0f2, w: .085, dur: .32 });
 }
 // explosión del súper de Ogul: marca de quemado en el suelo + llamas 3D que brotan y se apagan (fire > 0: se quedan ardiendo esos segundos)
 function ogulBlast(gx, gy, fire) {
@@ -4513,12 +4565,13 @@ function doSuper(u, t, cp = null) {
     // el área es un bloque de 2×2 casillas: su centro es la esquina entre casillas más cercana al rival
     if (v) { const cx = clamp(Math.round(v.gx), 1, COLS - 1), cy = clamp(Math.round(v.gy), 1, ROWS - 1); schedule(.25, () => templeFist(u, cx, cy, A * 150 / 65, L >= 2 ? 1.5 * P : 0)); }
   } else if (T === 'ogul') {
-    schedule(.26, () => u.alive && shoot(u, t, { kind: 'orb', color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
+    schedule(.26, () => { if (!u.alive) return; shoot(u, t, { kind: 'orb', color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
       for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.tgx, v.gy - p.tgy) <= 2.05) damage(v, 100 * P, u, 'big');   // súper: 100 de daño
       ogulBlast(p.tgx, p.tgy, L >= 3 ? 3 : 0); vfx({ kind: 'flash', gx: p.tgx, gy: p.tgy, r: 1.6, color: '255,150,70', dur: .35 });
       burstAt(p.tgx, p.tgy, .3, '#ff6a4a', 30, { spd: 4, up: 2.2, glow: true }); sfx.boom(); shake = Math.max(shake, 7);
       if (L >= 3) sim.zones.push({ gx: p.tgx, gy: p.tgy, rad: 2, t: 0, dur: 3, tick: 1, every: 1, team: u.team, dmg: 20, src: u, fire: 1 });   // fuego: 20 de daño cada segundo
-    } }));
+      grenadePop(p.tgx, p.tgy);
+    } }); const g = sim.proj[sim.proj.length - 1]; g.mesh = ogulGrenade(g); });
   }
 }
 // círculo sagrado que cubre 2×2 casillas, centrado en la esquina (cx, cy); a los 0,3 s sale el puño (modelo 3D) y golpea a los que sigan dentro
@@ -4660,7 +4713,8 @@ function kogiRays(u, t) {
     for (const [v, c, r] of rays) {
       if (!v && (c < 0 || c >= COLS)) continue;
       const bx = v ? v.gx : c + .5, by = v ? v.gy : r + .5;
-      sim.beams.push({ ax: u.gx, ay: u.gy, bx, by, h: .85, color: '60,190,255', w: .07, t: 0, dur: .22 });
+      const sd = Math.sign(bx - u.gx), A = sd ? W3(u.gx + sd * .24, u.gy + f * .16, .5) : W3(u.gx + .07, u.gy + f * .2, .8);   // pinzas a los lados; el del centro sale del monóculo
+      laserBeam(A, v ? chestOf(v, .4) : W3(bx, by, .4), { col: 0x1f9dff, core: 0xeafcff, w: .07, dur: .28, sparks: v ? 6 : 0 });
       if (v && v.alive) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, '#5ac8ff', 7, { glow: true, spd: 1.4 }); }
     }
   });
@@ -5587,6 +5641,7 @@ function damage(t, amt, source, kind = '') {
   if (t.markT > 0 && source && source.team !== t.team) amt = Math.round(amt * (1 + (t.markK || .1)));   // marcado por el hacha de Artur: recibe un % más
   let a = amt;
   if (t.tigerT > 0) a = Math.round(a * (t.level >= 3 ? .5 : .9));   // Barwinn con el tigre fuera: 10 % menos de daño (50 % a ★3)
+  if (t.potT > 0) a = Math.round(a * .95);   // Feirón dentro de la olla: 5 % menos de daño
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) so.kills++; if (source.team === myTm()) missionEvent('dmg', amt); }
@@ -5659,7 +5714,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); stats(u); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); stats(u); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
