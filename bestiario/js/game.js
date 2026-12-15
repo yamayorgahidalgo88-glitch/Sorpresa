@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215b';
-import { FICHA } from './fichas.js?v=20261215b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215b';
+import { createCharacter, createProp, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215c';
+import { FICHA } from './fichas.js?v=20261215c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215c';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -251,7 +251,9 @@ const paceTxt = d => +(d.as * PACE).toFixed(2) + 's';
 // Tablero: imagen, esquinas de la rejilla 5x8 y cámara 3D ajustada a su perspectiva
 const BOARD = { src: 'assets/tablero.webp', w: 962, h: 1024, corners: [[280, 267], [694, 266], [742, 780], [225, 781]],
   cam: { pos: [0.2313, 17.934, 18.81], rot: [-0.768588, 0.014848, -0.012653], fov: 24.1817 } };
-const src = (t, v) => `assets/${t}_${v}.webp`;
+// versión de las imágenes de un personaje que ha cambiado de modelo (el navegador guardaba la vieja en caché)
+const IMGV = { gloop: 3 }, vq = t => IMGV[t] ? '?v=' + IMGV[t] : '';
+const src = (t, v) => `assets/${t}_${v}.webp${vq(t)}`;
 
 /* =========================================================
    UTILIDADES
@@ -1083,7 +1085,7 @@ function avatarHtml(av, frame) {
   }
   const [t, v] = String(av || '').split(':');
   if (!CHARS[t]) return '<div class="ava empty">?</div>';
-  const img = `<div class="ava${v ? ' m-' + v : ''}" style="--fam:${CHARS[t].color}"><img src="assets/ava/${t}.webp" alt=""></div>`;
+  const img = `<div class="ava${v ? ' m-' + v : ''}" style="--fam:${CHARS[t].color}"><img src="assets/ava/${t}.webp${vq(t)}" alt=""></div>`;
   const [ft, fv] = String(frame || '').split(':');
   if (!CHARS[ft]) return img;
   const nm = CHARS[ft].name.toUpperCase();   // en la placa va el personaje del marco (el que subiste)
@@ -1288,7 +1290,7 @@ function showStage() {
     initAudio(); const t = list[i]; spot.classList.add('on'); sfx.merge();
     VW = { t, yaw: 0, pitch: 6, auto: false, vel: 0, goal: null, dragging: false, anim: 'idle', still: true, loop: 0, skin: null }; stageMount('stage');   // quieto y de cara
     name.innerHTML = `${CHARS[t].name}<small>${CHARS[t].role}</small>`; name.classList.add('on');
-    const d = el.querySelector(`.stg-dots i[data-k="${i}"]`); d.style.backgroundImage = `url(assets/ava/${t}.webp)`; d.classList.add('on');
+    const d = el.querySelector(`.stg-dots i[data-k="${i}"]`); d.style.backgroundImage = `url(assets/ava/${t}.webp${vq(t)})`; d.classList.add('on');
     next.textContent = i === list.length - 1 ? '¡A jugar!' : 'Siguiente'; setTimeout(() => next.classList.add('show'), 900);
   };
   next.onclick = () => {
@@ -2131,7 +2133,7 @@ function openDetail(t, fromDecks = false) {
   document.querySelectorAll('#anims .btn').forEach(b => b.onclick = () => { sfx.click(); setAnim(b.dataset.a); });
 }
 /* ---------- VÍDEO de cada personaje (abajo del todo en su ficha): grabado del propio juego, con su básico, su inicio de ronda y su súper ---------- */
-const VIDEO_V = 3;
+const VIDEO_V = 4;
 function renderCharVideo(t) {
   const box = $('#dVideo'); if (!box) return; const ch = CHARS[t], sup = ch.abil === 'super';
   // el vídeo dura 10 s: 0-2,6 s inicio de ronda y primeros golpes; 2,6-7 s el súper (o el básico si no tiene)
@@ -3237,7 +3239,7 @@ function showDevStats() {
   if (!G.st) return;
   const me = myTm(), rows = Object.values(G.st).filter(x => CHARS[x.type]).sort((a, b) => (a.team !== b.team ? (a.team === me ? -1 : 1) : b.dmg - a.dmg));
   if (!rows.length) return;
-  box.innerHTML = '<table><tr><th></th><th>Daño</th><th>Curación</th><th>Bajas</th></tr>' + rows.map(x => `<tr class="${x.team === me ? 'p' : 'e'}"><td><img src="assets/ava/${x.type}.webp" alt="">${CHARS[x.type].name} ${'★'.repeat(x.lv)}</td><td>${Math.round(x.dmg)}</td><td>${Math.round(x.heal)}</td><td>${x.kills}</td></tr>`).join('') + '</table><small>Solo lo ven las cuentas de desarrollo</small>';
+  box.innerHTML = '<table><tr><th></th><th>Daño</th><th>Curación</th><th>Bajas</th></tr>' + rows.map(x => `<tr class="${x.team === me ? 'p' : 'e'}"><td><img src="assets/ava/${x.type}.webp${vq(x.type)}" alt="">${CHARS[x.type].name} ${'★'.repeat(x.lv)}</td><td>${Math.round(x.dmg)}</td><td>${Math.round(x.heal)}</td><td>${x.kills}</td></tr>`).join('') + '</table><small>Solo lo ven las cuentas de desarrollo</small>';
   const sb = $('#endStatBtn'); if (sb) { sb.classList.remove('hide'); sb.onclick = () => { sfx.click(); box.classList.toggle('hide'); }; }   // la tabla solo se abre al pulsar «Stats»
 }
 
@@ -3257,7 +3259,7 @@ function sendEmoji(e) {
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
 function buildEmoBar() {   // los emojis de siempre + la carita de cada personaje de tu mazo activo
   const faces = [...new Set(deckTypes())].filter(t => CHARS[t]);
-  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp?v=2" alt="${CHARS[t].name}"></button>`).join('');
+  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp?v=${IMGV[t] || 2}" alt="${CHARS[t].name}"></button>`).join('');
   $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
 }
 buildEmoBar();
@@ -3319,7 +3321,7 @@ function modeSub(m) {
   if (m === 'historia') return 'En mantenimiento';
   return 'Monta tu propio combate de prueba';
 }
-function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="cupi" src="assets/emo/${bossType()}.webp?v=2" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
+function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="cupi" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
 function showModeInfo(m) {
   $('#mdGrid').classList.add('hide'); $('#mdInfo').classList.remove('hide'); $('#mdTitle').textContent = MODE_NAME[m];
   $('#mdInfoBody').innerHTML = modeInfoHtml(m);
@@ -3359,7 +3361,7 @@ function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r || MM.on) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
-  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span>' : m === 'torneo' ? '<span>🏆</span>' : m === 'jefe' ? `<span><img class="cupi" src="assets/emo/${bossType()}.webp?v=2" alt=""></span>` : m === 'online' ? '<span><img class="cupi" src="assets/copa.webp" alt=""></span>' : m === 'draft' ? '<span>🃏</span>' : '<span>🤖</span>';
+  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span>' : m === 'torneo' ? '<span>🏆</span>' : m === 'jefe' ? `<span><img class="cupi" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt=""></span>` : m === 'online' ? '<span><img class="cupi" src="assets/copa.webp" alt=""></span>' : m === 'draft' ? '<span>🃏</span>' : '<span>🤖</span>';
   document.querySelectorAll('#modes .mdtile').forEach(b => b.classList.toggle('on', b.dataset.m === m));
 }
 $('#goModes').onclick = () => { initAudio(); sfx.click(); openModes(); };

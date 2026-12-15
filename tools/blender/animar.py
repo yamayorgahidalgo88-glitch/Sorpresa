@@ -31,6 +31,12 @@ if _YAW: _c, _s = math.cos(_YAW), math.sin(_YAW); co[:, :2] = np.c_[co[:, 0] * _
 lo, hi = co.min(0), co.max(0); co -= [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]; co /= (hi[2] - lo[2])
 co[:, 0] -= float(os.environ.get('OX', '0'))   # cuerpo descentrado por un objeto en la mano (látigo, aro...)
 ob.data.vertices.foreach_set('co', co.ravel()); ob.data.update()
+# unir vértices repetidos (costuras de textura) antes de aligerar: si no, cada isla se simplifica por separado y quedan grietas
+if os.environ.get('UNIR', '1') == '1':
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(ob.data); n0 = len(bm.verts)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bm.to_mesh(ob.data); bm.free(); ob.data.update()
+    print('unidos', n0 - len(ob.data.vertices))
 # aligerar
 nt = sum(len(p.vertices) - 2 for p in ob.data.polygons)
 if nt > NF:
