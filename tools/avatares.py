@@ -8,7 +8,7 @@ AJUSTE = {
  'osko': (.54, .94, 0), 'gloop': (.5, .55, 0), 'tanko': (.45, .88, 0), 'denton': (.52, .88, 0),
  'pomona': (.47, .92, 0), 'jess': (.48, .88, 0), 'ayew': (.50, .70, 0), 'paira': (.62, .92, .06),
  'jaspe': (.50, .80, 0), 'peipo': (.63, .76, 0), 'orion': (.57, .64, 0), 'sevora': (.64, .78, 0),
- 'nelu': (.5, .95, 0), 'kairo': (.49, .98, 0), 'rix': (.48, .92, 0), 'fix': (.50, .90, 0), 'istian': (.52, 1.12, 0), 'umbra': (.57, .90, 0), 'barny': (.265, .74, 0), 'duno': (.45, .80, 0), 'barwinn': (.50, .80, 0), 'cromwan': (.58, .74, .0), 'dirk': (.44, .62, 0), 'glop': (.54, .72, 0), 'artur': (.42, .8, .03), 'mauna': (.5, .62, 0), 'kogi': (.5, .92, .0),   # (usa barny_front)
+ 'nelu': (.5, .95, 0), 'kairo': (.49, .98, 0), 'rix': (.48, .92, 0), 'fix': (.50, .90, 0), 'istian': (.52, 1.12, 0), 'umbra': (.57, .90, 0), 'barny': (.265, .74, 0), 'duno': (.45, .80, 0), 'barwinn': (.50, .80, 0), 'cromwan': (.58, .74, .0), 'dirk': (.44, .62, 0), 'glop': (.54, .72, 0), 'artur': (.42, .8, .03), 'mauna': (.5, .62, 0), 'kogi': (.5, .92, .0), 'feiron': (.5, .8, .04),   # (usa barny_front)
 }
 base = sys.argv[1] if len(sys.argv) > 1 else 'bestiario/assets'
 for t, (cx, sd, ty) in AJUSTE.items():

@@ -183,7 +183,8 @@ def qworld(rots):
     return q
 for clip, keys in A.CLIPS.items():
     act = bpy.data.actions.new(clip); act.use_fake_user = True; arm.animation_data.action = act
-    bones = set(['root']) | {b for _, pose in keys for b in pose if b != 'loc'}
+    bones = set(['root']) | {b for _, pose in keys for b in pose if not b.startswith('loc')} | {b[4:] for _, pose in keys for b in pose if b.startswith('loc:')}
+    lbones = {b[4:] for _, pose in keys for b in pose if b.startswith('loc:')}   # huesos que también se desplazan ('loc:hueso')
     prevq = {}
     for t, pose in keys:
         f = round(t * FPS) + 1
@@ -197,6 +198,8 @@ for clip, keys in A.CLIPS.items():
             pb.keyframe_insert('rotation_quaternion', frame=f)
             if bn == 'root':
                 pb.location = M.inverted() @ B(pose.get('loc', (0, 0, 0))); pb.keyframe_insert('location', frame=f)
+            elif bn in lbones:
+                pb.location = M.inverted() @ B(pose.get('loc:' + bn, (0, 0, 0))); pb.keyframe_insert('location', frame=f)
     try: fcs = list(act.fcurves)                                    # Blender 4.x
     except AttributeError: fcs = [fc for l in act.layers for st in l.strips for cb in st.channelbags for fc in cb.fcurves]   # Blender 5.x
     for fc in fcs:

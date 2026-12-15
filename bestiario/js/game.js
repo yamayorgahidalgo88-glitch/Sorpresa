@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215c';
-import { FICHA } from './fichas.js?v=20261215c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215c';
+import { createCharacter, createProp, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215d';
+import { FICHA } from './fichas.js?v=20261215d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -150,6 +150,11 @@ const CHARS = {
     abilName: 'Jardín de loto', desc: 'Súper (se carga con 7 básicos): aparecen 2 flores de loto gigantes, cada una ocupando un cuadrado de 2×2 casillas al azar del campo. A los 0,2 s explotan: 100 de daño a los rivales que haya dentro y 80 de curación a tus personajes.',
     lv: ['Desbloquea el súper: Jardín de loto (2 flores gigantes).', 'El súper hace salir 3 flores en vez de 2.', 'Cuando un pétalo choca con alguien, de esa casilla salen otros 4 pétalos en vertical y horizontal (1 casilla), que también hacen daño y curan.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 70, range: 3, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
+    atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 70 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
+    abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 3 s (no se mueve ni ataca). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo en la casilla de alrededor: los rivales se queman 3 s (25 de daño por segundo).',
+    lv: ['Desbloquea el súper: A la olla.', 'El súper le cura 150.', 'Cada 7 s aparece un ingrediente en una casilla al azar (sal, patata o pimentón). Solo tus personajes lo recogen al pasar por encima (van a por él si no tienen un rival más cerca). Sal: +10 % de daño de sus básicos durante 3 s. Patata: su siguiente básico paraliza 2 s. Pimentón: su siguiente básico hace estornudar al rival, cuya siguiente recarga tarda 0,5 s más.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 4 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
@@ -193,7 +198,7 @@ const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi', 'nelu']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
-  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul']],
+  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1059,7 +1064,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { feiron: 'Á feira', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3420,7 +3425,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3450,6 +3455,7 @@ const cellOf = v => v.move && v.move.t >= .5 ? { c: v.move.c, r: v.move.r } : { 
 // NADIE ataca en diagonal (salvo que el usuario lo diga): solo en vertical u horizontal
 const inRange = (u, v, c = u.c, r = u.r) => {
   const p = cellOf(v), dc = Math.abs(p.c - c), dr = Math.abs(p.r - r);
+  if (v.ingr) return dc === 0 && dr === 0;   // ingrediente de Feirón: se recoge pisando su casilla
   if (v.balloon) {   // globo de Dirk: solo en vertical u horizontal (también desde su misma casilla)…
     if (u.def.aura || u.type === 'jaspe' || u.type === 'barwinn') return Math.max(dc, dr) <= 1;   // …salvo los de daño en área (Barny, Jaspe, el látigo de Barwinn): si está en su área, cuenta
     return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);
@@ -3501,6 +3507,9 @@ function updateUnit(u, dt) {
     const fury = u.hp < u.maxHp * .4;
     if (fury !== !!u.fury) { u.fury = fury; u.as = fury ? .7 * PACE : u.baseAs; u.rig.eyes && u.rig.eyes(fury); if (fury) { floatText(u, '¡Furia de amatista!', 'sup'); burstAt(u.gx, u.gy, .7, '#c77dff', 20, { spd: 1.6, up: 2.2, glow: true }); } }
   }
+  if (u.potT > 0) { u.potT -= dt; if (u.potT <= 0) feironOut(u); return; }   // Feirón dentro de su olla: ni se mueve ni ataca
+  if (u.inkT > 0) u.inkT -= dt;
+  if (u.saltT > 0) u.saltT -= dt;
   if (u.root > 0) u.root -= dt;
   if (u.tigerT > 0) u.tigerT -= dt;
   if (u.markT > 0) u.markT -= dt;   // marca del hacha de Artur
@@ -3518,7 +3527,7 @@ function updateUnit(u, dt) {
   if (u.type === 'umbra') umbraSpeed(u);
   if (u.type === 'clomny') clomnyTick(u, dt);
   if (u.type === 'gloop' && u.energy >= 99.9 && u.cd <= .3 && enemiesOf(u).length) { u.energy = 0; u.cd = u.as; u.move = null; u.lock = null; doSuper(u, null); return; }   // Aly: con la barra cargada lanza el súper al instante, sin rival cerca
-  if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
   const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || resting;
@@ -3526,6 +3535,11 @@ function updateUnit(u, dt) {
   if (bal) {
     if (inRange(u, bal)) { u.faceT = bal; if (u.cd <= 0) popBalloonBy(u, bal); return; }
     if (!still && !anyInRange(u)) { const s2 = nextStep(u, bal); if (s2) { u.prevStep = { c: u.c, r: u.r }; setOcc(u, s2.c, s2.r); u.move = { fc: u.c, fr: u.r, c: s2.c, r: s2.r, t: 0 }; u.faceT = bal; return; } }
+  }
+  const ing = !still && feironIngFor(u);   // ingrediente de Feirón (★3): sus aliados van a recogerlo si no tienen un rival más cerca
+  if (ing) {
+    const ne = nearestEnemy(u);
+    if (!ne || manh(u, ing) < manh(u, ne)) { const s2 = nextStep(u, ing); if (s2) { u.prevStep = { c: u.c, r: u.r }; setOcc(u, s2.c, s2.r); u.move = { fc: u.c, fr: u.r, c: s2.c, r: s2.r, t: 0 }; u.faceT = ing; return; } }
   }
   let t = null, s = null;
   // cuerpo a cuerpo: si ya está golpeando a alguien, no cambia de objetivo hasta acabar con él (si se aleja, lo persigue)
@@ -4278,10 +4292,12 @@ function paireSlide(u) {   // deslizada de rodillas hasta el rival más lejano
 }
 function attack(u, t) {
   if (u.def.abil === 'super' && !u.def.charge) u.energy = Math.min(100, u.energy + 22);
+  feironBasic(u, t);
   u.rig.play((u.type === 'umbra' && u.range > 1) || u.type === 'sombraT' ? 'cast' : 'attack');   // Umbra francotirador y sus clones: lanzan la bola
   if (u.type === 'barny') return barnyWave(u);
   if (u.type === 'duno') return dunoZip(u, t);
   if (u.type === 'kogi') return kogiRays(u, t);
+  if (u.type === 'feiron') return feironInk(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
@@ -4327,6 +4343,7 @@ function doSuper(u, t, cp = null) {
     u.glow = true; u.rig.tint && u.rig.tint(.75, 1.55, .6); u.cd = Math.min(u.cd, .6);
     burstAt(u.gx, u.gy, .5, '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
   }
+  if (T === 'feiron') return feironPot(u, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -4857,7 +4874,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
     floatText(d, '¡Sombra!', 'sup'); vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '130,110,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .5, '#6f6a80', 18, { spd: 2, up: 2 });
@@ -4931,6 +4948,105 @@ function dirkHit(u, t, sp) {
     const c = cellOf(t);
     for (const w of enemiesOf(u)) { if (w === t) continue; const q = cellOf(w); if (Math.max(Math.abs(q.c - c.c), Math.abs(q.r - c.r)) <= 1) { damage(w, 20 * k, u, 'big'); burstAt(w.gx, w.gy, .5, col, 8, { glow: true, spd: 1.5 }); } }
   }
+}
+// FEIRÓN: chorro de tinta (70, alcance 3) que frena el movimiento del rival un 30 % durante 2 s.
+function feironInk(u, t) {
+  schedule(.2, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot();
+    const ox = u.gx, oy = u.gy, dur = Math.max(.18, Math.hypot(t.gx - ox, t.gy - oy) / 7);
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 10), new THREE.MeshBasicMaterial({ color: 0x15101e }));
+    mesh.scale.set(1, .8, 1.6); B3.scene.add(mesh); mesh.userData.dispose = () => { mesh.geometry.dispose(); mesh.material.dispose(); };
+    sim.proj.push({ free: true, kind: 'tinta', mesh, color: '#1a1424', size: .05, x: ox, y: oy, h: .8, p: 0, quiet: true, tgx: t.gx, tgy: t.gy,
+      upd(p, dt) {
+        p.p += dt / dur; const k = Math.min(1, p.p);
+        if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
+        p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .8 - .3 * k + Math.sin(Math.PI * k) * .15;
+        mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y = Math.atan2(p.tgx - ox, -(p.tgy - oy));
+        burstAt(p.x, p.y, p.h, Math.random() < .7 ? '#1a1424' : '#3a2f52', 1, { spd: .2, up: .1, life: .35, size: .06, g: 1.5 });
+        if (p.p < 1) return;
+        p.done = true; dropMesh(p);
+        if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
+        damage(t, basicDmg(u), u); charge(u); sfx.hit();
+        t.inkT = 2; burstAt(t.gx, t.gy, .5, '#1a1424', 12, { spd: 1.3, up: 1, g: 3, size: .08 });
+      } });
+  });
+}
+// súper: se esconde en su olla 3 s (no se mueve ni ataca). Si sigue vivo: se cura 100 (★2: 150), sale y salpica agua hirviendo
+// en las 8 casillas de alrededor: quemadura de 3 s a 25 por segundo.
+function feironPot(u, L, A) {
+  u.potT = 3.3; u.potK = A / 70; u.potL = L; u.move = null; u.lock = null;
+  schedule(.3, () => { if (u.alive && u.potT > 0) { u.rig.setPot && u.rig.setPot(true); sfx.hit(); burstAt(u.gx, u.gy, .6, '#e8e8f0', 12, { spd: 1, up: 1.4, g: -1 }); } });
+}
+function feironOut(u) {
+  u.potT = 0; u.rig.setPot && u.rig.setPot(false); u.rig.play('emerge'); u.cd = Math.max(u.cd, .4);
+  const k = u.potK || 1, h = Math.min(u.maxHp - u.hp, Math.round((u.potL >= 2 ? 150 : 100) * k));
+  if (h > 0) { u.hp += h; floatText(u, '+' + h, 'heal'); }
+  sfx.boom(); shake = Math.max(shake, 3);
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; burstAt(u.gx + Math.cos(a) * .7, u.gy + Math.sin(a) * .7, .5, i % 3 ? '#8fd6ff' : '#ffffff', 2, { spd: 1.6, up: 2.4, g: 4 }); }
+  for (const v of enemiesOf(u)) if (cheb(u, v) <= 1) { fixBurn(u, v, 12.5 * k, 0, 3); burstAt(v.gx, v.gy, .5, '#8fd6ff', 8, { spd: 1.2, up: 1.6 }); }
+}
+// ★3: cada 7 s aparece un ingrediente (sal, patata o pimentón) en una casilla libre al azar; solo uno a la vez.
+const INGR = { sal: '¡Sal! +10 % daño', patata: '¡Patata!', pimenton: '¡Pimentón!' };
+function feironTick(dt) {
+  for (const u of units) {
+    if (u.type === 'feiron' && u.alive && u.level >= 3) {
+      u.ingT -= dt; if (u.ingT > 0) continue; u.ingT = 7;
+      const old = sim.proj.find(p => p.ingr && p.owner === u && !p.done), free = [];
+      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!occ.has(key(c, r)) && !sim.blocks.has(key(c, r)) && !(old && old.c === c && old.r === r)) free.push([c, r]);
+      if (old) { old.done = true; dropMesh(old); burstAt(old.gx, old.gy, .3, '#ffffff', 6, { spd: .8, up: 1 }); }
+      if (free.length) feironIngr(u, ...pick(free), pick(Object.keys(INGR)));
+    }
+  }
+  for (const p of sim.proj) {   // se recoge al pisar su casilla (cualquier personaje del equipo de Feirón)
+    if (!p.ingr || p.done) continue;
+    const w = units.find(v => v.alive && v.team === p.team && !v.summon && cellOf(v).c === p.c && cellOf(v).r === p.r);
+    if (!w) continue;
+    p.done = true; dropMesh(p); sfx.hit();
+    burstAt(p.gx, p.gy, .4, p.kind === 'sal' ? '#ffffff' : p.kind === 'patata' ? '#e0b060' : '#e8402e', 14, { spd: 1.4, up: 1.8, glow: true });
+    if (p.kind === 'sal') w.saltT = 3; else if (p.kind === 'patata') w.potato = true; else w.pepper = true;
+    floatText(w, INGR[p.kind], 'sup');
+  }
+  for (const v of units) if (v.alive && v.inkT > 0 && Math.random() < dt * 6) burstAt(v.gx + rand(-.15, .15), v.gy, rand(.1, .4), '#1a1424', 1, { spd: .1, up: 0, g: 2, life: .4, size: .05 });
+}
+function feironIngr(u, c, r, kind) {
+  const g = new THREE.Group(), M = (col, o = {}) => new THREE.MeshStandardMaterial({ color: col, roughness: .5, ...o }), add = (geo, m, x, y, z) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); g.add(me); return me; };
+  if (kind === 'sal') {   // bote de sal: cristal blanco, tapa plateada con agujeros
+    add(new THREE.CylinderGeometry(.1, .11, .26, 18), M(0xf4f4f8), 0, .13, 0);
+    add(new THREE.CylinderGeometry(.105, .105, .06, 18), M(0xb8bcc6, { metalness: .6, roughness: .3 }), 0, .29, 0);
+    for (let i = 0; i < 5; i++) add(new THREE.CircleGeometry(.012, 6), new THREE.MeshBasicMaterial({ color: 0x333333 }), Math.cos(i * 1.26) * .05, .321, Math.sin(i * 1.26) * .05).rotation.x = -Math.PI / 2;
+    add(new THREE.BoxGeometry(.13, .08, .01), new THREE.MeshBasicMaterial({ color: 0x2a6fd6 }), 0, .14, .108);
+  } else if (kind === 'patata') {   // patata: bola marrón chafada con ojitos
+    const m = add(new THREE.SphereGeometry(.15, 16, 12), M(0xc8964e, { roughness: .9 }), 0, .12, 0); m.scale.set(1.25, .8, .9);
+    for (let i = 0; i < 6; i++) add(new THREE.SphereGeometry(.014, 6, 5), M(0x6e4a22), Math.cos(i * 2.1) * .15, .12 + Math.sin(i * 3.3) * .05, Math.sin(i * 2.1) * .11);
+  } else {   // bote de pimentón: lata roja con tapa dorada
+    add(new THREE.CylinderGeometry(.1, .1, .24, 18), M(0xd8262a, { metalness: .3 }), 0, .12, 0);
+    add(new THREE.CylinderGeometry(.103, .103, .04, 18), M(0xe8b830, { metalness: .7, roughness: .3 }), 0, .26, 0);
+    add(new THREE.BoxGeometry(.14, .1, .01), new THREE.MeshBasicMaterial({ color: 0xf2d27a }), 0, .12, .1);
+  }
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(.2, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .4, depthWrite: false }));
+  sh.rotation.x = -Math.PI / 2; sh.position.y = .012;
+  const root = new THREE.Group(); root.add(g, sh); B3.scene.add(root);
+  root.userData.dispose = () => root.traverse(o => { o.geometry && o.geometry.dispose(); o.material && o.material.dispose && o.material.dispose(); });
+  const b = { free: true, ingr: true, kind, owner: u, team: u.team, mesh: root, c, r, gx: c + .5, gy: r + .5, x: c + .5, y: r + .5, h: .3, quiet: true, color: '#ffffff', size: .04, t0: sim.t,
+    upd(p) { root.position.set(p.gx - 2.5, 0, 4 - p.gy); g.position.y = .03 + Math.abs(Math.sin((sim.t - p.t0) * 3)) * .06; g.rotation.y = (sim.t - p.t0) * 1.2; } };
+  b.upd(b); sim.proj.push(b);
+  burstAt(b.gx, b.gy, .4, '#ffe9a8', 10, { glow: true, spd: 1, up: 1.2 });
+}
+function feironIngFor(u) {
+  if (!sim.proj.length) return null;
+  for (const p of sim.proj) if (p.ingr && !p.done && p.team === u.team) return p;
+  return null;
+}
+// al lanzar un básico con un ingrediente: sal (+10 % durante 3 s), patata o pimentón (marcan el siguiente golpe a ese rival)
+function feironBasic(u, t) {
+  if (u.sneeze) { u.sneeze = false; u.cd += .5; floatText(u, '¡Achís!', 'sup'); }   // estornudo del pimentón: esta recarga tarda 0,5 s más
+  if (u.saltT > 0) u.saltB = sim.t + 1.5;
+  if (t && (u.potato || u.pepper)) { t.pendHit = { src: u, potato: u.potato, pepper: u.pepper, until: sim.t + 2 }; u.potato = u.pepper = false; }
+}
+function feironHitFx(t) {
+  const h = t.pendHit; t.pendHit = null; if (h.until < sim.t) return;
+  if (h.potato) { t.stun = Math.max(t.stun || 0, 2); t.stunKind = 'para'; floatText(t, '¡Paralizado!', 'sup'); burstAt(t.gx, t.gy, .6, '#e0b060', 10, { spd: 1.2, up: 1.4 }); }
+  if (h.pepper) { t.sneeze = true; burstAt(t.gx, t.gy, .8, '#e8402e', 10, { spd: 1, up: 1, g: 1 }); }
 }
 // globo de Dirk ★3: flota sobre una casilla al azar (no la ocupa). Es un «proyectil libre» que no se mueve: se limpia solo al acabar la ronda.
 function dirkTick(dt) {
@@ -5333,7 +5449,7 @@ function istianSuper(u, A, L) {
 }
 function rixUpdate(u, dt) {
   const R = u.rx || (u.rx = { st: 'ready', t: 0, bone: null });
-  if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (R.st === 'charge') rixArrive(u); } return; }
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (R.st === 'charge') rixArrive(u); } return; }
   if (R.st === 'wait') { R.t -= dt; if (R.t <= 0) rixCharge(u); return; }
   if (R.st !== 'ready') return;
   const P = u.level, A = u.atk;
@@ -5395,6 +5511,8 @@ function rixArrive(u) {
 function damage(t, amt, source, kind = '') {
   if (!t.alive) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }
+  if (source && source.saltB > sim.t && kind !== 'big') amt *= 1.1;   // sal de Feirón: +10 % de daño de los básicos
+  if (t.pendHit && t.pendHit.src === source) feironHitFx(t);
   if (source && source.type === 'orion' && amt % 1) { const x = amt + (source.dmgFr || 0); amt = Math.floor(x); source.dmgFr = x - amt; }   // decimales de Orión (5,5 a ★2): se acumulan
   else amt = Math.round(amt * (source && source.dmgK || 1));
   if (!Number.isFinite(amt)) return;   // por si algún cálculo sale mal: nunca vida NaN   // sombras de Blob: un % del daño del original (súper y habilidades incluidas)
@@ -5427,7 +5545,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
