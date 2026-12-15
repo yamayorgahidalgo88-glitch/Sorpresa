@@ -47,6 +47,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Niveles: N1 Desbloquea el súper. | N2 Cada 5º puñetazo (puño verde) hace 90. | N3 El súper quema al rival con menos vida 4 s (30/s).
 - Antes: vida 650, básico 55 (≈75 en N2), súper puñetazo 75 trayendo al rival, N3 −10 % vida.
 
+- Modelo (2026-12-15): robot alienígena 3D del usuario (aly_anim.glb; tools/blender/aly_rig.py + aly_anim.py, pesos suavizados). Clips: attack (derecha) / attack2 (izquierda), super con portal 3D aly_portal.glb (tools/blender/aly_portal.py, 9 capas). El modelo antiguo (buildGloop, gloop.glb) borrado.
 ## Mory — coste 4, vida 850, valoración: Normal
 - Básico: daño 70, alcance 4 casillas hacia delante en línea recta (sin diagonal), recarga 1.5 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes

@@ -734,108 +734,6 @@ function buildOsko() {
 /* =====================================================================
    GLOOP — alienígena en traje robot
    ===================================================================== */
-function buildGloop() {
-  const b = new Blueprint();
-  b.group('all', 'root').group('legL', 'all', [0.15, 0.36, 0]).group('legR', 'all', [-0.15, 0.36, 0])
-    .group('torso', 'all', [0, 0.36, 0]).group('head', 'torso', [0, 0.84, 0]).group('blob', 'head', [0, 0.86, 0])
-    .group('armL', 'torso', [0.38, 0.7, 0]).group('armR', 'torso', [-0.38, 0.7, 0]);
-  const hex = (r, h, r2 = r) => { const g = cyl(r, h, 8, r2); g.rotateY(PI / 8); return g; };
-  for (const s of [1, -1]) {
-    const L = s > 0 ? 'legL' : 'legR', A = s > 0 ? 'armL' : 'armR';
-    b.add(L, 'dark', hex(0.1, 0.2), { local: true, p: [0, -0.1, 0], flat: true });
-    b.add(L, 'grey', RB(0.2, 0.09, 0.2, 0.025), { local: true, p: [0, -0.05, 0.015], flat: true });
-    for (const k of [-1, 1]) b.add(L, 'neon', RB(0.028, 0.085, 0.02, 0.008), { local: true, p: [k * 0.035, -0.15, 0.098] });
-    b.add(L, 'dark', RB(0.22, 0.13, 0.32, 0.045), { local: true, p: [0, -0.26, 0.05] });
-    b.add(L, 'grey', RB(0.225, 0.085, 0.12, 0.03), { local: true, p: [0, -0.265, 0.165], flat: true });
-    b.add(L, 'neon', RB(0.235, 0.035, 0.335, 0.014), { local: true, p: [0, -0.335, 0.05] });
-    b.sprite('sole' + (s > 0 ? 'L' : 'R'), L, [0, -0.33, 0.1], 0xa8ff20, 0.5, 0.2, 0.35, true);
-    // hombrera, brazo, guantelete y puño
-    b.add('torso', 'grey', RB(0.19, 0.15, 0.22, 0.04), { p: [s * 0.385, 0.72, 0], r: [0, 0, s * -0.25], flat: true });
-    b.add(A, 'dark', hex(0.068, 0.15), { local: true, p: [s * 0.03, -0.12, 0], flat: true });
-    b.add(A, 'grey', RB(0.19, 0.1, 0.19, 0.03), { local: true, p: [s * 0.045, -0.22, 0.02], flat: true });
-    b.add(A, 'neon', RB(0.1, 0.022, 0.02, 0.008), { local: true, p: [s * 0.045, -0.22, 0.118] });
-    b.add(A, 'dark', RB(0.24, 0.2, 0.24, 0.06), { local: true, p: [s * 0.05, -0.35, 0.03] });
-    b.add(A, 'dark', RB(0.07, 0.1, 0.1, 0.03), { local: true, p: [s * 0.05 - s * 0.13, -0.34, 0.09] });
-    for (const k of [-1, 0, 1]) b.add(A, 'neon', RB(0.036, 0.085, 0.02, 0.01), { local: true, p: [s * 0.05 + k * 0.06, -0.35, 0.152] });
-    b.sprite('fist' + (s > 0 ? 'L' : 'R'), A, [s * 0.05, -0.35, 0.12], 0xa8ff20, 0.45, 0.45, 0.25, true);
-    // luces laterales del collar
-    b.add('torso', 'grey', cyl(0.07, 0.05, 16), { p: [s * 0.305, 0.83, 0.17], q: EUL(PI / 2, 0, s * -1.05, 'YXZ') });
-    b.add('torso', 'neon', cyl(0.048, 0.056, 16), { p: [s * 0.308, 0.83, 0.173], q: EUL(PI / 2, 0, s * -1.05, 'YXZ') });
-    b.sprite('lamp' + (s > 0 ? 'L' : 'R'), 'torso', [s * 0.34, 0.83, 0.21], 0xa8ff20, 0.3, 0.3, 0.55);
-  }
-  // cadera, torso y pecho
-  b.add('torso', 'dark', RB(0.4, 0.15, 0.3, 0.05), { p: [0, 0.4, 0] });
-  b.add('torso', 'grey', RB(0.42, 0.06, 0.31, 0.02), { p: [0, 0.45, 0], flat: true });
-  b.add('torso', 'dark', hex(0.23, 0.26, 0.29), { p: [0, 0.58, 0], flat: true });
-  const trap = (w1, w2, h) => { const S = new THREE.Shape(); S.moveTo(-w1 / 2, h / 2); S.lineTo(w1 / 2, h / 2); S.lineTo(w2 / 2, -h / 2); S.lineTo(-w2 / 2, -h / 2); S.closePath(); return new THREE.ExtrudeGeometry(S, { depth: 0.02, bevelEnabled: false }); };
-  b.add('torso', 'neon', trap(0.2, 0.13, 0.085), { p: [0, 0.6, 0.262], r: [0.1, 0, 0] });
-  b.add('torso', 'neon', RB(0.16, 0.022, 0.02, 0.008), { p: [0, 0.525, 0.25] });
-  b.add('torso', 'neon', RB(0.12, 0.02, 0.02, 0.008), { p: [0, 0.49, 0.24] });
-  for (const s of [1, -1]) b.add('torso', 'neon', RB(0.022, 0.07, 0.02, 0.008), { p: [s * 0.17, 0.4, 0.152] });
-  b.sprite('belly', 'torso', [0, 0.58, 0.3], 0xa8ff20, 0.45, 0.3, 0.3);
-  // collar ancho con emblema pentagonal
-  b.add('torso', 'grey', hex(0.3, 0.07, 0.385), { p: [0, 0.745, 0], flat: true });
-  b.add('torso', 'grey', hex(0.385, 0.085, 0.36), { p: [0, 0.82, 0], flat: true });
-  b.add('torso', 'greyDark', hex(0.3, 0.03), { p: [0, 0.862, 0], flat: true });
-  const pent = new THREE.Shape(); pent.moveTo(-0.1, 0.075); pent.lineTo(0.1, 0.075); pent.lineTo(0.115, -0.01); pent.lineTo(0, -0.1); pent.lineTo(-0.115, -0.01); pent.closePath();
-  b.add('torso', 'grey', new THREE.ExtrudeGeometry(pent, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 1 }), { p: [0, 0.775, 0.315], r: [-0.18, 0, 0], flat: true });
-  [[0.805, 0.13], [0.775, 0.1], [0.745, 0.065]].forEach(([y, wd], i) => b.add('torso', 'neon', RB(wd, 0.02, 0.02, 0.008), { p: [0, y, 0.385 - i * 0.006] }));
-  // cúpula con la criatura de slime
-  b.add('head', 'grey', torus(0.262, 0.03, PI * 2, 32), { p: [0, 0.875, 0], r: [PI / 2, 0, 0] });
-  b.add('blob', 'slime', lathe([[0.001, 1.275], [0.07, 1.265], [0.115, 1.215], [0.13, 1.13], [0.135, 1.04], [0.17, 0.96], [0.225, 0.91], [0.235, 0.87]], 28));
-  for (const s of [1, -1]) { b.add('blob', 'eyeRim', SPH, { p: [s * 0.05, 1.16, 0.122], s: [0.034, 0.05, 0.014] }); b.add('blob', 'eyeY', SPH, { p: [s * 0.05, 1.16, 0.13], s: [0.024, 0.038, 0.012] }); }
-  [[0.13, 1.2, 0.1, 0.022], [-0.15, 1.06, 0.1, 0.018], [0.16, 1.0, -0.05, 0.026], [-0.1, 1.3, 0.05, 0.014], [0.05, 1.36, -0.05, 0.018]].forEach(([x, y, z, r]) => b.add('head', 'bubble', SPH, { p: [x, y, z], s: r }));
-  b.add('head', 'glass', SPH, { p: [0, 1.1, 0], s: [0.265, 0.36, 0.265] });
-  b.sprite('dome', 'head', [0, 1.12, 0.1], 0x9dff2a, 0.8, 0.95, 0.25);
-  b.mats = {
-    dark: std(0x26262b, { roughness: 0.5 }), grey: std(0x7c787f, { roughness: 0.4, metalness: 0.3 }), greyDark: std(0x4b484f, { roughness: 0.5, metalness: 0.3 }), neon: basic(0xb8ff30),
-    slime: std(0xbdff40, { roughness: 0.3, emissive: 0x5aa00a, side: THREE.DoubleSide }), eyeY: basic(0xffffe6), eyeRim: basic(0x5f9a08), bubble: basic(0xe2ffa0),
-    glass: () => new THREE.MeshStandardMaterial({ color: 0x9dff3a, transparent: true, opacity: 0.34, roughness: 0.08, emissive: 0x2f6600, depthWrite: false }),
-  };
-  b.noShadow = ['glass'];
-  b.height = 1.6; b.modelScale = 0.86; b.durations = { attack: 0.48, super: 0.85 };
-  b.animate = (rig, t, st) => {
-    const g = rig.g, w = st.walk, sn = Math.sin(rig.walkT * 10);
-    let pR = Math.sin(t * 1.5) * 0.05, pL = 0, twist = 0, lean = 0, bob = Math.abs(sn) * 0.035 * w, hot = 0;
-    let hotL = 0;
-    if (st.atk >= 0) {   // puñetazos alternando puño derecho / izquierdo; el cargado (quinto) brilla en verde
-      const a = st.atk, left = rig.side === 1, k = left ? -1 : 1, pa = kf(a, [[0, 0], [0.22, 0.8], [0.4, -1.7], [0.6, -1.45], [1, 0]]);
-      if (left) pL = pa; else pR = pa;
-      twist = k * kf(a, [[0, 0], [0.22, 0.5], [0.4, -0.55], [1, 0]]); lean = kf(a, [[0, 0], [0.4, 0.28], [1, 0]]);
-      hot = kf(a, [[0.1, 0], [0.4, 1], [0.9, 0]]) * (rig.charged ? 1.7 : 1); if (left) { hotL = hot; hot = 0; }
-    }
-    if (st.sup >= 0) { const a = st.sup; pR = pL = kf(a, [[0, 0], [0.3, 0.7], [0.48, -1.65], [0.8, -1.5], [1, 0]]); lean = kf(a, [[0, 0], [0.3, -0.15], [0.48, 0.4], [1, 0]]); hot = kf(a, [[0, 0], [0.3, 1], [0.8, 1], [1, 0]]) * 1.4; }
-    if (st.cheer > 0) { pR = pL = -2.7 + Math.sin(t * 12) * 0.2; bob += Math.abs(Math.sin(t * 8)) * 0.09; }
-    g.all.position.y = bob;
-    g.legL.rotation.x = sn * 0.6 * w; g.legR.rotation.x = -sn * 0.6 * w;
-    g.torso.rotation.set(lean + w * 0.06, twist, sn * 0.05 * w);
-    g.armR.rotation.set(pR - sn * 0.45 * w, 0, 0); g.armL.rotation.set(pL + sn * 0.45 * w, 0, 0);
-    g.blob.scale.set(1 + Math.sin(t * 2.6) * 0.05, 1 - Math.sin(t * 2.6) * 0.06, 1); g.blob.rotation.y = Math.sin(t * 0.9) * 0.4 - twist;
-    const pulse = 0.5 + 0.5 * Math.sin(t * 3);
-    rig.sp.fistR.material.opacity = 0.15 + 0.1 * pulse + 0.7 * Math.min(1, hot);
-    rig.sp.fistL.material.opacity = 0.15 + 0.1 * pulse + (st.sup >= 0 ? 0.7 * Math.min(1, hot) : 0.7 * Math.min(1, hotL));
-    rig.sp.fistR.scale.setScalar(0.45 + 0.35 * Math.min(1.4, hot)); rig.sp.fistL.scale.setScalar(0.45 + (st.sup >= 0 ? 0.35 * Math.min(1.4, hot) : 0.35 * Math.min(1.4, hotL)));
-    rig.sp.dome.material.opacity = 0.2 + 0.08 * pulse + 0.2 * Math.min(1, hot);
-  };
-  return b.bake();
-}
-
-/* =====================================================================
-   TANKO — pingüino en tanque
-   ===================================================================== */
-let _camo;
-function camoTex() {
-  if (_camo) return _camo;
-  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
-  x.fillStyle = '#d3d6f0'; x.fillRect(0, 0, 256, 256);
-  let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 16; i++) {
-    x.fillStyle = i % 3 ? '#7e88bd' : '#5a6398'; const cx = rnd() * 256, cy = rnd() * 256, r = 22 + rnd() * 22, n = 3 + Math.floor(rnd() * 3), bl = [];
-    for (let k = 0; k < n; k++) bl.push([cx + (rnd() - .5) * r * 1.6, cy + (rnd() - .5) * r * 1.2, r * (0.45 + rnd() * 0.45)]);
-    for (const [ox, oy] of [[0, 0], [256, 0], [-256, 0], [0, 256], [0, -256]]) for (const [bx, by, br] of bl) { x.beginPath(); x.arc(bx + ox, by + oy, br, 0, PI * 2); x.fill(); }
-  }
-  _camo = new THREE.CanvasTexture(c); _camo.colorSpace = THREE.SRGBColorSpace; _camo.wrapS = _camo.wrapT = THREE.RepeatWrapping; _camo.repeat.set(1.5, 1.5); return _camo;
-}
 function buildTanko() {
   const b = new Blueprint();
   b.group('all', 'root').group('hull', 'all', [0, 0.22, 0]).group('turret', 'hull', [0, 0.46, 0]).group('cannon', 'turret', [0, 0.57, 0.28]).group('pingu', 'turret', [0, 0.68, -0.1]);
@@ -1018,13 +916,12 @@ function buildDenton() {
 }
 
 /* ---------------- creación de instancias ---------------- */
-const BUILDERS = { bushi: buildBushi, bolab: buildBolab, ogul: buildOgul, rogue: buildRogue, osko: buildOsko, gloop: buildGloop, tanko: buildTanko, denton: buildDenton }, BP = {};
+const BUILDERS = { bushi: buildBushi, bolab: buildBolab, ogul: buildOgul, rogue: buildRogue, osko: buildOsko, tanko: buildTanko, denton: buildDenton }, BP = {};
 /* ---------------- modelos escaneados de las láminas (.glb) ---------------- */
 // Malla generada a partir de las vistas del diseño y pintada con ellas. Son de una pieza:
 // se animan moviendo, inclinando y deformando el cuerpo entero.
 const GLB = {
   rogue: { h: 1.28, style: 'biped', dur: { attack: 0.5, super: 0.85 } },
-  gloop: { h: 1.34, style: 'biped', dur: { attack: 0.48, super: 0.85 } },
   tanko: { h: 1.02, style: 'tank', dur: { attack: 0.55, super: 0.9 } },
   denton: { h: 1.32, style: 'cart', dur: { attack: 0.55, super: 0.8 } },
   pomona: { h: 1.3, style: 'biped', dur: { attack: 0.5, super: 0.9 } },
@@ -1097,7 +994,7 @@ function createStatic(type) {
 }
 /* ---------------- modelos con esqueleto y animaciones (Meshy + Blender) ---------------- */
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
-const SKIN = { nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
+const SKIN = { gloop: { file: 'aly_anim', h: 1.3 }, nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3 }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
 const _skin = {};
 const loadSkin = type => _skin[type] || (_skin[type] = new Promise((res, rej) => _loader.load(`assets/models/${SKIN[type].file}.glb`, res, undefined, e => { delete _skin[type]; rej(e); })));   // si falla, la próxima vez se reintenta
 const _grayTex = new Map();
@@ -1416,6 +1313,32 @@ export function createOrb(size) {
         const me = new THREE.Mesh(o.geometry, m); me.name = nm; me.renderOrder = ORB_ADD[nm] || 0; me.scale.setScalar(size); mats.push(m); parts.push(me); g.add(me); }); })
     .catch(e => console.error('bola', e));
   g.userData.tick = t => { for (const p of parts) { p.rotation.z = -t * ORB_SPIN[p.name]; if (p.name === 'halo') p.scale.setScalar(size * (1 + Math.sin(t * 9) * .06)); } };
+  g.userData.dispose = () => mats.forEach(m => m.dispose());
+  return g;
+}
+/* Portal de abducción de Aly (aly_portal.glb, por capas hechas en Blender: tools/blender/aly_portal.py). Se tumba en el suelo.
+   g.userData.tick(t, open) lo anima: open 0..1 abre/cierra (escala del aro, haz que sube, remolino que gira). */
+let _portal = null;
+const PORTAL_ADD = { runes: 3, vortex: 2, beam: 5, halo: 1, motes: 6 }, PORTAL_SPIN = { ring: .5, bolts: .5, runes: -1.4, vortex: 3.2, core: 0, beam: .6, halo: 0, shards: .7, motes: -1.1 };
+export function createPortal(size) {
+  const g = new THREE.Group(), flat = new THREE.Group(), mats = [], parts = []; flat.rotation.x = -Math.PI / 2; g.add(flat);
+  (_portal || (_portal = new Promise((res, rej) => _loader.load('assets/models/aly_portal.glb', r => res(r.scene), undefined, rej))))
+    .then(sc => { sc.traverse(o => { if (!o.isMesh) return; let nm = o.name; for (let p = o; p; p = p.parent) if (PORTAL_SPIN[p.name] !== undefined) { nm = p.name; break; }
+        const add = !!PORTAL_ADD[nm], m = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: add, depthWrite: !add, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending });
+        const me = new THREE.Mesh(o.geometry, m); me.name = nm; me.renderOrder = PORTAL_ADD[nm] || 0; me.scale.setScalar(size); mats.push(m); parts.push(me); flat.add(me); }); })
+    .catch(e => console.error('portal', e));
+  g.userData.tick = (t, open = 1) => {
+    const o = Math.max(.001, open), e = 1 - Math.pow(1 - Math.min(1, o), 3);
+    for (const p of parts) {
+      p.rotation.z = t * PORTAL_SPIN[p.name];
+      const n = p.name;
+      if (n === 'beam') p.scale.set(size * e, size * e, size * Math.max(.001, Math.min(1, o * 1.4 - .2)));
+      else if (n === 'motes') { p.scale.set(size * e, size * e, size * (1 + (t * .8) % .4)); p.position.z = ((t * .9) % .5) * size; }
+      else if (n === 'shards') { p.scale.setScalar(size * e); p.position.z = Math.sin(t * 3) * .05 * size; }
+      else if (n === 'halo') p.scale.setScalar(size * e * (1 + Math.sin(t * 10) * .05));
+      else p.scale.setScalar(size * e);
+    }
+  };
   g.userData.dispose = () => mats.forEach(m => m.dispose());
   return g;
 }

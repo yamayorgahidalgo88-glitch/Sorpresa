@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createOrb, createBat, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261214k';
-import { FICHA } from './fichas.js?v=20261214k';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261214k';
+import { createCharacter, createProp, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261215a';
+import { FICHA } from './fichas.js?v=20261215a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261215a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -35,7 +35,7 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   gloop: { name: 'Aly', cost: 4, role: 'Asesino', color: '#7fbf1f', hp: 800, atk: 75, range: 1, as: 1.0, ms: 0.65, abil: 'super', charge: 5, sheet: true,
     atkName: 'Puñetazo radiactivo', atkDesc: 'golpea con el puño al enemigo de la casilla de al lado (arriba, abajo, izquierda o derecha), alternando los dos puños. Daño medio-alto.',
-    abilName: 'Abducción', desc: 'Súper (se carga con 5 básicos): se teletransporta junto al rival con menos vida (en una casilla libre de alrededor; si no hay ninguna, empuja a quien la ocupe). Allí se marca un halo de luz verde de 1 casilla de radio que, en 0,5 segundos, hace daño medio a todos los rivales dentro.',
+    abilName: 'Abducción', desc: 'Súper (se carga con 5 básicos): se hunde en un portal y sale por otro junto al rival con menos vida (en una casilla libre de alrededor; si no hay ninguna, empuja a quien la ocupe). Allí se marca un halo de luz verde de 1 casilla de radio que, en 0,5 segundos, hace daño medio a todos los rivales dentro.',
     lv: ['Desbloquea el súper: Abducción, con halo de luz verde que hace daño en 1 casilla de radio.', 'Cada quinto puñetazo se carga (el puño se pone verde) y hace daño alto.', 'El súper además quema al rival con menos vida durante 4 segundos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   tanko: { name: 'Mory', cost: 4, role: 'Artillero', color: '#7d86c8', hp: 850, atk: 70, range: 4, fwd: true, as: 1.5, ms: 0.9, abil: 'clash', sheet: true,
@@ -4296,7 +4296,7 @@ function attack(u, t) {
   if (u.type === 'umbra') return umbraAtk(u, t);
   if (u.range <= 1 || u.def.melee) {
     u.lunge = .42; u.lungeAmp = 0;
-    if (u.type === 'gloop') { u.punchN = (u.punchN || 0) + 1; u.charged = u.level >= 2 && u.punchN % 5 === 0; u.rig.side = u.punchN % 2; u.rig.charged = u.charged; if (u.charged) { floatText(u, '¡Puño cargado!', 'sup'); burstAt(u.gx, u.gy, .6, '#b6ff2e', 10, { spd: 1.4, up: 1.6, glow: true }); } }
+    if (u.type === 'gloop') { u.punchN = (u.punchN || 0) + 1; u.charged = u.level >= 2 && u.punchN % 5 === 0; u.rig.side = u.punchN % 2; u.rig.charged = u.charged; u.rig.play(u.rig.side ? 'attack2' : 'attack'); if (u.charged) { floatText(u, '¡Puño cargado!', 'sup'); burstAt(u.gx, u.gy, .6, '#b6ff2e', 10, { spd: 1.4, up: 1.6, glow: true }); } }
     if (u.type === 'peipo') { sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: .14 })); schedule(.16, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: .14, flip: 1 })); }
     if (u.type === 'cromwan') { sfx.slash(); schedule(.2, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,200,80', dur: .2 })); }
     if (u.type === 'bushi') { sfx.slash(); schedule(.15, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '93,255,176', dur: .24 })); }
@@ -4355,17 +4355,17 @@ function doSuper(u, t, cp = null) {
       sfx.boom();
     });
   } else if (T === 'gloop') {
-    // Abducción: se teletransporta junto al rival con menos vida y marca un halo verde (1 casilla de radio) que en 0,5 s hace daño
+    // Abducción, paso a paso: (1) se abre un portal 3D a sus pies y Aly se hunde en él; (2) a los 0,35 s sale por otro portal
+    // junto al rival con menos vida; (3) marca un halo verde de 1 casilla de radio que a los 0,5 s hace daño.
     const v = enemiesOf(u).sort((a, b) => a.hp - b.hp || a.id - b.id)[0] || t; if (!v) return;
-    const portal = (gx, gy, s = 1, dur = .9) => { vfx({ kind: 'portal', gx, gy, color: '182,255,46', dur, s }); burstAt(gx, gy, .5, '#b6ff2e', 18, { spd: 2.2, up: 1.5, glow: true }); };
     const inb = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS;
     const around = (c, r) => { const o = []; for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) if ((dc || dr) && inb(c + dc, r + dr)) o.push({ c: c + dc, r: r + dr }); return o; };
     const place = (w, c, r) => { w.move = null; setOcc(w, c, r); w.c = c; w.r = r; w.gx = c + .5; w.gy = r + .5; w.pop = .0001; };
-    const vc = v.c, vr = v.r;
+    const vc = v.c, vr = v.r, WARP = .35;
+    let dest = null;
     if (cheb(u, v) > 1) {   // si ya está pegada al rival, no se mueve
       const nb = around(vc, vr), dist = o => Math.max(Math.abs(o.c - u.c), Math.abs(o.r - u.r));
-      const free = nb.filter(o => !occ.has(key(o.c, o.r))).sort((a, b) => dist(a) - dist(b));
-      let dest = free[0];
+      dest = nb.filter(o => !occ.has(key(o.c, o.r))).sort((a, b) => dist(a) - dist(b))[0];
       if (!dest) {   // ninguna libre: aparece en una de las de alrededor y empuja a quien esté allí a un lado o hacia atrás
         for (const o of nb.filter(o => occ.get(key(o.c, o.r)) !== u).sort((a, b) => dist(a) - dist(b))) {
           const w = occ.get(key(o.c, o.r)); if (!w) continue;
@@ -4373,12 +4373,23 @@ function doSuper(u, t, cp = null) {
           if (away) { place(w, away.c, away.r); floatText(w, '¡Empujado!', 'sup'); dest = o; break; }
         }
       }
-      if (dest) { portal(u.gx, u.gy, .8, .6); vfx({ kind: 'link', gx: u.gx, gy: u.gy, bx: dest.c + .5, by: dest.r + .5, color: '182,255,46', dur: .35 }); place(u, dest.c, dest.r); portal(u.gx, u.gy, .8, .6); }
     }
-    u.faceT = v; u.lunge = .5; u.lungeAmp = .1;
-    portal(vc + .5, vr + .5, 1.7, .8);   // halo de luz verde: se va marcando y en 0,5 s hace el daño
+    alyPortal(u.gx, u.gy, dest ? .62 : .9);   // portal de salida (si no se mueve, es el de llegada)
+    if (dest) {
+      const ox = u.gx, oy = u.gy; u.move = null; setOcc(u, dest.c, dest.r); u.c = dest.c; u.r = dest.r;   // la casilla ya es suya
+      u.warp = { t: 0, at: WARP, ox, oy }; u.root = Math.max(u.root || 0, WARP + .3); u.cd = Math.max(u.cd, WARP + .2);
+      schedule(WARP - .08, () => { if (u.alive) alyPortal(dest.c + .5, dest.r + .5, .62); });
+      vfx({ kind: 'link', gx: ox, gy: oy, bx: dest.c + .5, by: dest.r + .5, color: '182,255,46', dur: WARP });
+    }
+    const t0 = dest ? WARP : .1;
+    schedule(t0, () => {
+      if (!u.alive) return;
+      u.faceT = v; u.lunge = .5; u.lungeAmp = .1;
+      vfx({ kind: 'portal', gx: vc + .5, gy: vr + .5, color: '182,255,46', dur: .8, s: 1.7 });   // halo de luz verde: se va marcando
+      burstAt(vc + .5, vr + .5, .5, '#b6ff2e', 18, { spd: 2.2, up: 1.5, glow: true });
+    });
     const dmg = 60 * A / 75;
-    schedule(.5, () => {
+    schedule(t0 + .5, () => {
       if (!u.alive) return;
       let any = false;
       for (const w of enemiesOf(u)) if (Math.max(Math.abs(w.c - vc), Math.abs(w.r - vr)) <= 1) { damage(w, dmg, u, 'big'); any = true; burstAt(w.gx, w.gy, .5, '#b6ff2e', 12, { spd: 2.2, up: 1.8, glow: true }); }
@@ -4502,6 +4513,18 @@ function dunoZip(u, t) {
         if (n >= 4) dunoChain(u, t);
       } });
   });
+}
+// ALY: portal 3D de abducción (aly_portal.glb) tumbado en una casilla: se abre, gira y se cierra solo
+function alyPortal(gx, gy, size = .62, life = .95) {
+  const mesh = createPortal(size); mesh.position.set(gx - 2.5, .02, 4 - gy); B3.scene.add(mesh);
+  burstAt(gx, gy, .2, '#c6ff2e', 16, { spd: 1.6, up: 2.4, glow: true });
+  sim.proj.push({ free: true, kind: 'alyPortal', mesh, color: '#c6ff2e', size: .05, x: gx, y: gy, h: .1, tt: 0, quiet: true,
+    upd(p, dt) {
+      p.tt += dt; const open = p.tt < .2 ? p.tt / .2 : p.tt > life - .25 ? Math.max(0, (life - p.tt) / .25) : 1;
+      mesh.userData.tick(p.tt, open);
+      if (Math.random() < .5) burstAt(gx + rand(-.3, .3), gy + rand(-.3, .3), .05, Math.random() < .5 ? '#c6ff2e' : '#f2ffc0', 1, { spd: .1, up: 1.6, g: 0, life: .5, size: .05 });
+      if (p.tt >= life) { p.done = true; dropMesh(p); }
+    } });
 }
 // NELU: flor de loto que flota hasta el rival (65); al golpear, 4 pétalos a sus diagonales (1 casilla): 30 de daño a rivales / +30 a aliados.
 // ★3: cada pétalo que choca con alguien suelta otros 4 en vertical y horizontal desde esa casilla.
@@ -5679,6 +5702,11 @@ function updateUnitVisual(u, dt) {
     const t = Math.min(1, u.move.t), e = u.move.dur ? 1 - Math.pow(1 - t, 2) : t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     u.gx = u.move.fc + .5 + (u.move.c - u.move.fc) * e; u.gy = u.move.fr + .5 + (u.move.r - u.move.fr) * e;
   } else if (u.dying <= 0) { const k = Math.min(1, dt * 14); u.gx += (u.c + .5 - u.gx) * k; u.gy += (u.r + .5 - u.gy) * k; }
+  if (u.warp) {   // ALY: se hunde en el portal de salida y sale por el de llegada
+    const w = u.warp; w.t += dt;
+    if (w.t < w.at) { u.gx = w.ox; u.gy = w.oy; const k = clamp((w.t - .12) / (w.at - .12), 0, 1); lift -= k * k * 1.5; }
+    else { const k = clamp((w.t - w.at) / .3, 0, 1); lift -= (1 - k) * (1 - k) * 1.5; lift += Math.sin(k * Math.PI) * .25; if (k >= 1) u.warp = null; }
+  }
   if (u.air > 0) { u.air -= dt; const k = 1 - Math.max(0, u.air) / .7; lift += Math.sin(k * Math.PI) * 1.3; }
   u.lx = u.ly = 0;
   if (u.lunge > 0) {
