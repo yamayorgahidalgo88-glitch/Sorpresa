@@ -17,7 +17,7 @@
 - `../entregables/umbra_bola.png` — primer plano de la bola de sombra de Umbra
 - `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
 - `../entregables/migrar_a_supabase.md` — pasos para pasar el almacén de Blob a Supabase
-- `proyectos/pulpo_pendiente.md` — personaje nuevo pulpo a la gallega: modelos guardados (pulpo y cazuela cerrada), sin hacer
+- `proyectos/pulpo_pendiente.md` — personaje nuevo Feirón (pulpo a la gallega): modelos guardados (pulpo y cazuela cerrada), sin hacer
 - `../entregables/pulpo_y_cazuela.png` — vista del pulpo y la cazuela cerrada repintada
 - `proyectos/barwinn_pendiente.md` — ficha original de Barwinn (ya creado el 2026-12-12)
 - `../entregables/caja_personaje_nuevo.png` — capturas de la caja de juguete del personaje nuevo (dorso, giro, Dirk, Crowan)
