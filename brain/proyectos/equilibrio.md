@@ -1,0 +1,7 @@
+# Equilibrio (simulación 2026-12-16, ★2, nivel de carta 1)
+Herramienta: tools/torneo.js (duelos 1v1 todos contra todos y equipos de 4 al azar con el mismo coste total, 12-14) + tools/torneo_resumen.py.
+- Media nuevos vs antiguos por coste ≈ 50 % en equipos: los antiguos NO van por detrás en fuerza; el problema son casos sueltos.
+- Demasiado fuertes (equipos/duelos): Barwinn 70/83 %, Duno 70/94, Barny 69/33, Sevora 72/94, Clomny 62/100, Kairo 61/92, Jaspe 66/70.
+- Demasiado débiles: Wyrex 19/0 %, Paira 33/66, Feirón 34/39, Nelu 40/16, Pomona 39/22, Intian 40/55, Fix 40/9, Bushi 40/30.
+- Sevora: las notas decían recarga 1,2 s, pero en el código está en 1 s.
+- Pendiente: que el usuario elija qué ajustes aplicar (propuestas en el chat del 2026-12-16).

@@ -22,6 +22,7 @@
 - `proyectos/barwinn_pendiente.md` — ficha original de Barwinn (ya creado el 2026-12-12)
 - `../entregables/caja_personaje_nuevo.png` — capturas de la caja de juguete del personaje nuevo (dorso, giro, Dirk, Crowan)
 - `../entregables/caja_todos_personajes.png` — los 27 personajes encajados en la caja (giro rápido, sin plástico 3D ni brillo)
+- `proyectos/equilibrio.md` — resultado del torneo simulado (fuertes/débiles) y herramienta tools/torneo.js
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen
