@@ -238,3 +238,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper (6 básicos) «A la olla»: se esconde 2 s en la olla cerrada (no se mueve ni ataca; recibe un 5 % menos de daño; puede morir). Si sigue vivo, se cura 100 (★2: 150), sale con el clip emerge y salpica agua hirviendo en las 8 casillas de alrededor: quemadura 25/s durante 3 s.
 - ★3: al empezar la ronda y luego cada 7 s un ingrediente (sal, patata o pimentón) en una casilla libre al azar de tu lado del campo, uno a la vez. Solo sus aliados lo recogen al pisarlo; van a por él si está más cerca que su rival más cercano. Sal: +10 % de daño de los básicos 3 s. Patata: el siguiente básico paraliza 2 s. Pimentón: el siguiente básico hace estornudar al rival (su siguiente recarga +0,5 s).
 - Notas: clave 'feiron'. Pulpo a la gallega monstruoso sobre un hornillo con ruedas (las ruedas giran al andar). Trío La Brigada del Fogón (Peipo, Feirón; maestría de trío «Menú del día: tú»). Maestría «Ocho brazos, cero piedad». Modelos feiron_anim.glb (tools/blender/feiron_rig.py + feiron_anim.py, fuente tools/fuentes/pulpo/pulpo.glb) y feiron_olla.glb (olla cerrada, misma escala del hornillo). Ingredientes hechos con primitivas de three.js.
+
+## Batisko — PENDIENTE (2026-12-16)
+- Científico de cuevas obsesionado con minerales; explora lagos subterráneos en su robot acuático (batiscafo con cristales morados). Imagen del usuario en Drive.
+- Trío Los de las Profundidades (completa el trío con Jaspe y Barny; aún no hay maestría de trío). Stats y básicos: los dará el usuario.

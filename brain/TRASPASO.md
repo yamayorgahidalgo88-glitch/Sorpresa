@@ -56,4 +56,5 @@
   - Problema 1: no vuelve a atacar hasta que vuelve el hueso.
   - Problema 2: el reno tarda en salir.
   - Subir sus números ya no sirve.
+- Batisko (nuevo, trío Profundidades): esperar stats; proponer maestría propia y de trío.
 - Resto de pendientes: `brain/pendientes.md`. Decisiones históricas: `brain/decisiones.md` (largo; buscar con grep).
