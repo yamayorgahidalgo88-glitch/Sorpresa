@@ -23,6 +23,11 @@ for x in du:
     me='p' if x['a']==c else 'e'; opp=x['b'] if me=='p' else x['a']; o.setdefault(opp,0); o[opp]+= x['w']==me
 dw=sum(v for v in o.values()); 
 print(f"{c}: EQUIPOS {100*w/max(1,n):.1f} % ({n} partidas) · DUELOS {100*dw/max(1,len(du)):.1f} % ({len(du)}) · empata/pierde con: {', '.join(sorted(k for k,v in o.items() if v<2))}")
+sup=0
+for f in glob.glob(d+"/*.log"):
+    for l in open(f):
+        if l.startswith("SUPERS"): sup+=json.loads(l[7:]).get(c,0)
+print(f"Súpers usados por {c}: {sup} en {n+len(du)} partidas")
 print("Referencia: lo normal en equipos es 50-55 %; por encima de 60 % es fuerte.")
 PY
 cat $D/resumen.txt

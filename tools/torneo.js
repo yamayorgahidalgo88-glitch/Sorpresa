@@ -37,4 +37,4 @@ if(mode==='duel'){
   for(let i=0;i<+N;i++){ let A=pickTeam();while(process.env.FORCE&&!A.includes(process.env.FORCE))A=pickTeam();let B; /* FORCE=<pj>: siempre en el equipo A */ const ca=A.reduce((s,x)=>s+costs[x],0); for(;;){B=pickTeam();if(B.reduce((s,x)=>s+costs[x],0)===ca&&!B.some(x=>A.includes(x)))break;}
     const r=await battle(place(A,0),place(B,1)); res.push({A,B,...r}); if(i%10==0)fs.writeFileSync(out,JSON.stringify(res)); }
 }
-fs.writeFileSync(out,JSON.stringify(res));console.log('hechas',res.length,'s',((Date.now()-t0)/1000).toFixed(0),'errores',errs.slice(0,3));await b.close();})();
+fs.writeFileSync(out,JSON.stringify(res));console.log('SUPERS',JSON.stringify(await p.evaluate(()=>window.__supN||{})));console.log('hechas',res.length,'s',((Date.now()-t0)/1000).toFixed(0),'errores',errs.slice(0,3));await b.close();})();

@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216p';
-import { FICHA } from './fichas.js?v=20261216p';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216p';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216q';
+import { FICHA } from './fichas.js?v=20261216q';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216q';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -165,6 +165,10 @@ const CHARS = {
     abilName: 'Vuelo del sinsajo', desc: 'Súper (se carga con 5 básicos): serpiente y plumas salen en la misma línea hasta 3 casillas, con la serpiente 1 casilla por delante. La serpiente aturde 2 s al primero que toca; las plumas atraviesan a todos: blanca 50 de daño (cura a los aliados), negra 75. Habilidad «Muda de piel»: una vez por ronda, al bajar del 30 % de vida deja la piel como señuelo 1,5 s; en ese tiempo no la pueden atacar ni ataca y se cura un 10 % de su vida máxima.',
     lv: ['Desbloquea el súper: Vuelo del sinsajo.', 'La muda de piel la deja como mínimo al 50 % de su vida máxima.', 'El súper lanza además una pluma blanca y una negra por sus dos diagonales delanteras.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  maxer: { name: 'Maxer 2.0', cost: 3, wip: true, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 50, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
+    atkName: 'Disco de rueda', atkDesc: 'lanza uno de los discos de sus brazos con un barrido horizontal al rival a tiro más cercano (hasta 3 casillas, en vertical u horizontal): 50 de daño. Recarga 1 s.',
+    abilName: 'Salida lanzada', desc: 'Súper (se carga con 5 básicos): se transforma en coche y arranca a toda velocidad por su columna hasta el rival más lejano de esa columna, atropellando a todos los rivales del camino (130 de daño a cada uno), y termina detrás del último (si no cabe, a un lado). Si al cargarlo no hay ningún rival en su columna, sigue disparando a quien tenga a tiro y, si no tiene a nadie, corre mucho más rápido a buscar una columna con rivales.',
+    lv: ['Desbloquea el súper: Salida lanzada.', 'Cuanto más lejos, más duele el disco: 100 % a 1 casilla, 120 % a 2 y 145 % a 3.', 'Cada rival atropellado en el súper le da +12 % de daño y de velocidad de ataque durante 4 s (hasta +48 %).'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 5 golpes de Zip al mismo rival, lo paraliza 0,8 segundos. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
@@ -202,7 +206,7 @@ const PROJ = {
 const HIT_COLOR = { bolab: '#ff8a2a', rogue: '#45f5cf', gloop: '#b6ff2e', bushi: '#5dffb0' };
 const VIEW_NAMES = { pose: 'Pose', left: 'Lateral izquierda', right: 'Lateral derecha', iso: 'Isométrica', front: 'Frente', q: '3/4', bq: '3/4 espalda', side: 'Perfil', back: 'Espalda', top: 'Arriba', top2: 'Arriba 2', bottom: 'Abajo', fronttop: 'Abajo frente', frontbottom: 'Abajo frente' };
 const VIEW_ANGLES = { pose: [-25, 12], left: [-90, 6], right: [90, 6], iso: [-35, 30], front: [0, 6], q: [-45, 6], bq: [-135, 6], side: [-90, 6], back: [180, 6], top: [0, 70], top2: [180, 70], bottom: [0, -35], fronttop: [0, -30], frontbottom: [0, -30] };
-const TYPES = Object.keys(CHARS);
+const TYPES = Object.keys(CHARS).filter(k => !CHARS[k].wip);   // wip: personaje en preparación (aún sin modelo/imágenes): no sale en el juego, solo en el torneo
 // TRÍOS: los personajes del mismo trío llevan la franja del nombre (abajo de la carta) del mismo color
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi', 'nelu']],
@@ -696,7 +700,7 @@ const devAccOf = a => !!a && (DEV_CODES.includes(a.code) || DEV_NAMES.includes(d
 const NORMAL_RESET = 'n3';   // modo normal = otra cuenta distinta (código, nombre, perfil y amigos propios)
 const DEV_SAVE_KEY = 'bdb_dev_guardado', NORMAL_SAVE_KEY = 'bdb_normal_guardado';   // subir para reiniciar el «Modo normal» de las cuentas de desarrollo
 function freshProg() {
-  const all = Object.keys(CHARS); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const all = TYPES.slice(); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const picked = all.slice(0, 6);
   return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, tut: 'A', picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
 }
@@ -3437,7 +3441,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3542,6 +3546,7 @@ function updateUnit(u, dt) {
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   // súpers que no necesitan tener al rival a tiro: salen en cuanto se llena la barra, haya o no un rival cerca
   if (INSTANT_SUPER.has(u.type) && u.energy >= 99.9 && u.cd <= .3 && enemiesOf(u).length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, nearestEnemy(u)); return; }
+  if (u.type === 'maxer' && u.energy >= 99.9 && u.cd <= .3 && !u.dashT) { const col = maxerColumn(u); if (col.length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, col[col.length - 1]); return; } }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
   const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || resting;
@@ -3565,12 +3570,12 @@ function updateUnit(u, dt) {
     const near = nearestEnemy(u);
     if (near && inRange(u, near)) t = near;
     if (!t) t = anyInRange(u);   // con alcance: dispara al más cercano que tenga a tiro (y cambia si se le acerca otro)
-    if (!t && !still) s = (near && nextStep(u, near)) || nextStep(u);
+    if (!t && !still) s = (u.type === 'maxer' && u.energy >= 99.9 && maxerAlign(u)) || (near && nextStep(u, near)) || nextStep(u);
   }
   if (t) {
     u.faceT = t; if (melee) u.lock = t; u.flip = 0;
     if (u.type === 'clomny') { if (u.cd <= 0) clomnyThrow(u, t); }
-    else if (u.cd <= 0) { u.cd = u.as + (u.roared > 0 ? 1 : 0); if (u.def.abil === 'super' && u.energy >= 99.9) { u.energy = 0; doSuper(u, t); } else attack(u, t); if (window.__atkHook) window.__atkHook(u, t); }
+    else if (u.cd <= 0) { u.cd = u.as + (u.roared > 0 ? 1 : 0); if (u.def.abil === 'super' && u.energy >= 99.9 && u.type !== 'maxer') { u.energy = 0; doSuper(u, t); } else attack(u, t); if (window.__atkHook) window.__atkHook(u, t); }
   } else {
     if (!s && u.def.fwd && !(u.root > 0)) u.anyDir = true;   // nadie delante: puede disparar hacia atrás
     // nada de pasos raros: no se aleja de su objetivo ni vuelve atrás sin ganar nada; si está bloqueado espera un poco (después sí puede rodear)
@@ -3586,7 +3591,7 @@ function updateUnit(u, dt) {
       u.flip = back ? (u.flip || 0) + 1 : 0;
       if (u.flip >= 2) { u.flip = 0; u.camp = u.team === 'p' ? 1.1 : 1.8; s = null; }
     }
-    if (s) { u.prevStep = { c: u.c, r: u.r }; setOcc(u, s.c, s.r); u.move = { fc: u.c, fr: u.r, c: s.c, r: s.r, t: 0 }; }
+    if (s) { u.prevStep = { c: u.c, r: u.r }; setOcc(u, s.c, s.r); u.move = { fc: u.c, fr: u.r, c: s.c, r: s.r, t: 0 }; if (u.type === 'maxer' && u.energy >= 99.9) u.move.dur = u.ms * .55; }
     const en = enemiesOf(u); if (en.length) u.faceT = en.reduce((a, b) => manh(u, a) <= manh(u, b) ? a : b);
   }
 }
@@ -3885,7 +3890,7 @@ function drawFrozen() {
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
   }
 }
-const basicDmg = u => u.atk * (u.type === 'batisko' ? 1 + .05 * (u.samples || 0) : 1) * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
+const basicDmg = u => u.atk * (u.type === 'maxer' && u.boostT > 0 ? 1 + .12 * u.boostN : 1) * (u.type === 'batisko' ? 1 + .05 * (u.samples || 0) : 1) * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
 // carga del súper por número de básicos / impactos
 function charge(u, n = 1) {
   if (!u.def.charge || !u.alive || u.glow || u.cwT > 0) return;   // Crowan: durante su súper no carga más súper
@@ -4397,6 +4402,7 @@ function attack(u, t) {
   if (u.type === 'feiron') return feironInk(u, t);
   if (u.type === 'batisko') return batiskoTorpedo(u, t);
   if (u.type === 'sise') return siseBasic(u, t);
+  if (u.type === 'maxer') return maxerDisc(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
@@ -4435,7 +4441,7 @@ function aoe(source, c, r, rad, dmg) {
 // cp = súper copiado por Sevora: { type, level, atk, pow }
 const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna']);
 function doSuper(u, t, cp = null) {
-  if (u.team === myTm()) missionEvent('super', 1);
+  if (u.team === myTm()) missionEvent('super', 1); const __s = window.__supN || (window.__supN = {}); __s[cp ? cp.type : u.type] = (__s[cp ? cp.type : u.type] || 0) + 1;   // contador para el torneo
   const T = cp ? cp.type : u.type, L = cp ? cp.level : u.level, P = cp ? cp.pow : 1, A = (cp ? cp.atk : u.atk) * P, D = CHARS[T];
   floatText(u, (cp ? '¡Copia: ' : '¡') + D.abilName + '!', 'sup'); sfx.super(); shake = Math.max(shake, 4); u.rig.play('super');
   if (T !== 'pomona') vfx({ kind: 'pillar', u, color: hexRgb(D.color), dur: .7 });
@@ -4446,6 +4452,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'feiron') return feironPot(u, L, A);
   if (T === 'batisko') return batiskoFlood(u, L, A);
   if (T === 'sise') return siseSuper(u, t, L, A);
+  if (T === 'maxer') return maxerSuper(u, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -4984,7 +4991,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
     floatText(d, '¡Sombra!', 'sup'); vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '130,110,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .5, '#6f6a80', 18, { spd: 2, up: 2 });
@@ -5196,6 +5203,88 @@ function batiskoSample(u) {   // muestra recogida: +5 % de daño por rival elimi
   const C = chestOf(u, .9);
   fx3('fx_cristal', { dur: .7, tick(p, m, k) { m.position.copy(C); m.position.y += k * .35; m.rotation.set(0, p.t * 6, 0); m.scale.setScalar(.2 * Math.sin(Math.min(1, k * 1.4) * Math.PI / 2) * (k > .8 ? (1 - k) / .2 : 1)); } });
   burstAt(u.gx, u.gy, .8, '#c77dff', 12, { glow: true, spd: 1.2, up: 1.6 });
+}
+/* MAXER 2.0 (Circuito Prime): piloto robot que lanza los discos de sus brazos y en el súper se transforma en coche. */
+const MAXER_SUPER = 130, MAXER_DIST = [1, 1, 1.2, 1.45], MAXER_SPEED = 12;
+function maxerColumn(u) {   // rivales en su columna, del más cercano al más lejano (hacia donde haya más lejos)
+  const en = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0) && cellOf(v).c === u.c && cellOf(v).r !== u.r);
+  if (!en.length) return [];
+  const far = en.reduce((a, b) => Math.abs(cellOf(b).r - u.r) > Math.abs(cellOf(a).r - u.r) ? b : a), dir = Math.sign(cellOf(far).r - u.r);
+  return en.filter(v => Math.sign(cellOf(v).r - u.r) === dir).sort((a, b) => Math.abs(cellOf(a).r - u.r) - Math.abs(cellOf(b).r - u.r));
+}
+function maxerAlign(u) {   // súper cargado y nadie en su columna: va a la columna con rivales más cercana
+  const cols = [...new Set(enemiesOf(u).filter(v => !(v.diveT > 0 || v.moltT > 0)).map(v => cellOf(v).c))];
+  if (!cols.length) return null;
+  const goal = cols.reduce((a, b) => Math.abs(b - u.c) < Math.abs(a - u.c) ? b : a), dc = Math.sign(goal - u.c);
+  for (const [c, r] of [[u.c + dc, u.r], [u.c + dc, u.r + fwd(u)], [u.c + dc, u.r - fwd(u)], [u.c, u.r + fwd(u)]]) {
+    if (c < 0 || c >= COLS || r < 0 || r >= ROWS || (c === u.c && r === u.r)) continue;
+    const k = key(c, r); if (!occ.has(k) && !sim.blocks.has(k)) return { c, r };
+  }
+  return null;
+}
+function maxerDisc(u, t) {
+  u.rig.play('attack');
+  if (u.boostT > 0) u.cd /= 1 + .12 * u.boostN;   // ★3: más velocidad de ataque mientras dura el acelerón
+  schedule(.18, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot();
+    const d = Math.max(1, Math.min(3, manh(u, cellOf(t)))), mult = u.level >= 2 ? MAXER_DIST[d] : 1;
+    const mesh = createProp('maxer_disco', .34); B3.scene.add(mesh);
+    const [x0, y0] = sPos(u), side = (u.discN = (u.discN || 0) + 1) % 2 ? 1 : -1;
+    const p = { free: true, quiet: true, mesh, t: 0, dur: Math.max(.22, d / 8), upd(p, dt) {
+      p.t += dt; const k = Math.min(1, p.t / p.dur), [tx, ty] = sPos(t);
+      const x = x0 + (tx - x0) * k + side * Math.sin(k * Math.PI) * .35, y = y0 + (ty - y0) * k;   // barrido de brazo: sale un poco curvado
+      mesh.position.copy(W3(x, y, .5)); mesh.rotation.set(.25 * side, p.t * 28, 0);
+      if (Math.random() < .3) burstAt(x, y, .5, '#5ff2ff', 1, { spd: .15, up: .1, life: .2, g: 0, glow: true });
+      if (k >= 1) {
+        p.done = true; dropMesh(p);
+        if (t.alive && !(t.diveT > 0 || t.moltT > 0)) {
+          damage(t, basicDmg(u) * mult, u); charge(u); sfx.hit();
+          burstAt(t.gx, t.gy, .5, '#5ff2ff', mult > 1.3 ? 12 : 7, { glow: true, spd: 1.3 });
+          if (mult > 1.3) floatText(t, '¡Disco lejano!', 'sup');
+        }
+      }
+    } };
+    sim.proj.push(p); p.upd(p, 0);
+  });
+}
+function maxerSuper(u, L, A) {
+  const col = maxerColumn(u); if (!col.length) return;
+  const last = col[col.length - 1], lr = cellOf(last).r, dir = Math.sign(lr - u.r), c = u.c;
+  const free = (cc, r) => cc >= 0 && cc < COLS && r >= 0 && r < ROWS && !sim.blocks.has(key(cc, r)) && (!occ.has(key(cc, r)) || occ.get(key(cc, r)) === u);
+  // termina detrás del último rival; si no cabe, a un lado; si tampoco, lo más lejos posible por delante de él
+  let end = [[c, lr + dir], [c - 1, lr], [c + 1, lr], [c - 1, lr + dir], [c + 1, lr + dir]].find(([cc, r]) => free(cc, r));
+  if (!end) for (let r = lr - dir; r !== u.r; r -= dir) if (free(c, r)) { end = [c, r]; break; }
+  if (!end) end = [u.c, u.r];
+  const hits = col.filter(v => (cellOf(v).r - u.r) * dir <= (end[1] - u.r) * dir || v === last);
+  const dist = Math.abs(end[1] - u.r) + Math.abs(end[0] - u.c), dur = Math.max(.12, dist / MAXER_SPEED), wait = .3;
+  floatText(u, '¡Transformación!', 'sup'); u.hold = wait + dur + .05; u.dashT = wait + dur + .05; u.lock = null;
+  burstAt(u.gx, u.gy, .5, '#5ff2ff', 18, { spd: 1.6, up: 1.8, glow: true });
+  schedule(wait, () => {
+    if (!u.alive) return;
+    setOcc(u, end[0], end[1]); u.move = { fc: u.c, fr: u.r, c: end[0], r: end[1], t: 0, dur }; u.hold = 0; sfx.boom(); shake = Math.max(shake, 4);
+    const [x0, y0] = sPos(u);
+    sim.proj.push({ free: true, quiet: true, t: 0, upd(p, dt) {   // estela de velocidad
+      p.t += dt; const [x, y] = sPos(u); for (let i = 0; i < 2; i++) burstAt(x + (Math.random() - .5) * .3, y, .15, i ? '#5ff2ff' : '#ffffff', 1, { spd: .2, up: .2, life: .3, g: 0, glow: true });
+      if (p.t >= dur || !u.alive) p.done = true;
+    } });
+    let n = 0;
+    for (const v of hits) {
+      const k = Math.min(1, Math.abs(cellOf(v).r - y0 + .5) / Math.max(1, dist));
+      schedule(dur * k, () => {
+        if (!v.alive || !u.alive) return;
+        damage(v, MAXER_SUPER * A / CHARS.maxer.atk, u, 'big'); n++; sfx.hit(); shake = Math.max(shake, 5);
+        burstAt(v.gx, v.gy, .4, '#5ff2ff', 14, { glow: true, spd: 2.2, up: 1.6 }); burstAt(v.gx, v.gy, .3, '#ffffff', 8, { spd: 2, up: 1.4 });
+        if (L >= 3) { u.boostN = Math.min(4, n); u.boostT = 4; floatText(u, '+' + 12 * u.boostN + ' %', 'sup'); }
+      });
+    }
+  });
+}
+function maxerTick(dt) {
+  for (const u of units) {
+    if (u.type !== 'maxer') continue;
+    if (u.dashT > 0) u.dashT -= dt;
+    if (u.boostT > 0 && (u.boostT -= dt) <= 0) u.boostN = 0;
+  }
 }
 /* SISE (Los Visitantes): serpiente (brazo derecho) y plumas de sinsajo (ala izquierda).
    Piezas: sise_serpiente (cabeza en +Z), sise_pluma_blanca y sise_pluma_negra (largo 1, a lo largo de Z). */
@@ -5946,7 +6035,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); batiskoTick(dt); siseTick(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); batiskoTick(dt); siseTick(dt); maxerTick(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
