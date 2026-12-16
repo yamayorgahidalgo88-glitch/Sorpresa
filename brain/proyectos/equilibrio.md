@@ -7,3 +7,4 @@ Herramienta: tools/torneo.js (duelos 1v1 todos contra todos y equipos de 4 al az
 - Aplicados los ajustes (decisión 76). Resultado en equipos (antes → después): Barwinn 70→58, Duno 70→64, Sevora 72→57, Clomny 62→55, Kairo 61→51, Paira 33→52, Pomona 39→47, Fix 40→48, Intian 40→46, Bushi 40→42.
 - Siguen fuera de rango: Barny 71 % (la cura no era la causa), Wyrex 27 %, Feirón 34 %, Nelu 40 %, Duno algo alto (64 %).
 - 2.º ajuste (decisión 77): Feirón 34→41 %, Nelu 40→42, Duno 64→63, Wyrex 27→28 (casi sin efecto: su problema es de diseño, no de números). Barny 68 % sin tocar por decisión del usuario.
+- 2026-12-16 (v4, 2100 batallas de equipos, con Batisko, Clomny 40 y Nelu recarga 1,3): Batisko 57,5 % (bien, parte alta). Nelu 47,6. Clomny 67,4 (alto otra vez tras volver a 40). Barny 70, Jaspe 70, Duno 66, Barwinn 61,5. Bajos: Wyrex 30, Bushi 36,5, Feirón 39, Dirk 39, Mory 40.
