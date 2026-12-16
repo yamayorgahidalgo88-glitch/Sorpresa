@@ -1419,7 +1419,7 @@ export function mountBlister(el, type, o = {}) {
   r.setPixelRatio(dpr); r.setSize(W, H); r.setClearColor(0, 0); r.domElement.style.cssText = 'width:100%;height:100%;display:block';
   el.appendChild(r.domElement);
   const sc = new THREE.Scene(); setupScene(r, sc, { shadows: false });
-  const cam = new THREE.PerspectiveCamera(30, W / H, .1, 40); cam.position.set(0, 0, 6.6); cam.lookAt(0, 0, 0);
+  const cam = new THREE.PerspectiveCamera(20, W / H, .1, 60); cam.position.set(0, 0, 10); cam.lookAt(0, 0, 0);
   const CH = 3, CW = CH * 646 / 940, box = new THREE.Group(), pivot = new THREE.Group(); pivot.add(box); sc.add(pivot);
   const tl = new THREE.TextureLoader(), tex = f => { const t = tl.load('assets/caja/' + f + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const plane = (f, back) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ map: tex(f), alphaTest: .5, side: THREE.FrontSide }));
@@ -1427,29 +1427,27 @@ export function mountBlister(el, type, o = {}) {
   box.add(plane('frente'), plane('dorso', true));
   // canto de cartón (fino) para que al girar no desaparezca
   const edge = new THREE.Mesh(new THREE.BoxGeometry(CW * .985, CH * .985, .009), new THREE.MeshBasicMaterial({ color: 0x4a1f8c })); edge.position.z = -.006; box.add(edge);
-  // ventana: el personaje va dentro de un blíster de plástico (caja transparente con relieve)
+  // ventana: el personaje va dentro de un blíster de plástico con relieve (como un juguete de verdad): sale del cartón con
+  // paredes rectas y por delante se dobla con un bisel redondeado hasta la cara frontal (más pequeña que la base)
   const wx = (.031 + .974) / 2 * CW - CW / 2, wy = CH / 2 - (.184 + .913) / 2 * CH, ww = (.974 - .031) * CW, wh = (.913 - .184) * CH;
-  let depth = .8;   // fondo del blíster: se ajusta a cada personaje (plast.scale.z)
+  const BV = .26;   // tamaño del bisel delantero
+  let depth = 1;    // fondo del blíster: se ajusta a cada personaje
   const plast = new THREE.Group(); box.add(plast);
-  const sheetTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-  const sheetMat = map => new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
-  // cara de delante: velo muy suave, borde más blanco (el plástico se dobla) y dos reflejos verticales que se mueven al girar
-  const frontTex = sheetTex(256, 384, (g, w, h) => {
-    g.fillStyle = 'rgba(235,245,255,.035)'; g.fillRect(0, 0, w, h);
-    const e = 22; for (const [x0, y0, x1, y1, x, y, ww2, hh] of [[0, 0, e, 0, 0, 0, e, h], [w, 0, w - e, 0, w - e, 0, e, h], [0, 0, 0, e, 0, 0, w, e], [0, h, 0, h - e, 0, h - e, w, e]]) {
-      const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x, y, ww2, hh); }
-  });
-  const front = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), sheetMat(frontTex)); front.position.set(wx, wy, 1); plast.add(front);
-  const glintTex = sheetTex(512, 64, (g, w, h) => {
-    for (const [c, bw, a] of [[.22, 46, .22], [.31, 10, .3], [.78, 18, .16]]) { const gr = g.createLinearGradient(c * w - bw, 0, c * w + bw, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(c * w - bw, 0, bw * 2, h); }
-  });
-  glintTex.wrapS = THREE.RepeatWrapping; glintTex.repeat.x = .5;
-  const glint = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), sheetMat(glintTex)); glint.position.set(wx, wy, 1.002); plast.add(glint);
-  // paredes del blíster (se ven al girar: le dan relieve)
-  const wallTex = sheetTex(64, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,.4)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
-  for (const [gw, gh, px, py, rx, ry] of [[1, wh, wx - ww / 2, wy, 0, Math.PI / 2], [1, wh, wx + ww / 2, wy, 0, -Math.PI / 2], [ww, 1, wx, wy + wh / 2, Math.PI / 2, 0], [ww, 1, wx, wy - wh / 2, -Math.PI / 2, 0]]) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(gw, gh), sheetMat(wallTex)); m.rotation.set(rx, ry, 0); m.position.set(px, py, .5); plast.add(m);
-  }
+  const plastMat = new THREE.MeshPhysicalMaterial({ color: 0xe6dcff, metalness: 0, roughness: .02, transmission: 1, thickness: 0, ior: 1.45, envMapIntensity: .8, specularIntensity: 1, clearcoat: 1, clearcoatRoughness: .05, side: THREE.DoubleSide });
+  let blis = null;
+  r.localClippingEnabled = true;
+  const clipL = [new THREE.Plane(new THREE.Vector3(1, 0, 0), -(wx - ww / 2)), new THREE.Plane(new THREE.Vector3(-1, 0, 0), wx + ww / 2), new THREE.Plane(new THREE.Vector3(0, 1, 0), -(wy - wh / 2)), new THREE.Plane(new THREE.Vector3(0, -1, 0), wy + wh / 2), new THREE.Plane(new THREE.Vector3(0, 0, -1), 1)];
+  const clipW = clipL.map(p => p.clone());
+  const makeBlister = F => {
+    if (blis) { plast.remove(blis); blis.geometry.dispose(); }
+    const w = ww / 2 - BV, h = wh / 2 - BV, rr = Math.min(w, h) * .14, sh = new THREE.Shape();
+    sh.moveTo(-w + rr, -h); sh.lineTo(w - rr, -h); sh.quadraticCurveTo(w, -h, w, -h + rr); sh.lineTo(w, h - rr); sh.quadraticCurveTo(w, h, w - rr, h);
+    sh.lineTo(-w + rr, h); sh.quadraticCurveTo(-w, h, -w, h - rr); sh.lineTo(-w, -h + rr); sh.quadraticCurveTo(-w, -h, -w + rr, -h);
+    const bt = Math.min(BV * 1.15, F * .4);
+    blis = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: F - bt, bevelEnabled: true, bevelThickness: bt, bevelSize: BV, bevelSegments: 5, curveSegments: 6 }), plastMat);
+    clipL[4].constant = F; blis.position.set(wx, wy, .012); blis.renderOrder = 2; plast.add(blis);   // la base (z = 0) coincide con la ventana pintada; lo de detrás queda tapado por el cartón
+  };
+  makeBlister(depth);
   // personaje dentro (de pie sobre el fondo de la ventana)
   const rig = createCharacter(type), holder = new THREE.Group(); holder.add(rig.root); box.add(holder);
   // se mide el personaje (alto, ancho y fondo, ya en su pose) y se escala para que quepa entero en la ventana
@@ -1459,15 +1457,22 @@ export function mountBlister(el, type, o = {}) {
     let has = false; rig.root.traverse(m => { if (m.isMesh) has = true; }); if (!has || ++seen < 3) return;
     holder.scale.setScalar(1); holder.position.set(0, 0, 0); holder.updateMatrixWorld(true);
     const inv = holder.matrixWorld.clone().invert(), bb = new THREE.Box3(), vis = o => { for (; o && o !== holder; o = o.parent) if (!o.visible) return false; return true; };
-    rig.root.traverse(m => { if ((m.isMesh || m.isSkinnedMesh) && !m.isSprite && vis(m)) bb.union(new THREE.Box3().setFromObject(m, true)); });   // solo lo que se ve (sin efectos ocultos)
+    const parts = []; rig.root.traverse(m => { if ((m.isMesh || m.isSkinnedMesh) && !m.isSprite && vis(m)) parts.push(new THREE.Box3().setFromObject(m, true)); });   // solo lo que se ve (sin efectos ocultos)
+    // se mide el cuerpo: las piezas sueltas que estén lejos de la pieza más grande (bolas lanzadas, props en el aire) no cuentan
+    const big = parts.reduce((a, b) => a && a.getSize(new THREE.Vector3()).lengthSq() >= b.getSize(new THREE.Vector3()).lengthSq() ? a : b, null);
+    const zone = big ? big.clone().expandByVector(big.getSize(new THREE.Vector3()).multiplyScalar(.5)) : null;
+    for (const p of parts) if (!zone || zone.containsPoint(p.getCenter(new THREE.Vector3()))) bb.union(p);
     bb.applyMatrix4(inv);
     const sz = bb.getSize(new THREE.Vector3()), cn = bb.getCenter(new THREE.Vector3()); if (!(sz.y > 0)) return;
     // lo que sobresale hacia la cámara se ve más grande (perspectiva): se compensa con la parte más cercana
     // todos ocupan lo mismo (el 76 % de la ventana en su lado más justo), centrados y flotando;
     // el blíster tiene el fondo justo para que quepa el personaje entero entre el cartón y el plástico
-    let s = Math.min(wh * .76 / sz.y, ww * .76 / sz.x);
-    for (let i = 0; i < 3; i++) { depth = sz.z * s + .14; s = Math.min(wh * .76 / sz.y, ww * .76 / sz.x) * (cam.position.z - depth) / cam.position.z; }
-    plast.scale.z = depth; holder.scale.setScalar(s); holder.position.set(wx - cn.x * s, wy - cn.y * s, depth / 2 - cn.z * s); fitted = true;
+    const iw = ww - 2 * BV, ih = wh - 2 * BV;   // cabe en la cara frontal (la más pequeña)
+    let s = Math.min(ih * .9 / sz.y, iw * .9 / sz.x);
+    for (let i = 0; i < 3; i++) { depth = Math.max(.75, sz.z * s + .22); s = Math.min(ih * .9 / sz.y, iw * .9 / sz.x) * (cam.position.z - depth * .7) / cam.position.z; }
+    makeBlister(depth); holder.scale.setScalar(s);
+    // lo que se salga del blíster (props que lanza, efectos) se recorta: materiales propios de esta caja con planos de corte
+    rig.root.traverse(m => { if (!m.material) return; const cl = x => { x = x.clone(); x.clippingPlanes = clipW; return x; }; m.material = Array.isArray(m.material) ? m.material.map(cl) : cl(m.material); }); holder.position.set(wx - cn.x * s, wy - cn.y * s, depth / 2 - cn.z * s); fitted = true;
   };
   let alive = true, raf = 0, last = performance.now(), flipT = -1, t = 0, cheer = 0;
   pivot.rotation.y = Math.PI;   // empieza de espaldas
@@ -1480,7 +1485,8 @@ export function mountBlister(el, type, o = {}) {
       if (flipT >= 1) { cheer = 1.6; o.onFlip && o.onFlip(); }
     } else if (flipT < 0) { pivot.rotation.y = Math.PI + Math.sin(t * 1.6) * .08; pivot.position.y = Math.sin(t * 2.2) * .05; }
     else { pivot.rotation.y = Math.sin(t * .9) * .16; pivot.rotation.x = Math.sin(t * .7) * .04; pivot.position.y = Math.sin(t * 1.4) * .04; }
-    if (!fitted) fit(); holder.visible = fitted && Math.cos(pivot.rotation.y) > 0; plast.visible = Math.cos(pivot.rotation.y) > 0; glintTex.offset.x = pivot.rotation.y * .35 + pivot.position.y;   // de espaldas no se ve (algunas piezas del modelo se transparentaban a través del cartón)
+    box.updateMatrixWorld(true); clipL.forEach((p, i) => clipW[i].copy(p).applyMatrix4(box.matrixWorld));
+    if (!fitted) fit(); holder.visible = fitted && Math.cos(pivot.rotation.y) > 0; plast.visible = Math.cos(pivot.rotation.y) > 0;    // de espaldas no se ve (algunas piezas del modelo se transparentaban a través del cartón)
     if (cheer > 0) cheer -= dt;
     rig.update(dt, { cheer: cheer > 0 });
     r.render(sc, cam);
