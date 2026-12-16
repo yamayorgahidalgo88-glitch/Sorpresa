@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216c';
-import { FICHA } from './fichas.js?v=20261216c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216d';
+import { FICHA } from './fichas.js?v=20261216d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -98,8 +98,8 @@ const CHARS = {
     abilName: 'Puño del templo', desc: 'Súper (se carga con 6 básicos): abre los ojos y le rodea un aura amarilla. Bajo el rival más cercano, esté donde esté, aparece un círculo sagrado de 2×2 casillas y a los 0,3 segundos sale de él un puño que golpea hacia arriba a todos los rivales que sigan dentro. Daño alto (150).',
     lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 15 de daño cada disco.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 790, atk: 34, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
-    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (34 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar (nunca a sí misma).',
+  clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 790, atk: 40, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
+    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (40 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar (nunca a sí misma).',
     abilName: 'Tanda dorada', desc: 'Súper (se carga con 6 golpes de martillo): la siguiente tanda son martillos dorados que, además del daño, aturden al rival 0,4 segundos.',
     lv: ['Desbloquea el súper: Tanda dorada (los martillos aturden 0,4 s).', 'Hace malabares con 5 martillos y los lanza cada 0,25 s. La tanda dorada son los 5 siguientes, pero se carga con 10 golpes.', 'La tanda dorada lleva un martillo de diamante (120 de daño, no aturde). Al recuperar los martillos cura un 10%.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -1920,7 +1920,7 @@ function resetHomeFx() {
   HS.streaks = HFALLS.map(() => Array.from({ length: 22 }, () => ({ u: Math.random(), v: Math.random(), w: .02 + Math.random() * .05, l: .12 + Math.random() * .25, sp: .55 + Math.random() * .5 })));
 }
 function initHome() {
-  const gl = $('#hGL'), renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true });
+  const gl = $('#hGL'); let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true }); } catch (e) { gfxFail(); throw e; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const scene = new THREE.Scene(); setupScene(renderer, scene, { shadows: false });
   const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -2000, 2000); camera.position.z = 1000;
@@ -6074,6 +6074,23 @@ function loop(now) {
 }
 addEventListener('resize', () => { if (G.screen === 'battle') layout(); });
 
+/* Aviso si el móvil no deja usar los gráficos 3D (WebGL): mensaje claro y botón Reintentar en vez de quedarse colgado */
+function gfxFail() {
+  if ($('#gfxFail')) return;
+  const d = document.createElement('div'); d.id = 'gfxFail';
+  d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,14,40,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#fff;font-size:19px;line-height:1.35';
+  d.innerHTML = '<div style="font-size:26px" class="o">⚠️ Los gráficos 3D no se han podido activar</div>'
+    + '<div>Tu navegador se ha quedado sin memoria para los gráficos.<br>Cierra otras apps o pestañas y pulsa <b>Reintentar</b>.<br>Si sigue igual, cierra el navegador del todo y vuelve a abrirlo.</div>'
+    + '<button id="gfxRetry" class="o" style="font-size:22px;padding:14px 34px;border-radius:16px;border:3px solid #0b0a3a;background:linear-gradient(#4fd1ff,#2a7de1);color:#fff;cursor:pointer">Reintentar</button>';
+  document.body.appendChild(d); $('#gfxRetry').onclick = () => location.reload();
+}
+const isGfxErr = e => /webgl/i.test(String(e && (e.message || e.reason || e)));
+addEventListener('error', e => { if (isGfxErr(e.error || e.message)) gfxFail(); });
+addEventListener('unhandledrejection', e => { if (isGfxErr(e.reason)) gfxFail(); });
+for (const id of ['#gl', '#hGL']) { const c = $(id); if (!c) continue; let tm = 0;
+  c.addEventListener('webglcontextlost', () => { clearTimeout(tm); tm = setTimeout(gfxFail, 3000); });   // si no se recupera solo en 3 s, se avisa
+  c.addEventListener('webglcontextrestored', () => clearTimeout(tm)); }
+
 load('assets/jaspe_terremoto.webp').then(i => { IMG.quake = i; }).catch(() => {});
 // escenarios: en PC solo la imagen (fuera, transparente); en el móvil la versión con los bordes rellenos (como antes)
 for (const k of [2, 3, 4]) { load(`assets/tablero${k}.webp`).then(i => { IMG['board' + k] = i; }).catch(() => {}); load(`assets/tablero${k}m.webp`).then(i => { IMG['board' + k + 'm'] = i; }).catch(() => {}); }
@@ -6082,7 +6099,7 @@ load(BOARD.src).then(i => {
   show('home'); requestAnimationFrame(loop);
   const L = window.__load || {}; L.finish = () => { const el = $('#loading'); el.classList.add('fade'); setTimeout(() => el.classList.add('hide'), 500); nameGate(); }; L.done = true;
   if (!window.__load) L.finish();
-}).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); });
+}).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); if (isGfxErr(e)) gfxFail(); });
 
 // gancho para pruebas automáticas
 window.__game = { TYPES, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay, inRange };

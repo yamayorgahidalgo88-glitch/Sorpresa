@@ -20,7 +20,7 @@
   - La clave de Supabase está en Vercel como `SUPABASE_KEY`; nunca escribirla en ficheros.
 - `git add -A bestiario/assets bestiario/js bestiario/index.html tools brain` (NO añadir `bestiario/_ver`).
 - Versión de caché: `sed -i 's/VIEJA/NUEVA/g' bestiario/index.html bestiario/js/game.js`.
-  - Actual: **20261216c**. Siguiente: 20261216d (formato AAAAMMDD + letra).
+  - Actual: **20261216d**. Siguiente: 20261216e (formato AAAAMMDD + letra).
 - Desplegar tras cada cambio:
   - `mcp__Vercel__create_deployment`, con requestBody `{name:'batalla-de-bestias', project:'batalla-de-bestias', target:'production', gitSource:{type:'github', org:'yamayorgahidalgo88-glitch', repo:'Sorpresa', ref:'ccr-5397dbb2-bm17xp', sha}}`, forceNew '1' y slug 'la-quinta-del-bnitre'.
   - Comprobar con `curl -s https://batalla-de-bestias.vercel.app/ | grep <versión>` (repetir cada 8 s, hasta 25 veces).
@@ -42,7 +42,7 @@
 - Láseres 3D (Blender) de Ogul (rojo) y Kogi (azul), y granada láser del súper de Ogul.
 - Súpers que no necesitan rival a tiro salen al llenarse la barra: gloop, feiron, nelu, pomona, cromwan, osko, sevora, kairo y mauna (`INSTANT_SUPER` en game.js).
 - Equilibrio (2 rondas):
-  - Barwinn 42. Duno: cadena cada 5 golpes, parálisis 0,8 s a ★1. Sevora: recarga 1,2. Clomny 34. Kairo 58.
+  - Barwinn 42. Clomny 40 (revertido). Duno: cadena cada 5 golpes, parálisis 0,8 s a ★1. Sevora: recarga 1,2. Kairo 58.
   - Barny: cura 25 (el usuario NO quiso tocarlo más).
   - Wyrex: 700 de vida, 50 de daño, recarga 0,8; reno 250; súper 5/4/4.
   - Paira 720. Pomona 49. Bushi 60. Fix 33/60/55. Intian 76/44. Nelu 75 (primera flor del súper al grupo).
@@ -56,5 +56,5 @@
   - Problema 1: no vuelve a atacar hasta que vuelve el hueso.
   - Problema 2: el reno tarda en salir.
   - Subir sus números ya no sirve.
-- Batisko (nuevo, trío Profundidades): esperar stats; proponer maestría propia y de trío.
+- Batisko (nuevo, trío Profundidades): esperar stats; maestría «Presión máxima», trío «Nadie sale de la cueva»; propuestas de mecánica dadas el 16-12, esperando elección.
 - Resto de pendientes: `brain/pendientes.md`. Decisiones históricas: `brain/decisiones.md` (largo; buscar con grep).
