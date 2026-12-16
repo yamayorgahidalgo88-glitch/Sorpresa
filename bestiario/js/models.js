@@ -1427,33 +1427,27 @@ export function mountBlister(el, type, o = {}) {
   box.add(plane('frente'), plane('dorso', true));
   // canto de cartón (fino) para que al girar no desaparezca
   const edge = new THREE.Mesh(new THREE.BoxGeometry(CW * .985, CH * .985, .009), new THREE.MeshBasicMaterial({ color: 0x4a1f8c })); edge.position.z = -.006; box.add(edge);
-  // ventana: el personaje va dentro de un blíster de plástico con relieve (como un juguete de verdad): sale del cartón con
-  // paredes rectas y por delante se dobla con un bisel redondeado hasta la cara frontal (más pequeña que la base)
+  // ventana pintada de la caja: el personaje va en 3D dentro
   const wx = (.031 + .974) / 2 * CW - CW / 2, wy = CH / 2 - (.184 + .913) / 2 * CH, ww = (.974 - .031) * CW, wh = (.913 - .184) * CH;
-  const BV = .26;   // tamaño del bisel delantero
-  let depth = 1;    // fondo del blíster: se ajusta a cada personaje
+  const BV = .26;   // margen del borde de la ventana
+  let depth = 1;    // fondo: se ajusta a cada personaje
   const plast = new THREE.Group(); box.add(plast);
-  // sin «transmission» (en el móvil creaba un búfer extra enorme y tumbaba los gráficos): plástico transparente normal con reflejos
-  const plastMat = new THREE.MeshStandardMaterial({ color: 0xe9e0ff, metalness: .1, roughness: .06, transparent: true, opacity: .2, envMapIntensity: 2.2, depthWrite: false, side: THREE.DoubleSide });
-  let blis = null;
+  // sin plástico 3D encima: el plástico es el de la imagen de la caja; el personaje va en 3D dentro de la ventana
   r.localClippingEnabled = true;
-  const clipL = [new THREE.Plane(new THREE.Vector3(1, 0, 0), -(wx - ww / 2)), new THREE.Plane(new THREE.Vector3(-1, 0, 0), wx + ww / 2), new THREE.Plane(new THREE.Vector3(0, 1, 0), -(wy - wh / 2)), new THREE.Plane(new THREE.Vector3(0, -1, 0), wy + wh / 2), new THREE.Plane(new THREE.Vector3(0, 0, -1), 1)];
+  const cx0 = wx - ww / 2 + BV, cx1 = wx + ww / 2 - BV, cy0 = wy - wh / 2 + BV, cy1 = wy + wh / 2 - BV;   // recorte: el interior de la ventana pintada
+  const clipL = [new THREE.Plane(new THREE.Vector3(1, 0, 0), -cx0), new THREE.Plane(new THREE.Vector3(-1, 0, 0), cx1), new THREE.Plane(new THREE.Vector3(0, 1, 0), -cy0), new THREE.Plane(new THREE.Vector3(0, -1, 0), cy1), new THREE.Plane(new THREE.Vector3(0, 0, -1), 1)];
   const clipW = clipL.map(p => p.clone());
-  const makeBlister = F => {
-    if (blis) { plast.remove(blis); blis.geometry.dispose(); }
-    const w = ww / 2 - BV, h = wh / 2 - BV, rr = Math.min(w, h) * .14, sh = new THREE.Shape();
-    sh.moveTo(-w + rr, -h); sh.lineTo(w - rr, -h); sh.quadraticCurveTo(w, -h, w, -h + rr); sh.lineTo(w, h - rr); sh.quadraticCurveTo(w, h, w - rr, h);
-    sh.lineTo(-w + rr, h); sh.quadraticCurveTo(-w, h, -w, h - rr); sh.lineTo(-w, -h + rr); sh.quadraticCurveTo(-w, -h, -w + rr, -h);
-    const bt = Math.min(BV * 1.15, F * .4);
-    blis = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: F - bt, bevelEnabled: true, bevelThickness: bt, bevelSize: BV, bevelSegments: 5, curveSegments: 6 }), plastMat);
-    clipL[4].constant = F; blis.position.set(wx, wy, .012); blis.renderOrder = 2; plast.add(blis);   // la base (z = 0) coincide con la ventana pintada; lo de detrás queda tapado por el cartón
-  };
+  const makeBlister = F => { clipL[4].constant = F; };   // solo fija el corte delantero (lo que sobresalga de la caja no se ve)
   makeBlister(depth);
   // personaje dentro (de pie sobre el fondo de la ventana)
   const rig = createCharacter(type), holder = new THREE.Group(); holder.add(rig.root); box.add(holder);
   // se mide el personaje (alto, ancho y fondo, ya en su pose) y se escala para que quepa entero en la ventana
   // (el modelo se carga aparte: se mide cuando ya está y lleva un par de fotogramas animándose)
   let fitted = false, seen = 0;
+  const clipMats = new Map();   // una copia por material (no se crean copias nuevas cada fotograma)
+  const clipAll = () => rig.root.traverse(m => {   // también las piezas que el personaje saca después (bolas, efectos)
+    if (!m.material) return; const cl = x => { if (x.clippingPlanes === clipW) return x; let c = clipMats.get(x); if (!c) { c = x.clone(); c.clippingPlanes = clipW; clipMats.set(x, c); } return c; };
+    m.material = Array.isArray(m.material) ? m.material.map(cl) : cl(m.material); });
   const fit = () => {
     let has = false; rig.root.traverse(m => { if (m.isMesh) has = true; }); if (!has || ++seen < 3) return;
     holder.scale.setScalar(1); holder.position.set(0, 0, 0); holder.updateMatrixWorld(true);
@@ -1473,7 +1467,7 @@ export function mountBlister(el, type, o = {}) {
     for (let i = 0; i < 3; i++) { depth = Math.max(.75, sz.z * s + .22); s = Math.min(ih * .9 / sz.y, iw * .9 / sz.x) * (cam.position.z - depth * .7) / cam.position.z; }
     makeBlister(depth); holder.scale.setScalar(s);
     // lo que se salga del blíster (props que lanza, efectos) se recorta: materiales propios de esta caja con planos de corte
-    rig.root.traverse(m => { if (!m.material) return; const cl = x => { x = x.clone(); x.clippingPlanes = clipW; return x; }; m.material = Array.isArray(m.material) ? m.material.map(cl) : cl(m.material); }); holder.position.set(wx - cn.x * s, wy - cn.y * s, depth / 2 - cn.z * s); fitted = true;
+ holder.position.set(wx - cn.x * s, wy - cn.y * s, depth / 2 - cn.z * s); fitted = true;
   };
   let alive = true, raf = 0, last = performance.now(), flipT = -1, t = 0, cheer = 0;
   pivot.rotation.y = Math.PI;   // empieza de espaldas
@@ -1487,7 +1481,7 @@ export function mountBlister(el, type, o = {}) {
     } else if (flipT < 0) { pivot.rotation.y = Math.PI + Math.sin(t * 1.6) * .08; pivot.position.y = Math.sin(t * 2.2) * .05; }
     else { pivot.rotation.y = Math.sin(t * .9) * .16; pivot.rotation.x = Math.sin(t * .7) * .04; pivot.position.y = Math.sin(t * 1.4) * .04; }
     box.updateMatrixWorld(true); clipL.forEach((p, i) => clipW[i].copy(p).applyMatrix4(box.matrixWorld));
-    if (!fitted) fit(); holder.visible = fitted && Math.cos(pivot.rotation.y) > 0; plast.visible = Math.cos(pivot.rotation.y) > 0;    // de espaldas no se ve (algunas piezas del modelo se transparentaban a través del cartón)
+    if (!fitted) fit(); else clipAll(); holder.visible = fitted && Math.cos(pivot.rotation.y) > 0; plast.visible = Math.cos(pivot.rotation.y) > 0;    // de espaldas no se ve (algunas piezas del modelo se transparentaban a través del cartón)
     if (cheer > 0) cheer -= dt;
     rig.update(dt, { cheer: cheer > 0 });
     r.render(sc, cam);

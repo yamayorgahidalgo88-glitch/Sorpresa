@@ -355,3 +355,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (82) 2026-12-16: El aviso «gráficos 3D» salía cada 2-3 veces en el móvil por pérdidas momentáneas de contexto; ahora espera 10 s, ignora segundo plano y canvas ocultos. Versión 20261216h.
 - (83) 2026-12-16: sw.js guarda cada archivo una vez (clave sin ?query), no guarda vídeos ni peticiones por rangos, ignora errores de espacio; CACHE grevos-v4 purga la caché inflada. Versión 20261216i.
 - (84) 2026-12-16: Nada de MeshPhysical con transmission en el móvil (tumba los gráficos). Caja: MeshStandard transparente; homeTick no dibuja con #reward abierto. Versión 20261216k.
+- (85) 2026-12-16: Caja de personaje nuevo SIN plástico 3D encima (al usuario le parece poco profesional); si se quiere relieve real, hacerlo en Blender. Versión 20261216l.
