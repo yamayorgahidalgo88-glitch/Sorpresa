@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216b';
-import { FICHA } from './fichas.js?v=20261216b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216c';
+import { FICHA } from './fichas.js?v=20261216c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216c';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -28,7 +28,7 @@ const CHARS = {
     abilName: 'Ráfaga de puños', desc: 'Súper (se carga con 6 golpes): lanza puñetazos a bocajarro sobre las 3 casillas en horizontal que tiene delante. Daño medio-alto.',
     lv: ['Desbloquea el súper: ráfaga de puñetazos sobre las 3 casillas de delante.', 'Al empezar cada ronda gana un escudo del 10% de su vida.', 'Cada súper le da un escudo del 25% de su vida actual, y se carga con 4 golpes.'],
     all: ['pose', 'front', 'side', 'bq', 'back', 'top', 'bottom'] },
-  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 620, atk: 50, range: 2, ortho: true, as: 0.9, ms: 0.7, abil: 'super', charge: 5, charge2: 4, charge3: 4, sheet: true,
+  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 700, atk: 50, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 5, charge2: 4, charge3: 4, sheet: true,
     atkName: 'Bumerán óseo', atkDesc: 'lanza un hueso en línea recta (nunca en diagonal) que atraviesa a los rivales, llega a 2 casillas y vuelve; al que está en la casilla del final lo golpea dos veces (ida y vuelta). Daño bajo. No vuelve a lanzar hasta que el hueso regresa.',
     abilName: 'Reno fantasma', desc: 'Súper (se carga con 5 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 250 de vida y hace 30 de daño cada 0,4 segundos.',
     lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 5 impactos.', 'El súper se carga con 4 impactos.', 'Invoca 2 renos.'],
@@ -145,20 +145,20 @@ const CHARS = {
     abilName: 'Casillas doradas', desc: 'No tiene súper. Cada cierto tiempo una casilla al azar del campo se vuelve dorada. Los rivales que estén encima sufren daño cada segundo y tus personajes se curan. Nadie la busca ni la esquiva.',
     lv: ['Cada 3,8 s se vuelve dorada 1 casilla al azar: 30 de daño por segundo a los rivales encima y 20 de curación por segundo a tus personajes.', 'Cada 3,5 s se vuelven doradas 2 casillas en vez de 1.', 'La casilla cura 30 por segundo, hace 40 de daño por segundo y tus personajes encima cargan el súper el doble de rápido.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  nelu: { name: 'Nelu', cost: 5, role: 'Dragón del loto', color: '#ff5fa8', hp: 760, atk: 65, range: 3, as: 1.5, ms: 0.7, abil: 'super', charge: 7,
-    atkName: 'Flor de loto', atkDesc: 'lanza la flor de loto que lleva en la mano, que va flotando hasta el rival (alcance 3): 65 de daño. Al golpear salen 4 pétalos desde la casilla del rival hacia sus 4 diagonales (1 casilla): cada pétalo hace 30 de daño a un rival o cura 30 a un aliado. Recarga 1,5 s.',
+  nelu: { name: 'Nelu', cost: 5, role: 'Dragón del loto', color: '#ff5fa8', hp: 760, atk: 75, range: 3, as: 1.5, ms: 0.7, abil: 'super', charge: 7,
+    atkName: 'Flor de loto', atkDesc: 'lanza la flor de loto que lleva en la mano, que va flotando hasta el rival (alcance 3): 75 de daño. Al golpear salen 4 pétalos desde la casilla del rival hacia sus 4 diagonales (1 casilla): cada pétalo hace 30 de daño a un rival o cura 30 a un aliado. Recarga 1,5 s.',
     abilName: 'Jardín de loto', desc: 'Súper (se carga con 7 básicos): aparecen 2 flores de loto gigantes, cada una ocupando un cuadrado de 2×2 casillas: la primera, donde haya más rivales juntos; las demás, al azar. A los 0,2 s explotan: 100 de daño a los rivales que haya dentro y 80 de curación a tus personajes.',
     lv: ['Desbloquea el súper: Jardín de loto (2 flores gigantes).', 'El súper hace salir 3 flores en vez de 2.', 'Cuando un pétalo choca con alguien, de esa casilla salen otros 4 pétalos en vertical y horizontal (1 casilla), que también hacen daño y curan.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 70, range: 3, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
-    atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 70 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
+  feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 80, range: 3, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
+    atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 80 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
     abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 2 s (no se mueve ni ataca y recibe un 5 % menos de daño). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo en la casilla de alrededor: los rivales se queman 3 s (25 de daño por segundo).',
     lv: ['Desbloquea el súper: A la olla.', 'El súper le cura 150.', 'Al empezar la ronda y luego cada 7 s aparece un ingrediente en una casilla al azar de tu lado del campo (sal, patata o pimentón). Solo tus personajes lo recogen al pasar por encima (van a por él si no tienen un rival más cerca). Sal: +10 % de daño de sus básicos durante 3 s. Patata: su siguiente básico paraliza 2 s. Pimentón: su siguiente básico hace estornudar al rival, cuya siguiente recarga tarda 0,5 s más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
-    abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 5 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
-    lv: ['Cada 5 golpes al mismo rival: reacción en cadena que paraliza 1 segundo.', 'La parálisis dura 2 segundos.', 'Los encadenados además se queman mientras están paralizados: 30 de daño por segundo (60 en total).'],
+    abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 5 golpes de Zip al mismo rival, lo paraliza 0,8 segundos. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
+    lv: ['Cada 5 golpes al mismo rival: reacción en cadena que paraliza 0,8 segundos.', 'La parálisis dura 2 segundos.', 'Los encadenados además se queman mientras están paralizados: 30 de daño por segundo (60 en total).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   glop: { name: 'Blob', cost: 3, role: 'Glotón maldito', color: '#5b3f8c', hp: 840, atk: 30, range: 2, ortho: true, as: 0.6, ms: 0.7, abil: 'glop',
     atkName: 'Tenedor y cuchillo', atkDesc: 'con un rival pegado le pincha con el tenedor (30 de daño, recarga 0,6 s). Si no hay nadie a 1 casilla, lanza el cuchillo a 2 casillas (40 de daño); el cuchillo se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.',
@@ -4657,7 +4657,7 @@ function neluLotus(u, t) {
   });
 }
 function neluPetal(u, c, r, dc, dr, chain) {
-  const k = u.atk / 65, dmg = 30 * k, heal = Math.round(30 * k), dur = .22 * Math.hypot(dc, dr);
+  const k = u.atk / 75, dmg = 30 * k, heal = Math.round(30 * k), dur = .22 * Math.hypot(dc, dr);
   const mesh = createProp('nelu_petalo', 3.6); mesh.rotation.y = Math.atan2(dc, -dr); B3.scene.add(mesh);   // pétalo del modelo, con la punta hacia donde vuela
   sim.proj.push({ free: true, kind: 'petal', mesh, color: '#ffb0d8', size: .04, x: c + .5, y: r + .5, h: .5, p: 0, quiet: true,
     upd(p, dt) {
@@ -4677,7 +4677,7 @@ function neluPetal(u, c, r, dc, dr, chain) {
 }
 // súper: 2 (★2+: 3) flores de loto gigantes de 2×2 (★3: 2×3) al azar que explotan a los 0,2 s: 100 a rivales, +80 a aliados
 function neluGarden(u, L, A) {
-  const k = A / 65, n = L >= 2 ? 3 : 2, H = L >= 3 ? 3 : 2, sq = [];
+  const k = A / 75, n = L >= 2 ? 3 : 2, H = L >= 3 ? 3 : 2, sq = [];
   {   // la primera flor cae siempre donde haya más rivales juntos
     let best = null, bn = 0;
     for (let c = 0; c < COLS - 1; c++) for (let r = 0; r <= ROWS - H; r++) {
@@ -5103,7 +5103,7 @@ function feironInk(u, t) {
 // súper: se esconde en su olla 3 s (no se mueve ni ataca). Si sigue vivo: se cura 100 (★2: 150), sale y salpica agua hirviendo
 // en las 8 casillas de alrededor: quemadura de 3 s a 25 por segundo.
 function feironPot(u, L, A) {
-  u.potT = 2.3; u.potK = A / 70; u.potL = L; u.move = null; u.lock = null;
+  u.potT = 2.3; u.potK = A / 80; u.potL = L; u.move = null; u.lock = null;
   schedule(.3, () => { if (u.alive && u.potT > 0) { u.rig.setPot && u.rig.setPot(true); sfx.hit(); burstAt(u.gx, u.gy, .6, '#e8e8f0', 12, { spd: 1, up: 1.4, g: -1 }); } });
 }
 function feironOut(u) {
@@ -5230,7 +5230,7 @@ function popBalloonBy(u, b) {
   });
 }
 function dunoChain(u, t) {
-  const dur = u.level >= 2 ? 2 : 1, chain = [t], links = [], seen = new Set([t]);
+  const dur = u.level >= 2 ? 2 : .8, chain = [t], links = [], seen = new Set([t]);
   for (let i = 0; i < chain.length; i++) {   // se va encadenando de uno a otro mientras haya rivales pegados (vertical u horizontal)
     const a = chain[i], pa = cellOf(a);
     for (const v of enemiesOf(u)) { if (seen.has(v)) continue; const q = cellOf(v); if (Math.abs(q.c - pa.c) + Math.abs(q.r - pa.r) === 1) { seen.add(v); chain.push(v); links.push([a, v]); } }

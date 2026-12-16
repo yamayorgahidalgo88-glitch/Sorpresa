@@ -6,3 +6,4 @@ Herramienta: tools/torneo.js (duelos 1v1 todos contra todos y equipos de 4 al az
 - Sevora: las notas decían recarga 1,2 s, pero en el código está en 1 s.
 - Aplicados los ajustes (decisión 76). Resultado en equipos (antes → después): Barwinn 70→58, Duno 70→64, Sevora 72→57, Clomny 62→55, Kairo 61→51, Paira 33→52, Pomona 39→47, Fix 40→48, Intian 40→46, Bushi 40→42.
 - Siguen fuera de rango: Barny 71 % (la cura no era la causa), Wyrex 27 %, Feirón 34 %, Nelu 40 %, Duno algo alto (64 %).
+- 2.º ajuste (decisión 77): Feirón 34→41 %, Nelu 40→42, Duno 64→63, Wyrex 27→28 (casi sin efecto: su problema es de diseño, no de números). Barny 68 % sin tocar por decisión del usuario.

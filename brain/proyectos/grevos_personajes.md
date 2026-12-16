@@ -33,8 +33,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Súper sobre las 3 casillas de delante; se carga con 6 golpes (4 a nivel 3). Habilidad a nivel 2: escudo al empezar la ronda.
 - Por qué la valoración: Mucho daño por segundo (73) para coste 3, buena vida y escudos.
 
-## Wyrex — coste 3, vida 620, valoración: Débil
-- Básico: daño 50, alcance 2 casillas en línea recta (ida y vuelta), recarga 0.9 s
+## Wyrex — coste 3, vida 700, valoración: Débil
+- Básico: daño 50, alcance 2 casillas en línea recta (ida y vuelta), recarga 0.8 s
 - Súper: daño Invoca reno (30 por cabezazo, 250 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 5 golpes (★2 y ★3: 4)
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos. | N2 Se carga con 5. | N3 Se carga con 4 e invoca 2 renos.
@@ -182,7 +182,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Básico: lanza a Zip (chispa roja de su mano izquierda), 65 de daño, alcance 3 en vertical/horizontal (sin diagonal), cada 1 s.
 - Súper: no tiene.
 - Habilidad: Sí. Reacción en cadena cada 5 golpes al mismo rival: lo paraliza y un rayo rojo encadena y paraliza a todos los rivales pegados (vertical/horizontal), uno tras otro, todos a la vez.
-- Niveles: N1 parálisis 1 s. | N2 parálisis 2 s. | N3 los encadenados se queman mientras están paralizados (30/s, 60 en total).
+- Niveles: N1 parálisis 0,8 s. | N2 parálisis 2 s. | N3 los encadenados se queman mientras están paralizados (30/s, 60 en total).
 - Notas: Trío Los Engranajes (con Fix). Modelo Meshy "Ember Warden": duno_anim.glb (tools/blender/duno_rig.py + duno_anim.py); Zip aparte duno_zip.glb (se lanza; flota sobre la mano izquierda).
 
 ## Barwinn — coste 2, vida 666, valoración: Media
@@ -228,13 +228,13 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: clave 'kogi'. Trío Los Engranajes (Fix, Duno, Kogi: completo; maestría de trío provisional «Todo encaja»). Maestría provisional «Ojo clínico». Coste/vida propuestos por Claude (el usuario dijo 3 o 4). Modelo kogi_anim.glb (brazos mecánicos con huesos propios; pinzas cortadas aparte porque tocaban el pelo).
 
 ## Nelu — coste 5, vida 760, valoración: Alta
-- Básico: flor de loto que flota hasta el rival a 3 casillas (65, recarga 1,5 s). Al golpear salen 4 pétalos a las diagonales del rival (1 casilla): 30 de daño a rivales y +30 a aliados. Cada pétalo que choca suelta otros 4 en vertical/horizontal (siempre). Pétalos = modelo nelu_petalo.glb, vuelan rectos como flechas.
+- Básico: flor de loto que flota hasta el rival a 3 casillas (75, recarga 1,5 s). Al golpear salen 4 pétalos a las diagonales del rival (1 casilla): 30 de daño a rivales y +30 a aliados. Cada pétalo que choca suelta otros 4 en vertical/horizontal (siempre). Pétalos = modelo nelu_petalo.glb, vuelan rectos como flechas.
 - Súper (7 básicos) «Jardín de loto»: 2 flores de 2×2 (la primera donde haya más rivales juntos, el resto al azar) que explotan a los 0,2 s: 100 de daño a rivales y +80 a aliados.
 - Niveles: N1 desbloquea el súper; N2 3 flores; N3 explosiones de 2×3 (2 de ancho, 3 de largo).
 - Notas: clave 'nelu'. Dragón chino rosa. Trío Clan del Loto (Kairo, Bushi, Nelu: completo; maestría de trío provisional «Flor de un día»). Maestría provisional «Florecer». Modelo nelu_anim.glb (tools/blender/nelu_rig.py + nelu_anim.py; raw _ver/loto3_raw.glb, Drive 1eWU-m4QYhHo7v0UC74KD6yLqttT6wcks); flor nelu_loto.glb.
 
 ## Feirón — coste 4, vida 680, valoración: Media-alta
-- Básico: chorro de tinta a un rival hasta a 3 casillas (70, recarga 1,2 s): lo frena un 30 % al moverse durante 2 s (campo inkT; no frena el ataque).
+- Básico: chorro de tinta a un rival hasta a 3 casillas (80, recarga 1,2 s): lo frena un 30 % al moverse durante 2 s (campo inkT; no frena el ataque).
 - Súper (6 básicos) «A la olla»: se esconde 2 s en la olla cerrada (no se mueve ni ataca; recibe un 5 % menos de daño; puede morir). Si sigue vivo, se cura 100 (★2: 150), sale con el clip emerge y salpica agua hirviendo en las 8 casillas de alrededor: quemadura 25/s durante 3 s.
 - ★3: al empezar la ronda y luego cada 7 s un ingrediente (sal, patata o pimentón) en una casilla libre al azar de tu lado del campo, uno a la vez. Solo sus aliados lo recogen al pisarlo; van a por él si está más cerca que su rival más cercano. Sal: +10 % de daño de los básicos 3 s. Patata: el siguiente básico paraliza 2 s. Pimentón: el siguiente básico hace estornudar al rival (su siguiente recarga +0,5 s).
 - Notas: clave 'feiron'. Pulpo a la gallega monstruoso sobre un hornillo con ruedas (las ruedas giran al andar). Trío La Brigada del Fogón (Peipo, Feirón; maestría de trío «Menú del día: tú»). Maestría «Ocho brazos, cero piedad». Modelos feiron_anim.glb (tools/blender/feiron_rig.py + feiron_anim.py, fuente tools/fuentes/pulpo/pulpo.glb) y feiron_olla.glb (olla cerrada, misma escala del hornillo). Ingredientes hechos con primitivas de three.js.
