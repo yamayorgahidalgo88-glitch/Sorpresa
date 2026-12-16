@@ -244,3 +244,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper (6 básicos, sale al llenarse) «Inundación»: lago (sim.lakes) 3×3 (★2: 4×4) en la zona con más rivales durante 4 s: rivales dentro −40 % movimiento y +1 presión/s. Batisko se sumerge 1,5 s al entrar en su lago (diveT: no le apuntan ni le llega daño).
 - Habilidad «Muestra recogida»: +5 % de daño por rival que elimina (máx. 3, toda la partida). ★3: la implosión suelta esquirlas de cristal (30) a los rivales pegados.
 - Notas: clave 'batisko'. Científico de cuevas en su robot acuático (batiscafo de 4 patas con cristales). Trío Los de las Profundidades completo (Jaspe, Barny, Batisko; maestría de trío «Nadie sale de la cueva», foto ava/trio_profundidades.webp). Maestría «Presión máxima». Modelo batisko_anim.glb (tools/blender/batisko_rig.py + batisko_anim.py; fuente: GLB de Meshy del usuario en Drive, id 1CbB8b9Sjoh52FpIWm2Pd-B-_1PvAVb1G, 71 MB, no subido). Efectos 3D de tools/blender/fx_batisko.py (fx_burbuja, fx_torpedo, fx_lago, fx_corona, fx_cristal).
+
+## Sise — DISEÑO del usuario (2026-12-16, sin implementar), trío Los Visitantes (con Aly)
+- Vida 750, coste 3 (el usuario acepta 4 si está roto; recomendado 4). Maestría: «Veneno y plumas». Trío Visitantes: «No venimos en son de paz» (aún no meter).
+- Básico (recarga 1,3 s): serpiente recta hasta 3 casillas, 58 al primero. Plumas en zigzag: salen de las 2 esquinas delanteras del cuadrado 3×3, se cruzan cada 2 casillas (en la 2.ª y 4.ª delante), alcance 4, no perforan. Blanca 60 de daño; si toca aliado le cura 10 % vida máx. y desaparece. Negra 90 (60×1,5).
+- Súper (alcance 3): serpiente y las 2 plumas en la misma línea; la serpiente va 1 casilla por delante, aturde 2 s al primero y desaparece; las plumas perforan (blanca 50 / cura aliados, negra 75).
+- Pasiva muda de piel: una vez, al bajar del 30 % deja la piel de señuelo 1,5 s sin poder atacar y se cura +10 % (N2: sube hasta el 50 %).
+- Niveles: N1 desbloquea súper; N2 pasiva hasta 50 %; N3 el súper lanza además 1 pluma blanca y 1 negra en sus 2 diagonales (al azar cuál en cada lado).
