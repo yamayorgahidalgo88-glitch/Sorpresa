@@ -30,7 +30,7 @@
 - Blender: `/tmp/blender-4.2.3-linux-x64/blender -b -P tools/blender/<script>.py`.
   - Si no existe, hay que descargarlo de nuevo; está fuera del repo.
 - Efectos 3D en `bestiario/assets/models/fx/*.glb`; el script de los láseres es `tools/blender/fx_laser.py`.
-- Torneo simulado de equilibrio: `tools/torneo.js` + `tools/torneo_resumen.py`.
+- Torneo simulado de equilibrio: `tools/torneo.js` + `tools/torneo_resumen.py`. Para un personaje nuevo/cambiado: `tools/torneo_auto.sh <pj>` en segundo plano (una vez, sin mirar el progreso) y leer solo /tmp/torneo_<pj>/resumen.txt.
   - Usa Playwright y el sandbox del juego. Lanzar como máximo 3 procesos, con ventana de 120x200.
   - Resultados en `brain/proyectos/equilibrio.md`.
 

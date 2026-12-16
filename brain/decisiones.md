@@ -361,3 +361,6 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (88) 2026-12-16: Kogi: las casillas doradas del equipo rival se ven PLATEADAS (las tuyas, doradas); si coinciden en una casilla, mitad y mitad (las de equipos distintos ya pueden coincidir).
 - (89) 2026-12-16: Jefe ahora es DIARIO (antes semanal): un personaje al azar cada día, sin repetir hasta que salgan todos (mezcla con semilla por vuelta; el 1.º de cada vuelta ≠ último de la anterior), INTENTOS ILIMITADOS, premios (25/50/75/100 %) una vez al día. bossWeek() ahora guarda por día; el ranking compara con dayKey().
 - (90) 2026-12-16: Quitados los vídeos de los personajes (ficha, ficheros assets/videos, CSS, paso del tutorial).
+(91) Jefe del día: premios ACUMULATIVOS. Al llegar a un % se cobran todos los tramos aún no cobrados hoy (50 % → 25+50; luego 75 % → solo 75). `B.claimed` por día.
+(92) Casillas de Kogi: baldosas relucientes dibujadas en el suelo (`drawGold`), doradas (propias) / plateadas (rivales) / mitad y mitad si coinciden; encajan en la cuadrícula.
+(93) Torneos: `tools/torneo_auto.sh <pj> [partidas=300] [★=2]` en segundo plano UNA vez; lee personajes de game.js solo; resumen en /tmp/torneo_<pj>/resumen.txt. No mirar el progreso (gasta créditos).

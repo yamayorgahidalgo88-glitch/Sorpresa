@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216n';
-import { FICHA } from './fichas.js?v=20261216n';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216n';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216p';
+import { FICHA } from './fichas.js?v=20261216p';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216p';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3291,11 +3291,19 @@ function bossEnd(boss) {
   const pct = boss ? clamp(Math.floor((1 - Math.max(0, boss.hp) / boss.maxHp) * 100), 0, 100) : 0, B = bossWeek(), ti = bossTierOf(pct);
   B.tries++; B.best = Math.max(B.best, pct); if (B.dk !== dayKey()) { B.dk = dayKey(); B.today = 0; } B.today = Math.max(B.today, pct);
   let txt = '';
-  if (ti >= 0 && (B.tier < 0 || ti < B.tier)) {   // premio nuevo de esta semana
-    const T = BOSS_TIERS[ti]; B.tier = ti;
-    if (T.kind === 'monedas') { PROG.coins += T.n; renderWallet(); txt = `<img src="assets/moneda.webp" alt=""><span>${T.txt}<small>Por quitarle el ${T.at}% al jefe</small></span>`; }
-    else { PROG.packs = (PROG.packs || 0) + 1; if (T.box) PROG.packQ = [...(PROG.packQ || []), T.box]; precargarSobre(); txt = `<img src="assets/sobre.png" alt=""><span>${T.txt}<small>Se abrirá al volver al menú</small></span>`; }
-  } else if (ti >= 0) txt = `<span>Ya cobraste este premio<small>Supera tu mejor tramo de la semana para llevarte el siguiente</small></span>`;
+  B.claimed = B.claimed || [];   // tramos ya cobrados hoy: llegar al 50 % da el del 25 y el del 50; luego, al 75 %, solo el del 75
+  const news = BOSS_TIERS.filter(T => pct >= T.at && !B.claimed.includes(T.at)).reverse();
+  if (news.length) {
+    let box = false;
+    for (const T of news) {
+      B.claimed.push(T.at);
+      if (T.kind === 'monedas') PROG.coins += T.n;
+      else { PROG.packs = (PROG.packs || 0) + 1; if (T.box) PROG.packQ = [...(PROG.packQ || []), T.box]; box = true; }
+    }
+    if (news.some(T => T.kind === 'monedas')) renderWallet();
+    if (box) precargarSobre();
+    txt = `<img src="${box ? 'assets/sobre.png' : 'assets/moneda.webp'}" alt=""><span>${news.map(T => T.txt).join(' + ')}<small>Por quitarle el ${pct}% al jefe${box ? ' · las cajas se abren al volver al menú' : ''}</small></span>`;
+  } else if (ti >= 0) txt = `<span>Ya cobraste estos premios hoy<small>Supera tu mejor tramo de hoy para llevarte el siguiente</small></span>`;
   else txt = `<span>Sin premio<small>Quítale al menos un 25% para ganar algo</small></span>`;
   missionEvent('boss', 1); saveProg(); syncProfile();
   G.state = 'end'; $('#endTitle').textContent = pct >= 100 ? '¡JEFE DERROTADO!' : `${pct}% DE DAÑO`; $('#endTitle').style.color = pct >= 100 ? '#ffd84a' : '#ffb86a';
@@ -4755,20 +4763,13 @@ function kogiGold(u, n) {
   const free = []; for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!sim.blocks.has(key(c, r)) && !taken.has(key(c, r))) free.push({ c, r });
   const tiles = []; while (tiles.length < n && free.length) tiles.push(free.splice(Math.floor(Math.random() * free.length), 1)[0]);
   if (!tiles.length) return;
-  const grp = new THREE.Group(); B3.scene.add(grp);
-  grp.userData.dispose = () => grp.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
   const mine = u.team === myTm();   // las tuyas son doradas; las del otro equipo, plateadas
-  for (const q of tiles) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: mine ? 0xe9a90e : 0xc3ccd6, transparent: true, depthWrite: false, opacity: 0 }));
-    m.rotation.x = -Math.PI / 2; m.position.set(q.c + .5 - 2.5, .03, 4 - (q.r + .5)); m.userData.q = q; grp.add(m); }   // con depthTest: los personajes que pisan la casilla se ven por encima
   const lv = u.level, k = u.atk / 68, dmg = (lv >= 3 ? 20 : 15) * k, heal = Math.round((lv >= 3 ? 15 : 10) * k);
-  sim.proj.push({ free: true, gold: true, owner: u, team: u.team, lv, tiles, mesh: grp, color: '#ffd84a', size: .05, x: tiles[0].c + .5, y: tiles[0].r + .5, h: .1, quiet: true, tt: 0, tick: .5,
+  sim.proj.push({ free: true, gold: true, owner: u, team: u.team, lv, tiles, mine, a: 0, split: new Set(), color: '#ffd84a', quiet: true, tt: 0, tick: .5,
     upd(p, dt) {
       p.tt += dt; const a = p.tt < .25 ? p.tt * 4 : p.tt > GOLD_LIFE - .3 ? (GOLD_LIFE - p.tt) / .3 : 1;   // casilla pintada de dorado durante 8 s
-      for (const m of grp.children) {
-        m.material.opacity = Math.max(0, a); const q = m.userData.q;
-        const both = sim.proj.some(o => o !== p && o.gold && !o.done && o.team !== p.team && o.tt > .1 && o.tiles.some(t => t.c === q.c && t.r === q.r));   // las dos en la misma casilla: mitad y mitad
-        m.scale.x = both ? .5 : 1; m.position.x = q.c + .5 - 2.5 + (both ? (mine ? -.25 : .25) : 0);
-      }
+      p.a = Math.max(0, a); p.split.clear();
+      for (const q of tiles) if (sim.proj.some(o => o !== p && o.gold && !o.done && o.team !== p.team && o.tt > .1 && o.tiles.some(t => t.c === q.c && t.r === q.r))) p.split.add(key(q.c, q.r));   // las dos en la misma casilla: mitad y mitad
       if (p.tt >= GOLD_LIFE) { p.done = true; dropMesh(p); return; }
       p.tick -= dt; if (p.tick > 1e-6) return; p.tick += .5;
       for (const v of units) {
@@ -6145,6 +6146,37 @@ function drawQuakes() {
   }
   sim.quakes = sim.quakes.filter(q => q.t < q.dur);
 }
+// casillas de Kogi: baldosa reluciente pintada en el suelo (misma cuadrícula que el tablero), con brillo que la recorre y destellos
+function drawGold() {
+  const t = sim.t;
+  for (const p of sim.proj) {
+    if (!p.gold || p.done || !(p.a > 0)) continue;
+    const pal = p.mine ? { a: '#fff2a6', b: '#ffc928', c: '#c98200', ln: '#fff8d2', glow: 'rgba(255,200,40,.9)' } : { a: '#ffffff', b: '#cdd6e2', c: '#8b98ad', ln: '#ffffff', glow: 'rgba(200,220,255,.9)' };
+    for (const q of p.tiles) {
+      const sp = p.split.has(key(q.c, q.r)), I = .05;
+      const c0 = q.c + I + (sp && !p.mine ? .5 : 0), c1 = q.c + 1 - I - (sp && p.mine ? .5 : 0), r0 = q.r + I, r1 = q.r + 1 - I;
+      const A = gridToScreen(c0, r0), B = gridToScreen(c1, r1), tw = tileW(q.r + .5), dx = B[0] - A[0], dy = B[1] - A[1];
+      ctx.save(); ctx.globalAlpha = p.a * .9; ctx.lineJoin = 'round';
+      quad(c0, r0, c1, r1);
+      const g = ctx.createLinearGradient(A[0], A[1], B[0], B[1]); g.addColorStop(0, pal.a); g.addColorStop(.5, pal.b); g.addColorStop(1, pal.c);
+      ctx.shadowColor = pal.glow; ctx.shadowBlur = tw * (.22 + .08 * Math.sin(t * 5 + q.c + q.r)); ctx.fillStyle = g; ctx.fill(); ctx.shadowBlur = 0;
+      // brillo que la recorre en diagonal
+      const ph = ((t * .75 + (q.c * 1.7 + q.r * 1.1) * .37) % 2.2) - .6, sg = ctx.createLinearGradient(A[0] + dx * (ph - .22), A[1] + dy * (ph - .22), A[0] + dx * (ph + .22), A[1] + dy * (ph + .22));
+      sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.75)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+      quad(c0, r0, c1, r1); ctx.fillStyle = sg; ctx.fill();
+      // borde claro y filo oscuro por dentro (relieve)
+      quad(c0, r0, c1, r1); ctx.lineWidth = Math.max(2, tw * .05); ctx.strokeStyle = pal.ln; ctx.globalAlpha = p.a * .95; ctx.stroke();
+      const e = .07; quad(c0 + e, r0 + e, c1 - e, r1 - e); ctx.lineWidth = Math.max(1, tw * .018); ctx.strokeStyle = 'rgba(120,70,0,.35)'; ctx.globalAlpha = p.a * .6; ctx.stroke();
+      // destellos
+      ctx.globalAlpha = p.a; ctx.fillStyle = '#fff';
+      for (let i = 0; i < 2; i++) {
+        const ph2 = t * 3.4 + q.c * 2.3 + q.r * 1.7 + i * 3.1, k = Math.max(0, Math.sin(ph2)), [sx, sy] = gridToScreen(c0 + (c1 - c0) * (.25 + .5 * ((q.c * 7 + q.r * 3 + i * 5) % 10) / 10), r0 + (r1 - r0) * (.25 + .5 * ((q.c * 3 + q.r * 5 + i * 7) % 10) / 10)), L = tw * .09 * k;
+        if (k > .05) { ctx.beginPath(); ctx.moveTo(sx, sy - L); ctx.lineTo(sx + L * .25, sy - L * .25); ctx.lineTo(sx + L, sy); ctx.lineTo(sx + L * .25, sy + L * .25); ctx.lineTo(sx, sy + L); ctx.lineTo(sx - L * .25, sy + L * .25); ctx.lineTo(sx - L, sy); ctx.lineTo(sx - L * .25, sy - L * .25); ctx.closePath(); ctx.fill(); }
+      }
+      ctx.restore();
+    }
+  }
+}
 function drawGoo() {
   for (const z of sim.zones) {
     if (z.kind !== 'goo') continue;
@@ -6204,7 +6236,7 @@ function drawBoard() {
       if (ok) { quad(c + .08, r + .08, c + .92, r + .92); ctx.fill(); ctx.stroke(); }
     }
   }
-  drawGoo(); drawQuakes(); drawMarks();
+  drawGold(); drawGoo(); drawQuakes(); drawMarks();
   // marca de equipo en el suelo, discreta (el color fuerte va en la barra de vida)
   for (const u of units) {
     if (u.dying > 0 || u.summon || u.hidPlan) continue;   // el rival oculto mientras colocas: sin círculo

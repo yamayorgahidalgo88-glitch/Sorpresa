@@ -11,6 +11,7 @@
 - `proyectos/grevos_personajes.md` — la misma tabla en texto (leer esta para consultar personajes)
 - `decisiones.md` — qué se decidió y por qué (cerebro + juego)
 - `pendientes.md` — tareas abiertas
+- `../tools/torneo_auto.sh` — torneo automático de un personaje (ver TRASPASO)
 - `proyectos/modo_historia.md` — idea del modo historia (10 niveles por trío, sin implementar)
 - `../entregables/escenario_focos.mp4` — vídeo del escenario de los focos (cuenta nueva)
 - `../entregables/trios_marcos_fotos.png` — vista de fotos y marcos de trío (Manada y Último Minuto)
