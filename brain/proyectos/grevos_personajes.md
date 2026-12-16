@@ -2,8 +2,8 @@
 Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nivel 3: ×1,6. Valoración = estimación mía, no de partidas reales.
 
 ## Bushi — coste 3, vida 560, valoración: Normal
-- Básico: daño 55, alcance 1 casilla (cuerpo a cuerpo), recarga 1 s
-- Súper: daño 75, alcance Círculo de 1 casilla de radio a su alrededor, recarga 5 golpes
+- Básico: daño 60, alcance 1 casilla (cuerpo a cuerpo), recarga 1 s
+- Súper: daño 82, alcance Círculo de 1 casilla de radio a su alrededor, recarga 5 golpes
 - Habilidad: Sí; alcance Nivel 3: corte de 3 casillas de ancho que avanza 2 casillas
 - Niveles: N1 Desbloquea el súper: Giro de jade. | N2 El Giro de jade también cura un 15 % de la vida a los aliados que estén en su radio. | N3 Al empezar cada ronda lanza un corte de 3 casillas de ancho que avanza 2 casillas. Hace 60 de daño.
 - Notas: Súper en círculo de 1 casilla. Habilidad a nivel 3: corte al empezar la ronda (60 de daño fijo).
@@ -33,9 +33,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Súper sobre las 3 casillas de delante; se carga con 6 golpes (4 a nivel 3). Habilidad a nivel 2: escudo al empezar la ronda.
 - Por qué la valoración: Mucho daño por segundo (73) para coste 3, buena vida y escudos.
 
-## Wyrex — coste 3, vida 500, valoración: Débil
-- Básico: daño 40, alcance 2 casillas en línea recta (ida y vuelta), recarga 0.9 s
-- Súper: daño Invoca reno (30 por cabezazo, 150 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 6 golpes (★2: 5, ★3: 4)
+## Wyrex — coste 3, vida 620, valoración: Débil
+- Básico: daño 50, alcance 2 casillas en línea recta (ida y vuelta), recarga 0.9 s
+- Súper: daño Invoca reno (30 por cabezazo, 250 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 5 golpes (★2 y ★3: 4)
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos. | N2 Se carga con 5. | N3 Se carga con 4 e invoca 2 renos.
 - Notas: No vuelve a atacar hasta que vuelve el hueso. Al que está en la casilla del final el hueso lo golpea dos veces (ida y vuelta).
@@ -65,7 +65,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Buena vida (850), mordisco 60 cada 0,9 s y tiburón 50/80/120.
 
 ## Pomona — coste 3, vida 560, valoración: Normal
-- Básico: daño 45, alcance 2 casillas, recarga 0.7 s
+- Básico: daño 49, alcance 2 casillas, recarga 0.7 s
 - Súper: daño 0, alcance Ella misma (a nivel 2 y 3 también protege a aliados de alrededor; a nivel 3, a todos), recarga 6 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: invencible 1 segundo, sin poder moverse. | N2 El súper también protege a los aliados de alrededor. | N3 El súper protege a TODOS los aliados y se carga con 5 golpes.
@@ -88,7 +88,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Sin súper. Habilidad: saque bombeado al empezar la ronda (cae en 0,5 s, siempre acierta, 150 de daño).
 - Por qué la valoración: Remate de 130, pero solo cada dos ataques (cada 1,25 s; el otro cura) y en línea recta. El saque cae rápido (0,5 s).
 
-## Paira — coste 5, vida 600, valoración: Normal
+## Paira — coste 5, vida 720, valoración: Normal
 - Básico: daño 45, alcance Casilla de enfrente + una esquina de delante (alterna lado), recarga 1.0 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Deslizada: hasta el rival más lejano (todo el tablero)
@@ -121,14 +121,14 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Cuesta 2 y la ráfaga hace unos 42 de daño por segundo (67 a nivel 2, recarga 0,6 s desde 2026-12-08), pero el dardo paralizante tarda muchísimo en cargarse (100 rocas).
 
 ## Sevora — coste 5, vida 700, valoración: Normal
-- Básico: daño 90, alcance 2 casillas (4 a nivel 2), recarga 1.2 s
+- Básico: daño 90, alcance 2 casillas (4 a nivel 2), recarga 1,2 s (en el código estaba en 1 s hasta el 16-12)
 - Súper: daño Copia el súper del rival (+15 %), alcance Sobre el rival que muerda: 2 casillas (4 a nivel 2), recarga 6 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: copia el súper del rival que muerda, un 15 % más fuerte. | N2 El básico y el súper llegan a 4 casillas. | N3 El súper copiado es un 25 % más fuerte.
 - Por qué la valoración: Cuesta 5; con 700 de vida y unos 75 de daño por segundo (recarga 1,2 s desde 2026-12-06) es sólida, y su fuerza depende además de qué súper copie.
 
 ## Kairo — coste 4, vida 750, valoración: Normal
-- Básico: daño 65, alcance 2 casillas en línea recta (nunca en diagonal), recarga 0.8 s
+- Básico: daño 58, alcance 2 casillas en línea recta (nunca en diagonal), recarga 0.8 s
 - Súper: daño 150, alcance Área de 2×2 bajo el rival más cercano (a cualquier distancia), recarga 8 golpes
 - Habilidad: Sí; alcance Nivel 3: las 8 casillas pegadas a él (discos que giran)
 - Niveles: N1 Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2. | N2 El puño también aturde 1,5 segundos. | N3 Tres discos giran a su alrededor (una vuelta cada 1,2 s) y hacen 15 cada uno a los rivales pegados a él.
@@ -144,7 +144,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: Mucha vida y llega a cualquier rival con hueso+placaje (95 cada ciclo), muerde fuerte de cerca; su súper no hace daño.
 
 ## Clomny — coste 5, vida 790, valoración: Normal
-- Básico: malabares con 3 martillos; los lanza uno a uno (40 cada uno, alcance 2 casillas, 0,4 s entre martillos). Sin martillos tarda 1,1 s en recuperarlos y cura un 5 % a un aliado al azar (nunca a sí misma; sin aliados no cura).
+- Básico: malabares con 3 martillos; los lanza uno a uno (34 cada uno, alcance 2 casillas, 0,4 s entre martillos). Sin martillos tarda 1,1 s en recuperarlos y cura un 5 % a un aliado al azar (nunca a sí misma; sin aliados no cura).
 - Súper: Tanda dorada (pasivo), se carga con 6 golpes de martillo: la tanda siguiente son martillos dorados que además aturden 0,4 s.
 - Habilidad: Sí (la cura al recuperar los martillos)
 - Niveles: N1 Desbloquea el súper. | N2 5 martillos, 0,25 s entre martillos; la tanda dorada son los 5 y se carga con 10 golpes. | N3 La tanda dorada lleva un martillo de diamante (120, no aturde); cura un 10 %.
@@ -152,15 +152,15 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Por qué la valoración: mucho daño mientras tiene martillos y cura, pero cuesta 5 y se para 1,1 s en cada recarga.
 
 ## Fix — coste 2, vida 450, valoración: Normal
-- Básico según nivel de estrellas: N1 cohete azul (alcance 3, 30, cada 1 s, quema 2,5 s: 15 cada 0,5 s, no se acumula) | N2 cohete rojo (alcance 5, 55, cada 1 s, al más lejano a tiro) | N3 fuego morado (alcance 3, 50, cada 1,2 s, por arriba al más cercano, rebota de cabeza a rivales a 1 casilla, máx. 3 rivales en total, diagonal incluida).
+- Básico según nivel de estrellas: N1 cohete azul (alcance 3, 33, cada 1 s, quema 2,5 s: 15 cada 0,5 s, no se acumula) | N2 cohete rojo (alcance 5, 60, cada 1 s, al más lejano a tiro) | N3 fuego morado (alcance 3, 55, cada 1,2 s, por arriba al más cercano, rebota de cabeza a rivales a 1 casilla, máx. 3 rivales en total, diagonal incluida).
 - Súper (7 básicos): N1 cohete azul cuya quemadura acaba en explosión de 20 al rival y a izq./der. | N2 3 cohetes a rivales distintos | N3 fuego morado que aturde 2 s a todos los que golpee.
 - Habilidad: No. Notas: pirotécnico; maestría «Traca final»; destello al golpear (assets/fx/destello.webp); cohetes fix_cohete_{rojo,azul,morado}.glb.
 
 ## Intian — coste 4, vida 720, valoración: Normal
-- Básico: balón de baloncesto 70 al rival MÁS ALEJADO (alcance infinito), recarga 0.75 s, el balón tarda 1,5 s en llegar (≈2 balones en el aire). Fija objetivo hasta que muere el rival, muere él o le aturden. No se mueve.
-- Súper: Triple de fuego (se carga con 4 balones que impactan): canasta encima del rival más alejado (le sigue) y balón de fuego x3 = 210.
+- Básico: balón de baloncesto 76 al rival MÁS ALEJADO (alcance infinito), recarga 0.75 s, el balón tarda 1,5 s en llegar (≈2 balones en el aire). Fija objetivo hasta que muere el rival, muere él o le aturden. No se mueve.
+- Súper: Triple de fuego (se carga con 4 balones que impactan): canasta encima del rival más alejado (le sigue) y balón de fuego x3 = 228.
 - Habilidad: No
-- Niveles: N1 Desbloquea el súper. | N2 Recarga 0,5 s (hasta 3 balones), 40 por balón, súper con 6 balones (120). | N3 El balón de fuego hace 240.
+- Niveles: N1 Desbloquea el súper. | N2 Recarga 0,5 s (hasta 3 balones), 44 por balón, súper con 6 balones (132). | N3 El balón de fuego hace 264.
 - Notas: Trío Los del Último Minuto (con Paira y Ayew). Modelo de Drive: cuerpo + balón (istian_balon) + canasta (istian_canasta). Maestría «En tu cara».
 - Por qué la valoración: llega a cualquiera, pero el balón tarda y no elige al más débil.
 
@@ -172,7 +172,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Trío Los Ecos (con Orión). Modelo de Drive (el de relieve): umbra_anim.glb (rig tools/blender/umbra_rig.py + umbra_anim.py); las sombras usan el mismo modelo en gris.
 
 ## Barny — coste 4, vida 650, valoración: Media
-- Básico: ondas de eco 45 a los enemigos de alrededor (también diagonal) y cura 35 a los aliados de alrededor (no a sí mismo); cada 1 s.
+- Básico: ondas de eco 45 a los enemigos de alrededor (también diagonal) y cura 25 a los aliados de alrededor (no a sí mismo); cada 1 s.
 - Súper: no tiene.
 - Habilidad: Sí. Murciélagos al empezar la ronda, uno por columna desde tu última fila, avanzan recto y chocan a media casilla; desaparecen al chocar o al salir. Daño +10% por nivel de carta (no con estrellas). La recarga de un aliado nunca baja de 0,2 s.
 - Niveles: N1 1 casilla/s; aliado −0,25 s recarga 3 s + cura 15% vida; enemigo 60. | N2 van a 1,5/s; a los 5 s tanda roja (0,75/s, 80 daño, −0,5 s, sin curar). | N3 a los 5 s de la roja, tanda morada (0,5/s, 100 daño, −0,75 s, sin curar).
@@ -181,12 +181,12 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 ## Duno — coste 3, vida 650, valoración: Media
 - Básico: lanza a Zip (chispa roja de su mano izquierda), 65 de daño, alcance 3 en vertical/horizontal (sin diagonal), cada 1 s.
 - Súper: no tiene.
-- Habilidad: Sí. Reacción en cadena cada 4 golpes al mismo rival: lo paraliza y un rayo rojo encadena y paraliza a todos los rivales pegados (vertical/horizontal), uno tras otro, todos a la vez.
+- Habilidad: Sí. Reacción en cadena cada 5 golpes al mismo rival: lo paraliza y un rayo rojo encadena y paraliza a todos los rivales pegados (vertical/horizontal), uno tras otro, todos a la vez.
 - Niveles: N1 parálisis 1 s. | N2 parálisis 2 s. | N3 los encadenados se queman mientras están paralizados (30/s, 60 en total).
 - Notas: Trío Los Engranajes (con Fix). Modelo Meshy "Ember Warden": duno_anim.glb (tools/blender/duno_rig.py + duno_anim.py); Zip aparte duno_zip.glb (se lanza; flota sobre la mano izquierda).
 
 ## Barwinn — coste 2, vida 666, valoración: Media
-- Básico: latigazo a las 3 casillas de delante (enfrente y sus dos lados), 55 de daño a cada rival, cada 0,6 s.
+- Básico: latigazo a las 3 casillas de delante (enfrente y sus dos lados), 42 de daño a cada rival, cada 0,6 s.
 - Súper «¡Salta, tigre!» (8 impactos; 6 a N3): retrocede una casilla y su tigre salta por un aro donde estaba (detrás del rival si no puede retroceder); paraliza al rival de enfrente y le hace daño repartido. Barwinn no ataca ni se mueve mientras, pero recibe menos daño. El tigre no se puede atacar ni atravesar; si el rival muere se va antes.
 - Niveles: N1 1,2 s y 120, −10 % daño. | N2 1,6 s y 160. | N3 −50 % daño y carga con 6 impactos.
 - Notas: Trío El Gran Circo (con Clomny). Maestría «Búscale tres pies al gato». Modelo Meshy "Crimson Ringmaster and Tiger" partido en barwinn_anim.glb (tools/blender/barwinn_rig.py + barwinn_anim.py, OX=0.045) y barwinn_tigre.glb (prop).
@@ -229,12 +229,12 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Nelu — coste 5, vida 760, valoración: Alta
 - Básico: flor de loto que flota hasta el rival a 3 casillas (65, recarga 1,5 s). Al golpear salen 4 pétalos a las diagonales del rival (1 casilla): 30 de daño a rivales y +30 a aliados. Cada pétalo que choca suelta otros 4 en vertical/horizontal (siempre). Pétalos = modelo nelu_petalo.glb, vuelan rectos como flechas.
-- Súper (7 básicos) «Jardín de loto»: 2 flores de 2×2 en sitios al azar que explotan a los 0,2 s: 100 de daño a rivales y +80 a aliados.
+- Súper (7 básicos) «Jardín de loto»: 2 flores de 2×2 (la primera donde haya más rivales juntos, el resto al azar) que explotan a los 0,2 s: 100 de daño a rivales y +80 a aliados.
 - Niveles: N1 desbloquea el súper; N2 3 flores; N3 explosiones de 2×3 (2 de ancho, 3 de largo).
 - Notas: clave 'nelu'. Dragón chino rosa. Trío Clan del Loto (Kairo, Bushi, Nelu: completo; maestría de trío provisional «Flor de un día»). Maestría provisional «Florecer». Modelo nelu_anim.glb (tools/blender/nelu_rig.py + nelu_anim.py; raw _ver/loto3_raw.glb, Drive 1eWU-m4QYhHo7v0UC74KD6yLqttT6wcks); flor nelu_loto.glb.
 
 ## Feirón — coste 4, vida 680, valoración: Media-alta
 - Básico: chorro de tinta a un rival hasta a 3 casillas (70, recarga 1,2 s): lo frena un 30 % al moverse durante 2 s (campo inkT; no frena el ataque).
-- Súper (6 básicos) «A la olla»: se esconde 3 s en la olla cerrada (no se mueve ni ataca; recibe un 5 % menos de daño; puede morir). Si sigue vivo, se cura 100 (★2: 150), sale con el clip emerge y salpica agua hirviendo en las 8 casillas de alrededor: quemadura 25/s durante 3 s.
+- Súper (6 básicos) «A la olla»: se esconde 2 s en la olla cerrada (no se mueve ni ataca; recibe un 5 % menos de daño; puede morir). Si sigue vivo, se cura 100 (★2: 150), sale con el clip emerge y salpica agua hirviendo en las 8 casillas de alrededor: quemadura 25/s durante 3 s.
 - ★3: al empezar la ronda y luego cada 7 s un ingrediente (sal, patata o pimentón) en una casilla libre al azar de tu lado del campo, uno a la vez. Solo sus aliados lo recogen al pisarlo; van a por él si está más cerca que su rival más cercano. Sal: +10 % de daño de los básicos 3 s. Patata: el siguiente básico paraliza 2 s. Pimentón: el siguiente básico hace estornudar al rival (su siguiente recarga +0,5 s).
 - Notas: clave 'feiron'. Pulpo a la gallega monstruoso sobre un hornillo con ruedas (las ruedas giran al andar). Trío La Brigada del Fogón (Peipo, Feirón; maestría de trío «Menú del día: tú»). Maestría «Ocho brazos, cero piedad». Modelos feiron_anim.glb (tools/blender/feiron_rig.py + feiron_anim.py, fuente tools/fuentes/pulpo/pulpo.glb) y feiron_olla.glb (olla cerrada, misma escala del hornillo). Ingredientes hechos con primitivas de three.js.

@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216a';
-import { FICHA } from './fichas.js?v=20261216a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216b';
+import { FICHA } from './fichas.js?v=20261216b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -8,7 +8,7 @@ import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r'
    ========================================================= */
 // Estadísticas y habilidades PROVISIONALES: las definirá el diseñador.
 const CHARS = {
-  bushi: { name: 'Bushi', cost: 3, role: 'Luchador', color: '#2fbf86', hp: 560, atk: 55, range: 1, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
+  bushi: { name: 'Bushi', cost: 3, role: 'Luchador', color: '#2fbf86', hp: 560, atk: 60, range: 1, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
     atkName: 'Tajo', atkDesc: 'golpea con su espada al enemigo de la casilla de al lado. Daño medio.',
     abilName: 'Giro de jade', desc: 'Súper (se carga con 5 básicos): gira con su espada y golpea a todos los rivales en un círculo de 1 casilla de radio. Daño medio-alto.',
     lv: ['Desbloquea el súper: Giro de jade.', 'El Giro de jade también cura un 15% de la vida a los aliados que estén en su radio.', 'Al empezar cada ronda lanza un corte de 3 casillas de ancho que avanza 2 casillas. Hace 60 de daño.'],
@@ -28,10 +28,10 @@ const CHARS = {
     abilName: 'Ráfaga de puños', desc: 'Súper (se carga con 6 golpes): lanza puñetazos a bocajarro sobre las 3 casillas en horizontal que tiene delante. Daño medio-alto.',
     lv: ['Desbloquea el súper: ráfaga de puñetazos sobre las 3 casillas de delante.', 'Al empezar cada ronda gana un escudo del 10% de su vida.', 'Cada súper le da un escudo del 25% de su vida actual, y se carga con 4 golpes.'],
     all: ['pose', 'front', 'side', 'bq', 'back', 'top', 'bottom'] },
-  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 500, atk: 40, range: 2, ortho: true, as: 0.9, ms: 0.7, abil: 'super', charge: 6, charge2: 5, charge3: 4, sheet: true,
+  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 620, atk: 50, range: 2, ortho: true, as: 0.9, ms: 0.7, abil: 'super', charge: 5, charge2: 4, charge3: 4, sheet: true,
     atkName: 'Bumerán óseo', atkDesc: 'lanza un hueso en línea recta (nunca en diagonal) que atraviesa a los rivales, llega a 2 casillas y vuelve; al que está en la casilla del final lo golpea dos veces (ida y vuelta). Daño bajo. No vuelve a lanzar hasta que el hueso regresa.',
-    abilName: 'Reno fantasma', desc: 'Súper (se carga con 6 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 150 de vida y hace 30 de daño cada 0,4 segundos.',
-    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos.', 'El súper se carga con 5 impactos.', 'El súper se carga con 4 impactos e invoca 2 renos.'],
+    abilName: 'Reno fantasma', desc: 'Súper (se carga con 5 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 250 de vida y hace 30 de daño cada 0,4 segundos.',
+    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 5 impactos.', 'El súper se carga con 4 impactos.', 'Invoca 2 renos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   gloop: { name: 'Aly', cost: 4, role: 'Asesino', color: '#7fbf1f', hp: 800, atk: 75, range: 1, as: 1.0, ms: 0.65, abil: 'super', charge: 5, sheet: true,
     atkName: 'Puñetazo radiactivo', atkDesc: 'golpea con el puño al enemigo de la casilla de al lado (arriba, abajo, izquierda o derecha), alternando los dos puños. Daño medio-alto.',
@@ -48,7 +48,7 @@ const CHARS = {
     abilName: 'Tiburón de cuerda', desc: 'No tiene súper. Al empezar cada ronda lanza un tiburón de cuerda 2 casillas en línea recta: al que golpea lo hace retroceder 2 casillas (1 si hay alguien detrás, ninguna si tampoco puede).',
     lv: ['Tiburón de cuerda al empezar la ronda: empuja 2 casillas al rival golpeado y le hace 50 de daño.', 'El tiburón hace 80 de daño.', 'El tiburón hace 120 de daño y paraliza 1 segundo.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  pomona: { name: 'Pomona', cost: 3, role: 'Protectora', color: '#e0a83a', hp: 560, atk: 45, range: 2, as: 0.7, ms: 0.8, abil: 'super', charge: 6, charge3: 5, sheet: true,
+  pomona: { name: 'Pomona', cost: 3, role: 'Protectora', color: '#e0a83a', hp: 560, atk: 49, range: 2, as: 0.7, ms: 0.8, abil: 'super', charge: 6, charge3: 5, sheet: true,
     atkName: 'Manzana pétrea', atkDesc: 'lanza una manzana de piedra a 2 casillas. Daño medio-bajo. No atraviesa.',
     abilName: 'Escudo del Jardín', desc: 'Súper (se carga con 6 golpes): se vuelve invencible 1 segundo, pero no puede moverse mientras dura.',
     lv: ['Desbloquea el súper: invencible 1 segundo, sin poder moverse.', 'El súper también protege a los aliados de alrededor.', 'El súper protege a TODOS los aliados y se carga con 5 golpes.'],
@@ -63,7 +63,7 @@ const CHARS = {
     abilName: 'Saque bombeado', desc: 'No tiene súper. Al empezar cada ronda lanza un balón bombeado al rival más alejado: tarda 0,5 segundos en caer y siempre acierta. Hace 150 de daño.',
     lv: ['Saque bombeado al rival más alejado al empezar la ronda.', 'El remate rebota contra los que estén detrás del objetivo en la misma línea, y el toque de dedos cura un 10%.', 'El saque lanza 3 balones a los 3 rivales más alejados, de 150 de daño cada uno.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  paira: { name: 'Paira', cost: 5, role: 'Luchador', color: '#e8282e', hp: 600, atk: 45, range: 1, front3: true, as: 1.0, ms: 0.65, abil: 'clash',
+  paira: { name: 'Paira', cost: 5, role: 'Luchador', color: '#e8282e', hp: 720, atk: 45, range: 1, front3: true, as: 1.0, ms: 0.65, abil: 'clash',
     atkName: 'Batazo', atkDesc: 'golpea con su bate la casilla de enfrente y una de las esquinas de delante, alternando izquierda y derecha. Daño medio-bajo. Empieza con 1 s de recarga y cada batazo es un poco más rápido, hasta 0,25 s.',
     abilName: 'Deslizada', desc: 'No tiene súper. Al empezar cada ronda se desliza de rodillas, como al llegar a una base, hasta el rival más lejano, y manda por los aires a todos los que se cruzan (sin daño).',
     lv: ['Deslizada hacia el rival más lejano al empezar la ronda.', 'Los que se cruza quedan aturdidos 1 segundo.', 'Los batazos van siempre a la máxima velocidad, pero con daño bajo.'],
@@ -83,7 +83,7 @@ const CHARS = {
     abilName: 'Dardo paralizante', desc: 'Súper (se carga con 100 impactos de roca): lanza un dardo que atraviesa a todos los rivales en línea recta hasta 5 casillas. Daño bajo, pero los deja paralizados 1,5 segundos.',
     lv: ['Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos.', 'La ráfaga lanza 8 rocas.', 'El básico se recarga en 0,4 segundos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  sevora: { name: 'Sevora', cost: 5, role: 'Imitadora', color: '#8fd23a', hp: 700, atk: 90, range: 2, as: 1, ms: 0.75, abil: 'super', charge: 6, sheet: true,
+  sevora: { name: 'Sevora', cost: 5, role: 'Imitadora', color: '#8fd23a', hp: 700, atk: 90, range: 2, as: 1.2, ms: 0.75, abil: 'super', charge: 6, sheet: true,
     atkName: 'Mordida de raíz', atkDesc: 'la planta carnívora de su brazo se estira con su raíz y muerde a 2 casillas. Daño medio.',
     abilName: 'Mordida radiante', desc: 'Súper (se carga con 8 básicos): sus raíces brillan en verde hasta su siguiente mordisco. Al rival que muerda le copia el súper, un 15% más fuerte, y lo lanza al instante.',
     lv: ['Desbloquea el súper: copia el súper del rival que muerda, un 15% más fuerte.', 'El básico y el súper llegan a 4 casillas.', 'El súper copiado es un 25% más fuerte.'],
@@ -93,25 +93,25 @@ const CHARS = {
     abilName: 'Rugido de Rexy', desc: 'Súper (se carga con 8 básicos: hueso, placaje o mordisco): Rexy ruge y, durante 3 s, los rivales a 1 casilla de Rix tardan 1 s más en recargar sus básicos.',
     lv: ['Desbloquea el súper: Rugido de Rexy (+1 s de recarga a los rivales cercanos durante 3 s).', 'El placaje aturde 2 segundos.', 'El rugido llega a 2 casillas.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  kairo: { name: 'Kairo', cost: 4, role: 'Monje', color: '#ff9a2a', hp: 750, atk: 65, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 8,
+  kairo: { name: 'Kairo', cost: 4, role: 'Monje', color: '#ff9a2a', hp: 750, atk: 58, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 8,
     atkName: 'Disco sagrado', atkDesc: 'lanza un disco tribal sagrado a 2 casillas en línea recta (nunca en diagonal). Daño medio.',
     abilName: 'Puño del templo', desc: 'Súper (se carga con 6 básicos): abre los ojos y le rodea un aura amarilla. Bajo el rival más cercano, esté donde esté, aparece un círculo sagrado de 2×2 casillas y a los 0,3 segundos sale de él un puño que golpea hacia arriba a todos los rivales que sigan dentro. Daño alto (150).',
     lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 15 de daño cada disco.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 790, atk: 40, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
-    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (40 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar (nunca a sí misma).',
+  clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 790, atk: 34, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
+    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (34 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar (nunca a sí misma).',
     abilName: 'Tanda dorada', desc: 'Súper (se carga con 6 golpes de martillo): la siguiente tanda son martillos dorados que, además del daño, aturden al rival 0,4 segundos.',
     lv: ['Desbloquea el súper: Tanda dorada (los martillos aturden 0,4 s).', 'Hace malabares con 5 martillos y los lanza cada 0,25 s. La tanda dorada son los 5 siguientes, pero se carga con 10 golpes.', 'La tanda dorada lleva un martillo de diamante (120 de daño, no aturde). Al recuperar los martillos cura un 10%.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   fix: { name: 'Fix', cost: 2, role: 'Pirotécnico', color: '#ff7a2e', hp: 450, atk: 55, range: 3, as: 1, ms: 0.75, abil: 'super', charge: 7,
-    atkName: 'Fuegos artificiales', atkDesc: 'su básico cambia con el nivel. Nivel 1: cohete azul a 3 casillas (30 de daño, cada 1 s) que quema al rival 2,5 s (15 cada 0,5 s, no se acumula).',
+    atkName: 'Fuegos artificiales', atkDesc: 'su básico cambia con el nivel. Nivel 1: cohete azul a 3 casillas (33 de daño, cada 1 s) que quema al rival 2,5 s (15 cada 0,5 s, no se acumula).',
     abilName: 'Traca final', desc: 'Súper (se carga con 7 básicos). Nivel 1: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.',
-    lv: ['Cohete azul: alcance 3, 30 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Cohete rojo: alcance 5, 55 de daño cada 1 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Fuego artificial morado: alcance 3, 50 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rivales en total). Súper: el siguiente aturde 2 s a todos los que golpee.'],
+    lv: ['Cohete azul: alcance 3, 33 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Cohete rojo: alcance 5, 60 de daño cada 1 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Fuego artificial morado: alcance 3, 55 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rivales en total). Súper: el siguiente aturde 2 s a todos los que golpee.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  istian: { name: 'Intian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 70, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
-    atkName: 'Tiro de baloncesto', atkDesc: 'lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 70 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.',
-    abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Istian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (210).',
-    lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 210).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 40. El súper se carga con 6 balones (triple: 120).', 'El balón de fuego del súper hace 240.'],
+  istian: { name: 'Intian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 76, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
+    atkName: 'Tiro de baloncesto', atkDesc: 'lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 76 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.',
+    abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Istian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (228).',
+    lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 228).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 44. El súper se carga con 6 balones (triple: 132).', 'El balón de fuego del súper hace 264.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 700, atk: 70, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
     atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 700, zarpazo de 70 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 500, disparo de sombra de 60 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
@@ -119,7 +119,7 @@ const CHARS = {
     lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Velocidad según sombras vivas: 1 = x2, 2 = x3, 3 = x4, 4 = x5 (baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   barny: { name: 'Barny', cost: 4, role: 'Explorador', color: '#7a3fb8', hp: 650, atk: 45, range: 1, aura: true, as: 1, ms: 0.75, abil: 'barny',
-    atkName: 'Ondas de eco', atkDesc: 'lanza ondas con sus orejas a una casilla a su alrededor (también en diagonal): 45 de daño a cada rival y cura 35 a cada aliado. Recarga 1 s.',
+    atkName: 'Ondas de eco', atkDesc: 'lanza ondas con sus orejas a una casilla a su alrededor (también en diagonal): 45 de daño a cada rival y cura 25 a cada aliado. Recarga 1 s.',
     abilName: 'Murciélagos', desc: 'No tiene súper. Al empezar cada ronda sale un murciélago en cada casilla de la última fila de tu lado y avanzan siempre hacia delante. Si tocan a un aliado le bajan la recarga y le curan; si tocan a un rival le hacen daño. Desaparecen al tocar a alguien o al llegar al final. Chocan al llegar a la mitad de la casilla del personaje. Su daño no sube con las estrellas, pero sí un 10 % por cada nivel de carta.',
     lv: ['Murciélagos (1 casilla por segundo): a un aliado le bajan la recarga 0,25 s durante 3 s y le curan un 15 % de su vida; a un rival le hacen 60 de daño.',
          'Los murciélagos van a 1,5 casillas por segundo. A los 5 s sale una tanda de murciélagos rojos (0,75 casillas por segundo): 80 de daño a los rivales y a los aliados les bajan la recarga 0,5 s durante 3 s, sin curar.',
@@ -130,8 +130,8 @@ const CHARS = {
     abilName: 'Rey del jardín', desc: 'Súper (se carga con 5 golpes): durante 3 segundos sube 5 niveles de carta (vida y daño; puede pasar del nivel 10, hasta 15) y se hace más grande. Mientras dura, no carga el súper.',
     lv: ['Desbloquea el súper: +5 niveles durante 3 s.', 'Sube 7 niveles y los aliados de alrededor 1 nivel (3 s). Además gana un escudo del 10 % de su vida actual y los aliados del 5 %.', 'Sube 10 niveles durante 4,5 s, pero mientras su básico recarga cada 1,5 s. El súper se carga con 6 golpes.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  barwinn: { name: 'Barwinn', cost: 2, role: 'Domador', color: '#c8102e', hp: 666, atk: 55, range: 1, as: 0.6, ms: 0.7, abil: 'super', charge: 8, charge3: 6,
-    atkName: 'Latigazo', atkDesc: 'restalla el látigo sobre las 3 casillas de delante (la de enfrente y sus dos lados): 55 de daño a cada rival. Recarga 0,6 s.',
+  barwinn: { name: 'Barwinn', cost: 2, role: 'Domador', color: '#c8102e', hp: 666, atk: 42, range: 1, as: 0.6, ms: 0.7, abil: 'super', charge: 8, charge3: 6,
+    atkName: 'Latigazo', atkDesc: 'restalla el látigo sobre las 3 casillas de delante (la de enfrente y sus dos lados): 42 de daño a cada rival. Recarga 0,6 s.',
     abilName: '¡Salta, tigre!', desc: 'Súper (se carga con 8 impactos del látigo): Barwinn retrocede una casilla y donde estaba aparece su tigre saltando a través de un aro. El tigre paraliza al rival de enfrente 1,2 s y le hace 120 de daño repartido. Si Barwinn no puede retroceder, el tigre aparece detrás del rival. Mientras está el tigre, Barwinn no ataca ni se mueve y recibe un 10 % menos de daño. Los rivales no pueden atacar al tigre ni pasar por su casilla. Si el rival muere, el tigre se va antes.',
     lv: ['Desbloquea el súper: ¡Salta, tigre! (parálisis 1,2 s y 120 de daño).', 'El tigre paraliza 1,6 s y hace 160 de daño.', 'Mientras está el tigre, Barwinn recibe un 50 % menos de daño, y el súper se carga con 6 impactos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -147,18 +147,18 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   nelu: { name: 'Nelu', cost: 5, role: 'Dragón del loto', color: '#ff5fa8', hp: 760, atk: 65, range: 3, as: 1.5, ms: 0.7, abil: 'super', charge: 7,
     atkName: 'Flor de loto', atkDesc: 'lanza la flor de loto que lleva en la mano, que va flotando hasta el rival (alcance 3): 65 de daño. Al golpear salen 4 pétalos desde la casilla del rival hacia sus 4 diagonales (1 casilla): cada pétalo hace 30 de daño a un rival o cura 30 a un aliado. Recarga 1,5 s.',
-    abilName: 'Jardín de loto', desc: 'Súper (se carga con 7 básicos): aparecen 2 flores de loto gigantes, cada una ocupando un cuadrado de 2×2 casillas al azar del campo. A los 0,2 s explotan: 100 de daño a los rivales que haya dentro y 80 de curación a tus personajes.',
+    abilName: 'Jardín de loto', desc: 'Súper (se carga con 7 básicos): aparecen 2 flores de loto gigantes, cada una ocupando un cuadrado de 2×2 casillas: la primera, donde haya más rivales juntos; las demás, al azar. A los 0,2 s explotan: 100 de daño a los rivales que haya dentro y 80 de curación a tus personajes.',
     lv: ['Desbloquea el súper: Jardín de loto (2 flores gigantes).', 'El súper hace salir 3 flores en vez de 2.', 'Cuando un pétalo choca con alguien, de esa casilla salen otros 4 pétalos en vertical y horizontal (1 casilla), que también hacen daño y curan.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 70, range: 3, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
     atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 70 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
-    abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 3 s (no se mueve ni ataca y recibe un 5 % menos de daño). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo en la casilla de alrededor: los rivales se queman 3 s (25 de daño por segundo).',
+    abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 2 s (no se mueve ni ataca y recibe un 5 % menos de daño). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo en la casilla de alrededor: los rivales se queman 3 s (25 de daño por segundo).',
     lv: ['Desbloquea el súper: A la olla.', 'El súper le cura 150.', 'Al empezar la ronda y luego cada 7 s aparece un ingrediente en una casilla al azar de tu lado del campo (sal, patata o pimentón). Solo tus personajes lo recogen al pasar por encima (van a por él si no tienen un rival más cerca). Sal: +10 % de daño de sus básicos durante 3 s. Patata: su siguiente básico paraliza 2 s. Pimentón: su siguiente básico hace estornudar al rival, cuya siguiente recarga tarda 0,5 s más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
-    abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 4 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
-    lv: ['Cada 4 golpes al mismo rival: reacción en cadena que paraliza 1 segundo.', 'La parálisis dura 2 segundos.', 'Los encadenados además se queman mientras están paralizados: 30 de daño por segundo (60 en total).'],
+    abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 5 golpes de Zip al mismo rival, lo paraliza 1 segundo. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
+    lv: ['Cada 5 golpes al mismo rival: reacción en cadena que paraliza 1 segundo.', 'La parálisis dura 2 segundos.', 'Los encadenados además se queman mientras están paralizados: 30 de daño por segundo (60 en total).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   glop: { name: 'Blob', cost: 3, role: 'Glotón maldito', color: '#5b3f8c', hp: 840, atk: 30, range: 2, ortho: true, as: 0.6, ms: 0.7, abil: 'glop',
     atkName: 'Tenedor y cuchillo', atkDesc: 'con un rival pegado le pincha con el tenedor (30 de daño, recarga 0,6 s). Si no hay nadie a 1 casilla, lanza el cuchillo a 2 casillas (40 de daño); el cuchillo se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.',
@@ -179,7 +179,7 @@ const CHARS = {
 const SUMMONS = {
   sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
   sombraT: { name: 'Sombra francotiradora', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 100, atk: 30, range: 4, ortho: true, as: 1.2, ms: 0.7, abil: 'none', proj: '#b9b9c8' },
-  reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 150, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
+  reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 250, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
 };
 const PROJ = {
   osko: { kind: 'bone', color: '#5dffb8', size: .1, arc: .25, speed: 6, back: true },
@@ -519,7 +519,7 @@ function stats(u) {
   if (u.team === 'e' && G.tor && u.cardLv == null && !NET.on) u.cardLv = G.torD && G.torD.lv[u.type] || randInt(...TOR_LV[G.tor - 1]);   // torneo: cada carta del bot con su nivel del mazo del día
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (150)
-  if (u.type === 'istian') u.atk = Math.round([70, 40, 40][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
+  if (u.type === 'istian') u.atk = Math.round([76, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
   if (u.boss) u.maxHp = Math.round(u.maxHp * BOSS_HP_X);   // el jefe: nivel de carta 100 y el triple de vida
@@ -2293,7 +2293,7 @@ function sell(u) {
   removeUnit(u); sfx.click(); bumpElixir(); closeInfo(); renderHud();
 }
 /* ---------- FICHA visual (partida y bestiario): vida, básico, súper, habilidad y tabla de ★ ---------- */
-const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Math.round([70, 40, 40][L - 1] * cm); if (t === 'orion') return Math.round([5, 5.5, 6][L - 1] * cm * 10) / 10; return Math.round(d.atk * LVL_MULT[L] * cm); };
+const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Math.round([76, 44, 44][L - 1] * cm); if (t === 'orion') return Math.round([5, 5.5, 6][L - 1] * cm * 10) / 10; return Math.round(d.atk * LVL_MULT[L] * cm); };
 const fmtN = v => String(typeof v === 'number' ? +v.toFixed(1) : v).replace(/(\d)\.(\d)/g, '$1,$2');
 function fichaHtml(t, o) {   // o: { lvl (★), hp, atk, as, range, cl (nivel de carta), live (en partida) }
   const d = CHARS[t], f = FICHA[t] || {}, L = o.lvl, A = o.atk, chip = (ic, v, lb) => `<div class="fchip"><i>${ic}</i><b>${fmtN(v)}</b><small>${lb}</small></div>`;
@@ -4565,7 +4565,7 @@ function doSuper(u, t, cp = null) {
     kairoAura(u, 1.25);   // aura en 3D, detrás de él (se le ve dentro)
     const v = enemiesOf(u).sort((a, b) => Math.hypot(a.gx - u.gx, a.gy - u.gy) - Math.hypot(b.gx - u.gx, b.gy - u.gy))[0];
     // el área es un bloque de 2×2 casillas: su centro es la esquina entre casillas más cercana al rival
-    if (v) { const cx = clamp(Math.round(v.gx), 1, COLS - 1), cy = clamp(Math.round(v.gy), 1, ROWS - 1); schedule(.25, () => templeFist(u, cx, cy, A * 150 / 65, L >= 2 ? 1.5 * P : 0)); }
+    if (v) { const cx = clamp(Math.round(v.gx), 1, COLS - 1), cy = clamp(Math.round(v.gy), 1, ROWS - 1); schedule(.25, () => templeFist(u, cx, cy, A * 150 / 58, L >= 2 ? 1.5 * P : 0)); }
   } else if (T === 'ogul') {
     schedule(.26, () => { if (!u.alive) return; shoot(u, t, { kind: 'orb', color: '#ff4a6a', size: .2, speed: 4.5, arc: .9, onHit: p => {
       for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.tgx, v.gy - p.tgy) <= 2.05) damage(v, 100 * P, u, 'big');   // súper: 100 de daño
@@ -4617,8 +4617,8 @@ function dunoZip(u, t) {
         p.done = true; dropMesh(p);
         if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
         damage(t, u.atk, u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#ff4a3a', 8, { glow: true, spd: 1.4 });
-        const n = ((u.zipN || (u.zipN = {}))[t.id] || 0) + 1; u.zipN[t.id] = n % 4;
-        if (n >= 4) dunoChain(u, t);
+        const n = ((u.zipN || (u.zipN = {}))[t.id] || 0) + 1; u.zipN[t.id] = n % 5;
+        if (n >= 5) dunoChain(u, t);
       } });
   });
 }
@@ -4678,6 +4678,14 @@ function neluPetal(u, c, r, dc, dr, chain) {
 // súper: 2 (★2+: 3) flores de loto gigantes de 2×2 (★3: 2×3) al azar que explotan a los 0,2 s: 100 a rivales, +80 a aliados
 function neluGarden(u, L, A) {
   const k = A / 65, n = L >= 2 ? 3 : 2, H = L >= 3 ? 3 : 2, sq = [];
+  {   // la primera flor cae siempre donde haya más rivales juntos
+    let best = null, bn = 0;
+    for (let c = 0; c < COLS - 1; c++) for (let r = 0; r <= ROWS - H; r++) {
+      const cnt = enemiesOf(u).filter(v => v.c >= c && v.c <= c + 1 && v.r >= r && v.r <= r + H - 1).length;
+      if (cnt > bn || (cnt === bn && cnt > 0 && Math.random() < .3)) { bn = cnt; best = { c, r }; }
+    }
+    if (best) sq.push(best);
+  }
   for (let tries = 0; sq.length < n && tries < 80; tries++) {
     const c = Math.floor(Math.random() * (COLS - 1)), r = Math.floor(Math.random() * (ROWS - H + 1));
     if (sq.some(q => Math.abs(q.c - c) < 2 && Math.abs(q.r - r) < H)) continue; sq.push({ c, r });
@@ -5095,7 +5103,7 @@ function feironInk(u, t) {
 // súper: se esconde en su olla 3 s (no se mueve ni ataca). Si sigue vivo: se cura 100 (★2: 150), sale y salpica agua hirviendo
 // en las 8 casillas de alrededor: quemadura de 3 s a 25 por segundo.
 function feironPot(u, L, A) {
-  u.potT = 3.3; u.potK = A / 70; u.potL = L; u.move = null; u.lock = null;
+  u.potT = 2.3; u.potK = A / 70; u.potL = L; u.move = null; u.lock = null;
   schedule(.3, () => { if (u.alive && u.potT > 0) { u.rig.setPot && u.rig.setPot(true); sfx.hit(); burstAt(u.gx, u.gy, .6, '#e8e8f0', 12, { spd: 1, up: 1.4, g: -1 }); } });
 }
 function feironOut(u) {
@@ -5237,7 +5245,7 @@ function dunoChain(u, t) {
 }
 function barnyWave(u) {
   schedule(.18, () => {
-    if (!u.alive) return; const p = cellOf(u), heal = Math.round(35 * u.atk / 45);
+    if (!u.alive) return; const p = cellOf(u), heal = Math.round(25 * u.atk / 45);
     vfx({ kind: 'sonar', gx: u.gx, gy: u.gy, color: '176,110,255', dur: .5 }); sfx.shoot();
     for (const v of units) {
       if (!v.alive || v === u) continue; const q = cellOf(v); if (Math.max(Math.abs(q.c - p.c), Math.abs(q.r - p.r)) !== 1) continue;
@@ -5444,7 +5452,7 @@ function hammerShot(u, t, kind, A = u.atk) {
     } });
 }
 // Fix: el básico cambia con el nivel de estrellas (fixKind). Dentro de fixBasic/fixSuper, L es el tipo de cohete: 1 rojo al más lejano a tiro; 2 azul que quema; 3 morado por arriba que rebota de cabeza en cabeza.
-const FIX_LV = [null, { col: 'rojo', c: '#ff5a3a', dmg: 55 }, { col: 'azul', c: '#5a8cff', dmg: 30 }, { col: 'morado', c: '#c07bff', dmg: 50 }];
+const FIX_LV = [null, { col: 'rojo', c: '#ff5a3a', dmg: 60 }, { col: 'azul', c: '#5a8cff', dmg: 33 }, { col: 'morado', c: '#c07bff', dmg: 55 }];
 const fixDestello = (v, h, r = .5) => fxs.push({ gx: v.gx, gy: v.gy, h, r, img: 'destello', up: true, rot: rand(-.6, .6), t: 0, dur: .42 });
 const fixKind = L => [0, 2, 1, 3][clamp(L || 1, 1, 3)];   // nivel de estrellas → cohete: 1 azul (quema), 2 rojo (lejos), 3 morado (rebota)
 const _fixUp = new THREE.Vector3(0, 1, 0), _fixV = new THREE.Vector3();
@@ -6034,8 +6042,8 @@ function updateLabels() {
     L.sh.style.width = Math.min(100, u.shield / u.maxHp * 100) + '%';
     L.en.style.width = u.energy + '%';
     L.el.classList.toggle('full', u.energy >= 100);
-    let zn = 0; for (const d of units) if (d.type === 'duno' && d.alive && d.team !== u.team && d.zipN) zn = Math.max(zn, d.zipN[u.id] || 0);   // golpes de Zip que lleva (de 4)
-    if (L.zn !== zn) { L.zn = zn; L.zp.style.display = zn ? 'block' : ''; L.zpi.style.width = zn / 4 * 100 + '%'; }
+    let zn = 0; for (const d of units) if (d.type === 'duno' && d.alive && d.team !== u.team && d.zipN) zn = Math.max(zn, d.zipN[u.id] || 0);   // golpes de Zip que lleva (de 5)
+    if (L.zn !== zn) { L.zn = zn; L.zp.style.display = zn ? 'block' : ''; L.zpi.style.width = zn / 5 * 100 + '%'; }
   }
 }
 let last = performance.now(), time = 0;
