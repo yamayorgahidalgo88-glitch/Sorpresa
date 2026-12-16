@@ -1414,7 +1414,7 @@ export function mountCoin(el, o = {}) {
    está el personaje en 3D. Frente y dorso: assets/caja/frente.webp y dorso.webp (recortes de la imagen del usuario, 646x940).
    La ventana de plástico ocupa en la imagen u 0,031–0,974 y v 0,184–0,913. Devuelve { flip, stop }. */
 export function mountBlister(el, type, o = {}) {
-  const W = o.w || 330, H = o.h || 480, dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = o.w || 330, H = o.h || 480, dpr = Math.min(1.5, window.devicePixelRatio || 1);
   let r; try { r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: !!o.keep }); } catch (e) { return null; }
   r.setPixelRatio(dpr); r.setSize(W, H); r.setClearColor(0, 0); r.domElement.style.cssText = 'width:100%;height:100%;display:block';
   el.appendChild(r.domElement);
@@ -1433,7 +1433,8 @@ export function mountBlister(el, type, o = {}) {
   const BV = .26;   // tamaño del bisel delantero
   let depth = 1;    // fondo del blíster: se ajusta a cada personaje
   const plast = new THREE.Group(); box.add(plast);
-  const plastMat = new THREE.MeshPhysicalMaterial({ color: 0xe6dcff, metalness: 0, roughness: .02, transmission: 1, thickness: 0, ior: 1.45, envMapIntensity: .8, specularIntensity: 1, clearcoat: 1, clearcoatRoughness: .05, side: THREE.DoubleSide });
+  // sin «transmission» (en el móvil creaba un búfer extra enorme y tumbaba los gráficos): plástico transparente normal con reflejos
+  const plastMat = new THREE.MeshStandardMaterial({ color: 0xe9e0ff, metalness: .1, roughness: .06, transparent: true, opacity: .2, envMapIntensity: 2.2, depthWrite: false, side: THREE.DoubleSide });
   let blis = null;
   r.localClippingEnabled = true;
   const clipL = [new THREE.Plane(new THREE.Vector3(1, 0, 0), -(wx - ww / 2)), new THREE.Plane(new THREE.Vector3(-1, 0, 0), wx + ww / 2), new THREE.Plane(new THREE.Vector3(0, 1, 0), -(wy - wh / 2)), new THREE.Plane(new THREE.Vector3(0, -1, 0), wy + wh / 2), new THREE.Plane(new THREE.Vector3(0, 0, -1), 1)];

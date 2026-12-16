@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216j';
-import { FICHA } from './fichas.js?v=20261216j';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216j';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216k';
+import { FICHA } from './fichas.js?v=20261216k';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216k';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1244,7 +1244,7 @@ function syncProfile() {   // sube tu perfil público (lo ven tus amigos); agrup
 }
 // CUENTAS DE DESARROLLO: todo al máximo (todos los personajes a nivel 10, monedas y cartas de sobra, todas las skins)
 // SOBRE DE PRUEBA para una cuenta concreta (YHM #2VQ9YRL9): se le quita el personaje y en la tienda tiene un sobre gratis que se lo da (para ver la caja de personaje nuevo)
-const TEST_BOX = { code: '2VQ9YRL9', id: 'cajabatisko2', t: 'batisko', on: true, max: true };   // max: al tocarle sale directamente a nivel 10   // on: mientras esté, esa cuenta no recibe el «todo al máximo» de desarrollo en los personajes
+const TEST_BOX = { code: '2VQ9YRL9', id: 'cajabatisko3', t: 'batisko', on: true, max: true };   // max: al tocarle sale directamente a nivel 10   // on: mientras esté, esa cuenta no recibe el «todo al máximo» de desarrollo en los personajes
 const testBoxMine = () => ((FR && FR.code) || (PROG.account && PROG.account.code)) === TEST_BOX.code;
 const testBoxHas = k => (PROG.gifts || []).includes(TEST_BOX.id + ':' + k);
 const testBoxPending = () => TEST_BOX.on && testBoxMine() && !testBoxHas('abierto');
@@ -1951,6 +1951,7 @@ function syncHomeDeck() {
 }
 function homeTick(dt) {
   if (!HS.ready) return;
+  if (document.getElementById('reward')) return;   // mientras se abre un sobre / caja, el inicio no dibuja (en el móvil no daba la memoria para todo a la vez)
   HS.t += dt; const T = HS.t, M = homeMap(), { s, ox, oy, W, H } = M, P = (x, y) => [ox + x * s, oy + y * s];
   const dpr = Math.min(devicePixelRatio || 1, 2);
   if (W !== HS.w || H !== HS.h) {
