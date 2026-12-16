@@ -1063,9 +1063,6 @@ body.cb .ft.e{color:#ffd48a}
 body.cb #banner.lose{color:#c9b8ff}
 body.cb #scene,body.cb #gl,body.cb #hGL{filter:saturate(1.18) contrast(1.06)}
 body.cb .lbl.e .hp{border-color:#5a2a00}
-.dvideo{margin:14px 0 24px}
-.dvid{border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 4px 0 var(--ink);aspect-ratio:3/4;max-width:420px;margin:0 auto 8px}
-.dvid video{width:100%;height:100%;display:block;object-fit:cover}
 /* online / repeticiones / espectador */
 .mmbox .mdbox{align-items:center;text-align:center}
 .mmspin{width:54px;height:54px;border-radius:50%;border:6px solid rgba(255,255,255,.25);border-top-color:#ffd84a;animation:mmspin 1s linear infinite}
@@ -1256,7 +1253,6 @@ body.watching #panel{display:none}
 .fst{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:9px;background:rgba(0,0,0,.06);opacity:.5;margin-top:4px;font:600 12.5px/1.3 system-ui,sans-serif}
 .fst.on{opacity:1;background:#fff3c4;border:1.5px solid #e0b93a}.fst b{color:#d99a00;font:400 14px 'Lilita One',system-ui;white-space:nowrap;min-width:42px}
 .icl{background:#ffd84a!important;color:var(--ink)!important;font-weight:800}
-.vclips{display:flex;gap:8px;max-width:420px;margin:8px auto 0}.vclips .btn{flex:1}.vclips .btn.on{outline:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
 .cupi{height:1.25em;width:auto;vertical-align:-.28em;margin-right:.25em;display:inline-block}
 .vs-row span{display:inline-flex;align-items:center}.vs-row svg{margin-right:5px}
 .dksort{display:none!important}

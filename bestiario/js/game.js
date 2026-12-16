@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216m';
-import { FICHA } from './fichas.js?v=20261216m';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216m';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216n';
+import { FICHA } from './fichas.js?v=20261216n';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216n';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1506,7 +1506,7 @@ function renderRanking() {
   const box = $('#rkList'); if (!box) return;
   document.querySelectorAll('#rkTabs button').forEach(b => b.classList.toggle('on', b.dataset.k === RK.k));
   if (!RK.list) { box.innerHTML = '<p class="frnone">Cargando…</p>'; return; }
-  const tor = RK.k === 'tor', val = x => tor ? (x.torDay === dayKey() ? x.torF : 0) : (x.bossWk === weekKey() ? x.bossPct : 0);
+  const tor = RK.k === 'tor', val = x => tor ? (x.torDay === dayKey() ? x.torF : 0) : (x.bossWk === dayKey() ? x.bossPct : 0);
   const me = PROG.account ? PROG.account.name : '', L = RK.list.map(x => same2(x.name, me) ? { ...x, ...myProfile(), name: x.name } : x).sort((a, b) => val(b) - val(a) || a.name.localeCompare(b.name));
   box.innerHTML = L.map((x, i) => `<div class="rkrow${same2(x.name, me) ? ' me' : ''}"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(x.avatar, x.frame)}</span><span class="rknm">${x.name}</span><b class="rkval o">${tor ? val(x) + ' / 5 fases' : val(x) + '%'}</b></div>`).join('') + (L.length < 2 ? '<p class="frnone">Añade amigos para competir con ellos</p>' : '');
 }
@@ -2148,24 +2148,9 @@ function openDetail(t, fromDecks = false) {
   VW = { t, yaw: 0, pitch: 8, auto: false, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: PROG.skinOn[t] && ownsSkin(t, PROG.skinOn[t]) ? PROG.skinOn[t] : null };
   renderSkinBar();
   show('detail'); setAnim('idle'); $('#detail').scrollTop = 0;
-  renderCharVideo(t);
   const lb = $('#lvBtn'); if (lb) lb.onclick = () => levelUp(t);
   $('#mastBtn').onclick = () => { sfx.click(); openMastery(t); };
   document.querySelectorAll('#anims .btn').forEach(b => b.onclick = () => { sfx.click(); setAnim(b.dataset.a); });
-}
-/* ---------- VÍDEO de cada personaje (abajo del todo en su ficha): grabado del propio juego, con su básico, su inicio de ronda y su súper ---------- */
-const VIDEO_V = 4;
-function renderCharVideo(t) {
-  const box = $('#dVideo'); if (!box) return; const ch = CHARS[t], sup = ch.abil === 'super';
-  // el vídeo dura 10 s: 0-2,6 s inicio de ronda y primeros golpes; 2,6-7 s el súper (o el básico si no tiene)
-  const clips = sup ? [['⚔️ Básico', 0.3, 2.5], ['💥 Súper', 2.7, 7]] : [['⚔️ Básico', 3, 7], ['✨ Habilidad', 0.3, 2.6]];
-  box.innerHTML = `<h3 class="sub o">Así lucha ${ch.name}</h3><div class="dvid"><video src="assets/videos/${t}.webm?v=${VIDEO_V}" autoplay loop muted playsinline preload="metadata"></video></div><div class="vclips">${clips.map(([n], i) => `<button class="btn ${i ? 'gold' : 'blue'}" data-i="${i}">${n}</button>`).join('')}</div>`;
-  const v = box.querySelector('video'); let cur = clips[0];
-  const pick = i => { cur = clips[i]; box.querySelectorAll('.vclips .btn').forEach((b, k) => b.classList.toggle('on', k === i)); v.currentTime = cur[1]; v.play().catch(() => { }); };
-  v.ontimeupdate = () => { if (v.currentTime >= cur[2] || v.currentTime < cur[1] - .3) v.currentTime = cur[1]; };
-  v.onloadedmetadata = () => pick(0);
-  box.querySelectorAll('.vclips .btn').forEach(b => b.onclick = () => { sfx.click(); pick(+b.dataset.i); });
-  v.onerror = () => { box.querySelector('.dvid').innerHTML = '<p class="note">Vídeo en preparación.</p>'; };
 }
 /* ---------- Skins en la ficha: flechas a los lados del personaje ---------- */
 function skinList(t) { return [null, ...(SKINS[t] || []).map(k => k.id)]; }
@@ -2236,7 +2221,7 @@ function renderShop(fresh = false) {
 }
 function renderHud() {
   $('#elixirNum').textContent = G.elixir.p;
-  $('#roundLbl').textContent = G.boss ? 'Jefe semanal' : 'Ronda ' + Math.max(1, G.round) + (G.rule && RULES[G.rule] ? ' · ' + RULES[G.rule][0] : ''); $('#battleHud').classList.toggle('bossm', !!G.boss);
+  $('#roundLbl').textContent = G.boss ? 'Jefe del día' : 'Ronda ' + Math.max(1, G.round) + (G.rule && RULES[G.rule] ? ' · ' + RULES[G.rule][0] : ''); $('#battleHud').classList.toggle('bossm', !!G.boss);
   document.querySelectorAll('#pipsP i').forEach((p, i) => p.classList.toggle('on', i < G.score.p));
   document.querySelectorAll('#pipsE i').forEach((p, i) => p.classList.toggle('on', i < G.score.e));
   const plan = G.state === 'plan', rr = $('#reroll');
@@ -2291,7 +2276,7 @@ function buy(i, tile = null) {
 }
 function reroll() {
   if (G.state !== 'plan') return;
-  if (G.boss) { /* jefe semanal: reroll siempre gratis */ } else if (!G.freeRoll) { if (G.elixir.p < 1) return; G.elixir.p -= 1; } else G.freeRoll = 0;
+  if (G.boss) { /* jefe del día: reroll siempre gratis */ } else if (!G.freeRoll) { if (G.elixir.p < 1) return; G.elixir.p -= 1; } else G.freeRoll = 0;
   G.shop = drawShop(); sfx.click(); renderHud(); renderShop(true);
 }
 const sellValue = u => Math.max(1, u.def.cost * u.level - 1);
@@ -3067,7 +3052,7 @@ const MISSION_POOL = [
   { id: 'super', ev: 'super', goal: 5, txt: 'Lanza 5 súperes' },
   { id: 'kill', ev: 'kill', goal: 15, txt: 'Derrota a 15 personajes rivales' },
   { id: 'flaw', ev: 'flaw', goal: 1, txt: 'Gana una ronda sin perder a ningún personaje' },
-  { id: 'boss', ev: 'boss', goal: 1, txt: 'Ataca al jefe semanal' },
+  { id: 'boss', ev: 'boss', goal: 1, txt: 'Ataca al jefe del día' },
   { id: 'tor', ev: 'tor', goal: 1, txt: 'Gana una fase del torneo diario' },
 ];
 function missions() {
@@ -3097,7 +3082,7 @@ const WEEK_POOL = [
   { id: 'wsuper', ev: 'super', goal: 40, txt: 'Lanza 40 súperes' },
   { id: 'wkill', ev: 'kill', goal: 120, txt: 'Derrota a 120 personajes rivales' },
   { id: 'wflaw', ev: 'flaw', goal: 5, txt: 'Gana 5 rondas sin perder a ningún personaje' },
-  { id: 'wboss', ev: 'boss', goal: 4, txt: 'Ataca al jefe semanal 4 días' },
+  { id: 'wboss', ev: 'boss', goal: 4, txt: 'Ataca al jefe 4 días' },
   { id: 'wtor', ev: 'tor', goal: 8, txt: 'Gana 8 fases del torneo diario' },
 ];
 function weekMissions() {
@@ -3235,11 +3220,11 @@ const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
   ['🎬', 'Repeticiones', 'Vuelve a ver tu última partida o envíasela a un amigo con un enlace.'],
   ['👁', 'Ver partidas de amigos', 'Si un amigo está jugando, en Amigos sale «Ver partida» para verla en directo.'],
   ['🔔', 'Avisos', 'Actívalos en Ajustes → Partida: te avisamos del jefe nuevo y de las misiones.'],
-  ['👹', 'Jefe semanal', 'Un personaje gigante a nivel 300. Un intento al día con 50 de elíxir y personajes repetidos.'],
+  ['👹', 'Jefe del día', 'Un personaje gigante a nivel 300, distinto cada día y al azar (no se repite hasta que salgan todos). Intentos ilimitados, con 50 de elíxir y personajes repetidos.'],
   ['📜', 'Misiones', '3 diarias (50 monedas) y 3 semanales (una caja cada una). Botón debajo de tu foto.'],
   ['💬', 'Emojis y frases', 'Botón 😀 abajo, junto al elíxir.'],
   ['💎', 'Tienda de fragmentos', 'Las cartas de personajes a nivel 10 se convierten en fragmentos para skins, lobbies y marcos especiales.'],
-  ['🏅', 'Ranking', 'Torneo de hoy y jefe semanal contra tus amigos, en la pestaña Amigos.'],
+  ['🏅', 'Ranking', 'Torneo de hoy y jefe del día contra tus amigos, en la pestaña Amigos.'],
   ['🎵', 'Música', 'Cada escenario tiene su música. Ajústala en Ajustes → Sonido.'],
   ['🎨', 'Modo daltónico', 'En Ajustes → Partida: colores más distinguibles (azul / naranja con rayas, curación en celeste, derrota en violeta).'],
   ['🎬', 'Vídeo de cada personaje', 'En el Bestiario, abajo del todo en la ficha de cada personaje.'],
@@ -3285,7 +3270,7 @@ function buildEmoBar() {   // los emojis de siempre + la carita de cada personaj
 }
 buildEmoBar();
 
-/* ---------- JEFE SEMANAL: un personaje al azar a nivel de carta 100, más grande y con aura. Cada semana (lunes) cambia.
+/* ---------- JEFE DEL DÍA: un personaje distinto cada día (al azar, sin repetir hasta que salgan todos), a nivel de carta 300, más grande y con aura.
    Tienes 30 de elíxir, una sola pelea y puedes repetir personajes. Premio según el % de vida que le quites (solo el tramo más alto;
    cada tramo se cobra una vez por semana, puedes reintentar las veces que quieras). ---------- */
 const BOSS_LV = 300, BOSS_HP_X = 1, BOSS_ELIXIR = 50, BOSS_PLAN = 60, BOSS_MAX_UNITS = 10, BOSS_SCALE = 1.7;
@@ -3295,9 +3280,12 @@ const BOSS_TIERS = [   // de mayor a menor: solo te llevas el más alto que alca
   { at: 50, kind: 'cofre', box: null, txt: 'Una caja' },
   { at: 25, kind: 'monedas', n: 50, txt: '+50 monedas' },
 ];
-const bossType = () => { const all = TYPES.slice().sort(); return all[Math.floor(seeded('jefe' + weekKey())() * all.length)]; };
-function bossWeek() { const w = weekKey(); if (!PROG.boss || PROG.boss.wk !== w) { PROG.boss = { wk: w, best: 0, tier: -1, tries: 0 }; saveProg(); } return PROG.boss; }
-const bossUsedToday = () => !(isDevAcc() && !PROG.devNormal) && bossWeek().day === dayKey();   // las cuentas de desarrollo: intentos sin límite   // un intento al día (7 por jefe); el día que no juegas se pierde
+// un jefe distinto cada día, al azar pero sin repetir hasta que hayan salido todos los personajes (mismo orden para todos los jugadores)
+const dayNum = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const bossOrder = c => { const a = TYPES.filter(k => CHARS[k].cost > 0).sort(), r = seeded('jefe' + c); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const bossType = () => { const d = dayNum(), n = bossOrder(0).length, c = Math.floor(d / n), a = bossOrder(c); if (c > 0 && a[0] === bossOrder(c - 1)[n - 1]) [a[0], a[1]] = [a[1], a[0]]; return a[d % n]; };   // el 1.º de la vuelta nueva nunca es el último de la anterior
+function bossWeek() { const w = dayKey(); if (!PROG.boss || PROG.boss.wk !== w) { PROG.boss = { wk: w, best: 0, tier: -1, tries: 0 }; saveProg(); } return PROG.boss; }   // el registro se renueva cada día (se llama «week» por compatibilidad)
+const bossUsedToday = () => false;   // intentos infinitos
 const bossTierOf = pct => BOSS_TIERS.findIndex(t => pct >= t.at);   // índice (0 = el mejor) o -1
 function bossEnd(boss) {
   const pct = boss ? clamp(Math.floor((1 - Math.max(0, boss.hp) / boss.maxHp) * 100), 0, 100) : 0, B = bossWeek(), ti = bossTierOf(pct);
@@ -3318,12 +3306,12 @@ function bossEnd(boss) {
 }
 function renderBoss() {
   const b = $('#modes .mdopt[data-m="jefe"] small'); if (!b) return;
-  const B = bossWeek(), d = new Date(), nx = new Date(d); nx.setHours(0, 0, 0, 0); nx.setDate(nx.getDate() + 7 - ((nx.getDay() + 6) % 7));
-  const m = nx - d, dd = Math.floor(m / 864e5), h = Math.floor(m / 36e5) % 24;
-  b.textContent = `${CHARS[bossType()].name} nivel ${BOSS_LV} · ${bossUsedToday() ? 'intento de hoy usado' : '1 intento hoy'} · tu mejor: ${B.best}% · nuevo jefe en ${dd} d ${h} h`;
+  const B = bossWeek(), d = new Date(), nx = new Date(d); nx.setHours(24, 0, 0, 0);
+  const m = nx - d, h = Math.floor(m / 36e5), mi = Math.floor(m / 6e4) % 60;
+  b.textContent = `${CHARS[bossType()].name} nivel ${BOSS_LV} · intentos ilimitados · tu mejor de hoy: ${B.best}% · nuevo jefe en ${h} h ${mi} min`;
 }
 /* ---------- Ventana de modos de juego ---------- */
-const MODE_NAME = { entreno: 'Entrenamiento', torneo: 'Torneo diario', jefe: 'Jefe semanal', draft: 'Draft', online: 'Clasificatoria', amistoso: 'Amistoso', historia: 'Modo historia', mapas: 'Creación de mapas' };
+const MODE_NAME = { entreno: 'Entrenamiento', torneo: 'Torneo diario', jefe: 'Jefe del día', draft: 'Draft', online: 'Clasificatoria', amistoso: 'Amistoso', historia: 'Modo historia', mapas: 'Creación de mapas' };
 const RULES = { '': ['Partida normal', 'Sin cambios'], cuerpo: ['Cuerpo a cuerpo', 'Todos con alcance 1'], tirador: ['Francotiradores', 'Todos con +2 de alcance'], supercarga: ['Súper cargada', 'Todos empiezan cada ronda con la súper lista'], gigantes: ['Gigantes', 'Todos con el doble de vida'] };
 function openModes(m) {
   $('#modes').classList.remove('hide'); modesMsg('');
@@ -3335,7 +3323,7 @@ function showModeGrid() { modeSubs(); $('#mdGrid').classList.remove('hide'); $('
 function modeSub(m) {
   if (m === 'entreno') return 'Practica contra bots · sin premios';
   if (m === 'torneo') { const f = torFase(), out = torOut(), won = Math.min(5, f - 1); return f > 5 ? '¡Completado! 5 de 5 fases' : `Fase ${Math.min(5, f)} de 5 · ${won} ganada${won === 1 ? '' : 's'} · ${out ? '💔 sin vidas' : '❤️ 1 vida'}`; }
-  if (m === 'jefe') { const B = bossWeek(); return `${CHARS[bossType()].name} · tu daño máximo: ${B.best} %${bossUsedToday() ? ' · intento de hoy usado' : ''}`; }
+  if (m === 'jefe') { const B = bossWeek(); return `${CHARS[bossType()].name} · tu mejor de hoy: ${B.best} % · intentos ilimitados`; }
   if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(DRAFT_MAX, d.w + 1)} de ${DRAFT_MAX} · ${d.w} victorias · ${d.out ? '💔 sin vida' : '❤️ 1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} <img class="pcoin" src="assets/moneda.webp" alt="">`; }
   if (m === 'online') { const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1]; return `${L.ic} ${L.n} · <img class="cupi" src="assets/copa.webp" alt="">${tr}${N ? ` · te faltan ${N.t - tr} para ${N.n}` : ' · liga máxima'}`; }
   if (m === 'amistoso') return 'Juega con un amigo por código';
@@ -3361,8 +3349,8 @@ function modeInfoHtml(m) {
   }
   if (m === 'jefe') {
     const B = bossWeek(), td = B.dk === dayKey() ? B.today || 0 : 0, bar = v => `<div class="bbar"><i style="width:${v}%"></i>${BOSS_TIERS.map(t => `<u style="left:${t.at}%"></u>`).join('')}</div>`;
-    return `<div class="bossrow"><img src="${src(bossType(), 'pose')}" alt=""><div><b class="o">${CHARS[bossType()].name}</b><small>Nivel ${BOSS_LV} · ${bossUsedToday() ? 'intento de hoy usado' : '1 intento hoy'}</small></div></div>
-      <p class="mdtx small">Daño de hoy: <b>${td} %</b></p>${bar(td)}<p class="mdtx small">Mejor de la semana: <b>${B.best} %</b></p>${bar(B.best)}<p class="mdtx small">Premios al 25, 50, 75 y 100 %. Jefe nuevo cada lunes.</p>`;
+    return `<div class="bossrow"><img src="${src(bossType(), 'pose')}" alt=""><div><b class="o">${CHARS[bossType()].name}</b><small>Nivel ${BOSS_LV} · intentos ilimitados</small></div></div>
+      <p class="mdtx small">Daño de hoy: <b>${td} %</b></p>${bar(td)}<p class="mdtx small">Mejor de hoy: <b>${B.best} %</b></p>${bar(B.best)}<p class="mdtx small">Premios al 25, 50, 75 y 100 % (una vez cada día). Jefe nuevo cada día.</p>`;
   }
   if (m === 'draft') {
     const d = PROG.draft;
@@ -3524,7 +3512,7 @@ function updateUnit(u, dt) {
     if (fury !== !!u.fury) { u.fury = fury; u.as = fury ? .7 * PACE : u.baseAs; u.rig.eyes && u.rig.eyes(fury); if (fury) { floatText(u, '¡Furia de amatista!', 'sup'); burstAt(u.gx, u.gy, .7, '#c77dff', 20, { spd: 1.6, up: 2.2, glow: true }); } }
   }
   if (u.potT > 0) { u.potT -= dt; if (u.potT <= 0) feironOut(u); return; }
-  if (u.moltT > 0) return;   // Sise mudando la piel: ni se mueve ni ataca   // Feirón dentro de su olla: ni se mueve ni ataca
+  if (u.moltT > 0) { if (u.move) { u.move.t += dt / (u.move.dur || .3); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; } } return; }   // Sise mudando la piel: ni ataca ni se mueve (solo retrocede un paso)   // Feirón dentro de su olla: ni se mueve ni ataca
   if (u.inkT > 0) u.inkT -= dt;
   if (u.saltT > 0) u.saltT -= dt;
   if (u.root > 0) u.root -= dt;
@@ -4763,19 +4751,24 @@ function kogiTick(dt) {
   }
 }
 function kogiGold(u, n) {
-  const taken = new Set(); for (const p of sim.proj) if (p.gold && !p.done) for (const q of p.tiles) taken.add(key(q.c, q.r));
+  const taken = new Set(); for (const p of sim.proj) if (p.gold && !p.done && p.team === u.team) for (const q of p.tiles) taken.add(key(q.c, q.r));   // solo se evitan las del propio equipo: las del otro pueden coincidir
   const free = []; for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!sim.blocks.has(key(c, r)) && !taken.has(key(c, r))) free.push({ c, r });
   const tiles = []; while (tiles.length < n && free.length) tiles.push(free.splice(Math.floor(Math.random() * free.length), 1)[0]);
   if (!tiles.length) return;
   const grp = new THREE.Group(); B3.scene.add(grp);
   grp.userData.dispose = () => grp.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
-  for (const q of tiles) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xe9a90e, transparent: true, depthWrite: false, opacity: 0 }));
-    m.rotation.x = -Math.PI / 2; m.position.set(q.c + .5 - 2.5, .03, 4 - (q.r + .5)); grp.add(m); }   // con depthTest: los personajes que pisan la casilla se ven por encima
+  const mine = u.team === myTm();   // las tuyas son doradas; las del otro equipo, plateadas
+  for (const q of tiles) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: mine ? 0xe9a90e : 0xc3ccd6, transparent: true, depthWrite: false, opacity: 0 }));
+    m.rotation.x = -Math.PI / 2; m.position.set(q.c + .5 - 2.5, .03, 4 - (q.r + .5)); m.userData.q = q; grp.add(m); }   // con depthTest: los personajes que pisan la casilla se ven por encima
   const lv = u.level, k = u.atk / 68, dmg = (lv >= 3 ? 20 : 15) * k, heal = Math.round((lv >= 3 ? 15 : 10) * k);
   sim.proj.push({ free: true, gold: true, owner: u, team: u.team, lv, tiles, mesh: grp, color: '#ffd84a', size: .05, x: tiles[0].c + .5, y: tiles[0].r + .5, h: .1, quiet: true, tt: 0, tick: .5,
     upd(p, dt) {
       p.tt += dt; const a = p.tt < .25 ? p.tt * 4 : p.tt > GOLD_LIFE - .3 ? (GOLD_LIFE - p.tt) / .3 : 1;   // casilla pintada de dorado durante 8 s
-      for (const m of grp.children) m.material.opacity = Math.max(0, a);
+      for (const m of grp.children) {
+        m.material.opacity = Math.max(0, a); const q = m.userData.q;
+        const both = sim.proj.some(o => o !== p && o.gold && !o.done && o.team !== p.team && o.tt > .1 && o.tiles.some(t => t.c === q.c && t.r === q.r));   // las dos en la misma casilla: mitad y mitad
+        m.scale.x = both ? .5 : 1; m.position.x = q.c + .5 - 2.5 + (both ? (mine ? -.25 : .25) : 0);
+      }
       if (p.tt >= GOLD_LIFE) { p.done = true; dropMesh(p); return; }
       p.tick -= dt; if (p.tick > 1e-6) return; p.tick += .5;
       for (const v of units) {
@@ -5279,21 +5272,33 @@ function siseSuper(u, t, L, A) {
     });
   });
 }
-// pasiva «Muda de piel»: una vez por ronda, al bajar del 30 %, deja la piel como señuelo 1,5 s
+// pasiva «Muda de piel»: una vez por ronda, al bajar del 30 %, deja una copia gris de sí misma como señuelo 1,5 s y retrocede una casilla
 function siseMolt(u) {
   u.molted = true; u.moltT = 1.5; u.lock = null; u.move = null;
   const need = u.level >= 2 ? Math.max(u.maxHp * .1, u.maxHp * .5 - u.hp) : u.maxHp * .1;
   u.moltRate = need / 1.5; u.moltAcc = 0;
   floatText(u, '¡Muda de piel!', 'sup'); sfx.super && sfx.super();
-  burstAt(u.gx, u.gy, .6, '#c9ffb0', 16, { glow: true, spd: 1.4, up: 1.8 });
+  burstAt(u.gx, u.gy, .6, '#c8ccd6', 16, { glow: true, spd: 1.4, up: 1.8 });
   for (const v of units) if (v.alive && v.team !== u.team) { if (v.lock === u) v.lock = null; if (v.faceT === u) v.faceT = null; }
-  const ne = nearestEnemy(u), dx = ne ? Math.sign(ne.gx - u.gx) * .3 : 0, dy = ne ? Math.sign(ne.gy - u.gy) * .3 : (u.team === 'p' ? .3 : -.3);
-  const gx = u.gx + dx, gy = u.gy + dy, rot = ne ? Math.atan2(ne.gx - u.gx, -(ne.gy - u.gy)) : 0;
-  const skin = createProp('sise_anim', 1.15, false); B3.scene.add(skin);
-  sim.proj.push({ free: true, quiet: true, mesh: skin, t: 0, upd(p, dt) {
-    p.t += dt; const k = p.t / 1.9;
-    skin.position.copy(W3(gx, gy, 0)); skin.rotation.set(0, rot, 0);
-    skin.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = .6 * Math.min(1, p.t / .15) * (k > .8 ? (1 - k) / .2 : 1); o.material.color.setRGB(.85, 1, .8); o.material.depthWrite = false; } });
+  // la copia gris se queda donde estaba y Sise retrocede hacia su lado del campo
+  const gx0 = u.gx, gy0 = u.gy, face0 = u.face, dir = u.team === 'p' ? 1 : -1;
+  for (const [dc, dr] of [[0, -dir], [-1, -dir], [1, -dir], [-1, 0], [1, 0]]) {
+    const c = u.c + dc, r = u.r + dr;
+    if (c < 0 || c >= COLS || r < 0 || r >= ROWS || occ.has(key(c, r)) || sim.blocks.has(key(c, r))) continue;
+    u.move = { fc: u.c, fr: u.r, c, r, t: 0, dur: .3 }; setOcc(u, c, r); break;
+  }
+  const ghost = createCharacter('sise', u.tex), gm = [];
+  const grayOut = () => ghost.root.traverse(o => { if (o.isMesh && o.material && !o.userData.gray) {   // el modelo se carga después de crearlo: se pasa a gris en cuanto aparece
+    o.userData.gray = 1; const m = o.material = o.material.clone(); m.transparent = true; m.depthWrite = false;
+    m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = vec3(dot(diffuseColor.rgb, vec3(.299, .587, .114)) * .85 + .1) * vec3(.82, .86, .95);'); };
+    m.customProgramCacheKey = () => 'sise-gris'; gm.push(m);
+  } });
+  ghost.root.userData.dispose = () => gm.forEach(m => m.dispose());
+  ghost.root.position.set(gx0 - 2.5, 0, 4 - gy0); ghost.root.rotation.y = face0 * Math.PI / 180; ghost.root.scale.setScalar(LVL_SCALE[u.level] || 1);
+  B3.scene.add(ghost.root);
+  sim.proj.push({ free: true, quiet: true, mesh: ghost.root, t: 0, upd(p, dt) {
+    p.t += dt; const k = p.t / 1.6, a = .88 * Math.min(1, p.t / .12) * (k > .8 ? Math.max(0, (1 - k) / .2) : 1);
+    grayOut(); gm.forEach(m => m.opacity = a); ghost.update(dt, {});
     if (k >= 1 || G.state !== 'fight') { p.done = true; dropMesh(p); }
   } });
 }
@@ -5994,7 +5999,7 @@ function startRound() {
   if (G.boss) { G.elixir.p = BOSS_ELIXIR; if (!team('e').length) { const b = createUnit(bossType(), 'e', 2, 6, 3, { cardLv: BOSS_LV }); b.boss = true; stats(b); } }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
   Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
-  banner(G.boss ? '¡Jefe semanal!' : 'Ronda ' + G.round); sfx.round();
+  banner(G.boss ? '¡Jefe del día!' : 'Ronda ' + G.round); sfx.round();
   if (G.boss) { hint(`Tienes ${BOSS_ELIXIR} de elíxir, sin límite de tiempo, y una sola pelea (un intento al día). Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
   hint(G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
@@ -6448,7 +6453,7 @@ const TUT_A = () => [
   { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
   { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
   { sel: '#homeMenu', text: 'Las tres rayas ☰ abren el <b>menú</b>: tus <b>misiones</b> (3 al día, 7 a la semana y una megamisión), el <b>pase de temporada</b> 🎟️ (ganas XP jugando y subes hasta el nivel 30), tu <b>liga</b> (los trofeos se ganan en la clasificatoria) y el <b>historial</b> de tus partidas.' },
-  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>. Cada cuadrado te enseña la información de su modo: <b>torneo diario</b>, <b>jefe semanal</b>, <b>draft</b>, <b>clasificatoria</b> (ahí se ganan los trofeos), <b>amistoso</b> con reglas, <b>historia</b> y <b>creación de mapas</b> para probar combinaciones.' },
+  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>. Cada cuadrado te enseña la información de su modo: <b>torneo diario</b>, <b>jefe del día</b>, <b>draft</b>, <b>clasificatoria</b> (ahí se ganan los trofeos), <b>amistoso</b> con reglas, <b>historia</b> y <b>creación de mapas</b> para probar combinaciones.' },
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
   { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },
@@ -6464,7 +6469,6 @@ const TUT_A = () => [
   { sel: '#viewer', text: 'Aquí lo ves en 3D: gíralo con el dedo. Si tiene <b>skins</b>, se cambian con las flechas.' },
   { sel: '#dInfo .lvup', text: 'Con <b>cartas y monedas</b> le subes de nivel (hasta el 10): cada nivel le da más vida y más daño. Las cartas salen en los sobres y en la tienda.' },
   { sel: '#mastBtn', text: 'Al subir de nivel ganas premios: <b>fotos y marcos</b> en los niveles 3, 5, 8 y 9, y en el <b>nivel 10</b> (el máximo) una <b>maestría exclusiva</b> que puedes poner en tu perfil.' },
-  { sel: '#dVideo', text: 'Abajo del todo tienes un <b>vídeo</b> de cada personaje luchando: su básico, lo que hace al empezar la ronda y su súper.' },
   { sel: '#detail .bar [data-back]', click: true, text: 'Vuelve atrás.' },
   { sel: '#nav [data-tab=friends]', click: true, text: 'Ahora, <b>Amigos</b>.' },
   { sel: '#frMe', text: 'Arriba a la derecha tienes <b>tu código</b>. Pásaselo a un amigo para que te añada.' },
@@ -6508,7 +6512,7 @@ const TUT_C = () => [...TUT_GO('Ahora juega una <b>partida de prueba</b> tú sol
 ];
 const TUT_D = () => [
   { free: true, wait: () => Date.now() - TUT.t0 > 1500 && !packBusy && !PROG.packs },
-  { text: '¡Enhorabuena! 🎉 Ya sabes jugar a GREVOS. Gana batallas, abre sobres, completa tus <b>misiones</b> y prueba el <b>torneo diario</b> y el <b>jefe semanal</b>. ¡Mucha suerte!' },
+  { text: '¡Enhorabuena! 🎉 Ya sabes jugar a GREVOS. Gana batallas, abre sobres, completa tus <b>misiones</b> y prueba el <b>torneo diario</b> y el <b>jefe del día</b>. ¡Mucha suerte!' },
 ];
 function tutStart() {
   if (!PROG.tut || PROG.stage || TUT.on || $('#nameGate').classList.contains('hide') === false) return;
