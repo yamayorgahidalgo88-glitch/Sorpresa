@@ -998,7 +998,7 @@ function createStatic(type) {
 const SOFT_CHEER = { bolab: 1, rogue: 1, peipo: 1, sevora: 1, denton: 1, bushi: 1, ogul: 1, glop: 1, jaspe: 1, barny: 1, gloop: 1, istian: 1, orion: 1, mauna: 1, umbra: 1, sombra: 1, sombraT: 1 };
 const IDLE_K = { barny: .55 };   // reposo más suave (su respiración estiraba un poco los hombros)
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
-const SKIN = { maxer: { file: 'piloto_coche', h: .8 }, sise: { file: 'sise_anim', h: 1.3 }, batisko: { file: 'batisko_anim', h: 1.15, muzzle: { pos: [0, .28, .38], bone: 'body' } }, feiron: { file: 'feiron_anim', h: 1.3, pot: 'feiron_olla', muzzle: { pos: [0, .52, .3], bone: 'body' } }, gloop: { file: 'aly_anim', h: 1.3 }, nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3, muzzle: { pos: [0, .597, .2], bone: 'head' } }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
+const SKIN = { maxer: { file: 'maxer_anim', h: 1.25, car: { file: 'piloto_coche', scale: .38 } }, sise: { file: 'sise_anim', h: 1.3 }, batisko: { file: 'batisko_anim', h: 1.15, muzzle: { pos: [0, .28, .38], bone: 'body' } }, feiron: { file: 'feiron_anim', h: 1.3, pot: 'feiron_olla', muzzle: { pos: [0, .52, .3], bone: 'body' } }, gloop: { file: 'aly_anim', h: 1.3 }, nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3, muzzle: { pos: [0, .597, .2], bone: 'head' } }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
 const _skin = {};
 const loadSkin = type => _skin[type] || (_skin[type] = new Promise((res, rej) => _loader.load(`assets/models/${SKIN[type].file}.glb`, res, undefined, e => { delete _skin[type]; rej(e); })));   // si falla, la próxima vez se reintenta
 const _grayTex = new Map();
@@ -1053,6 +1053,15 @@ function createSkinned(type, skinTex = null) {
     altFor(sec) { this.altT = sec; },
     // lengua de Bolab: sale de la boca hasta el objetivo (fn da su posición en el mundo; null = hacia delante)
     tongueTo(fn) { if (tongue) { tongue.t = 0; tongue.target = fn; } },
+    // Maxer 2.0: se transforma en coche (montaje rápido) y vuelve a ser robot (desmontaje)
+    carMode(on, speed = 3) {
+      const C = this.car; if (!C) return; C.on = on;
+      const run = (n, loop) => { const a = C.acts[n]; if (!a) return; if (C.one && C.one !== a) C.one.stop(); a.reset(); a.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1); a.clampWhenFinished = !loop; a.timeScale = speed; a.setEffectiveWeight(1); a.play(); C.one = a; };
+      if (on) { C.sc.visible = true; this.mainSc.visible = false; run('super'); C.t = 0; C.drive = false; }
+      else { run('desmontaje'); C.t = 0; C.back = (C.acts.desmontaje ? C.acts.desmontaje.getClip().duration : .5) / speed; }
+    },
+    carReset() { const C = this.car; if (C) { C.sc.visible = false; C.on = false; C.back = null; if (C.one) C.one.stop(); } if (this.mainSc) this.mainSc.visible = true; },
+    carDrive() { const C = this.car; if (C && C.acts.walk) { C.one && C.one.stop(); const a = C.acts.walk; a.reset(); a.setLoop(THREE.LoopRepeat, Infinity); a.timeScale = 4; a.setEffectiveWeight(1); a.play(); C.one = a; } },
     tint(r, g, b) { tintC.setRGB(r, g, b); this.flashK = -1; this.flash(0); },
     // ojos de otro color (Jaspe en furia): cambia a una copia de la textura con los ojos amarillos teñidos de morado
     eyes(on) { this.eyesOn = on; mats.forEach(mt => { const alt = mt.userData.eyeMap; if (alt) { mt.map = on ? alt : mt.userData.baseMap; mt.needsUpdate = true; } }); },
@@ -1086,6 +1095,10 @@ function createSkinned(type, skinTex = null) {
         if (this.feetT > 0) this.feetT -= dt; this.feet.visible = !(this.feetT > 0);
         if (this.feetBone) { this.feetBone.updateWorldMatrix(true, false); this.feet.position.copy(all.worldToLocal(this.feetBone.localToWorld(this.feetLocal.clone()))); this.feet.position.y += Math.sin(performance.now() / 260) * .012; this.feet.rotation.y += dt * 1.2; }
       }
+      if (this.car && this.car.mixer) {
+        const C = this.car; C.mixer.update(dt); C.t += dt;
+        if (!C.on && C.back != null && C.t >= C.back) { C.sc.visible = false; this.mainSc.visible = true; C.back = null; if (C.one) C.one.stop(); }
+      }
       if (alt && alt.mixer) {
         for (const n of ['idle', 'walk', 'cheer']) if (alt.acts[n] && acts[n]) alt.acts[n].setEffectiveWeight(acts[n].getEffectiveWeight());
         alt.mixer.update(dt);
@@ -1109,6 +1122,12 @@ function createSkinned(type, skinTex = null) {
       const m2 = new THREE.AnimationMixer(s2), a2 = {}; for (const c of ga.animations) a2[c.name] = m2.clipAction(c);
       for (const n of ['idle', 'walk', 'cheer']) if (a2[n]) a2[n].play();
       alt = { sc: s2, mixer: m2, acts: a2, one: null }; rig.flashK = -1; rig.flash(0);
+    });
+    if (cfg.car) _loader.load(`assets/models/${cfg.car.file}.glb`, gc => {   // coche de Maxer 2.0 (solo se ve en el súper)
+      const s3 = cloneSkinned(gc.scene); s3.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
+      s3.scale.setScalar(cfg.h * cfg.car.scale); s3.visible = false; all.add(s3);
+      const m3 = new THREE.AnimationMixer(s3), a3 = {}; for (const c of gc.animations) a3[c.name] = m3.clipAction(c);
+      rig.car = { sc: s3, mixer: m3, acts: a3, one: null, on: false, t: 0, back: null }; rig.flashK = -1; rig.flash(0);
     });
     if (cfg.tongue) {
       const g = new THREE.Group(), inner = createProp(cfg.tongue.file, 1, false); inner.scale.set(1, cfg.tongue.width, cfg.tongue.width); g.add(inner); g.visible = false; all.add(g);

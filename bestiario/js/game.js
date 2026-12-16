@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216q';
-import { FICHA } from './fichas.js?v=20261216q';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216q';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216r';
+import { FICHA } from './fichas.js?v=20261216r';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216r';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -165,10 +165,11 @@ const CHARS = {
     abilName: 'Vuelo del sinsajo', desc: 'Súper (se carga con 5 básicos): serpiente y plumas salen en la misma línea hasta 3 casillas, con la serpiente 1 casilla por delante. La serpiente aturde 2 s al primero que toca; las plumas atraviesan a todos: blanca 50 de daño (cura a los aliados), negra 75. Habilidad «Muda de piel»: una vez por ronda, al bajar del 30 % de vida deja la piel como señuelo 1,5 s; en ese tiempo no la pueden atacar ni ataca y se cura un 10 % de su vida máxima.',
     lv: ['Desbloquea el súper: Vuelo del sinsajo.', 'La muda de piel la deja como mínimo al 50 % de su vida máxima.', 'El súper lanza además una pluma blanca y una negra por sus dos diagonales delanteras.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  maxer: { name: 'Maxer 2.0', cost: 3, wip: true, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 50, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
+  maxer: { name: 'Maxer 2.0', cost: 3, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 50, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
     atkName: 'Disco de rueda', atkDesc: 'lanza uno de los discos de sus brazos con un barrido horizontal al rival a tiro más cercano (hasta 3 casillas, en vertical u horizontal): 50 de daño. Recarga 1 s.',
     abilName: 'Salida lanzada', desc: 'Súper (se carga con 5 básicos): se transforma en coche y arranca a toda velocidad por su columna hasta el rival más lejano de esa columna, atropellando a todos los rivales del camino (130 de daño a cada uno), y termina detrás del último (si no cabe, a un lado). Si al cargarlo no hay ningún rival en su columna, sigue disparando a quien tenga a tiro y, si no tiene a nadie, corre mucho más rápido a buscar una columna con rivales.',
-    lv: ['Desbloquea el súper: Salida lanzada.', 'Cuanto más lejos, más duele el disco: 100 % a 1 casilla, 120 % a 2 y 145 % a 3.', 'Cada rival atropellado en el súper le da +12 % de daño y de velocidad de ataque durante 4 s (hasta +48 %).'] },
+    lv: ['Desbloquea el súper: Salida lanzada.', 'Cuanto más lejos, más duele el disco: 100 % a 1 casilla, 120 % a 2 y 145 % a 3.', 'Cada rival atropellado en el súper le da +12 % de daño y de velocidad de ataque durante 4 s (hasta +48 %).'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 5 golpes de Zip al mismo rival, lo paraliza 0,8 segundos. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
@@ -212,7 +213,7 @@ const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi', 'nelu']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop', 'sise']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
-  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul']],
+  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1082,7 +1083,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3441,7 +3442,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -5223,13 +5224,14 @@ function maxerAlign(u) {   // súper cargado y nadie en su columna: va a la colu
   return null;
 }
 function maxerDisc(u, t) {
-  u.rig.play('attack');
+  const side = (u.discN = (u.discN || 0) + 1) % 2 ? 1 : -1;
+  u.rig.play(side > 0 ? 'attack' : 'attack2');   // lanza con un brazo y luego con el otro
   if (u.boostT > 0) u.cd /= 1 + .12 * u.boostN;   // ★3: más velocidad de ataque mientras dura el acelerón
   schedule(.18, () => {
     if (!u.alive || !t.alive) return; sfx.shoot();
     const d = Math.max(1, Math.min(3, manh(u, cellOf(t)))), mult = u.level >= 2 ? MAXER_DIST[d] : 1;
     const mesh = createProp('maxer_disco', .34); B3.scene.add(mesh);
-    const [x0, y0] = sPos(u), side = (u.discN = (u.discN || 0) + 1) % 2 ? 1 : -1;
+    const [x0, y0] = sPos(u);
     const p = { free: true, quiet: true, mesh, t: 0, dur: Math.max(.22, d / 8), upd(p, dt) {
       p.t += dt; const k = Math.min(1, p.t / p.dur), [tx, ty] = sPos(t);
       const x = x0 + (tx - x0) * k + side * Math.sin(k * Math.PI) * .35, y = y0 + (ty - y0) * k;   // barrido de brazo: sale un poco curvado
@@ -5257,11 +5259,14 @@ function maxerSuper(u, L, A) {
   if (!end) end = [u.c, u.r];
   const hits = col.filter(v => (cellOf(v).r - u.r) * dir <= (end[1] - u.r) * dir || v === last);
   const dist = Math.abs(end[1] - u.r) + Math.abs(end[0] - u.c), dur = Math.max(.12, dist / MAXER_SPEED), wait = .3;
-  floatText(u, '¡Transformación!', 'sup'); u.hold = wait + dur + .05; u.dashT = wait + dur + .05; u.lock = null;
+  floatText(u, '¡Transformación!', 'sup'); u.hold = wait + dur + .05; u.dashT = wait + dur + .05; u.lock = null; u.faceT = last;
+  if (u.rig.carMode) u.rig.carMode(true, 3);   // el robot se reconstruye en el coche (montaje rápido)
+  schedule(wait + dur + .05, () => { if (u.rig.carMode) u.rig.carMode(false, 3); burstAt(u.gx, u.gy, .5, '#5ff2ff', 12, { spd: 1.2, up: 1.4, glow: true }); });
   burstAt(u.gx, u.gy, .5, '#5ff2ff', 18, { spd: 1.6, up: 1.8, glow: true });
   schedule(wait, () => {
     if (!u.alive) return;
     setOcc(u, end[0], end[1]); u.move = { fc: u.c, fr: u.r, c: end[0], r: end[1], t: 0, dur }; u.hold = 0; sfx.boom(); shake = Math.max(shake, 4);
+    if (u.rig.carDrive) u.rig.carDrive();
     const [x0, y0] = sPos(u);
     sim.proj.push({ free: true, quiet: true, t: 0, upd(p, dt) {   // estela de velocidad
       p.t += dt; const [x, y] = sPos(u); for (let i = 0; i < 2; i++) burstAt(x + (Math.random() - .5) * .3, y, .15, i ? '#5ff2ff' : '#ffffff', 1, { spd: .2, up: .2, life: .3, g: 0, glow: true });
