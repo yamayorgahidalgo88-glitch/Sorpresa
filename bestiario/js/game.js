@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216g';
-import { FICHA } from './fichas.js?v=20261216g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216g';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216h';
+import { FICHA } from './fichas.js?v=20261216h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -6236,9 +6236,12 @@ function gfxFail() {
 const isGfxErr = e => /webgl/i.test(String(e && (e.message || e.reason || e)));
 addEventListener('error', e => { if (isGfxErr(e.error || e.message)) gfxFail(); });
 addEventListener('unhandledrejection', e => { if (isGfxErr(e.reason)) gfxFail(); });
-for (const id of ['#gl', '#hGL']) { const c = $(id); if (!c) continue; let tm = 0;
-  c.addEventListener('webglcontextlost', () => { clearTimeout(tm); tm = setTimeout(gfxFail, 3000); });   // si no se recupera solo en 3 s, se avisa
-  c.addEventListener('webglcontextrestored', () => clearTimeout(tm)); }
+// el móvil a veces quita el contexto 3D un momento (al bloquear la pantalla, cambiar de app o ir justo de memoria) y lo devuelve solo:
+// solo se avisa si sigue perdido 10 s con el juego delante y ese canvas a la vista; si está oculto o en segundo plano, se espera
+for (const id of ['#gl', '#hGL']) { const c = $(id); if (!c) continue; let tm = 0, lost = false;
+  const check = () => { clearTimeout(tm); if (!lost) return; if (document.hidden || !c.offsetParent) { tm = setTimeout(check, 2000); return; } tm = setTimeout(() => { if (lost && !document.hidden && c.offsetParent) gfxFail(); else check(); }, 10000); };
+  c.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; check(); });
+  c.addEventListener('webglcontextrestored', () => { lost = false; clearTimeout(tm); }); }
 
 load('assets/jaspe_terremoto.webp').then(i => { IMG.quake = i; }).catch(() => {});
 // escenarios: en PC solo la imagen (fuera, transparente); en el móvil la versión con los bordes rellenos (como antes)
