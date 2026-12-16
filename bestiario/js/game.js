@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216d';
-import { FICHA } from './fichas.js?v=20261216d';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216d';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216e';
+import { FICHA } from './fichas.js?v=20261216e';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216e';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -145,8 +145,8 @@ const CHARS = {
     abilName: 'Casillas doradas', desc: 'No tiene súper. Cada cierto tiempo una casilla al azar del campo se vuelve dorada. Los rivales que estén encima sufren daño cada segundo y tus personajes se curan. Nadie la busca ni la esquiva.',
     lv: ['Cada 3,8 s se vuelve dorada 1 casilla al azar: 30 de daño por segundo a los rivales encima y 20 de curación por segundo a tus personajes.', 'Cada 3,5 s se vuelven doradas 2 casillas en vez de 1.', 'La casilla cura 30 por segundo, hace 40 de daño por segundo y tus personajes encima cargan el súper el doble de rápido.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  nelu: { name: 'Nelu', cost: 5, role: 'Dragón del loto', color: '#ff5fa8', hp: 760, atk: 75, range: 3, as: 1.5, ms: 0.7, abil: 'super', charge: 7,
-    atkName: 'Flor de loto', atkDesc: 'lanza la flor de loto que lleva en la mano, que va flotando hasta el rival (alcance 3): 75 de daño. Al golpear salen 4 pétalos desde la casilla del rival hacia sus 4 diagonales (1 casilla): cada pétalo hace 30 de daño a un rival o cura 30 a un aliado. Recarga 1,5 s.',
+  nelu: { name: 'Nelu', cost: 5, role: 'Dragón del loto', color: '#ff5fa8', hp: 760, atk: 75, range: 3, as: 1.3, ms: 0.7, abil: 'super', charge: 7,
+    atkName: 'Flor de loto', atkDesc: 'lanza la flor de loto que lleva en la mano, que va flotando hasta el rival (alcance 3): 75 de daño. Al golpear salen 4 pétalos desde la casilla del rival hacia sus 4 diagonales (1 casilla): cada pétalo hace 30 de daño a un rival o cura 30 a un aliado. Recarga 1,3 s.',
     abilName: 'Jardín de loto', desc: 'Súper (se carga con 7 básicos): aparecen 2 flores de loto gigantes, cada una ocupando un cuadrado de 2×2 casillas: la primera, donde haya más rivales juntos; las demás, al azar. A los 0,2 s explotan: 100 de daño a los rivales que haya dentro y 80 de curación a tus personajes.',
     lv: ['Desbloquea el súper: Jardín de loto (2 flores gigantes).', 'El súper hace salir 3 flores en vez de 2.', 'Cuando un pétalo choca con alguien, de esa casilla salen otros 4 pétalos en vertical y horizontal (1 casilla), que también hacen daño y curan.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -154,6 +154,11 @@ const CHARS = {
     atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 80 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
     abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 2 s (no se mueve ni ataca y recibe un 5 % menos de daño). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo en la casilla de alrededor: los rivales se queman 3 s (25 de daño por segundo).',
     lv: ['Desbloquea el súper: A la olla.', 'El súper le cura 150.', 'Al empezar la ronda y luego cada 7 s aparece un ingrediente en una casilla al azar de tu lado del campo (sal, patata o pimentón). Solo tus personajes lo recogen al pasar por encima (van a por él si no tienen un rival más cerca). Sal: +10 % de daño de sus básicos durante 3 s. Patata: su siguiente básico paraliza 2 s. Pimentón: su siguiente básico hace estornudar al rival, cuya siguiente recarga tarda 0,5 s más.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  batisko: { name: 'Batisko', cost: 4, role: 'Científico de cuevas', color: '#2a9fd6', hp: 820, atk: 55, range: 2, as: 1.1, ms: 0.85, abil: 'super', charge: 6,
+    atkName: 'Torpedo de burbuja', atkDesc: 'dispara un torpedo dentro de una burbuja a un rival hasta a 2 casillas: 55 de daño y 1 punto de presión. Con 3 puntos (2 a ★2) el rival implosiona: 60 de daño extra y se mueve un 40 % más lento durante 1 s. Recarga 1,1 s.',
+    abilName: 'Inundación', desc: 'Súper (se carga con 6 básicos): inunda las 3×3 casillas donde haya más rivales y las convierte en un lago subterráneo durante 4 s. Los rivales dentro se mueven un 40 % más lentos y ganan 1 punto de presión por segundo. Si Batisko entra en su lago, se sumerge 1,5 s y no le pueden atacar. Habilidad «Muestra recogida»: cada rival que elimina le da +5 % de daño (máximo 3, toda la partida).',
+    lv: ['Desbloquea el súper: Inundación.', 'El lago pasa a ser de 4×4 y la implosión salta con 2 puntos de presión.', 'Al implosionar, el rival suelta esquirlas de cristal a los rivales pegados a él (30 de daño cada una).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
@@ -197,7 +202,7 @@ const TYPES = Object.keys(CHARS);
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi', 'nelu']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop']],
-  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny']],
+  ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
@@ -231,6 +236,7 @@ const TRIO_MASTERY = {
   9: { key: 'ecos', name: 'Tu peor pesadilla', plate: 'ECOS', bg: 't_ecos', lv: TRIO_LADDER() },
   11: { key: 'engranajes', name: 'Todo encaja', plate: 'ENGRANAJES', bg: 't_engranajes', lv: TRIO_LADDER() },
   2: { key: 'loto', name: 'Flor de un día', plate: 'LOTO', bg: 't_loto', lv: TRIO_LADDER() },
+  8: { key: 'profundidades', name: 'Nadie sale de la cueva', plate: 'PROFUNDIDADES', bg: 't_profundidades', lv: TRIO_LADDER() },
   10: { key: 'fogon', name: 'Menú del día: tú', plate: 'FOGÓN', bg: 't_fogon', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
@@ -1065,7 +1071,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3426,7 +3432,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3488,16 +3494,16 @@ function nextStep(u, only = null) {
 // Cada personaje va a por el rival más cercano (en pasos: vertical + horizontal); si hay varios igual de cerca, al que tenga menos vida
 function nearestEnemy(u) {
   let best = null, bd = 1e18;
-  for (const v of enemiesOf(u)) { const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (d < bd) { bd = d; best = v; } }
+  for (const v of enemiesOf(u)) { if (v.diveT > 0) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (d < bd) { bd = d; best = v; } }
   // no cambiar de objetivo por un empate: se mantiene el que ya perseguía hasta que otro esté claramente más cerca o muera
   const cur = u.chase;
-  if (cur && cur.alive && cur.team !== u.team && best && best !== cur && manh(u, cur) <= manh(u, best) + 1) best = cur;   // solo cambia si otro está claramente más cerca
+  if (cur && cur.alive && !(cur.diveT > 0) && cur.team !== u.team && best && best !== cur && manh(u, cur) <= manh(u, best) + 1) best = cur;   // solo cambia si otro está claramente más cerca
   u.chase = best;
   return best;
 }
 function anyInRange(u) {   // el rival a tiro más cercano (y con menos vida)
   let best = null, bd = 1e18;
-  for (const v of enemiesOf(u)) { const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (inRange(u, v) && d < bd) { bd = d; best = v; } }
+  for (const v of enemiesOf(u)) { if (v.diveT > 0) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (inRange(u, v) && d < bd) { bd = d; best = v; } }
   return best;
 }
 function targetInRange(u) { const n = nearestEnemy(u); return n && inRange(u, n) ? n : null; }
@@ -3527,7 +3533,7 @@ function updateUnit(u, dt) {
   if (u.type === 'istian') return istianUpdate(u, dt);
   if (u.type === 'umbra') umbraSpeed(u);
   if (u.type === 'clomny') clomnyTick(u, dt);
-  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   // súpers que no necesitan tener al rival a tiro: salen en cuanto se llena la barra, haya o no un rival cerca
   if (INSTANT_SUPER.has(u.type) && u.energy >= 99.9 && u.cd <= .3 && enemiesOf(u).length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, nearestEnemy(u)); return; }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
@@ -3545,7 +3551,7 @@ function updateUnit(u, dt) {
   }
   let t = null, s = null;
   // cuerpo a cuerpo: si ya está golpeando a alguien, no cambia de objetivo hasta acabar con él (si se aleja, lo persigue)
-  if (melee && u.lock && u.lock.alive && u.lock.team !== u.team) {
+  if (melee && u.lock && u.lock.alive && !(u.lock.diveT > 0) && u.lock.team !== u.team) {
     if (inRange(u, u.lock)) t = u.lock;
     else if (!still) { s = nextStep(u, u.lock); if (!s) u.lock = null; }
   } else u.lock = null;
@@ -3873,7 +3879,7 @@ function drawFrozen() {
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
   }
 }
-const basicDmg = u => u.atk * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
+const basicDmg = u => u.atk * (u.type === 'batisko' ? 1 + .05 * (u.samples || 0) : 1) * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
 // carga del súper por número de básicos / impactos
 function charge(u, n = 1) {
   if (!u.def.charge || !u.alive || u.glow || u.cwT > 0) return;   // Crowan: durante su súper no carga más súper
@@ -4383,6 +4389,7 @@ function attack(u, t) {
   if (u.type === 'duno') return dunoZip(u, t);
   if (u.type === 'kogi') return kogiRays(u, t);
   if (u.type === 'feiron') return feironInk(u, t);
+  if (u.type === 'batisko') return batiskoTorpedo(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
@@ -4419,7 +4426,7 @@ function aoe(source, c, r, rad, dmg) {
   for (const v of units) if (v.alive && v.team !== source.team && Math.max(Math.abs(v.c - c), Math.abs(v.r - r)) <= rad) damage(v, dmg, source, 'big');
 }
 // cp = súper copiado por Sevora: { type, level, atk, pow }
-const INSTANT_SUPER = new Set(['gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna']);
+const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna']);
 function doSuper(u, t, cp = null) {
   if (u.team === myTm()) missionEvent('super', 1);
   const T = cp ? cp.type : u.type, L = cp ? cp.level : u.level, P = cp ? cp.pow : 1, A = (cp ? cp.atk : u.atk) * P, D = CHARS[T];
@@ -4430,6 +4437,7 @@ function doSuper(u, t, cp = null) {
     burstAt(u.gx, u.gy, .5, '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
   }
   if (T === 'feiron') return feironPot(u, L, A);
+  if (T === 'batisko') return batiskoFlood(u, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -4970,7 +4978,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
     floatText(d, '¡Sombra!', 'sup'); vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '130,110,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .5, '#6f6a80', 18, { spd: 2, up: 2 });
@@ -5047,6 +5055,142 @@ function dirkHit(u, t, sp) {
 }
 // ── EFECTOS 3D (modelos de Blender en assets/models/fx): van en la escena 3D, así se tapan bien con los personajes
 const W3 = (gx, gy, h = 0) => new THREE.Vector3(gx - 2.5, h, 4 - gy);
+/* =========================================================
+   BATISKO (científico de cuevas en su robot acuático). Todo el aspecto viene de piezas 3D hechas en Blender
+   (tools/blender/fx_batisko.py): fx_burbuja (burbuja de jabón de cara a la cámara), fx_torpedo, fx_lago, fx_corona y fx_cristal.
+   Básico: torpedo de burbuja (55, 2 casillas) que deja 1 punto de presión; con 3 (★2: 2) el rival implosiona (60 y frenado 1 s).
+   Súper: inundación (lago 3×3, ★2 4×4, 4 s): los rivales dentro van un 40 % más lentos y ganan 1 de presión por segundo;
+   Batisko se sumerge 1,5 s al entrar en su lago (no le pueden atacar). Habilidad: muestra recogida (+5 % de daño por rival
+   eliminado, máx. 3, toda la partida). ★3: la implosión suelta esquirlas de cristal (30) a los rivales pegados.
+   ========================================================= */
+const BAT_IMPL = 60, BAT_SHARD = 30;
+const presCap = src => (src && src.level >= 2 ? 2 : 3);
+function batBubble(pos, size, o = {}) {   // burbuja suelta: sube, se mece y se desvanece (estelas, espuma)
+  const P = pos.clone(), v = o.vel || new THREE.Vector3(rand(-.15, .15), rand(.35, .7), rand(-.15, .15)), ph = Math.random() * 6.283;
+  return fx3('fx_burbuja', { dur: o.dur || rand(.45, .8), tick(p, m, k, dt) {
+    if (!p.c) { m.material.color.set(o.col || 0xbff4ff); p.c = 1; }
+    P.addScaledVector(v, dt); m.position.set(P.x + Math.sin(p.t * 9 + ph) * .012, P.y, P.z); m.quaternion.copy(_camQ());
+    m.scale.setScalar(size * (.6 + .4 * Math.min(1, k * 5)) * (1 + k * .25)); m.material.opacity = k < .75 ? 1 : 1 - (k - .75) / .25;
+  } });
+}
+function batSplash(C, s = 1, col = 0xbff4ff) {   // la burbuja revienta: corona de agua, destello, gotas y burbujitas
+  fx3('fx_corona', { dur: .42, tick(p, m, k) { if (!p.c) { m.material.color.set(col); p.c = 1; } m.position.set(C.x, Math.max(.02, C.y - .18 * s), C.z); m.rotation.set(0, k * .6, 0); const e = 1 - Math.pow(1 - k, 2.2); m.scale.set(s * (.35 + .55 * e), s * (.5 + .9 * e) * (1 - k * .5), s * (.35 + .55 * e)); m.material.opacity = 1 - k * k; } });
+  fx3('fx_destello', { add: true, dur: .2, tick(p, m, k) { if (!p.c) { m.material.color.set(0xa8f2ff); p.c = 1; } m.position.copy(C); m.quaternion.copy(_camQ()); m.scale.setScalar(s * .55 * (1 - k * .5)); m.material.opacity = 1 - k; } });
+  for (let i = 0; i < Math.round(7 * s); i++) { const an = Math.random() * 6.283, sp = rand(.6, 1.4) * s; fxDrop('fx_gota', C, new THREE.Vector3(Math.cos(an) * sp, rand(1.2, 2.2) * s, Math.sin(an) * sp), rand(.018, .03), i < 3 ? 'fx_charco' : null, rand(.05, .08)); }
+  for (let i = 0; i < 5; i++) batBubble(C.clone().add(new THREE.Vector3(rand(-.12, .12), rand(-.05, .1), rand(-.12, .12))), rand(.035, .06) * s);
+}
+function batiskoTorpedo(u, t) {
+  schedule(.18, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot();
+    const A = muzzleOf(u, t, .32), B = chestOf(t, .36), L = A.distanceTo(B), dur = Math.max(.22, L / 4.6), dir = B.clone().sub(A).normalize();
+    burstAt(u.gx, u.gy, .35, '#bff4ff', 4, { spd: .8, up: .5, life: .3 });
+    const S = 'fx_torpedo'; let trail = 0; const pos = new THREE.Vector3();
+    // el torpedo va dentro de la burbuja; la burbuja es otra pieza que lo sigue
+    const bub = fx3('fx_burbuja', { dur: dur, tick(p, m, k) { if (!p.c) { m.material.color.set(0xc9f6ff); p.c = 1; } m.position.copy(pos); m.quaternion.copy(_camQ()); const w = 1 + Math.sin(p.t * 30) * .06; m.scale.set(.3 * w, .3 / w, .3); } });
+    fx3(S, { dur, tick(p, m, k, dt) {
+      const e = k; pos.copy(A).lerp(B, e); pos.y += Math.sin(e * Math.PI) * .18;   // arco suave
+      m.position.copy(pos); m.lookAt(B.x, pos.y, B.z); m.rotateZ(p.t * 14); m.scale.setScalar(.36);
+      trail += dt; while (trail > .028) { trail -= .028; batBubble(pos.clone().addScaledVector(dir, -.08), rand(.025, .045), { dur: rand(.35, .6) }); }
+    }, end() {
+      bub.kill = true; batSplash(B, .8);
+      if (!t.alive) return;
+      damage(t, basicDmg(u), u); charge(u); sfx.hit();
+      if (t.alive) addPressure(t, u, 1);
+    } });
+  });
+}
+// presión: burbujitas que giran encima del rival; al llenarse, implosiona
+function addPressure(v, src, n) {
+  if (!v.alive || n <= 0) return;
+  v.pres = (v.pres || 0) + n; v.presSrc = src; const cap = presCap(src);
+  for (let i = 0; i < 3; i++) if (!v.presFx || !v.presFx[i] || v.presFx[i].done) { if (i < Math.min(v.pres, cap)) presBubble(v, i); }
+  if (v.pres >= cap) { v.pres = 0; schedule(.12, () => implode(v, src)); }
+}
+function presBubble(v, i) {
+  v.presFx = v.presFx || []; const cap0 = presCap(v.presSrc);
+  v.presFx[i] = fx3('fx_burbuja', { dur: 600, tick(p, m, k, dt) {
+    if (!v.alive || (v.pres || 0) <= i || G.state !== 'fight') { p.kill = true; return; }
+    if (!p.c) { m.material.color.set(0x8fe8ff); p.c = 1; p.g = 0; }
+    p.g = Math.min(1, p.g + dt * 6); const cap = presCap(v.presSrc), an = sim.t * 3.2 + i * 6.283 / cap;
+    m.position.copy(W3(v.gx + Math.cos(an) * .3, v.gy + Math.sin(an) * .3, .85 + Math.sin(sim.t * 5 + i) * .04)); m.quaternion.copy(_camQ());
+    m.scale.setScalar(.13 * (1 - Math.pow(1 - p.g, 3)) * (1 + .08 * Math.sin(sim.t * 11 + i)));
+  } });
+}
+function implode(v, src) {
+  if (!v.alive) return;
+  const C = chestOf(v, .5), k = src ? (1 + .05 * (src.samples || 0)) * (src.atk / CHARS.batisko.atk) : 1;
+  // las burbujas de presión se aplastan hacia el centro y todo revienta hacia dentro y luego hacia fuera
+  for (let i = 0; i < 3; i++) { const an = i * 2.094, O = W3(v.gx + Math.cos(an) * .3, v.gy + Math.sin(an) * .3, .85);
+    fx3('fx_burbuja', { dur: .14, tick(p, m, kk) { if (!p.c) { m.material.color.set(0x8fe8ff); p.c = 1; } m.position.copy(O).lerp(C, kk * kk); m.quaternion.copy(_camQ()); m.scale.setScalar(.09 * (1 - kk * .7)); } }); }
+  fx3('fx_onda', { add: true, dur: .16, tick(p, m, kk) { if (!p.c) { m.material.color.set(0x7fe6ff); p.c = 1; } m.position.copy(C); m.quaternion.copy(_camQ()); m.scale.setScalar(1.1 * (1 - kk) + .05); m.material.opacity = .4 + kk * .6; } });
+  schedule(.15, () => {
+    sfx.boom(); shake = Math.max(shake, 3); batSplash(C, 1.35, 0xd6f8ff);
+    fx3('fx_onda', { add: true, dur: .4, tick(p, m, kk) { if (!p.c) { m.material.color.set(0x4fd0ff); p.c = 1; } m.position.copy(W3(v.gx, v.gy, .04)); m.rotation.set(-Math.PI / 2, 0, 0); m.scale.setScalar(.3 + 1.5 * (1 - Math.pow(1 - kk, 2.5))); m.material.opacity = 1 - kk; } });
+    fxDecal('fx_charco', v.gx, v.gy, .5, 1.2, { hold: .4 });
+    if (!v.alive) return;
+    floatText(v, '¡Implosión!', 'sup'); damage(v, BAT_IMPL * k, src, 'big'); v.wetT = Math.max(v.wetT || 0, 1);
+    if (src && src.level >= 3) for (const w of units) if (w.alive && w.team !== v.team && w !== v && cheb(w, v) <= 1) crystalShard(v, w, src, BAT_SHARD * k);
+  });
+}
+function crystalShard(from, to, src, dmg) {   // ★3: esquirla de amatista que sale disparada del que implosiona
+  const A = chestOf(from, .5), B = chestOf(to, .35), sp = rand(-.4, .4);
+  fx3('fx_cristal', { dur: .26, tick(p, m, k) {
+    m.position.copy(A).lerp(B, k); m.position.y += Math.sin(k * Math.PI) * .35; m.lookAt(B); m.rotateX(Math.PI / 2); m.rotateY(p.t * 18 + sp); m.scale.setScalar(.16);
+  }, end() { if (to.alive) { damage(to, dmg, src); burstAt(to.gx, to.gy, .4, '#c77dff', 8, { glow: true, spd: 1.4 }); } } });
+}
+// súper: inundación. Elige el cuadro (3×3, ★2 4×4) con más rivales dentro.
+function batiskoFlood(u, L, A) {
+  const N = L >= 2 ? 4 : 3, foes = enemiesOf(u);
+  let best = null, bn = -1;
+  for (let c0 = 0; c0 <= COLS - N; c0++) for (let r0 = 0; r0 <= ROWS - N; r0++) {
+    let n = 0, d = 0; for (const v of foes) if (v.c >= c0 && v.c < c0 + N && v.r >= r0 && v.r < r0 + N) n++;
+    for (const v of foes) d += Math.hypot(v.c - (c0 + N / 2 - .5), v.r - (r0 + N / 2 - .5));
+    const sc = n * 1000 - d; if (sc > bn) { bn = sc; best = [c0, r0]; }
+  }
+  if (!best) return;
+  const lk = { c0: best[0], r0: best[1], N, team: u.team, src: u, k: A / CHARS.batisko.atk, t: 0, dur: 4.35, tickP: 0, dived: new Set() };
+  (sim.lakes || (sim.lakes = [])).push(lk);
+  const cx = lk.c0 + N / 2, cy = lk.r0 + N / 2;
+  schedule(.3, () => { sfx.boom(); shake = Math.max(shake, 4); batSplash(W3(cx, cy, .25), 2.2); });
+  fx3('fx_lago', { dur: lk.dur, tick(p, m, k) {
+    const e = Math.min(1, p.t / .35), out = p.t > lk.dur - .4 ? (lk.dur - p.t) / .4 : 1;
+    m.position.copy(W3(cx, cy, .025 + Math.sin(p.t * 2.2) * .004)); m.rotation.set(0, Math.sin(p.t * .7) * .015, 0);
+    m.scale.set(N * (.55 + .45 * (1 - Math.pow(1 - e, 3))) * .98, 1 + Math.sin(p.t * 3) * .3, N * (.55 + .45 * (1 - Math.pow(1 - e, 3))) * .98);
+    m.material.opacity = Math.max(0, out) * (.92 + .08 * Math.sin(p.t * 4));
+    // ondas y burbujas que suben del fondo del lago
+    if (Math.random() < .25) { const x = lk.c0 + rand(.3, N - .3), y = lk.r0 + rand(.3, N - .3);
+      fx3('fx_onda', { add: true, dur: .7, tick(q, mm, kk) { if (!q.c) { mm.material.color.set(0x9ff0ff); q.c = 1; } mm.position.copy(W3(x, y, .04)); mm.rotation.set(-Math.PI / 2, 0, 0); mm.scale.setScalar(.08 + .3 * kk); mm.material.opacity = (1 - kk) * .5 * Math.max(0, out); } }); }
+    if (Math.random() < .3) batBubble(W3(lk.c0 + rand(.3, N - .3), lk.r0 + rand(.3, N - .3), .05), rand(.03, .06), { vel: new THREE.Vector3(0, rand(.4, .8), 0) });
+  } });
+}
+function inLake(lk, v) { return v.c >= lk.c0 && v.c < lk.c0 + lk.N && v.r >= lk.r0 && v.r < lk.r0 + lk.N; }
+function batiskoTick(dt) {
+  for (const u of units) {
+    if (u.wetT > 0) u.wetT -= dt;
+    if (u.diveT > 0) u.diveT -= dt;
+    const want = u.diveT > 0 ? 1 : 0; u.diveV = (u.diveV || 0) + (want - (u.diveV || 0)) * Math.min(1, dt * 7);
+  }
+  if (!sim.lakes) return;
+  for (const lk of sim.lakes) {
+    lk.t += dt; if (lk.t < .3 || lk.t > lk.dur - .3) continue;
+    lk.tickP += dt; const pulse = lk.tickP >= 1; if (pulse) lk.tickP -= 1;
+    for (const v of units) {
+      if (!v.alive || !inLake(lk, v)) continue;
+      if (v.team !== lk.team) { v.wetT = Math.max(v.wetT || 0, .15); if (pulse) addPressure(v, lk.src, 1); }
+      else if (v === lk.src && v.type === 'batisko' && !lk.dived.has(v)) {   // se sumerge en su lago: 1,5 s sin que le puedan atacar
+        lk.dived.add(v); v.diveT = 1.5; floatText(v, '¡Inmersión!', 'sup'); batSplash(chestOf(v, .3), 1.2);
+      }
+    }
+  }
+  sim.lakes = sim.lakes.filter(l => l.t < l.dur);
+}
+function batiskoSample(u) {   // muestra recogida: +5 % de daño por rival eliminado (máx. 3), toda la partida
+  if ((u.samples || 0) >= 3) return;
+  u.samples = (u.samples || 0) + 1; floatText(u, '¡Muestra ' + u.samples + '/3!', 'sup');
+  const C = chestOf(u, .9);
+  fx3('fx_cristal', { dur: .7, tick(p, m, k) { m.position.copy(C); m.position.y += k * .35; m.rotation.set(0, p.t * 6, 0); m.scale.setScalar(.2 * Math.sin(Math.min(1, k * 1.4) * Math.PI / 2) * (k > .8 ? (1 - k) / .2 : 1)); } });
+  burstAt(u.gx, u.gy, .8, '#c77dff', 12, { glow: true, spd: 1.2, up: 1.6 });
+}
 function fx3(name, o) {   // o.tick(p, mesh, k, dt) cada frame; k = 0..1 del tiempo de vida (o.dur)
   const mesh = createFx(name, o.add); B3.scene.add(mesh);
   const p = { free: true, quiet: true, mesh, t: 0, fx3: true, upd(p, dt) { p.t += dt; const k = Math.min(1, p.t / o.dur); if (p.mesh) o.tick(p, p.mesh, k, dt); if (k >= 1 || p.kill) { p.done = true; dropMesh(p); if (o.end) o.end(p); } } };
@@ -5581,7 +5725,7 @@ function istianSuper(u, A, L) {
 }
 function rixUpdate(u, dt) {
   const R = u.rx || (u.rx = { st: 'ready', t: 0, bone: null });
-  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (R.st === 'charge') rixArrive(u); } return; }
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (R.st === 'charge') rixArrive(u); } return; }
   if (R.st === 'wait') { R.t -= dt; if (R.t <= 0) rixCharge(u); return; }
   if (R.st !== 'ready') return;
   const P = u.level, A = u.atk;
@@ -5643,6 +5787,7 @@ function rixArrive(u) {
 function damage(t, amt, source, kind = '') {
   if (!t.alive) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }
+  if (t.diveT > 0) return;   // Batisko sumergido en su lago: no le llega nada
   if (source && source.saltB > sim.t && kind !== 'big') amt *= 1.1;   // sal de Feirón: +10 % de daño de los básicos
   if (t.pendHit && t.pendHit.src === source) feironHitFx(t);
   if (source && source.type === 'orion' && amt % 1) { const x = amt + (source.dmgFr || 0); amt = Math.floor(x); source.dmgFr = x - amt; }   // decimales de Orión (5,5 a ★2): se acumulan
@@ -5656,7 +5801,7 @@ function damage(t, amt, source, kind = '') {
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) so.kills++; if (source.team === myTm()) missionEvent('dmg', amt); }
   t.flash = .12; if (SET.dmgNums !== false) floatText(t, '-' + amt, kind || (t.team === 'p' ? 'e' : ''));
-  if (t.hp <= 0) die(t);
+  if (t.hp <= 0) { if (source && source.type === 'batisko' && source.team !== t.team && !t.summon) batiskoSample(source); die(t); }
 }
 function die(t) {
   t.alive = false; t.hp = 0; t.dying = .0001;
@@ -5678,7 +5823,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); batiskoTick(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
@@ -5963,6 +6108,7 @@ function updateUnitVisual(u, dt) {
     else { const k = clamp((w.t - w.at) / .3, 0, 1); lift -= (1 - k) * (1 - k) * 1.5; lift += Math.sin(k * Math.PI) * .25; if (k >= 1) u.warp = null; }
   }
   if (u.air > 0) { u.air -= dt; const k = 1 - Math.max(0, u.air) / .7; lift += Math.sin(k * Math.PI) * 1.3; }
+  if (u.diveV > .001) lift -= u.diveV * .62;   // Batisko sumergido en su lago
   u.lx = u.ly = 0;
   if (u.lunge > 0) {
     u.lunge -= dt;
