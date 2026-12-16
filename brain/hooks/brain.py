@@ -56,6 +56,8 @@ def main():
         except Exception: pass
         try: out.append(open(os.path.join(BRAIN, "INDEX.md"), encoding="utf-8").read())
         except Exception: pass
+        try: out.append(open(os.path.join(BRAIN, "TRASPASO.md"), encoding="utf-8").read())
+        except Exception: pass
         logs = sorted(f for f in os.listdir(os.path.join(BRAIN, "log"))) if os.path.isdir(os.path.join(BRAIN, "log")) else []
         if logs:
             txt = open(os.path.join(BRAIN, "log", logs[-1]), encoding="utf-8").read()
