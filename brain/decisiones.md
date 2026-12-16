@@ -353,3 +353,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (80) 2026-12-16 Clomny 37 de daño por martillo (punto medio entre 34 y 40, pedido por el usuario). Versión 20261216f.
 - (81) 2026-12-16: Caja de personaje nuevo con blíster 3D de verdad (ExtrudeGeometry con bisel, MeshPhysical con transmisión; cámara de 20°), personaje recortado dentro. TEST_BOX = cajabatisko1: a YHM #2VQ9YRL9 se le quita solo Batisko y en la tienda tiene «¡Sobre de prueba!» gratis que se lo da a nivel 10 (TEST_BOX.max). Versión 20261216g.
 - (82) 2026-12-16: El aviso «gráficos 3D» salía cada 2-3 veces en el móvil por pérdidas momentáneas de contexto; ahora espera 10 s, ignora segundo plano y canvas ocultos. Versión 20261216h.
+- (83) 2026-12-16: sw.js guarda cada archivo una vez (clave sin ?query), no guarda vídeos ni peticiones por rangos, ignora errores de espacio; CACHE grevos-v4 purga la caché inflada. Versión 20261216i.
