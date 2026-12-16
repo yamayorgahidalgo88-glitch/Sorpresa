@@ -82,8 +82,7 @@ export const TICKETS = [
     {vale: 'comida gratis'},
   ]},
   /* 17 */ {titulo: 'Subidón', bloques: [
-    {texto: 'No me las has pedido, pero te las voy a dar. Ah, no, que ya están en tu habitación.'},
-    {texto: '🔎 Pista: hay muchas cosas que te atan, pero no te gusta librarte de ellas.', pista: true},
+    {texto: 'Luego, en la clase de inglés, lo verás.'},
   ]},
   /* 18 */ {titulo: 'Bajón', bloques: [
     {texto: 'Vaya, no acerté con las chuches que querías... Menos mal que me cubrí las espaldas. Te toca buscar de nuevo por tu habitación jeje.'},
