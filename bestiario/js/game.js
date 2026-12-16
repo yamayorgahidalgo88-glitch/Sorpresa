@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216l';
-import { FICHA } from './fichas.js?v=20261216l';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216l';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216m';
+import { FICHA } from './fichas.js?v=20261216m';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216m';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -160,6 +160,11 @@ const CHARS = {
     abilName: 'Inundación', desc: 'Súper (se carga con 6 básicos): inunda las 3×3 casillas donde haya más rivales y las convierte en un lago subterráneo durante 4 s. Los rivales dentro se mueven un 40 % más lentos y ganan 1 punto de presión por segundo. Si Batisko entra en su lago, se sumerge 1,5 s y no le pueden atacar. Habilidad «Muestra recogida»: cada rival que elimina le da +5 % de daño (máximo 3, toda la partida).',
     lv: ['Desbloquea el súper: Inundación.', 'El lago pasa a ser de 4×4 y la implosión salta con 2 puntos de presión.', 'Al implosionar, el rival suelta esquirlas de cristal a los rivales pegados a él (30 de daño cada una).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  sise: { name: 'Sise', cost: 4, role: 'Mitad serpiente, mitad sinsajo', color: '#a43cff', hp: 750, atk: 40, range: 3, ortho: true, as: 1.5, ms: 0.7, abil: 'super', charge: 5,
+    atkName: 'Veneno y plumas', atkDesc: 'lanza su serpiente en línea recta hasta 3 casillas (40 de daño al primero que toca) y dos plumas en zigzag desde las esquinas delanteras, que se cruzan cada 2 casillas hasta 4 casillas: la blanca hace 35 de daño o cura un 10 % de la vida a un aliado; la negra hace 52. No perforan. Recarga 1,5 s.',
+    abilName: 'Vuelo del sinsajo', desc: 'Súper (se carga con 5 básicos): serpiente y plumas salen en la misma línea hasta 3 casillas, con la serpiente 1 casilla por delante. La serpiente aturde 2 s al primero que toca; las plumas atraviesan a todos: blanca 50 de daño (cura a los aliados), negra 75. Habilidad «Muda de piel»: una vez por ronda, al bajar del 30 % de vida deja la piel como señuelo 1,5 s; en ese tiempo no la pueden atacar ni ataca y se cura un 10 % de su vida máxima.',
+    lv: ['Desbloquea el súper: Vuelo del sinsajo.', 'La muda de piel la deja como mínimo al 50 % de su vida máxima.', 'El súper lanza además una pluma blanca y una negra por sus dos diagonales delanteras.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
     atkName: 'Lanzar a Zip', atkDesc: 'lanza a Zip, la chispa roja que flota sobre su mano izquierda, contra un rival a 3 casillas en vertical u horizontal (nunca en diagonal): 65 de daño. Recarga 1 s.',
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 5 golpes de Zip al mismo rival, lo paraliza 0,8 segundos. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
@@ -201,7 +206,7 @@ const TYPES = Object.keys(CHARS);
 // TRÍOS: los personajes del mismo trío llevan la franja del nombre (abajo de la carta) del mismo color
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi', 'nelu']],
-  ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop']],
+  ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop', 'sise']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul']],
 ];
@@ -1073,7 +1078,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3436,7 +3441,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3498,16 +3503,16 @@ function nextStep(u, only = null) {
 // Cada personaje va a por el rival más cercano (en pasos: vertical + horizontal); si hay varios igual de cerca, al que tenga menos vida
 function nearestEnemy(u) {
   let best = null, bd = 1e18;
-  for (const v of enemiesOf(u)) { if (v.diveT > 0) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (d < bd) { bd = d; best = v; } }
+  for (const v of enemiesOf(u)) { if (v.diveT > 0 || v.moltT > 0) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (d < bd) { bd = d; best = v; } }
   // no cambiar de objetivo por un empate: se mantiene el que ya perseguía hasta que otro esté claramente más cerca o muera
   const cur = u.chase;
-  if (cur && cur.alive && !(cur.diveT > 0) && cur.team !== u.team && best && best !== cur && manh(u, cur) <= manh(u, best) + 1) best = cur;   // solo cambia si otro está claramente más cerca
+  if (cur && cur.alive && !(cur.diveT > 0 || cur.moltT > 0) && cur.team !== u.team && best && best !== cur && manh(u, cur) <= manh(u, best) + 1) best = cur;   // solo cambia si otro está claramente más cerca
   u.chase = best;
   return best;
 }
 function anyInRange(u) {   // el rival a tiro más cercano (y con menos vida)
   let best = null, bd = 1e18;
-  for (const v of enemiesOf(u)) { if (v.diveT > 0) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (inRange(u, v) && d < bd) { bd = d; best = v; } }
+  for (const v of enemiesOf(u)) { if (v.diveT > 0 || v.moltT > 0) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.id * 1e-3; if (inRange(u, v) && d < bd) { bd = d; best = v; } }
   return best;
 }
 function targetInRange(u) { const n = nearestEnemy(u); return n && inRange(u, n) ? n : null; }
@@ -3518,7 +3523,8 @@ function updateUnit(u, dt) {
     const fury = u.hp < u.maxHp * .4;
     if (fury !== !!u.fury) { u.fury = fury; u.as = fury ? .7 * PACE : u.baseAs; u.rig.eyes && u.rig.eyes(fury); if (fury) { floatText(u, '¡Furia de amatista!', 'sup'); burstAt(u.gx, u.gy, .7, '#c77dff', 20, { spd: 1.6, up: 2.2, glow: true }); } }
   }
-  if (u.potT > 0) { u.potT -= dt; if (u.potT <= 0) feironOut(u); return; }   // Feirón dentro de su olla: ni se mueve ni ataca
+  if (u.potT > 0) { u.potT -= dt; if (u.potT <= 0) feironOut(u); return; }
+  if (u.moltT > 0) return;   // Sise mudando la piel: ni se mueve ni ataca   // Feirón dentro de su olla: ni se mueve ni ataca
   if (u.inkT > 0) u.inkT -= dt;
   if (u.saltT > 0) u.saltT -= dt;
   if (u.root > 0) u.root -= dt;
@@ -3555,7 +3561,7 @@ function updateUnit(u, dt) {
   }
   let t = null, s = null;
   // cuerpo a cuerpo: si ya está golpeando a alguien, no cambia de objetivo hasta acabar con él (si se aleja, lo persigue)
-  if (melee && u.lock && u.lock.alive && !(u.lock.diveT > 0) && u.lock.team !== u.team) {
+  if (melee && u.lock && u.lock.alive && !(u.lock.diveT > 0 || u.lock.moltT > 0) && u.lock.team !== u.team) {
     if (inRange(u, u.lock)) t = u.lock;
     else if (!still) { s = nextStep(u, u.lock); if (!s) u.lock = null; }
   } else u.lock = null;
@@ -4394,6 +4400,7 @@ function attack(u, t) {
   if (u.type === 'kogi') return kogiRays(u, t);
   if (u.type === 'feiron') return feironInk(u, t);
   if (u.type === 'batisko') return batiskoTorpedo(u, t);
+  if (u.type === 'sise') return siseBasic(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
@@ -4442,6 +4449,7 @@ function doSuper(u, t, cp = null) {
   }
   if (T === 'feiron') return feironPot(u, L, A);
   if (T === 'batisko') return batiskoFlood(u, L, A);
+  if (T === 'sise') return siseSuper(u, t, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -4982,7 +4990,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
     floatText(d, '¡Sombra!', 'sup'); vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '130,110,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .5, '#6f6a80', 18, { spd: 2, up: 2 });
@@ -5194,6 +5202,110 @@ function batiskoSample(u) {   // muestra recogida: +5 % de daño por rival elimi
   const C = chestOf(u, .9);
   fx3('fx_cristal', { dur: .7, tick(p, m, k) { m.position.copy(C); m.position.y += k * .35; m.rotation.set(0, p.t * 6, 0); m.scale.setScalar(.2 * Math.sin(Math.min(1, k * 1.4) * Math.PI / 2) * (k > .8 ? (1 - k) / .2 : 1)); } });
   burstAt(u.gx, u.gy, .8, '#c77dff', 12, { glow: true, spd: 1.2, up: 1.6 });
+}
+/* SISE (Los Visitantes): serpiente (brazo derecho) y plumas de sinsajo (ala izquierda).
+   Piezas: sise_serpiente (cabeza en +Z), sise_pluma_blanca y sise_pluma_negra (largo 1, a lo largo de Z). */
+const SISE_W = 35, SISE_B = 52, SISE_SW = 50, SISE_SB = 75;
+// posición lógica (no depende de que se dibuje la escena: vale también en simulaciones)
+const sPos = v => v.move ? [v.move.fc + (v.move.c - v.move.fc) * Math.min(1, v.move.t) + .5, v.move.fr + (v.move.r - v.move.fr) * Math.min(1, v.move.t) + .5] : [v.c + .5, v.r + .5];
+function siseDir(u, t) {   // dirección recta (fila o columna) hacia el objetivo y su lateral
+  const dc = t ? t.c - u.c : 0, dr = t ? t.r - u.r : 0;
+  const f = !dc && !dr ? [0, u.team === 'p' ? 1 : -1] : Math.abs(dr) >= Math.abs(dc) ? [0, Math.sign(dr)] : [Math.sign(dc), 0];
+  return { f, l: [Math.abs(f[1]), Math.abs(f[0])] };
+}
+// proyectil que recorre una lista de puntos (coordenadas de casilla) y toca lo que encuentra
+function siseShot(u, o) {
+  const pts = o.pts.map(q => ({ x: q[0], y: q[1] })), seg = [];
+  let tot = 0; for (let i = 1; i < pts.length; i++) { const L = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); seg.push(L); tot += L; }
+  const mesh = createProp(o.file, o.size); B3.scene.add(mesh);
+  const hit = new Set(), P = new THREE.Vector3(), N = new THREE.Vector3(), h = o.h ?? .45;
+  const at = d => { d = Math.max(0, Math.min(tot, d)); let i = 0; while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; } const a = pts[i], b = pts[i + 1], k = seg[i] ? d / seg[i] : 1; return [a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k]; };
+  const p = { free: true, quiet: true, mesh, d: 0, t: 0, upd(p, dt) {
+    p.t += dt; p.d += dt * o.speed; const [x, y] = at(p.d), [nx, ny] = at(p.d + .05);
+    const grow = Math.min(1, p.t / .08);
+    mesh.position.copy(W3(x, y, h)); mesh.lookAt(N.copy(W3(nx, ny, h)).add(P.set(0, 0, 0)));
+    if (o.wiggle) { mesh.rotateY(Math.sin(p.t * 24) * .35); mesh.position.x += Math.sin(p.t * 24 + 1) * .04; }
+    if (o.flap) mesh.rotateZ(Math.sin(p.t * 18) * .45);
+    mesh.scale.setScalar(grow);
+    if (o.trail && Math.random() < .18) burstAt(x, y, h, o.trail, 1, { spd: .15, up: .1, life: .18, g: 0 });
+    for (const v of units) {
+      if (!v.alive || v === u || hit.has(v) || v.diveT > 0 || v.moltT > 0) continue; const [vx, vy] = sPos(v); if (Math.hypot(vx - x, vy - y) > .42) continue;
+      if (v.team !== u.team) { hit.add(v); o.foe(v); if (!o.pierce) { p.d = tot; p.stop = true; break; } }
+      else if (o.ally) { hit.add(v); if (o.ally(v)) { p.d = tot; p.stop = true; break; } }
+    }
+    if (p.d >= tot) { p.done = true; dropMesh(p); burstAt(x, y, h, o.trail || '#ffffff', 4, { glow: true, spd: .8, life: .3 }); }
+  } };
+  sim.proj.push(p); p.upd(p, 0); return p;
+}
+function siseHeal(v, src) {
+  const hv = Math.min(v.maxHp - v.hp, Math.round(v.maxHp * .1)); if (hv > 0) { v.hp += hv; floatText(v, '+' + hv, 'heal'); }
+  burstAt(v.gx, v.gy, .5, '#ffffff', 8, { glow: true, spd: .8, up: 2.2, g: -2 }); burstAt(v.gx, v.gy, .5, '#9dffb0', 6, { glow: true, spd: .8, up: 2, g: -2 });
+}
+function siseBasic(u, t) {
+  schedule(.2, () => {
+    if (!u.alive) return; sfx.shoot();
+    const { f, l } = siseDir(u, t), k = u.atk / CHARS.sise.atk, [x0, y0] = sPos(u); let hitAny = false;
+    const got = () => { if (!hitAny) { hitAny = true; charge(u); } };
+    const P = (a, b) => [x0 + f[0] * a + l[0] * b, y0 + f[1] * a + l[1] * b];
+    // serpiente: recta hasta 3 casillas, muerde al primero
+    siseShot(u, { file: 'sise_serpiente', size: 1, speed: 7, h: .4, wiggle: true, trail: '#7dff5a', pts: [P(.3, 0), P(3, 0)],
+      foe(v) { damage(v, basicDmg(u), u); got(); sfx.hit(); burstAt(v.gx, v.gy, .45, '#7dff5a', 7, { glow: true, spd: 1.2 }); } });
+    // plumas: salen de las esquinas delanteras y se cruzan cada 2 casillas (alcance 4)
+    const s = Math.random() < .5 ? 1 : -1;
+    for (const [col, side] of [['w', s], ['b', -s]]) {
+      const white = col === 'w';
+      siseShot(u, { file: white ? 'sise_pluma_blanca' : 'sise_pluma_negra', size: .6, speed: 6.5, h: .55, flap: true, trail: white ? '#ffffff' : '#3a2a4a',
+        pts: [P(.4, side * .5), P(1, side), P(2, 0), P(3, -side), P(4, 0)],
+        foe(v) { damage(v, (white ? SISE_W : SISE_B) * k, u); got(); sfx.hit(); burstAt(v.gx, v.gy, .5, white ? '#ffffff' : '#6a3a8a', 7, { glow: true, spd: 1.2 }); },
+        ally: white ? v => { siseHeal(v, u); return true; } : null });
+    }
+  });
+}
+function siseSuper(u, t, L, A) {
+  const { f, l } = siseDir(u, t), k = A / CHARS.sise.atk, [x0, y0] = sPos(u);
+  const P = (a, b) => [x0 + f[0] * a + l[0] * b, y0 + f[1] * a + l[1] * b];
+  schedule(.22, () => {
+    if (!u.alive) return; sfx.shoot();
+    // la serpiente va una casilla por delante: aturde 2 s al primero y desaparece
+    siseShot(u, { file: 'sise_serpiente', size: 1.1, speed: 8, h: .4, wiggle: true, trail: '#7dff5a', pts: [P(.3, 0), P(3, 0)],
+      foe(v) { v.stun = Math.max(v.stun || 0, 2); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); sfx.hit(); burstAt(v.gx, v.gy, .5, '#7dff5a', 12, { glow: true, spd: 1.6, up: 1.4 }); } });
+    const feather = (white, pts) => siseShot(u, { file: white ? 'sise_pluma_blanca' : 'sise_pluma_negra', size: .65, speed: 8, h: .55, flap: true, pierce: true, trail: white ? '#ffffff' : '#3a2a4a', pts,
+      foe(v) { damage(v, (white ? SISE_SW : SISE_SB) * k, u, 'big'); sfx.hit(); burstAt(v.gx, v.gy, .5, white ? '#ffffff' : '#6a3a8a', 9, { glow: true, spd: 1.4 }); },
+      ally: white ? v => { siseHeal(v, u); return false; } : null });
+    schedule(1 / 8, () => {   // las plumas salen cuando la serpiente ya va una casilla por delante
+      if (!u.alive) return;
+      feather(true, [P(.3, .14), P(3, .14)]); feather(false, [P(.3, -.14), P(3, -.14)]);
+      if (L >= 3) { const s = Math.random() < .5 ? 1 : -1; feather(true, [P(.3, s * .3), P(3, s * 3)]); feather(false, [P(.3, -s * .3), P(3, -s * 3)]); }
+    });
+  });
+}
+// pasiva «Muda de piel»: una vez por ronda, al bajar del 30 %, deja la piel como señuelo 1,5 s
+function siseMolt(u) {
+  u.molted = true; u.moltT = 1.5; u.lock = null; u.move = null;
+  const need = u.level >= 2 ? Math.max(u.maxHp * .1, u.maxHp * .5 - u.hp) : u.maxHp * .1;
+  u.moltRate = need / 1.5; u.moltAcc = 0;
+  floatText(u, '¡Muda de piel!', 'sup'); sfx.super && sfx.super();
+  burstAt(u.gx, u.gy, .6, '#c9ffb0', 16, { glow: true, spd: 1.4, up: 1.8 });
+  for (const v of units) if (v.alive && v.team !== u.team) { if (v.lock === u) v.lock = null; if (v.faceT === u) v.faceT = null; }
+  const ne = nearestEnemy(u), dx = ne ? Math.sign(ne.gx - u.gx) * .3 : 0, dy = ne ? Math.sign(ne.gy - u.gy) * .3 : (u.team === 'p' ? .3 : -.3);
+  const gx = u.gx + dx, gy = u.gy + dy, rot = ne ? Math.atan2(ne.gx - u.gx, -(ne.gy - u.gy)) : 0;
+  const skin = createProp('sise_anim', 1.15, false); B3.scene.add(skin);
+  sim.proj.push({ free: true, quiet: true, mesh: skin, t: 0, upd(p, dt) {
+    p.t += dt; const k = p.t / 1.9;
+    skin.position.copy(W3(gx, gy, 0)); skin.rotation.set(0, rot, 0);
+    skin.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = .6 * Math.min(1, p.t / .15) * (k > .8 ? (1 - k) / .2 : 1); o.material.color.setRGB(.85, 1, .8); o.material.depthWrite = false; } });
+    if (k >= 1 || G.state !== 'fight') { p.done = true; dropMesh(p); }
+  } });
+}
+function siseTick(dt) {
+  for (const u of units) {
+    if (!(u.moltT > 0)) continue;
+    if (!u.alive) { u.moltT = 0; continue; }
+    u.moltT -= dt; u.moltAcc += Math.min(u.maxHp - u.hp, u.moltRate * dt);
+    const add = Math.floor(u.moltAcc); if (add > 0) { u.hp += add; u.moltAcc -= add; }
+    if (Math.random() < dt * 10) burstAt(u.gx, u.gy, .5, '#9dffb0', 1, { glow: true, spd: .5, up: 1.5, g: -2 });
+    if (u.moltT <= 0) { u.moltT = 0; const tot = Math.round(u.moltRate * 1.5); floatText(u, '+' + tot, 'heal'); }
+  }
 }
 function fx3(name, o) {   // o.tick(p, mesh, k, dt) cada frame; k = 0..1 del tiempo de vida (o.dur)
   const mesh = createFx(name, o.add); B3.scene.add(mesh);
@@ -5791,7 +5903,7 @@ function rixArrive(u) {
 function damage(t, amt, source, kind = '') {
   if (!t.alive) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }
-  if (t.diveT > 0) return;   // Batisko sumergido en su lago: no le llega nada
+  if (t.diveT > 0 || t.moltT > 0) return;   // Sise mudando / Batisko sumergido en su lago: no le llega nada
   if (source && source.saltB > sim.t && kind !== 'big') amt *= 1.1;   // sal de Feirón: +10 % de daño de los básicos
   if (t.pendHit && t.pendHit.src === source) feironHitFx(t);
   if (source && source.type === 'orion' && amt % 1) { const x = amt + (source.dmgFr || 0); amt = Math.floor(x); source.dmgFr = x - amt; }   // decimales de Orión (5,5 a ★2): se acumulan
@@ -5803,6 +5915,7 @@ function damage(t, amt, source, kind = '') {
   if (t.potT > 0) a = Math.round(a * .95);   // Feirón dentro de la olla: 5 % menos de daño
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
+  if (t.type === 'sise' && !t.molted && t.hp > 0 && t.hp < t.maxHp * .3) siseMolt(t);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) so.kills++; if (source.team === myTm()) missionEvent('dmg', amt); }
   t.flash = .12; if (SET.dmgNums !== false) floatText(t, '-' + amt, kind || (t.team === 'p' ? 'e' : ''));
   if (t.hp <= 0) { if (source && source.type === 'batisko' && source.team !== t.team && !t.summon) batiskoSample(source); die(t); }
@@ -5827,7 +5940,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); batiskoTick(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); batiskoTick(dt); siseTick(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;

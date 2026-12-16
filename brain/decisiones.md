@@ -356,3 +356,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (83) 2026-12-16: sw.js guarda cada archivo una vez (clave sin ?query), no guarda vídeos ni peticiones por rangos, ignora errores de espacio; CACHE grevos-v4 purga la caché inflada. Versión 20261216i.
 - (84) 2026-12-16: Nada de MeshPhysical con transmission en el móvil (tumba los gráficos). Caja: MeshStandard transparente; homeTick no dibuja con #reward abierto. Versión 20261216k.
 - (85) 2026-12-16: Caja de personaje nuevo SIN plástico 3D encima (al usuario le parece poco profesional); si se quiere relieve real, hacerlo en Blender. Versión 20261216l.
+- (86) 2026-12-16: Sise ajustada por torneo: básico 40 / pluma blanca 35 / negra 52 (diseño 58/60/90 daba 83,6 % en equipos; queda 62,5 %). Súper y pasiva como en el diseño. Los proyectiles de Sise usan la posición lógica (c/r), no gx/gy, para que funcionen en simulación.

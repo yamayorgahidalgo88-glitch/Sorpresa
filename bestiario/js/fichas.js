@@ -3,6 +3,7 @@
 // s: qué hace el súper · sd(A, L): daño del súper · sr: alcance del súper · sc: golpes para cargarlo por ★ (si no, el de CHARS)
 // h: [nombre, texto] de la habilidad (se muestra aparte) · st: lo que da cada ★ en partida
 const r = Math.round;
+const SISE_K = A => A / 40;
 export const FICHA = {
   bushi: { b: '⚔️ Tajo con la espada al de al lado.', br: '1 casilla', s: '🌀 Giro de jade: gira y golpea a todos a su alrededor.', sd: A => r(A * 75 / 55), sr: 'Radio 1',
     h: ['Corte al inicio', 'Lanza un corte de 3 casillas de ancho que avanza 2 (60 de daño). Solo a ★3.'],
@@ -74,6 +75,10 @@ export const FICHA = {
   dirk: { b: '🗡️ Ráfaga de 3 dagas (20 cada una). La 3.ª puede ser especial.', br: '2 casillas',
     h: ['Daga de la suerte', 'La 3.ª daga puede quemar (20/s, 2 s), desangrar (doble daño), paralizar 1,5 s o explotar (20 a los rivales pegados).'],
     st: ['20 % cada especial y 20 % nada.', 'Siempre especial: 25 % cada una.', 'Globo al empezar y cada 8 s: tus personajes lo explotan y durante 3 s todas sus dagas son especiales.'] },
+  sise: { b: '🐍 Serpiente recta (40 al primero) y 2 plumas en zigzag que se cruzan: blanca 35 (cura un 10 % a un aliado), negra 52. No perforan.', br: '3 casillas (plumas 4)',
+    s: '🪶 Vuelo del sinsajo: serpiente y plumas en línea. La serpiente aturde 2 s al primero; las plumas atraviesan: blanca 50 (cura a aliados), negra 75.', sd: (A) => r(SISE_K(A) * 50) + ' / ' + r(SISE_K(A) * 75), sr: '3 casillas en línea',
+    h: ['Muda de piel', 'Una vez por ronda, al bajar del 30 %, deja la piel como señuelo 1,5 s: no la pueden atacar ni ataca, y se cura un 10 % (hasta el 50 % a ★2).'],
+    st: ['Desbloquea el súper Vuelo del sinsajo.', 'La muda la deja como mínimo al 50 % de vida.', 'El súper lanza además una pluma blanca y una negra por las diagonales.'] },
   batisko: { b: '🫧 Torpedo dentro de una burbuja: 55 de daño y 1 punto de presión. Con 3 (2 a ★2) el rival implosiona: 60 más y se frena 1 s.', br: '2 casillas', s: '🌊 Inundación: convierte en lago subterráneo la zona con más rivales durante 4 s. Dentro van un 40 % más lentos y ganan 1 de presión por segundo. Batisko se sumerge 1,5 s si entra (no le pueden atacar).', sd: (A, L) => '+1 presión/s', sr: '3×3 (4×4 a ★2)',
     h: ['Muestra recogida', 'Cada rival que elimina le da +5 % de daño (máximo 3 muestras, toda la partida).'],
     st: ['Desbloquea el súper Inundación (lago 3×3).', 'Lago 4×4 y la implosión salta con 2 puntos de presión.', 'La implosión suelta esquirlas de cristal a los rivales pegados (30 cada una).'] },

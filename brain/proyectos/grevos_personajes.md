@@ -245,9 +245,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Habilidad «Muestra recogida»: +5 % de daño por rival que elimina (máx. 3, toda la partida). ★3: la implosión suelta esquirlas de cristal (30) a los rivales pegados.
 - Notas: clave 'batisko'. Científico de cuevas en su robot acuático (batiscafo de 4 patas con cristales). Trío Los de las Profundidades completo (Jaspe, Barny, Batisko; maestría de trío «Nadie sale de la cueva», foto ava/trio_profundidades.webp). Maestría «Presión máxima». Modelo batisko_anim.glb (tools/blender/batisko_rig.py + batisko_anim.py; fuente: GLB de Meshy del usuario en Drive, id 1CbB8b9Sjoh52FpIWm2Pd-B-_1PvAVb1G, 71 MB, no subido). Efectos 3D de tools/blender/fx_batisko.py (fx_burbuja, fx_torpedo, fx_lago, fx_corona, fx_cristal).
 
-## Sise — DISEÑO del usuario (2026-12-16, sin implementar), trío Los Visitantes (con Aly)
-- Vida 750, coste 3 (el usuario acepta 4 si está roto; recomendado 4). Maestría: «Veneno y plumas». Trío Visitantes: «No venimos en son de paz» (aún no meter).
-- Básico (recarga 1,3 s): serpiente recta hasta 3 casillas, 58 al primero. Plumas en zigzag: salen de las 2 esquinas delanteras del cuadrado 3×3, se cruzan cada 2 casillas (en la 2.ª y 4.ª delante), alcance 4, no perforan. Blanca 60 de daño; si toca aliado le cura 10 % vida máx. y desaparece. Negra 90 (60×1,5).
-- Súper (alcance 3): serpiente y las 2 plumas en la misma línea; la serpiente va 1 casilla por delante, aturde 2 s al primero y desaparece; las plumas perforan (blanca 50 / cura aliados, negra 75).
-- Pasiva muda de piel: una vez, al bajar del 30 % deja la piel de señuelo 1,5 s sin poder atacar y se cura +10 % (N2: sube hasta el 50 %).
-- Niveles: N1 desbloquea súper; N2 pasiva hasta 50 %; N3 el súper lanza además 1 pluma blanca y 1 negra en sus 2 diagonales (al azar cuál en cada lado).
+## Sise — coste 4, vida 750, valoración: Media-alta (torneo 62,5 % en equipos)
+- Básico (recarga 1,5 s, ortogonal): serpiente recta hasta 3 casillas, 40 al primero. 2 plumas en zigzag desde las esquinas delanteras, se cruzan en la 2.ª y 4.ª casilla (alcance 4, no perforan): blanca 35 (si toca a un aliado le cura un 10 % y desaparece), negra 52.
+- Súper (5 básicos) «Vuelo del sinsajo», alcance 3 en línea: la serpiente va 1 casilla por delante y aturde 2 s al primero; las plumas atraviesan (blanca 50 y cura a aliados, negra 75). ★3: otra blanca y otra negra por las 2 diagonales delanteras.
+- Pasiva «Muda de piel» (moltT): una vez por ronda, al bajar del 30 %, deja la piel de señuelo 1,5 s; no la pueden atacar ni ataca y se cura un 10 % (★2: hasta el 50 %).
+- Ajuste por torneo: diseño original 58/60/90 daba 83,6 % → 45/40/60 69,2 % → 40/35/52 62,5 % (el usuario pidió ajustar con números reales).
+- Notas: clave 'sise'. Trío Los Visitantes (Aly + Sise; maestría de trío «No venimos en son de paz» aún sin meter). Maestría «Veneno y plumas». Modelo sise_anim.glb (tools/blender/sise_rig.py + sise_anim.py); piezas sise_serpiente, sise_pluma_blanca/negra, sise_tintero (sin usar). Fuentes en Drive: 1xbgzLw4nuBMTB_cGmNa5-kTW9bVeyDXw (Sise) y 1Hq5DU4r1Q8ELPwVxNKYv2Z1KSr4-EW2a (serpiente).

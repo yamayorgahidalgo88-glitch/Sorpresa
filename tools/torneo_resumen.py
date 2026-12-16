@@ -1,8 +1,8 @@
 import json,sys,collections,os
 S=sys.argv[1]
-cost={'artur':2,'barwinn':2,'bolab':2,'fix':2,'orion':2,'glop':3,'bushi':3,'cromwan':3,'duno':3,'jaspe':3,'jess':3,'kogi':3,'denton':3,'peipo':3,'pomona':3,'rogue':3,'umbra':3,'osko':3,'gloop':4,'ayew':4,'barny':4,'dirk':4,'feiron':4,'istian':4,'kairo':4,'mauna':4,'tanko':4,'ogul':4,'rix':4,'clomny':5,'nelu':5,'paira':5,'sevora':5,'batisko':4}
+cost={'artur':2,'barwinn':2,'bolab':2,'fix':2,'orion':2,'glop':3,'bushi':3,'cromwan':3,'duno':3,'jaspe':3,'jess':3,'kogi':3,'denton':3,'peipo':3,'pomona':3,'rogue':3,'umbra':3,'osko':3,'gloop':4,'ayew':4,'barny':4,'dirk':4,'feiron':4,'istian':4,'kairo':4,'mauna':4,'tanko':4,'ogul':4,'rix':4,'clomny':5,'nelu':5,'paira':5,'sevora':5,'batisko':4,'sise':4}
 name={'glop':'Blob','cromwan':'Crowan','denton':'Lodon','osko':'Wyrex','gloop':'Aly','istian':'Intian','tanko':'Mory','orion':'Orión','feiron':'Feirón'}
-nuevo={'kairo','rix','clomny','fix','istian','umbra','barny','duno','barwinn','cromwan','dirk','glop','artur','mauna','kogi','nelu','feiron','batisko'}
+nuevo={'kairo','rix','clomny','fix','istian','umbra','barny','duno','barwinn','cromwan','dirk','glop','artur','mauna','kogi','nelu','feiron','batisko','sise'}
 N=lambda k:name.get(k,k.capitalize())
 team=[]
 for f in ('team_a.json','team_b.json','team_c.json'):
