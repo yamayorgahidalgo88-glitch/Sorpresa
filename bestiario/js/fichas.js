@@ -1,102 +1,180 @@
-// Fichas de personaje, resumidas y visuales (partida y bestiario).
-// b: qué hace el básico · br: alcance del básico (texto) · bd(A, L): daño del básico si no es simplemente A
-// s: qué hace el súper · sd(A, L): daño del súper · sr: alcance del súper · sc: golpes para cargarlo por ★ (si no, el de CHARS)
-// h: [nombre, texto] de la habilidad (se muestra aparte) · st: lo que da cada ★ en partida
+// Fichas de personaje (partida y bestiario): textos claros, sin emojis, con un dibujo de casillas para el alcance.
+// b: qué hace el básico · br: alcance del básico (texto corto) · ba: dibujo del alcance del básico · bd(A, L): daño del básico si no es simplemente A
+// s: qué hace el súper · sd(A, L): daño del súper · sr: alcance del súper (texto) · sa: dibujo del súper · sc: golpes para cargarlo por ★ (si no, el de CHARS)
+// h: [nombre, texto] de la habilidad · st: lo que da cada ★ en partida
+// DIBUJOS (ba / sa): filas de texto; la de arriba es la que mira hacia los rivales. Pueden ser una función (L) => dibujo según la ★.
+//   o = el personaje · x = casillas a las que ataca · a = zona de daño del impacto · t = centro del impacto
+//   h = aliados / curación / invocación · . = casilla vacía · 'all' = cualquier casilla del campo
 const r = Math.round;
 const SISE_K = A => A / 40;
+
+// ---- generadores de dibujos ----
+const blank = n => Array.from({ length: n }, () => Array(n).fill('.'));
+const out = g => g.map(row => row.join(''));
+const cross = (n, ch = 'x') => { const N = 2 * n + 1, g = blank(N); for (let i = 1; i <= n; i++) { g[n - i][n] = g[n + i][n] = g[n][n - i] = g[n][n + i] = ch; } g[n][n] = 'o'; return out(g); };
+const fwdLine = n => { const N = 2 * n + 1, g = blank(N); for (let i = 1; i <= n; i++) g[n - i][n] = 'x'; g[n][n] = 'o'; return out(g); };
+const ring = (n, ch = 'x') => { const N = 2 * n + 1, g = blank(N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) g[y][x] = ch; g[n][n] = 'o'; return out(g); };
+const zone = (w, h = w) => { const N = Math.max(w, h) + 2, g = blank(N), x0 = (N - w) >> 1, y0 = (N - h) >> 1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) g[y0 + y][x0 + x] = 'a'; g[y0 + ((h - 1) >> 1)][x0 + ((w - 1) >> 1)] = 't'; return out(g); };
+const plusZone = () => ['.....', '..a..', '.ata.', '..a..', '.....'];
+const front3 = ['xxx', '.o.', '...'];
+const self = ['...', '.o.', '...'];
+const selfAllies = ['hhh', 'hoh', 'hhh'];
+
 export const FICHA = {
-  bushi: { b: '⚔️ Tajo con la espada al de al lado.', br: '1 casilla', s: '🌀 Giro de jade: gira y golpea a todos a su alrededor.', sd: A => r(A * 75 / 55), sr: 'Radio 1',
-    h: ['Corte al inicio', 'Lanza un corte de 3 casillas de ancho que avanza 2 (60 de daño). Solo a ★3.'],
-    st: ['Desbloquea el súper Giro de jade.', 'El giro también cura un 15 % a los aliados cercanos.', 'Al empezar la ronda lanza un corte de 3 casillas (60 de daño).'] },
-  bolab: { b: '🐊 Cabezazo al de al lado. A ★2+ pasa a lengüetazo (2 casillas).', br: '1 casilla (2 a ★2)',
-    h: ['Placaje', 'Al empezar la ronda embiste 3 casillas hacia delante, arrastra a quien golpea y vuelve.'],
-    st: ['Desbloquea el placaje de inicio de ronda.', 'Básico más fuerte: lengüetazo de 2 casillas.', 'Empieza cada ronda con un escudo del 10 % de su vida.'] },
-  ogul: { b: '👁️ Rayo láser por el ojo, en línea recta.', br: '4 casillas', s: '💥 Bola láser: explota en área y deja fuego en el suelo (20 por segundo, ★3).', sd: A => r(A * 100 / 55), sr: 'Radio 2',
-    st: ['Desbloquea el súper Bola láser.', 'El rayo atraviesa y golpea a varios rivales.', 'La explosión deja 3 s de fuego (20 de daño por segundo).'] },
-  rogue: { b: '👊 Puñetazo al de al lado.', br: '1 casilla', s: '🥊 Ráfaga de puños sobre las 3 casillas de delante.', sd: A => r(A * 75 / 55), sr: '3 de delante', sc: [6, 6, 4],
-    st: ['Desbloquea el súper Ráfaga de puños.', 'Al empezar la ronda gana un escudo del 10 % de su vida.', 'Cada súper le da un escudo del 25 % y se carga con 4 golpes.'] },
-  osko: { b: '🦴 Bumerán de hueso en línea recta: atraviesa, llega a 2 casillas y vuelve (golpea dos veces al de la última casilla).', br: '2 casillas', s: '🦌 Invoca un reno fantasma (250 de vida) que da cabezazos de 30 cada 0,4 s.', sd: () => '30 ×cabezazo', sr: 'Casilla libre a su lado', sc: [5, 4, 4],
-    st: ['Desbloquea el súper Reno fantasma (se carga con 5 impactos).', 'El súper se carga con 4 impactos.', 'Se carga con 4 impactos e invoca 2 renos.'] },
-  gloop: { b: '☢️ Puñetazo radiactivo al de al lado, alternando los dos guanteletes.', br: '1 casilla', s: '🌀 Abducción: se hunde en un portal y sale por otro junto al rival con menos vida; a los 0,5 s un halo verde daña en 1 casilla de radio.', sd: A => r(A * 60 / 75), sr: 'Todo el tablero',
-    st: ['Desbloquea el súper Abducción.', 'Cada quinto puñetazo se carga y hace 90.', 'El súper además quema al rival con menos vida 4 s (30/s).'] },
-  tanko: { b: '💣 Cañonazo en línea recta: no atraviesa.', br: '4 casillas',
-    h: ['Cubo de hielo', 'Al empezar la ronda lanza un cubo que ralentiza 2 s al primero que golpea.'],
-    st: ['Desbloquea el cubo de hielo (ralentiza 2 s).', 'El cubo congela 1 s y después ralentiza.', 'El hielo también ralentiza a los enemigos cercanos.'] },
-  denton: { b: '🦈 Mordisco al de al lado.', br: '1 casilla',
-    h: ['Tiburón de cuerda', 'Al empezar la ronda lanza un tiburón 2 casillas en línea recta y empuja al rival golpeado.'],
-    st: ['Tiburón de cuerda: 50 de daño y empuja 2 casillas.', 'El tiburón hace 80 de daño.', 'El tiburón hace 120 y paraliza 1 s.'] },
-  pomona: { b: '🍎 Manzana de piedra en línea recta: no atraviesa.', br: '2 casillas', s: '🛡️ Escudo del Jardín: invencible 1 s, pero sin poder moverse.', sd: () => 'Sin daño', sr: 'Ella (★2 aliados cerca, ★3 todos)', sc: [6, 6, 5],
-    st: ['Desbloquea el súper Escudo del Jardín.', 'El súper también protege a los aliados de alrededor.', 'Protege a TODOS los aliados y se carga con 5 golpes.'] },
-  jess: { b: '🔫 Tres tandas de 9 perdigones (15 cada uno) en abanico.', br: '1 casilla de ancho ×3 (2 de fondo a ★2)', bd: A => r(A) + ' ×perdigón',
-    h: ['Furia fantasma', 'Cada aliado derrotado en la ronda le sube el daño del básico un 10 % (15 % a ★3).'],
-    st: ['Furia fantasma: +10 % de daño por aliado caído.', 'El disparo llega a 2 casillas de fondo.', 'La furia sube un 15 % por cada aliado caído.'] },
-  ayew: { b: '🏐 Toque que le cura y remate muy fuerte, alternados.', br: '4 casillas',
-    h: ['Saque bombeado', 'Al empezar la ronda lanza un balón al rival más lejano: 150 de daño, siempre acierta.'],
-    st: ['Desbloquea el saque bombeado (150 de daño).', 'El remate rebota y el toque cura un 10 %.', 'El saque lanza 3 balones a los 3 rivales más lejanos.'] },
-  paira: { b: '⚾ Batazo a la casilla de enfrente y a una esquina. Cada golpe es más rápido (hasta 0,25 s).', br: '1 casilla + esquina',
-    h: ['Deslizada', 'Al empezar la ronda se desliza hasta el rival más lejano y manda por los aires a quien se cruza.'],
-    st: ['Desbloquea la deslizada de inicio de ronda.', 'Los que se cruza quedan aturdidos 1 s.', 'Batazos siempre a máxima velocidad, con daño bajo.'] },
-  jaspe: { b: '🪨 Terremoto: golpea las 8 casillas de alrededor (más fuerte en las diagonales).', br: '8 alrededor', s: '💜 Gran terremoto: salta, golpea fuerte y aturde 1,5 s.', sd: (A, L) => r(A * (L >= 3 ? 2.5 : 1.875)), sr: '8 alrededor',
-    h: ['Furia de amatista', 'Con menos del 30 % de vida golpea cada 0,7 s y sus ojos se vuelven morados. Desde ★2.'],
+  bushi: { b: 'Da un tajo con la espada al rival que tiene pegado.', br: 'Pegado', ba: cross(1),
+    s: 'Giro de jade: gira sobre sí mismo y golpea a todos los rivales de las 8 casillas que le rodean.', sd: A => r(A * 75 / 55), sr: 'Las 8 de alrededor', sa: ring(1),
+    h: ['Corte de inicio', 'Solo a ★3. Al empezar la ronda lanza un corte de 3 casillas de ancho que avanza 2 casillas y hace 60 de daño.'],
+    st: ['Desbloquea el súper Giro de jade.', 'El giro también cura un 15 % a los aliados que tiene alrededor.', 'Al empezar la ronda lanza el Corte de inicio (60 de daño).'] },
+  bolab: { b: 'Da un cabezazo al rival que tiene pegado. Desde ★2 lo cambia por un lengüetazo que llega a 2 casillas.', br: 'Pegado (2 casillas a ★2)', ba: L => cross(L >= 2 ? 2 : 1),
+    h: ['Placaje', 'Al empezar la ronda embiste 3 casillas hacia delante, arrastra a los rivales con los que choca y vuelve a su sitio.'],
+    st: ['Desbloquea el Placaje de inicio de ronda.', 'El básico pasa a ser un lengüetazo más fuerte que llega a 2 casillas.', 'Empieza cada ronda con un escudo del 10 % de su vida.'] },
+  ogul: { b: 'Dispara un rayo láser por el ojo en línea recta.', br: '4 casillas', ba: cross(4),
+    s: 'Bola láser: lanza una granada que explota y daña a todos los rivales a 2 casillas del impacto.', sd: A => r(A * 100 / 55), sr: '5×5 alrededor del impacto', sa: zone(5),
+    st: ['Desbloquea el súper Bola láser.', 'El rayo atraviesa y golpea a todos los rivales de la línea.', 'La explosión deja fuego en el suelo 3 s (20 de daño por segundo).'] },
+  rogue: { b: 'Da un puñetazo al rival que tiene pegado.', br: 'Pegado', ba: cross(1),
+    s: 'Ráfaga de puños: golpea las 3 casillas que tiene delante (la de enfrente y sus dos lados).', sd: A => r(A * 75 / 55), sr: 'Las 3 de delante', sa: front3, sc: [6, 6, 4],
+    st: ['Desbloquea el súper Ráfaga de puños.', 'Al empezar la ronda gana un escudo del 10 % de su vida.', 'Cada súper le da un escudo del 25 % de su vida y se carga con 4 golpes.'] },
+  osko: { b: 'Lanza un bumerán de hueso en línea recta. Atraviesa a los rivales, llega a 2 casillas y vuelve, así que al de la última casilla le golpea dos veces.', br: '2 casillas', ba: cross(2),
+    s: 'Reno fantasma: invoca a su lado un reno de 250 de vida que da cabezazos de 30 cada 0,4 s.', sd: () => '30 por cabezazo', sr: 'Casilla libre a su lado', sa: cross(1, 'h'), sc: [5, 4, 4],
+    st: ['Desbloquea el súper Reno fantasma (se carga con 5 impactos).', 'El súper se carga con 4 impactos.', 'Invoca 2 renos en vez de 1.'] },
+  gloop: { b: 'Da puñetazos radiactivos al rival que tiene pegado, alternando los dos guanteletes.', br: 'Pegado', ba: cross(1),
+    s: 'Abducción: se mete en un portal y sale por otro al lado del rival con menos vida, esté donde esté. Medio segundo después, una onda verde daña a los rivales de las 8 casillas de alrededor.', sd: A => r(A * 60 / 75), sr: 'Cualquier casilla', sa: zone(3),
+    st: ['Desbloquea el súper Abducción.', 'Cada quinto puñetazo va cargado y hace 90.', 'El súper además quema al rival con menos vida durante 4 s (30 por segundo).'] },
+  tanko: { b: 'Dispara un cañonazo recto hacia delante. Se para en el primer rival que toca.', br: '4 casillas hacia delante', ba: fwdLine(4),
+    h: ['Cubo de hielo', 'Al empezar la ronda lanza un cubo de hielo que ralentiza 2 s al primer rival que toca.'],
+    st: ['Desbloquea el Cubo de hielo (ralentiza 2 s).', 'El cubo congela 1 s y después ralentiza.', 'El hielo también ralentiza a los rivales de alrededor.'] },
+  denton: { b: 'Muerde al rival que tiene pegado.', br: 'Pegado', ba: cross(1),
+    h: ['Tiburón de cuerda', 'Al empezar la ronda lanza un tiburón de juguete 2 casillas en línea recta que empuja al rival que golpea.'],
+    st: ['Tiburón de cuerda: 50 de daño y empuja 2 casillas.', 'El tiburón hace 80 de daño.', 'El tiburón hace 120 de daño y paraliza 1 s.'] },
+  pomona: { b: 'Lanza una manzana de piedra en línea recta. Se para en el primer rival que toca.', br: '2 casillas', ba: cross(2),
+    s: 'Escudo del Jardín: se vuelve invencible durante 1 s, pero no puede moverse mientras.', sd: () => 'Sin daño', sr: 'Ella (★2: y aliados de alrededor · ★3: todo su equipo)', sa: L => L >= 2 ? selfAllies : self, sc: [6, 6, 5],
+    st: ['Desbloquea el súper Escudo del Jardín.', 'El escudo también protege a los aliados que tiene alrededor.', 'Protege a todo su equipo y se carga con 5 golpes.'] },
+  jess: { b: 'Dispara 3 tandas de 9 perdigones que se abren en abanico de 3 casillas de ancho. Puede disparar hacia cualquier lado.', br: 'Abanico de 3 (2 de fondo a ★2)', ba: L => L >= 2 ? ['xxx', 'xxx', '.o.'] : ['xxx', '.o.', '...'], bd: A => r(A) + ' por perdigón',
+    h: ['Furia fantasma', 'Cada aliado que cae en la ronda le sube el daño del básico un 10 % (un 15 % a ★3).'],
+    st: ['Desbloquea la Furia fantasma (+10 % por aliado caído).', 'Los perdigones llegan a 2 casillas de fondo.', 'La furia sube un 15 % por cada aliado caído.'] },
+  ayew: { b: 'Alterna dos golpes: un toque suave que le cura y un remate muy fuerte.', br: '4 casillas', ba: cross(4),
+    h: ['Saque bombeado', 'Al empezar la ronda lanza un balón al rival más lejano: 150 de daño y siempre acierta.'],
+    st: ['Desbloquea el Saque bombeado (150 de daño).', 'El remate rebota a otro rival y el toque cura un 10 %.', 'El saque lanza 3 balones a los 3 rivales más lejanos.'] },
+  paira: { b: 'Da un batazo a la casilla de enfrente y a una de sus esquinas. Cada golpe seguido es más rápido (hasta un golpe cada 0,25 s).', br: 'Enfrente y una esquina', ba: ['axa', '.o.', '...'],
+    h: ['Deslizada', 'Al empezar la ronda se desliza hasta el rival más lejano y manda por los aires a los que se cruza.'],
+    st: ['Desbloquea la Deslizada de inicio de ronda.', 'Los que se cruza en la deslizada quedan aturdidos 1 s.', 'Batea siempre a la máxima velocidad, pero cada golpe hace menos daño.'] },
+  jaspe: { b: 'Terremoto: golpea el suelo y daña a todos los rivales de las 8 casillas que le rodean (más en las diagonales).', br: 'Las 8 de alrededor', ba: ring(1),
+    s: 'Gran terremoto: salta, cae con fuerza sobre las 8 casillas de alrededor y aturde 1,5 s a los rivales.', sd: (A, L) => r(A * (L >= 3 ? 2.5 : 1.875)), sr: 'Las 8 de alrededor', sa: ring(1),
+    h: ['Furia de amatista', 'Desde ★2. Cuando le queda menos del 30 % de vida, se le ponen los ojos morados y golpea cada 0,7 s.'],
     st: ['Desbloquea el súper Gran terremoto.', 'Desbloquea la Furia de amatista.', 'El súper hace mucho más daño.'] },
-  peipo: { b: '🔪 Cuchilladas cruzadas muy rápidas al de al lado.', br: '1 casilla', s: '🍰 Postre estrella: explota en cruz y deja un charco pringoso 1,5 s.', sd: A => r(A * 70 / 30), sr: 'Cruz de 5 casillas',
-    st: ['Desbloquea el súper Postre estrella.', 'El básico se recarga en 0,4 s.', 'El charco hace daño cada 0,75 s.'] },
-  orion: { b: '🪨 Ráfaga de 5 rocas hacia delante (8 a ★2).', br: '3 casillas', bd: A => (+A.toFixed(1)) + ' ×roca', s: '🎯 Dardo paralizante: atraviesa y paraliza 1,5 s.', sd: A => r(A * 3.6), sr: '5 casillas',
+  peipo: { b: 'Da cuchilladas cruzadas muy rápidas al rival que tiene pegado.', br: 'Pegado', ba: cross(1),
+    s: 'Postre estrella: lanza un pastel que explota en cruz (el centro y sus 4 casillas de al lado) y deja un charco pegajoso 1,5 s que no deja moverse ni atacar.', sd: A => r(A * 70 / 30), sr: 'Cruz de 5 casillas', sa: plusZone(),
+    st: ['Desbloquea el súper Postre estrella.', 'El básico se recarga en 0,4 s.', 'El charco además hace daño cada 0,75 s.'] },
+  orion: { b: 'Lanza una ráfaga de 5 rocas pequeñas al rival (8 rocas a ★2).', br: '3 casillas', ba: cross(3), bd: A => (+A.toFixed(1)) + ' por roca',
+    s: 'Dardo paralizante: atraviesa a todos los rivales de la línea y los paraliza 1,5 s.', sd: A => r(A * 3.6), sr: '5 casillas en línea', sa: fwdLine(5),
     st: ['Desbloquea el súper Dardo paralizante.', 'La ráfaga lanza 8 rocas.', 'El básico se recarga en 0,4 s.'] },
-  sevora: { b: '🌿 Mordida de raíz en línea recta.', br: '2 casillas (4 a ★2)', s: '🧬 Mordida radiante: al rival que muerde le copia el súper (+15 %).', sd: () => 'Copia', sr: '2 casillas (4 a ★2)',
-    st: ['Desbloquea el súper: copia el del rival (+15 %).', 'El básico y el súper llegan a 4 casillas.', 'El súper copiado es un 25 % más fuerte.'] },
-  rix: { b: '🦴 Lanza un hueso (25); Rexy placa (70) y muerde (50).', br: 'Rival más cercano', bd: () => '25 · 70 · 50', s: '🦖 Rugido de Rexy: los rivales cercanos tardan +1 s en recargar durante 3 s.', sd: () => 'Sin daño', sr: 'Radio 1 (2 a ★3)',
-    st: ['Desbloquea el súper Rugido de Rexy.', 'El placaje aturde 2 s.', 'El rugido llega a 2 casillas.'] },
-  kairo: { b: '🔆 Disco sagrado en línea recta.', br: '2 casillas', s: '👊 Puño del templo: golpea hacia arriba un área de 2×2 bajo el rival más cercano.', sd: A => r(A * 150 / 58), sr: 'Todo el tablero (2×2)',
-    h: ['Discos giratorios', 'A ★3 tres discos giran a su alrededor y dañan (15) a los rivales pegados a él.'],
-    st: ['Desbloquea el súper Puño del templo.', 'El puño aturde 1,5 s.', 'Tres discos giran y golpean a los pegados a él.'] },
-  clomny: { b: '🔨 Lanza 3 martillos seguidos; al recuperarlos cura a una aliada.', br: '2 casillas', bd: A => r(A) + ' ×martillo', s: '✨ Tanda dorada: la siguiente tanda aturde 0,4 s (se activa sola).', sd: A => r(A) + ' ×martillo', sr: '2 casillas', sc: [6, 10, 10],
-    st: ['Desbloquea la Tanda dorada (aturde 0,4 s).', '5 martillos por tanda, más rápidos. Súper con 10 golpes.', 'Martillo de diamante (120) y cura del 10 %.'] },
-  fix: { b: '🎆 Cohete que cambia con la ★ (azul quema, rojo pega fuerte, morado rebota).', br: '3 / 5 / 3 casillas', bd: (A, L) => L === 1 ? '33 + quema' : r(A), s: '🎇 Traca final: versión potenciada de su cohete.', sd: (A, L) => L === 1 ? '20 explosión' : L === 2 ? r(A) + ' ×3 cohetes' : 'Aturde 2 s', sr: 'Según ★',
-    st: ['Cohete azul: 30 y quema 2,5 s. Súper: explosión.', 'Cohete rojo: 55 al más lejano. Súper: 3 cohetes.', 'Fuego morado: rebota hasta 3 rivales en total. Súper: aturde 2 s.'] },
-  istian: { b: '🏀 Balón al rival más lejano (tarda 1,5 s). Sigue al mismo objetivo.', br: 'Todo el tablero', s: '🔥 Triple de fuego: canasta sobre el rival y balón de fuego triple.', sd: (A, L) => r(A * (L >= 3 ? 6 : 3)), sr: 'Todo el tablero', sc: [4, 6, 6],
-    st: ['Desbloquea el súper Triple de fuego.', 'Tira cada 0,5 s (daño 40). Súper con 6 balones.', 'El balón de fuego hace 240.'] },
-  umbra: { b: '🐾 Zarpazo al de al lado o 🎯 disparo de sombra a 4 casillas (se cambia al colocar).', br: '1 (4 francotirador)',
-    h: ['Sombras', 'Cada ronda ya luchada suma una sombra aliada gris que sale al empezar la ronda.'],
-    st: ['Con sombras en el campo se mueve ×2.', 'Su velocidad sube con cada sombra viva (hasta ×5).', 'Cuando cae una sombra, su siguiente ataque hace +30.'] },
-  cromwan: { b: '🗡️ Espadazo al de al lado.', br: '1 casilla', s: '👑 Rey del jardín: sube niveles de carta unos segundos y se hace más grande.', sd: (A, L) => '+' + (L >= 3 ? 10 : L >= 2 ? 7 : 5) + ' niveles', sr: 'Él mismo (★2: y aliados de alrededor)', sc: [5, 5, 6],
-    st: ['Desbloquea el súper: +5 niveles durante 3 s.', '+7 niveles; aliados de alrededor +1 nivel; escudo del 10 % (5 % a los aliados).', '+10 niveles durante 4,5 s, con el básico cada 1,5 s; carga con 6 golpes.'] },
-  barwinn: { b: '🪢 Latigazo a las 3 casillas de delante (la de enfrente y sus dos lados).', br: '3 de delante', s: '🐯 ¡Salta, tigre!: retrocede y su tigre salta por un aro, paraliza al rival de enfrente y le muerde.', sd: (A, L) => (L >= 2 ? 160 : 120) + ' repartido', sr: 'El de enfrente', sc: [8, 8, 6],
-    h: ['El tigre', 'Ocupa la casilla: los rivales no pueden atacarlo ni pasar. Mientras está, Barwinn no ataca ni se mueve, pero recibe menos daño.'],
-    st: ['Desbloquea el súper: parálisis 1,2 s y 120 de daño.', 'Parálisis 1,6 s y 160 de daño.', 'Recibe un 50 % menos de daño con el tigre fuera y carga el súper con 6 impactos.'] },
-  mauna: { b: '🌋 Roca de lava (60, recarga 1,4 s) que rebota en un rival pegado en vertical u horizontal (no en diagonal), hasta 3 rivales en total. Si toca a 3, los 3 se queman 3 s (20/s).', br: '2 casillas', s: '☄️ Lluvia de meteoritos: fuego que crece de 1 casilla (120) a 2×2 (80) y a 3×3 (60). Cada rival, una sola vez.', sd: (A, L) => '120 / 80 / 60', sr: '1 → 2×2 → 3×3', sc: [7, 7, 7],
-    st: ['Desbloquea el súper.', 'La primera roca de la ronda rebota sí o sí en 3 rivales.', 'La roca siempre quema: 10/s a 1 rival, 20/s a 2, 30/s a 3.'] },
-  artur: { b: '🪓 Lanza su hacha (50, recarga 1,3 s). Cada 5 hachas, la 5.ª se queda clavada y marca al rival 3 s.', br: '3 casillas', s: '🌪️ Torbellino de espadas: 40 de daño en 2×2 y manda a los rivales al fondo de su campo.', sd: (A, L) => '40', sr: '2×2 casillas', sc: [5, 5, 5],
+  sevora: { b: 'Muerde con una raíz en línea recta.', br: '2 casillas (4 a ★2)', ba: L => cross(L >= 2 ? 4 : 2),
+    s: 'Mordida radiante: muerde a un rival y le copia el súper, que usa un 15 % más fuerte.', sd: () => 'El del súper copiado', sr: '2 casillas (4 a ★2)', sa: L => cross(L >= 2 ? 4 : 2),
+    st: ['Desbloquea el súper: copia el súper del rival (+15 %).', 'El básico y el súper llegan a 4 casillas.', 'El súper copiado es un 25 % más fuerte.'] },
+  rix: { b: 'Rix lanza un hueso (25) y su dinosaurio Rexy va a por el rival más cercano: le placa (70) y le muerde (50).', br: 'El rival más cercano', ba: 'all', bd: () => '25 · 70 · 50',
+    s: 'Rugido de Rexy: los rivales de alrededor tardan 1 s más en recargar durante 3 s.', sd: () => 'Sin daño', sr: 'Alrededor (2 casillas a ★3)', sa: L => ring(L >= 3 ? 2 : 1),
+    st: ['Desbloquea el súper Rugido de Rexy.', 'El placaje de Rexy aturde 2 s.', 'El rugido llega a 2 casillas.'] },
+  kairo: { b: 'Lanza un disco sagrado en línea recta.', br: '2 casillas', ba: cross(2),
+    s: 'Puño del templo: un puño gigante sale del suelo en una zona de 2×2 bajo el rival más cercano, esté donde esté.', sd: A => r(A * 150 / 58), sr: '2×2 en cualquier sitio', sa: zone(2),
+    h: ['Discos giratorios', 'Solo a ★3. Tres discos giran a su alrededor y hacen 15 de daño a los rivales que tiene pegados.'],
+    st: ['Desbloquea el súper Puño del templo.', 'El puño aturde 1,5 s.', 'Desbloquea los Discos giratorios.'] },
+  clomny: { b: 'Lanza 3 martillos seguidos. Cuando vuelven a su mano, cura a una aliada.', br: '2 casillas', ba: cross(2), bd: A => r(A) + ' por martillo',
+    s: 'Tanda dorada: la siguiente tanda de martillos aturde 0,4 s a cada rival que golpea. Se activa sola.', sd: A => r(A) + ' por martillo', sr: '2 casillas', sa: cross(2), sc: [6, 10, 10],
+    st: ['Desbloquea la Tanda dorada (aturde 0,4 s).', 'Lanza 5 martillos por tanda y más rápido. El súper se carga con 10 golpes.', 'Martillo de diamante (120 de daño) y la cura sube al 10 %.'] },
+  fix: { b: 'Lanza un cohete que cambia según la ★: azul (quema), rojo (pega muy fuerte al más lejano) o morado (rebota).', br: '3 / 5 / 3 casillas', ba: L => cross(L === 2 ? 5 : 3), bd: (A, L) => L === 1 ? '33 + quemadura' : r(A),
+    s: 'Traca final: una versión más potente de su cohete.', sd: (A, L) => L === 1 ? '20 de explosión' : L === 2 ? r(A) + ' por cohete (3)' : 'Aturde 2 s', sr: 'Según la ★', sa: L => cross(L === 2 ? 5 : 3),
+    st: ['Cohete azul: 30 de daño y quema 2,5 s. Súper: explosión.', 'Cohete rojo: 55 al rival más lejano. Súper: 3 cohetes.', 'Fuego morado: rebota hasta 3 rivales. Súper: aturde 2 s.'] },
+  istian: { b: 'Lanza un balón al rival más lejano; tarda 1,5 s en llegar. Sigue tirando al mismo rival hasta que cae.', br: 'Cualquier casilla', ba: 'all',
+    s: 'Triple de fuego: aparece una canasta sobre el rival y le cae un balón de fuego que vale por tres.', sd: (A, L) => r(A * (L >= 3 ? 6 : 3)), sr: 'Cualquier casilla', sa: 'all', sc: [4, 6, 6],
+    st: ['Desbloquea el súper Triple de fuego.', 'Tira cada 0,5 s, pero cada balón hace 40. El súper se carga con 6 balones.', 'El balón de fuego hace 240.'] },
+  umbra: { b: 'Tiene dos modos que eliges al colocarla: zarpazo al rival que tiene pegado o disparo de sombra a 4 casillas.', br: 'Pegado (4 en francotiradora)',
+    h: ['Sombras', 'Por cada ronda ya jugada, al empezar la ronda sale una sombra gris aliada más.'],
+    st: ['Con sombras en el campo se mueve el doble de rápido.', 'Va más rápida por cada sombra viva (hasta 5 veces más).', 'Cuando cae una sombra, su siguiente ataque hace 30 más.'] },
+  cromwan: { b: 'Da un espadazo al rival que tiene pegado.', br: 'Pegado', ba: cross(1),
+    s: 'Rey del jardín: se hace más grande y sube varios niveles de carta durante unos segundos.', sd: (A, L) => '+' + (L >= 3 ? 10 : L >= 2 ? 7 : 5) + ' niveles', sr: 'Él (★2: y aliados de alrededor)', sa: L => L >= 2 ? selfAllies : self, sc: [5, 5, 6],
+    st: ['Desbloquea el súper: +5 niveles durante 3 s.', '+7 niveles; los aliados de alrededor suben 1 nivel; escudo del 10 % (5 % a los aliados).', '+10 niveles durante 4,5 s y ataca cada 1,5 s. Se carga con 6 golpes.'] },
+  barwinn: { b: 'Da un latigazo a las 3 casillas que tiene delante (la de enfrente y sus dos lados).', br: 'Las 3 de delante', ba: front3,
+    s: '¡Salta, tigre!: da un paso atrás y su tigre salta por un aro hacia el rival de enfrente: lo paraliza y le muerde.', sd: (A, L) => (L >= 2 ? 160 : 120) + ' en total', sr: 'El de enfrente', sa: ['.x.', '.o.', '...'], sc: [8, 8, 6],
+    h: ['El tigre', 'Ocupa una casilla: los rivales no pueden atacarlo ni pasar por ella. Mientras está fuera, Barwinn no ataca ni se mueve, pero recibe menos daño.'],
+    st: ['Desbloquea el súper: paraliza 1,2 s y hace 120 de daño.', 'Paraliza 1,6 s y hace 160 de daño.', 'Con el tigre fuera recibe un 50 % menos de daño. El súper se carga con 6 golpes.'] },
+  mauna: { b: 'Lanza una roca de lava. Si hay otro rival pegado al golpeado (no en diagonal), rebota en él, hasta 3 rivales. Si toca a 3, los quema 3 s (20 por segundo).', br: '2 casillas', ba: cross(2),
+    s: 'Lluvia de meteoritos: el fuego empieza en 1 casilla (120), al segundo crece a 2×2 (80) y al otro a 3×3 (60). A cada rival solo le daña una vez.', sd: () => '120 / 80 / 60', sr: '1, luego 2×2 y 3×3', sa: zone(3), sc: [7, 7, 7],
+    st: ['Desbloquea el súper Lluvia de meteoritos.', 'La primera roca de cada ronda rebota siempre en 3 rivales.', 'La roca siempre quema: 10 por segundo a 1 rival, 20 a 2 y 30 a 3.'] },
+  artur: { b: 'Lanza su hacha. Cada quinta hacha se queda clavada y deja marcado al rival 3 s.', br: '3 casillas', ba: cross(3),
+    s: 'Torbellino de espadas: hace 40 de daño en una zona de 2×2 y manda a los rivales al fondo de su campo.', sd: () => '40', sr: '2×2', sa: zone(2), sc: [5, 5, 5],
     h: ['Marca', 'El rival marcado recibe más daño de Artur y de sus aliados durante 3 s.'],
-    st: ['Desbloquea el súper. Marca: +10 % de daño.', 'Marca: +15 % de daño.', 'Marca: +20 % de daño.'] },
-  glop: { b: '🍴 Tenedor pegado (30, recarga 0,6 s). Sin nadie pegado: cuchillo a 2 casillas (40) que se queda clavado; va a por él y lo recupera.', br: '1 casilla (cuchillo: 2)',
-    h: ['Maldición', 'Cada pinchazo de tenedor maldice. Si un maldito muere, en su casilla sale su sombra gris en tu equipo (con súper y habilidades) hasta que acaba la ronda.'],
-    st: ['Sombras con el 15 % de vida y daño, sin estrellas.', 'Sombras con el 25 % de vida y daño.', 'Las sombras tienen las estrellas del rival.'] },
-  dirk: { b: '🗡️ Ráfaga de 3 dagas (20 cada una). La 3.ª puede ser especial.', br: '2 casillas',
-    h: ['Daga de la suerte', 'La 3.ª daga puede quemar (20/s, 2 s), desangrar (doble daño), paralizar 1,5 s o explotar (20 a los rivales pegados).'],
-    st: ['20 % cada especial y 20 % nada.', 'Siempre especial: 25 % cada una.', 'Globo al empezar y cada 8 s: tus personajes lo explotan y durante 3 s todas sus dagas son especiales.'] },
-  maxer: { b: '🛞 Lanza un disco de sus brazos con un barrido (55).', br: '3 casillas',
-    s: '🏎️ Salida lanzada: se hace coche y cruza su columna si hay alguien en ella y, si no, su fila, hasta el rival más lejano, atropellando a todos (130 a cada uno). Acaba detrás del último.', sd: (A) => r(A / 55 * 130),
-    h: ['Pista libre', 'Con el súper cargado y sin rivales en su columna ni en su fila, sigue disparando a quien tenga a tiro; si no tiene a nadie, corre mucho más rápido a ponerse en línea con un rival.'],
-    st: ['Desbloquea el súper.', 'Disco: 100 % a 1 casilla, 120 % a 2 y 145 % a 3.', 'Cada atropellado: +12 % de daño y velocidad de ataque 4 s (hasta +48 %).'] },
-  sise: { b: '🐍 Serpiente recta (40 al primero) y 2 plumas en zigzag que se cruzan: blanca 35 (cura un 10 % a un aliado), negra 52. No perforan.', br: '3 casillas (plumas 4)',
-    s: '🪶 Vuelo del sinsajo: serpiente y plumas en línea. La serpiente aturde 2 s al primero; las plumas atraviesan: blanca 50 (cura a aliados), negra 75.', sd: (A) => r(SISE_K(A) * 50) + ' / ' + r(SISE_K(A) * 75), sr: '3 casillas en línea',
-    h: ['Muda de piel', 'Una vez por ronda, al bajar del 30 %, deja la piel como señuelo 1,5 s: no la pueden atacar ni ataca, y se cura un 10 % (hasta el 50 % a ★2).'],
-    st: ['Desbloquea el súper Vuelo del sinsajo.', 'La muda la deja como mínimo al 50 % de vida.', 'El súper lanza además una pluma blanca y una negra por las diagonales.'] },
-  batisko: { b: '🫧 Torpedo dentro de una burbuja: 55 de daño y 1 punto de presión. Con 3 (2 a ★2) el rival implosiona: 60 más y se frena 1 s.', br: '2 casillas', s: '🌊 Inundación: convierte en lago subterráneo la zona con más rivales durante 4 s. Dentro van un 40 % más lentos y ganan 1 de presión por segundo. Batisko se sumerge 1,5 s si entra (no le pueden atacar).', sd: (A, L) => '+1 presión/s', sr: '3×3 (4×4 a ★2)',
-    h: ['Muestra recogida', 'Cada rival que elimina le da +5 % de daño (máximo 3 muestras, toda la partida).'],
-    st: ['Desbloquea el súper Inundación (lago 3×3).', 'Lago 4×4 y la implosión salta con 2 puntos de presión.', 'La implosión suelta esquirlas de cristal a los rivales pegados (30 cada una).'] },
-  feiron: { b: '🦑 Escupe un chorro de tinta: 80 de daño y frena al rival un 30 % al moverse durante 2 s.', br: '3 casillas', s: '🍲 A la olla: se esconde 2 s en su olla (recibe un 50 % menos de daño). Si sigue vivo, se cura 100 y salpica agua hirviendo hasta a 2 casillas (quema 30/s durante 3 s).', sd: A => r(A * 75 / 80), sr: 'Hasta 2 casillas alrededor (5×5)',
-    st: ['Desbloquea el súper A la olla.', 'El súper le cura 150.', 'Al empezar la ronda y luego cada 7 s aparece un ingrediente en tu lado del campo (sal, patata o pimentón) que tus personajes recogen al pisarlo: sal +10 % de daño 3 s, patata paraliza 2 s con el siguiente básico, pimentón retrasa 0,5 s la siguiente recarga del rival.'] },
-  nelu: { b: '🪷 Lanza su flor de loto, que flota hasta el rival. Al golpear, 4 pétalos salen disparados a las diagonales: 30 de daño a rivales y +30 a aliados. Cada pétalo que choca suelta otros 4 en vertical y horizontal.', br: '3 casillas', s: '🌸 Jardín de loto: flores gigantes de 2×2 (la primera, donde haya más rivales) que explotan a los 0,2 s (100 de daño, +80 a aliados).', sd: A => r(A * 100 / 75), sr: '2×2 (1.ª en el grupo rival)',
-    st: ['Desbloquea el súper Jardín de loto (2 flores).', 'El súper hace salir 3 flores.', 'Las explosiones de las flores pasan a ser de 2×3.'] },
-  kogi: { b: '🔵 3 rayos azules a la vez (68 cada uno, recarga 1,25 s): 2 en diagonal hacia delante y 1 recto hasta 2 casillas. No atraviesan.', br: 'Diagonales de delante + 2 hacia delante',
-    h: ['Casillas doradas', 'Una casilla al azar del campo se vuelve dorada: daña a los rivales que estén encima y cura a tus personajes. Cada casilla dura 8 s (aunque caiga Kogi) y puede haber varias a la vez. Nadie las busca ni las esquiva.'],
-    st: ['Cada 3,8 s, 1 casilla dorada: 30/s de daño a rivales y 20/s de curación a aliados.', 'Cada 3,5 s, 2 casillas doradas.', 'Cura 30/s, daña 40/s y tus personajes encima cargan el súper el doble.'] },
-  duno: { b: '⚡ Lanza a Zip, su chispa roja. Cada 5 golpes al mismo rival: reacción en cadena.', br: '3 casillas (sin diagonal)',
-    h: ['Reacción en cadena', 'Paraliza al rival y un rayo rojo encadena y paraliza a todos los rivales pegados (vertical/horizontal), uno tras otro.'],
-    st: ['Parálisis de 0,8 s en cadena cada 5 golpes al mismo rival.', 'La parálisis dura 2 s.', 'Los encadenados se queman: 30 por segundo mientras están paralizados.'] },
-  barny: { b: '🦇 Ondas de eco: daña a los rivales y cura 25 a los aliados de alrededor.', br: '1 casilla (diagonal incl.)',
-    h: ['Murciélagos', 'Al empezar la ronda sale uno por columna desde tu última fila. Aliado: −recarga y cura. Rival: daño.'],
-    st: ['Murciélagos a 1 casilla/s (60 de daño, −0,25 s y cura 15 %). La recarga nunca baja de 0,2 s.', 'Más rápidos (1,5/s) y 2ª tanda roja a los 5 s (80 de daño).', '3ª tanda morada a los 5 s más (100 de daño).'] },
+    st: ['Desbloquea el súper. La marca sube el daño un 10 %.', 'La marca sube el daño un 15 %.', 'La marca sube el daño un 20 %.'] },
+  glop: { b: 'Pincha con el tenedor al rival que tiene pegado (cada 0,6 s). Si no tiene a nadie pegado, lanza un cuchillo a 2 casillas (40) que se queda clavado, y luego va a recogerlo.', br: 'Pegado (cuchillo: 2 casillas)', ba: cross(2),
+    h: ['Maldición', 'Cada pinchazo de tenedor maldice al rival. Si un rival maldito cae, en su casilla aparece su sombra gris luchando en tu equipo (con su súper y habilidades) hasta que acaba la ronda.'],
+    st: ['Las sombras tienen el 15 % de su vida y daño, sin estrellas.', 'Las sombras tienen el 25 % de su vida y daño.', 'Las sombras tienen las estrellas del rival.'] },
+  dirk: { b: 'Lanza una ráfaga de 3 dagas (20 cada una). La tercera puede ser especial.', br: '2 casillas', ba: cross(2), bd: () => '20 por daga',
+    h: ['Daga de la suerte', 'La tercera daga puede quemar (20 por segundo, 2 s), desangrar (daño doble), paralizar 1,5 s o explotar (20 a los rivales pegados al golpeado).'],
+    st: ['Cada efecto especial sale un 20 % de las veces, y un 20 % no sale nada.', 'Siempre sale un efecto especial (25 % cada uno).', 'Al empezar la ronda y cada 8 s aparece un globo. Si tus personajes lo explotan, durante 3 s todas sus dagas son especiales.'] },
+  maxer: { b: 'Lanza uno de los discos de sus brazos con un barrido.', br: '3 casillas', ba: cross(3),
+    s: 'Salida lanzada: se convierte en coche y cruza a toda velocidad su columna o su fila hasta el rival más lejano, atropellando a todos los que hay en medio. Va por su columna si hay algún rival en ella; si no, por su fila. Acaba detrás del último.', sd: A => r(A / 55 * 130) + ' a cada uno', sr: 'Su columna o su fila', sa: ['...x...', '...x...', '...x...', 'xxxoxxx', '...x...', '...x...', '...x...'],
+    h: ['Pista libre', 'Con el súper cargado y sin rivales en su columna ni en su fila, corre mucho más rápido a ponerse en línea con el rival más cercano.'],
+    st: ['Desbloquea el súper Salida lanzada.', 'El disco hace más daño cuanto más lejos está el rival: 100 % a 1 casilla, 120 % a 2 y 145 % a 3.', 'Por cada rival atropellado gana +12 % de daño y de velocidad de ataque durante 4 s (hasta +48 %).'] },
+  sise: { b: 'Lanza una serpiente recta (40 al primer rival) y 2 plumas en zigzag que se cruzan: la blanca hace 35 y cura un 10 % a un aliado; la negra hace 52. No atraviesan.', br: '3 casillas (plumas: 4)', ba: cross(3),
+    s: 'Vuelo del sinsajo: lanza la serpiente y las plumas en línea recta. La serpiente aturde 2 s al primer rival; las plumas atraviesan a todos: la blanca hace 50 y cura a los aliados, la negra hace 75.', sd: A => r(SISE_K(A) * 50) + ' / ' + r(SISE_K(A) * 75), sr: '3 casillas en línea', sa: fwdLine(3),
+    h: ['Muda de piel', 'Una vez por ronda, al bajar del 30 % de vida, deja su piel como señuelo durante 1,5 s y retrocede. Mientras, ni la pueden atacar ni ataca, y se cura un 10 % (hasta el 50 % a ★2).'],
+    st: ['Desbloquea el súper Vuelo del sinsajo.', 'La muda la deja como mínimo al 50 % de vida.', 'El súper lanza además una pluma blanca y otra negra por las diagonales.'] },
+  batisko: { b: 'Dispara un torpedo dentro de una burbuja que da 1 punto de presión al rival. Con 3 puntos (2 a ★2) el rival implosiona: recibe 60 más y va más lento 1 s.', br: '2 casillas', ba: cross(2),
+    s: 'Inundación: convierte en lago la zona con más rivales durante 4 s. Dentro van un 40 % más lentos y ganan 1 punto de presión por segundo. Si Batisko entra, se sumerge 1,5 s y no le pueden atacar.', sd: () => '+1 presión por segundo', sr: '3×3 (4×4 a ★2)', sa: L => zone(L >= 2 ? 4 : 3),
+    h: ['Muestras', 'Cada rival que elimina le da +5 % de daño para toda la partida (máximo 3 muestras).'],
+    st: ['Desbloquea el súper Inundación (lago de 3×3).', 'Lago de 4×4 y la implosión salta con 2 puntos de presión.', 'La implosión suelta esquirlas de cristal a los rivales pegados (30 cada una).'] },
+  feiron: { b: 'Escupe un chorro de tinta: el rival golpeado se mueve un 30 % más lento durante 2 s.', br: '3 casillas', ba: cross(3),
+    s: 'A la olla: se mete 2 s en su olla. Dentro no se mueve ni ataca, pero recibe la mitad de daño. Si sale vivo, se cura 100 y salpica agua hirviendo a todos los rivales a 2 casillas o menos: les quema 3 s (30 por segundo).', sd: () => '30 por segundo', sr: 'Hasta 2 casillas alrededor', sa: ring(2),
+    st: ['Desbloquea el súper A la olla.', 'El súper le cura 150.', 'Al empezar la ronda y cada 7 s aparece un ingrediente en tu lado del campo. Tus personajes lo recogen al pisarlo: sal (+10 % de daño 3 s), patata (su siguiente básico paraliza 2 s) o pimentón (el siguiente básico retrasa 0,5 s la recarga del rival).'] },
+  nelu: { b: 'Lanza su flor de loto, que flota hasta el rival. Al golpear suelta 4 pétalos por las diagonales: 30 de daño a los rivales y 30 de curación a los aliados. Cada pétalo que choca suelta otros 4 en cruz.', br: '3 casillas', ba: cross(3),
+    s: 'Jardín de loto: hace brotar flores gigantes de 2×2 (la primera donde hay más rivales) que explotan a los 0,2 s: 100 de daño a los rivales y 80 de curación a los aliados.', sd: A => r(A * 100 / 75), sr: '2×2 por flor', sa: zone(2),
+    st: ['Desbloquea el súper Jardín de loto (2 flores).', 'Salen 3 flores.', 'Cada flor explota en una zona de 2×3.'] },
+  kogi: { b: 'Dispara 3 rayos azules a la vez: 2 a las diagonales de delante y 1 recto que llega a 2 casillas. No atraviesan.', br: 'Diagonales de delante y 2 rectas', ba: ['..x..', '.xxx.', '..o..', '.....', '.....'],
+    h: ['Casillas doradas', 'Cada cierto tiempo una casilla al azar del campo se vuelve dorada durante 8 s: daña a los rivales que estén encima y cura a tus personajes. Siguen aunque caiga Kogi y puede haber varias a la vez.'],
+    st: ['Cada 3,8 s, 1 casilla dorada: 30 de daño por segundo a rivales y 20 de curación por segundo a aliados.', 'Cada 3,5 s salen 2 casillas doradas.', 'Curan 30 y dañan 40 por segundo, y tus personajes encima cargan el súper el doble de rápido.'] },
+  duno: { b: 'Lanza a Zip, su chispa roja, en línea recta. Cada 5 golpes al mismo rival provoca una reacción en cadena.', br: '3 casillas', ba: cross(3),
+    h: ['Reacción en cadena', 'Paraliza al rival y un rayo rojo salta a los rivales pegados a él (no en diagonal), uno tras otro, y también los paraliza.'],
+    st: ['Cada 5 golpes al mismo rival: parálisis en cadena de 0,8 s.', 'La parálisis dura 2 s.', 'Los rivales encadenados se queman mientras están paralizados (30 por segundo).'] },
+  barny: { b: 'Suelta ondas de eco a las 8 casillas que le rodean: dañan a los rivales y curan 25 a los aliados.', br: 'Las 8 de alrededor', ba: ring(1),
+    h: ['Murciélagos', 'Al empezar la ronda sale un murciélago por cada columna desde tu última fila. Si cruza a un aliado, le baja la recarga y le cura; si cruza a un rival, le hace daño.'],
+    st: ['Murciélagos a 1 casilla por segundo: 60 de daño a rivales; a aliados, −0,25 s de recarga y 15 % de curación. La recarga nunca baja de 0,2 s.', 'Van más rápido (1,5 casillas por segundo) y a los 5 s sale una segunda tanda roja (80 de daño).', 'A los 5 s más sale una tercera tanda morada (100 de daño).'] },
 };
+
+// ---- dibujo SVG de un alcance ----
+const COL = { x: '#e5484d', a: '#ff9f43', t: '#e5484d', h: '#33b86b', o: '#2f6fd6', '.': '#eef0f4' };
+export function areaSvg(p, L = 1) {
+  if (typeof p === 'function') p = p(L);
+  if (!p) return '';
+  if (p === 'all') p = ['xxxxx', 'xxxxx', 'xxxxx', 'xxxxx', '..o..'];
+  const H = p.length, W = Math.max(...p.map(s => s.length)), cs = Math.max(6, Math.min(13, Math.floor(70 / Math.max(W, H)))), g = 1.5;
+  let s = `<svg class="farea-g" viewBox="0 0 ${W * cs} ${H * cs}" width="${W * cs}" height="${H * cs}">`;
+  p.forEach((row, y) => [...row].forEach((ch, x) => {
+    const X = x * cs + g / 2, Y = y * cs + g / 2, w = cs - g;
+    s += `<rect x="${X}" y="${Y}" width="${w}" height="${w}" rx="${cs * .18}" fill="${COL[ch] || COL['.']}"/>`;
+    if (ch === 'o') s += `<circle cx="${X + w / 2}" cy="${Y + w / 2}" r="${w * .28}" fill="#fff"/>`;
+    if (ch === 't') s += `<circle cx="${X + w / 2}" cy="${Y + w / 2}" r="${w * .3}" fill="none" stroke="#fff" stroke-width="${Math.max(1, w * .12)}"/><circle cx="${X + w / 2}" cy="${Y + w / 2}" r="${w * .08}" fill="#fff"/>`;
+  }));
+  return s + '</svg>';
+}
+// ---- iconos (sin emojis) ----
+const ic = (d, fill = 'none') => `<svg class="fic" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+export const FICON = {
+  vida: ic('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', 'currentColor'),
+  basico: ic('<path d="M14.5 3.5l6 6M4 20l9-9M13 4l7 7-3 1-5-5z"/>'),
+  super: ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', 'currentColor'),
+  habil: ic('<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>', 'currentColor'),
+  estrella: ic('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>', 'currentColor'),
+  dano: ic('<path d="M12 2l2 6 6-2-4 5 5 3-6 1 1 6-4-4-4 4 1-6-6-1 5-3-4-5 6 2z"/>'),
+  recarga: ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),
+  carga: ic('<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M7 10v4M11 10v4"/>'),
+  alcance: ic('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'),
+};
+// ---- leyenda ----
+export const FLEGEND = `<div class="flegend">
+  <div class="fl-row"><span class="fl-sw" style="background:${COL.o}"><i></i></span>El personaje</div>
+  <div class="fl-row"><span class="fl-sw" style="background:${COL.x}"></span>Casillas a las que ataca</div>
+  <div class="fl-row"><span class="fl-sw" style="background:${COL.t}"><b></b></span>Centro del impacto</div>
+  <div class="fl-row"><span class="fl-sw" style="background:${COL.a}"></span>Zona que también recibe daño</div>
+  <div class="fl-row"><span class="fl-sw" style="background:${COL.h}"></span>Aliados, curación o invocación</div>
+  <p>La fila de arriba del dibujo es la que mira hacia los rivales. Nadie ataca en diagonal salvo que el dibujo lo muestre.</p>
+  <div class="fl-ics"><span>${FICON.dano}Daño</span><span>${FICON.recarga}Recarga (segundos entre ataques)</span><span>${FICON.carga}Golpes para cargar el súper</span></div>
+</div>`;

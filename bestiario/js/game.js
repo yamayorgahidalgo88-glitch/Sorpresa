@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216y';
-import { FICHA } from './fichas.js?v=20261216y';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216y';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216z';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261216z';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216z';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2139,12 +2139,12 @@ function openDetail(t, fromDecks = false) {
   $('#dInfo').innerHTML = `<button class="btn gold mastbtn" id="mastBtn">🏅 Maestría <small>${COLLECTION[t] ? MASTERY.filter(m => cardLv(t) >= m.lv).length + '/' + MASTERY.length : '🔒'}</small></button>` + levelPanel(t) + `
     <div class="itags"><span style="background:${ch.color};color:#fff">${ch.role}</span><span>${ch.cost} de elíxir</span></div>` + `<div id="fichaBox"></div>`;
   { // Fix (según ★) y Umbra (según modo): selector para ver las estadísticas de cada versión
-    const MODES = t === 'fix' ? [['★1 Azul', 1], ['★2 Rojo', 2], ['★3 Morado', 3]] : t === 'umbra' ? [['🐾 Cuerpo a cuerpo', 0], ['🎯 Francotirador', 1]] : null;
-    const FIXB = ['🎆 Cohete azul: 30 de daño y quema 2,5 s.', '🎆 Cohete rojo: pega fuerte al rival más lejano.', '🎆 Fuego morado: rebota hasta 3 veces.'];
+    const MODES = t === 'fix' ? [['★1 Azul', 1], ['★2 Rojo', 2], ['★3 Morado', 3]] : t === 'umbra' ? [['Cuerpo a cuerpo', 0], ['Francotiradora', 1]] : null;
+    const FIXB = ['Cohete azul: 30 de daño y quema al rival 2,5 s.', 'Cohete rojo: pega muy fuerte al rival más lejano.', 'Fuego morado: rebota en hasta 3 rivales.'];
     const draw = k => {
       let o = { lvl: 1, hp: Math.round(ch.hp * m), atk: atkAt(t, 1, m), as: +(ch.as * PACE).toFixed(2), range: rangeOf(t, 1), cl: lvl, live: false };
       if (t === 'fix') o = { ...o, lvl: k, hp: Math.round(ch.hp * LVL_MULT[k] * m), atk: atkAt(t, k, m), as: +([1, 1, 1.2][k - 1] * PACE).toFixed(2), range: rangeOf(t, k), bt: FIXB[k - 1], br: ['3 casillas', '5 casillas', '3 casillas'][k - 1] };
-      if (t === 'umbra') o = k ? { ...o, hp: Math.round(ch.hp * m * 500 / 700), atk: Math.round(atkAt(t, 1, m) * 60 / 70), as: +(1.4 * PACE).toFixed(2), range: 4, br: '4 casillas', bt: '🎯 Disparo de sombra a 4 casillas.' } : { ...o, br: '1 casilla', bt: '🐾 Zarpazo al de al lado.' };
+      if (t === 'umbra') o = k ? { ...o, hp: Math.round(ch.hp * m * 500 / 700), atk: Math.round(atkAt(t, 1, m) * 60 / 70), as: +(1.4 * PACE).toFixed(2), range: 4, br: '4 casillas', bt: 'Dispara una bala de sombra a un rival hasta a 4 casillas.' } : { ...o, br: 'Pegado', bt: 'Da un zarpazo al rival que tiene pegado.' };
       $('#fichaBox').innerHTML = (MODES ? `<div class="fmodes">${MODES.map(([n, v]) => `<button class="${v === k ? 'on' : ''}" data-k="${v}">${n}</button>`).join('')}</div>` : '') + fichaHtml(t, o);
       document.querySelectorAll('#fichaBox .fmodes button').forEach(b => b.onclick = () => { sfx.click(); draw(+b.dataset.k); });
     };
@@ -2300,16 +2300,17 @@ function sell(u) {
 /* ---------- FICHA visual (partida y bestiario): vida, básico, súper, habilidad y tabla de ★ ---------- */
 const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Math.round([76, 44, 44][L - 1] * cm); if (t === 'orion') return Math.round([5, 5.5, 6][L - 1] * cm * 10) / 10; return Math.round(d.atk * LVL_MULT[L] * cm); };
 const fmtN = v => String(typeof v === 'number' ? +v.toFixed(1) : v).replace(/(\d)\.(\d)/g, '$1,$2');
-function fichaHtml(t, o) {   // o: { lvl (★), hp, atk, as, range, cl (nivel de carta), live (en partida) }
+function fichaHtml(t, o) {   // o: { lvl (★), hp, atk, as, range, cl (nivel de carta), live (en partida), br/bt/ba (sustituyen el alcance, texto y dibujo del básico) }
   const d = CHARS[t], f = FICHA[t] || {}, L = o.lvl, A = o.atk, chip = (ic, v, lb) => `<div class="fchip"><i>${ic}</i><b>${fmtN(v)}</b><small>${lb}</small></div>`;
-  const rng = o.br || f.br || (o.range === 1 ? 'Cuerpo a cuerpo' : o.range + ' casillas');
+  const rng = o.br || f.br || (o.range === 1 ? 'Pegado' : o.range + ' casillas');
   const bd = f.bd ? f.bd(A, L) : A, cd = (f.sc || [])[L - 1] ?? d.charge;
-  let h = `<div class="fhp"><i>❤️</i><b class="o">${o.hp}</b><small>Vida</small></div>
-    <div class="fbox fbasic"><h4>⚔️ Básico</h4><div class="fchips">${chip('💥', bd, 'Daño')}${chip('⏱️', o.as + 's', 'Recarga')}${chip('🎯', rng, 'Alcance')}</div><p>${o.bt || f.b || d.atkDesc || ''}</p></div>`;
-  if (f.s) h += `<div class="fbox fsuper"><h4>💥 Súper</h4><div class="fchips">${chip('💥', f.sd ? f.sd(A, L) : '—', 'Daño')}${chip('🎯', f.sr || '—', 'Alcance')}${chip('⚡', cd + ' golpes', 'Carga')}</div><p>${f.s}</p></div>`;
-  if (f.h) h += `<div class="fbox fabil"><h4>✨ Habilidad · ${f.h[0]}</h4><p>${f.h[1]}</p></div>`;
-  if (f.st) h += `<div class="fbox fstars"><h4>⭐ Estrellas en partida</h4>${f.st.map((x, i) => `<div class="fst${!o.live || i < L ? ' on' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${x}</span></div>`).join('')}</div>`;
-  return h;
+  const area = (pat, txt) => `<div class="farea">${areaSvg(pat, L)}<div><small>${FICON.alcance}Alcance</small><b>${txt}</b></div><button class="flegbtn" type="button" onclick="this.closest('.fwrap').classList.toggle('leg')">?</button></div>`;
+  let h = `<div class="fwrap">${FLEGEND}<div class="fhp"><i>${FICON.vida}</i><b class="o">${o.hp}</b><small>Vida</small></div>
+    <div class="fbox fbasic"><h4>${FICON.basico}Básico${d.atkName ? ' · ' + d.atkName : ''}</h4><p>${o.bt || f.b || d.atkDesc || ''}</p><div class="fchips">${chip(FICON.dano, bd, 'Daño')}${chip(FICON.recarga, o.as + ' s', 'Recarga')}</div>${area(o.ba || f.ba || (o.range >= 9 ? 'all' : null) || ((rr) => { const n = rr, N = 2 * n + 1, g = Array.from({ length: N }, () => Array(N).fill('.')); for (let i2 = 1; i2 <= n; i2++) { g[n - i2][n] = g[n + i2][n] = g[n][n - i2] = g[n][n + i2] = 'x'; } g[n][n] = 'o'; return g.map(x => x.join('')); })(Math.min(4, o.range || 1)), rng)}</div>`;
+  if (f.s) h += `<div class="fbox fsuper"><h4>${FICON.super}Súper${d.abilName ? ' · ' + d.abilName : ''}</h4><p>${(() => { const n = (d.abilName || '').toLowerCase(), x = f.s; const k = x.indexOf(': '); return k > 0 && x.slice(0, k).toLowerCase() === n ? x[k + 2].toUpperCase() + x.slice(k + 3) : x; })()}</p><div class="fchips">${chip(FICON.dano, f.sd ? f.sd(A, L) : '—', 'Daño')}${chip(FICON.carga, cd + ' golpes', 'Carga')}</div>${f.sa || f.sr ? area(f.sa, f.sr || '—') : ''}</div>`;
+  if (f.h) h += `<div class="fbox fabil"><h4>${FICON.habil}Habilidad · ${f.h[0]}</h4><p>${f.h[1]}</p></div>`;
+  if (f.st) h += `<div class="fbox fstars"><h4>${FICON.estrella}Estrellas en partida</h4>${f.st.map((x, i) => `<div class="fst${!o.live || i < L ? ' on' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${x}</span></div>`).join('')}</div>`;
+  return h + '</div>';
 }
 function openInfo(type, u = null, lvOver = 0) {
   if (TUT.on && TUT.s && !TUT.s.free && !TUT.s.info) return;   // tutorial: solo cuando el paso lo pide
@@ -2321,7 +2322,7 @@ function openInfo(type, u = null, lvOver = 0) {
     <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span></div>
     <div class="istars">${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div></div></div>`
     + fichaHtml(type, { lvl, hp: u ? u.maxHp : Math.round(d.hp * LVL_MULT[lvl] * cardMult(cl || 1)), atk: oAtk, as: oAs, range: u ? u.range : rangeOf(type, lvl), cl, live: true }) + `<div class="ibtns">`;
-  if (u && type === 'umbra' && u.team === 'p' && G.state === 'plan' && !u.opp) html = html.replace('<div class="ibtns">', `<div class="umode"><button class="${u.um ? '' : 'on'}" data-m="0">🐾<span>Cuerpo a cuerpo</span></button><button class="${u.um ? 'on' : ''}" data-m="1">${SCOPE_SVG}<span>Francotirador</span></button></div><div class="ibtns">`);
+  if (u && type === 'umbra' && u.team === 'p' && G.state === 'plan' && !u.opp) html = html.replace('<div class="ibtns">', `<div class="umode"><button class="${u.um ? '' : 'on'}" data-m="0"><span>Cuerpo a cuerpo</span></button><button class="${u.um ? 'on' : ''}" data-m="1">${SCOPE_SVG}<span>Francotiradora</span></button></div><div class="ibtns">`);
   if (u && u.team === 'p' && G.state === 'plan') html += `<button class="btn red" id="iSell">Vender +${sellValue(u)}</button>`;
   html += '<button class="btn gray" id="iClose">Cerrar</button></div>';
   $('#sheet').innerHTML = html; $('#info').classList.remove('hide');

@@ -1301,3 +1301,22 @@ body.watching #panel{display:none}
 .rw-box{width:min(330px,80vw);aspect-ratio:330/480;animation:rwpop .55s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
 #reward.rwbox h2,#reward.rwbox p,#reward.rwbox .rw-tag{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 #reward.rwbox.open h2,#reward.rwbox.open p,#reward.rwbox.open .rw-tag{opacity:1;transform:none}
+/* Fichas: iconos sin emojis, dibujo del alcance y leyenda */
+.fic{width:1em;height:1em;vertical-align:-.15em;flex:none}
+.fhp i{font-size:24px;color:#e5484d;display:flex}
+.fbox h4{display:flex;align-items:center;gap:6px}.fbox h4 .fic{width:18px;height:18px}
+.fbasic h4 .fic{color:#2f6fd6}.fsuper h4 .fic{color:#f08c00}.fabil h4 .fic{color:#7c4dff}.fstars h4 .fic{color:#d99a00}
+.fbox p{margin:2px 2px 8px}
+.fchip i{display:flex;color:#444}.fchip i .fic{width:16px;height:16px}
+.farea{display:flex;align-items:center;gap:10px;margin-top:6px;background:rgba(255,255,255,.85);border:2px solid var(--ink);border-radius:10px;padding:6px 8px;position:relative}
+.farea-g{flex:none;display:block}
+.farea>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.farea small{font:700 10.5px system-ui;opacity:.7;display:flex;align-items:center;gap:4px}.farea b{font:400 15px/1.2 'Lilita One',system-ui}
+.flegbtn{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:400 15px 'Lilita One',system-ui;color:var(--ink);cursor:pointer;padding:0}
+.flegend{display:none;border:2.5px solid var(--ink);border-radius:14px;padding:8px 10px;margin:8px 0;background:#f4f6fb;box-shadow:0 3px 0 var(--ink);font:600 12.5px/1.35 system-ui,sans-serif}
+.fwrap.leg .flegend{display:block}
+.fl-row{display:flex;align-items:center;gap:8px;margin:3px 0}
+.fl-sw{width:16px;height:16px;border-radius:4px;flex:none;display:flex;align-items:center;justify-content:center}
+.fl-sw i{width:6px;height:6px;border-radius:50%;background:#fff}.fl-sw b{width:7px;height:7px;border-radius:50%;border:2px solid #fff}
+.flegend p{margin:6px 0 4px;opacity:.8}
+.fl-ics{display:flex;flex-direction:column;gap:3px}.fl-ics span{display:flex;align-items:center;gap:6px}
