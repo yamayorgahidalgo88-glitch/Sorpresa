@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216s';
-import { FICHA } from './fichas.js?v=20261216s';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216s';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216t';
+import { FICHA } from './fichas.js?v=20261216t';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216t';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -167,7 +167,7 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   maxer: { name: 'Maxer 2.0', cost: 3, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 55, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
     atkName: 'Disco de rueda', atkDesc: 'lanza uno de los discos de sus brazos con un barrido horizontal al rival a tiro más cercano (hasta 3 casillas, en vertical u horizontal): 55 de daño. Recarga 1 s.',
-    abilName: 'Salida lanzada', desc: 'Súper (se carga con 5 básicos): se transforma en coche y arranca a toda velocidad por su columna hasta el rival más lejano de esa columna, atropellando a todos los rivales del camino (130 de daño a cada uno), y termina detrás del último (si no cabe, a un lado). Si al cargarlo no hay ningún rival en su columna, sigue disparando a quien tenga a tiro y, si no tiene a nadie, corre mucho más rápido a buscar una columna con rivales.',
+    abilName: 'Salida lanzada', desc: 'Súper (se carga con 5 básicos): se transforma en coche y arranca a toda velocidad en línea recta (vertical u horizontal, hacia el rival más cercano que tenga en línea; a igualdad, en vertical) hasta el rival más lejano de esa línea, atropellando a todos los del camino (130 de daño a cada uno), y termina detrás del último (si no cabe, a un lado). Si al cargarlo no tiene ningún rival en su columna ni en su fila, sigue disparando a quien tenga a tiro y, si no tiene a nadie, corre mucho más rápido a ponerse en línea con un rival.',
     lv: ['Desbloquea el súper: Salida lanzada.', 'Cuanto más lejos, más duele el disco: 100 % a 1 casilla, 120 % a 2 y 145 % a 3.', 'Cada rival atropellado en el súper le da +12 % de daño y de velocidad de ataque durante 4 s (hasta +48 %).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   duno: { name: 'Duno', cost: 3, role: 'Electricista', color: '#e0302a', hp: 650, atk: 65, range: 3, ortho: true, as: 1, ms: 0.7, abil: 'duno',
@@ -5207,17 +5207,33 @@ function batiskoSample(u) {   // muestra recogida: +5 % de daño por rival elimi
 }
 /* MAXER 2.0 (Circuito Prime): piloto robot que lanza los discos de sus brazos y en el súper se transforma en coche. */
 const MAXER_SUPER = 130, MAXER_DIST = [1, 1, 1.2, 1.45], MAXER_SPEED = 12;
-function maxerColumn(u) {   // rivales en su columna, del más cercano al más lejano (hacia donde haya más lejos)
-  const en = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0) && cellOf(v).c === u.c && cellOf(v).r !== u.r);
-  if (!en.length) return [];
-  const far = en.reduce((a, b) => Math.abs(cellOf(b).r - u.r) > Math.abs(cellOf(a).r - u.r) ? b : a), dir = Math.sign(cellOf(far).r - u.r);
-  return en.filter(v => Math.sign(cellOf(v).r - u.r) === dir).sort((a, b) => Math.abs(cellOf(a).r - u.r) - Math.abs(cellOf(b).r - u.r));
+// línea del súper: su columna (vertical) o su fila (horizontal), según dónde esté el rival más cercano; si empatan, la vertical.
+// Devuelve { v: true/false, list } con los rivales de esa línea hacia ese lado, del más cercano al más lejano.
+function maxerLine(u) {
+  const en = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), best = { v: null, d: 1e9 };
+  for (const v of en) {
+    const p = cellOf(v), dc = p.c - u.c, dr = p.r - u.r;
+    if (!dc && dr && Math.abs(dr) < best.d) Object.assign(best, { v: true, d: Math.abs(dr), s: Math.sign(dr) });
+    else if (!dr && dc && (Math.abs(dc) < best.d)) Object.assign(best, { v: false, d: Math.abs(dc), s: Math.sign(dc) });
+  }
+  if (best.v === null) return { v: true, list: [] };
+  const al = v => best.v ? cellOf(v).r - u.r : cellOf(v).c - u.c, ac = v => best.v ? cellOf(v).c - u.c : cellOf(v).r - u.r;
+  const list = en.filter(v => !ac(v) && Math.sign(al(v)) === best.s).sort((a, b) => Math.abs(al(a)) - Math.abs(al(b)));
+  return { v: best.v, list };
 }
-function maxerAlign(u) {   // súper cargado y nadie en su columna: va a la columna con rivales más cercana
-  const cols = [...new Set(enemiesOf(u).filter(v => !(v.diveT > 0 || v.moltT > 0)).map(v => cellOf(v).c))];
-  if (!cols.length) return null;
-  const goal = cols.reduce((a, b) => Math.abs(b - u.c) < Math.abs(a - u.c) ? b : a), dc = Math.sign(goal - u.c);
-  for (const [c, r] of [[u.c + dc, u.r], [u.c + dc, u.r + fwd(u)], [u.c + dc, u.r - fwd(u)], [u.c, u.r + fwd(u)]]) {
+const maxerColumn = u => maxerLine(u).list;
+function maxerAlign(u) {   // súper cargado y nadie en su columna ni en su fila: va a la línea con rivales que le pille más cerca (a igualdad, columna)
+  let goal = null, bd = 1e9;
+  for (const v of enemiesOf(u)) {
+    if (v.diveT > 0 || v.moltT > 0) continue; const p = cellOf(v), dc = Math.abs(p.c - u.c), dr = Math.abs(p.r - u.r);
+    if (dc <= bd && (dc < bd || !goal || !goal.v)) { bd = dc; goal = { v: true, c: p.c }; }   // ponerse en su columna
+    if (dr < bd) { bd = dr; goal = { v: false, r: p.r }; }                                         // ponerse en su fila
+  }
+  if (!goal) return null;
+  const st = goal.v ? [[Math.sign(goal.c - u.c), 0]] : [[0, Math.sign(goal.r - u.r)]];
+  const alt = goal.v ? [[st[0][0], fwd(u)], [st[0][0], -fwd(u)], [0, fwd(u)]] : [[1, st[0][1]], [-1, st[0][1]], [1, 0], [-1, 0]];
+  for (const [dc, dr] of [...st, ...alt]) {
+    const c = u.c + dc, r = u.r + dr;
     if (c < 0 || c >= COLS || r < 0 || r >= ROWS || (c === u.c && r === u.r)) continue;
     const k = key(c, r); if (!occ.has(k) && !sim.blocks.has(k)) return { c, r };
   }
@@ -5250,14 +5266,17 @@ function maxerDisc(u, t) {
   });
 }
 function maxerSuper(u, L, A) {
-  const col = maxerColumn(u); if (!col.length) return;
-  const last = col[col.length - 1], lr = cellOf(last).r, dir = Math.sign(lr - u.r), c = u.c;
-  const free = (cc, r) => cc >= 0 && cc < COLS && r >= 0 && r < ROWS && !sim.blocks.has(key(cc, r)) && (!occ.has(key(cc, r)) || occ.get(key(cc, r)) === u);
+  const { v: vert, list: col } = maxerLine(u); if (!col.length) return;
+  const last = col[col.length - 1], lp = cellOf(last);
+  // coordenadas a lo largo de la línea (a) y de lado (b) -> casilla
+  const C = (a, b) => vert ? [u.c + b, a] : [a, u.r + b], la = vert ? lp.r : lp.c, ua = vert ? u.r : u.c, dir = Math.sign(la - ua);
+  const free = ([cc, r]) => cc >= 0 && cc < COLS && r >= 0 && r < ROWS && !sim.blocks.has(key(cc, r)) && (!occ.has(key(cc, r)) || occ.get(key(cc, r)) === u);
   // termina detrás del último rival; si no cabe, a un lado; si tampoco, lo más lejos posible por delante de él
-  let end = [[c, lr + dir], [c - 1, lr], [c + 1, lr], [c - 1, lr + dir], [c + 1, lr + dir]].find(([cc, r]) => free(cc, r));
-  if (!end) for (let r = lr - dir; r !== u.r; r -= dir) if (free(c, r)) { end = [c, r]; break; }
+  let end = [C(la + dir, 0), C(la, -1), C(la, 1), C(la + dir, -1), C(la + dir, 1)].find(free);
+  if (!end) for (let a = la - dir; a !== ua; a -= dir) if (free(C(a, 0))) { end = C(a, 0); break; }
   if (!end) end = [u.c, u.r];
-  const hits = col.filter(v => (cellOf(v).r - u.r) * dir <= (end[1] - u.r) * dir || v === last);
+  const ea = vert ? end[1] : end[0], alongOf = v => vert ? cellOf(v).r : cellOf(v).c;
+  const hits = col.filter(v => (alongOf(v) - ua) * dir <= (ea - ua) * dir || v === last);
   const dist = Math.abs(end[1] - u.r) + Math.abs(end[0] - u.c), dur = Math.max(.12, dist / MAXER_SPEED), wait = .3;
   floatText(u, '¡Transformación!', 'sup'); u.hold = wait + dur + .05; u.dashT = wait + dur + .05; u.lock = null; u.faceT = last;
   if (u.rig.carMode) u.rig.carMode(true, 3);   // el robot se reconstruye en el coche (montaje rápido)
@@ -5274,7 +5293,7 @@ function maxerSuper(u, L, A) {
     } });
     let n = 0;
     for (const v of hits) {
-      const k = Math.min(1, Math.abs(cellOf(v).r - y0 + .5) / Math.max(1, dist));
+      const k = Math.min(1, Math.abs(alongOf(v) - ua) / Math.max(1, dist));
       schedule(dur * k, () => {
         if (!v.alive || !u.alive) return;
         damage(v, MAXER_SUPER * A / CHARS.maxer.atk, u, 'big'); n++; sfx.hit(); shake = Math.max(shake, 5);

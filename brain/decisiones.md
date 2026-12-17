@@ -368,3 +368,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 (95) Sise: reposo nuevo con brazos separados, codos flexionados y balanceo (no «muertos»).
 (96) Torneo: el juego cuenta súpers en window.__supN y torneo_auto.sh lo muestra en el resumen.
 (97) Maxer 2.0: disco 50 → 55 (súper sigue en 130). Torneo ★2: equipos 56 % (150), duelos 40 %, súper 216 veces en 220 partidas. v20261216s.
+(98) Maxer 2.0: el súper también va en HORIZONTAL (su fila). Elige la línea del rival más cercano que tenga en línea; a igualdad, vertical. Va hacia el lado de ese rival hasta el más lejano de ese lado. Con súper cargado y nadie en línea se mueve a ponerse en columna o fila (la más cercana; a igualdad, columna). v20261216t.
