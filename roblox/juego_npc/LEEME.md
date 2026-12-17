@@ -4,10 +4,17 @@ Juego de Roblox por equipos: **ladrones** disfrazados de visitantes entre decena
 
 ## Reglas (modo equipos, 2-8 jugadores)
 - Papeles al azar: 1 guardia (2-3 jugadores), 2 (4-6), 3 (7-8). El resto, ladrones.
-- Ladrones: aparecen repartidos por el museo, cumplen la misión común y ganan si uno escapa por la entrada con todo hecho.
+- Todos (ladrones y guardias) aparecen en un sitio al azar del museo, cada uno en una sala distinta y lejos de los demás.
+- Ladrones: cumplen la misión común y ganan si uno escapa por la entrada con todo hecho.
 - Guardias: detienen con E o clic a quien tengan delante. 3 detenciones cada uno; detener a un inocente gasta una y provoca PÁNICO (los NPCs corren 15 s). Si un guardia ve el hueco de lo robado, se avisa a todos los guardias.
 - Detenido = a la celda de Seguridad. Otro ladrón puede abrirla manteniendo E en la reja (5 s).
 - Ganan los guardias si todos los ladrones están en la celda o se acaba el tiempo (8 min). Chat de equipo = radio.
+
+## Publicarlo en Roblox
+1. Abre el `.rbxl` en Studio → **Archivo → Publicar en Roblox** → crea una experiencia nueva (nombre, descripción, género).
+2. **Inicio → Configuración del juego**: en **Lugares**, máximo de jugadores **8**; en **Permisos**, ponla **Pública**.
+3. En el Creator Hub (create.roblox.com) rellena el **cuestionario de madurez y cumplimiento**; sin él no se puede hacer pública.
+4. Sube un icono y miniaturas, y pruébala con alguien desde la web antes de anunciarla.
 
 ## Abrirlo
 Roblox Studio → **Archivo → Abrir desde archivo** → `entregables/ModoNPC.rbxl` → **Probar** (▶).

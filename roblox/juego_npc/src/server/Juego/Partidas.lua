@@ -291,14 +291,29 @@ local function empezarRonda()
 	end
 end
 
-local function puntoAlAzar()
-	for _ = 1, 20 do
+-- Sitio al azar dentro del museo (cualquier planta), en una sala libre y lejos de los ya elegidos
+local function puntoAlAzar(usados)
+	usados = usados or {}
+	local mejor, mejorDist = nil, -1
+	for intento = 1, 60 do
 		local p = Mapa.puntos[rng:NextInteger(1, #Mapa.puntos)]
-		if not p.asiento and p.sala ~= "Seguridad" then
-			return p
+		if not p.asiento and p.sala ~= "Seguridad" and p.sala ~= "Vestibulo" then
+			local dist, salaLibre = math.huge, true
+			for _, u in ipairs(usados) do
+				dist = math.min(dist, (u.pos - p.pos).Magnitude)
+				if u.sala == p.sala then
+					salaLibre = false
+				end
+			end
+			if salaLibre and dist >= 40 then
+				return p
+			end
+			if dist > mejorDist then
+				mejor, mejorDist = p, dist
+			end
 		end
 	end
-	return Mapa.puntos[1]
+	return mejor or Mapa.puntos[1]
 end
 
 local function comenzar()
@@ -306,8 +321,12 @@ local function comenzar()
 	ronda.inicio = os.clock()
 	Guardias.activar(ronda.modo == "Solo")
 	local entrada = Mapa.marcador("EntradaMuseo").CFrame
-	local spawnG = Mapa.marcador("SpawnGuardias").CFrame
-	for _, player in ipairs(participantes()) do
+	local usados = {} -- cada jugador aparece en una sala distinta, lejos de los demás
+	local lista = participantes()
+	table.sort(lista, function(a, b) -- primero los ladrones, luego los guardias
+		return (datos[a].rol == "Ladron" and 0 or 1) < (datos[b].rol == "Ladron" and 0 or 1)
+	end)
+	for _, player in ipairs(lista) do
 		local d = datos[player]
 		local char = player.Character
 		local hum = char and char:FindFirstChildOfClass("Humanoid")
@@ -324,13 +343,21 @@ local function comenzar()
 				hum:ApplyDescription(Personajes.aspectoGuardia())
 			end)
 			Personajes.vestirGuardia(char)
-			char:PivotTo(spawnG * CFrame.new(rng:NextNumber(-6, 6), 0, rng:NextNumber(-3, 3)))
+			if ronda.modo == "Solo" then
+				char:PivotTo(Mapa.marcador("SpawnGuardias").CFrame)
+			else
+				-- El guardia también aparece en un punto al azar del museo
+				local p = puntoAlAzar(usados)
+				table.insert(usados, p)
+				char:PivotTo(CFrame.new(p.pos + Vector3.new(0, 3, 0)) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0))
+			end
 		elseif ronda.modo == "Solo" then
 			Sospecha.reiniciar(d)
 			char:PivotTo(entrada * CFrame.new(rng:NextNumber(-4, 4), 0, 0))
 		else
 			-- Cada ladrón aparece en un sitio distinto, mirando una obra como un visitante más
-			local p = puntoAlAzar()
+			local p = puntoAlAzar(usados)
+			table.insert(usados, p)
 			char:PivotTo(CFrame.lookAt(p.pos + Vector3.new(0, 3, 0), Vector3.new(p.mirar.X, p.pos.Y + 3, p.mirar.Z)))
 		end
 		root.Anchored = false
