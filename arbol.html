@@ -536,7 +536,7 @@ const PREVIEW_ALL=location.hostname.includes('pruebas');
 const QS=new URLSearchParams(location.search);
 const FORCE_OPEN=PREVIEW_ALL&&!QS.has('bloqueado');
 // houses opened early on purpose (before their day)
-const ABIERTAS_YA=new Set([2]);
+const ABIERTAS_YA=new Set([2,18]);
 const leftMs=n=>FORCE_OPEN||ABIERTAS_YA.has(n)?0:unlockTime(n)-now();
 const {TICKETS}=await import('./tickets.js');
 const {renderContent,resetProgress,report,ticketOf,needsGlitch,setSwapped,glitch}=await import('./contenido.js');
