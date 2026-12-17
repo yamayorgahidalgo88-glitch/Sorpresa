@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216t';
-import { FICHA } from './fichas.js?v=20261216t';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216t';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216u';
+import { FICHA } from './fichas.js?v=20261216u';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216u';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -152,7 +152,7 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 80, range: 3, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
     atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 80 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
-    abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 2 s (no se mueve ni ataca y recibe un 5 % menos de daño). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo en la casilla de alrededor: los rivales se queman 3 s (25 de daño por segundo).',
+    abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 2 s (no se mueve ni ataca y recibe un 50 % menos de daño). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo hasta a 2 casillas a su alrededor: los rivales se queman 3 s (25 de daño por segundo).',
     lv: ['Desbloquea el súper: A la olla.', 'El súper le cura 150.', 'Al empezar la ronda y luego cada 7 s aparece un ingrediente en una casilla al azar de tu lado del campo (sal, patata o pimentón). Solo tus personajes lo recogen al pasar por encima (van a por él si no tienen un rival más cerca). Sal: +10 % de daño de sus básicos durante 3 s. Patata: su siguiente básico paraliza 2 s. Pimentón: su siguiente básico hace estornudar al rival, cuya siguiente recarga tarda 0,5 s más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   batisko: { name: 'Batisko', cost: 4, role: 'Científico de cuevas', color: '#2a9fd6', hp: 820, atk: 55, range: 2, as: 1.1, ms: 0.85, abil: 'super', charge: 6,
@@ -5480,7 +5480,7 @@ function feironInk(u, t) {
   });
 }
 // súper: se esconde en su olla 3 s (no se mueve ni ataca). Si sigue vivo: se cura 100 (★2: 150), sale y salpica agua hirviendo
-// en las 8 casillas de alrededor: quemadura de 3 s a 25 por segundo.
+// hasta a 2 casillas alrededor (5×5): quemadura de 3 s a 25 por segundo.
 function feironPot(u, L, A) {
   u.potT = 2.3; u.potK = A / 80; u.potL = L; u.move = null; u.lock = null;
   schedule(.3, () => { if (u.alive && u.potT > 0) { u.rig.setPot && u.rig.setPot(true); sfx.hit(); burstAt(u.gx, u.gy, .6, '#e8e8f0', 12, { spd: 1, up: 1.4, g: -1 }); } });
@@ -5491,10 +5491,10 @@ function feironOut(u) {
   if (h > 0) { u.hp += h; floatText(u, '+' + h, 'heal'); }
   sfx.boom(); shake = Math.max(shake, 3);
   const O = W3(u.gx, u.gy, .62);
-  for (let i = 0; i < 26; i++) { const an = i / 26 * 6.283 + rand(-.12, .12), sp = rand(1.1, 2.6); fxDrop('fx_gota', O, new THREE.Vector3(Math.cos(an) * sp, rand(2.2, 3.6), Math.sin(an) * sp), rand(.028, .045), 'fx_charco', rand(.07, .12)); }
-  for (let i = 0; i < 8; i++) { const an = i / 8 * 6.283; fxDecal('fx_charco', u.gx + Math.cos(an) * rand(.75, 1.05), u.gy + Math.sin(an) * rand(.75, 1.05), rand(.16, .22), .6, { hold: .35 }); }
+  for (let i = 0; i < 40; i++) { const an = i / 40 * 6.283 + rand(-.12, .12), sp = rand(1.1, 4.4); fxDrop('fx_gota', O, new THREE.Vector3(Math.cos(an) * sp, rand(2.2, 3.6), Math.sin(an) * sp), rand(.028, .045), 'fx_charco', rand(.07, .12)); }
+  for (let i = 0; i < 16; i++) { const an = i / 16 * 6.283, d = i % 2 ? rand(1.7, 2.05) : rand(.75, 1.05); fxDecal('fx_charco', u.gx + Math.cos(an) * d, u.gy + Math.sin(an) * d, rand(.16, .22), .6, { hold: .35 }); }
   burstAt(u.gx, u.gy, .7, '#ffffff', 10, { spd: .8, up: 1.6, g: -1.5, life: .6 });   // vapor
-  for (const v of enemiesOf(u)) if (cheb(u, v) <= 1) { fixBurn(u, v, 12.5 * k, 0, 3); burstAt(v.gx, v.gy, .5, '#8fd6ff', 8, { spd: 1.2, up: 1.6 }); }
+  for (const v of enemiesOf(u)) if (cheb(u, v) <= 2) { fixBurn(u, v, 12.5 * k, 0, 3); burstAt(v.gx, v.gy, .5, '#8fd6ff', 8, { spd: 1.2, up: 1.6 }); }
 }
 // ★3: cada 7 s aparece un ingrediente (sal, patata o pimentón) en una casilla libre al azar; solo uno a la vez.
 const INGR = { sal: '¡Sal! +10 % daño', patata: '¡Patata!', pimenton: '¡Pimentón!' };
@@ -6031,7 +6031,7 @@ function damage(t, amt, source, kind = '') {
   if (t.markT > 0 && source && source.team !== t.team) amt = Math.round(amt * (1 + (t.markK || .1)));   // marcado por el hacha de Artur: recibe un % más
   let a = amt;
   if (t.tigerT > 0) a = Math.round(a * (t.level >= 3 ? .5 : .9));   // Barwinn con el tigre fuera: 10 % menos de daño (50 % a ★3)
-  if (t.potT > 0) a = Math.round(a * .95);   // Feirón dentro de la olla: 5 % menos de daño
+  if (t.potT > 0) a = Math.round(a * .5);   // Feirón dentro de la olla: 50 % menos de daño
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   if (t.type === 'sise' && !t.molted && t.hp > 0 && t.hp < t.maxHp * .3) siseMolt(t);
