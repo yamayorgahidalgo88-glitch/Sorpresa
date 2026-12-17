@@ -1,31 +1,20 @@
-# Juego NPC — Prototipo del museo (fase 1)
+# MODO NPC (nombre provisional)
 
-Te haces pasar por un NPC en un museo. Si un guardia te ve hacer cosas raras, te persigue y te echa.
+Juego de Roblox: te haces pasar por un visitante NPC en un museo, cumples una misión (robar, hacer fotos, cambiar un cuadro) y escapas sin que te pillen los guardias ni las cámaras.
 
-## Cómo probarlo en Roblox Studio (copiar y pegar)
-1. Abre Roblox Studio → **New** → plantilla **Baseplate**.
-2. En el **Explorer** crea estos 3 scripts y pega el contenido de cada archivo:
+## Abrirlo
+Roblox Studio → **Archivo → Abrir desde archivo** → `entregables/ModoNPC.rbxl` → **Probar** (▶).
 
-| Dónde | Tipo | Nombre | Archivo |
-|---|---|---|---|
-| ReplicatedStorage | **ModuleScript** | `Config` | `src/shared/Config.lua` |
-| ServerScriptService | **Script** | `Museo` | `src/server/Museo.server.lua` |
-| StarterPlayer → StarterPlayerScripts | **LocalScript** | `Cliente` | `src/client/Cliente.client.lua` |
+## Qué hay
+- **Lobby**: plaza delante del museo con cámara de cine, menú (Jugar, Cómo se juega, escenarios).
+- **Museo** de 9 salas: Vestíbulo, Gran Salón (dinosaurio), Galería Clásica, Arte Moderno, Cafetería, Escultura, Antiguo Egipto, Sala de las Joyas y Paisajes (con sala de Seguridad prohibida).
+- **40 visitantes NPC**, **10 guardias** con rutas y **7 cámaras** que giran.
+- **4 misiones** al azar (Diamante Azul, Máscara del Faraón, Fotos prohibidas, El cambiazo), con 8 minutos.
 
-   (Clic en el `+` junto a la carpeta → elige el tipo → renómbralo con F2.)
-3. Pulsa **Play**. El museo se construye solo y apareces dentro, disfrazado como un NPC más.
+## Carpetas
+- `src/` → scripts del juego (Rojo). `src/shared/Config.lua` tiene todos los números ajustables; `Misiones.lua`, las misiones.
+- `build/` → construye el museo y la plaza por código (`museo.luau`, `plaza.luau`, `kit.luau`).
+- `build.sh` → regenera el `.rbxl` (necesita `rojo` y `lune`).
 
-Con Rojo: `rojo serve` en esta carpeta y conectar desde el plugin.
-
-## Cómo se juega
-- Anda normal, mira cuadros o la estatua (quieto delante, mirándolos) o siéntate en los bancos → la sospecha **baja**.
-- Si un guardia te ve **correr (Shift), saltar, entrar en una zona con valla** o pegarte a él → la sospecha **sube**.
-- 50 % → el guardia se acerca a mirarte (**?**). 100 % → te persigue (**!**). Si te toca, te echa a la calle y vuelves a los 6 s.
-- Si le pierdes de vista 6 s, deja de perseguirte.
-- Teclas: `1` señalar, `2` saludar.
-
-## Ajustar
-Todos los números (nº de NPCs y guardias, velocidades, vista, cuánto sube cada cosa) están en `Config`.
-
-## Pendiente (siguientes fases)
-Rondas y lobby, misiones (p. ej. fotografiar 3 cuadros), escenario del parque con policía, botón de correr en móvil, tienda.
+## Solo un jugador
+En Studio: Inicio → Configuración del juego → Lugares → Máximo de jugadores = 1 (cuando lo publiques).

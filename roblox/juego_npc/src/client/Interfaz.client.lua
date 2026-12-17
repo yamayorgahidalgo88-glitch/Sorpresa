@@ -1,0 +1,522 @@
+-- Interfaz (LocalScript, en StarterPlayerScripts): lobby, misión, pantalla de juego y final.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local ContextActionService = game:GetService("ContextActionService")
+local StarterGui = game:GetService("StarterGui")
+local RunService = game:GetService("RunService")
+
+local Compartido = ReplicatedStorage:WaitForChild("Compartido")
+local Config = require(Compartido:WaitForChild("Config"))
+local Remotos = ReplicatedStorage:WaitForChild("Remotos")
+local jugador = Players.LocalPlayer
+local camara = workspace.CurrentCamera
+local marcadores = workspace:WaitForChild("Juego"):WaitForChild("Marcadores")
+
+pcall(function()
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, false)
+end)
+
+---------------------------------------------------------------------------
+-- Ayudas de interfaz
+---------------------------------------------------------------------------
+local ORO = Color3.fromRGB(242, 193, 78)
+local OSCURO = Color3.fromRGB(14, 16, 24)
+local BLANCO = Color3.new(1, 1, 1)
+
+local function nuevo(clase, props, hijos)
+	local o = Instance.new(clase)
+	for k, v in pairs(props or {}) do
+		if k ~= "Parent" then
+			o[k] = v
+		end
+	end
+	for _, h in ipairs(hijos or {}) do
+		h.Parent = o
+	end
+	o.Parent = props and props.Parent
+	return o
+end
+local function esquinas(r)
+	return nuevo("UICorner", { CornerRadius = UDim.new(0, r or 12) })
+end
+local function borde(color, grosor)
+	return nuevo("UIStroke", { Color = color or ORO, Thickness = grosor or 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
+end
+local function texto(props)
+	local t = nuevo("TextLabel", {
+		BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextColor3 = BLANCO, TextScaled = false, TextSize = 18,
+		TextWrapped = true,
+	})
+	for k, v in pairs(props) do
+		if k ~= "Parent" then
+			t[k] = v
+		end
+	end
+	t.Parent = props.Parent
+	return t
+end
+local function boton(props)
+	local b = nuevo("TextButton", {
+		AutoButtonColor = true, Font = Enum.Font.GothamBlack, TextSize = 28, TextColor3 = OSCURO, BackgroundColor3 = ORO,
+	})
+	for k, v in pairs(props) do
+		if k ~= "Parent" then
+			b[k] = v
+		end
+	end
+	esquinas(14).Parent = b
+	b.Parent = props.Parent
+	return b
+end
+
+local gui = nuevo("ScreenGui", { Name = "Juego", ResetOnSpawn = false, IgnoreGuiInset = true,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = jugador:WaitForChild("PlayerGui") })
+
+---------------------------------------------------------------------------
+-- 1. LOBBY
+---------------------------------------------------------------------------
+local menu = nuevo("Frame", { Name = "Menu", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Parent = gui })
+nuevo("Frame", { Size = UDim2.fromScale(0.62, 1), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0,
+	Parent = menu }, {
+	nuevo("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15),
+		NumberSequenceKeypoint.new(0.7, 0.55), NumberSequenceKeypoint.new(1, 1) }) }),
+})
+texto({ Text = Config.NOMBRE_JUEGO, Font = Enum.Font.GothamBlack, TextSize = 84, TextXAlignment = Enum.TextXAlignment.Left,
+	Position = UDim2.new(0.06, 0, 0.14, 0), Size = UDim2.new(0.5, 0, 0, 90), TextColor3 = BLANCO, Parent = menu },
+	nil)
+texto({ Text = "Hazte pasar por un NPC. Cumple la misión. Que no te pillen.", TextSize = 22,
+	TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.new(0.06, 4, 0.14, 96), Size = UDim2.new(0.45, 0, 0, 30),
+	TextColor3 = Color3.fromRGB(220, 220, 230), Font = Enum.Font.Gotham, Parent = menu })
+nuevo("Frame", { Position = UDim2.new(0.06, 4, 0.14, 136), Size = UDim2.fromOffset(120, 4), BackgroundColor3 = ORO,
+	BorderSizePixel = 0, Parent = menu })
+
+local botonJugar = boton({ Text = "▶  JUGAR", Position = UDim2.new(0.06, 0, 0.42, 0), Size = UDim2.fromOffset(330, 78),
+	Parent = menu })
+local botonComo = boton({ Text = "CÓMO SE JUEGA", Position = UDim2.new(0.06, 0, 0.42, 92), Size = UDim2.fromOffset(330, 52),
+	TextSize = 20, BackgroundColor3 = Color3.fromRGB(40, 44, 60), TextColor3 = BLANCO, Parent = menu })
+
+texto({ Text = "ESCENARIO", TextSize = 16, Font = Enum.Font.GothamBlack, TextColor3 = ORO,
+	TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.new(0.06, 0, 0.7, -30), Size = UDim2.fromOffset(300, 24),
+	Parent = menu })
+local ESCENARIOS = {
+	{ "🏛", "MUSEO", "Disponible", true },
+	{ "🌳", "PARQUE", "Próximamente", false },
+	{ "🛍", "CENTRO COMERCIAL", "Próximamente", false },
+}
+for i, e in ipairs(ESCENARIOS) do
+	local tarjeta = nuevo("Frame", { Position = UDim2.new(0.06, (i - 1) * 190, 0.7, 0), Size = UDim2.fromOffset(176, 120),
+		BackgroundColor3 = e[4] and Color3.fromRGB(30, 34, 50) or Color3.fromRGB(25, 25, 30),
+		BackgroundTransparency = e[4] and 0.05 or 0.35, Parent = menu }, { esquinas(14) })
+	if e[4] then
+		borde(ORO, 3).Parent = tarjeta
+	end
+	texto({ Text = e[1], TextSize = 40, Position = UDim2.fromOffset(0, 8), Size = UDim2.new(1, 0, 0, 48),
+		TextTransparency = e[4] and 0 or 0.5, Parent = tarjeta })
+	texto({ Text = e[2], TextSize = 16, Font = Enum.Font.GothamBlack, Position = UDim2.fromOffset(6, 60),
+		Size = UDim2.new(1, -12, 0, 22), TextTransparency = e[4] and 0 or 0.5, Parent = tarjeta })
+	texto({ Text = e[3], TextSize = 13, Font = Enum.Font.Gotham, Position = UDim2.fromOffset(0, 86), Size = UDim2.new(1, 0, 0, 20),
+		TextColor3 = e[4] and ORO or Color3.fromRGB(160, 160, 170), Parent = tarjeta })
+end
+
+local panelComo = nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromOffset(620, 430), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.05, Parent = gui },
+	{ esquinas(18), borde(ORO, 2) })
+texto({ Text = "CÓMO SE JUEGA", Font = Enum.Font.GothamBlack, TextSize = 30, TextColor3 = ORO, Position = UDim2.fromOffset(0, 18),
+	Size = UDim2.new(1, 0, 0, 36), Parent = panelComo })
+texto({ Text = "• En el museo hay decenas de visitantes NPC. Tú eres uno más: nadie sabe quién eres.\n\n"
+	.. "• Los guardias y las cámaras vigilan. Si te ven correr, saltar, entrar tras un cordón o robar, tu barra de SOSPECHA sube.\n\n"
+	.. "• Al 50 % un guardia viene a mirarte (?). Al 100 % te persigue (!). Si te toca, pierdes.\n\n"
+	.. "• Para bajar la sospecha, pórtate como un NPC: siéntate en bancos o quédate quieto mirando una obra.\n\n"
+	.. "• Cumple la misión y escapa por la puerta principal.\n\n"
+	.. "Teclas:  Shift correr  ·  E acción (mantener)  ·  1 señalar  ·  2 saludar",
+	TextSize = 17, Font = Enum.Font.Gotham, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+	Position = UDim2.fromOffset(30, 70), Size = UDim2.new(1, -60, 1, -150), Parent = panelComo })
+local cerrarComo = boton({ Text = "ENTENDIDO", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18),
+	Size = UDim2.fromOffset(220, 50), TextSize = 20, Parent = panelComo })
+
+---------------------------------------------------------------------------
+-- 2. MISIÓN (briefing)
+---------------------------------------------------------------------------
+local briefing = nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromOffset(600, 470), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.04, Parent = gui },
+	{ esquinas(18), borde(ORO, 2) })
+texto({ Text = "TU MISIÓN", Font = Enum.Font.GothamBlack, TextSize = 16, TextColor3 = ORO, Position = UDim2.fromOffset(0, 22),
+	Size = UDim2.new(1, 0, 0, 20), Parent = briefing })
+local bTitulo = texto({ Text = "", Font = Enum.Font.GothamBlack, TextSize = 38, Position = UDim2.fromOffset(20, 46),
+	Size = UDim2.new(1, -40, 0, 46), Parent = briefing })
+local bTexto = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 18, TextColor3 = Color3.fromRGB(215, 215, 225),
+	Position = UDim2.fromOffset(40, 104), Size = UDim2.new(1, -80, 0, 96), Parent = briefing })
+local bObjetivos = texto({ Text = "", Font = Enum.Font.GothamBold, TextSize = 18, TextXAlignment = Enum.TextXAlignment.Left,
+	TextYAlignment = Enum.TextYAlignment.Top, Position = UDim2.fromOffset(60, 214), Size = UDim2.new(1, -120, 0, 120),
+	Parent = briefing })
+texto({ Text = "Shift correr · E acción · siéntate o mira obras para disimular", Font = Enum.Font.Gotham, TextSize = 14,
+	TextColor3 = Color3.fromRGB(160, 160, 175), Position = UDim2.new(0, 0, 1, -110), Size = UDim2.new(1, 0, 0, 20),
+	Parent = briefing })
+local botonEmpezar = boton({ Text = "¡ADELANTE!", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -24),
+	Size = UDim2.fromOffset(280, 64), Parent = briefing })
+
+---------------------------------------------------------------------------
+-- 3. PANTALLA DE JUEGO
+---------------------------------------------------------------------------
+local hud = nuevo("Frame", { Visible = false, Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Parent = gui })
+local barra = nuevo("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 52),
+	Size = UDim2.fromOffset(360, 28), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.2, Parent = hud },
+	{ esquinas(10), borde(Color3.fromRGB(60, 60, 70), 2) })
+local relleno = nuevo("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(80, 200, 90),
+	BorderSizePixel = 0, Parent = barra }, { esquinas(10) })
+local textoBarra = texto({ Text = "SOSPECHA 0%", TextSize = 16, Font = Enum.Font.GothamBlack, Size = UDim2.fromScale(1, 1),
+	ZIndex = 2, Parent = barra })
+local textoEstado = texto({ Text = "", TextSize = 18, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 84),
+	Size = UDim2.fromOffset(500, 24), TextStrokeTransparency = 0.4, Parent = hud })
+local reloj = texto({ Text = "8:00", TextSize = 26, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -24, 0, 50), Size = UDim2.fromOffset(140, 36), TextXAlignment = Enum.TextXAlignment.Right,
+	TextStrokeTransparency = 0.4, Parent = hud })
+
+local panelObj = nuevo("Frame", { Position = UDim2.fromOffset(20, 50), Size = UDim2.fromOffset(330, 60),
+	AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = OSCURO, BackgroundTransparency = 0.25, Parent = hud },
+	{ esquinas(12), nuevo("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12),
+		PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }),
+		nuevo("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }) })
+
+local aviso = texto({ Text = "", TextSize = 34, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.3), Size = UDim2.fromOffset(700, 50), TextStrokeTransparency = 0.3, Parent = gui })
+
+local accion = nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -110),
+	Size = UDim2.fromOffset(340, 70), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.2, Parent = hud },
+	{ esquinas(12) })
+local accionTexto = texto({ Text = "", TextSize = 20, Font = Enum.Font.GothamBlack, Position = UDim2.fromOffset(0, 8),
+	Size = UDim2.new(1, 0, 0, 26), Parent = accion })
+local accionFondo = nuevo("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -12),
+	Size = UDim2.new(1, -40, 0, 12), BackgroundColor3 = Color3.fromRGB(50, 50, 60), BorderSizePixel = 0, Parent = accion },
+	{ esquinas(6) })
+local accionRelleno = nuevo("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = ORO, BorderSizePixel = 0,
+	Parent = accionFondo }, { esquinas(6) })
+
+---------------------------------------------------------------------------
+-- 4. FINAL
+---------------------------------------------------------------------------
+local fin = nuevo("Frame", { Visible = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+	BackgroundTransparency = 0.35, Parent = gui })
+local finTitulo = texto({ Text = "", Font = Enum.Font.GothamBlack, TextSize = 72, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.32), Size = UDim2.fromOffset(900, 90), Parent = fin })
+local finSub = texto({ Text = "", Font = Enum.Font.GothamBold, TextSize = 24, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromOffset(800, 34), Parent = fin })
+local finDatos = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 20, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromOffset(600, 70), TextColor3 = Color3.fromRGB(210, 210, 220),
+	Parent = fin })
+local botonVolver = boton({ Text = "VOLVER AL LOBBY", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.66),
+	Size = UDim2.fromOffset(320, 64), TextSize = 24, Parent = fin })
+
+---------------------------------------------------------------------------
+-- Cámara de cine del lobby
+---------------------------------------------------------------------------
+local cine = 0
+local function camaraCine()
+	cine += 1
+	local mio = cine
+	camara.CameraType = Enum.CameraType.Scriptable
+	task.spawn(function()
+		local i = 0
+		while cine == mio do
+			i = i % 3 + 1
+			local m = marcadores:FindFirstChild("CamLobby" .. i)
+			if m then
+				camara.CFrame = m.CFrame * CFrame.new(-6, 0, 0)
+				local tw = TweenService:Create(camara, TweenInfo.new(10, Enum.EasingStyle.Linear),
+					{ CFrame = m.CFrame * CFrame.new(6, 1, -4) })
+				tw:Play()
+				local t0 = os.clock()
+				while cine == mio and os.clock() - t0 < 10 do
+					task.wait(0.1)
+				end
+				tw:Cancel()
+			else
+				task.wait(1)
+			end
+		end
+	end)
+end
+local function camaraJuego()
+	cine += 1
+	camara.CameraType = Enum.CameraType.Custom
+	local char = jugador.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if hum then
+		camara.CameraSubject = hum
+	end
+end
+
+---------------------------------------------------------------------------
+-- Estado de la partida en el cliente
+---------------------------------------------------------------------------
+local estado = "Lobby"
+local objetivos = {} -- { id, nombre, accion, pos, hecho, fila, marca }
+local salidaPos = nil
+local marcaSalida = nil
+
+local function mostrar(cual)
+	menu.Visible = cual == "Lobby"
+	briefing.Visible = cual == "Briefing"
+	hud.Visible = cual == "Jugando"
+	fin.Visible = cual == "Fin"
+	panelComo.Visible = false
+end
+
+local VERBO = { Robar = "ROBAR", Foto = "HACER FOTO", Cambiar = "CAMBIAR EL CUADRO" }
+local ICONO = { Robar = "💎", Foto = "📸", Cambiar = "🖼" }
+
+local function marca(pos, color, etiqueta)
+	local ancla = nuevo("Part", { Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 1,
+		Size = Vector3.new(0.2, 0.2, 0.2), CFrame = CFrame.new(pos + Vector3.new(0, 3, 0)), Parent = workspace })
+	local bb = nuevo("BillboardGui", { Size = UDim2.fromOffset(120, 50), AlwaysOnTop = true, LightInfluence = 0,
+		Adornee = ancla, Parent = ancla })
+	texto({ Text = "◆", TextSize = 22, TextColor3 = color, Size = UDim2.new(1, 0, 0, 24), TextStrokeTransparency = 0.3, Parent = bb })
+	local dist = texto({ Text = etiqueta, TextSize = 14, Size = UDim2.new(1, 0, 0, 20), Position = UDim2.fromOffset(0, 24),
+		TextStrokeTransparency = 0.3, Parent = bb })
+	return ancla, dist
+end
+
+local function limpiarObjetivos()
+	for _, c in ipairs(panelObj:GetChildren()) do
+		if c:IsA("TextLabel") then
+			c:Destroy()
+		end
+	end
+	for _, o in ipairs(objetivos) do
+		if o.marca then
+			o.marca:Destroy()
+		end
+	end
+	if marcaSalida then
+		marcaSalida:Destroy()
+		marcaSalida = nil
+	end
+	objetivos = {}
+end
+
+local filaSalida
+local function pintarObjetivos()
+	local todos = true
+	for _, o in ipairs(objetivos) do
+		o.fila.Text = (o.hecho and "✅  " or "⬜  ") .. ICONO[o.accion] .. " " .. o.nombre
+		o.fila.TextColor3 = o.hecho and Color3.fromRGB(140, 220, 140) or BLANCO
+		if o.marca then
+			o.marca.Parent = (not o.hecho) and workspace or nil
+		end
+		todos = todos and o.hecho
+	end
+	filaSalida.Text = (todos and "➡  " or "🔒  ") .. "Escapa por la puerta principal"
+	filaSalida.TextColor3 = todos and ORO or Color3.fromRGB(150, 150, 160)
+	if todos and salidaPos and not marcaSalida then
+		marcaSalida = marca(salidaPos, Color3.fromRGB(120, 255, 140), "SALIDA")
+	end
+end
+
+local function prepararObjetivos(lista)
+	limpiarObjetivos()
+	texto({ Text = "OBJETIVOS", TextSize = 15, Font = Enum.Font.GothamBlack, TextColor3 = ORO, LayoutOrder = 0,
+		Size = UDim2.new(1, 0, 0, 20), TextXAlignment = Enum.TextXAlignment.Left, Parent = panelObj })
+	for i, o in ipairs(lista) do
+		o.fila = texto({ Text = "", TextSize = 16, LayoutOrder = i, Size = UDim2.new(1, 0, 0, 22),
+			TextXAlignment = Enum.TextXAlignment.Left, Parent = panelObj })
+		o.marca = marca(o.pos, ORO, o.nombre)
+		table.insert(objetivos, o)
+	end
+	filaSalida = texto({ Text = "", TextSize = 16, LayoutOrder = 99, Size = UDim2.new(1, 0, 0, 22),
+		TextXAlignment = Enum.TextXAlignment.Left, Parent = panelObj })
+	pintarObjetivos()
+end
+
+local idAviso = 0
+local function avisar(t, color)
+	idAviso += 1
+	local mio = idAviso
+	aviso.Text = t
+	aviso.TextColor3 = color or BLANCO
+	task.delay(3, function()
+		if idAviso == mio then
+			aviso.Text = ""
+		end
+	end)
+end
+
+---------------------------------------------------------------------------
+-- Eventos del servidor
+---------------------------------------------------------------------------
+Remotos.Evento.OnClientEvent:Connect(function(e)
+	if e.tipo == "Lobby" then
+		estado = "Lobby"
+		limpiarObjetivos()
+		mostrar("Lobby")
+		camaraCine()
+	elseif e.tipo == "Mision" then
+		estado = "Briefing"
+		bTitulo.Text = e.titulo
+		bTexto.Text = e.texto
+		local lineas = {}
+		for _, o in ipairs(e.objetivos) do
+			table.insert(lineas, ICONO[o.accion] .. "  " .. VERBO[o.accion]:lower():gsub("^%l", string.upper) .. ": " .. o.nombre)
+		end
+		table.insert(lineas, "🚪  Escapar por la puerta principal")
+		bObjetivos.Text = table.concat(lineas, "\n")
+		mostrar("Briefing")
+	elseif e.tipo == "Inicio" then
+		estado = "Jugando"
+		salidaPos = e.salida
+		prepararObjetivos(e.objetivos)
+		mostrar("Jugando")
+		camaraJuego()
+		avisar("Disimula... eres un visitante más", ORO)
+	elseif e.tipo == "Progreso" then
+		accionRelleno.Size = UDim2.fromScale(e.valor, 1)
+	elseif e.tipo == "Objetivo" then
+		for _, o in ipairs(objetivos) do
+			if o.id == e.id then
+				o.hecho = true
+			end
+		end
+		pintarObjetivos()
+		accionRelleno.Size = UDim2.fromScale(0, 1)
+		avisar(e.texto .. (e.todos and "  ¡Ahora escapa!" or ""), ORO)
+	elseif e.tipo == "Aviso" then
+		avisar(e.texto, Color3.fromRGB(255, 120, 100))
+	elseif e.tipo == "Fin" then
+		estado = "Fin"
+		limpiarObjetivos()
+		finTitulo.Text = e.gano and "¡MISIÓN CUMPLIDA!" or "¡TE HAN PILLADO!"
+		finTitulo.TextColor3 = e.gano and Color3.fromRGB(120, 230, 140) or Color3.fromRGB(255, 90, 80)
+		if not e.gano and e.motivo == "Se acabó el tiempo" then
+			finTitulo.Text = "¡SE ACABÓ EL TIEMPO!"
+		end
+		finSub.Text = e.gano and "Nadie sospechó nada... o casi." or (e.motivo or "")
+		finDatos.Text = ("Tiempo: %d:%02d   ·   Sospecha máxima: %d%%   ·   Objetivos: %d/%d"):format(
+			e.tiempo // 60, e.tiempo % 60, e.sospechaMax, e.hechos, e.total)
+		mostrar("Fin")
+	end
+end)
+
+botonJugar.MouseButton1Click:Connect(function()
+	if estado == "Lobby" then
+		Remotos.Jugar:FireServer("Museo")
+	end
+end)
+botonComo.MouseButton1Click:Connect(function()
+	panelComo.Visible = true
+end)
+cerrarComo.MouseButton1Click:Connect(function()
+	panelComo.Visible = false
+end)
+botonEmpezar.MouseButton1Click:Connect(function()
+	if estado == "Briefing" then
+		Remotos.Empezar:FireServer()
+	end
+end)
+botonVolver.MouseButton1Click:Connect(function()
+	if estado == "Fin" then
+		Remotos.Volver:FireServer()
+	end
+end)
+
+---------------------------------------------------------------------------
+-- Barra de sospecha, estado y reloj
+---------------------------------------------------------------------------
+local ESTADOS = {
+	Oculto = { "Nadie te está mirando", Color3.fromRGB(200, 200, 200) },
+	Visto = { "👁  Un guardia te está mirando", Color3.fromRGB(255, 230, 120) },
+	Camara = { "📹  Una cámara te está grabando", Color3.fromRGB(255, 230, 120) },
+	Investigando = { "❓  Un guardia sospecha de ti", Color3.fromRGB(255, 190, 60) },
+	Persecucion = { "❗  ¡Te persiguen! ¡Escóndete!", Color3.fromRGB(255, 80, 70) },
+}
+local VERDE, ROJO = Color3.fromRGB(80, 200, 90), Color3.fromRGB(230, 60, 50)
+jugador:GetAttributeChangedSignal("Sospecha"):Connect(function()
+	local s = jugador:GetAttribute("Sospecha") or 0
+	TweenService:Create(relleno, TweenInfo.new(0.2), { Size = UDim2.fromScale(s / 100, 1),
+		BackgroundColor3 = VERDE:Lerp(ROJO, s / 100) }):Play()
+	textoBarra.Text = "SOSPECHA " .. s .. "%"
+end)
+jugador:GetAttributeChangedSignal("Estado"):Connect(function()
+	local e = ESTADOS[jugador:GetAttribute("Estado") or "Oculto"] or ESTADOS.Oculto
+	textoEstado.Text, textoEstado.TextColor3 = e[1], e[2]
+end)
+jugador:GetAttributeChangedSignal("Restante"):Connect(function()
+	local r = jugador:GetAttribute("Restante") or 0
+	reloj.Text = ("⏱ %d:%02d"):format(r // 60, r % 60)
+	reloj.TextColor3 = r <= 60 and Color3.fromRGB(255, 100, 90) or BLANCO
+end)
+
+-- Aviso de acción y distancia a las marcas
+RunService.RenderStepped:Connect(function()
+	if estado ~= "Jugando" then
+		accion.Visible = false
+		return
+	end
+	local char = jugador.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	local cerca = nil
+	for _, o in ipairs(objetivos) do
+		if not o.hecho and (o.pos - root.Position).Magnitude <= Config.DISTANCIA_ACCION then
+			cerca = o
+		end
+	end
+	accion.Visible = cerca ~= nil
+	if cerca then
+		accionTexto.Text = "Mantén  [E]  para " .. VERBO[cerca.accion]
+	end
+end)
+
+---------------------------------------------------------------------------
+-- Controles (teclado y botones en móvil)
+---------------------------------------------------------------------------
+local function humanoide()
+	local char = jugador.Character
+	return char and char:FindFirstChildOfClass("Humanoid")
+end
+
+ContextActionService:BindAction("Correr", function(_, st)
+	local hum = humanoide()
+	if hum and estado == "Jugando" then
+		hum.WalkSpeed = st == Enum.UserInputState.Begin and Config.VELOCIDAD_CORRER or Config.VELOCIDAD_ANDAR
+	end
+	return Enum.ContextActionResult.Sink
+end, true, Enum.KeyCode.LeftShift, Enum.KeyCode.ButtonL3)
+ContextActionService:SetTitle("Correr", "Correr")
+
+ContextActionService:BindAction("Accion", function(_, st)
+	if estado == "Jugando" then
+		Remotos.Accion:FireServer(st == Enum.UserInputState.Begin)
+	end
+	return Enum.ContextActionResult.Sink
+end, true, Enum.KeyCode.E, Enum.KeyCode.ButtonX)
+ContextActionService:SetTitle("Accion", "E")
+
+local pistas = {}
+jugador.CharacterAdded:Connect(function()
+	pistas = {}
+end)
+local GESTOS = { [Enum.KeyCode.One] = "rbxassetid://507770453", [Enum.KeyCode.Two] = "rbxassetid://507770239" }
+ContextActionService:BindAction("Gesto", function(_, st, input)
+	if st ~= Enum.UserInputState.Begin then
+		return Enum.ContextActionResult.Pass
+	end
+	local hum = humanoide()
+	local animator = hum and hum:FindFirstChildOfClass("Animator")
+	if not animator then
+		return Enum.ContextActionResult.Pass
+	end
+	local pista = pistas[input.KeyCode]
+	if not pista then
+		pista = animator:LoadAnimation(nuevo("Animation", { AnimationId = GESTOS[input.KeyCode] }))
+		pista.Priority = Enum.AnimationPriority.Action
+		pistas[input.KeyCode] = pista
+	end
+	pista:Play()
+	return Enum.ContextActionResult.Sink
+end, false, Enum.KeyCode.One, Enum.KeyCode.Two)
+
+mostrar("Lobby")
+camaraCine()

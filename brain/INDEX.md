@@ -26,7 +26,8 @@
 - `../entregables/caja_personaje_nuevo.png` — capturas de la caja de juguete del personaje nuevo (dorso, giro, Dirk, Crowan)
 - `../entregables/caja_todos_personajes.png` — los 27 personajes encajados en la caja (giro rápido, sin plástico 3D ni brillo)
 - `proyectos/equilibrio.md` — resultado del torneo simulado (fuertes/débiles) y herramienta tools/torneo.js
-- `proyectos/roblox_npc.md` — idea de juego Roblox: camuflarse como NPC (museo, parque); fase 1 en `roblox/juego_npc/`
+- `proyectos/roblox_npc.md` — juego Roblox MODO NPC (museo, misiones); código `roblox/juego_npc/`, archivo `entregables/ModoNPC.rbxl`
+- `../entregables/ModoNPC.rbxl` y `modonpc_vista_previa.png` — juego listo para abrir en Studio y su vista previa
 - `log/` — registro automático por sesión; `sesiones/` — resúmenes manuales
 
 ## Resumen

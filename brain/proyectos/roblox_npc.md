@@ -1,8 +1,8 @@
-# Juego Roblox: hacerse pasar por NPC (idea, 2026-12-17)
-- Idea del usuario: el jugador se camufla entre NPCs imitando su comportamiento. Escenarios: museo (guardias), parque (policía), más después.
-- Si un guardia te ve sospechoso, te persigue, te atrapa y te saca del escenario.
-- Debe ser original (inspirado en el género, no copia de un juego concreto).
-- Plan propuesto: medidor de sospecha por jugador (servidor), NPCs con rutinas (PathfindingService), guardias con estados Patrulla → Investigar → Persecución → Captura, rondas con objetivo.
-- 2026-12-17: hecha la fase 1 (prototipo del museo) en `roblox/juego_npc/` (Config, Museo.server, Cliente; instrucciones en LEEME.md). Sin probar en Studio aún (solo sintaxis comprobada).
-- El museo se construye por código; NPCs y jugadores llevan la misma apariencia aleatoria (colores) y sin nombre.
-- Siguiente: que el usuario lo pruebe; luego fase 2 (rondas, lobby, misiones) y fase 3 (parque).
+# Juego Roblox "MODO NPC" (nombre provisional)
+- Idea: camuflarse como NPC en un museo, cumplir misión (robar/fotos/cambiazo) y escapar. Un solo jugador. Futuro: parque (policía), centro comercial.
+- El usuario quiere basarse en "Tontics: Gallery Heist": solo el género/mecánicas, nunca copiar nombre/arte/niveles.
+- Código en `roblox/juego_npc/` (src = Rojo; build = Lune construye museo y plaza). Entregable: `entregables/ModoNPC.rbxl` (Archivo → Abrir desde archivo).
+- Regenerar: `build.sh` (rojo 7.6.1 + lune 0.10.4 de GitHub releases). Vista previa: three.js + Playwright (scratchpad, no en repo).
+- Ojo Lune: Position no funciona (usar CFrame) y CFrame.lookAt falla hacia ±Z (construir.luau usa uno propio).
+- Estado 2026-12-17: v2 hecha (9 salas, lobby, 4 misiones, 40 NPCs, 10 guardias, 7 cámaras). Sin probar en Studio: pendiente que el usuario lo pruebe y pase errores de Salida.
+- El usuario es novato en Studio: explicar paso a paso (su Studio está en español).

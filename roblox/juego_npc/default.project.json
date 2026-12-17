@@ -1,17 +1,13 @@
 {
-  "name": "JuegoNPC",
+  "name": "ModoNPC",
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
-      "Config": { "$path": "src/shared/Config.lua" }
+      "Compartido": { "$path": "src/shared" }
     },
-    "ServerScriptService": {
-      "Museo": { "$path": "src/server/Museo.server.lua" }
-    },
+    "ServerScriptService": { "$path": "src/server" },
     "StarterPlayer": {
-      "StarterPlayerScripts": {
-        "Cliente": { "$path": "src/client/Cliente.client.lua" }
-      }
+      "StarterPlayerScripts": { "$path": "src/client" }
     }
   }
 }
