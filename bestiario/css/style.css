@@ -1313,8 +1313,8 @@ body.watching #panel{display:none}
 .farea>div{flex:1;min-width:0;display:flex;flex-direction:column}
 .farea small{font:700 10.5px system-ui;opacity:.7;display:flex;align-items:center;gap:4px}.farea b{font:400 15px/1.2 'Lilita One',system-ui}
 .flegbtn{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:400 15px 'Lilita One',system-ui;color:var(--ink);cursor:pointer;padding:0}
-.flegend{display:none;border:2.5px solid var(--ink);border-radius:14px;padding:8px 10px;margin:8px 0;background:#f4f6fb;box-shadow:0 3px 0 var(--ink);font:600 12.5px/1.35 system-ui,sans-serif}
-.fwrap.leg .flegend{display:block}
+.flegend{display:block;border:2.5px solid var(--ink);border-radius:14px;padding:8px 10px;margin:8px 0;background:#f4f6fb;box-shadow:0 3px 0 var(--ink);font:600 12.5px/1.35 system-ui,sans-serif}
+.flegbtn.on{background:var(--ink);color:#fff}
 .fl-row{display:flex;align-items:center;gap:8px;margin:3px 0}
 .fl-sw{width:16px;height:16px;border-radius:4px;flex:none;display:flex;align-items:center;justify-content:center}
 .fl-sw i{width:6px;height:6px;border-radius:50%;background:#fff}.fl-sw b{width:7px;height:7px;border-radius:50%;border:2px solid #fff}

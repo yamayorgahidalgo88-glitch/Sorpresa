@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216z';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261216z';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216z';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261217a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261217a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261217a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2300,12 +2300,18 @@ function sell(u) {
 /* ---------- FICHA visual (partida y bestiario): vida, básico, súper, habilidad y tabla de ★ ---------- */
 const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Math.round([76, 44, 44][L - 1] * cm); if (t === 'orion') return Math.round([5, 5.5, 6][L - 1] * cm * 10) / 10; return Math.round(d.atk * LVL_MULT[L] * cm); };
 const fmtN = v => String(typeof v === 'number' ? +v.toFixed(1) : v).replace(/(\d)\.(\d)/g, '$1,$2');
+// leyenda del alcance: se abre justo debajo del «?» pulsado; otro «?» la mueve allí y el mismo «?» la cierra
+window.__fleg = btn => {
+  const area = btn.closest('.farea'), wrap = btn.closest('.fwrap'), cur = wrap.querySelector('.flegend'), here = cur && cur.previousElementSibling === area;
+  if (cur) cur.remove(); wrap.querySelectorAll('.flegbtn.on').forEach(b => b.classList.remove('on'));
+  if (!here) { area.insertAdjacentHTML('afterend', FLEGEND); btn.classList.add('on'); }
+};
 function fichaHtml(t, o) {   // o: { lvl (★), hp, atk, as, range, cl (nivel de carta), live (en partida), br/bt/ba (sustituyen el alcance, texto y dibujo del básico) }
   const d = CHARS[t], f = FICHA[t] || {}, L = o.lvl, A = o.atk, chip = (ic, v, lb) => `<div class="fchip"><i>${ic}</i><b>${fmtN(v)}</b><small>${lb}</small></div>`;
   const rng = o.br || f.br || (o.range === 1 ? 'Pegado' : o.range + ' casillas');
   const bd = f.bd ? f.bd(A, L) : A, cd = (f.sc || [])[L - 1] ?? d.charge;
-  const area = (pat, txt) => `<div class="farea">${areaSvg(pat, L)}<div><small>${FICON.alcance}Alcance</small><b>${txt}</b></div><button class="flegbtn" type="button" onclick="this.closest('.fwrap').classList.toggle('leg')">?</button></div>`;
-  let h = `<div class="fwrap">${FLEGEND}<div class="fhp"><i>${FICON.vida}</i><b class="o">${o.hp}</b><small>Vida</small></div>
+  const area = (pat, txt) => `<div class="farea">${areaSvg(pat, L)}<div><small>${FICON.alcance}Alcance</small><b>${txt}</b></div><button class="flegbtn" type="button" onclick="window.__fleg(this)">?</button></div>`;
+  let h = `<div class="fwrap"><div class="fhp"><i>${FICON.vida}</i><b class="o">${o.hp}</b><small>Vida</small></div>
     <div class="fbox fbasic"><h4>${FICON.basico}Básico${d.atkName ? ' · ' + d.atkName : ''}</h4><p>${o.bt || f.b || d.atkDesc || ''}</p><div class="fchips">${chip(FICON.dano, bd, 'Daño')}${chip(FICON.recarga, o.as + ' s', 'Recarga')}</div>${area(o.ba || f.ba || (o.range >= 9 ? 'all' : null) || ((rr) => { const n = rr, N = 2 * n + 1, g = Array.from({ length: N }, () => Array(N).fill('.')); for (let i2 = 1; i2 <= n; i2++) { g[n - i2][n] = g[n + i2][n] = g[n][n - i2] = g[n][n + i2] = 'x'; } g[n][n] = 'o'; return g.map(x => x.join('')); })(Math.min(4, o.range || 1)), rng)}</div>`;
   if (f.s) h += `<div class="fbox fsuper"><h4>${FICON.super}Súper${d.abilName ? ' · ' + d.abilName : ''}</h4><p>${(() => { const n = (d.abilName || '').toLowerCase(), x = f.s; const k = x.indexOf(': '); return k > 0 && x.slice(0, k).toLowerCase() === n ? x[k + 2].toUpperCase() + x.slice(k + 3) : x; })()}</p><div class="fchips">${chip(FICON.dano, f.sd ? f.sd(A, L) : '—', 'Daño')}${chip(FICON.carga, cd + ' golpes', 'Carga')}</div>${f.sa || f.sr ? area(f.sa, f.sr || '—') : ''}</div>`;
   if (f.h) h += `<div class="fbox fabil"><h4>${FICON.habil}Habilidad · ${f.h[0]}</h4><p>${f.h[1]}</p></div>`;
