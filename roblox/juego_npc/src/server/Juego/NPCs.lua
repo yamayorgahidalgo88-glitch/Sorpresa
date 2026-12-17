@@ -217,6 +217,8 @@ local function vidaAcompanante(grupo, i)
 	end
 end
 
+local grupos = {}
+
 local function crearGrupo(numero, tamano, conNinos)
 	local inicio = Mapa.puntos[rng:NextInteger(1, #Mapa.puntos)].pos
 	-- Cada grupo a su ritmo: hay quien pasea despacio y quien va algo más ligero
@@ -229,6 +231,7 @@ local function crearGrupo(numero, tamano, conNinos)
 		n.hum.WalkSpeed = velocidad
 		table.insert(grupo.miembros, n)
 	end
+	table.insert(grupos, grupo)
 	task.spawn(vidaGuia, grupo)
 	for i = 2, tamano do
 		task.spawn(vidaAcompanante, grupo, i)
@@ -286,11 +289,26 @@ function NPCs.protestar(n)
 	end)
 end
 
-function NPCs.iniciar()
+local function contarVisitantes()
+	local n = 0
+	for _, g in ipairs(grupos) do
+		n += #g.miembros
+	end
+	return n
+end
+NPCs.contar = contarVisitantes
+
+-- Deja el museo con 'objetivo' visitantes: crea grupos nuevos o retira los que sobran
+local ajustando, objetivoActual, numeroGrupo = false, 0, 0
+function NPCs.ajustar(objetivo)
+	objetivoActual = objetivo
+	if ajustando then
+		return
+	end
+	ajustando = true
 	task.spawn(function()
-		local creados, numero = 0, 0
-		while creados < Config.NUM_NPCS do
-			numero += 1
+		while contarVisitantes() < objetivoActual do
+			numeroGrupo += 1
 			local r = rng:NextNumber()
 			local tamano, ninos = 1, false
 			if r < 0.35 then
@@ -298,12 +316,29 @@ function NPCs.iniciar()
 			elseif r < 0.55 then
 				tamano, ninos = rng:NextInteger(3, 4), true -- familia
 			end
-			tamano = math.min(tamano, Config.NUM_NPCS - creados)
-			crearGrupo(numero, tamano, ninos)
-			creados += tamano
-			task.wait(0.4) -- que no aparezcan todos a la vez
+			tamano = math.min(tamano, objetivoActual - contarVisitantes())
+			crearGrupo(numeroGrupo, tamano, ninos)
+			task.wait(0.25) -- que no aparezcan todos a la vez
 		end
+		while #grupos > 0 and contarVisitantes() - #grupos[#grupos].miembros >= objetivoActual do
+			local g = table.remove(grupos)
+			for _, n in ipairs(g.miembros) do
+				local idx = table.find(NPCs.lista, n)
+				if idx then
+					table.remove(NPCs.lista, idx)
+				end
+				n.modelo:Destroy()
+			end
+			if g.punto then
+				g.punto.ocupado = nil
+			end
+		end
+		ajustando = false
 	end)
+end
+
+function NPCs.iniciar()
+	NPCs.ajustar(Config.NUM_NPCS)
 end
 
 return NPCs

@@ -6,7 +6,9 @@ local Config = {}
 Config.NOMBRE_JUEGO = "MODO NPC" -- provisional: cámbialo cuando tengas nombre
 
 -- Personajes
-Config.NUM_NPCS = 40
+Config.NUM_NPCS = 40 -- en el lobby y en el modo práctica
+Config.NPCS_EQUIPOS = 70 -- en partidas por equipos...
+Config.NPCS_POR_LADRON = 5 -- ...más estos por cada ladrón (8 jugadores = unos 100, como en el género)
 Config.NUM_GUARDIAS = 10 -- como mucho uno por ruta (hay 10 rutas)
 
 -- Velocidades (NPCs y jugador andan igual)

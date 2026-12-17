@@ -272,6 +272,8 @@ local function empezarRonda()
 	}
 	restaurarTodo()
 	local numLadrones = #lista - numGuardias
+	-- Más gente en el museo cuantos más ladrones haya que esconder (aparecen durante el briefing)
+	NPCs.ajustar(modo == "Solo" and Config.NUM_NPCS or Config.NPCS_EQUIPOS + Config.NPCS_POR_LADRON * numLadrones)
 	for i, player in ipairs(lista) do
 		local d = datos[player]
 		ronda.jugadores[player] = true

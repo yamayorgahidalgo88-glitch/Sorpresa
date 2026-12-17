@@ -8,3 +8,4 @@
 - El usuario es novato en Studio: explicar paso a paso (su Studio está en español).
 - v4 (2026-12-17): NPCs 4,5-7 de velocidad (jugador 6). Guardia que sospecha te sigue a 14 studs (no se echa encima), mín. 10 s, avisa por radio. Hueco robado visto = ALERTA (x1,5). Flechas ←→ giran cámara.
 - v5 (2026-12-17): el usuario pidió la dinámica de Tontics: EQUIPOS de jugadores (ladrones vs guardias humanos). Museo igual. 1 jugador = modo práctica con guardias IA (Sospecha.lua). Detenciones 3, inocente = pánico, celda en Seguridad con rescate (E 5 s). Probar con Clientes y servidores.
+- NPCs: 40 en lobby/práctica; equipos = 70 + 5 por ladrón (8 jugadores ≈ 100, como Tontics). NPCs.ajustar() crea/retira grupos.
