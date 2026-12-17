@@ -91,7 +91,7 @@ cielo.Parent = L
 
 local SP = game:GetService("StarterPlayer")
 SP.CameraMaxZoomDistance = 35
-SP.CharacterWalkSpeed = 8
+SP.CharacterWalkSpeed = 6
 SP.EnableMouseLockOption = false
 SP.NameDisplayDistance = 0
 

@@ -56,8 +56,9 @@ local function esconder(pieza, accion)
 		local partes = pieza:IsA("BasePart") and { pieza } or pieza:GetDescendants()
 		for _, p in ipairs(partes) do
 			if p:IsA("BasePart") then
-				guardado[p] = p.Transparency
+				guardado[p] = { p.Transparency, p.CanQuery }
 				p.Transparency = 1
+				p.CanQuery = false -- que no tape la vista al hueco
 			elseif p:IsA("Light") then
 				guardado[p] = p.Enabled
 				p.Enabled = false
@@ -77,7 +78,7 @@ local function restaurarTodo()
 		else
 			for obj, v in pairs(info.guardado) do
 				if obj:IsA("BasePart") then
-					obj.Transparency = v
+					obj.Transparency, obj.CanQuery = v[1], v[2]
 				elseif obj:IsA("Light") then
 					obj.Enabled = v
 				end
@@ -202,6 +203,8 @@ Empezar.OnServerEvent:Connect(function(player)
 	d.accionando, d.accionObjetivo = false, nil
 	d.quietoDesde, d.ultimoInteres, d.mirandoGuardia = os.clock(), os.clock(), 0
 	d.giros, d.dirAnterior = {}, nil
+	d.huecos, d.radioHasta = {}, 0
+	Guardias.alerta = false
 	local entrada = Mapa.marcador("EntradaMuseo").CFrame
 	char:PivotTo(entrada * CFrame.new(rng:NextNumber(-4, 4), 0, 0))
 	root.Anchored = false
@@ -384,6 +387,9 @@ local function tick(dt)
 			if o.progreso >= o.tiempo then
 				o.hecho = true
 				esconder(o.pieza, o.accion)
+				if o.accion ~= "Foto" then -- el hueco (o el cuadro falso) se puede descubrir
+					table.insert(d.huecos, { pos = o.pos, nombre = o.nombre, accion = o.accion })
+				end
 				local texto = o.accion == "Foto" and "📸 ¡Foto hecha!" or (o.accion == "Cambiar" and "🖼 ¡Cambiazo hecho!"
 					or "💎 ¡Lo tienes!")
 				enviar(player, { tipo = "Objetivo", id = o.id, texto = texto, todos = todosHechos(d) })
@@ -441,7 +447,7 @@ local function tick(dt)
 			if Guardias.ve(g, char, root) then
 				vistoG = true
 				g.vistos[player] = ahora
-				if dist < 6 then
+				if dist < 6 and vel < 1 and not hum.Sit then -- quedarse quieto pegado al guardia
 					cerca = true
 				end
 			end
@@ -473,7 +479,7 @@ local function tick(dt)
 		if zigzag then table.insert(malos, { "Andas haciendo eses", S.zigzag }) end
 		if miraGuardia then table.insert(malos, { "Miras fijamente al guardia", S.mirarGuardia }) end
 		if plantado then table.insert(malos, { "Estás plantado sin mirar nada", S.plantado }) end
-		if cerca then table.insert(malos, { "Demasiado cerca del guardia", S.cercaGuardia }) end
+		if cerca then table.insert(malos, { "Te has quedado pegado al guardia", S.cercaGuardia }) end
 		if sinInteres then table.insert(malos, { "No te paras en ninguna obra", S.sinInteres }) end
 
 		local delta
@@ -489,8 +495,11 @@ local function tick(dt)
 			for _, m in ipairs(malos) do
 				delta += m[2]
 			end
-			if observador then
+			if observador or investigado then
 				delta *= S.observado
+			end
+			if Guardias.alerta then
+				delta *= S.alerta
 			end
 		elseif disimula then
 			delta = S.disimulando
@@ -504,6 +513,30 @@ local function tick(dt)
 		d.sospecha = math.clamp(d.sospecha + delta * dt, 0, 100)
 		d.vistoG, d.observado = vistoG, observador ~= nil
 		d.motivo = malos[1] and malos[1][1] or ""
+	end
+
+	-- ¿Algún guardia nota que falta una pieza? (o, de cerca, que el cuadro es falso)
+	for player, d in pairs(datos) do
+		if d.estado == "Jugando" then
+			for _, h in ipairs(d.huecos) do
+				if not h.notado then
+					local alcance = h.accion == "Cambiar" and Config.DISTANCIA_VER_FALSO or Config.DISTANCIA_VER_HUECO
+					for _, g in ipairs(Guardias.lista) do
+						if Guardias.veLugar(g, h.pos, alcance) then
+							h.notado = true
+							Guardias.alerta = true
+							for _, otro in ipairs(Guardias.lista) do
+								otro.hum.WalkSpeed += otro.estado ~= "Persecucion" and 1 or 0
+							end
+							d.sospecha = math.min(100, d.sospecha + 15)
+							enviar(player, { tipo = "Aviso", texto = (h.accion == "Cambiar" and "¡Han descubierto el cuadro falso!"
+								or "¡Han notado que falta: " .. h.nombre .. "!") .. " Los guardias están en ALERTA" })
+							break
+						end
+					end
+				end
+			end
+		end
 	end
 
 	Guardias.actualizar(datos, ahora)

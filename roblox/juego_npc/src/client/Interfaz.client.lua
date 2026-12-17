@@ -130,9 +130,9 @@ texto({ Text = "• Eres un visitante NPC más. Tu verdadero reto: que nadie not
 	.. "• Los NPCs andan tranquilos, miran cuadros, leen placas y se sientan. Si un guardia te ve correr, saltar, "
 	.. "hacer eses, quedarte plantado, mirarle fijamente o pasar de las obras, tu SOSPECHA sube.\n\n"
 	.. "• Los guardias se paran a observar a la gente. Si te observa a ti, cualquier fallo cuenta el doble.\n\n"
-	.. "• Si sospecha (?) se te pega y no te deja en paz: actúa como un NPC hasta que pierda el interés. Al 100 % (!) te persigue.\n\n"
-	.. "• Robar o hacer el cambiazo delante de un guardia te delata AL INSTANTE. Hazlo cuando nadie mire y escapa por la entrada.\n\n"
-	.. "Ratón: cámara 360°  ·  Rueda: zoom  ·  E: acción / sentarte / levantarte  ·  Shift: correr (te delata)  ·  1-2 gestos",
+	.. "• Si sospecha (?) te sigue con la mirada y de sala en sala, y avisa por radio a los demás. Actúa como un NPC hasta que pierda el interés. Al 100 % (!) te persigue.\n\n"
+	.. "• Robar o hacer el cambiazo delante de un guardia te delata AL INSTANTE. Y si un guardia ve el hueco, el museo entra en ALERTA: date prisa en escapar.\n\n"
+	.. "Ratón o flechas ←→: cámara 360°  ·  Rueda: zoom  ·  E: acción / sentarte / levantarte  ·  Shift: correr (te delata)  ·  1-2 gestos",
 	TextSize = 17, Font = Enum.Font.Gotham, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
 	Position = UDim2.fromOffset(30, 70), Size = UDim2.new(1, -60, 1, -150), Parent = panelComo })
 local cerrarComo = boton({ Text = "ENTENDIDO", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18),
@@ -283,10 +283,27 @@ UserInputService.InputChanged:Connect(function(input)
 	end
 end)
 
-RunService:BindToRenderStep("CamaraNPC", Enum.RenderPriority.Camera.Value + 1, function()
+-- Flechas izquierda/derecha: giran la cámara (y con ella hacia dónde andas). Arriba/abajo: andar recto / atrás.
+local girar = { izq = false, der = false }
+ContextActionService:BindActionAtPriority("GirarCamara", function(_, st, input)
 	if not camLibre then
+		return Enum.ContextActionResult.Pass
+	end
+	local activo = st == Enum.UserInputState.Begin or st == Enum.UserInputState.Change
+	if input.KeyCode == Enum.KeyCode.Left then
+		girar.izq = activo
+	else
+		girar.der = activo
+	end
+	return Enum.ContextActionResult.Sink
+end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.Left, Enum.KeyCode.Right)
+
+RunService:BindToRenderStep("CamaraNPC", Enum.RenderPriority.Camera.Value + 1, function(dt)
+	if not camLibre then
+		girar.izq, girar.der = false, false
 		return
 	end
+	yaw += ((girar.izq and 1 or 0) - (girar.der and 1 or 0)) * 2.2 * dt
 	local char = jugador.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
 	if not root then
@@ -490,7 +507,7 @@ local ESTADOS = {
 	Oculto = { "Nadie te está mirando", Color3.fromRGB(200, 200, 200) },
 	Visto = { "👁  Un guardia te está mirando", Color3.fromRGB(255, 230, 120) },
 	Observado = { "👁  Un guardia te está OBSERVANDO: actúa como un NPC", Color3.fromRGB(255, 200, 90) },
-	Investigando = { "❓  Un guardia sospecha y te sigue: mira obras, siéntate...", Color3.fromRGB(255, 190, 60) },
+	Investigando = { "❓  Un guardia sospecha y te sigue con la mirada: actúa como un NPC", Color3.fromRGB(255, 190, 60) },
 	Persecucion = { "❗  ¡Te persiguen! ¡Escóndete!", Color3.fromRGB(255, 80, 70) },
 }
 local VERDE, ROJO = Color3.fromRGB(80, 200, 90), Color3.fromRGB(230, 60, 50)

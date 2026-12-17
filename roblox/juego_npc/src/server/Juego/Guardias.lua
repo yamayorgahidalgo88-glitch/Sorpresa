@@ -12,6 +12,7 @@ local Guardias = {}
 Guardias.lista = {}
 Guardias.alCapturar = function(_player) end
 Guardias.alAvisar = function(_player, _texto) end
+Guardias.alerta = false -- se pone a true cuando un guardia nota que falta una pieza
 
 Guardias.carpeta = Instance.new("Folder")
 Guardias.carpeta.Name = "Guardias"
@@ -38,7 +39,8 @@ local VELOCIDAD = {
 
 local function poner(g, estado, objetivo)
 	g.estado, g.objetivo = estado, objetivo
-	g.hum.WalkSpeed = VELOCIDAD[estado]
+	g.desde = os.clock()
+	g.hum.WalkSpeed = VELOCIDAD[estado] + ((Guardias.alerta and estado ~= "Persecucion") and 1 or 0)
 	Movimiento.sinSalto(g.hum, estado ~= "Persecucion")
 	if estado ~= "Observar" then
 		g.observado = nil
@@ -109,11 +111,15 @@ local function vida(g)
 			quieto(g)
 			local o = g.observado
 			if o and o.root and o.root.Parent then
-				Movimiento.mirarHacia(g.root, o.root.Position)
+				if (o.root.Position - g.root.Position).Magnitude > Config.DISTANCIA_SEGUIR + 2 then
+					g.hum:MoveTo(o.root.Position) -- le sigue unos pasos para no perderle de vista
+				else
+					Movimiento.mirarHacia(g.root, o.root.Position)
+				end
 			end
 			task.wait(0.2)
 		elseif g.estado == "Investigar" then
-			-- No te deja en paz: se te pega a unos pasos y te mira
+			-- No te deja en paz: te sigue con la mirada y de sala en sala, a distancia (no se te echa encima)
 			local proot = raiz(g.objetivo)
 			if not proot then
 				poner(g, "Patrulla")
@@ -179,6 +185,21 @@ function Guardias.ve(g, char, root, distancia)
 	return res == nil or res.Instance:IsDescendantOf(char)
 end
 
+-- ¿Ve este guardia un sitio concreto (por ejemplo, el hueco de un cuadro robado)?
+function Guardias.veLugar(g, pos, distancia)
+	local ojos = g.cabeza.Position
+	local hacia = pos - ojos
+	if hacia.Magnitude > distancia then
+		return false
+	end
+	local h = Vector3.new(hacia.X, 0, hacia.Z)
+	if h.Magnitude > 3 and g.root.CFrame.LookVector:Dot(h.Unit) < COS_VISION then
+		return false
+	end
+	local res = workspace:Raycast(ojos, hacia * 0.97, paramsVista)
+	return res == nil
+end
+
 -- ¿Qué guardia está observando a este jugador ahora mismo?
 function Guardias.observando(player)
 	for _, g in ipairs(Guardias.lista) do
@@ -198,6 +219,12 @@ local function elegirObservado(g, datos, ahora)
 			and (root.Position - g.root.Position).Magnitude < Config.DISTANCIA_OBSERVAR then
 			-- Cuanto más raro te ve, más probable que se fije en ti
 			local peso = 1 + d.sospecha / 10
+			if (d.radioHasta or 0) > ahora then
+				peso += 4 -- otro guardia ha avisado por radio de que eres sospechoso
+			end
+			if Guardias.alerta then
+				peso += 2
+			end
 			for _ = 1, math.floor(peso) do
 				table.insert(candidatos, { root = root, player = player })
 			end
@@ -238,8 +265,8 @@ function Guardias.actualizar(datos, ahora)
 			elseif d.sospecha >= S.perseguir then
 				poner(g, "Persecucion", g.objetivo)
 				Guardias.alAvisar(g.objetivo, "¡Te han descubierto! ¡Corre!")
-			elseif d.sospecha < S.calmarse then
-				Guardias.alAvisar(g.objetivo, "El guardia ha perdido el interés")
+			elseif d.sospecha < S.calmarse and ahora - g.desde > Config.TIEMPO_MIN_SEGUIR then
+				Guardias.alAvisar(g.objetivo, "El guardia ha perdido el interés... por ahora")
 				poner(g, "Patrulla")
 			elseif ahora - ultimo > 12 then -- te ha perdido de vista mucho rato
 				poner(g, "Patrulla")
@@ -263,19 +290,20 @@ function Guardias.actualizar(datos, ahora)
 				Guardias.alAvisar(mejor, "¡Te han descubierto! ¡Corre!")
 			elseif mejor and maxS >= S.investigar and not ocupado then
 				poner(g, "Investigar", mejor)
-				Guardias.alAvisar(mejor, "Un guardia sospecha de ti: ¡compórtate como un NPC!")
+				datos[mejor].radioHasta = ahora + 45 -- avisa por radio a los demás
+				Guardias.alAvisar(mejor, "Un guardia sospecha de ti y te sigue: ¡compórtate como un NPC!")
 			elseif g.estado == "Observar" then
 				local o = g.observado
 				if ahora > g.finObservar or not o or not o.root.Parent then
 					poner(g, "Patrulla")
 				end
 			elseif ahora > g.proximaObservacion then
-				g.proximaObservacion = ahora + rng:NextNumber(15, 35)
+				g.proximaObservacion = ahora + (Guardias.alerta and rng:NextNumber(8, 18) or rng:NextNumber(12, 28))
 				local o = elegirObservado(g, datos, ahora)
 				if o then
 					poner(g, "Observar")
 					g.observado = o
-					g.finObservar = ahora + rng:NextNumber(4, 7)
+					g.finObservar = ahora + rng:NextNumber(4, 7) -- como un vigilante de verdad: le sigue unos segundos
 				end
 			end
 		end

@@ -175,12 +175,12 @@ local function vidaAcompanante(grupo, i)
 			local destino = (guia.root.CFrame * CFrame.new((i % 2 == 0) and 2.5 or -2.5, 0, 1.5 * math.floor(i / 2))).Position
 			local dist = (destino - n.root.Position).Magnitude
 			if dist > 16 then
-				n.hum.WalkSpeed = base + 1.5
+				n.hum.WalkSpeed = base + 1
 				Movimiento.caminarA(n.hum, n.root, camino, destino, function()
 					return grupo.parado or (destino - n.root.Position).Magnitude < 6
 				end)
 			elseif dist > 1.5 then
-				n.hum.WalkSpeed = dist > 5 and base + 1 or base
+				n.hum.WalkSpeed = dist > 5 and base + 0.7 or base
 				n.hum:MoveTo(destino)
 				task.wait(0.25)
 			else
@@ -193,7 +193,8 @@ end
 
 local function crearGrupo(numero, tamano, conNinos)
 	local inicio = Mapa.puntos[rng:NextInteger(1, #Mapa.puntos)].pos
-	local velocidad = rng:NextNumber(6.5, 8)
+	-- Cada grupo a su ritmo: hay quien pasea despacio y quien va algo más ligero
+	local velocidad = rng:NextNumber(4.5, 7)
 	local grupo = { miembros = {}, parado = false, punto = nil }
 	for i = 1, tamano do
 		local nino = conNinos and i > 2

@@ -10,11 +10,11 @@ Config.NUM_NPCS = 40
 Config.NUM_GUARDIAS = 10 -- como mucho uno por ruta (hay 10 rutas)
 
 -- Velocidades (NPCs y jugador andan igual)
-Config.VELOCIDAD_ANDAR = 8
-Config.VELOCIDAD_CORRER = 16
-Config.UMBRAL_CORRER = 12
-Config.VELOCIDAD_GUARDIA_PATRULLA = 6.5
-Config.VELOCIDAD_GUARDIA_SEGUIR = 7.5 -- cuando te sigue porque sospecha
+Config.VELOCIDAD_ANDAR = 6 -- paso de museo (los NPCs van entre 4,5 y 7)
+Config.VELOCIDAD_CORRER = 15
+Config.UMBRAL_CORRER = 10
+Config.VELOCIDAD_GUARDIA_PATRULLA = 5.5
+Config.VELOCIDAD_GUARDIA_SEGUIR = 6.5 -- cuando te sigue porque sospecha
 Config.VELOCIDAD_GUARDIA_PERSECUCION = 17
 
 -- Vista de los guardias
@@ -22,7 +22,7 @@ Config.VISION_DISTANCIA = 45
 Config.VISION_ANGULO = 60 -- grados a cada lado
 Config.DISTANCIA_CAPTURA = 4.5
 Config.TIEMPO_PERDER_RASTRO = 6
-Config.DISTANCIA_SEGUIR = 7 -- a qué distancia se te pega un guardia que sospecha
+Config.DISTANCIA_SEGUIR = 14 -- un guardia que sospecha te sigue a esta distancia (no se te echa encima)
 Config.DISTANCIA_OBSERVAR = 20 -- a quién puede ponerse a observar un guardia
 
 -- Partida
@@ -32,8 +32,11 @@ Config.DISTANCIA_ASIENTO = 6 -- lo cerca que tienes que estar de un asiento para
 
 -- ¿Cuándo NO eres un NPC? Tiempos que delatan
 Config.TIEMPO_PLANTADO = 6 -- quieto sin mirar nada
-Config.TIEMPO_SIN_INTERES = 45 -- paseando sin pararte en ninguna obra
+Config.TIEMPO_SIN_INTERES = 35 -- paseando sin pararte en ninguna obra
 Config.TIEMPO_MIRAR_GUARDIA = 2 -- mirando fijamente a un guardia cercano
+Config.TIEMPO_MIN_SEGUIR = 10 -- lo mínimo que un guardia te sigue antes de perder el interés
+Config.DISTANCIA_VER_HUECO = 22 -- a qué distancia un guardia nota que falta una pieza
+Config.DISTANCIA_VER_FALSO = 7 -- el cuadro falso solo se nota de cerca
 
 -- Medidor de sospecha (puntos por segundo, de 0 a 100)
 Config.SOSPECHA = {
@@ -47,15 +50,16 @@ Config.SOSPECHA = {
 	mirarGuardia = 12,
 	sinInteres = 6,
 	foto = 40, -- hacer una foto delante de un guardia (robar o cambiar delante de uno = 100 al instante)
-	observado = 2, -- multiplicador si el guardia te está observando a ti
+	observado = 2, -- multiplicador si el guardia te está observando o siguiendo a ti
+	alerta = 1.5, -- multiplicador cuando el museo está en alerta (han notado un robo)
 	-- Bajan
 	normalVisto = -3,
-	noVisto = -5,
-	disimulando = -11, -- sentado, mirando una obra, leyendo una placa
+	noVisto = -2.5,
+	disimulando = -7, -- sentado, mirando una obra, leyendo una placa
 	-- Umbrales
-	investigar = 45, -- el guardia se te acerca y te sigue
+	investigar = 35, -- el guardia te sigue con la mirada y de sala en sala
 	perseguir = 100, -- persecución
-	calmarse = 25, -- el guardia pierde el interés
+	calmarse = 15, -- el guardia pierde el interés (y como poco te sigue 10 s)
 }
 
 return Config
