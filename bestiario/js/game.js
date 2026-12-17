@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216r';
-import { FICHA } from './fichas.js?v=20261216r';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216r';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216s';
+import { FICHA } from './fichas.js?v=20261216s';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216s';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -165,8 +165,8 @@ const CHARS = {
     abilName: 'Vuelo del sinsajo', desc: 'Súper (se carga con 5 básicos): serpiente y plumas salen en la misma línea hasta 3 casillas, con la serpiente 1 casilla por delante. La serpiente aturde 2 s al primero que toca; las plumas atraviesan a todos: blanca 50 de daño (cura a los aliados), negra 75. Habilidad «Muda de piel»: una vez por ronda, al bajar del 30 % de vida deja la piel como señuelo 1,5 s; en ese tiempo no la pueden atacar ni ataca y se cura un 10 % de su vida máxima.',
     lv: ['Desbloquea el súper: Vuelo del sinsajo.', 'La muda de piel la deja como mínimo al 50 % de su vida máxima.', 'El súper lanza además una pluma blanca y una negra por sus dos diagonales delanteras.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  maxer: { name: 'Maxer 2.0', cost: 3, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 50, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
-    atkName: 'Disco de rueda', atkDesc: 'lanza uno de los discos de sus brazos con un barrido horizontal al rival a tiro más cercano (hasta 3 casillas, en vertical u horizontal): 50 de daño. Recarga 1 s.',
+  maxer: { name: 'Maxer 2.0', cost: 3, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 55, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
+    atkName: 'Disco de rueda', atkDesc: 'lanza uno de los discos de sus brazos con un barrido horizontal al rival a tiro más cercano (hasta 3 casillas, en vertical u horizontal): 55 de daño. Recarga 1 s.',
     abilName: 'Salida lanzada', desc: 'Súper (se carga con 5 básicos): se transforma en coche y arranca a toda velocidad por su columna hasta el rival más lejano de esa columna, atropellando a todos los rivales del camino (130 de daño a cada uno), y termina detrás del último (si no cabe, a un lado). Si al cargarlo no hay ningún rival en su columna, sigue disparando a quien tenga a tiro y, si no tiene a nadie, corre mucho más rápido a buscar una columna con rivales.',
     lv: ['Desbloquea el súper: Salida lanzada.', 'Cuanto más lejos, más duele el disco: 100 % a 1 casilla, 120 % a 2 y 145 % a 3.', 'Cada rival atropellado en el súper le da +12 % de daño y de velocidad de ataque durante 4 s (hasta +48 %).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
