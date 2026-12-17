@@ -75,58 +75,91 @@ end
 local gui = nuevo("ScreenGui", { Name = "Juego", ResetOnSpawn = false, IgnoreGuiInset = true,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = jugador:WaitForChild("PlayerGui") })
 
+-- Todo se diseña para una pantalla de 1280x760 y se encoge si la ventana es más pequeña (que nada se pise)
+local escalas = {}
+local function factorEscala()
+	local v = camara.ViewportSize
+	return math.clamp(math.min(v.X / 1280, v.Y / 760), 0.5, 1.15)
+end
+local function escalar(obj)
+	local u = nuevo("UIScale", { Scale = factorEscala(), Parent = obj })
+	table.insert(escalas, u)
+	return obj
+end
+camara:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+	local f = factorEscala()
+	for _, u in ipairs(escalas) do
+		u.Scale = f
+	end
+end)
+
+-- El chat solo se ve jugando (en los menús tapaba los textos)
+local TextChatService = game:GetService("TextChatService")
+local function chatVisible(si)
+	pcall(function()
+		TextChatService.ChatWindowConfiguration.Enabled = si
+		TextChatService.ChatInputBarConfiguration.Enabled = si
+	end)
+end
+
 ---------------------------------------------------------------------------
 -- 1. LOBBY
 ---------------------------------------------------------------------------
 local menu = nuevo("Frame", { Name = "Menu", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Parent = gui })
-nuevo("Frame", { Size = UDim2.fromScale(0.62, 1), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0,
+nuevo("Frame", { Size = UDim2.fromScale(0.7, 1), BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0,
 	Parent = menu }, {
-	nuevo("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15),
-		NumberSequenceKeypoint.new(0.7, 0.55), NumberSequenceKeypoint.new(1, 1) }) }),
+	nuevo("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1),
+		NumberSequenceKeypoint.new(0.6, 0.45), NumberSequenceKeypoint.new(1, 1) }) }),
 })
-texto({ Text = Config.NOMBRE_JUEGO, Font = Enum.Font.GothamBlack, TextSize = 84, TextXAlignment = Enum.TextXAlignment.Left,
-	Position = UDim2.new(0.06, 0, 0.14, 0), Size = UDim2.new(0.5, 0, 0, 90), TextColor3 = BLANCO, Parent = menu },
-	nil)
-texto({ Text = "Ladrones disfrazados de visitantes contra guardias. ¿Quién es quién?", TextSize = 22,
-	TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.new(0.06, 4, 0.14, 96), Size = UDim2.new(0.45, 0, 0, 30),
-	TextColor3 = Color3.fromRGB(220, 220, 230), Font = Enum.Font.Gotham, Parent = menu })
-nuevo("Frame", { Position = UDim2.new(0.06, 4, 0.14, 136), Size = UDim2.fromOffset(120, 4), BackgroundColor3 = ORO,
-	BorderSizePixel = 0, Parent = menu })
+-- Columna del menú: todo apilado con UIListLayout, así nada se superpone
+local columna = escalar(nuevo("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 60, 0.5, 0),
+	Size = UDim2.fromOffset(560, 600), BackgroundTransparency = 1, Parent = menu }, {
+	nuevo("UIListLayout", { Padding = UDim.new(0, 14), SortOrder = Enum.SortOrder.LayoutOrder,
+		VerticalAlignment = Enum.VerticalAlignment.Center }),
+}))
+texto({ Text = Config.NOMBRE_JUEGO, Font = Enum.Font.GothamBlack, TextSize = 72, TextXAlignment = Enum.TextXAlignment.Left,
+	TextWrapped = false, Size = UDim2.new(1, 0, 0, 76), LayoutOrder = 1, TextStrokeTransparency = 0.6, Parent = columna })
+texto({ Text = "Ladrones disfrazados de visitantes contra guardias. ¿Quién es quién?", TextSize = 20,
+	TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, 0, 0, 52), LayoutOrder = 2,
+	TextColor3 = Color3.fromRGB(225, 225, 235), Font = Enum.Font.Gotham, Parent = columna })
+nuevo("Frame", { Size = UDim2.fromOffset(120, 4), BackgroundColor3 = ORO, BorderSizePixel = 0, LayoutOrder = 3, Parent = columna })
 
-local botonJugar = boton({ Text = "▶  JUGAR", Position = UDim2.new(0.06, 0, 0.42, 0), Size = UDim2.fromOffset(330, 78),
-	Parent = menu })
-local estadoSala = texto({ Text = "Pulsa JUGAR. La partida empieza cuando se apunte la gente (2 a 8 jugadores).",
-	TextSize = 16, Font = Enum.Font.Gotham, TextColor3 = Color3.fromRGB(220, 220, 230), TextXAlignment = Enum.TextXAlignment.Left,
-	Position = UDim2.new(0.06, 0, 0.42, 156), Size = UDim2.fromOffset(520, 44), Parent = menu })
-local botonComo = boton({ Text = "CÓMO SE JUEGA", Position = UDim2.new(0.06, 0, 0.42, 92), Size = UDim2.fromOffset(330, 52),
-	TextSize = 20, BackgroundColor3 = Color3.fromRGB(40, 44, 60), TextColor3 = BLANCO, Parent = menu })
+local botonJugar = boton({ Text = "▶  JUGAR", Size = UDim2.fromOffset(380, 72), LayoutOrder = 4, Parent = columna })
+local estadoSala = texto({ Text = "Pulsa JUGAR. La partida empieza cuando se apunte la gente (2 a 8 jugadores).", TextSize = 16, Font = Enum.Font.GothamMedium, TextColor3 = Color3.fromRGB(230, 230, 240),
+	TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, 0, 0, 40), LayoutOrder = 5, Parent = columna })
+local botonComo = boton({ Text = "CÓMO SE JUEGA", Size = UDim2.fromOffset(380, 50), LayoutOrder = 6,
+	TextSize = 20, BackgroundColor3 = Color3.fromRGB(40, 44, 60), TextColor3 = BLANCO, Parent = columna })
 
 texto({ Text = "ESCENARIO", TextSize = 16, Font = Enum.Font.GothamBlack, TextColor3 = ORO,
-	TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.new(0.06, 0, 0.7, -30), Size = UDim2.fromOffset(300, 24),
-	Parent = menu })
+	TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, 0, 0, 22), LayoutOrder = 7, Parent = columna })
+local filaEscenarios = nuevo("Frame", { Size = UDim2.new(1, 0, 0, 116), BackgroundTransparency = 1, LayoutOrder = 8,
+	Parent = columna }, {
+	nuevo("UIListLayout", { Padding = UDim.new(0, 12), FillDirection = Enum.FillDirection.Horizontal,
+		SortOrder = Enum.SortOrder.LayoutOrder }),
+})
 local ESCENARIOS = {
 	{ "🏛", "MUSEO", "Disponible", true },
 	{ "🌳", "PARQUE", "Próximamente", false },
 	{ "🛍", "CENTRO COMERCIAL", "Próximamente", false },
 }
 for i, e in ipairs(ESCENARIOS) do
-	local tarjeta = nuevo("Frame", { Position = UDim2.new(0.06, (i - 1) * 190, 0.7, 0), Size = UDim2.fromOffset(176, 120),
+	local tarjeta = nuevo("Frame", { Size = UDim2.fromOffset(170, 116), LayoutOrder = i,
 		BackgroundColor3 = e[4] and Color3.fromRGB(30, 34, 50) or Color3.fromRGB(25, 25, 30),
-		BackgroundTransparency = e[4] and 0.05 or 0.35, Parent = menu }, { esquinas(14) })
+		BackgroundTransparency = e[4] and 0.05 or 0.3, Parent = filaEscenarios }, { esquinas(14) })
 	if e[4] then
 		borde(ORO, 3).Parent = tarjeta
 	end
-	texto({ Text = e[1], TextSize = 40, Position = UDim2.fromOffset(0, 8), Size = UDim2.new(1, 0, 0, 48),
+	texto({ Text = e[1], TextSize = 38, Position = UDim2.fromOffset(0, 8), Size = UDim2.new(1, 0, 0, 46),
 		TextTransparency = e[4] and 0 or 0.5, Parent = tarjeta })
-	texto({ Text = e[2], TextSize = 16, Font = Enum.Font.GothamBlack, Position = UDim2.fromOffset(6, 60),
-		Size = UDim2.new(1, -12, 0, 22), TextTransparency = e[4] and 0 or 0.5, Parent = tarjeta })
-	texto({ Text = e[3], TextSize = 13, Font = Enum.Font.Gotham, Position = UDim2.fromOffset(0, 86), Size = UDim2.new(1, 0, 0, 20),
-		TextColor3 = e[4] and ORO or Color3.fromRGB(160, 160, 170), Parent = tarjeta })
+	texto({ Text = e[2], TextSize = 15, Font = Enum.Font.GothamBlack, Position = UDim2.fromOffset(6, 58),
+		Size = UDim2.new(1, -12, 0, 22), TextTransparency = e[4] and 0 or 0.45, Parent = tarjeta })
+	texto({ Text = e[3], TextSize = 13, Font = Enum.Font.Gotham, Position = UDim2.fromOffset(0, 84), Size = UDim2.new(1, 0, 0, 20),
+		TextColor3 = e[4] and ORO or Color3.fromRGB(170, 170, 180), Parent = tarjeta })
 end
 
-local panelComo = nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromOffset(700, 540), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.05, Parent = gui },
-	{ esquinas(18), borde(ORO, 2) })
+local panelComo = escalar(nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromOffset(760, 600), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.05, ZIndex = 5, Parent = gui },
+	{ esquinas(18), borde(ORO, 2) }))
 texto({ Text = "CÓMO SE JUEGA", Font = Enum.Font.GothamBlack, TextSize = 30, TextColor3 = ORO, Position = UDim2.fromOffset(0, 18),
 	Size = UDim2.new(1, 0, 0, 36), Parent = panelComo })
 texto({ Text = "Dos equipos. Al empezar te toca un papel al azar.\n\n"
@@ -138,7 +171,7 @@ texto({ Text = "Dos equipos. Al empezar te toca un papel al azar.\n\n"
 	.. "Ganáis si todos los ladrones acaban en la celda o se acaba el tiempo. Usad el chat de equipo como radio.\n\n"
 	.. "Solo en el servidor = modo práctica contra guardias IA.\n\n"
 	.. "Ratón o flechas ←→: cámara  ·  E: acción / sentarte / detener  ·  Shift: correr  ·  1-2 gestos",
-	TextSize = 17, Font = Enum.Font.Gotham, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+	TextSize = 16, Font = Enum.Font.Gotham, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
 	Position = UDim2.fromOffset(30, 70), Size = UDim2.new(1, -60, 1, -150), Parent = panelComo })
 local cerrarComo = boton({ Text = "ENTENDIDO", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18),
 	Size = UDim2.fromOffset(220, 50), TextSize = 20, Parent = panelComo })
@@ -146,20 +179,20 @@ local cerrarComo = boton({ Text = "ENTENDIDO", AnchorPoint = Vector2.new(0.5, 1)
 ---------------------------------------------------------------------------
 -- 2. MISIÓN (briefing)
 ---------------------------------------------------------------------------
-local briefing = nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromOffset(600, 470), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.04, Parent = gui },
-	{ esquinas(18), borde(ORO, 2) })
+local briefing = escalar(nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(640, 540), BackgroundColor3 = OSCURO,
+	BackgroundTransparency = 0.04, Parent = gui }, { esquinas(18), borde(ORO, 2) }))
 local bRol = texto({ Text = "TU MISIÓN", Font = Enum.Font.GothamBlack, TextSize = 18, TextColor3 = ORO,
 	Position = UDim2.fromOffset(0, 20), Size = UDim2.new(1, 0, 0, 22), Parent = briefing })
-local bTitulo = texto({ Text = "", Font = Enum.Font.GothamBlack, TextSize = 38, Position = UDim2.fromOffset(20, 46),
-	Size = UDim2.new(1, -40, 0, 46), Parent = briefing })
+local bTitulo = texto({ Text = "", Font = Enum.Font.GothamBlack, TextSize = 32, Position = UDim2.fromOffset(24, 48),
+	Size = UDim2.new(1, -48, 0, 76), Parent = briefing })
 local bTexto = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 18, TextColor3 = Color3.fromRGB(215, 215, 225),
-	Position = UDim2.fromOffset(40, 104), Size = UDim2.new(1, -80, 0, 96), Parent = briefing })
+	Position = UDim2.fromOffset(40, 130), Size = UDim2.new(1, -80, 0, 100), Parent = briefing })
 local bObjetivos = texto({ Text = "", Font = Enum.Font.GothamBold, TextSize = 18, TextXAlignment = Enum.TextXAlignment.Left,
-	TextYAlignment = Enum.TextYAlignment.Top, Position = UDim2.fromOffset(60, 214), Size = UDim2.new(1, -120, 0, 120),
+	TextYAlignment = Enum.TextYAlignment.Top, Position = UDim2.fromOffset(60, 240), Size = UDim2.new(1, -120, 0, 130),
 	Parent = briefing })
 local bPie = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 14,
-	TextColor3 = Color3.fromRGB(160, 160, 175), Position = UDim2.new(0, 0, 1, -110), Size = UDim2.new(1, 0, 0, 20),
+	TextColor3 = Color3.fromRGB(170, 170, 185), Position = UDim2.new(0, 30, 1, -140), Size = UDim2.new(1, -60, 0, 40),
 	Parent = briefing })
 local botonEmpezar = boton({ Text = "¡ADELANTE!", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -24),
 	Size = UDim2.fromOffset(280, 64), Parent = briefing })
@@ -168,35 +201,39 @@ local botonEmpezar = boton({ Text = "¡ADELANTE!", AnchorPoint = Vector2.new(0.5
 -- 3. PANTALLA DE JUEGO
 ---------------------------------------------------------------------------
 local hud = nuevo("Frame", { Visible = false, Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Parent = gui })
-local barra = nuevo("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 52),
+local barra = escalar(nuevo("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 14),
 	Size = UDim2.fromOffset(360, 28), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.2, Parent = hud },
-	{ esquinas(10), borde(Color3.fromRGB(60, 60, 70), 2) })
+	{ esquinas(10), borde(Color3.fromRGB(60, 60, 70), 2) }))
 local relleno = nuevo("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(80, 200, 90),
 	BorderSizePixel = 0, Parent = barra }, { esquinas(10) })
 local textoBarra = texto({ Text = "SOSPECHA 0%", TextSize = 16, Font = Enum.Font.GothamBlack, Size = UDim2.fromScale(1, 1),
 	ZIndex = 2, Parent = barra })
-local textoEstado = texto({ Text = "", TextSize = 18, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 84),
-	Size = UDim2.fromOffset(500, 24), TextStrokeTransparency = 0.4, Parent = hud })
-local textoEquipo = texto({ Text = "", TextSize = 18, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(0.5, 0),
-	Position = UDim2.new(0.5, 0, 0, 52), Size = UDim2.fromOffset(600, 26), TextStrokeTransparency = 0.4, Parent = hud })
-local textoMotivo = texto({ Text = "", TextSize = 16, Font = Enum.Font.GothamBold, AnchorPoint = Vector2.new(0.5, 0),
-	Position = UDim2.new(0.5, 0, 0, 108), Size = UDim2.fromOffset(500, 22), TextStrokeTransparency = 0.5, Parent = hud })
+local textoEstado = escalar(texto({ Text = "", TextSize = 18, AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, 0, 0, 48), Size = UDim2.fromOffset(560, 24), TextStrokeTransparency = 0.4, Parent = hud }))
+local textoEquipo = escalar(texto({ Text = "", TextSize = 18, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, 0, 0, 14), Size = UDim2.fromOffset(600, 28), TextStrokeTransparency = 0.4,
+	BackgroundColor3 = OSCURO, BackgroundTransparency = 0.35, Parent = hud }, nil))
+esquinas(10).Parent = textoEquipo
+local textoMotivo = escalar(texto({ Text = "", TextSize = 16, Font = Enum.Font.GothamBold, AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, 0, 0, 74), Size = UDim2.fromOffset(560, 22), TextStrokeTransparency = 0.5, Parent = hud }))
 local reloj = texto({ Text = "8:00", TextSize = 26, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, -24, 0, 50), Size = UDim2.fromOffset(140, 36), TextXAlignment = Enum.TextXAlignment.Right,
+	Position = UDim2.new(1, -20, 0, 12), Size = UDim2.fromOffset(140, 36), TextXAlignment = Enum.TextXAlignment.Right,
 	TextStrokeTransparency = 0.4, Parent = hud })
 
-local panelObj = nuevo("Frame", { Position = UDim2.fromOffset(20, 50), Size = UDim2.fromOffset(330, 60),
-	AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = OSCURO, BackgroundTransparency = 0.25, Parent = hud },
+-- Objetivos a la derecha (a la izquierda arriba está el chat de Roblox)
+local panelObj = escalar(nuevo("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -20, 0, 56),
+	Size = UDim2.fromOffset(320, 60), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = OSCURO,
+	BackgroundTransparency = 0.25, Parent = hud },
 	{ esquinas(12), nuevo("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12),
 		PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }),
-		nuevo("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }) })
+		nuevo("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }) }))
 
-local aviso = texto({ Text = "", TextSize = 34, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.3), Size = UDim2.fromOffset(700, 50), TextStrokeTransparency = 0.3, Parent = gui })
+local aviso = escalar(texto({ Text = "", TextSize = 28, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.3), Size = UDim2.fromOffset(820, 80), TextStrokeTransparency = 0.3, Parent = gui }))
 
-local accion = nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -110),
-	Size = UDim2.fromOffset(340, 70), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.2, Parent = hud },
-	{ esquinas(12) })
+local accion = escalar(nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 1),
+	Position = UDim2.new(0.5, 0, 1, -110), Size = UDim2.fromOffset(380, 70), BackgroundColor3 = OSCURO,
+	BackgroundTransparency = 0.2, Parent = hud }, { esquinas(12) }))
 local accionTexto = texto({ Text = "", TextSize = 20, Font = Enum.Font.GothamBlack, Position = UDim2.fromOffset(0, 8),
 	Size = UDim2.new(1, 0, 0, 26), Parent = accion })
 local accionFondo = nuevo("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -12),
@@ -210,15 +247,16 @@ local accionRelleno = nuevo("Frame", { Size = UDim2.fromScale(0, 1), BackgroundC
 ---------------------------------------------------------------------------
 local fin = nuevo("Frame", { Visible = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 	BackgroundTransparency = 0.35, Parent = gui })
-local finTitulo = texto({ Text = "", Font = Enum.Font.GothamBlack, TextSize = 72, AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.32), Size = UDim2.fromOffset(900, 90), Parent = fin })
-local finSub = texto({ Text = "", Font = Enum.Font.GothamBold, TextSize = 24, AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromOffset(800, 34), Parent = fin })
-local finDatos = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 20, AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromOffset(600, 70), TextColor3 = Color3.fromRGB(210, 210, 220),
-	Parent = fin })
-local botonVolver = boton({ Text = "VOLVER AL LOBBY", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.66),
-	Size = UDim2.fromOffset(320, 64), TextSize = 24, Parent = fin })
+local finCaja = escalar(nuevo("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromOffset(900, 420), BackgroundTransparency = 1, Parent = fin }))
+local finTitulo = texto({ Text = "", Font = Enum.Font.GothamBlack, TextSize = 60, Position = UDim2.fromOffset(0, 20),
+	Size = UDim2.new(1, 0, 0, 80), Parent = finCaja })
+local finSub = texto({ Text = "", Font = Enum.Font.GothamBold, TextSize = 22, Position = UDim2.fromOffset(40, 112),
+	Size = UDim2.new(1, -80, 0, 60), Parent = finCaja })
+local finDatos = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 19, Position = UDim2.fromOffset(60, 184),
+	Size = UDim2.new(1, -120, 0, 60), TextColor3 = Color3.fromRGB(210, 210, 220), Parent = finCaja })
+local botonVolver = boton({ Text = "VOLVER AL LOBBY", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -20),
+	Size = UDim2.fromOffset(320, 64), TextSize = 24, Parent = finCaja })
 
 ---------------------------------------------------------------------------
 -- Cámara de cine del lobby
@@ -349,6 +387,7 @@ local function mostrar(cual)
 	if cual ~= "Jugando" then
 		soltarRaton()
 	end
+	chatVisible(cual == "Jugando")
 	menu.Visible = cual == "Lobby"
 	briefing.Visible = cual == "Briefing"
 	hud.Visible = cual == "Jugando"
@@ -359,16 +398,39 @@ end
 local VERBO = { Robar = "ROBAR", Foto = "HACER FOTO", Cambiar = "CAMBIAR EL CUADRO" }
 local ICONO = { Robar = "💎", Foto = "📸", Cambiar = "🖼" }
 
+-- Marca sobre un sitio del museo: rombo + nombre + distancia, sobre fondo oscuro para que se lea
+local marcasVivas = {}
 local function marca(pos, color, etiqueta)
 	local ancla = nuevo("Part", { Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 1,
-		Size = Vector3.new(0.2, 0.2, 0.2), CFrame = CFrame.new(pos + Vector3.new(0, 3, 0)), Parent = workspace })
-	local bb = nuevo("BillboardGui", { Size = UDim2.fromOffset(120, 50), AlwaysOnTop = true, LightInfluence = 0,
-		Adornee = ancla, Parent = ancla })
-	texto({ Text = "◆", TextSize = 22, TextColor3 = color, Size = UDim2.new(1, 0, 0, 24), TextStrokeTransparency = 0.3, Parent = bb })
-	local dist = texto({ Text = etiqueta, TextSize = 14, Size = UDim2.new(1, 0, 0, 20), Position = UDim2.fromOffset(0, 24),
-		TextStrokeTransparency = 0.3, Parent = bb })
-	return ancla, dist
+		Size = Vector3.new(0.2, 0.2, 0.2), CFrame = CFrame.new(pos + Vector3.new(0, 4, 0)), Parent = workspace })
+	local bb = nuevo("BillboardGui", { Size = UDim2.fromOffset(200, 64), AlwaysOnTop = true, LightInfluence = 0,
+		MaxDistance = 400, Adornee = ancla, Parent = ancla })
+	texto({ Text = "◆", TextSize = 24, TextColor3 = color, Size = UDim2.new(1, 0, 0, 24), TextStrokeTransparency = 0.2, Parent = bb })
+	local caja = nuevo("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 26),
+		Size = UDim2.fromOffset(60, 32), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = OSCURO,
+		BackgroundTransparency = 0.2, Parent = bb }, { esquinas(8), borde(color, 1.5),
+		nuevo("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }) })
+	local etiq = texto({ Text = etiqueta, TextSize = 14, Font = Enum.Font.GothamBold, TextWrapped = false,
+		AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 32), TextColor3 = BLANCO, Parent = caja })
+	marcasVivas[ancla] = { etiq, etiqueta }
+	ancla.Destroying:Connect(function()
+		marcasVivas[ancla] = nil
+	end)
+	return ancla, etiq
 end
+
+-- La distancia de cada marca se actualiza sola
+task.spawn(function()
+	while true do
+		task.wait(0.25)
+		local root = jugador.Character and jugador.Character:FindFirstChild("HumanoidRootPart")
+		if root then
+			for ancla, m in pairs(marcasVivas) do
+				m[1].Text = ("%s  ·  %d m"):format(m[2], math.floor((ancla.Position - root.Position).Magnitude / 3.5))
+			end
+		end
+	end
+end)
 
 local function limpiarObjetivos()
 	for _, c in ipairs(panelObj:GetChildren()) do
@@ -411,7 +473,8 @@ local function prepararObjetivos(lista)
 	texto({ Text = "OBJETIVOS", TextSize = 15, Font = Enum.Font.GothamBlack, TextColor3 = ORO, LayoutOrder = 0,
 		Size = UDim2.new(1, 0, 0, 20), TextXAlignment = Enum.TextXAlignment.Left, Parent = panelObj })
 	for i, o in ipairs(lista) do
-		o.fila = texto({ Text = "", TextSize = 16, LayoutOrder = i, Size = UDim2.new(1, 0, 0, 22),
+		o.fila = texto({ Text = "", TextSize = 16, LayoutOrder = i, Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
 			TextXAlignment = Enum.TextXAlignment.Left, Parent = panelObj })
 		o.marca = marca(o.pos, ORO, o.nombre)
 		table.insert(objetivos, o)

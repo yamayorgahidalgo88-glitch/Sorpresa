@@ -20,8 +20,8 @@ return {
 	{
 		id = "Fotos",
 		titulo = "Fotos prohibidas",
-		texto = "Un falsificador necesita fotos de tres cuadros. Hacer fotos está prohibido: "
-			.. "que no te vea ningún guardia ni cámara mientras disparas.",
+		texto = "Un falsificador necesita fotos de tres cuadros (búscalos por su título: lo pone en la placa y en la marca). "
+			.. "Hacer fotos está prohibido: que no te vea ningún guardia mientras disparas.",
 		objetivos = { "Foto*3" },
 	},
 	{

@@ -218,6 +218,7 @@ return function(workspace)
 		local _, lienzo, placa = K.cuadro(museo, centro, normal, ancho, alto, K.elegir(estilos), t, K.elegir(AUTORES), colorMarco)
 		local de_pie = centro + normal * 7
 		local punto = K.punto("Cuadro", P(de_pie.X, Y, de_pie.Z), centro, id)
+		punto:SetAttribute("Titulo", t)
 		if placa then -- punto para acercarse a leer la placa
 			local pp = placa.CFrame.Position
 			local lectura = pp + normal * 3.5
@@ -636,7 +637,7 @@ return function(workspace)
 	-- Objetivos de foto, rutas de guardias y cámaras extra
 	---------------------------------------------------------------------------
 	for i, p in ipairs(cuadrosFoto) do
-		K.objetivo("Foto" .. i, "Cuadro de la sala " .. p:GetAttribute("Sala"), "Foto", 2, p.CFrame.Position, p:GetAttribute("Sala"))
+		K.objetivo("Foto" .. i, "«" .. p:GetAttribute("Titulo") .. "»", "Foto", 2, p.CFrame.Position, p:GetAttribute("Sala"))
 	end
 
 	local function R(nombre, lista)
