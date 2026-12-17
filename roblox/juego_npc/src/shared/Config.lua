@@ -25,6 +25,15 @@ Config.TIEMPO_PERDER_RASTRO = 6
 Config.DISTANCIA_SEGUIR = 14 -- un guardia que sospecha te sigue a esta distancia (no se te echa encima)
 Config.DISTANCIA_OBSERVAR = 20 -- a quién puede ponerse a observar un guardia
 
+-- Partida por equipos (ladrones contra guardias, todos jugadores)
+Config.CUENTA_ATRAS = 15 -- segundos en el lobby desde que alguien pulsa JUGAR
+Config.TIEMPO_BRIEFING = 12 -- segundos para leer tu papel antes de empezar
+Config.DETENCIONES = 3 -- detenciones de cada guardia; detener a un inocente gasta una
+Config.DISTANCIA_DETENER = 7
+Config.TIEMPO_PANICO = 15 -- lo que dura el pánico tras detener a un inocente
+Config.TIEMPO_LIBERAR = 5 -- lo que tarda un ladrón en abrir la celda (mantener E)
+Config.DISTANCIA_CELDA = 7
+
 -- Partida
 Config.TIEMPO_PARTIDA = 480 -- segundos (8 minutos)
 Config.DISTANCIA_ACCION = 7 -- lo cerca que tienes que estar de un objetivo para usarlo

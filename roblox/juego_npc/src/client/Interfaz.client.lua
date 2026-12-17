@@ -87,7 +87,7 @@ nuevo("Frame", { Size = UDim2.fromScale(0.62, 1), BackgroundColor3 = Color3.new(
 texto({ Text = Config.NOMBRE_JUEGO, Font = Enum.Font.GothamBlack, TextSize = 84, TextXAlignment = Enum.TextXAlignment.Left,
 	Position = UDim2.new(0.06, 0, 0.14, 0), Size = UDim2.new(0.5, 0, 0, 90), TextColor3 = BLANCO, Parent = menu },
 	nil)
-texto({ Text = "Hazte pasar por un NPC. Cumple la misión. Que no te pillen.", TextSize = 22,
+texto({ Text = "Ladrones disfrazados de visitantes contra guardias. ¿Quién es quién?", TextSize = 22,
 	TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.new(0.06, 4, 0.14, 96), Size = UDim2.new(0.45, 0, 0, 30),
 	TextColor3 = Color3.fromRGB(220, 220, 230), Font = Enum.Font.Gotham, Parent = menu })
 nuevo("Frame", { Position = UDim2.new(0.06, 4, 0.14, 136), Size = UDim2.fromOffset(120, 4), BackgroundColor3 = ORO,
@@ -95,6 +95,9 @@ nuevo("Frame", { Position = UDim2.new(0.06, 4, 0.14, 136), Size = UDim2.fromOffs
 
 local botonJugar = boton({ Text = "▶  JUGAR", Position = UDim2.new(0.06, 0, 0.42, 0), Size = UDim2.fromOffset(330, 78),
 	Parent = menu })
+local estadoSala = texto({ Text = "Pulsa JUGAR. La partida empieza cuando se apunte la gente (2 a 8 jugadores).",
+	TextSize = 16, Font = Enum.Font.Gotham, TextColor3 = Color3.fromRGB(220, 220, 230), TextXAlignment = Enum.TextXAlignment.Left,
+	Position = UDim2.new(0.06, 0, 0.42, 156), Size = UDim2.fromOffset(520, 44), Parent = menu })
 local botonComo = boton({ Text = "CÓMO SE JUEGA", Position = UDim2.new(0.06, 0, 0.42, 92), Size = UDim2.fromOffset(330, 52),
 	TextSize = 20, BackgroundColor3 = Color3.fromRGB(40, 44, 60), TextColor3 = BLANCO, Parent = menu })
 
@@ -122,17 +125,19 @@ for i, e in ipairs(ESCENARIOS) do
 end
 
 local panelComo = nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromOffset(660, 500), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.05, Parent = gui },
+	Size = UDim2.fromOffset(700, 540), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.05, Parent = gui },
 	{ esquinas(18), borde(ORO, 2) })
 texto({ Text = "CÓMO SE JUEGA", Font = Enum.Font.GothamBlack, TextSize = 30, TextColor3 = ORO, Position = UDim2.fromOffset(0, 18),
 	Size = UDim2.new(1, 0, 0, 36), Parent = panelComo })
-texto({ Text = "• Eres un visitante NPC más. Tu verdadero reto: que nadie note que NO eres un NPC.\n\n"
-	.. "• Los NPCs andan tranquilos, miran cuadros, leen placas y se sientan. Si un guardia te ve correr, saltar, "
-	.. "hacer eses, quedarte plantado, mirarle fijamente o pasar de las obras, tu SOSPECHA sube.\n\n"
-	.. "• Los guardias se paran a observar a la gente. Si te observa a ti, cualquier fallo cuenta el doble.\n\n"
-	.. "• Si sospecha (?) te sigue con la mirada y de sala en sala, y avisa por radio a los demás. Actúa como un NPC hasta que pierda el interés. Al 100 % (!) te persigue.\n\n"
-	.. "• Robar o hacer el cambiazo delante de un guardia te delata AL INSTANTE. Y si un guardia ve el hueco, el museo entra en ALERTA: date prisa en escapar.\n\n"
-	.. "Ratón o flechas ←→: cámara 360°  ·  Rueda: zoom  ·  E: acción / sentarte / levantarte  ·  Shift: correr (te delata)  ·  1-2 gestos",
+texto({ Text = "Dos equipos. Al empezar te toca un papel al azar.\n\n"
+	.. "🕵 LADRONES: pareces un visitante más entre decenas de NPCs. Cumplid la misión (robar, fotos, cambiazo) y que uno escape "
+	.. "por la entrada. Los NPCs andan tranquilos, miran obras, leen placas y se sientan: si corres, saltas o haces cosas raras, "
+	.. "los guardias te descubrirán. Si detienen a un compañero, abrid la celda de Seguridad (mantener E en la reja).\n\n"
+	.. "👮 GUARDIAS: descubrid a los ladrones entre los visitantes y detenedlos (E o clic). Solo tenéis "
+	.. Config.DETENCIONES .. " detenciones cada uno: si detenéis a un inocente, cunde el PÁNICO y todos corren. "
+	.. "Ganáis si todos los ladrones acaban en la celda o se acaba el tiempo. Usad el chat de equipo como radio.\n\n"
+	.. "Solo en el servidor = modo práctica contra guardias IA.\n\n"
+	.. "Ratón o flechas ←→: cámara  ·  E: acción / sentarte / detener  ·  Shift: correr  ·  1-2 gestos",
 	TextSize = 17, Font = Enum.Font.Gotham, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
 	Position = UDim2.fromOffset(30, 70), Size = UDim2.new(1, -60, 1, -150), Parent = panelComo })
 local cerrarComo = boton({ Text = "ENTENDIDO", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18),
@@ -144,8 +149,8 @@ local cerrarComo = boton({ Text = "ENTENDIDO", AnchorPoint = Vector2.new(0.5, 1)
 local briefing = nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 	Size = UDim2.fromOffset(600, 470), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.04, Parent = gui },
 	{ esquinas(18), borde(ORO, 2) })
-texto({ Text = "TU MISIÓN", Font = Enum.Font.GothamBlack, TextSize = 16, TextColor3 = ORO, Position = UDim2.fromOffset(0, 22),
-	Size = UDim2.new(1, 0, 0, 20), Parent = briefing })
+local bRol = texto({ Text = "TU MISIÓN", Font = Enum.Font.GothamBlack, TextSize = 18, TextColor3 = ORO,
+	Position = UDim2.fromOffset(0, 20), Size = UDim2.new(1, 0, 0, 22), Parent = briefing })
 local bTitulo = texto({ Text = "", Font = Enum.Font.GothamBlack, TextSize = 38, Position = UDim2.fromOffset(20, 46),
 	Size = UDim2.new(1, -40, 0, 46), Parent = briefing })
 local bTexto = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 18, TextColor3 = Color3.fromRGB(215, 215, 225),
@@ -153,7 +158,7 @@ local bTexto = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 18, TextCo
 local bObjetivos = texto({ Text = "", Font = Enum.Font.GothamBold, TextSize = 18, TextXAlignment = Enum.TextXAlignment.Left,
 	TextYAlignment = Enum.TextYAlignment.Top, Position = UDim2.fromOffset(60, 214), Size = UDim2.new(1, -120, 0, 120),
 	Parent = briefing })
-texto({ Text = "Lo importante: parecer un NPC. Mira obras, lee placas, siéntate (E). Nunca robes si un guardia mira.", Font = Enum.Font.Gotham, TextSize = 14,
+local bPie = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 14,
 	TextColor3 = Color3.fromRGB(160, 160, 175), Position = UDim2.new(0, 0, 1, -110), Size = UDim2.new(1, 0, 0, 20),
 	Parent = briefing })
 local botonEmpezar = boton({ Text = "¡ADELANTE!", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -24),
@@ -172,6 +177,8 @@ local textoBarra = texto({ Text = "SOSPECHA 0%", TextSize = 16, Font = Enum.Font
 	ZIndex = 2, Parent = barra })
 local textoEstado = texto({ Text = "", TextSize = 18, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 84),
 	Size = UDim2.fromOffset(500, 24), TextStrokeTransparency = 0.4, Parent = hud })
+local textoEquipo = texto({ Text = "", TextSize = 18, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, 0, 0, 52), Size = UDim2.fromOffset(600, 26), TextStrokeTransparency = 0.4, Parent = hud })
 local textoMotivo = texto({ Text = "", TextSize = 16, Font = Enum.Font.GothamBold, AnchorPoint = Vector2.new(0.5, 0),
 	Position = UDim2.new(0.5, 0, 0, 108), Size = UDim2.fromOffset(500, 22), TextStrokeTransparency = 0.5, Parent = hud })
 local reloj = texto({ Text = "8:00", TextSize = 26, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(1, 0),
@@ -330,6 +337,10 @@ end)
 -- Estado de la partida en el cliente
 ---------------------------------------------------------------------------
 local estado = "Lobby"
+local miRol, miModo = nil, "Solo"
+local enCelda = false
+local celdaPos = nil
+local marcasHueco = {}
 local objetivos = {} -- { id, nombre, accion, pos, hecho, fila, marca }
 local salidaPos = nil
 local marcaSalida = nil
@@ -429,27 +440,82 @@ end
 Remotos.Evento.OnClientEvent:Connect(function(e)
 	if e.tipo == "Lobby" then
 		estado = "Lobby"
+		miRol, enCelda = nil, false
 		limpiarObjetivos()
+		for _, m in ipairs(marcasHueco) do
+			m:Destroy()
+		end
+		marcasHueco = {}
+		botonJugar.Text = "▶  JUGAR"
+		estadoSala.Text = "Pulsa JUGAR. La partida empieza cuando se apunte la gente (2 a 8 jugadores)."
 		mostrar("Lobby")
 		camaraCine()
+	elseif e.tipo == "Sala" then
+		estadoSala.Text = ("⏳ La partida empieza en %d s  ·  %d apuntado%s"):format(e.quedan, e.apuntados,
+			e.apuntados == 1 and "" or "s")
 	elseif e.tipo == "Mision" then
 		estado = "Briefing"
-		bTitulo.Text = e.titulo
-		bTexto.Text = e.texto
+		miRol, miModo = e.rol, e.modo
 		local lineas = {}
 		for _, o in ipairs(e.objetivos) do
 			table.insert(lineas, ICONO[o.accion] .. "  " .. VERBO[o.accion]:lower():gsub("^%l", string.upper) .. ": " .. o.nombre)
 		end
-		table.insert(lineas, "🚪  Escapar por la puerta principal")
+		if e.rol == "Guardia" then
+			bRol.Text, bRol.TextColor3 = "👮  ERES GUARDIA", Color3.fromRGB(120, 170, 255)
+			bTitulo.Text = ("Hay %d ladrón%s entre los visitantes"):format(e.ladrones, e.ladrones == 1 and "" or "es")
+			bTexto.Text = "Vigila, sigue a quien te parezca raro y detenlo con E o clic. Tienes " .. e.cargas
+				.. " detenciones: si detienes a un inocente, perderás una y cundirá el pánico. Esto es lo que vienen a por:"
+			bPie.Text = "Ganas si todos los ladrones acaban en la celda o se acaba el tiempo. Chat de equipo = radio."
+		else
+			bRol.Text, bRol.TextColor3 = "🕵  ERES LADRÓN", ORO
+			bTitulo.Text = e.titulo
+			bTexto.Text = e.texto .. (e.modo == "Equipos" and ("\n%d guardia%s (jugadores) te buscan."):format(e.guardias,
+				e.guardias == 1 and "" or "s") or "")
+			table.insert(lineas, "🚪  Escapar por la puerta principal")
+			bPie.Text = "Pórtate como un NPC: anda tranquilo, mira obras, lee placas, siéntate (E). Que no te vean robar."
+		end
 		bObjetivos.Text = table.concat(lineas, "\n")
+		botonEmpezar.Text = e.modo == "Solo" and "¡ADELANTE!" or "¡LISTO!"
 		mostrar("Briefing")
+		if e.segundos and e.segundos > 0 then
+			task.spawn(function()
+				for t = e.segundos, 1, -1 do
+					if estado ~= "Briefing" then
+						break
+					end
+					botonEmpezar.Text = ("¡LISTO!  (%d)"):format(t)
+					task.wait(1)
+				end
+			end)
+		end
 	elseif e.tipo == "Inicio" then
 		estado = "Jugando"
-		salidaPos = e.salida
+		miRol, miModo = e.rol, e.modo
+		enCelda = false
+		salidaPos = e.rol == "Ladron" and e.salida or nil
+		celdaPos = e.celda
 		prepararObjetivos(e.objetivos)
+		barra.Visible = e.modo == "Solo"
+		textoEstado.Visible = e.modo == "Solo"
+		textoMotivo.Visible = e.modo == "Solo"
+		textoEquipo.Visible = e.modo == "Equipos"
 		mostrar("Jugando")
 		camaraJuego()
-		avisar("Eres un NPC más... que no se note", ORO)
+		if e.rol == "Guardia" then
+			avisar("Encuentra a los ladrones... sin detener inocentes", Color3.fromRGB(120, 170, 255))
+		else
+			avisar("Eres un visitante más... que no se note", ORO)
+		end
+	elseif e.tipo == "Atrapado" then
+		enCelda = true
+		avisar("🚨 ¡Te han detenido! Espera a que un compañero abra la celda", Color3.fromRGB(255, 90, 80))
+	elseif e.tipo == "Liberado" then
+		enCelda = false
+		avisar("🔓 ¡Libre! Vuelve a mezclarte con la gente", ORO)
+	elseif e.tipo == "Hueco" then
+		avisar(e.texto, Color3.fromRGB(255, 120, 100))
+		local m = marca(e.pos, Color3.fromRGB(255, 70, 60), "ROBO")
+		table.insert(marcasHueco, m)
 	elseif e.tipo == "Progreso" then
 		accionRelleno.Size = UDim2.fromScale(e.valor, 1)
 	elseif e.tipo == "Objetivo" then
@@ -466,14 +532,18 @@ Remotos.Evento.OnClientEvent:Connect(function(e)
 	elseif e.tipo == "Fin" then
 		estado = "Fin"
 		limpiarObjetivos()
-		finTitulo.Text = e.gano and "¡MISIÓN CUMPLIDA!" or "¡TE HAN PILLADO!"
 		finTitulo.TextColor3 = e.gano and Color3.fromRGB(120, 230, 140) or Color3.fromRGB(255, 90, 80)
-		if not e.gano and e.motivo == "Se acabó el tiempo" then
-			finTitulo.Text = "¡SE ACABÓ EL TIEMPO!"
+		if e.modo == "Solo" then
+			finTitulo.Text = e.gano and "¡MISIÓN CUMPLIDA!" or (e.motivo == "Se acabó el tiempo" and "¡SE ACABÓ EL TIEMPO!"
+				or "¡TE HAN PILLADO!")
+			finSub.Text = e.gano and "Nadie sospechó nada... o casi." or (e.motivo or "")
+			finDatos.Text = ("Tiempo: %d:%02d   ·   Sospecha máxima: %d%%   ·   Objetivos: %d/%d"):format(
+				e.tiempo // 60, e.tiempo % 60, e.sospechaMax, e.hechos, e.total)
+		else
+			finTitulo.Text = e.ganador == "Ladrones" and "¡GANAN LOS LADRONES!" or "¡GANAN LOS GUARDIAS!"
+			finSub.Text = (e.gano and "Tu equipo gana · " or "Tu equipo pierde · ") .. (e.motivo or "")
+			finDatos.Text = ("Tiempo: %d:%02d   ·   Objetivos: %d/%d"):format(e.tiempo // 60, e.tiempo % 60, e.hechos, e.total)
 		end
-		finSub.Text = e.gano and "Nadie sospechó nada... o casi." or (e.motivo or "")
-		finDatos.Text = ("Tiempo: %d:%02d   ·   Sospecha máxima: %d%%   ·   Objetivos: %d/%d"):format(
-			e.tiempo // 60, e.tiempo % 60, e.sospechaMax, e.hechos, e.total)
 		mostrar("Fin")
 	end
 end)
@@ -481,6 +551,7 @@ end)
 botonJugar.MouseButton1Click:Connect(function()
 	if estado == "Lobby" then
 		Remotos.Jugar:FireServer("Museo")
+		botonJugar.Text = "✓  APUNTADO"
 	end
 end)
 botonComo.MouseButton1Click:Connect(function()
@@ -492,6 +563,9 @@ end)
 botonEmpezar.MouseButton1Click:Connect(function()
 	if estado == "Briefing" then
 		Remotos.Empezar:FireServer()
+		if miModo ~= "Solo" then
+			bPie.Text = "Esperando al resto..."
+		end
 	end
 end)
 botonVolver.MouseButton1Click:Connect(function()
@@ -534,7 +608,24 @@ local function pintarMotivo()
 end
 jugador:GetAttributeChangedSignal("Motivo"):Connect(pintarMotivo)
 jugador:GetAttributeChangedSignal("Estado"):Connect(pintarMotivo)
+local function pintarEquipo()
+	local libres, total = jugador:GetAttribute("Libres") or 0, jugador:GetAttribute("Ladrones") or 0
+	if miRol == "Guardia" then
+		textoEquipo.Text = ("👮 Detenciones: %d   ·   Ladrones sueltos: %d/%d"):format(jugador:GetAttribute("Cargas") or 0,
+			libres, total)
+		textoEquipo.TextColor3 = Color3.fromRGB(150, 190, 255)
+	elseif enCelda then
+		textoEquipo.Text = "🚨 EN LA CELDA · un compañero puede abrirla desde fuera (E)"
+		textoEquipo.TextColor3 = Color3.fromRGB(255, 110, 100)
+	else
+		textoEquipo.Text = ("🕵 Ladrones libres: %d/%d"):format(libres, total)
+		textoEquipo.TextColor3 = ORO
+	end
+end
+jugador:GetAttributeChangedSignal("Libres"):Connect(pintarEquipo)
+jugador:GetAttributeChangedSignal("Cargas"):Connect(pintarEquipo)
 jugador:GetAttributeChangedSignal("Restante"):Connect(function()
+	pintarEquipo()
 	local r = jugador:GetAttribute("Restante") or 0
 	reloj.Text = ("⏱ %d:%02d"):format(r // 60, r % 60)
 	reloj.TextColor3 = r <= 60 and Color3.fromRGB(255, 100, 90) or BLANCO
@@ -571,6 +662,31 @@ if jugador.Character then
 	task.spawn(vigilarSentado, jugador.Character)
 end
 
+-- Guardias: ¿hay alguien delante a quien detener?
+local function alguienDelante(root)
+	local function cerca(otro)
+		local h = otro.Position - root.Position
+		local plano = Vector3.new(h.X, 0, h.Z)
+		return h.Magnitude < Config.DISTANCIA_DETENER and (h.Magnitude < 2.5 or root.CFrame.LookVector:Dot(plano.Unit) > 0.3)
+	end
+	local npcs = workspace:FindFirstChild("NPCs")
+	if npcs then
+		for _, m in ipairs(npcs:GetChildren()) do
+			local r = m:FindFirstChild("HumanoidRootPart")
+			if r and cerca(r) then
+				return true
+			end
+		end
+	end
+	for _, p in ipairs(Players:GetPlayers()) do
+		local r = p ~= jugador and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+		if r and p:GetAttribute("Rol") == "Ladron" and cerca(r) then
+			return true
+		end
+	end
+	return false
+end
+
 -- Aviso de acción y distancia a las marcas
 RunService.RenderStepped:Connect(function()
 	if estado ~= "Jugando" then
@@ -583,6 +699,17 @@ RunService.RenderStepped:Connect(function()
 		return
 	end
 	local hum = char:FindFirstChildOfClass("Humanoid")
+	if enCelda then
+		accion.Visible = false
+		return
+	end
+	if miRol == "Guardia" then
+		local alguien = alguienDelante(root)
+		accion.Visible = alguien
+		accionFondo.Visible = false
+		accionTexto.Text = "[E] o clic: DETENER"
+		return
+	end
 	-- Sentado: moverte te levanta
 	if hum and hum.Sit then
 		if hum.MoveDirection.Magnitude > 0.5 and os.clock() - sentadoDesde > 0.6 and os.clock() - ultimoLevantar > 0.5 then
@@ -604,6 +731,13 @@ RunService.RenderStepped:Connect(function()
 		accion.Visible = true
 		accionFondo.Visible = true
 		accionTexto.Text = "Mantén  [E]  para " .. VERBO[cerca.accion]
+		return
+	end
+	local libres, total = jugador:GetAttribute("Libres") or 0, jugador:GetAttribute("Ladrones") or 0
+	if miModo == "Equipos" and celdaPos and libres < total and (celdaPos - root.Position).Magnitude <= Config.DISTANCIA_CELDA then
+		accion.Visible = true
+		accionFondo.Visible = true
+		accionTexto.Text = "Mantén  [E]  para ABRIR LA CELDA"
 		return
 	end
 	local asiento = asientoCerca(root.Position)
@@ -632,12 +766,22 @@ end, true, Enum.KeyCode.LeftShift, Enum.KeyCode.ButtonL3)
 ContextActionService:SetTitle("Correr", "Correr")
 
 ContextActionService:BindAction("Accion", function(_, st)
-	if estado == "Jugando" then
+	if estado == "Jugando" and miRol == "Guardia" then
+		if st == Enum.UserInputState.Begin then
+			Remotos.Detener:FireServer()
+		end
+	elseif estado == "Jugando" then
 		Remotos.Accion:FireServer(st == Enum.UserInputState.Begin)
 	end
 	return Enum.ContextActionResult.Sink
 end, true, Enum.KeyCode.E, Enum.KeyCode.ButtonX)
 ContextActionService:SetTitle("Accion", "E")
+
+UserInputService.InputBegan:Connect(function(input, procesado)
+	if not procesado and input.UserInputType == Enum.UserInputType.MouseButton1 and estado == "Jugando" and miRol == "Guardia" then
+		Remotos.Detener:FireServer()
+	end
+end)
 
 local pistas = {}
 jugador.CharacterAdded:Connect(function()

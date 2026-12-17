@@ -1,19 +1,36 @@
--- Partidas: lobby, misión, medidor de sospecha, acciones (robar/foto/cambiar), victoria y derrota.
+-- Partidas: lobby compartido, reparto de papeles (ladrones / guardias), misión, detenciones, celda y final.
+-- Con 2 o más jugadores: ladrones contra guardias, todos personas.
+-- Con 1 jugador: modo práctica contra guardias IA (con barra de sospecha).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Teams = game:GetService("Teams")
 local Compartido = ReplicatedStorage:WaitForChild("Compartido")
 local Config = require(Compartido:WaitForChild("Config"))
 local Misiones = require(Compartido:WaitForChild("Misiones"))
 local Mapa = require(script.Parent.Mapa)
 local Personajes = require(script.Parent.Personajes)
 local Guardias = require(script.Parent.Guardias)
-local Movimiento = require(script.Parent.Movimiento)
 local NPCs = require(script.Parent.NPCs)
+local Movimiento = require(script.Parent.Movimiento)
+local Sospecha = require(script.Parent.Sospecha)
 
-local S = Config.SOSPECHA
 local Partidas = {}
-local datos = {} -- [player] = { estado, sospecha, ... }
+local datos = {} -- [player] = { estado = Lobby|Apuntado|Briefing|Jugando|Atrapado|Fin, rol = Ladron|Guardia, ... }
 local rng = Random.new()
+
+local ronda = nil -- la partida en marcha (una por servidor)
+local cuentaHasta = nil -- cuenta atrás del lobby
+
+-- Equipos (sirven también para el chat de equipo: la "radio")
+local function equipo(nombre, color)
+	local t = Teams:FindFirstChild(nombre) or Instance.new("Team")
+	t.Name = nombre
+	t.TeamColor = BrickColor.new(color)
+	t.AutoAssignable = false
+	t.Parent = Teams
+	return t
+end
+local EQUIPO = { Ladron = equipo("Ladrones", "Bright red"), Guardia = equipo("Guardias", "Bright blue") }
 
 -- Remotos ------------------------------------------------------------------
 local remotos = Instance.new("Folder")
@@ -30,12 +47,33 @@ local Empezar = remoto("Empezar")
 local Accion = remoto("Accion")
 local Volver = remoto("Volver")
 local Levantarse = remoto("Levantarse")
+local Detener = remoto("Detener")
 remotos.Parent = ReplicatedStorage
 
 local function enviar(player, tabla)
 	if player.Parent then
 		Evento:FireClient(player, tabla)
 	end
+end
+
+local function aTodos(tabla, filtro)
+	for player, d in pairs(datos) do
+		if not filtro or filtro(d) then
+			enviar(player, tabla)
+		end
+	end
+end
+
+local function participantes()
+	local t = {}
+	if ronda then
+		for player in pairs(ronda.jugadores) do
+			if datos[player] and player.Parent then
+				table.insert(t, player)
+			end
+		end
+	end
+	return t
 end
 
 -- Piezas robadas: se esconden durante la partida y vuelven al terminar ------
@@ -94,9 +132,12 @@ local function aLobby(player)
 	if not d then
 		return
 	end
-	d.estado = "Lobby"
-	d.sospecha, d.mision, d.objetivos = 0, nil, nil
+	d.estado, d.rol = "Lobby", nil
+	d.sospecha, d.objetivos = 0, nil
 	Guardias.soltar(player)
+	player.Team = nil
+	player.Neutral = true
+	player:SetAttribute("Rol", "")
 	player:SetAttribute("Sospecha", 0)
 	player:SetAttribute("Estado", "Oculto")
 	player:SetAttribute("Motivo", "")
@@ -177,53 +218,215 @@ local function paraCliente(objetivos)
 	return t
 end
 
-Jugar.OnServerEvent:Connect(function(player, _mapa)
+local function todosHechos()
+	for _, o in ipairs(ronda.objetivos) do
+		if not o.hecho then
+			return false
+		end
+	end
+	return true
+end
+
+local function contar()
+	local ladrones, libres, guardias = 0, 0, 0
+	for _, player in ipairs(participantes()) do
+		local d = datos[player]
+		if d.rol == "Ladron" then
+			ladrones += 1
+			if d.estado == "Jugando" then
+				libres += 1
+			end
+		elseif d.rol == "Guardia" then
+			guardias += 1
+		end
+	end
+	return ladrones, libres, guardias
+end
+
+-- Reparto de papeles y briefing -----------------------------------------------
+local function empezarRonda()
+	cuentaHasta = nil
+	local lista = {}
+	for player, d in pairs(datos) do
+		if d.estado == "Apuntado" and player.Parent then
+			table.insert(lista, player)
+		end
+	end
+	if #lista == 0 then
+		return
+	end
+	-- Barajar
+	for i = #lista, 2, -1 do
+		local j = rng:NextInteger(1, i)
+		lista[i], lista[j] = lista[j], lista[i]
+	end
+	local modo = #lista == 1 and "Solo" or "Equipos"
+	local numGuardias = 0
+	if modo == "Equipos" then
+		numGuardias = #lista <= 3 and 1 or (#lista <= 6 and 2 or 3)
+	end
+	local mision = Misiones[rng:NextInteger(1, #Misiones)]
+	ronda = {
+		modo = modo, mision = mision, objetivos = prepararObjetivos(mision), jugadores = {}, huecos = {},
+		estado = "Briefing", briefingHasta = os.clock() + (modo == "Solo" and 9999 or Config.TIEMPO_BRIEFING),
+	}
+	restaurarTodo()
+	local numLadrones = #lista - numGuardias
+	for i, player in ipairs(lista) do
+		local d = datos[player]
+		ronda.jugadores[player] = true
+		d.rol = i <= numGuardias and "Guardia" or "Ladron"
+		d.estado = "Briefing"
+		d.listo = false
+		d.objetivos = ronda.objetivos
+		d.cargas = Config.DETENCIONES
+		player.Neutral = false
+		player.Team = EQUIPO[d.rol]
+		player:SetAttribute("Rol", d.rol)
+		enviar(player, { tipo = "Mision", rol = d.rol, modo = modo, titulo = mision.titulo, texto = mision.texto,
+			objetivos = paraCliente(ronda.objetivos), ladrones = numLadrones, guardias = numGuardias,
+			cargas = Config.DETENCIONES, segundos = modo == "Solo" and 0 or Config.TIEMPO_BRIEFING })
+	end
+end
+
+local function puntoAlAzar()
+	for _ = 1, 20 do
+		local p = Mapa.puntos[rng:NextInteger(1, #Mapa.puntos)]
+		if not p.asiento and p.sala ~= "Seguridad" then
+			return p
+		end
+	end
+	return Mapa.puntos[1]
+end
+
+local function comenzar()
+	ronda.estado = "Jugando"
+	ronda.inicio = os.clock()
+	Guardias.activar(ronda.modo == "Solo")
+	local entrada = Mapa.marcador("EntradaMuseo").CFrame
+	local spawnG = Mapa.marcador("SpawnGuardias").CFrame
+	for _, player in ipairs(participantes()) do
+		local d = datos[player]
+		local char = player.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		if not hum or not root then
+			continue
+		end
+		d.estado = "Jugando"
+		d.accionando, d.accionObjetivo, d.liberando = false, nil, 0
+		hum.WalkSpeed = Config.VELOCIDAD_ANDAR
+		if d.rol == "Guardia" then
+			Personajes.quitarComplementos(char)
+			pcall(function()
+				hum:ApplyDescription(Personajes.aspectoGuardia())
+			end)
+			Personajes.vestirGuardia(char)
+			char:PivotTo(spawnG * CFrame.new(rng:NextNumber(-6, 6), 0, rng:NextNumber(-3, 3)))
+		elseif ronda.modo == "Solo" then
+			Sospecha.reiniciar(d)
+			char:PivotTo(entrada * CFrame.new(rng:NextNumber(-4, 4), 0, 0))
+		else
+			-- Cada ladrón aparece en un sitio distinto, mirando una obra como un visitante más
+			local p = puntoAlAzar()
+			char:PivotTo(CFrame.lookAt(p.pos + Vector3.new(0, 3, 0), Vector3.new(p.mirar.X, p.pos.Y + 3, p.mirar.Z)))
+		end
+		root.Anchored = false
+		enviar(player, { tipo = "Inicio", rol = d.rol, modo = ronda.modo, objetivos = paraCliente(ronda.objetivos),
+			tiempo = Config.TIEMPO_PARTIDA, salida = Mapa.marcador("Salida").Position,
+			celda = Mapa.marcador("SalidaCelda").Position, cargas = d.cargas })
+	end
+end
+
+-- Final -------------------------------------------------------------------------
+local function terminarRonda(ganador, motivo)
+	if not ronda or ronda.estado == "Fin" then
+		return
+	end
+	ronda.estado = "Fin"
+	local hechos = 0
+	for _, o in ipairs(ronda.objetivos) do
+		if o.hecho then
+			hechos += 1
+		end
+	end
+	for _, player in ipairs(participantes()) do
+		local d = datos[player]
+		d.estado = "Fin"
+		d.accionando = false
+		Guardias.soltar(player)
+		local char = player.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		if root then
+			root.Anchored = true
+		end
+		local gano = (ganador == "Ladrones" and d.rol == "Ladron") or (ganador == "Guardias" and d.rol == "Guardia")
+		enviar(player, { tipo = "Fin", modo = ronda.modo, ganador = ganador, gano = gano, motivo = motivo, rol = d.rol,
+			tiempo = math.floor(os.clock() - (ronda.inicio or os.clock())), sospechaMax = math.floor(d.sospechaMax or 0),
+			hechos = hechos, total = #ronda.objetivos })
+	end
+	Guardias.activar(false)
+	NPCs.panicoHasta = 0
+	task.delay(2, function()
+		restaurarTodo()
+		ronda = nil
+	end)
+end
+
+Guardias.alCapturar = function(player)
+	terminarRonda("Guardias", "¡Te ha pillado un guardia!")
+end
+Guardias.alAvisar = function(player, texto)
+	enviar(player, { tipo = "Aviso", texto = texto })
+end
+
+-- Lobby: apuntarse y empezar ------------------------------------------------------
+Jugar.OnServerEvent:Connect(function(player)
 	local d = datos[player]
 	if not d or d.estado ~= "Lobby" then
 		return
 	end
-	local mision = Misiones[rng:NextInteger(1, #Misiones)]
-	d.estado = "Briefing"
-	d.mision = mision
-	d.objetivos = prepararObjetivos(mision)
-	enviar(player, { tipo = "Mision", titulo = mision.titulo, texto = mision.texto, objetivos = paraCliente(d.objetivos) })
+	if ronda then
+		enviar(player, { tipo = "Aviso", texto = "Hay una partida en marcha. Entrarás en la siguiente." })
+		return
+	end
+	d.estado = "Apuntado"
+	if #Players:GetPlayers() == 1 then
+		empezarRonda() -- solo hay una persona en el servidor: modo práctica sin esperar
+	elseif not cuentaHasta then
+		cuentaHasta = os.clock() + Config.CUENTA_ATRAS
+	end
 end)
 
 Empezar.OnServerEvent:Connect(function(player)
 	local d = datos[player]
-	local char = player.Character
-	local root = char and char:FindFirstChild("HumanoidRootPart")
-	if not d or d.estado ~= "Briefing" or not root then
+	if not d or d.estado ~= "Briefing" or not ronda then
 		return
 	end
-	restaurarTodo()
-	d.estado = "Jugando"
-	d.sospecha, d.sospechaMax = 0, 0
-	d.inicio = os.clock()
-	d.accionando, d.accionObjetivo = false, nil
-	d.quietoDesde, d.ultimoInteres, d.mirandoGuardia = os.clock(), os.clock(), 0
-	d.giros, d.dirAnterior = {}, nil
-	d.huecos, d.radioHasta = {}, 0
-	Guardias.alerta = false
-	local entrada = Mapa.marcador("EntradaMuseo").CFrame
-	char:PivotTo(entrada * CFrame.new(rng:NextNumber(-4, 4), 0, 0))
-	root.Anchored = false
-	enviar(player, { tipo = "Inicio", objetivos = paraCliente(d.objetivos), tiempo = Config.TIEMPO_PARTIDA,
-		salida = Mapa.marcador("Salida").Position })
+	d.listo = true
+	local todos = true
+	for _, p in ipairs(participantes()) do
+		if not datos[p].listo then
+			todos = false
+		end
+	end
+	if todos then
+		ronda.briefingHasta = os.clock()
+	end
 end)
 
 Volver.OnServerEvent:Connect(function(player)
 	local d = datos[player]
-	if d and (d.estado == "Fin" or d.estado == "Briefing") then
-		if d.estado == "Fin" then
-			player:LoadCharacter() -- nuevo disfraz y vuelta al lobby
-		else
-			aLobby(player)
+	if d and d.estado == "Fin" then
+		if ronda then
+			ronda.jugadores[player] = nil
 		end
+		player.Team = nil
+		player:LoadCharacter() -- nuevo disfraz y vuelta al lobby
 	end
 end)
 
--- E: acción de la misión, sentarse o levantarse (según lo que tengas cerca)
+-- Ladrones: E = acción de la misión, abrir la celda, sentarse o levantarse -----------
 local function asientoLibreCerca(pos)
 	local mejor, dmin = nil, Config.DISTANCIA_ASIENTO
 	for _, p in ipairs(Mapa.puntos) do
@@ -237,11 +440,32 @@ local function asientoLibreCerca(pos)
 	return mejor
 end
 
-local objetivoCercano -- se define más abajo
+local function objetivoCercano(pos)
+	for _, o in ipairs(ronda.objetivos) do
+		if not o.hecho and (o.pos - pos).Magnitude <= Config.DISTANCIA_ACCION then
+			return o
+		end
+	end
+	return nil
+end
+
+local function hayAtrapados()
+	for _, player in ipairs(participantes()) do
+		if datos[player].estado == "Atrapado" then
+			return true
+		end
+	end
+	return false
+end
+
+local function juntoACelda(pos)
+	local salida = Mapa.marcador("SalidaCelda").Position
+	return (salida - pos).Magnitude <= Config.DISTANCIA_CELDA
+end
 
 Accion.OnServerEvent:Connect(function(player, pulsando)
 	local d = datos[player]
-	if not d or d.estado ~= "Jugando" then
+	if not d or d.estado ~= "Jugando" or not ronda or d.rol ~= "Ladron" then
 		return
 	end
 	if pulsando ~= true then
@@ -256,7 +480,7 @@ Accion.OnServerEvent:Connect(function(player, pulsando)
 	end
 	if hum.Sit then
 		Movimiento.levantar(hum, root)
-	elseif objetivoCercano(d, root.Position) then
+	elseif objetivoCercano(root.Position) or (hayAtrapados() and juntoACelda(root.Position)) then
 		d.accionando = true
 	else
 		local asiento = asientoLibreCerca(root.Position)
@@ -276,291 +500,282 @@ Levantarse.OnServerEvent:Connect(function(player)
 	end
 end)
 
-local function terminar(player, gano, motivo)
+-- Guardias: detener -----------------------------------------------------------------
+local function atrapar(ladron, guardia)
+	local d = datos[ladron]
+	d.estado = "Atrapado"
+	d.accionando = false
+	local char = ladron.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if hum and root then
+		if hum.Sit then
+			Movimiento.levantar(hum, root)
+		end
+		char:PivotTo(Mapa.marcador("Celda").CFrame * CFrame.new(rng:NextNumber(-5, 5), 0, rng:NextNumber(-2, 2)))
+	end
+	enviar(ladron, { tipo = "Atrapado" })
+	aTodos({ tipo = "Aviso", texto = ("🚨 %s ha detenido a %s"):format(guardia.DisplayName, ladron.DisplayName) }, function(dj)
+		return dj.estado == "Jugando" or dj.estado == "Atrapado"
+	end)
+	local _, libres = contar()
+	if libres == 0 then
+		terminarRonda("Guardias", "Todos los ladrones están en la celda")
+	end
+end
+
+Detener.OnServerEvent:Connect(function(player)
 	local d = datos[player]
-	if not d or d.estado ~= "Jugando" then
+	if not d or d.estado ~= "Jugando" or d.rol ~= "Guardia" or not ronda then
 		return
 	end
-	d.estado = "Fin"
-	Guardias.soltar(player)
+	if os.clock() - (d.ultimaDetencion or 0) < 1.5 then
+		return
+	end
+	if d.cargas <= 0 then
+		enviar(player, { tipo = "Aviso", texto = "No te quedan detenciones" })
+		return
+	end
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
-	if root then
-		root.Anchored = true
+	if not root then
+		return
 	end
-	local hechos = 0
-	for _, o in ipairs(d.objetivos) do
-		if o.hecho then
-			hechos += 1
+	-- La persona más cercana que tengas delante
+	local mejor, dmin = nil, Config.DISTANCIA_DETENER
+	local function probar(otroRoot, cosa)
+		local h = otroRoot.Position - root.Position
+		local dist = h.Magnitude
+		local plano = Vector3.new(h.X, 0, h.Z)
+		if dist < dmin and (dist < 2.5 or root.CFrame.LookVector:Dot(plano.Unit) > 0.3) then
+			mejor, dmin = cosa, dist
 		end
 	end
-	enviar(player, { tipo = "Fin", gano = gano, motivo = motivo, tiempo = math.floor(os.clock() - d.inicio),
-		sospechaMax = math.floor(d.sospechaMax), hechos = hechos, total = #d.objetivos })
-	task.delay(1, function()
-		local alguien = false
-		for _, dj in pairs(datos) do
-			if dj.estado == "Jugando" then
-				alguien = true
-			end
+	for _, n in ipairs(NPCs.lista) do
+		if n.root.Parent then
+			probar(n.root, { npc = n })
 		end
-		if not alguien then
-			restaurarTodo()
+	end
+	for _, otro in ipairs(participantes()) do
+		local dj = datos[otro]
+		local r = otro.Character and otro.Character:FindFirstChild("HumanoidRootPart")
+		if otro ~= player and dj.rol == "Ladron" and dj.estado == "Jugando" and r then
+			probar(r, { ladron = otro })
 		end
-	end)
-end
+	end
+	if not mejor then
+		enviar(player, { tipo = "Aviso", texto = "No hay nadie delante" })
+		return
+	end
+	d.ultimaDetencion = os.clock()
+	if mejor.ladron then
+		atrapar(mejor.ladron, player)
+	else
+		d.cargas -= 1
+		player:SetAttribute("Cargas", d.cargas)
+		NPCs.protestar(mejor.npc)
+		NPCs.panico(Config.TIEMPO_PANICO)
+		enviar(player, { tipo = "Aviso", texto = ("¡Era un visitante inocente! Te quedan %d detenciones"):format(d.cargas) })
+		aTodos({ tipo = "Aviso", texto = "😱 ¡Un guardia ha detenido a un inocente! ¡PÁNICO en el museo!" }, function(dj)
+			return (dj.estado == "Jugando" or dj.estado == "Atrapado") and dj ~= d
+		end)
+	end
+end)
 
-Guardias.alCapturar = function(player)
-	terminar(player, false, "¡Te ha pillado un guardia!")
-end
-Guardias.alAvisar = function(player, texto)
-	enviar(player, { tipo = "Aviso", texto = texto })
-end
+-- ¿Ve este guardia (jugador) un sitio? Para descubrir el hueco de lo robado.
+local paramsVista = RaycastParams.new()
+paramsVista.FilterType = Enum.RaycastFilterType.Exclude
+local COS_VISTA = math.cos(math.rad(Config.VISION_ANGULO))
 
--- Comprobaciones de comportamiento ------------------------------------------------
-local function disimulando(hum, root, velocidad)
-	if hum.Sit then
-		return true
-	end
-	if velocidad > 1 then
+local function guardiaVe(char, pos, alcance)
+	local cabeza = char and char:FindFirstChild("Head")
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not cabeza or not root then
 		return false
 	end
-	for _, p in ipairs(Mapa.puntos) do
-		if not p.asiento then
-			local plano = Vector3.new(p.pos.X - root.Position.X, 0, p.pos.Z - root.Position.Z)
-			if plano.Magnitude < 4.5 then
-				local dir = Vector3.new(p.mirar.X - root.Position.X, 0, p.mirar.Z - root.Position.Z)
-				if dir.Magnitude > 0 and root.CFrame.LookVector:Dot(dir.Unit) > 0.5 then
-					return true
-				end
-			end
-		end
+	local hacia = pos - cabeza.Position
+	if hacia.Magnitude > alcance then
+		return false
 	end
-	return false
-end
-
-function objetivoCercano(d, pos)
-	for _, o in ipairs(d.objetivos) do
-		if not o.hecho and (o.pos - pos).Magnitude <= Config.DISTANCIA_ACCION then
-			return o
-		end
+	local plano = Vector3.new(hacia.X, 0, hacia.Z)
+	if plano.Magnitude > 3 and root.CFrame.LookVector:Dot(plano.Unit) < COS_VISTA then
+		return false
 	end
-	return nil
-end
-
-local function todosHechos(d)
-	for _, o in ipairs(d.objetivos) do
-		if not o.hecho then
-			return false
-		end
+	local excluir = { char }
+	for _, x in ipairs(paramsVista.FilterDescendantsInstances) do
+		table.insert(excluir, x)
 	end
-	return true
+	local p = RaycastParams.new()
+	p.FilterType = Enum.RaycastFilterType.Exclude
+	p.FilterDescendantsInstances = excluir
+	return workspace:Raycast(cabeza.Position, hacia * 0.97, p) == nil
 end
 
 -- Bucle principal -----------------------------------------------------------------
+local function tickLobby(ahora)
+	if not cuentaHasta then
+		return
+	end
+	local apuntados = 0
+	for _, d in pairs(datos) do
+		if d.estado == "Apuntado" then
+			apuntados += 1
+		end
+	end
+	if apuntados == 0 then
+		cuentaHasta = nil
+		return
+	end
+	local quedan = math.max(0, math.ceil(cuentaHasta - ahora))
+	aTodos({ tipo = "Sala", apuntados = apuntados, quedan = quedan }, function(d)
+		return d.estado == "Lobby" or d.estado == "Apuntado"
+	end)
+	if ahora >= cuentaHasta then
+		empezarRonda()
+	end
+end
+
+local function tickLadron(player, d, char, hum, root, dt, ahora)
+	-- Acción (robar / foto / cambiar)
+	local accionActual = nil
+	local o = d.accionando and objetivoCercano(root.Position) or nil
+	if o and hum.MoveDirection.Magnitude < 0.1 then
+		accionActual = o.accion
+		o.progreso += dt
+		enviar(player, { tipo = "Progreso", id = o.id, valor = math.clamp(o.progreso / o.tiempo, 0, 1) })
+		if o.progreso >= o.tiempo then
+			o.hecho = true
+			esconder(o.pieza, o.accion)
+			if o.accion ~= "Foto" then -- el hueco (o el cuadro falso) se puede descubrir
+				table.insert(ronda.huecos, { pos = o.pos, nombre = o.nombre, accion = o.accion, sala = o.sala })
+			end
+			local texto = o.accion == "Foto" and "📸 ¡Foto hecha!" or (o.accion == "Cambiar" and "🖼 ¡Cambiazo hecho!"
+				or "💎 ¡Lo tienes!")
+			local todos = todosHechos()
+			aTodos({ tipo = "Objetivo", id = o.id, texto = texto, todos = todos }, function(dj)
+				return dj.rol == "Ladron" and (dj.estado == "Jugando" or dj.estado == "Atrapado")
+			end)
+		end
+	elseif d.accionObjetivo and d.accionObjetivo ~= o then
+		d.accionObjetivo.progreso = d.accionObjetivo.hecho and d.accionObjetivo.progreso or 0
+		enviar(player, { tipo = "Progreso", id = d.accionObjetivo.id, valor = 0 })
+	end
+	d.accionObjetivo = o
+
+	-- Abrir la celda para liberar a los compañeros
+	if d.accionando and not o and hayAtrapados() and juntoACelda(root.Position) and hum.MoveDirection.Magnitude < 0.1 then
+		d.liberando += dt
+		enviar(player, { tipo = "Progreso", id = "Celda", valor = math.clamp(d.liberando / Config.TIEMPO_LIBERAR, 0, 1) })
+		if d.liberando >= Config.TIEMPO_LIBERAR then
+			d.liberando = 0
+			local salida = Mapa.marcador("SalidaCelda").CFrame
+			for _, otro in ipairs(participantes()) do
+				local dj = datos[otro]
+				if dj.estado == "Atrapado" and otro.Character then
+					dj.estado = "Jugando"
+					otro.Character:PivotTo(salida * CFrame.new(rng:NextNumber(-3, 3), 0, rng:NextNumber(0, 3)))
+					enviar(otro, { tipo = "Liberado" })
+				end
+			end
+			aTodos({ tipo = "Aviso", texto = "🔓 ¡Alguien ha abierto la celda!" }, function(dj)
+				return dj.estado == "Jugando"
+			end)
+		end
+	elseif d.liberando > 0 then
+		d.liberando = 0
+		enviar(player, { tipo = "Progreso", id = "Celda", valor = 0 })
+	end
+
+	-- Victoria de los ladrones: todo hecho y uno de ellos sale por la puerta
+	if todosHechos() and Mapa.dentro(Mapa.marcador("Salida"), root.Position) then
+		terminarRonda("Ladrones", ("%s ha escapado con el botín"):format(player.DisplayName))
+		return
+	end
+
+	-- Modo práctica: barra de sospecha contra guardias IA
+	if ronda.modo == "Solo" then
+		Sospecha.evaluar(player, d, char, hum, root, accionActual, dt, ahora, enviar)
+		Sospecha.huecos(player, d, ronda.huecos, enviar)
+	end
+end
+
+-- Los guardias (jugadores) descubren el hueco de lo robado al verlo
+local function tickHuecos()
+	for _, h in ipairs(ronda.huecos) do
+		if not h.notado then
+			local alcance = h.accion == "Cambiar" and Config.DISTANCIA_VER_FALSO or Config.DISTANCIA_VER_HUECO
+			for _, player in ipairs(participantes()) do
+				local d = datos[player]
+				if d.rol == "Guardia" and d.estado == "Jugando" and guardiaVe(player.Character, h.pos, alcance) then
+					h.notado = true
+					local que = h.accion == "Cambiar" and ("¡El cuadro «%s» es FALSO!"):format(h.nombre)
+						or ("¡Falta «%s»!"):format(h.nombre)
+					aTodos({ tipo = "Hueco", texto = que .. " Los ladrones ya han actuado.", pos = h.pos }, function(dj)
+						return dj.rol == "Guardia" and dj.estado == "Jugando"
+					end)
+					aTodos({ tipo = "Aviso", texto = "⚠ Los guardias han descubierto el robo" }, function(dj)
+						return dj.rol == "Ladron" and (dj.estado == "Jugando" or dj.estado == "Atrapado")
+					end)
+					break
+				end
+			end
+		end
+	end
+end
+
 local function tick(dt)
 	local ahora = os.clock()
-	for player, d in pairs(datos) do
-		if d.estado ~= "Jugando" then
-			continue
+	tickLobby(ahora)
+	if not ronda then
+		return
+	end
+	if ronda.estado == "Briefing" then
+		if ahora >= ronda.briefingHasta then
+			comenzar()
 		end
+		return
+	end
+	if ronda.estado ~= "Jugando" then
+		return
+	end
+
+	local restante = Config.TIEMPO_PARTIDA - (ahora - ronda.inicio)
+	if restante <= 0 then
+		terminarRonda("Guardias", "Se acabó el tiempo")
+		return
+	end
+
+	for _, player in ipairs(participantes()) do
+		local d = datos[player]
 		local char = player.Character
 		local hum = char and char:FindFirstChildOfClass("Humanoid")
 		local root = char and char:FindFirstChild("HumanoidRootPart")
-		if not hum or not root or hum.Health <= 0 then
-			continue
-		end
-
-		-- Tiempo
-		local restante = Config.TIEMPO_PARTIDA - (ahora - d.inicio)
-		if restante <= 0 then
-			terminar(player, false, "Se acabó el tiempo")
-			continue
-		end
-
-		-- Acción (robar / foto / cambiar)
-		local accionActual = nil
-		local o = d.accionando and objetivoCercano(d, root.Position) or nil
-		if o and hum.MoveDirection.Magnitude < 0.1 then
-			accionActual = o.accion
-			o.progreso += dt
-			enviar(player, { tipo = "Progreso", id = o.id, valor = math.clamp(o.progreso / o.tiempo, 0, 1) })
-			if o.progreso >= o.tiempo then
-				o.hecho = true
-				esconder(o.pieza, o.accion)
-				if o.accion ~= "Foto" then -- el hueco (o el cuadro falso) se puede descubrir
-					table.insert(d.huecos, { pos = o.pos, nombre = o.nombre, accion = o.accion })
-				end
-				local texto = o.accion == "Foto" and "📸 ¡Foto hecha!" or (o.accion == "Cambiar" and "🖼 ¡Cambiazo hecho!"
-					or "💎 ¡Lo tienes!")
-				enviar(player, { tipo = "Objetivo", id = o.id, texto = texto, todos = todosHechos(d) })
-			end
-		elseif d.accionObjetivo and d.accionObjetivo ~= o then
-			d.accionObjetivo.progreso = d.accionObjetivo.hecho and d.accionObjetivo.progreso or 0
-			enviar(player, { tipo = "Progreso", id = d.accionObjetivo.id, valor = 0 })
-		end
-		d.accionObjetivo = o
-
-		-- Victoria
-		if todosHechos(d) and Mapa.dentro(Mapa.marcador("Salida"), root.Position) then
-			terminar(player, true)
-			continue
-		end
-
-		-- Comportamiento: ¿qué haces que un NPC no haría?
-		local vel3 = root.AssemblyLinearVelocity
-		local vel = Vector3.new(vel3.X, 0, vel3.Z).Magnitude
-		if hum.Sit then
-			d.ultimoSentado = ahora
-		end
-		local st = hum:GetState()
-		local enAire = st == Enum.HumanoidStateType.Jumping or st == Enum.HumanoidStateType.Freefall
-			or math.abs(vel3.Y) > 8
-		local saltando = enAire and ahora - d.ultimoSentado > 1
-		local corriendo = vel > Config.UMBRAL_CORRER
-		local enZona = Mapa.zonaEn(root.Position) ~= nil
-		local disimula = disimulando(hum, root, vel)
-		if disimula then
-			d.ultimoInteres = ahora
-		end
-		-- Plantado: quieto sin mirar nada (los NPCs siempre están mirando algo o sentados)
-		if vel > 1 or disimula or accionActual then
-			d.quietoDesde = ahora
-		end
-		local plantado = ahora - d.quietoDesde > Config.TIEMPO_PLANTADO
-		-- Zigzag: giros bruscos seguidos
-		if vel > 3 then
-			local dir = Vector3.new(vel3.X, 0, vel3.Z).Unit
-			if d.dirAnterior and dir:Dot(d.dirAnterior) < 0.3 then
-				table.insert(d.giros, ahora)
-			end
-			d.dirAnterior = dir
-		end
-		while d.giros[1] and ahora - d.giros[1] > 3 do
-			table.remove(d.giros, 1)
-		end
-		local zigzag = #d.giros >= 3
-		local sinInteres = ahora - d.ultimoInteres > Config.TIEMPO_SIN_INTERES
-
-		local vistoG, cerca, mirandoG = false, false, false
-		for _, g in ipairs(Guardias.lista) do
-			local dist = (g.root.Position - root.Position).Magnitude
-			if Guardias.ve(g, char, root) then
-				vistoG = true
-				g.vistos[player] = ahora
-				if dist < 6 and vel < 1 and not hum.Sit then -- quedarse quieto pegado al guardia
-					cerca = true
-				end
-			end
-			-- Quedarte quieto mirando fijamente a un guardia
-			if dist < 16 and vel < 1 and not hum.Sit then
-				local h = Vector3.new(g.root.Position.X - root.Position.X, 0, g.root.Position.Z - root.Position.Z)
-				if h.Magnitude > 0 and root.CFrame.LookVector:Dot(h.Unit) > 0.85 then
-					mirandoG = true
-				end
-			end
-		end
-		d.mirandoGuardia = mirandoG and d.mirandoGuardia + dt or 0
-		local miraGuardia = d.mirandoGuardia > Config.TIEMPO_MIRAR_GUARDIA
-		local observador = Guardias.observando(player)
-		local investigado = false
-		for _, g in ipairs(Guardias.lista) do
-			if g.objetivo == player and g.estado == "Investigar" then
-				investigado = true
-			end
-		end
-
-		-- Lo que te delata, de más grave a menos (el primero es el que se ve en pantalla)
-		local malos = {}
-		if accionActual and accionActual ~= "Foto" then table.insert(malos, { "Robando: si te ve un guardia, se acabó", 0 }) end
-		if accionActual == "Foto" then table.insert(malos, { "Hacer fotos llama la atención", S.foto }) end
-		if saltando then table.insert(malos, { "Los NPCs no saltan", S.saltar }) end
-		if enZona then table.insert(malos, { "Estás donde no debe estar nadie", S.zonaProhibida }) end
-		if corriendo then table.insert(malos, { "Los NPCs no corren", S.correr }) end
-		if zigzag then table.insert(malos, { "Andas haciendo eses", S.zigzag }) end
-		if miraGuardia then table.insert(malos, { "Miras fijamente al guardia", S.mirarGuardia }) end
-		if plantado then table.insert(malos, { "Estás plantado sin mirar nada", S.plantado }) end
-		if cerca then table.insert(malos, { "Te has quedado pegado al guardia", S.cercaGuardia }) end
-		if sinInteres then table.insert(malos, { "No te paras en ninguna obra", S.sinInteres }) end
-
-		local delta
-		if vistoG and accionActual and accionActual ~= "Foto" then
-			-- Robar o hacer el cambiazo delante de un guardia: ningún NPC hace eso. Se acabó el disimulo.
-			if d.sospecha < S.perseguir then
-				enviar(player, { tipo = "Aviso", texto = "¡Te han visto! Ningún NPC haría eso..." })
-			end
-			d.sospecha = S.perseguir
-			delta = 0
-		elseif vistoG and #malos > 0 then
-			delta = 0
-			for _, m in ipairs(malos) do
-				delta += m[2]
-			end
-			if observador or investigado then
-				delta *= S.observado
-			end
-			if Guardias.alerta then
-				delta *= S.alerta
-			end
-		elseif disimula then
-			delta = S.disimulando
-		elseif investigado then
-			delta = -1.5 -- andar normal no basta: tienes que hacer de NPC (mirar obras, sentarte)
-		elseif vistoG then
-			delta = S.normalVisto
-		else
-			delta = S.noVisto
-		end
-		d.sospecha = math.clamp(d.sospecha + delta * dt, 0, 100)
-		d.vistoG, d.observado = vistoG, observador ~= nil
-		d.motivo = malos[1] and malos[1][1] or ""
-	end
-
-	-- ¿Algún guardia nota que falta una pieza? (o, de cerca, que el cuadro es falso)
-	for player, d in pairs(datos) do
-		if d.estado == "Jugando" then
-			for _, h in ipairs(d.huecos) do
-				if not h.notado then
-					local alcance = h.accion == "Cambiar" and Config.DISTANCIA_VER_FALSO or Config.DISTANCIA_VER_HUECO
-					for _, g in ipairs(Guardias.lista) do
-						if Guardias.veLugar(g, h.pos, alcance) then
-							h.notado = true
-							Guardias.alerta = true
-							for _, otro in ipairs(Guardias.lista) do
-								otro.hum.WalkSpeed += otro.estado ~= "Persecucion" and 1 or 0
-							end
-							d.sospecha = math.min(100, d.sospecha + 15)
-							enviar(player, { tipo = "Aviso", texto = (h.accion == "Cambiar" and "¡Han descubierto el cuadro falso!"
-								or "¡Han notado que falta: " .. h.nombre .. "!") .. " Los guardias están en ALERTA" })
-							break
-						end
-					end
-				end
+		if hum and root and hum.Health > 0 and d.rol == "Ladron" and d.estado == "Jugando" then
+			tickLadron(player, d, char, hum, root, dt, ahora)
+			if not ronda or ronda.estado ~= "Jugando" then
+				return
 			end
 		end
 	end
 
-	Guardias.actualizar(datos, ahora)
-
-	-- Estado para la pantalla del jugador
-	for player, d in pairs(datos) do
-		if d.estado == "Jugando" then
-			local estado = d.observado and "Observado" or (d.vistoG and "Visto" or "Oculto")
-			for _, g in ipairs(Guardias.lista) do
-				if g.objetivo == player then
-					if g.estado == "Persecucion" then
-						estado = "Persecucion"
-						d.sospecha = 100
-					elseif estado ~= "Persecucion" and g.estado == "Investigar" then
-						estado = "Investigando"
-					end
-				end
+	if ronda.modo == "Solo" then
+		Guardias.actualizar(datos, ahora)
+		for _, player in ipairs(participantes()) do
+			local d = datos[player]
+			if d.estado == "Jugando" then
+				Sospecha.publicar(player, d)
 			end
-			d.sospechaMax = math.max(d.sospechaMax or 0, d.sospecha)
-			player:SetAttribute("Sospecha", math.floor(d.sospecha + 0.5))
-			player:SetAttribute("Estado", estado)
-			player:SetAttribute("Motivo", d.motivo or "")
-			player:SetAttribute("Restante", math.max(0, math.floor(Config.TIEMPO_PARTIDA - (os.clock() - d.inicio))))
 		end
+	else
+		tickHuecos()
+	end
+
+	local ladrones, libres = contar()
+	for _, player in ipairs(participantes()) do
+		player:SetAttribute("Restante", math.max(0, math.floor(restante)))
+		player:SetAttribute("Ladrones", ladrones)
+		player:SetAttribute("Libres", libres)
+		player:SetAttribute("Cargas", datos[player].cargas or 0)
 	end
 end
 
@@ -569,11 +784,12 @@ function Partidas.iniciar()
 	local excluir = { NPCs.carpeta, Guardias.carpeta }
 	for _, p in ipairs(workspace:WaitForChild("Museo"):GetDescendants()) do
 		if p:IsA("BasePart") and (p.Name == "Barrera" or p.Name == "Cristal" or p.Name == "Cordon" or p.Name == "Poste"
-			or p.Name == "Claraboya" or p.Name == "Laser") then
+			or p.Name == "Claraboya" or p.Name == "Laser" or p.Name == "Reja" or p.Name == "PuertaCelda") then
 			table.insert(excluir, p)
 		end
 	end
 	Guardias.excluirDeLaVista(excluir)
+	paramsVista.FilterDescendantsInstances = excluir
 
 	Players.PlayerAdded:Connect(alEntrar)
 	for _, p in ipairs(Players:GetPlayers()) do
@@ -581,7 +797,21 @@ function Partidas.iniciar()
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		Guardias.soltar(player)
+		local estaba = ronda and ronda.jugadores[player]
 		datos[player] = nil
+		if estaba then
+			ronda.jugadores[player] = nil
+			if ronda.estado == "Jugando" then
+				local ladrones, libres, guardias = contar()
+				if ladrones == 0 or libres == 0 then
+					terminarRonda("Guardias", "No quedan ladrones")
+				elseif ronda.modo == "Equipos" and guardias == 0 then
+					terminarRonda("Ladrones", "Los guardias se han ido")
+				end
+			elseif #participantes() == 0 then
+				ronda = nil
+			end
+		end
 	end)
 	task.spawn(function()
 		while true do

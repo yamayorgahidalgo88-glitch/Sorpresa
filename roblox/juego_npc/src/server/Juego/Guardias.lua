@@ -13,6 +13,7 @@ Guardias.lista = {}
 Guardias.alCapturar = function(_player) end
 Guardias.alAvisar = function(_player, _texto) end
 Guardias.alerta = false -- se pone a true cuando un guardia nota que falta una pieza
+Guardias.activo = false -- los guardias IA solo salen en el modo de un jugador (en equipos, los guardias son jugadores)
 
 Guardias.carpeta = Instance.new("Folder")
 Guardias.carpeta.Name = "Guardias"
@@ -84,6 +85,9 @@ local function crear(i, ruta)
 	}
 	poner(g, "Patrulla")
 	table.insert(Guardias.lista, g)
+	if not Guardias.activo then
+		modelo.Parent = nil
+	end
 	return g
 end
 
@@ -92,12 +96,14 @@ local function quieto(g)
 end
 
 local function vida(g)
-	while g.modelo.Parent do
-		if g.estado == "Patrulla" then
+	while true do
+		if not Guardias.activo or not g.modelo.Parent then
+			task.wait(0.5)
+		elseif g.estado == "Patrulla" then
 			local destino = g.ruta[g.indice]
 			g.indice = g.indice % #g.ruta + 1
 			Movimiento.caminarA(g.hum, g.root, g.camino, destino, function()
-				return g.estado ~= "Patrulla"
+				return g.estado ~= "Patrulla" or not Guardias.activo
 			end)
 			if g.estado == "Patrulla" then -- se para a echar un vistazo
 				local a = rng:NextNumber(0, math.pi * 2)
@@ -146,6 +152,26 @@ local function vida(g)
 			end
 		end
 		task.wait()
+	end
+end
+
+-- Saca o guarda a los guardias IA
+function Guardias.activar(si)
+	Guardias.activo = si
+	Guardias.alerta = false
+	for _, g in ipairs(Guardias.lista) do
+		g.vistos = {}
+		if si then
+			g.modelo.Parent = Guardias.carpeta
+			g.modelo:PivotTo(CFrame.new(g.ruta[1] + Vector3.new(0, 3, 0)))
+			pcall(function()
+				g.root:SetNetworkOwner(nil)
+			end)
+			g.indice = 2
+			poner(g, "Patrulla")
+		else
+			g.modelo.Parent = nil
+		end
 	end
 end
 

@@ -14,6 +14,21 @@ NPCs.carpeta = Instance.new("Folder")
 NPCs.carpeta.Name = "NPCs"
 NPCs.carpeta.Parent = workspace
 
+-- Pánico: cuando un guardia detiene a un visitante inocente, todos corren un rato
+NPCs.panicoHasta = 0
+local function enPanico()
+	return os.clock() < NPCs.panicoHasta
+end
+NPCs.enPanico = enPanico
+
+-- Espera 'segundos' salvo que empiece el pánico
+local function esperar(segundos)
+	local t0 = os.clock()
+	while os.clock() - t0 < segundos and not enPanico() do
+		task.wait(0.2)
+	end
+end
+
 -- Cuánto se quedan en cada tipo de sitio (segundos)
 local DURACION = {
 	Asiento = { 12, 30 },
@@ -91,6 +106,9 @@ local function vidaGuia(grupo)
 	local n = grupo.miembros[1]
 	local camino = Movimiento.camino(false)
 	while n.modelo.Parent do
+		while enPanico() do
+			task.wait(0.5)
+		end
 		levantarse(n)
 		grupo.parado = false
 		grupo.punto = nil
@@ -99,7 +117,7 @@ local function vidaGuia(grupo)
 		local p = (r < 0.2 and puntoLibre(true)) or (r < 0.9 and puntoLibre(false)) or nil
 		if p then
 			p.ocupado = n.modelo
-			if Movimiento.caminarA(n.hum, n.root, camino, p.pos) then
+			if Movimiento.caminarA(n.hum, n.root, camino, p.pos, enPanico) then
 				Movimiento.mirarHacia(n.root, p.mirar)
 				grupo.punto = p
 				grupo.parado = true
@@ -113,14 +131,14 @@ local function vidaGuia(grupo)
 				if #grupo.miembros > 1 then
 					espera += 2 -- da tiempo a que lleguen los demás
 				end
-				task.wait(espera)
+				esperar(espera)
 			end
 			levantarse(n)
 			p.ocupado = nil
 		else
-			Movimiento.caminarA(n.hum, n.root, camino, Mapa.puntoAleatorio())
+			Movimiento.caminarA(n.hum, n.root, camino, Mapa.puntoAleatorio(), enPanico)
 			grupo.parado = true
-			task.wait(rng:NextNumber(1, 3))
+			esperar(rng:NextNumber(1, 3))
 		end
 		grupo.parado = false
 		task.wait(rng:NextNumber(0.5, 2))
@@ -135,6 +153,14 @@ local function vidaAcompanante(grupo, i)
 	local base = n.hum.WalkSpeed
 	local miAsiento = nil
 	while n.modelo.Parent and guia.modelo.Parent do
+		while enPanico() do
+			n.enSitio = false
+			if miAsiento then
+				miAsiento.ocupado = nil
+				miAsiento = nil
+			end
+			task.wait(0.5)
+		end
 		local p = grupo.punto
 		if grupo.parado and p then
 			if not n.enSitio then
@@ -207,6 +233,57 @@ local function crearGrupo(numero, tamano, conNinos)
 	for i = 2, tamano do
 		task.spawn(vidaAcompanante, grupo, i)
 	end
+end
+
+-- Todos los visitantes se levantan y corren de un lado a otro durante 'segundos'
+function NPCs.panico(segundos)
+	local ya = enPanico()
+	NPCs.panicoHasta = os.clock() + segundos
+	if ya then
+		return
+	end
+	for _, n in ipairs(NPCs.lista) do
+		task.spawn(function()
+			local base = n.hum.WalkSpeed
+			if n.hum.Sit then
+				Movimiento.levantar(n.hum, n.root)
+			end
+			n.hum.WalkSpeed = rng:NextNumber(13, 16)
+			while enPanico() and n.modelo.Parent do
+				local destino = n.root.Position + Vector3.new(rng:NextNumber(-25, 25), 0, rng:NextNumber(-25, 25))
+				n.hum:MoveTo(destino)
+				task.wait(rng:NextNumber(1.5, 3))
+			end
+			n.hum.WalkSpeed = base
+			n.hum:MoveTo(n.root.Position)
+		end)
+	end
+end
+
+-- Un visitante detenido por error protesta
+function NPCs.protestar(n)
+	local cabeza = n.modelo:FindFirstChild("Head")
+	if not cabeza then
+		return
+	end
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.fromOffset(220, 50)
+	bb.StudsOffset = Vector3.new(0, 3, 0)
+	bb.AlwaysOnTop = true
+	bb.Parent = cabeza
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundColor3 = Color3.new(1, 1, 1)
+	t.TextColor3 = Color3.new(0, 0, 0)
+	t.Font = Enum.Font.GothamBold
+	t.TextScaled = true
+	t.Text = ({ "¡Yo no he hecho nada!", "¡Suélteme! ¡Soy inocente!", "¿Pero qué hace?", "¡Socorro!" })[rng:NextInteger(1, 4)]
+	t.Parent = bb
+	local c = Instance.new("UICorner")
+	c.Parent = t
+	task.delay(3, function()
+		bb:Destroy()
+	end)
 end
 
 function NPCs.iniciar()

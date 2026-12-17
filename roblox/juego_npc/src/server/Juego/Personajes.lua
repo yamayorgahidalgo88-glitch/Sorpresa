@@ -116,6 +116,15 @@ function Personajes.complementos(modelo)
 	end
 end
 
+-- Quita pelo, gorros, mochilas... (las piezas soldadas que pone 'complementos')
+function Personajes.quitarComplementos(modelo)
+	for _, p in ipairs(modelo:GetChildren()) do
+		if p:IsA("BasePart") and p:FindFirstChildOfClass("WeldConstraint") then
+			p:Destroy()
+		end
+	end
+end
+
 function Personajes.vestir(modelo)
 	Personajes.complementos(modelo)
 end

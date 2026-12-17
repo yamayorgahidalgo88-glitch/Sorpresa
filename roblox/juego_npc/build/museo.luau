@@ -606,7 +606,20 @@ return function(workspace)
 
 		-- Sala de seguridad (prohibida)
 		K.caja(museo, "Moqueta", 70, Y, -100, 90, Y + 0.05, -80, rgb(80, 85, 95), M.Carpet, { CanCollide = false })
-		K.cartel(museo, "SOLO PERSONAL", P(80, Y + 12, -79.1), P(0, 0, 1), Vector3.new(7, 1.4, 0.2), rgb(160, 20, 20))
+		K.cartel(museo, "SEGURIDAD · CELDA", P(80, Y + 12, -79.1), P(0, 0, 1), Vector3.new(8, 1.4, 0.2), rgb(160, 20, 20))
+		-- Rejas de la celda (en la puerta). Los ladrones detenidos esperan dentro a que un compañero los libere.
+		for x = 76.5, 83.5, 1 do
+			K.parte(museo, "Reja", CFrame.new(P(x, Y + 5, -80)), Vector3.new(0.25, 10, 0.25), rgb(50, 50, 55), M.Metal,
+				{ CanCollide = false })
+		end
+		for _, yy in ipairs({ Y + 0.2, Y + 5, Y + 9.8 }) do
+			K.parte(museo, "Reja", CFrame.new(P(80, yy, -80)), Vector3.new(8, 0.3, 0.3), rgb(50, 50, 55), M.Metal, { CanCollide = false })
+		end
+		K.parte(museo, "PuertaCelda", CFrame.new(P(80, Y + 5, -80)), Vector3.new(8, 10, 0.6), rgb(255, 255, 255), M.SmoothPlastic,
+			{ Transparency = 1, CanQuery = false })
+		K.marcador("Celda", CFrame.lookAt(P(80, Y + 3, -88), P(80, Y + 3, -70)))
+		K.marcador("SalidaCelda", CFrame.lookAt(P(80, Y + 3, -75), P(80, Y + 3, -60)))
+		K.marcador("SpawnGuardias", CFrame.lookAt(P(-10, Y + 3, 34), P(-10, Y + 3, 0)))
 		K.caja(museo, "Mesa", 73, Y, -99, 87, Y + 3, -95, rgb(70, 70, 75), M.Metal)
 		for i = 0, 3 do
 			local pantalla = K.parte(museo, "Monitor", CFrame.lookAt(P(74.5 + i * 3.5, Y + 5, -97.5), P(74.5 + i * 3.5, Y + 5, -80)),
