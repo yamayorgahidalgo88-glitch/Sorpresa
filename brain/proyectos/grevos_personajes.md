@@ -233,9 +233,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Niveles: N1 desbloquea el súper; N2 3 flores; N3 explosiones de 2×3 (2 de ancho, 3 de largo).
 - Notas: clave 'nelu'. Dragón chino rosa. Trío Clan del Loto (Kairo, Bushi, Nelu: completo; maestría de trío provisional «Flor de un día»). Maestría provisional «Florecer». Modelo nelu_anim.glb (tools/blender/nelu_rig.py + nelu_anim.py; raw _ver/loto3_raw.glb, Drive 1eWU-m4QYhHo7v0UC74KD6yLqttT6wcks); flor nelu_loto.glb.
 
-## Feirón — coste 4, vida 740, valoración: Media-alta
+## Feirón — coste 4, vida 680, valoración: Media-alta
 - Básico: chorro de tinta a un rival hasta a 3 casillas (80, recarga 1,2 s): lo frena un 30 % al moverse durante 2 s (campo inkT; no frena el ataque).
-- Súper (6 básicos) «A la olla»: se esconde 2 s en la olla cerrada (no se mueve ni ataca; recibe un 50 % menos de daño; puede morir). Si sigue vivo, se cura 100 (★2: 150), sale con el clip emerge y salpica agua hirviendo hasta a 2 casillas (5×5): quemadura 25/s durante 3 s.
+- Súper (6 básicos) «A la olla»: se esconde 2 s en la olla cerrada (no se mueve ni ataca; recibe un 50 % menos de daño; puede morir). Si sigue vivo, se cura 100 (★2: 150), sale con el clip emerge y salpica agua hirviendo hasta a 2 casillas (5×5): quemadura 30/s durante 3 s.
 - ★3: al empezar la ronda y luego cada 7 s un ingrediente (sal, patata o pimentón) en una casilla libre al azar de tu lado del campo, uno a la vez. Solo sus aliados lo recogen al pisarlo; van a por él si está más cerca que su rival más cercano. Sal: +10 % de daño de los básicos 3 s. Patata: el siguiente básico paraliza 2 s. Pimentón: el siguiente básico hace estornudar al rival (su siguiente recarga +0,5 s).
 - Notas: clave 'feiron'. Pulpo a la gallega monstruoso sobre un hornillo con ruedas (las ruedas giran al andar). Trío La Brigada del Fogón (Peipo, Feirón; maestría de trío «Menú del día: tú»). Maestría «Ocho brazos, cero piedad». Modelos feiron_anim.glb (tools/blender/feiron_rig.py + feiron_anim.py, fuente tools/fuentes/pulpo/pulpo.glb) y feiron_olla.glb (olla cerrada, misma escala del hornillo). Ingredientes hechos con primitivas de three.js.
 
