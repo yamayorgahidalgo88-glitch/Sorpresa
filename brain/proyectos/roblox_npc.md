@@ -1,4 +1,4 @@
-# Juego Roblox "MODO NPC" (nombre provisional)
+# Juego Roblox "NPC Simulator" (antes MODO NPC)
 - Idea: camuflarse como NPC en un museo, cumplir misión (robar/fotos/cambiazo) y escapar. Un solo jugador. Futuro: parque (policía), centro comercial.
 - El usuario quiere basarse en "Tontics: Gallery Heist": solo el género/mecánicas, nunca copiar nombre/arte/niveles. Investigado: es de Steam, multijugador 2-8, guardias HUMANOS, sin medidor; 100 NPCs con rutinas suaves; hueco en la pared alerta; arresto erróneo = pánico. Aquí imitamos esa "mirada humana" con guardias IA.
 - Código en `roblox/juego_npc/` (src = Rojo; build = Lune construye museo y plaza). Entregable: `entregables/ModoNPC.rbxl` (Archivo → Abrir desde archivo).

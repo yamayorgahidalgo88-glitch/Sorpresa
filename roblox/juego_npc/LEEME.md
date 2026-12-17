@@ -1,4 +1,4 @@
-# MODO NPC (nombre provisional)
+# NPC Simulator (antes "MODO NPC")
 
 Juego de Roblox por equipos: **ladrones** disfrazados de visitantes entre decenas de NPCs contra **guardias** (también jugadores) que tienen que descubrirlos. Con un solo jugador en el servidor hay un **modo práctica** contra guardias IA con barra de sospecha.
 
