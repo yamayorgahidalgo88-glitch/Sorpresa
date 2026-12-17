@@ -11,8 +11,8 @@ Juego de Roblox por equipos: **ladrones** disfrazados de visitantes entre decena
 - Ganan los guardias si todos los ladrones están en la celda o se acaba el tiempo (8 min). Chat de equipo = radio.
 
 ## Publicarlo en Roblox
-1. Abre el `.rbxl` en Studio → **Archivo → Publicar en Roblox** → crea una experiencia nueva (nombre, descripción, género).
-2. **Inicio → Configuración del juego**: en **Lugares**, máximo de jugadores **8**; en **Permisos**, ponla **Pública**.
+1. Abre el `.rbxl` en Studio → **Archivo → Publicar como…** → **Crear nueva experiencia** (nombre, descripción, género, dispositivos) → **Crear**.
+2. **Archivo → Administrar audiencia** (se activa al publicar) → **Pública**. Máximo de jugadores **8**: **Archivo → Configuración de experiencia → Lugares** (o en el Creator Hub: el lugar → Acceso/Servidor).
 3. En el Creator Hub (create.roblox.com) rellena el **cuestionario de madurez y cumplimiento**; sin él no se puede hacer pública.
 4. Sube un icono y miniaturas, y pruébala con alguien desde la web antes de anunciarla.
 
