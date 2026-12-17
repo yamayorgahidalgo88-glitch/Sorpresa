@@ -76,7 +76,7 @@ export const FICHA = {
     h: ['Daga de la suerte', 'La 3.ª daga puede quemar (20/s, 2 s), desangrar (doble daño), paralizar 1,5 s o explotar (20 a los rivales pegados).'],
     st: ['20 % cada especial y 20 % nada.', 'Siempre especial: 25 % cada una.', 'Globo al empezar y cada 8 s: tus personajes lo explotan y durante 3 s todas sus dagas son especiales.'] },
   maxer: { b: '🛞 Lanza un disco de sus brazos con un barrido (55).', br: '3 casillas',
-    s: '🏎️ Salida lanzada: se hace coche y cruza su columna o su fila (la del rival más cercano en línea; a igualdad, la columna) hasta el rival más lejano, atropellando a todos (130 a cada uno). Acaba detrás del último.', sd: (A) => r(A / 55 * 130),
+    s: '🏎️ Salida lanzada: se hace coche y cruza su columna si hay alguien en ella y, si no, su fila, hasta el rival más lejano, atropellando a todos (130 a cada uno). Acaba detrás del último.', sd: (A) => r(A / 55 * 130),
     h: ['Pista libre', 'Con el súper cargado y sin rivales en su columna ni en su fila, sigue disparando a quien tenga a tiro; si no tiene a nadie, corre mucho más rápido a ponerse en línea con un rival.'],
     st: ['Desbloquea el súper.', 'Disco: 100 % a 1 casilla, 120 % a 2 y 145 % a 3.', 'Cada atropellado: +12 % de daño y velocidad de ataque 4 s (hasta +48 %).'] },
   sise: { b: '🐍 Serpiente recta (40 al primero) y 2 plumas en zigzag que se cruzan: blanca 35 (cura un 10 % a un aliado), negra 52. No perforan.', br: '3 casillas (plumas 4)',
