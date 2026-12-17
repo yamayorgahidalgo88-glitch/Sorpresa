@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261217a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261217a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261217a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261217b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261217b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261217b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3485,7 +3485,7 @@ const inRange = (u, v, c = u.c, r = u.r) => {
     return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);
   }
   if (u.def.aura) return Math.max(dc, dr) === 1;   // Barny: las 8 casillas de alrededor (también en diagonal)
-  if (u.def.tri) { const f = (p.r - r) * fwd(u); return (dc === 1 && f === 1) || (dc === 0 && f >= 1 && f <= 2); }   // Kogi: las 2 diagonales de delante y 2 casillas hacia delante
+  if (u.def.tri) return kogiDirOf(u, p.c - c, p.r - r) >= 0;   // Kogi: 2 diagonales y 2 casillas rectas hacia delante… o hacia un lado o hacia atrás si ahí no hay nadie
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
   if (u.def.cone) return (dc === 0 && dr >= 1 && dr <= u.range) || (dr === 0 && dc >= 1 && dc <= u.range);   // los perdigones se abren 3 de ancho; también dispara hacia los lados
@@ -4747,16 +4747,28 @@ function neluGarden(u, L, A) {
 const DIRK_FX = { burn: ['¡Quemado!', '#ff8a2a'], bleed: ['¡Desangre!', '#b0101c'], para: ['¡Paralizado!', '#ffe14a'], boom: ['¡Explosión!', '#ff5a2a'] };
 let _knifeGeo = null;
 // KOGI: 3 rayos azules (pinzas y monóculo) a las 2 diagonales de delante y hasta 2 casillas hacia delante; no atraviesan
+// direcciones de Kogi: primero hacia delante, luego a los lados y por último hacia atrás. Devuelve el índice de la primera
+// dirección cuyo dibujo (2 diagonales + 2 rectas) contiene la casilla (ox, oy) relativa a Kogi, o -1.
+const kogiDirs = u => [[0, fwd(u)], [1, 0], [-1, 0], [0, -fwd(u)]];
+function kogiDirOf(u, ox, oy) {
+  const D = kogiDirs(u);
+  for (let i = 0; i < 4; i++) { const [x, y] = D[i], px = y ? 1 : 0, py = x ? 1 : 0;
+    if ((ox === x && oy === y) || (ox === 2 * x && oy === 2 * y) || (ox === x + px && oy === y + py) || (ox === x - px && oy === y - py)) return i; }
+  return -1;
+}
 function kogiRays(u, t) {
   schedule(.22, () => {
     if (!u.alive) return; sfx.shoot();
-    const f = fwd(u), at = (c, r) => enemiesOf(u).find(v => { const p = cellOf(v); return p.c === c && p.r === r; });
-    const rays = [[at(u.c - 1, u.r + f), u.c - 1, u.r + f], [at(u.c + 1, u.r + f), u.c + 1, u.r + f]];
-    const f1 = at(u.c, u.r + f); rays.push(f1 ? [f1] : [at(u.c, u.r + 2 * f), u.c, u.r + 2 * f]);
+    const at = (c, r) => enemiesOf(u).find(v => { const p = cellOf(v); return p.c === c && p.r === r; });
+    const D = kogiDirs(u), tp = cellOf(t), hasAny = i => enemiesOf(u).some(v => { const p = cellOf(v); return kogiDirOf(u, p.c - u.c, p.r - u.r) === i; });
+    let di = kogiDirOf(u, tp.c - u.c, tp.r - u.r); if (di < 0) di = [0, 1, 2, 3].find(hasAny) ?? 0;
+    const [x, y] = D[di], px = y ? 1 : 0, py = x ? 1 : 0, f = y || x;
+    const rays = [[at(u.c + x + px, u.r + y + py), u.c + x + px, u.r + y + py], [at(u.c + x - px, u.r + y - py), u.c + x - px, u.r + y - py]];
+    const f1 = at(u.c + x, u.r + y); rays.push(f1 ? [f1] : [at(u.c + 2 * x, u.r + 2 * y), u.c + 2 * x, u.r + 2 * y]);
     for (const [v, c, r] of rays) {
-      if (!v && (c < 0 || c >= COLS)) continue;
+      if (!v && (c < 0 || c >= COLS || r < 0 || r >= ROWS)) continue;
       const bx = v ? v.gx : c + .5, by = v ? v.gy : r + .5;
-      const sd = Math.sign(bx - u.gx), A = sd ? W3(u.gx + sd * .24, u.gy + f * .16, .5) : W3(u.gx + .07, u.gy + f * .2, .8);   // pinzas a los lados; el del centro sale del monóculo
+      const sd = Math.sign(bx - u.gx), A = di > 0 ? W3(u.gx + (bx - u.gx) * .18, u.gy + (by - u.gy) * .18, .6) : sd ? W3(u.gx + sd * .24, u.gy + f * .16, .5) : W3(u.gx + .07, u.gy + f * .2, .8);   // pinzas a los lados; el del centro sale del monóculo
       laserBeam(A, v ? chestOf(v, .4) : W3(bx, by, .4), { col: 0x1f9dff, core: 0xeafcff, w: .07, dur: .28, sparks: v ? 6 : 0 });
       if (v && v.alive) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, '#5ac8ff', 7, { glow: true, spd: 1.4 }); }
     }
