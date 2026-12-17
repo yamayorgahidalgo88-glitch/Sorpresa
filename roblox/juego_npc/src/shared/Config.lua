@@ -6,10 +6,10 @@ local Config = {}
 Config.NOMBRE_JUEGO = "MODO NPC" -- provisional: cámbialo cuando tengas nombre
 
 -- Personajes
-Config.NUM_NPCS = 40 -- en el lobby y en el modo práctica
-Config.NPCS_EQUIPOS = 70 -- en partidas por equipos...
-Config.NPCS_POR_LADRON = 5 -- ...más estos por cada ladrón (8 jugadores = unos 100, como en el género)
-Config.NUM_GUARDIAS = 10 -- como mucho uno por ruta (hay 10 rutas)
+Config.NUM_NPCS = 50 -- en el lobby y en el modo práctica
+Config.NPCS_EQUIPOS = 85 -- en partidas por equipos (museo de dos plantas)...
+Config.NPCS_POR_LADRON = 5 -- ...más estos por cada ladrón (8 jugadores = unos 110)
+Config.NUM_GUARDIAS = 13 -- como mucho uno por ruta (hay 13 rutas, 3 en la planta alta)
 
 -- Velocidades (NPCs y jugador andan igual)
 Config.VELOCIDAD_ANDAR = 6 -- paso de museo (los NPCs van entre 4,5 y 7)

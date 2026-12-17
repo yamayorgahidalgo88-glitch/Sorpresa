@@ -6,6 +6,9 @@ local rgb = K.rgb
 local Y = 1 -- altura del suelo
 local H = 22 -- altura de las paredes
 local TECHO = Y + H
+local Y2 = TECHO + 1.6 -- suelo de la planta alta
+local H2 = 16 -- altura de las paredes de arriba
+local TECHO2 = Y2 + H2
 
 return function(workspace)
 	local museo = K.modelo(workspace, "Museo")
@@ -28,7 +31,7 @@ return function(workspace)
 		{ id = "Galeria", nombre = "Galería Clásica", x1 = -90, z1 = -40, x2 = -30, z2 = 20,
 			pared = rgb(122, 32, 38), suelo = rgb(115, 75, 48), mat = M.WoodPlanks },
 		{ id = "Salon", nombre = "Gran Salón", x1 = -30, z1 = -40, x2 = 30, z2 = 20,
-			pared = rgb(205, 192, 168), suelo = rgb(220, 215, 205), mat = M.Marble, claraboya = true },
+			pared = rgb(205, 192, 168), suelo = rgb(220, 215, 205), mat = M.Marble, atrio = true },
 		{ id = "Moderno", nombre = "Arte Moderno", x1 = 30, z1 = -40, x2 = 90, z2 = 20,
 			pared = rgb(246, 246, 244), suelo = rgb(200, 200, 198), mat = M.Concrete },
 		{ id = "Cafeteria", nombre = "Cafetería", x1 = -90, z1 = 20, x2 = -30, z2 = 60,
@@ -38,10 +41,31 @@ return function(workspace)
 		{ id = "Escultura", nombre = "Escultura", x1 = 30, z1 = 20, x2 = 90, z2 = 60,
 			pared = rgb(150, 160, 178), suelo = rgb(238, 238, 236), mat = M.Marble },
 	}
+	-- Planta alta: 5 salas nuevas alrededor del Gran Salón, que pasa a ser un atrio de doble altura
+	local SALAS2 = {
+		{ id = "Retratos", nombre = "Retratos", x1 = -90, z1 = -100, x2 = -30, z2 = -40,
+			pared = rgb(52, 62, 88), suelo = rgb(120, 80, 50), mat = M.WoodPlanks },
+		{ id = "Renacimiento", nombre = "Renacimiento", x1 = -30, z1 = -100, x2 = 30, z2 = -40,
+			pared = rgb(38, 72, 58), suelo = rgb(215, 205, 185), mat = M.Marble, luz = rgb(255, 225, 180) },
+		{ id = "Impresionismo", nombre = "Impresionismo", x1 = 30, z1 = -100, x2 = 90, z2 = -40,
+			pared = rgb(160, 185, 200), suelo = rgb(190, 150, 105), mat = M.WoodPlanks },
+		{ id = "Grabados", nombre = "Dibujos y Grabados", x1 = -90, z1 = -40, x2 = -30, z2 = 20,
+			pared = rgb(225, 214, 190), suelo = rgb(95, 65, 45), mat = M.WoodPlanks, luz = rgb(255, 230, 190), brillo = 0.7 },
+		{ id = "Fotografia", nombre = "Fotografía", x1 = 30, z1 = -40, x2 = 90, z2 = 20,
+			pared = rgb(48, 48, 52), suelo = rgb(170, 170, 168), mat = M.Concrete, luz = rgb(235, 240, 255) },
+		{ id = "Atrio", nombre = "Gran Salón", x1 = -30, z1 = -40, x2 = 30, z2 = 20, pared = rgb(205, 192, 168), atrio = true },
+	}
 	local FACHADA = rgb(222, 212, 190)
 
+	-- Nivel en el que se está construyendo (las utilidades de abajo lo usan)
+	local BAJA = { y = Y, base = Y, techo = TECHO, salas = SALAS, cx = { -90, -30, 30, 70, 90 },
+		cz = { -100, -80, -40, 20, 60 }, cuadro = 9, puerta = 13 }
+	local ALTA = { y = Y2, base = TECHO, techo = TECHO2, salas = SALAS2, cx = { -90, -30, 30, 90 },
+		cz = { -100, -40, 20 }, cuadro = 7.5, puerta = 11 }
+	local NV = BAJA
+
 	local function salaEn(x, z)
-		for _, s in ipairs(SALAS) do
+		for _, s in ipairs(NV.salas) do
 			if x > s.x1 and x < s.x2 and z > s.z1 and z < s.z2 then
 				return s
 			end
@@ -53,30 +77,15 @@ return function(workspace)
 		if not s.sinSuelo then
 			K.caja(museo, "Suelo", s.x1, 0, s.z1, s.x2, Y, s.z2, s.suelo, s.mat)
 		end
-		if not s.sinTecho then
-			if s.claraboya then
-				local cx1, cx2, cz1, cz2 = -16, 16, -26, 2
-				K.caja(museo, "Techo", s.x1, TECHO, s.z1, s.x2, TECHO + 1, cz1, rgb(245, 243, 238))
-				K.caja(museo, "Techo", s.x1, TECHO, cz2, s.x2, TECHO + 1, s.z2, rgb(245, 243, 238))
-				K.caja(museo, "Techo", s.x1, TECHO, cz1, cx1, TECHO + 1, cz2, rgb(245, 243, 238))
-				K.caja(museo, "Techo", cx2, TECHO, cz1, s.x2, TECHO + 1, cz2, rgb(245, 243, 238))
-				K.caja(museo, "Claraboya", cx1, TECHO + 0.4, cz1, cx2, TECHO + 0.6, cz2, rgb(235, 225, 205), M.Glass,
-					{ Transparency = 0.3 })
-				for x = cx1, cx2, 8 do
-					K.caja(museo, "Viga", x - 0.3, TECHO, cz1, x + 0.3, TECHO + 0.8, cz2, rgb(60, 60, 65), M.Metal)
-				end
-			else
-				K.caja(museo, "Techo", s.x1, TECHO, s.z1, s.x2, TECHO + 1, s.z2, rgb(245, 243, 238))
-			end
+		-- El Gran Salón (atrio) no tiene techo aquí: sube hasta el tejado de la planta alta
+		if not s.sinTecho and not s.atrio then
+			K.caja(museo, "Techo", s.x1, TECHO, s.z1, s.x2, TECHO + 1, s.z2, rgb(245, 243, 238))
 		end
-		if not s.sinLuces and not s.sinTecho then
+		if not s.sinLuces and not s.sinTecho and not s.atrio then
 			for x = s.x1 + 10, s.x2 - 5, 20 do
 				for z = s.z1 + 10, s.z2 - 5, 20 do
-					local enClaraboya = s.claraboya and x > -16 and x < 16 and z > -26 and z < 2
-					if not enClaraboya then
-						local l = K.lamparaTecho(museo, P(x, TECHO - 0.15, z), s.brillo or 0.9, 34)
-						l:FindFirstChildOfClass("PointLight").Color = s.luz or rgb(255, 240, 215)
-					end
+					local l = K.lamparaTecho(museo, P(x, TECHO - 0.15, z), s.brillo or 0.9, 34)
+					l:FindFirstChildOfClass("PointLight").Color = s.luz or rgb(255, 240, 215)
 				end
 			end
 		end
@@ -85,8 +94,6 @@ return function(workspace)
 	---------------------------------------------------------------------------
 	-- Paredes con puertas (cada cara se pinta del color de su sala)
 	---------------------------------------------------------------------------
-	local CORTES_X = { -90, -30, 30, 70, 90 }
-	local CORTES_Z = { -100, -80, -40, 20, 60 }
 	local ZOCALO = rgb(60, 45, 35)
 
 	local function cajaEje(eje, a, b, c, d, y1, y2, color, mat, nombre, props)
@@ -105,7 +112,7 @@ return function(workspace)
 
 	-- Un tramo macizo de pared entre 'a' y 'b' (desde y1 hasta y2)
 	local function tramo(eje, fijo, a, b, y1, y2, conZocalo)
-		local cortes = eje == "x" and CORTES_X or CORTES_Z
+		local cortes = eje == "x" and NV.cx or NV.cz
 		local puntos = { a }
 		for _, c in ipairs(cortes) do
 			if c > a and c < b then
@@ -122,19 +129,19 @@ return function(workspace)
 				local mat = sala and M.SmoothPlastic or M.Limestone
 				local c1, c2 = fijo, fijo + signo
 				cajaEje(eje, p1, p2, math.min(c1, c2), math.max(c1, c2), y1, y2, color, mat, "Pared")
-				if sala and conZocalo and y1 <= Y then
+				if sala and conZocalo and not (sala.atrio and NV == ALTA) then
 					local cara = fijo + signo
-					cajaEje(eje, p1, p2, math.min(cara, cara + signo * 0.3), math.max(cara, cara + signo * 0.3), Y, Y + 1.2,
+					cajaEje(eje, p1, p2, math.min(cara, cara + signo * 0.3), math.max(cara, cara + signo * 0.3), NV.y, NV.y + 1.2,
 						ZOCALO, M.Wood, "Zocalo")
-					cajaEje(eje, p1, p2, math.min(cara, cara + signo * 0.4), math.max(cara, cara + signo * 0.4), TECHO - 0.8,
-						TECHO, rgb(250, 248, 240), M.SmoothPlastic, "Moldura")
+					cajaEje(eje, p1, p2, math.min(cara, cara + signo * 0.4), math.max(cara, cara + signo * 0.4), NV.techo - 0.8,
+						NV.techo, rgb(250, 248, 240), M.SmoothPlastic, "Moldura")
 				end
 			end
 		end
 	end
 
 	local function muro(eje, fijo, desde, hasta, puertas, altoPuerta)
-		altoPuerta = altoPuerta or 13
+		altoPuerta = altoPuerta or NV.puerta
 		puertas = puertas or {}
 		table.sort(puertas, function(p, q)
 			return p[1] < q[1]
@@ -142,20 +149,20 @@ return function(workspace)
 		local cursor = desde
 		for _, pu in ipairs(puertas) do
 			local a, b = pu[1] - pu[2] / 2, pu[1] + pu[2] / 2
-			tramo(eje, fijo, cursor, a, Y, TECHO, true)
-			tramo(eje, fijo, a, b, Y + altoPuerta, TECHO, false)
+			tramo(eje, fijo, cursor, a, NV.base, NV.techo, true)
+			tramo(eje, fijo, a, b, NV.y + altoPuerta, NV.techo, false)
 			-- Marco de la puerta
 			for _, signo in ipairs({ -1, 1 }) do
 				local cara = fijo + signo
 				local c1, c2 = math.min(cara, cara + signo * 0.4), math.max(cara, cara + signo * 0.4)
-				cajaEje(eje, a - 0.8, a, c1, c2, Y, Y + altoPuerta + 0.8, rgb(90, 65, 45), M.Wood, "MarcoPuerta")
-				cajaEje(eje, b, b + 0.8, c1, c2, Y, Y + altoPuerta + 0.8, rgb(90, 65, 45), M.Wood, "MarcoPuerta")
-				cajaEje(eje, a - 0.8, b + 0.8, c1, c2, Y + altoPuerta, Y + altoPuerta + 0.8, rgb(90, 65, 45), M.Wood,
+				cajaEje(eje, a - 0.8, a, c1, c2, NV.y, NV.y + altoPuerta + 0.8, rgb(90, 65, 45), M.Wood, "MarcoPuerta")
+				cajaEje(eje, b, b + 0.8, c1, c2, NV.y, NV.y + altoPuerta + 0.8, rgb(90, 65, 45), M.Wood, "MarcoPuerta")
+				cajaEje(eje, a - 0.8, b + 0.8, c1, c2, NV.y + altoPuerta, NV.y + altoPuerta + 0.8, rgb(90, 65, 45), M.Wood,
 					"MarcoPuerta")
 			end
 			cursor = b
 		end
-		tramo(eje, fijo, cursor, hasta, Y, TECHO, true)
+		tramo(eje, fijo, cursor, hasta, NV.base, NV.techo, true)
 	end
 
 	muro("x", -100, -91, 91)
@@ -164,17 +171,20 @@ return function(workspace)
 	muro("x", 60, -91, 91, { { 0, 16 } })
 	muro("z", -90, -100, 60)
 	muro("z", 90, -100, 60)
-	muro("z", -30, -100, 60, { { 8, 12 }, { 40, 12 } })
-	muro("z", 30, -100, 60, { { 8, 12 }, { 40, 12 } })
+	muro("z", -30, -100, 60, { { 2, 12 }, { 40, 12 } })
+	muro("z", 30, -100, 60, { { 2, 12 }, { 40, 12 } })
 	muro("z", 70, -100, -80)
 	muro("x", -80, 70, 90, { { 80, 8 } }, 10)
 
-	-- Cornisa y tejado exterior
-	K.caja(museo, "Tejado", -92, TECHO + 1, -102, 92, TECHO + 1.6, 62, rgb(120, 110, 100), M.Slate)
+	-- Cornisa y tejado exterior de la parte baja (la franja sur: cafetería, vestíbulo y escultura)
+	K.caja(museo, "Tejado", -92, TECHO + 1, 21, 92, TECHO + 1.6, 62, rgb(120, 110, 100), M.Slate)
 	K.caja(museo, "Cornisa", -92.5, TECHO - 0.5, 61, 92.5, TECHO + 1.2, 62.5, FACHADA, M.Limestone)
-	K.caja(museo, "Cornisa", -92.5, TECHO - 0.5, -102.5, 92.5, TECHO + 1.2, -101, FACHADA, M.Limestone)
-	K.caja(museo, "Cornisa", -92.5, TECHO - 0.5, -102.5, -91, TECHO + 1.2, 62.5, FACHADA, M.Limestone)
-	K.caja(museo, "Cornisa", 91, TECHO - 0.5, -102.5, 92.5, TECHO + 1.2, 62.5, FACHADA, M.Limestone)
+	K.caja(museo, "Cornisa", -92.5, TECHO - 0.5, 21, -91, TECHO + 1.2, 62.5, FACHADA, M.Limestone)
+	K.caja(museo, "Cornisa", 91, TECHO - 0.5, 21, 92.5, TECHO + 1.2, 62.5, FACHADA, M.Limestone)
+	-- Imposta: la moldura que separa las dos plantas por fuera
+	K.caja(museo, "Imposta", -91.6, TECHO - 0.3, -101.6, 91.6, Y2 + 0.4, -100.9, FACHADA, M.Limestone)
+	K.caja(museo, "Imposta", -91.6, TECHO - 0.3, -101.6, -90.9, Y2 + 0.4, 21, FACHADA, M.Limestone)
+	K.caja(museo, "Imposta", 90.9, TECHO - 0.3, -101.6, 91.6, Y2 + 0.4, 21, FACHADA, M.Limestone)
 
 	---------------------------------------------------------------------------
 	-- Utilidades para colgar cuadros y crear puntos
@@ -191,51 +201,58 @@ return function(workspace)
 	end
 
 	local function cara(sala, pared, a)
+		local y = NV.y + NV.cuadro
 		if pared == "N" then
-			return P(a, Y + 9, sala.z1 + 1), P(0, 0, 1)
+			return P(a, y, sala.z1 + 1), P(0, 0, 1)
 		elseif pared == "S" then
-			return P(a, Y + 9, sala.z2 - 1), P(0, 0, -1)
+			return P(a, y, sala.z2 - 1), P(0, 0, -1)
 		elseif pared == "O" then
-			return P(sala.x1 + 1, Y + 9, a), P(1, 0, 0)
+			return P(sala.x1 + 1, y, a), P(1, 0, 0)
 		end
-		return P(sala.x2 - 1, Y + 9, a), P(-1, 0, 0)
+		return P(sala.x2 - 1, y, a), P(-1, 0, 0)
 	end
 
 	local function sala(id)
-		for _, s in ipairs(SALAS) do
-			if s.id == id then
-				return s
+		for _, lista in ipairs({ SALAS, SALAS2 }) do
+			for _, s in ipairs(lista) do
+				if s.id == id then
+					return s
+				end
 			end
 		end
 		error("sala " .. id)
 	end
 
 	-- Cuelga un cuadro y crea el punto donde la gente se para a mirarlo
-	local function colgar(id, pared, a, ancho, alto, estilos, nombre, colorMarco)
-		local s = sala(id)
-		local centro, normal = cara(s, pared, a)
+	-- 'centro' está en la superficie de la pared (o del panel) y 'normal' sale de ella
+	local function colgarEn(id, centro, normal, ancho, alto, estilos, nombre, colorMarco)
 		local t = nombre or titulo()
 		local _, lienzo, placa = K.cuadro(museo, centro, normal, ancho, alto, K.elegir(estilos), t, K.elegir(AUTORES), colorMarco)
 		local de_pie = centro + normal * 7
-		local punto = K.punto("Cuadro", P(de_pie.X, Y, de_pie.Z), centro, id)
+		local punto = K.punto("Cuadro", P(de_pie.X, NV.y, de_pie.Z), centro, id)
 		punto:SetAttribute("Titulo", t)
 		if placa then -- punto para acercarse a leer la placa
 			local pp = placa.CFrame.Position
 			local lectura = pp + normal * 3.5
-			K.punto("Placa", P(lectura.X, Y, lectura.Z), pp, id)
+			K.punto("Placa", P(lectura.X, NV.y, lectura.Z), pp, id)
 		end
 		return punto, lienzo, t
+	end
+
+	local function colgar(id, pared, a, ancho, alto, estilos, nombre, colorMarco)
+		local centro, normal = cara(sala(id), pared, a)
+		return colgarEn(id, centro, normal, ancho, alto, estilos, nombre, colorMarco)
 	end
 
 	local function sentarseEn(asientos, id)
 		for _, a in ipairs(asientos) do
 			local delante = (a.CFrame * CFrame.new(0, 0, -2.4)).Position
-			K.punto("Asiento", P(delante.X, Y, delante.Z), (a.CFrame * CFrame.new(0, 0, -10)).Position, id, a)
+			K.punto("Asiento", P(delante.X, NV.y, delante.Z), (a.CFrame * CFrame.new(0, 0, -10)).Position, id, a)
 		end
 	end
 
 	local function mirarA(tipo, x, z, objetivo, id)
-		K.punto(tipo, P(x, Y, z), objetivo, id)
+		K.punto(tipo, P(x, NV.y, z), objetivo, id)
 	end
 
 	local CLASICO = { "paisaje", "retrato", "bodegon", "marina", "noche" }
@@ -295,8 +312,8 @@ return function(workspace)
 		end
 
 		-- Mapa y carteles
-		K.cartel(museo, "MAPA DEL MUSEO\n\nEgipto · Joyas · Paisajes\nGalería · Gran Salón · Moderno\nCafetería · Vestíbulo · Escultura",
-			P(-8, Y + 4, 40), P(1, 0, 0), Vector3.new(6, 5, 0.3), rgb(25, 45, 90))
+		K.cartel(museo, "MAPA DEL MUSEO\n\nPLANTA ALTA (escaleras del Gran Salón)\nRetratos · Renacimiento · Impresionismo\nGrabados · Fotografía\n\nPLANTA BAJA\nEgipto · Joyas · Paisajes\nGalería · Gran Salón · Moderno\nCafetería · Vestíbulo · Escultura",
+			P(-8, Y + 4.5, 40), P(1, 0, 0), Vector3.new(6, 7, 0.3), rgb(25, 45, 90))
 		K.parte(museo, "PieMapa", CFrame.new(P(-8.2, Y + 1, 40)), Vector3.new(0.6, 2, 4), rgb(40, 40, 40), M.Metal)
 		mirarA("Mapa", -4, 40, P(-8, Y + 4, 40), "Vestibulo")
 		K.cartel(museo, "EXPOSICIÓN TEMPORAL\nEL DIAMANTE AZUL", P(-20, Y + 12, 21.1), P(0, 0, 1), Vector3.new(12, 6, 0.2),
@@ -330,14 +347,12 @@ return function(workspace)
 			mirarA("Dinosaurio", x, 1, P(x, Y + 10, -12), "Salon")
 			mirarA("Dinosaurio", x, -25, P(x, Y + 10, -12), "Salon")
 		end
-		local _, a1 = K.sofa(museo, CFrame.lookAt(P(-14, Y, 12), P(-14, Y, 0)), 3, rgb(110, 30, 35), false)
-		local _, a2 = K.sofa(museo, CFrame.lookAt(P(14, Y, 12), P(14, Y, 0)), 3, rgb(110, 30, 35), false)
+		local _, a1 = K.sofa(museo, CFrame.lookAt(P(-12, Y, 5), P(-12, Y, -5)), 3, rgb(110, 30, 35), false)
+		local _, a2 = K.sofa(museo, CFrame.lookAt(P(12, Y, 5), P(12, Y, -5)), 3, rgb(110, 30, 35), false)
 		sentarseEn(a1, "Salon")
 		sentarseEn(a2, "Salon")
 		for _, x in ipairs({ -26, 26 }) do
-			for _, z in ipairs({ -36, 16 }) do
-				K.planta(museo, P(x, Y, z), 7, "blanca")
-			end
+			K.planta(museo, P(x, Y, -36), 7, "blanca")
 		end
 		local p1 = colgar("Salon", "N", -19, 12, 8, CLASICO)
 		local p2 = colgar("Salon", "N", 19, 12, 8, CLASICO)
@@ -346,8 +361,8 @@ return function(workspace)
 		table.insert(cuadrosFoto, p1)
 		table.insert(cuadrosFoto, p2)
 		K.cartel(museo, "SALA DE LAS JOYAS", P(0, Y + 15, -39.1), P(0, 0, 1), Vector3.new(12, 1.6, 0.2), rgb(25, 30, 60))
-		K.cartel(museo, "GALERÍA CLÁSICA", P(-28.9, Y + 15, 8), P(1, 0, 0), Vector3.new(9, 1.6, 0.2), rgb(30, 30, 30))
-		K.cartel(museo, "ARTE MODERNO", P(28.9, Y + 15, 8), P(-1, 0, 0), Vector3.new(9, 1.6, 0.2), rgb(30, 30, 30))
+		K.cartel(museo, "GALERÍA CLÁSICA", P(-28.9, Y + 15, 2), P(1, 0, 0), Vector3.new(9, 1.6, 0.2), rgb(30, 30, 30))
+		K.cartel(museo, "ARTE MODERNO", P(28.9, Y + 15, 2), P(-1, 0, 0), Vector3.new(9, 1.6, 0.2), rgb(30, 30, 30))
 	end
 
 	---------------------------------------------------------------------------
@@ -634,6 +649,320 @@ return function(workspace)
 	end
 
 	---------------------------------------------------------------------------
+	-- PLANTA ALTA: escaleras dobles en el Gran Salón, balcones y 5 salas nuevas
+	---------------------------------------------------------------------------
+	do
+		local MARMOL = rgb(232, 226, 214)
+		local VIDRIO = rgb(200, 225, 235)
+		local LATON = K.ORO
+		local yL = (Y + Y2) / 2 -- rellano a media altura
+
+		local function invisible(x1, y1, z1, x2, y2, z2)
+			K.caja(museo, "Tope", x1, y1, z1, x2, y2, z2, rgb(255, 255, 255), M.SmoothPlastic,
+				{ Transparency = 1, CanQuery = false, CanTouch = false })
+		end
+
+		-- Barandilla de cristal entre a y b (a la altura de a); los guardias ven a través
+		local function baranda(a, b)
+			local m = K.modelo(museo, "Barandilla")
+			local alto = 3.4
+			local arriba = Vector3.new(0, alto / 2, 0)
+			K.parte(m, "Cristal", CFrame.lookAt((a + b) / 2 + arriba, b + arriba), Vector3.new(0.25, alto, (b - a).Magnitude),
+				VIDRIO, M.Glass, { Transparency = 0.7, CanQuery = false })
+			K.barra(m, "Pasamanos", a + Vector3.new(0, alto + 0.1, 0), b + Vector3.new(0, alto + 0.1, 0), 0.35, LATON, M.Metal)
+			local n = math.max(1, math.floor((b - a).Magnitude / 4))
+			for i = 0, n do
+				K.parte(m, "Poste", CFrame.new(a:Lerp(b, i / n) + arriba), Vector3.new(0.3, alto, 0.3), LATON, M.Metal,
+					{ CanQuery = false })
+			end
+		end
+
+		-- Tramo de escalera a lo largo de X: de xa (altura ya) a xb (altura yb), entre z1 y z2.
+		-- Los peldaños se ven pero no chocan: se pisa una rampa invisible (así suben NPCs y guardias).
+		local function tramoEscalera(xa, xb, ya, yb, z1, z2, maciza)
+			local n = math.floor(math.abs(xb - xa) + 0.5)
+			local paso, sube = (xb - xa) / n, (yb - ya) / n
+			for i = 1, n do
+				local xi, xf = xa + (i - 1) * paso, xa + i * paso
+				local arriba = ya + (i - 0.5) * sube
+				local abajo = maciza and Y or (arriba - 1.4)
+				K.caja(museo, "Peldano", xi, abajo, z1, xf, arriba, z2, MARMOL, M.Marble, { CanCollide = false })
+				K.caja(museo, "Mamperlan", xi, arriba - 0.05, z1, xi + paso * 0.12, arriba + 0.03, z2, LATON, M.Metal,
+					{ CanCollide = false })
+			end
+			local zm = (z1 + z2) / 2
+			local a, b = P(xa, ya, zm), P(xb, yb, zm)
+			local largo = (b - a).Magnitude
+			K.parte(museo, "Rampa", CFrame.lookAt(a, b) * CFrame.new(0, -0.4, -largo / 2), Vector3.new(math.abs(z2 - z1), 0.8, largo),
+				rgb(255, 255, 255), M.SmoothPlastic, { Transparency = 1, CanTouch = false })
+			-- Pasamanos inclinado del lado del atrio
+			local zr = math.min(z1, z2) + 0.2
+			K.barra(museo, "Pasamanos", P(xa, ya + 3.4, zr), P(xb, yb + 3.4, zr), 0.35, LATON, M.Metal)
+			for i = 0, n, 2 do
+				local x = xa + i * paso
+				local y = ya + i * sube
+				K.parte(museo, "Balaustre", CFrame.new(P(x, y + 1.7, zr)), Vector3.new(0.25, 3.4, 0.25), LATON, M.Metal,
+					{ CanCollide = false, CanQuery = false })
+			end
+		end
+
+		-- Dos escaleras simétricas: suben pegadas a la pared sur hacia fuera, rellano en la esquina
+		-- y vuelven hacia el centro hasta el balcón sur. Debajo del segundo tramo queda un hueco escondido.
+		for _, s in ipairs({ -1, 1 }) do
+			tramoEscalera(s * 8, s * 24, Y, yL, 14, 19, true) -- tramo 1 (macizo)
+			K.caja(museo, "Rellano", s * 24, yL - 0.5, 8.5, s * 29, yL, 19, MARMOL, M.Marble)
+			K.caja(museo, "Apoyo", s * 24, Y, 14, s * 29, yL - 0.5, 19, rgb(205, 192, 168), M.SmoothPlastic)
+			K.caja(museo, "Canto", s * 24, yL - 0.5, 8.4, s * 29, yL + 0.1, 8.5, LATON, M.Metal)
+			tramoEscalera(s * 24, s * 8, yL, Y2, 8.5, 13.7, false) -- tramo 2 (volado)
+			invisible(s * 8, Y, 13.7, s * 24, yL - 0.5, 14) -- no caerse del tramo 1 al hueco
+			invisible(s * 8, yL, 8.2, s * 24, Y2 + 4, 8.5) -- no caerse del tramo 2 al atrio
+			baranda(P(s * 24, yL, 8.6), P(s * 29, yL, 8.6))
+			K.cartel(museo, "PLANTA ALTA  ↑", P(s * 10, Y + 7, 18.9), P(0, 0, -1), Vector3.new(7, 1.4, 0.2), rgb(30, 30, 30))
+		end
+
+		-- Balcón sur (llegada de las escaleras) y balcón norte, sobre el Gran Salón
+		local function balcon(x1, z1, x2, z2)
+			K.caja(museo, "Balcon", x1, TECHO, z1, x2, Y2, z2, MARMOL, M.Marble)
+		end
+		balcon(-8, 8.5, 8, 19)
+		for _, s in ipairs({ -1, 1 }) do
+			balcon(s * 8, 14, s * 24, 19)
+			balcon(s * 24, 8.5, s * 30, 19)
+			baranda(P(s * 8, Y2, 14.1), P(s * 24, Y2, 14.1))
+			baranda(P(s * 24, Y2, 8.6), P(s * 29, Y2, 8.6))
+			baranda(P(s * 24.1, Y2, 8.5), P(s * 24.1, Y2, 14))
+		end
+		baranda(P(-8, Y2, 8.6), P(8, Y2, 8.6))
+		balcon(-30, -40, 30, -31)
+		baranda(P(-29, Y2, -31.1), P(29, Y2, -31.1))
+		-- Luces bajo los balcones
+		for _, pos in ipairs({ P(0, TECHO - 0.15, 14), P(-16, TECHO - 0.15, 16.5), P(16, TECHO - 0.15, 16.5),
+			P(-16, TECHO - 0.15, -35.5), P(0, TECHO - 0.15, -35.5), P(16, TECHO - 0.15, -35.5) }) do
+			K.lamparaTecho(museo, pos, 0.8, 26)
+		end
+
+		-- Asomarse a ver el dinosaurio desde arriba
+		NV = ALTA
+		for _, x in ipairs({ -18, -6, 6, 18 }) do
+			mirarA("Dinosaurio", x, -33.5, P(x, Y + 12, -12), "Salon")
+		end
+		for _, x in ipairs({ -4, 4 }) do
+			mirarA("Dinosaurio", x, 11, P(x, Y + 12, -12), "Salon")
+		end
+
+		-- Suelos, techos y luces de las salas de arriba
+		for _, s in ipairs(SALAS2) do
+			if not s.atrio then
+				K.caja(museo, "Suelo", s.x1, TECHO + 1, s.z1, s.x2, Y2, s.z2, s.suelo, s.mat)
+				K.caja(museo, "Techo", s.x1, TECHO2, s.z1, s.x2, TECHO2 + 1, s.z2, rgb(245, 243, 238))
+				for x = s.x1 + 10, s.x2 - 5, 20 do
+					for z = s.z1 + 10, s.z2 - 5, 20 do
+						local l = K.lamparaTecho(museo, P(x, TECHO2 - 0.15, z), s.brillo or 0.9, 26)
+						l:FindFirstChildOfClass("PointLight").Color = s.luz or rgb(255, 240, 215)
+					end
+				end
+			end
+		end
+
+		-- Techo del atrio con la claraboya (ahora a doble altura)
+		local cx1, cx2, cz1, cz2 = -16, 16, -26, 2
+		local BLANCO = rgb(245, 243, 238)
+		K.caja(museo, "Techo", -30, TECHO2, -40, 30, TECHO2 + 1, cz1, BLANCO)
+		K.caja(museo, "Techo", -30, TECHO2, cz2, 30, TECHO2 + 1, 20, BLANCO)
+		K.caja(museo, "Techo", -30, TECHO2, cz1, cx1, TECHO2 + 1, cz2, BLANCO)
+		K.caja(museo, "Techo", cx2, TECHO2, cz1, 30, TECHO2 + 1, cz2, BLANCO)
+		K.caja(museo, "Claraboya", cx1, TECHO2 + 0.4, cz1, cx2, TECHO2 + 0.6, cz2, rgb(235, 225, 205), M.Glass,
+			{ Transparency = 0.3 })
+		for x = cx1, cx2, 8 do
+			K.caja(museo, "Viga", x - 0.3, TECHO2, cz1, x + 0.3, TECHO2 + 0.8, cz2, rgb(60, 60, 65), M.Metal)
+		end
+		for _, x in ipairs({ -22, 22 }) do
+			K.arana(museo, P(x, TECHO2 - 8, -12))
+			K.barra(museo, "Cadena", P(x, TECHO2 - 4, -12), P(x, TECHO2, -12), 0.2, LATON, M.Metal)
+		end
+
+		-- Paredes de arriba
+		muro("x", -100, -91, 91)
+		muro("x", -40, -90, 90, { { -60, 12 }, { 0, 12 }, { 60, 12 } })
+		muro("x", 20, -91, 91)
+		muro("z", -90, -100, 20)
+		muro("z", 90, -100, 20)
+		muro("z", -30, -100, 20, { { -70, 12 }, { -35, 7 }, { 15, 8 } })
+		muro("z", 30, -100, 20, { { -70, 12 }, { -35, 7 }, { 15, 8 } })
+
+		-- Tejado (con hueco para la claraboya) y cornisa de arriba
+		local TEJA = rgb(120, 110, 100)
+		local t1, t2 = TECHO2 + 1, TECHO2 + 1.6
+		K.caja(museo, "Tejado", -92, t1, -102, 92, t2, cz1, TEJA, M.Slate)
+		K.caja(museo, "Tejado", -92, t1, cz2, 92, t2, 21, TEJA, M.Slate)
+		K.caja(museo, "Tejado", -92, t1, cz1, cx1, t2, cz2, TEJA, M.Slate)
+		K.caja(museo, "Tejado", cx2, t1, cz1, 92, t2, cz2, TEJA, M.Slate)
+		local c1, c2 = TECHO2 - 0.5, TECHO2 + 1.2
+		K.caja(museo, "Cornisa", -92.5, c1, -102.5, 92.5, c2, -101, FACHADA, M.Limestone)
+		K.caja(museo, "Cornisa", -92.5, c1, 21, 92.5, c2, 22.5, FACHADA, M.Limestone)
+		K.caja(museo, "Cornisa", -92.5, c1, -102.5, -91, c2, 22.5, FACHADA, M.Limestone)
+		K.caja(museo, "Cornisa", 91, c1, -102.5, 92.5, c2, 22.5, FACHADA, M.Limestone)
+
+		-- Ventanas ciegas en la fachada de arriba (sur, este y oeste)
+		for x = -80, 80, 16 do
+			K.caja(museo, "Ventana", x - 3, Y2 + 3, 21, x + 3, Y2 + 12, 21.3, rgb(60, 80, 110), M.Glass, { Reflectance = 0.15 })
+			K.caja(museo, "Dintel", x - 3.6, Y2 + 12, 21, x + 3.6, Y2 + 12.8, 21.6, FACHADA, M.Limestone)
+		end
+		for _, x in ipairs({ -91, 91 }) do
+			for z = -88, 8, 16 do
+				local sx = x < 0 and -0.3 or 0.3
+				K.caja(museo, "Ventana", x, Y2 + 3, z - 3, x + sx, Y2 + 12, z + 3, rgb(60, 80, 110), M.Glass, { Reflectance = 0.15 })
+			end
+		end
+
+		-- Carteles sobre las puertas de arriba
+		local function letrero(texto, pos, normal, ancho)
+			K.cartel(museo, texto, pos, normal, Vector3.new(ancho or 9, 1.5, 0.2), rgb(30, 30, 30))
+		end
+		letrero("RENACIMIENTO", P(0, Y2 + 12.6, -38.9), P(0, 0, 1), 10)
+		letrero("GRABADOS", P(-28.9, Y2 + 12.6, -35), P(1, 0, 0), 7)
+		letrero("FOTOGRAFÍA", P(28.9, Y2 + 12.6, -35), P(-1, 0, 0), 7)
+		letrero("GRABADOS", P(-28.9, Y2 + 12.6, 15), P(1, 0, 0), 7)
+		letrero("FOTOGRAFÍA", P(28.9, Y2 + 12.6, 15), P(-1, 0, 0), 7)
+		letrero("RETRATOS", P(-60, Y2 + 12.6, -40.9), P(0, 0, -1), 8)
+		letrero("IMPRESIONISMO", P(60, Y2 + 12.6, -40.9), P(0, 0, -1), 10)
+
+		-- Panel exento (tabique) con cuadros por las dos caras: crea rincones
+		local function panel(id, x1, z1, x2, z2, color, cuadros)
+			K.caja(museo, "Tabique", x1, Y2, z1, x2, Y2 + 11, z2, color, M.SmoothPlastic)
+			K.caja(museo, "Remate", x1 - 0.1, Y2 + 11, z1 - 0.1, x2 + 0.1, Y2 + 11.3, z2 + 0.1, rgb(250, 248, 240), M.SmoothPlastic)
+			local enX = math.abs(x2 - x1) > math.abs(z2 - z1)
+			local fotos = {}
+			for _, c in ipairs(cuadros) do
+				for _, lado in ipairs({ -1, 1 }) do
+					local centro, normal
+					if enX then
+						centro = P(c[1], Y2 + 6.5, (lado < 0 and z1 or z2))
+						normal = P(0, 0, lado)
+					else
+						centro = P((lado < 0 and x1 or x2), Y2 + 6.5, c[1])
+						normal = P(lado, 0, 0)
+					end
+					table.insert(fotos, (colgarEn(id, centro, normal, c[2], c[3], c[4], nil, c[5])))
+				end
+			end
+			return fotos
+		end
+
+		local function banco(id, x, z, mirarX, mirarZ, color)
+			local _, a = K.sofa(museo, CFrame.lookAt(P(x, Y2, z), P(mirarX, Y2, mirarZ)), 3, color, false)
+			sentarseEn(a, id)
+		end
+
+		local RETRATO = { "retrato" }
+		local OSCURO = rgb(25, 25, 25)
+
+		-- RETRATOS (sobre Egipto)
+		do
+			local f = {}
+			for _, x in ipairs({ -82, -70, -50, -38 }) do
+				table.insert(f, (colgar("Retratos", "N", x, 6, 8, RETRATO)))
+			end
+			for _, z in ipairs({ -90, -76, -62, -50 }) do
+				colgar("Retratos", "O", z, 6, 8, RETRATO)
+			end
+			colgar("Retratos", "E", -90, 6, 8, RETRATO)
+			colgar("Retratos", "E", -50, 6, 8, RETRATO)
+			colgar("Retratos", "S", -80, 6, 8, RETRATO)
+			colgar("Retratos", "S", -42, 6, 8, RETRATO)
+			panel("Retratos", -72, -70.5, -50, -69.5, rgb(40, 48, 70), { { -66, 5, 7, RETRATO }, { -56, 5, 7, RETRATO } })
+			banco("Retratos", -61, -84, -61, -100, rgb(90, 30, 35))
+			table.insert(cuadrosFoto, f[2])
+			for _, p in ipairs({ P(-87, Y2, -97), P(-33, Y2, -97), P(-87, Y2, -43) }) do
+				K.planta(museo, p, 6)
+			end
+		end
+
+		-- RENACIMIENTO (sobre las Joyas)
+		do
+			colgar("Renacimiento", "N", 0, 16, 10, CLASICO, "El Tríptico de Valdemora")
+			colgar("Renacimiento", "N", -19, 8, 9, CLASICO)
+			colgar("Renacimiento", "N", 19, 8, 9, CLASICO)
+			for _, pared in ipairs({ "O", "E" }) do
+				colgar("Renacimiento", pared, -90, 7, 8, CLASICO)
+				colgar("Renacimiento", pared, -52, 7, 8, CLASICO)
+			end
+			colgar("Renacimiento", "S", -18, 7, 8, CLASICO)
+			colgar("Renacimiento", "S", 18, 7, 8, CLASICO)
+			banco("Renacimiento", -8, -80, -8, -100, rgb(60, 40, 30))
+			banco("Renacimiento", 8, -80, 8, -100, rgb(60, 40, 30))
+			K.busto(museo, CFrame.lookAt(P(-14, Y2, -60), P(0, Y2, -60)), rgb(235, 232, 225))
+			K.busto(museo, CFrame.lookAt(P(14, Y2, -60), P(0, Y2, -60)), rgb(235, 232, 225))
+			mirarA("Escultura", -9.5, -60, P(-14, Y2 + 6, -60), "Renacimiento")
+			mirarA("Escultura", 9.5, -60, P(14, Y2 + 6, -60), "Renacimiento")
+			for _, p in ipairs({ P(-27, Y2, -97), P(27, Y2, -97), P(-27, Y2, -43), P(27, Y2, -43) }) do
+				K.planta(museo, p, 6, "blanca")
+			end
+		end
+
+		-- IMPRESIONISMO (sobre Paisajes)
+		do
+			local f = {}
+			for _, x in ipairs({ 42, 54, 66, 78 }) do
+				table.insert(f, (colgar("Impresionismo", "N", x, 9, 7, PAISAJE)))
+			end
+			for _, z in ipairs({ -90, -78, -64, -52 }) do
+				colgar("Impresionismo", "E", z, 8, 7, PAISAJE)
+			end
+			colgar("Impresionismo", "O", -90, 8, 7, PAISAJE)
+			colgar("Impresionismo", "O", -52, 8, 7, PAISAJE)
+			colgar("Impresionismo", "S", 40, 8, 6, PAISAJE)
+			colgar("Impresionismo", "S", 80, 8, 6, PAISAJE)
+			banco("Impresionismo", 60, -70, 60, -100, rgb(60, 80, 100))
+			table.insert(cuadrosFoto, f[3])
+			for _, p in ipairs({ P(33, Y2, -97), P(87, Y2, -97), P(87, Y2, -43) }) do
+				K.planta(museo, p, 6)
+			end
+		end
+
+		-- DIBUJOS Y GRABADOS (sobre la Galería)
+		do
+			for _, z in ipairs({ -28, -14, 0, 12 }) do
+				colgar("Grabados", "O", z, 5, 6, { "retrato", "paisaje", "bodegon" }, nil, OSCURO)
+			end
+			colgar("Grabados", "N", -82, 5, 6, { "paisaje", "bodegon" }, nil, OSCURO)
+			colgar("Grabados", "N", -42, 5, 6, { "paisaje", "bodegon" }, nil, OSCURO)
+			for _, x in ipairs({ -80, -66, -54, -40 }) do
+				colgar("Grabados", "S", x, 5, 6, { "retrato", "noche" }, nil, OSCURO)
+			end
+			colgar("Grabados", "E", -22, 5, 6, { "bodegon" }, nil, OSCURO)
+			colgar("Grabados", "E", -8, 5, 6, { "bodegon" }, nil, OSCURO)
+			local fotos = panel("Grabados", -60.5, -24, -59.5, -2, rgb(200, 188, 165),
+				{ { -18, 4, 5, { "retrato", "paisaje" }, OSCURO }, { -8, 4, 5, { "retrato", "paisaje" }, OSCURO } })
+			table.insert(cuadrosFoto, fotos[1])
+			-- Mesas-vitrina con dibujos
+			for _, z in ipairs({ -30, 10 }) do
+				local _, top = K.vitrina(museo, CFrame.new(P(-60, Y2, z)), 6, 3, 1.5)
+				K.parte(museo, "Dibujo", top * CFrame.new(0, 0.15, 0), Vector3.new(5, 0.05, 2.4), rgb(235, 225, 200), M.SmoothPlastic)
+				mirarA("Vitrina", -60, z + (z < 0 and -4 or 4), P(-60, Y2 + 3, z), "Grabados")
+			end
+		end
+
+		-- FOTOGRAFÍA (sobre Arte Moderno)
+		do
+			local FOTO = { "noche", "marina", "paisaje", "retrato" }
+			for _, z in ipairs({ -30, -18, -6, 6 }) do
+				colgar("Fotografia", "E", z, 8, 6, FOTO, nil, OSCURO)
+			end
+			colgar("Fotografia", "N", 42, 8, 6, FOTO, nil, OSCURO)
+			colgar("Fotografia", "N", 78, 8, 6, FOTO, nil, OSCURO)
+			for _, x in ipairs({ 42, 54, 66, 78 }) do
+				colgar("Fotografia", "S", x, 7, 5, FOTO, nil, rgb(240, 240, 240))
+			end
+			colgar("Fotografia", "O", -22, 6, 5, FOTO, nil, OSCURO)
+			colgar("Fotografia", "O", -8, 6, 5, FOTO, nil, OSCURO)
+			panel("Fotografia", 50, -10.5, 70, -9.5, rgb(235, 235, 235), { { 55, 6, 5, FOTO, OSCURO }, { 65, 6, 5, FOTO, OSCURO } })
+			banco("Fotografia", 60, 4, 60, 20, rgb(30, 30, 30))
+		end
+		NV = BAJA
+	end
+
+	---------------------------------------------------------------------------
 	-- Objetivos de foto, rutas de guardias y cámaras extra
 	---------------------------------------------------------------------------
 	for i, p in ipairs(cuadrosFoto) do
@@ -657,6 +986,17 @@ return function(workspace)
 	R("RondaSur", { { -60, 40 }, { 0, 40 }, { 60, 40 }, { 60, 0 }, { 0, 10 }, { -60, 0 } })
 	R("RondaNorte", { { -60, -60 }, { -60, -20 }, { 0, -30 }, { 0, -60 }, { 60, -20 }, { 60, -60 } })
 	R("CafeEscultura", { { -75, 40 }, { -45, 52 }, { 0, 46 }, { 45, 30 }, { 75, 50 } })
+	-- Planta alta
+	local function R2(nombre, lista)
+		local pts = {}
+		for _, xz in ipairs(lista) do
+			table.insert(pts, P(xz[1], Y2, xz[2]))
+		end
+		K.ruta(nombre, pts)
+	end
+	R2("PlantaAltaOeste", { { -80, -90 }, { -40, -90 }, { -40, -50 }, { -60, -46 }, { -60, -30 }, { -40, 10 }, { -80, 10 }, { -80, -50 } })
+	R2("PlantaAltaEste", { { 80, -90 }, { 40, -90 }, { 40, -50 }, { 60, -46 }, { 60, -30 }, { 40, 10 }, { 80, 10 }, { 80, -50 } })
+	R2("PlantaAltaCentro", { { -20, -90 }, { 20, -90 }, { 0, -50 }, { 0, -35 }, { 20, -35 }, { -20, -35 }, { 0, 15 } })
 
 	return museo
 end
