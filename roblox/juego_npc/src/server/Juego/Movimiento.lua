@@ -1,4 +1,4 @@
--- Movimiento: caminar esquivando paredes y vallas (PathfindingService).
+-- Movimiento: caminar esquivando paredes y vallas (PathfindingService), sentarse y levantarse.
 local PathfindingService = game:GetService("PathfindingService")
 
 local Movimiento = {}
@@ -8,7 +8,38 @@ function Movimiento.camino(puedeSaltar)
 end
 
 function Movimiento.mirarHacia(root, punto)
-	root.CFrame = CFrame.lookAt(root.Position, Vector3.new(punto.X, root.Position.Y, punto.Z))
+	local plano = Vector3.new(punto.X, root.Position.Y, punto.Z)
+	if (plano - root.Position).Magnitude > 0.1 then
+		root.CFrame = CFrame.lookAt(root.Position, plano)
+	end
+end
+
+-- Quita el salto a un humanoide (NPCs y guardias de paseo no saltan nunca)
+function Movimiento.sinSalto(hum, sin)
+	hum.UseJumpPower = true
+	hum.JumpPower = sin and 0 or 50
+	hum.AutoJumpEnabled = not sin
+	hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, not sin)
+end
+
+-- Levantarse de un asiento sin saltar: se quita la soldadura y se coloca a la persona de pie al lado.
+function Movimiento.levantar(hum, root)
+	local asiento = hum.SeatPart
+	if asiento then
+		local soldadura = asiento:FindFirstChild("SeatWeld")
+		if soldadura then
+			soldadura:Destroy()
+		end
+		hum.Sit = false
+		-- Las sillas de la cafetería tienen la mesa delante: se sale por un lado
+		local salida = asiento.Name == "Silla" and CFrame.new(2.4, 1.4, 0) or CFrame.new(0, 1.4, -2.6)
+		local cf = asiento.CFrame * salida
+		local mirar = (asiento.CFrame * CFrame.new(0, 1.4, -10)).Position
+		root.CFrame = CFrame.lookAt(cf.Position, Vector3.new(mirar.X, cf.Position.Y, mirar.Z))
+		hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+	elseif hum.Sit then
+		hum.Sit = false
+	end
 end
 
 -- Espera a que el humanoide llegue (o se corte). Devuelve true si llegó.
@@ -41,7 +72,7 @@ function Movimiento.caminarA(hum, root, camino, destino, debeParar)
 			if debeParar and debeParar() then
 				return false
 			end
-			if wp.Action == Enum.PathWaypointAction.Jump then
+			if wp.Action == Enum.PathWaypointAction.Jump and hum.JumpPower > 0 then
 				hum.Jump = true
 			end
 			hum:MoveTo(wp.Position)

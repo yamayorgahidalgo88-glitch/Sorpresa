@@ -1,9 +1,11 @@
--- Guardias: Patrulla -> Investigar (?) -> Persecución (!) -> Captura
+-- Guardias: Patrulla -> Observar (mira a alguien un rato) -> Investigar (?, te sigue) -> Persecución (!) -> Captura
+-- Andan tranquilos y sin saltar; solo corren (y saltan) cuando persiguen.
 local Compartido = game:GetService("ReplicatedStorage"):WaitForChild("Compartido")
 local Config = require(Compartido:WaitForChild("Config"))
 local Mapa = require(script.Parent.Mapa)
 local Personajes = require(script.Parent.Personajes)
 local Movimiento = require(script.Parent.Movimiento)
+local NPCs = require(script.Parent.NPCs)
 
 local S = Config.SOSPECHA
 local Guardias = {}
@@ -27,9 +29,20 @@ local function raiz(player)
 end
 Guardias.raiz = raiz
 
+local VELOCIDAD = {
+	Patrulla = Config.VELOCIDAD_GUARDIA_PATRULLA,
+	Observar = Config.VELOCIDAD_GUARDIA_PATRULLA,
+	Investigar = Config.VELOCIDAD_GUARDIA_SEGUIR,
+	Persecucion = Config.VELOCIDAD_GUARDIA_PERSECUCION,
+}
+
 local function poner(g, estado, objetivo)
 	g.estado, g.objetivo = estado, objetivo
-	g.hum.WalkSpeed = estado == "Persecucion" and Config.VELOCIDAD_GUARDIA_PERSECUCION or Config.VELOCIDAD_GUARDIA_PATRULLA
+	g.hum.WalkSpeed = VELOCIDAD[estado]
+	Movimiento.sinSalto(g.hum, estado ~= "Persecucion")
+	if estado ~= "Observar" then
+		g.observado = nil
+	end
 	if estado == "Persecucion" then
 		g.icono.Text, g.icono.TextColor3 = "!", Color3.fromRGB(255, 60, 50)
 	elseif estado == "Investigar" then
@@ -44,7 +57,6 @@ local function crear(i, ruta)
 	local modelo, hum, root = Personajes.crear(Personajes.aspectoGuardia(), "Guardia" .. i, ruta.puntos[1], Guardias.carpeta)
 	Personajes.vestirGuardia(modelo)
 	Personajes.animar(hum)
-	hum.WalkSpeed = Config.VELOCIDAD_GUARDIA_PATRULLA
 	local cabeza = modelo:WaitForChild("Head")
 
 	local bb = Instance.new("BillboardGui")
@@ -65,10 +77,16 @@ local function crear(i, ruta)
 	local g = {
 		modelo = modelo, hum = hum, root = root, cabeza = cabeza, icono = icono,
 		ruta = ruta.puntos, indice = 2, estado = "Patrulla", objetivo = nil, vistos = {},
-		camino = Movimiento.camino(true),
+		camino = Movimiento.camino(false), caminoPersecucion = Movimiento.camino(true),
+		proximaObservacion = os.clock() + rng:NextNumber(8, 25),
 	}
+	poner(g, "Patrulla")
 	table.insert(Guardias.lista, g)
 	return g
+end
+
+local function quieto(g)
+	g.hum:MoveTo(g.root.Position)
 end
 
 local function vida(g)
@@ -82,23 +100,33 @@ local function vida(g)
 			if g.estado == "Patrulla" then -- se para a echar un vistazo
 				local a = rng:NextNumber(0, math.pi * 2)
 				Movimiento.mirarHacia(g.root, g.root.Position + Vector3.new(math.cos(a), 0, math.sin(a)))
-				local t0, pausa = os.clock(), rng:NextNumber(1, 3)
+				local t0, pausa = os.clock(), rng:NextNumber(1.5, 4)
 				while g.estado == "Patrulla" and os.clock() - t0 < pausa do
 					task.wait(0.1)
 				end
 			end
+		elseif g.estado == "Observar" then
+			quieto(g)
+			local o = g.observado
+			if o and o.root and o.root.Parent then
+				Movimiento.mirarHacia(g.root, o.root.Position)
+			end
+			task.wait(0.2)
 		elseif g.estado == "Investigar" then
+			-- No te deja en paz: se te pega a unos pasos y te mira
 			local proot = raiz(g.objetivo)
 			if not proot then
 				poner(g, "Patrulla")
-			elseif (proot.Position - g.root.Position).Magnitude > 9 then
+			elseif (proot.Position - g.root.Position).Magnitude > Config.DISTANCIA_SEGUIR + 1.5 then
+				local t0 = os.clock()
 				Movimiento.caminarA(g.hum, g.root, g.camino, proot.Position, function()
-					return g.estado ~= "Investigar" or (proot.Position - g.root.Position).Magnitude < 8
+					return g.estado ~= "Investigar" or os.clock() - t0 > 1.2
+						or (proot.Position - g.root.Position).Magnitude < Config.DISTANCIA_SEGUIR
 				end)
 			else
-				g.hum:MoveTo(g.root.Position)
+				quieto(g)
 				Movimiento.mirarHacia(g.root, proot.Position)
-				task.wait(0.3)
+				task.wait(0.2)
 			end
 		elseif g.estado == "Persecucion" then
 			local proot = raiz(g.objetivo)
@@ -106,7 +134,7 @@ local function vida(g)
 				poner(g, "Patrulla")
 			else
 				local t0 = os.clock()
-				Movimiento.caminarA(g.hum, g.root, g.camino, proot.Position, function()
+				Movimiento.caminarA(g.hum, g.root, g.caminoPersecucion, proot.Position, function()
 					return g.estado ~= "Persecucion" or os.clock() - t0 > 0.5
 				end)
 			end
@@ -125,7 +153,7 @@ function Guardias.iniciar()
 	end
 end
 
--- ¿Ve este guardia al personaje?
+-- ¿Ve este guardia a esta persona?
 local paramsVista = RaycastParams.new()
 paramsVista.FilterType = Enum.RaycastFilterType.Exclude
 local COS_VISION = math.cos(math.rad(Config.VISION_ANGULO))
@@ -134,11 +162,11 @@ function Guardias.excluirDeLaVista(lista)
 	paramsVista.FilterDescendantsInstances = lista
 end
 
-function Guardias.ve(g, char, root)
+function Guardias.ve(g, char, root, distancia)
 	local ojos = g.cabeza.Position
 	local hacia = (root.Position + Vector3.new(0, 1.5, 0)) - ojos
 	local dist = hacia.Magnitude
-	if dist > Config.VISION_DISTANCIA then
+	if dist > (distancia or Config.VISION_DISTANCIA) then
 		return false
 	end
 	if dist > 6 then
@@ -151,78 +179,103 @@ function Guardias.ve(g, char, root)
 	return res == nil or res.Instance:IsDescendantOf(char)
 end
 
-local function encargado(player)
+-- ¿Qué guardia está observando a este jugador ahora mismo?
+function Guardias.observando(player)
 	for _, g in ipairs(Guardias.lista) do
-		if g.objetivo == player and g.estado ~= "Patrulla" then
+		if g.estado == "Observar" and g.observado and g.observado.player == player then
 			return g
 		end
 	end
 	return nil
 end
 
-local function masCercano(pos)
-	local mejor, dmin = nil, math.huge
-	for _, g in ipairs(Guardias.lista) do
-		if g.estado == "Patrulla" then
-			local d = (g.root.Position - pos).Magnitude
-			if d < dmin then
-				mejor, dmin = g, d
+-- Elige a alguien a quien mirar un rato: un visitante cualquiera... o tú.
+local function elegirObservado(g, datos, ahora)
+	local candidatos = {}
+	for player, d in pairs(datos) do
+		local root = raiz(player)
+		if d.estado == "Jugando" and root and ahora - (g.vistos[player] or 0) < 0.5
+			and (root.Position - g.root.Position).Magnitude < Config.DISTANCIA_OBSERVAR then
+			-- Cuanto más raro te ve, más probable que se fije en ti
+			local peso = 1 + d.sospecha / 10
+			for _ = 1, math.floor(peso) do
+				table.insert(candidatos, { root = root, player = player })
 			end
 		end
 	end
-	return mejor
+	for _ = 1, 6 do
+		local n = NPCs.lista[rng:NextInteger(1, math.max(1, #NPCs.lista))]
+		if n and n.root.Parent and (n.root.Position - g.root.Position).Magnitude < Config.DISTANCIA_OBSERVAR
+			and Guardias.ve(g, n.modelo, n.root, Config.DISTANCIA_OBSERVAR) then
+			table.insert(candidatos, { root = n.root })
+		end
+	end
+	if #candidatos == 0 then
+		return nil
+	end
+	return candidatos[rng:NextInteger(1, #candidatos)]
 end
 
 -- Decisiones de todos los guardias (cada 0,2 s). 'datos' es la tabla de jugadores de Partidas.
 function Guardias.actualizar(datos, ahora)
 	for _, g in ipairs(Guardias.lista) do
 		local d = g.objetivo and datos[g.objetivo]
-		local ultimo = d and math.max(g.vistos[g.objetivo] or 0, d.ultimaCamara or 0) or 0
+		local ultimo = d and (g.vistos[g.objetivo] or 0) or 0
 		if g.estado == "Persecucion" then
 			local proot = raiz(g.objetivo)
 			if not d or d.estado ~= "Jugando" or not proot then
 				poner(g, "Patrulla")
 			elseif ahora - ultimo > Config.TIEMPO_PERDER_RASTRO then
 				d.sospecha = math.min(d.sospecha, S.investigar + 10)
-				Guardias.alAvisar(g.objetivo, "Has despistado al guardia...")
+				Guardias.alAvisar(g.objetivo, "Has despistado al guardia... vuelve a ser un NPC")
 				poner(g, "Patrulla")
 			elseif (proot.Position - g.root.Position).Magnitude < Config.DISTANCIA_CAPTURA then
 				Guardias.alCapturar(g.objetivo)
 			end
+		elseif g.estado == "Investigar" then
+			if not d or d.estado ~= "Jugando" then
+				poner(g, "Patrulla")
+			elseif d.sospecha >= S.perseguir then
+				poner(g, "Persecucion", g.objetivo)
+				Guardias.alAvisar(g.objetivo, "¡Te han descubierto! ¡Corre!")
+			elseif d.sospecha < S.calmarse then
+				Guardias.alAvisar(g.objetivo, "El guardia ha perdido el interés")
+				poner(g, "Patrulla")
+			elseif ahora - ultimo > 12 then -- te ha perdido de vista mucho rato
+				poner(g, "Patrulla")
+			end
 		else
+			-- Patrulla u Observar: ¿hay algún jugador raro a la vista?
 			local mejor, maxS = nil, -1
 			for player, dj in pairs(datos) do
 				if dj.estado == "Jugando" and ahora - (g.vistos[player] or 0) < 0.5 and dj.sospecha > maxS then
 					mejor, maxS = player, dj.sospecha
 				end
 			end
+			local ocupado = false
+			for _, otro in ipairs(Guardias.lista) do
+				if otro ~= g and otro.objetivo == mejor and otro.estado ~= "Patrulla" and otro.estado ~= "Observar" then
+					ocupado = true
+				end
+			end
 			if mejor and maxS >= S.perseguir then
 				poner(g, "Persecucion", mejor)
 				Guardias.alAvisar(mejor, "¡Te han descubierto! ¡Corre!")
-			elseif mejor and maxS >= S.investigar and g.estado == "Patrulla" then
+			elseif mejor and maxS >= S.investigar and not ocupado then
 				poner(g, "Investigar", mejor)
-			elseif g.estado == "Investigar" then
-				if not d or d.estado ~= "Jugando" or d.sospecha < S.calmarse or ahora - ultimo > 5 then
+				Guardias.alAvisar(mejor, "Un guardia sospecha de ti: ¡compórtate como un NPC!")
+			elseif g.estado == "Observar" then
+				local o = g.observado
+				if ahora > g.finObservar or not o or not o.root.Parent then
 					poner(g, "Patrulla")
 				end
-			end
-		end
-	end
-
-	-- Las cámaras avisan al guardia libre más cercano
-	for player, d in pairs(datos) do
-		if d.estado == "Jugando" and ahora - (d.ultimaCamara or 0) < 0.5 and d.sospecha >= S.investigar then
-			local g = encargado(player)
-			local root = raiz(player)
-			if root and (not g or (g.estado == "Investigar" and d.sospecha >= S.perseguir)) then
-				g = g or masCercano(root.Position)
-				if g then
-					if d.sospecha >= S.perseguir then
-						poner(g, "Persecucion", player)
-						Guardias.alAvisar(player, "¡Una cámara te ha visto! Viene un guardia...")
-					else
-						poner(g, "Investigar", player)
-					end
+			elseif ahora > g.proximaObservacion then
+				g.proximaObservacion = ahora + rng:NextNumber(15, 35)
+				local o = elegirObservado(g, datos, ahora)
+				if o then
+					poner(g, "Observar")
+					g.observado = o
+					g.finObservar = ahora + rng:NextNumber(4, 7)
 				end
 			end
 		end
@@ -232,7 +285,7 @@ end
 function Guardias.soltar(player)
 	for _, g in ipairs(Guardias.lista) do
 		g.vistos[player] = nil
-		if g.objetivo == player then
+		if g.objetivo == player or (g.observado and g.observado.player == player) then
 			poner(g, "Patrulla")
 		end
 	end

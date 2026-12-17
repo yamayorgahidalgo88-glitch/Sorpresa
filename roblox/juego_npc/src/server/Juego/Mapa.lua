@@ -33,7 +33,6 @@ table.sort(Mapa.rutas, function(a, b)
 	return a.nombre < b.nombre
 end)
 
-Mapa.camaras = carpeta:WaitForChild("Camaras"):GetChildren()
 
 Mapa.objetivos = {}
 for _, o in ipairs(carpeta:WaitForChild("Objetivos"):GetChildren()) do

@@ -5,6 +5,7 @@ local TweenService = game:GetService("TweenService")
 local ContextActionService = game:GetService("ContextActionService")
 local StarterGui = game:GetService("StarterGui")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 local Compartido = ReplicatedStorage:WaitForChild("Compartido")
 local Config = require(Compartido:WaitForChild("Config"))
@@ -121,16 +122,17 @@ for i, e in ipairs(ESCENARIOS) do
 end
 
 local panelComo = nuevo("Frame", { Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromOffset(620, 430), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.05, Parent = gui },
+	Size = UDim2.fromOffset(660, 500), BackgroundColor3 = OSCURO, BackgroundTransparency = 0.05, Parent = gui },
 	{ esquinas(18), borde(ORO, 2) })
 texto({ Text = "CÓMO SE JUEGA", Font = Enum.Font.GothamBlack, TextSize = 30, TextColor3 = ORO, Position = UDim2.fromOffset(0, 18),
 	Size = UDim2.new(1, 0, 0, 36), Parent = panelComo })
-texto({ Text = "• En el museo hay decenas de visitantes NPC. Tú eres uno más: nadie sabe quién eres.\n\n"
-	.. "• Los guardias y las cámaras vigilan. Si te ven correr, saltar, entrar tras un cordón o robar, tu barra de SOSPECHA sube.\n\n"
-	.. "• Al 50 % un guardia viene a mirarte (?). Al 100 % te persigue (!). Si te toca, pierdes.\n\n"
-	.. "• Para bajar la sospecha, pórtate como un NPC: siéntate en bancos o quédate quieto mirando una obra.\n\n"
-	.. "• Cumple la misión y escapa por la puerta principal.\n\n"
-	.. "Teclas:  Shift correr  ·  E acción (mantener)  ·  1 señalar  ·  2 saludar",
+texto({ Text = "• Eres un visitante NPC más. Tu verdadero reto: que nadie note que NO eres un NPC.\n\n"
+	.. "• Los NPCs andan tranquilos, miran cuadros, leen placas y se sientan. Si un guardia te ve correr, saltar, "
+	.. "hacer eses, quedarte plantado, mirarle fijamente o pasar de las obras, tu SOSPECHA sube.\n\n"
+	.. "• Los guardias se paran a observar a la gente. Si te observa a ti, cualquier fallo cuenta el doble.\n\n"
+	.. "• Si sospecha (?) se te pega y no te deja en paz: actúa como un NPC hasta que pierda el interés. Al 100 % (!) te persigue.\n\n"
+	.. "• Robar o hacer el cambiazo delante de un guardia te delata AL INSTANTE. Hazlo cuando nadie mire y escapa por la entrada.\n\n"
+	.. "Ratón: cámara 360°  ·  Rueda: zoom  ·  E: acción / sentarte / levantarte  ·  Shift: correr (te delata)  ·  1-2 gestos",
 	TextSize = 17, Font = Enum.Font.Gotham, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
 	Position = UDim2.fromOffset(30, 70), Size = UDim2.new(1, -60, 1, -150), Parent = panelComo })
 local cerrarComo = boton({ Text = "ENTENDIDO", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18),
@@ -151,7 +153,7 @@ local bTexto = texto({ Text = "", Font = Enum.Font.Gotham, TextSize = 18, TextCo
 local bObjetivos = texto({ Text = "", Font = Enum.Font.GothamBold, TextSize = 18, TextXAlignment = Enum.TextXAlignment.Left,
 	TextYAlignment = Enum.TextYAlignment.Top, Position = UDim2.fromOffset(60, 214), Size = UDim2.new(1, -120, 0, 120),
 	Parent = briefing })
-texto({ Text = "Shift correr · E acción · siéntate o mira obras para disimular", Font = Enum.Font.Gotham, TextSize = 14,
+texto({ Text = "Lo importante: parecer un NPC. Mira obras, lee placas, siéntate (E). Nunca robes si un guardia mira.", Font = Enum.Font.Gotham, TextSize = 14,
 	TextColor3 = Color3.fromRGB(160, 160, 175), Position = UDim2.new(0, 0, 1, -110), Size = UDim2.new(1, 0, 0, 20),
 	Parent = briefing })
 local botonEmpezar = boton({ Text = "¡ADELANTE!", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -24),
@@ -170,6 +172,8 @@ local textoBarra = texto({ Text = "SOSPECHA 0%", TextSize = 16, Font = Enum.Font
 	ZIndex = 2, Parent = barra })
 local textoEstado = texto({ Text = "", TextSize = 18, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 84),
 	Size = UDim2.fromOffset(500, 24), TextStrokeTransparency = 0.4, Parent = hud })
+local textoMotivo = texto({ Text = "", TextSize = 16, Font = Enum.Font.GothamBold, AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, 0, 0, 108), Size = UDim2.fromOffset(500, 22), TextStrokeTransparency = 0.5, Parent = hud })
 local reloj = texto({ Text = "8:00", TextSize = 26, Font = Enum.Font.GothamBlack, AnchorPoint = Vector2.new(1, 0),
 	Position = UDim2.new(1, -24, 0, 50), Size = UDim2.fromOffset(140, 36), TextXAlignment = Enum.TextXAlignment.Right,
 	TextStrokeTransparency = 0.4, Parent = hud })
@@ -238,15 +242,72 @@ local function camaraCine()
 		end
 	end)
 end
+-- Cámara de juego: con ratón gira 360° solo con moverlo (sin pulsar nada). En móvil, la de siempre.
+local camLibre = false
+local yaw, pitch, zoom = 0, -0.3, 14
+local paramsCam = RaycastParams.new()
+paramsCam.FilterType = Enum.RaycastFilterType.Exclude
+
+local function conRaton()
+	return UserInputService.MouseEnabled and not UserInputService.TouchEnabled
+end
+
+local function soltarRaton()
+	camLibre = false
+	UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+	UserInputService.MouseIconEnabled = true
+end
+
 local function camaraJuego()
 	cine += 1
-	camara.CameraType = Enum.CameraType.Custom
 	local char = jugador.Character
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local root = char and char:FindFirstChild("HumanoidRootPart")
 	if hum then
 		camara.CameraSubject = hum
 	end
+	if conRaton() and root then
+		local _, ry = root.CFrame:ToEulerAnglesYXZ()
+		yaw, pitch = ry, -0.3
+		camLibre = true
+		camara.CameraType = Enum.CameraType.Scriptable
+	else
+		soltarRaton()
+		camara.CameraType = Enum.CameraType.Custom
+	end
 end
+
+UserInputService.InputChanged:Connect(function(input)
+	if camLibre and input.UserInputType == Enum.UserInputType.MouseWheel then
+		zoom = math.clamp(zoom - input.Position.Z * 2, 6, 30)
+	end
+end)
+
+RunService:BindToRenderStep("CamaraNPC", Enum.RenderPriority.Camera.Value + 1, function()
+	if not camLibre then
+		return
+	end
+	local char = jugador.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+	UserInputService.MouseIconEnabled = false
+	local delta = UserInputService:GetMouseDelta()
+	yaw -= delta.X * 0.0045
+	pitch = math.clamp(pitch - delta.Y * 0.0045, -1.3, 0.7)
+	local foco = root.Position + Vector3.new(0, 2, 0)
+	local giro = CFrame.Angles(0, yaw, 0) * CFrame.Angles(pitch, 0, 0)
+	local atras = giro:VectorToWorldSpace(Vector3.new(0, 0, 1))
+	local dist = zoom
+	paramsCam.FilterDescendantsInstances = { char }
+	local res = workspace:Raycast(foco, atras * zoom, paramsCam)
+	if res and res.Instance.Transparency < 0.9 then
+		dist = math.max(1, (res.Position - foco).Magnitude - 0.6)
+	end
+	camara.CFrame = CFrame.lookAt(foco + atras * dist, foco)
+end)
 
 ---------------------------------------------------------------------------
 -- Estado de la partida en el cliente
@@ -257,6 +318,9 @@ local salidaPos = nil
 local marcaSalida = nil
 
 local function mostrar(cual)
+	if cual ~= "Jugando" then
+		soltarRaton()
+	end
 	menu.Visible = cual == "Lobby"
 	briefing.Visible = cual == "Briefing"
 	hud.Visible = cual == "Jugando"
@@ -368,7 +432,7 @@ Remotos.Evento.OnClientEvent:Connect(function(e)
 		prepararObjetivos(e.objetivos)
 		mostrar("Jugando")
 		camaraJuego()
-		avisar("Disimula... eres un visitante más", ORO)
+		avisar("Eres un NPC más... que no se note", ORO)
 	elseif e.tipo == "Progreso" then
 		accionRelleno.Size = UDim2.fromScale(e.valor, 1)
 	elseif e.tipo == "Objetivo" then
@@ -425,8 +489,8 @@ end)
 local ESTADOS = {
 	Oculto = { "Nadie te está mirando", Color3.fromRGB(200, 200, 200) },
 	Visto = { "👁  Un guardia te está mirando", Color3.fromRGB(255, 230, 120) },
-	Camara = { "📹  Una cámara te está grabando", Color3.fromRGB(255, 230, 120) },
-	Investigando = { "❓  Un guardia sospecha de ti", Color3.fromRGB(255, 190, 60) },
+	Observado = { "👁  Un guardia te está OBSERVANDO: actúa como un NPC", Color3.fromRGB(255, 200, 90) },
+	Investigando = { "❓  Un guardia sospecha y te sigue: mira obras, siéntate...", Color3.fromRGB(255, 190, 60) },
 	Persecucion = { "❗  ¡Te persiguen! ¡Escóndete!", Color3.fromRGB(255, 80, 70) },
 }
 local VERDE, ROJO = Color3.fromRGB(80, 200, 90), Color3.fromRGB(230, 60, 50)
@@ -440,11 +504,55 @@ jugador:GetAttributeChangedSignal("Estado"):Connect(function()
 	local e = ESTADOS[jugador:GetAttribute("Estado") or "Oculto"] or ESTADOS.Oculto
 	textoEstado.Text, textoEstado.TextColor3 = e[1], e[2]
 end)
+local function pintarMotivo()
+	local m = jugador:GetAttribute("Motivo") or ""
+	local visto = (jugador:GetAttribute("Estado") or "Oculto") ~= "Oculto"
+	if m == "" then
+		textoMotivo.Text = ""
+	elseif visto then
+		textoMotivo.Text, textoMotivo.TextColor3 = "⚠  " .. m, Color3.fromRGB(255, 110, 100)
+	else
+		textoMotivo.Text, textoMotivo.TextColor3 = "(nadie te ve)  " .. m, Color3.fromRGB(170, 170, 180)
+	end
+end
+jugador:GetAttributeChangedSignal("Motivo"):Connect(pintarMotivo)
+jugador:GetAttributeChangedSignal("Estado"):Connect(pintarMotivo)
 jugador:GetAttributeChangedSignal("Restante"):Connect(function()
 	local r = jugador:GetAttribute("Restante") or 0
 	reloj.Text = ("⏱ %d:%02d"):format(r // 60, r % 60)
 	reloj.TextColor3 = r <= 60 and Color3.fromRGB(255, 100, 90) or BLANCO
 end)
+
+-- Asientos del museo (para el aviso de "Sentarte")
+local asientos = {}
+task.spawn(function()
+	for _, d in ipairs(workspace:WaitForChild("Museo"):GetDescendants()) do
+		if d:IsA("Seat") then
+			table.insert(asientos, d)
+		end
+	end
+end)
+local function asientoCerca(pos)
+	for _, a in ipairs(asientos) do
+		if not a.Occupant and (a.Position - pos).Magnitude < Config.DISTANCIA_ASIENTO then
+			return a
+		end
+	end
+	return nil
+end
+local sentadoDesde, ultimoLevantar = 0, 0
+local function vigilarSentado(char)
+	local hum = char:WaitForChild("Humanoid")
+	hum.Seated:Connect(function(activo)
+		if activo then
+			sentadoDesde = os.clock()
+		end
+	end)
+end
+jugador.CharacterAdded:Connect(vigilarSentado)
+if jugador.Character then
+	task.spawn(vigilarSentado, jugador.Character)
+end
 
 -- Aviso de acción y distancia a las marcas
 RunService.RenderStepped:Connect(function()
@@ -457,15 +565,35 @@ RunService.RenderStepped:Connect(function()
 	if not root then
 		return
 	end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	-- Sentado: moverte te levanta
+	if hum and hum.Sit then
+		if hum.MoveDirection.Magnitude > 0.5 and os.clock() - sentadoDesde > 0.6 and os.clock() - ultimoLevantar > 0.5 then
+			ultimoLevantar = os.clock()
+			Remotos.Levantarse:FireServer()
+		end
+		accion.Visible = true
+		accionFondo.Visible = false
+		accionTexto.Text = "[E] o muévete para LEVANTARTE"
+		return
+	end
 	local cerca = nil
 	for _, o in ipairs(objetivos) do
 		if not o.hecho and (o.pos - root.Position).Magnitude <= Config.DISTANCIA_ACCION then
 			cerca = o
 		end
 	end
-	accion.Visible = cerca ~= nil
 	if cerca then
+		accion.Visible = true
+		accionFondo.Visible = true
 		accionTexto.Text = "Mantén  [E]  para " .. VERBO[cerca.accion]
+		return
+	end
+	local asiento = asientoCerca(root.Position)
+	accion.Visible = asiento ~= nil
+	accionFondo.Visible = false
+	if asiento then
+		accionTexto.Text = "[E]  SENTARTE"
 	end
 end)
 

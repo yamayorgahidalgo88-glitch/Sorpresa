@@ -7,7 +7,7 @@ local Misiones = require(Compartido:WaitForChild("Misiones"))
 local Mapa = require(script.Parent.Mapa)
 local Personajes = require(script.Parent.Personajes)
 local Guardias = require(script.Parent.Guardias)
-local Camaras = require(script.Parent.Camaras)
+local Movimiento = require(script.Parent.Movimiento)
 local NPCs = require(script.Parent.NPCs)
 
 local S = Config.SOSPECHA
@@ -29,6 +29,7 @@ local Jugar = remoto("Jugar") -- cliente -> servidor
 local Empezar = remoto("Empezar")
 local Accion = remoto("Accion")
 local Volver = remoto("Volver")
+local Levantarse = remoto("Levantarse")
 remotos.Parent = ReplicatedStorage
 
 local function enviar(player, tabla)
@@ -97,6 +98,7 @@ local function aLobby(player)
 	Guardias.soltar(player)
 	player:SetAttribute("Sospecha", 0)
 	player:SetAttribute("Estado", "Oculto")
+	player:SetAttribute("Motivo", "")
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
 	if root then
@@ -198,7 +200,8 @@ Empezar.OnServerEvent:Connect(function(player)
 	d.sospecha, d.sospechaMax = 0, 0
 	d.inicio = os.clock()
 	d.accionando, d.accionObjetivo = false, nil
-	d.ultimaCamara = 0
+	d.quietoDesde, d.ultimoInteres, d.mirandoGuardia = os.clock(), os.clock(), 0
+	d.giros, d.dirAnterior = {}, nil
 	local entrada = Mapa.marcador("EntradaMuseo").CFrame
 	char:PivotTo(entrada * CFrame.new(rng:NextNumber(-4, 4), 0, 0))
 	root.Anchored = false
@@ -217,10 +220,56 @@ Volver.OnServerEvent:Connect(function(player)
 	end
 end)
 
+-- E: acción de la misión, sentarse o levantarse (según lo que tengas cerca)
+local function asientoLibreCerca(pos)
+	local mejor, dmin = nil, Config.DISTANCIA_ASIENTO
+	for _, p in ipairs(Mapa.puntos) do
+		if p.asiento and not p.asiento.Occupant then
+			local dist = (p.asiento.Position - pos).Magnitude
+			if dist < dmin then
+				mejor, dmin = p.asiento, dist
+			end
+		end
+	end
+	return mejor
+end
+
+local objetivoCercano -- se define más abajo
+
 Accion.OnServerEvent:Connect(function(player, pulsando)
 	local d = datos[player]
-	if d and d.estado == "Jugando" then
-		d.accionando = pulsando == true
+	if not d or d.estado ~= "Jugando" then
+		return
+	end
+	if pulsando ~= true then
+		d.accionando = false
+		return
+	end
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not hum or not root then
+		return
+	end
+	if hum.Sit then
+		Movimiento.levantar(hum, root)
+	elseif objetivoCercano(d, root.Position) then
+		d.accionando = true
+	else
+		local asiento = asientoLibreCerca(root.Position)
+		if asiento then
+			asiento:Sit(hum)
+		end
+	end
+end)
+
+-- Moverse estando sentado también te levanta (lo pide el cliente)
+Levantarse.OnServerEvent:Connect(function(player)
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if hum and root and hum.Sit then
+		Movimiento.levantar(hum, root)
 	end
 end)
 
@@ -286,7 +335,7 @@ local function disimulando(hum, root, velocidad)
 	return false
 end
 
-local function objetivoCercano(d, pos)
+function objetivoCercano(d, pos)
 	for _, o in ipairs(d.objetivos) do
 		if not o.hecho and (o.pos - pos).Magnitude <= Config.DISTANCIA_ACCION then
 			return o
@@ -351,57 +400,110 @@ local function tick(dt)
 			continue
 		end
 
-		-- Comportamiento
-		local vel = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z).Magnitude
+		-- Comportamiento: ¿qué haces que un NPC no haría?
+		local vel3 = root.AssemblyLinearVelocity
+		local vel = Vector3.new(vel3.X, 0, vel3.Z).Magnitude
 		if hum.Sit then
 			d.ultimoSentado = ahora
 		end
 		local st = hum:GetState()
 		local enAire = st == Enum.HumanoidStateType.Jumping or st == Enum.HumanoidStateType.Freefall
-			or math.abs(root.AssemblyLinearVelocity.Y) > 8
+			or math.abs(vel3.Y) > 8
 		local saltando = enAire and ahora - d.ultimoSentado > 1
 		local corriendo = vel > Config.UMBRAL_CORRER
 		local enZona = Mapa.zonaEn(root.Position) ~= nil
 		local disimula = disimulando(hum, root, vel)
+		if disimula then
+			d.ultimoInteres = ahora
+		end
+		-- Plantado: quieto sin mirar nada (los NPCs siempre están mirando algo o sentados)
+		if vel > 1 or disimula or accionActual then
+			d.quietoDesde = ahora
+		end
+		local plantado = ahora - d.quietoDesde > Config.TIEMPO_PLANTADO
+		-- Zigzag: giros bruscos seguidos
+		if vel > 3 then
+			local dir = Vector3.new(vel3.X, 0, vel3.Z).Unit
+			if d.dirAnterior and dir:Dot(d.dirAnterior) < 0.3 then
+				table.insert(d.giros, ahora)
+			end
+			d.dirAnterior = dir
+		end
+		while d.giros[1] and ahora - d.giros[1] > 3 do
+			table.remove(d.giros, 1)
+		end
+		local zigzag = #d.giros >= 3
+		local sinInteres = ahora - d.ultimoInteres > Config.TIEMPO_SIN_INTERES
 
-		local vistoG, vistoC, cerca = false, false, false
+		local vistoG, cerca, mirandoG = false, false, false
 		for _, g in ipairs(Guardias.lista) do
+			local dist = (g.root.Position - root.Position).Magnitude
 			if Guardias.ve(g, char, root) then
 				vistoG = true
 				g.vistos[player] = ahora
-				if (g.root.Position - root.Position).Magnitude < 6 then
+				if dist < 6 then
 					cerca = true
 				end
 			end
+			-- Quedarte quieto mirando fijamente a un guardia
+			if dist < 16 and vel < 1 and not hum.Sit then
+				local h = Vector3.new(g.root.Position.X - root.Position.X, 0, g.root.Position.Z - root.Position.Z)
+				if h.Magnitude > 0 and root.CFrame.LookVector:Dot(h.Unit) > 0.85 then
+					mirandoG = true
+				end
+			end
 		end
-		for _, c in ipairs(Camaras.lista) do
-			if Camaras.ve(c, char, root) then
-				vistoC = true
-				d.ultimaCamara = ahora
-				break
+		d.mirandoGuardia = mirandoG and d.mirandoGuardia + dt or 0
+		local miraGuardia = d.mirandoGuardia > Config.TIEMPO_MIRAR_GUARDIA
+		local observador = Guardias.observando(player)
+		local investigado = false
+		for _, g in ipairs(Guardias.lista) do
+			if g.objetivo == player and g.estado == "Investigar" then
+				investigado = true
 			end
 		end
 
+		-- Lo que te delata, de más grave a menos (el primero es el que se ve en pantalla)
+		local malos = {}
+		if accionActual and accionActual ~= "Foto" then table.insert(malos, { "Robando: si te ve un guardia, se acabó", 0 }) end
+		if accionActual == "Foto" then table.insert(malos, { "Hacer fotos llama la atención", S.foto }) end
+		if saltando then table.insert(malos, { "Los NPCs no saltan", S.saltar }) end
+		if enZona then table.insert(malos, { "Estás donde no debe estar nadie", S.zonaProhibida }) end
+		if corriendo then table.insert(malos, { "Los NPCs no corren", S.correr }) end
+		if zigzag then table.insert(malos, { "Andas haciendo eses", S.zigzag }) end
+		if miraGuardia then table.insert(malos, { "Miras fijamente al guardia", S.mirarGuardia }) end
+		if plantado then table.insert(malos, { "Estás plantado sin mirar nada", S.plantado }) end
+		if cerca then table.insert(malos, { "Demasiado cerca del guardia", S.cercaGuardia }) end
+		if sinInteres then table.insert(malos, { "No te paras en ninguna obra", S.sinInteres }) end
+
 		local delta
-		if vistoG or vistoC then
+		if vistoG and accionActual and accionActual ~= "Foto" then
+			-- Robar o hacer el cambiazo delante de un guardia: ningún NPC hace eso. Se acabó el disimulo.
+			if d.sospecha < S.perseguir then
+				enviar(player, { tipo = "Aviso", texto = "¡Te han visto! Ningún NPC haría eso..." })
+			end
+			d.sospecha = S.perseguir
 			delta = 0
-			if corriendo then delta += S.correr end
-			if saltando then delta += S.saltar end
-			if enZona then delta += S.zonaProhibida end
-			if cerca then delta += S.cercaGuardia end
-			if accionActual == "Foto" then
-				delta += S.foto
-			elseif accionActual then
-				delta += S.robar
+		elseif vistoG and #malos > 0 then
+			delta = 0
+			for _, m in ipairs(malos) do
+				delta += m[2]
 			end
-			if delta == 0 then
-				delta = disimula and S.disimulando or S.vistoNormal
+			if observador then
+				delta *= S.observado
 			end
+		elseif disimula then
+			delta = S.disimulando
+		elseif investigado then
+			delta = -1.5 -- andar normal no basta: tienes que hacer de NPC (mirar obras, sentarte)
+		elseif vistoG then
+			delta = S.normalVisto
 		else
-			delta = disimula and S.disimulando or S.noVisto
+			delta = S.noVisto
 		end
 		d.sospecha = math.clamp(d.sospecha + delta * dt, 0, 100)
-		d.vistoG, d.vistoC = vistoG, vistoC
+		d.vistoG, d.observado = vistoG, observador ~= nil
+		d.motivo = malos[1] and malos[1][1] or ""
 	end
 
 	Guardias.actualizar(datos, ahora)
@@ -409,7 +511,7 @@ local function tick(dt)
 	-- Estado para la pantalla del jugador
 	for player, d in pairs(datos) do
 		if d.estado == "Jugando" then
-			local estado = d.vistoG and "Visto" or (d.vistoC and "Camara" or "Oculto")
+			local estado = d.observado and "Observado" or (d.vistoG and "Visto" or "Oculto")
 			for _, g in ipairs(Guardias.lista) do
 				if g.objetivo == player then
 					if g.estado == "Persecucion" then
@@ -423,6 +525,7 @@ local function tick(dt)
 			d.sospechaMax = math.max(d.sospechaMax or 0, d.sospecha)
 			player:SetAttribute("Sospecha", math.floor(d.sospecha + 0.5))
 			player:SetAttribute("Estado", estado)
+			player:SetAttribute("Motivo", d.motivo or "")
 			player:SetAttribute("Restante", math.max(0, math.floor(Config.TIEMPO_PARTIDA - (os.clock() - d.inicio))))
 		end
 	end
@@ -430,7 +533,7 @@ end
 
 function Partidas.iniciar()
 	-- Lo que no tapa la vista: cristales, cordones y barreras invisibles
-	local excluir = { NPCs.carpeta, Guardias.carpeta, workspace.Juego.Camaras }
+	local excluir = { NPCs.carpeta, Guardias.carpeta }
 	for _, p in ipairs(workspace:WaitForChild("Museo"):GetDescendants()) do
 		if p:IsA("BasePart") and (p.Name == "Barrera" or p.Name == "Cristal" or p.Name == "Cordon" or p.Name == "Poste"
 			or p.Name == "Claraboya" or p.Name == "Laser") then
@@ -438,7 +541,6 @@ function Partidas.iniciar()
 		end
 	end
 	Guardias.excluirDeLaVista(excluir)
-	Camaras.excluirDeLaVista(excluir)
 
 	Players.PlayerAdded:Connect(alEntrar)
 	for _, p in ipairs(Players:GetPlayers()) do

@@ -4,5 +4,5 @@
 - Código en `roblox/juego_npc/` (src = Rojo; build = Lune construye museo y plaza). Entregable: `entregables/ModoNPC.rbxl` (Archivo → Abrir desde archivo).
 - Regenerar: `build.sh` (rojo 7.6.1 + lune 0.10.4 de GitHub releases). Vista previa: three.js + Playwright (scratchpad, no en repo).
 - Ojo Lune: Position no funciona (usar CFrame) y CFrame.lookAt falla hacia ±Z (construir.luau usa uno propio).
-- Estado 2026-12-17: v2 hecha (9 salas, lobby, 4 misiones, 40 NPCs, 10 guardias, 7 cámaras). Sin probar en Studio: pendiente que el usuario lo pruebe y pase errores de Salida.
+- Estado 2026-12-17: v3. Núcleo = "¿cuándo no eres un NPC?" (sospecha por conductas raras vistas por guardias; robar/cambiar visto = 100 al instante). Sin cámaras de seguridad (el usuario las quitó). NPCs en grupos sin correr/saltar. Guardias: Patrulla/Observar/Investigar(te sigue)/Persecución. Cámara 360° con ratón. Sentarse/levantarse con E. Luz rebajada (T-rex sobreexpuesto). Sin probar en Studio.
 - El usuario es novato en Studio: explicar paso a paso (su Studio está en español).

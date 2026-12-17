@@ -408,15 +408,16 @@ function K.cuadro(padre, centro, normal, ancho, alto, estilo, titulo, autor, col
 		Vector3.new(math.min(ancho * 0.6, 5), 0.25, 0.35), K.rgb(60, 55, 45), M.Metal)
 	K.foco(lampara, Enum.NormalId.Bottom, 80, 1.3, 10, K.rgb(255, 235, 200))
 	-- Placa con el título
+	local placa
 	if titulo then
-		local placa = K.parte(m, "Placa", cf * CFrame.new(ancho / 2 + grueso + 1.4, -alto / 2 + 0.4, -0.05),
+		placa = K.parte(m, "Placa", cf * CFrame.new(ancho / 2 + grueso + 1.4, -alto / 2 + 0.4, -0.05),
 			Vector3.new(1.8, 0.9, 0.1), K.rgb(240, 235, 225))
 		local gui = superficie(placa, 80, 0.5)
 		K.texto(gui, titulo .. "\n" .. (autor or ""), {
 			TextColor3 = K.rgb(30, 30, 30), FontFace = Font.fromEnum(Enum.Font.Garamond),
 		})
 	end
-	return m, lienzo
+	return m, lienzo, placa
 end
 
 -- Sofá o banco: 'cf' en el suelo, mirando hacia donde mira quien se sienta.
@@ -428,7 +429,7 @@ function K.sofa(padre, cf, plazas, color, conRespaldo)
 	for i = 1, plazas do
 		local x = -w / 2 + 1.5 + (i - 1) * 3
 		local s = K.parte(m, "Asiento", cf * CFrame.new(x, 1.75, 0), Vector3.new(2.9, 0.7, 2.8), color,
-			conRespaldo and M.Fabric or M.Leather, { Clase = "Seat" })
+			conRespaldo and M.Fabric or M.Leather, { Clase = "Seat", CanTouch = false })
 		table.insert(asientos, s)
 	end
 	if conRespaldo then
@@ -566,7 +567,7 @@ function K.mesaCafe(padre, base, sillas, colorSilla)
 		local a = (i - 1) / sillas * math.pi * 2 + 0.4
 		local pos = base + Vector3.new(math.cos(a) * 3, 0, math.sin(a) * 3)
 		local cf = CFrame.lookAt(pos, Vector3.new(base.X, pos.Y, base.Z))
-		local s = K.parte(m, "Silla", cf * CFrame.new(0, 1.8, 0), Vector3.new(2, 0.4, 2), colorSilla, M.Wood, { Clase = "Seat" })
+		local s = K.parte(m, "Silla", cf * CFrame.new(0, 1.8, 0), Vector3.new(2, 0.4, 2), colorSilla, M.Wood, { Clase = "Seat", CanTouch = false })
 		K.parte(m, "Respaldo", cf * CFrame.new(0, 3.1, 0.9), Vector3.new(2, 2.2, 0.25), colorSilla, M.Wood)
 		K.parte(m, "Patas", cf * CFrame.new(0, 0.8, 0), Vector3.new(1.6, 1.6, 1.6), K.rgb(40, 40, 40), M.Metal,
 			{ Transparency = 0 })
@@ -576,8 +577,8 @@ function K.mesaCafe(padre, base, sillas, colorSilla)
 end
 
 function K.lamparaTecho(padre, pos, brillo, rango)
-	local p = K.parte(padre, "LuzTecho", CFrame.new(pos), Vector3.new(4, 0.3, 4), K.rgb(255, 250, 240), M.Neon)
-	K.luz(p, brillo or 0.9, rango or 32, K.rgb(255, 240, 215), false)
+	local p = K.parte(padre, "LuzTecho", CFrame.new(pos), Vector3.new(4, 0.3, 4), K.rgb(205, 200, 190), M.Neon, { Transparency = 0.35 })
+	K.luz(p, (brillo or 0.9) * 0.75, rango or 32, K.rgb(255, 240, 215), false)
 	return p
 end
 
@@ -593,22 +594,6 @@ function K.arana(padre, pos)
 	end
 	local nucleo = K.bola(m, "Nucleo", pos - Vector3.new(0, 0.8, 0), 1.2, K.rgb(255, 245, 220), M.Neon)
 	K.luz(nucleo, 1.6, 40, K.rgb(255, 230, 190), true)
-	return m
-end
-
--- Cámara de seguridad: la cabeza gira en el juego
-function K.camaraSeguridad(pos, mirar, sala, barrido)
-	local m = K.modelo(K.juego.Camaras, "Camara")
-	local cf = CFrame.lookAt(pos, Vector3.new(mirar.X, pos.Y, mirar.Z))
-	K.parte(m, "Soporte", cf * CFrame.new(0, 0.6, 0.8), Vector3.new(0.3, 1.2, 0.3), K.rgb(220, 220, 220), M.Metal)
-	local cab = K.parte(m, "Cabeza", cf * CFrame.Angles(math.rad(-25), 0, 0), Vector3.new(0.9, 0.8, 1.8),
-		K.rgb(235, 235, 235), M.SmoothPlastic)
-	K.parte(m, "Lente", cf * CFrame.Angles(math.rad(-25), 0, 0) * CFrame.new(0, 0, -0.95), Vector3.new(0.6, 0.6, 0.1),
-		K.rgb(15, 15, 20), M.Glass)
-	K.parte(m, "Led", cf * CFrame.Angles(math.rad(-25), 0, 0) * CFrame.new(0.3, 0.3, -0.9), Vector3.new(0.15, 0.15, 0.1),
-		K.rgb(255, 30, 30), M.Neon)
-	m:SetAttribute("Sala", sala)
-	m:SetAttribute("Barrido", barrido or 60)
 	return m
 end
 
@@ -664,7 +649,7 @@ end
 
 function K.dinosaurio(padre, cf)
 	local m = K.modelo(padre, "Dinosaurio")
-	local hueso = K.rgb(232, 222, 196)
+	local hueso = K.rgb(196, 184, 160)
 	local function H(a, b, g)
 		K.barra(m, "Hueso", (cf * CFrame.new(a)).Position, (cf * CFrame.new(b)).Position, g, hueso, M.Slate)
 	end

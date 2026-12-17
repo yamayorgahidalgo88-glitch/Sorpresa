@@ -52,7 +52,6 @@ K.juego = {
 	Puntos = K.carpeta(juego, "Puntos"),
 	Zonas = K.carpeta(juego, "Zonas"),
 	Rutas = K.carpeta(juego, "Rutas"),
-	Camaras = K.carpeta(juego, "Camaras"),
 	Objetivos = K.carpeta(juego, "Objetivos"),
 	Marcadores = K.carpeta(juego, "Marcadores"),
 }
@@ -64,27 +63,28 @@ env.require("plaza")(workspace)
 local L = game:GetService("Lighting")
 L.Technology = roblox.Enum.Technology.Future
 L.ClockTime = 18.1
-L.Brightness = 2.2
-L.Ambient = K.rgb(95, 90, 85)
-L.OutdoorAmbient = K.rgb(130, 120, 115)
+L.Brightness = 1.5
+L.ExposureCompensation = -0.35
+L.Ambient = K.rgb(70, 68, 66)
+L.OutdoorAmbient = K.rgb(110, 104, 100)
 L.EnvironmentDiffuseScale = 1
-L.EnvironmentSpecularScale = 1
+L.EnvironmentSpecularScale = 0.6
 L.GlobalShadows = true
 for _, h in ipairs(L:GetChildren()) do
 	h:Destroy()
 end
 local atm = roblox.Instance.new("Atmosphere")
-atm.Density, atm.Offset, atm.Haze, atm.Glare = 0.3, 0.2, 1.2, 0.4
+atm.Density, atm.Offset, atm.Haze, atm.Glare = 0.28, 0.2, 1, 0.15
 atm.Color, atm.Decay = K.rgb(230, 200, 170), K.rgb(140, 110, 100)
 atm.Parent = L
 local bloom = roblox.Instance.new("BloomEffect")
-bloom.Intensity, bloom.Size, bloom.Threshold = 0.6, 28, 1.4
+bloom.Intensity, bloom.Size, bloom.Threshold = 0.25, 20, 2.2
 bloom.Parent = L
 local cc = roblox.Instance.new("ColorCorrectionEffect")
-cc.Saturation, cc.Contrast, cc.Brightness = 0.12, 0.08, 0.02
+cc.Saturation, cc.Contrast, cc.Brightness = 0.04, 0.05, -0.02
 cc.Parent = L
 local rayos = roblox.Instance.new("SunRaysEffect")
-rayos.Intensity, rayos.Spread = 0.06, 0.6
+rayos.Intensity, rayos.Spread = 0.03, 0.5
 rayos.Parent = L
 local cielo = roblox.Instance.new("Sky")
 cielo.Parent = L
@@ -128,8 +128,8 @@ for _, d in ipairs(workspace:GetDescendants()) do
 	end
 end
 print(("Piezas: %d  Luces: %d"):format(partes, luces))
-print(("Puntos: %d  Zonas: %d  Rutas: %d  Cámaras: %d  Objetivos: %d"):format(#K.juego.Puntos:GetChildren(),
-	#K.juego.Zonas:GetChildren(), #K.juego.Rutas:GetChildren(), #K.juego.Camaras:GetChildren(),
+print(("Puntos: %d  Zonas: %d  Rutas: %d  Objetivos: %d"):format(#K.juego.Puntos:GetChildren(),
+	#K.juego.Zonas:GetChildren(), #K.juego.Rutas:GetChildren(),
 	#K.juego.Objetivos:GetChildren()))
 if vista then
 	local serde = require("@lune/serde")

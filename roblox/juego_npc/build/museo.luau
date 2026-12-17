@@ -60,8 +60,8 @@ return function(workspace)
 				K.caja(museo, "Techo", s.x1, TECHO, cz2, s.x2, TECHO + 1, s.z2, rgb(245, 243, 238))
 				K.caja(museo, "Techo", s.x1, TECHO, cz1, cx1, TECHO + 1, cz2, rgb(245, 243, 238))
 				K.caja(museo, "Techo", cx2, TECHO, cz1, s.x2, TECHO + 1, cz2, rgb(245, 243, 238))
-				K.caja(museo, "Claraboya", cx1, TECHO + 0.4, cz1, cx2, TECHO + 0.6, cz2, rgb(220, 240, 255), M.Glass,
-					{ Transparency = 0.6 })
+				K.caja(museo, "Claraboya", cx1, TECHO + 0.4, cz1, cx2, TECHO + 0.6, cz2, rgb(235, 225, 205), M.Glass,
+					{ Transparency = 0.3 })
 				for x = cx1, cx2, 8 do
 					K.caja(museo, "Viga", x - 0.3, TECHO, cz1, x + 0.3, TECHO + 0.8, cz2, rgb(60, 60, 65), M.Metal)
 				end
@@ -215,9 +215,14 @@ return function(workspace)
 		local s = sala(id)
 		local centro, normal = cara(s, pared, a)
 		local t = nombre or titulo()
-		local _, lienzo = K.cuadro(museo, centro, normal, ancho, alto, K.elegir(estilos), t, K.elegir(AUTORES), colorMarco)
+		local _, lienzo, placa = K.cuadro(museo, centro, normal, ancho, alto, K.elegir(estilos), t, K.elegir(AUTORES), colorMarco)
 		local de_pie = centro + normal * 7
 		local punto = K.punto("Cuadro", P(de_pie.X, Y, de_pie.Z), centro, id)
+		if placa then -- punto para acercarse a leer la placa
+			local pp = placa.CFrame.Position
+			local lectura = pp + normal * 3.5
+			K.punto("Placa", P(lectura.X, Y, lectura.Z), pp, id)
+		end
 		return punto, lienzo, t
 	end
 
@@ -304,7 +309,6 @@ return function(workspace)
 		K.marcador("EntradaMuseo", CFrame.lookAt(P(0, Y + 3, 54), P(0, Y + 3, 40)))
 		local salida = K.invisible(K.juego.Marcadores, "Salida", CFrame.new(P(0, Y + 5, 57)), Vector3.new(16, 10, 7))
 		salida:SetAttribute("Nota", "Zona de salida: con la misión hecha, llega aquí para ganar")
-		K.camaraSeguridad(P(28, Y + 18, 58), P(0, Y, 40), "Vestibulo", 50)
 	end
 
 	---------------------------------------------------------------------------
@@ -343,7 +347,6 @@ return function(workspace)
 		K.cartel(museo, "SALA DE LAS JOYAS", P(0, Y + 15, -39.1), P(0, 0, 1), Vector3.new(12, 1.6, 0.2), rgb(25, 30, 60))
 		K.cartel(museo, "GALERÍA CLÁSICA", P(-28.9, Y + 15, 8), P(1, 0, 0), Vector3.new(9, 1.6, 0.2), rgb(30, 30, 30))
 		K.cartel(museo, "ARTE MODERNO", P(28.9, Y + 15, 8), P(-1, 0, 0), Vector3.new(9, 1.6, 0.2), rgb(30, 30, 30))
-		K.camaraSeguridad(P(-28, Y + 18, 18), P(0, Y, -10), "Salon", 50)
 	end
 
 	---------------------------------------------------------------------------
@@ -379,7 +382,6 @@ return function(workspace)
 		for _, p in ipairs({ P(-87, Y, -37), P(-33, Y, -37), P(-87, Y, 17), P(-33, Y, 17) }) do
 			K.planta(museo, p, 6)
 		end
-		K.camaraSeguridad(P(-32, Y + 18, -38), P(-60, Y, -10), "Galeria", 50)
 	end
 
 	---------------------------------------------------------------------------
@@ -411,7 +413,6 @@ return function(workspace)
 		K.parte(museo, "PieAro", CFrame.new(P(60, Y + 2, 12)), Vector3.new(0.6, 4, 0.6), rgb(30, 30, 30), M.Metal)
 		local _, a1 = K.sofa(museo, CFrame.lookAt(P(60, Y, -32), P(60, Y, -12)), 4, rgb(235, 235, 235), false)
 		sentarseEn(a1, "Moderno")
-		K.camaraSeguridad(P(88, Y + 18, 18), P(60, Y, -10), "Moderno", 50)
 	end
 
 	---------------------------------------------------------------------------
@@ -512,7 +513,6 @@ return function(workspace)
 				Vector3.new(14, 10, 0.2), rgb(200, 170, 115), rgb(90, 55, 25), Enum.Font.Arcade)
 			panel.Material = M.Sandstone
 		end
-		K.camaraSeguridad(P(-88, Y + 18, -42), P(-60, Y, -70), "Egipto", 50)
 	end
 
 	---------------------------------------------------------------------------
@@ -574,8 +574,6 @@ return function(workspace)
 				K.foco(foco, Enum.NormalId.Bottom, 50, 2, 24, rgb(255, 230, 190))
 			end
 		end
-		K.camaraSeguridad(P(-28, Y + 18, -98), P(0, Y, -75), "Joyas", 40)
-		K.camaraSeguridad(P(28, Y + 18, -98), P(0, Y, -75), "Joyas", 40)
 	end
 
 	---------------------------------------------------------------------------

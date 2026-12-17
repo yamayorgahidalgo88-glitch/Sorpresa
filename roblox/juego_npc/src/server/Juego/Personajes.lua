@@ -161,6 +161,8 @@ function Personajes.animar(hum)
 				correr:Stop(0.2)
 				andar:Play(0.2)
 			end
+			-- Pasos al ritmo de la velocidad: a 8 la animación iría demasiado rápida (parecería correr)
+			andar:AdjustSpeed(math.clamp(v / 12, 0.45, 1.1))
 		else
 			andar:Stop(0.2)
 			correr:Stop(0.2)
@@ -174,6 +176,13 @@ function Personajes.animar(hum)
 		end
 	end)
 	return gestos
+end
+
+-- Niños de las familias: más pequeños
+function Personajes.encoger(modelo, escala)
+	pcall(function()
+		modelo:ScaleTo(escala)
+	end)
 end
 
 function Personajes.crear(desc, nombre, posicion, carpeta)
