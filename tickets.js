@@ -85,8 +85,7 @@ export const TICKETS = [
     {texto: 'Luego, en la clase de inglés, lo verás.'},
   ]},
   /* 18 */ {titulo: 'Bajón', bloques: [
-    {texto: 'Vaya, no acerté con las chuches que querías... Menos mal que me cubrí las espaldas. Te toca buscar de nuevo por tu habitación jeje.'},
-    {texto: '🔎 Pista: (muy pronto)', pista: true, pendiente: 'pista'},
+    {texto: 'Vaya, no acerté con las chuches que querías... Menos mal que me cubrí las espaldas.'},
   ]},
   /* 19 */ {titulo: 'Inicio', bloques: [
     {texto: 'Escríbeme hoy, cuadramos un día y recreamos el día que todo empezó. Vamos al 100 Montaditos y damos una vuelta por el Parque de los Castillos, o Parque M&Y ahora.'},
