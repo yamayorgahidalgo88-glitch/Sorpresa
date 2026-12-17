@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261217b';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261217b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261217b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261217c';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261217c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261217c';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -6130,6 +6130,7 @@ function resetBoard() {
 }
 function startRound() {
   G.round++;
+  if (!$('#info').classList.contains('hide')) closeInfo();   // empieza la colocación: se cierra la ficha abierta para no perder tiempo leyendo
   for (const s of ['p', 'e']) G.elixir[s] = Math.min(ELIXIR_CAP, G.elixir[s] + (G.lastLoser === s ? 9 : 6));
   if (G.boss) { G.elixir.p = BOSS_ELIXIR; if (!team('e').length) { const b = createUnit(bossType(), 'e', 2, 6, 3, { cardLv: BOSS_LV }); b.boss = true; stats(b); } }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
