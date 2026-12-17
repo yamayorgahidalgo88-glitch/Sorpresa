@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216w';
-import { FICHA } from './fichas.js?v=20261216w';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216w';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261216x';
+import { FICHA } from './fichas.js?v=20261216x';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261216x';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3573,6 +3573,7 @@ function updateUnit(u, dt) {
     if (!t) t = anyInRange(u);   // con alcance: dispara al más cercano que tenga a tiro (y cambia si se le acerca otro)
     if (!t && !still) s = (u.type === 'maxer' && u.energy >= 99.9 && maxerAlign(u)) || (near && nextStep(u, near)) || nextStep(u);
   }
+  if (t && u.type === 'maxer' && u.energy >= 99.9 && !still) { const a = maxerAlign(u); if (a) { t = null; s = a; u.mxAlign = 1; } }   // súper cargado: primero se pone en la línea del rival más cercano
   if (t) {
     u.faceT = t; if (melee) u.lock = t; u.flip = 0;
     if (u.type === 'clomny') { if (u.cd <= 0) clomnyThrow(u, t); }
@@ -3581,10 +3582,11 @@ function updateUnit(u, dt) {
     if (!s && u.def.fwd && !(u.root > 0)) u.anyDir = true;   // nadie delante: puede disparar hacia atrás
     // nada de pasos raros: no se aleja de su objetivo ni vuelve atrás sin ganar nada; si está bloqueado espera un poco (después sí puede rodear)
     const goal = (melee && u.lock && u.lock.alive) ? u.lock : u.chase;
-    if (s && goal) {
+    if (s && goal && !u.mxAlign) {
       const d0 = manh(u, goal), d1 = Math.abs(goal.c - s.c) + Math.abs(goal.r - s.r), back = u.prevStep && u.prevStep.c === s.c && u.prevStep.r === s.r;
       if ((d1 > d0 || (back && d1 >= d0)) && (u.blockT || 0) < 1.2) { s = null; u.stepRest = STEP_REST; }
     }
+    u.mxAlign = 0;
     if (s) u.blockT = 0; else if (!t) u.blockT = (u.blockT || 0) + dt;
     if (s) {
       // evita los bailes de ida y vuelta (izquierda-derecha sin llegar a pelear): si vuelve a la casilla de la que venía, a la segunda cede y espera
@@ -5207,31 +5209,29 @@ function batiskoSample(u) {   // muestra recogida: +5 % de daño por rival elimi
 }
 /* MAXER 2.0 (Circuito Prime): piloto robot que lanza los discos de sus brazos y en el súper se transforma en coche. */
 const MAXER_SUPER = 130, MAXER_DIST = [1, 1, 1.2, 1.45], MAXER_SPEED = 12;
-// línea del súper: su columna (vertical) o su fila (horizontal), según dónde esté el rival más cercano; si empatan, la vertical.
-// Devuelve { v: true/false, list } con los rivales de esa línea hacia ese lado, del más cercano al más lejano.
+// línea del súper: se mira al rival más cercano. Si está más lejos en horizontal que en vertical, la línea es su fila (horizontal);
+// si no (o si empata), su columna (vertical). Devuelve { v, list, goal } con los rivales de esa línea, del más cercano al más lejano
+// (hacia el lado donde está el más cercano de esa línea), y el rival que marca la dirección.
+const maxerFoes = u => enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0));
+function maxerNearest(u) {
+  let g = null, gd = 1e9, gx = 1e9;
+  for (const v of maxerFoes(u)) { const p = cellOf(v), dc = Math.abs(p.c - u.c), dr = Math.abs(p.r - u.r), d = dc + dr; if (d < gd || (d === gd && dc < gx)) { g = v; gd = d; gx = dc; } }
+  return g;
+}
 function maxerLine(u) {
-  const en = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), best = { v: null, d: 1e9 };
-  for (const v of en) {
-    const p = cellOf(v), dc = p.c - u.c, dr = p.r - u.r;
-    if (!dc && dr && Math.abs(dr) < best.d) Object.assign(best, { v: true, d: Math.abs(dr), s: Math.sign(dr) });
-    else if (!dr && dc && (Math.abs(dc) < best.d)) Object.assign(best, { v: false, d: Math.abs(dc), s: Math.sign(dc) });
-  }
-  if (best.v === null) return { v: true, list: [] };
-  const al = v => best.v ? cellOf(v).r - u.r : cellOf(v).c - u.c, ac = v => best.v ? cellOf(v).c - u.c : cellOf(v).r - u.r;
-  const list = en.filter(v => !ac(v) && Math.sign(al(v)) === best.s).sort((a, b) => Math.abs(al(a)) - Math.abs(al(b)));
-  return { v: best.v, list };
+  const g = maxerNearest(u); if (!g) return { v: true, list: [] };
+  const gp = cellOf(g), vert = Math.abs(gp.c - u.c) <= Math.abs(gp.r - u.r), en = maxerFoes(u);
+  const al = v => vert ? cellOf(v).r - u.r : cellOf(v).c - u.c, ac = v => vert ? cellOf(v).c - u.c : cellOf(v).r - u.r;
+  const inl = en.filter(v => !ac(v) && al(v)).sort((a, b) => Math.abs(al(a)) - Math.abs(al(b)));
+  if (!inl.length) return { v: vert, list: [], goal: g };
+  const sg = Math.sign(al(inl[0]));
+  return { v: vert, list: inl.filter(v => Math.sign(al(v)) === sg), goal: g };
 }
 const maxerColumn = u => maxerLine(u).list;
-function maxerAlign(u) {   // súper cargado y nadie en su columna ni en su fila: va a la línea con rivales que le pille más cerca (a igualdad, columna)
-  let goal = null, bd = 1e9;
-  for (const v of enemiesOf(u)) {
-    if (v.diveT > 0 || v.moltT > 0) continue; const p = cellOf(v), dc = Math.abs(p.c - u.c), dr = Math.abs(p.r - u.r);
-    if (dc <= bd && (dc < bd || !goal || !goal.v)) { bd = dc; goal = { v: true, c: p.c }; }   // ponerse en su columna
-    if (dr < bd) { bd = dr; goal = { v: false, r: p.r }; }                                         // ponerse en su fila
-  }
-  if (!goal) return null;
-  const st = goal.v ? [[Math.sign(goal.c - u.c), 0]] : [[0, Math.sign(goal.r - u.r)]];
-  const alt = goal.v ? [[st[0][0], fwd(u)], [st[0][0], -fwd(u)], [0, fwd(u)]] : [[1, st[0][1]], [-1, st[0][1]], [1, 0], [-1, 0]];
+function maxerAlign(u) {   // súper cargado y nadie en la línea que toca: se pone en la fila o columna del rival más cercano
+  const L = maxerLine(u), g = L.goal; if (!g || L.list.length) return null;
+  const p = cellOf(g), st = L.v ? [[Math.sign(p.c - u.c), 0]] : [[0, Math.sign(p.r - u.r)]];
+  const alt = L.v ? [[st[0][0], fwd(u)], [st[0][0], -fwd(u)], [0, fwd(u)]] : [[1, st[0][1]], [-1, st[0][1]], [1, 0], [-1, 0]];
   for (const [dc, dr] of [...st, ...alt]) {
     const c = u.c + dc, r = u.r + dr;
     if (c < 0 || c >= COLS || r < 0 || r >= ROWS || (c === u.c && r === u.r)) continue;
