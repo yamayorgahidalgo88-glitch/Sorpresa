@@ -17,6 +17,7 @@
 - `../entregables/trios_marcos_fotos.png` — vista de fotos y marcos de trío (Manada y Último Minuto)
 - `../entregables/trios_lobbies.png` — lobbies de trío Territorio Salvaje y Estadio Nocturno
 - `../entregables/umbra_bola.png` — primer plano de la bola de sombra de Umbra
+- `../entregables/corto_kairo_paira/` — corto anime Kairo vs Paira para Kling: GUION (md y PDF), INSTRUCCIONES_KLING.txt y referencias
 - `../entregables/coche_montaje.png` y `coche_ruedas_antes_despues.png` — montaje del coche del piloto robot y ruedas arregladas
 - `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
 - `../entregables/migrar_a_supabase.md` — pasos para pasar el almacén de Blob a Supabase
