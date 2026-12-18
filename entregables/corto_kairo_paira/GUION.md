@@ -1,5 +1,5 @@
 # GREVOS — «El monje y el demonio»
-Corto de acción estilo anime · Kairo contra Paira · unos 55 segundos · 11 planos
+Corto de acción estilo anime para **TikTok** · formato **vertical 9:16** · Kairo contra Paira · unos 55 segundos · 11 planos
 
 ---
 
@@ -24,10 +24,11 @@ Paira, un demonio callejero con un bate de púas, irrumpe en un templo de monta�
 - **Paleta:** naranjas, dorados y rojos (Kairo y el sol) frente a morados y negros (Paira y las sombras).
 - **Efectos de anime:** líneas de velocidad, polvo, chispas, destellos, fotogramas congelados en los impactos, estelas de color en los golpes (roja para Paira, dorada para Kairo).
 - **Cámara:** dinámica, con planos bajos para dar poder, primeros planos de ojos y travellings rápidos en la acción.
+- **Formato vertical (9:16):** encuadra de arriba abajo. Personajes en el centro y ocupando mucho, movimientos de cámara hacia arriba o hacia abajo mejor que de lado, y los choques en el centro de la pantalla.
 - **Frase de estilo para pegar en cada instrucción:**
-  `stylized 3D anime, cel-shaded, chibi proportions, vibrant colors, dramatic sunset lighting, cinematic, dynamic camera, high detail`
+  `vertical 9:16 composition, stylized 3D anime, cel-shaded, chibi proportions, vibrant colors, dramatic sunset lighting, cinematic, dynamic camera, high detail`
 - **Lo que NO queremos (campo «negative prompt» de Kling):**
-  `realistic, photorealistic, human proportions, deformed hands, extra limbs, extra fingers, blurry, text, subtitles, watermark, logo, low quality, distorted face`
+  `realistic, photorealistic, human proportions, deformed hands, extra limbs, extra fingers, blurry, text, subtitles, watermark, logo, low quality, distorted face, horizontal framing`
 
 ---
 
@@ -53,6 +54,7 @@ Paira, un demonio callejero con un bate de púas, irrumpe en un templo de monta�
 ---
 
 ## 5. Cómo hacerlo en Kling (paso a paso)
+0. **Formato:** en Kling elige siempre la proporción **9:16** (vertical), tanto en las imágenes como en los vídeos.
 1. **Primero la imagen de cada plano.** En «Imagen» (generación de imágenes) sube la hoja de referencia del personaje y pega la **instrucción de imagen** del plano. Repite hasta que el personaje se parezca. Guarda la mejor.
 2. **Después el vídeo.** En «Vídeo» → **Imagen a vídeo**, sube esa imagen como fotograma inicial y pega la **instrucción de vídeo** del plano. Duración: 5 s. Pon el «negative prompt» del apartado 3.
 3. **Si el personaje cambia a mitad del clip**, usa también un **fotograma final** (si tu plan lo permite) o acorta el movimiento.
@@ -64,9 +66,9 @@ Paira, un demonio callejero con un bate de púas, irrumpe en un templo de monta�
 ## 6. Guion plano a plano
 
 ### PLANO 1 — El templo (0-5 s)
-- **Qué se ve:** plano general aéreo. La cámara baja despacio entre nubes hacia un templo en la cima de una montaña al atardecer. En el centro del patio, muy pequeño, Kairo flota meditando.
+- **Qué se ve:** plano vertical de la montaña: arriba el cielo del atardecer, abajo el templo en la cima. La cámara baja despacio entre las nubes hacia el patio, donde Kairo, muy pequeño, flota meditando.
 - **Sonido:** viento, campanillas lejanas, una nota grave de música.
-- **Instrucción de imagen:** `Aerial wide shot of an ancient mountain temple on a peak above the clouds at sunset, red pillars, stone courtyard, stone lanterns, a bronze gong, orange leaves in the wind, a tiny figure levitating in meditation in the center of the courtyard, stylized 3D anime, cel-shaded, vibrant colors, dramatic sunset lighting, cinematic`
+- **Instrucción de imagen:** `Vertical 9:16 aerial shot of an ancient mountain temple on a peak above the clouds at sunset, red pillars, stone courtyard, stone lanterns, a bronze gong, orange leaves in the wind, a tiny figure levitating in meditation in the center of the courtyard, stylized 3D anime, cel-shaded, vibrant colors, dramatic sunset lighting, cinematic`
 - **Instrucción de vídeo:** `Slow cinematic drone shot descending through the clouds toward the temple courtyard, leaves drifting in the wind, warm sunset light, calm atmosphere`
 
 ### PLANO 2 — Kairo medita (5-10 s)
@@ -82,16 +84,16 @@ Paira, un demonio callejero con un bate de púas, irrumpe en un templo de monta�
 - **Instrucción de vídeo:** `The demon lands hard on the stairs raising a dust cloud, camera tilts up from his sneakers to his face, he rests the spiked bat on his shoulder and grins, his yellow eyes glow`
 
 ### PLANO 4 — Cara a cara (15-20 s)
-- **Qué se ve:** plano a plano partido o alterno: primer plano de los ojos amarillos de Paira entrecerrándose / primer plano de los ojos cerrados de Kairo, que no se inmuta. Entre los dos pasa una ráfaga de viento con pétalos.
+- **Qué se ve:** pantalla partida en horizontal: **arriba** los ojos amarillos de Paira entrecerrándose; **abajo** los ojos cerrados de Kairo, que no se inmuta. Entre los dos cruza una ráfaga de viento con pétalos.
 - **Sonido:** silencio, solo viento. Un tambor japonés (taiko) suena una vez.
-- **Instrucción de imagen:** `Extreme close-up split composition, left: glowing yellow demon eyes narrowing, right: calm closed eyes of a monk with orange tribal tattoos, petals flying between them, stylized 3D anime, cel-shaded, dramatic sunset lighting`
+- **Instrucción de imagen:** `Vertical 9:16 split composition, top half: extreme close-up of glowing yellow demon eyes narrowing, bottom half: extreme close-up of calm closed eyes of a monk with orange tribal tattoos, petals flying between them, stylized 3D anime, cel-shaded, dramatic sunset lighting`
 - **Instrucción de vídeo:** `Tense anime standoff, wind blows petals across the frame, the demon's eyes narrow, the monk stays completely still, subtle camera shake`
 
 ### PLANO 5 — La deslizada (20-25 s)
-- **Qué se ve:** Paira echa a correr y se tira en plancha deslizándose por las losas como un jugador de béisbol, a toda velocidad, levantando chispas y polvo, directo hacia Kairo. Cámara a ras de suelo.
+- **Qué se ve:** Paira echa a correr y se tira en plancha deslizándose por las losas como un jugador de béisbol, a toda velocidad, levantando chispas y polvo. **Viene de frente hacia la cámara** (de arriba abajo de la pantalla), directo hacia Kairo. Cámara a ras de suelo.
 - **Sonido:** arranque, roce y chispas, viento cortado.
 - **Instrucción de imagen:** `Ground-level shot, [descripción de Paira] doing a baseball head-first slide across stone tiles at high speed, sparks and dust flying, speed lines, spiked bat in hand, stylized 3D anime, cel-shaded, chibi proportions, dynamic action`
-- **Instrucción de vídeo:** `The demon sprints and dives into a fast baseball slide across the stone courtyard, sparks and dust trailing behind him, camera tracks at ground level, anime speed lines, intense motion`
+- **Instrucción de vídeo:** `The demon sprints toward the camera and dives into a fast baseball slide across the stone courtyard, sparks and dust trailing behind him, low ground-level camera, anime speed lines, intense motion`
 
 ### PLANO 6 — Los discos sagrados (25-30 s)
 - **Qué se ve:** sin abrir los ojos, Kairo separa las manos y aparecen tres discos dorados que giran. Los lanza. Paira se levanta de un salto y batea los discos uno tras otro, que rebotan con chispas doradas.
@@ -106,7 +108,7 @@ Paira, un demonio callejero con un bate de púas, irrumpe en un templo de monta�
 - **Instrucción de vídeo:** `The demon unleashes a combo of bat swings that get faster and faster until they become red blurs, the levitating monk dodges left and right calmly, the swings get closer each time, rapid camera movement`
 
 ### PLANO 8 — El golpe (35-40 s)
-- **Qué se ve:** un batazo acierta. Fotograma congelado en el impacto (estilo anime, fondo en blanco y rojo). Kairo sale despedido, choca contra una columna roja que se agrieta y cae entre polvo. Paira se apoya el bate en el hombro, satisfecho.
+- **Qué se ve:** un batazo acierta. Fotograma congelado en el impacto (estilo anime, fondo en blanco y rojo). Kairo sale despedido **hacia arriba y hacia atrás**, choca contra una columna roja que se agrieta y cae entre polvo. Paira se apoya el bate en el hombro, satisfecho.
 - **Sonido:** impacto enorme, eco, silencio.
 - **Instrucción de imagen:** `Anime impact frame, a spiked bat hitting a small levitating monk, shockwave, red and white high contrast background, debris flying, stylized 3D anime, cel-shaded, chibi proportions`
 - **Instrucción de vídeo:** `Freeze-frame impact then the monk is knocked back and crashes into a red pillar that cracks, dust cloud, the demon rests his bat on his shoulder with a smug grin, slow motion`
@@ -119,18 +121,18 @@ Paira, un demonio callejero con un bate de púas, irrumpe en un templo de monta�
 - **Instrucción de vídeo:** `In total silence the monk slowly opens his eyes, they glow bright yellow, his tattoos light up in gold, his hair ignites like fire and a golden aura explodes outward blowing away the dust, dramatic anime power-up`
 
 ### PLANO 10 — Puño del templo (45-50 s)
-- **Qué se ve:** bajo los pies de Paira se dibuja un círculo de símbolos dorados. Paira mira abajo, asustado. Del suelo sale un **puño gigante naranja de energía** rodeado de llamas y espirales doradas que lo lanza por los aires.
+- **Qué se ve:** bajo los pies de Paira se dibuja un círculo de símbolos dorados. Paira mira abajo, asustado. Del suelo sale un **puño gigante naranja de energía** rodeado de llamas y espirales doradas que lo lanza **hacia arriba, fuera de la pantalla** (aprovecha lo alto del vertical).
 - **Sonido:** temblor, rugido de energía, impacto.
 - **Imagen de partida:** usa `kairo_puno_del_templo.png` como referencia del puño.
 - **Instrucción de imagen:** `A glowing golden circle of ancient symbols appears on the stone floor under a surprised red demon, a giant orange energy fist bursting up from the ground wrapped in flames and golden spirals, stylized 3D anime, cel-shaded, chibi proportions, epic action, sunset`
 - **Instrucción de vídeo:** `Golden runes light up under the demon's feet, he looks down in shock, a giant orange energy fist erupts from the ground wrapped in flames and golden spirals and launches him into the air, camera shake, epic anime moment`
 
 ### PLANO 11 — Choque final y logo (50-55 s)
-- **Qué se ve:** Paira se recupera en el aire, sonríe (le ha gustado el reto) y cae hacia Kairo con el bate en alto. Kairo lanza un disco dorado. Bate contra disco en el centro de la imagen, con el sol detrás: **destello blanco**. Pantalla en blanco → logo de **GREVOS**.
+- **Qué se ve:** Paira se recupera en el aire, sonríe (le ha gustado el reto) y **cae desde arriba de la pantalla** hacia Kairo, que está abajo, con el bate en alto. Kairo lanza un disco dorado hacia arriba. Bate contra disco en el centro de la imagen, con el sol detrás: **destello blanco**. Pantalla en blanco → logo de **GREVOS**.
 - **Sonido:** grito de los dos, choque, silencio y el sonido del logo.
 - **Instrucción de imagen:** `Epic final clash in front of the setting sun, a red demon diving down with a spiked bat and a levitating monk with glowing yellow eyes throwing a golden disc, the bat and the disc collide in the center, huge white flash, stylized 3D anime, cel-shaded, chibi proportions, cinematic`
 - **Instrucción de vídeo:** `The demon dives from the sky swinging his bat, the monk throws a golden disc, they collide in the center in front of the sun, a huge white flash fills the screen, slow motion`
-- **En el montaje:** después del destello, 2 s de pantalla blanca con el logo de GREVOS y un texto: «¿Quién ganará?».
+- **En el montaje:** después del destello, 2 s de pantalla blanca con el logo de GREVOS en el centro y el texto «¿Quién ganará? Comenta 👇» encima, para que la gente comente.
 
 ---
 
@@ -139,9 +141,17 @@ Paira, un demonio callejero con un bate de púas, irrumpe en un templo de monta�
 - **Dónde buscarla gratis:** biblioteca de audio de YouTube o Pixabay Music (busca «epic anime battle», «taiko action»).
 - **Efectos de sonido gratis:** Pixabay Sound Effects o Freesound (busca «sword whoosh», «metal clang», «impact», «gong», «dust whoosh»).
 
-## 8. Consejos
+## 8. Para TikTok
+- **Gancho en los primeros 2 segundos:** TikTok decide en ese tiempo si la gente sigue mirando. En el montaje, **abre con 1 segundo del plano 9** (Kairo abriendo los ojos y el aura dorada) y un corte en seco al plano 1. Así se engancha desde el principio y luego se entiende la historia.
+- **Zonas seguras:** no pongas nada importante (caras, choques, textos) en el **20 % de abajo** (ahí va la descripción) ni en la **franja derecha** (botones de me gusta, comentarios…). Lo importante, en el centro.
+- **Texto en pantalla:** frases cortas y grandes, arriba o en el centro: «Un demonio reta a un monje…» al principio y «¿Quién ganará?» al final.
+- **Duración:** 55 s está bien. Si ves que la gente se va pronto, haz una versión de 30 s con los planos 3, 5, 6, 8, 9, 10 y 11.
+- **Sonido:** usa la música desde la biblioteca de TikTok al subirlo (o una sin derechos), para no tener problemas de copyright.
+- **Texto de la publicación:** algo como «El monje que nunca abre los ojos… 👀🔥 #anime #animeedit #gaming #indiegame #GREVOS».
+
+## 9. Consejos
 - **Que el personaje no cambie:** usa siempre la hoja de referencia y pega siempre la misma descripción del personaje.
 - **Si una mano o el bate salen raros,** acorta el movimiento o elige otro intento: con planos más cortos y más simples falla menos.
 - **El plano 9 es el más importante:** dedícale más intentos.
-- **Formato:** hazlo en **16:9** para YouTube. Si es para TikTok o Instagram, en **9:16** (vertical), con los personajes centrados.
+- **Formato:** todo en **9:16** (vertical, 1080×1920 al exportar).
 - **Plan gratis:** sale con marca de agua y no permite uso comercial. Úsalo para probar; para publicarlo, mejor un mes de pago.

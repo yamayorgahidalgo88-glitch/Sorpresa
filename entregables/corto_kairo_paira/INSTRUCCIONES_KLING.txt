@@ -1,9 +1,12 @@
-GREVOS - «El monje y el demonio» - INSTRUCCIONES PARA KLING (copiar y pegar)
+GREVOS - «El monje y el demonio» - INSTRUCCIONES PARA KLING (TikTok, vertical 9:16)
+
+IMPORTANTE: en Kling elige la proporción 9:16 en todas las imágenes y vídeos.
 
 Negative prompt (para TODOS los planos):
-realistic, photorealistic, human proportions, deformed hands, extra limbs, extra fingers, blurry, text, subtitles, watermark, logo, low quality, distorted face
+realistic, photorealistic, human proportions, deformed hands, extra limbs, extra fingers, blurry, text, subtitles, watermark, logo, low quality, distorted face, horizontal framing
 
 Recuerda: primero genera la IMAGEN con la hoja de referencia del personaje subida; luego IMAGEN A VÍDEO (5 s) con esa imagen.
+Montaje para TikTok: empieza con 1 s del plano 9 (gancho) y luego el plano 1.
 
 ============================================================
 PLANO 1 — El templo (0-5 s)
@@ -11,10 +14,10 @@ PLANO 1 — El templo (0-5 s)
 Referencias a subir: kairo_hoja_referencia.png
 
 IMAGEN:
-Aerial wide shot of an ancient mountain temple on a peak above the clouds at sunset, red pillars, stone courtyard, stone lanterns, a bronze gong, orange leaves in the wind, a tiny figure levitating in meditation in the center of the courtyard, stylized 3D anime, cel-shaded, vibrant colors, dramatic sunset lighting, cinematic
+Vertical 9:16 aerial shot of an ancient mountain temple on a peak above the clouds at sunset, red pillars, stone courtyard, stone lanterns, a bronze gong, orange leaves in the wind, a tiny figure levitating in meditation in the center of the courtyard, stylized 3D anime, cel-shaded, vibrant colors, dramatic sunset lighting, cinematic
 
 VÍDEO:
-Slow cinematic drone shot descending through the clouds toward the temple courtyard, leaves drifting in the wind, warm sunset light, calm atmosphere
+Vertical 9:16 composition, slow cinematic drone shot descending through the clouds toward the temple courtyard, leaves drifting in the wind, warm sunset light, calm atmosphere
 
 ============================================================
 PLANO 2 — Kairo medita (5-10 s)
@@ -22,10 +25,10 @@ PLANO 2 — Kairo medita (5-10 s)
 Referencias a subir: kairo_hoja_referencia.png
 
 IMAGEN:
-small chibi monk boy levitating cross-legged in meditation pose, hands pressed together in front of his chest, eyes closed, spiky flame-like orange-red hair with yellow tips, light skin covered in orange tribal tattoos on face, chest and arms, shirtless, baggy very dark brown pants with brown sash and golden trim, orange bead bracelets, barefoot, floating a few centimeters above a stone courtyard, orange leaves swirling around him, golden sunset backlight, serene expression, stylized 3D anime, cel-shaded, chibi proportions, dramatic lighting, cinematic
+Vertical 9:16 composition, small chibi monk boy levitating cross-legged in meditation pose, hands pressed together in front of his chest, eyes closed, spiky flame-like orange-red hair with yellow tips, light skin covered in orange tribal tattoos on face, chest and arms, shirtless, baggy very dark brown pants with brown sash and golden trim, orange bead bracelets, barefoot, floating a few centimeters above a stone courtyard, orange leaves swirling around him, golden sunset backlight, serene expression, stylized 3D anime, cel-shaded, chibi proportions, dramatic lighting, cinematic
 
 VÍDEO:
-The monk floats calmly with eyes closed, leaves orbit slowly around him, one leaf stops in mid-air in front of his face and splits in two, gentle camera push-in, peaceful but powerful mood
+Vertical 9:16 composition, the monk floats calmly with eyes closed, leaves orbit slowly around him, one leaf stops in mid-air in front of his face and splits in two, gentle camera push-in, peaceful but powerful mood
 
 ============================================================
 PLANO 3 — Llega Paira (10-15 s)
@@ -33,10 +36,10 @@ PLANO 3 — Llega Paira (10-15 s)
 Referencias a subir: paira_hoja_referencia.png
 
 IMAGEN:
-Low angle shot, small chibi demon with red skin, two large cream-colored horns, spiky dark purple hair, pointy ears, glowing yellow eyes and a cocky grin, black varsity jacket with the number 96 in gold and orange-white striped sleeves, orange hood, white t-shirt, dark blue jeans, orange black and white sneakers, red gloves, holding a wooden baseball bat with metal spikes and black grip, standing on the top of the stone temple stairs, spiked bat resting on his shoulder, cocky grin, dust cloud around his sneakers, sunset behind him, stylized 3D anime, cel-shaded, chibi proportions, dramatic lighting
+Vertical 9:16 composition, low angle shot, small chibi demon with red skin, two large cream-colored horns, spiky dark purple hair, pointy ears, glowing yellow eyes and a cocky grin, black varsity jacket with the number 96 in gold and orange-white striped sleeves, orange hood, white t-shirt, dark blue jeans, orange black and white sneakers, red gloves, holding a wooden baseball bat with metal spikes and black grip, standing on the top of the stone temple stairs, spiked bat resting on his shoulder, cocky grin, dust cloud around his sneakers, sunset behind him, stylized 3D anime, cel-shaded, chibi proportions, dramatic lighting
 
 VÍDEO:
-The demon lands hard on the stairs raising a dust cloud, camera tilts up from his sneakers to his face, he rests the spiked bat on his shoulder and grins, his yellow eyes glow
+Vertical 9:16 composition, the demon lands hard on the stairs raising a dust cloud, camera tilts up from his sneakers to his face, he rests the spiked bat on his shoulder and grins, his yellow eyes glow
 
 ============================================================
 PLANO 4 — Cara a cara (15-20 s)
@@ -44,10 +47,10 @@ PLANO 4 — Cara a cara (15-20 s)
 Referencias a subir: kairo_hoja_referencia.png, paira_hoja_referencia.png
 
 IMAGEN:
-Extreme close-up split composition, left: glowing yellow demon eyes narrowing, right: calm closed eyes of a monk with orange tribal tattoos, petals flying between them, stylized 3D anime, cel-shaded, dramatic sunset lighting
+Vertical 9:16 split composition, top half: extreme close-up of glowing yellow demon eyes narrowing, bottom half: extreme close-up of calm closed eyes of a monk with orange tribal tattoos, petals flying between them, stylized 3D anime, cel-shaded, dramatic sunset lighting
 
 VÍDEO:
-Tense anime standoff, wind blows petals across the frame, the demon's eyes narrow, the monk stays completely still, subtle camera shake
+Vertical 9:16 composition, tense anime standoff, wind blows petals across the frame, the demon's eyes narrow, the monk stays completely still, subtle camera shake
 
 ============================================================
 PLANO 5 — La deslizada (20-25 s)
@@ -55,10 +58,10 @@ PLANO 5 — La deslizada (20-25 s)
 Referencias a subir: kairo_hoja_referencia.png, paira_hoja_referencia.png
 
 IMAGEN:
-Ground-level shot, small chibi demon with red skin, two large cream-colored horns, spiky dark purple hair, pointy ears, glowing yellow eyes and a cocky grin, black varsity jacket with the number 96 in gold and orange-white striped sleeves, orange hood, white t-shirt, dark blue jeans, orange black and white sneakers, red gloves, holding a wooden baseball bat with metal spikes and black grip doing a baseball head-first slide across stone tiles at high speed, sparks and dust flying, speed lines, spiked bat in hand, stylized 3D anime, cel-shaded, chibi proportions, dynamic action
+Vertical 9:16 composition, ground-level shot, small chibi demon with red skin, two large cream-colored horns, spiky dark purple hair, pointy ears, glowing yellow eyes and a cocky grin, black varsity jacket with the number 96 in gold and orange-white striped sleeves, orange hood, white t-shirt, dark blue jeans, orange black and white sneakers, red gloves, holding a wooden baseball bat with metal spikes and black grip doing a baseball head-first slide across stone tiles at high speed, sparks and dust flying, speed lines, spiked bat in hand, stylized 3D anime, cel-shaded, chibi proportions, dynamic action
 
 VÍDEO:
-The demon sprints and dives into a fast baseball slide across the stone courtyard, sparks and dust trailing behind him, camera tracks at ground level, anime speed lines, intense motion
+Vertical 9:16 composition, the demon sprints toward the camera and dives into a fast baseball slide across the stone courtyard, sparks and dust trailing behind him, low ground-level camera, anime speed lines, intense motion
 
 ============================================================
 PLANO 6 — Los discos sagrados (25-30 s)
@@ -66,10 +69,10 @@ PLANO 6 — Los discos sagrados (25-30 s)
 Referencias a subir: kairo_hoja_referencia.png, paira_hoja_referencia.png
 
 IMAGEN:
-small chibi monk boy levitating cross-legged in meditation pose, hands pressed together in front of his chest, eyes closed, spiky flame-like orange-red hair with yellow tips, light skin covered in orange tribal tattoos on face, chest and arms, shirtless, baggy very dark brown pants with brown sash and golden trim, orange bead bracelets, barefoot with eyes closed, three glowing golden spinning discs with sun symbols appearing around him, a red demon with a spiked bat leaping toward him in the background, stylized 3D anime, cel-shaded, chibi proportions, golden light, dynamic action
+Vertical 9:16 composition, small chibi monk boy levitating cross-legged in meditation pose, hands pressed together in front of his chest, eyes closed, spiky flame-like orange-red hair with yellow tips, light skin covered in orange tribal tattoos on face, chest and arms, shirtless, baggy very dark brown pants with brown sash and golden trim, orange bead bracelets, barefoot with eyes closed, three glowing golden spinning discs with sun symbols appearing around him, a red demon with a spiked bat leaping toward him in the background, stylized 3D anime, cel-shaded, chibi proportions, golden light, dynamic action
 
 VÍDEO:
-The monk, eyes still closed, launches three spinning golden discs, the demon jumps and bats them away one after another, golden sparks explode on each hit, fast anime action, dynamic camera
+Vertical 9:16 composition, the monk, eyes still closed, launches three spinning golden discs, the demon jumps and bats them away one after another, golden sparks explode on each hit, fast anime action, dynamic camera
 
 ============================================================
 PLANO 7 — Combo imparable (30-35 s)
@@ -77,10 +80,10 @@ PLANO 7 — Combo imparable (30-35 s)
 Referencias a subir: kairo_hoja_referencia.png, paira_hoja_referencia.png
 
 IMAGEN:
-small chibi demon with red skin, two large cream-colored horns, spiky dark purple hair, pointy ears, glowing yellow eyes and a cocky grin, black varsity jacket with the number 96 in gold and orange-white striped sleeves, orange hood, white t-shirt, dark blue jeans, orange black and white sneakers, red gloves, holding a wooden baseball bat with metal spikes and black grip swinging his spiked bat in a furious combo, multiple red motion trails, a levitating monk dodging with eyes closed, speed lines, stylized 3D anime, cel-shaded, chibi proportions, intense action, sunset
+Vertical 9:16 composition, small chibi demon with red skin, two large cream-colored horns, spiky dark purple hair, pointy ears, glowing yellow eyes and a cocky grin, black varsity jacket with the number 96 in gold and orange-white striped sleeves, orange hood, white t-shirt, dark blue jeans, orange black and white sneakers, red gloves, holding a wooden baseball bat with metal spikes and black grip swinging his spiked bat in a furious combo, multiple red motion trails, a levitating monk dodging with eyes closed, speed lines, stylized 3D anime, cel-shaded, chibi proportions, intense action, sunset
 
 VÍDEO:
-The demon unleashes a combo of bat swings that get faster and faster until they become red blurs, the levitating monk dodges left and right calmly, the swings get closer each time, rapid camera movement
+Vertical 9:16 composition, the demon unleashes a combo of bat swings that get faster and faster until they become red blurs, the levitating monk dodges left and right calmly, the swings get closer each time, rapid camera movement
 
 ============================================================
 PLANO 8 — El golpe (35-40 s)
@@ -88,10 +91,10 @@ PLANO 8 — El golpe (35-40 s)
 Referencias a subir: kairo_hoja_referencia.png, paira_hoja_referencia.png
 
 IMAGEN:
-Anime impact frame, a spiked bat hitting a small levitating monk, shockwave, red and white high contrast background, debris flying, stylized 3D anime, cel-shaded, chibi proportions
+Vertical 9:16 composition, anime impact frame, a spiked bat hitting a small levitating monk, shockwave, red and white high contrast background, debris flying, stylized 3D anime, cel-shaded, chibi proportions
 
 VÍDEO:
-Freeze-frame impact then the monk is knocked back and crashes into a red pillar that cracks, dust cloud, the demon rests his bat on his shoulder with a smug grin, slow motion
+Vertical 9:16 composition, freeze-frame impact then the monk is knocked back and crashes into a red pillar that cracks, dust cloud, the demon rests his bat on his shoulder with a smug grin, slow motion
 
 ============================================================
 PLANO 9 — Kairo abre los ojos (40-45 s)
@@ -99,10 +102,10 @@ PLANO 9 — Kairo abre los ojos (40-45 s)
 Referencias a subir: kairo_hoja_referencia.png, kairo_ojos_abiertos.png
 
 IMAGEN:
-Extreme close-up of small chibi monk boy levitating cross-legged in meditation pose, hands pressed together in front of his chest, eyes closed, spiky flame-like orange-red hair with yellow tips, light skin covered in orange tribal tattoos on face, chest and arms, shirtless, baggy very dark brown pants with brown sash and golden trim, orange bead bracelets, barefoot opening his eyes which glow bright yellow, his orange tattoos glowing gold, his hair burning like real fire, a golden aura bursting around him, dust being blown away, stylized 3D anime, cel-shaded, chibi proportions, epic lighting
+Vertical 9:16 composition, extreme close-up of small chibi monk boy levitating cross-legged in meditation pose, hands pressed together in front of his chest, eyes closed, spiky flame-like orange-red hair with yellow tips, light skin covered in orange tribal tattoos on face, chest and arms, shirtless, baggy very dark brown pants with brown sash and golden trim, orange bead bracelets, barefoot opening his eyes which glow bright yellow, his orange tattoos glowing gold, his hair burning like real fire, a golden aura bursting around him, dust being blown away, stylized 3D anime, cel-shaded, chibi proportions, epic lighting
 
 VÍDEO:
-In total silence the monk slowly opens his eyes, they glow bright yellow, his tattoos light up in gold, his hair ignites like fire and a golden aura explodes outward blowing away the dust, dramatic anime power-up
+Vertical 9:16 composition, in total silence the monk slowly opens his eyes, they glow bright yellow, his tattoos light up in gold, his hair ignites like fire and a golden aura explodes outward blowing away the dust, dramatic anime power-up
 
 ============================================================
 PLANO 10 — Puño del templo (45-50 s)
@@ -110,10 +113,10 @@ PLANO 10 — Puño del templo (45-50 s)
 Referencias a subir: paira_hoja_referencia.png, kairo_puno_del_templo.png
 
 IMAGEN:
-A glowing golden circle of ancient symbols appears on the stone floor under a surprised red demon, a giant orange energy fist bursting up from the ground wrapped in flames and golden spirals, stylized 3D anime, cel-shaded, chibi proportions, epic action, sunset
+Vertical 9:16 composition, a glowing golden circle of ancient symbols appears on the stone floor under a surprised red demon, a giant orange energy fist bursting up from the ground wrapped in flames and golden spirals, stylized 3D anime, cel-shaded, chibi proportions, epic action, sunset
 
 VÍDEO:
-Golden runes light up under the demon's feet, he looks down in shock, a giant orange energy fist erupts from the ground wrapped in flames and golden spirals and launches him into the air, camera shake, epic anime moment
+Vertical 9:16 composition, golden runes light up under the demon's feet, he looks down in shock, a giant orange energy fist erupts from the ground wrapped in flames and golden spirals and launches him into the air, camera shake, epic anime moment
 
 ============================================================
 PLANO 11 — Choque final y logo (50-55 s)
@@ -121,7 +124,7 @@ PLANO 11 — Choque final y logo (50-55 s)
 Referencias a subir: kairo_hoja_referencia.png, paira_hoja_referencia.png
 
 IMAGEN:
-Epic final clash in front of the setting sun, a red demon diving down with a spiked bat and a levitating monk with glowing yellow eyes throwing a golden disc, the bat and the disc collide in the center, huge white flash, stylized 3D anime, cel-shaded, chibi proportions, cinematic
+Vertical 9:16 composition, epic final clash in front of the setting sun, a red demon diving down with a spiked bat and a levitating monk with glowing yellow eyes throwing a golden disc, the bat and the disc collide in the center, huge white flash, stylized 3D anime, cel-shaded, chibi proportions, cinematic
 
 VÍDEO:
-The demon dives from the sky swinging his bat, the monk throws a golden disc, they collide in the center in front of the sun, a huge white flash fills the screen, slow motion
+Vertical 9:16 composition, the demon dives from the sky swinging his bat, the monk throws a golden disc, they collide in the center in front of the sun, a huge white flash fills the screen, slow motion
