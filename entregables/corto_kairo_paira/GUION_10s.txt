@@ -1,0 +1,13 @@
+GUION 10 SEGUNDOS - KAIRO VS PAIRA (TikTok 9:16)
+First frame: first_frame.png  |  End frame: end_frame.png
+
+PROMPT PARA KLING (copiar y pegar):
+Anime action fight, vertical 9:16, 10 seconds, stylized 3D cartoon characters exactly as in the images, Japanese temple courtyard with cherry blossoms and torii gate. Start: the orange-haired monk boy with tiger tattoos floats cross-legged with eyes closed, calm; the red horned demon kid in a black varsity jacket holds a spiked wooden bat. 0-3s: the demon kid smirks, spins his bat and dashes toward the monk, petals flying. 3-5s: he leaps and swings the bat down hard; the monk stays still, the bat stops a few centimeters from his face against an invisible golden barrier, shockwave ripples the air. 5-7s: the monk opens his eyes, they glow bright gold, a golden aura explodes around him, a glowing golden rune circle appears on the ground under the demon kid. 7-10s: a giant orange stone fist erupts from the circle with golden fire swirling around it and uppercuts the demon kid into the air, slow motion at the impact, ending in the final frame. Dynamic camera, speed lines, impact frames, dramatic lighting, sparks and cherry petals, high detail, smooth animation, no text.
+
+NEGATIVO (si lo pide):
+blurry, deformed faces, extra limbs, different characters, realistic humans, text, watermark, static camera
+
+AJUSTES: 9:16 · 10 s · Professional/Pro si lo deja (si no, Standard) · creatividad/relevancia en medio.
+
+TEXTO EN TIKTOK (lo pones tú al editar):
+0-2s: "¿Le das tú primero?"  ·  8-10s: "GREVOS – batalla-de-bestias.vercel.app"
