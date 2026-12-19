@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219h';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -532,7 +532,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   if (o.tex !== undefined) tex = o.tex;
   else if (CHARS[type]) {
     if (tm === 'p') tex = activeSkinTex(type);
-    else { G.aiSkin = G.aiSkin || {}; if (!(type in G.aiSkin)) { const o = [null, ...(SKINS[type] || []).map(k => k.tex)]; G.aiSkin[type] = o[Math.floor(Math.random() * o.length)]; } tex = G.aiSkin[type]; }
+    else { G.aiSkin = G.aiSkin || {}; if (!(type in G.aiSkin)) { const o = [null, ...(SKINS[type] || []).filter(skinVis).map(k => k.tex)]; G.aiSkin[type] = o[Math.floor(Math.random() * o.length)]; } tex = G.aiSkin[type]; }
   }
   if (o.cardLv) u.cardLv = o.cardLv; if (o.opp) u.opp = true; u.tex = tex; if (o.um) u.um = o.um; if (o.uc) u.uc = o.uc;   // Umbra: modo (1 = francotirador) y sombras acumuladas
   u.rig = createCharacter(type, tex); B3.scene.add(u.rig.root);
@@ -707,8 +707,11 @@ const PACK_TIERS = [
 const NEW_EXTRA_CARDS = 5;
 // SKINS (aspectos). Rarezas: 'especial' = solo cambia el color, no cambia los básicos ni nada de la partida.
 const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name: 'Épica', color: '#a24cff' } };   // épica: modelo nuevo (mismas animaciones y la misma partida)
+// MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
+const MODO_DULCE = false;
 const SKINS = {
-  dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp' }],
+  dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true }],
+  glop: [{ id: 'dulce', name: 'Blob Dulce', rarity: 'epica', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston' }],
   rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp' }],
 };
 // TUTORIAL DESACTIVADO (19-12-2026, lo pidió el usuario; se volverá a meter): todo su código sigue igual. Para reactivarlo: TUT_ON = true
@@ -757,9 +760,11 @@ for (const k of ['trophies', 'wins', 'streak', 'bestStreak']) if (!(PROG[k] >= 0
 if (!PROG.plays || typeof PROG.plays !== 'object') PROG.plays = {};
 if (!Array.isArray(PROG.skins)) PROG.skins = [];
 if (!PROG.skinOn || typeof PROG.skinOn !== 'object') PROG.skinOn = {};
+const skinVis = k => !k.dulce || MODO_DULCE;   // a la venta / la IA puede llevarla
+const skinTry = k => skinVis(k) || isDevAcc();   // se puede ver y usar en la ficha
 const skinOf = (t, id) => (SKINS[t] || []).find(k => k.id === id) || null;
 const ownsSkin = (t, id) => !id || PROG.skins.includes(t + ':' + id);
-const activeSkinTex = t => { const k = skinOf(t, PROG.skinOn[t]); return k && ownsSkin(t, k.id) ? k.tex : null; };
+const activeSkinTex = t => { const k = skinOf(t, PROG.skinOn[t]); return k && skinTry(k) && ownsSkin(t, k.id) ? k.tex : null; };
 const owns = t => !!COLLECTION[t];
 function toFrags() { for (const t in COLLECTION) { const c = COLLECTION[t]; if (c && c.level >= MAX_LEVEL && c.cards > 0) { PROG.frag = (PROG.frag || 0) + c.cards; c.cards = 0; } } }   // cartas de personajes a nivel 10 → fragmentos
 function saveProg() { toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); if (PROG.mail) cloudQueue(); }
@@ -1633,7 +1638,7 @@ function dailyLobby() {   // un lobby distinto cada día (de los que no son el d
   const l = Object.keys(BACKS).filter(k => k !== 'fantasia' && !TRIO_BACKS.includes(k)); return l.length ? l[Math.floor(seeded('lobby' + dayKey())() * l.length)] : null;
 }
 function weeklySkin() {
-  const all = Object.entries(SKINS).flatMap(([t, l]) => l.map(k => ({ t, ...k }))); if (!all.length) return null;
+  const all = Object.entries(SKINS).flatMap(([t, l]) => l.filter(skinVis).map(k => ({ t, ...k }))); if (!all.length) return null;
   return all[Math.floor(seeded('skin' + weekKey())() * all.length)];
 }
 const fmtLeft = ms => { const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60; return h >= 24 ? Math.floor(h / 24) + ' d ' + (h % 24) + ' h' : h + ' h ' + m + ' min'; };
@@ -1711,12 +1716,12 @@ function renderShopPage() {
   renderSwap(); renderFragShop();
   // (la tienda ya no vende personajes: se desbloquean en los cofres)
 }
-/* ---------- TIENDA DE FRAGMENTOS: las cartas que te salen de personajes a nivel 10 se convierten en fragmentos 💎; con ellos compras skins, lobbies o cajas doradas ---------- */
+/* ---------- TIENDA DE FRAGMENTOS: las cartas que te salen de personajes a nivel 10 se convierten en fragmentos 💎; con ellos compras lobbies o marcos (las skins ya no) ---------- */
 const FRAG_PRICE = { skin: 400, lobby: 250, marco: 300 };
 function renderFragShop() {
   const box = $('#shopFrag'); if (!box) return; const f = PROG.frag || 0; $('#fragNum').textContent = f;
   const items = [];
-  for (const [t, l] of Object.entries(SKINS)) for (const k of l) if (!ownsSkin(t, k.id)) items.push({ kind: 'skin', t, k, name: k.name, img: k.pose || src(t, 'pose'), price: FRAG_PRICE.skin });
+  // (19-12-2026) las skins ya no se compran con fragmentos
   for (const b of Object.keys(BACKS)) if (!backOk(b) && LOBBIES[b] && !TRIO_BACKS.includes(b)) items.push({ kind: 'lobby', b, name: 'Lobby ' + BACKS[b], img: LOBBIES[b].img, price: FRAG_PRICE.lobby });
   { const R = seeded('marcos' + dayKey()), pool = Object.entries(SFRAMES).filter(([k, [n, from]]) => from === 'frag' && !(PROG.sframes || []).includes(k)).sort((x, y) => x[0] < y[0] ? -1 : 1); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   for (const [k, [n]] of pool.slice(0, 5)) items.push({ kind: 'marco', k, name: n, html: avatarHtml(myProfile().avatar || 'bushi', 'sp:' + k), price: FRAG_PRICE.marco }); }
@@ -2181,7 +2186,7 @@ function openDetail(t, fromDecks = false) {
   document.querySelectorAll('#anims .btn').forEach(b => b.onclick = () => { sfx.click(); setAnim(b.dataset.a); });
 }
 /* ---------- Skins en la ficha: flechas a los lados del personaje ---------- */
-function skinList(t) { return [null, ...(SKINS[t] || []).map(k => k.id)]; }
+function skinList(t) { return [null, ...(SKINS[t] || []).filter(skinTry).map(k => k.id)]; }
 function renderSkinBar() {
   if (!VW) return;
   const t = VW.t, list = skinList(t), k = skinOf(t, VW.skin), owned = ownsSkin(t, VW.skin) && !!COLLECTION[t], inUse = (PROG.skinOn[t] || null) === (VW.skin || null);
@@ -2928,7 +2933,7 @@ function openLeagues() {
 // PASE DE TEMPORADA: 30 niveles, 100 XP cada uno. Gratis para todos; el Élite (1000 monedas) añade más premios
 const PASS_LV = 30, PASS_STEP = 100, PASS_PRICE = 1000, PASS_XP = { win: 30, loss: 10, mis: 50, wmis: 100 };
 // gratis: 10 monedas por nivel; en el 3 y luego cada 5 niveles (8, 13, 18…) un sobre en lugar de las monedas, alternando «al azar» y «mínimo azul»
-const passFree = L => L % 5 === 3 ? { box: (L - 3) / 5 % 2 === 0 ? 'rand' : 'min:azul' } : { c: 10 };   // niveles 3, 8, 13…: solo sobre, sin monedas
+const passFree = L => L === PASS_LV ? { box: 'min:dorada' } : L % 5 === 3 ? { box: (L - 3) / 5 % 2 === 0 ? 'rand' : 'min:azul' } : { c: 10 };   // niveles 3, 8, 13…: solo sobre, sin monedas
 // élite: cada 5 niveles alterna «mínimo azul» y «mínimo rojo»; el 30, mínimo dorado (90 % dorado, 10 % arcoíris) + marco Élite
 const passElite = L => L === 30 ? { c: 60, box: 'min:dorada', sf: 'p-elite' } : L % 5 === 0 ? { c: 60, box: L % 10 === 5 ? 'min:azul' : 'min:roja', ...(L === 15 ? { sf: 'p-temp' } : {}) } : { c: 60 };
 const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).reduce((a, b) => a + b, 0), passBoxes = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).box ? 1 : 0).reduce((a, b) => a + b, 0);
@@ -3379,7 +3384,7 @@ const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
   ['👹', 'Jefe del día', 'Un personaje gigante a nivel 300, distinto cada día y al azar (no se repite hasta que salgan todos). Intentos ilimitados, con 50 de elíxir y personajes repetidos.'],
   ['📜', 'Misiones', '3 diarias (50 monedas) y 3 semanales (una caja cada una). Botón debajo de tu foto.'],
   ['💬', 'Emojis y frases', 'Botón 😀 abajo, junto al elíxir.'],
-  ['💎', 'Tienda de fragmentos', 'Las cartas de personajes a nivel 10 se convierten en fragmentos para skins, lobbies y marcos especiales.'],
+  ['💎', 'Tienda de fragmentos', 'Las cartas de personajes a nivel 10 se convierten en fragmentos para lobbies y marcos especiales.'],
   ['🏅', 'Ranking', 'Torneo de hoy y jefe del día contra tus amigos, en la pestaña Amigos.'],
   ['🎵', 'Música', 'Cada escenario tiene su música. Ajústala en Ajustes → Sonido.'],
   ['🎨', 'Modo daltónico', 'En Ajustes → Partida: colores más distinguibles (azul / naranja con rayas, curación en celeste, derrota en violeta).'],
@@ -5125,7 +5130,7 @@ function glopAttack(u, t) {
   u.rig.play('super'); u.cd = Math.max(u.cd, u.as * 1.6);
   schedule(.22, () => {
     if (!u.alive || !t.alive) return; sfx.shoot();
-    const ox = u.gx, oy = u.gy, len = Math.hypot(t.gx - ox, t.gy - oy) || 1, dur = .14 + len * .08, mesh = knifeMesh(null); mesh.scale.setScalar(1.7); B3.scene.add(mesh);
+    const ox = u.gx, oy = u.gy, len = Math.hypot(t.gx - ox, t.gy - oy) || 1, dur = .14 + len * .08, mesh = (skinOf(u.type, ((SKINS[u.type] || []).find(k => k.tex === u.tex) || {}).id) || {}).proj === 'baston' ? createProp('glop_baston', .26, false) : knifeMesh(null); mesh.scale.setScalar(1.7); B3.scene.add(mesh);   // skin Blob Dulce: bastón de caramelo
     let lx = ox, ly = oy, lh = .9;
     u.knifeIn = t; glopRange(u);
     sim.proj.push({ free: true, kind: 'knife', mesh, color: '#e6e8f0', size: .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .9, p: 0, quiet: true, stuck: false, owner: u,
@@ -6987,7 +6992,7 @@ const TUT_A = () => [
   { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
   { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
   { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },
-  { sel: '#shopFrag', text: 'Cuando un personaje llega a <b>nivel 10</b>, sus cartas nuevas se convierten en <b>fragmentos</b> 💎. Aquí los cambias por skins, lobbies y <b>marcos especiales</b> que valen con cualquier foto.' },
+  { sel: '#shopFrag', text: 'Cuando un personaje llega a <b>nivel 10</b>, sus cartas nuevas se convierten en <b>fragmentos</b> 💎. Aquí los cambias por lobbies y <b>marcos especiales</b> que valen con cualquier foto.' },
   { sel: '#nav [data-tab=bestiary]', click: true, text: 'Ahora, el <b>Bestiario</b>: aquí están tus personajes y tus mazos.' },
   { sel: '#dslots', text: 'Este es tu <b>mazo</b>: los 6 personajes con los que luchas. Puedes tener 5 mazos distintos (las pestañas del 1 al 5).' },
   { sel: '#dslots .dcard', click: true, text: 'Para <b>sacar</b> un personaje del mazo, tócalo. ¡Prueba!' },

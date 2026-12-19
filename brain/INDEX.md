@@ -12,6 +12,7 @@
 - `decisiones.md` — qué se decidió y por qué (cerebro + juego)
 - `pendientes.md` — tareas abiertas
 - `../tools/torneo_auto.sh` — torneo automático de un personaje (ver TRASPASO)
+- `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
 - `proyectos/modo_historia.md` — idea del modo historia (10 niveles por trío, sin implementar)
 - `../entregables/Estrategias_GREVOS.md` — estrategia de cada personaje y qué tiene en cuenta la IA
 - `../entregables/escenario_focos.mp4` — vídeo del escenario de los focos (cuenta nueva)

@@ -383,3 +383,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (110) Skins con modelo propio: SKINS[t] con tex:'glb:<archivo>' carga ese .glb (mismo esqueleto y clips). Rareza 'epica' (morado, 800 monedas). Primera: Dollix Helado.
 - (111) E.I.V.: súper solo opción A (daño ×3 con 2 ovnis), sin pasiva; si se queda flojo, añadir la C. 800 vida / 74 daño / súper 5 golpes (53 % equipos).
 - (112) Tutorial QUITADO temporalmente (19-12-2026): interruptor TUT_ON = false en game.js (junto a SAVE_KEY). El código (TUT_A/B/C/D, tutStart, assets/tut_mano.webp) está intacto; para volver a meterlo, TUT_ON = true.
+- (113) Skins: ya no se compran con fragmentos. Dollix Helado y Blob Dulce son del modo dulce (solo dev hasta activarlo). Nivel 30 del pase gratis = cofre mínimo dorado. Ver proyectos/modo_dulce.md.
