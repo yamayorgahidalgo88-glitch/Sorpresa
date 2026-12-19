@@ -4,4 +4,6 @@ Se activa solo cuando el usuario diga «activa el modo dulce»; entonces dirá t
 - Mientras no se active: esas skins llevan `dulce: true` y solo se pueden probar en cuentas de desarrollo (skinTry); no salen en la tienda, ni a la IA, ni se pueden usar en cuentas normales. Interruptor: `MODO_DULCE` en bestiario/js/game.js (junto a SKINS).
 - Al activarlo, el pase pasa a tener **nivel 35** desde ese momento y para siempre (PASS_LV = 35).
 - En esa temporada, al llegar al nivel 35 del pase se gana la maestría (título) **«Dulce como el agua salada»**.
+- **Logo de la temporada**: bestiario/assets/dulce/logo_dulce.webp — al activar, sustituye a assets/logo_grevos.webp (index.html .logo-img) SOLO durante la temporada.
+- **Pantalla de carga de la temporada**: assets/dulce/carga_dulce.webp (exclusiva de esa temporada). Ahora solo sale al azar en cuentas de desarrollo (script junto a #limg en index.html, copia de DEV_CODES/DEV_NAMES). Al activar: que salga para todos.
 - Herramientas: tools/blender/dollix_helado_rig.py, glop_dulce_rig.py, glop_dulce_props.py. Fuentes Drive: Dollix 1LhsIcUTgEro7q6Ip5cniVBZ8id26aL4w, Blob 1_LSr7S_GKeJpas_uUoiGmy3yKfjdD1c5.

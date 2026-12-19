@@ -24,14 +24,25 @@ addEventListener('error', function (e) { window.__log.push('ERR ' + (e.message |
 addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' + (e.reason && e.reason.message || e.reason)); });
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="preload" as="image" href="assets/carga.webp">
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261219i">
+<link rel="stylesheet" href="css/style.css?v=20261219j">
 </head>
 <body>
 <div id="loading">
-  <img id="limg" src="assets/carga.webp" alt="" fetchpriority="high">
+  <img id="limg" alt="" fetchpriority="high">
+  <script>
+  // pantalla de carga al azar: todos ven carga/carga2; las cuentas de desarrollo también la del modo dulce
+  (function () {
+    var L = ['assets/carga.webp', 'assets/carga2.webp'];
+    try {
+      var a = (JSON.parse(localStorage.getItem('bdb_progreso_v1')) || {}).account || {};
+      var n = String(a.name || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+      if (['LUVP9LJJ', 'V9UCGRVJ', 'G9CYCJPL', '2VQ9YRL9'].indexOf(a.code) >= 0 || n === 'pro 777 grv') L.push('assets/dulce/carga_dulce.webp');
+    } catch (e) {}
+    document.getElementById('limg').src = L[Math.floor(Math.random() * L.length)];
+  })();
+  </script>
   <div class="lbar">
     <div class="ltxt o">Cargando…</div>
     <div class="ltrack"><img class="lt-bg" src="assets/barra_vacia.webp" alt=""><div class="lt-in"><i id="lfill"></i></div><b id="lpct" class="o">0%</b></div>
@@ -284,6 +295,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261219i"></script>
+<script type="module" src="js/game.js?v=20261219j"></script>
 </body>
 </html>
