@@ -270,3 +270,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Pasiva ★2 «Galleta rota»: al caer deja 3 migas (sim.proj miga) en casillas libres; el aliado que pisa una se cura 10 %.
 - Torneo: 540/35/6 golpes/20 % → 35,7 %; 620/45/5/25 % → 49,7 % equipos (equilibrado). Primer apoyo de coste 2. Maestría «Su café, señor».
 - Notas: clave 'willson'. Camarero de galleta de jengibre (bandeja en mano derecha). willson_anim.glb (tools/blender/willson_rig.py + willson_anim.py, OX=0.04); objetos willson_plato/cafe/miga (tools/blender/willson_props.py). Fuente Drive 18YLk7Qr-RQmyxm5lmU1J1GzWf4IpHx8y.
+
+## E.I.V. (coste 5) — Los Visitantes
+- Vida 800 · «Rayo tractor» 74, alcance 3 en vertical/horizontal, recarga 1,2 s, +10 % por golpe seguido al mismo rival (máx. +30 %; u.eivT/u.eivN) · súper cada 5 básicos.
+- Súper «Formación de ataque» (opción A): alerta + mira sobre el rival con más vida; 2 ovnis a sus lados (★3: 3.º detrás) disparan a la vez con E.I.V. a los 0,75 s → ×3 (★2 ovnis ×1,2 → ×3,4; ★3 ×4,6). Sin pasiva (decisión del usuario). Si se queda flojo: añadir la opción C (si mata, repite a mitad de daño).
+- Torneo: 680/70/6 → 40,7 %; 760/70/5 → 45,7 %; 800/78 → 57,7 %; 800/74/5 → 53,0 % equipos (equilibrado). Maestría «Enemigo imposible de vencer»; completa el trío (maestría de trío «No venimos en son de paz»).
+- Notas: clave 'eiv'. Ovni negro con grietas rojas, alien con casco espartano, cañón delante. eiv_anim.glb (tools/blender/eiv_rig.py + eiv_anim.py: huesos ship/pilot/cannon, flota). Piezas tools/blender/eiv_fx.py: eiv_ovni (luz horneada), fx_eiv_alerta/mira/haz/hex/carga. Fuente Drive 1cGYNz34njdwGqTisKCxkWNE2O-LDauR3.

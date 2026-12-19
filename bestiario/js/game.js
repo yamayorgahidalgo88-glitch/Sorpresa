@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219f';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219f';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219g';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -165,6 +165,11 @@ const CHARS = {
     abilName: 'Vuelo del sinsajo', desc: 'Súper (se carga con 5 básicos): serpiente y plumas salen en la misma línea hasta 3 casillas, con la serpiente 1 casilla por delante. La serpiente aturde 2 s al primero que toca; las plumas atraviesan a todos: blanca 50 de daño (cura a los aliados), negra 75. Habilidad «Muda de piel»: una vez por ronda, al bajar del 30 % de vida deja la piel como señuelo 1,5 s; en ese tiempo no la pueden atacar ni ataca y se cura un 10 % de su vida máxima.',
     lv: ['Desbloquea el súper: Vuelo del sinsajo.', 'La muda de piel la deja como mínimo al 50 % de su vida máxima.', 'El súper lanza además una pluma blanca y una negra por sus dos diagonales delanteras.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  eiv: { name: 'E.I.V.', cost: 5, role: 'Comandante alienígena', color: '#e0242c', hp: 800, atk: 74, range: 3, ortho: true, as: 1.2, ms: 0.6, abil: 'super', charge: 5,
+    atkName: 'Rayo tractor', atkDesc: 'dispara un rayo rojo desde la torreta de su ovni a un rival hasta 3 casillas en vertical u horizontal: 74 de daño. Cada golpe seguido al mismo rival hace un 10 % más (hasta +30 %). Recarga 1,2 s.',
+    abilName: 'Formación de ataque', desc: 'Súper (se carga con 5 básicos): salta una alerta roja sobre el rival con más vida, bajan 2 ovnis a sus lados y disparan a la vez con E.I.V.: daño triple. A ★2 los ovnis pegan un 20 % más (×3,4). A ★3 baja un tercer ovni detrás del rival (×4,6).',
+    lv: ['Desbloquea el súper: Formación de ataque (daño triple).', 'Los ovnis pegan un 20 % más (daño ×3,4).', 'Baja un tercer ovni detrás del rival (daño ×4,6).'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   willson: { name: 'Willson', cost: 2, role: 'Camarero', color: '#d07a32', hp: 620, atk: 45, range: 2, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Plato volador', atkDesc: 'lanza un plato de su bandeja como un disco contra un rival hasta 2 casillas en vertical u horizontal: 45 de daño. Recarga 1 s.',
     abilName: '¡Marchando un café!', desc: 'Súper (se carga con 5 básicos): sirve un café al aliado con menos vida (en porcentaje), esté donde esté del campo: le cura un 25 % de su vida y le da +25 % de velocidad de ataque durante 3 s. A ★3 sirve a 2 aliados. Habilidad «Galleta rota» (desde ★2): al caer se desmigaja y deja 3 migas en casillas libres de alrededor; el aliado que pise una se cura un 10 %.',
@@ -221,7 +226,7 @@ const TYPES = Object.keys(CHARS).filter(k => !CHARS[k].wip);   // wip: personaje
 // TRÍOS: los personajes del mismo trío llevan la franja del nombre (abajo de la carta) del mismo color
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi', 'nelu']],
-  ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop', 'sise']],
+  ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop', 'sise', 'eiv']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron', 'willson']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
 ];
@@ -258,6 +263,7 @@ const TRIO_MASTERY = {
   2: { key: 'loto', name: 'Flor de un día', plate: 'LOTO', bg: 't_loto', lv: TRIO_LADDER() },
   8: { key: 'profundidades', name: 'Nadie sale de la cueva', plate: 'PROFUNDIDADES', bg: 't_profundidades', lv: TRIO_LADDER() },
   10: { key: 'fogon', name: 'Menú del día: tú', plate: 'FOGÓN', bg: 't_fogon', lv: TRIO_LADDER() },
+  5: { key: 'visitantes', name: 'No venimos en son de paz', plate: 'VISITANTES', bg: 't_visitantes', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
@@ -1097,7 +1103,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -2456,7 +2462,7 @@ function aiNeed(t) {
 }
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1 };          // solo atacan en línea recta (sin diagonal)
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1 };          // solo atacan en línea recta (sin diagonal)
 const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0, mauna: 1, nelu: 1, duno: 1, feiron: 1, batisko: 1, dollix: 1, fix: 1, kairo: 1 };   // castigan ir amontonados
 const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1 };   // curan o protegen a los aliados de alrededor
 function aiArrange(P) {
@@ -4551,6 +4557,7 @@ function attack(u, t) {
   if (u.type === 'maxer') return maxerDisc(u, t);
   if (u.type === 'dollix') return dollixPunch(u, t);
   if (u.type === 'willson') return willsonPlate(u, t);
+  if (u.type === 'eiv') return eivBasic(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
@@ -4603,6 +4610,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'maxer') return maxerSuper(u, L, A);
   if (T === 'dollix') return dollixSuper(u, t, L);
   if (T === 'willson') return willsonCoffee(u, L);
+  if (T === 'eiv') return eivSuper(u, t, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -5365,6 +5373,91 @@ function batiskoSample(u) {   // muestra recogida: +5 % de daño por rival elimi
   const C = chestOf(u, .9);
   fx3('fx_cristal', { dur: .7, tick(p, m, k) { m.position.copy(C); m.position.y += k * .35; m.rotation.set(0, p.t * 6, 0); m.scale.setScalar(.2 * Math.sin(Math.min(1, k * 1.4) * Math.PI / 2) * (k > .8 ? (1 - k) / .2 : 1)); } });
   burstAt(u.gx, u.gy, .8, '#c77dff', 12, { glow: true, spd: 1.2, up: 1.6 });
+}
+/* E.I.V. (Los Visitantes, coste 5): comandante alien en su ovni. Básico «Rayo tractor»: rayo rojo desde la torreta a 3 casillas
+   en línea recta; cada golpe seguido al mismo rival pega un 10 % más (hasta +30 %). Súper «Formación de ataque»: alerta roja sobre el
+   rival con más vida, bajan 2 ovnis a sus lados (★3: un 3.º detrás) y disparan a la vez con E.I.V. → daño ×3 (★2 los ovnis ×1,2).
+   Piezas 3D: tools/blender/eiv_fx.py (eiv_ovni, fx_eiv_alerta, fx_eiv_mira, fx_eiv_haz, fx_eiv_hex, fx_eiv_carga). */
+const EIV_RED = 0xff1a2a, EIV_CORE = 0xffe6e8;
+const eivHidden = t => !t || !t.alive || t.diveT > 0 || t.moltT > 0;
+// rayo tractor en 3D: haz con pulsos en V, núcleo blanco, aros hexagonales que viajan hasta el rival, carga en la salida e impacto
+function eivBeam(A, B, o = {}) {
+  const L = Math.max(.05, A.distanceTo(B)), w = o.w || .075, dur = o.dur || .34;
+  const g = new THREE.Group(); g.position.copy(A); g.lookAt(B);
+  const h1 = fxm('fx_eiv_haz', EIV_RED, true, .95), h2 = fxm('fx_eiv_haz', EIV_RED, true, .5), nuc = fxm('fx_laser_nucleo', EIV_CORE, true, 1);
+  h2.rotation.z = .4; g.add(h1, h2, nuc);
+  const hex = [0, 1, 2, 3, 4].map(() => { const r = fxm('fx_eiv_hex', 0xff5060, true, .9); g.add(r); return r; });
+  const ch = fxm('fx_eiv_carga', 0xff3848, true, 1), fA = fxm('fx_destello', EIV_RED, true, 1), fB = fxm('fx_destello', EIV_RED, true, 1), fB2 = fxm('fx_destello', EIV_CORE, true, 1), ond = fxm('fx_onda', EIV_RED, true, .9);
+  for (const f of [ch, fA]) { f.position.copy(A); f.material.depthTest = false; f.renderOrder = 5; } for (const f of [fB, fB2, ond]) f.position.copy(B);
+  const all = [h1, h2, nuc, ...hex, ch, fA, fB, fB2, ond]; B3.scene.add(g, ch, fA, fB, fB2, ond);
+  const mesh = new THREE.Group(); mesh.userData.dispose = () => { for (const m of all) m.material.dispose(); B3.scene.remove(g, ch, fA, fB, fB2, ond); };
+  sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {
+    p.t += dt; const k = Math.min(1, p.t / dur), head = Math.min(1, p.t / .07), on = Math.min(1, p.t / .04), off = k < .6 ? 1 : Math.pow(1 - (k - .6) / .4, 1.5);
+    const fl = 1 + Math.sin(p.t * 90) * .1 + Math.sin(p.t * 31) * .06, W = w * on * off, Lz = L * head, q = _camQ();
+    h1.scale.set(W * 3.4 * fl, W * 3.4 * fl, Lz); h2.scale.set(W * 5.6, W * 5.6, Lz); nuc.scale.set(W * .55, W * .55, Lz); h1.rotation.z = p.t * 6;
+    hex.forEach((r, i) => { const f = (p.t * 3.2 + i / 5) % 1; r.position.z = Lz * f; r.scale.setScalar(W * (2.2 - f * .9)); r.rotation.z = p.t * 7 + i * .5; r.material.opacity = .95 * Math.sin(f * Math.PI) * off; });
+    for (const f of [ch, fA, fB, fB2, ond]) f.quaternion.copy(q);
+    ch.rotateZ(p.t * 14); ch.scale.setScalar(w * (2.8 + Math.sin(p.t * 60) * .5) * on * off); fA.scale.setScalar(w * 5 * fl * on * off); fA.rotateZ(p.t * 3);
+    const hb = head >= 1 ? Math.min(1, (p.t - .07) / .03) : 0; fB.scale.setScalar(w * 7.5 * fl * hb * off); fB2.scale.setScalar(w * 3.4 * hb * off); fB.rotateZ(-p.t * 4);
+    const ok = Math.max(0, (p.t - .07) / .25); ond.scale.setScalar(w * (2 + ok * 10)); ond.material.opacity = .9 * Math.max(0, 1 - ok) * hb;
+    if (k >= 1) { p.done = true; dropMesh(p); }
+  } });
+  schedule(.07, () => laserSparks(B, EIV_RED, o.sparks ?? 8));
+}
+function eivBasic(u, t) {
+  schedule(.18, () => {
+    if (!u.alive || eivHidden(t)) return;
+    u.eivN = u.eivT === t ? Math.min(3, (u.eivN || 0) + 1) : 0; u.eivT = t;   // fija el blanco: +10 % por golpe seguido (máx. +30 %)
+    eivBeam(muzzleOf(u, t, .4), chestOf(t, .4), { w: .06 + u.eivN * .008 }); sfx.shoot();
+    damage(t, basicDmg(u) * (1 + .1 * u.eivN), u); charge(u);
+    burstAt(t.gx, t.gy, .5, '#ff3a4a', 6 + u.eivN * 2, { glow: true, spd: 1.4 });
+  });
+}
+// súper: alerta + mira sobre el rival, bajan los ovnis a sus lados y disparan todos a la vez (a los 0,75 s, como la animación)
+function eivSuper(u, t, L, A) {
+  const foes = enemiesOf(u).filter(v => !eivHidden(v) && !v.summon);
+  let tg = foes.sort((a, b) => b.hp - a.hp)[0] || (eivHidden(t) ? null : t); if (!tg) return;
+  floatText(tg, '¡ALERTA!', 'sup');
+  // triángulo de alerta que parpadea encima del rival y mira roja en el suelo
+  fx3('fx_eiv_alerta', { dur: .85, tick(p, m, k) { const [x, y] = sPos(tg); m.position.copy(W3(x, y, 1.55 + Math.sin(p.t * 9) * .05)); m.quaternion.copy(_camQ());
+    const pop = Math.min(1, p.t / .12), s = .5 * (pop < 1 ? pop * 1.25 : 1 + Math.sin(p.t * 28) * .06); m.scale.setScalar(s * (k > .85 ? (1 - k) / .15 : 1));
+    m.material.opacity = (Math.floor(p.t * 10) % 2 ? .55 : 1); } });
+  fx3('fx_eiv_mira', { add: true, dur: 1, tick(p, m, k) { if (!p.c) { m.material.color.set(EIV_RED); p.c = 1; } const [x, y] = sPos(tg); m.position.copy(W3(x, y, .03)); m.rotation.set(-Math.PI / 2, 0, p.t * 2.5);
+    m.scale.setScalar(.95 - .35 * Math.min(1, p.t / .7) + Math.sin(p.t * 20) * .02); m.material.opacity = (k < .8 ? 1 : (1 - k) / .2) * (.75 + .25 * Math.sin(p.t * 25)); } });
+  for (let i = 0; i < 3; i++) schedule(i * .2, () => { sfxCat = 'chars'; tone(1250, .1, 'square', .035, .8); });   // pitido de alarma
+  // ovnis: 2 a los lados (perpendicular a la línea E.I.V. → rival) y a ★3 uno detrás
+  const [ux, uy] = sPos(u), [x0, y0] = sPos(tg), dx = x0 - ux, dy = y0 - uy, dl = Math.hypot(dx, dy) || 1, nx = dx / dl, ny = dy / dl;
+  const spots = [[-ny, nx], [ny, -nx]]; if (L >= 3) spots.push([nx, ny]);
+  const grp = new THREE.Group(); B3.scene.add(grp); const S = .62, ovs = [];
+  for (const [ox, oy] of spots) {
+    const m = createProp('eiv_ovni', S), glow = fxm('fx_destello', EIV_RED, true, .8); glow.position.y = -.12; m.add(glow);
+    grp.add(m); ovs.push({ m, glow, ox: ox * 1.15, oy: oy * 1.15, ph: Math.random() * 6 });
+  }
+  const mul = L >= 2 ? 1.2 : 1;
+  grp.userData.dispose = () => { for (const o of ovs) { o.m.userData.dispose && o.m.userData.dispose(); o.glow.material.dispose(); } };
+  const tip = new THREE.Vector3(), aim = new THREE.Vector3();
+  const p = { free: true, quiet: true, mesh: grp, t: 0, fired: false, upd(p, dt) {
+    p.t += dt; const [x, y] = eivHidden(tg) ? [x0, y0] : sPos(tg), q = _camQ();
+    for (const o of ovs) {
+      const inK = 1 - Math.pow(1 - Math.min(1, p.t / .5), 3), outK = Math.max(0, (p.t - 1.05) / .45);
+      const h = .62 + (1 - inK) * 3 + outK * outK * 3.5 + Math.sin(p.t * 5 + o.ph) * .04;
+      o.m.position.copy(W3(x + o.ox, y + o.oy, h)); aim.copy(W3(x, y, h)); o.m.lookAt(aim); o.m.rotateY(p.t < .5 ? (1 - inK) * 6 : 0);
+      o.m.rotateZ(Math.sin(p.t * 4 + o.ph) * .08); o.m.scale.setScalar(outK > 0 ? Math.max(.01, 1 - outK) : 1);
+      o.glow.quaternion.copy(o.m.quaternion).invert().multiply(q); o.glow.scale.setScalar(.9 + Math.sin(p.t * 18 + o.ph) * .15 + (p.fired && p.t < 1 ? .6 : 0));
+    }
+    if (!p.fired && p.t >= .75) {
+      p.fired = true; let v = tg; if (eivHidden(v)) v = enemiesOf(u).filter(e => !eivHidden(e)).sort((a, b) => b.hp - a.hp)[0];
+      if (v) {
+        const B = chestOf(v, .4);
+        for (const o of ovs) { o.m.updateWorldMatrix(true, false); o.m.localToWorld(tip.set(0, -.06 * S, .62 * S)); eivBeam(tip.clone(), B, { w: .055, dur: .32, sparks: 5 }); }
+        if (u.alive) eivBeam(muzzleOf(u, v, .4), B, { w: .085, dur: .38, sparks: 10 });
+        const tot = (u.alive ? 1 : 0) + ovs.length * mul;
+        schedule(.07, () => { if (!eivHidden(v)) { damage(v, A * tot, u); burstAt(v.gx, v.gy, .6, '#ff2a3a', 18, { glow: true, spd: 2.2, up: 1.6 }); shake = Math.max(shake, 6); sfx.boom(); } });
+      }
+    }
+    if (p.t >= 1.5) { p.done = true; dropMesh(p); }
+  } };
+  sim.proj.push(p); p.upd(p, 0);
 }
 /* WILLSON (Brigada del Fogón, coste 2): camarero de galleta. Básico: plato volador (2 casillas). Súper: café al aliado con menos vida
    (cura 25 % y +25 % de velocidad de ataque 3 s; ★3 a 2 aliados). Galleta rota (★2): al caer deja 3 migas que curan un 10 % al aliado que las pise. */

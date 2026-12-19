@@ -41,6 +41,7 @@ Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarl
 ## Los Visitantes
 - **Aly (4)** — Delante. Se teletransporta al rival con menos vida. Para frenarlo, protege a tus frágiles.
 - **Sise (4)** — Segunda fila, en línea. La pluma blanca cura a los aliados y la negra daña. Al bajar de vida deja una piel de señuelo.
+- **E.I.V. (5)** — Atrás, en el centro, con un tanque delante y en línea con los rivales. Su rayo pega más si sigue al mismo rival; el súper baja ovnis sobre el rival con más vida y le hace daño triple: caza tanques. Para frenarlo, sáltale encima (asesinos): es lento.
 
 ## Hijos de la Selva
 - **Bolab (2)** — Delante, en la columna del rival. El placaje empuja a todos hasta el fondo. Es un tanque barato.
