@@ -65,6 +65,7 @@ Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarl
 ## La Brigada del Fogón
 - **Peipo (3)** — Delante. Ataca muy rápido y su charco inmoviliza a los grupos.
 - **Feirón (4)** — Segunda fila. La tinta frena. La olla quema en 5×5: castiga a los grupos.
+- **Willson (2)** — Segunda fila, detrás de un tanque. Su café cura un 20 % y acelera al aliado con menos vida, esté donde esté: mantiene vivo al que más pega. A ★2, sus migas curan al que las pisa. Para frenarlo, ve a por él pronto: es de galleta y cae rápido.
 
 ## Los Engranajes
 - **Fix (2)** — Atrás. El cohete quema; a ★3 rebota entre rivales pegados.
@@ -74,7 +75,7 @@ Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarl
 ## Qué hace ahora la IA del bot
 - **Al comprar**:
   - Busca 1-2 personajes que aguanten delante y al menos uno de distancia.
-  - Valora los apoyos (Pomona, Barny, Bushi, Nelu, Clomny, Kogi) cuando ya tiene varios aliados.
+  - Valora los apoyos (Pomona, Barny, Bushi, Nelu, Clomny, Kogi, Willson) cuando ya tiene varios aliados.
   - Valora a Dollix si tiene un tanque que la proteja.
 - **Al colocar**: prueba miles de formaciones con tu colocación de la ronda anterior y se queda con la mejor:
   - Pone a los de cuerpo a cuerpo delante y a los de distancia detrás, tapados por un tanque.
