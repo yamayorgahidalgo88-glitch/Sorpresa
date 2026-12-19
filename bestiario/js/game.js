@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -6154,7 +6154,12 @@ function combatStep(dt) {
   sim.zones = sim.zones.filter(z => z.t < z.dur);
   if (NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round) return endRound(NET.hostRes.w);   // online: manda el anfitrión; el invitado adopta SU resultado de la ronda (el combate puede diferir un pelín entre dispositivos)
   const pA = units.some(u => u.team === 'p' && u.alive), eA = units.some(u => u.team === 'e' && u.alive);
-  if (NET.on && !NET.host && (!pA || !eA || sim.t > ROUND_CAP) && sim.t < ROUND_CAP + 12) return;   // espera el resultado del anfitrión
+  // invitado: espera SIEMPRE el resultado del anfitrión mientras la conexión siga abierta (antes, a los 12 s decidía él solo; si el móvil del
+  // anfitrión iba más lento o estaba en segundo plano, la ronda podía salir distinta y el marcador quedaba 2-2 en uno y 3-1 en el otro)
+  if (NET.on && !NET.host && (!pA || !eA || sim.t > ROUND_CAP) && (sim.t < ROUND_CAP + 12 || (NET.conn && NET.conn.open))) {
+    if (!sim.waitHost) { sim.waitHost = 1; hint('Esperando el resultado de ' + (NET.oppName || 'tu rival') + '…'); }
+    return;
+  }
   if (!pA || !eA || sim.t > ROUND_CAP) {
     let w; if (pA && !eA) w = 'p'; else if (eA && !pA) w = 'e';
     else { const f = tm => team(tm).reduce((s, u) => s + Math.max(0, u.hp), 0) / Math.max(1, team(tm).reduce((s, u) => s + u.maxHp, 0)); const a = f('p'), b = f('e'); w = a === b ? pick(['p', 'e']) : a > b ? 'p' : 'e'; }
