@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219c';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219d';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2919,25 +2919,67 @@ const passElite = L => L === 30 ? { c: 60, box: 'min:dorada', sf: 'p-elite' } : 
 const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).reduce((a, b) => a + b, 0), passBoxes = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).box ? 1 : 0).reduce((a, b) => a + b, 0);
 function passGet() { const k = seasonKey(); if (!PROG.pass || PROG.pass.k !== k) { PROG.pass = { k, xp: 0, elite: false, f: [], e: [] }; } return PROG.pass; }
 const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
-function passXp(n) { const P = passGet(), b = passLv(); P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
+function passXp(n) { const P = passGet(), b = passLv(); if (P.seenXp == null) P.seenXp = P.xp; P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
 function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = false; for (let i = 1; i <= L; i++) if (!P.f.includes(i)) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
+// imagen de cada premio (hechas en Blender: tools/blender/pase_iconos.py)
+const PASS_BOXIMG = { rand: 'cofre_azar', 'min:azul': 'cofre_azul', 'min:roja': 'cofre_roja', 'min:dorada': 'cofre_dorada' };
+const passIcon = r => 'assets/pase/' + (r.box ? PASS_BOXIMG[r.box] || 'cofre_azar' : 'monedas') + '.webp';
+const passCap = r => r.box ? DRAFT_PNAME[r.box].replace('Cofre ', '').replace('mín. ', 'mín. ') : '+' + r.c;
+function passFly(from, src, toCoins) {   // el premio sale volando (a las monedas, o hacia arriba si es un cofre) con chispas
+  const a = from.getBoundingClientRect(), w = $('#coinNum'), b = toCoins && w && w.offsetParent ? w.getBoundingClientRect() : { left: innerWidth / 2, top: -40, width: 0, height: 0 };
+  const im = document.createElement('img'); im.src = src; im.className = 'psfly'; im.style.left = a.left + 'px'; im.style.top = a.top + 'px'; im.style.width = a.width + 'px'; document.body.appendChild(im);
+  const dx = b.left + b.width / 2 - a.left - a.width / 2, dy = b.top + b.height / 2 - a.top - a.height / 2;
+  im.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * .15}px,${dy * .15 - 60}px) scale(1.5)`, opacity: 1, offset: .35 }, { transform: `translate(${dx}px,${dy}px) scale(${toCoins ? .5 : 1.2})`, opacity: toCoins ? .9 : 0 }], { duration: 850, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = () => im.remove();
+  for (let k = 0; k < 14; k++) {
+    const sp = document.createElement('i'); sp.className = 'psspark'; sp.style.left = a.left + a.width / 2 + 'px'; sp.style.top = a.top + a.height / 2 + 'px'; document.body.appendChild(sp);
+    const ang = Math.random() * 6.28, d = 40 + Math.random() * 60;
+    sp.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d}px),calc(-50% + ${Math.sin(ang) * d}px)) scale(.2)`, opacity: 0 }], { duration: 500 + Math.random() * 300, easing: 'ease-out' }).onfinish = () => sp.remove();
+  }
+}
 function openPass() {
   seasonCheck(); sfx.click(); const el = document.createElement('div'); el.className = 'overlay misbox passbox';
-  const draw = () => {
-    const P = passGet(), L = passLv(), x = P.xp - L * PASS_STEP;
-    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Pase de temporada</h2>
-      <p class="lgsub">Nivel <b>${L}</b> de ${PASS_LV}${L < PASS_LV ? ` · ${x}/${PASS_STEP} XP` : ' · ¡completo!'} · acaba en ${seasonLeft()} días<br>XP: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis}, semanal +${PASS_XP.wmis}</p>
-      <div class="psbar"><i style="width:${L >= PASS_LV ? 100 : x / PASS_STEP * 100}%"></i></div>
-      <p class="lgsub">Si lo completas: ${passSum(passFree)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passFree)} sobres</p>
-      <div class="pshead"><span>Nv.</span><span>Premio</span></div>
-      <div class="pslist">${Array.from({ length: PASS_LV }, (_, i) => i + 1).map(n => {
-        const cell = (tr, r, got, lock) => `<button class="pscell${got ? ' got' : n <= L && !lock ? ' can' : ''}" data-tr="${tr}" data-n="${n}"${got || n > L || lock ? ' disabled' : ''}>${rewardTxt(r)}${got ? ' ✓' : ''}</button>`;
-        return `<div class="psrow${n <= L ? ' reached' : ''}"><b class="o">${n}</b>${cell('f', passFree(n), P.f.includes(n), false)}</div>`; }).join('')}</div></div>`;
+  const P = passGet(); let shown = P.seenXp == null ? P.xp : Math.min(P.seenXp, P.xp); const gain = P.xp - shown; P.seenXp = P.xp; saveProg();
+  const left = seasonLeft();
+  const draw = (keepScroll) => {
+    const L = passLv(), old = el.querySelector('.pstrack'), sl = old ? old.scrollLeft : null;
+    const st = n => P.f.includes(n) ? 'got' : n <= L ? 'can' : 'lock';
+    const node = n => { const r = passFree(n), s = st(n), hito = n % 10 === 0;
+      return `<div class="psnode ${s}${hito ? ' hito' : ''}${n <= L ? ' on' : ''}" data-n="${n}">${n > 1 ? `<i class="psroad${n <= L ? ' on' : ''}"></i>` : ''}
+        <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><img class="psico" src="${passIcon(r)}" alt="">${s === 'got' ? '<img class="psst" src="assets/pase/check.webp" alt="">' : s === 'lock' ? '<img class="psst" src="assets/pase/candado.webp" alt="">' : ''}</button>
+        <span class="pscap o">${passCap(r)}</span><b class="psn">${n}</b></div>`; };
+    const nCan = Array.from({ length: L }, (_, i) => i + 1).filter(n => !P.f.includes(n)).length, fin = passFree(PASS_LV), sFin = st(PASS_LV);
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button>
+      <div class="psban"><h2 class="o">Pase de temporada</h2></div>
+      <div class="pstop"><div class="pslv"><img src="assets/pase/nodo_hito.webp" alt=""><b class="o" id="psLv">${Math.floor(shown / PASS_STEP)}</b></div>
+        <div class="psxp"><div class="psbar"><i id="psFill"></i></div><small class="o" id="psTxt"></small>${gain > 0 ? `<span class="psgain o">+${gain} XP</span>` : ''}</div>
+        <div class="pstime o${left <= 3 ? ' red' : ''}"><img src="assets/pase/reloj.webp" alt="">${left} día${left === 1 ? '' : 's'}</div></div>
+      <div class="pswrap"><button class="psarr l" aria-label="Anteriores"><img src="assets/pase/flecha.webp" alt=""><small class="o"></small></button>
+        <div class="pstrack">${Array.from({ length: PASS_LV }, (_, i) => node(i + 1)).join('')}</div>
+        <button class="psarr r" aria-label="Siguientes"><img src="assets/pase/flecha.webp" alt=""><small class="o"></small></button>
+        <div class="psfin ${sFin}" title="Premio final"><small class="o">Premio final</small><div class="psped"><img class="psico" src="${passIcon(fin)}" alt=""><img class="pspedb" src="assets/pase/pedestal.webp" alt=""></div><b class="o">Nv. ${PASS_LV}</b></div></div>
+      ${nCan >= 2 ? `<button class="btn gold psall">Cobrar todo (${nCan})</button>` : ''}
+      <p class="lgsub">XP: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis}, semanal +${PASS_XP.wmis} · Si lo completas: ${passSum(passFree)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passFree)} cofres</p></div>`;
     el.querySelector('.mdx').onclick = () => el.remove();
-    el.querySelectorAll('.pscell.can').forEach(b => b.onclick = () => { const n = +b.dataset.n, tr = b.dataset.tr; if (P[tr].includes(n)) return; P[tr].push(n); const t = giveReward(tr === 'f' ? passFree(n) : passElite(n)); saveProg(); sfx.merge(); lobbyWarn('¡Premio!<small>' + t + (/Cofre/.test(t) ? '. El cofre se abre en el inicio' : '') + '</small>'); renderPassBadge(); draw(); });
-    const fst = el.querySelector('.pscell.can') || el.querySelector('.psrow.reached:last-of-type'); if (fst) fst.scrollIntoView({ block: 'center' });
+    const tr = el.querySelector('.pstrack'), arrL = el.querySelector('.psarr.l'), arrR = el.querySelector('.psarr.r');
+    const goN = (n, smooth) => { const d = tr.querySelector(`.psnode[data-n="${n}"]`); if (d) tr.scrollTo({ left: d.offsetLeft - tr.clientWidth / 2 + d.offsetWidth / 2, behavior: smooth ? 'smooth' : 'auto' }); };
+    const midN = () => { const c = tr.scrollLeft + tr.clientWidth / 2, w = tr.querySelector('.psnode').offsetWidth; return Math.max(1, Math.min(PASS_LV, Math.round((c - w / 2) / w) + 1)); };
+    const prevM = () => { const m = midN(); return m <= 10 ? 1 : m % 10 === 0 ? m - 10 : Math.floor(m / 10) * 10; };
+    const nextM = () => Math.min(PASS_LV, (Math.floor(midN() / 10) + 1) * 10);
+    const arrows = () => { const m = midN(); arrL.style.visibility = m <= 1 ? 'hidden' : ''; arrR.style.visibility = m >= PASS_LV ? 'hidden' : ''; arrL.querySelector('small').textContent = prevM(); arrR.querySelector('small').textContent = nextM(); };
+    arrL.onclick = () => { sfx.click(); goN(prevM(), true); }; arrR.onclick = () => { sfx.click(); goN(nextM(), true); };
+    tr.onscroll = arrows; el.querySelector('.psfin').onclick = () => { sfx.click(); goN(PASS_LV, true); };
+    const claim = (n, quiet) => { if (P.f.includes(n) || n > passLv()) return ''; const d = tr.querySelector(`.psnode[data-n="${n}"] .psmed`), r = passFree(n);
+      passFly(d, passIcon(r), !r.box); P.f.push(n); const t = giveReward(r); saveProg(); renderWallet(); sfx.merge(); return t; };
+    tr.querySelectorAll('.psnode.can .psmed').forEach(b => b.onclick = () => { const n = +b.closest('.psnode').dataset.n, r = passFree(n); claim(n); renderPassBadge(); setTimeout(() => draw(true), 380); if (r.box) setTimeout(() => lobbyWarn('¡Premio!<small>' + DRAFT_PNAME[r.box] + '. El cofre se abre en el inicio</small>'), 500); });
+    const all = el.querySelector('.psall'); if (all) all.onclick = () => { all.disabled = true; const list = Array.from({ length: passLv() }, (_, i) => i + 1).filter(n => !P.f.includes(n)); let box = 0;
+      list.forEach((n, k) => setTimeout(() => { goN(n, true); setTimeout(() => { if (passFree(n).box) box++; claim(n); if (k === list.length - 1) { renderPassBadge(); setTimeout(() => { draw(true); if (box) lobbyWarn('¡Premios cobrados!<small>' + box + ' cofre' + (box > 1 ? 's' : '') + '. Se abren en el inicio</small>'); }, 500); } }, 120); }, k * 260)); };
+    if (keepScroll && sl != null) tr.scrollLeft = sl; else { const f = tr.querySelector('.psnode.can') || tr.querySelector(`.psnode[data-n="${Math.max(1, Math.min(PASS_LV, L + 1))}"]`); requestAnimationFrame(() => { goN(+f.dataset.n); arrows(); }); }
+    arrows(); setXp(shown);
   };
+  const setXp = x => { const lv = Math.min(PASS_LV, Math.floor(x / PASS_STEP)), r = x - lv * PASS_STEP; const f = el.querySelector('#psFill'); if (!f) return;
+    f.style.width = (lv >= PASS_LV ? 100 : r / PASS_STEP * 100) + '%'; el.querySelector('#psLv').textContent = lv; el.querySelector('#psTxt').textContent = lv >= PASS_LV ? '¡Completo!' : `${r}/${PASS_STEP} XP`; };
   draw(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
+  if (gain > 0) { const a = shown, t0 = performance.now(), D = 900 + Math.min(1200, gain * 4); const step = t => { const k = Math.min(1, (t - t0 - 350) / D); if (k > 0) { shown = Math.round(a + gain * (1 - Math.pow(1 - k, 3))); setXp(shown); } if (k < 1 && el.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 }
 $('#homePass').onclick = () => { initAudio(); openPass(); };
 $('#homeLeague').onclick = () => { initAudio(); openLeagues(); };
@@ -5347,6 +5389,7 @@ function dollixBreak(t) {
 }
 // hilos y muelle (se pintan encima del tablero)
 function drawDollix(time) {
+  if (G.state !== 'fight') { for (const u of units) if (u.puppetT || u.spring) { u.puppetT = 0; u.puppetBy = null; u.spring = null; } return; }   // fuera del combate no quedan hilos ni muelles colgando
   for (const u of units) {
     if (u.spring && u.spring.life > 0 && u.alive && u.spring.t) {
       const t = u.spring.t, k = 1 - u.spring.life / .32, e = k < .5 ? k * 2 : 2 - k * 2;   // sale y vuelve
