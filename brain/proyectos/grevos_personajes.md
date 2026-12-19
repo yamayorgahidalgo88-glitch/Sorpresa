@@ -263,3 +263,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Pasiva ★2 «Juguete roto»: al caer aturde 1 s a los rivales pegados (distancia 1).
 - Torneo: 51,3 % en equipos (equilibrada, se queda en coste 2). Maestría «Juguete roto»; maestría de trío «Error 404: piedad no encontrada».
 - Notas: clave 'dollix'. Modelo dollix_anim.glb (tools/blender/dollix_rig.py + dollix_anim.py; fuente Drive 1NPh-sf1N28k2fnrt0GKRUP-298TOhRws). Campos puppetT/puppetBy/spring.
+
+## Willson (coste 2) — La Brigada del Fogón
+- Vida 620 · «Plato volador» 45, alcance 2 en vertical/horizontal, recarga 1 s · súper cada 5 básicos.
+- Súper «¡Marchando un café!»: café al aliado con menos vida % (todo el campo): cura 25 % (WILLSON_HEAL) y +25 % vel. ataque 3 s; ★3 a 2 aliados.
+- Pasiva ★2 «Galleta rota»: al caer deja 3 migas (sim.proj miga) en casillas libres; el aliado que pisa una se cura 10 %.
+- Torneo: 540/35/6 golpes/20 % → 35,7 %; 620/45/5/25 % → 49,7 % equipos (equilibrado). Primer apoyo de coste 2. Maestría «Su café, señor».
+- Notas: clave 'willson'. Camarero de galleta de jengibre (bandeja en mano derecha). willson_anim.glb (tools/blender/willson_rig.py + willson_anim.py, OX=0.04); objetos willson_plato/cafe/miga (tools/blender/willson_props.py). Fuente Drive 18YLk7Qr-RQmyxm5lmU1J1GzWf4IpHx8y.
