@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219b';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219c';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219c';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -165,6 +165,11 @@ const CHARS = {
     abilName: 'Vuelo del sinsajo', desc: 'Súper (se carga con 5 básicos): serpiente y plumas salen en la misma línea hasta 3 casillas, con la serpiente 1 casilla por delante. La serpiente aturde 2 s al primero que toca; las plumas atraviesan a todos: blanca 50 de daño (cura a los aliados), negra 75. Habilidad «Muda de piel»: una vez por ronda, al bajar del 30 % de vida deja la piel como señuelo 1,5 s; en ese tiempo no la pueden atacar ni ataca y se cura un 10 % de su vida máxima.',
     lv: ['Desbloquea el súper: Vuelo del sinsajo.', 'La muda de piel la deja como mínimo al 50 % de su vida máxima.', 'El súper lanza además una pluma blanca y una negra por sus dos diagonales delanteras.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  dollix: { name: 'Dollix', cost: 2, role: 'Muñeca robot', color: '#ff3fa4', hp: 520, atk: 40, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 5,
+    atkName: 'Puño de muelle', atkDesc: 'su brazo sale disparado con un muelle contra un rival hasta 2 casillas en vertical u horizontal: 40 de daño. Recarga 1 s.',
+    abilName: 'Hilos de marioneta', desc: 'Súper (se carga con 5 básicos): ata con hilos al rival al que está atacando y lo controla 2 s: ese rival golpea a sus propios aliados que tenga a tiro (si no tiene ninguno, se queda quieto). Al jefe solo lo controla la mitad de tiempo. Habilidad «Juguete roto» (desde ★2): al caer, su cabeza estalla en chispas y aturde 1 s a los rivales pegados a ella.',
+    lv: ['Desbloquea el súper: Hilos de marioneta.', '«Juguete roto»: al caer aturde 1 s a los rivales pegados. El control dura 2,5 s.', 'Los golpes del rival controlado a sus aliados hacen un 25 % más.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   maxer: { name: 'Maxer 2.0', cost: 3, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 55, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
     atkName: 'Disco de rueda', atkDesc: 'lanza uno de los discos de sus brazos con un barrido horizontal al rival a tiro más cercano (hasta 3 casillas, en vertical u horizontal): 55 de daño. Recarga 1 s.',
     abilName: 'Salida lanzada', desc: 'Súper (se carga con 5 básicos): se transforma en coche y arranca a toda velocidad en línea recta por su columna si tiene a alguien en ella; si no, por su fila (vertical siempre antes que horizontal), hasta el rival más lejano de esa línea, atropellando a todos los del camino (130 de daño a cada uno), y termina detrás del último (si no cabe, a un lado). Si al cargarlo no tiene ningún rival en su columna ni en su fila, corre mucho más rápido a ponerse en línea con el rival más cercano.',
@@ -213,7 +218,7 @@ const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi', 'nelu']],
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop', 'sise']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
-  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer']],
+  ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -248,6 +253,7 @@ const TRIO_MASTERY = {
   2: { key: 'loto', name: 'Flor de un día', plate: 'LOTO', bg: 't_loto', lv: TRIO_LADDER() },
   8: { key: 'profundidades', name: 'Nadie sale de la cueva', plate: 'PROFUNDIDADES', bg: 't_profundidades', lv: TRIO_LADDER() },
   10: { key: 'fogon', name: 'Menú del día: tú', plate: 'FOGÓN', bg: 't_fogon', lv: TRIO_LADDER() },
+  12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
@@ -1085,7 +1091,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -2418,7 +2424,7 @@ function aiPlan() {
     shop.forEach((t, i) => {
       if (!t) return; const d = CHARS[t], ex = bestUpgrade('e', t), cost = priceFor(t, ex); if (cost > G.elixir.e) return;
       if (ex) opts.push({ i, kind: 'up', u: ex, cost, score: 2.6 + ex.level * .4 + Math.random() });
-      else if (!team('e').some(u => u.type === t) && team('e').length < MAX_UNITS && autoTile('e', t)) opts.push({ i, kind: 'new', type: t, cost: d.cost, score: 2.4 + Math.random() * 1.2 });
+      else if (!team('e').some(u => u.type === t) && team('e').length < MAX_UNITS && autoTile('e', t)) opts.push({ i, kind: 'new', type: t, cost: d.cost, score: 2.4 + Math.random() * 1.2 + aiNeed(t) });
     });
     if (!opts.length) {
       if (free && G.elixir.e >= 2) { free = 0; shop = drawShop('e'); continue; }
@@ -2431,10 +2437,22 @@ function aiPlan() {
   }
 }
 
+// Lo que le falta al equipo: primero alguien que aguante delante, luego daño a distancia, y apoyos si ya hay varios
+function aiNeed(t) {
+  const E = team('e').filter(u => !u.summon), d = CHARS[t], front = FRONT_ROLES.includes(d.role) || d.range <= 1;
+  const nF = E.filter(u => FRONT_ROLES.includes(CHARS[u.type].role) || CHARS[u.type].range <= 1).length, nB = E.length - nF;
+  let s = 0;
+  if (front && nF < 2) s += .8; if (!front && nB < 1 && E.length) s += .6;
+  if (front && nF >= 3) s -= .5; if (!front && nB >= 4) s -= .4;
+  if (SUPPORT_TYPES[t] && E.length >= 3) s += .4;            // Pomona, Barny, Clomny, Kogi: mejor con varios aliados
+  if (t === 'dollix' && E.some(u => CHARS[u.type].hp >= 800)) s += .3;   // Dollix rinde detrás de un tanque
+  return s;
+}
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1 };          // solo atacan en línea recta (sin diagonal)
-const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0 };
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1 };          // solo atacan en línea recta (sin diagonal)
+const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0, mauna: 1, nelu: 1, duno: 1, feiron: 1, batisko: 1, dollix: 1, fix: 1, kairo: 1 };   // castigan ir amontonados
+const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1 };   // curan o protegen a los aliados de alrededor
 function aiArrange(P) {
   const E = team('e'); if (E.length < 2 && !P.length) return;
   const D = u => CHARS[u.type] || SUMMONS[u.type];
@@ -2459,6 +2477,10 @@ function aiArrange(P) {
         if (e.type === 'bolab' && dc === 0 && dr >= 1 && dr <= 3) s += 1.3;
         if (e.type === 'denton' && dc === 0 && dr <= 3) s += .8;
         if (isFront(e) && !isFront(p)) s += .5 * imp(p) / 3 / (1 + dc);
+        // Dollix: que su títere sea un rival que pegue fuerte (en su columna y a tiro tras avanzar un poco)
+        if (e.type === 'dollix' && dc === 0 && dr <= 4) s += .5 * (D(p).atk || 40) / 60;
+        // contra el Juguete roto del jugador: los de cuerpo a cuerpo no se pegan a Dollix si va a caer pronto
+        if (p.type === 'dollix' && p.level >= 2 && dc + Math.abs(dr) === 1) s -= .3;
         // defensa: no dejar a los frágiles en la línea de tiro del jugador
         if (LINE_SHOOTERS[p.type] && dc === 0) s -= 1.1 * frag(e);
         if (p.type === 'tanko' && dc === 0) { const first = !E.some((o, j) => j !== i && pos[j].c === c && pos[j].r < r && (dc === 0)); s -= (first ? 1.6 : .4) * frag(e); }
@@ -2468,6 +2490,8 @@ function aiArrange(P) {
       }
       // protección: un frágil con un tanque aliado delante, en su columna
       if (frag(e) > .4 && E.some((o, j) => j !== i && tank(o) && pos[j].c === c && pos[j].r < r)) s += .9;
+      // apoyos: Pomona, Barny, Bushi… quieren aliados pegados (Barny y Pomona curan/protegen alrededor)
+      if (SUPPORT_TYPES[e.type]) s += .35 * E.filter((o, j) => j !== i && Math.max(Math.abs(pos[j].c - c), Math.abs(pos[j].r - r)) === 1).length;
       // contra daño en área: no amontonarse
       if (aoeN) E.forEach((o, j) => { if (j > i && Math.max(Math.abs(pos[j].c - c), Math.abs(pos[j].r - r)) === 1) s -= .3 * aoeN; });
     });
@@ -2475,6 +2499,9 @@ function aiArrange(P) {
     const ay = pType('ayew'), pa = pType('paira');
     for (const i of far(ay, pos, ay.some(u => u.level >= 3) ? 3 : 1)) s -= 2 * frag(E[i]);
     for (const i of far(pa, pos, 1)) s -= 1.6 * frag(E[i]) - (tank(E[i]) ? .6 : 0);
+    // Intian (balón) y Maxer (coche) también van a por el más alejado
+    for (const i of far(pType('istian'), pos, 1)) s -= 1.2 * frag(E[i]);
+    for (const i of far(pType('maxer'), pos, 1)) s -= 1 * frag(E[i]);
     return s;
   }
   const tiles = []; for (let r = 4; r < ROWS; r++) for (let c = 0; c < COLS; c++) tiles.push({ c, r });
@@ -3509,7 +3536,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3601,6 +3628,7 @@ function updateUnit(u, dt) {
   if (u.cwT > 0) u.cwT -= dt;
   if (u.lvB && (u.lvB.t -= dt) <= 0) lvRevert(u);
   if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; return; }   // aturdido: Istian elige objetivo de nuevo
+  if (u.puppetT > 0) { u.puppetT -= dt; return puppetAct(u, dt); }   // atado por los hilos de Dollix: pega a sus aliados
   if (u.goo > 0) { u.goo -= dt; return; }   // pegado en el charco de Peipo: ni se mueve ni ataca
   if (u.roared > 0) u.roared -= dt;
   if (u.slow > 0) { u.slow -= dt; dt *= .5; }
@@ -4473,6 +4501,7 @@ function attack(u, t) {
   if (u.type === 'batisko') return batiskoTorpedo(u, t);
   if (u.type === 'sise') return siseBasic(u, t);
   if (u.type === 'maxer') return maxerDisc(u, t);
+  if (u.type === 'dollix') return dollixPunch(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
@@ -4523,6 +4552,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'batisko') return batiskoFlood(u, L, A);
   if (T === 'sise') return siseSuper(u, t, L, A);
   if (T === 'maxer') return maxerSuper(u, L, A);
+  if (T === 'dollix') return dollixSuper(u, t, L);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -5285,6 +5315,55 @@ function batiskoSample(u) {   // muestra recogida: +5 % de daño por rival elimi
   const C = chestOf(u, .9);
   fx3('fx_cristal', { dur: .7, tick(p, m, k) { m.position.copy(C); m.position.y += k * .35; m.rotation.set(0, p.t * 6, 0); m.scale.setScalar(.2 * Math.sin(Math.min(1, k * 1.4) * Math.PI / 2) * (k > .8 ? (1 - k) / .2 : 1)); } });
   burstAt(u.gx, u.gy, .8, '#c77dff', 12, { glow: true, spd: 1.2, up: 1.6 });
+}
+/* DOLLIX (Circuito Prime, coste 2): muñeca robot. Básico: puño de muelle (2 casillas). Súper: hilos de marioneta (controla al rival).
+   Juguete roto (★2): al caer, aturde 1 s a los rivales pegados. */
+function dollixPunch(u, t) {
+  u.spring = { t, life: .32 };
+  schedule(.16, () => {
+    if (!u.alive || !t.alive) return;
+    damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .45, '#ff3fa4', 8, { glow: true, spd: 1.3 });
+  });
+}
+function dollixSuper(u, t, L) {
+  if (!t || !t.alive) t = nearestEnemy(u); if (!t) return;
+  const d = (L >= 2 ? 2.5 : 2) * (t.boss ? .5 : 1);
+  t.puppetT = d; t.puppetBy = u; t.puppetK = L >= 3 ? 1.25 : 1; t.lock = null;
+  floatText(t, '¡Títere!', 'sup'); burstAt(t.gx, t.gy, .9, '#ff7ac8', 16, { glow: true, spd: 1.2, up: 1.6 });
+}
+// el rival controlado: si tiene a un aliado suyo a tiro, le pega (golpe directo con su daño básico); si no, se queda quieto
+function puppetAct(u, dt) {
+  u.cd -= dt;
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; } return; }   // acaba el paso que estaba dando
+  const mates = units.filter(v => v !== u && v.alive && v.team === u.team && !(v.diveT > 0 || v.moltT > 0) && inRange(u, v));
+  if (!mates.length || u.cd > 0) return;
+  const v = mates.reduce((a, b) => manh(u, a) <= manh(u, b) ? a : b);
+  u.cd = u.as; u.faceT = v; u.rig.play('attack');
+  schedule(.15, () => { if (!u.alive || !v.alive || !(u.puppetT > 0)) return; damage(v, basicDmg(u) * (u.puppetK || 1), u); sfx.hit(); burstAt(v.gx, v.gy, .5, '#ff7ac8', 8, { glow: true, spd: 1.2 }); });
+}
+function dollixBreak(t) {
+  burstAt(t.gx, t.gy, .8, '#ff3fa4', 26, { glow: true, spd: 2.4, up: 2.6 }); burstAt(t.gx, t.gy, .8, '#ffe14a', 14, { glow: true, spd: 2, up: 2.2 }); shake = Math.max(shake, 5);
+  for (const v of units) if (v.alive && v.team !== t.team && Math.abs(v.c - t.c) + Math.abs(v.r - t.r) === 1) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); }
+}
+// hilos y muelle (se pintan encima del tablero)
+function drawDollix(time) {
+  for (const u of units) {
+    if (u.spring && u.spring.life > 0 && u.alive && u.spring.t) {
+      const t = u.spring.t, k = 1 - u.spring.life / .32, e = k < .5 ? k * 2 : 2 - k * 2;   // sale y vuelve
+      const x0 = u.sx, y0 = u.top + (u.sy - u.top) * .55, x1 = t.sx, y1 = t.top + (t.sy - t.top) * .55, X = x0 + (x1 - x0) * e, Y = y0 + (y1 - y0) * e;
+      const n = 10, dx = X - x0, dy = Y - y0, L = Math.hypot(dx, dy) || 1, px = -dy / L * 5, py = dx / L * 5;
+      fx.strokeStyle = '#c9c9d6'; fx.lineWidth = 2.5; fx.beginPath(); fx.moveTo(x0, y0);
+      for (let i = 1; i <= n; i++) { const f = i / n, s = i === n ? 0 : (i % 2 ? 1 : -1); fx.lineTo(x0 + dx * f + px * s, y0 + dy * f + py * s); }
+      fx.stroke(); fx.fillStyle = '#3a1630'; fx.beginPath(); fx.arc(X, Y, 7, 0, Math.PI * 2); fx.fill(); fx.strokeStyle = '#ff3fa4'; fx.lineWidth = 2; fx.stroke();
+      u.spring.life -= 1 / 60;
+    }
+    if (u.puppetT > 0 && u.alive && u.puppetBy && u.puppetBy.alive) {
+      const b = u.puppetBy, x0 = b.sx, y0 = b.top + (b.sy - b.top) * .45, x1 = u.sx, y1 = u.top;
+      fx.globalAlpha = .85; fx.strokeStyle = '#ffd1ec'; fx.lineWidth = 1.4;
+      for (let i = -1; i <= 1; i++) { fx.beginPath(); fx.moveTo(x0 + i * 6, y0); fx.quadraticCurveTo((x0 + x1) / 2 + i * 10, Math.min(y0, y1) - 30 + Math.sin(time * 6 + i) * 6, x1 + i * 8, y1 + 4); fx.stroke(); }
+      fx.globalAlpha = 1;
+    }
+  }
 }
 /* MAXER 2.0 (Circuito Prime): piloto robot que lanza los discos de sus brazos y en el súper se transforma en coche. */
 const MAXER_SUPER = 130, MAXER_DIST = [1, 1, 1.2, 1.45], MAXER_SPEED = 12;
@@ -6123,6 +6202,7 @@ function damage(t, amt, source, kind = '') {
 function die(t) {
   t.alive = false; t.hp = 0; t.dying = .0001;
   if (t.cursed) { glopShadow(t); t.cursed = null; }
+  if (t.type === 'dollix' && t.level >= 2 && !t.summon && G.state === 'fight') dollixBreak(t);
   if (!t.summon && G.state === 'fight' && t.team !== myTm()) missionEvent('kill', 1);
   if (occ.get(t.occKey) === t) occ.delete(t.occKey);
   if (t.usrc && t.usrc.alive && t.usrc.level >= 3) { t.usrc.ubonus = (t.usrc.ubonus || 0) + 30; floatText(t.usrc, '+30', 'sup'); }
@@ -6572,7 +6652,7 @@ function loop(now) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawBoard();
     B3.renderer.render(B3.scene, B3.camera);
     fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, Hs);
-    drawZones(time); drawDomes(time, dt); drawSummons(time); drawBeams(dt); drawBossAura(time); drawShields(time); drawStatus(time); drawVfx(dt, time); drawFrozen(); drawProjectiles(); drawOrbs(); drawParts();
+    drawZones(time); drawDomes(time, dt); drawSummons(time); drawBeams(dt); drawBossAura(time); drawShields(time); drawStatus(time); drawVfx(dt, time); drawFrozen(); drawProjectiles(); drawOrbs(); drawDollix(time); drawParts();
     updateLabels(); bossBarTick(); repBarTick();
   } else if (STG.on) { viewerTick(); stageRender(rdt); }
   else if (G.screen === 'detail' || (G.screen === 'user' && VW)) { viewerTick(); stageRender(rdt); }
@@ -6612,7 +6692,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); if (isGfxErr(e)) gfxFail(); });
 
 // gancho para pruebas automáticas
-window.__game = { TYPES, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay, inRange };
+window.__game = { TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => withSimRng(() => combatStep(STEP)), cellOf, sandboxPlay, inRange };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

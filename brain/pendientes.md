@@ -12,4 +12,3 @@
 - Historia: el usuario contará la historia de cada trío. Estructura propuesta por él: niveles con solo los 3 del trío, puzles/situaciones; niv. 7, 8 y 9 = jefe uno de los 3 personajes del trío (uno cada nivel); niv. 10 = los 3 juntos como jefes. Nivel de jefes a mi criterio.
 - Maxer 2.0: publicado. Pendiente opcional: que el disco del brazo desaparezca al lanzarlo.
 - Sise: falta la maestría de trío Visitantes «No venimos en son de paz» (cuando el usuario diga). El tintero (sise_tintero.glb) está sin usar.
-- Nuevo personaje **Dollix** (chica robot muñeca: vestido rosa, lazo, pelo rubio, visor con ojos de pantalla, cara agrietada). Modelo del usuario (Drive id 1NPh-sf1N28k2fnrt0GKRUP-298TOhRws, 52 MB, sin animaciones). Falta: básico, súper, trío.

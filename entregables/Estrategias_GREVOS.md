@@ -1,0 +1,85 @@
+# GREVOS — Estrategia de cada personaje
+Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarlo**. La IA del bot usa estas mismas ideas al comprar y colocar.
+
+## Ideas generales
+- **Delante** los que aguantan o pegan cuerpo a cuerpo; **detrás** los de distancia, a ser posible con un tanque delante en su misma columna.
+- **Tiradores en línea** (no disparan en diagonal): ponlos en la columna del rival que quieras atacar; contra ellos, sal de su columna.
+- **Daño en área**: si el rival lo tiene, separa a tus personajes; si lo tienes tú, junta a los rivales.
+- **Los que van al más lejano** (Ayew, Paira, Intian, Maxer): tu personaje más alejado debe ser uno que aguante.
+- **Equipo equilibrado**: 1-2 que aguanten delante, 2-3 de daño a distancia y, si sobra, un apoyo.
+
+## Circuito Prime
+- **Dollix (2)** — Segunda fila, en la columna del rival que más pegue. Su súper hace que ese rival golpee a sus aliados: rinde más contra equipos amontonados y contra rivales fuertes. ★2: al caer aturde a los que tenga pegados. Para frenarla, sepárate y no la rodees cuerpo a cuerpo.
+- **Maxer 2.0 (3)** — Atrás o en un lateral, con columna o fila despejada hacia el rival. El coche atropella a todos los de esa línea hasta el más lejano. Para frenarlo, no alinees a los frágiles.
+- **Ogul (4)** — Atrás, en línea recta hacia el rival (no dispara en diagonal). Su bola castiga a los grupos. Es frágil: necesita un tanque delante.
+
+## La Manada Salvaje
+- **Mory (4)** — Atrás, en la columna del rival. El cubo de hielo frena al primero que encuentra. Para frenarlo, sal de su columna.
+- **Lodon (3)** — Delante. El tiburón empuja al de enfrente y lo daña. Encaja enfrente de un tirador rival.
+- **Rix (4)** — Delante o en un lateral. Llega a cualquiera con el hueso y el placaje. Es un tanque que molesta; su rugido frena a los que tiene pegados.
+
+## Los Sin Descanso
+- **Wyrex (3)** — Segunda fila, en línea. Los renos hacen de muro extra.
+- **Jess (3)** — Delante, cerca del rival. Pega más cuantos más aliados caigan. Para frenarla, no te pongas en las 3 casillas que tiene delante.
+- **Artur (2)** — Medio campo. Su marca sube el daño de todo tu equipo y el súper manda a los rivales al fondo. Combina con los que pegan fuerte.
+
+## Clan del Loto
+- **Kairo (4)** — Segunda fila. El puño cae en 2×2 sobre el rival más cercano y, a ★2, aturde. Castiga a los rivales juntos.
+- **Bushi (3)** — Delante, rodeado de aliados: su giro cura a los de alrededor (★2). A ★3 abre la ronda con un corte.
+- **Nelu (5)** — Atrás, con aliados cerca. Sus pétalos y flores dañan rivales y curan aliados; brilla contra equipos amontonados.
+
+## Los del Último Minuto
+- **Paira (5)** — Se desliza al rival más lejano y acelera con cada batazo. Mejor en combates largos. Para frenarla, pon un tanque en tu casilla más lejana.
+- **Ayew (4)** — Atrás, en línea. El saque cae sobre el rival más lejano. Para frenarlo, que tu más alejado aguante y sal de su columna.
+- **Intian (4)** — Atrás del todo; no se mueve. El balón va siempre al rival más lejano. Para frenarlo, pon atrás a alguien con mucha vida.
+
+## Guardianes de Piedra
+- **Rogue (3)** — Delante. Mucho daño y escudos. Su súper golpea las 3 casillas de delante.
+- **Pomona (3)** — Segunda fila, pegada a aliados. Su súper los protege (a ★3, a todos).
+- **Crowan (3)** — Delante. Crece con su súper; a ★2 sube también a los aliados de alrededor.
+
+## Los Visitantes
+- **Aly (4)** — Delante. Se teletransporta al rival con menos vida. Para frenarlo, protege a tus frágiles.
+- **Sise (4)** — Segunda fila, en línea. La pluma blanca cura a los aliados y la negra daña. Al bajar de vida deja una piel de señuelo.
+
+## Hijos de la Selva
+- **Bolab (2)** — Delante, en la columna del rival. El placaje empuja a todos hasta el fondo. Es un tanque barato.
+- **Sevora (5)** — Segunda fila. Copia el súper del rival que muerde: rinde más contra súpers fuertes.
+- **Mauna (4)** — Medio campo. La roca rebota entre rivales pegados y los meteoritos castigan a los grupos. Para frenarla, sepárate.
+
+## El Gran Circo
+- **Clomny (5)** — Segunda fila. Mucho daño mientras tiene martillos y cura a un aliado al azar.
+- **Barwinn (2)** — Delante. El latigazo golpea las 3 casillas de delante; el tigre paraliza. Es un muro barato.
+- **Dirk (4)** — Segunda fila. La daga de la suerte quema, desangra o paraliza. A ★3, tus aliados deben reventar el globo.
+
+## Los de las Profundidades
+- **Jaspe (3)** — Delante, en medio de los rivales. Golpea alrededor y su terremoto aturde. La que más aguanta.
+- **Barny (4)** — Delante, pegado a aliados. Cura a los de alrededor y sus murciélagos aceleran a tus aliados.
+- **Batisko (4)** — Segunda fila. El lago frena a los grupos y las implosiones suman daño.
+
+## Los Ecos
+- **Orión (2)** — Atrás, en línea. Hace mucho daño por segundo para su coste.
+- **Umbra (3)** — Mejor desde la ronda 3: cada ronda saca más sombras. Modo cuerpo a cuerpo delante; modo francotirador atrás, en línea.
+- **Blob (3)** — Delante. Los rivales que maldice y mueren luchan para ti. Rinde mucho contra equipos caros.
+
+## La Brigada del Fogón
+- **Peipo (3)** — Delante. Ataca muy rápido y su charco inmoviliza a los grupos.
+- **Feirón (4)** — Segunda fila. La tinta frena. La olla quema en 5×5: castiga a los grupos.
+
+## Los Engranajes
+- **Fix (2)** — Atrás. El cohete quema; a ★3 rebota entre rivales pegados.
+- **Duno (3)** — Segunda fila, en línea. Su cadena paraliza a todos los rivales pegados. Para frenarlo, sepárate.
+- **Kogi (3)** — Segunda fila. Las casillas doradas curan a los aliados y dañan a los rivales. Pega en diagonal hacia delante y en recto.
+
+## Qué hace ahora la IA del bot
+- **Al comprar**:
+  - Busca 1-2 personajes que aguanten delante y al menos uno de distancia.
+  - Valora los apoyos (Pomona, Barny, Bushi, Nelu, Clomny, Kogi) cuando ya tiene varios aliados.
+  - Valora a Dollix si tiene un tanque que la proteja.
+- **Al colocar**: prueba miles de formaciones con tu colocación de la ronda anterior y se queda con la mejor:
+  - Pone a los de cuerpo a cuerpo delante y a los de distancia detrás, tapados por un tanque.
+  - Pone a sus tiradores en línea en tu columna y saca a sus frágiles de la línea de tus tiradores.
+  - Se separa si tienes daño en área, Dollix o Duno.
+  - Pone apoyos pegados a sus aliados.
+  - Coloca a Dollix frente a tu personaje que más pega.
+  - Su más alejado aguanta contra tus Ayew, Paira, Intian o Maxer.

@@ -256,3 +256,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Vida 620 · disco 55 (alcance 3, recarga 1 s) · ms 0.6 (mucho más rápido con súper cargado y nadie en su columna) · súper cada 5 básicos.
 - Súper «Salida lanzada»: se transforma en coche (montaje rápido) y cruza su columna o su fila (la del rival más cercano en línea; empate → columna) hasta el rival más lejano, 130 a cada atropellado; acaba detrás del último (si no cabe, a un lado). ★2 disco 100/120/145 % por distancia; ★3 +12 % daño y vel. ataque 4 s por atropellado (máx. 4).
 - Notas: clave 'maxer'. Modelo maxer_anim.glb (tools/blender/maxer_rig.py + maxer_anim.py, piezas rígidas cortadas; fuente Drive 18ZKA1y2hWb3J7ZhWKjycV8Ua490ERL2M); coche piloto_coche.glb (Drive 1fe5LOYg…, solo coche) con modo coche en models.js (SKIN.maxer.car). Disco maxer_disco.glb (tools/blender/maxer_disco.py). Maestría «Vuelta rápida».
+
+## Dollix (coste 2) — Circuito Prime
+- Vida 520 · «Puño de muelle» 40, alcance 2 en vertical/horizontal, recarga 1 s · súper cada 5 básicos.
+- Súper «Hilos de marioneta»: controla 2 s (★2+: 2,5 s; jefe: la mitad) al rival que golpea; ataca a su aliado más cercano a tiro (★3: +25 % de daño).
+- Pasiva ★2 «Juguete roto»: al caer aturde 1 s a los rivales pegados (distancia 1).
+- Torneo: 51,3 % en equipos (equilibrada, se queda en coste 2). Maestría «Juguete roto»; maestría de trío «Error 404: piedad no encontrada».
+- Notas: clave 'dollix'. Modelo dollix_anim.glb (tools/blender/dollix_rig.py + dollix_anim.py; fuente Drive 1NPh-sf1N28k2fnrt0GKRUP-298TOhRws). Campos puppetT/puppetBy/spring.
