@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261217c';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261217c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261217c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -323,6 +323,7 @@ applyCb();
 const saveSet = () => { try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) { } };
 let sfxCat = 'ui';
 function tone(f, d = 0.08, type = 'square', v = 0.04, slide = 1, delay = 0) {
+  if (G.ff) return;   // avance rápido de la repetición: sin sonido
   v *= SET.mute ? 0 : (SET.master / 100) * ((SET[sfxCat] ?? 100) / 100);
   if (!ac || v < 0.0002) return;
   const t0 = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
@@ -484,11 +485,12 @@ function drawParts() {
 const labelsEl = $('#labels');
 function floatText(u, text, cls = '') {
   if (cls === 'heal' && u && u.id && /^\+\d/.test(text)) statOf(u).heal += parseInt(text.slice(1)) || 0;
+  const jx = rand(-12, 12); if (G.ff) return;   // avance rápido: no se pinta (pero se gasta el mismo azar)
   const d = document.createElement('div'); d.className = 'ft ' + cls; d.textContent = text;
-  d.style.left = (u.sx + rand(-12, 12)) + 'px'; d.style.top = (u.top + 6) + 'px';
+  d.style.left = (u.sx + jx) + 'px'; d.style.top = (u.top + 6) + 'px';
   labelsEl.appendChild(d); setTimeout(() => d.remove(), 820);
 }
-function banner(text, cls = '') { const b = $('#banner'); b.className = 'o ' + cls; b.textContent = text; void b.offsetWidth; b.classList.add('show'); }
+function banner(text, cls = '') { if (G.ff) return; const b = $('#banner'); b.className = 'o ' + cls; b.textContent = text; void b.offsetWidth; b.classList.add('show'); }
 
 /* =========================================================
    ESTADO
@@ -2685,28 +2687,64 @@ function saveReplay(w) {
 function watchStart(rep, live) {
   stopMatch(); closeModes(); document.querySelectorAll('.overlay.repbox').forEach(x => x.remove());
   const k = IMG[rep.arena] ? rep.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k];
-  G.watch = { rep, live, i: 0, busy: false, done: false }; G.rule = RULES[rep.rule] ? rep.rule : ''; G.boss = false; G.tor = 0; G.tut = null; G.draft = 0;
+  G.watch = { rep, live, i: 0, busy: false, done: false, res: [] }; G.rule = RULES[rep.rule] ? rep.rule : ''; G.boss = false; G.tor = 0; G.tut = null; G.draft = 0;
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, state: 'watch', speed: 1, st: {}, rec: [] });
   show('battle'); layout(); document.body.classList.add('watching'); $('#exit').classList.remove('hide');
   $('#battleHud .side.p .nm').textContent = rep.me.name; $('#battleHud .side.e .nm').textContent = rep.opp.name;
   $('#avaP').innerHTML = avatarHtml(rep.me.ava, rep.me.frame); $('#avaE').innerHTML = avatarHtml(rep.opp.ava, rep.opp.frame);
   musicPlay(k); renderHud(); $('#roundLbl').textContent = live ? '👁 En directo' : '🎬 Repetición';
+  repBarInit();
   hint(live ? 'Viendo la partida en directo' : 'Repetición de la partida'); watchNext();
+}
+// coloca los personajes de una ronda grabada (misma semilla = misma pelea)
+function watchSetup(r) {
+  for (const u of units.slice()) removeUnit(u);
+  setMirror(!!r.mirror);
+  for (const o of r.units) { const u = createUnit(o.t, o.tm, o.c, o.r, o.l, { tex: o.tex, cardLv: o.cl, um: o.um, uc: o.uc }); if (o.b) { u.boss = true; stats(u); } u.maxHp = u.hp = o.hp; u.atk = o.atk; }
+  G.round = r.round; G.rseed = r.seed; simRng = mulberry(r.seed); G.ownRng = false; G.speed = 1; $('#battleHud').classList.remove('frenzy');
 }
 function watchNext() {
   const W = G.watch; if (!W || W.busy) return;
   const r = W.rep.rounds[W.i];
   if (!r) { if (W.live && !W.done) { hint('Esperando a la siguiente ronda…'); return; } return watchEnd(); }
   W.busy = true; W.i++;
-  for (const u of units.slice()) removeUnit(u);
-  setMirror(!!r.mirror);
-  for (const o of r.units) { const u = createUnit(o.t, o.tm, o.c, o.r, o.l, { tex: o.tex, cardLv: o.cl, um: o.um, uc: o.uc }); if (o.b) { u.boss = true; stats(u); } u.maxHp = u.hp = o.hp; u.atk = o.atk; }
-  G.round = r.round; G.rseed = r.seed; simRng = mulberry(r.seed); G.ownRng = false; G.state = 'prefight';
+  watchSetup(r); G.state = 'prefight';
   banner('Ronda ' + r.round); sfx.round();
   later(1000, () => { G.state = 'plan'; beginCombat(); });
 }
+// simula la ronda i sin pintarla hasta el segundo t (o hasta el final); devuelve true si la ronda terminó
+function watchFF(i, t) {
+  const W = G.watch; watchSetup(W.rep.rounds[i]); G.state = 'plan'; W.ffEnd = null;
+  G.ff = true;
+  try { beginCombat(); while (G.state === 'fight' && sim.t < t) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } }
+  finally { G.ff = false; }
+  parts = []; fxs = []; shake = 0; $('#scene').style.transform = '';
+  if (W.ffEnd) W.res[i] = W.ffEnd;
+  return !!W.ffEnd;
+}
+// duración y ganador de cada ronda (se calcula una vez al empezar, para que la barra sea exacta)
+function watchMeasure() {
+  const W = G.watch, n = W.rep.rounds.length;
+  for (let i = 0; i < n; i++) if (!W.res[i]) watchFF(i, Infinity);
+  for (const u of units.slice()) removeUnit(u); dropAllMeshes();
+}
+const roundWin = (W, i) => { const x = W.res[i], r = W.rep.rounds[i]; return x && (r.mirror ? (x.cw === 'p' ? 'e' : 'p') : x.cw); };
+// salta a la ronda i, segundo t
+function watchSeek(i, t) {
+  const W = G.watch; if (!W || W.live) return;
+  timers.forEach(clearTimeout); timers = []; $('#end').classList.add('hide');
+  G.score = { p: 0, e: 0 }; for (let j = 0; j < i; j++) { const w = roundWin(W, j); if (w) G.score[w]++; }
+  W.i = i + 1; W.busy = true;
+  const ended = watchFF(i, t);
+  if (sim.frenzy) { G.speed = FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
+  G.acc = 0; renderHud(); $('#roundLbl').textContent = '🎬 Repetición';
+  if (ended) watchRoundEnd(W.ffEnd.cw);
+}
 function watchRoundEnd(cw) {
-  const W = G.watch, r = W.rep.rounds[W.i - 1], w = r && r.mirror ? (cw === 'p' ? 'e' : 'p') : cw;
+  const W = G.watch;
+  if (G.ff) { W.ffEnd = { cw, t: sim.t }; G.state = 'ffdone'; return; }
+  { const o = W.res[W.i - 1]; W.res[W.i - 1] = { cw, t: sim.t }; if (!W.live && o && Math.abs(o.t - sim.t) > .05) repSegs(); }   // la primera vez que se carga un personaje la medida puede variar un poco: manda lo que se ha visto
+  const r = W.rep.rounds[W.i - 1], w = r && r.mirror ? (cw === 'p' ? 'e' : 'p') : cw;
   G.state = 'result'; G.score[w]++; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; sim.beams = []; sim.domes = [];
   banner(w === 'p' ? 'Ronda para ' + W.rep.me.name : 'Ronda para ' + W.rep.opp.name, w === 'p' ? 'win' : 'lose');
   for (const u of units) { u.move = null; if (u.alive && u.team === cw) u.cheer = 2; }
@@ -2719,6 +2757,28 @@ function watchEnd() {
   $('#endScore').textContent = `${W.rep.me.name} ${G.score.p} - ${G.score.e} ${W.rep.opp.name}`;
   $('#endPack').classList.add('hide'); $('#endStats').classList.add('hide'); $('#again').classList.add('hide'); $('#endRep').classList.add('hide'); $('#end').classList.remove('hide');
   if (SPEC.conn) specLeave();
+}
+/* barra de la repetición: abajo, una parte por ronda; arrastras y la partida salta a ese momento */
+const RB = { drag: false };
+function repBarInit() {
+  const W = G.watch, bar = $('#repBar'); bar.classList.toggle('hide', W.live || !W.rep.rounds.length);
+  if (W.live || !W.rep.rounds.length) return;
+  watchMeasure(); repSegs();
+  const inp = $('#repRange'); inp.value = 0;
+  inp.oninput = () => { RB.drag = true; $('#repTime').textContent = fmtT(inp.value / 1000 * W.tot) + ' / ' + fmtT(W.tot); };
+  inp.onchange = () => { RB.drag = false; const T = inp.value / 1000 * W.tot; let a = 0, i = 0; while (i < W.res.length - 1 && a + W.res[i].t <= T) a += W.res[i++].t; watchSeek(i, Math.max(0, T - a)); };
+}
+function repSegs() {
+  const W = G.watch, tot = W.tot = W.res.reduce((a, x) => a + x.t, 0);
+  let acc = 0; $('#repSegs').innerHTML = W.res.map((x, i) => { const l = acc / tot * 100, w = x.t / tot * 100; acc += x.t; return `<span style="left:${l}%;width:${w}%"><b>R${i + 1}</b></span>`; }).join('');
+}
+const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function repBarTick() {
+  const W = G.watch; if (!W || W.live || !W.tot || RB.drag) return;
+  const cur = Math.max(0, W.i - 1); let T = 0; for (let j = 0; j < cur; j++) T += W.res[j].t;
+  const d = W.res[cur] ? W.res[cur].t : 0;
+  T += G.state === 'fight' ? Math.min(sim.t, d) : G.state === 'result' || G.state === 'end' ? d : 0;
+  $('#repRange').value = Math.round(T / W.tot * 1000); $('#repTime').textContent = fmtT(T) + ' / ' + fmtT(W.tot);
 }
 async function shareReplay(rep) {
   try {
@@ -6175,7 +6235,7 @@ function endMatch(w) {
   if (friendly) { NET.ending = true; netSend({ t: 'fin' }); const pr = NET.peer; setTimeout(() => { if (NET.peer === pr) netClose(false); }, 8000); }   // se cierra unos segundos después: el amigo puede ir un pelín por detrás
 }
 function stopMatch() {
-  setMirror(false); simRng = null; G.ownRng = false; G.watch = null; document.body.classList.remove('watching');
+  setMirror(false); simRng = null; G.ownRng = false; G.watch = null; document.body.classList.remove('watching'); $('#repBar').classList.add('hide');
   timers.forEach(clearTimeout); timers = [];
   for (const u of [...units]) removeUnit(u);
   $('#exit').classList.toggle('hide', !!NET.on);   // salir de la batalla: solo contra bots
@@ -6481,6 +6541,13 @@ function updateLabels() {
     if (L.zn !== zn) { L.zn = zn; L.zp.style.display = zn ? 'block' : ''; L.zpi.style.width = zn / 5 * 100 + '%'; }
   }
 }
+// modo jefe: arriba, la foto del jefe y su vida en % (100 %, 70 %…)
+function bossBarTick() {
+  const el = $('#bossBar'); if (!G.boss || G.screen !== 'battle') return;   // se ve solo con #battleHud.bossm (CSS)
+  const b = units.find(u => u.boss), k = b ? Math.max(0, b.hp) / b.maxHp : 1, pc = k <= 0 ? 0 : Math.max(1, Math.round(k * 100));
+  if (el.dataset.t !== bossType()) { el.dataset.t = bossType(); $('#bossAva').innerHTML = avatarHtml(bossType(), ''); $('#bossNm').textContent = CHARS[bossType()].name; }
+  if (el.dataset.pc !== String(pc)) { el.dataset.pc = pc; $('#bossFill').style.width = pc + '%'; $('#bossPc').textContent = pc + '%'; }
+}
 let last = performance.now(), time = 0;
 const STEP = 1 / 60;
 let simRng = null;
@@ -6501,7 +6568,7 @@ function loop(now) {
     B3.renderer.render(B3.scene, B3.camera);
     fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, Hs);
     drawZones(time); drawDomes(time, dt); drawSummons(time); drawBeams(dt); drawBossAura(time); drawShields(time); drawStatus(time); drawVfx(dt, time); drawFrozen(); drawProjectiles(); drawOrbs(); drawParts();
-    updateLabels();
+    updateLabels(); bossBarTick(); repBarTick();
   } else if (STG.on) { viewerTick(); stageRender(rdt); }
   else if (G.screen === 'detail' || (G.screen === 'user' && VW)) { viewerTick(); stageRender(rdt); }
   else if (G.screen === 'home') homeTick(rdt);
