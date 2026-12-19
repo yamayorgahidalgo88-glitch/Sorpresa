@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219g';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219g';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219h';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -711,6 +711,8 @@ const SKINS = {
   dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp' }],
   rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp' }],
 };
+// TUTORIAL DESACTIVADO (19-12-2026, lo pidió el usuario; se volverá a meter): todo su código sigue igual. Para reactivarlo: TUT_ON = true
+const TUT_ON = false;
 const SAVE_KEY = 'bdb_progreso_v1';
 const RESET_ID = 'r3';   // reinicio de todas las cuentas (3º, 5-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
 // CUENTAS DE DESARROLLO (por su código): no se reinician, lo tienen todo y en Ajustes pueden pasar a «modo normal» para probar
@@ -723,7 +725,7 @@ const DEV_SAVE_KEY = 'bdb_dev_guardado', NORMAL_SAVE_KEY = 'bdb_normal_guardado'
 function freshProg() {
   const all = TYPES.slice(); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const picked = all.slice(0, 6);
-  return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, tut: 'A', picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
+  return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, tut: TUT_ON ? 'A' : null, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
 }
 const PROG = (() => {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -739,6 +741,7 @@ const PROG = (() => {
   return freshProg();
 })();
 for (const k in PROG.chars) if (!CHARS[k]) delete PROG.chars[k];
+if (!TUT_ON && PROG.tut) delete PROG.tut;
 // PRUEBAS (2-12-2026): todos los personajes desbloqueados en todas las cuentas (los 6 de los focos siguen siendo los iniciales)
 for (const t of ALWAYS_UNLOCKED) if (!PROG.chars[t]) PROG.chars[t] = { level: 1, cards: 0 };   // cuentas de antes: todos (pruebas); las nuevas solo sus 6
 const COLLECTION = PROG.chars;
@@ -1365,7 +1368,7 @@ function setDevNormal(on) {
 }
 function nameGate() {
   devBoost(); renderDevBox();
-  if ((isDevAcc() || PROG.devNormal) && PROG.devTut !== 't1' && !PROG.stage) { PROG.tut = 'A'; PROG.devTut = 't1'; saveProg(); }   // cuentas de desarrollo: ver el tutorial una vez (5-12-2026)
+  if (TUT_ON && (isDevAcc() || PROG.devNormal) && PROG.devTut !== 't1' && !PROG.stage) { PROG.tut = 'A'; PROG.devTut = 't1'; saveProg(); }   // cuentas de desarrollo: ver el tutorial una vez (5-12-2026)
   if (PROG.account) { if (PROG.stage) setTimeout(showStage, 300); else if (PROG.tut) setTimeout(tutStart, 900); return; }
   const g = $('#nameGate'), inp = $('#ngName'), msg = $('#ngMsg'), ok = $('#ngOk'); g.classList.remove('hide');
   inp.value = PROG.name || '';
@@ -7042,7 +7045,7 @@ const TUT_D = () => [
   { text: '¡Enhorabuena! 🎉 Ya sabes jugar a GREVOS. Gana batallas, abre sobres, completa tus <b>misiones</b> y prueba el <b>torneo diario</b> y el <b>jefe del día</b>. ¡Mucha suerte!' },
 ];
 function tutStart() {
-  if (!PROG.tut || PROG.stage || TUT.on || $('#nameGate').classList.contains('hide') === false) return;
+  if (!TUT_ON || !PROG.tut || PROG.stage || TUT.on || $('#nameGate').classList.contains('hide') === false) return;
   const ph = PROG.tut;
   if (ph === 'A') tutRun(TUT_A(), () => { PROG.tut = 'B'; saveProg(); tutStart(); });
   else if (ph === 'B') tutRun(TUT_B(), () => setTimeout(tutStart, 500));
