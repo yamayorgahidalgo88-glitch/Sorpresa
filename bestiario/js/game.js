@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219e';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219f';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -700,8 +700,9 @@ const PACK_TIERS = [
 ];
 const NEW_EXTRA_CARDS = 5;
 // SKINS (aspectos). Rarezas: 'especial' = solo cambia el color, no cambia los básicos ni nada de la partida.
-const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' } };
+const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name: 'Épica', color: '#a24cff' } };   // épica: modelo nuevo (mismas animaciones y la misma partida)
 const SKINS = {
+  dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp' }],
   rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp' }],
 };
 const SAVE_KEY = 'bdb_progreso_v1';
@@ -1600,7 +1601,7 @@ $('#diagTest').onclick = () => { sfx.click(); diagTest(); };
 const SHOP = {
   packs: [{ n: 5, price: 50 }, { n: 10, price: 95 }, { n: 20, price: 180 }],   // cartas de un personaje
   gift: { coins: [20, 40], cards: [3, 6] },                                     // regalo gratis diario (hueco 1)
-  skinPrice: { especial: 500 },
+  skinPrice: { especial: 500, epica: 800 },
   lobbyPrice: 500,                                                              // lobby del día
   charPrice: { 2: 800, 3: 1000, 4: 1300, 5: 1600 },                             // personaje bloqueado, según su coste de elíxir
 };
@@ -1685,7 +1686,7 @@ function renderShopPage() {
   if (!k) box.innerHTML = '<p class="note">Aún no hay skins a la venta.</p>';
   else {
     const has = ownsSkin(k.t, k.id), r = RARITY[k.rarity], price = SHOP.skinPrice[k.rarity] || 500;
-    box.innerHTML = `<div class="sskin"><img src="${k.pose || src(k.t, 'pose')}" alt="" class="${k.pose ? '' : k.t + '-' + k.id}"><div class="sskinfo"><b class="o">${k.name}</b><span class="skrar" style="background:${r.color}">${r.name}</span><small>${r.name === 'Especial' ? 'Solo cambia el aspecto' : ''}</small>${has ? '<button class="btn gray" disabled>✓ Ya la tienes</button>' : priceBtn(price, false)}</div></div>`;
+    box.innerHTML = `<div class="sskin"><img src="${k.pose || src(k.t, 'pose')}" alt="" class="${k.pose ? '' : k.t + '-' + k.id}"><div class="sskinfo"><b class="o">${k.name}</b><span class="skrar" style="background:${r.color}">${r.name}</span><small>${r.name === 'Especial' ? 'Solo cambia el aspecto' : 'Modelo nuevo, misma partida'}</small>${has ? '<button class="btn gray" disabled>✓ Ya la tienes</button>' : priceBtn(price, false)}</div></div>`;
     const b = box.querySelector('.sbuy'); if (b) b.onclick = () => buyWith(price, () => PROG.skins.push(k.t + ':' + k.id));
   }
   // lobby del día
