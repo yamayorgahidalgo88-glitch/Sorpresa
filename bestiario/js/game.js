@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220o';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220o';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220o';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220p';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220p';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220p';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1458,8 +1458,8 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
     const n = FR.requests.length; document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', n > 0);
     document.querySelector('#nav [data-tab=friends]').dataset.n = n;
     const fresh = FR.requests.filter(x => !(_seenReq || []).includes(x));
-    if (_seenReq && fresh.length) notify(`🤝 ${fresh[0]}${fresh.length > 1 ? ' y ' + (fresh.length - 1) + ' más' : ''} quiere${fresh.length > 1 ? 'n' : ''} ser tu amigo`, () => { renderFriends(); show('friends'); });
-    else if (!_seenReq && n) notify(`🤝 Tienes ${n} solicitud${n > 1 ? 'es' : ''} de amistad`, () => { renderFriends(); show('friends'); });
+    if (_seenReq && fresh.length) notify(fresh.length > 1 ? `🤝 ${fresh[0]} y ${fresh.length - 1} más quieren ser tu amigo` : `🤝 ${fresh[0]} quiere ser tu amigo`, () => { renderFriends(); show('friends'); });
+    else if (!_seenReq && n) notify(n > 1 ? `🤝 Tienes ${n} solicitudes de amistad` : '🤝 Tienes 1 solicitud de amistad', () => { renderFriends(); show('friends'); });
     _seenReq = FR.requests.slice();
     if (G.screen === 'friends') renderFriends();
     presenceStart();
@@ -1860,6 +1860,8 @@ function renderSettings() {
   cb.onclick = () => { SET.cb = !SET.cb; saveSet(); applyCb(); sfx.click(); renderSettings(); };
   const ps = $('#pushSw'); ps.classList.toggle('on', !!SET.push); ps.setAttribute('aria-checked', !!SET.push);
   ps.onclick = () => { sfx.click(); setPush(!SET.push); };
+  const lb = $('#langBtn'); lb.textContent = window.LANG === 'en' ? 'Español' : 'English';
+  lb.onclick = () => { SET.lang = window.LANG === 'en' ? 'es' : 'en'; saveSet(); sfx.click(); location.reload(); };
   const ds = $('#dmgSw'); ds.classList.toggle('on', SET.dmgNums !== false); ds.setAttribute('aria-checked', SET.dmgNums !== false);
   ds.onclick = () => { SET.dmgNums = SET.dmgNums === false; saveSet(); sfx.click(); renderSettings(); };
   $('#sndBox').innerHTML = `<div class="setrow mute"><div class="stxt"><b>Silenciar todo</b><small>Apaga todos los sonidos del juego</small></div>
@@ -3490,7 +3492,17 @@ const BOSS_TIERS = [   // de mayor a menor: solo te llevas el más alto que alca
 // un jefe distinto cada día, al azar pero sin repetir hasta que hayan salido todos los personajes (mismo orden para todos los jugadores)
 const dayNum = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 const bossOrder = c => { const a = TYPES.filter(k => CHARS[k].cost > 0).sort(), r = seeded('jefe' + c); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const bossType = () => { const d = dayNum(), n = bossOrder(0).length, c = Math.floor(d / n), a = bossOrder(c); if (c > 0 && a[0] === bossOrder(c - 1)[n - 1]) [a[0], a[1]] = [a[1], a[0]]; return a[d % n]; };   // el 1.º de la vuelta nueva nunca es el último de la anterior
+const bossPin = (() => { try { return JSON.parse(localStorage.getItem('grevos_jefe')) || {}; } catch (e) { return {}; } })();   // jefe del día fijado por el servidor (igual para todos)
+const bossLocal = () => { const d = dayNum(), n = bossOrder(0).length, c = Math.floor(d / n), a = bossOrder(c); if (c > 0 && a[0] === bossOrder(c - 1)[n - 1]) [a[0], a[1]] = [a[1], a[0]]; return a[d % n]; };   // el 1.º de la vuelta nueva nunca es el último de la anterior
+const bossType = () => { const d = dayNum(); return bossPin.d === d && CHARS[bossPin.t] && CHARS[bossPin.t].cost > 0 ? bossPin.t : bossLocal(); };
+async function bossSync() {
+  try {
+    const d = dayNum(); if (bossPin.d === d) return;
+    const j = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'boss', day: d, type: bossLocal() }) })).json();
+    if (j && j.ok && CHARS[j.type]) { const ch = bossPin.t !== j.type || bossPin.d !== d; bossPin.d = d; bossPin.t = j.type; try { localStorage.setItem('grevos_jefe', JSON.stringify(bossPin)); } catch (e) { } if (ch) { try { modeSubs(); if (G.mode === 'jefe') renderBoss(); } catch (e) { } } }
+  } catch (e) { }
+}
+bossSync(); setInterval(bossSync, 300000);
 function bossWeek() { const w = dayKey(); if (!PROG.boss || PROG.boss.wk !== w) { PROG.boss = { wk: w, best: 0, tier: -1, tries: 0 }; saveProg(); } return PROG.boss; }   // el registro se renueva cada día (se llama «week» por compatibilidad)
 const bossUsedToday = () => false;   // intentos infinitos
 const bossTierOf = pct => BOSS_TIERS.findIndex(t => pct >= t.at);   // índice (0 = el mejor) o -1
@@ -6696,6 +6708,13 @@ function endRound(cw) {
   if (G.sandbox) return sandboxEnd(cw);
   if (G.boss) { const b = units.find(u => u.boss); G.state = 'result'; closeInfo(); dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; banner(b && b.hp <= 0 ? '¡Jefe derrotado!' : '¡Fin del ataque!', b && b.hp <= 0 ? 'win' : 'lose'); (b && b.hp <= 0 ? sfx.win : sfx.lose)(); for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1; missionEvent('play', 1); later(2000, () => bossEnd(b)); return; }
   if (G.tut === 'guided') cw = 'p';   // tutorial: siempre ganas
+  if (NET.on && !NET.host && !(NET.hostRes && NET.hostRes.round === G.round) && !G._rrSkip) {
+    if (G._rrWait) return;   // invitado: espera (hasta 3 s) el resultado del anfitrión antes de cerrar la ronda, para no inventarse un marcador distinto
+    G._rrWait = true; const t0 = performance.now(), rd = G.round;
+    const tick = () => { if (!NET.on || G.round !== rd || G.state === 'end') { G._rrWait = false; return; } if ((NET.hostRes && NET.hostRes.round === rd) || performance.now() - t0 > 3000) { G._rrWait = false; G._rrSkip = true; endRound(cw); } else setTimeout(tick, 50); };
+    return tick();
+  }
+  G._rrSkip = false;
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
   // online: solo vale el resultado del anfitrión de ESTA ronda (uno atrasado cambiaba el marcador: 2-0 → 3-0)
   const hres = NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round ? NET.hostRes : null; if (NET.on) { if (NET.host) netSend({ t: 'rr', round: G.round, w: cw, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] }); else NET.hostRes = null; }

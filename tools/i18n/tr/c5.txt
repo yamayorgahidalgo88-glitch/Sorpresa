@@ -1,0 +1,235 @@
+N1420|By ★
+N1421|Blue rocket: 30 damage and burns for 2.5 s. Super: explosion.
+N1422|Red rocket: 55 to the farthest rival. Super: 3 rockets.
+N1423|Purple fire: bounces up to 3 rivals. Super: stuns for 2 s.
+N1424|Throws a ball at the farthest rival; it takes 1.5 s to arrive. Keeps throwing at the same rival until it falls.
+N1425|Fire triple: a hoop appears over the rival and a fireball worth three drops on it.
+N1426|Unlocks the Fire triple super.
+N1427|Throws every 0.5 s, but each ball does 40. The super charges with 6 balls.
+N1428|The fireball deals 240.
+N1429|Has two modes you choose when placing it: claw swipe at the adjacent rival or shadow shot at 4 tiles.
+N1430|Adjacent (4 as sniper)
+N1431|For each round already played, one more gray allied shadow appears at the start of the round.
+N1432|With shadows on the field it moves twice as fast.
+N1433|It gets faster for each living shadow (up to 5 times faster).
+N1434|When a shadow falls, its next attack deals 30 more.
+N1435|Slashes the rival next to it with the sword.
+N1436|King of the garden: grows bigger and goes up several card levels for a few seconds.
+N1437|Himself (★2: and allies around)
+N1438|+7 levels; allies around go up 1 level; shield of 10 % (5 % for allies).
+N1439|+10 levels for 4.5 s and attacks every 1.5 s. Charges with 6 hits.
+N1440|Cracks the whip at the 3 tiles in front (the one ahead and its two sides).
+N1441|Jump, tiger!: steps back and his tiger leaps through a hoop at the rival in front: paralyzes it and bites.
+N1442|in total
+N1443|The one in front
+N1444|The tiger
+N1445|Takes up a tile: rivals can't attack it or pass through it. While it's out, Barwinn doesn't attack or move, but takes less damage.
+N1446|Unlocks the super: paralyzes 1.2 s and deals 120 damage.
+N1447|Paralyzes 1.6 s and deals 160 damage.
+N1448|With the tiger out he takes 50 % less damage. The super charges with 6 hits.
+N1449|Throws a lava rock. If another rival is adjacent to the one hit (not diagonally), it bounces to it, up to 3 rivals. If it hits 3, it burns them for 3 s (20 per second).
+N1450|Meteor shower: the fire starts on 1 tile (120), after a second grows to 2×2 (80) and then to 3×3 (60). Each rival is only damaged once.
+N1451|1, then 2×2 and 3×3
+N1452|Unlocks the Meteor shower super.
+N1453|The first rock of each round always bounces on 3 rivals.
+N1454|The rock always burns: 10 per second to 1 rival, 20 to 2 and 30 to 3.
+N1455|Throws his axe. Every fifth axe sticks in and marks the rival for 3 s.
+N1456|Whirlwind of swords: deals 40 damage in a 2×2 area and sends the rivals to the back of their field.
+N1457|Mark
+N1458|The marked rival takes more damage from Artur and his allies for 3 s.
+N1459|Unlocks the super. The mark raises damage by 10 %.
+N1460|The mark raises damage by 15 %.
+N1461|The mark raises damage by 20 %.
+N1462|Stabs the adjacent rival with the fork (every 0.6 s). If nobody is adjacent, throws a knife 2 tiles (40) that sticks in, and then goes to pick it up.
+N1463|Adjacent (knife: 2 tiles)
+N1464|Each fork stab curses the rival. If a cursed rival falls, its gray shadow appears on its tile fighting on your team (with its super and abilities) until the round ends.
+N1465|Shadows have 15 % of its health and damage, no stars.
+N1466|Shadows have 25 % of its health and damage.
+N1467|Throws a burst of 3 daggers (20 each). The third can be special.
+N1468|20 per dagger
+N1469|The third dagger can burn (20 per second, 2 s), bleed (double damage), paralyze 1.5 s or explode (20 to the rivals adjacent to the one hit).
+N1470|Each special effect comes up 20 % of the time, and 20 % of the time nothing happens.
+N1471|A special effect always comes up (25 % each).
+N1472|At the start of the round and every 8 s a balloon appears. If your characters pop it, for 3 s all their daggers are special.
+N1473|Fires a red beam from his UFO's turret. Each consecutive hit on the same rival hits 10 % harder (up to +30 %).
+N1474|Attack formation: a red alert flashes over the rival with the most health, 2 UFOs descend at its sides and fire at once with E.I.V.
+N1475|The rival with the most health, wherever it is
+N1476|Unlocks the Attack formation super (triple damage).
+N1477|The UFOs hit 20 % harder (×3.4).
+N1478|A third UFO descends behind the rival (×4.6).
+N1479|Aims his scepter and throws a flaming skull. It leaves an ember on the tile that burns 10 per second for 2 s the rivals who step on it.
+N1480|Hell's gate: strikes the ground with the scepter and opens a 3×3 fire crack where there are the most rivals. Then it burns 15 per second for 3 s and the rivals inside move slower.
+N1481|The 3×3 with the most rivals
+N1482|The carriers
+N1483|From ★2. When below 40 % health, the 4 skeletons carrying his throne drop it and go fight from his corner (120 health and 16 damage each) until the round ends. Báltor stays still on the throne, but keeps attacking.
+N1484|Unlocks the Hell's gate super.
+N1485|The carriers: below 40 % health, the 4 skeletons drop the throne and fight.
+N1486|King of the damned: each ally that falls gives him +10 % damage and a shield of 10 % of his health (max. 3).
+N1487|Each attack is made by one of its 3 heads, in turn (center, left, right). It bites the rival in front; the side heads prefer the rival on the front diagonal.
+N1488|36 per bite
+N1489|Cerberus, heel!: jumps to the rival with the most health and lets out a triple howl that damages those around. Then its 3 heads each spit a fireball at a different rival (the nearest) and burn it.
+N1490|Jump of up to 3 tiles; howl of 1 tile
+N1491|Hell's muzzle
+N1492|From ★3. Rivals burned by Cerbi take 15 % more damage from all your characters. If one dies burning, the fire jumps to an adjacent rival.
+N1493|Unlocks the Cerberus, heel! super
+N1494|Each attack is 2 bites from 2 different heads (the second for 18). The super charges with 5 bites.
+N1495|Hell's muzzle: burned rivals take 15 % more damage and the fire spreads on death.
+N1496|Sweeps the scythe across the 3 tiles in front and damages all rivals in them. Each hit charges the super.
+N1497|The 3 tiles in front
+N1498|Fire of the Styx: throws a sky-blue fireball at the rival in front. The more characters have fallen in the round (from any team), the more damage it does.
+N1499|50 + 50 per fallen
+N1500|+ 10 per kills of both sides
+N1501|+ 10 per kills of the rival
+N1502|The rival that is attacking
+N1503|Unlocks the Fire of the Styx super (charges with 9 hits): 50 + 50 per character fallen in the round.
+N1504|The super adds +10 for each rival the victim has eliminated in the whole match.
+N1505|The super adds +10 for each rival Caros has eliminated in the whole match.
+N1506|Takes a plate from his tray and throws it like a disc at the rival.
+N1507|Coffee coming up!: serves a coffee to the ally with the least health (in percentage), wherever it is. Heals 25 % of its health and gives +25 % attack speed for 3 s.
+N1508|Heals 25 % to 2 allies
+N1509|Heals 25 %
+N1510|Any ally on the field
+N1511|Broken cookie
+N1512|From ★2. When it falls it crumbles and leaves 3 crumbs on free tiles around. The ally who steps on one heals 10 % of its health.
+N1513|Unlocks the Coffee coming up! super
+N1514|Broken cookie: when it falls it leaves 3 crumbs that heal 10 %.
+N1515|His arm shoots out on a spring and hits the rival.
+N1516|Puppet strings: ties the rival it's attacking with strings and controls it. While it lasts, that rival hits its own allies in range; if it has none, it stands still. The boss is only controlled for half the time.
+N1517|of control
+N1518|The rival it attacks
+N1519|From ★2. When it falls, its head bursts into sparks and stuns adjacent rivals for 1 s.
+N1520|Unlocks the Puppet strings super.
+N1521|Broken toy: when it falls it stuns adjacent rivals for 1 s. Control lasts 2.5 s.
+N1522|Throws one of the discs from his arms in a sweep.
+N1523|Launch start: turns into a car and crosses his column or row at full speed to the farthest rival, running over everyone in between. Goes along his column if there is a rival in it; if not, along his row. Ends up behind the last one.
+N1524|to each
+N1525|His column or row
+N1526|Clear track
+N1527|With the super charged and no rivals in his column or row, he runs much faster to line up with the nearest rival.
+N1528|Unlocks the Launch start super.
+N1529|The disc does more damage the farther the rival is: 100 % at 1 tile, 120 % at 2 and 145 % at 3.
+N1530|For each rival run over he gains +12 % damage and attack speed for 4 s (up to +48 %).
+N1531|Throws a straight snake (40 to the first rival) and 2 zigzag feathers that cross: the white one deals 35 and heals an ally 10 %; the black one deals 52. They don't pierce.
+N1532|Mockingjay flight: throws the snake and feathers in a straight line. The snake stuns the first rival for 2 s; the feathers pierce everyone: the white one deals 50 and heals allies, the black one deals 75.
+N1533|3 tiles in a line
+N1534|Shed skin
+N1535|Once per round, when below 30 % health, leaves its skin as a decoy for 1.5 s and retreats. Meanwhile it can't be attacked or attack, and heals 10 % (up to 50 % at ★2).
+N1536|Unlocks the Mockingjay flight super.
+N1537|Shedding leaves it at 50 % health at least.
+N1538|The super also throws a white and a black feather along the diagonals.
+N1539|Fires a torpedo inside a bubble that gives the rival 1 pressure point. With 3 points (2 at ★2) the rival implodes: takes 60 more and moves slower for 1 s.
+N1540|Flood: turns the area with the most rivals into a lake for 4 s. Inside they're 40 % slower and gain 1 pressure point per second. If Batisko enters, he dives for 1.5 s and can't be attacked.
+N1541|+1 pressure per second
+N1542|Samples
+N1543|Each rival he eliminates gives him +5 % damage for the whole match (max. 3 samples).
+N1544|Unlocks the Flood super (3×3 lake).
+N1545|4×4 lake and the implosion triggers at 2 pressure points.
+N1546|The implosion throws crystal shards at adjacent rivals (30 each).
+N1547|Spits a jet of ink: the rival hit moves 30 % slower for 2 s.
+N1548|Into the pot: gets into his pot for 2 s. Inside he doesn't move or attack, but takes half damage. If he comes out alive, he heals 100 and splashes boiling water on all rivals within 2 tiles: it burns them for 3 s (30 per second).
+N1549|30 per second
+N1550|Up to 2 tiles around
+N1551|Unlocks the Into the pot super.
+N1552|At the start of the round and every 7 s an ingredient appears on your side of the field. Your characters pick it up by stepping on it: salt (+10 % damage for 3 s), potato (their next basic paralyzes for 2 s) or paprika (the next basic delays the rival's recharge by 0.5 s).
+N1553|Throws her lotus flower, which floats to the rival. On hit it releases 4 petals along the diagonals: 30 damage to rivals and 30 healing to allies. Each petal that collides releases 4 more in a cross.
+N1554|Lotus garden: makes giant 2×2 flowers bloom (the first where there are the most rivals) that explode after 0.2 s: 100 damage to rivals and 80 healing to allies.
+N1555|2×2 per flower
+N1556|Unlocks the Lotus garden super (2 flowers).
+N1557|3 flowers come out.
+N1558|Each flower explodes in a 2×3 area.
+N1559|Fires 3 blue beams at once: 2 diagonal and 1 straight that reaches 2 tiles. They don't pierce. Fires forward and, if nobody is there, to the side or backward.
+N1560|2 diagonals and 2 straight (any direction)
+N1561|From time to time a random tile on the field turns golden for 8 s: it damages the rivals on it and heals your characters. They persist even if Kogi falls and several can exist at once.
+N1562|Every 3.8 s, 1 golden tile: 30 damage per second to rivals and 20 healing per second to allies.
+N1563|Every 3.5 s, 2 golden tiles appear.
+N1564|They heal 30 and damage 40 per second, and your characters on them charge the super twice as fast.
+N1565|Throws Zip, his red spark, in a straight line. Every 5 hits on the same rival triggers a chain reaction.
+N1566|Paralyzes the rival and a red bolt jumps to the rivals adjacent to it (not diagonally), one after another, and paralyzes them too.
+N1567|Every 5 hits on the same rival: chain paralysis of 0.8 s.
+N1568|The paralysis lasts 2 s.
+N1569|Chained rivals burn while paralyzed (30 per second).
+N1570|Releases echo waves on the 8 tiles around: they damage rivals and heal allies 25.
+N1571|At the start of the round a bat comes out for each column from your last row. If it crosses an ally, it lowers its recharge and heals it; if it crosses a rival, it damages it.
+N1572|Bats at 1 tile per second: 60 damage to rivals; to allies, −0.25 s recharge and 15 % healing. Recharge never drops below 0.2 s.
+N1573|They go faster (1.5 tiles per second) and after 5 s a second red wave comes out (80 damage).
+N1574|After 5 more s a third purple wave comes out (100 damage).
+N1575|The character
+N1576|Tiles it attacks
+N1577|Center of the impact
+N1578|Area that also takes damage
+N1579|Allies, healing or summon
+N1580|The top row of the drawing is the one facing the rivals. Nobody attacks diagonally unless the drawing shows it.
+N1581|{5}Damage
+N1582|{6}Recharge (seconds between attacks)
+N1583|{7}Hits to charge the super
+N1584|SCRATCH THE PACK!
+N1585|Round 1
+N1586|🏠 Menu
+N1587|🎬 Drag to advance
+N1588|Release to sell
+N1589|Free
+N1590|Your decks
+N1591|Sure?
+N1592|Tap a character to see its stats.
+N1593|Hold
+N1594|its card (on a computer, just drag it) and drop it on one in the deck to swap them. Tap a card in the deck to remove it. The grayed-out ones you don't have yet: you can view them, but not pick them. To play, the deck needs 6.
+N1595|Characters
+N1596|Shop
+N1597|Daily offers
+N1598|Skin of the week
+N1599|Lobby of the day
+N1600|Trade
+N1601|Trophies
+N1602|Current streak
+N1603|Clan
+N1604|📊 Stats
+N1605|🚧 Under maintenance 🚧
+N1606|Soon you'll be able to create a club or join one with your friends.
+N1607|Requests
+N1608|🏆 Today's tournament
+N1609|👹 Boss of the day
+N1610|Your friends
+N1611|Sent invitations
+N1612|Sound
+N1613|Dev account
+N1614|Normal mode
+N1615|Play like a normal person: you start from zero with 6 characters. Turn it off to have everything again.
+N1616|Account
+N1617|App
+N1618|Notifies you when there's a new boss and when missions renew
+N1619|Changes colors to easy-to-tell tones: you in blue, the rival in striped orange, healing in light blue and defeat in violet
+N1620|Damage numbers
+N1621|Shows the damage each hit does in battle
+N1622|🔧 Diagnostics
+N1623|Run test
+N1624|GREVOS · test version
+N1625|Ready?
+N1626|You'll fight with this deck
+N1627|↔ Swipe to rotate 360° · ↕ to tilt
+N1628|Story
+N1629|← All modes
+N1630|Match rules
+N1631|Create room
+N1632|Join
+N1633|Welcome to GREVOS!
+N1634|Choose your player name. Your friends will see it. The first time you change it is free.
+N1635|I already have an account: sign in with my email
+N1636|Back to the dev account
+N1637|Menu
+N1638|See the rival's placement in the previous round
+N1639|Advance the replay
+N1640|Emojis
+N1641|Your profile
+N1642|Empty deck
+N1643|Empty
+N1644|Random
+N1645|Select deck
+N1646|Select
+N1647|Back
+N1648|Your friend's code (without #)
+N1649|Battle
+N1650|Decks
+N1651|Previous skin
+N1652|Next skin
+N1653|Code
+N1654|Your name

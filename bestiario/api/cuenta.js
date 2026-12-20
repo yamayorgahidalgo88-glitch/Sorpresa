@@ -73,6 +73,15 @@ const same = (a, b) => keyOf(a) === keyOf(b);
 
 /* ---------- operaciones ---------- */
 const OPS = {
+  // jefe del día: el primero que lo pide fija el personaje de ese día y todos los demás reciben el mismo (aunque salgan personajes nuevos)
+  async boss(b) {
+    const day = Math.floor(+b.day), t = String(b.type || '');
+    if (!(day > 19000 && day < 30000) || !/^[a-z0-9]{2,20}$/.test(t)) throw new Err(400, 'Datos no válidos');
+    const path = 'boss/' + day + '.json', cur = await store.read(path);
+    if (cur && cur.type) return { ok: true, type: cur.type };
+    if (await store.create(path, { type: t })) return { ok: true, type: t };
+    const again = await store.read(path); return { ok: true, type: again && again.type || t };
+  },
   async check({ name }) { if (!validName(name)) return { ok: false, libre: false, msg: 'Nombre no válido' }; return { ok: true, libre: !(await readUser(name)) }; },
   async register({ name, token, profile }) {
     if (!validName(name)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números');

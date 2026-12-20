@@ -1,0 +1,3 @@
+N599|🤝 {0} wants to be your friend
+N600|🤝 You have {0} friend requests
+N603|⚔️ {0} invites you to a battle

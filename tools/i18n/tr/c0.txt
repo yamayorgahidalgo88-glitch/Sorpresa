@@ -1,0 +1,265 @@
+1|Fighter
+2|Slash
+3|hits the enemy on the adjacent tile with its sword. Medium damage.
+4|Jade spin
+5|Super (charges with 5 basic attacks): spins with its sword and hits all rivals in a 1-tile radius. Medium-high damage.
+6|Unlocks the super: Jade spin.
+7|Jade spin also heals allies within its radius for 15% of their health.
+8|At the start of each round it fires a slash 3 tiles wide that advances 2 tiles. Deals 60 damage.
+10|Tank
+11|Headbutt
+12|headbutts the enemy on the adjacent tile. Low-medium damage.
+13|Tackle
+14|No super. At the start of each round it charges 3 tiles forward and back, dragging the rivals it hits to the end of the tackle.
+15|Tackle: at the start of the round it charges 3 tiles vertically, there and back. Pushes the rivals it hits to the end. Low damage.
+16|The basic attack becomes a tongue lash: 2 tiles of range and medium damage.
+17|Starts each round with a shield worth 10% of its health.
+19|Mage
+20|Eye beam
+21|fires a laser beam from its eye at 4 tiles. Medium damage.
+22|Laser ball
+23|Super (charges with 5 basic attacks that hit): fires a laser ball that explodes in a 2-tile radius. Medium damage.
+24|Unlocks the super: a laser ball that explodes in a 2-tile radius.
+25|The basic beam pierces rivals and can hit several at once.
+26|The explosion leaves a fire surface for 3 seconds that deals 20 damage per second to rivals standing on it.
+28|Defender
+29|Punch
+30|hits the enemy on the adjacent tile. Medium damage.
+31|Flurry of fists
+32|Super (charges with 6 hits): throws point-blank punches at the 3 tiles in a row in front of it. Medium-high damage.
+33|Unlocks the super: a flurry of punches on the 3 tiles in front.
+34|At the start of each round it gains a shield worth 10% of its health.
+35|Each super gives it a shield worth 25% of its current health, and it charges with 4 hits.
+37|Summoner
+38|Bone boomerang
+39|Ghost reindeer
+40|Super (charges with 5 bone hits): summons a ghost reindeer that fights by headbutting. The reindeer has 250 health and deals 30 damage every 0.4 seconds.
+41|Unlocks the super: summons a ghost reindeer. Charges with 5 hits.
+42|The super charges with 4 hits.
+43|Summons 2 reindeer.
+45|Assassin
+46|Radioactive punch
+47|punches the enemy on the adjacent tile (up, down, left or right), alternating both fists. Medium-high damage.
+48|Abduction
+49|Unlocks the super: Abduction, with a green halo of light that deals damage in a 1-tile radius.
+50|Every fifth punch is charged (the fist turns green) and deals high damage.
+51|The super also burns the rival with the least health for 4 seconds.
+53|Gunner
+54|Cannonball
+55|fires a cannonball straight ahead (never diagonally), up to 4 tiles. High damage. Does not pierce.
+56|Ice cube
+57|No super. At the start of each round it throws an ice cube forward that travels until it hits someone or leaves the board, slowing the enemy hit for 2 seconds. Very low damage.
+58|Ice cube at the start of the round: slows the enemy it hits for 2 seconds.
+59|The cube freezes for 1 second and then slows for 2 seconds.
+60|The ice also slows nearby enemies for 2 seconds (no damage).
+62|Bite
+63|bites the enemy on the adjacent tile. Low-medium damage.
+64|Rope shark
+65|No super. At the start of each round it throws a rope shark 2 tiles in a straight line: whoever it hits is knocked back 2 tiles (1 if someone is behind, none if they can't move either).
+66|Rope shark at the start of the round: pushes the rival hit 2 tiles and deals 50 damage.
+67|The shark deals 80 damage.
+68|The shark deals 120 damage and paralyzes for 1 second.
+70|Protector
+71|Stone apple
+72|throws a stone apple at 2 tiles. Low-medium damage. Does not pierce.
+73|Garden shield
+74|Super (charges with 6 hits): becomes invincible for 1 second, but cannot move while it lasts.
+75|Unlocks the super: invincible for 1 second, unable to move.
+76|The super also protects nearby allies.
+77|The super protects ALL allies and charges with 5 hits.
+79|Gunslinger
+80|Pellet shot
+81|fires its blunderbuss in 3 consecutive volleys of 9 pellets at the row ahead: 3 to the left, 3 to the center and 3 to the right. Each pellet that hits a rival deals 15 damage, so the more that hit, the more damage.
+82|Ghost fury
+83|No super. Every time an ally falls, it goes into a fury and its basic attack damage rises by 10%. The fury resets every round.
+84|Ghost fury: +10% basic attack damage for each ally defeated in the round.
+85|The shot reaches 2 tiles deep.
+86|The fury rises by 15% for each defeated ally.
+88|Spiker
+89|Tip and spike
+90|alternates two hits: first a fingertip tip that heals it for 5% of its health, then a ball spike at 4 tiles in a straight line (never diagonally). Very high damage.
+91|Lobbed serve
+92|No super. At the start of each round it lobs a ball at the farthest rival: it takes 0.5 seconds to land and never misses. Deals 150 damage.
+93|Lobbed serve at the farthest rival at the start of the round.
+94|The spike bounces off those behind the target in the same line, and the tip heals 10%.
+95|The serve throws 3 balls at the 3 farthest rivals, 150 damage each.
+97|Bat swing
+98|swings its bat at the tile in front and one of the front corners, alternating left and right. Low-medium damage. Starts with a 1 s cooldown and each swing is a bit faster, down to 0.25 s.
+99|Slide
+100|No super. At the start of each round it slides on its knees, as if reaching a base, to the farthest rival, and sends everyone it passes flying (no damage).
+101|Slide to the farthest rival at the start of the round.
+102|Those it passes are stunned for 1 second.
+103|The swings always go at maximum speed, but with low damage.
+105|Earthquake
+106|raises both fists and pounds the ground: the earthquake reaches all surrounding tiles. Low-medium damage on the sides, above and below, and medium damage on the diagonals.
+107|Great earthquake
+108|Super (charges with 5 basic attacks): a jumping ground slam that deals medium-high damage to all surrounding rivals and stuns them for 1.5 seconds (can't move or attack).
+109|Unlocks the super: Great earthquake, with a 1.5-second stun.
+110|Amethyst fury: if its health drops below 40%, it strikes every 0.7 seconds and its eyes turn purple.
+111|The super deals high damage.
+113|Crossed slashes
+114|strikes very fast with its butcher knife in crossing slashes at the enemy next to it. Low-medium damage.
+115|Star dessert
+116|Super (charges with 10 basic attacks): throws the explosive dessert from its other hand. It explodes in a cross (the tile where it lands and the 4 around it) with medium damage and leaves a sticky puddle for 1.5 seconds: trapped enemies can't move or attack.
+117|Unlocks the super: Star dessert, cross explosion and sticky puddle.
+118|The basic attack recharges in 0.4 seconds.
+119|The sticky puddle deals low damage every 0.75 seconds to anyone inside.
+121|Thrower
+122|Rock barrage
+123|throws forward a volley of 5 of the rocks floating around it, up to 3 tiles in a straight line (never diagonally). Low damage per rock. Cooldown 0.6 seconds.
+124|Paralyzing dart
+125|Super (charges with 100 rock hits): throws a dart that pierces all rivals in a straight line up to 5 tiles. Low damage, but paralyzes them for 1.5 seconds.
+126|Unlocks the super: Paralyzing dart, which pierces and paralyzes for 1.5 seconds.
+127|The barrage throws 8 rocks.
+129|Mimic
+130|Root bite
+131|the carnivorous plant on its arm stretches out on its root and bites at 2 tiles. Medium damage.
+132|Radiant bite
+133|Super (charges with 8 basic attacks): its roots glow green until its next bite. The rival it bites has its super copied, 15% stronger, and cast instantly.
+134|Unlocks the super: copies the super of the rival it bites, 15% stronger.
+135|The basic attack and the super reach 4 tiles.
+136|The copied super is 25% stronger.
+138|Rider
+139|Bone and tackle
+140|throws its bone at the nearest rival (25). The bone sticks in the ground and after 0.5 s Rexy runs to it and tackles (70), pushing the rival back one tile. If someone is next to it, Rexy bites them (50) every 0.8 s.
+141|Rexy's roar
+142|Super (charges with 8 basic attacks: bone, tackle or bite): Rexy roars and, for 3 s, rivals within 1 tile of Rix take 1 s longer to recharge their basic attacks.
+143|Unlocks the super: Rexy's roar (+1 s cooldown for nearby rivals for 3 s).
+144|The tackle stuns for 2 seconds.
+145|The roar reaches 2 tiles.
+147|Monk
+148|Sacred disc
+149|throws a sacred tribal disc at 2 tiles in a straight line (never diagonally). Medium damage.
+150|Temple fist
+151|Super (charges with 6 basic attacks): opens its eyes and a yellow aura surrounds it. Under the nearest rival, wherever it is, a 2×2-tile sacred circle appears and after 0.3 seconds a fist bursts out of it, striking upward at all rivals still inside. High damage (150).
+152|Unlocks the super: Temple fist, 150 damage in a 2×2 area.
+153|The fist also stuns those it hits for 1.5 seconds.
+154|Three sacred discs spin fast around it and hit the rivals next to it: 15 damage per disc.
+156|Juggler
+157|Hammer juggling
+158|juggles 3 hammers and throws them one by one at 2 tiles (37 damage each, 0.4 s between hammers). When it runs out of hammers it takes 1.1 s to recover them all and, on recovering them, heals a random ally (never itself) for 5% of its health.
+159|Golden volley
+160|Super (charges with 6 hammer hits): the next volley is golden hammers that, besides damage, stun the rival for 0.4 seconds.
+161|Unlocks the super: Golden volley (the hammers stun for 0.4 s).
+162|Juggles 5 hammers and throws them every 0.25 s. The golden volley is the next 5, but it charges with 10 hits.
+163|The golden volley includes a diamond hammer (120 damage, doesn't stun). Recovering the hammers heals 10%.
+165|Pyrotechnician
+166|Fireworks
+167|its basic attack changes with level. Level 1: blue rocket at 3 tiles (33 damage, every 1 s) that burns the rival for 2.5 s (15 every 0.5 s, doesn't stack).
+168|Grand finale
+169|Super (charges with 7 basic attacks). Level 1: a blue rocket whose burn ends in an explosion of 20 on the rival and those to its left and right.
+170|Blue rocket: range 3, 33 damage every 1 s and burns for 2.5 s (15 every 0.5 s, doesn't stack). Super: a blue rocket whose burn ends in an explosion of 20 on the rival and those to its left and right.
+171|Red rocket: range 5, 60 damage every 1 s, at the farthest rival in range. Super: 3 red rockets at once at different rivals.
+173|Point guard
+174|Basketball shot
+175|throws the ball at the farthest rival, wherever it is (infinite range). The ball takes 1.5 s to arrive and deals 76 damage. Keeps shooting the same rival until it dies, it dies, or it gets stunned. Cooldown 0.75 s.
+176|Fire three-pointer
+177|Super (charges with 4 balls that hit): a basket appears above the farthest rival and follows it wherever it goes, and Istian throws a fireball through the basket that deals triple damage (228).
+178|Unlocks the super: Fire three-pointer (basket over the farthest rival, fireball x3: 228).
+179|Cooldown 0.5 s (up to 3 balls in the air), but each ball deals 44. The super charges with 6 balls (triple: 132).
+180|The super's fireball deals 264.
+182|Shadow
+183|Claw swipe / Shadow shot
+184|has two modes. Melee 🐾 (the default): 700 health, a 70-damage swipe at 1 tile every 1.2 s. Sniper ⌖: 500 health, a 60-damage shadow shot at 4 tiles in a straight line (never diagonally) every 1.4 s. The mode is switched on its card, only while you're placing.
+185|Shadows
+186|No super. For every round it has already fought it gains a shadow (the round you place it doesn't count: if it's there from round 1, in round 2 one shadow appears and in round 4 three appear). At the start of the round all its shadows appear, gray and of random type: melee (150 health, 50 damage, 1 tile, every 1.2 s) in the 2 front rows of your side, or sniper (100 health, 30 damage, 4 tiles, every 1.2 s) in the 2 back rows. Shadows improve with Umbra's card level (not its stars).
+187|With at least one shadow on the field, Umbra moves twice as fast.
+188|Every time one of its shadows dies, its next attack deals +30 damage.
+190|Explorer
+191|Echo waves
+192|sends waves from its ears to a tile around it (also diagonally): 45 damage to each rival and heals each ally for 25. Cooldown 1 s.
+193|Bats
+194|The bats travel at 1.5 tiles per second. After 5 s a wave of red bats comes out (0.75 tiles per second): 80 damage to rivals and allies have their cooldown reduced by 0.5 s for 3 s, with no healing.
+195|5 s after the red wave a wave of purple bats comes out (0.5 tiles per second): 100 damage and allies have their cooldown reduced by 0.75 s for 3 s, with no healing.
+197|Stone king
+198|Sword strike
+199|hits the rival next to it with its sword: 70 damage. Cooldown 1 s.
+200|King of the garden
+201|Unlocks the super: +5 levels for 3 s.
+202|Rises 7 levels and nearby allies 1 level (3 s). It also gains a shield worth 10 % of its current health and allies 5 %.
+203|Rises 10 levels for 4.5 s, but its basic attack cools down every 1.5 s meanwhile. The super charges with 6 hits.
+205|Tamer
+206|Whip lash
+207|cracks its whip over the 3 tiles in front (the one ahead and both sides): 42 damage to each rival. Cooldown 0.6 s.
+208|Jump, tiger!
+209|Super (charges with 8 whip hits): Barwinn steps back one tile and where he stood his tiger appears, leaping through a hoop. The tiger paralyzes the rival in front for 1.2 s and deals 120 damage spread out. If Barwinn can't step back, the tiger appears behind the rival. While the tiger is there, Barwinn doesn't attack or move and takes 10 % less damage. Rivals can't attack the tiger or pass through its tile. If the rival dies, the tiger leaves early.
+210|Unlocks the super: Jump, tiger! (1.2 s paralysis and 120 damage).
+211|The tiger paralyzes for 1.6 s and deals 160 damage.
+212|While the tiger is there, Barwinn takes 50 % less damage, and the super charges with 6 hits.
+214|Knife thrower
+215|Dagger volley
+216|throws a volley of 3 daggers at the rival 2 tiles away (20 damage each), swinging its left arm forward. Cooldown 1.3 s.
+217|Lucky dagger
+218|No super. The third dagger of each volley can do something special: burn (20 per second for 2 s), bleed (deals double damage), paralyze for 1.5 s or explode (20 damage to rivals next to the target).
+219|Third dagger: 20 % burn, 20 % bleed, 20 % paralysis, 20 % explosion and 20 % nothing.
+220|Always does something special: 25 % each.
+221|At the start of the round, and then every 8 s, a balloon floats up on a random tile. Only your characters go after it (1 health). When it pops, for 3 s every one of Dirk's daggers does a random special.
+223|Engineer
+224|Triple beams
+225|fires 3 blue beams at once, one from each claw and one from the monocle: to the tile ahead diagonally to its left, the one ahead diagonally to its right, and straight ahead up to 2 tiles. Each beam deals 68 damage and doesn't pierce: it hits only the first rival. Cooldown 1.25 s.
+226|Golden tiles
+227|No super. Every so often a random tile on the field turns golden. Rivals standing on it take damage every second and your characters heal. Nobody seeks it out or dodges it.
+228|Every 3.8 s 1 random tile turns golden: 30 damage per second to rivals on it and 20 healing per second to your characters.
+229|Every 3.5 s 2 tiles turn golden instead of 1.
+230|The tile heals 30 per second, deals 40 damage per second and your characters on it charge their super twice as fast.
+232|Lotus dragon
+233|Lotus flower
+234|throws the lotus flower it holds in its hand, which floats toward the rival (range 3): 75 damage. On hit, 4 petals fly from the rival's tile to its 4 diagonals (1 tile): each petal deals 30 damage to a rival or heals an ally for 30. Cooldown 1.3 s.
+235|Lotus garden
+236|Unlocks the super: Lotus garden (2 giant flowers).
+237|The super makes 3 flowers appear instead of 2.
+238|When a petal hits someone, 4 more petals fly from that tile vertically and horizontally (1 tile), which also deal damage and heal.
+240|Galician octopus
+241|Ink jet
+242|spits a jet of ink at a rival up to 3 tiles away: 80 damage and slows it by 30 % while moving for 2 s. Cooldown 1.2 s.
+243|Into the pot
+244|Super (charges with 6 basic attacks): hides in its pot and closes it for 2 s (can't move or attack and takes 50 % less damage). If still alive, it heals 100, bursts out and splashes boiling water up to 2 tiles around it: rivals burn for 3 s (30 damage per second).
+245|Unlocks the super: Into the pot.
+246|The super heals it for 150.
+247|At the start of the round and then every 7 s an ingredient appears on a random tile on your side of the field (salt, potato or paprika). Only your characters pick it up by walking over it (they go for it if they have no rival closer). Salt: +10 % damage on their basic attacks for 3 s. Potato: their next basic attack paralyzes for 2 s. Paprika: their next basic attack makes the rival sneeze, delaying its next cooldown by 0.5 s.
+249|Cave scientist
+250|Bubble torpedo
+251|fires a torpedo inside a bubble at a rival up to 2 tiles away: 55 damage and 1 pressure point. With 3 points (2 at ★2) the rival implodes: 60 extra damage and moves 40 % slower for 1 s. Cooldown 1.1 s.
+252|Flood
+253|Super (charges with 6 basic attacks): floods the 3×3 tiles with the most rivals and turns them into an underground lake for 4 s. Rivals inside move 40 % slower and gain 1 pressure point per second. If Batisko enters his lake, he dives for 1.5 s and can't be attacked. Ability "Sample collected": each rival he eliminates gives him +5 % damage (max 3, for the whole match).
+254|Unlocks the super: Flood.
+255|The lake becomes 4×4 and the implosion triggers at 2 pressure points.
+256|When it implodes, the rival releases crystal shards at the rivals next to it (30 damage each).
+258|Half snake, half mockingjay
+259|Venom and feathers
+260|Mockingjay flight
+261|Unlocks the super: Mockingjay flight.
+262|The molt leaves her at no less than 50 % of her maximum health.
+263|The super also throws a white and a black feather along its two front diagonals.
+264|Alien commander
+265|Tractor beam
+266|fires a red beam from the turret of its UFO at a rival up to 3 tiles away vertically or horizontally: 74 damage. Each consecutive hit on the same rival deals 10 % more (up to +30 %). Cooldown 1.2 s.
+267|Attack formation
+268|Super (charges with 5 basic attacks): a red alert flashes over the rival with the most health, 2 UFOs descend at its sides and fire together with E.I.V.: triple damage. At ★2 the UFOs hit 20 % harder (×3.4). At ★3 a third UFO descends behind the rival (×4.6).
+269|Unlocks the super: Attack formation (triple damage).
+270|The UFOs hit 20 % harder (damage ×3.4).
+271|A third UFO descends behind the rival (damage ×4.6).
+273|Soul ferryman
+274|Ferryman's scythe
+275|sweeps its scythe across the 3 tiles in front of it: 66 damage to each rival in them. Cooldown 1 s.
+276|Styx fire
+277|Super (charges with 9 scythe hits): throws a sky-blue fireball at the rival in front of it: 50 damage, +50 for every character (from any team) that has fallen this round. At ★2 adds +10 for every rival the victim has eliminated all match. At ★3 adds +10 for every rival Caros has eliminated all match.
+278|Unlocks the super: Styx fire (50 + 50 for each fallen in the round).
+279|The super adds +10 for every rival the victim has eliminated in the match.
+280|The super adds +10 for every rival Caros has eliminated in the match.
+282|King of the underworld
+283|Ember scepter
+284|aims its scepter and throws a flaming skull at a rival up to 2 tiles away vertically or horizontally: 44 damage. Leaves an ember on that tile that burns 10 per second for 2 s the rivals who step on it. Cooldown 1.3 s.
+285|Hell's gate
+286|Unlocks the super: Hell's gate.
+287|The Bearers: when it drops below 40 % health, the 4 skeletons drop the throne and fight (120 health, 16 damage).
+288|King of the damned: each fallen ally gives it +10 % damage and a shield worth 10 % (max 3).
+290|Hellpup
+291|Triple bite
+292|each attack is made by one of its 3 heads, in turn (center, left, right): it bites the rival in front (36 damage). The side heads prefer to bite the rival on the diagonal ahead. Cooldown 0.8 s. At ★2 each attack is 2 bites, from 2 different heads (the second for 18).
+293|Cerberus, heel!
+294|Unlocks the super: Cerberus, heel! (leap, a 60 howl and 3 fireballs of 30 + burn).
+295|Each attack is 2 bites (the second for 18) and the super charges with 5 bites.
+296|Hell's muzzle: burned rivals take 15 % more damage from your characters and the fire spreads when they die.
+298|Waiter
+299|Flying plate

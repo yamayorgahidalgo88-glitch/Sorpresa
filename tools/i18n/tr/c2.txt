@@ -1,0 +1,276 @@
+N560|Gold
+N561|Silver
+N562|Bronze
+N563|Wood
+N564|No clan
+N565|Change name
+N566|Between 3 and 14 letters or numbers
+N567|That's already your name
+N568|You need {0} more 🪙
+N569|No connection to the server. Try again.
+N572|Mastery:
+N573|No mastery
+N574|Photo
+N575|Favorite
+N576|Photos of your characters. The bronze, silver and gold ones are earned in their Mastery
+N577|{1}You can only use frames of the character in your photo (trio frames, with the trio photo or any of the three). They are earned in the Mastery
+N578|Customize
+N579|Your favorite
+N580|Automatic
+N581|The one you've played the most battles with
+N583|Couldn't connect to the server
+N584|Tap the spotlight
+N585|Next
+N586|Character {0} of {1}
+N587|Let's play!
+N588|Error
+N589|Your code is #
+N590|Accept
+N591|👁 View
+N592|View profile
+N593|You have no friends yet. Look for someone by their code!
+N594|Pending
+N595|You're friends now!
+N596|Request declined
+N597|Loading profile…
+N598|Couldn't recover the account
+N604|Not now
+N605|Friends online
+N606|is not online right now
+N607|Your deck needs 6 characters
+N608|Creating room…
+N609|Inviting
+N610|Invitation sent to
+N611|is in another match
+N612|didn't receive the invitation
+N613|Add friends to compete with them
+N614|Choose your name first
+N615|No connection to the server
+N616|Enter your friend's code
+N617|Master volume
+N618|The whole game at once
+N619|Background music
+N620|A different song in the menu, in each arena and against the boss
+N621|Battle sounds
+N622|Hits, explosions, victory and defeat
+N623|Character sounds
+N624|Attacks, shots and tricks
+N625|Buttons and menus
+N626|Clicks, placing and leveling up
+N638|New in
+N639|Changes in
+N640|Free!
+N641|You need
+N643|Normal chest
+N644|Test pack!
+N645|Just for you
+N646|Pack collected! It opens on the home screen
+N647|{0} FREE!
+N648|Ends in {1}:{2}
+N649|Chest collected! It opens on the home screen
+N650|Gift
+N651|There are no skins for sale yet.
+N652|Background of your home screen. Change it in Customize → Lobby.
+N653|When a character is at level 10, its new cards turn into shards. Every day 5 different frames are on sale.
+N654|! Put it on in Customize → Frame
+N655|New in
+N656|There's no trade today: you need spare cards of some character.
+N657|You give
+N658|You get
+N659|+{0} cards of {1}
+N661|You need an account to receive notifications
+N664|This browser doesn't support notifications
+N665|On iPhone: install the game on your home screen (Share → Add to Home Screen) and turn them on from there.
+N666|You've blocked notifications
+N667|Turn them on in the browser permissions for this site.
+N668|Couldn't turn on notifications
+N669|Email linked
+N670|{0} · your game is saved in the cloud. On another phone, sign in with "Sign in with my email".
+N671|Save to the cloud
+N672|Link your email so you don't lose your game and can play from another device.
+N673|Link
+N674|You need an account first
+N675|Send code
+N676|Check your email
+N677|We've sent a code to
+N678|Confirm
+N679|Change email
+N680|Email linked!
+N681|Your game is now saved in the cloud
+N682|Done! Loading your game…
+N683|Mute all
+N684|Turns off all game sounds
+N685|Deck {0}
+N686|Your deck has {0}/{1} beasts: complete it in Decks to be able to play
+N687|🔒 You don't have it yet
+N688|It's unlocked by getting it in a pack.
+N689|Max level
+N690|Upgrade to level {0}
+N691|Level {0}!
+N692|Trio mastery!
+N693|Use it from Decks → Trios → Trio mastery, or in Profile → Customize
+N694|Great!
+N695|Mastery (to be defined)
+N696|{0} mastery!
+N697|Use it from the character's Mastery or in Profile → Customize
+N698|Mastery · {0}
+N699|Remove
+N700|Use
+N701|Level
+N702|Locked
+N703|Rest
+N704|Walk
+N705|Attack
+N706|Trick
+N707|🏅 Mastery
+N708|{2} elixir
+N709|Sniper
+N710|Blue rocket: 30 damage and burns the rival for 2.5 s.
+N711|Red rocket: hits the farthest rival very hard.
+N712|Purple fire: bounces off up to 3 rivals.
+N713|Fires a shadow bullet at a rival up to 4 tiles away.
+N714|Adjacent
+N715|Swipes at the rival next to it.
+N716|✓ In use
+N717|Bought
+N718|Boss of the day
+N719|Round
+N720|Tile occupied
+N721|{0} is already at max level
+N722|You don't have enough elixir
+N723|You can only place on your half (bottom)
+N724|Board full: upgrade or sell creatures
+N725|Drag your creatures to move them · tap them to see their card
+N726|Health
+N727|{2}Basic{3}
+N728|{0}Super{1}
+N729|{0}Stars in the match
+N730|{8} elixir
+N731|Sell +{0}
+N732|Close
+N733|Cancelled: you can reposition
+N734|Couldn't load the connection
+N735|Friend
+N736|Host
+N737|Your rival cancelled, wait for them to press Fight again
+N738|Your friend has left the match
+N739|The connection with your friend was lost
+N740|Connection error
+N741|The room was lost (
+N742|Give this code to your friend. Waiting for them to join…
+N743|Couldn't reach the room server. Try again.
+N744|Couldn't create the room (
+N745|Couldn't create the room, try again
+N746|Enter the room code
+N747|Guest
+N748|Connected! Starting…
+N749|That room can't be found
+N750|There is no room with that code
+N751|Couldn't connect (
+N752|Waiting for
+N753|your friend
+N754|Fight!
+N755|Auto battle: watch them fight!
+N756|Ranked
+N757|You need an account to play online
+N758|Looking for a rival…
+N759|Couldn't connect. Retrying…
+N760|No connection to the server. Retrying…
+N761|Rival found! Connecting…
+N762|A rival was found but we couldn't connect. Looking for another…
+N763|Looking for a rival… {0} s
+N764|Nobody is looking for a match right now
+N765|Try again a bit later.
+N766|You
+N767|Rival
+N768|👁 Live
+N769|🎬 Replay
+N770|Watching the match live
+N771|Match replay
+N772|Waiting for the next round…
+N773|Round for
+N774|END OF THE MATCH
+N775|END OF THE REPLAY
+N777|Watch my match in GREVOS
+N778|Link copied
+N779|Paste it to your friend so they can watch the match
+N780|Couldn't share
+N781|You don't have any saved match yet
+N782|Play one and come back here
+N783|Your last match
+N784|🎬 Watch replay
+N785|📤 Send to a friend
+N786|That replay wasn't found
+N787|Connecting to the match of
+N788|Couldn't watch the match
+N789|It may have already ended
+N790|Couldn't connect
+N791|Diamond
+N792|Legend
+N793|New season!
+N794|You reached the {0} {1} league. Prize: {2}
+N795|Leagues
+N796|The season ends in {3} day{4}. Trophies are only won in the
+N797|: winning gives +{5} and losing takes away {6}.
+N798|At the end of the month you receive the prize of the highest league you've reached and, if you have more than 800 trophies, you lose half of what goes over 800.
+N799|Chest
+N800|min.
+N801|Season pass
+N802|{5}{6} day{7}
+N803|Final prize
+N804|Lv. {13}
+N805|XP: win +{16}, loss +{17}, daily mission +{18}, weekly +{19} · If you complete it: {20}
+N806|Earn XP by playing: win +{0}, loss +{1}, daily mission +{2} and weekly +{3}. Every {4} XP you level up and unlock its prize (coins or a chest). Tap a shining prize to claim it. The pass resets every season.
+N807|Prize!
+N808|Prizes claimed!
+N809|Complete!
+N810|+ Add
+N811|Map creator
+N812|★ = stars · Lv = card level. Up to 6 per team. Gives no prizes or trophies.
+N813|Training
+N814|Tournament
+N815|Boss
+N816|Friendly
+N817|Draft
+N818|No saved matches yet. Play one and it will appear here.
+N819|History
+N820|No data this week yet.
+N821|This week · {0} matches from all players
+N822|Most used
+N823|Most victorious
+N824|Couldn't load
+N825|Pass
+N826|League
+N827|Missions
+N828|Your stats
+N829|Matches
+N830|Wins
+N831|Best streak
+N832|Best boss
+N833|Characters used
+N834|Drag the characters (yours and the rival's) to the tile you want
+N835|YOUR TEAM WINS!
+N836|THE RIVAL WINS
+N837|🗺️ Map creator
+N838|Repeat
+N839|Random chest
+N840|Min. blue chest
+N841|Min. red chest
+N842|Min. golden chest
+N843|Win {0} of {1}!
+N844|Every win improves your pack. If you stop or lose now: {2} % chance of a red pack or better
+N845|You get: {3}. It will open when you go back to the menu
+N846|Draft over
+N847|No wins, no prize. Try again!
+N848|Draft finished with {0} win{1}
+N849|You get: {2}
+N850|Draft finished with no wins
+N851|You have
+N852|of {1} wins · rival at your same level (
+N853|Play match {4}
+N854|Retire and collect
+N855|You get: {0}
+N856|It will open on the home screen
+N857|Draft cancelled with no prize
+N858|Pick 1 card out of 3, 6 times, from
+N859|the characters (at level {0}). Then play up to {1} matches against bots of your same level: if you lose one, it's over. The more you win, the higher the chance of better packs; with {2} wins,

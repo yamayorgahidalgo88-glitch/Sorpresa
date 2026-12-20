@@ -1,0 +1,221 @@
+N312|throws a plate from its tray like a disc at a rival up to 2 tiles away vertically or horizontally: 45 damage. Cooldown 1 s.
+N313|Coming right up, a coffee!
+N314|Super (charges with 5 basic attacks): serves a coffee to the ally with the least health (by percentage), wherever it is on the field: heals it for 25 % of its health and gives it +25 % attack speed for 3 s. At ★3 it serves 2 allies. Ability "Broken cookie" (from ★2): when it falls it crumbles and leaves 3 crumbs on free tiles around it; the ally that steps on one heals 10 %.
+N315|Unlocks the super: Coming right up, a coffee!
+N316|"Broken cookie": when it falls it leaves 3 crumbs that heal the ally who steps on them for 10 %.
+N317|The coffee is served to the 2 allies with the least health.
+N319|Robot doll
+N320|Spring punch
+N321|its arm shoots out on a spring against a rival up to 2 tiles away vertically or horizontally: 40 damage. Cooldown 1 s.
+N322|Puppet strings
+N323|Super (charges with 5 basic attacks): ties the rival it's attacking with strings and controls it for 2 s: that rival hits its own allies within range (if it has none, it stands still). A boss is only controlled for half the time. Ability "Broken toy" (from ★2): when it falls, its head bursts into sparks and stuns rivals next to it for 1 s.
+N324|Unlocks the super: Puppet strings.
+N325|"Broken toy": when it falls it stuns adjacent rivals for 1 s. The control lasts 2.5 s.
+N326|The controlled rival's hits on its allies deal 25 % more.
+N328|Robot pilot
+N329|Wheel disc
+N330|throws one of the discs from its arms in a horizontal sweep at the nearest rival in range (up to 3 tiles, vertically or horizontally): 55 damage. Cooldown 1 s.
+N331|Racing start
+N332|Super (charges with 5 basic attacks): transforms into a car and takes off at full speed in a straight line along its column if someone is in it; if not, along its row (vertical always before horizontal), up to the farthest rival on that line, running over everyone on the way (130 damage to each), and ends up behind the last one (if there's no room, to the side). If when charged it has no rival in its column or row, it runs much faster to line up with the nearest rival.
+N333|Unlocks the super: Racing start.
+N334|The farther away, the harder the disc hits: 100 % at 1 tile, 120 % at 2 and 145 % at 3.
+N335|Each rival run over by the super gives it +12 % damage and attack speed for 4 s (up to +48 %).
+N337|Electrician
+N338|Throw Zip
+N339|throws Zip, the red spark floating over its left hand, at a rival 3 tiles away vertically or horizontally (never diagonally): 65 damage. Cooldown 1 s.
+N340|Chain reaction
+N341|No super. Every 5 hits of Zip on the same rival, it paralyzes it for 0.8 seconds. If there are rivals next to it (one tile away vertically or horizontally), a red bolt chains them and paralyzes them too, and so on from one to the next as long as there are rivals adjacent. All chained rivals are paralyzed at once.
+N342|Every 5 hits on the same rival: a chain reaction that paralyzes for 0.8 seconds.
+N343|The paralysis lasts 2 seconds.
+N344|The chained rivals also burn while paralyzed: 30 damage per second (60 in total).
+N346|Cursed glutton
+N347|Fork and knife
+N348|with a rival next to it it stabs with the fork (30 damage, cooldown 0.6 s). If nobody is within 1 tile, it throws the knife 2 tiles (40 damage); the knife stays stuck in the rival, Blob goes for it, recovers it and goes back to the fork.
+N349|Curse
+N350|No super. Each fork stab curses the rival. If a cursed rival dies, a gray shadow of it appears on its tile and fights for you (with its super and abilities) until the round ends.
+N351|The shadows have 15 % of the rival's health and damage, with no stars.
+N352|The shadows have 25 % of the health and damage.
+N353|The shadows have the rival's stars.
+N355|Volcanic giant
+N356|Lava rock
+N357|throws a rock from its volcano at a rival up to 2 tiles away (60 damage, cooldown 1.4 s) that bounces off the head of an adjacent rival vertically or horizontally (not diagonally), up to 3 rivals in total. If the rock hits 3 rivals, all 3 burn for 3 seconds (20 damage per second).
+N358|Meteor shower
+N359|Super (charges with 7 basic attacks): meteors start to fall on a rival. The fire first burns 1 tile (120 damage), after a second it grows to 2×2 (80) and the next second to 3×3 (60). Each rival only takes damage once.
+N360|Unlocks the super: Meteor shower.
+N361|The first rock of each round always bounces off 3 rivals (the nearest, wherever they are).
+N362|The rock always burns: 10 per second if it hits 1 rival, 20 if it hits 2 and 30 if it hits 3 (3 seconds).
+N364|Ghost knight
+N365|Wandering axe
+N366|throws its axe at a rival up to 3 tiles away (50 damage, cooldown 1.3 s). Every 5 axes, the fifth sticks in and marks the rival for 3 seconds: while it lasts, it takes 10 % more damage from Artur and his allies.
+N367|Sword whirlwind
+N368|Super (charges with 5 basic attacks): throws a whirlwind of swords at the rival; in a 2×2-tile area it deals 40 damage and sends the rivals it catches to the back of their field.
+N369|Unlocks the super: Sword whirlwind (40 damage in 2×2 and sends them to the back of their field).
+N370|The marked rival takes 15 % more damage.
+N371|The marked rival takes 20 % more damage.
+N372|Summon
+N373|Sniper shadow
+N374|Bearer skeleton
+N375|Pose
+N376|Left side
+N377|Right side
+N378|Isometric
+N379|Front
+N380|Side
+N381|Back
+N382|Top
+N383|Top 2
+N384|Bottom
+N385|Bottom front
+N400|Special trio photo
+N401|Trio frame
+N402|Trio story mode
+N404|King of the Pack
+N405|PACK
+N406|Wild Territory
+N407|Over my dead body
+N408|NO REST
+N410|LAST MINUTE
+N411|Night Stadium
+N412|You turned me to stone
+N413|STONE
+N414|The law of the jungle
+N415|JUNGLE
+N416|Let the show begin
+N417|CIRCUS
+N418|Your worst nightmare
+N419|ECHOES
+N420|Everything clicks
+N421|GEARS
+N422|Here today, gone tomorrow
+N423|LOTUS
+N424|Nobody leaves the cave
+N425|DEPTHS
+N426|Today's special: you
+N427|STOVE
+N428|We don't come in peace
+N429|VISITORS
+N430|Error 404: mercy not found
+N431|CIRCUIT
+N432|Melee
+N433|Short range
+N434|Melee
+N435|Long range
+N437|You've already completed today's tournament!
+N438|Come back tomorrow for a new one.
+N439|You've used up all your lives for today!
+N440|You only had one try. Come back tomorrow.
+N441|You've already used your try against the boss today!
+N442|You get one every day. Come back tomorrow.
+N443|Special
+N444|Epic
+N445|Ice Cream Dollix
+N446|Sweet Blob
+N447|Lava Rogue
+N449|All
+N450|Max level
+N451|Blue chest
+N452|Red chest
+N453|Golden chest
+N454|Rainbow chest
+N455|New character!
+N456|{0} joins your bestiary
+N457|Tap the box to flip it
+N458|Tap to continue
+N459|You now have {0}
+N460|{0} is already maxed out: its cards turn into shards
+N461|of {0}
+N462|Coins
+N463|You got
+N464|Tap to close
+N465|Empty deck ·
+N466|add 6 beasts to be able to play
+N467|{0} to be able to play
+N468|Deck {0} in use · {1}/{2} characters
+N469|Deck in use
+N470|Use this deck
+N472|👥 Trios
+N473|Low to high (tap to reverse)
+N474|High to low (tap to reverse)
+N475|Tap the deck card you'll swap for
+N476|Cancel
+N477|Every trio has its story. It unlocks with its 3 characters at level 8.
+N478|Trio mastery · {1}
+N479|Each reward is earned on reaching that level
+N480|with all three
+N481|characters of the trio.
+N482|The deck is already full
+N483|You have no more characters
+N484|Fantasy
+N485|Beach
+N486|Jungle
+N487|City
+N488|Bronze photo
+N489|Bronze frame
+N490|Silver photo
+N491|Silver frame
+N492|Gold photo
+N493|Gold frame
+N494|Diamond photo
+N495|Diamond frame
+N496|Mastery
+N497|Neon frame
+N498|Good boy
+N499|Long live the king
+N500|The last passenger
+N501|Enemy Impossible to Vanquish
+N502|Your coffee, sir
+N503|Broken toy
+N504|Fastest lap
+N505|Maximum pressure
+N506|Eight arms, zero mercy
+N507|Bloom
+N508|Keen eye
+N509|Aloha... and farewell
+N510|Until death
+N511|In your face
+N512|Sergeant Icebeak
+N513|Half alive, half dead
+N515|Forbidden fruit
+N516|Fist and heart of stone
+N517|Sliding into glory
+N518|Born hunter
+N519|Laughs last
+N520|Premonition of victory
+N521|Shark mindset
+N522|Easy mark
+N523|I've come for you
+N524|I'm your shadow
+N525|Can't hear you
+N526|Tough nut to crack
+N527|Out of this world
+N528|Copy and paste
+N529|Rexy, attack
+N531|Honor and steel
+N532|Looking for trouble
+N533|King of the garden
+N534|In my sights
+N535|Bon appétit
+N536|Neon frame
+N537|Jungle frame
+N538|Sports frame
+N539|Tiger frame
+N540|Wizard frame
+N541|Space frame
+N542|Wooden frame
+N543|Ice frame
+N544|Lava frame
+N545|Rainbow frame
+N546|Royal frame
+N547|Slime frame
+N548|Knight frame
+N549|Candy frame
+N550|Chain frame
+N551|Tech frame
+N552|Banner frame
+N553|Gold League frame
+N554|Diamond League frame
+N555|Legend frame
+N556|Season frame
+N557|Elite frame
+N558|No frame
+N559|Frame

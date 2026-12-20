@@ -384,3 +384,5 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (111) E.I.V.: súper solo opción A (daño ×3 con 2 ovnis), sin pasiva; si se queda flojo, añadir la C. 800 vida / 74 daño / súper 5 golpes (53 % equipos).
 - (112) Tutorial QUITADO temporalmente (19-12-2026): interruptor TUT_ON = false en game.js (junto a SAVE_KEY). El código (TUT_A/B/C/D, tutStart, assets/tut_mano.webp) está intacto; para volver a meterlo, TUT_ON = true.
 - (113) Skins: ya no se compran con fragmentos. Dollix Helado y Blob Dulce son del modo dulce (solo dev hasta activarlo). Nivel 30 del pase gratis = cofre mínimo dorado. Ver proyectos/modo_dulce.md.
+- i18n: diccionario español→inglés por fragmentos (js/en.js) + traductor DOM; no se tocan nombres de personajes/tríos. Para añadir textos nuevos: tools/i18n/tr/*.txt o extras.json y `python3 tools/i18n/ensamblar.py`.
+- Jefe del día: lo fija el servidor el primer día que alguien lo pide (así no cambia al añadir personajes).

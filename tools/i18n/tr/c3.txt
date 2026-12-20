@@ -1,0 +1,269 @@
+N860|min. red
+N861|Normal
+N862|Blue
+N863|Red
+N864|Golden
+N865|Rainbow
+N866|Percentages (%) of the pack you get at the end.
+N867|Enter for {4}
+N868|You don't have enough coins
+N869|Entry costs
+N870|Pick card {0} of {1}
+N871|Tap the 3 cards to flip them
+N872|Are you sure you want
+N873|Tap the 3 cards to flip them ({0}/3)
+N874|Tap the card you want and confirm
+N875|Tournament completed!
+N876|New character: {1}
+N877|You already have them all: you get a golden pack
+N878|Eliminated in stage {0}. New tournament in {1} h {2} min
+N879|Completed! New tournament in {0} h {1} min
+N880|Stage {0} of 5 · level {1} bots · resets in {2} h {3} min
+N881|Win 1 match
+N882|Win 2 matches
+N883|Play 3 matches
+N884|Win a match with {X} on your team
+N885|Deal 3000 damage
+N886|Cast 5 supers
+N887|Defeat 15 enemy characters
+N888|Win a round without losing any character
+N889|Attack the boss of the day
+N890|Win a stage of the daily tournament
+N891|Win 10 matches
+N892|Play 20 matches
+N893|Deal 40,000 damage
+N894|Cast 40 supers
+N895|Defeat 120 enemy characters
+N896|Win 5 rounds without losing any character
+N897|Attack the boss on 4 days
+N898|Win 8 stages of the daily tournament
+N899|MEGAMISSION! Win 15 matches this week
+N900|Daily
+N901|New in {0} h {1} min
+N902|All done! Come back tomorrow
+N903|Weekly
+N904|New in {0} d {1} h
+N905|All done! New ones on Monday
+N906|+ min. blue chest
+N907|Claim
+N908|Megamission!
+N909|coins and a min. blue chest. The chest opens on the home screen
+N910|Choose your name first: clubs need an account.
+N911|Club entry
+N912|🔒 Invite only
+N913|Requests ({0})
+N914|Send
+N915|⚔️ Invite to a friendly
+N916|Members
+N917|Invite friends
+N918|Invite
+N919|You have no friends without a club to invite.
+N920|Leave club
+N921|⚔️ Who dares to a friendly match!
+N922|Invitation sent to the club chat. Waiting for someone to join…
+N923|Request sent to
+N924|Accepted!
+N925|Frame color
+N926|Main color
+N927|Secondary color
+N928|Name changed
+N929|Frame shape
+N930|Symbol
+N931|Save crest
+N932|Crest saved
+N933|Invitation sent
+N934|will see it in their Club menu
+N935|Leave the club
+N936|Create a club (free)
+N937|Create
+N938|Invitations
+N939|of {1}
+N940|Join
+N941|Clubs
+N942|Search
+N943|Club created!
+N944|You've joined!
+N945|There are no clubs yet. Create the first one!
+N946|Request sent
+N947|The club's creator has to accept it
+N948|Install GREVOS
+N949|What's new in GREVOS!
+N950|Modes in tiles
+N951|Each mode shows its info: tournament stages, boss damage, your league…
+N952|Build your team and the bot's and see who wins.
+N953|History and stats
+N954|The ☰ button on the home screen keeps your latest matches and global stats. Your stats are in your profile.
+N955|Friendly with rules
+N956|Pick rules when creating the room (melee, snipers, charged super, giants).
+N957|Clubs
+N958|Clubs tab inside Friends: create a club for free, join one or invite your friends. The club's trophies are the sum of its members'.
+N959|Story mode
+N960|Bring the 3 characters of a trio to level 8 and unlock their story (currently under maintenance).
+N961|Win trophies and climb from Bronze to Legend. Every month, a prize based on your league (with exclusive frames!).
+N962|30 levels with prizes. You earn XP by playing and from missions.
+N963|Special frames
+N964|Animated frames that work with any photo: in the shard shop, leagues and the pass.
+N965|Save your game
+N966|Link your email in Settings → Account and play from any device.
+N967|200-coin entry: pick 6 cards out of 3 at random and win up to 10 matches. More wins, better chance of a better pack (rival at your same level).
+N968|Play live against other players to win trophies and climb leagues. Bots no longer give trophies.
+N969|Replays
+N970|Rewatch your last match or send it to a friend with a link.
+N971|Watch friends' matches
+N972|If a friend is playing, "Watch match" appears in Friends so you can watch it live.
+N973|Alerts
+N974|Turn them on in Settings → Match: we'll let you know about the new boss and missions.
+N975|A giant character at level 300, different every day and random (no repeats until all have appeared). Unlimited attempts, with 50 elixir and repeated characters.
+N976|3 daily (50 coins) and 3 weekly (a box each). Button below your photo.
+N977|Emojis and phrases
+N978|😀 button at the bottom, next to the elixir.
+N979|Shard shop
+N980|Character cards at level 10 turn into shards for lobbies and special frames.
+N981|Ranking
+N982|Today's tournament and boss of the day against your friends, in the Friends tab.
+N983|Music
+N984|Each arena has its own music. Adjust it in Settings → Sound.
+N985|Colorblind mode
+N986|In Settings → Match: more distinguishable colors (blue / striped orange, healing in light blue, defeat in violet).
+N987|Video of each character
+N988|In the Bestiary, at the very bottom of each character's card.
+N989|Let's go!
+N990|Damage
+N991|Healing
+N992|Kills
+N993|Only dev accounts can see this
+N994|Hi!
+N995|Nice!
+N996|Ugh!
+N997|GG!
+N998|Rematch!
+N999|Good luck!
+N1001|Boss defeated! Golden box
+N1002|A box
+N1003|For taking {2}% off the boss{3}
+N1004|You've already claimed these prizes today
+N1005|Beat your best stretch today to get the next one
+N1006|No prize
+N1007|Take off at least 25% to win something
+N1008|BOSS DEFEATED!
+N1009|{0}% DAMAGE
+N1010|Your best this week: {0}%
+N1011|Retry
+N1012|{0} level {1} · unlimited attempts · your best today: {2}% · new boss in {3} h {4} min
+N1013|Training
+N1014|Daily tournament
+N1015|Normal match
+N1016|No changes
+N1017|Everyone with range 1
+N1018|Snipers
+N1019|Everyone with +2 range
+N1020|Charged super
+N1021|Everyone starts each round with their super ready
+N1022|Giants
+N1023|Everyone with double health
+N1024|Game modes
+N1025|Practice against bots · no prizes
+N1026|Completed! 5 of 5 stages
+N1027|Stage {0} of 5 · {1} won{2} · {3}
+N1028|{0} · your best today: {1} % · unlimited attempts
+N1029|In progress · picking cards {0}/6
+N1030|In progress · match {0} of {1} · {2} wins · {3}
+N1031|Not started · entry {0}
+N1032|Play with a friend by code
+N1033|Under maintenance
+N1034|Set up your own test fight
+N1035|Choose this mode
+N1036|Matches against bots to practice. No packs or trophies.
+N1037|You have
+N1038|a single life
+N1039|per day: 5 stages against increasingly strong bots. Won today:
+N1040|{0} of 5
+N1041|{2} Resets in {3} h {4} min.
+N1042|Level {2} · unlimited attempts
+N1043|Today's damage:
+N1044|Best today:
+N1045|Prizes at 25, 50, 75 and 100 % (once a day). New boss every day.
+N1046|Draft in progress:
+N1047|{0} of {1}
+N1048|Entry
+N1049|{1}. You pick 6 cards out of 3 at random and play up to {2} matches with
+N1050|Live matches against other players: you win +{5} 🏆 and a pack; you lose {6} 🏆.
+N1051|Play with a friend. Create a room with the rules you want and give them the code, or join with theirs.
+N1052|Each trio has its story, with about 10 levels.
+N1053|Under maintenance.
+N1054|📓 Trio diary: it will fill in as the story advances.
+N1055|Build your team and the bot's (for example, a level 3 Orion against your card) and see who wins. Good for testing. No prizes or trophies.
+N1056|Place at least one character to be able to fight
+N1057|Auto battle: watch your creatures fight!
+N1058|Amethyst fury!
+N1059|for
+N1060|Tackle!
+N1061|Ice cube!
+N1062|Frozen!
+N1063|Rope shark!
+N1064|Paralyzed!
+N1065|Jade cut!
+N1066|Stunned!
+N1067|Pumped serve!
+N1068|Slide!
+N1069|Charged punch!
+N1070|Copy:
+N1071|Pushed!
+N1072|Slow!
+N1073|Burned!
+N1074|Bleed!
+N1075|Explosion!
+N1076|Marked!
+N1077|To the depths!
+N1078|Cursed!
+N1079|My knife!
+N1080|Shadow!
+N1081|Implosion!
+N1082|Dive!
+N1083|Sample
+N1084|ALERT!
+N1085|Coming up!
+N1086|☕ Coffee!
+N1087|Puppet!
+N1088|Far disc!
+N1089|Transformation!
+N1090|Shed skin!
+N1091|Salt! +10 % damage
+N1092|Potato!
+N1093|Paprika!
+N1094|Achoo!
+N1095|Lucky daggers!
+N1096|The carriers!
+N1097|The fire jumps!
+N1098|Golden round!
+N1099|Triple!
+N1100|Long live the king!
+N1101|Fury +
+N1102|FRENZY! x
+N1103|Waiting for the result from
+N1104|your rival
+N1105|Boss defeated!
+N1106|End of the attack!
+N1107|Round won!
+N1108|Round lost
+N1109|Well done! The loser gets more elixir: get ready!
+N1110|You get 9 elixir to come back
+N1111|Boss of the day!
+N1112|You have {0} elixir, no time limit, and a single fight (one attempt per day). You can repeat characters: drag the card to an empty tile to place another
+N1113|Tap a card or drag it to your half to place it · tap its name to see its card
+N1114|Upgrade, place or save: leftover elixir is kept
+N1115|VICTORY!
+N1116|DEFEAT
+N1117|You won a pack!
+N1118|It will open when you go back to the menu
+N1119|Rematch
+N1120|Match
+N1121|Stage
+N1122|Eliminated from the tournament
+N1123|There's only one life per day. Come back tomorrow!
+N1154|Tutorial bot
+N1155|Test 1
+N1156|Tournament · Stage
+N1157|Draft · Match
+N1158|Final boss
+N1159|⚠️ 3D graphics couldn't be enabled

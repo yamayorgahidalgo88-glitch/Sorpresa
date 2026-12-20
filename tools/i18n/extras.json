@@ -1,0 +1,23 @@
+{
+"Idioma": "Language",
+"Español · English": "Español · English",
+"{0}/{1} · Coste medio": "{0}/{1} · Average cost",
+"falta 1 para poder jugar": "1 missing to play",
+"faltan {0} para poder jugar": "{0} missing to play",
+"🏅 Maestría de trío": "🏅 Trio mastery",
+"Maestría de trío · {0}": "Trio mastery · {0}",
+"Cambia en {0}": "Changes in {0}",
+"Nuevo en {0}": "New in {0}",
+"Nuevas en {0}": "New in {0}",
+"Solo cambia el aspecto": "Only changes the look",
+"{0} — {1}": "{0} — {1}",
+"{0} d {1} h": "{0} d {1} h",
+"{0} h {1} min": "{0} h {1} min",
+"Desde el menú del navegador: «Instalar aplicación» o «Añadir a pantalla de inicio»": "From the browser menu: \"Install app\" or \"Add to home screen\"",
+"Cuerpo a cuerpo": "Melee",
+"Estrellas en partida": "Stars in the match",
+"Empezar": "Start",
+"Luchar": "Fight",
+"Esperando": "Waiting",
+"Esperando…": "Waiting…"
+}
