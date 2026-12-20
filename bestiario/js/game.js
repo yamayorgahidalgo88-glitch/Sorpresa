@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220h';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -170,6 +170,11 @@ const CHARS = {
     abilName: 'Formación de ataque', desc: 'Súper (se carga con 5 básicos): salta una alerta roja sobre el rival con más vida, bajan 2 ovnis a sus lados y disparan a la vez con E.I.V.: daño triple. A ★2 los ovnis pegan un 20 % más (×3,4). A ★3 baja un tercer ovni detrás del rival (×4,6).',
     lv: ['Desbloquea el súper: Formación de ataque (daño triple).', 'Los ovnis pegan un 20 % más (daño ×3,4).', 'Baja un tercer ovni detrás del rival (daño ×4,6).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  caros: { name: 'Caros', cost: 4, role: 'Barquero de almas', color: '#5ec8ff', hp: 1000, atk: 66, range: 1, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 9,
+    atkName: 'Guadaña del barquero', atkDesc: 'pasa la guadaña en barrido por las 3 casillas que tiene delante: 66 de daño a cada rival que haya en ellas. Recarga 1 s.',
+    abilName: 'Fuego del Estigia', desc: 'Súper (se carga con 9 impactos de guadaña): lanza una bola de fuego azul celeste al rival que tiene delante: 50 de daño, +50 por cada personaje (de cualquier equipo) que haya caído en esta ronda. A ★2 suma +10 por cada rival que haya eliminado la víctima en toda la partida. A ★3 suma +10 por cada rival que haya eliminado Caros en toda la partida.',
+    lv: ['Desbloquea el súper: Fuego del Estigia (50 + 50 por cada caído en la ronda).', 'El súper suma +10 por cada rival que haya eliminado la víctima en la partida.', 'El súper suma +10 por cada rival que haya eliminado Caros en la partida.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   willson: { name: 'Willson', cost: 2, role: 'Camarero', color: '#d07a32', hp: 620, atk: 45, range: 2, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Plato volador', atkDesc: 'lanza un plato de su bandeja como un disco contra un rival hasta 2 casillas en vertical u horizontal: 45 de daño. Recarga 1 s.',
     abilName: '¡Marchando un café!', desc: 'Súper (se carga con 5 básicos): sirve un café al aliado con menos vida (en porcentaje), esté donde esté del campo: le cura un 25 % de su vida y le da +25 % de velocidad de ataque durante 3 s. A ★3 sirve a 2 aliados. Habilidad «Galleta rota» (desde ★2): al caer se desmigaja y deja 3 migas en casillas libres de alrededor; el aliado que pise una se cura un 10 %.',
@@ -229,6 +234,7 @@ const TRIOS = [
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop', 'sise', 'eiv']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron', 'willson']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
+  ['Los Condenados', '#b8323a', ['caros']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -534,7 +540,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
     if (tm === 'p') tex = activeSkinTex(type);
     else { G.aiSkin = G.aiSkin || {}; if (!(type in G.aiSkin)) { const o = [null, ...(SKINS[type] || []).filter(skinVis).map(k => k.tex)]; G.aiSkin[type] = o[Math.floor(Math.random() * o.length)]; } tex = G.aiSkin[type]; }
   }
-  if (o.cardLv) u.cardLv = o.cardLv; if (o.opp) u.opp = true; u.tex = tex; if (o.um) u.um = o.um; if (o.uc) u.uc = o.uc;   // Umbra: modo (1 = francotirador) y sombras acumuladas
+  if (o.cardLv) u.cardLv = o.cardLv; if (o.opp) u.opp = true; u.tex = tex; if (o.um) u.um = o.um; if (o.uc) u.uc = o.uc; if (o.mk) u.mKills = o.mk;   // Umbra: modo (1 = francotirador) y sombras acumuladas
   u.rig = createCharacter(type, tex); B3.scene.add(u.rig.root);
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
   if (type === 'rix') createProp('rix_colmillo', 1);   // precarga los colmillos de su súper
@@ -1117,7 +1123,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -2677,7 +2683,7 @@ async function friendlyJoin(code) {
 }
 function pvpReady() {
   G.state = 'waiting'; renderHud();
-  const list = team('p').filter(u => !u.summon).map(u => ({ t: u.type, l: u.level, c: u.hc, r: u.hr, lv: (COLLECTION[u.type] || {}).level || 1, tex: activeSkinTex(u.type), um: u.um || 0, uc: u.uc || 0 }));
+  const list = team('p').filter(u => !u.summon).map(u => ({ t: u.type, l: u.level, c: u.hc, r: u.hr, lv: (COLLECTION[u.type] || {}).level || 1, tex: activeSkinTex(u.type), um: u.um || 0, uc: u.uc || 0, mk: u.mKills || 0 }));
   NET.my = { round: G.round, list }; netSend({ t: 'ready', round: G.round, list });
   hint('Esperando a ' + (NET.oppName || 'tu amigo') + '…'); pvpTry();
 }
@@ -2685,10 +2691,10 @@ function pvpTry() {
   if (!NET.my || !NET.opp || NET.my.round !== NET.opp.round) return;
   const opp = NET.opp.list; NET.my = NET.opp = null;
   G.lastE = opp.map(o => ({ type: o.t, level: o.l, hc: COLS - 1 - o.c, hr: ROWS - 1 - o.r }));   // botón 👁: colocación del rival en esta ronda (vista desde tu lado)
-  if (NET.host) for (const o of opp) createUnit(o.t, 'e', COLS - 1 - o.c, ROWS - 1 - o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true, um: o.um, uc: o.uc });
+  if (NET.host) for (const o of opp) createUnit(o.t, 'e', COLS - 1 - o.c, ROWS - 1 - o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true, um: o.um, uc: o.uc, mk: o.mk });
   else {
     for (const u of team('p')) { u.cardLv = (COLLECTION[u.type] || {}).level || 1; u.team = 'e'; u.hc = COLS - 1 - u.hc; u.hr = ROWS - 1 - u.hr; Object.assign(u, { c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5 }); stats(u); }
-    for (const o of opp) createUnit(o.t, 'p', o.c, o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true, um: o.um, uc: o.uc });
+    for (const o of opp) createUnit(o.t, 'p', o.c, o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true, um: o.um, uc: o.uc, mk: o.mk });
     setMirror(true);
   }
   units.sort((a, b) => (a.team === b.team ? 0 : a.team === 'p' ? -1 : 1) || a.hr - b.hr || a.hc - b.hc);
@@ -2759,7 +2765,7 @@ function watchStart(rep, live) {
 function watchSetup(r) {
   for (const u of units.slice()) removeUnit(u);
   setMirror(!!r.mirror);
-  for (const o of r.units) { const u = createUnit(o.t, o.tm, o.c, o.r, o.l, { tex: o.tex, cardLv: o.cl, um: o.um, uc: o.uc }); if (o.b) { u.boss = true; stats(u); } u.maxHp = u.hp = o.hp; u.atk = o.atk; }
+  for (const o of r.units) { const u = createUnit(o.t, o.tm, o.c, o.r, o.l, { tex: o.tex, cardLv: o.cl, um: o.um, uc: o.uc, mk: o.mk }); if (o.b) { u.boss = true; stats(u); } u.maxHp = u.hp = o.hp; u.atk = o.atk; }
   G.round = r.round; G.rseed = r.seed; simRng = mulberry(r.seed); G.ownRng = false; G.speed = 1; $('#battleHud').classList.remove('frenzy');
 }
 function watchNext() {
@@ -3618,7 +3624,7 @@ function startFight() {
 }
 function beginCombat() {
   if (!simRng) { G.rseed = (Math.random() * 2147483647) | 0; simRng = mulberry(G.rseed); G.ownRng = true; }   // cada ronda con su semilla: así se puede repetir igual
-  const snap = { round: G.round, seed: G.rseed, mirror: MIRROR, units: units.filter(u => !u.summon && CHARS[u.type]).map(u => ({ t: u.type, tm: u.team, l: u.level, c: u.hc, r: u.hr, cl: u.cardLv, hp: u.maxHp, atk: u.atk, tex: u.tex || null, b: u.boss ? 1 : 0, um: u.um || 0, uc: u.uc || 0 })) };
+  const snap = { round: G.round, seed: G.rseed, mirror: MIRROR, units: units.filter(u => !u.summon && CHARS[u.type]).map(u => ({ t: u.type, tm: u.team, l: u.level, c: u.hc, r: u.hr, cl: u.cardLv, hp: u.maxHp, atk: u.atk, tex: u.tex || null, b: u.boss ? 1 : 0, um: u.um || 0, uc: u.uc || 0, mk: u.mKills || 0 })) };
   if (!G.watch) { (G.rec = G.rec || []).push(snap); if (NET.on && NET.host) specSend({ t: 'specRound', ...snap, mirror: false }); }
   return withSimRng(beginCombat0);
 }
@@ -4595,6 +4601,7 @@ function attack(u, t) {
   if (u.type === 'dollix') return dollixPunch(u, t);
   if (u.type === 'willson') return willsonPlate(u, t);
   if (u.type === 'eiv') return eivBasic(u, t);
+  if (u.type === 'caros') return carosSweep(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
@@ -4648,6 +4655,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'dollix') return dollixSuper(u, t, L);
   if (T === 'willson') return willsonCoffee(u, L);
   if (T === 'eiv') return eivSuper(u, t, L, A);
+  if (T === 'caros') return carosSuper(u, t, L);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -6093,14 +6101,39 @@ function barnyBats(u, w) {
   }
 }
 // bola de energía de sombra (umbra_bola.glb, hecha en Blender): vuela hasta el objetivo girando de cara a la cámara. Del francotirador de Umbra y de sus sombras francotiradoras
-function umbraBolt(u, t, size, onHit) {
-  const mesh = createOrb(size); B3.scene.add(mesh); const ox = u.gx, oy = u.gy, dur = Math.max(.22, Math.hypot(t.gx - ox, t.gy - oy) / 7.5); let tx = t.gx, ty = t.gy;
+/* CAROS (parca, «Los Condenados»). Básico: guadañazo en barrido a las 3 casillas de delante (cada impacto carga el súper; 9 impactos).
+   Súper: bola de fuego azul celeste (la bola de Umbra recoloreada): 50 + 50 por caído en la ronda; ★2 +10 por bajas de la víctima en la partida; ★3 +10 por bajas de Caros. */
+function carosTiles(u, t) { const dr0 = t.r - u.r, dy = dr0 ? Math.sign(dr0) : 0, dx = dy ? 0 : Math.sign(t.c - u.c); return [-1, 0, 1].map(k => ({ c: u.c + dx + (dy ? k : 0), r: u.r + dy + (dx ? k : 0) })); }
+function carosSweep(u, t) {
+  const tiles = carosTiles(u, t); sfx.slash();
+  schedule(.12, () => { if (!u.alive) return; vfx({ kind: 'slash', u, tgt: t, color: '150,110,255', dur: .24 });
+    tiles.forEach((q, i) => schedule(i * .03, () => burstAt(q.c + .5, q.r + .5, .45, i === 1 ? '#b58cff' : '#7fd8ff', 5, { glow: true, spd: 1.1, up: .6, life: .3 }))); });
+  schedule(.22, () => {
+    if (!u.alive) return; let n = 0;
+    for (const v of enemiesOf(u)) if (v.alive && tiles.some(q => { const p = cellOf(v); return q.c === p.c && q.r === p.r; })) { damage(v, basicDmg(u), u); burstAt(v.gx, v.gy, .5, '#9a7bff', 7, { glow: true, spd: 1.3 }); n++; }
+    if (n) { sfx.hit(); charge(u, n); }
+  });
+}
+function carosSuper(u, t, L) {
+  schedule(.5, () => {
+    if (!u.alive) return; let v = t && t.alive ? t : enemiesOf(u).filter(e => e.alive && !e.summon).sort((a, b) => manh(u, a) - manh(u, b))[0]; if (!v) return;
+    sfx.shoot();
+    umbraBolt(u, v, .32, () => {
+      if (!v.alive) return;
+      const dmg = 50 + 50 * (sim.deaths || 0) + (L >= 2 ? 10 * (v.mKills || 0) : 0) + (L >= 3 ? 10 * (u.mKills || 0) : 0);
+      damage(v, dmg, u, 'big'); burstAt(v.gx, v.gy, .6, '#7fd8ff', 22, { glow: true, spd: 2.2, up: 1.8 }); burstAt(v.gx, v.gy, .6, '#ffffff', 8, { glow: true, spd: 1.4, up: 1.2 });
+      shake = Math.max(shake, 5); sfx.boom();
+    }, 'celeste');
+  });
+}
+function umbraBolt(u, t, size, onHit, tint = null) {
+  const mesh = createOrb(size, tint); B3.scene.add(mesh); const ox = u.gx, oy = u.gy, dur = Math.max(.22, Math.hypot(t.gx - ox, t.gy - oy) / 7.5); let tx = t.gx, ty = t.gy;
   sim.proj.push({ free: true, quiet: true, kind: 'umbrabola', mesh, color: '#5b4aff', size: .06, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .6, p: 0,
     upd(p, dt) {
       p.p += dt / dur; const k = Math.min(1, p.p); if (t.alive) { tx = t.gx; ty = t.gy; }
       p.x = ox + (tx - ox) * k; p.y = oy + (ty - oy) * k; p.h = .6 + .15 * k + Math.sin(Math.PI * k) * .1;
       mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.quaternion.copy(B3.camera.quaternion); mesh.rotateX(Math.sin(sim.t * 5) * .25); mesh.userData.tick(sim.t);
-      if (Math.random() < .5) burstAt(p.x, p.y, p.h, '#6a5cff', 1, { spd: .15, up: .1, life: .3, size: .05, g: 0, glow: true });
+      if (Math.random() < .5) burstAt(p.x, p.y, p.h, tint ? '#7fd8ff' : '#6a5cff', 1, { spd: .15, up: .1, life: .3, size: .05, g: 0, glow: true });
       if (p.p >= 1) { p.done = true; dropMesh(p); onHit(); }
     } });
 }
@@ -6459,7 +6492,7 @@ function damage(t, amt, source, kind = '') {
   if (t.type === 'sise' && !t.molted && t.hp > 0 && t.hp < t.maxHp * .3) siseMolt(t);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) so.kills++; if (source.team === myTm()) missionEvent('dmg', amt); }
   t.flash = .12; if (SET.dmgNums !== false) floatText(t, '-' + amt, kind || (t.team === 'p' ? 'e' : ''));
-  if (t.hp <= 0) { if (source && source.type === 'batisko' && source.team !== t.team && !t.summon) batiskoSample(source); die(t); }
+  if (t.hp <= 0) { if (source && source.team !== t.team && !t.summon) source.mKills = (source.mKills || 0) + 1; if (source && source.type === 'batisko' && source.team !== t.team && !t.summon) batiskoSample(source); die(t); }
 }
 function die(t) {
   t.alive = false; t.hp = 0; t.dying = .0001;
@@ -6467,6 +6500,7 @@ function die(t) {
   if (t.type === 'dollix' && t.level >= 2 && !t.summon && G.state === 'fight') dollixBreak(t);
   if (t.type === 'willson' && t.level >= 2 && !t.summon && G.state === 'fight') willsonCrumbs(t);
   if (!t.summon && G.state === 'fight' && t.team !== myTm()) missionEvent('kill', 1);
+  if (!t.summon && G.state === 'fight') sim.deaths = (sim.deaths || 0) + 1;   // caídos de la ronda (súper de Caros)
   if (occ.get(t.occKey) === t) occ.delete(t.occKey);
   if (t.usrc && t.usrc.alive && t.usrc.level >= 3) { t.usrc.ubonus = (t.usrc.ubonus || 0) + 30; floatText(t.usrc, '+30', 'sup'); }
   burstAt(t.gx, t.gy, .5, '#ffffff', 16, { spd: 2, up: 2.2, size: .09 });
