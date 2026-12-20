@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220g';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220g';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220h';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3291,8 +3291,8 @@ function openMissions() {
   const draw = () => {
     const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, nx = new Date(d); nx.setHours(0, 0, 0, 0); nx.setDate(nx.getDate() + 7 - ((nx.getDay() + 6) % 7)); const wm = nx - d;
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Misiones</h2>` +
-      `<div class="mishead"><h3 class="o">Diarias</h3><span>Nuevas en ${Math.floor(m / 36e5)} h ${Math.floor(m / 6e4) % 60} min</span></div>` + missions().map((x, i) => row(x, i, misDef(x), misTxt(x), false)).join('') +
-      `<div class="mishead"><h3 class="o">Semanales</h3><span>Nuevas en ${Math.floor(wm / 864e5)} d ${Math.floor(wm / 36e5) % 24} h</span></div>` + weekMissions().map((x, i) => row(x, i, wDef(x), wDef(x).txt, true)).join('') + (() => { const M = megaGet(), k = Math.min(1, M.n / MEGA.goal); return `<div class="misrow mega${M.got ? ' got' : ''}"><div class="mistx"><b>${MEGA.txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${M.n} / ${MEGA.goal} · Premio: ${MEGA.coins} <img class="pcoin" src="assets/moneda.webp" alt=""> + cofre mínimo azul</small></div>` + (M.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-mega="1"${k >= 1 ? '' : ' disabled'}>Reclamar</button>`) + '</div>'; })() + '</div>';
+      `<div class="mishead"><h3 class="o">Diarias</h3><span>Nuevas en ${Math.floor(m / 36e5)} h ${Math.floor(m / 6e4) % 60} min</span></div>` + (missions().map((x, i) => x.got ? '' : row(x, i, misDef(x), misTxt(x), false)).join('') || '<p class="misdone">¡Todas hechas! Vuelve mañana</p>') +
+      `<div class="mishead"><h3 class="o">Semanales</h3><span>Nuevas en ${Math.floor(wm / 864e5)} d ${Math.floor(wm / 36e5) % 24} h</span></div>` + weekMissions().map((x, i) => x.got ? '' : row(x, i, wDef(x), wDef(x).txt, true)).join('') + (() => { const M = megaGet(), k = Math.min(1, M.n / MEGA.goal); if (M.got) return weekMissions().every(x => x.got) ? '<p class="misdone">¡Todas hechas! Nuevas el lunes</p>' : ''; return `<div class="misrow mega${M.got ? ' got' : ''}"><div class="mistx"><b>${MEGA.txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${M.n} / ${MEGA.goal} · Premio: ${MEGA.coins} <img class="pcoin" src="assets/moneda.webp" alt=""> + cofre mínimo azul</small></div>` + (M.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-mega="1"${k >= 1 ? '' : ' disabled'}>Reclamar</button>`) + '</div>'; })() + '</div>';
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
     el.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const x = missions()[+b.dataset.i]; if (x.got || x.n < misDef(x).goal) return; x.got = true; PROG.coins += MISSION_COINS; passXp(PASS_XP.mis); saveProg(); renderWallet(); sfx.merge(); renderMisBadge(); draw(); });
     el.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => { const x = weekMissions()[+b.dataset.w]; if (x.got || x.n < wDef(x).goal) return; x.got = true; passXp(PASS_XP.wmis); PROG.coins += WEEK_COINS; saveProg(); renderWallet(); sfx.merge(); renderMisBadge(); draw(); });
