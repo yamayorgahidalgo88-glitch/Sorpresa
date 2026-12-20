@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261219j';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261219j';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261219j';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -711,7 +711,7 @@ const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name
 const MODO_DULCE = false;
 const SKINS = {
   dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true }],
-  glop: [{ id: 'dulce', name: 'Blob Dulce', rarity: 'epica', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston' }],
+  glop: [{ id: 'dulce', name: 'Blob Dulce', rarity: 'epica', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston', sombra: 'rosa' }],
   rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp' }],
 };
 // TUTORIAL DESACTIVADO (19-12-2026, lo pidió el usuario; se volverá a meter): todo su código sigue igual. Para reactivarlo: TUT_ON = true
@@ -764,7 +764,13 @@ const skinVis = k => !k.dulce || MODO_DULCE;   // a la venta / la IA puede lleva
 const skinTry = k => skinVis(k) || isDevAcc();   // se puede ver y usar en la ficha
 const skinOf = (t, id) => (SKINS[t] || []).find(k => k.id === id) || null;
 const ownsSkin = (t, id) => !id || PROG.skins.includes(t + ':' + id);
-const activeSkinTex = t => { const k = skinOf(t, PROG.skinOn[t]); return k && skinTry(k) && ownsSkin(t, k.id) ? k.tex : null; };
+const activeSkin = t => { const k = skinOf(t, PROG.skinOn[t]); return k && skinTry(k) && ownsSkin(t, k.id) ? k : null; };
+const activeSkinTex = t => { const k = activeSkin(t); return k ? k.tex : null; };
+// cartas con skin: foto de la skin, etiqueta «SKIN» y su nombre encima del del personaje
+const unitSkin = u => u && u.tex ? (SKINS[u.type] || []).find(k => k.tex === u.tex) || null : null;
+const skinImg = (t, v, k) => k && k.pose ? k.pose : src(t, v);
+const skinTag = k => k ? `<div class="sktag o" style="--rc:${(RARITY[k.rarity] || {}).color || '#a24cff'}">SKIN</div>` : '';
+const skinNm = k => k ? `<div class="sknm o">${k.name}</div>` : '';
 const owns = t => !!COLLECTION[t];
 function toFrags() { for (const t in COLLECTION) { const c = COLLECTION[t]; if (c && c.level >= MAX_LEVEL && c.cards > 0) { PROG.frag = (PROG.frag || 0) + c.cards; c.cards = 0; } } }   // cartas de personajes a nivel 10 → fragmentos
 function saveProg() { toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); if (PROG.mail) cloudQueue(); }
@@ -928,7 +934,8 @@ let editDeck = 0, swapT = null;
 function miniCard(t, extra = '') {
   const ch = CHARS[t], c = COLLECTION[t];
   const nx = c && LEVEL_COST[c.level + 1], canUp = nx && c.cards >= nx.cards && PROG.coins >= nx.coins;   // borde verde: se puede subir de nivel
-  return `<div class="dcard${c ? '' : ' locked'}${canUp ? ' canup' : ''}" data-t="${t}" style="--fam:${ch.color};--trio:${trioC(t)}"><img src="${src(t, 'pose')}" alt=""><div class="dcost">${ch.cost}</div>${c ? `<div class="dlv">Nv.${c.level}</div>` : '<div class="dlock">🔒</div>'}<div class="band"><div class="nm">${ch.name}</div></div>${extra}</div>`;
+  const k = c ? activeSkin(t) : null;
+  return `<div class="dcard${c ? '' : ' locked'}${canUp ? ' canup' : ''}${k ? ' skinned' : ''}" data-t="${t}" style="--fam:${ch.color};--trio:${trioC(t)}"><img src="${skinImg(t, 'pose', k)}" alt=""><div class="dcost">${ch.cost}</div>${c ? `<div class="dlv">Nv.${c.level}</div>` : '<div class="dlock">🔒</div>'}${skinTag(k)}<div class="band">${skinNm(k)}<div class="nm">${ch.name}</div></div>${extra}</div>`;
 }
 function slotsHtml(deck) {
   return Array.from({ length: DECK_MAX }, (_, i) => deck[i] ? miniCard(deck[i]) : '<div class="dslot"><span>+</span></div>').join('');
@@ -2249,7 +2256,8 @@ function renderShop(fresh = false) {
     const price = priceFor(t, ex);
     el.className = 'card' + (G.elixir.p < price ? ' poor' : '') + (fresh ? ' fresh' : '');
     el.style.setProperty('--fam', d.color); el.style.setProperty('--trio', trioC(t));
-    el.innerHTML = `<img src="${src(t, 'front')}" alt=""><div class="cost">${price}</div>${ex ? `<div class="up">★${ex.level + 1}</div>` : ''}<div class="band"><div class="nm">${d.name}</div></div>`;
+    const k = activeSkin(t); if (k) el.className += ' skinned';
+    el.innerHTML = `<img src="${skinImg(t, 'front', k)}" alt=""><div class="cost">${price}</div>${ex ? `<div class="up">★${ex.level + 1}</div>` : ''}${skinTag(k)}<div class="band">${skinNm(k)}<div class="nm">${d.name}</div></div>`;
   });
 }
 function renderHud() {
@@ -2351,7 +2359,8 @@ function openInfo(type, u = null, lvOver = 0) {
   const d = CHARS[type], lvl = u ? u.level : lvOver || 1, m = LVL_MULT[lvl];
   const cl = Math.round(u ? (u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv) ?? 1) : (COLLECTION[type] || {}).level || 0);   // nivel de carta (1-10): así se ve lo fuerte que es el rival
   const oAtk = u ? u.atk : atkAt(type, lvl, cardMult(cl || 1)), oAs = u ? +(u.baseAs ?? u.as).toFixed(2) : +(d.as * PACE).toFixed(2);
-  let html = `<div class="ihead">${cl ? `<div class="icardlv"><small>Nivel</small><b class="o">${cl}</b></div>` : ''}<img src="${src(type, 'front')}" alt=""><div>
+  const ik = u ? unitSkin(u) : activeSkin(type);
+  let html = `<div class="ihead">${cl ? `<div class="icardlv"><small>Nivel</small><b class="o">${cl}</b></div>` : ''}<span class="iimg">${skinTag(ik)}<img src="${skinImg(type, 'front', ik)}" alt=""></span><div>
     <div class="iname">${d.name}</div>
     <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span></div>
     <div class="istars">${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div></div></div>`
@@ -2396,7 +2405,7 @@ addEventListener('pointermove', e => {
   if (!drag) return;
   if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 8) {
     drag.moved = true;
-    if (drag.kind === 'card') { const g = $('#ghost'); g.src = src(G.shop[drag.i], 'front'); g.style.display = 'block'; }
+    if (drag.kind === 'card') { const g = $('#ghost'); g.src = skinImg(G.shop[drag.i], 'front', activeSkin(G.shop[drag.i])); g.style.display = 'block'; }
     else drag.u.dragging = true;
   }
   if (!drag.moved) return;
@@ -5170,9 +5179,9 @@ function glopShadow(dead) {
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
     Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
-    d.summon = true; d.ghost = true; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
+    d.summon = true; d.ghost = true; d.pink = (unitSkin(src) || {}).sombra === 'rosa'; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
-    floatText(d, '¡Sombra!', 'sup'); vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '130,110,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .5, '#6f6a80', 18, { spd: 2, up: 2 });
+    floatText(d, '¡Sombra!', 'sup'); vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: d.pink ? '255,184,220' : '130,110,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .5, d.pink ? '#ffb8dc' : '#6f6a80', 18, { spd: 2, up: 2 });
   });
 }
 // tiñe de gris un personaje (la sombra): sin color, un poco azulado. El modelo carga aparte: se repite hasta que tiene mallas
@@ -5182,8 +5191,9 @@ function greyRig(u) {
     if (!o.material) return; n++;
     for (const m of [].concat(o.material)) {
       if (m.userData.grey) continue; m.userData.grey = 1;
-      m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = vec3(dot(diffuseColor.rgb, vec3(.3, .59, .11))) * vec3(.78, .78, .88);'); };
-      m.customProgramCacheKey = () => 'grey'; m.needsUpdate = true;
+      const tint = u.pink ? 'min(vec3(1.), vec3(1., .6, .78) * (.55 + .5 * l))' : 'vec3(l) * vec3(.78, .78, .88)';   // skin Blob Dulce: sombras rosa muy clarito
+      m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  float l = dot(diffuseColor.rgb, vec3(.3, .59, .11));\n  diffuseColor.rgb = ' + tint + ';'); };
+      m.customProgramCacheKey = () => u.pink ? 'pinkghost' : 'grey'; m.needsUpdate = true;
     }
   });
   return n;
