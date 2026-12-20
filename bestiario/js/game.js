@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220c';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220d';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2967,6 +2967,13 @@ function passFly(from, src, toCoins) {   // el premio sale volando (a las moneda
     sp.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d}px),calc(-50% + ${Math.sin(ang) * d}px)) scale(.2)`, opacity: 0 }], { duration: 500 + Math.random() * 300, easing: 'ease-out' }).onfinish = () => sp.remove();
   }
 }
+// dibujos del pase (corona, reloj de arena, flecha, check, candado y estrella)
+const PS_CROWN = '<svg class="pscrown" viewBox="0 0 64 52"><path d="M6 18l14 12 12-22 12 22 14-12-5 30H11z" fill="#ffc531" stroke="#a35a00" stroke-width="3" stroke-linejoin="round"/><path d="M11 40h42l-1 8H12z" fill="#f19a12"/><path d="M32 22l6 9-6 9-6-9z" fill="#8b4bff" stroke="#4a1f9a" stroke-width="2"/><circle cx="6" cy="17" r="4" fill="#ffe27a" stroke="#a35a00" stroke-width="2"/><circle cx="58" cy="17" r="4" fill="#ffe27a" stroke="#a35a00" stroke-width="2"/><circle cx="32" cy="7" r="4" fill="#ffe27a" stroke="#a35a00" stroke-width="2"/></svg>';
+const PS_GLASS = '<svg class="psglass" viewBox="0 0 24 32"><path d="M3 2h18M3 30h18" stroke="#ffc531" stroke-width="3.5" stroke-linecap="round"/><path d="M5 4c0 8 6 9 6 12s-6 4-6 12h14c0-8-6-9-6-12s6-4 6-12z" fill="#fff3c9" stroke="#e8a21a" stroke-width="2"/><path d="M8 26c1-4 3-5 4-6 1 1 3 2 4 6z" fill="#ffb21a"/><path d="M8 8h8c-1 3-3 4-4 5-1-1-3-2-4-5z" fill="#ffb21a"/></svg>';
+const PS_CHEV = '<svg class="pschev" viewBox="0 0 20 28"><path d="M5 4l10 10-10 10" fill="none" stroke="#5a2e00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 4l10 10-10 10" fill="none" stroke="#ffc531" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PS_CHECK = '<svg class="psst" viewBox="0 0 40 32"><path d="M6 17l9 9L34 6" fill="none" stroke="#5a3aa0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17l9 9L34 6" fill="none" stroke="#e9ddff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PS_LOCK = '<svg class="psst lk" viewBox="0 0 24 28"><path d="M6 12V8a6 6 0 0112 0v4" fill="none" stroke="#2a1450" stroke-width="5"/><path d="M6 12V8a6 6 0 0112 0v4" fill="none" stroke="#cfc4e6" stroke-width="2.6"/><rect x="2.5" y="11" width="19" height="15" rx="4" fill="#ffc531" stroke="#2a1450" stroke-width="2.2"/><circle cx="12" cy="18" r="2.4" fill="#7a4a00"/></svg>';
+const PS_STAR = '<svg class="psstar" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#c07bff" stroke="#5a1fa0" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 function openPass() {
   seasonCheck(); sfx.click(); const el = document.createElement('div'); el.className = 'overlay misbox passbox';
   const P = passGet(); let shown = P.seenXp == null ? P.xp : Math.min(P.seenXp, P.xp); const gain = P.xp - shown; P.seenXp = P.xp; saveProg();
@@ -2976,20 +2983,22 @@ function openPass() {
     const st = n => P.f.includes(n) ? 'got' : n <= L ? 'can' : 'lock';
     const node = n => { const r = passFree(n), s = st(n), hito = n % 10 === 0;
       return `<div class="psnode ${s}${hito ? ' hito' : ''}${n <= L ? ' on' : ''}" data-n="${n}">${n > 1 ? `<i class="psroad${n <= L ? ' on' : ''}"></i>` : ''}
-        <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><img class="psico" src="${passIcon(r)}" alt="">${s === 'got' ? '<img class="psst" src="assets/pase/check.webp" alt="">' : s === 'lock' ? '<img class="psst" src="assets/pase/candado.webp" alt="">' : ''}</button>
+        <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' box' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button>
         <span class="pscap o">${passCap(r)}</span><b class="psn">${n}</b></div>`; };
     const nCan = Array.from({ length: L }, (_, i) => i + 1).filter(n => !P.f.includes(n)).length, fin = passFree(PASS_LV), sFin = st(PASS_LV);
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button>
-      <div class="psban"><h2 class="o">Pase de temporada</h2></div>
-      <div class="pstop"><div class="pslv"><img src="assets/pase/nodo_hito.webp" alt=""><b class="o" id="psLv">${Math.floor(shown / PASS_STEP)}</b></div>
-        <div class="psxp"><div class="psbar"><i id="psFill"></i></div><small class="o" id="psTxt"></small>${gain > 0 ? `<span class="psgain o">+${gain} XP</span>` : ''}</div>
-        <div class="pstime o${left <= 3 ? ' red' : ''}"><img src="assets/pase/reloj.webp" alt="">${left} día${left === 1 ? '' : 's'}</div></div>
-      <div class="pswrap"><button class="psarr l" aria-label="Anteriores"><img src="assets/pase/flecha.webp" alt=""><small class="o"></small></button>
+      <div class="psban">${PS_CROWN}<h2 class="o">Pase de temporada</h2><button class="psinfo o" aria-label="Cómo funciona">i</button></div>
+      <div class="pstop"><div class="pslv">${PS_CROWN}<span class="pslvhex"></span><b class="o" id="psLv">${Math.floor(shown / PASS_STEP)}</b></div>
+        <div class="psxp"><small class="o" id="psTxt"></small><div class="psbar"><i id="psFill"></i></div>${gain > 0 ? `<span class="psgain o">+${gain} XP</span>` : ''}</div>
+        <div class="pstime o${left <= 3 ? ' red' : ''}">${PS_GLASS}${left} día${left === 1 ? '' : 's'}</div></div>
+      <div class="pswrap"><button class="psarr l" aria-label="Anteriores">${PS_CHEV}<small class="o"></small></button>
         <div class="pstrack">${Array.from({ length: PASS_LV }, (_, i) => node(i + 1)).join('')}</div>
-        <button class="psarr r" aria-label="Siguientes"><img src="assets/pase/flecha.webp" alt=""><small class="o"></small></button>
-        <div class="psfin ${sFin}" title="Premio final"><small class="o">Premio final</small><div class="psped"><img class="psico" src="${passIcon(fin)}" alt=""><img class="pspedb" src="assets/pase/pedestal.webp" alt=""></div><b class="o">Nv. ${PASS_LV}</b></div></div>
+        <button class="psarr r" aria-label="Siguientes">${PS_CHEV}<small class="o"></small></button>
+        <div class="psfin ${sFin}" title="Premio final"><small class="o">Premio final</small><div class="psped"><i class="psrays"></i><img class="psico" src="${passIcon(fin)}" alt=""></div><b class="o">Nv. ${PASS_LV}</b></div></div>
       ${nCan >= 2 ? `<button class="btn gold psall">Cobrar todo (${nCan})</button>` : ''}
-      <p class="lgsub">XP: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis}, semanal +${PASS_XP.wmis} · Si lo completas: ${passSum(passFree)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passFree)} cofres</p></div>`;
+      <p class="psfoot">${PS_STAR}<span>XP: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis}, semanal +${PASS_XP.wmis} · Si lo completas: ${passSum(passFree)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passFree)} cofres</span></p>
+      <i class="psbot">${PS_CROWN}</i></div>`;
+    el.querySelector('.psinfo').onclick = () => { sfx.click(); lobbyWarn(`Pase de temporada<small>Gana XP jugando: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis} y semanal +${PASS_XP.wmis}. Cada ${PASS_STEP} XP subes un nivel y desbloqueas su premio (monedas o un cofre). Toca un premio brillante para cobrarlo. El pase se reinicia cada temporada.</small>`); };
     el.querySelector('.mdx').onclick = () => el.remove();
     const tr = el.querySelector('.pstrack'), arrL = el.querySelector('.psarr.l'), arrR = el.querySelector('.psarr.r');
     const goN = (n, smooth) => { const d = tr.querySelector(`.psnode[data-n="${n}"]`); if (d) tr.scrollTo({ left: d.offsetLeft - tr.firstElementChild.offsetLeft - tr.clientWidth / 2 + d.offsetWidth / 2, behavior: smooth ? 'smooth' : 'auto' }); };   // offsetLeft cuenta desde .pswrap (incluye la flecha): se resta el inicio de la pista

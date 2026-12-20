@@ -1119,46 +1119,69 @@ body.watching #panel{display:none}
 .lgic{font-size:30px}.lgrow small{display:block;font-size:12px;opacity:.85}
 .passbox .mdbox,.lgbox .mdbox{max-height:90vh;overflow:auto}
 .passbox .mdbox{width:min(96vw,460px);max-width:460px;padding:14px 8px;background:radial-gradient(120% 70% at 50% 0%,#5a2a9a,#2a0f4f 70%);gap:8px}
-.psban{margin:-4px 26px 0;height:64px;background:url(../assets/pase/banner.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center}
-.psban h2{margin:0;font-size:24px}
-.pstop{display:flex;align-items:center;gap:8px}
-.pslv{position:relative;width:52px;height:52px;flex:none}.pslv img{width:100%;height:100%;object-fit:contain}
-.pslv b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;padding-top:4px}
-.psxp{flex:1;position:relative;display:flex;flex-direction:column;gap:2px}
-.psbar{height:16px;border-radius:9px;background:#1a0833;overflow:hidden;border:3px solid var(--ink);box-shadow:inset 0 2px 0 rgba(0,0,0,.4)}
-.psbar i{display:block;height:100%;width:0;background:linear-gradient(#c8ff5a,#5fd11c);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
-.psxp small{font-size:12px;opacity:.9}
-.psgain{position:absolute;right:0;top:-20px;font-size:14px;color:#c8ff5a;animation:psgain 2.4s ease-out forwards}
-@keyframes psgain{0%{transform:translateY(8px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
-.pstime{display:flex;align-items:center;gap:3px;font-size:13px;background:rgba(0,0,0,.35);border:2px solid var(--ink);border-radius:12px;padding:3px 8px 3px 4px;flex:none}
-.pstime img{height:24px}.pstime.red{background:#c4202f;animation:pulse 1.2s ease-in-out infinite}
-.pswrap{position:relative;display:grid;grid-template-columns:26px 1fr 26px 78px;align-items:center;gap:4px;background:rgba(0,0,0,.25);border:3px solid var(--ink);border-radius:18px;padding:6px 4px}
-.pstrack{display:flex;overflow-x:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;scroll-snap-type:x proximity;scrollbar-width:none;padding:14px 0 4px}.pstrack::-webkit-scrollbar{display:none}
-.psnode{position:relative;flex:0 0 64px;display:flex;flex-direction:column;align-items:center;gap:2px;scroll-snap-align:center}
-.psroad{position:absolute;top:21px;left:-50%;width:100%;height:16px;background:url(../assets/pase/camino_off.webp) 0 50%/auto 100% repeat-x;z-index:0}
-.psroad.on{background-image:url(../assets/pase/camino_on.webp);filter:drop-shadow(0 0 4px #9dff3a)}
-.psmed{position:relative;z-index:1;width:58px;height:58px;border:0;padding:0;background:url(../assets/pase/nodo.webp) center/contain no-repeat;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.psnode.hito .psmed{width:68px;height:68px;margin-top:-5px;margin-bottom:-5px;background-image:url(../assets/pase/nodo_hito.webp)}
-.psico{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
-.psst{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;object-fit:contain}
-.psnode.lock .psico{filter:grayscale(.85) brightness(.6)}.psnode.lock .psmed{filter:saturate(.5) brightness(.8);cursor:default}
-.psnode.got .psmed{opacity:.55;cursor:default}.psnode.got .psst{width:34px;height:34px;right:-4px;opacity:1}
-.psnode.can .psmed{animation:psbob 1s ease-in-out infinite;filter:drop-shadow(0 0 10px #c8ff5a) drop-shadow(0 0 4px #fff)}
-@keyframes psbob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.06)}}
-.pscap{font-size:11px;z-index:1;white-space:nowrap}
-.psn{font:400 13px 'Lilita One',system-ui;color:#fff;text-shadow:0 1px 0 #000;min-width:26px;text-align:center;border-radius:9px;border:2px solid var(--ink);background:#3a1868;padding:0 5px;z-index:1}
-.psnode.on .psn{background:linear-gradient(#c8ff5a,#5fd11c);color:#1b3005;text-shadow:none}
-.psnode.hito .psn{background:linear-gradient(#ffe37a,#ffae1c);color:#4a2400;text-shadow:none}
-.psarr{position:relative;z-index:3;width:26px;height:40px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
-.psarr img{width:100%;height:100%;object-fit:contain}.psarr small{position:absolute;left:-4px;right:-4px;bottom:-16px;font-size:12px;text-align:center}
-.psarr.l img{transform:scaleX(-1)}
+/* ===== PASE DE TEMPORADA (diseño morado y dorado) ===== */
+.passbox .mdbox{background:linear-gradient(#4a2390,#2f1468 60%,#2a1160);border:3px solid #1a0838;border-radius:24px;box-shadow:inset 0 0 0 3px #6c3fc4,0 -4px 0 #ffb21a inset,0 8px 0 rgba(0,0,0,.4);padding:12px 10px 20px;overflow:visible}
+.passbox .mdx{top:-10px;right:-8px;z-index:6}
+.pscrown{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.psban{position:relative;margin:4px 0 2px;height:56px;display:flex;align-items:center;justify-content:center;background:linear-gradient(#9a5cf2,#6f34d6);border:3px solid #ffb21a;border-radius:14px;box-shadow:inset 0 3px 0 rgba(255,255,255,.25),inset 0 -4px 0 rgba(0,0,0,.2),0 4px 0 #1a0838}
+.psban::before,.psban::after{content:'';position:absolute;top:12px;width:18px;height:40px;background:#5a26b0;border:3px solid #ffb21a;z-index:-1}
+.psban::before{left:-14px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}.psban::after{right:-14px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
+.psban>.pscrown{position:absolute;left:-6px;top:-22px;width:62px;transform:rotate(-12deg)}
+.psban h2{margin:0 34px 0 44px;font-size:clamp(19px,5.6vw,25px);white-space:nowrap}
+.psinfo{position:absolute;right:8px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:9px;border:3px solid #7a3d00;background:linear-gradient(#ffe066,#ffb21a);color:#3a1d00;font:400 22px 'Lilita One',system-ui;-webkit-text-stroke:0;padding:0;display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 3px 0 #1a0838;cursor:pointer}
+.psinfo:active{transform:scale(.92)}
+.pstop{display:flex;align-items:center;gap:10px;padding:6px 6px 4px;background:rgba(20,6,50,.35);border-radius:16px}
+.pslv{position:relative;width:62px;height:66px;flex:none}
+.pslv>.pscrown{position:absolute;left:12px;top:-8px;width:38px;z-index:2}
+.pslvhex{position:absolute;left:4px;right:4px;top:12px;bottom:0;clip-path:polygon(50% 0,100% 24%,100% 70%,50% 100%,0 70%,0 24%);background:#ffb21a}
+.pslvhex::before{content:'';position:absolute;inset:4px;clip-path:inherit;background:linear-gradient(#6d3fd0,#3a1a8a)}
+.pslv b{position:absolute;left:0;right:0;top:12px;bottom:0;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:1}
+.psxp{flex:1;position:relative;display:flex;flex-direction:column;gap:3px;min-width:0}
+.psxp small{font-size:16px}
+.psbar{height:18px;border-radius:10px;background:#1a0838;overflow:hidden;border:3px solid #120528;box-shadow:inset 0 2px 0 rgba(0,0,0,.4)}
+.psbar i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(#ffd84a,#ffae1c);box-shadow:inset 0 3px 0 rgba(255,255,255,.4)}
+.psgain{position:absolute;right:0;top:-6px;font-size:14px;color:#ffd84a;animation:psgain 2.4s ease-out forwards}
+.pstime{display:flex;align-items:center;gap:4px;font-size:15px;background:#21094a;border:2px solid #120528;border-radius:12px;padding:6px 9px 6px 6px;flex:none}
+.psglass{width:16px;height:22px}.pstime.red{background:#c4202f;animation:pulse 1.2s ease-in-out infinite}
+.pswrap{position:relative;display:grid;grid-template-columns:26px 1fr 26px 72px;align-items:center;gap:4px;background:#1f0a45;border:3px solid #150533;border-radius:18px;padding:8px 6px;box-shadow:inset 0 3px 8px rgba(0,0,0,.4)}
+.pstrack{display:flex;overflow-x:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;scroll-snap-type:x proximity;scrollbar-width:none;padding:10px 0 4px}.pstrack::-webkit-scrollbar{display:none}
+.pstrack img{-webkit-user-drag:none;pointer-events:none}
+.psnode{position:relative;flex:0 0 56px;display:flex;flex-direction:column;align-items:center;gap:3px;scroll-snap-align:center}
+.psroad{position:absolute;top:24px;left:-50%;width:100%;height:12px;background:#3a1a78;border-top:2px solid #150533;border-bottom:2px solid #150533;z-index:0}
+.psroad.on{background:linear-gradient(#ffd84a,#f0a01a)}
+.psmed{position:relative;z-index:1;width:48px;height:54px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pshex{position:absolute;inset:0;clip-path:polygon(50% 0,100% 23%,100% 77%,50% 100%,0 77%,0 23%);background:#8a5ae6}
+.pshex::before{content:'';position:absolute;inset:3px;clip-path:inherit;background:linear-gradient(160deg,#a173f2,#6b3fcf 55%,#5631b0)}
+.psico{position:relative;width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+.psico.box{width:30px;height:35px}
+.psst{position:absolute;left:50%;top:50%;width:30px;height:25px;transform:translate(-50%,-50%);z-index:2}
+.psst.lk{width:20px;height:24px;left:auto;top:auto;right:-2px;bottom:-2px;transform:none}
+.psnode.lock .pshex{background:#3e2478}.psnode.lock .pshex::before{background:linear-gradient(160deg,#4a2d8a,#2e1763)}
+.psnode.lock .psico{filter:grayscale(.7) brightness(.6)}.psnode.lock .psmed{cursor:default}
+.psnode.got .psico{opacity:.35;filter:grayscale(.5)}.psnode.got .psmed{cursor:default}
+.psnode.can .pshex{background:#ffd84a}.psnode.can .psmed{animation:psbob 1s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd84a)}
+.psnode.hito .psmed{width:54px;height:60px;margin:-3px 0}
+.psnode.hito .pshex{background:#ffb21a}
+.pscap{font-size:12px;z-index:1;white-space:nowrap}
+.psn{font:400 14px 'Lilita One',system-ui;min-width:30px;text-align:center;border-radius:11px;border:2px solid #150533;background:#3a1a78;color:#cdbdf0;padding:0 7px;z-index:1}
+.psnode.on .psn{background:linear-gradient(#ffe066,#ffb21a);color:#3a1d00}
+.psarr{position:relative;z-index:3;width:26px;height:46px;border:2px solid #150533;border-radius:10px;background:#2c0f5e;padding:0;cursor:pointer;display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}
+.pschev{width:14px;height:20px}.psarr.l .pschev{transform:scaleX(-1)}
+.psarr small{position:absolute;left:-4px;right:-4px;bottom:-18px;font-size:12px;text-align:center}
 .psarr:active{transform:scale(.9)}
-.psfin{display:flex;flex-direction:column;align-items:center;gap:0;border-left:3px dashed rgba(255,255,255,.18);padding-left:4px;cursor:pointer}
-.psfin small{font-size:11px;color:#ffd84a}.psfin b{font-size:13px}
-.psped{position:relative;width:78px;height:80px}
-.pspedb{position:absolute;left:0;bottom:0;width:100%}
-.psfin .psico{position:absolute;left:50%;top:2px;width:50px;height:50px;margin-left:-25px;z-index:1;animation:psfloat 2.2s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd84a)}
-.psfin.got .psico{filter:grayscale(.6);animation:none}
+.psfin{display:flex;flex-direction:column;align-items:center;gap:2px;border-left:3px dashed rgba(170,130,255,.45);padding-left:5px;cursor:pointer}
+.psfin small{font-size:11px;color:#3a1d00;background:linear-gradient(#ffe066,#ffb21a);border:2px solid #7a3d00;border-radius:8px;padding:1px 6px;-webkit-text-stroke:0;white-space:nowrap}
+.psfin b{font-size:13px;background:#21094a;border:2px solid #120528;border-radius:10px;padding:1px 8px}
+.psped{position:relative;width:66px;height:66px;display:grid;place-items:center}
+.psrays{position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,74,.75),rgba(255,178,26,.25) 45%,transparent 68%),repeating-conic-gradient(from 0deg,rgba(255,216,74,.55) 0 10deg,transparent 10deg 30deg);-webkit-mask:radial-gradient(circle,#000 40%,transparent 70%);mask:radial-gradient(circle,#000 40%,transparent 70%);animation:psspin 9s linear infinite}
+.psfin .psico{position:relative;width:46px;height:50px;z-index:1;animation:psfloat 2.2s ease-in-out infinite;filter:drop-shadow(0 0 8px #ffd84a)}
+.psfin.got .psico{filter:grayscale(.6);animation:none}.psfin.got .psrays{display:none}
+@keyframes psspin{to{transform:rotate(360deg)}}
+.psfoot{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:8px 10px;background:#21094a;border:2px solid #120528;border-radius:14px;font-size:13px;text-align:center;line-height:1.35}
+.psstar{width:24px;height:24px;flex:none}
+.psbot{position:absolute;left:50%;bottom:-16px;width:40px;margin-left:-20px;z-index:2}
+@keyframes psgain{0%{transform:translateY(8px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes psbob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.06)}}
 @keyframes psfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .psall{align-self:center;animation:pulse 1.3s ease-in-out infinite}
 .psfly{position:fixed;z-index:9999;pointer-events:none;filter:drop-shadow(0 0 12px #c8ff5a)}
