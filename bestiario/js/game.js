@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220n';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220n';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220n';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220o';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220o';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220o';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -180,6 +180,11 @@ const CHARS = {
     abilName: 'Puerta del infierno', desc: 'Súper (se carga con 6 básicos): golpea el suelo con el cetro y abre una grieta de fuego de 3×3 casillas donde haya más rivales: 80 de daño y luego quema 15 por segundo durante 3 s; los rivales dentro van más lentos. Habilidad «Los porteadores» (★2): al bajar del 40 % de vida, los 4 esqueletos que llevan su trono lo sueltan y salen a luchar desde su esquina (120 de vida y 16 de daño cada uno) hasta que acaba la ronda; Báltor se queda quieto en el trono pero sigue atacando. Habilidad «Rey de los condenados» (★3): cada aliado que cae en la ronda le da +10 % de daño y un escudo del 10 % de su vida (máximo 3).',
     lv: ['Desbloquea el súper: Puerta del infierno.', 'Los porteadores: al bajar del 40 % de vida, los 4 esqueletos sueltan el trono y luchan (120 de vida, 16 de daño).', 'Rey de los condenados: cada aliado caído le da +10 % de daño y un escudo del 10 % (máx. 3).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  cerbi: { name: 'Cerbi', cost: 2, role: 'Cachorro infernal', color: '#e0301e', hp: 590, atk: 36, range: 1, as: 0.8, ms: 0.9, abil: 'super', charge: 6, charge2: 5,
+    atkName: 'Triple mordisco', atkDesc: 'cada ataque lo da una de sus 3 cabezas, por turnos (centro, izquierda, derecha): muerde al rival de enfrente (36 de daño). Las cabezas de los lados prefieren morder al rival que tengan en la diagonal de delante. Recarga 0,8 s. A ★2 cada ataque son 2 mordiscos, de 2 cabezas distintas (el segundo, de 18).',
+    abilName: '¡Cerbero, al pie!', desc: 'Súper (se carga con 6 mordiscos; 5 a ★2): salta hasta el rival con más vida (hasta 3 casillas). Al aterrizar suelta un aullido triple que hace 60 de daño a todos los de alrededor (1 casilla) y sus 3 cabezas escupen una bola de fuego cada una a un rival distinto (el más cercano): 30 de daño y quema 10 por segundo durante 2 s. Habilidad «Hocico del infierno» (★3): los rivales quemados por Cerbi reciben un 15 % más de daño de tus personajes y, si mueren quemados, el fuego salta a un rival pegado.',
+    lv: ['Desbloquea el súper: ¡Cerbero, al pie! (salto, aullido de 60 y 3 bolas de fuego de 30 + quemadura).', 'Cada ataque son 2 mordiscos (el segundo de 18) y el súper se carga con 5 mordiscos.', 'Hocico del infierno: los rivales quemados reciben un 15 % más de daño de tus personajes y el fuego salta al morir.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   willson: { name: 'Willson', cost: 2, role: 'Camarero', color: '#d07a32', hp: 620, atk: 45, range: 2, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Plato volador', atkDesc: 'lanza un plato de su bandeja como un disco contra un rival hasta 2 casillas en vertical u horizontal: 45 de daño. Recarga 1 s.',
     abilName: '¡Marchando un café!', desc: 'Súper (se carga con 5 básicos): sirve un café al aliado con menos vida (en porcentaje), esté donde esté del campo: le cura un 25 % de su vida y le da +25 % de velocidad de ataque durante 3 s. A ★3 sirve a 2 aliados. Habilidad «Galleta rota» (desde ★2): al caer se desmigaja y deja 3 migas en casillas libres de alrededor; el aliado que pise una se cura un 10 %.',
@@ -240,7 +245,7 @@ const TRIOS = [
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop', 'sise', 'eiv']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron', 'willson']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
-  ['Los Condenados', '#b8323a', ['caros', 'baltor']],
+  ['Los Condenados', '#b8323a', ['caros', 'baltor', 'cerbi']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1129,7 +1134,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3826,6 +3831,10 @@ function drawProjectiles() {
       fx.fillStyle = '#f3ead8'; fx.strokeStyle = '#5a1a0a'; fx.lineWidth = 1.4; fx.beginPath(); fx.arc(0, -r * .1, r * .85, 0, Math.PI * 2); fx.fill(); fx.stroke();
       fx.beginPath(); fx.roundRect(-r * .45, r * .45, r * .9, r * .5, r * .15); fx.fill(); fx.stroke();
       fx.fillStyle = '#ff3a10'; for (const ex of [-.33, .33]) { fx.beginPath(); fx.arc(ex * r, -r * .1, r * .22, 0, Math.PI * 2); fx.fill(); }
+    } else if (p.kind === 'fball') {   // bola de fuego de Cerbi
+      glow(r * 2.6, 'rgba(255,90,20,.6)'); fx.fillStyle = '#ff6a1a'; fx.beginPath(); fx.arc(0, 0, r * .9, 0, Math.PI * 2); fx.fill();
+      fx.fillStyle = '#ffd23a'; fx.beginPath(); fx.arc(r * .1 * dir, -r * .1, r * .5, 0, Math.PI * 2); fx.fill();
+      fx.fillStyle = '#ffb43a'; fx.beginPath(); fx.moveTo(-r * .8 * dir, -r * .4); fx.quadraticCurveTo(-r * 2.4 * dir, 0, -r * 2 * dir, r * .5); fx.quadraticCurveTo(-r * 1.3 * dir, r * .2, -r * .7 * dir, r * .5); fx.fill();
     } else if (p.kind === 'ball') {
       glow(r * 2, 'rgba(255,170,60,.45)'); fx.fillStyle = '#23222c'; fx.beginPath(); fx.arc(0, 0, r, 0, Math.PI * 2); fx.fill();
       fx.fillStyle = 'rgba(255,255,255,.45)'; fx.beginPath(); fx.arc(-r * .3, -r * .35, r * .3, 0, Math.PI * 2); fx.fill();
@@ -4615,6 +4624,7 @@ function attack(u, t) {
   if (u.type === 'eiv') return eivBasic(u, t);
   if (u.type === 'caros') return carosSweep(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
+  if (u.type === 'cerbi') return cerbiBite(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
@@ -4670,6 +4680,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'eiv') return eivSuper(u, t, L, A);
   if (T === 'caros') return carosSuper(u, t, L);
   if (T === 'baltor') return baltorGate(u, L, A);
+  if (T === 'cerbi') return cerbiSuper(u, t, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -6176,6 +6187,65 @@ function baltorBearers(u) {   // ★2: los 4 porteadores sueltan el trono y sale
 }
 /* CAROS (parca, «Los Condenados»). Básico: guadañazo en barrido a las 3 casillas de delante (cada impacto carga el súper; 9 impactos).
    Súper: bola de fuego azul celeste (la bola de Umbra recoloreada): 50 + 50 por caído en la ronda; ★2 +10 por bajas de la víctima en la partida; ★3 +10 por bajas de Caros. */
+/* CERBI (cachorro de Cerbero, «Los Condenados», coste 2). Básico: cada ataque lo da una cabeza, por turnos (centro, izquierda, derecha); las de los lados
+   prefieren al rival de la diagonal de delante. ★2: 2 mordiscos por ataque (el 2º de 18). Súper: salta al rival con más vida, aullido 60 en 1 casilla y 3 bolas de fuego
+   (30 + quema 10/s, 2 s). ★3: los quemados por Cerbi reciben +15 % de daño de tus personajes y, si mueren quemados, el fuego salta a un rival pegado. */
+function cerbiBurn(u, v, dmg, dur) { fixBurn(u, v, dmg, 0, dur); if (v.burn) v.burn.cerbi = u.level >= 3; }
+function cerbiSpread(t) {
+  const b = t.burn, src = b.src; if (!src || G.state !== 'fight') return;
+  const nb = units.filter(v => v.alive && v !== t && v.team === t.team && cheb(v, t) <= 1 && !(v.burn && v.burn.cerbi)).sort((a, c) => manh(a, t) - manh(c, t) || a.id - c.id)[0];
+  if (!nb) return;
+  cerbiBurn(src, nb, b.dmg, 2); burstAt(nb.gx, nb.gy, .5, '#ff5a1a', 14, { glow: true, spd: 1.6, up: 1.8 }); floatText(nb, '¡El fuego salta!', 'sup');
+}
+function cerbiBiteHit(u, t, head, k) {
+  let tg = t;
+  if (head) {   // cabezas de los lados: rival de la diagonal de delante (si lo hay)
+    const dr0 = t.r - u.r, byRow = dr0 !== 0, sd = (head === 1 ? -1 : 1) * (u.team === 'p' ? 1 : -1);
+    const alt = enemiesOf(u).filter(e => e !== t && !e.ingr && cheb(u, e) === 1 && (byRow ? (e.r - u.r) * Math.sign(dr0) > 0 && e.c === u.c + sd : (e.c - u.c) * Math.sign(t.c - u.c) > 0 && e.r === u.r + sd))[0];
+    if (alt) tg = alt;
+  }
+  u.faceT = tg; u.lunge = .3; u.lungeAmp = .14; u.rig.play(['attack', 'attack2', 'attack3'][head]); sfx.slash();
+  schedule(.2, () => {
+    if (!u.alive || !tg.alive) return;
+    damage(tg, basicDmg(u) * k, u); charge(u); sfx.hit();
+    burstAt(tg.gx, tg.gy, .5, '#ffe2c0', 5, { spd: 1.4, up: 1.2 }); burstAt(tg.gx, tg.gy, .5, '#ff5a2a', 6, { glow: true, spd: 1.2, up: 1 });
+  });
+}
+function cerbiBite(u, t) {
+  const h = (u.biteN || 0) % 3; u.biteN = (u.biteN || 0) + 1;
+  cerbiBiteHit(u, t, h, 1);
+  if (u.level >= 2) { const h2 = (u.biteN) % 3; u.biteN++; schedule(.24, () => { if (u.alive && t.alive) cerbiBiteHit(u, t, h2, .5); }); u.cd = Math.max(u.cd, u.as); }
+}
+function cerbiSuper(u, t, L, A) {
+  const foes = enemiesOf(u).filter(e => !e.summon && !e.ingr), tgt = foes.sort((a, b) => b.hp - a.hp || a.id - b.id)[0] || t; if (!tgt) return;
+  const k = A / CHARS.cerbi.atk; let dest = null, bs = 1e9;
+  for (let dc = -3; dc <= 3; dc++) for (let dr = -3; dr <= 3; dr++) {
+    const c = u.c + dc, r = u.r + dr; if (Math.abs(dc) + Math.abs(dr) > 3 || c < 0 || c >= COLS || r < 0 || r >= ROWS) continue;
+    if ((dc || dr) && occ.has(key(c, r))) continue;
+    const sc = Math.max(cheb({ c, r }, tgt), 1) * 10 + (Math.abs(dc) + Math.abs(dr)) * .1; if (sc < bs) { bs = sc; dest = { c, r }; }
+  }
+  u.cd = Math.max(u.cd, 1.6); u.move = null; u.faceT = tgt;
+  schedule(.3, () => {
+    if (!u.alive) return;
+    if (dest && (dest.c !== u.c || dest.r !== u.r)) { const ox = u.gx, oy = u.gy; setOcc(u, dest.c, dest.r); u.move = { fc: u.c, fr: u.r, c: dest.c, r: dest.r, t: 0, dur: .3 }; burstAt(ox, oy, .2, '#ff7a2a', 10, { glow: true, spd: 1.6, up: 1.4 }); }
+  });
+  schedule(.64, () => {
+    if (!u.alive) return; const c = dest ? dest.c : u.c, r = dest ? dest.r : u.r;
+    sfx.boom(); shake = Math.max(shake, 5);
+    aoe(u, c, r, 1, 60 * k);
+    fxs.push({ gx: c + .5, gy: r + .5, r: 1.5, color: '#ff5a1a', t: 0, dur: .45 });
+    for (let i = 0; i < 20; i++) burstAt(c + .5 + rand(-.9, .9), r + .5 + rand(-.9, .9), .1, pick(['#ff3a10', '#ff8a1a', '#ffd23a']), 1, { glow: true, spd: 1.6, up: 2.2 });
+  });
+  for (let i = 0; i < 3; i++) schedule(1.0 + i * .12, () => {
+    if (!u.alive) return;
+    const alive = enemiesOf(u).filter(e => !e.ingr).sort((a, b) => manh(u, a) - manh(u, b) || a.id - b.id); if (!alive.length) return;
+    const v = alive[Math.min(i, alive.length - 1)]; sfx.shoot();
+    shoot(u, v, { kind: 'fball', color: '#ff6a1a', size: .1, arc: .4, speed: 7, onHit: () => {
+      if (!v.alive) return; damage(v, 30 * k, u, 'big'); cerbiBurn(u, v, 5 * k, 2);
+      burstAt(v.gx, v.gy, .5, '#ff6a1a', 12, { glow: true, spd: 1.6, up: 1.4 });
+    } });
+  });
+}
 function carosTiles(u, t) { const dr0 = t.r - u.r, dy = dr0 ? Math.sign(dr0) : 0, dx = dy ? 0 : Math.sign(t.c - u.c); return [-1, 0, 1].map(k => ({ c: u.c + dx + (dy ? k : 0), r: u.r + dy + (dx ? k : 0) })); }
 function carosSweep(u, t) {
   const tiles = carosTiles(u, t); sfx.slash();
@@ -6553,6 +6623,7 @@ function damage(t, amt, source, kind = '') {
   if (t.diveT > 0 || t.moltT > 0) return;   // Sise mudando / Batisko sumergido en su lago: no le llega nada
   if (source && source.saltB > sim.t && kind !== 'big') amt *= 1.1;   // sal de Feirón: +10 % de daño de los básicos
   if (t.pendHit && t.pendHit.src === source) feironHitFx(t);
+  if (t.burn && t.burn.cerbi && source && source.team !== t.team && kind !== 'burn') amt *= 1.15;   // Cerbi ★3: Hocico del infierno
   if (source && source.type === 'orion' && amt % 1) { const x = amt + (source.dmgFr || 0); amt = Math.floor(x); source.dmgFr = x - amt; }   // decimales de Orión (5,5 a ★2): se acumulan
   else amt = Math.round(amt * (source && source.dmgK || 1));
   if (!Number.isFinite(amt)) return;   // por si algún cálculo sale mal: nunca vida NaN   // sombras de Blob: un % del daño del original (súper y habilidades incluidas)
@@ -6577,6 +6648,7 @@ function die(t) {
   if (!t.summon && G.state === 'fight') sim.deaths = (sim.deaths || 0) + 1;
   if (!t.summon && G.state === 'fight') for (const j of units) if (j.type === 'baltor' && j.alive && j !== t && j.team === t.team && j.level >= 3 && !j.summon && (j.kingN || 0) < 3) {
     j.kingN = (j.kingN || 0) + 1; j.shield += Math.round(j.maxHp * .1); floatText(j, '¡Larga vida al rey! ' + j.kingN + '/3', 'sup'); burstAt(j.gx, j.gy, .6, '#ff4a2a', 16, { glow: true, spd: 1.4, up: 2 }); }   // caídos de la ronda (súper de Caros)
+  if (t.burn && t.burn.cerbi && t.burn.src) cerbiSpread(t);
   if (occ.get(t.occKey) === t) occ.delete(t.occKey);
   if (t.usrc && t.usrc.alive && t.usrc.level >= 3) { t.usrc.ubonus = (t.usrc.ubonus || 0) + 30; floatText(t.usrc, '+30', 'sup'); }
   burstAt(t.gx, t.gy, .5, '#ffffff', 16, { spd: 2, up: 2.2, size: .09 });

@@ -292,3 +292,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Skin dulce de Aly (pendiente)
 - Skin dulce de Aly (gloop): Drive 1WHHXcJ4Fcvdb_mAowH-3Os1x1CNxxTBg (bestiario/_tmp/aly_dulce/aly_dulce.glb): golem de helado de chocolate con nata, cereza, lacasitos y galletas Oreo en los puños; cinturón de barquillo. Va con el modo dulce.
+
+## Cerbi (Los Condenados, maestría «Buen chico») — HECHO 20261220o
+- Cachorro de Cerbero de 3 cabezas (modelo Meshy, rig de 10 huesos: body, head.C/L/R, tail1/2, 4 patas; clips attack/attack2/attack3 por cabeza). Coste 2, 590 vida / 36 daño, as 0,8, ms 0,9, súper con 6 (5 a ★2). Torneo 53,3 % equipos.
+- Básico Triple mordisco: una cabeza por turno (centro, izq., der.); laterales prefieren la diagonal de delante. ★2: 2 mordiscos por ataque (2º de 18).
+- Súper ¡Cerbero, al pie!: salta (≤3 casillas) al de más vida, aullido 60 en 1 casilla, 3 bolas de fuego (30 + 10/s 2 s) a 3 rivales distintos. ★3 Hocico del infierno: quemados +15 % daño de aliados; si mueren quemados el fuego salta (burn.cerbi, cerbiSpread).
+- Trío Los Condenados completo: Caros, Báltor, Cerbi.
