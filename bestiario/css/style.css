@@ -1153,7 +1153,7 @@ body.watching #panel{display:none}
 .pshex{position:absolute;inset:0;clip-path:polygon(50% 0,100% 23%,100% 77%,50% 100%,0 77%,0 23%);background:#8a5ae6}
 .pshex::before{content:'';position:absolute;inset:3px;clip-path:inherit;background:linear-gradient(160deg,#a173f2,#6b3fcf 55%,#5631b0)}
 .psico{position:relative;width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
-.psico.box{width:30px;height:35px}
+.psico.pssob{width:30px;height:35px}
 .psst{position:absolute;left:50%;top:50%;width:30px;height:25px;transform:translate(-50%,-50%);z-index:2}
 .psst.lk{width:20px;height:24px;left:auto;top:auto;right:-2px;bottom:-2px;transform:none}
 .psnode.lock .pshex{background:#3e2478}.psnode.lock .pshex::before{background:linear-gradient(160deg,#4a2d8a,#2e1763)}

@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220d';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220d';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220d';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220e';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220e';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220e';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2983,7 +2983,7 @@ function openPass() {
     const st = n => P.f.includes(n) ? 'got' : n <= L ? 'can' : 'lock';
     const node = n => { const r = passFree(n), s = st(n), hito = n % 10 === 0;
       return `<div class="psnode ${s}${hito ? ' hito' : ''}${n <= L ? ' on' : ''}" data-n="${n}">${n > 1 ? `<i class="psroad${n <= L ? ' on' : ''}"></i>` : ''}
-        <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' box' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button>
+        <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button>
         <span class="pscap o">${passCap(r)}</span><b class="psn">${n}</b></div>`; };
     const nCan = Array.from({ length: L }, (_, i) => i + 1).filter(n => !P.f.includes(n)).length, fin = passFree(PASS_LV), sFin = st(PASS_LV);
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button>
