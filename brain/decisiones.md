@@ -386,3 +386,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - (113) Skins: ya no se compran con fragmentos. Dollix Helado y Blob Dulce son del modo dulce (solo dev hasta activarlo). Nivel 30 del pase gratis = cofre mínimo dorado. Ver proyectos/modo_dulce.md.
 - i18n: diccionario español→inglés por fragmentos (js/en.js) + traductor DOM; no se tocan nombres de personajes/tríos. Para añadir textos nuevos: tools/i18n/tr/*.txt o extras.json y `python3 tools/i18n/ensamblar.py`.
 - Jefe del día: lo fija el servidor el primer día que alguien lo pide (así no cambia al añadir personajes).
+- 2026-12-20 Gacha de skins: UNA sola máquina y UNA sola llave para todas las colecciones (no una por colección). Se hará tras el modo historia.
