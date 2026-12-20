@@ -1,0 +1,440 @@
+/* MODO HISTORIA · «Los del Último Minuto» (Paira, Ayew e Istian)
+   Diálogos con retratos, combates especiales y 3 minijuegos (piedra-papel-tijera de voleibol, béisbol y baloncesto).
+   Se engancha a game.js mediante window.__sapi (datos y motor de combate) y le da window.__story.
+   Textos: T(es, en) elige el idioma. */
+(() => {
+  'use strict';
+  const EN = () => window.LANG === 'en';
+  const T = (es, en) => (EN() ? en : es);
+  const S = () => window.__sapi;
+  const IMG = n => `assets/historia/${n}.webp`;
+  const TRIO_NAME = 'Los del Último Minuto';
+  const trioIdx = () => S().TRIOS.findIndex(t => t[0] === TRIO_NAME);
+
+  /* ------------------------------------------------------------------ estilos */
+  const css = document.createElement('style');
+  css.textContent = `
+  #stDlg,#stMini{position:fixed;inset:0;z-index:5200;display:flex;justify-content:center;background:#0b1430}
+  .stcol{position:relative;width:min(100vw,calc(100dvh*.62));height:100dvh;overflow:hidden;font-family:'Lilita One',system-ui;color:#fff}
+  #stDlg .stcol{background:linear-gradient(180deg,#fff7df 0%,#dff0ff 55%,#bcd9f7 100%)}
+  #stDlg .stbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%)}
+  .sttitle{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);text-align:center;color:#2b3a67;font-size:20px;letter-spacing:.5px;text-shadow:0 2px 0 #fff}
+  .stskip{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:3;background:#2b3a67;color:#fff;border:0;border-radius:14px;padding:6px 12px;font:inherit;font-size:15px;opacity:.85}
+  .stwho{position:absolute;bottom:38%;width:46%;display:flex;flex-direction:column;align-items:center;transition:opacity .25s,transform .25s,filter .25s}
+  .stwho.l{left:2%}.stwho.r{right:2%}
+  .stwho img{max-width:100%;max-height:34dvh;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}
+  .stwho .emo{font-size:min(30vw,22dvh);line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}
+  .stwho.dim{opacity:.55;filter:grayscale(.35) brightness(.85);transform:scale(.93)}
+  .stwho.talk{animation:stbob .5s ease-out}
+  @keyframes stbob{0%{transform:translateY(10px)}60%{transform:translateY(-6px)}100%{transform:none}}
+  .stbox{position:absolute;left:3%;right:3%;bottom:calc(env(safe-area-inset-bottom) + 14px);min-height:30%;background:#fff;color:#1c2447;border:4px solid #2b3a67;border-radius:22px;padding:26px 18px 14px;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(16px,4.4vw,21px);line-height:1.35;box-shadow:0 8px 0 rgba(43,58,103,.3)}
+  .stbox b.nm{position:absolute;left:16px;top:-18px;background:var(--c,#2f7de1);color:#fff;border:3px solid #2b3a67;border-radius:14px;padding:3px 14px;font:400 19px 'Lilita One',system-ui}
+  .stbox i.nx{position:absolute;right:16px;bottom:8px;font-style:normal;color:#2f7de1;animation:stbl 1s infinite}
+  @keyframes stbl{50%{opacity:.2}}
+  .stbox.nar{background:#fff8dd;font-style:italic}
+  #stMini .stcol{background:linear-gradient(180deg,#10224f,#1d4a8c 60%,#2a6bb5)}
+  .stmhd{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;font-size:19px;z-index:3}
+  .stmhd button{background:#2b3a67;color:#fff;border:0;border-radius:14px;padding:6px 12px;font:inherit;font-size:15px}
+  .stmhint{position:absolute;left:5%;right:5%;top:calc(env(safe-area-inset-top) + 52px);text-align:center;font:700 15px Inter,system-ui,sans-serif;color:#dbe9ff;z-index:3}
+  #stMini canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .stmsg{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:34px;text-shadow:0 3px 0 #0b1430,0 0 18px #000;pointer-events:none;z-index:4;white-space:pre-line}
+  .rps{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 84px) 14px 24px}
+  .rpsarena{display:flex;align-items:center;justify-content:space-around;width:100%}
+  .rpsslot{width:36%;aspect-ratio:1;background:rgba(255,255,255,.12);border:4px solid rgba(255,255,255,.35);border-radius:24px;display:grid;place-items:center;font-size:56px}
+  .rpsslot img{width:86%;height:86%;object-fit:contain}
+  .rpsslot.win{border-color:#6ee26e;background:rgba(110,226,110,.25)}.rpsslot.lose{border-color:#ff7a7a;opacity:.7}
+  .rpsbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+  .rpsbtns button{background:#fff;border:4px solid #2b3a67;border-radius:20px;padding:10px 4px 8px;font:400 15px 'Lilita One',system-ui;color:#2b3a67;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .rpsbtns button img{width:100%;height:84px;object-fit:contain}
+  .rpsbtns button:active{transform:translateY(3px)}
+  .rpsrule{font:700 13px Inter,system-ui,sans-serif;color:#cfe0ff;text-align:center;line-height:1.5}
+  .stlist .mdbox{max-width:440px}
+  .stlvrow{display:flex;align-items:center;gap:10px;width:100%;margin:7px 0;padding:8px 12px;border-radius:16px;border:3px solid var(--ink,#1b1030);background:rgba(255,255,255,.08);color:#fff;font:400 17px 'Lilita One',system-ui;text-align:left}
+  .stlvrow .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--trio,#2f7de1);border:3px solid var(--ink,#1b1030)}
+  .stlvrow small{display:block;font:600 12.5px Inter,system-ui,sans-serif;opacity:.8}
+  .stlvrow.lock{opacity:.4}.stlvrow.done .n{background:#3fae4a}
+  .stlvrow .ic{margin-left:auto;font-size:22px}
+  `;
+  document.head.appendChild(css);
+
+  /* ------------------------------------------------------------------ personajes de las escenas */
+  const P = () => S();
+  const SPK = {
+    ayew: { name: 'Ayew', c: '#2f7de1', img: () => P().src('ayew', 'pose') },
+    paira: { name: 'Paira', c: '#d9552b', img: () => P().src('paira', 'pose') },
+    istian: { name: 'Istian', c: '#2fb3d8', img: () => P().src('istian', 'pose') },
+    baltor: { name: 'Báltor', c: '#b8323a', img: () => P().src('baltor', 'pose') },
+    cerbi: { name: 'Cerbi', c: '#e0301e', img: () => P().src('cerbi', 'pose') },
+    nino: { name: () => T('Matón', 'Bully'), c: '#5a5f78', img: () => IMG('sil_nino'), sil: 1 },
+    hombre: { name: () => T('Entrenador', 'Coach'), c: '#5a5f78', img: () => IMG('sil_hombre'), sil: 1 },
+    mujer: { name: () => T('Vecina', 'Neighbor'), c: '#5a5f78', img: () => IMG('sil_mujer'), sil: 1 },
+    nina: { name: () => T('Niña', 'Girl'), c: '#5a5f78', img: () => IMG('sil_nina'), sil: 1 },
+    esq: { name: () => T('Esqueleto', 'Skeleton'), c: '#8a7f6a', emo: '💀' },
+    voz: { name: '', c: '#555', narr: 1 },
+  };
+  const spk = k => SPK[k] || { name: k, c: '#555' };
+  const nmOf = s => (typeof s.name === 'function' ? s.name() : s.name);
+
+  /* ------------------------------------------------------------------ diálogos */
+  let dlgEl = null;
+  function dialog(title, lines) {   // lines: [quién, es, en]; devuelve una promesa al terminar o saltar
+    return new Promise(done => {
+      closeDlg();
+      const el = dlgEl = document.createElement('div'); el.id = 'stDlg';
+      el.innerHTML = `<div class="stcol"><div class="stbg"></div><div class="sttitle">${title}</div><button class="stskip">${T('Saltar ⏭', 'Skip ⏭')}</button><div class="stbox"><b class="nm"></b><span class="tx"></span><i class="nx">▶</i></div></div>`;
+      document.body.appendChild(el);
+      const col = el.querySelector('.stcol'), box = el.querySelector('.stbox'), nm = box.querySelector('.nm'), tx = box.querySelector('.tx');
+      const who = new Map(), order = [];   // personaje → elemento
+      lines.forEach(l => { if (!spk(l[0]).narr && !order.includes(l[0])) order.push(l[0]); });
+      const many = order.length > 2;
+      const mk = k => {
+        const s = spk(k), side = order.indexOf(k) % 2 ? 'r' : 'l';
+        const d = document.createElement('div'); d.className = 'stwho ' + side;
+        d.innerHTML = s.emo ? `<div class="emo">${s.emo}</div>` : `<img src="${s.img()}" alt="" ${s.sil ? 'style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))"' : ''}>`;
+        col.insertBefore(d, box); who.set(k, d); return d;
+      };
+      let i = -1, typing = null, full = '', finished = true;
+      const next = () => {
+        if (!finished) { clearInterval(typing); tx.textContent = full; finished = true; return; }
+        i++;
+        if (i >= lines.length) { closeDlg(); return done(); }
+        const [k, es, en] = lines[i], s = spk(k);
+        full = T(es, en); nm.textContent = nmOf(s) || ''; nm.style.display = nmOf(s) ? '' : 'none'; box.style.setProperty('--c', s.c); box.classList.toggle('nar', !!s.narr);
+        if (!s.narr) {
+          if (!who.has(k)) mk(k);
+          who.forEach((d, kk) => { const on = kk === k; d.classList.toggle('dim', !on && !many); d.style.display = many && !on ? 'none' : ''; d.classList.remove('talk'); if (on) { void d.offsetWidth; d.classList.add('talk'); } });
+        } else who.forEach(d => { d.classList.add('dim'); d.style.display = many ? 'none' : ''; });
+        tx.textContent = ''; finished = false; let n = 0;
+        typing = setInterval(() => { n += 2; tx.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(typing); finished = true; } }, 22);
+        S().sfx.click && S().sfx.click();
+      };
+      col.addEventListener('pointerdown', e => { if (e.target.closest('.stskip')) return; next(); });
+      el.querySelector('.stskip').onclick = e => { e.stopPropagation(); clearInterval(typing); closeDlg(); done(); };
+      next();
+    });
+  }
+  function closeDlg() { if (dlgEl) { dlgEl.remove(); dlgEl = null; } }
+
+  /* ------------------------------------------------------------------ minijuego: piedra-papel-tijera de voleibol */
+  function miniShell(title, hint) {
+    const el = document.createElement('div'); el.id = 'stMini';
+    el.innerHTML = `<div class="stcol"><div class="stmhd"><b>${title}</b><button class="xq">${T('Salir', 'Exit')}</button></div><div class="stmhint">${hint}</div></div>`;
+    document.body.appendChild(el); return el;
+  }
+  function playRps() {
+    return new Promise(done => {
+      const el = miniShell(T('🏐 Voleibol', '🏐 Volleyball'), T('Al mejor de 5 puntos: el primero en llegar a 3 gana', 'First to 3 points wins'));
+      const col = el.querySelector('.stcol');
+      const MOVES = [{ k: 'toque', n: T('Toque de dedos', 'Finger set'), img: 'mano_toque' }, { k: 'tapon', n: T('Tapón', 'Block'), img: 'mano_tapon' }, { k: 'remate', n: T('Remate', 'Spike'), img: 'mano_remate' }];
+      const BEATS = { tapon: 'remate', toque: 'tapon', remate: 'toque' };   // clave gana a valor
+      col.insertAdjacentHTML('beforeend', `<div class="rps"><div class="rpsarena"><div class="rpsslot" id="rpsE">❓</div><b id="rpsSc" style="font-size:38px">0 - 0</b><div class="rpsslot" id="rpsP">❔</div></div>
+        <div class="stmsg" id="rpsMsg" style="top:38%"></div>
+        <div><div class="rpsrule">${T('🛡 Tapón gana a Remate · 🤲 Toque de dedos gana a Tapón · 💥 Remate gana a Toque de dedos', '🛡 Block beats Spike · 🤲 Finger set beats Block · 💥 Spike beats Finger set')}</div>
+        <div class="rpsbtns" style="margin-top:12px">${MOVES.map(m => `<button data-k="${m.k}"><img src="${IMG(m.img)}" alt="">${m.n}</button>`).join('')}</div></div></div>`);
+      let sp = 0, se = 0, busy = false, last = null, rep = 0;
+      const msg = col.querySelector('#rpsMsg'), slotE = col.querySelector('#rpsE'), slotP = col.querySelector('#rpsP'), sc = col.querySelector('#rpsSc');
+      const imgOf = k => `<img src="${IMG(MOVES.find(m => m.k === k).img)}" alt="">`;
+      const close = r => { el.remove(); done(r); };
+      el.querySelector('.xq').onclick = () => close('exit');
+      col.querySelectorAll('.rpsbtns button').forEach(b => b.onclick = () => {
+        if (busy) return; busy = true;
+        const mine = b.dataset.k; let ai;
+        if (last && Math.random() < .35) ai = Object.keys(BEATS).find(k => BEATS[k] === last) /* intenta ganar a tu jugada anterior */ || 'tapon'; else ai = MOVES[Math.floor(Math.random() * 3)].k;
+        if (ai === last && ++rep >= 2) ai = MOVES.find(m => m.k !== ai).k; else if (ai !== last) rep = 0;
+        last = mine;
+        slotE.innerHTML = '🏐'; slotP.innerHTML = '🏐'; msg.textContent = '…';
+        setTimeout(() => {
+          slotE.innerHTML = imgOf(ai); slotP.innerHTML = imgOf(mine);
+          const w = mine === ai ? 0 : BEATS[mine] === ai ? 1 : -1;
+          slotP.className = 'rpsslot' + (w > 0 ? ' win' : w < 0 ? ' lose' : ''); slotE.className = 'rpsslot' + (w < 0 ? ' win' : w > 0 ? ' lose' : '');
+          if (w > 0) sp++; if (w < 0) se++;
+          sc.textContent = `${sp} - ${se}`; msg.textContent = w > 0 ? T('¡Punto para ti!', 'Point for you!') : w < 0 ? T('Punto del rival', 'Point for the rival') : T('¡Empate! Otra vez', 'Draw! Again');
+          S().sfx[w > 0 ? 'win' : w < 0 ? 'no' : 'click']();
+          setTimeout(() => {
+            msg.textContent = '';
+            if (sp >= 3) { msg.textContent = T('¡Ganaste el set! 🏆', 'You won the set! 🏆'); return setTimeout(() => close('win'), 1300); }
+            if (se >= 3) { msg.textContent = T('Perdiste el set…\nVuelve a empezar', 'You lost the set…\nTry again'); return setTimeout(() => { sp = se = 0; sc.textContent = '0 - 0'; msg.textContent = ''; slotE.className = slotP.className = 'rpsslot'; slotE.textContent = '❓'; slotP.textContent = '❔'; busy = false; }, 1500); }
+            slotE.className = slotP.className = 'rpsslot'; slotE.textContent = '❓'; slotP.textContent = '❔'; busy = false;
+          }, 1100);
+        }, 650);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ minijuego: béisbol (golpear en el momento justo) */
+  function load(src) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(i); i.src = src; }); }
+  function fitCanvas(col) {
+    const cv = document.createElement('canvas'); col.appendChild(cv);
+    const dpr = Math.min(2, window.devicePixelRatio || 1); const r = col.getBoundingClientRect();
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); return { cv, ctx, W: r.width, H: r.height };
+  }
+  function playBaseball() {
+    return new Promise(async done => {
+      const el = miniShell(T('⚾ Béisbol', '⚾ Baseball'), T('Toca la pantalla (o pulsa Espacio) cuando la bola esté en el aro. 5 lanzamientos: acierta 4. A la 2.ª falla, vuelves a empezar', 'Tap the screen (or press Space) when the ball is in the ring. 5 pitches: hit 4. On your 2nd miss, you start over'));
+      const col = el.querySelector('.stcol'), { cv, ctx, W, H } = fitCanvas(col);
+      const [bat, ball] = await Promise.all([load(IMG('bate')), load(IMG('pelota'))]);
+      const msg = document.createElement('div'); msg.className = 'stmsg'; col.appendChild(msg);
+      let stop = false, hits = 0, miss = 0, pitch = 0, pt = 0, dur = 1.5, curve = 0, state = 'wait', swing = -1, fly = null, wait = .8, sw = false, resultT = 0;
+      const ZONE = { t0: .84, t1: .99, y: H * .74 }, plateX = W * .5;
+      const px = t => plateX + curve * Math.sin(Math.min(1, t) * Math.PI) * (1 - t) * W * .22, py = t => H * .2 + (ZONE.y - H * .2) * (t * t * .6 + t * .4);
+      const sz = t => 22 + 70 * t * t;
+      const newPitch = () => { pitch++; pt = 0; sw = false; state = 'fly'; dur = 1.55 - Math.min(.5, pitch * .08) + (Math.random() - .5) * .3; curve = (Math.random() - .5) * 2.2; };
+      const say = (t, ms = 900) => { msg.textContent = t; setTimeout(() => { if (msg.textContent === t) msg.textContent = ''; }, ms); };
+      const restart = why => { say(why, 1500); setTimeout(() => { hits = miss = pitch = 0; state = 'wait'; wait = 1.2; }, 1500); state = 'idle'; };
+      const hit = () => {
+        if (state !== 'fly' || sw) return; sw = true; swing = 0;
+        if (pt >= ZONE.t0 && pt <= ZONE.t1) { hits++; const perfect = Math.abs(pt - .915) < .03; fly = { x: px(pt), y: py(pt), vx: (Math.random() - .5) * 300, vy: -520, s: sz(pt) }; state = 'hit'; resultT = 0; say(perfect ? T('¡PERFECTO!', 'PERFECT!') : T('¡Bien!', 'Nice!')); S().sfx.win(); }
+        else { miss++; state = 'miss'; resultT = 0; say(pt < ZONE.t0 ? T('¡Muy pronto!', 'Too early!') : T('¡Tarde!', 'Too late!')); S().sfx.no(); }
+      };
+      const key = e => { if (e.code === 'Space') { e.preventDefault(); hit(); } };
+      window.addEventListener('keydown', key); cv.addEventListener('pointerdown', hit);
+      const close = r => { stop = true; window.removeEventListener('keydown', key); el.remove(); done(r); };
+      el.querySelector('.xq').onclick = () => close('exit');
+      let last = performance.now();
+      (function loop(now) {
+        if (stop) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
+        // lógica
+        if (state === 'wait') { wait -= dt; if (wait <= 0) newPitch(); }
+        else if (state === 'fly') { pt += dt / dur; if (pt > ZONE.t1 + .05 && !sw) { miss++; state = 'miss'; resultT = 0; say(T('¡Strike!', 'Strike!')); S().sfx.no(); } }
+        else if (state === 'hit' || state === 'miss') {
+          resultT += dt; if (fly) { fly.x += fly.vx * dt; fly.y += fly.vy * dt; fly.vy += 900 * dt; fly.s *= .985; }
+          if (resultT > 1) {
+            fly = null;
+            if (hits >= 4) { state = 'idle'; say(T('¡Home run! 🏆', 'Home run! 🏆'), 1500); setTimeout(() => close('win'), 1400); }
+            else if (miss >= 2) restart(T('Fallaste dos veces…\nVuelve a empezar', 'Two misses…\nStart over'));
+            else if (pitch >= 5) restart(T('Necesitas 4 aciertos de 5\nVuelve a empezar', 'You need 4 hits out of 5\nStart over'));
+            else { state = 'wait'; wait = .7; }
+          }
+        }
+        if (swing >= 0) { swing += dt * 5; if (swing > 1) swing = -1; }
+        // dibujo
+        ctx.clearRect(0, 0, W, H);
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#10224f'); g.addColorStop(.5, '#2a7ad0'); g.addColorStop(.52, '#2e8b3e'); g.addColorStop(1, '#1d6a2c'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.beginPath(); ctx.moveTo(W * .5, H * .2); ctx.lineTo(W * .06, H); ctx.lineTo(W * .94, H); ctx.fill();   // pasillo del lanzamiento
+        ctx.fillStyle = '#d9c9a0'; ctx.beginPath(); ctx.moveTo(W * .5, H * .62); ctx.lineTo(W * .1, H * .9); ctx.lineTo(W * .9, H * .9); ctx.fill();   // tierra
+        // aro del golpe
+        const rz = sz(.915) * .8, glow = state === 'fly' && pt >= ZONE.t0 && pt <= ZONE.t1;
+        ctx.lineWidth = glow ? 7 : 4; ctx.strokeStyle = glow ? '#7dff7d' : 'rgba(255,255,255,.65)'; ctx.setLineDash(glow ? [] : [10, 8]); ctx.beginPath(); ctx.arc(plateX, ZONE.y, rz, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+        // bola
+        if (state === 'fly' || (state === 'miss' && !fly)) { const t = Math.min(1.1, pt), s = sz(t); ctx.drawImage(ball, px(t) - s / 2, py(t) - s / 2, s, s); }
+        if (fly) ctx.drawImage(ball, fly.x - fly.s / 2, fly.y - fly.s / 2, fly.s, fly.s);
+        // bate
+        const a = swing >= 0 ? -1.1 + swing * 2.3 : -1.1, bw = W * .62, bh = bw * bat.height / bat.width;
+        ctx.save(); ctx.translate(W * .78, H * .93); ctx.rotate(a * .8 + .5); ctx.drawImage(bat, -bw * .08, -bh * .92, bw, bh); ctx.restore();
+        // marcador
+        ctx.fillStyle = '#fff'; ctx.font = "400 20px 'Lilita One',system-ui"; ctx.textAlign = 'left';
+        ctx.fillText(T(`Aciertos ${hits}/4 · Fallos ${miss}/2 · Lanzamiento ${Math.min(5, pitch || 1)}/5`, `Hits ${hits}/4 · Misses ${miss}/2 · Pitch ${Math.min(5, pitch || 1)}/5`), 14, H - 14);
+        requestAnimationFrame(loop);
+      })(performance.now());
+    });
+  }
+
+  /* ------------------------------------------------------------------ minijuego: baloncesto (flappy con canastas) */
+  function playBasket() {
+    return new Promise(async done => {
+      const GOAL = 6, TIME = 45;
+      const el = miniShell(T('🏀 Baloncesto', '🏀 Basketball'), T(`Toca para saltar y mete la bola en la canasta. ${GOAL} canastas en ${TIME} s. ¡Con la bola en llamas pesa más!`, `Tap to bounce and sink the ball in the hoop. ${GOAL} baskets in ${TIME} s. A flaming ball is heavier!`));
+      const col = el.querySelector('.stcol'), { cv, ctx, W, H } = fitCanvas(col);
+      const [ballI, fireI, hoopI] = await Promise.all([load(IMG('balon')), load(IMG('balon_fuego')), load(IMG('canasta'))]);
+      const msg = document.createElement('div'); msg.className = 'stmsg'; col.appendChild(msg);
+      let stop = false, score = 0, left = TIME, started = false, over = false;
+      const R = 20, HW = 84, HH = HW * hoopI.height / hoopI.width;
+      const ball = { x: W * .3, y: H * .55, vx: 150, vy: 0 };
+      let hoop, fire = false, parts = [], fl = 0;
+      const nextHoop = () => { const side = hoop ? (hoop.x < W / 2 ? 1 : 0) : 1; hoop = { x: side ? W - 52 : 52, y: H * (.34 + Math.random() * .3), side, vy: score >= 4 ? (Math.random() < .5 ? 38 : -38) : 0, y0: 0 }; hoop.y0 = hoop.y; ball.vx = side ? Math.abs(ball.vx) : -Math.abs(ball.vx); fire = score > 0 && score % 3 === 2; };
+      nextHoop();
+      const say = (t, ms = 1000) => { msg.textContent = t; setTimeout(() => { if (msg.textContent === t) msg.textContent = ''; }, ms); };
+      const tap = () => { if (over) return; started = true; ball.vy = fire ? -360 : -520; S().sfx.click(); };
+      const key = e => { if (e.code === 'Space') { e.preventDefault(); tap(); } };
+      window.addEventListener('keydown', key); cv.addEventListener('pointerdown', tap);
+      const close = r => { stop = true; window.removeEventListener('keydown', key); el.remove(); done(r); };
+      el.querySelector('.xq').onclick = () => close('exit');
+      const restart = () => { score = 0; left = TIME; started = false; over = false; ball.x = W * .3; ball.y = H * .55; ball.vy = 0; ball.vx = 150; hoop = null; nextHoop(); msg.textContent = ''; };
+      let last = performance.now();
+      (function loop(now) {
+        if (stop) return; const dt = Math.min(.04, (now - last) / 1000); last = now; fl += dt;
+        if (started && !over) {
+          left -= dt;
+          const gr = fire ? 1900 : 1450, py = ball.y;
+          ball.vy += gr * dt; ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+          if (ball.x < R) { ball.x = R; ball.vx = Math.abs(ball.vx); } if (ball.x > W - R) { ball.x = W - R; ball.vx = -Math.abs(ball.vx); }
+          if (ball.y > H - R - 10) { ball.y = H - R - 10; ball.vy = -Math.abs(ball.vy) * .55; } if (ball.y < R + 60) { ball.y = R + 60; ball.vy = Math.abs(ball.vy) * .3; }
+          if (hoop.vy) { hoop.y += hoop.vy * dt; if (hoop.y > hoop.y0 + 60 || hoop.y < hoop.y0 - 60) hoop.vy *= -1; }
+          // canasta: cruzar el aro hacia abajo dentro de su anchura
+          if (ball.vy > 0 && py < hoop.y && ball.y >= hoop.y && Math.abs(ball.x - hoop.x) < HW * .36) {
+            score++; S().sfx.win(); parts.push(...Array.from({ length: 16 }, () => ({ x: hoop.x, y: hoop.y + 10, vx: (Math.random() - .5) * 260, vy: -Math.random() * 220, l: 1 })));
+            if (score >= GOAL) { over = true; say(T('¡Partidazo! 🏆', 'What a game! 🏆'), 1500); setTimeout(() => close('win'), 1400); }
+            else { nextHoop(); if (fire) say(T('¡Bola en llamas! 🔥\nPesa más', 'Flaming ball! 🔥\nIt\'s heavier')); }
+          }
+          if (left <= 0 && !over) { over = true; say(T('¡Se acabó el tiempo!\nVuelve a intentarlo', 'Time\'s up!\nTry again'), 1600); setTimeout(restart, 1700); }
+        }
+        parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; p.l -= dt * 1.6; }); parts = parts.filter(p => p.l > 0);
+        // dibujo
+        ctx.clearRect(0, 0, W, H);
+        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2b1055'); g.addColorStop(.7, '#7a3fa0'); g.addColorStop(1, '#c0689a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#a9672e'; ctx.fillRect(0, H - 10, W, 10); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(W / 2 - 2, 60, 4, H - 70);
+        if (hoop) { ctx.drawImage(hoopI, hoop.x - HW / 2, hoop.y - HH * .18, HW, HH); }
+        if (fire) { for (let i = 0; i < 7; i++) { const a = fl * 9 + i, r = R * (1.7 - i * .12) + Math.sin(a) * 3; const gg = ctx.createRadialGradient(ball.x - ball.vx * .02 * i, ball.y - ball.vy * .02 * i + i * 4, 2, ball.x - ball.vx * .02 * i, ball.y - ball.vy * .02 * i + i * 4, r); gg.addColorStop(0, `rgba(255,${200 - i * 18},40,${.55 - i * .06})`); gg.addColorStop(1, 'rgba(255,80,0,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(ball.x - ball.vx * .02 * i, ball.y - ball.vy * .02 * i + i * 4, r, 0, 7); ctx.fill(); } }
+        ctx.save(); ctx.translate(ball.x, ball.y); ctx.rotate(ball.x * .03); ctx.drawImage(fire ? fireI : ballI, -R, -R, R * 2, R * 2); ctx.restore();
+        parts.forEach(p => { ctx.fillStyle = `rgba(255,220,90,${p.l})`; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); });
+        ctx.fillStyle = '#fff'; ctx.font = "400 22px 'Lilita One',system-ui"; ctx.textAlign = 'left'; ctx.fillText(`🏀 ${score}/${GOAL}`, 14, H - 22); ctx.textAlign = 'right'; ctx.fillText(`⏱ ${Math.max(0, left).toFixed(0)} s`, W - 14, H - 22);
+        if (!started) { ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText(T('¡Toca para empezar!', 'Tap to start!'), W / 2, H * .3); }
+        requestAnimationFrame(loop);
+      })(performance.now());
+    });
+  }
+
+  /* ------------------------------------------------------------------ niveles */
+  const HERE = () => `📖 ${TRIO_NAME}`;
+  const MY = (extra = {}) => Object.assign({ boss: false }, extra);
+  const LEVELS = [
+    { ic: '⚔️', t: ['Un sueño de barrio', 'A neighborhood dream'], s: ['Solo Ayew', 'Ayew only'],
+      pre: [['voz', 'Ayew creció en un barrio humilde. Desde pequeño soñaba con ser futbolista… aunque el balón nunca parecía querer obedecerle.', 'Ayew grew up in a poor neighborhood. Ever since he was little he dreamed of becoming a soccer player… though the ball never seemed to obey him.'],
+        ['ayew', '¡Hoy sí! ¡Hoy voy a marcar el gol de la victoria!', 'Today\'s the day! Today I\'m scoring the winning goal!'],
+        ['nino', 'Jajaja, ¿tú? Si no le das ni una al balón. Anda, deja el campo a los que sabemos jugar.', 'Hahaha, you? You can\'t even hit the ball. Go on, leave the field to those of us who can play.'],
+        ['ayew', 'Solo necesito una oportunidad…', 'I just need one chance…'],
+        ['nino', '¿Una oportunidad? Te la doy: gana tú solo a mis amigos y te dejamos jugar. ¡A ver qué tal!', 'A chance? Here\'s one: beat my friends all by yourself and we\'ll let you play. Let\'s see!']],
+      fight: { name: 'Los chicos del barrio', deck: ['ayew'], bot: ['bolab', 'jess'], botLv: 10, botMax: 2 },
+      post: [['nino', 'Tch… has tenido suerte. Pero en el fútbol sigues siendo malísimo.', 'Tch… you got lucky. But at soccer you\'re still terrible.'],
+        ['ayew', '…Quizá este deporte no es lo mío.', '…Maybe this sport just isn\'t for me.'],
+        ['voz', 'Esa tarde, de vuelta a casa, Ayew pasó junto a un gimnasio. Dentro, unos chicos saltaban y golpeaban un balón por encima de una red.', 'That afternoon, on his way home, Ayew walked past a gym. Inside, some kids were jumping and smashing a ball over a net.']] },
+    { ic: '🏐', t: ['Un deporte nuevo', 'A new sport'], s: ['Minijuego: voleibol', 'Minigame: volleyball'],
+      pre: [['ayew', '¿Esto es… voleibol? ¡Parece que todos vuelan!', 'Is this… volleyball? It looks like everyone\'s flying!'],
+        ['hombre', '¿Quieres probar, chaval? Antes de nada, hay tres jugadas que debes conocer: el toque de dedos, el tapón y el remate.', 'Want to try, kid? First, you need to know three plays: the finger set, the block and the spike.'],
+        ['hombre', 'El tapón frena al remate, el toque de dedos esquiva al tapón y el remate revienta el toque de dedos. Todo es leer al rival. ¿Echamos una?', 'The block stops the spike, the finger set gets around the block and the spike smashes the finger set. It\'s all about reading your rival. Shall we play?']],
+      mini: 'rps',
+      post: [['hombre', '¡Tienes ojo, chaval! Y esos brazos… ¿has pensado en entrenar con nosotros?', 'You\'ve got an eye, kid! And those arms… ever thought of training with us?'],
+        ['ayew', '¡Sí! ¡Por fin algo se me da bien!', 'Yes! Finally something I\'m good at!'],
+        ['voz', 'Ayew se enamoró del voleibol. Saltaba más alto que nadie y su remate crecía cada día.', 'Ayew fell in love with volleyball. He jumped higher than anyone and his spike got stronger every day.']] },
+    { ic: '👑', t: ['El remate', 'The spike'], s: ['Jefe: Ayew', 'Boss: Ayew'],
+      pre: [['voz', 'Pasaron los años. Y llegó el día del partido contra el instituto del barrio… el de su antiguo acosador.', 'Years went by. Then came the day of the match against the neighborhood school… his old bully\'s school.'],
+        ['nino', 'Vaya, vaya… Si es el chico del balón. ¿Aún sigues tropezando con tus propios pies?', 'Well, well… if it isn\'t the ball kid. Still tripping over your own feet?'],
+        ['ayew', 'Ya no soy el de antes. Hoy vas a verlo.', 'I\'m not who I was. Today you\'ll see.'],
+        ['voz', 'Último punto del partido. El balón subió. Ayew saltó. Y en su cabeza sonaron todas las burlas de su infancia.', 'Last point of the match. The ball went up. Ayew jumped. And in his head echoed every taunt from his childhood.'],
+        ['voz', '¡¡BOOM!! El remate fue tan brutal que el matón cayó al suelo sin moverse.', 'BOOM! The spike was so brutal that the bully dropped to the floor and didn\'t move.'],
+        ['ayew', '¿Qué… qué he hecho? ¡Despierta! ¡Despierta, por favor!', 'What… what have I done? Wake up! Please, wake up!'],
+        ['mujer', 'Está en coma… ¡y han llamado a la policía! Si te encuentran, te llevarán preso.', 'He\'s in a coma… and they\'ve called the police! If they find you, they\'ll take you away.'],
+        ['voz', 'El miedo y la rabia se mezclaron. La fuerza de Ayew se desbordó… y alguien tenía que detenerla.', 'Fear and rage blended together. Ayew\'s strength overflowed… and someone had to stop it.']],
+      boss: 'ayew',
+      post: [['voz', 'Ayew corrió y corrió hasta que la ciudad quedó atrás. Sin rumbo, con el miedo pegado a la espalda.', 'Ayew ran and ran until the city was far behind him. Without direction, with fear on his back.'],
+        ['ayew', 'No quería hacerle daño… no quería.', 'I didn\'t want to hurt him… I didn\'t.']] },
+    { ic: '⚔️', t: ['El hijo del rey', 'The king\'s son'], s: ['Solo Paira', 'Paira only'],
+      pre: [['voz', 'En lo más hondo del inframundo, el rey Báltor hablaba con su hijo.', 'Deep in the underworld, King Báltor spoke with his son.'],
+        ['baltor', 'Paira, algún día yo ya no estaré. Tú serás el rey del inframundo. Para empezar, te regalo a este esqueletito: será tu compañero de juegos.', 'Paira, one day I\'ll be gone. You will be king of the underworld. To start, I give you this little skeleton: he\'ll be your playmate.'],
+        ['esq', '¡Clac, clac! ¡A su servicio, alteza!', 'Clack, clack! At your service, your highness!'],
+        ['paira', 'No lo quiero. Ni a él, ni a esta corona. No quiero nada que ver contigo, padre.', 'I don\'t want him. Nor this crown. I want nothing to do with you, Father.'],
+        ['baltor', '¿Cómo te atreves? ¡Guardias! ¡Que no salga de aquí!', 'How dare you? Guards! Don\'t let him leave!']],
+      fight: { name: 'La guardia del rey', deck: ['paira'], bot: ['cerbi', 'caros'], botLv: 7, botMax: 2 },
+      post: [['paira', 'Me voy. Voy a subir al mundo de arriba… y a elegir mi propio camino.', 'I\'m leaving. I\'m going up to the world above… and I\'ll choose my own path.'],
+        ['baltor', '…Volverás. Todos vuelven.', '…You\'ll be back. They all come back.']] },
+    { ic: '⚾', t: ['Una afición propia', 'A hobby of his own'], s: ['Minijuego: béisbol', 'Minigame: baseball'],
+      pre: [['voz', 'Un día, vagando por un bosque, Paira se encontró con alguien que corría sin mirar atrás.', 'One day, wandering through a forest, Paira ran into someone who was running without looking back.'],
+        ['ayew', 'Eh… ¿quién eres? ¿Me persigues?', 'Uh… who are you? Are you chasing me?'],
+        ['paira', 'No. Yo también huyo, de mi padre. Y de un trono que no quiero.', 'No. I\'m running too, from my father. And from a throne I don\'t want.'],
+        ['voz', 'Y se contaron sus historias. Ayew decidió ayudar a Paira a encontrar algo que le gustara de verdad.', 'And they shared their stories. Ayew decided to help Paira find something he truly loved.'],
+        ['ayew', 'Probemos deportes. ¿Fútbol? ¿Voleibol? ¿Qué tal… esto?', 'Let\'s try some sports. Soccer? Volleyball? How about… this?'],
+        ['paira', '¿Un bate? Mi padre me enseñó a manejar uno desde pequeño… para los que se portaban mal. Tengo práctica.', 'A bat? My father taught me to swing one when I was little… for those who misbehaved. I\'ve got practice.']],
+      mini: 'baseball',
+      post: [['paira', '¡Esto me encanta! Es la primera vez que un bate sirve para algo bueno.', 'I love this! It\'s the first time a bat has been used for something good.'],
+        ['ayew', 'Pues ya tienes tu afición, Paira.', 'Then you\'ve found your hobby, Paira.']] },
+    { ic: '👑', t: ['Mejores amigos', 'Best friends'], s: ['Jefe: Paira', 'Boss: Paira'],
+      pre: [['voz', 'Los dos se hicieron inseparables. Pero Paira guardaba un miedo.', 'The two became inseparable. But Paira carried a fear.'],
+        ['paira', 'Ayew, necesito saber algo. Pelea conmigo en serio. Si soy como mi padre… prefiero saberlo ya.', 'Ayew, I need to know something. Fight me for real. If I\'m like my father… I\'d rather know now.'],
+        ['ayew', 'No eres como él. Pero si necesitas demostrártelo… ¡adelante!', 'You\'re not like him. But if you need to prove it to yourself… go ahead!']],
+      boss: 'paira',
+      post: [['paira', 'No he querido hacerte daño ni una vez… Gracias, Ayew.', 'Not once did I want to hurt you… Thank you, Ayew.'],
+        ['ayew', 'Para eso están los amigos.', 'That\'s what friends are for.'],
+        ['voz', 'Desde ese día, Paira y Ayew fueron mejores amigos.', 'From that day on, Paira and Ayew were best friends.']] },
+    { ic: '⚔️', t: ['La fábrica abandonada', 'The abandoned factory'], s: ['Solo Istian', 'Istian only'],
+      pre: [['voz', 'Un día, mientras jugaban, Ayew y Paira vieron una fábrica abandonada.', 'One day, while playing, Ayew and Paira spotted an abandoned factory.'],
+        ['paira', 'Parece un buen sitio para investigar…', 'Looks like a good place to investigate…'],
+        ['ayew', 'Es una fábrica de robots. Mira, queda uno solo, en una caja… «Proyecto Fireball».', 'It\'s a robot factory. Look, there\'s just one left, in a crate… "Project Fireball".'],
+        ['voz', 'Al abrir la caja, la fábrica despertó: los robots de seguridad se pusieron en marcha para proteger el último prototipo.', 'As they opened the crate, the factory woke up: the security robots stirred to protect the last prototype.'],
+        ['istian', 'Sistema defectuoso… falta un disco… ¡Amenaza detectada! Activando defensa.', 'System faulty… a disc is missing… Threat detected! Activating defense.']],
+      fight: { name: 'Seguridad de la fábrica', deck: ['istian'], bot: ['fix', 'kogi'], botLv: 6, botMax: 2 },
+      post: [['paira', 'Se ha calmado… Parece que le falta algo.', 'He\'s calmed down… It looks like he\'s missing something.'],
+        ['ayew', 'Un disco. ¡Busquemos uno de repuesto por toda la fábrica!', 'A disc. Let\'s search the whole factory for a spare!']] },
+    { ic: '🏀', t: ['El disco de repuesto', 'The spare disc'], s: ['Minijuego: baloncesto', 'Minigame: basketball'],
+      pre: [['voz', 'Tras revolver la fábrica, encontraron un disco de repuesto. Pero era un disco de deporte… para jugar al baloncesto.', 'After searching the factory, they found a spare disc. But it was a sports disc… made for playing basketball.'],
+        ['istian', 'Instalando disco… calibrando… necesito practicar tiros para completar la instalación.', 'Installing disc… calibrating… I need to practice shots to complete the installation.'],
+        ['paira', '¡Eso está hecho! ¡A encestar!', 'We can do that! Let\'s shoot some hoops!']],
+      mini: 'basket',
+      post: [['istian', 'Instalación completa. Gracias… amos.', 'Installation complete. Thank you… masters.'],
+        ['ayew', '¿Amos? Nosotros no somos tus amos.', 'Masters? We\'re not your masters.'],
+        ['paira', 'Somos tus amigos.', 'We\'re your friends.']] },
+    { ic: '👑', t: ['Amigos, no amos', 'Friends, not masters'], s: ['Jefe: Istian', 'Boss: Istian'],
+      pre: [['istian', 'Error de protocolo. Un robot sin dueño es un robot sin propósito. Necesito un propósito.', 'Protocol error. A robot without an owner is a robot without a purpose. I need a purpose.'],
+        ['ayew', 'Tu propósito es el que tú elijas, Istian.', 'Your purpose is whatever you choose, Istian.'],
+        ['istian', 'Conflicto de datos… Sobrecarga… Activando «Proyecto Fireball». ¡Prueben que no me equivoco!', 'Data conflict… Overload… Activating "Project Fireball". Prove to me I\'m not wrong!']],
+      boss: 'istian',
+      post: [['istian', 'Datos actualizados: amigos ≠ amos. Me gusta el nuevo concepto.', 'Data updated: friends ≠ masters. I like the new concept.'],
+        ['paira', '¡Bienvenido al equipo, Istian!', 'Welcome to the team, Istian!']] },
+    { ic: '💀', t: ['El ejército del rey', 'The king\'s army'], s: ['Oleadas de esqueletos', 'Waves of skeletons'],
+      pre: [['voz', 'Una tarde, Istian, Ayew y Paira jugaban al baloncesto en el patio de la fábrica.', 'One afternoon, Istian, Ayew and Paira were playing basketball in the factory yard.'],
+        ['istian', 'Alerta. Se detecta un gran número de siluetas esqueléticas aproximándose.', 'Alert. A large number of skeletal silhouettes detected approaching.'],
+        ['paira', '…Mi padre. Báltor ha enviado a su ejército para llevarme de vuelta.', '…My father. Báltor sent his army to bring me back.'],
+        ['ayew', 'Pues tendrá que pasar por nosotros. ¡Juntos!', 'Then he\'ll have to go through us. Together!'],
+        ['esq', '¡Clac, clac, clac! ¡Por el rey!', 'Clack, clack, clack! For the king!']],
+      waves: 1,
+      post: [['baltor', '…Así que mi hijo ha encontrado una familia. Quizá no sea tan mal destino.', '…So my son has found a family. Perhaps that\'s not such a bad fate.'],
+        ['paira', '¿Padre…?', 'Father…?'],
+        ['voz', 'Los esqueletos regresaron a las sombras. Y los tres amigos volvieron al baloncesto, sin saber que su historia no había hecho más que empezar.', 'The skeletons returned to the shadows. And the three friends went back to basketball, not knowing their story had only just begun.']] },
+  ];
+
+  /* ------------------------------------------------------------------ progreso y flujo */
+  const prog = () => { const p = S().PROG; p.story = p.story || {}; return p.story; };
+  const done = () => prog()[trioIdx()] || 0;
+  const setDone = n => { const p = prog(), i = trioIdx(); if ((p[i] || 0) < n) { p[i] = n; S().saveProg(); } };
+  const isDev = () => S().isDevAcc();
+  let current = null;
+
+  function fightSpec(lv, L) {
+    const base = { name: L.fight ? L.fight.name : '', lvIdx: lv };
+    if (L.fight) return Object.assign(base, { deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
+    if (L.boss) return Object.assign(base, { boss: L.boss, lv: 200, name: SPK[L.boss].name });
+    if (L.waves) return Object.assign(base, { deck: ['paira', 'ayew', 'istian'], bot: [], myLv: 100, botLv: 25, elixir: 80, cap: 120, waves: [8, 10, 12, 14, 16], winRounds: 5, loseRounds: 1, keepHp: true, name: T('Ejército de Báltor', 'Báltor\'s army') });
+    return base;
+  }
+  async function playLevel(lv) {
+    const L = LEVELS[lv]; current = lv;
+    closeList();
+    const title = `${HERE()} · ${lv + 1}/10`;
+    await dialog(title, L.pre);
+    if (L.mini) {
+      for (;;) {
+        const r = await (L.mini === 'rps' ? playRps() : L.mini === 'baseball' ? playBaseball() : playBasket());
+        if (r === 'win') break; if (r === 'exit') return openList();
+      }
+      await finish(lv, title);
+    } else {
+      const sp = fightSpec(lv, L); sp.story = true; S().storyFight(sp);   // al ganar, game.js llama a __story.won(sp)
+    }
+  }
+  async function finish(lv, title) {
+    await dialog(title, LEVELS[lv].post); setDone(lv + 1); openList();
+  }
+
+  /* ------------------------------------------------------------------ lista de niveles */
+  let listEl = null;
+  function closeList() { if (listEl) { listEl.remove(); listEl = null; } document.querySelectorAll('.overlay.storybox').forEach(x => x.remove()); }
+  function openList() {
+    closeList(); const i = trioIdx(), [n, c, l] = S().TRIOS[i], open = S().trioHas(i, 8), d = done();
+    const el = listEl = document.createElement('div'); el.className = 'overlay storybox stlist';
+    el.innerHTML = `<div class="mdbox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">📖 ${T('Historia', 'Story')} · ${n}</h2>
+      <div class="stchars">${l.map(t => `<img src="${S().src(t, 'pose')}" alt="">`).join('')}</div>
+      ${open ? `<p class="cuhint">${T(`Capítulo completado: ${d}/10`, `Chapter progress: ${d}/10`)}</p>` : `<div class="stmaint lock o">🔒 ${T('Bloqueado', 'Locked')}</div><p class="cuhint">${T('Se desbloquea al tener a los 3 personajes del trío a nivel 8.', 'Unlocked when all 3 characters of the trio are at level 8.')}</p>`}
+      ${LEVELS.map((L, k) => { const lock = !open || (k > d && !isDev()), dn = k < d; return `<button class="stlvrow${lock ? ' lock' : ''}${dn ? ' done' : ''}" data-k="${k}" ${lock ? 'disabled' : ''}><span class="n">${dn ? '✓' : k + 1}</span><span>${T(...L.t)}<small>${T(...L.s)}</small></span><span class="ic">${lock ? '🔒' : L.ic}</span></button>`; }).join('')}</div>`;
+    document.body.appendChild(el);
+    el.querySelector('.mdx').onclick = closeList; el.onclick = e => { if (e.target === el) closeList(); };
+    el.querySelectorAll('.stlvrow:not(.lock)').forEach(b => b.onclick = () => { S().sfx.click(); playLevel(+b.dataset.k); });
+  }
+
+  window.__story = {
+    has: i => i === trioIdx(),
+    open: () => openList(),
+    won: async sp => { const lv = sp.lvIdx; if (lv == null) return; closeList(); await finish(lv, `${HERE()} · ${lv + 1}/10`); },
+    back: sp => { if (sp && sp.lvIdx != null) openList(); },
+    test: { dialog, playRps, playBaseball, playBasket, LEVELS, playLevel },
+  };
+})();
