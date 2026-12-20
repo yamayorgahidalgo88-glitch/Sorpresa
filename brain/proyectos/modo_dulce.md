@@ -1,6 +1,6 @@
 # Modo dulce (temporada temática de dulces) — SIN ACTIVAR
 Se activa solo cuando el usuario diga «activa el modo dulce»; entonces dirá todo lo que trae. Ya decidido:
-- Skins épicas de la temporada: **Dollix Helado** (dollix_helado_anim.glb) y **Blob Dulce** (glop_dulce_anim.glb; al lanzar el cuchillo lanza un bastón de caramelo: glop_baston.glb, SKINS[..].proj = 'baston').
+- Skins épicas de la temporada: **Dollix Helado** (dollix_helado_anim.glb; el puño de muelle acaba en una galleta tipo Oreo: assets/skins/dollix_helado_oreo.webp, tools/blender/dollix_helado_oreo.py) y **Blob Dulce** (glop_dulce_anim.glb; al lanzar el cuchillo lanza un bastón de caramelo: glop_baston.glb, SKINS[..].proj = 'baston').
 - Mientras no se active: esas skins llevan `dulce: true` y solo se pueden probar en cuentas de desarrollo (skinTry); no salen en la tienda, ni a la IA, ni se pueden usar en cuentas normales. Interruptor: `MODO_DULCE` en bestiario/js/game.js (junto a SKINS).
 - Al activarlo, el pase pasa a tener **nivel 35** desde ese momento y para siempre (PASS_LV = 35).
 - En esa temporada, al llegar al nivel 35 del pase se gana la maestría (título) **«Dulce como el agua salada»**.

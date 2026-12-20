@@ -1372,13 +1372,10 @@ body.watching #panel{display:none}
 .fl-sw i{width:6px;height:6px;border-radius:50%;background:#fff}.fl-sw b{width:7px;height:7px;border-radius:50%;border:2px solid #fff}
 .flegend p{margin:6px 0 4px;opacity:.8}
 .fl-ics{display:flex;flex-direction:column;gap:3px}.fl-ics span{display:flex;align-items:center;gap:6px}
-/* cartas con skin activa: etiqueta SKIN y nombre de la skin encima del personaje */
-.sktag{position:absolute;bottom:calc(100% - 4px);right:3px;z-index:3;background:var(--rc,#a24cff);color:#fff;font-size:10px;line-height:12px;padding:1px 5px;border:2px solid var(--ink);border-radius:6px;letter-spacing:.5px;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:rotate(4deg)}
-.card .sktag,.dcard .sktag{bottom:auto;top:30px}
-.dcard.skinned,.card.skinned{box-shadow:0 0 0 2px #e8b4ff,0 4px 0 var(--ink)}
-.sknm{font-size:10px;line-height:11px;color:#ffe6ff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* cartas con skin activa: solo la foto de la skin y un marco blanco */
+.dcard.skinned,.card.skinned{box-shadow:0 0 0 3px #fff,0 0 10px 3px rgba(255,255,255,.55),0 4px 0 var(--ink)}
 .iimg{position:relative;flex:0 0 auto;display:block}
-.iimg .sktag{top:-6px;bottom:auto;right:-6px}
+.iimg.skinned img{box-shadow:0 0 0 3px #fff,0 0 10px 3px rgba(255,255,255,.55)}
 .pstrack img{-webkit-user-drag:none;pointer-events:none}
 /* ficha corta en partida: botón «i» arriba a la derecha para ver la ficha completa */
 .iinfo{position:absolute;top:-4px;right:-2px;z-index:3;width:34px;height:34px;border-radius:50%;border:2.5px solid #1c1740;background:radial-gradient(circle at 35% 30%,#8fd8ff,#2a8fe0 60%,#1659a8);color:#fff;font:400 20px 'Lilita One',system-ui;line-height:1;display:grid;place-items:center;box-shadow:0 2px 0 #1c1740;cursor:pointer;padding:0}

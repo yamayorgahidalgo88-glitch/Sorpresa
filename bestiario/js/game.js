@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220b';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220c';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220c';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -710,7 +710,7 @@ const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
 const MODO_DULCE = false;
 const SKINS = {
-  dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true }],
+  dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, muelle: 'assets/skins/dollix_helado_oreo.webp' }],
   glop: [{ id: 'dulce', name: 'Blob Dulce', rarity: 'epica', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston', sombra: 'rosa' }],
   rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp' }],
 };
@@ -766,11 +766,10 @@ const skinOf = (t, id) => (SKINS[t] || []).find(k => k.id === id) || null;
 const ownsSkin = (t, id) => !id || PROG.skins.includes(t + ':' + id);
 const activeSkin = t => { const k = skinOf(t, PROG.skinOn[t]); return k && skinTry(k) && ownsSkin(t, k.id) ? k : null; };
 const activeSkinTex = t => { const k = activeSkin(t); return k ? k.tex : null; };
-// cartas con skin: foto de la skin, etiqueta «SKIN» y su nombre encima del del personaje
+// cartas con skin: la foto de la skin y un marco blanco alrededor
 const unitSkin = u => u && u.tex ? (SKINS[u.type] || []).find(k => k.tex === u.tex) || null : null;
 const skinImg = (t, v, k) => k && k.pose ? k.pose : src(t, v);
-const skinTag = k => k ? `<div class="sktag o" style="--rc:${(RARITY[k.rarity] || {}).color || '#a24cff'}">SKIN</div>` : '';
-const skinNm = k => k ? `<div class="sknm o">${k.name}</div>` : '';
+
 const owns = t => !!COLLECTION[t];
 function toFrags() { for (const t in COLLECTION) { const c = COLLECTION[t]; if (c && c.level >= MAX_LEVEL && c.cards > 0) { PROG.frag = (PROG.frag || 0) + c.cards; c.cards = 0; } } }   // cartas de personajes a nivel 10 → fragmentos
 function saveProg() { toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); if (PROG.mail) cloudQueue(); }
@@ -935,7 +934,7 @@ function miniCard(t, extra = '') {
   const ch = CHARS[t], c = COLLECTION[t];
   const nx = c && LEVEL_COST[c.level + 1], canUp = nx && c.cards >= nx.cards && PROG.coins >= nx.coins;   // borde verde: se puede subir de nivel
   const k = c ? activeSkin(t) : null;
-  return `<div class="dcard${c ? '' : ' locked'}${canUp ? ' canup' : ''}${k ? ' skinned' : ''}" data-t="${t}" style="--fam:${ch.color};--trio:${trioC(t)}"><img src="${skinImg(t, 'pose', k)}" alt=""><div class="dcost">${ch.cost}</div>${c ? `<div class="dlv">Nv.${c.level}</div>` : '<div class="dlock">🔒</div>'}${skinTag(k)}<div class="band">${skinNm(k)}<div class="nm">${ch.name}</div></div>${extra}</div>`;
+  return `<div class="dcard${c ? '' : ' locked'}${canUp ? ' canup' : ''}${k ? ' skinned' : ''}" data-t="${t}" style="--fam:${ch.color};--trio:${trioC(t)}"><img src="${skinImg(t, 'pose', k)}" alt=""><div class="dcost">${ch.cost}</div>${c ? `<div class="dlv">Nv.${c.level}</div>` : '<div class="dlock">🔒</div>'}<div class="band"><div class="nm">${ch.name}</div></div>${extra}</div>`;
 }
 function slotsHtml(deck) {
   return Array.from({ length: DECK_MAX }, (_, i) => deck[i] ? miniCard(deck[i]) : '<div class="dslot"><span>+</span></div>').join('');
@@ -2257,7 +2256,7 @@ function renderShop(fresh = false) {
     el.className = 'card' + (G.elixir.p < price ? ' poor' : '') + (fresh ? ' fresh' : '');
     el.style.setProperty('--fam', d.color); el.style.setProperty('--trio', trioC(t));
     const k = activeSkin(t); if (k) el.className += ' skinned';
-    el.innerHTML = `<img src="${skinImg(t, 'front', k)}" alt=""><div class="cost">${price}</div>${ex ? `<div class="up">★${ex.level + 1}</div>` : ''}${skinTag(k)}<div class="band">${skinNm(k)}<div class="nm">${d.name}</div></div>`;
+    el.innerHTML = `<img src="${skinImg(t, 'front', k)}" alt=""><div class="cost">${price}</div>${ex ? `<div class="up">★${ex.level + 1}</div>` : ''}<div class="band"><div class="nm">${d.name}</div></div>`;
   });
 }
 function renderHud() {
@@ -2362,7 +2361,7 @@ function openInfo(type, u = null, lvOver = 0, full = false) {
   const oAtk = u ? u.atk : atkAt(type, lvl, cardMult(cl || 1)), oAs = u ? +(u.baseAs ?? u.as).toFixed(2) : +(d.as * PACE).toFixed(2);
   const ik = u ? unitSkin(u) : activeSkin(type);
   const fst = (FICHA[type] || {}).st || d.lv || [];
-  let html = `<div class="ihead${full ? '' : ' short'}">${full ? '' : '<button class="iinfo o" id="iMore" aria-label="Más información">i</button>'}${cl ? `<div class="icardlv"><small>Nivel</small><b class="o">${cl}</b></div>` : ''}<span class="iimg">${skinTag(ik)}<img src="${skinImg(type, 'front', ik)}" alt=""></span><div>
+  let html = `<div class="ihead${full ? '' : ' short'}">${full ? '' : '<button class="iinfo o" id="iMore" aria-label="Más información">i</button>'}${cl ? `<div class="icardlv"><small>Nivel</small><b class="o">${cl}</b></div>` : ''}<span class="iimg${ik ? ' skinned' : ''}"><img src="${skinImg(type, 'front', ik)}" alt=""></span><div>
     <div class="iname">${d.name}</div>
     <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span></div>
     <div class="istars">${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div></div></div>`
@@ -5582,6 +5581,7 @@ function dollixBreak(t) {
   for (const v of units) if (v.alive && v.team !== t.team && Math.abs(v.c - t.c) + Math.abs(v.r - t.r) === 1) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); }
 }
 // hilos y muelle (se pintan encima del tablero)
+const _skSpr = {}; const skinSprite = f => _skSpr[f] || (_skSpr[f] = Object.assign(new Image(), { src: f }));
 function drawDollix(time) {
   if (G.state !== 'fight') { for (const u of units) if (u.puppetT || u.spring) { u.puppetT = 0; u.puppetBy = null; u.spring = null; } return; }   // fuera del combate no quedan hilos ni muelles colgando
   for (const u of units) {
@@ -5591,7 +5591,10 @@ function drawDollix(time) {
       const n = 10, dx = X - x0, dy = Y - y0, L = Math.hypot(dx, dy) || 1, px = -dy / L * 5, py = dx / L * 5;
       fx.strokeStyle = '#c9c9d6'; fx.lineWidth = 2.5; fx.beginPath(); fx.moveTo(x0, y0);
       for (let i = 1; i <= n; i++) { const f = i / n, s = i === n ? 0 : (i % 2 ? 1 : -1); fx.lineTo(x0 + dx * f + px * s, y0 + dy * f + py * s); }
-      fx.stroke(); fx.fillStyle = '#3a1630'; fx.beginPath(); fx.arc(X, Y, 7, 0, Math.PI * 2); fx.fill(); fx.strokeStyle = '#ff3fa4'; fx.lineWidth = 2; fx.stroke();
+      fx.stroke();
+      const mk = (unitSkin(u) || {}).muelle, im = mk && skinSprite(mk);
+      if (im && im.complete && im.naturalWidth) { fx.save(); fx.translate(X, Y); fx.rotate(Math.sin(time * 9) * .25); fx.drawImage(im, -12, -12, 24, 24); fx.restore(); }   // skin Dollix Helado: galleta tipo Oreo (Blender)
+      else { fx.fillStyle = '#3a1630'; fx.beginPath(); fx.arc(X, Y, 7, 0, Math.PI * 2); fx.fill(); fx.strokeStyle = '#ff3fa4'; fx.lineWidth = 2; fx.stroke(); }
       u.spring.life -= 1 / 60;
     }
     if (u.puppetT > 0 && u.alive && u.puppetBy && u.puppetBy.alive) {
