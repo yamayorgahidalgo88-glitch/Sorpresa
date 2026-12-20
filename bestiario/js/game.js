@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220e';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220f';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -710,9 +710,9 @@ const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
 const MODO_DULCE = false;
 const SKINS = {
-  dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, muelle: 'assets/skins/dollix_helado_oreo.webp' }],
+  dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, hilos: 'regaliz', muelle: 'assets/skins/dollix_helado_oreo.webp' }],
   glop: [{ id: 'dulce', name: 'Blob Dulce', rarity: 'epica', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston', sombra: 'rosa' }],
-  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp' }],
+  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp', star: '255,64,40' }],
 };
 // TUTORIAL DESACTIVADO (19-12-2026, lo pidió el usuario; se volverá a meter): todo su código sigue igual. Para reactivarlo: TUT_ON = true
 const TUT_ON = false;
@@ -4735,10 +4735,11 @@ function doSuper(u, t, cp = null) {
     const dr0 = t.r - u.r, dy = dr0 ? Math.sign(dr0) : 0, dx = dy ? 0 : Math.sign(t.c - u.c), tiles = [-1, 0, 1].map(k => ({ c: u.c + dx + (dy ? k : 0), r: u.r + dy + (dx ? k : 0) }));
     if (L >= 3) u.shield += Math.round(u.hp * .25 * P);
     u.lunge = .7; u.lungeAmp = .3;
-    for (let i = 0; i < 6; i++) schedule(.14 + i * .07, () => { if (!u.alive) return; const q = tiles[i % 3]; vfx({ kind: 'star', gx: q.c + .5 + rand(-.2, .2), gy: q.r + .5 + rand(-.2, .2), h: rand(.35, .8), color: '70,245,207', r: .7, dur: .28 }); sfx.hit(); });
+    const stc = (unitSkin(u) || {}).star || '70,245,207', sth = '#' + stc.split(',').map(x => (+x).toString(16).padStart(2, '0')).join('');   // skin Rogue de lava: estrellitas rojas
+    for (let i = 0; i < 6; i++) schedule(.14 + i * .07, () => { if (!u.alive) return; const q = tiles[i % 3]; vfx({ kind: 'star', gx: q.c + .5 + rand(-.2, .2), gy: q.r + .5 + rand(-.2, .2), h: rand(.35, .8), color: stc, r: .7, dur: .28 }); sfx.hit(); });
     schedule(.3, () => {
       if (!u.alive) return;
-      for (const v of enemiesOf(u)) if (tiles.some(q => q.c === v.c && q.r === v.r)) { damage(v, A * 1.36, u, 'big'); burstAt(v.gx, v.gy, .5, '#45f5cf', 14, { spd: 2.5, up: 1.6, glow: true }); }
+      for (const v of enemiesOf(u)) if (tiles.some(q => q.c === v.c && q.r === v.r)) { damage(v, A * 1.36, u, 'big'); burstAt(v.gx, v.gy, .5, sth, 14, { spd: 2.5, up: 1.6, glow: true }); }
       sfx.boom(); shake = Math.max(shake, 6);
     });
   } else if (T === 'jaspe') {
@@ -5608,9 +5609,21 @@ function drawDollix(time) {
     }
     if (u.puppetT > 0 && u.alive && u.puppetBy && u.puppetBy.alive) {
       const b = u.puppetBy, x0 = b.sx, y0 = b.top + (b.sy - b.top) * .45, x1 = u.sx, y1 = u.top;
-      fx.globalAlpha = .85; fx.strokeStyle = '#ffd1ec'; fx.lineWidth = 1.4;
-      for (let i = -1; i <= 1; i++) { fx.beginPath(); fx.moveTo(x0 + i * 6, y0); fx.quadraticCurveTo((x0 + x1) / 2 + i * 10, Math.min(y0, y1) - 30 + Math.sin(time * 6 + i) * 6, x1 + i * 8, y1 + 4); fx.stroke(); }
-      fx.globalAlpha = 1;
+      const path = i => { fx.beginPath(); fx.moveTo(x0 + i * 6, y0); fx.quadraticCurveTo((x0 + x1) / 2 + i * 10, Math.min(y0, y1) - 30 + Math.sin(time * 6 + i) * 6, x1 + i * 8, y1 + 4); };
+      if ((unitSkin(b) || {}).hilos === 'regaliz') {   // skin Dollix Helado: tirabuzones de regaliz rojo (borde oscuro, cuerpo rojo y vetas claras en diagonal que giran)
+        fx.lineCap = 'round';
+        for (let i = -1; i <= 1; i++) {
+          path(i); fx.setLineDash([]); fx.strokeStyle = '#5a0710'; fx.lineWidth = 6.5; fx.stroke();
+          fx.strokeStyle = '#d4142c'; fx.lineWidth = 4.5; fx.stroke();
+          fx.lineCap = 'butt'; fx.setLineDash([2.2, 4.2]); fx.lineDashOffset = -time * 22 + i * 3; fx.strokeStyle = '#ff7a86'; fx.lineWidth = 4.5; fx.stroke();
+          fx.setLineDash([1.2, 5.2]); fx.lineDashOffset = -time * 22 + i * 3 - 3; fx.strokeStyle = '#8e0a1c'; fx.stroke(); fx.lineCap = 'round';
+        }
+        fx.setLineDash([]); fx.lineDashOffset = 0; fx.lineCap = 'butt';
+      } else {
+        fx.globalAlpha = .85; fx.strokeStyle = '#ffd1ec'; fx.lineWidth = 1.4;
+        for (let i = -1; i <= 1; i++) { path(i); fx.stroke(); }
+        fx.globalAlpha = 1;
+      }
     }
   }
 }
