@@ -276,3 +276,6 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper «Formación de ataque» (opción A): alerta + mira sobre el rival con más vida; 2 ovnis a sus lados (★3: 3.º detrás) disparan a la vez con E.I.V. a los 0,75 s → ×3 (★2 ovnis ×1,2 → ×3,4; ★3 ×4,6). Sin pasiva (decisión del usuario). Si se queda flojo: añadir la opción C (si mata, repite a mitad de daño).
 - Torneo: 680/70/6 → 40,7 %; 760/70/5 → 45,7 %; 800/78 → 57,7 %; 800/74/5 → 53,0 % equipos (equilibrado). Maestría «Enemigo imposible de vencer»; completa el trío (maestría de trío «No venimos en son de paz»).
 - Notas: clave 'eiv'. Ovni negro con grietas rojas, alien con casco espartano, cañón delante. eiv_anim.glb (tools/blender/eiv_rig.py + eiv_anim.py: huesos ship/pilot/cannon, flota). Piezas tools/blender/eiv_fx.py: eiv_ovni (luz horneada), fx_eiv_alerta/mira/haz/hex/carga. Fuente Drive 1cGYNz34njdwGqTisKCxkWNE2O-LDauR3.
+
+## Caros (pendiente)
+- Nuevo personaje «Caros» (por Caronte), del nuevo trío «Los de abajo». Modelo: Drive 1KbAzBA2Wq3v05PQl45kE1aZzlqC-F_yq (bestiario/_tmp/caros/caros.glb, 575k vértices): parca flotante con capucha, calavera de ojos rojo/amarillo, túnica morada y guadaña de cristal. Falta que el usuario elija coste, básico y súper.
