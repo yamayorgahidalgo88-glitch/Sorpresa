@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220i';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220i';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220i';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220j';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220j';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220j';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -175,6 +175,11 @@ const CHARS = {
     abilName: 'Fuego del Estigia', desc: 'Súper (se carga con 9 impactos de guadaña): lanza una bola de fuego azul celeste al rival que tiene delante: 50 de daño, +50 por cada personaje (de cualquier equipo) que haya caído en esta ronda. A ★2 suma +10 por cada rival que haya eliminado la víctima en toda la partida. A ★3 suma +10 por cada rival que haya eliminado Caros en toda la partida.',
     lv: ['Desbloquea el súper: Fuego del Estigia (50 + 50 por cada caído en la ronda).', 'El súper suma +10 por cada rival que haya eliminado la víctima en la partida.', 'El súper suma +10 por cada rival que haya eliminado Caros en la partida.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  baltor: { name: 'Báltor', cost: 5, role: 'Rey del inframundo', color: '#d8262e', hp: 900, atk: 44, range: 2, ortho: true, as: 1.3, ms: 0.5, abil: 'super', charge: 6,
+    atkName: 'Cetro de brasas', atkDesc: 'apunta con su cetro y lanza una calavera de fuego a un rival hasta 2 casillas en vertical u horizontal: 44 de daño. Deja una brasa en esa casilla que quema 10 por segundo durante 2 s a los rivales que la pisen. Recarga 1,3 s.',
+    abilName: 'Puerta del infierno', desc: 'Súper (se carga con 6 básicos): golpea el suelo con el cetro y abre una grieta de fuego de 3×3 casillas donde haya más rivales: 80 de daño y luego quema 15 por segundo durante 3 s; los rivales dentro van más lentos. Habilidad «Los porteadores» (★2): al bajar del 40 % de vida, los 4 esqueletos que llevan su trono lo sueltan y salen a luchar desde su esquina (120 de vida y 16 de daño cada uno) hasta que acaba la ronda; Báltor se queda quieto en el trono pero sigue atacando. Habilidad «Rey de los condenados» (★3): cada aliado que cae en la ronda le da +10 % de daño y un escudo del 10 % de su vida (máximo 3).',
+    lv: ['Desbloquea el súper: Puerta del infierno.', 'Los porteadores: al bajar del 40 % de vida, los 4 esqueletos sueltan el trono y luchan (120 de vida, 16 de daño).', 'Rey de los condenados: cada aliado caído le da +10 % de daño y un escudo del 10 % (máx. 3).'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   willson: { name: 'Willson', cost: 2, role: 'Camarero', color: '#d07a32', hp: 620, atk: 45, range: 2, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Plato volador', atkDesc: 'lanza un plato de su bandeja como un disco contra un rival hasta 2 casillas en vertical u horizontal: 45 de daño. Recarga 1 s.',
     abilName: '¡Marchando un café!', desc: 'Súper (se carga con 5 básicos): sirve un café al aliado con menos vida (en porcentaje), esté donde esté del campo: le cura un 25 % de su vida y le da +25 % de velocidad de ataque durante 3 s. A ★3 sirve a 2 aliados. Habilidad «Galleta rota» (desde ★2): al caer se desmigaja y deja 3 migas en casillas libres de alrededor; el aliado que pise una se cura un 10 %.',
@@ -214,6 +219,7 @@ const CHARS = {
 const SUMMONS = {
   sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
   sombraT: { name: 'Sombra francotiradora', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 100, atk: 30, range: 4, ortho: true, as: 1.2, ms: 0.7, abil: 'none', proj: '#b9b9c8' },
+  esqueleto: { name: 'Esqueleto porteador', cost: 0, role: 'Invocación', color: '#e8dcc8', hp: 120, fixedHp: true, atk: 16, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 250, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
 };
 const PROJ = {
@@ -234,7 +240,7 @@ const TRIOS = [
   ['Los del Último Minuto', '#2f7de1', ['paira', 'ayew', 'istian']], ['Guardianes de Piedra', '#8a8f99', ['rogue', 'pomona', 'cromwan']], ['Los Visitantes', '#7fd13b', ['gloop', 'sise', 'eiv']],
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron', 'willson']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
-  ['Los Condenados', '#b8323a', ['caros']],
+  ['Los Condenados', '#b8323a', ['caros', 'baltor']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1123,7 +1129,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -3633,7 +3639,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3742,7 +3748,7 @@ function updateUnit(u, dt) {
   if (u.type === 'maxer' && u.energy >= 99.9 && u.cd <= .3 && !u.dashT) { const col = maxerColumn(u); if (col.length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, col[col.length - 1]); return; } }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
-  const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || resting;
+  const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || u.throned || resting;
   const bal = dirkBalloonFor(u);   // globo de Dirk (★3): sus aliados van a por él
   if (bal) {
     if (inRange(u, bal)) { u.faceT = bal; if (u.cd <= 0) popBalloonBy(u, bal); return; }
@@ -3814,6 +3820,12 @@ function drawProjectiles() {
       glow(r * 2.4, 'rgba(93,255,184,.55)'); fx.rotate(sim.t * 18); fx.fillStyle = '#efe4d2'; fx.strokeStyle = '#3a3040'; fx.lineWidth = 1.5;
       fx.beginPath(); fx.roundRect(-r * 1.2, -r * .28, r * 2.4, r * .56, r * .2); fx.fill(); fx.stroke();
       for (const [ex, ey] of [[-1.25, -.3], [-1.25, .3], [1.25, -.3], [1.25, .3]]) { fx.beginPath(); fx.arc(ex * r, ey * r, r * .36, 0, Math.PI * 2); fx.fill(); fx.stroke(); }
+    } else if (p.kind === 'fskull') {   // calavera de fuego de Báltor
+      glow(r * 2.8, 'rgba(255,90,20,.6)'); fx.rotate(Math.sin(sim.t * 14) * .2);
+      fx.fillStyle = '#ffb43a'; fx.beginPath(); fx.moveTo(-r * 1.1 * dir, -r * .5); fx.quadraticCurveTo(-r * 2.4 * dir, -r * .1, -r * 2.2 * dir, r * .6); fx.quadraticCurveTo(-r * 1.4 * dir, r * .2, -r * .8 * dir, r * .5); fx.fill();
+      fx.fillStyle = '#f3ead8'; fx.strokeStyle = '#5a1a0a'; fx.lineWidth = 1.4; fx.beginPath(); fx.arc(0, -r * .1, r * .85, 0, Math.PI * 2); fx.fill(); fx.stroke();
+      fx.beginPath(); fx.roundRect(-r * .45, r * .45, r * .9, r * .5, r * .15); fx.fill(); fx.stroke();
+      fx.fillStyle = '#ff3a10'; for (const ex of [-.33, .33]) { fx.beginPath(); fx.arc(ex * r, -r * .1, r * .22, 0, Math.PI * 2); fx.fill(); }
     } else if (p.kind === 'ball') {
       glow(r * 2, 'rgba(255,170,60,.45)'); fx.fillStyle = '#23222c'; fx.beginPath(); fx.arc(0, 0, r, 0, Math.PI * 2); fx.fill();
       fx.fillStyle = 'rgba(255,255,255,.45)'; fx.beginPath(); fx.arc(-r * .3, -r * .35, r * .3, 0, Math.PI * 2); fx.fill();
@@ -4085,7 +4097,7 @@ function drawFrozen() {
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
   }
 }
-const basicDmg = u => u.atk * (u.type === 'maxer' && u.boostT > 0 ? 1 + .12 * u.boostN : 1) * (u.type === 'batisko' ? 1 + .05 * (u.samples || 0) : 1) * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
+const basicDmg = u => u.atk * (u.type === 'maxer' && u.boostT > 0 ? 1 + .12 * u.boostN : 1) * (u.type === 'batisko' ? 1 + .05 * (u.samples || 0) : 1) * (u.type === 'baltor' ? 1 + .1 * (u.kingN || 0) : 1) * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
 // carga del súper por número de básicos / impactos
 function charge(u, n = 1) {
   if (!u.def.charge || !u.alive || u.glow || u.cwT > 0) return;   // Crowan: durante su súper no carga más súper
@@ -4602,6 +4614,7 @@ function attack(u, t) {
   if (u.type === 'willson') return willsonPlate(u, t);
   if (u.type === 'eiv') return eivBasic(u, t);
   if (u.type === 'caros') return carosSweep(u, t);
+  if (u.type === 'baltor') return baltorSkull(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
   if (u.type === 'glop') return glopAttack(u, t);
@@ -4656,6 +4669,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'willson') return willsonCoffee(u, L);
   if (T === 'eiv') return eivSuper(u, t, L, A);
   if (T === 'caros') return carosSuper(u, t, L);
+  if (T === 'baltor') return baltorGate(u, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -6101,6 +6115,65 @@ function barnyBats(u, w) {
   }
 }
 // bola de energía de sombra (umbra_bola.glb, hecha en Blender): vuela hasta el objetivo girando de cara a la cámara. Del francotirador de Umbra y de sus sombras francotiradoras
+/* BÁLTOR (rey del inframundo, «Los Condenados»). Básico: calavera de fuego a 2 casillas que deja una brasa (10/s, 2 s).
+   Súper: Puerta del infierno 3×3 (100 + 20/s durante 3 s, frena). ★2: al bajar del 40 % los 4 esqueletos sueltan el trono, salen desde
+   sus esquinas a luchar y él se queda quieto (u.throned). ★3: cada aliado caído le da +10 % de daño y escudo del 10 % (máx. 3). */
+function baltorSkull(u, t) {
+  schedule(.3, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot();
+    shoot(u, t, { kind: 'fskull', color: '#ff6a1a', size: .11, arc: .3, speed: 6, onHit: p => {
+      if (!t.alive) return; damage(t, basicDmg(u), u); charge(u); burstAt(t.gx, t.gy, .5, '#ff7a1a', 10, { glow: true, spd: 1.4, up: 1 });
+      const c = cellOf(t); (sim.embers || (sim.embers = [])).push({ c: c.c, r: c.r, t: 2, tick: .5, team: u.team, src: u, k: u.atk / CHARS.baltor.atk });
+    } });
+  });
+}
+function baltorGate(u, L, A) {
+  const N = 3, foes = enemiesOf(u).filter(v => v.alive);
+  let best = null, bn = -1e9;
+  for (let c0 = 0; c0 <= COLS - N; c0++) for (let r0 = 0; r0 <= ROWS - N; r0++) {
+    let n = 0, d = 0; for (const v of foes) { if (v.c >= c0 && v.c < c0 + N && v.r >= r0 && v.r < r0 + N) n++; d += Math.hypot(v.c - (c0 + 1), v.r - (r0 + 1)); }
+    const sc = n * 1000 - d; if (sc > bn) { bn = sc; best = [c0, r0]; }
+  }
+  if (!best) return;
+  const k = A / CHARS.baltor.atk * (1 + .1 * (u.kingN || 0)), g = { c0: best[0], r0: best[1], N, team: u.team, src: u, k, t: 0, dur: 3.55, tick: .5, on: false };
+  const cx = g.c0 + 1.5, cy = g.r0 + 1.5;
+  schedule(.55, () => {
+    if (!u.alive) return; g.on = true; (sim.gates || (sim.gates = [])).push(g); sfx.boom(); shake = Math.max(shake, 6);
+    for (const v of enemiesOf(u)) if (v.alive && inGate(g, v)) { damage(v, 80 * k, u, 'big'); burstAt(v.gx, v.gy, .5, '#ff3a10', 16, { glow: true, spd: 2.2, up: 2 }); }
+    for (let i = 0; i < 26; i++) burstAt(g.c0 + rand(.1, 2.9), g.r0 + rand(.1, 2.9), .1, pick(['#ff3a10', '#ff8a1a', '#ffd23a']), 2, { glow: true, spd: 1.6, up: 2.6 });
+    fx3('fx_lago', { dur: g.dur, tick(p, m, kk) {
+      if (!p.c) { m.material.color.set(0xff3a0a); p.c = 1; }
+      const e = Math.min(1, p.t / .3), out = p.t > g.dur - .4 ? (g.dur - p.t) / .4 : 1;
+      m.position.copy(W3(cx, cy, .03)); m.scale.set(N * (.4 + .6 * e) * .98, 1, N * (.4 + .6 * e) * .98); m.material.opacity = Math.max(0, out) * (.85 + .15 * Math.sin(p.t * 9));
+    } });
+  });
+}
+function inGate(g, v) { return v.c >= g.c0 && v.c < g.c0 + g.N && v.r >= g.r0 && v.r < g.r0 + g.N; }
+function baltorTick(dt) {
+  if (sim.embers) { for (const e of sim.embers) {
+      e.t -= dt; e.tick -= dt; if (Math.random() < dt * 10) burstAt(e.c + .5 + rand(-.25, .25), e.r + .5 + rand(-.25, .25), .05, pick(['#ff6a1a', '#ffb43a']), 1, { glow: true, spd: .3, up: 1.1, g: -1.5, life: .45 });
+      if (e.tick <= 1e-6) { e.tick += .5; for (const v of units) if (v.alive && v.team !== e.team && !v.ingr && cellOf(v).c === e.c && cellOf(v).r === e.r) damage(v, 5 * e.k, e.src); }
+    } sim.embers = sim.embers.filter(e => e.t > 0); }
+  if (sim.gates) { for (const g of sim.gates) {
+      g.t += dt; g.tick -= dt; if (Math.random() < dt * 22) burstAt(g.c0 + rand(.1, 2.9), g.r0 + rand(.1, 2.9), .05, pick(['#ff3a10', '#ff8a1a', '#ffd23a']), 1, { glow: true, spd: .4, up: 1.8, g: -1.5, life: .55 });
+      for (const v of units) if (v.alive && v.team !== g.team && inGate(g, v)) v.slow = Math.max(v.slow || 0, .4);
+      if (g.tick <= 1e-6) { g.tick += .5; for (const v of units) if (v.alive && v.team !== g.team && !v.ingr && inGate(g, v)) damage(v, 7.5 * g.k, g.src); }
+    } sim.gates = sim.gates.filter(g => g.t < g.dur); }
+}
+function baltorBearers(u) {   // ★2: los 4 porteadores sueltan el trono y salen desde su esquina; Báltor se queda quieto
+  u.bearers = true; u.throned = true; u.move = null; u.rig.bearersOff && u.rig.bearersOff(true);
+  floatText(u, '¡Los porteadores!', 'sup'); sfx.boom(); shake = Math.max(shake, 3);
+  const f = u.team === 'p' ? -1 : 1, P = u.atk / CHARS.baltor.atk;   // f: hacia los rivales (fila)
+  const corners = [[1, f], [-1, f], [1, -f], [-1, -f]];
+  for (const [dc, dr] of corners) {
+    let s = null; const want = { c: u.c + dc, r: u.r + dr };
+    const cands = []; for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!occ.has(key(c, r))) cands.push({ c, r });
+    cands.sort((a, b) => Math.hypot(a.c - want.c, a.r - want.r) - Math.hypot(b.c - want.c, b.r - want.r)); s = cands[0]; if (!s) continue;
+    const d = createUnit('esqueleto', u.team, s.c, s.r, u.level); d.summon = true; d.hp = d.maxHp; d.atk = Math.round(d.atk * P); d.cd = .5; d.root = 0; setOcc(d, s.c, s.r);
+    d.gx = u.gx + dc * .3; d.gy = u.gy + dr * .3; d.move = { fc: s.c, fr: s.r, c: s.c, r: s.r, t: 0, dur: .35 };   // sale de su esquina del trono
+    burstAt(d.gx, d.gy, .3, '#e8dcc8', 10, { spd: 1.6, up: 1.4 }); burstAt(d.gx, d.gy, .3, '#ff5a1a', 6, { glow: true, spd: 1.2, up: 1.4 });
+  }
+}
 /* CAROS (parca, «Los Condenados»). Básico: guadañazo en barrido a las 3 casillas de delante (cada impacto carga el súper; 9 impactos).
    Súper: bola de fuego azul celeste (la bola de Umbra recoloreada): 50 + 50 por caído en la ronda; ★2 +10 por bajas de la víctima en la partida; ★3 +10 por bajas de Caros. */
 function carosTiles(u, t) { const dr0 = t.r - u.r, dy = dr0 ? Math.sign(dr0) : 0, dx = dy ? 0 : Math.sign(t.c - u.c); return [-1, 0, 1].map(k => ({ c: u.c + dx + (dy ? k : 0), r: u.r + dy + (dx ? k : 0) })); }
@@ -6490,6 +6563,7 @@ function damage(t, amt, source, kind = '') {
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   if (t.type === 'sise' && !t.molted && t.hp > 0 && t.hp < t.maxHp * .3) siseMolt(t);
+  if (t.type === 'baltor' && t.level >= 2 && !t.bearers && !t.summon && t.hp > 0 && t.hp < t.maxHp * .4 && G.state === 'fight') baltorBearers(t);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) so.kills++; if (source.team === myTm()) missionEvent('dmg', amt); }
   t.flash = .12; if (SET.dmgNums !== false) floatText(t, '-' + amt, kind || (t.team === 'p' ? 'e' : ''));
   if (t.hp <= 0) { if (source && source.team !== t.team && !t.summon) source.mKills = (source.mKills || 0) + 1; if (source && source.type === 'batisko' && source.team !== t.team && !t.summon) batiskoSample(source); die(t); }
@@ -6500,7 +6574,9 @@ function die(t) {
   if (t.type === 'dollix' && t.level >= 2 && !t.summon && G.state === 'fight') dollixBreak(t);
   if (t.type === 'willson' && t.level >= 2 && !t.summon && G.state === 'fight') willsonCrumbs(t);
   if (!t.summon && G.state === 'fight' && t.team !== myTm()) missionEvent('kill', 1);
-  if (!t.summon && G.state === 'fight') sim.deaths = (sim.deaths || 0) + 1;   // caídos de la ronda (súper de Caros)
+  if (!t.summon && G.state === 'fight') sim.deaths = (sim.deaths || 0) + 1;
+  if (!t.summon && G.state === 'fight') for (const j of units) if (j.type === 'baltor' && j.alive && j !== t && j.team === t.team && j.level >= 3 && !j.summon && (j.kingN || 0) < 3) {
+    j.kingN = (j.kingN || 0) + 1; j.shield += Math.round(j.maxHp * .1); floatText(j, '¡Larga vida al rey! ' + j.kingN + '/3', 'sup'); burstAt(j.gx, j.gy, .6, '#ff4a2a', 16, { glow: true, spd: 1.4, up: 2 }); }   // caídos de la ronda (súper de Caros)
   if (occ.get(t.occKey) === t) occ.delete(t.occKey);
   if (t.usrc && t.usrc.alive && t.usrc.level >= 3) { t.usrc.ubonus = (t.usrc.ubonus || 0) + 30; floatText(t.usrc, '+30', 'sup'); }
   burstAt(t.gx, t.gy, .5, '#ffffff', 16, { spd: 2, up: 2.2, size: .09 });
@@ -6517,7 +6593,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); willsonTick(dt); batiskoTick(dt); siseTick(dt); maxerTick(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); willsonTick(dt); batiskoTick(dt); baltorTick(dt); siseTick(dt); maxerTick(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;

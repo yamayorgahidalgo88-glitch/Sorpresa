@@ -76,6 +76,8 @@ Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarl
 ## Los Condenados
 - **Caros (4)** — Delante o en segunda fila, frente a grupos de rivales: su guadaña barre las 3 casillas de delante y cada impacto carga el súper. Guarda el súper para el final de la ronda: la bola celeste pega 50 más por cada caído (y a ★2/★3 suma las bajas de la víctima y las suyas). Para frenarlo, atácalo desde lejos o sepárate de tus aliados para que no barra a varios.
 
+- **Báltor (5)** — Segunda fila, en el centro, con Caros o un tanque delante: su calavera llega a 2 casillas y deja brasas. Guarda la Puerta del infierno para cuando los rivales se amontonen. A ★2, cuando baja del 40 % suelta a sus 4 esqueletos, que protegen el trono; a ★3 cada aliado caído lo hace más fuerte. Para frenarlo, atácalo desde lejos y sepárate: es lentísimo y no persigue a nadie.
+
 ## Qué hace ahora la IA del bot
 - **Al comprar**:
   - Busca 1-2 personajes que aguanten delante y al menos uno de distancia.

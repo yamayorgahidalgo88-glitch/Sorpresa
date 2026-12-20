@@ -284,6 +284,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - ★2: +10 por cada rival que haya matado la víctima en toda la partida. ★3: +10 por cada muerte que haya hecho Caros.
 - HECHO (20261220i): 1000 vida, 66 por casilla, recarga 1 s, súper con 9 impactos. Torneo 50,7 % equipos, 79,5 % duelos (760/45 → 31 %, 920/60 → 42 %).
 
-## Rey del inframundo (pendiente, trío Los Condenados)
-- Modelo: Drive 1k6ZH2m5mFilMa9VGGfo98DVz38W5mnC1 (bestiario/_tmp/rey/rey.glb, 90 MB): demonio rojo gordo con corona, sentado en un trono de calaveras con cuernos que llevan 2 esqueletos; cetro con calavera. «Como el padre» del trío, jefe del inframundo. Nombre: **Báltor**. Kit propuesto (sin confirmar): coste 5, 1150 vida, 55 daño, alcance 2, súper Puerta del infierno, ★2 porteadores esqueleto, ★3 Rey de los condenados.
+## Báltor (Los Condenados, maestría «Larga vida al rey») — HECHO 20261220j
+- Rey demonio en un trono de calaveras que llevan 4 esqueletos (uno por esquina), cetro de calavera. Modelo _tmp/rey/rey.glb → assets/models/baltor_anim.glb (tools/blender/baltor_rig.py/anim.py; huesos sk.FL/FR/BL/BR por porteador). Esqueleto suelto: tools/blender/baltor_esqueleto.py → baltor_esq_anim.glb (rig baltor_esq_rig.py).
+- Coste 5, 900 vida, 44 daño, alcance 2, recarga 1,3 s, súper con 6 básicos. Básico: calavera de fuego + brasa en la casilla (10/s, 2 s).
+- Súper Puerta del infierno: grieta 3×3 donde más rivales, 80 + 15/s durante 3 s y frena. ★2 Los porteadores: al bajar del 40 % los 4 esqueletos (120 vida, 16 daño) salen desde su esquina; el trono baja al suelo y Báltor se queda quieto (u.throned) pero ataca. ★3 Rey de los condenados: aliado caído → +10 % daño y escudo 10 % (máx. 3).
+- Torneo: 1150/55 → 80 %; 950/46 → 56,7 %; final 900/44 con súper 80+15/s → 53,0 % equipos, 97,5 % duelos.
+
+## Skin dulce de Aly (pendiente)
 - Skin dulce de Aly (gloop): Drive 1WHHXcJ4Fcvdb_mAowH-3Os1x1CNxxTBg (bestiario/_tmp/aly_dulce/aly_dulce.glb): golem de helado de chocolate con nata, cereza, lacasitos y galletas Oreo en los puños; cinturón de barquillo. Va con el modo dulce.
