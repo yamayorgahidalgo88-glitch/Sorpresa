@@ -10,7 +10,7 @@ BONES['tail.a'] = ((0.0, 0.26, 0.0), (0.0, 0.14, 0.0), 'hips')
 BONES['tail.b'] = ((0.0, 0.14, 0.0), (0.0, 0.0, 0.0), 'tail.a')
 def weights(P):
     names, W = _w(P); x, y = P[:, 0], P[:, 1]; I = names.index
-    axe = (x > 0.17) & (y > 0.15) & (y < 0.68)
+    axe = (x > 0.155) & (y > 0.06) & (y < 0.68)
     W[axe] = 0; W[axe, I('hand.L')] = 1
     # las llamas de abajo (sin piernas): cola de humo con 2 huesos que ondulan (arriba con la cadera, la punta libre)
     low = (y < 0.3) & ~axe

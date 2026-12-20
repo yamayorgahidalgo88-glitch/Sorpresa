@@ -387,3 +387,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - i18n: diccionario español→inglés por fragmentos (js/en.js) + traductor DOM; no se tocan nombres de personajes/tríos. Para añadir textos nuevos: tools/i18n/tr/*.txt o extras.json y `python3 tools/i18n/ensamblar.py`.
 - Jefe del día: lo fija el servidor el primer día que alguien lo pide (así no cambia al añadir personajes).
 - 2026-12-20 Gacha de skins: UNA sola máquina y UNA sola llave para todas las colecciones (no una por colección). Se hará tras el modo historia.
+- 2026-12-20 Artur con modelo nuevo del usuario (Drive): reducir_glb 40k caras → animar.py con artur_rig.py (máscara del hacha x>.155, y .06-.68: el mango nuevo baja más) → artur_anim.glb; imágenes (pose, 8 vistas, ava, emo) rehechas. Versión 20261220r.
