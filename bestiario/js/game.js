@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220f';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220f';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220g';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2230,7 +2230,7 @@ function viewerTick() {
   box.addEventListener('pointermove', e => {
     if (!d || !VW) return;
     const dx = (e.clientX - d.x) * 0.6; VW.yaw += dx; VW.vel = dx;
-    VW.pitch = clamp(VW.pitch + (e.clientY - d.y) * 0.4, -35, 75);
+    // solo gira a su alrededor: arrastrar arriba/abajo ya no inclina la cámara
     d = { x: e.clientX, y: e.clientY };
   });
   const up = () => { d = null; if (VW) { VW.dragging = false; VW.vel = 0; } };   // al soltar se queda quieto, sin inercia
