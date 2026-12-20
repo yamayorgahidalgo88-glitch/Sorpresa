@@ -277,5 +277,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Torneo: 680/70/6 → 40,7 %; 760/70/5 → 45,7 %; 800/78 → 57,7 %; 800/74/5 → 53,0 % equipos (equilibrado). Maestría «Enemigo imposible de vencer»; completa el trío (maestría de trío «No venimos en son de paz»).
 - Notas: clave 'eiv'. Ovni negro con grietas rojas, alien con casco espartano, cañón delante. eiv_anim.glb (tools/blender/eiv_rig.py + eiv_anim.py: huesos ship/pilot/cannon, flota). Piezas tools/blender/eiv_fx.py: eiv_ovni (luz horneada), fx_eiv_alerta/mira/haz/hex/carga. Fuente Drive 1cGYNz34njdwGqTisKCxkWNE2O-LDauR3.
 
-## Caros (pendiente)
-- Nuevo personaje «Caros» (por Caronte), del nuevo trío «Los de abajo». Modelo: Drive 1KbAzBA2Wq3v05PQl45kE1aZzlqC-F_yq (bestiario/_tmp/caros/caros.glb, 575k vértices): parca flotante con capucha, calavera de ojos rojo/amarillo, túnica morada y guadaña de cristal. Falta que el usuario elija coste, básico y súper.
+## Caros (pendiente de implementar)
+- «Caros» (por Caronte). Trío nuevo del infierno (nombre por decidir: «Los de abajo» se parece a «Los de las Profundidades»). Modelo: Drive 1KbAzBA2Wq3v05PQl45kE1aZzlqC-F_yq (bestiario/_tmp/caros/caros.glb): parca flotante con guadaña de cristal.
+- Coste 4. Básico: guadañazo en barrido a las 3 casillas de delante, recarga 1 s.
+- ★1 desbloquea el súper (carga con 9 golpes): bola de fuego azul celeste (la bola del básico de Umbra recoloreada) que hace 50 + 50 por cada muerto de esa ronda.
+- ★2: +10 por cada rival que haya matado la víctima en toda la partida. ★3: +10 por cada muerte que haya hecho Caros.
+- Falta: nombre del trío, maestría, vida y daño del básico.
