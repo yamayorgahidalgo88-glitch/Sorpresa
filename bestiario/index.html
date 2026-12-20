@@ -26,7 +26,7 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261220j">
+<link rel="stylesheet" href="css/style.css?v=20261220k">
 </head>
 <body>
 <div id="loading">
@@ -34,13 +34,15 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
   <script>
   // pantalla de carga al azar: todos ven carga/carga2; las cuentas de desarrollo también la del modo dulce
   (function () {
-    var L = ['assets/carga.webp', 'assets/carga2.webp'];
+    var L = ['assets/carga.webp', 'assets/carga2.webp', 'assets/carga3.webp', 'assets/carga4.webp', 'assets/carga5.webp'];
     try {
       var a = (JSON.parse(localStorage.getItem('bdb_progreso_v1')) || {}).account || {};
       var n = String(a.name || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
       if (['LUVP9LJJ', 'V9UCGRVJ', 'G9CYCJPL', '2VQ9YRL9'].indexOf(a.code) >= 0 || n === 'pro 777 grv') L.push('assets/dulce/carga_dulce.webp');
     } catch (e) {}
-    document.getElementById('limg').src = L[Math.floor(Math.random() * L.length)];
+    var pick = L[Math.floor(Math.random() * L.length)];
+    document.getElementById('limg').src = pick;
+    document.getElementById('loading').style.setProperty('--lbg', 'url(' + new URL(pick, location.href).href + ')');
   })();
   </script>
   <div class="lbar">
@@ -295,6 +297,6 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261220j"></script>
+<script type="module" src="js/game.js?v=20261220k"></script>
 </body>
 </html>
