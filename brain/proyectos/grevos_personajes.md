@@ -285,5 +285,5 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - HECHO (20261220i): 1000 vida, 66 por casilla, recarga 1 s, súper con 9 impactos. Torneo 50,7 % equipos, 79,5 % duelos (760/45 → 31 %, 920/60 → 42 %).
 
 ## Rey del inframundo (pendiente, trío Los Condenados)
-- Modelo: Drive 1k6ZH2m5mFilMa9VGGfo98DVz38W5mnC1 (bestiario/_tmp/rey/rey.glb, 90 MB): demonio rojo gordo con corona, sentado en un trono de calaveras con cuernos que llevan 2 esqueletos; cetro con calavera. «Como el padre» del trío, jefe del inframundo. Nombre por decidir (propuestos: Hadrax, Báltor, Moloc, Gran Brasa, Infernus).
+- Modelo: Drive 1k6ZH2m5mFilMa9VGGfo98DVz38W5mnC1 (bestiario/_tmp/rey/rey.glb, 90 MB): demonio rojo gordo con corona, sentado en un trono de calaveras con cuernos que llevan 2 esqueletos; cetro con calavera. «Como el padre» del trío, jefe del inframundo. Nombre: **Báltor**. Kit propuesto (sin confirmar): coste 5, 1150 vida, 55 daño, alcance 2, súper Puerta del infierno, ★2 porteadores esqueleto, ★3 Rey de los condenados.
 - Skin dulce de Aly (gloop): Drive 1WHHXcJ4Fcvdb_mAowH-3Os1x1CNxxTBg (bestiario/_tmp/aly_dulce/aly_dulce.glb): golem de helado de chocolate con nata, cereza, lacasitos y galletas Oreo en los puños; cinturón de barquillo. Va con el modo dulce.
