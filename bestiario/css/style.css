@@ -1133,7 +1133,7 @@ body.watching #panel{display:none}
 .pstime{display:flex;align-items:center;gap:3px;font-size:13px;background:rgba(0,0,0,.35);border:2px solid var(--ink);border-radius:12px;padding:3px 8px 3px 4px;flex:none}
 .pstime img{height:24px}.pstime.red{background:#c4202f;animation:pulse 1.2s ease-in-out infinite}
 .pswrap{position:relative;display:grid;grid-template-columns:26px 1fr 26px 78px;align-items:center;gap:4px;background:rgba(0,0,0,.25);border:3px solid var(--ink);border-radius:18px;padding:6px 4px}
-.pstrack{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:14px 0 4px}.pstrack::-webkit-scrollbar{display:none}
+.pstrack{display:flex;overflow-x:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;scroll-snap-type:x proximity;scrollbar-width:none;padding:14px 0 4px}.pstrack::-webkit-scrollbar{display:none}
 .psnode{position:relative;flex:0 0 64px;display:flex;flex-direction:column;align-items:center;gap:2px;scroll-snap-align:center}
 .psroad{position:absolute;top:21px;left:-50%;width:100%;height:16px;background:url(../assets/pase/camino_off.webp) 0 50%/auto 100% repeat-x;z-index:0}
 .psroad.on{background-image:url(../assets/pase/camino_on.webp);filter:drop-shadow(0 0 4px #9dff3a)}
@@ -1379,3 +1379,8 @@ body.watching #panel{display:none}
 .sknm{font-size:10px;line-height:11px;color:#ffe6ff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iimg{position:relative;flex:0 0 auto;display:block}
 .iimg .sktag{top:-6px;bottom:auto;right:-6px}
+.pstrack img{-webkit-user-drag:none;pointer-events:none}
+/* ficha corta en partida: botón «i» arriba a la derecha para ver la ficha completa */
+.iinfo{position:absolute;top:-4px;right:-2px;z-index:3;width:34px;height:34px;border-radius:50%;border:2.5px solid #1c1740;background:radial-gradient(circle at 35% 30%,#8fd8ff,#2a8fe0 60%,#1659a8);color:#fff;font:400 20px 'Lilita One',system-ui;line-height:1;display:grid;place-items:center;box-shadow:0 2px 0 #1c1740;cursor:pointer;padding:0}
+.iinfo:active{transform:scale(.92)}
+.ihead.short .icardlv{right:40px}

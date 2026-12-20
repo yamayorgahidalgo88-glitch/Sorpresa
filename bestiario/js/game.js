@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2354,23 +2354,27 @@ function fichaHtml(t, o) {   // o: { lvl (★), hp, atk, as, range, cl (nivel de
   if (f.st) h += `<div class="fbox fstars"><h4>${FICON.estrella}Estrellas en partida</h4>${f.st.map((x, i) => `<div class="fst${!o.live || i < L ? ' on' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${x}</span></div>`).join('')}</div>`;
   return h + '</div>';
 }
-function openInfo(type, u = null, lvOver = 0) {
+// ficha en partida: primero solo lo que hace con cada estrella; el botón «i» abre la ficha completa (alcance, daño…)
+function openInfo(type, u = null, lvOver = 0, full = false) {
   if (TUT.on && TUT.s && !TUT.s.free && !TUT.s.info) return;   // tutorial: solo cuando el paso lo pide
   const d = CHARS[type], lvl = u ? u.level : lvOver || 1, m = LVL_MULT[lvl];
   const cl = Math.round(u ? (u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv) ?? 1) : (COLLECTION[type] || {}).level || 0);   // nivel de carta (1-10): así se ve lo fuerte que es el rival
   const oAtk = u ? u.atk : atkAt(type, lvl, cardMult(cl || 1)), oAs = u ? +(u.baseAs ?? u.as).toFixed(2) : +(d.as * PACE).toFixed(2);
   const ik = u ? unitSkin(u) : activeSkin(type);
-  let html = `<div class="ihead">${cl ? `<div class="icardlv"><small>Nivel</small><b class="o">${cl}</b></div>` : ''}<span class="iimg">${skinTag(ik)}<img src="${skinImg(type, 'front', ik)}" alt=""></span><div>
+  const fst = (FICHA[type] || {}).st || d.lv || [];
+  let html = `<div class="ihead${full ? '' : ' short'}">${full ? '' : '<button class="iinfo o" id="iMore" aria-label="Más información">i</button>'}${cl ? `<div class="icardlv"><small>Nivel</small><b class="o">${cl}</b></div>` : ''}<span class="iimg">${skinTag(ik)}<img src="${skinImg(type, 'front', ik)}" alt=""></span><div>
     <div class="iname">${d.name}</div>
     <div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span><span>${d.cost} elíxir</span></div>
     <div class="istars">${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div></div></div>`
-    + fichaHtml(type, { lvl, hp: u ? u.maxHp : Math.round(d.hp * LVL_MULT[lvl] * cardMult(cl || 1)), atk: oAtk, as: oAs, range: u ? u.range : rangeOf(type, lvl), cl, live: true }) + `<div class="ibtns">`;
+    + (full ? fichaHtml(type, { lvl, hp: u ? u.maxHp : Math.round(d.hp * LVL_MULT[lvl] * cardMult(cl || 1)), atk: oAtk, as: oAs, range: u ? u.range : rangeOf(type, lvl), cl, live: true })
+      : `<div class="fwrap"><div class="fbox fstars"><h4>${FICON.estrella}Estrellas en partida</h4>${fst.map((x, i) => `<div class="fst${i < lvl ? ' on' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${x}</span></div>`).join('')}</div></div>`) + `<div class="ibtns">`;
   if (u && type === 'umbra' && u.team === 'p' && G.state === 'plan' && !u.opp) html = html.replace('<div class="ibtns">', `<div class="umode"><button class="${u.um ? '' : 'on'}" data-m="0"><span>Cuerpo a cuerpo</span></button><button class="${u.um ? 'on' : ''}" data-m="1">${SCOPE_SVG}<span>Francotiradora</span></button></div><div class="ibtns">`);
   if (u && u.team === 'p' && G.state === 'plan') html += `<button class="btn red" id="iSell">Vender +${sellValue(u)}</button>`;
   html += '<button class="btn gray" id="iClose">Cerrar</button></div>';
   $('#sheet').innerHTML = html; $('#info').classList.remove('hide');
   $('#iClose').onclick = closeInfo; if ($('#iSell')) $('#iSell').onclick = () => sell(u);
-  document.querySelectorAll('#sheet .umode button').forEach(b => b.onclick = () => { if (G.state !== 'plan') return; u.um = +b.dataset.m; stats(u); sfx.click && sfx.click(); openInfo(type, u); });
+  if ($('#iMore')) $('#iMore').onclick = () => { sfx.click && sfx.click(); openInfo(type, u, lvOver, true); $('#sheet').scrollTop = 0; };
+  document.querySelectorAll('#sheet .umode button').forEach(b => b.onclick = () => { if (G.state !== 'plan') return; u.um = +b.dataset.m; stats(u); sfx.click && sfx.click(); openInfo(type, u, lvOver, full); });
 }
 const SCOPE_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>';
 function shopInfo(i) { const t = G.shop[i], ex = bestUpgrade('p', t); openInfo(t, null, ex ? Math.min(3, ex.level + 1) : 1); }
@@ -2801,7 +2805,7 @@ function watchRoundEnd(cw) {
   if (G.ff) { W.ffEnd = { cw, t: sim.t }; G.state = 'ffdone'; return; }
   { const o = W.res[W.i - 1]; W.res[W.i - 1] = { cw, t: sim.t }; if (!W.live && o && Math.abs(o.t - sim.t) > .05) repSegs(); }   // la primera vez que se carga un personaje la medida puede variar un poco: manda lo que se ha visto
   const r = W.rep.rounds[W.i - 1], w = r && r.mirror ? (cw === 'p' ? 'e' : 'p') : cw;
-  G.state = 'result'; G.score[w]++; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; sim.beams = []; sim.domes = [];
+  G.state = 'result'; closeInfo(); G.score[w]++; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; sim.beams = []; sim.domes = [];
   banner(w === 'p' ? 'Ronda para ' + W.rep.me.name : 'Ronda para ' + W.rep.opp.name, w === 'p' ? 'win' : 'lose');
   for (const u of units) { u.move = null; if (u.alive && u.team === cw) u.cheer = 2; }
   renderHud(); $('#roundLbl').textContent = W.live ? '👁 En directo' : '🎬 Repetición';
@@ -2950,9 +2954,8 @@ function passGet() { const k = seasonKey(); if (!PROG.pass || PROG.pass.k !== k)
 const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
 function passXp(n) { const P = passGet(), b = passLv(); if (P.seenXp == null) P.seenXp = P.xp; P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
 function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = false; for (let i = 1; i <= L; i++) if (!P.f.includes(i)) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
-// imagen de cada premio (hechas en Blender: tools/blender/pase_iconos.py)
-const PASS_BOXIMG = { rand: 'cofre_azar', 'min:azul': 'cofre_azul', 'min:roja': 'cofre_roja', 'min:dorada': 'cofre_dorada' };
-const passIcon = r => 'assets/pase/' + (r.box ? PASS_BOXIMG[r.box] || 'cofre_azar' : 'monedas') + '.webp';
+// imagen de cada premio: el cofre y las monedas de siempre del juego (el tipo de cofre va escrito debajo: «mín. azul»…)
+const passIcon = r => r.box ? 'assets/sobre.png' : 'assets/moneda.webp';
 const passCap = r => r.box ? DRAFT_PNAME[r.box].replace('Cofre ', '').replace('mín. ', 'mín. ') : '+' + r.c;
 function passFly(from, src, toCoins) {   // el premio sale volando (a las monedas, o hacia arriba si es un cofre) con chispas
   const a = from.getBoundingClientRect(), w = $('#coinNum'), b = toCoins && w && w.offsetParent ? w.getBoundingClientRect() : { left: innerWidth / 2, top: -40, width: 0, height: 0 };
@@ -2990,12 +2993,21 @@ function openPass() {
       <p class="lgsub">XP: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis}, semanal +${PASS_XP.wmis} · Si lo completas: ${passSum(passFree)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passFree)} cofres</p></div>`;
     el.querySelector('.mdx').onclick = () => el.remove();
     const tr = el.querySelector('.pstrack'), arrL = el.querySelector('.psarr.l'), arrR = el.querySelector('.psarr.r');
-    const goN = (n, smooth) => { const d = tr.querySelector(`.psnode[data-n="${n}"]`); if (d) tr.scrollTo({ left: d.offsetLeft - tr.clientWidth / 2 + d.offsetWidth / 2, behavior: smooth ? 'smooth' : 'auto' }); };
+    const goN = (n, smooth) => { const d = tr.querySelector(`.psnode[data-n="${n}"]`); if (d) tr.scrollTo({ left: d.offsetLeft - tr.firstElementChild.offsetLeft - tr.clientWidth / 2 + d.offsetWidth / 2, behavior: smooth ? 'smooth' : 'auto' }); };   // offsetLeft cuenta desde .pswrap (incluye la flecha): se resta el inicio de la pista
     const midN = () => { const c = tr.scrollLeft + tr.clientWidth / 2, w = tr.querySelector('.psnode').offsetWidth; return Math.max(1, Math.min(PASS_LV, Math.round((c - w / 2) / w) + 1)); };
     const prevM = () => { const m = midN(); return m <= 10 ? 1 : m % 10 === 0 ? m - 10 : Math.floor(m / 10) * 10; };
     const nextM = () => Math.min(PASS_LV, (Math.floor(midN() / 10) + 1) * 10);
     const arrows = () => { const m = midN(); arrL.style.visibility = m <= 1 ? 'hidden' : ''; arrR.style.visibility = m >= PASS_LV ? 'hidden' : ''; arrL.querySelector('small').textContent = prevM(); arrR.querySelector('small').textContent = nextM(); };
     arrL.onclick = () => { sfx.click(); goN(prevM(), true); }; arrR.onclick = () => { sfx.click(); goN(nextM(), true); };
+    // arrastrar con el dedo o el ratón para moverse por los niveles (con un poco de inercia)
+    let dg = null;
+    tr.onpointerdown = e => { if (e.button) return; if (e.pointerType === 'mouse') e.preventDefault(); dg = { x: e.clientX, sl: tr.scrollLeft, v: 0, t: performance.now(), lx: e.clientX, moved: false, id: e.pointerId }; tr.style.scrollSnapType = 'none'; };
+    tr.onpointermove = e => { if (!dg) return; const dx = e.clientX - dg.x; if (!dg.moved && Math.abs(dx) > 6) { dg.moved = true; try { tr.setPointerCapture(dg.id); } catch (er) { } } if (!dg.moved) return;
+      const now = performance.now(); dg.v = (e.clientX - dg.lx) / Math.max(1, now - dg.t); dg.lx = e.clientX; dg.t = now; tr.scrollLeft = dg.sl - dx; };
+    const dgEnd = () => { if (!dg) return; const d = dg; dg = null; if (!d.moved) { tr.style.scrollSnapType = ''; return; }
+      tr._noClick = true; setTimeout(() => tr._noClick = false, 80);   // soltar tras arrastrar no cobra el premio
+      let v = d.v * 16; const glide = () => { if (Math.abs(v) < .5) { tr.style.scrollSnapType = ''; return; } tr.scrollLeft -= v; v *= .92; requestAnimationFrame(glide); }; glide(); };
+    tr.onpointerup = dgEnd; tr.onpointercancel = dgEnd; tr.addEventListener('click', ev => { if (tr._noClick) { ev.stopPropagation(); ev.preventDefault(); } }, true);
     tr.onscroll = arrows; el.querySelector('.psfin').onclick = () => { sfx.click(); goN(PASS_LV, true); };
     const claim = (n, quiet) => { if (P.f.includes(n) || n > passLv()) return ''; const d = tr.querySelector(`.psnode[data-n="${n}"] .psmed`), r = passFree(n);
       passFly(d, passIcon(r), !r.box); P.f.push(n); const t = giveReward(r); saveProg(); renderWallet(); sfx.merge(); return t; };
@@ -3626,7 +3638,7 @@ function beginCombat0() {
   }
   if (G.rule === 'supercarga') for (const u of units) u.energy = 100;
   for (const u of units) if (u.type === 'umbra') u.ubonus = 0;
-  G.state = 'fight'; renderHud();
+  G.state = 'fight'; closeInfo(); renderHud();   // empieza la ronda: fuera la ficha para ver la partida
 }
 // se mueven SOLO en vertical y horizontal, de casilla en casilla (nunca en diagonal)
 const DIRS_P = [[0, 1], [-1, 0], [1, 0], [0, -1]], DIRS_E = DIRS_P.map(([c, r]) => [c, -r]);
@@ -6475,14 +6487,14 @@ function combatStep(dt) {
 function endRound(cw) {
   if (G.watch) return watchRoundEnd(cw);
   if (G.sandbox) return sandboxEnd(cw);
-  if (G.boss) { const b = units.find(u => u.boss); G.state = 'result'; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; banner(b && b.hp <= 0 ? '¡Jefe derrotado!' : '¡Fin del ataque!', b && b.hp <= 0 ? 'win' : 'lose'); (b && b.hp <= 0 ? sfx.win : sfx.lose)(); for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1; missionEvent('play', 1); later(2000, () => bossEnd(b)); return; }
+  if (G.boss) { const b = units.find(u => u.boss); G.state = 'result'; closeInfo(); dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; banner(b && b.hp <= 0 ? '¡Jefe derrotado!' : '¡Fin del ataque!', b && b.hp <= 0 ? 'win' : 'lose'); (b && b.hp <= 0 ? sfx.win : sfx.lose)(); for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1; missionEvent('play', 1); later(2000, () => bossEnd(b)); return; }
   if (G.tut === 'guided') cw = 'p';   // tutorial: siempre ganas
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
   // online: solo vale el resultado del anfitrión de ESTA ronda (uno atrasado cambiaba el marcador: 2-0 → 3-0)
   const hres = NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round ? NET.hostRes : null; if (NET.on) { if (NET.host) netSend({ t: 'rr', round: G.round, w: cw, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] }); else NET.hostRes = null; }
   if (hres) for (const v of units) if (v.alive && v.team !== cw) { v.alive = false; v.hp = 0; v.dying = .0001; v.stun = 0; if (occ.get(v.occKey) === v) occ.delete(v.occKey); burstAt(v.gx, v.gy, .5, '#ffffff', 10, { spd: 2, up: 2 }); }   // online: el invitado adopta el resultado del anfitrión, así que los del bando perdedor que aún le quedaban en pie caen (si no, se veía «ronda ganada» con el rival todavía con vida)
   if (w === 'p' && units.filter(u => u.team === myTm() && !u.summon).every(u => u.alive)) missionEvent('flaw', 1);
-  G.state = 'result'; G.score[w]++; if (hres && hres.sc) { G.score.p = hres.sc[1]; G.score.e = hres.sc[0]; } G.lastLoser = w === 'p' ? 'e' : 'p'; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; sim.vfx = []; sim.quakes = []; sim.marks = []; sim.trails = []; sim.vfx = []; sim.events = [];
+  G.state = 'result'; closeInfo(); G.score[w]++; if (hres && hres.sc) { G.score.p = hres.sc[1]; G.score.e = hres.sc[0]; } G.lastLoser = w === 'p' ? 'e' : 'p'; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; sim.vfx = []; sim.quakes = []; sim.marks = []; sim.trails = []; sim.vfx = []; sim.events = [];
   banner(w === 'p' ? '¡Ronda ganada!' : 'Ronda perdida', w === 'p' ? 'win' : 'lose'); (w === 'p' ? sfx.win : sfx.lose)();
   for (const u of units) { u.move = null; if (u.alive && u.team === cw) u.cheer = 2; }
   hint(w === 'p' ? '¡Bien hecho! El perdedor recibe más elíxir: ¡prepárate!' : 'Recibes 9 de elíxir para remontar');
