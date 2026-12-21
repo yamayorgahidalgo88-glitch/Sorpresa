@@ -298,3 +298,13 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Básico Triple mordisco: una cabeza por turno (centro, izq., der.); laterales prefieren la diagonal de delante. ★2: 2 mordiscos por ataque (2º de 18).
 - Súper ¡Cerbero, al pie!: salta (≤3 casillas) al de más vida, aullido 60 en 1 casilla, 3 bolas de fuego (30 + 10/s 2 s) a 3 rivales distintos. ★3 Hocico del infierno: quemados +15 % daño de aliados; si mueren quemados el fuego salta (burn.cerbi, cerbiSpread).
 - Trío Los Condenados completo: Caros, Báltor, Cerbi.
+
+## Yuki (Soldados de las Nieves)
+- Ninja de la nieve. Coste 3, vida 640, atk 34, rango 3 (cruz), recarga 1 s, ms 0,5 (rápida), súper con 5 impactos. Modelo Drive 1NFnMKxXgiWjwGKBbZnQrJUnJXo9NI4uR (pierna repintada; `entregables/nieve/ninja_reducido.glb`).
+- Básico: 2 shurikens seguidos (34 c/u, el 2.º rebota a un rival pegado al objetivo) y 1 marca de escarcha cada uno. Escarcha: 3 marcas = congelado 1 s (1,5 s si el que la pone es ★2+).
+- Súper «Ventisca de cuchillas»: anillo de shurikens a ≤2 casillas (★3: 3), daño ×1,5 (★2+ ×2), 1 marca (★3: 2).
+## Cryo (Soldados de las Nieves)
+- Soldado con máscara y 2 metralletas. Coste 4, vida 780, atk 20, rango 3 (cruz), recarga 1,1 s, ms 0,75, súper con 6 impactos. Modelo Drive 1qYmcmm5_hYeEukQSHJ9-vBsihKE7Htw1.
+- Básico: ráfaga de 3 balas (20 c/u, ralentizan 1 s). Aliento helado: +1 barra cada 3 s (2 s desde ★2), máx. 3; con 3 barras el ataque es un bote de recarga (60, 3×3, ralentiza 2 s, 1 marca).
+- Súper «Tormenta de hielo»: fila/columna hacia el rival (5 casillas), ×(2+0,6 por barra) (★2 +25 %), 1 marca; ★3 deja 1 barra.
+- Trío «Soldados de las Nieves» (color #7fd8ff), solo 2 personajes por ahora; sin maestría de trío.

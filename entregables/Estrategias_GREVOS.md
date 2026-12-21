@@ -91,3 +91,10 @@ Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarl
   - Pone apoyos pegados a sus aliados.
   - Coloca a Dollix frente a tu personaje que más pega.
   - Su más alejado aguanta contra tus Ayew, Paira, Intian o Maxer.
+
+## Yuki (ninja de la nieve)
+- Frágil y veloz: a 3 casillas en cruz. Colócala detrás de un tanque; pone marcas de escarcha para congelar al rival que más pega.
+- Súper en área alrededor de ella: mejor cuando los rivales se le acercan.
+## Cryo (soldado de la nieve)
+- Tirador de zona. Su depósito se llena solo (1 barra/3 s): con 3 barras su ataque es una granada 3×3, ideal contra grupos pegados.
+- Súper en línea (fila/columna hacia el rival): ponlo en la columna de tus rivales más pegados.

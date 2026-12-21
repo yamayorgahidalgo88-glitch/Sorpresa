@@ -17,6 +17,7 @@
 - `proyectos/modo_historia.md` — idea del modo historia (10 niveles por trío, sin implementar)
 - `../entregables/skins/ciervo_wirexlava.glb` — modelo del ciervo de la skin Wirexlava (guardado, sin usar aún; 37 MB, 567k vértices: hay que reducirlo)
 - `../entregables/nieve/ninja_reducido.glb` — ninja de la nieve (trío Soldados de la Nieve), 40k caras, pierna repintada; sin usar aún
+- `../entregables/nieve/` — modelos de los Soldados de las Nieves (Yuki en juego; Cryo en `proyectos/grevos_personajes.md`)
 - `../entregables/Estrategias_GREVOS.md` — estrategia de cada personaje y qué tiene en cuenta la IA
 - `../entregables/escenario_focos.mp4` — vídeo del escenario de los focos (cuenta nueva)
 - `../entregables/trios_marcos_fotos.png` — vista de fotos y marcos de trío (Manada y Último Minuto)

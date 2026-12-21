@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261220r';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261220r';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261220r';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261221a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261221a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261221a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -185,6 +185,16 @@ const CHARS = {
     abilName: '¡Cerbero, al pie!', desc: 'Súper (se carga con 6 mordiscos; 5 a ★2): salta hasta el rival con más vida (hasta 3 casillas). Al aterrizar suelta un aullido triple que hace 60 de daño a todos los de alrededor (1 casilla) y sus 3 cabezas escupen una bola de fuego cada una a un rival distinto (el más cercano): 30 de daño y quema 10 por segundo durante 2 s. Habilidad «Hocico del infierno» (★3): los rivales quemados por Cerbi reciben un 15 % más de daño de tus personajes y, si mueren quemados, el fuego salta a un rival pegado.',
     lv: ['Desbloquea el súper: ¡Cerbero, al pie! (salto, aullido de 60 y 3 bolas de fuego de 30 + quemadura).', 'Cada ataque son 2 mordiscos (el segundo de 18) y el súper se carga con 5 mordiscos.', 'Hocico del infierno: los rivales quemados reciben un 15 % más de daño de tus personajes y el fuego salta al morir.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  yuki: { name: 'Yuki', cost: 3, role: 'Ninja de la nieve', color: '#7fd8ff', hp: 640, atk: 34, range: 3, ortho: true, as: 1.0, ms: 0.5, abil: 'super', charge: 5,
+    atkName: 'Shurikens de hielo', atkDesc: 'lanza 2 shurikens de hielo seguidos hasta 3 casillas en vertical u horizontal: 34 de daño cada uno y 1 marca de escarcha. El segundo rebota a un rival pegado al objetivo si lo hay. Recarga 1 s.',
+    abilName: 'Ventisca de cuchillas', desc: 'Súper (se carga con 5 impactos): gira sobre sí misma y lanza un anillo de shurikens que daña a todos los rivales a 2 casillas o menos (daño ×1,5) y les pone 1 marca de escarcha. A ★2 el daño es ×2. A ★3 llega a 3 casillas y pone 2 marcas. Escarcha: con 3 marcas, el rival queda congelado 1 s (1,5 s a ★2 o más).',
+    lv: ['Desbloquea el súper: Ventisca de cuchillas (daño ×1,5 a 2 casillas, 1 marca de escarcha).', 'La ventisca pega ×2 y la congelación dura 1,5 s.', 'La ventisca llega a 3 casillas y pone 2 marcas de escarcha.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  cryo: { name: 'Cryo', cost: 4, role: 'Soldado de la nieve', color: '#5ab8ff', hp: 780, atk: 20, range: 3, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 6,
+    atkName: 'Ráfaga helada', atkDesc: 'dispara una ráfaga de 3 balas heladas con sus dos metralletas hasta 3 casillas en vertical u horizontal: 20 de daño cada una y ralentizan al rival 1 s. Con el depósito lleno (3 barras de aliento helado), la ráfaga se cambia por un bote de recarga: una granada de escarcha de 60 de daño en 3×3 que ralentiza 2 s y pone 1 marca de escarcha. Recarga 1,1 s.',
+    abilName: 'Tormenta de hielo', desc: 'Súper (se carga con 6 impactos): vacía el depósito y descarga la tormenta por toda la fila o columna hacia el rival (hasta 5 casillas): daño ×(2 + 0,6 por barra) a todos los rivales en línea y 1 marca de escarcha. Aliento helado: respira y gana 1 barra cada 3 s (máx. 3). Escarcha: con 3 marcas, el rival queda congelado 1 s.',
+    lv: ['Desbloquea el súper: Tormenta de hielo (×2 + 0,6 por barra de aliento).', 'El depósito gana 1 barra cada 2 s y la congelación dura 1,5 s.', 'La tormenta deja 1 barra en el depósito y el bote congela al instante a los del centro.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   willson: { name: 'Willson', cost: 2, role: 'Camarero', color: '#d07a32', hp: 620, atk: 45, range: 2, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Plato volador', atkDesc: 'lanza un plato de su bandeja como un disco contra un rival hasta 2 casillas en vertical u horizontal: 45 de daño. Recarga 1 s.',
     abilName: '¡Marchando un café!', desc: 'Súper (se carga con 5 básicos): sirve un café al aliado con menos vida (en porcentaje), esté donde esté del campo: le cura un 25 % de su vida y le da +25 % de velocidad de ataque durante 3 s. A ★3 sirve a 2 aliados. Habilidad «Galleta rota» (desde ★2): al caer se desmigaja y deja 3 migas en casillas libres de alrededor; el aliado que pise una se cura un 10 %.',
@@ -246,6 +256,7 @@ const TRIOS = [
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron', 'willson']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
   ['Los Condenados', '#b8323a', ['caros', 'baltor', 'cerbi']],
+  ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -3681,7 +3692,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, frostN: 0, aliento: 0, alT: 0, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3784,6 +3795,7 @@ function updateUnit(u, dt) {
   if (u.type === 'istian') return istianUpdate(u, dt);
   if (u.type === 'umbra') umbraSpeed(u);
   if (u.type === 'clomny') clomnyTick(u, dt);
+  if (u.type === 'cryo') cryoBreath(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   // súpers que no necesitan tener al rival a tiro: salen en cuanto se llena la barra, haya o no un rival cerca
   if (INSTANT_SUPER.has(u.type) && u.energy >= 99.9 && u.cd <= .3 && enemiesOf(u).length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, nearestEnemy(u)); return; }
@@ -3897,6 +3909,17 @@ function drawProjectiles() {
       fx.fillStyle = '#fff'; fx.beginPath(); fx.moveTo(r * .3, r * .1); for (let i = 0; i < 4; i++) { fx.lineTo(r * (.42 + i * .22), r * .5); fx.lineTo(r * (.52 + i * .22), r * .1); } fx.fill();
       fx.beginPath(); fx.arc(r * .55, -r * .2, r * .16, 0, Math.PI * 2); fx.fill();
       fx.strokeStyle = '#ffcf3a'; fx.lineWidth = 2; fx.beginPath(); fx.arc(-r * .5, -r * 1.05, r * .28, 0, Math.PI * 2); fx.stroke();
+    } else if (p.kind === 'shuri') {   // shuriken de hielo de Yuki
+      glow(r * 2.4, 'rgba(120,225,255,.55)'); fx.rotate(sim.t * 20); fx.fillStyle = '#bdf1ff'; fx.strokeStyle = '#3a8fc8'; fx.lineWidth = 1.4; fx.beginPath();
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .45 : r * 1.35; fx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } fx.closePath(); fx.fill(); fx.stroke();
+      fx.fillStyle = '#fff'; fx.beginPath(); fx.arc(0, 0, r * .28, 0, Math.PI * 2); fx.fill();
+    } else if (p.kind === 'ibullet') {   // bala helada de Cryo
+      glow(r * 2.6, 'rgba(90,200,255,.6)'); fx.rotate(Math.atan2(p.tgy - p.gy, p.tgx - p.gx) * .35); fx.fillStyle = '#d8f6ff'; fx.beginPath(); fx.ellipse(0, 0, r * 1.5, r * .6, 0, 0, Math.PI * 2); fx.fill();
+      fx.fillStyle = '#4ab4ff'; fx.beginPath(); fx.ellipse(r * .5, 0, r * .7, r * .4, 0, 0, Math.PI * 2); fx.fill();
+    } else if (p.kind === 'bote') {   // bote de recarga de Cryo
+      glow(r * 2.4, 'rgba(120,220,255,.5)'); fx.rotate(sim.t * 8); fx.fillStyle = '#7fd8ff'; fx.strokeStyle = '#1c5c8c'; fx.lineWidth = 1.6;
+      fx.beginPath(); fx.roundRect(-r * .8, -r * 1.2, r * 1.6, r * 2.4, r * .35); fx.fill(); fx.stroke();
+      fx.fillStyle = '#fff'; fx.fillRect(-r * .8, -r * .3, r * 1.6, r * .5);
     } else glow(r * 2.2, p.color), (fx.fillStyle = '#fff', fx.beginPath(), fx.arc(0, 0, r * .5, 0, Math.PI * 2), fx.fill());
     fx.restore();
   }
@@ -4660,6 +4683,8 @@ function attack(u, t) {
   if (u.type === 'willson') return willsonPlate(u, t);
   if (u.type === 'eiv') return eivBasic(u, t);
   if (u.type === 'caros') return carosSweep(u, t);
+  if (u.type === 'yuki') return yukiStars(u, t);
+  if (u.type === 'cryo') return cryoBurst(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
   if (u.type === 'cerbi') return cerbiBite(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
@@ -4716,6 +4741,8 @@ function doSuper(u, t, cp = null) {
   if (T === 'willson') return willsonCoffee(u, L);
   if (T === 'eiv') return eivSuper(u, t, L, A);
   if (T === 'caros') return carosSuper(u, t, L);
+  if (T === 'yuki') return yukiBlizzard(u, L, A);
+  if (T === 'cryo') return cryoStorm(u, t, L, A);
   if (T === 'baltor') return baltorGate(u, L, A);
   if (T === 'cerbi') return cerbiSuper(u, t, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
@@ -5269,7 +5296,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, frostN: 0, aliento: 0, alT: 0, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.pink = (unitSkin(src) || {}).sombra === 'rosa'; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
     floatText(d, '¡Sombra!', 'sup'); vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: d.pink ? '255,184,220' : '130,110,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .5, d.pink ? '#ffb8dc' : '#6f6a80', 18, { spd: 2, up: 2 });
@@ -6221,6 +6248,94 @@ function baltorBearers(u) {   // ★2: los 4 porteadores sueltan el trono y sale
     d.gx = u.gx + dc * .3; d.gy = u.gy + dr * .3; d.move = { fc: s.c, fr: s.r, c: s.c, r: s.r, t: 0, dur: .35 };   // sale de su esquina del trono
     burstAt(d.gx, d.gy, .3, '#e8dcc8', 10, { spd: 1.6, up: 1.4 }); burstAt(d.gx, d.gy, .3, '#ff5a1a', 6, { glow: true, spd: 1.2, up: 1.4 });
   }
+}
+/* SOLDADOS DE LAS NIEVES (Yuki y Cryo). Escarcha: cada golpe de hielo pone 1 marca; con 3 marcas el rival queda congelado (stun 'ice') 1 s, 1,5 s si el que la pone es ★2+.
+   YUKI (ninja): básico = 2 shurikens seguidos (el 2.º rebota a un rival pegado al objetivo si hay). Súper = ventisca de cuchillas alrededor de ella.
+   CRYO (soldado): aliento helado = 1 barra cada 3 s (2 s a ★2), máx. 3. Con 3 barras el básico es un bote de recarga (granada 3×3). Súper = tormenta en línea con daño según barras. */
+function frostMark(v, n, src) {
+  if (!v.alive || v.summon) return;
+  v.frostN = (v.frostN || 0) + n;
+  if (v.frostN >= 3) {
+    v.frostN = 0; v.stun = Math.max(v.stun || 0, src && src.level >= 2 ? 1.5 : 1); v.stunKind = 'ice'; v.move = null; floatText(v, '¡Congelado!', 'sup');
+    burstAt(v.gx, v.gy, .5, '#dff6ff', 16, { glow: true, spd: 1.8, up: 1.6 }); sfx.merge();
+  } else floatText(v, '❄ ' + v.frostN + '/3', '');
+}
+function yukiShuriken(u, t, o = {}) {
+  sfx.shoot();
+  shoot(u, t, { kind: 'shuri', color: '#9fe6ff', size: .13, speed: 10, arc: .15, onHit: p => {
+    if (!t.alive) return; damage(t, basicDmg(u), u); frostMark(t, o.marks || 1, u); charge(u);
+    burstAt(t.gx, t.gy, .5, '#bdf1ff', 8, { glow: true, spd: 1.6, up: 1.2 }); sfx.hit();
+  } });
+}
+function yukiStars(u, t) {
+  schedule(.12, () => { if (u.alive && t.alive) yukiShuriken(u, t); });
+  schedule(.3, () => {
+    if (!u.alive) return;
+    const next = enemiesOf(u).filter(v => v.alive && !v.summon && v !== t && manh(v, t) === 1).sort((a, b) => a.hp - b.hp)[0] || (t.alive ? t : null);
+    if (next) yukiShuriken(u, next, { marks: u.level >= 3 ? 2 : 1 });
+  });
+}
+function yukiBlizzard(u, L, A) {
+  const R = L >= 3 ? 3 : 2, mult = L >= 2 ? 2 : 1.5;
+  schedule(.35, () => {
+    if (!u.alive) return;
+    sfx.boom(); shake = Math.max(shake, 4);
+    vfx({ kind: 'flash', gx: u.gx, gy: u.gy, r: R + .4, color: '170,235,255', dur: .6 }); fxs.push({ gx: u.gx, gy: u.gy, r: R + .6, color: '#9fe6ff', t: 0, dur: .6 });
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; burstAt(u.gx + Math.cos(a) * .6, u.gy + Math.sin(a) * .6, .6, i % 2 ? '#bdf1ff' : '#ffffff', 3, { glow: true, spd: 2.4, up: .4 }); }
+    for (const v of enemiesOf(u)) if (v.alive && cheb(v, u) <= R) {
+      damage(v, A * mult, u, 'big'); frostMark(v, L >= 3 ? 2 : 1, u); burstAt(v.gx, v.gy, .5, '#dff6ff', 10, { glow: true, spd: 1.6, up: 1.6 });
+    }
+  });
+}
+function cryoBreath(u, dt) {
+  if (sim.t == null || !u.alive) return;
+  const need = u.level >= 2 ? 2 : 3;
+  if ((u.aliento || 0) >= 3) { u.aliento = 3; return; }
+  u.alT = (u.alT || 0) + dt;
+  if (u.alT >= need) { u.alT = 0; u.aliento = Math.min(3, (u.aliento || 0) + 1); floatText(u, '💨 ' + u.aliento + '/3', ''); burstAt(u.gx, u.gy, .8, '#dff6ff', 5, { glow: true, spd: .6, up: 1 }); }
+}
+function cryoBullet(u, t, i) {
+  sfx.shoot();
+  shoot(u, t, { kind: 'ibullet', color: '#8fe0ff', size: .07, speed: 13, arc: .05, low: false, onHit: p => {
+    if (!t.alive) return; damage(t, basicDmg(u), u); t.slow = Math.max(t.slow || 0, 1); charge(u);
+    burstAt(t.gx, t.gy, .55, '#d8f6ff', 5, { glow: true, spd: 1.3, up: 1 }); sfx.hit();
+  } });
+}
+function cryoBurst(u, t) {
+  if ((u.aliento || 0) >= 3) {   // bote de recarga: granada de escarcha 3×3
+    u.aliento = 0; u.alT = 0;
+    schedule(.2, () => {
+      if (!u.alive || !t.alive) return; sfx.shoot(); floatText(u, '¡Bote!', 'sup');
+      shoot(u, t, { kind: 'bote', color: '#7fd8ff', size: .13, speed: 6, arc: .9, onHit: p => {
+        const c0 = cellOf(t); sfx.boom(); shake = Math.max(shake, 3);
+        vfx({ kind: 'flash', gx: t.gx, gy: t.gy, r: 1.6, color: '170,235,255', dur: .5 }); fxs.push({ gx: t.gx, gy: t.gy, r: 1.7, color: '#8fd4ff', t: 0, dur: .5 });
+        burstAt(t.gx, t.gy, .4, '#dff6ff', 22, { glow: true, spd: 2.4, up: 2 });
+        for (const v of enemiesOf(u)) { if (!v.alive || v.summon) continue; const q = cellOf(v); if (Math.max(Math.abs(q.c - c0.c), Math.abs(q.r - c0.r)) > 1) continue;
+          damage(v, basicDmg(u) * 3, u); v.slow = Math.max(v.slow || 0, 2); frostMark(v, u.level >= 3 && q.c === c0.c && q.r === c0.r ? 3 : 1, u); }
+        charge(u);
+      } });
+    });
+    return;
+  }
+  for (let i = 0; i < 3; i++) schedule(.1 + i * .1, () => { if (u.alive && t.alive) cryoBullet(u, t, i); });
+}
+function cryoStorm(u, t, L, A) {
+  const n = Math.floor(u.aliento || 0); u.aliento = L >= 3 ? 1 : 0; u.alT = 0;
+  const tg = t && t.alive ? t : nearestEnemy(u); if (!tg) return;
+  const horiz = Math.abs(tg.c - u.c) >= Math.abs(tg.r - u.r), sg = horiz ? (Math.sign(tg.c - u.c) || fwd(u)) : (Math.sign(tg.r - u.r) || fwd(u));
+  const mult = (2 + .6 * n) * (L >= 2 ? 1.25 : 1);
+  schedule(.5, () => {
+    if (!u.alive) return; sfx.boom(); shake = Math.max(shake, 5);
+    for (let k = 1; k <= 5; k++) {
+      const c = u.c + (horiz ? sg * k : 0), r = u.r + (horiz ? 0 : sg * k); if (c < 0 || c >= COLS || r < 0 || r >= ROWS) break;
+      schedule(k * .05, () => burstAt(c + .5, r + .5, .5, k % 2 ? '#bdf1ff' : '#ffffff', 8, { glow: true, spd: 2, up: 1.2 }));
+    }
+    for (const v of enemiesOf(u)) {
+      if (!v.alive || v.summon) continue; const q = cellOf(v), d = horiz ? (q.c - u.c) * sg : (q.r - u.r) * sg, off = horiz ? q.r - u.r : q.c - u.c;
+      if (off !== 0 || d < 1 || d > 5) continue;
+      schedule(d * .05, () => { if (!v.alive) return; damage(v, A * mult, u, 'big'); frostMark(v, 1, u); burstAt(v.gx, v.gy, .5, '#dff6ff', 14, { glow: true, spd: 2, up: 1.8 }); });
+    }
+  });
 }
 /* CAROS (parca, «Los Condenados»). Básico: guadañazo en barrido a las 3 casillas de delante (cada impacto carga el súper; 9 impactos).
    Súper: bola de fuego azul celeste (la bola de Umbra recoloreada): 50 + 50 por caído en la ronda; ★2 +10 por bajas de la víctima en la partida; ★3 +10 por bajas de Caros. */
