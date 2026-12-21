@@ -3,5 +3,5 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from humanoide import make
 ROOT = (0.0, 0.0, 0.0)
-BONES, weights = make(sh_x=0.2, sh_y=0.46, hand_x=0.5, hand_y=0.45, fist=(0.38, 0.28, 0.62), neck_y=0.62, head_y=0.64,
+BONES, weights = make(sh_x=0.2, sh_y=0.46, hand_x=0.5, hand_y=0.45, fist=(0.38, 0.22, 0.85), neck_y=0.62, head_y=0.64,
                       leg_x=0.11, hip_y=0.25, torso_w=0.2, sigma=0.05)
