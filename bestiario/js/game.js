@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261221a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261221a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261221a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261221b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261221b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261221b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -93,7 +93,7 @@ const CHARS = {
     abilName: 'Rugido de Rexy', desc: 'Súper (se carga con 8 básicos: hueso, placaje o mordisco): Rexy ruge y, durante 3 s, los rivales a 1 casilla de Rix tardan 1 s más en recargar sus básicos.',
     lv: ['Desbloquea el súper: Rugido de Rexy (+1 s de recarga a los rivales cercanos durante 3 s).', 'El placaje aturde 2 segundos.', 'El rugido llega a 2 casillas.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  kairo: { name: 'Kairo', cost: 4, role: 'Monje', color: '#ff9a2a', hp: 750, atk: 58, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 8,
+  kairo: { name: 'Kairo', cost: 4, role: 'Monje', color: '#ff9a2a', hp: 750, atk: 58, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 6,
     atkName: 'Disco sagrado', atkDesc: 'lanza un disco tribal sagrado a 2 casillas en línea recta (nunca en diagonal). Daño medio.',
     abilName: 'Puño del templo', desc: 'Súper (se carga con 6 básicos): abre los ojos y le rodea un aura amarilla. Bajo el rival más cercano, esté donde esté, aparece un círculo sagrado de 2×2 casillas y a los 0,3 segundos sale de él un puño que golpea hacia arriba a todos los rivales que sigan dentro. Daño alto (150).',
     lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 15 de daño cada disco.'],
@@ -130,7 +130,7 @@ const CHARS = {
     abilName: 'Rey del jardín', desc: 'Súper (se carga con 5 golpes): durante 3 segundos sube 5 niveles de carta (vida y daño; puede pasar del nivel 10, hasta 15) y se hace más grande. Mientras dura, no carga el súper.',
     lv: ['Desbloquea el súper: +5 niveles durante 3 s.', 'Sube 7 niveles y los aliados de alrededor 1 nivel (3 s). Además gana un escudo del 10 % de su vida actual y los aliados del 5 %.', 'Sube 10 niveles durante 4,5 s, pero mientras su básico recarga cada 1,5 s. El súper se carga con 6 golpes.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  barwinn: { name: 'Barwinn', cost: 2, role: 'Domador', color: '#c8102e', hp: 666, atk: 42, range: 1, as: 0.6, ms: 0.7, abil: 'super', charge: 8, charge3: 6,
+  barwinn: { name: 'Barwinn', cost: 2, role: 'Domador', color: '#c8102e', hp: 666, atk: 42, range: 1, as: 0.6, ms: 0.7, abil: 'super', charge: 6, charge3: 6,
     atkName: 'Latigazo', atkDesc: 'restalla el látigo sobre las 3 casillas de delante (la de enfrente y sus dos lados): 42 de daño a cada rival. Recarga 0,6 s.',
     abilName: '¡Salta, tigre!', desc: 'Súper (se carga con 8 impactos del látigo): Barwinn retrocede una casilla y donde estaba aparece su tigre saltando a través de un aro. El tigre paraliza al rival de enfrente 1,2 s y le hace 120 de daño repartido. Si Barwinn no puede retroceder, el tigre aparece detrás del rival. Mientras está el tigre, Barwinn no ataca ni se mueve y recibe un 10 % menos de daño. Los rivales no pueden atacar al tigre ni pasar por su casilla. Si el rival muere, el tigre se va antes.',
     lv: ['Desbloquea el súper: ¡Salta, tigre! (parálisis 1,2 s y 120 de daño).', 'El tigre paraliza 1,6 s y hace 160 de daño.', 'Mientras está el tigre, Barwinn recibe un 50 % menos de daño, y el súper se carga con 6 impactos.'],
@@ -185,15 +185,15 @@ const CHARS = {
     abilName: '¡Cerbero, al pie!', desc: 'Súper (se carga con 6 mordiscos; 5 a ★2): salta hasta el rival con más vida (hasta 3 casillas). Al aterrizar suelta un aullido triple que hace 60 de daño a todos los de alrededor (1 casilla) y sus 3 cabezas escupen una bola de fuego cada una a un rival distinto (el más cercano): 30 de daño y quema 10 por segundo durante 2 s. Habilidad «Hocico del infierno» (★3): los rivales quemados por Cerbi reciben un 15 % más de daño de tus personajes y, si mueren quemados, el fuego salta a un rival pegado.',
     lv: ['Desbloquea el súper: ¡Cerbero, al pie! (salto, aullido de 60 y 3 bolas de fuego de 30 + quemadura).', 'Cada ataque son 2 mordiscos (el segundo de 18) y el súper se carga con 5 mordiscos.', 'Hocico del infierno: los rivales quemados reciben un 15 % más de daño de tus personajes y el fuego salta al morir.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  yuki: { name: 'Yuki', cost: 3, role: 'Ninja de la nieve', color: '#7fd8ff', hp: 640, atk: 34, range: 3, ortho: true, as: 1.0, ms: 0.5, abil: 'super', charge: 5,
-    atkName: 'Shurikens de hielo', atkDesc: 'lanza 2 shurikens de hielo seguidos hasta 3 casillas en vertical u horizontal: 34 de daño cada uno y 1 marca de escarcha. El segundo rebota a un rival pegado al objetivo si lo hay. Recarga 1 s.',
-    abilName: 'Ventisca de cuchillas', desc: 'Súper (se carga con 5 impactos): gira sobre sí misma y lanza un anillo de shurikens que daña a todos los rivales a 2 casillas o menos (daño ×1,5) y les pone 1 marca de escarcha. A ★2 el daño es ×2. A ★3 llega a 3 casillas y pone 2 marcas. Escarcha: con 3 marcas, el rival queda congelado 1 s (1,5 s a ★2 o más).',
-    lv: ['Desbloquea el súper: Ventisca de cuchillas (daño ×1,5 a 2 casillas, 1 marca de escarcha).', 'La ventisca pega ×2 y la congelación dura 1,5 s.', 'La ventisca llega a 3 casillas y pone 2 marcas de escarcha.'],
+  yuki: { name: 'Yuki', cost: 3, role: 'Ninja de la nieve', color: '#7fd8ff', hp: 580, atk: 26, range: 3, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 6,
+    atkName: 'Shurikens de hielo', atkDesc: 'lanza 2 shurikens de hielo seguidos hasta 3 casillas en vertical u horizontal: 26 de daño cada uno. El segundo rebota a un rival pegado al objetivo si lo hay. Recarga 1 s.',
+    abilName: 'Ventisca de cuchillas', desc: 'Súper (se carga con 6 ataques): gira sobre sí misma y lanza un anillo de shurikens que daña a todos los rivales a 2 casillas o menos (daño ×1,5) y los ralentiza 2 s. A ★2 el daño es ×2. A ★3 llega a 3 casillas y además los congela 0,7 s.',
+    lv: ['Desbloquea el súper: Ventisca de cuchillas (daño ×1,5 a 2 casillas y ralentiza 2 s).', 'La ventisca pega ×2.', 'La ventisca llega a 3 casillas y congela 0,7 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  cryo: { name: 'Cryo', cost: 4, role: 'Soldado de la nieve', color: '#5ab8ff', hp: 780, atk: 20, range: 3, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 6,
-    atkName: 'Ráfaga helada', atkDesc: 'dispara una ráfaga de 3 balas heladas con sus dos metralletas hasta 3 casillas en vertical u horizontal: 20 de daño cada una y ralentizan al rival 1 s. Con el depósito lleno (3 barras de aliento helado), la ráfaga se cambia por un bote de recarga: una granada de escarcha de 60 de daño en 3×3 que ralentiza 2 s y pone 1 marca de escarcha. Recarga 1,1 s.',
-    abilName: 'Tormenta de hielo', desc: 'Súper (se carga con 6 impactos): vacía el depósito y descarga la tormenta por toda la fila o columna hacia el rival (hasta 5 casillas): daño ×(2 + 0,6 por barra) a todos los rivales en línea y 1 marca de escarcha. Aliento helado: respira y gana 1 barra cada 3 s (máx. 3). Escarcha: con 3 marcas, el rival queda congelado 1 s.',
-    lv: ['Desbloquea el súper: Tormenta de hielo (×2 + 0,6 por barra de aliento).', 'El depósito gana 1 barra cada 2 s y la congelación dura 1,5 s.', 'La tormenta deja 1 barra en el depósito y el bote congela al instante a los del centro.'],
+  cryo: { name: 'Cryo', cost: 4, role: 'Soldado de la nieve', color: '#5ab8ff', hp: 780, atk: 16, range: 3, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 6,
+    atkName: 'Ráfaga helada', atkDesc: 'dispara una ráfaga de 3 balas heladas con sus dos metralletas hasta 3 casillas en vertical u horizontal: 16 de daño cada una y ralentizan al rival 1 s. Recarga 1,1 s.',
+    abilName: 'Tormenta de hielo', desc: 'Súper (se carga con 6 ataques): vacía los depósitos de las dos metralletas en una tormenta de hielo por toda la fila o columna hacia el rival (hasta 5 casillas): daño ×3 a todos los rivales en línea y los ralentiza 2 s. A ★2 el daño es ×3,75. A ★3 además los congela 0,7 s.',
+    lv: ['Desbloquea el súper: Tormenta de hielo (daño ×3 en línea y ralentiza 2 s).', 'La tormenta pega ×3,75.', 'La tormenta congela 0,7 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   willson: { name: 'Willson', cost: 2, role: 'Camarero', color: '#d07a32', hp: 620, atk: 45, range: 2, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Plato volador', atkDesc: 'lanza un plato de su bandeja como un disco contra un rival hasta 2 casillas en vertical u horizontal: 45 de daño. Recarga 1 s.',
@@ -3692,7 +3692,7 @@ function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = fal
 function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon)) removeUnit(u);
   showEnemies();
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, frostN: 0, aliento: 0, alT: 0, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -3795,7 +3795,6 @@ function updateUnit(u, dt) {
   if (u.type === 'istian') return istianUpdate(u, dt);
   if (u.type === 'umbra') umbraSpeed(u);
   if (u.type === 'clomny') clomnyTick(u, dt);
-  if (u.type === 'cryo') cryoBreath(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   // súpers que no necesitan tener al rival a tiro: salen en cuanto se llena la barra, haya o no un rival cerca
   if (INSTANT_SUPER.has(u.type) && u.energy >= 99.9 && u.cd <= .3 && enemiesOf(u).length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, nearestEnemy(u)); return; }
@@ -5296,7 +5295,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, frostN: 0, aliento: 0, alT: 0, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.pink = (unitSkin(src) || {}).sombra === 'rosa'; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
     floatText(d, '¡Sombra!', 'sup'); vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: d.pink ? '255,184,220' : '130,110,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .5, d.pink ? '#ffb8dc' : '#6f6a80', 18, { spd: 2, up: 2 });
@@ -6249,91 +6248,103 @@ function baltorBearers(u) {   // ★2: los 4 porteadores sueltan el trono y sale
     burstAt(d.gx, d.gy, .3, '#e8dcc8', 10, { spd: 1.6, up: 1.4 }); burstAt(d.gx, d.gy, .3, '#ff5a1a', 6, { glow: true, spd: 1.2, up: 1.4 });
   }
 }
-/* SOLDADOS DE LAS NIEVES (Yuki y Cryo). Escarcha: cada golpe de hielo pone 1 marca; con 3 marcas el rival queda congelado (stun 'ice') 1 s, 1,5 s si el que la pone es ★2+.
-   YUKI (ninja): básico = 2 shurikens seguidos (el 2.º rebota a un rival pegado al objetivo si hay). Súper = ventisca de cuchillas alrededor de ella.
-   CRYO (soldado): aliento helado = 1 barra cada 3 s (2 s a ★2), máx. 3. Con 3 barras el básico es un bote de recarga (granada 3×3). Súper = tormenta en línea con daño según barras. */
-function frostMark(v, n, src) {
-  if (!v.alive || v.summon) return;
-  v.frostN = (v.frostN || 0) + n;
-  if (v.frostN >= 3) {
-    v.frostN = 0; v.stun = Math.max(v.stun || 0, src && src.level >= 2 ? 1.5 : 1); v.stunKind = 'ice'; v.move = null; floatText(v, '¡Congelado!', 'sup');
-    burstAt(v.gx, v.gy, .5, '#dff6ff', 16, { glow: true, spd: 1.8, up: 1.6 }); sfx.merge();
-  } else floatText(v, '❄ ' + v.frostN + '/3', '');
+/* SOLDADOS DE LAS NIEVES (Yuki y Cryo). Sin pasivas: solo básico y súper.
+   YUKI (ninja): básico = 2 shurikens seguidos (el 2.º rebota a un rival pegado al objetivo si hay). Súper = ventisca de cuchillas alrededor de ella (ralentiza; ★3 congela 1 s).
+   CRYO (soldado): básico = ráfaga de 3 balas heladas (ralentizan 1 s). Súper = tormenta de hielo en línea (fila/columna hacia el rival, 5 casillas; ralentiza; ★3 congela 1 s). */
+function snowFreeze(v, L) {
+  if (!v.alive || v.summon) return; v.slow = Math.max(v.slow || 0, 2);
+  if (L >= 3) { v.stun = Math.max(v.stun || 0, .7); v.stunKind = 'ice'; v.move = null; floatText(v, '¡Congelado!', 'sup'); burstAt(v.gx, v.gy, .5, '#dff6ff', 16, { glow: true, spd: 1.8, up: 1.6 }); }
 }
-function yukiShuriken(u, t, o = {}) {
-  sfx.shoot();
-  shoot(u, t, { kind: 'shuri', color: '#9fe6ff', size: .13, speed: 10, arc: .15, onHit: p => {
-    if (!t.alive) return; damage(t, basicDmg(u), u); frostMark(t, o.marks || 1, u); charge(u);
-    burstAt(t.gx, t.gy, .5, '#bdf1ff', 8, { glow: true, spd: 1.6, up: 1.2 }); sfx.hit();
-  } });
+// shuriken 3D (yuki_shuriken.glb, hecho en Blender): vuela girando, inclinado hacia la cámara, con estela de escarcha
+function shuriMesh(size) {
+  const w = new THREE.Group(), s = createProp('yuki_shuriken', size); w.add(s); w.rotation.x = -.95; w.userData.dispose = () => s.userData.dispose(); w.userData.spin = s; return w;
+}
+function flyShuriken(u, x0, y0, tx, ty, dur, size, onHit, h0 = .75, h1 = .6) {
+  const mesh = shuriMesh(size); B3.scene.add(mesh); mesh.position.copy(W3(x0, y0, h0));
+  const p = { free: true, quiet: true, mesh, t: 0, upd(p, dt) {
+    p.t += dt; const k = Math.min(1, p.t / dur), x = x0 + (tx - x0) * k, y = y0 + (ty - y0) * k, h = h0 + (h1 - h0) * k + Math.sin(k * Math.PI) * .12;
+    mesh.position.copy(W3(x, y, h)); mesh.userData.spin.rotation.z = p.t * 28;
+    if (Math.random() < .8) burstAt(x, y, h, Math.random() < .5 ? '#bdf1ff' : '#ffffff', 1, { glow: true, spd: .15, up: .1, life: .3, size: .05, g: 0 });
+    if (k >= 1) { p.done = true; dropMesh(p); onHit && onHit(); }
+  } };
+  sim.proj.push(p); p.upd(p, 0);
+}
+function yukiShuriken(u, t, chg = true) {
+  sfx.shoot(); const [x0, y0] = sPos(u);
+  flyShuriken(u, x0, y0, t.gx, t.gy, Math.max(.16, Math.hypot(t.gx - x0, t.gy - y0) / 11), .3, () => {
+    if (!t.alive) return; damage(t, basicDmg(u), u); if (chg) charge(u);
+    burstAt(t.gx, t.gy, .5, '#bdf1ff', 10, { glow: true, spd: 1.8, up: 1.4 }); burstAt(t.gx, t.gy, .5, '#ffffff', 4, { glow: true, spd: 1, up: 1 }); sfx.hit();
+  });
 }
 function yukiStars(u, t) {
   schedule(.12, () => { if (u.alive && t.alive) yukiShuriken(u, t); });
   schedule(.3, () => {
     if (!u.alive) return;
     const next = enemiesOf(u).filter(v => v.alive && !v.summon && v !== t && manh(v, t) === 1).sort((a, b) => a.hp - b.hp)[0] || (t.alive ? t : null);
-    if (next) yukiShuriken(u, next, { marks: u.level >= 3 ? 2 : 1 });
+    if (next) yukiShuriken(u, next, false);
   });
 }
+function iceSpike(gx, gy, h, dur, delay = 0) {   // pincho de hielo (fx_pua.glb) que sale del suelo y se deshace
+  const rot = Math.random() * 6.28, lean = (Math.random() - .5) * .35;
+  schedule(delay, () => fx3('fx_pua', { dur, tick(p, m, k) {
+    const up = Math.min(1, p.t / .12), e = 1 - Math.pow(1 - up, 3); m.position.copy(W3(gx, gy, 0)); m.rotation.set(lean, rot, lean * .6);
+    m.scale.set(.55 * (1 - Math.max(0, k - .7) * 1.4), h * e * (1 - Math.max(0, k - .75) * 3), .55 * (1 - Math.max(0, k - .7) * 1.4)); m.material.opacity = k < .6 ? 1 : 1 - (k - .6) / .4;
+  } }));
+}
 function yukiBlizzard(u, L, A) {
-  const R = L >= 3 ? 3 : 2, mult = L >= 2 ? 2 : 1.5;
-  schedule(.35, () => {
+  const R = L >= 3 ? 3 : 2, mult = L >= 2 ? 2 : 1.5, gx = u.gx, gy = u.gy;
+  // el remolino de nieve se abre por el suelo, con un aro de pinchos, y salen 8 shurikens hacia fuera
+  schedule(.3, () => {
     if (!u.alive) return;
-    sfx.boom(); shake = Math.max(shake, 4);
-    vfx({ kind: 'flash', gx: u.gx, gy: u.gy, r: R + .4, color: '170,235,255', dur: .6 }); fxs.push({ gx: u.gx, gy: u.gy, r: R + .6, color: '#9fe6ff', t: 0, dur: .6 });
-    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; burstAt(u.gx + Math.cos(a) * .6, u.gy + Math.sin(a) * .6, .6, i % 2 ? '#bdf1ff' : '#ffffff', 3, { glow: true, spd: 2.4, up: .4 }); }
+    fx3('fx_ventisca', { dur: .95, tick(p, m, k) { const e = 1 - Math.pow(1 - Math.min(1, p.t / .28), 3); m.position.copy(W3(gx, gy, .04)); m.rotation.set(0, p.t * 3, 0); m.scale.setScalar((R + .55) * (.2 + .8 * e)); m.material.opacity = k < .45 ? 1 : 1 - (k - .45) / .55; } });
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; iceSpike(gx + Math.cos(a) * (R + .3), gy + Math.sin(a) * (R + .3), .75, .8, .06 + (i % 3) * .02); }
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + .2; flyShuriken(u, gx, gy, gx + Math.cos(a) * (R + .4), gy + Math.sin(a) * (R + .4), .3, .32, null, .7, .45); }
+    vfx({ kind: 'flash', gx, gy, r: R + .4, color: '170,235,255', dur: .5 });
+  });
+  schedule(.45, () => {
+    if (!u.alive) return;
+    sfx.boom(); shake = Math.max(shake, 5);
+    for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; burstAt(gx + Math.cos(a) * .5, gy + Math.sin(a) * .5, .5 + Math.random() * .3, i % 2 ? '#bdf1ff' : '#ffffff', 3, { glow: true, spd: 2.6, up: .6 }); }
     for (const v of enemiesOf(u)) if (v.alive && cheb(v, u) <= R) {
-      damage(v, A * mult, u, 'big'); frostMark(v, L >= 3 ? 2 : 1, u); burstAt(v.gx, v.gy, .5, '#dff6ff', 10, { glow: true, spd: 1.6, up: 1.6 });
+      damage(v, A * mult, u, 'big'); snowFreeze(v, L); burstAt(v.gx, v.gy, .5, '#dff6ff', 12, { glow: true, spd: 1.8, up: 1.8 }); iceSpike(v.gx, v.gy, .9, .7);
     }
   });
 }
-function cryoBreath(u, dt) {
-  if (sim.t == null || !u.alive) return;
-  const need = u.level >= 2 ? 2 : 3;
-  if ((u.aliento || 0) >= 3) { u.aliento = 3; return; }
-  u.alT = (u.alT || 0) + dt;
-  if (u.alT >= need) { u.alT = 0; u.aliento = Math.min(3, (u.aliento || 0) + 1); floatText(u, '💨 ' + u.aliento + '/3', ''); burstAt(u.gx, u.gy, .8, '#dff6ff', 5, { glow: true, spd: .6, up: 1 }); }
-}
-function cryoBullet(u, t, i) {
-  sfx.shoot();
-  shoot(u, t, { kind: 'ibullet', color: '#8fe0ff', size: .07, speed: 13, arc: .05, low: false, onHit: p => {
-    if (!t.alive) return; damage(t, basicDmg(u), u); t.slow = Math.max(t.slow || 0, 1); charge(u);
-    burstAt(t.gx, t.gy, .55, '#d8f6ff', 5, { glow: true, spd: 1.3, up: 1 }); sfx.hit();
-  } });
+function cryoBullet(u, t, chg = true) {
+  sfx.shoot(); const [x0, y0] = sPos(u), dur = Math.max(.12, Math.hypot(t.gx - x0, t.gy - y0) / 15), mesh = createProp('cryo_bala', .32); B3.scene.add(mesh);
+  const hb = .62; burstAt(x0, y0, hb, '#d8f6ff', 4, { glow: true, spd: .9, up: .2 });
+  const p = { free: true, quiet: true, mesh, t: 0, upd(p, dt) {
+    p.t += dt; const k = Math.min(1, p.t / dur), x = x0 + (t.gx - x0) * k, y = y0 + (t.gy - y0) * k; mesh.position.copy(W3(x, y, hb)); mesh.lookAt(W3(t.gx, t.gy, hb));
+    if (Math.random() < .9) burstAt(x, y, hb, '#bdf1ff', 1, { glow: true, spd: .1, up: .05, life: .25, size: .05, g: 0 });
+    if (k >= 1) { p.done = true; dropMesh(p);
+      if (!t.alive) return; damage(t, basicDmg(u), u); t.slow = Math.max(t.slow || 0, 1); if (chg) charge(u);
+      burstAt(t.gx, t.gy, .55, '#d8f6ff', 7, { glow: true, spd: 1.5, up: 1.1 }); sfx.hit(); }
+  } };
+  sim.proj.push(p); p.upd(p, 0);
 }
 function cryoBurst(u, t) {
-  if ((u.aliento || 0) >= 3) {   // bote de recarga: granada de escarcha 3×3
-    u.aliento = 0; u.alT = 0;
-    schedule(.2, () => {
-      if (!u.alive || !t.alive) return; sfx.shoot(); floatText(u, '¡Bote!', 'sup');
-      shoot(u, t, { kind: 'bote', color: '#7fd8ff', size: .13, speed: 6, arc: .9, onHit: p => {
-        const c0 = cellOf(t); sfx.boom(); shake = Math.max(shake, 3);
-        vfx({ kind: 'flash', gx: t.gx, gy: t.gy, r: 1.6, color: '170,235,255', dur: .5 }); fxs.push({ gx: t.gx, gy: t.gy, r: 1.7, color: '#8fd4ff', t: 0, dur: .5 });
-        burstAt(t.gx, t.gy, .4, '#dff6ff', 22, { glow: true, spd: 2.4, up: 2 });
-        for (const v of enemiesOf(u)) { if (!v.alive || v.summon) continue; const q = cellOf(v); if (Math.max(Math.abs(q.c - c0.c), Math.abs(q.r - c0.r)) > 1) continue;
-          damage(v, basicDmg(u) * 3, u); v.slow = Math.max(v.slow || 0, 2); frostMark(v, u.level >= 3 && q.c === c0.c && q.r === c0.r ? 3 : 1, u); }
-        charge(u);
-      } });
-    });
-    return;
-  }
-  for (let i = 0; i < 3; i++) schedule(.1 + i * .1, () => { if (u.alive && t.alive) cryoBullet(u, t, i); });
+  for (let i = 0; i < 3; i++) schedule(.1 + i * .1, () => { if (u.alive && t.alive) cryoBullet(u, t, i === 0); });
 }
 function cryoStorm(u, t, L, A) {
-  const n = Math.floor(u.aliento || 0); u.aliento = L >= 3 ? 1 : 0; u.alT = 0;
   const tg = t && t.alive ? t : nearestEnemy(u); if (!tg) return;
   const horiz = Math.abs(tg.c - u.c) >= Math.abs(tg.r - u.r), sg = horiz ? (Math.sign(tg.c - u.c) || fwd(u)) : (Math.sign(tg.r - u.r) || fwd(u));
-  const mult = (2 + .6 * n) * (L >= 2 ? 1.25 : 1);
+  const mult = L >= 2 ? 3.75 : 3, dc = horiz ? sg : 0, dr = horiz ? 0 : sg;
   schedule(.5, () => {
-    if (!u.alive) return; sfx.boom(); shake = Math.max(shake, 5);
+    if (!u.alive) return; sfx.boom(); shake = Math.max(shake, 6);
+    const [x0, y0] = sPos(u), len = 5.4;
+    // ráfaga de escarcha en cono (fx_tormenta.glb) por toda la línea, doble capa girando en sentido contrario
+    for (const [sc, rz] of [[.8, 6], [1.15, -4]]) fx3('fx_tormenta', { dur: .75, tick(p, m, k) {
+      const head = Math.min(1, p.t / .14), fade = k < .5 ? 1 : 1 - (k - .5) / .5; m.position.copy(W3(x0, y0, .5)); m.lookAt(W3(x0 + dc * 3, y0 + dr * 3, .5)); m.scale.set(sc * (1 + k * .25), sc * (1 + k * .25), len * head); m.rotateZ(p.t * rz); m.material.opacity = fade; } });
+    burstAt(x0 + dc * .6, y0 + dr * .6, .55, '#ffffff', 14, { glow: true, spd: 2.2, up: .6 });
     for (let k = 1; k <= 5; k++) {
-      const c = u.c + (horiz ? sg * k : 0), r = u.r + (horiz ? 0 : sg * k); if (c < 0 || c >= COLS || r < 0 || r >= ROWS) break;
-      schedule(k * .05, () => burstAt(c + .5, r + .5, .5, k % 2 ? '#bdf1ff' : '#ffffff', 8, { glow: true, spd: 2, up: 1.2 }));
+      const c = u.c + dc * k, r = u.r + dr * k; if (c < 0 || c >= COLS || r < 0 || r >= ROWS) break;
+      iceSpike(c + .5 + (Math.random() - .5) * .3, r + .5 + (Math.random() - .5) * .3, .85, .8, k * .06);
+      schedule(k * .05, () => burstAt(c + .5, r + .5, .5, k % 2 ? '#bdf1ff' : '#ffffff', 10, { glow: true, spd: 2.2, up: 1.4 }));
     }
     for (const v of enemiesOf(u)) {
       if (!v.alive || v.summon) continue; const q = cellOf(v), d = horiz ? (q.c - u.c) * sg : (q.r - u.r) * sg, off = horiz ? q.r - u.r : q.c - u.c;
       if (off !== 0 || d < 1 || d > 5) continue;
-      schedule(d * .05, () => { if (!v.alive) return; damage(v, A * mult, u, 'big'); frostMark(v, 1, u); burstAt(v.gx, v.gy, .5, '#dff6ff', 14, { glow: true, spd: 2, up: 1.8 }); });
+      schedule(d * .06, () => { if (!v.alive) return; damage(v, A * mult, u, 'big'); snowFreeze(v, L); burstAt(v.gx, v.gy, .5, '#dff6ff', 16, { glow: true, spd: 2, up: 2 }); });
     }
   });
 }
