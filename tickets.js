@@ -22,7 +22,7 @@ export const TICKETS = [
     {vale: 'Entrada gratis a la Ciudad de la Navidad', arriba: 'Entrada', pendiente: 'imagen'},
   ]},
   /* 3 */ {titulo: 'Sorpresa. Bueno... O no tanto', bloques: [
-    {texto: 'Cuando nos veamos te la daré jeje'},
+    {texto: 'Se está muy cómodo entre tantos personajes conocidos... Pero más cómodo es estar en tu habitación jeje.'},
   ]},
   /* 4 */ {titulo: 'Japón', bloques: [
     {texto: 'Ojalá poder irnos a Japón, pero todavía no doy para tanto... Por lo menos te ofrezco algo típico de allí.'},
