@@ -1425,7 +1425,7 @@ body.watching #panel{display:none}
 .dcard[data-t="cromwan"]:not(.skinned) img{height:79%;top:2%;max-width:100%}
 .dcard[data-t="cromwan"].skinned img{height:61%;top:14%}
 
-#loading .ltip{color:#fff;font-size:14px;text-align:center;text-shadow:0 2px 4px #000;margin:0 0 10px;min-height:2.6em}
+#loading .ltip{color:#fff;font-size:14px;text-align:center;text-shadow:0 2px 4px #000;margin:12px 0 -18px;min-height:2.6em}
 .misswap{border:0;background:rgba(0,0,0,.25);border-radius:10px;font-size:18px;padding:6px 8px;cursor:pointer}
 .clbar{position:relative;height:28px;border:2px solid #000;border-radius:10px;background:#2a2045;overflow:hidden;margin:8px 0}
 .clbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ff6a6a,#c62f2f)}

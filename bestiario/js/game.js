@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222z';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222z';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222z';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261223a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -309,7 +309,7 @@ const trioOf = id => { const [a, k] = String(id || '').split(':'); return a === 
 const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0));
 const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
-const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp" alt=""></div>`;
+const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp?v=2" alt=""></div>`;
 const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : M.key === 'engranajes' ? 't_engranajes_2' : M.key === 'loto' ? 't_loto' : M.key === 'fogon' ? 't_fogon_2' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
@@ -328,7 +328,7 @@ const paceTxt = d => +(d.as * PACE).toFixed(2) + 's';
 const BOARD = { src: 'assets/tablero.webp', w: 962, h: 1024, corners: [[280, 267], [694, 266], [742, 780], [225, 781]],
   cam: { pos: [0.2313, 17.934, 18.81], rot: [-0.768588, 0.014848, -0.012653], fov: 24.1817 } };
 // versión de las imágenes de un personaje que ha cambiado de modelo (el navegador guardaba la vieja en caché)
-const IMGV = { gloop: 4, bushi: 2, bolab: 2, ogul: 2, rogue: 2, osko: 2, tanko: 2, denton: 2, pomona: 2, jess: 2, sevora: 2, cromwan: 2 }, vq = t => IMGV[t] ? '?v=' + IMGV[t] : '';
+const IMGV = { gloop: 5, bushi: 3, bolab: 3, ogul: 3, rogue: 3, osko: 3, tanko: 3, denton: 3, pomona: 3, jess: 3, sevora: 3, cromwan: 3}, vq = t => IMGV[t] ? '?v=' + IMGV[t] : '';
 const src = (t, v) => `assets/${t}_${v}.webp${vq(t)}`;
 
 /* =========================================================
@@ -1774,7 +1774,7 @@ function renderShopPage() {
     const done = bought.includes(i);
     if (o.kind === 'gift' && o.coins) return `<div class="sitem gift" data-i="${i}"><div class="stag o">Regalo</div><div class="sart coin"><img src="assets/moneda.webp" alt=""></div><div class="sname o">+${o.coins} monedas</div>${priceBtn(0, done, '✓ Recogido')}</div>`;
     const ch = CHARS[o.t];
-    return `<div class="sitem${o.kind === 'gift' ? ' gift' : ''}" data-i="${i}" style="--fam:${ch.color}">${o.kind === 'gift' ? '<div class="stag o">Regalo</div>' : ''}<div class="sart"><img src="assets/ava/${o.t}.webp" alt=""></div><div class="sname o">${ch.name}</div><b class="sx2 o">${o.n} cartas</b>${priceBtn(o.price, done, o.price ? null : '✓ Recogido')}</div>`;
+    return `<div class="sitem${o.kind === 'gift' ? ' gift' : ''}" data-i="${i}" style="--fam:${ch.color}">${o.kind === 'gift' ? '<div class="stag o">Regalo</div>' : ''}<div class="sart"><img src="assets/ava/${o.t}.webp${vq(o.t)}" alt=""></div><div class="sname o">${ch.name}</div><b class="sx2 o">${o.n} cartas</b>${priceBtn(o.price, done, o.price ? null : '✓ Recogido')}</div>`;
   }).join('');
   document.querySelectorAll('#shopDaily .sitem').forEach(el => { const b = el.querySelector('.sbuy'); if (!b) return; b.onclick = () => {
     const i = +el.dataset.i, o = offers[i];
@@ -3805,7 +3805,7 @@ function modeSub(m) {
   if (m === 'historia') return 'En mantenimiento';
   return 'Monta tu propio combate de prueba';
 }
-function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="cupi" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
+function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="cupi" src="assets/emo/${bossType()}.webp${vq(bossType())}?v=${IMGV[bossType()] || 2}" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
 function showModeInfo(m) {
   $('#mdGrid').classList.add('hide'); $('#mdInfo').classList.remove('hide'); $('#mdTitle').textContent = MODE_NAME[m];
   $('#mdInfoBody').innerHTML = modeInfoHtml(m);
@@ -3845,7 +3845,7 @@ function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r || MM.on) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
-  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span>' : m === 'torneo' ? '<span>🏆</span>' : m === 'jefe' ? `<span><img class="cupi" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt=""></span>` : m === 'online' ? '<span><img class="cupi" src="assets/copa.webp" alt=""></span>' : m === 'draft' ? '<span>🃏</span>' : '<span>🤖</span>';
+  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span>' : m === 'torneo' ? '<span>🏆</span>' : m === 'jefe' ? `<span><img class="cupi" src="assets/emo/${bossType()}.webp${vq(bossType())}?v=${IMGV[bossType()] || 2}" alt=""></span>` : m === 'online' ? '<span><img class="cupi" src="assets/copa.webp" alt=""></span>' : m === 'draft' ? '<span>🃏</span>' : '<span>🤖</span>';
   document.querySelectorAll('#modes .mdtile').forEach(b => b.classList.toggle('on', b.dataset.m === m));
 }
 $('#goModes').onclick = () => { initAudio(); sfx.click(); openModes(); };
@@ -7423,7 +7423,7 @@ function drawPeek() {
   ctx.save();
   for (const o of G.lastE) {
     ctx.fillStyle = SET.cb ? 'rgba(255,154,31,.4)' : 'rgba(255,60,70,.32)'; quad(o.hc + .06, o.hr + .06, o.hc + .94, o.hr + .94); ctx.fill();
-    const im = _peekImg[o.type] || (_peekImg[o.type] = Object.assign(new Image(), { src: `assets/ava/${o.type}.webp` }));
+    const im = _peekImg[o.type] || (_peekImg[o.type] = Object.assign(new Image(), { src: `assets/ava/${o.type}.webp${vq(o.type)}` }));
     const [x, y] = gridToScreen(o.hc + .5, o.hr + .5), d = tileW(o.hr + .5) * .78;
     ctx.globalAlpha = .92; ctx.beginPath(); ctx.arc(x, y - d * .18, d / 2, 0, Math.PI * 2); ctx.fillStyle = '#2a1640'; ctx.fill();
     if (im.complete && im.naturalWidth) { ctx.save(); ctx.clip(); ctx.drawImage(im, x - d / 2, y - d * .68, d, d); ctx.restore(); }
