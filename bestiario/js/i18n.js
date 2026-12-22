@@ -43,7 +43,9 @@
     var p = n.parentNode; if (p && SKIP[p.nodeName]) return;
     var v = n.nodeValue, t = tr(v); if (t !== v) n.nodeValue = t;
   }
+  var IMGEN = /assets\/(luchar|btn_luchar|btn_cancelar)\.webp$/;
   function attrs(el) {
+    if (el.nodeName === 'IMG') { var sr = el.getAttribute('src'); if (sr && IMGEN.test(sr)) el.setAttribute('src', sr.replace('.webp', '_en.webp')); }   // botones con el texto dibujado (LUCHAR / Cancelar) → versión en inglés
     for (var i = 0; i < ATTR.length; i++) { var v = el.getAttribute(ATTR[i]); if (v) { var t = tr(v); if (t !== v) el.setAttribute(ATTR[i], t); } }
   }
   function walk(root) {
@@ -63,7 +65,7 @@
   });
   function start() {
     walk(document.documentElement); document.title = tr(document.title);
-    mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
+    mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR.concat(['src']) });
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
   // texto dibujado en canvas y avisos del navegador

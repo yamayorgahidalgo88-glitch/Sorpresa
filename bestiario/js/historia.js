@@ -69,7 +69,7 @@
     hombre: { name: () => T('Entrenador', 'Coach'), c: '#5a5f78', img: () => IMG('sil_hombre'), sil: 1 },
     mujer: { name: () => T('Vecina', 'Neighbor'), c: '#5a5f78', img: () => IMG('sil_mujer'), sil: 1 },
     nina: { name: () => T('Niña', 'Girl'), c: '#5a5f78', img: () => IMG('sil_nina'), sil: 1 },
-    esq: { name: () => T('Esqueleto', 'Skeleton'), c: '#8a7f6a', emo: '💀' },
+    esq: { name: () => T('Esqueleto', 'Skeleton'), c: '#8a7f6a', img: () => IMG('esq') },
     voz: { name: '', c: '#555', narr: 1 },
   };
   const spk = k => SPK[k] || { name: k, c: '#555' };
@@ -127,7 +127,7 @@
       const col = el.querySelector('.stcol');
       const MOVES = [{ k: 'toque', n: T('Toque de dedos', 'Finger set'), img: 'mano_toque' }, { k: 'tapon', n: T('Tapón', 'Block'), img: 'mano_tapon' }, { k: 'remate', n: T('Remate', 'Spike'), img: 'mano_remate' }];
       const BEATS = { tapon: 'remate', toque: 'tapon', remate: 'toque' };   // clave gana a valor
-      col.insertAdjacentHTML('beforeend', `<div class="rps"><div class="rpsarena"><div class="rpsslot" id="rpsE">❓</div><b id="rpsSc" style="font-size:38px">0 - 0</b><div class="rpsslot" id="rpsP">❔</div></div>
+      col.insertAdjacentHTML('beforeend', `<div class="rps"><div class="rpsarena"><div class="rpsslot" id="rpsP">❔</div><b id="rpsSc" style="font-size:38px">0 - 0</b><div class="rpsslot" id="rpsE">❓</div></div>
         <div class="stmsg" id="rpsMsg" style="top:38%"></div>
         <div><div class="rpsrule">${T('🛡 Tapón gana a Remate · 🤲 Toque de dedos gana a Tapón · 💥 Remate gana a Toque de dedos', '🛡 Block beats Spike · 🤲 Finger set beats Block · 💥 Spike beats Finger set')}</div>
         <div class="rpsbtns" style="margin-top:12px">${MOVES.map(m => `<button data-k="${m.k}"><img src="${IMG(m.img)}" alt="">${m.n}</button>`).join('')}</div></div></div>`);
@@ -171,15 +171,16 @@
   }
   function playBaseball() {
     return new Promise(async done => {
-      const el = miniShell(T('⚾ Béisbol', '⚾ Baseball'), T('Toca la pantalla (o pulsa Espacio) cuando la bola esté en el aro. 5 lanzamientos: acierta 4. A la 2.ª falla, vuelves a empezar', 'Tap the screen (or press Space) when the ball is in the ring. 5 pitches: hit 4. On your 2nd miss, you start over'));
+      const el = miniShell(T('⚾ Béisbol', '⚾ Baseball'), T('Toca la pantalla (o pulsa Espacio) cuando la bola esté en el cuadrado. 5 lanzamientos: acierta 4. A la 2.ª falla, vuelves a empezar', 'Tap the screen (or press Space) when the ball is in the square. 5 pitches: hit 4. On your 2nd miss, you start over'));
       const col = el.querySelector('.stcol'), { cv, ctx, W, H } = fitCanvas(col);
       const [bat, ball] = await Promise.all([load(IMG('bate')), load(IMG('pelota'))]);
       const msg = document.createElement('div'); msg.className = 'stmsg'; col.appendChild(msg);
       let stop = false, hits = 0, miss = 0, pitch = 0, pt = 0, dur = 1.5, curve = 0, state = 'wait', swing = -1, fly = null, wait = .8, sw = false, resultT = 0;
       const ZONE = { t0: .84, t1: .99, y: H * .74 }, plateX = W * .5;
-      const px = t => plateX + curve * Math.sin(Math.min(1, t) * Math.PI) * (1 - t) * W * .22, py = t => H * .2 + (ZONE.y - H * .2) * (t * t * .6 + t * .4);
+      let wob = 0, ph = 0, wind = 0;
+      const px = t => plateX + curve * Math.sin(Math.min(1, t) * Math.PI) * (1 - t) * W * .22 + wind * Math.sin(Math.min(1, t) * 7 + ph) * (1 - t) * W * .05, py = t => H * .2 + (ZONE.y - H * .2) * (t * t * .6 + t * .4);
       const sz = t => 22 + 70 * t * t;
-      const newPitch = () => { pitch++; pt = 0; sw = false; state = 'fly'; dur = 1.55 - Math.min(.5, pitch * .08) + (Math.random() - .5) * .3; curve = (Math.random() - .5) * 2.2; };
+      const newPitch = () => { pitch++; pt = 0; sw = false; state = 'fly'; dur = 1.55 - Math.min(.5, pitch * .08) + (Math.random() - .5) * .3; curve = (Math.random() - .5) * 2.2; wob = Math.min(.45, .08 * pitch) * Math.random(); ph = Math.random() * 6.28; wind = Math.min(1.4, .3 + pitch * .3) * (Math.random() < .5 ? 1 : -1); };   // el viento y los cambios de ritmo aumentan con los lanzamientos
       const say = (t, ms = 900) => { msg.textContent = t; setTimeout(() => { if (msg.textContent === t) msg.textContent = ''; }, ms); };
       const restart = why => { say(why, 1500); setTimeout(() => { hits = miss = pitch = 0; state = 'wait'; wait = 1.2; }, 1500); state = 'idle'; };
       const hit = () => {
@@ -196,7 +197,7 @@
         if (stop) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
         // lógica
         if (state === 'wait') { wait -= dt; if (wait <= 0) newPitch(); }
-        else if (state === 'fly') { pt += dt / dur; if (pt > ZONE.t1 + .05 && !sw) { miss++; state = 'miss'; resultT = 0; say(T('¡Strike!', 'Strike!')); S().sfx.no(); } }
+        else if (state === 'fly') { pt += dt / dur * (1 + wob * Math.sin(pt * 11 + ph)); if (pt > ZONE.t1 + .05 && !sw) { miss++; state = 'miss'; resultT = 0; say(T('¡Strike!', 'Strike!')); S().sfx.no(); } }
         else if (state === 'hit' || state === 'miss') {
           resultT += dt; if (fly) { fly.x += fly.vx * dt; fly.y += fly.vy * dt; fly.vy += 900 * dt; fly.s *= .985; }
           if (resultT > 1) {
@@ -211,11 +212,10 @@
         // dibujo
         ctx.clearRect(0, 0, W, H);
         const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#10224f'); g.addColorStop(.5, '#2a7ad0'); g.addColorStop(.52, '#2e8b3e'); g.addColorStop(1, '#1d6a2c'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.beginPath(); ctx.moveTo(W * .5, H * .2); ctx.lineTo(W * .06, H); ctx.lineTo(W * .94, H); ctx.fill();   // pasillo del lanzamiento
         ctx.fillStyle = '#d9c9a0'; ctx.beginPath(); ctx.moveTo(W * .5, H * .62); ctx.lineTo(W * .1, H * .9); ctx.lineTo(W * .9, H * .9); ctx.fill();   // tierra
         // aro del golpe
         const rz = sz(.915) * .8, glow = state === 'fly' && pt >= ZONE.t0 && pt <= ZONE.t1;
-        ctx.lineWidth = glow ? 7 : 4; ctx.strokeStyle = glow ? '#7dff7d' : 'rgba(255,255,255,.65)'; ctx.setLineDash(glow ? [] : [10, 8]); ctx.beginPath(); ctx.arc(plateX, ZONE.y, rz, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+        ctx.lineWidth = glow ? 7 : 4; ctx.strokeStyle = glow ? '#7dff7d' : 'rgba(255,255,255,.65)'; ctx.setLineDash(glow ? [] : [10, 8]); ctx.strokeRect(plateX - rz, ZONE.y - rz, rz * 2, rz * 2); ctx.setLineDash([]);   // casilla de strike (cuadrada)
         // bola
         if (state === 'fly' || (state === 'miss' && !fly)) { const t = Math.min(1.1, pt), s = sz(t); ctx.drawImage(ball, px(t) - s / 2, py(t) - s / 2, s, s); }
         if (fly) ctx.drawImage(ball, fly.x - fly.s / 2, fly.y - fly.s / 2, fly.s, fly.s);
@@ -261,6 +261,9 @@
           if (ball.x < R) { ball.x = R; ball.vx = Math.abs(ball.vx); } if (ball.x > W - R) { ball.x = W - R; ball.vx = -Math.abs(ball.vx); }
           if (ball.y > H - R - 10) { ball.y = H - R - 10; ball.vy = -Math.abs(ball.vy) * .55; } if (ball.y < R + 60) { ball.y = R + 60; ball.vy = Math.abs(ball.vy) * .3; }
           if (hoop.vy) { hoop.y += hoop.vy * dt; if (hoop.y > hoop.y0 + 60 || hoop.y < hoop.y0 - 60) hoop.vy *= -1; }
+          // el borde del aro: si la bola lo toca sin entrar, rebota
+          for (const sx of [-1, 1]) { const rx = hoop.x + sx * HW * .36, dx = ball.x - rx, dy = ball.y - hoop.y, d = Math.hypot(dx, dy);
+            if (d < R * .6 && d > .01) { const nx = dx / d, ny = dy / d, vn = ball.vx * nx + ball.vy * ny; if (vn < 0) { ball.vx -= 1.75 * vn * nx; ball.vy -= 1.75 * vn * ny; } ball.x = rx + nx * R * .6; ball.y = hoop.y + ny * R * .6; S().sfx.no && S().sfx.no(); } }
           // canasta: cruzar el aro hacia abajo dentro de su anchura
           if (ball.vy > 0 && py < hoop.y && ball.y >= hoop.y && Math.abs(ball.x - hoop.x) < HW * .36) {
             score++; S().sfx.win(); parts.push(...Array.from({ length: 16 }, () => ({ x: hoop.x, y: hoop.y + 10, vx: (Math.random() - .5) * 260, vy: -Math.random() * 220, l: 1 })));
@@ -391,9 +394,9 @@
 
   function fightSpec(lv, L) {
     const base = { name: L.fight ? L.fight.name : '', lvIdx: lv };
-    if (L.fight) return Object.assign(base, { deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
-    if (L.boss) return Object.assign(base, { boss: L.boss, lv: 200, name: SPK[L.boss].name });
-    if (L.waves) return Object.assign(base, { deck: ['paira', 'ayew', 'istian'], bot: [], myLv: 100, botLv: 25, elixir: 80, cap: 120, waves: [8, 10, 12, 14, 16], winRounds: 5, loseRounds: 1, keepHp: true, name: T('Ejército de Báltor', 'Báltor\'s army') });
+    if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
+    if (L.boss) return Object.assign(base, { boss: L.boss, lv: 200, elixir: 50, deck: ['paira', 'ayew', 'istian'], name: SPK[L.boss].name });
+    if (L.waves) return Object.assign(base, { deck: ['paira', 'ayew', 'istian'], mine: ['paira', 'ayew', 'istian'], noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T('Ejército de Báltor', 'Báltor\'s army') });
     return base;
   }
   async function playLevel(lv) {

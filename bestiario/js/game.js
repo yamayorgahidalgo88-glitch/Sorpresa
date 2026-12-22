@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261221c';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261221c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261221c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -111,7 +111,7 @@ const CHARS = {
   istian: { name: 'Intian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 76, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
     atkName: 'Tiro de baloncesto', atkDesc: 'lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 76 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.',
     abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Istian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (228).',
-    lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 228).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 44. El súper se carga con 6 balones (triple: 132).', 'El balón de fuego del súper hace 264.'],
+    lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 228).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 44. El súper se carga con 6 balones (triple: 132).', 'El balón de fuego del súper hace x4 el daño del básico de nivel 1 (304).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 700, atk: 70, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
     atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 700, zarpazo de 70 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 500, disparo de sombra de 60 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
@@ -582,7 +582,9 @@ function stats(u) {
   if (G.draft && u.cardLv == null && !NET.on) u.cardLv = u.team === 'p' ? DRAFT_MY_LV : DRAFT_LV[G.draft - 1];   // draft: tus cartas a nivel 5, el rival sube con cada partida
   if (u.team === 'e' && G.tor && u.cardLv == null && !NET.on) u.cardLv = G.torD && G.torD.lv[u.type] || randInt(...TOR_LV[G.tor - 1]);   // torneo: cada carta del bot con su nivel del mazo del día
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
-  u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);   // los renos de Wyrex: vida fija (150)
+  u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);
+  if (u.xs) { const x = Math.pow(1.2, u.xs); u.maxHp = Math.round(u.maxHp * x); u.atk = Math.round(u.atk * x); }   // estrellas extra (historia, un solo personaje)
+  if (u.waveK != null) { const f = [2.5, 5, 9][Math.min(2, u.waveK)]; u.maxHp = Math.round(u.def.hp * f); u.atk = Math.round(u.def.atk * f); }   // modo historia (oleadas): cada ronda el esqueleto sube de ★ (vida y daño)   // los renos de Wyrex: vida fija (150)
   if (u.type === 'istian') u.atk = Math.round([76, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
@@ -2278,7 +2280,7 @@ const bestUpgrade = (tm, type) => team(tm).filter(u => u.type === type && u.leve
 const priceFor = (type, target) => CHARS[type].cost + (target && target.level === 2 ? 1 : 0);
 // El jugador solo recibe en la tienda las bestias de su mazo seleccionado; la máquina puede usar todas.
 // cada jugador solo puede tener un personaje de cada tipo: la tienda no ofrece los que ya tiene al máximo (★3)
-const drawShop = (tm = 'p') => { const base = tm === 'p' ? deckTypes() : G.story && G.story.bot ? G.story.bot : G.tor && G.torD ? G.torD.deck : G.draft && G.draftBot ? G.draftBot : TYPES, maxed = t => !(G.boss && tm === 'p') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
+const drawShop = (tm = 'p') => { if (G.story && G.story.noShop && tm === 'p') return [null, null, null]; const base = tm === 'p' ? deckTypes() : G.story && G.story.bot ? G.story.bot : G.tor && G.torD ? G.torD.deck : G.draft && G.draftBot ? G.draftBot : TYPES, maxed = t => !(G.boss && tm === 'p') && !(G.story && G.story.solo && tm === 'p') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
 function renderShop(fresh = false) {
   cards.forEach((el, i) => {
     const t = G.shop[i];
@@ -2333,10 +2335,12 @@ function buy(i, tile = null) {
     own = tile ? (at && at.type === type && at.level < 3 ? at : null) : bestUpgrade('p', type) || null;
     if (tile && at && !own) return fail('Casilla ocupada');
   }
-  const price = priceFor(type, own || null), maxU = G.boss ? BOSS_MAX_UNITS : MAX_UNITS;
-  if (own && own.level >= 3) return fail(`${d.name} ya está al nivel máximo`);
+  const solo = G.story && G.story.solo && own && own.level >= 3;   // modo historia con un solo personaje: puedes seguir subiendo estrellas (+20 % de vida y daño por estrella extra; cada 3 cuesta 1 más)
+  const price = solo ? d.cost + Math.floor((own.xs || 0) / 3) : priceFor(type, own || null), maxU = G.boss ? BOSS_MAX_UNITS : MAX_UNITS;
+  if (own && own.level >= 3 && !solo) return fail(`${d.name} ya está al nivel máximo`);
   if (G.elixir.p < price) { bumpElixir(false); return fail('No tienes suficiente elíxir'); }
-  if (own) { upgrade(own); sfx.merge(); }
+  if (solo) { own.xs = (own.xs || 0) + 1; stats(own); own.hp = own.maxHp; own.pop = 0.0001; sfx.merge(); burstAt(own.hc + .5, own.hr + .5, .6, '#ffd84a', 18, { spd: 1.4, up: 2.6, size: .07, glow: true }); floatText(own, '★' + (3 + own.xs), 'big'); }
+  else if (own) { upgrade(own); sfx.merge(); }
   else if (tile) {
     if (!isZone('p', tile.r)) return fail('Solo puedes colocar en tu mitad (abajo)');
     if (unitAtHome(tile.c, tile.r)) return fail('Casilla ocupada');
@@ -3028,9 +3032,8 @@ function openPass() {
         <button class="psarr r" aria-label="Siguientes">${PS_CHEV}<small class="o"></small></button>
         <div class="psfin ${sFin}" title="Premio final"><small class="o">Premio final</small><div class="psped"><i class="psrays"></i><img class="psico" src="${passIcon(fin)}" alt=""></div><b class="o">Nv. ${PASS_LV}</b></div></div>
       ${nCan >= 2 ? `<button class="btn gold psall">Cobrar todo (${nCan})</button>` : ''}
-      <p class="psfoot">${PS_STAR}<span>XP: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis}, semanal +${PASS_XP.wmis} · Si lo completas: ${passSum(passFree)} <img class="pcoin" src="assets/moneda.webp" alt=""> + ${passBoxes(passFree)} cofres</span></p>
       <i class="psbot">${PS_CROWN}</i></div>`;
-    el.querySelector('.psinfo').onclick = () => { sfx.click(); lobbyWarn(`Pase de temporada<small>Gana XP jugando: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis} y semanal +${PASS_XP.wmis}. Cada ${PASS_STEP} XP subes un nivel y desbloqueas su premio (monedas o un cofre). Toca un premio brillante para cobrarlo. El pase se reinicia cada temporada.</small>`); };
+    el.querySelector('.psinfo').onclick = () => { sfx.click(); lobbyWarn(`Pase de temporada<small>Gana XP jugando: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis} y semanal +${PASS_XP.wmis}. Cada ${PASS_STEP} XP subes un nivel y desbloqueas su premio (monedas o un cofre). Toca un premio brillante para cobrarlo. Si lo completas: ${passSum(passFree)} monedas + ${passBoxes(passFree)} cofres. El pase se reinicia cada temporada.</small>`); };
     el.querySelector('.mdx').onclick = () => el.remove();
     const tr = el.querySelector('.pstrack'), arrL = el.querySelector('.psarr.l'), arrR = el.querySelector('.psarr.r');
     const goN = (n, smooth) => { const d = tr.querySelector(`.psnode[data-n="${n}"]`); if (d) tr.scrollTo({ left: d.offsetLeft - tr.firstElementChild.offsetLeft - tr.clientWidth / 2 + d.offsetWidth / 2, behavior: smooth ? 'smooth' : 'auto' }); };   // offsetLeft cuenta desde .pswrap (incluye la flecha): se resta el inicio de la pista
@@ -3532,14 +3535,16 @@ function storyEnd(w) {
   $('#endScore').textContent = sp.boss ? '' : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
   $('#again').classList.remove('hide'); $('#again').textContent = 'Reintentar'; $('#endRep').classList.add('hide');
 }
-function storyWave() {   // nivel de oleadas: cada ronda sale una oleada nueva de esqueletos; tu vida no se reinicia
-  const S = G.story, k = G.round - 1, n = S.waves[Math.min(k, S.waves.length - 1)];
+function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) contra un campo lleno de esqueletos; tu vida no se reinicia; cada ronda los esqueletos suben de estrella (solo vida y daño)
+  const S = G.story, k = G.round - 1;
   for (const u of units.filter(u => u.team === 'e')) removeUnit(u);
-  if (G.round === 1) G.elixir.p = S.elixir;
-  const cells = []; for (let r = 0; r < 4; r++) for (let c = 0; c < COLS; c++) cells.push([c, r]);
-  cells.sort((a, b) => a[1] - b[1] || Math.abs(a[0] - 2) - Math.abs(b[0] - 2));
-  for (let i = 0; i < Math.min(n, cells.length); i++) { const [c, r] = cells[i], d = createUnit('esqueleto', 'e', c, r, 1, { cardLv: S.botLv + k * 4 }); d.summon = true; d.hp = d.maxHp; }
-  hint(`Oleada ${G.round} de ${S.waves.length}: ${n} esqueletos. Tu vida no se recupera entre rondas`);
+  if (G.round === 1) {
+    for (const t of S.mine || []) { const tl = autoTile('p', t); if (tl) { const m = createUnit(t, 'p', tl.c, tl.r, 3, { cardLv: S.myLv }); m.hc = tl.c; m.hr = tl.r; } }
+    G.elixir.p = 0;
+  }
+  for (let r = 4; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const d = createUnit('esqueleto', 'e', c, r, 1, { cardLv: S.botLv }); d.summon = true; d.waveK = k; stats(d); d.hp = d.maxHp; }
+  G.elixir.p = 0;
+  hint(`Oleada ${G.round} de ${S.winRounds}: ¡aguanta! Coloca a tus jefes y pulsa Luchar. Tu vida no se recupera entre rondas`);
 }
 function bossEnd(boss) {
   if (G.story) return storyEnd(boss && boss.hp <= 0 ? 'p' : 'e');
@@ -6715,7 +6720,7 @@ function istBall(u, t, A, fire, hoop = null) {
 }
 function istianSuper(u, A, L) {
   const t = istFar(u); if (!t) return;
-  const dmg = A * (L >= 3 ? 6 : 3);   // ★1: 70x3 = 210 · ★2: 40x3 = 120 · ★3: 240
+  const dmg = L >= 3 ? Math.round(A * 76 / 44 * 4) : A * 3;   // ★1: x3 del básico · ★2: x3 (44) · ★3: x4 del básico de ★1 (304)
   u.rig.hideFeet && u.rig.hideFeet(.5);
   schedule(.3, () => { if (!u.alive || !t.alive) return; const hoop = createProp('istian_canasta', .55); hoop.position.set(t.gx - 2.5, 1.75, 4 - t.gy); B3.scene.add(hoop); istBall(u, t, dmg, true, hoop); });
 }
