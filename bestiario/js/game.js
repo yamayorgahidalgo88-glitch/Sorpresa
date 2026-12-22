@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222u';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222u';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222u';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222v';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222v';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222v';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3339,6 +3339,7 @@ const misDef = m => MISSION_POOL.find(x => x.id === m.id);
 const misTxt = m => misDef(m).txt.replace('{X}', m.x && CHARS[m.x] ? CHARS[m.x].name : '');
 function missionEvent(ev, n = 1, type = null) {
   if (G.tut || G.watch) return; let ch = false;
+  if (ev !== 'boss' && ev !== 'tor' && !(NET.on && NET.online)) return;   // las misiones solo cuentan en clasificatoria (las del jefe y el torneo, en su modo)
   for (const m of missions()) { const d = misDef(m); if (!d || d.ev !== ev || m.n >= d.goal) continue; if (ev === 'with' && m.x !== type) continue; m.n = Math.min(d.goal, m.n + n); ch = true; }
   for (const m of weekMissions()) { const d = wDef(m); if (!d || d.ev !== ev || m.n >= d.goal) continue; m.n = Math.min(d.goal, m.n + n); ch = true; }
   { const M = megaGet(); if (ev === MEGA.ev && M.n < MEGA.goal) { M.n = Math.min(MEGA.goal, M.n + n); ch = true; } }
@@ -3371,7 +3372,7 @@ function openMissions() {
     (x.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-${w ? 'w' : 'i'}="${i}"${k >= 1 ? '' : ' disabled'}>${w ? WEEK_COINS + ' <img src="assets/moneda.webp" alt="">' : MISSION_COINS + ' <img src="assets/moneda.webp" alt="">'}</button>`) + '</div>'; };
   const draw = () => {
     const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, nx = new Date(d); nx.setHours(0, 0, 0, 0); nx.setDate(nx.getDate() + 7 - ((nx.getDay() + 6) % 7)); const wm = nx - d;
-    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Misiones</h2>` +
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Misiones</h2><p class="mdtx small">Solo cuentan las partidas de clasificatoria (las del jefe y el torneo, en su modo).</p>` +
       `<div class="mishead"><h3 class="o">Diarias</h3><span>Nuevas en ${Math.floor(m / 36e5)} h ${Math.floor(m / 6e4) % 60} min</span></div>` + (missions().map((x, i) => x.got ? '' : row(x, i, misDef(x), misTxt(x), false)).join('') || '<p class="misdone">¡Todas hechas! Vuelve mañana</p>') +
       `<div class="mishead"><h3 class="o">Semanales</h3><span>Nuevas en ${Math.floor(wm / 864e5)} d ${Math.floor(wm / 36e5) % 24} h</span></div>` + weekMissions().map((x, i) => x.got ? '' : row(x, i, wDef(x), wDef(x).txt, true)).join('') + (() => { const M = megaGet(), k = Math.min(1, M.n / MEGA.goal); if (M.got) return weekMissions().every(x => x.got) ? '<p class="misdone">¡Todas hechas! Nuevas el lunes</p>' : ''; return `<div class="misrow mega${M.got ? ' got' : ''}"><div class="mistx"><b>${MEGA.txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${M.n} / ${MEGA.goal} · Premio: ${MEGA.coins} <img class="pcoin" src="assets/moneda.webp" alt=""> + cofre mínimo azul</small></div>` + (M.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-mega="1"${k >= 1 ? '' : ' disabled'}>Reclamar</button>`) + '</div>'; })() + '</div>';
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
@@ -3599,7 +3600,7 @@ function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) cont
 }
 function bossEnd(boss) {
   if (G.story) return storyEnd(boss && boss.hp <= 0 ? 'p' : 'e');
-  const pct = boss ? clamp(Math.floor((1 - Math.max(0, boss.hp) / boss.maxHp) * 100), 0, 100) : 0, B = bossWeek(), ti = bossTierOf(pct);
+  const pct = boss ? clamp(Math.floor((1 - Math.max(0, Math.min(boss.hp, boss.low ?? boss.hp)) / boss.maxHp) * 100), 0, 100) : 0, B = bossWeek(), ti = bossTierOf(pct);
   B.tries++; B.best = Math.max(B.best, pct); if (B.dk !== dayKey()) { B.dk = dayKey(); B.today = 0; } B.today = Math.max(B.today, pct);
   let txt = '';
   B.claimed = B.claimed || [];   // tramos ya cobrados hoy: llegar al 50 % da el del 25 y el del 50; luego, al 75 %, solo el del 75
@@ -7051,6 +7052,7 @@ function damage(t, amt, source, kind = '') {
   if (t.potT > 0) a = Math.round(a * .5);   // Feirón dentro de la olla: 50 % menos de daño
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
+  if (t.boss) t.low = Math.min(t.low ?? t.maxHp, t.hp);   // lo más bajo que ha llegado el jefe (aunque luego se cure)
   if (t.type === 'sise' && !t.molted && t.hp > 0 && t.hp < t.maxHp * .3) siseMolt(t);
   if (t.type === 'baltor' && t.level >= 2 && !t.bearers && !t.summon && t.hp > 0 && t.hp < t.maxHp * .4 && G.state === 'fight') baltorBearers(t);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) so.kills++; if (source.team === myTm()) missionEvent('dmg', amt); }

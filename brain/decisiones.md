@@ -394,3 +394,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - 2026-12-22 · SINCRONÍA ONLINE: el azar del combate es propio (`RND/rand/pick`, solo dentro de withSimRng); nunca se toca Math.random (la librería 3D lo gastaba). Efectos y sonido usan `vrand`/Math.random. Nada del combate puede depender de huesos del modelo (`muzzleOf`), de la colección local ni de `u.id` (usar `u.seq`). La repetición usa el ganador real (`rec[i].w`). Tras tocar combate: `node tools/prueba_sincro.js 10` → IGUAL.
 - 2026-12-22: las maestrías de trío ya NO dan lobby (petición del usuario).
 - 2026-12-22 Barra de emojis: solo frases + animados (dev). Fuera las caritas simples y las de personajes.
+- 2026-12-22 Misiones: solo cuentan en clasificatoria (salvo las de jefe y torneo). Jefe: puntúa el máximo daño alcanzado aunque se cure.
