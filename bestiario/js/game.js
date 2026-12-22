@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222l';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222l';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222l';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222m';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222m';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222m';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -280,16 +280,16 @@ function placeBg(bg) {   // coloca la foto para que el suelo quede justo donde p
   v.style.backgroundPosition = `0 0, center ${Math.round(.82 * h - f * z * h)}px`;
 }
 const BG_COL = {"circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
-const TRIO_LADDER = lobby => [
+const TRIO_LADDER = () => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
   { lv: 8, items: [['historia', 'Modo historia del trío']] },
   { lv: 10, items: [['maestria', '']] },
-].concat(lobby ? [{ lv: 9, items: [['fondo', 'Lobby ' + lobby]] }] : []).sort((a, b) => a.lv - b.lv);   // la lobby del trío se desbloquea con los tres en nivel 9 (solo si ya hay lobby)
+];
 const TRIO_MASTERY = {
-  0: { key: 'manada', name: 'Rey de la Manada', plate: 'MANADA', bg: 'salvaje', lv: TRIO_LADDER('Territorio Salvaje') },
+  0: { key: 'manada', name: 'Rey de la Manada', plate: 'MANADA', bg: 'salvaje', lv: TRIO_LADDER() },
   1: { key: 'sindescanso', name: 'Por encima de mi cadáver', plate: 'SIN DESCANSO', bg: 't_sindescanso', lv: TRIO_LADDER() },
-  3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER('Estadio Nocturno') },
+  3: { key: 'minuto', name: 'MVP', plate: 'ÚLTIMO MINUTO', bg: 'estadio', lv: TRIO_LADDER() },
   4: { key: 'piedra', name: 'Me has dejado de piedra', plate: 'PIEDRA', bg: 't_piedra', lv: TRIO_LADDER() },
   6: { key: 'selva', name: 'La ley de la jungla', plate: 'SELVA', bg: 't_selva', lv: TRIO_LADDER() },
   7: { key: 'circo', name: 'Que empiece el show', plate: 'CIRCO', bg: 't_circo', lv: TRIO_LADDER() },
@@ -760,6 +760,7 @@ const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name
 const MODO_DULCE = false;
 const SKINS = {
   // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
+  cromwan: [{ id: 'trueno', name: 'Crowan del Trueno', rarity: 'epica', tex: 'glb:sk_cromwan_trueno', rayo: true, fxc: '#ffc93c', pose: 'assets/skins/cromwan_trueno_pose.webp', dulce: true }],
   denton: [{ id: 'mitico', name: 'Lodon mítico', rarity: 'epica', tex: 'glb:sk_lodon_mitico', toro: 'sk_lodon_toro', fxc: '#ffc93c', pose: 'assets/skins/lodon_mitico_pose.webp', dulce: true }],
   barwinn: [{ id: 'herculeo', name: 'Barwinn Hercúleo', rarity: 'epica', tex: 'glb:sk_barwinn_herculeo', mazo: true, leon: 'sk_barwinn_leon', fxc: '#ffc93c', pose: 'assets/skins/barwinn_herculeo_pose.webp', dulce: true }],
   barny: [{ id: 'grifo', name: 'Barny Guardagrifos', rarity: 'epica', tex: 'glb:sk_barny_grifo', vuela: 'sk_barny_grifo_vuela', onda: '255,200,50', fxc: '#ffc93c', pose: 'assets/skins/barny_grifo_pose.webp', dulce: true }],
@@ -1172,7 +1173,7 @@ const TRIO_LOBBY = { salvaje: 0, t_sindescanso: 1, t_loto: 2, estadio: 3, t_visi
 const BACKS = { fantasia: 'Fantasía', playa: 'Playa', selva: 'Selva', ciudad: 'Ciudad' };   // las lobbies de trío (Territorio Salvaje, Estadio Nocturno) se quitaron de momento
 for (const [k, i] of Object.entries(TRIO_LOBBY)) BACKS[k] = k === 'salvaje' ? 'Territorio Salvaje' : k === 'estadio' ? 'Estadio Nocturno' : TRIOS[i][0];
 const TRIO_BACKS = Object.keys(TRIO_LOBBY);   // lobbies de maestría de trío: no salen en la tienda   // solo Fantasía de inicio; el resto se gana/compra (PROG.bgs); dev: todos
-const backOk = k => !!BACKS[k] && (k === 'fantasia' || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k) || (k in TRIO_LOBBY && TRIOS[TRIO_LOBBY[k]][2].length >= 3 && (PROG.allPass || trioMinLv(TRIO_LOBBY[k]) >= 9)));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
+const backOk = k => !!BACKS[k] && (k === 'fantasia' || (isDevAcc() && !PROG.devNormal) || (PROG.bgs || []).includes(k));   // fondo = la lobby (pantalla de inicio)   // de momento solo estos
 /* ---------- MAESTRÍA: recompensas de cada personaje según su nivel de carta ----------
    Nv.3 foto y marco de bronce · Nv.5 marco de plata · Nv.8 foto plateada + marco de oro · Nv.9 foto dorada + marco de diamante · Nv.10 marco con su nombre girando + maestría (por definir)
    Fotos: "tipo" o "tipo:bronce|plata|oro". Marcos: "" o "tipo:nombre|oro|diamante". Maestrías: "" o "tipo". */
@@ -4620,6 +4621,7 @@ function lvRevert(v) {
 function cromwanSuper(u, L) {
   const k = L >= 3 ? 10 : L >= 2 ? 7 : 5, dur = L >= 3 ? 4.5 : 3, hp0 = u.hp;
   sfx.boom(); shake = Math.max(shake, 5); vfx({ kind: 'flash', gx: u.gx, gy: u.gy, r: 1.2, color: '255,210,90', dur: .4 });
+  if ((unitSkin(u) || {}).rayo) rayoDorado(u);
   if (u.lvB) lvRevert(u);
   lvBoost(u, k, dur); u.cwT = dur;
   if (L >= 3) { u.lvB.as0 = u.as; u.as = 1.5 * PACE; }   // a ★3 su básico recarga cada 1,5 s mientras dura
@@ -4627,6 +4629,18 @@ function cromwanSuper(u, L) {
     u.shield += Math.round(hp0 * .1);
     for (const v of units) if (v !== u && v.alive && v.team === u.team && !v.summon && cheb(u, v) <= 1) { lvBoost(v, 1, 3); v.shield += Math.round(hp0 * .05); }
   }
+}
+// skin Crowan del Trueno: le cae un rayo (fx_rayo_dorado.glb, hecho en Blender) en el súper; solo se ve, no toca la partida
+function rayoDorado(u) {
+  const bolt = (dur, sc, rot, op) => fx3('fx_rayo_dorado', { add: false, dur, tick(p, m, k) {
+    const drop = Math.min(1, p.t / .09), h = 5.5;
+    m.position.copy(W3(u.gx, u.gy, h * (1 - drop))); m.rotation.y = rot + (Math.floor(p.t / .07) % 2) * 2.1;   // parpadea cambiando de forma
+    m.scale.set(sc, h, sc); m.material.opacity = op * (k < .5 ? 1 : (1 - k) * 2) * (Math.floor(p.t / .05) % 3 === 2 ? .55 : 1);
+  } });
+  bolt(.6, 2.1, 0, 1); bolt(.45, 1.3, 1.6, .85);
+  fxDecal('fx_rayo_suelo', u.gx, u.gy, 1.25, 1.1, { hold: .4 });
+  burstAt(u.gx, u.gy, .15, '#ffe27a', 26, { glow: true, spd: 3, up: 2.4 });
+  vfx({ kind: 'star', gx: u.gx, gy: u.gy, h: .3, color: '255,220,70', r: 1.3, dur: .4 }); shake = Math.max(shake, 8);
 }
 // ---------- Barwinn ----------
 const frontTiles = (u, t) => {   // la de enfrente y sus dos lados (como la ráfaga de Rogue)
@@ -4780,7 +4794,8 @@ function attack(u, t) {
     u.lunge = .42; u.lungeAmp = 0;
     if (u.type === 'gloop') { u.punchN = (u.punchN || 0) + 1; u.charged = u.level >= 2 && u.punchN % 5 === 0; u.rig.side = u.punchN % 2; u.rig.charged = u.charged; u.rig.play(u.rig.side ? 'attack2' : 'attack'); if (u.charged) { floatText(u, '¡Puño cargado!', 'sup'); burstAt(u.gx, u.gy, .6, '#b6ff2e', 10, { spd: 1.4, up: 1.6, glow: true }); } }
     if (u.type === 'peipo') { sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: .14 })); schedule(.16, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: .14, flip: 1 })); }
-    if (u.type === 'cromwan') { sfx.slash(); schedule(.2, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,200,80', dur: .2 })); }
+    if (u.type === 'cromwan') { sfx.slash(); schedule(.2, () => { if (!u.alive) return; vfx({ kind: 'slash', u, tgt: t, color: '255,200,80', dur: .2 });
+      if ((unitSkin(u) || {}).rayo) { vfx({ kind: 'slash', u, tgt: t, color: '255,240,150', dur: .26, flip: 1 }); burstAt(t.gx, t.gy, .5, '#ffd23c', 14, { glow: true, spd: 2.2, up: 1.2 }); vfx({ kind: 'star', gx: t.gx, gy: t.gy, h: .5, color: '255,205,50', r: .7, dur: .28 }); } }); }
     if (u.type === 'bushi') { sfx.slash(); schedule(.15, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '93,255,176', dur: .24 })); }
     if (u.type === 'bolab' && u.level >= 2) { if (u.rig.tongueTo) schedule(.06, () => u.alive && u.rig.tongueTo(() => t.rig.root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .25, 0)))); else schedule(.1, () => u.alive && sim.beams.push({ ax: u.gx, ay: u.gy, bx: t.gx, by: t.gy, h: .42, color: '255,110,150', w: .16, t: 0, dur: .2 })); }
     schedule(.19, () => { if (u.alive) { damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, skinId(u) === 'lava' && u.type === 'rogue' ? '#ff4628' : HIT_COLOR[u.type] || '#ffffff', 6, { glow: true, spd: 1.2 }); } });
