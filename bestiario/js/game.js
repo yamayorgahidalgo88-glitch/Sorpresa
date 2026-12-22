@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222y';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222y';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222y';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222z';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222z';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222z';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1228,7 +1228,7 @@ function avatarHtml(av, frame) {
   return `<div class="afr afr-${fv}">${img}<i class="afr-im"></i><b class="afr-eng">${nm}</b></div>`;   // marco de imagen (assets/marcos) con el nombre en la placa
 }
 // rango de maestría según el nivel del personaje (lo que se ve bajo tu favorito)
-const RANKS = [{ lv: 10, id: 'as', name: 'As' }, { lv: 9, id: 'oro', name: 'Oro' }, { lv: 8, id: 'plata', name: 'Plata' }, { lv: 5, id: 'bronce', name: 'Bronce' }, { lv: 3, id: 'madera', name: 'Madera' }];
+const RANKS = [{ lv: 10, id: 'as', name: 'As' }, { lv: 9, id: 'diamante', name: 'Diamante' }, { lv: 8, id: 'oro', name: 'Oro' }, { lv: 5, id: 'plata', name: 'Plata' }, { lv: 3, id: 'bronce', name: 'Bronce' }];   // los mismos niveles que las recompensas de MASTERY
 const masteryRank = L => RANKS.find(r => L >= r.lv) || null;
 function autoFav() {   // el favorito elegido o, si no hay, el más jugado
   if (PROG.favPick && owns(PROG.favPick)) return PROG.favPick;

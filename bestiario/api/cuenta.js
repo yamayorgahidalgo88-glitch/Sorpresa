@@ -14,7 +14,7 @@ const pathOf = n => 'users/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? 
 const hash = t => crypto.createHash('sha256').update(String(t || '')).digest('hex');
 const PUBLIC = ['avatar', 'frame', 'mastery', 'bg', 'fav', 'favLv', 'streak', 'bestStreak', 'trophies', 'clan', 'wins', 'torDay', 'torF', 'bossWk', 'bossPct'];
 const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] !== undefined) o[k] = typeof p[k] === 'number' ? Math.max(0, Math.min(1e6, Math.round(p[k]))) : String(p[k]).slice(0, 40); return o; };
-const pub = u => ({ name: u.name, code: u.code, profile: u.profile || {} });
+const pub = u => ({ name: u.name, code: u.code, profile: { ...(u.profile || {}), clan: u.club || 'Sin clan' } });   // el club sale de la cuenta: se ve al momento de aceptarle, sin esperar a que entre
 class Err extends Error { constructor(code, msg) { super(msg); this.code = code; } }
 // REINICIO de todas las cuentas: las creadas antes de este momento ya no cuentan (su nombre y su código quedan libres)
 const EPOCH = 1796464101000;   // 3º reinicio total (5-12-2026)

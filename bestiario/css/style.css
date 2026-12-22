@@ -640,7 +640,7 @@ img{-webkit-user-drag:none}
 .cufr .afr,.cuava .afr{border-radius:16%}
 /* rango de maestría bajo el favorito */
 .mrank{font-size:4.6cqw}
-.mrank.r-madera{color:#d9a066}.mrank.r-bronce{color:#e0915a}.mrank.r-plata{color:#e6edf5}.mrank.r-oro{color:#ffd84a}
+.mrank.r-madera{color:#d9a066}.mrank.r-bronce{color:#e0915a}.mrank.r-plata{color:#e6edf5}.mrank.r-oro{color:#ffd84a}.mrank.r-diamante{color:#7fe8ff}
 .mrank.r-as{background:linear-gradient(90deg,#ff5a5a,#ffd84a,#5affb0,#5ac8ff,#d45aff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 .3cqw 0 var(--ink))}
 .pftitle{position:absolute;left:52%;width:45%;top:29.6%;text-align:center;font-size:3.6cqw;color:#ffd84a;-webkit-text-stroke:.8cqw var(--ink);paint-order:stroke fill;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* foto y marco junto al nombre en la partida */
@@ -1440,3 +1440,4 @@ body.watching #panel{display:none}
 .clrank{display:flex;align-items:center;gap:6px;justify-content:center;color:#ffd84a;font-size:13px}
 .clrank img{width:22px;height:22px}
 .clrow .clrank{justify-content:flex-start}
+.mrrank.r-diamante{background:linear-gradient(#bff4ff,#2fa8d0);color:#fff}
