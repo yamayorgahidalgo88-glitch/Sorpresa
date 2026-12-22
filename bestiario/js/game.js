@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222h';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3511,18 +3511,18 @@ const EMOJIS = ['😀', '😂', '😎', '😡', '😭', '👍', '🔥', '👏', 
 function showEmoji(side, e) {
   const host = $(side === 'p' ? '#avaP' : '#avaE'); if (!host) return;
   host.querySelectorAll('.emob').forEach(x => x.remove());
-  const face = /^face:/.test(e), b = document.createElement('span'); b.className = 'emob ' + side + (!face && e.length > 2 ? ' txt o' : ''); if (face) b.innerHTML = `<img src="assets/emo/${e.slice(5)}.webp?v=2" alt="" style="width:44px;height:44px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), 2400);
+  const face = /^face:/.test(e), gift = e === 'gift:regalo', b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : !face && e.length > 2 ? ' txt o' : ''); if (gift) b.innerHTML = `<img src="assets/emo/regalo_anim.webp?t=${Date.now()}" alt="" style="width:84px;height:84px;display:block">`; else if (face) b.innerHTML = `<img src="assets/emo/${e.slice(5)}.webp?v=2" alt="" style="width:44px;height:44px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
-const isEmo = e => EMOJIS.includes(e) || (/^face:[a-z]+$/.test(e) && !!CHARS[String(e).slice(5)]);   // + la carita de los personajes de tu mazo
+const isEmo = e => EMOJIS.includes(e) || e === 'gift:regalo' || (/^face:[a-z]+$/.test(e) && !!CHARS[String(e).slice(5)]);   // + la carita de los personajes de tu mazo
 function sendEmoji(e) {
   if (!isEmo(e)) return; $('#emoBar').classList.add('hide'); sfx.click(); showEmoji('p', e);
   if (NET.on) netSend({ t: 'emo', e });
-  else if (RND() < .35) setTimeout(() => { if (G.screen === 'battle') showEmoji('e', pick(EMOJIS)); }, 900 + RND() * 900);
+  else if (Math.random() < .35) setTimeout(() => { if (G.screen === 'battle') showEmoji('e', EMOJIS[Math.floor(Math.random() * EMOJIS.length)]); }, 900 + Math.random() * 900);   // fuera del azar de la partida
 }
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
 function buildEmoBar() {   // los emojis de siempre + la carita de cada personaje de tu mazo activo
   const faces = [...new Set(deckTypes())].filter(t => CHARS[t]);
-  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp?v=${IMGV[t] || 2}" alt="${CHARS[t].name}"></button>`).join('');
+  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + (isDevAcc() ? '<button data-e="gift:regalo" class="face"><img src="assets/emo/regalo.webp" alt="Regalo"></button>' : '') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp?v=${IMGV[t] || 2}" alt="${CHARS[t].name}"></button>`).join('');
   $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
 }
 buildEmoBar();
@@ -5572,17 +5572,16 @@ function snowBall() {
   g.userData.dispose = () => { geo.dispose(); mat.dispose(); mat2.dispose(); }; return g;
 }
 let _lakeTex = null;
-function lakeTexture() {
-  if (_lakeTex) return _lakeTex;
-  const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), R = (a, b) => a + Math.random() * (b - a);
-  const g = x.createRadialGradient(S / 2, S / 2, 30, S / 2, S / 2, S * .7); g.addColorStop(0, '#1f7fd0'); g.addColorStop(.6, '#59b8ee'); g.addColorStop(1, '#bfe8ff'); x.fillStyle = g; x.fillRect(0, 0, S, S);
-  x.lineCap = 'round';
-  for (let i = 0; i < 16; i++) { let px = R(50, S - 50), py = R(50, S - 50), a = R(0, 6.28); x.strokeStyle = `rgba(235,250,255,${R(.45, .85)})`; x.lineWidth = R(1.5, 4); x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 4; k++) { a += R(-.8, .8); px += Math.cos(a) * R(18, 45); py += Math.sin(a) * R(18, 45); x.lineTo(px, py); } x.stroke(); }
-  x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 9; for (let i = 0; i < 5; i++) { const px = R(90, S - 90), py = R(90, S - 90); x.beginPath(); x.moveTo(px, py); x.lineTo(px + R(30, 80), py - R(20, 50)); x.stroke(); }
-  x.fillStyle = '#ffffff'; for (let i = 0; i <= 20; i++) { const t = i / 20 * S; for (const [px, py] of [[t, 0], [t, S], [0, t], [S, t]]) { x.beginPath(); x.arc(px, py, R(14, 30), 0, 6.29); x.fill(); } }   // borde de nieve
-  x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 3;
-  for (let i = 0; i < 14; i++) { const px = R(60, S - 60), py = R(60, S - 60), r = R(7, 14); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; x.beginPath(); x.moveTo(px - Math.cos(a) * r, py - Math.sin(a) * r); x.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r); x.stroke(); } }
-  _lakeTex = new THREE.CanvasTexture(c); _lakeTex.colorSpace = THREE.SRGBColorSpace; return _lakeTex;
+function lakeTexture() {   // el lago helado y la burbuja salen de la imagen que pasó el usuario
+  if (!_lakeTex) { _lakeTex = new THREE.TextureLoader().load('assets/lago_hielo.webp'); _lakeTex.colorSpace = THREE.SRGBColorSpace; }
+  return _lakeTex;
+}
+let _iceBubTex = null;
+function iceBubble(x, y) {
+  if (!_iceBubTex) { _iceBubTex = new THREE.TextureLoader().load('assets/burbuja_hielo.webp'); _iceBubTex.colorSpace = THREE.SRGBColorSpace; }
+  const mat = new THREE.SpriteMaterial({ map: _iceBubTex, transparent: true, depthWrite: false }), sp = new THREE.Sprite(mat), s = vrand(.1, .2), up = vrand(.35, .7);
+  sp.position.copy(W3(x, y, .08)); sp.scale.setScalar(s); sp.userData.dispose = () => mat.dispose(); B3.scene.add(sp);
+  sim.proj.push({ free: true, quiet: true, mesh: sp, t: 0, upd(p, dt) { p.t += dt; sp.position.y += up * dt; mat.opacity = .9 * Math.max(0, 1 - p.t / 1.1); if (p.t >= 1.1) { p.done = true; dropMesh(p); } } });
 }
 function iceLake(lk, cx, cy) {
   const geo = new THREE.PlaneGeometry(1, 1), mat = new THREE.MeshBasicMaterial({ map: lakeTexture(), transparent: true, depthWrite: false }), mesh = new THREE.Mesh(geo, mat);
@@ -5591,6 +5590,7 @@ function iceLake(lk, cx, cy) {
     p.t += dt; const e = 1 - Math.pow(1 - Math.min(1, p.t / .35), 3), out = p.t > lk.dur - .4 ? Math.max(0, (lk.dur - p.t) / .4) : 1;
     mesh.scale.setScalar(lk.N * (.55 + .45 * e)); mat.opacity = .93 * out;
     if (vrand(0, 1) < dt * 14) burstAt(lk.c0 + vrand(.2, lk.N - .2), lk.r0 + vrand(.2, lk.N - .2), vrand(.6, 1.2), '#ffffff', 1, { spd: .15, up: 0, g: .9, life: 1, size: .045 });   // nieva sobre el lago
+    if (vrand(0, 1) < dt * 7 && p.t < lk.dur - .8) iceBubble(lk.c0 + vrand(.3, lk.N - .3), lk.r0 + vrand(.3, lk.N - .3));
     if (p.t >= lk.dur) { p.done = true; dropMesh(p); }
   } });
 }
