@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222n';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222n';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222n';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222o';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222o';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222o';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -580,7 +580,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   if (o.cardLv) u.cardLv = o.cardLv; if (o.opp) u.opp = true; u.tex = tex; if (o.um) u.um = o.um; if (o.uc) u.uc = o.uc; if (o.mk) u.mKills = o.mk; if (o.sm) u.samples = o.sm;   // Umbra: modo (1 = francotirador) y sombras acumuladas
   u.rig = createCharacter(type, tex); u.rig.inGame = true; B3.scene.add(u.rig.root);
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
-  if (type === 'rix') createProp('rix_colmillo', 1);   // precarga los colmillos de su súper
+  if (type === 'rix') { createProp('rix_colmillo', 1); if (String(tex).includes('faraon')) { createProp('rix_piramide', 1); createProp('rix_ankh', 1); } }   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
   u.lbl = makeLabel(u); units.push(u); stats(u);
   burstAt(u.gx, u.gy, .2, '#ffffff', 10, { spd: 1.5, up: 1.6, size: .06 });
@@ -765,6 +765,8 @@ const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name
 const MODO_DULCE = false;
 const SKINS = {
   // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
+  rix: [{ id: 'faraon', name: 'Rix Faraón', rarity: 'epica', tex: 'glb:sk_rix_faraon', hueso: 'rix_ankh', colmillo: 'rix_piramide', fxc: '#ffc93c', pose: 'assets/skins/rix_faraon_pose.webp', dulce: true }],
+  feiron: [{ id: 'kraken', name: 'Feirón Kraken', rarity: 'epica', tex: 'glb:sk_feiron_kraken', agua: true, fxc: '#2aa7ff', pose: 'assets/skins/feiron_kraken_pose.webp', dulce: true }],
   cromwan: [{ id: 'trueno', name: 'Crowan del Trueno', rarity: 'epica', tex: 'glb:sk_cromwan_trueno', rayo: true, fxc: '#ffc93c', pose: 'assets/skins/cromwan_trueno_pose.webp', dulce: true }],
   denton: [{ id: 'mitico', name: 'Lodon mítico', rarity: 'epica', tex: 'glb:sk_lodon_mitico', toro: 'sk_lodon_toro', fxc: '#ffc93c', pose: 'assets/skins/lodon_mitico_pose.webp', dulce: true }],
   barwinn: [{ id: 'herculeo', name: 'Barwinn Hercúleo', rarity: 'epica', tex: 'glb:sk_barwinn_herculeo', mazo: true, leon: 'sk_barwinn_leon', fxc: '#ffc93c', pose: 'assets/skins/barwinn_herculeo_pose.webp', dulce: true }],
@@ -2114,7 +2116,7 @@ function homeTick(dt) {
     const fl = LOBBY.floats && k >= 4 ? LOBBY.floats[k - 4] : null, R = HS.rigs[k], [x, y0] = HROCKS[k], y = y0 + (fl ? Math.sin(T * 1.6 + fl.ph) * 5 : 0), [px, py] = P(x, y), size = 165 * s * (0.92 + y / HIMG.h * .16);
     R.next -= dt; if (R.next <= 0) { R.cheer = 1.4; R.next = 7 + RND() * 9; }
     if (R.cheer > 0) R.cheer -= dt;
-    R.rig.root.position.set(px, -py, y * .1); R.rig.root.scale.setScalar(size); R.rig.root.rotation.set(.32, R.yaw + Math.sin(T * .4 + +k) * .12, 0);
+    R.rig.root.position.set(px, -py, y * .1); R.rig.root.scale.setScalar(size * (R.type === 'cerbi' ? 1.5 : 1));   /* Cerbi es un cachorro (mide la mitad): en el lobby se agranda para que no se vea enano */ R.rig.root.rotation.set(.32, R.yaw + Math.sin(T * .4 + +k) * .12, 0);
     R.rig.update(dt, { cheer: R.cheer > 0 });
   }
   HS.renderer.render(HS.scene, HS.camera);
@@ -6128,7 +6130,8 @@ function feironInk(u, t) {
     const A = muzzleOf(u, t, .5), B = chestOf(t, .32), dir = B.clone().sub(A), L = dir.length(); dir.normalize();
     const T1 = .11, T2 = .26;   // la cabeza del chorro llega a los 0,11 s; luego la cola se despega y se recoge
     let hit = false;
-    fx3('fx_chorro_tinta', { dur: T2, tick(p, m, k) {
+    const agua = (unitSkin(u) || {}).agua, gota = agua ? 'fx_gota' : 'fx_gota_tinta', mancha = agua ? 'fx_charco' : 'fx_mancha_tinta';   // skin Kraken: agua azul
+    fx3(agua ? 'fx_chorro_agua' : 'fx_chorro_tinta', { dur: T2, tick(p, m, k) {
       const tt = p.t, head = Math.min(1, tt / T1), tail = tt < T1 ? 0 : Math.min(1, (tt - T1) / (T2 - T1));
       const s0 = L * Math.pow(tail, 1.4), s1 = L * (1 - Math.pow(1 - head, 2)), len = Math.max(.02, s1 - s0);
       m.position.copy(A).addScaledVector(dir, s0); m.lookAt(B); const w = .15 * (1 - tail * .45);
@@ -6137,11 +6140,11 @@ function feironInk(u, t) {
         hit = true;
         if (!t.alive) return;
         damage(t, basicDmg(u), u); charge(u); sfx.hit(); t.inkT = 2;
-        fxDecal('fx_mancha_tinta', t.gx + rand(-.08, .08), t.gy + rand(-.08, .08), .26, 1.1, { hold: .45 });
-        for (let i = 0; i < 7; i++) { const an = RND() * 6.283, sp = rand(.8, 1.7); fxDrop('fx_gota_tinta', B, new THREE.Vector3(Math.cos(an) * sp - dir.x * .6, rand(1.2, 2.4), Math.sin(an) * sp - dir.z * .6), rand(.022, .035), i < 4 ? 'fx_mancha_tinta' : null, rand(.05, .08)); }
+        fxDecal(mancha, t.gx + rand(-.08, .08), t.gy + rand(-.08, .08), .26, 1.1, { hold: .45 });
+        for (let i = 0; i < 7; i++) { const an = RND() * 6.283, sp = rand(.8, 1.7); fxDrop(gota, B, new THREE.Vector3(Math.cos(an) * sp - dir.x * .6, rand(1.2, 2.4), Math.sin(an) * sp - dir.z * .6), rand(.022, .035), i < 4 ? mancha : null, rand(.05, .08)); }
       }
     } });
-    for (let i = 0; i < 3; i++) schedule(i * .03, () => fxDrop('fx_gota_tinta', A, dir.clone().multiplyScalar(rand(3.5, 5)).add(new THREE.Vector3(rand(-.4, .4), rand(.2, .9), rand(-.4, .4))), rand(.018, .026), null, 0));
+    for (let i = 0; i < 3; i++) schedule(i * .03, () => fxDrop(gota, A, dir.clone().multiplyScalar(rand(3.5, 5)).add(new THREE.Vector3(rand(-.4, .4), rand(.2, .9), rand(-.4, .4))), rand(.018, .026), null, 0));
   });
 }
 // súper: se esconde en su olla 3 s (no se mueve ni ataca). Si sigue vivo: se cura 100 (★2: 150), sale y salpica agua hirviendo
@@ -6677,9 +6680,9 @@ function umbraAtk(u, t) {
 // súper de Rix: un círculo de colmillos (rix_colmillo.glb) sale del suelo alrededor de él, del tamaño del radio del rugido
 function rixFangs(u, R) {
   const g = new THREE.Group(), n = Math.round(R * 5.5), cx = u.gx, cy = u.gy; g.position.set(cx - 2.5, 0, 4 - cy); B3.scene.add(g);
-  const fangs = [];
+  const fangs = [], sk = unitSkin(u) || {};   // skin Faraón: pirámides en vez de colmillos
   for (let i = 0; i < n; i++) {
-    const a = i / n * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a), f = createProp('rix_colmillo', .75, false);
+    const a = i / n * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a), f = createProp(sk.colmillo || 'rix_colmillo', sk.colmillo ? .62 : .75, false);
     f.position.set(dx * R, 0, dz * R); f.rotation.order = 'YXZ'; f.rotation.y = Math.atan2(dx, dz); f.rotation.x = .18; f.scale.set(1, .01, 1); g.add(f); fangs.push(f);
   }
   g.userData.dispose = () => fangs.forEach(f => f.userData.dispose && f.userData.dispose());
@@ -6687,7 +6690,7 @@ function rixFangs(u, R) {
     upd(p, dt) {
       p.tt += dt; const t = p.tt;
       const up = t < .16 ? Math.max(.01, 1 - Math.pow(1 - t / .16, 3)) * 1.15 : t < .26 ? 1.15 - (t - .16) / .1 * .15 : 1, out = t > .95 ? Math.max(.01, 1 - (t - .95) / .25) : 1;
-      for (const f of fangs) { f.scale.set(1, up * out, 1); if (!f.userData.tinted && f.children[0]) { f.userData.tinted = true; f.children[0].material.color.setRGB(.85, .7, .58); } }
+      for (const f of fangs) { f.scale.set(1, up * out, 1); if (!f.userData.tinted && f.children[0]) { f.userData.tinted = true; if (!sk.colmillo) f.children[0].material.color.setRGB(.85, .7, .58); } }
       if (t >= 1.2) { p.done = true; dropMesh(p); }
     } });
 }
@@ -6973,15 +6976,21 @@ function rixUpdate(u, dt) {
   const t = near; R.st = 'thrown'; u.rig.play('attack'); if (u.rig.propShow) schedule(.22, () => u.rig.propShow(false));
   schedule(.24, () => {
     if (!u.alive) return; sfx.shoot();
-    shoot(u, t, { kind: 'bone', color: '#efe4d2', size: .1, arc: .35, speed: 7, onHit: p => {
+    const sk = unitSkin(u) || {}, hueso = sk.hueso || 'wyrex_hueso', hc = sk.hueso ? '#ffd23c' : '#efe4d2';
+    shoot(u, t, { kind: 'bone', color: hc, size: .1, arc: .35, speed: 7, onHit: p => {
       if (!u.alive) return;
       const c = Math.floor(p.tgx), r = Math.floor(p.tgy);
       if (t.alive && t.c === c && t.r === r) { damage(t, A * 25 / 50, u); charge(u); }
-      burstAt(p.tgx, p.tgy, .2, '#efe4d2', 8, { spd: 1.2, up: 1.2 }); sfx.hit();
-      const mesh = createProp('wyrex_hueso', .32); mesh.position.set(c + .5 - 2.5, .12, 4 - (r + .5)); mesh.rotation.set(-.9, .4, .2); B3.scene.add(mesh);
+      burstAt(p.tgx, p.tgy, .2, hc, 8, { spd: 1.2, up: 1.2 }); sfx.hit();
+      const mesh = createProp(hueso, sk.hueso ? .42 : .32); mesh.position.set(c + .5 - 2.5, .12, 4 - (r + .5)); mesh.rotation.set(-.9, .4, .2); B3.scene.add(mesh);
       const pr = { free: true, quiet: true, kind: 'rixbone', mesh, upd(q) { if (q.gone) { q.done = true; dropMesh(q); } } };
       sim.proj.push(pr); R.bone = { c, r, pr }; R.st = 'wait'; R.t = .5;
     } });
+    if (sk.hueso) {   // skin: la llave vuela en 3D dando vueltas
+      const pj = sim.proj[sim.proj.length - 1], m = createProp(hueso, .42); B3.scene.add(m); pj.mesh = m;
+      pj.mtick = q => { m.position.set(q.x - 2.5, q.h, 4 - q.y); m.rotation.set(q.p * 11, 0, q.p * 7); if (Math.random() < .7) burstAt(q.x, q.y, q.h, hc, 1, { spd: .15, up: .1, life: .35, size: .06, g: 0, glow: true }); };
+      pj.mtick(pj);
+    }
   });
 }
 function rixCharge(u) {

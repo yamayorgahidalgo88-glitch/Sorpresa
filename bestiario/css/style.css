@@ -1423,3 +1423,4 @@ body.watching #panel{display:none}
 
 /* Crowan lleva la espada en alto: su carta va más grande para que no se vea enano */
 .dcard[data-t="cromwan"]:not(.skinned) img{height:79%;top:2%;max-width:100%}
+.dcard[data-t="cromwan"].skinned img{height:61%;top:14%}

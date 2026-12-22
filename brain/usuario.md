@@ -8,3 +8,4 @@
 - Su email es privado: nunca enviarlo a servicios externos. No crear PRs salvo que lo pida.
 - «historia» = idea 8, modo historia por trío: se desbloquea con los 3 del trío a nivel 8; ~10 niveles con jefes, solo los 3 personajes del trío. Ahora en mantenimiento: el usuario irá diciendo los niveles.
 - (2026-12-07) Quedan pocos créditos: ir PASO A PASO, una cosa cada vez, sin meter funciones nuevas hasta pulir lo ya hecho (online/clasificatoria, repeticiones, espectar, avisos, pase, ligas, draft, correo, historia).
+- Skins: en lo posible, la MISMA altura que el personaje original (pedido 2026-12-22; ajuste por skin en ALTO de models.js).
