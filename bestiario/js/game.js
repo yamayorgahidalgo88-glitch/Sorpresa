@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222o';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222o';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222o';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222p';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222p';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222p';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -767,6 +767,7 @@ const SKINS = {
   // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
   rix: [{ id: 'faraon', name: 'Rix Faraón', rarity: 'epica', tex: 'glb:sk_rix_faraon', hueso: 'rix_ankh', colmillo: 'rix_piramide', fxc: '#ffc93c', pose: 'assets/skins/rix_faraon_pose.webp', dulce: true }],
   feiron: [{ id: 'kraken', name: 'Feirón Kraken', rarity: 'epica', tex: 'glb:sk_feiron_kraken', agua: true, fxc: '#2aa7ff', pose: 'assets/skins/feiron_kraken_pose.webp', dulce: true }],
+  kogi: [{ id: 'lunar', name: 'Kogi Lunar', rarity: 'epica', tex: 'glb:sk_coggy_lunar', humo: true, losas: true, fxc: '#d9d6ff', pose: 'assets/skins/coggy_lunar_pose.webp', dulce: true }],
   cromwan: [{ id: 'trueno', name: 'Crowan del Trueno', rarity: 'epica', tex: 'glb:sk_cromwan_trueno', rayo: true, fxc: '#ffc93c', pose: 'assets/skins/cromwan_trueno_pose.webp', dulce: true }],
   denton: [{ id: 'mitico', name: 'Lodon mítico', rarity: 'epica', tex: 'glb:sk_lodon_mitico', toro: 'sk_lodon_toro', fxc: '#ffc93c', pose: 'assets/skins/lodon_mitico_pose.webp', dulce: true }],
   barwinn: [{ id: 'herculeo', name: 'Barwinn Hercúleo', rarity: 'epica', tex: 'glb:sk_barwinn_herculeo', mazo: true, leon: 'sk_barwinn_leon', fxc: '#ffc93c', pose: 'assets/skins/barwinn_herculeo_pose.webp', dulce: true }],
@@ -5158,10 +5159,35 @@ function kogiRays(u, t) {
       if (!v && (c < 0 || c >= COLS || r < 0 || r >= ROWS)) continue;
       const bx = v ? v.gx : c + .5, by = v ? v.gy : r + .5;
       const sd = Math.sign(bx - u.gx), A = di > 0 ? W3(u.gx + (bx - u.gx) * .18, u.gy + (by - u.gy) * .18, .6) : sd ? W3(u.gx + sd * .24, u.gy + f * .16, .5) : W3(u.gx + .07, u.gy + f * .2, .8);   // pinzas a los lados; el del centro sale del monóculo
-      laserBeam(A, v ? chestOf(v, .4) : W3(bx, by, .4), { col: 0x1f9dff, core: 0xeafcff, w: .07, dur: .28, sparks: v ? 6 : 0 });
-      if (v && v.alive) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, '#5ac8ff', 7, { glow: true, spd: 1.4 }); }
+      const humo = (unitSkin(u) || {}).humo, B = v ? chestOf(v, .4) : W3(bx, by, .4);   // skin Lunar: rayos de humo
+      if (humo) rayoHumo(A, B); else laserBeam(A, B, { col: 0x1f9dff, core: 0xeafcff, w: .07, dur: .28, sparks: v ? 6 : 0 });
+      if (v && v.alive) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, humo ? '#d9d6ff' : '#5ac8ff', 7, { glow: true, spd: 1.4 }); }
     }
   });
+}
+// rayo de humo: volutas (fx_rayo_humo, hechas en Blender) en zigzag que salen en cadena, se hinchan y se deshacen
+function rayoHumo(A, B) {
+  const dir = B.clone().sub(A), L = Math.max(.05, dir.length()); dir.normalize();
+  const lado = new THREE.Vector3(dir.z, 0, -dir.x).normalize(), N = Math.max(6, Math.round(L * 11)), fase = Math.random();
+  for (let i = 0; i < N; i++) {
+    const t = (i + .5) / N, zig = (2 * Math.abs((t * L * 1.7 + fase) % 1 - .5) - .5) * .2 * Math.sin(Math.PI * t), giro = Math.random() * 6.283;
+    const pos = A.clone().addScaledVector(dir, L * t).addScaledVector(lado, zig), r = .05 + .035 * t + Math.random() * .012, espera = t * .09;
+    fx3('fx_rayo_humo', { dur: espera + .34 + Math.random() * .12, solid: true, tick(p, m) {
+      const g = Math.max(0, (p.t - espera) / .38); m.visible = p.t >= espera && g < 1; m.position.copy(pos); m.position.y += g * g * .16;
+      m.rotation.set(giro + g * 2, giro * 2 + g, 0); m.scale.setScalar(r * (.8 + 1.1 * g)); m.material.opacity = .95 * (1 - g * g);
+    } });
+  }
+  fx3('fx_nube_humo', { dur: .55, solid: true, tick(p, m) {
+    const g = Math.max(0, (p.t - .09) / .46); m.visible = g > 0; m.position.copy(B); m.position.y += g * .25; m.rotation.set(g, fase * 6.283 + g * 2, 0);
+    m.scale.setScalar(.09 + .17 * (1 - Math.pow(1 - g, 3))); m.material.opacity = .9 * (1 - g * g);
+  } });
+}
+// casillas de la skin Lunar: losas 3D en el suelo (Blender); las tuyas son un sol dorado y las rivales una luna plateada
+function losas(p, tiles) {
+  const g = new THREE.Group(), L = tiles.map(q => { const m = createFx(p.mine ? 'fx_losa_sol' : 'fx_losa_luna'); g.add(m); return m; });
+  g.userData.dispose = () => L.forEach(m => m.userData.dispose()); B3.scene.add(g); p.mesh = g;
+  p.pinta = () => L.forEach((m, i) => { const q = tiles[i], sp = p.split.has(key(q.c, q.r)), dx = sp ? (p.mine ? -.25 : .25) : 0;   // las dos en la misma: media cada una
+    m.position.copy(W3(q.c + .5 + dx, q.r + .5, .014)); m.scale.set(sp ? .5 : 1, 1, 1); m.material.opacity = p.a * (.9 + .1 * Math.sin(sim.t * 4 + q.c + q.r)); });
 }
 // casillas doradas: cada 3,8 s (★2+: 2 casillas cada 3,5 s). Cada una dura 8 s (aunque caiga Kogi) y pueden coincidir varias.
 // Rivales encima: 30/s (★3: 40/s); aliados: +20/s (★3: +30/s)
@@ -5183,19 +5209,22 @@ function kogiGold(u, n) {
   if (!tiles.length) return;
   const mine = u.team === myTm();   // las tuyas son doradas; las del otro equipo, plateadas
   const lv = u.level, k = u.atk / 68, dmg = (lv >= 3 ? 20 : 15) * k, heal = Math.round((lv >= 3 ? 15 : 10) * k);
-  sim.proj.push({ free: true, gold: true, owner: u, team: u.team, lv, tiles, mine, a: 0, split: new Set(), color: '#ffd84a', quiet: true, tt: 0, tick: .5,
+  const gp = { free: true, gold: true, owner: u, team: u.team, lv, tiles, mine, a: 0, split: new Set(), color: '#ffd84a', quiet: true, tt: 0, tick: .5,
     upd(p, dt) {
       p.tt += dt; const a = p.tt < .25 ? p.tt * 4 : p.tt > GOLD_LIFE - .3 ? (GOLD_LIFE - p.tt) / .3 : 1;   // casilla pintada de dorado durante 8 s
       p.a = Math.max(0, a); p.split.clear();
       for (const q of tiles) if (sim.proj.some(o => o !== p && o.gold && !o.done && o.team !== p.team && o.tt > .1 && o.tiles.some(t => t.c === q.c && t.r === q.r))) p.split.add(key(q.c, q.r));   // las dos en la misma casilla: mitad y mitad
       if (p.tt >= GOLD_LIFE) { p.done = true; dropMesh(p); return; }
+      if (p.pinta && p.mesh) p.pinta();
       p.tick -= dt; if (p.tick > 1e-6) return; p.tick += .5;
       for (const v of units) {
         if (!v.alive || !tiles.some(q => q.c === v.c && q.r === v.r)) continue;
         if (v.team !== p.team) damage(v, dmg, u);
         else { const h = Math.min(v.maxHp - v.hp, heal); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); } }
       }
-    } });
+    } };
+  sim.proj.push(gp);
+  if ((unitSkin(u) || {}).losas) { losas(gp, tiles); gp.pinta(); }
 }
 // MAUNA: roca de lava que rebota de cabeza en rivales pegados (3 en total). Si toca a 3, los 3 se queman (★3: siempre, según cuántos toque)
 function maunaRock(u, t) {
@@ -7296,7 +7325,7 @@ function drawQuakes() {
 function drawGold() {
   const t = sim.t;
   for (const p of sim.proj) {
-    if (!p.gold || p.done || !(p.a > 0)) continue;
+    if (!p.gold || p.done || p.pinta || !(p.a > 0)) continue;
     const pal = p.mine ? { a: '#fff2a6', b: '#ffc928', c: '#c98200', ln: '#fff8d2', glow: 'rgba(255,200,40,.9)' } : { a: '#ffffff', b: '#cdd6e2', c: '#8b98ad', ln: '#ffffff', glow: 'rgba(200,220,255,.9)' };
     for (const q of p.tiles) {
       const sp = p.split.has(key(q.c, q.r)), I = .05;
