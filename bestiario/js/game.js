@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222g';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222g';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222h';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -237,6 +237,8 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
+  maton: { name: 'Chico del barrio', cost: 0, role: 'Rival', color: '#8a8fb0', hp: 300, fixedHp: true, atk: 100, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
+  matonJefe: { name: 'El matón', cost: 0, role: 'Rival', color: '#d8485a', hp: 500, fixedHp: true, atk: 120, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
   sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
   sombraT: { name: 'Sombra francotiradora', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 100, atk: 30, range: 4, ortho: true, as: 1.2, ms: 0.7, abil: 'none', proj: '#b9b9c8' },
   esqueleto: { name: 'Esqueleto porteador', cost: 0, role: 'Invocación', color: '#e8dcc8', hp: 120, fixedHp: true, atk: 16, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
@@ -602,8 +604,11 @@ function stats(u) {
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
   if (u.boss) u.maxHp = Math.round(u.maxHp * BOSS_HP_X);   // el jefe: nivel de carta 100 y el triple de vida
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
+  if (u.team === 'e' && u.type === 'istian' && G.story && G.story.botGray && !NET.on) u.gray = true;   // robots de la fábrica: Istian gris, alcance 2 y la mitad de daño
+  if (u.gray) u.atk = Math.round(u.atk / 2);
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .4 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (u.type === 'umbra' && u.um) { u.maxHp = Math.round(u.maxHp * 500 / 700); u.atk = Math.round(u.atk * 60 / 70); u.range = G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0); u.as = u.baseAs = 1.4 * PACE; }   // Umbra francotirador
+  if (u.gray) u.range = 2;
   if (G.state !== 'fight') u.hp = u.maxHp;
 }
 
@@ -2305,7 +2310,7 @@ const bestUpgrade = (tm, type) => team(tm).filter(u => u.type === type && u.leve
 const priceFor = (type, target) => CHARS[type].cost + (target && target.level === 2 ? 1 : 0);
 // El jugador solo recibe en la tienda las bestias de su mazo seleccionado; la máquina puede usar todas.
 // cada jugador solo puede tener un personaje de cada tipo: la tienda no ofrece los que ya tiene al máximo (★3)
-const drawShop = (tm = 'p') => { if (G.story && G.story.noShop && tm === 'p') return [null, null, null]; const base = tm === 'p' ? deckTypes() : G.story && G.story.bot ? G.story.bot : G.tor && G.torD ? G.torD.deck : G.draft && G.draftBot ? G.draftBot : TYPES, maxed = t => !(G.boss && tm === 'p') && !(G.story && G.story.solo && tm === 'p') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
+const drawShop = (tm = 'p') => { if (G.story && G.story.noShop && tm === 'p') return [null, null, null]; const base = tm === 'p' ? deckTypes() : G.story && G.story.bot ? G.story.bot : G.tor && G.torD ? G.torD.deck : G.draft && G.draftBot ? G.draftBot : TYPES, maxed = t => !(G.boss && tm === 'p') && !(G.story && G.story.solo && tm === 'p') && !(G.story && G.story.botDup && tm === 'e') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
 function renderShop(fresh = false) {
   cards.forEach((el, i) => {
     const t = G.shop[i];
@@ -2516,8 +2521,9 @@ function aiPlan() {
     const opts = [];
     shop.forEach((t, i) => {
       if (!t) return; const d = CHARS[t], ex = bestUpgrade('e', t), cost = priceFor(t, ex); if (cost > G.elixir.e) return;
+      const dup = G.story && G.story.botDup;   // historia: el rival puede llevar varios iguales
       if (ex) opts.push({ i, kind: 'up', u: ex, cost, score: 2.6 + ex.level * .4 + RND() });
-      else if (!team('e').some(u => u.type === t) && team('e').length < (G.story && G.story.botMax || MAX_UNITS) && autoTile('e', t)) opts.push({ i, kind: 'new', type: t, cost: d.cost, score: 2.4 + RND() * 1.2 + aiNeed(t) });
+      if ((dup ? d.cost <= G.elixir.e : !ex && !team('e').some(u => u.type === t)) && team('e').length < (G.story && G.story.botMax || MAX_UNITS) && autoTile('e', t)) opts.push({ i, kind: 'new', type: t, cost: d.cost, score: 2.4 + RND() * 1.2 + aiNeed(t) });
     });
     if (!opts.length) {
       if (free && G.elixir.e >= 2) { free = 0; shop = drawShop('e'); continue; }
@@ -3561,6 +3567,11 @@ function storyEnd(w) {
   $('#endScore').textContent = sp.boss ? '' : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
   $('#again').classList.remove('hide'); $('#again').textContent = 'Reintentar'; $('#endRep').classList.add('hide');
 }
+function storyGang() {   // historia (nivel 1): la pandilla del matón; cada ronda vienen más (2, 4, 5) y siempre con su jefe
+  for (const u of units.filter(u => u.team === 'e')) removeUnit(u);
+  const n = G.story.gang[Math.min(G.round, G.story.gang.length) - 1];
+  [[2, 4], [1, 4], [3, 4], [0, 5], [4, 5]].slice(0, n).forEach(([c, r], i) => createUnit(i ? 'maton' : 'matonJefe', 'e', c, r));
+}
 function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) contra un campo lleno de esqueletos; tu vida no se reinicia; cada ronda los esqueletos suben de estrella (solo vida y daño)
   const S = G.story, k = G.round - 1;
   for (const u of units.filter(u => u.team === 'e')) removeUnit(u);
@@ -3825,7 +3836,7 @@ function updateUnit(u, dt) {
   if (u.bone) return;
   u.cd -= dt;
   if (u.type === 'rix') return rixUpdate(u, dt);
-  if (u.type === 'istian') return istianUpdate(u, dt);
+  if (u.type === 'istian' && !u.gray) return istianUpdate(u, dt);
   if (u.type === 'umbra') umbraSpeed(u);
   if (u.type === 'clomny') clomnyTick(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
@@ -4763,6 +4774,7 @@ function attack(u, t) {
   } else schedule(.17, () => {
     if (!u.alive) return;
     if (u.type === 'sombraT') { return schedule(.15, () => { if (!u.alive) return; sfx.shoot(); umbraBolt(u, t, .18, () => { if (t.alive) damage(t, u.atk, u); burstAt(t.gx, t.gy, .5, '#6a5cff', 6, { glow: true, spd: 1.2 }); }); }); }   // sale con el empujón de la animación de lanzar
+    if (u.type === 'istian') return istBall(u, t, u.atk, false);   // el Istian gris lanza su balón a 2 casillas
     const P = PROJ[u.type] || { color: u.def.proj, size: .09, arc: .3 };
     if (P.kind === 'ball') { sfx.boom(); burstAt(u.gx, u.gy, .6, '#c8c8d8', 6, { spd: .8, up: .8, g: 0, life: .5 }); } else sfx.shoot();
     shoot(u, t, { ...P, onHit: () => { if (t.alive) charge(u); damage(t, u.atk, u); if (P.kind) burstAt(t.gx, t.gy, .5, P.color, 6, { glow: true, spd: 1.2 }); if (P.back && u.alive) shoot(t, u, { ...P, onHit() { } }); } });
@@ -7083,6 +7095,8 @@ function startRound() {
   if (!$('#info').classList.contains('hide')) closeInfo();   // empieza la colocación: se cierra la ficha abierta para no perder tiempo leyendo
   for (const s of ['p', 'e']) G.elixir[s] = Math.min(G.story && G.story.cap || ELIXIR_CAP, G.elixir[s] + (G.lastLoser === s ? 9 : 6));
   if (G.story && G.story.waves) storyWave();
+  if (G.story && G.story.gang) storyGang();
+  if (G.story && G.story.solo && G.round === 1) G.elixir.p = 10;   // niveles de un solo personaje: empiezas con 10 de elíxir
   if (G.boss) { G.elixir.p = bossE(); if (!team('e').length) { const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); } }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
   Object.assign(G, { shop: drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
@@ -7335,7 +7349,7 @@ function drawBoard() {
 }
 function updateUnitVisual(u, dt) {
   if (u.rig.tumble && u.rig.feet) { const f = u.rig.feet; f.parent.getWorldQuaternion(_tmpQ); f.quaternion.copy(_tmpQ.invert()).multiply(B3.camera.quaternion); }
-  if (u.ghost) greyRig(u);   // sombra de Blob: gris (se repite: el modelo puede cargar después)
+  if (u.ghost || u.gray) greyRig(u);   // sombra de Blob: gris (se repite: el modelo puede cargar después)
   if (u.type === 'artur' && u.alive && G.screen === 'battle' && G.state === 'fight' && RND() < dt * 16)   // ARTUR flota sobre una nube de humo azulado que se mueve sin parar
     burstAt(u.gx + rand(-.22, .22), u.gy + rand(-.12, .12), rand(.02, .12), pick(['#b9cfe8', '#8fb0d8', '#dce8f6', '#6f9ad0']), 1, { spd: .22, up: .18, g: -.25, life: rand(.7, 1.1), size: rand(.09, .15) });
   const fighting = G.state === 'fight' || G.state === 'result';

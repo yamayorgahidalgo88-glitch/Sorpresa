@@ -1204,7 +1204,7 @@ body.watching #panel{display:none}
 #ngMail{font-size:14px}
 /* modo historia */
 .storybox .mdbox{text-align:center;max-height:90vh;overflow:auto}
-.stchars{display:flex;justify-content:center;gap:6px}.stchars img{width:28%;max-width:100px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.stchars{display:flex;justify-content:center;align-items:flex-end;gap:6px;flex:none}.stchars img{width:31%;max-width:120px;height:150px;object-fit:contain;object-position:center bottom;flex:0 0 auto;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
 .stmaint{font-size:22px;padding:10px;border-radius:14px;border:3px solid var(--ink);background:repeating-linear-gradient(45deg,#ffcf1a 0 14px,#222 14px 28px);color:#fff;text-shadow:0 2px 0 #000}
 .stmaint.lock{background:rgba(0,0,0,.35)}
 .stlevels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;opacity:.5}
