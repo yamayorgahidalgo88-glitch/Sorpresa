@@ -16,7 +16,7 @@
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
 - `proyectos/modo_historia.md` — idea del modo historia (10 niveles por trío, sin implementar)
 - `../entregables/skins/ciervo_wirexlava.glb` — modelo del ciervo de la skin Wirexlava (guardado, sin usar aún; 37 MB, 567k vértices: hay que reducirlo)
-- `../entregables/llaves/` — llaves de Navidad, del Olimpo y vaquero (guardadas, sin usar)
+- `../entregables/llaves/` — llaves de Navidad, del Olimpo, vaquero e historia (guardadas, sin usar)
 - `../entregables/nieve/ninja_reducido.glb` — ninja de la nieve (trío Soldados de la Nieve), 40k caras, pierna repintada; sin usar aún
 - `../entregables/nieve/` — modelos de los Soldados de las Nieves (Yuki en juego; Cryo en `proyectos/grevos_personajes.md`)
 - `../entregables/Estrategias_GREVOS.md` — estrategia de cada personaje y qué tiene en cuenta la IA

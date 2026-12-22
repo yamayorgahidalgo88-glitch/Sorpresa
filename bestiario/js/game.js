@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222p';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222p';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222p';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222q';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222q';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222q';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4260,10 +4260,11 @@ function fxm(name, col, add = true, op = 1) { const m = createFx(name, add); m.m
 function laserBeam(A, B, o) {
   const L = Math.max(.05, A.distanceTo(B)), w = o.w || .06, dur = o.dur || .3, col = o.col, core = o.core || 0xffffff;
   const g = new THREE.Group(); g.position.copy(A); g.lookAt(B);
-  const glow = fxm('fx_laser_haz', col, true, .9), glow2 = fxm('fx_laser_haz', col, true, .55), nuc = fxm('fx_laser_nucleo', core, true, 1), esp = fxm('fx_laser_espiral', core, true, 1);
+  const fxg = (n, c, add, op) => fxm(n, c, add && !o.gris, op);
+  const glow = fxg('fx_laser_haz', col, true, .9), glow2 = fxg('fx_laser_haz', col, true, .55), nuc = fxg('fx_laser_nucleo', core, true, 1), esp = fxg('fx_laser_espiral', core, true, 1);
   glow2.rotation.z = .4; g.add(glow, glow2, nuc, esp);
-  const rings = [0, 1, 2, 3].map(() => { const r = fxm('fx_anillo', core, true, .9); g.add(r); return r; });
-  const fA = fxm('fx_destello', col, true, 1), fA2 = fxm('fx_destello', core, true, 1), fB = fxm('fx_destello', col, true, 1), fB2 = fxm('fx_destello', core, true, 1), ond = fxm('fx_onda', col, true, .9);
+  const rings = [0, 1, 2, 3].map(() => { const r = fxg('fx_anillo', core, true, .9); g.add(r); return r; });
+  const fA = fxg('fx_destello', col, true, 1), fA2 = fxg('fx_destello', core, true, 1), fB = fxg('fx_destello', col, true, 1), fB2 = fxg('fx_destello', core, true, 1), ond = fxg('fx_onda', col, true, .9);
   fA.position.copy(A); fA2.position.copy(A); for (const f of [fA, fA2]) { f.material.depthTest = false; f.renderOrder = 5; } fB.position.copy(B); fB2.position.copy(B); ond.position.copy(B);
   const all = [glow, glow2, nuc, esp, ...rings, fA, fA2, fB, fB2, ond]; B3.scene.add(g, fA, fA2, fB, fB2, ond);
   const mesh = new THREE.Group(); mesh.userData.dispose = () => { for (const m of all) m.material.dispose(); B3.scene.remove(g, fA, fA2, fB, fB2, ond); };
@@ -4280,13 +4281,13 @@ function laserBeam(A, B, o) {
     const ok = Math.max(0, (p.t - .06) / .25); ond.scale.setScalar(w * (2 + ok * 9)); ond.material.opacity = .9 * Math.max(0, 1 - ok) * hb;
     if (k >= 1) { p.done = true; dropMesh(p); }
   } });
-  schedule(.06, () => laserSparks(B, col, o.sparks ?? 7));
+  schedule(.06, () => laserSparks(B, col, o.sparks ?? 7, !o.gris));
 }
 // chispas del impacto: salen disparadas, caen un poco y se apagan
-function laserSparks(B, col, n) {
+function laserSparks(B, col, n, add = true) {
   for (let i = 0; i < n; i++) {
     const pos = B.clone(), v = new THREE.Vector3(Math.random() - .5, Math.random() * .8 + .1, Math.random() - .5).normalize().multiplyScalar(vrand(1.6, 3.2)), look = new THREE.Vector3(), s = vrand(.06, .1);
-    fx3('fx_chispa', { add: true, dur: vrand(.22, .34), tick(p, m, k, dt) {
+    fx3('fx_chispa', { add, dur: vrand(.22, .34), tick(p, m, k, dt) {
       if (!p.c) { m.material.color.set(col); p.c = 1; }
       v.y -= 6 * dt; pos.addScaledVector(v, dt); m.position.copy(pos); m.lookAt(look.copy(pos).add(v));
       m.scale.set(s * .8, s * .8, s * (1 + v.length() * .5)); m.material.opacity = 1 - k * k;
@@ -5159,28 +5160,11 @@ function kogiRays(u, t) {
       if (!v && (c < 0 || c >= COLS || r < 0 || r >= ROWS)) continue;
       const bx = v ? v.gx : c + .5, by = v ? v.gy : r + .5;
       const sd = Math.sign(bx - u.gx), A = di > 0 ? W3(u.gx + (bx - u.gx) * .18, u.gy + (by - u.gy) * .18, .6) : sd ? W3(u.gx + sd * .24, u.gy + f * .16, .5) : W3(u.gx + .07, u.gy + f * .2, .8);   // pinzas a los lados; el del centro sale del monóculo
-      const humo = (unitSkin(u) || {}).humo, B = v ? chestOf(v, .4) : W3(bx, by, .4);   // skin Lunar: rayos de humo
-      if (humo) rayoHumo(A, B); else laserBeam(A, B, { col: 0x1f9dff, core: 0xeafcff, w: .07, dur: .28, sparks: v ? 6 : 0 });
-      if (v && v.alive) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, humo ? '#d9d6ff' : '#5ac8ff', 7, { glow: true, spd: 1.4 }); }
+      const humo = !!(unitSkin(u) || {}).humo, B = v ? chestOf(v, .4) : W3(bx, by, .4);   // skin Lunar: rayos de humo
+      laserBeam(A, B, { col: humo ? 0x7d828e : 0x1f9dff, core: humo ? 0xd5d8df : 0xeafcff, gris: humo, w: .07, dur: .28, sparks: v ? 6 : 0 });
+      if (v && v.alive) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, humo ? '#8d929e' : '#5ac8ff', 7, { glow: !humo, spd: 1.4 }); }
     }
   });
-}
-// rayo de humo: volutas (fx_rayo_humo, hechas en Blender) en zigzag que salen en cadena, se hinchan y se deshacen
-function rayoHumo(A, B) {
-  const dir = B.clone().sub(A), L = Math.max(.05, dir.length()); dir.normalize();
-  const lado = new THREE.Vector3(dir.z, 0, -dir.x).normalize(), N = Math.max(6, Math.round(L * 11)), fase = Math.random();
-  for (let i = 0; i < N; i++) {
-    const t = (i + .5) / N, zig = (2 * Math.abs((t * L * 1.7 + fase) % 1 - .5) - .5) * .2 * Math.sin(Math.PI * t), giro = Math.random() * 6.283;
-    const pos = A.clone().addScaledVector(dir, L * t).addScaledVector(lado, zig), r = .05 + .035 * t + Math.random() * .012, espera = t * .09;
-    fx3('fx_rayo_humo', { dur: espera + .34 + Math.random() * .12, solid: true, tick(p, m) {
-      const g = Math.max(0, (p.t - espera) / .38); m.visible = p.t >= espera && g < 1; m.position.copy(pos); m.position.y += g * g * .16;
-      m.rotation.set(giro + g * 2, giro * 2 + g, 0); m.scale.setScalar(r * (.8 + 1.1 * g)); m.material.opacity = .95 * (1 - g * g);
-    } });
-  }
-  fx3('fx_nube_humo', { dur: .55, solid: true, tick(p, m) {
-    const g = Math.max(0, (p.t - .09) / .46); m.visible = g > 0; m.position.copy(B); m.position.y += g * .25; m.rotation.set(g, fase * 6.283 + g * 2, 0);
-    m.scale.setScalar(.09 + .17 * (1 - Math.pow(1 - g, 3))); m.material.opacity = .9 * (1 - g * g);
-  } });
 }
 // casillas de la skin Lunar: losas 3D en el suelo (Blender); las tuyas son un sol dorado y las rivales una luna plateada
 function losas(p, tiles) {

@@ -1377,7 +1377,7 @@ export function createFx(name, add = false, solid = false) {   // solid: volumen
   m.userData.dispose = () => mat.dispose();
   return m;
 }
-setTimeout(() => { for (const n of ['fx_glaciar', 'fx_suelo_hielo', 'fx_hielo_trozo', 'fx_burbuja', 'fx_torpedo', 'fx_lago', 'fx_corona', 'fx_cristal', 'fx_gota', 'fx_gota_tinta', 'fx_chorro_tinta', 'fx_chorro_agua', 'fx_rayo_humo', 'fx_nube_humo', 'fx_charco', 'fx_mancha_tinta', 'fx_quemado', 'fx_llama', 'fx_laser_haz', 'fx_laser_nucleo', 'fx_laser_espiral', 'fx_anillo', 'fx_destello', 'fx_onda', 'fx_chispa', 'fx_granada_nucleo', 'fx_granada_capa', 'fx_eiv_haz', 'fx_eiv_hex', 'fx_eiv_carga', 'fx_eiv_alerta', 'fx_eiv_mira']) createFx(n); }, 2500);   // precarga
+setTimeout(() => { for (const n of ['fx_glaciar', 'fx_suelo_hielo', 'fx_hielo_trozo', 'fx_burbuja', 'fx_torpedo', 'fx_lago', 'fx_corona', 'fx_cristal', 'fx_gota', 'fx_gota_tinta', 'fx_chorro_tinta', 'fx_chorro_agua', 'fx_charco', 'fx_mancha_tinta', 'fx_quemado', 'fx_llama', 'fx_laser_haz', 'fx_laser_nucleo', 'fx_laser_espiral', 'fx_anillo', 'fx_destello', 'fx_onda', 'fx_chispa', 'fx_granada_nucleo', 'fx_granada_capa', 'fx_eiv_haz', 'fx_eiv_hex', 'fx_eiv_carga', 'fx_eiv_alerta', 'fx_eiv_mira']) createFx(n); }, 2500);   // precarga
 // objetos sueltos en 3D (p. ej. el hueso bumerán de Wyrex)
 const _prop = {};
 export function createProp(file, size, center = true) {
