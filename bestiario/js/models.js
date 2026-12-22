@@ -1334,8 +1334,8 @@ export function setupScene(renderer, scene, { shadows = true } = {}) {
 }
 // efectos 3D hechos en Blender (assets/models/fx, tools/blender/fx_efectos.py): colores en los vértices; transparentes para poder desvanecerse
 const _fx = {};
-export function createFx(name, add = false) {
-  const mat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending });
+export function createFx(name, add = false, solid = false) {   // solid: volumen macizo (el iceberg), se tapa a sí mismo
+  const mat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: solid, side: THREE.DoubleSide, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending });
   const m = new THREE.Mesh(new THREE.BufferGeometry(), mat); m.frustumCulled = false;
   (_fx[name] || (_fx[name] = new Promise((res, rej) => _loader.load(`assets/models/fx/${name}.glb`, r => { let g = null; r.scene.traverse(o => { if (o.isMesh && !g) g = o.geometry; });
       const c = g.attributes.color; if (c) { const L = v => v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4), a = new Float32Array(c.count * 4); for (let i = 0; i < c.count; i++) { a[i * 4] = L(c.getX(i)); a[i * 4 + 1] = L(c.getY(i)); a[i * 4 + 2] = L(c.getZ(i)); a[i * 4 + 3] = c.itemSize > 3 ? c.getW(i) : 1; } g.setAttribute('color', new THREE.BufferAttribute(a, 4)); }   // los colores se pintaron pensando en pantalla (sRGB)
@@ -1344,7 +1344,7 @@ export function createFx(name, add = false) {
   m.userData.dispose = () => mat.dispose();
   return m;
 }
-setTimeout(() => { for (const n of ['fx_burbuja', 'fx_torpedo', 'fx_lago', 'fx_corona', 'fx_cristal', 'fx_gota', 'fx_gota_tinta', 'fx_chorro_tinta', 'fx_charco', 'fx_mancha_tinta', 'fx_quemado', 'fx_llama', 'fx_laser_haz', 'fx_laser_nucleo', 'fx_laser_espiral', 'fx_anillo', 'fx_destello', 'fx_onda', 'fx_chispa', 'fx_granada_nucleo', 'fx_granada_capa', 'fx_eiv_haz', 'fx_eiv_hex', 'fx_eiv_carga', 'fx_eiv_alerta', 'fx_eiv_mira']) createFx(n); }, 2500);   // precarga
+setTimeout(() => { for (const n of ['fx_glaciar', 'fx_suelo_hielo', 'fx_hielo_trozo', 'fx_burbuja', 'fx_torpedo', 'fx_lago', 'fx_corona', 'fx_cristal', 'fx_gota', 'fx_gota_tinta', 'fx_chorro_tinta', 'fx_charco', 'fx_mancha_tinta', 'fx_quemado', 'fx_llama', 'fx_laser_haz', 'fx_laser_nucleo', 'fx_laser_espiral', 'fx_anillo', 'fx_destello', 'fx_onda', 'fx_chispa', 'fx_granada_nucleo', 'fx_granada_capa', 'fx_eiv_haz', 'fx_eiv_hex', 'fx_eiv_carga', 'fx_eiv_alerta', 'fx_eiv_mira']) createFx(n); }, 2500);   // precarga
 // objetos sueltos en 3D (p. ej. el hueso bumerán de Wyrex)
 const _prop = {};
 export function createProp(file, size, center = true) {

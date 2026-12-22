@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222e';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222f';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3723,7 +3723,7 @@ function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon && u.waveK == null)) removeUnit(u);   // (los esqueletos de las oleadas de la historia SÍ se quedan)
   showEnemies();
   seqN = 0; for (const u of units) u.seq = ++seqN;
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -5978,7 +5978,7 @@ function siseTick(dt) {
   }
 }
 function fx3(name, o) {   // o.tick(p, mesh, k, dt) cada frame; k = 0..1 del tiempo de vida (o.dur)
-  const mesh = createFx(name, o.add); B3.scene.add(mesh);
+  const mesh = createFx(name, o.add, o.solid); B3.scene.add(mesh);
   const p = { free: true, quiet: true, mesh, t: 0, fx3: true, upd(p, dt) { p.t += dt; const k = Math.min(1, p.t / o.dur); if (p.mesh) o.tick(p, p.mesh, k, dt); if (k >= 1 || p.kill) { p.done = true; dropMesh(p); if (o.end) o.end(p); } } };
   sim.proj.push(p); o.tick(p, mesh, 0, 0); return p;
 }
@@ -6387,22 +6387,37 @@ function cryoStorm(u, t, L, A) {
 const graceMult = v => v.slow > 0 || (v.stun > 0 && v.stunKind === 'ice') ? 1.3 : 1;
 function glaciusShell(u, t) {
   const far = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0) && inRange(u, v)).sort((a, b) => manh(u, b) - manh(u, a) || a.hp - b.hp)[0] || t;
+  u.aim = far;   // se gira hacia quien dispara (solo visual)
   schedule(.25, () => {
     if (!u.alive || !far.alive) return; sfx.boom();
-    const [x0, y0] = sPos(u), dur = .35 + manh(u, far) * .06, mesh = createProp('cryo_bala', .65); B3.scene.add(mesh);
-    const c0 = cellOf(far), tx = c0.c + .5, ty = c0.r + .5, at = k => W3(x0 + (tx - x0) * k, y0 + (ty - y0) * k, .95 - .6 * k + Math.sin(k * Math.PI) * 1.1);
-    burstAt(x0, y0, .95, '#ffffff', 10, { glow: true, spd: 1.6, up: .4 });
+    const [x0, y0] = sPos(u), dur = .35 + manh(u, far) * .06, mesh = createProp('glacius_obus', .34); B3.scene.add(mesh);
+    const c0 = cellOf(far), tx = c0.c + .5, ty = c0.r + .5, len = Math.hypot(tx - x0, ty - y0) || 1;
+    const bx = x0 + (tx - x0) / len * .35, by = y0 + (ty - y0) / len * .35;   // sale por la boca del bazooka
+    const at = k => W3(bx + (tx - bx) * k, by + (ty - by) * k, .95 - .6 * k + Math.sin(k * Math.PI) * 1.1);
+    burstAt(bx, by, .95, '#ffffff', 16, { glow: true, spd: 2, up: .6 }); burstAt(bx, by, .95, '#7fd8ff', 10, { glow: true, spd: 1.2, up: .3, size: .1 });
+    let trail = 0;
     const p = { free: true, quiet: true, mesh, t: 0, upd(p, dt) {
-      p.t += dt; const k = Math.min(1, p.t / dur); mesh.position.copy(at(k)); mesh.lookAt(at(k + .05));
-      burstAt(x0 + (tx - x0) * k, y0 + (ty - y0) * k, .95 - .6 * k + Math.sin(k * Math.PI) * 1.1, '#bdf1ff', 1, { glow: true, spd: .1, up: .05, life: .3, size: .07, g: 0 });
+      p.t += dt; const k = Math.min(1, p.t / dur); mesh.position.copy(at(k)); mesh.lookAt(at(k + .05)); mesh.rotateZ(p.t * 11);
+      for (trail += dt; trail > .045; trail -= .045) {   // estela de escarcha: esquirlas que se quedan atrás
+        const P = at(Math.max(0, k - .08)), rz = Math.random() * 6, sz = vrand(.035, .065);
+        fx3('fx_hielo_trozo', { dur: .3, tick(q, m, j) { m.position.copy(P); m.rotation.set(j * 4, rz, rz); m.scale.setScalar(sz * (1 - j)); m.material.opacity = 1 - j * j; } });
+        burstAt(P.x + 2.5, 4 - P.z, P.y, '#bdf1ff', 1, { glow: true, spd: .15, up: .05, life: .22, size: .05, g: 0 });
+      }
       if (k < 1) return; p.done = true; dropMesh(p); sfx.hit(); shake = Math.max(shake, 3);
-      vfx({ kind: 'flash', gx: tx, gy: ty, r: 1.3, color: '170,235,255', dur: .4 }); burstAt(tx, ty, .4, '#dff6ff', 20, { glow: true, spd: 2.2, up: 1.8 }); iceSpike(tx, ty, .8, .6);
+      vfx({ kind: 'flash', gx: tx, gy: ty, r: 1.3, color: '170,235,255', dur: .4 }); burstAt(tx, ty, .4, '#dff6ff', 20, { glow: true, spd: 2.2, up: 1.8 });
+      fxDecal('fx_suelo_hielo', tx, ty, .95, 1.1, { hold: .55 }); iceShards(tx, ty, .3, 9, .09);
+      for (let i = 0; i < 5; i++) { const a = i * 1.2566 + .4; iceSpike(tx + Math.cos(a) * .3, ty + Math.sin(a) * .3, vrand(.35, .6), .65, i * .015); }
+      iceSpike(tx, ty, .8, .7);
       for (const v of enemiesOf(u)) { if (!v.alive || (v.summon && v !== far)) continue; const q = cellOf(v), d = Math.abs(q.c - c0.c) + Math.abs(q.r - c0.r); if (d > 1) continue;
         damage(v, basicDmg(u) * (d ? .5 : 1) * graceMult(v), u); }
       charge(u);
     } };
     sim.proj.push(p); p.upd(p, 0);
   });
+}
+// esquirlas de hielo que saltan y caen (solo visual)
+function iceShards(gx, gy, h, n, size) {
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + vrand(-.3, .3), sp = vrand(.8, 2); fxDrop('fx_hielo_trozo', W3(gx, gy, h), new THREE.Vector3(Math.cos(a) * sp, vrand(1.6, 3.2), Math.sin(a) * sp), vrand(.6, 1) * size, null, 0); }
 }
 function glaciusDecree(u, L, A) {
   const inSq = (v, c, r) => { const q = cellOf(v); return q.c >= c && q.c <= c + 1 && q.r >= r && q.r <= r + 1; };
@@ -6411,17 +6426,26 @@ function glaciusDecree(u, L, A) {
     if (!u.alive) return; let best = null, bs = 0;
     for (let c = 0; c < COLS - 1; c++) for (let r = 0; r < ROWS - 1; r++) { const s = foes().filter(v => inSq(v, c, r)).reduce((a, v) => a + 1000 + (v.maxHp - v.hp) / 100, 0); if (s > bs) { bs = s; best = [c, r]; } }
     if (!best) return; const [c, r] = best, x = c + 1, y = r + 1;
-    // el iceberg cae del cielo y se clava
-    fx3('fx_pua', { dur: 1.1, tick(p, m, k) { const f = Math.min(1, p.t / .28), fade = k < .65 ? 1 : 1 - (k - .65) / .35; m.position.copy(W3(x, y, 3.2 * (1 - f * f))); m.rotation.set(0, .6, 0); m.scale.set(2.1, 2 * (1 - Math.max(0, k - .75) * 2.5), 2.1); m.material.opacity = fade; } });
+    u.aim = { gx: x, gy: y, alive: true };
+    // aviso en el suelo y el glaciar que cae del cielo, se clava y al final se rompe
+    fxDecal('fx_suelo_hielo', x, y, 1.15, .6, { grow: .28, hold: .8, alpha: .55 });
+    let broke = false;
+    fx3('fx_glaciar', { solid: true, dur: 1.45, tick(p, m, k) {
+      const f = Math.min(1, p.t / .28), hit = Math.max(0, p.t - .28), sq = hit < .16 ? Math.sin(hit / .16 * Math.PI) * .16 : 0, out = Math.max(0, (k - .76) / .24);
+      m.position.copy(W3(x, y, 3.2 * (1 - f * f))); m.rotation.set(0, .5, 0); m.scale.set(1.75 * (1 + sq), 1.85 * (1 - sq) * (1 - out * .55), 1.75 * (1 + sq)); m.material.opacity = 1 - out;
+      if (out && !broke) { broke = true; iceShards(x, y, .7, 14, .13); burstAt(x, y, .6, '#ffffff', 16, { glow: true, spd: 2, up: 1.2 }); }
+    } });
     schedule(.28, () => {
       sfx.boom(); shake = Math.max(shake, 8); vfx({ kind: 'flash', gx: x, gy: y, r: 1.8, color: '170,235,255', dur: .6 });
-      for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; iceSpike(x + Math.cos(a) * 1.05, y + Math.sin(a) * 1.05, .7, .7, (i % 3) * .02); burstAt(x + Math.cos(a) * .7, y + Math.sin(a) * .7, .3, '#ffffff', 4, { glow: true, spd: 2.4, up: 1.4 }); }
+      fxDecal('fx_suelo_hielo', x, y, 1.6, 1.8, { hold: .6 }); iceShards(x, y, .2, 16, .11);
+      for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; iceSpike(x + Math.cos(a) * 1.15, y + Math.sin(a) * 1.15, i % 2 ? .5 : .8, .85, (i % 3) * .02); burstAt(x + Math.cos(a) * .7, y + Math.sin(a) * .7, .3, '#ffffff', 4, { glow: true, spd: 2.4, up: 1.4 }); }
       for (const v of foes().filter(v => inSq(v, c, r))) {
         damage(v, A * (L >= 2 ? 3.25 : 2.5) * graceMult(v), u, 'big'); if (!v.alive) continue; v.slow = Math.max(v.slow || 0, 2);
         if (L >= 3) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'ice'; v.move = null; floatText(v, '¡Congelado!', 'sup'); }
       }
       if (L >= 3) {   // suelo helado 3 s
-        fx3('fx_ventisca', { dur: 3, tick(p, m, k) { m.position.copy(W3(x, y, .03)); m.rotation.set(0, p.t * .6, 0); m.scale.setScalar(1.25); m.material.opacity = k < .8 ? .9 : .9 * (1 - k) / .2; } });
+        fx3('fx_suelo_hielo', { dur: 3, tick(p, m, k) { m.position.copy(W3(x, y, .022)); m.rotation.set(0, .7, 0); m.scale.setScalar(1.35 * Math.min(1, .6 + p.t * 2)); m.material.opacity = k < .8 ? 1 : (1 - k) / .2; } });
+        fx3('fx_ventisca', { dur: 3, tick(p, m, k) { m.position.copy(W3(x, y, .04)); m.rotation.set(0, p.t * .6, 0); m.scale.setScalar(1.2); m.material.opacity = k < .8 ? .55 : .55 * (1 - k) / .2; } });
         for (let i = 1; i <= 12; i++) schedule(i * .25, () => { for (const v of foes().filter(v => inSq(v, c, r))) v.slow = Math.max(v.slow || 0, .5); });
       }
     });
@@ -7244,15 +7268,16 @@ function updateUnitVisual(u, dt) {
   if (u.air > 0) { u.air -= dt; const k = 1 - Math.max(0, u.air) / .7; lift += Math.sin(k * Math.PI) * 1.3; }
   if (u.diveV > .001) lift -= u.diveV * .62;   // Batisko sumergido en su lago
   u.lx = u.ly = 0;
+  const look = u.aim && u.aim.alive && !u.move ? u.aim : u.faceT;   // Glacius mira a quien dispara (el más lejano), no al más cercano
   if (u.lunge > 0) {
     u.lunge -= dt;
-    if (u.faceT) { const k = Math.sin(clamp(1 - u.lunge / .42, 0, 1) * Math.PI) * (u.lungeAmp || .22), dx = u.faceT.gx - u.gx, dy = u.faceT.gy - u.gy, l = Math.hypot(dx, dy) || 1; u.lx = dx / l * k; u.ly = dy / l * k; }
+    if (look) { const k = Math.sin(clamp(1 - u.lunge / .42, 0, 1) * Math.PI) * (u.lungeAmp || .22), dx = look.gx - u.gx, dy = look.gy - u.gy, l = Math.hypot(dx, dy) || 1; u.lx = dx / l * k; u.ly = dy / l * k; }
   }
   if (u.dash) { u.dash.t += dt / u.dash.dur; u.ly += Math.sin(Math.min(1, u.dash.t) * Math.PI) * u.dash.dy; if (u.dash.t >= 1) u.dash = null; }
   if (u.cheer > 0) u.cheer -= dt;
   // orientación (0 = mirando a la cámara)
   let want = fighting ? u.face : 0;
-  if (fighting && u.faceT) { const dx = u.faceT.gx - u.gx, dz = -(u.faceT.gy - u.gy); if (Math.hypot(dx, dz) > .05) want = Math.atan2(dx, dz) * 180 / Math.PI; }
+  if (fighting && look) { const dx = look.gx - u.gx, dz = -(look.gy - u.gy); if (Math.hypot(dx, dz) > .05) want = Math.atan2(dx, dz) * 180 / Math.PI; }
   if (fighting && u.move) { const dx = u.move.c - u.move.fc, dz = -(u.move.r - u.move.fr); if (dx || dz) want = Math.atan2(dx, dz) * 180 / Math.PI; }   // al moverse mira hacia la casilla a la que va
   if (G.state === 'result' && u.cheer > 0) want = 0;
   u.face += angDiff(want, u.face) * Math.min(1, dt * 9);
