@@ -1418,3 +1418,5 @@ body.watching #panel{display:none}
 .afr-tcondenados>.ava{inset:24% 19.8% 17.7% 20.8%}.afr-tcondenados .afr-im{background-image:url(../assets/marcos/trio_condenados.webp)}.afr-tcondenados .afr-eng{display:none}
 .trioBox h2{padding:0 36px}
 .lbl .st.solo{font-size:12px;line-height:12px;letter-spacing:0;margin-right:3px;white-space:nowrap;position:relative;z-index:2}
+#battleHud .side.e .hava:empty{display:none}
+#top .side.e:has(.hava:empty) .nm{grid-column:1/-1;white-space:normal;font-size:13px;text-align:right}

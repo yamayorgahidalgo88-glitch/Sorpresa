@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222k';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222k';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222k';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222l';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222l';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222l';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -328,7 +328,7 @@ const paceTxt = d => +(d.as * PACE).toFixed(2) + 's';
 const BOARD = { src: 'assets/tablero.webp', w: 962, h: 1024, corners: [[280, 267], [694, 266], [742, 780], [225, 781]],
   cam: { pos: [0.2313, 17.934, 18.81], rot: [-0.768588, 0.014848, -0.012653], fov: 24.1817 } };
 // versión de las imágenes de un personaje que ha cambiado de modelo (el navegador guardaba la vieja en caché)
-const IMGV = { gloop: 3 }, vq = t => IMGV[t] ? '?v=' + IMGV[t] : '';
+const IMGV = { gloop: 4, bushi: 2, bolab: 2, ogul: 2, rogue: 2, osko: 2, tanko: 2, denton: 2, pomona: 2, jess: 2, sevora: 2, cromwan: 2 }, vq = t => IMGV[t] ? '?v=' + IMGV[t] : '';
 const src = (t, v) => `assets/${t}_${v}.webp${vq(t)}`;
 
 /* =========================================================
@@ -7182,6 +7182,7 @@ function newMatch() {
   if (NET.on) $('#avaE').innerHTML = avatarHtml(NET.oppAva, NET.oppFrame);
   else if (G.boss) { G.aiAva = bossT(); G.aiFrame = ''; $('#avaE').innerHTML = avatarHtml(G.aiAva, G.aiFrame); }
   else { const fv = pick(['', 'bronce', 'plata', 'oro', 'diamante', 'nombre']); G.aiAva = pick(TYPES); G.aiFrame = fv ? G.aiAva + ':' + fv : ''; $('#avaE').innerHTML = avatarHtml(G.aiAva, G.aiFrame); }
+  if (G.story) $('#avaE').innerHTML = '';   // modo historia: del rival solo el nombre, sin foto ni marco
   setMirror(false); simRng = null;
   layout(); if (G.sandbox) return sandboxBegin();
   if (G.story) return startRound();   // modo historia: sin pantalla VS
