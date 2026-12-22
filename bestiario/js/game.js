@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -743,7 +743,18 @@ const MODO_DULCE = false;
 const SKINS = {
   dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, hilos: 'regaliz', muelle: 'assets/skins/dollix_helado_oreo.webp' }],
   glop: [{ id: 'dulce', name: 'Blob Dulce', rarity: 'epica', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston', sombra: 'rosa' }],
-  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'assets/skins/rogue_lava.jpg?v=2', pose: 'assets/skins/rogue_lava_pose.webp', star: '255,64,40' }],
+  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'glb:sk_rogue_lava', pose: 'assets/skins/rogue_lava_pose.webp', star: '255,64,40' }],
+  jess: [{ id: 'serif', name: 'Jess Serif', rarity: 'especial', tex: 'glb:sk_jess_serif', pose: 'assets/skins/jess_serif_pose.webp', dulce: true }],
+  orion: [{ id: 'lava', name: 'Orión de lava', rarity: 'especial', tex: 'glb:sk_orion_lava', pose: 'assets/skins/orion_lava_pose.webp', dulce: true }],
+  nelu: [{ id: 'ardiente', name: 'Nelu flor ardiente', rarity: 'especial', tex: 'glb:sk_nelu', pose: 'assets/skins/nelu_pose.webp', dulce: true }],
+  wyrex: [{ id: 'fatuo', name: 'Wyrex fuego fatuo', rarity: 'especial', tex: 'glb:sk_wirex', pose: 'assets/skins/wirex_pose.webp', dulce: true }],
+  jaspe: [{ id: 'navidad', name: 'Jaspe navideño', rarity: 'especial', tex: 'glb:sk_jaspe', pose: 'assets/skins/jaspe_pose.webp', dulce: true }],
+  istian: [{ id: 'elfo', name: 'Istian Elfo', rarity: 'especial', tex: 'glb:sk_istian_elfo', pose: 'assets/skins/istian_elfo_pose.webp', dulce: true }],
+  batisko: [{ id: 'nieve', name: 'Batisko de nieve', rarity: 'especial', tex: 'glb:sk_batisko', pose: 'assets/skins/batisko_pose.webp', dulce: true }],
+  baltor: [{ id: 'nieve', name: 'Báltor de las nieves', rarity: 'especial', tex: 'glb:sk_baltor_nieve', pose: 'assets/skins/baltor_nieve_pose.webp', dulce: true }],
+  pomona: [{ id: 'justiciera', name: 'Pomona Justiciera', rarity: 'especial', tex: 'glb:sk_pomona', pose: 'assets/skins/pomona_pose.webp', dulce: true }],
+  ayew: [{ id: 'remate', name: 'Ayew Remate limpio', rarity: 'especial', tex: 'glb:sk_ayew', pose: 'assets/skins/ayew_pose.webp', dulce: true }],
+  dirk: [{ id: 'bandido', name: 'Dirk bandido', rarity: 'especial', tex: 'glb:sk_dirk', pose: 'assets/skins/dirk_pose.webp', dulce: true }],
 };
 // TUTORIAL DESACTIVADO (19-12-2026, lo pidió el usuario; se volverá a meter): todo su código sigue igual. Para reactivarlo: TUT_ON = true
 const TUT_ON = false;
