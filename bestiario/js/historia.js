@@ -35,7 +35,7 @@
   #stMini .stcol{background:linear-gradient(180deg,#10224f,#1d4a8c 60%,#2a6bb5)}
   .stmhd{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;font-size:19px;z-index:3}
   .stmhd button{background:#2b3a67;color:#fff;border:0;border-radius:14px;padding:6px 12px;font:inherit;font-size:15px}
-  .stmhint{position:absolute;left:5%;right:5%;top:calc(env(safe-area-inset-top) + 52px);text-align:center;font:700 15px Inter,system-ui,sans-serif;color:#dbe9ff;z-index:3}
+  .stmhint{text-shadow:0 2px 4px #0b1430,0 0 8px #0b1430;position:absolute;left:5%;right:5%;top:calc(env(safe-area-inset-top) + 52px);text-align:center;font:700 15px Inter,system-ui,sans-serif;color:#dbe9ff;z-index:3}
   #stMini canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
   .stmsg{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:34px;text-shadow:0 3px 0 #0b1430,0 0 18px #000;pointer-events:none;z-index:4;white-space:pre-line}
   .rps{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 84px) 14px 24px}
@@ -173,12 +173,12 @@
     return new Promise(async done => {
       const el = miniShell(T('⚾ Béisbol', '⚾ Baseball'), T('Toca la pantalla (o pulsa Espacio) cuando la bola esté en el cuadrado. 5 lanzamientos: acierta 4. A la 2.ª falla, vuelves a empezar', 'Tap the screen (or press Space) when the ball is in the square. 5 pitches: hit 4. On your 2nd miss, you start over'));
       const col = el.querySelector('.stcol'), { cv, ctx, W, H } = fitCanvas(col);
-      const [bat, ball] = await Promise.all([load(IMG('bate')), load(IMG('pelota'))]);
+      const [bat, ball, campo] = await Promise.all([load(IMG('bate')), load(IMG('pelota')), load(IMG('campo_beisbol'))]);
       const msg = document.createElement('div'); msg.className = 'stmsg'; col.appendChild(msg);
       let stop = false, hits = 0, miss = 0, pitch = 0, pt = 0, dur = 1.5, curve = 0, state = 'wait', swing = -1, fly = null, wait = .8, sw = false, resultT = 0;
-      const ZONE = { t0: .84, t1: .99, y: H * .74 }, plateX = W * .5;
+      const ZONE = { t0: .84, t1: .99, y: H * .81 }, plateX = W * .5;
       let wob = 0, ph = 0, wind = 0;
-      const px = t => plateX + curve * Math.sin(Math.min(1, t) * Math.PI) * (1 - t) * W * .22 + wind * Math.sin(Math.min(1, t) * 7 + ph) * (1 - t) * W * .05, py = t => H * .2 + (ZONE.y - H * .2) * (t * t * .6 + t * .4);
+      const px = t => plateX + curve * Math.sin(Math.min(1, t) * Math.PI) * (1 - t) * W * .22 + wind * Math.sin(Math.min(1, t) * 7 + ph) * (1 - t) * W * .05, py = t => H * .5 + (ZONE.y - H * .5) * (t * t * .6 + t * .4);   // sale del montículo
       const sz = t => 22 + 70 * t * t;
       const newPitch = () => { pitch++; pt = 0; sw = false; state = 'fly'; dur = 1.55 - Math.min(.5, pitch * .08) + (Math.random() - .5) * .3; curve = (Math.random() - .5) * 2.2; wob = Math.min(.45, .08 * pitch) * Math.random(); ph = Math.random() * 6.28; wind = Math.min(1.4, .3 + pitch * .3) * (Math.random() < .5 ? 1 : -1); };   // el viento y los cambios de ritmo aumentan con los lanzamientos
       const say = (t, ms = 900) => { msg.textContent = t; setTimeout(() => { if (msg.textContent === t) msg.textContent = ''; }, ms); };
@@ -211,8 +211,7 @@
         if (swing >= 0) { swing += dt * 5; if (swing > 1) swing = -1; }
         // dibujo
         ctx.clearRect(0, 0, W, H);
-        const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#10224f'); g.addColorStop(.5, '#2a7ad0'); g.addColorStop(.52, '#2e8b3e'); g.addColorStop(1, '#1d6a2c'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#d9c9a0'; ctx.beginPath(); ctx.moveTo(W * .5, H * .62); ctx.lineTo(W * .1, H * .9); ctx.lineTo(W * .9, H * .9); ctx.fill();   // tierra
+        ctx.drawImage(campo, 0, 0, W, H);
         // aro del golpe
         const rz = sz(.915) * .8, glow = state === 'fly' && pt >= ZONE.t0 && pt <= ZONE.t1;
         ctx.lineWidth = glow ? 7 : 4; ctx.strokeStyle = glow ? '#7dff7d' : 'rgba(255,255,255,.65)'; ctx.setLineDash(glow ? [] : [10, 8]); ctx.strokeRect(plateX - rz, ZONE.y - rz, rz * 2, rz * 2); ctx.setLineDash([]);   // casilla de strike (cuadrada)
@@ -224,7 +223,7 @@
         ctx.save(); ctx.translate(W * .78, H * .93); ctx.rotate(a * .8 + .5); ctx.drawImage(bat, -bw * .08, -bh * .92, bw, bh); ctx.restore();
         // marcador
         ctx.fillStyle = '#fff'; ctx.font = "400 20px 'Lilita One',system-ui"; ctx.textAlign = 'left';
-        ctx.fillText(T(`Aciertos ${hits}/4 · Fallos ${miss}/2 · Lanzamiento ${Math.min(5, pitch || 1)}/5`, `Hits ${hits}/4 · Misses ${miss}/2 · Pitch ${Math.min(5, pitch || 1)}/5`), 14, H - 14);
+        ctx.shadowColor = '#3a1a08'; ctx.shadowBlur = 6; ctx.fillText(T(`Aciertos ${hits}/4 · Fallos ${miss}/2 · Lanzamiento ${Math.min(5, pitch || 1)}/5`, `Hits ${hits}/4 · Misses ${miss}/2 · Pitch ${Math.min(5, pitch || 1)}/5`), 14, H - 14); ctx.shadowBlur = 0;
         requestAnimationFrame(loop);
       })(performance.now());
     });
