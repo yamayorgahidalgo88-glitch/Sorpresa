@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222t';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222t';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222t';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222u';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222u';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222u';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3521,23 +3521,22 @@ function showDevStats() {
 }
 
 /* ---------- EMOJIS en partida: tú eliges uno y sale encima de tu foto (en el amistoso también lo ve tu amigo; los bots a veces contestan) ---------- */
-const EMOJIS = ['😀', '😂', '😎', '😡', '😭', '👍', '🔥', '👏', '¡Hola!', '¡Buena!', '¡Uf!', '¡GG!', '¡Revancha!', '¡Suerte!'];
+const EMOJIS = ['¡Hola!', '¡Buena!', '¡Uf!', '¡GG!', '¡Revancha!', '¡Suerte!'];
 function showEmoji(side, e) {
   const host = $(side === 'p' ? '#avaP' : '#avaE'); if (!host) return;
   host.querySelectorAll('.emob').forEach(x => x.remove());
-  const face = /^face:/.test(e), gift = e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : !face && e.length > 2 ? ' txt o' : ''); if (gift) b.innerHTML = `<img src="assets/emo/${e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:84px;height:84px;display:block">`; else if (face) b.innerHTML = `<img src="assets/emo/${e.slice(5)}.webp?v=2" alt="" style="width:44px;height:44px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
+  const gift = e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:84px;height:84px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
 const DEV_EMOS = ['regalo', 'luna', 'estrella', 'galleta', 'volcan', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
-const isEmo = e => EMOJIS.includes(e) || DEV_EMOS.some(n => e === 'gift:' + n) || (/^face:[a-z]+$/.test(e) && !!CHARS[String(e).slice(5)]);   // + la carita de los personajes de tu mazo
+const isEmo = e => EMOJIS.includes(e) || DEV_EMOS.some(n => e === 'gift:' + n);
 function sendEmoji(e) {
   if (!isEmo(e)) return; $('#emoBar').classList.add('hide'); sfx.click(); showEmoji('p', e);
   if (NET.on) netSend({ t: 'emo', e });
   else if (Math.random() < .35) setTimeout(() => { if (G.screen === 'battle') showEmoji('e', EMOJIS[Math.floor(Math.random() * EMOJIS.length)]); }, 900 + Math.random() * 900);   // fuera del azar de la partida
 }
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
-function buildEmoBar() {   // los emojis de siempre + la carita de cada personaje de tu mazo activo
-  const faces = [...new Set(deckTypes())].filter(t => CHARS[t]);
-  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + (isDevAcc() ? DEV_EMOS.map(n => `<button data-e="gift:${n}" class="face"><img src="assets/emo/${n === 'regalo' ? n : n + '_emo'}.webp" alt="${n}"></button>`).join('') : '') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp?v=${IMGV[t] || 2}" alt="${CHARS[t].name}"></button>`).join('');
+function buildEmoBar() {   // las frases y los emojis animados
+  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + (isDevAcc() ? DEV_EMOS.map(n => `<button data-e="gift:${n}" class="face"><img src="assets/emo/${n === 'regalo' ? n : n + '_emo'}.webp" alt="${n}"></button>`).join('') : '');
   $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
 }
 buildEmoBar();
