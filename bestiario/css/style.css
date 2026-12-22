@@ -1420,3 +1420,6 @@ body.watching #panel{display:none}
 .lbl .st.solo{font-size:12px;line-height:12px;letter-spacing:0;margin-right:3px;white-space:nowrap;position:relative;z-index:2}
 #battleHud .side.e .hava:empty{display:none}
 #top .side.e:has(.hava:empty) .nm{grid-column:1/-1;white-space:normal;font-size:13px;text-align:right}
+
+/* Crowan lleva la espada en alto: su carta va más grande para que no se vea enano */
+.dcard[data-t="cromwan"]:not(.skinned) img{height:79%;top:2%;max-width:100%}

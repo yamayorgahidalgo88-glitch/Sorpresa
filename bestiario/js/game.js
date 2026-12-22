@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222m';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222m';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222m';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222n';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222n';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222n';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -634,18 +634,23 @@ function stageMount(mode) {
   ST.mode = mode; ST.w = 0;
   // solo se carga el modelo de la criatura que se está viendo (ahorra memoria en el móvil)
   for (const t of Object.keys(ST.rigs)) if (!VW || t !== VW.t) { ST.scene.remove(ST.rigs[t].pv); for (const m of Object.values(ST.rigs[t].rig.mats)) m.dispose && m.dispose(); delete ST.rigs[t]; }
-  if (VW && !ST.rigs[VW.t]) { const pv = new THREE.Group(), adj = new THREE.Group(), rig = createCharacter(VW.t, VW.skin !== undefined ? (skinOf(VW.t, VW.skin) || {}).tex || null : activeSkinTex(VW.t)); adj.add(rig.root); pv.add(adj); ST.scene.add(pv); ST.rigs[VW.t] = { rig, pv, adj, next: 2, fr: 0 }; }
+  if (VW && !ST.rigs[VW.t]) { const pv = new THREE.Group(), adj = new THREE.Group(), rig = createCharacter(VW.t, VW.skin !== undefined ? (skinOf(VW.t, VW.skin) || {}).tex || null : activeSkinTex(VW.t)); adj.add(rig.root); pv.add(adj); ST.scene.add(pv); ST.rigs[VW.t] = { rig, pv, adj, next: 2, fr: 0, tex: VW.skin !== undefined ? (skinOf(VW.t, VW.skin) || {}).tex || null : activeSkinTex(VW.t) }; }
   if (VW) { const { pv, rig } = ST.rigs[VW.t]; rig.atkT = rig.supT = -1; pv.visible = true; pv.position.set(0, 0, 0); }
 }
 // Encuadre automático en las fichas: se mide la caja real del modelo animado y se centra (para que gire sobre su centro) y, si es muy grande, se reduce.
 const FIT = {};
 function fitStage(r, type) {
-  if (FIT[type]) { r.adj.position.set(...FIT[type].p); r.adj.scale.setScalar(FIT[type].s); return; }
-  r.fr++; if (r.fr < 6) return;
-  r.adj.position.set(0, 0, 0); r.adj.scale.setScalar(1); r.pv.rotation.set(0, 0, 0); r.pv.updateWorldMatrix(true, true);
-  const b = new THREE.Box3().setFromObject(r.rig.root, true); if (!isFinite(b.min.x) || b.isEmpty()) { r.fr = 0; return; }
+  const key = type + '|' + (r.tex || '');   // cada skin se mide por su cuenta
+  if (FIT[key]) { r.adj.position.set(...FIT[key].p); r.adj.scale.setScalar(FIT[key].s); return true; }
+  if (!r.rig.mainSc && !r.fr) { let has = false; r.rig.root.traverse(o => { if (o.isMesh) has = true; }); if (!has) return false; }
+  r.fr++; if (r.fr < 6) return false;
+  r.adj.position.set(0, 0, 0); r.adj.scale.setScalar(1); r.pv.rotation.set(0, 0, 0);
+  // updateMatrixWorld (no updateWorldMatrix) y esqueleto al día: si no, un modelo recién cargado se mide al doble y sale enano
+  r.pv.updateMatrixWorld(true); r.rig.root.traverse(o => { if (o.isSkinnedMesh) o.skeleton.update(); });
+  const b = new THREE.Box3().setFromObject(r.rig.root, true); if (!isFinite(b.min.x) || b.isEmpty()) { r.fr = 0; return false; }
   const sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), s = Math.min(1, 1.55 / sz.y, 1.9 / Math.max(sz.x, sz.z));
-  FIT[type] = { p: [-c.x * s, -Math.min(0, b.min.y) * s, -c.z * s], s, dbg: [+c.x.toFixed(2), +c.z.toFixed(2), +sz.x.toFixed(2), +sz.y.toFixed(2), +sz.z.toFixed(2)] };
+  FIT[key] = { p: [-c.x * s, -Math.min(0, b.min.y) * s, -c.z * s], s };
+  return false;
 }
 function stageRender(dt) {
   const { renderer, scene, camera, rigs } = ST, box = renderer.domElement.parentNode; if (!box) return;
@@ -663,7 +668,7 @@ function stageRender(dt) {
     }
   } else if (VW) {
     if (ST.mode === 'profile' && G.screen === 'user' && $('#pf3d') && !$('#pf3d').contains(renderer.domElement)) stageMount('profile');   // por si el lienzo se ha perdido
-    const r = rigs[VW.t]; if (!r) return; fitStage(r, VW.t); r.pv.visible = !!FIT[VW.t];   /* oculto hasta medir el modelo: así no se ve un instante en grande */ const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
+    const r = rigs[VW.t]; if (!r) return; r.pv.visible = fitStage(r, VW.t);   /* oculto hasta medir el modelo: así no se ve un instante en grande */ const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
     camera.position.set(0, 0.68 + Math.sin(p) * dist, Math.cos(p) * dist); camera.lookAt(0, 0.68, 0);
     r.pv.rotation.set(0, VW.yaw * Math.PI / 180, 0);
     if (VW.anim === 'attack' || VW.anim === 'super') { VW.loop -= dt; if (VW.loop <= 0) { r.rig.play(VW.anim); if (VW.anim === 'attack' && r.rig.tongueTo) setTimeout(() => r.rig.tongueTo(null), 60); VW.loop = 1.35; } }
@@ -2283,7 +2288,7 @@ function stepSkin(d) {
 for (const [id, d] of [['#skPrev', -1], ['#skNext', 1]]) { const b = $(id); b.addEventListener('pointerdown', e => e.stopPropagation()); b.onclick = e => { e.stopPropagation(); stepSkin(d); }; }
 function viewerTick() {
   if (!VW) return;
-  if (ST.mode === 'profile' && FIT[VW.t]) { const im = document.querySelector('#pf3d .pfimg'); if (im) im.remove(); }   // la foto fija sirve de relleno hasta que el 3D está listo
+  if (ST.mode === 'profile' && ST.rigs[VW.t] && ST.rigs[VW.t].pv.visible) { const im = document.querySelector('#pf3d .pfimg'); if (im) im.remove(); }   // la foto fija sirve de relleno hasta que el 3D está listo
   if (VW.goal) { VW.yaw += angDiff(VW.goal.yaw, VW.yaw) * .12; VW.pitch += (VW.goal.pitch - VW.pitch) * .12; if (Math.abs(angDiff(VW.goal.yaw, VW.yaw)) < .3 && Math.abs(VW.goal.pitch - VW.pitch) < .3) VW.goal = null; }
   else if (!VW.dragging) { VW.yaw += VW.auto ? -0.3 : VW.vel; VW.vel *= 0.94; }
 }
