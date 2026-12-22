@@ -1,4 +1,4 @@
-// Comprueba que anfitrión e invitado calculan EXACTAMENTE la misma ronda (servidor en :8124). Uso: node tools/prueba_sincro.js 0..7 (fijos) o 10+ (equipos al azar). Tiene que decir IGUAL.
+// Comprueba que anfitrión e invitado calculan EXACTAMENTE la misma ronda (servidor en :8124). Uso: node tools/prueba_sincro.js 0..7 (fijos) o 10+ (equipos al azar); añade «skins» para ponerles sus skins. Tiene que decir IGUAL.
 const {chromium}=require('playwright');
 const T=[[['glacius','yuki','cryo','rogue'],['batisko','feiron','nelu','maxer']],[['glacius','baltor','eiv','sise'],['osko','fix','dollix','cerbi']],[['caros','duno','kogi','barny'],['glacius','willson','peipo','ogul']],[['ayew','paira','istian','glacius'],['orion','jess','mauna','dirk']],[['bushi','cromwan','jaspe','sevora'],['denton','pomona','tanko','artur']],[['gloop','rix','barny','clomny'],['bolab','barwinn','kairo','glop']],[['barwinn','clomny','bushi','jess'],['rogue','glop','willson','bolab']],[['batisko','nelu','cerbi','ogul'],['glacius','istian','eiv','willson']]];
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
@@ -7,7 +7,7 @@ const mk=async(host,team)=>{const c=await b.newContext({viewport:{width:200,heig
  await p.addInitScript(nm=>localStorage.setItem('bdb_progreso_v1',JSON.stringify({name:nm})),host?'pro 777 grv':'Tester');
  await c.route('**/api/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":false}'}));
  await p.goto('http://localhost:8124/index.html');await p.waitForTimeout(3500);
- await p.evaluate(([host,team,pos])=>{const g=window.__game;window.__sapi.storyFight({deck:team,name:'x',bot:[],myLv:1});g.setSpeed(0);g.G.story=null;Object.assign(g.NET,{on:true,host,code:'ABCD',conn:{open:true,send:m=>{if(m.t==='ready')window.__rd=m;if(m.t==='rr')window.__rr=m}}});g.getUnits().slice().forEach(g.removeUnit);team.forEach((t,k)=>{g.createUnit(t,'p',pos[k][0],pos[k][1],3,{})});window.__sapi.startFight()},[host,team,pos]);
+ await p.evaluate(([host,team,pos,skins])=>{const g=window.__game;window.__sapi.storyFight({deck:team,name:'x',bot:[],myLv:1});g.setSpeed(0);g.G.story=null;Object.assign(g.NET,{on:true,host,code:'ABCD',conn:{open:true,send:m=>{if(m.t==='ready')window.__rd=m;if(m.t==='rr')window.__rr=m}}});g.getUnits().slice().forEach(g.removeUnit);team.forEach((t,k)=>{const SK={jess:'jess_serif',orion:'orion_lava',nelu:'nelu',osko:'wirex',jaspe:'jaspe',istian:'istian_elfo',batisko:'batisko',baltor:'baltor_nieve',pomona:'pomona',ayew:'ayew',dirk:'dirk',rogue:'rogue_lava'};g.createUnit(t,'p',pos[k][0],pos[k][1],3,skins&&SK[t]?{tex:'glb:sk_'+SK[t]}:{})});window.__sapi.startFight()},[host,team,pos,!!process.argv[3]]);
  return p};
 const [H,G]=[await mk(true,HT),await mk(false,GT)];
 const rh=await H.evaluate(()=>window.__rd),rg=await G.evaluate(()=>window.__rd);

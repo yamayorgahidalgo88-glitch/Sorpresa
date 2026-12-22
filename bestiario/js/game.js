@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222f';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222f';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222g';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -575,7 +575,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
     else { G.aiSkin = G.aiSkin || {}; if (!(type in G.aiSkin)) { const o = [null, ...(SKINS[type] || []).filter(skinVis).map(k => k.tex)]; G.aiSkin[type] = o[Math.floor(Math.random() * o.length)]; } tex = G.aiSkin[type]; }
   }
   if (o.cardLv) u.cardLv = o.cardLv; if (o.opp) u.opp = true; u.tex = tex; if (o.um) u.um = o.um; if (o.uc) u.uc = o.uc; if (o.mk) u.mKills = o.mk; if (o.sm) u.samples = o.sm;   // Umbra: modo (1 = francotirador) y sombras acumuladas
-  u.rig = createCharacter(type, tex); B3.scene.add(u.rig.root);
+  u.rig = createCharacter(type, tex); u.rig.inGame = true; B3.scene.add(u.rig.root);
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
   if (type === 'rix') createProp('rix_colmillo', 1);   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
@@ -755,18 +755,18 @@ const MODO_DULCE = false;
 const SKINS = {
   dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, hilos: 'regaliz', muelle: 'assets/skins/dollix_helado_oreo.webp' }],
   glop: [{ id: 'dulce', name: 'Blob Dulce', rarity: 'epica', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston', sombra: 'rosa' }],
-  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'glb:sk_rogue_lava', pose: 'assets/skins/rogue_lava_pose.webp', star: '255,64,40' }],
-  jess: [{ id: 'serif', name: 'Jess Serif', rarity: 'especial', tex: 'glb:sk_jess_serif', pose: 'assets/skins/jess_serif_pose.webp', dulce: true }],
-  orion: [{ id: 'lava', name: 'Orión de lava', rarity: 'especial', tex: 'glb:sk_orion_lava', pose: 'assets/skins/orion_lava_pose.webp', dulce: true }],
-  nelu: [{ id: 'ardiente', name: 'Nelu flor ardiente', rarity: 'especial', tex: 'glb:sk_nelu', pose: 'assets/skins/nelu_pose.webp', dulce: true }],
-  osko: [{ id: 'fatuo', name: 'Wyrex fuego fatuo', rarity: 'especial', tex: 'glb:sk_wirex', pose: 'assets/skins/wirex_pose.webp', dulce: true }],
-  jaspe: [{ id: 'navidad', name: 'Jaspe navideño', rarity: 'especial', tex: 'glb:sk_jaspe', pose: 'assets/skins/jaspe_pose.webp', dulce: true }],
-  istian: [{ id: 'elfo', name: 'Istian Elfo', rarity: 'especial', tex: 'glb:sk_istian_elfo', pose: 'assets/skins/istian_elfo_pose.webp', dulce: true }],
-  batisko: [{ id: 'nieve', name: 'Batisko de nieve', rarity: 'especial', tex: 'glb:sk_batisko', pose: 'assets/skins/batisko_pose.webp', dulce: true }],
-  baltor: [{ id: 'nieve', name: 'Báltor de las nieves', rarity: 'especial', tex: 'glb:sk_baltor_nieve', pose: 'assets/skins/baltor_nieve_pose.webp', dulce: true }],
-  pomona: [{ id: 'justiciera', name: 'Pomona Justiciera', rarity: 'especial', tex: 'glb:sk_pomona', pose: 'assets/skins/pomona_pose.webp', dulce: true }],
-  ayew: [{ id: 'remate', name: 'Ayew Remate limpio', rarity: 'especial', tex: 'glb:sk_ayew', pose: 'assets/skins/ayew_pose.webp', dulce: true }],
-  dirk: [{ id: 'bandido', name: 'Dirk bandido', rarity: 'especial', tex: 'glb:sk_dirk', pose: 'assets/skins/dirk_pose.webp', dulce: true }],
+  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'glb:sk_rogue_lava', fxc: '#ff4028', pose: 'assets/skins/rogue_lava_pose.webp', star: '255,64,40' }],
+  jess: [{ id: 'serif', name: 'Jess Serif', rarity: 'especial', tex: 'glb:sk_jess_serif', fxc: '#e8a040', pose: 'assets/skins/jess_serif_pose.webp', dulce: true }],
+  orion: [{ id: 'lava', name: 'Orión de lava', rarity: 'especial', tex: 'glb:sk_orion_lava', fxc: '#ff4a12', pose: 'assets/skins/orion_lava_pose.webp', dulce: true }],
+  nelu: [{ id: 'ardiente', name: 'Nelu flor ardiente', rarity: 'especial', tex: 'glb:sk_nelu', fxc: '#ff4a1c', pose: 'assets/skins/nelu_pose.webp', dulce: true }],
+  osko: [{ id: 'fatuo', name: 'Wyrex fuego fatuo', rarity: 'especial', tex: 'glb:sk_wirex', fxc: '#ff6a1a', pose: 'assets/skins/wirex_pose.webp', dulce: true }],
+  jaspe: [{ id: 'navidad', name: 'Jaspe navideño', rarity: 'especial', tex: 'glb:sk_jaspe', fxc: '#5fd8ff', pose: 'assets/skins/jaspe_pose.webp', dulce: true }],
+  istian: [{ id: 'elfo', name: 'Istian Elfo', rarity: 'especial', tex: 'glb:sk_istian_elfo', fxc: '#2fbf55', pose: 'assets/skins/istian_elfo_pose.webp', dulce: true }],
+  batisko: [{ id: 'nieve', name: 'Batisko de nieve', rarity: 'especial', tex: 'glb:sk_batisko', fxc: '#9fdcff', pose: 'assets/skins/batisko_pose.webp', dulce: true }],
+  baltor: [{ id: 'nieve', name: 'Báltor de las nieves', rarity: 'especial', tex: 'glb:sk_baltor_nieve', fxc: '#2f8fff', pose: 'assets/skins/baltor_nieve_pose.webp', dulce: true }],
+  pomona: [{ id: 'justiciera', name: 'Pomona Justiciera', rarity: 'especial', tex: 'glb:sk_pomona', fxc: '#c8743a', pose: 'assets/skins/pomona_pose.webp', dulce: true }],
+  ayew: [{ id: 'remate', name: 'Ayew Remate limpio', rarity: 'especial', tex: 'glb:sk_ayew', fxc: '#c99a5b', pose: 'assets/skins/ayew_pose.webp', dulce: true }],
+  dirk: [{ id: 'bandido', name: 'Dirk bandido', rarity: 'especial', tex: 'glb:sk_dirk', fxc: '#d8262e', pose: 'assets/skins/dirk_pose.webp', dulce: true }],
 };
 // TUTORIAL DESACTIVADO (19-12-2026, lo pidió el usuario; se volverá a meter): todo su código sigue igual. Para reactivarlo: TUT_ON = true
 const TUT_ON = false;
@@ -822,6 +822,8 @@ const activeSkin = t => { const k = skinOf(t, PROG.skinOn[t]); return k && skinT
 const activeSkinTex = t => { const k = activeSkin(t); return k ? k.tex : null; };
 // cartas con skin: la foto de la skin y un marco blanco alrededor
 const unitSkin = u => u && u.tex ? (SKINS[u.type] || []).find(k => k.tex === u.tex) || null : null;
+// id de la skin que lleva la unidad (para sus efectos). SOLO para lo que se ve: nunca para daño, tiempos ni azar de la partida
+const skinId = u => (unitSkin(u) || {}).id || null;
 const skinImg = (t, v, k) => k && k.pose ? k.pose : src(t, v);
 
 const owns = t => !!COLLECTION[t];
@@ -3730,7 +3732,7 @@ function beginCombat0() {
     if (u.type === 'bolab') {
       if (L >= 3) { u.shield = Math.round(u.maxHp * .1); burstAt(u.gx, u.gy, .4, '#ff8a2a', 12, { glow: true, spd: 1, up: 1.5 }); }
       u.hold = 1; schedule(.12, () => placaje(u));
-    } else if (u.type === 'rogue' && L >= 2) { u.shield = Math.round(u.maxHp * .1); burstAt(u.gx, u.gy, .4, '#45f5cf', 12, { glow: true, spd: 1, up: 1.5 }); }
+    } else if (u.type === 'rogue' && L >= 2) { u.shield = Math.round(u.maxHp * .1); burstAt(u.gx, u.gy, .4, skinId(u) === 'lava' ? '#ff4628' : '#45f5cf', 12, { glow: true, spd: 1, up: 1.5 }); }
     else if (u.type === 'barwinn') createProp('barwinn_tigre', .1, false).userData.dispose();   // precarga el tigre
     else if (u.type === 'tanko') { u.hold = .7; schedule(.2, () => iceCube(u)); }
     else if (u.type === 'denton') { u.hold = .8; schedule(.15, () => windShark(u)); }
@@ -3803,7 +3805,7 @@ function updateUnit(u, dt) {
   if (u.inv > 0) u.inv -= dt;
   if (u.type === 'jaspe' && u.level >= 2) {
     const fury = u.hp < u.maxHp * .4;
-    if (fury !== !!u.fury) { u.fury = fury; u.as = fury ? .7 * PACE : u.baseAs; u.rig.eyes && u.rig.eyes(fury); if (fury) { floatText(u, '¡Furia de amatista!', 'sup'); burstAt(u.gx, u.gy, .7, '#c77dff', 20, { spd: 1.6, up: 2.2, glow: true }); } }
+    if (fury !== !!u.fury) { u.fury = fury; u.as = fury ? .7 * PACE : u.baseAs; u.rig.eyes && u.rig.eyes(fury); if (fury) { floatText(u, '¡Furia de amatista!', 'sup'); burstAt(u.gx, u.gy, .7, skinId(u) === 'navidad' ? '#6fe0ff' : '#c77dff', 20, { spd: 1.6, up: 2.2, glow: true }); } }
   }
   if (u.potT > 0) { u.potT -= dt; if (u.potT <= 0) feironOut(u); return; }
   if (u.moltT > 0) { if (u.move) { u.move.t += dt / (u.move.dur || .3); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; } } return; }   // Sise mudando la piel: ni ataca ni se mueve (solo retrocede un paso)   // Feirón dentro de su olla: ni se mueve ni ataca
@@ -3905,11 +3907,12 @@ function drawProjectiles() {
       fx.beginPath(); fx.roundRect(-r * 1.2, -r * .28, r * 2.4, r * .56, r * .2); fx.fill(); fx.stroke();
       for (const [ex, ey] of [[-1.25, -.3], [-1.25, .3], [1.25, -.3], [1.25, .3]]) { fx.beginPath(); fx.arc(ex * r, ey * r, r * .36, 0, Math.PI * 2); fx.fill(); fx.stroke(); }
     } else if (p.kind === 'fskull') {   // calavera de fuego de Báltor
-      glow(r * 2.8, 'rgba(255,90,20,.6)'); fx.rotate(Math.sin(sim.t * 14) * .2);
-      fx.fillStyle = '#ffb43a'; fx.beginPath(); fx.moveTo(-r * 1.1 * dir, -r * .5); fx.quadraticCurveTo(-r * 2.4 * dir, -r * .1, -r * 2.2 * dir, r * .6); fx.quadraticCurveTo(-r * 1.4 * dir, r * .2, -r * .8 * dir, r * .5); fx.fill();
-      fx.fillStyle = '#f3ead8'; fx.strokeStyle = '#5a1a0a'; fx.lineWidth = 1.4; fx.beginPath(); fx.arc(0, -r * .1, r * .85, 0, Math.PI * 2); fx.fill(); fx.stroke();
+      glow(r * 2.8, p.ice ? 'rgba(40,140,255,.7)' : 'rgba(255,90,20,.6)'); fx.rotate(Math.sin(sim.t * 14) * .2);
+      if (p.ice) { const fg = fx.createLinearGradient(-r * 2.4 * dir, 0, -r * .6 * dir, 0); fg.addColorStop(0, '#0b3dff'); fg.addColorStop(.55, '#27b4ff'); fg.addColorStop(1, '#d8fbff'); fx.fillStyle = fg; } else fx.fillStyle = '#ffb43a';
+      fx.beginPath(); fx.moveTo(-r * 1.1 * dir, -r * .5); fx.quadraticCurveTo(-r * 2.4 * dir, -r * .1, -r * 2.2 * dir, r * .6); fx.quadraticCurveTo(-r * 1.4 * dir, r * .2, -r * .8 * dir, r * .5); fx.fill();
+      fx.fillStyle = p.ice ? '#dff3ff' : '#f3ead8'; fx.strokeStyle = p.ice ? '#0a3a8a' : '#5a1a0a'; fx.lineWidth = 1.4; fx.beginPath(); fx.arc(0, -r * .1, r * .85, 0, Math.PI * 2); fx.fill(); fx.stroke();
       fx.beginPath(); fx.roundRect(-r * .45, r * .45, r * .9, r * .5, r * .15); fx.fill(); fx.stroke();
-      fx.fillStyle = '#ff3a10'; for (const ex of [-.33, .33]) { fx.beginPath(); fx.arc(ex * r, -r * .1, r * .22, 0, Math.PI * 2); fx.fill(); }
+      fx.fillStyle = p.ice ? '#0a7aff' : '#ff3a10'; for (const ex of [-.33, .33]) { fx.beginPath(); fx.arc(ex * r, -r * .1, r * .22, 0, Math.PI * 2); fx.fill(); }
     } else if (p.kind === 'fball') {   // bola de fuego de Cerbi
       glow(r * 2.6, 'rgba(255,90,20,.6)'); fx.fillStyle = '#ff6a1a'; fx.beginPath(); fx.arc(0, 0, r * .9, 0, Math.PI * 2); fx.fill();
       fx.fillStyle = '#ffd23a'; fx.beginPath(); fx.arc(r * .1 * dir, -r * .1, r * .5, 0, Math.PI * 2); fx.fill();
@@ -4033,13 +4036,13 @@ function drawVfx(dt, time) {
       const rx = Math.abs(gridToScreen(gx + Rt, gy)[0] - x), ry = rx * .66;
       if (rx > 1) {
         fx.translate(x, y); fx.scale(1, ry / rx);
-        const g = fx.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(255,240,190,${.05 * fade})`); g.addColorStop(.72, C(.14 * fade)); g.addColorStop(.93, C(.5 * fade)); g.addColorStop(1, C(0));
+        const g = fx.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(${e.west ? '225,170,110' : '255,240,190'},${.05 * fade})`); g.addColorStop(.72, C(.14 * fade)); g.addColorStop(.93, C(.5 * fade)); g.addColorStop(1, C(0));
         fx.fillStyle = g; fx.beginPath(); fx.arc(0, 0, rx, 0, Math.PI * 2); fx.fill();
-        for (const [w, a] of [[.22, .3], [.09, .75], [.03, 1]]) { fx.strokeStyle = w < .05 ? `rgba(255,252,225,${a * fade})` : C(a * fade); fx.lineWidth = tw * w; fx.beginPath(); fx.arc(0, 0, rx * .98, 0, Math.PI * 2); fx.stroke(); }
+        for (const [w, a] of [[.22, .3], [.09, .75], [.03, 1]]) { fx.strokeStyle = w < .05 ? `rgba(${e.west ? '255,222,180' : '255,252,225'},${a * fade})` : C(a * fade); fx.lineWidth = tw * w; fx.beginPath(); fx.arc(0, 0, rx * .98, 0, Math.PI * 2); fx.stroke(); }
         // segunda onda más suave detrás
         const r2 = rx * .62; fx.strokeStyle = C(.45 * fade); fx.lineWidth = tw * .05; fx.beginPath(); fx.arc(0, 0, r2, 0, Math.PI * 2); fx.stroke();
         fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.globalCompositeOperation = 'lighter';
-        if (e.t < tGrow) for (let i = 0; i < 3; i++) { const an = RND() * 6.283; burstAt(gx + Math.cos(an) * Rt, gy + Math.sin(an) * Rt, .05, pick(['#ffd36a', '#fff3c0', '#ffe9a8']), 1, { spd: .3, up: 1.6, g: -1, life: .6, size: .06, glow: true }); }
+        if (e.t < tGrow) for (let i = 0; i < 3; i++) { const an = RND() * 6.283; burstAt(gx + Math.cos(an) * Rt, gy + Math.sin(an) * Rt, .05, pick(e.west ? ['#b8702c', '#e0a460', '#c23a30'] : ['#ffd36a', '#fff3c0', '#ffe9a8']), 1, { spd: .3, up: 1.6, g: -1, life: .6, size: .06, glow: true }); }
       }
     } else if (e.kind === 'storm') {   // torbellino de jade del Giro de Bushi
       const grow = Math.min(1, k / .2), fade = Math.min(1, (1 - k) / .25), R0 = tw * 1.45;
@@ -4162,12 +4165,12 @@ function drawStatus(time) {
       fx.restore(); fx.strokeStyle = 'rgba(255,240,190,.95)'; fx.lineWidth = 2.5; fx.beginPath(); fx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); fx.stroke(); fx.restore();
     }
     if (u.rage > 0 || u.glow || u.fury) {   // furia morada de Jess / raíces radiantes de Sevora / furia de amatista de Jaspe
-      const c = u.glow ? '182,255,46' : '190,110,255', pul = .75 + Math.sin(time * 8) * .2;
+      const ks = skinId(u), c = u.glow ? '182,255,46' : ks === 'serif' ? '255,165,70' : ks === 'navidad' ? '110,220,255' : '190,110,255', pul = .75 + Math.sin(time * 8) * .2;
       fx.save(); fx.globalCompositeOperation = 'lighter';
       const g = fx.createRadialGradient(cx, cy, 0, cx, cy, u.dw * .8); g.addColorStop(0, `rgba(${c},${.28 * pul})`); g.addColorStop(1, `rgba(${c},0)`);
       fx.fillStyle = g; fx.beginPath(); fx.ellipse(cx, cy, u.dw * .8, h * .75, 0, 0, Math.PI * 2); fx.fill();
       fx.strokeStyle = `rgba(${c},${.9 * pul})`; fx.lineWidth = 2.5; fx.beginPath(); fx.ellipse(cx, u.sy, u.dw * .48, u.dw * .32, 0, 0, Math.PI * 2); fx.stroke(); fx.restore();
-      if (RND() < .35) burstAt(u.gx + rand(-.3, .3), u.gy + rand(-.2, .2), rand(.1, .6), u.glow ? pick(['#b6ff2e', '#eaff7a']) : pick(['#b06bff', '#e0a8ff']), 1, { spd: .2, up: 1.4, g: -1.5, life: .55, size: .07, glow: true });
+      if (RND() < .35) burstAt(u.gx + rand(-.3, .3), u.gy + rand(-.2, .2), rand(.1, .6), u.glow ? pick(['#b6ff2e', '#eaff7a']) : pick(ks === 'serif' ? ['#ff9a2a', '#ffd08a'] : ks === 'navidad' ? ['#5fd8ff', '#e6fbff'] : ['#b06bff', '#e0a8ff']), 1, { spd: .2, up: 1.4, g: -1.5, life: .55, size: .07, glow: true });
     }
     if (u.slow > 0 && !(u.stun > 0)) {
       fx.save(); fx.globalCompositeOperation = 'lighter'; fx.strokeStyle = 'rgba(150,215,255,.8)'; fx.lineWidth = 2.5;
@@ -4227,6 +4230,7 @@ function laser(u, t) {
 // LÁSER 3D (piezas de tools/blender/fx_laser.py): haz con brillo + núcleo blanco + espiral de energía que gira,
 // destello en la salida, y en el impacto destello, onda que se abre y chispas. o: { col, core, w, dur }
 const _camQ = () => B3.camera.quaternion;
+const _tmpQ = new THREE.Quaternion();
 function fxm(name, col, add = true, op = 1) { const m = createFx(name, add); m.material.color.set(col); m.material.opacity = op; return m; }
 function laserBeam(A, B, o) {
   const L = Math.max(.05, A.distanceTo(B)), w = o.w || .06, dur = o.dur || .3, col = o.col, core = o.core || 0xffffff;
@@ -4313,13 +4317,15 @@ function bone(u, t) {
     if (!u.alive) { u.bone = false; return; }
     sfx.shoot();
     const ox = u.gx, oy = u.gy, hit = [new Set(), new Set()];
-    const mesh = createProp('wyrex_hueso', .5); B3.scene.add(mesh);
-    sim.proj.push({ free: true, kind: 'bone', mesh, color: '#5dffb8', size: .1, gx: ox, gy: oy, tgx: ox + dc * 2, tgy: oy + dr * 2, p: 0, x: ox, y: oy, h: .6,
+    const fire = skinId(u) === 'fatuo', wc = fire ? '#ff6a1a' : '#5dffb8';
+    const mesh = createProp(fire ? 'sk_wirex_hueso' : 'wyrex_hueso', .5); B3.scene.add(mesh);
+    sim.proj.push({ free: true, kind: 'bone', mesh, color: wc, size: .1, gx: ox, gy: oy, tgx: ox + dc * 2, tgy: oy + dr * 2, p: 0, x: ox, y: oy, h: .6,
       upd(p, dt) {
         mesh.position.set(p.x - 2.5, .5, 4 - p.y); mesh.rotation.set(-1.0, 0, (p.spin = (p.spin || 0) + dt * 16));
         p.p += dt / 1.05; const leg = p.p < .5 ? 0 : 1, k = Math.max(0, leg ? 2 - p.p * 2 : p.p * 2); p.x = ox + dc * 2 * k; p.y = oy + dr * 2 * k;
         for (const v of units) if (v.alive && v.team !== u.team && !hit[leg].has(v) && Math.hypot(v.gx - p.x, v.gy - p.y) < .5) {
-          hit[leg].add(v); damage(v, u.atk, u); charge(u); sfx.hit(); burstAt(v.gx, v.gy, .5, '#5dffb8', 6, { glow: true, spd: 1.2 });
+          hit[leg].add(v); damage(v, u.atk, u); charge(u); sfx.hit(); burstAt(v.gx, v.gy, .5, wc, 6, { glow: true, spd: 1.2 });
+          if (fire) burstAt(v.gx, v.gy, .6, '#ffc84a', 5, { spd: .4, up: 2.4, g: -2, life: .55, glow: true });
         }
         if (p.p >= 1) { p.done = true; u.bone = false; u.cd = .3; dropMesh(p); }
       } });
@@ -4388,21 +4394,22 @@ function jadeWave(u) {
 // Jess: ráfaga de perdigones sobre la zona de delante (3 de ancho)
 const jessDmg = u => u.atk * (1 + u.rage * (u.level >= 3 ? .15 : .10));
 function pellets(u, t) {
-  const side = t.r === u.r && t.c !== u.c, dir = side ? Math.sign(t.c - u.c) : Math.sign(t.r - u.r) || fwd(u), col = u.rage > 0 ? '#c77dff' : '#7ff6ff', rgb = u.rage > 0 ? '199,125,255' : '127,246,255';
+  const side = t.r === u.r && t.c !== u.c, dir = side ? Math.sign(t.c - u.c) : Math.sign(t.r - u.r) || fwd(u), serif = skinId(u) === 'serif', col = serif ? (u.rage > 0 ? '#a8481c' : '#8a5426') : u.rage > 0 ? '#c77dff' : '#7ff6ff', rgb = serif ? '255,190,105' : u.rage > 0 ? '199,125,255' : '127,246,255';
   for (const w of [.16, .4, .64]) schedule(w, () => {   // 3 tandas seguidas
     if (!u.alive) return;
     u.lunge = .3; u.lungeAmp = -.12;
     sfx.boom(); vfx({ kind: 'star', gx: u.gx + (side ? dir * .35 : 0), gy: u.gy + (side ? 0 : dir * .35), h: .55, color: rgb, r: .55, dur: .22 });
+    if (serif) burstAt(u.gx + (side ? dir * .4 : 0), u.gy + (side ? 0 : dir * .4), .5, '#b98a52', 8, { spd: 1.4, up: .8, g: 1, life: .5, size: .09 });   // polvo del disparo del oeste
     const ox = u.gx, oy = u.gy;
     // 9 perdigones: cada uno hace un poco de daño al primer rival que toca (según por dónde pase)
     const per = jessDmg(u);   // 15 por perdigón (más con el nivel, la carta y la furia)
     for (let i = 0; i < 9; i++) {   // 9 por tanda: 3 a la izquierda, 3 al centro y 3 a la derecha
       const spread = (Math.floor(i / 3) - 1) + rand(-.22, .22), reach = dir * rand(u.range * .7, u.range + .45);
       const tx = u.c + .5 + (side ? reach : spread), ty = u.r + .5 + (side ? spread : reach);
-      const pr = { free: true, color: col, size: .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .55, p: 0, hit: false,
+      const pr = { free: true, color: col, size: serif ? .065 : .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .55, p: 0, hit: false,
         upd(p, dt) {
           p.p += dt / .2; const k = Math.min(1, p.p); p.x = ox + (tx - ox) * k; p.y = oy + (ty - oy) * k;
-          if (!p.hit) for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.x, v.gy - p.y) < .42) { p.hit = true; p.done = true; damage(v, per, u); burstAt(v.gx, v.gy, .5, col, 3, { glow: true, spd: 1.2 }); sfx.hit(); break; }
+          if (!p.hit) for (const v of enemiesOf(u)) if (Math.hypot(v.gx - p.x, v.gy - p.y) < .42) { p.hit = true; p.done = true; damage(v, per, u); burstAt(v.gx, v.gy, .5, serif ? '#c8843c' : col, 3, { glow: true, spd: 1.2 }); sfx.hit(); break; }
           if (p.p >= 1) p.done = true;
         } };
       sim.proj.push(pr);
@@ -4436,10 +4443,15 @@ function quake(u, big, o = {}) {
   schedule(big ? .3 : .25, () => {
     if (!u.alive) return;
     const cx = u.c, cy = u.r;
-    sim.quakes.push({ gx: cx + .5, gy: cy + .5, t0: sim.t, t: 0, dur: big ? 1 : .75, big });
+    const ice = skinId(u) === 'navidad';
+    sim.quakes.push({ gx: cx + .5, gy: cy + .5, t0: sim.t, t: 0, dur: big ? 1 : .75, big, ice });
+    if (ice) {   // Jaspe navideño: salen pinchos y trozos de hielo, y cae nieve
+      const n = big ? 12 : 6; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + vrand(-.2, .2), rr = vrand(.85, 1.3); iceSpike(cx + .5 + Math.cos(a) * rr, cy + .5 + Math.sin(a) * rr, big ? vrand(.6, .95) : vrand(.3, .5), big ? 1 : .7, vrand(0, .1)); }
+      iceShards(cx + .5, cy + .5, .15, big ? 12 : 5, .1); burstAt(cx + .5, cy + .5, .9, '#ffffff', big ? 30 : 12, { spd: 2.6, up: .8, g: 2, life: 1, size: .05 });
+    }
     shake = Math.max(shake, big ? 9 : 5); sfx.boom();
-    burstAt(cx + .5, cy + .5, .05, '#b98cff', big ? 30 : 16, { spd: big ? 3.5 : 2.4, up: 1.8, glow: true });
-    burstAt(cx + .5, cy + .5, .05, '#6a5a80', big ? 18 : 10, { spd: 2.6, up: 2.4, size: .08 });
+    burstAt(cx + .5, cy + .5, .05, ice ? '#7fe6ff' : '#b98cff', big ? 30 : 16, { spd: big ? 3.5 : 2.4, up: 1.8, glow: true });
+    burstAt(cx + .5, cy + .5, .05, ice ? '#d8f4ff' : '#6a5a80', big ? 18 : 10, { spd: 2.6, up: 2.4, size: .08 });
     let hit = false;
     for (const v of enemiesOf(u)) {
       const dc = Math.abs(v.c - cx), dr = Math.abs(v.r - cy); if (Math.max(dc, dr) !== 1) continue;
@@ -4454,23 +4466,25 @@ function quake(u, big, o = {}) {
 // ---------- Ayew ----------
 const BALL = 'ayew_pelota';
 function ballProj(o) {   // balón 3D que vuela de (ox,oy) a (tx,ty) con una altura; al llegar llama a hit()
-  const mesh = createProp(BALL, o.size || .3); B3.scene.add(mesh);
-  const p = { free: true, kind: 'ball3d', mesh, color: o.color || '#ffb347', size: .08, gx: o.ox, gy: o.oy, tgx: typeof o.tx === 'function' ? o.tx() : o.tx, tgy: typeof o.ty === 'function' ? o.ty() : o.ty, x: o.ox, y: o.oy, h: o.h0 || .7, p: 0,
+  const bush = o.bush, mesh = createProp(bush ? 'sk_ayew_arbusto' : BALL, (o.size || .3) * (bush ? 1.1 : 1)); B3.scene.add(mesh);
+  const p = { free: true, kind: 'ball3d', mesh, color: bush ? '#c9a06a' : o.color || '#ffb347', size: .08, gx: o.ox, gy: o.oy, tgx: typeof o.tx === 'function' ? o.tx() : o.tx, tgy: typeof o.ty === 'function' ? o.ty() : o.ty, x: o.ox, y: o.oy, h: o.h0 || .7, p: 0,
     upd(p, dt) {
       p.p += dt / o.dur; const k = Math.min(1, p.p);
       const tx = typeof o.tx === 'function' ? o.tx() : o.tx, ty = typeof o.ty === 'function' ? o.ty() : o.ty;   // destino fijo o que sigue al objetivo
       p.x = o.ox + (tx - o.ox) * k; p.y = o.oy + (ty - o.oy) * k; p.h = (o.h0 || .7) + Math.sin(Math.PI * k) * (o.arc || 0) - k * ((o.h0 || .7) - (o.h1 ?? .4));
-      mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.set(p.p * 14, p.p * 9, 0);
+      mesh.position.set(p.x - 2.5, p.h, 4 - p.y);
+      if (bush) { mesh.quaternion.copy(B3.camera.quaternion); if (vrand(0, 1) < .6) burstAt(p.x, p.y, p.h - .1, vrand(0, 1) < .5 ? '#d9b47c' : '#8a5a2c', 1, { spd: .4, up: .3, g: 1, life: .45, size: .07 }); }   // nunca gira: así no se nota que es plano
+      else mesh.rotation.set(p.p * 14, p.p * 9, 0);
       if (p.p >= 1) { p.done = true; dropMesh(p); o.hit && o.hit(); }
     } };
   sim.proj.push(p); return p;
 }
 function volley(u, t) {
-  const L = u.level;
+  const L = u.level, bush = skinId(u) === 'remate', sc = bush ? '214,170,110' : '255,190,90', dust = bush ? '#d2a86c' : '#ffcf6a';
   if (u.setNext !== false) {   // toque de dedos: el balón sube y baja sobre su cabeza y se cura
     u.setNext = false; u.rig.play('set'); u.rig.hideFeet && u.rig.hideFeet(.7);
     const g = u.gx, gy = u.gy;
-    ballProj({ ox: g, oy: gy, tx: g, ty: gy, dur: .55, h0: 1.05, h1: 1.05, arc: .55, size: .22, color: '#9dffb0' });
+    ballProj({ bush, ox: g, oy: gy, tx: g, ty: gy, dur: .55, h0: 1.05, h1: 1.05, arc: .55, size: .22, color: '#9dffb0' });
     schedule(.3, () => {
       if (!u.alive) return;
       const h = Math.min(u.maxHp - u.hp, Math.round(u.maxHp * (L >= 2 ? .10 : .05)));
@@ -4484,14 +4498,14 @@ function volley(u, t) {
   schedule(.25, () => {
     if (!u.alive) return;
     sfx.shoot();
-    ballProj({ ox: u.gx, oy: u.gy, tx: t.gx, ty: t.gy, dur: .14 + Math.hypot(t.gx - u.gx, t.gy - u.gy) * .05, h0: 1.05, h1: .45, size: .26, hit: () => {
-      if (t.alive) { damage(t, u.atk, u, 'big'); vfx({ kind: 'star', gx: t.gx, gy: t.gy, h: .5, color: '255,190,90', r: .9, dur: .3 }); burstAt(t.gx, t.gy, .5, '#ffcf6a', 12, { glow: true, spd: 2 }); sfx.hit(); shake = Math.max(shake, 3); }
+    ballProj({ bush, ox: u.gx, oy: u.gy, tx: t.gx, ty: t.gy, dur: .14 + Math.hypot(t.gx - u.gx, t.gy - u.gy) * .05, h0: 1.05, h1: .45, size: .26, hit: () => {
+      if (t.alive) { damage(t, u.atk, u, 'big'); vfx({ kind: 'star', gx: t.gx, gy: t.gy, h: .5, color: sc, r: .9, dur: .3 }); burstAt(t.gx, t.gy, .5, dust, 12, { glow: true, spd: 2 }); sfx.hit(); shake = Math.max(shake, 3); }
       if (L >= 2) {   // rebote hacia los que estén detrás en la misma línea
         const behind = enemiesOf(u).filter(v => v !== t && (dc ? v.r === t.r && Math.sign(v.c - t.c) === dc : v.c === t.c && Math.sign(v.r - t.r) === dr)).sort((a, b) => Math.abs(a.c - t.c) + Math.abs(a.r - t.r) - Math.abs(b.c - t.c) - Math.abs(b.r - t.r));
         let from = t, delay = 0;
         for (const v of behind) {
           const f = from; delay += .12;
-          schedule(delay, () => ballProj({ ox: f.gx, oy: f.gy, tx: v.gx, ty: v.gy, dur: .16, h0: .45, h1: .45, arc: .35, size: .22, hit: () => { if (v.alive) { damage(v, u.atk * .7, u); burstAt(v.gx, v.gy, .5, '#ffcf6a', 8, { glow: true, spd: 1.6 }); sfx.hit(); } } }));
+          schedule(delay, () => ballProj({ bush, ox: f.gx, oy: f.gy, tx: v.gx, ty: v.gy, dur: .16, h0: .45, h1: .45, arc: .35, size: .22, hit: () => { if (v.alive) { damage(v, u.atk * .7, u); burstAt(v.gx, v.gy, .5, dust, 8, { glow: true, spd: 1.6 }); sfx.hit(); } } }));
           from = v;
         }
       }
@@ -4507,9 +4521,10 @@ function serveBalls(u) {   // saque bombeado al rival (o a los 3 rivales) más a
   floatText(u, '¡Saque bombeado!', 'sup'); u.rig.play('super'); u.rig.hideFeet && u.rig.hideFeet(.9); sfx.shoot();
   tg.forEach((v, i) => schedule(.28 + i * .12, () => {
     if (!u.alive) return;
-    const c = v.c, r = v.r;
-    ballProj({ ox: u.gx, oy: u.gy, tx: () => v.gx, ty: () => v.gy, dur: AYEW_SERVE.dur, h0: 1, h1: .3, arc: 1.6, size: .3, hit: () => {
-      vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: .9, color: '255,190,90', dur: .35 }); burstAt(v.gx, v.gy, .2, '#ffcf6a', 14, { spd: 2.2, up: 1.8, glow: true }); sfx.boom();
+    const c = v.c, r = v.r, bush = skinId(u) === 'remate';
+    ballProj({ bush, ox: u.gx, oy: u.gy, tx: () => v.gx, ty: () => v.gy, dur: AYEW_SERVE.dur, h0: 1, h1: .3, arc: 1.6, size: .3, hit: () => {
+      vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: .9, color: bush ? '214,170,110' : '255,190,90', dur: .35 }); burstAt(v.gx, v.gy, .2, bush ? '#d2a86c' : '#ffcf6a', 14, { spd: 2.2, up: 1.8, glow: true }); sfx.boom();
+      if (bush) for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; burstAt(v.gx + Math.cos(a) * .25, v.gy + Math.sin(a) * .18, .05, i % 3 ? '#c9a06a' : '#8a5a2c', 2, { spd: 2.2, up: .6, g: 1, life: .8, size: .13 }); }   // nube de polvo
       if (v.alive) { damage(v, dmg, u, 'big'); shake = Math.max(shake, 5); }   // siempre acierta
     } });
   }));
@@ -4523,16 +4538,17 @@ function orionRocks(u, t) {
     if (i === 0) sfx.shoot();
     const ox = u.gx, oy = u.gy, tx = t.gx, ty = t.gy, len = Math.hypot(tx - ox, ty - oy) || 1, side = (i % 2 ? 1 : -1) * .22;
     const px = -(ty - oy) / len * side, py = (tx - ox) / len * side, dur = .1 + len * .07;
-    const mesh = createProp('orion_roca', .19); B3.scene.add(mesh); const spin = [rand(8, 16), rand(6, 12)];
-    sim.proj.push({ free: true, kind: 'rock', mesh, color: '#6b4a8a', size: .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .6, p: 0,
+    const lava = skinId(u) === 'lava', red = i % 2 === 0;
+    const mesh = createProp(lava ? (red ? 'sk_orion_roca_roja' : 'sk_orion_roca_cafe') : 'orion_roca', lava ? .21 : .19); B3.scene.add(mesh); const spin = [rand(8, 16), rand(6, 12)];
+    sim.proj.push({ free: true, kind: 'rock', mesh, color: lava ? (red ? '#ff5a14' : '#a8581e') : '#6b4a8a', size: lava ? .07 : .05, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .6, p: 0,
       upd(p, dt) {
         p.p += dt / dur; const k = Math.min(1, p.p), w = 1 - k;
         p.x = ox + (tx - ox) * k + px * w; p.y = oy + (ty - oy) * k + py * w; p.h = .6 + Math.sin(Math.PI * k) * .15 - k * .15;
         mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.set(p.p * spin[0], p.p * spin[1], 0);
         if (p.p >= 1) {
           p.done = true; dropMesh(p);
-          if (t.alive && Math.hypot(t.gx - tx, t.gy - ty) < .7) { damage(t, u.atk, u); charge(u); burstAt(t.gx, t.gy, .5, '#b78cff', 4, { glow: true, spd: 1.4 }); if (i % 2 === 0) sfx.hit(); }
-          else burstAt(tx, ty, .3, '#5a4470', 4, { spd: 1.2, up: 1 });
+          if (t.alive && Math.hypot(t.gx - tx, t.gy - ty) < .7) { damage(t, u.atk, u); charge(u); burstAt(t.gx, t.gy, .5, lava ? (red ? '#ff6a1a' : '#ffb04a') : '#b78cff', lava ? 7 : 4, { glow: true, spd: 1.4 }); if (i % 2 === 0) sfx.hit(); }
+          else burstAt(tx, ty, .3, lava ? '#6a2a10' : '#5a4470', 4, { spd: 1.2, up: 1 });
         }
       } });
   });
@@ -4545,21 +4561,23 @@ function orionDart(u, t, { A, L, P }) {
   schedule(.3, () => {
     if (!u.alive) return; sfx.shoot();
     const ox = u.gx, oy = u.gy, tx = ox + dc * 5, ty = oy + dr * 5, dur = .45, hit = new Set();
-    const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: 0xc58bff }), mat2 = new THREE.MeshBasicMaterial({ color: 0xf2dcff });
+    const lava = skinId(u) === 'lava', dc1 = lava ? '#ff5a14' : '#c58bff', dc3 = lava ? '255,110,30' : '197,139,255', dc4 = lava ? '#ffd27a' : '#e3c4ff';
+    const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: lava ? 0xd8300a : 0xc58bff }), mat2 = new THREE.MeshBasicMaterial({ color: lava ? 0xffc04a : 0xf2dcff });
     const body = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, .42, 8), mat), tip = new THREE.Mesh(new THREE.ConeGeometry(.06, .16, 10), mat2), fin = new THREE.Mesh(new THREE.ConeGeometry(.07, .1, 4), mat);
     tip.position.y = .29; fin.position.y = -.2; fin.rotation.x = Math.PI; g.add(body, tip, fin);
     g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dc, 0, -dr).normalize());
     g.userData.dispose = () => { [body, tip, fin].forEach(m => m.geometry.dispose()); mat.dispose(); mat2.dispose(); };
     B3.scene.add(g);
-    sim.proj.push({ free: true, kind: 'dart', mesh: g, color: '#c58bff', size: .06, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .6, p: 0,
+    sim.proj.push({ free: true, kind: 'dart', mesh: g, color: dc1, size: .06, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .6, p: 0,
       upd(p, dt) {
         p.p += dt / dur; const k = Math.min(1, p.p); p.x = ox + (tx - ox) * k; p.y = oy + (ty - oy) * k;
         g.position.set(p.x - 2.5, p.h, 4 - p.y);
-        if (RND() < .6) burstAt(p.x, p.y, .6, '#c58bff', 1, { glow: true, spd: .3, up: .3 });
+        if (RND() < .6) burstAt(p.x, p.y, .6, dc1, 1, { glow: true, spd: .3, up: .3 });
+        if (lava) burstAt(p.x, p.y, .55, vrand(0, 1) < .5 ? '#ff8a1a' : '#5a1a08', 1, { spd: .5, up: .8, life: .45 });
         for (const v of enemiesOf(u)) if (!hit.has(v) && Math.hypot(v.gx - p.x, v.gy - p.y) < .5) {
           hit.add(v); damage(v, A * 6, u, 'big');
           v.stun = Math.max(v.stun || 0, 1.5); v.stunKind = 'para'; floatText(v, '¡Paralizado!', 'sup');
-          vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: .8, color: '197,139,255', dur: .3 }); burstAt(v.gx, v.gy, .5, '#e3c4ff', 10, { glow: true, spd: 2 }); sfx.hit();
+          vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: .8, color: dc3, dur: .3 }); burstAt(v.gx, v.gy, .5, dc4, 10, { glow: true, spd: 2 }); sfx.hit();
         }
         if (p.p >= 1) { p.done = true; dropMesh(p); }
       } });
@@ -4741,13 +4759,18 @@ function attack(u, t) {
     if (u.type === 'cromwan') { sfx.slash(); schedule(.2, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,200,80', dur: .2 })); }
     if (u.type === 'bushi') { sfx.slash(); schedule(.15, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '93,255,176', dur: .24 })); }
     if (u.type === 'bolab' && u.level >= 2) { if (u.rig.tongueTo) schedule(.06, () => u.alive && u.rig.tongueTo(() => t.rig.root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .25, 0)))); else schedule(.1, () => u.alive && sim.beams.push({ ax: u.gx, ay: u.gy, bx: t.gx, by: t.gy, h: .42, color: '255,110,150', w: .16, t: 0, dur: .2 })); }
-    schedule(.19, () => { if (u.alive) { damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, HIT_COLOR[u.type] || '#ffffff', 6, { glow: true, spd: 1.2 }); } });
+    schedule(.19, () => { if (u.alive) { damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, skinId(u) === 'lava' && u.type === 'rogue' ? '#ff4628' : HIT_COLOR[u.type] || '#ffffff', 6, { glow: true, spd: 1.2 }); } });
   } else schedule(.17, () => {
     if (!u.alive) return;
     if (u.type === 'sombraT') { return schedule(.15, () => { if (!u.alive) return; sfx.shoot(); umbraBolt(u, t, .18, () => { if (t.alive) damage(t, u.atk, u); burstAt(t.gx, t.gy, .5, '#6a5cff', 6, { glow: true, spd: 1.2 }); }); }); }   // sale con el empujón de la animación de lanzar
     const P = PROJ[u.type] || { color: u.def.proj, size: .09, arc: .3 };
     if (P.kind === 'ball') { sfx.boom(); burstAt(u.gx, u.gy, .6, '#c8c8d8', 6, { spd: .8, up: .8, g: 0, life: .5 }); } else sfx.shoot();
     shoot(u, t, { ...P, onHit: () => { if (t.alive) charge(u); damage(t, u.atk, u); if (P.kind) burstAt(t.gx, t.gy, .5, P.color, 6, { glow: true, spd: 1.2 }); if (P.back && u.alive) shoot(t, u, { ...P, onHit() { } }); } });
+    if (skinId(u) === 'justiciera') {   // Pomona Justiciera: lanza su manzana de caramelo y salpica
+      const pr = sim.proj[sim.proj.length - 1], mesh = createProp('sk_pomona_manzana', .3); B3.scene.add(mesh); pr.mesh = mesh; pr.color = '#b86a24';
+      pr.mtick = (p, dt) => { mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.x -= dt * 7; mesh.rotation.z += dt * 3; if (vrand(0, 1) < .5) burstAt(p.x, p.y, p.h - .08, '#b87424', 1, { spd: .15, up: 0, g: 2, life: .4, size: .06 }); };
+      const hit = pr.onHit; pr.onHit = p => { hit(p); burstAt(p.tgx, p.tgy, .5, '#e02a3c', 9, { spd: 1.8, up: 1.6, size: .08 }); burstAt(p.tgx, p.tgy, .4, '#c8822c', 7, { spd: 1.2, up: .8, size: .09 }); };
+    }
   });
 }
 function aoe(source, c, r, rad, dmg) {
@@ -4759,7 +4782,7 @@ function doSuper(u, t, cp = null) {
   if (u.team === myTm()) missionEvent('super', 1); const __s = window.__supN || (window.__supN = {}); __s[cp ? cp.type : u.type] = (__s[cp ? cp.type : u.type] || 0) + 1;   // contador para el torneo
   const T = cp ? cp.type : u.type, L = cp ? cp.level : u.level, P = cp ? cp.pow : 1, A = (cp ? cp.atk : u.atk) * P, D = CHARS[T];
   floatText(u, (cp ? '¡Copia: ' : '¡') + D.abilName + '!', 'sup'); sfx.super(); shake = Math.max(shake, 4); u.rig.play('super');
-  if (T !== 'pomona') vfx({ kind: 'pillar', u, color: hexRgb(D.color), dur: .7 });
+  if (T !== 'pomona') vfx({ kind: 'pillar', u, color: hexRgb((unitSkin(u) || {}).fxc || D.color), dur: .7 });
   if (T === 'sevora') {   // Mordida radiante: brilla hasta el siguiente mordisco
     u.glow = true; u.rig.tint && u.rig.tint(.75, 1.55, .6); u.cd = Math.min(u.cd, .6);
     burstAt(u.gx, u.gy, .5, '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
@@ -4803,8 +4826,8 @@ function doSuper(u, t, cp = null) {
       for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) { const c = u.c + dc, r = u.r + dr; if ((dc || dr) && c >= 0 && c < COLS && r >= 0 && r < ROWS && !occ.has(key(c, r))) free.push({ c, r }); }
       free.sort((a, b) => Math.hypot(a.c - t.c, a.r - t.r) - Math.hypot(b.c - t.c, b.r - t.r));
       for (const s of free.slice(0, L >= 3 ? 2 : 1)) {
-        const d = createUnit('reno', u.team, s.c, s.r, L); d.summon = true; d.hp = d.maxHp; d.atk = Math.round(d.atk * P); d.cd = .3; d.root = 0; setOcc(d, s.c, s.r);   // P: copiado por Sevora, más fuerte
-        vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '93,255,184', dur: .8, s: .75 }); burstAt(d.gx, d.gy, .4, '#5dffb8', 20, { spd: 2.4, up: 2, glow: true });
+        const d = createUnit('reno', u.team, s.c, s.r, L, { tex: u.tex || null }); d.summon = true; d.hp = d.maxHp; d.atk = Math.round(d.atk * P); d.cd = .3; d.root = 0; setOcc(d, s.c, s.r);   // P: copiado por Sevora, más fuerte
+        const fr = skinId(u) === 'fatuo'; vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: fr ? '255,110,30' : '93,255,184', dur: .8, s: .75 }); burstAt(d.gx, d.gy, .4, fr ? '#ff6a1a' : '#5dffb8', 20, { spd: 2.4, up: 2, glow: true });
       }
       sfx.boom();
     });
@@ -4856,9 +4879,11 @@ function doSuper(u, t, cp = null) {
       if (!u.alive) return;
       const who = units.filter(v => v.alive && v.team === u.team && (v === u || L >= 3 || (L >= 2 && cheb(u, v) <= 1)));
       const ox = u.gx, oy = u.gy, SPD = 5.5, reach = Math.max(.75, ...who.map(v => Math.hypot(v.gx - ox, v.gy - oy) + .55));
-      vfx({ kind: 'healwave', gx: ox, gy: oy, r: reach, color: '255,205,90', dur: reach / SPD + .45 });
+      const west = skinId(u) === 'justiciera';
+      vfx({ kind: 'healwave', gx: ox, gy: oy, r: reach, color: west ? '190,112,52' : '255,205,90', dur: reach / SPD + .45, west });
+      if (west) for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; burstAt(ox + Math.cos(a) * .8, oy + Math.sin(a) * .8, .05, i % 2 ? '#8a5428' : '#d0934c', 2, { spd: 1.6, up: .7, g: 1, life: .9, size: .12 }); }   // polvareda del oeste
       u.root = 1; sfx.boom();
-      for (const v of who) schedule(Math.hypot(v.gx - ox, v.gy - oy) / SPD, () => { if (!v.alive) return; v.inv = P; burstAt(v.gx, v.gy, .5, '#ffe9a8', 12, { spd: 1.2, up: 1.8, glow: true }); });
+      for (const v of who) schedule(Math.hypot(v.gx - ox, v.gy - oy) / SPD, () => { if (!v.alive) return; v.inv = P; v.invW = west; burstAt(v.gx, v.gy, .5, west ? '#d8904a' : '#ffe9a8', 12, { spd: 1.2, up: 1.8, glow: true }); });
     });
   } else if (T === 'rogue') {
     const dr0 = t.r - u.r, dy = dr0 ? Math.sign(dr0) : 0, dx = dy ? 0 : Math.sign(t.c - u.c), tiles = [-1, 0, 1].map(k => ({ c: u.c + dx + (dy ? k : 0), r: u.r + dy + (dx ? k : 0) }));
@@ -4987,18 +5012,19 @@ function alyPortal(gx, gy, size = .62, life = .95) {
 function neluLotus(u, t) {
   schedule(.24, () => {
     if (!u.alive || !t.alive) return; sfx.shoot();
-    const ox = u.gx, oy = u.gy, dur = Math.max(.35, Math.hypot(t.gx - ox, t.gy - oy) / 4), mesh = createProp('nelu_loto', .3); B3.scene.add(mesh); const ph = RND() * 6;
+    const hot = skinId(u) === 'ardiente', ox = u.gx, oy = u.gy, dur = Math.max(.35, Math.hypot(t.gx - ox, t.gy - oy) / 4), mesh = createProp(hot ? 'sk_nelu_loto' : 'nelu_loto', .3); B3.scene.add(mesh); const ph = RND() * 6;
     sim.proj.push({ free: true, kind: 'loto', mesh, color: '#ff8fc8', size: .06, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .75, p: 0, quiet: true,
       upd(p, dt) {
         p.p += dt / dur; const k = Math.min(1, p.p);
         if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
         p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .75 - .25 * k + Math.sin(Math.PI * k) * .25 + Math.sin(sim.t * 7 + ph) * .04;   // flota
         mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y += dt * 2.5;
-        if (RND() < .35) burstAt(p.x, p.y, p.h, RND() < .5 ? '#ff8fc8' : '#ffe0f0', 1, { spd: .2, up: .2, life: .45, size: .06, g: -.4 });
+        if (RND() < .35) burstAt(p.x, p.y, p.h, RND() < .5 ? (hot ? '#ff4a14' : '#ff8fc8') : (hot ? '#ffb04a' : '#ffe0f0'), 1, { spd: .2, up: .2, life: .45, size: .06, g: -.4 });
+        if (hot) burstAt(p.x, p.y, p.h + .05, '#ffd060', vrand(0, 1) < .5 ? 1 : 0, { spd: .3, up: 1.2, g: -1, life: .5, size: .045, glow: true });   // chispas
         if (p.p < 1) return;
         p.done = true; dropMesh(p);
         if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
-        damage(t, u.atk, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#ff6fb5', 10, { glow: true, spd: 1.4 });
+        damage(t, u.atk, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, hot ? '#ff4214' : '#ff6fb5', 10, { glow: true, spd: 1.4 });
         const c = t.c, r = t.r;
         for (const [dc, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) neluPetal(u, c, r, dc, dr, true);
       } });
@@ -5006,17 +5032,17 @@ function neluLotus(u, t) {
 }
 function neluPetal(u, c, r, dc, dr, chain) {
   const k = u.atk / 75, dmg = 30 * k, heal = Math.round(30 * k), dur = .22 * Math.hypot(dc, dr);
-  const mesh = createProp('nelu_petalo', 3.6); mesh.rotation.y = Math.atan2(dc, -dr); B3.scene.add(mesh);   // pétalo del modelo, con la punta hacia donde vuela
+  const hot = skinId(u) === 'ardiente', mesh = createProp(hot ? 'sk_nelu_petalo' : 'nelu_petalo', 3.6); mesh.rotation.y = Math.atan2(dc, -dr); B3.scene.add(mesh);   // pétalo del modelo, con la punta hacia donde vuela
   sim.proj.push({ free: true, kind: 'petal', mesh, color: '#ffb0d8', size: .04, x: c + .5, y: r + .5, h: .5, p: 0, quiet: true,
     upd(p, dt) {
       p.p += dt / dur; const q = Math.min(1, p.p);
       p.x = c + .5 + dc * q; p.y = r + .5 + dr * q; p.h = .5;   // recto, como una flecha
       mesh.position.set(p.x - 2.5, p.h, 4 - p.y);
-      if (RND() < .5) burstAt(p.x - dc * .15, p.y - dr * .15, p.h, '#ffd0e8', 1, { spd: .1, up: .1, life: .25, size: .04, g: 0 });
+      if (RND() < .5) burstAt(p.x - dc * .15, p.y - dr * .15, p.h, hot ? '#ff8a2a' : '#ffd0e8', 1, { spd: .1, up: .1, life: .25, size: .04, g: 0 });
       if (p.p < 1) return;
       p.done = true; dropMesh(p);
       const v = units.find(w => w.alive && w.c === c + dc && w.r === r + dr);
-      burstAt(c + dc + .5, r + dr + .5, .4, '#ffb0d8', 5, { spd: .8, up: .8, g: -.5 });
+      burstAt(c + dc + .5, r + dr + .5, .4, hot ? '#ff6a1a' : '#ffb0d8', 5, { spd: .8, up: .8, g: -.5 });
       if (!v) return;
       if (v.team !== u.team) damage(v, dmg, u);
       else { const h = Math.min(v.maxHp - v.hp, heal); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); } burstAt(v.gx, v.gy, .5, '#9dffb0', 6, { glow: true, spd: .8, up: 2, g: -2 }); }
@@ -5040,13 +5066,14 @@ function neluGarden(u, L, A) {
   }
   for (const q of sq) {
     const cx = q.c + 1, cy = q.r + H / 2, SX = 2 / .175, sc = (a) => mesh.scale.set(a, a * .45, a * H / 2);   // el modelo mide 0,175: ocupa 2 casillas de ancho y H de largo
-    const mesh = createProp('nelu_loto', SX); mesh.position.set(cx - 2.5, .42, 4 - cy); sc(.01); B3.scene.add(mesh);
+    const hot = skinId(u) === 'ardiente', mesh = createProp(hot ? 'sk_nelu_loto' : 'nelu_loto', SX); mesh.position.set(cx - 2.5, .42, 4 - cy); sc(.01); B3.scene.add(mesh);
     const P = { free: true, kind: 'lotoXL', mesh, color: '#ff8fc8', size: .05, x: cx, y: cy, h: .3, tt: 0, quiet: true, boom: false,
       upd(p, dt) {
         p.tt += dt; if (!p.boom) sc(Math.min(1, p.tt / .12)); mesh.rotation.y = Math.sin(p.tt * 6) * .05;
         if (!p.boom && p.tt >= .2) {
           p.boom = true; sfx.boom(); shake = Math.max(shake, 3);
-          for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2; burstAt(cx + Math.cos(a) * .9, cy + Math.sin(a) * .45 * H, .3, i % 2 ? '#ff6fb5' : '#ffe0f0', 3, { spd: 1.8, up: 1.4, glow: true }); }
+          for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2; burstAt(cx + Math.cos(a) * .9, cy + Math.sin(a) * .45 * H, .3, i % 2 ? (hot ? '#ff3a0a' : '#ff6fb5') : (hot ? '#ffb04a' : '#ffe0f0'), 3, { spd: 1.8, up: 1.4, glow: true }); }
+          if (hot) { for (let i = 0; i < 14; i++) burstAt(cx + vrand(-.8, .8), cy + vrand(-.4, .4) * H, .1, i % 2 ? '#7a2a0a' : '#ff7a1a', 1, { spd: .6, up: 2.8, g: 3, life: .9, size: .09 }); }
           for (const v of units) {
             if (!v.alive || v.c < q.c || v.c > q.c + 1 || v.r < q.r || v.r > q.r + H - 1) continue;
             if (v.team !== u.team) damage(v, 100 * k, u, 'big');
@@ -5374,9 +5401,13 @@ function dirkVolley(u, t) {
 function dirkKnife(u, t, sp) {
   sfx.shoot();
   const ox = u.gx, oy = u.gy, len = Math.hypot(t.gx - ox, t.gy - oy) || 1, dur = .12 + len * .08, col = sp ? DIRK_FX[sp][1] : null;
-  const mesh = knifeMesh(col); B3.scene.add(mesh);
+  const bandit = skinId(u) === 'bandido';
+  let mesh;
+  if (bandit) { mesh = new THREE.Group(); const k = createProp('sk_dirk_cuchillo', .32); k.rotation.z = Math.PI; mesh.add(k); mesh.userData.dispose = () => k.userData.dispose(); }
+  else mesh = knifeMesh(col);
+  B3.scene.add(mesh);
   let lx = ox, ly = oy, lh = .85;
-  sim.proj.push({ free: true, kind: 'knife', mesh, color: col || '#e6e8f0', size: .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .85, p: 0, quiet: !sp,
+  sim.proj.push({ free: true, kind: 'knife', mesh, color: col || (bandit ? '#d8262e' : '#e6e8f0'), size: .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .85, p: 0, quiet: !sp,
     upd(p, dt) {
       p.p += dt / dur; const k = Math.min(1, p.p);
       if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
@@ -5392,6 +5423,7 @@ function dirkKnife(u, t, sp) {
 }
 function dirkHit(u, t, sp) {
   const A = u.atk, k = A / CHARS.dirk.atk;
+  if (skinId(u) === 'bandido') { burstAt(t.gx, t.gy, .55, '#d8262e', 6, { spd: 1.5, up: 1.4, size: .08 }); vfx({ kind: 'star', gx: t.gx, gy: t.gy, h: .55, color: '255,200,70', r: .45, dur: .22 }); }   // estrella de sheriff y pañuelo rojo
   if (!sp) { damage(t, A, u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#e6e8f0', 5, { glow: true, spd: 1.1 }); return; }
   const [txt, col] = DIRK_FX[sp];
   if (sp === 'bleed') { damage(t, A * 2, u, 'big'); floatText(t, txt, 'sup'); burstAt(t.gx, t.gy, .5, col, 14, { spd: 1.6, up: 1.2 }); sfx.hit(); return; }
@@ -5435,15 +5467,19 @@ function batiskoTorpedo(u, t) {
     if (!u.alive || !t.alive) return; sfx.shoot();
     const A = muzzleOf(u, t, .32), B = chestOf(t, .36), dur = Math.max(.22, (W3(u.gx, u.gy, .36).distanceTo(B) - .2) / 4.6)   /* la duración decide cuándo pega: solo con posiciones de la partida, nunca con huesos del modelo */, dir = B.clone().sub(A).normalize();
     burstAt(u.gx, u.gy, .35, '#bff4ff', 4, { spd: .8, up: .5, life: .3 });
-    const S = 'fx_torpedo'; let trail = 0; const pos = new THREE.Vector3();
+    const snow = skinId(u) === 'nieve', S = 'fx_torpedo'; let trail = 0; const pos = new THREE.Vector3();
+    const ball = snow ? snowBall() : null; if (ball) B3.scene.add(ball);
     // el torpedo va dentro de la burbuja; la burbuja es otra pieza que lo sigue
-    const bub = fx3('fx_burbuja', { dur: dur, tick(p, m, k) { if (!p.c) { m.material.color.set(0xc9f6ff); p.c = 1; } m.position.copy(pos); m.quaternion.copy(_camQ()); const w = 1 + Math.sin(p.t * 30) * .06; m.scale.set(.3 * w, .3 / w, .3); } });
+    const bub = fx3('fx_burbuja', { dur: dur, tick(p, m, k) { if (!p.c) { m.material.color.set(snow ? 0x7ccaff : 0xc9f6ff); p.c = 1; } m.position.copy(pos); m.quaternion.copy(_camQ()); const w = 1 + Math.sin(p.t * 30) * .06; m.scale.set(.3 * w, .3 / w, .3); } });
     fx3(S, { dur, tick(p, m, k, dt) {
       const e = k; pos.copy(A).lerp(B, e); pos.y += Math.sin(e * Math.PI) * .18;   // arco suave
       m.position.copy(pos); m.lookAt(B.x, pos.y, B.z); m.rotateZ(p.t * 14); m.scale.setScalar(.36);
-      trail += dt; while (trail > .028) { trail -= .028; batBubble(pos.clone().addScaledVector(dir, -.08), vrand(.025, .045), { dur: vrand(.35, .6) }); }
+      if (ball) { m.visible = false; ball.position.copy(pos); ball.rotation.set(p.t * 11, p.t * 7, 0); }
+      trail += dt; while (trail > .028) { trail -= .028; batBubble(pos.clone().addScaledVector(dir, -.08), vrand(.025, .045), { dur: vrand(.35, .6), col: snow ? 0x9fdcff : 0xbff4ff }); }
+      if (snow && vrand(0, 1) < .5) burstAt(pos.x + 2.5, 4 - pos.z, pos.y, '#ffffff', 1, { spd: .3, up: .2, g: .8, life: .5, size: .045 });
     }, end() {
-      bub.kill = true; batSplash(B, .8);
+      bub.kill = true; batSplash(B, .8, snow ? 0x9fdcff : 0xbff4ff);
+      if (ball) { B3.scene.remove(ball); ball.userData.dispose(); iceShards(B.x + 2.5, 4 - B.z, B.y, 5, .07); burstAt(B.x + 2.5, 4 - B.z, B.y, '#ffffff', 14, { spd: 1.8, up: 1.4, g: 3, size: .09 }); }
       if (!t.alive) return;
       damage(t, basicDmg(u), u); charge(u); sfx.hit();
       if (t.alive) addPressure(t, u, 1);
@@ -5461,7 +5497,7 @@ function presBubble(v, i) {
   v.presFx = v.presFx || []; const cap0 = presCap(v.presSrc);
   v.presFx[i] = fx3('fx_burbuja', { dur: 600, tick(p, m, k, dt) {
     if (!v.alive || (v.pres || 0) <= i || G.state !== 'fight') { p.kill = true; return; }
-    if (!p.c) { m.material.color.set(0x8fe8ff); p.c = 1; p.g = 0; }
+    if (!p.c) { m.material.color.set(skinId(v.presSrc) === 'nieve' ? 0x8ccfff : 0x8fe8ff); p.c = 1; p.g = 0; }
     p.g = Math.min(1, p.g + dt * 6); const cap = presCap(v.presSrc), an = sim.t * 3.2 + i * 6.283 / cap;
     m.position.copy(W3(v.gx + Math.cos(an) * .3, v.gy + Math.sin(an) * .3, .85 + Math.sin(sim.t * 5 + i) * .04)); m.quaternion.copy(_camQ());
     m.scale.setScalar(.13 * (1 - Math.pow(1 - p.g, 3)) * (1 + .08 * Math.sin(sim.t * 11 + i)));
@@ -5473,9 +5509,10 @@ function implode(v, src) {
   // las burbujas de presión se aplastan hacia el centro y todo revienta hacia dentro y luego hacia fuera
   for (let i = 0; i < 3; i++) { const an = i * 2.094, O = W3(v.gx + Math.cos(an) * .3, v.gy + Math.sin(an) * .3, .85);
     fx3('fx_burbuja', { dur: .14, tick(p, m, kk) { if (!p.c) { m.material.color.set(0x8fe8ff); p.c = 1; } m.position.copy(O).lerp(C, kk * kk); m.quaternion.copy(_camQ()); m.scale.setScalar(.09 * (1 - kk * .7)); } }); }
-  fx3('fx_onda', { add: true, dur: .16, tick(p, m, kk) { if (!p.c) { m.material.color.set(0x7fe6ff); p.c = 1; } m.position.copy(C); m.quaternion.copy(_camQ()); m.scale.setScalar(1.1 * (1 - kk) + .05); m.material.opacity = .4 + kk * .6; } });
+  fx3('fx_onda', { add: true, dur: .16, tick(p, m, kk) { if (!p.c) { m.material.color.set(skinId(src) === 'nieve' ? 0xa8d8ff : 0x7fe6ff); p.c = 1; } m.position.copy(C); m.quaternion.copy(_camQ()); m.scale.setScalar(1.1 * (1 - kk) + .05); m.material.opacity = .4 + kk * .6; } });
   schedule(.15, () => {
-    sfx.boom(); shake = Math.max(shake, 3); batSplash(C, 1.35, 0xd6f8ff);
+    sfx.boom(); shake = Math.max(shake, 3); const snow = skinId(src) === 'nieve'; batSplash(C, 1.35, snow ? 0xa6e0ff : 0xd6f8ff);
+    if (snow) { iceShards(v.gx, v.gy, .5, 9, .09); burstAt(v.gx, v.gy, .7, '#ffffff', 22, { spd: 2.4, up: 1.4, g: 2.5, size: .08 }); }
     fx3('fx_onda', { add: true, dur: .4, tick(p, m, kk) { if (!p.c) { m.material.color.set(0x4fd0ff); p.c = 1; } m.position.copy(W3(v.gx, v.gy, .04)); m.rotation.set(-Math.PI / 2, 0, 0); m.scale.setScalar(.3 + 1.5 * (1 - Math.pow(1 - kk, 2.5))); m.material.opacity = 1 - kk; } });
     fxDecal('fx_charco', v.gx, v.gy, .5, 1.2, { hold: .4 });
     if (!v.alive) return;
@@ -5502,16 +5539,47 @@ function batiskoFlood(u, L, A) {
   const lk = { c0: best[0], r0: best[1], N, team: u.team, src: u, k: A / CHARS.batisko.atk, t: 0, dur: 4.35, tickP: 0, dived: new Set() };
   (sim.lakes || (sim.lakes = [])).push(lk);
   const cx = lk.c0 + N / 2, cy = lk.r0 + N / 2;
-  schedule(.3, () => { sfx.boom(); shake = Math.max(shake, 4); batSplash(W3(cx, cy, .25), 2.2); });
-  fx3('fx_lago', { dur: lk.dur, tick(p, m, k) {
+  const snow = skinId(u) === 'nieve';
+  schedule(.3, () => { sfx.boom(); shake = Math.max(shake, 4); batSplash(W3(cx, cy, .25), 2.2, snow ? 0x9fdcff : 0xbff4ff); if (snow) { iceShards(cx, cy, .3, 14, .1); burstAt(cx, cy, 1, '#ffffff', 34, { spd: 3, up: .8, g: 1.5, life: 1.2, size: .05 }); } });
+  if (snow) iceLake(lk, cx, cy);
+  else fx3('fx_lago', { dur: lk.dur, tick(p, m, k) {
     const e = Math.min(1, p.t / .35), out = p.t > lk.dur - .4 ? (lk.dur - p.t) / .4 : 1;
     m.position.copy(W3(cx, cy, .025 + Math.sin(p.t * 2.2) * .004)); m.rotation.set(0, Math.sin(p.t * .7) * .015, 0);
     m.scale.set(N * (.55 + .45 * (1 - Math.pow(1 - e, 3))) * .98, 1 + Math.sin(p.t * 3) * .3, N * (.55 + .45 * (1 - Math.pow(1 - e, 3))) * .98);
     m.material.opacity = Math.max(0, out) * (.92 + .08 * Math.sin(p.t * 4));
     // ondas y burbujas que suben del fondo del lago
-    if (RND() < .25) { const x = lk.c0 + rand(.3, N - .3), y = lk.r0 + rand(.3, N - .3);
+    if (vrand(0, 1) < .25) { const x = lk.c0 + vrand(.3, N - .3), y = lk.r0 + vrand(.3, N - .3);
       fx3('fx_onda', { add: true, dur: .7, tick(q, mm, kk) { if (!q.c) { mm.material.color.set(0x9ff0ff); q.c = 1; } mm.position.copy(W3(x, y, .04)); mm.rotation.set(-Math.PI / 2, 0, 0); mm.scale.setScalar(.08 + .3 * kk); mm.material.opacity = (1 - kk) * .5 * Math.max(0, out); } }); }
-    if (RND() < .3) batBubble(W3(lk.c0 + rand(.3, N - .3), lk.r0 + rand(.3, N - .3), .05), rand(.03, .06), { vel: new THREE.Vector3(0, rand(.4, .8), 0) });
+    if (vrand(0, 1) < .3) batBubble(W3(lk.c0 + vrand(.3, N - .3), lk.r0 + vrand(.3, N - .3), .05), vrand(.03, .06), { vel: new THREE.Vector3(0, vrand(.4, .8), 0) });
+  } });
+}
+// Batisko de nieve: su bola de nieve y su lago helado (un cuadrado que tapa exactamente sus casillas)
+function snowBall() {
+  const g = new THREE.Group(), geo = new THREE.IcosahedronGeometry(.11, 1), mat = new THREE.MeshBasicMaterial({ color: 0xf4fbff }), mat2 = new THREE.MeshBasicMaterial({ color: 0xa9d8ff, wireframe: true });
+  const out = new THREE.Mesh(geo, mat2); out.scale.setScalar(1.04); g.add(new THREE.Mesh(geo, mat), out);
+  g.userData.dispose = () => { geo.dispose(); mat.dispose(); mat2.dispose(); }; return g;
+}
+let _lakeTex = null;
+function lakeTexture() {
+  if (_lakeTex) return _lakeTex;
+  const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), R = (a, b) => a + Math.random() * (b - a);
+  const g = x.createRadialGradient(S / 2, S / 2, 30, S / 2, S / 2, S * .7); g.addColorStop(0, '#1f7fd0'); g.addColorStop(.6, '#59b8ee'); g.addColorStop(1, '#bfe8ff'); x.fillStyle = g; x.fillRect(0, 0, S, S);
+  x.lineCap = 'round';
+  for (let i = 0; i < 16; i++) { let px = R(50, S - 50), py = R(50, S - 50), a = R(0, 6.28); x.strokeStyle = `rgba(235,250,255,${R(.45, .85)})`; x.lineWidth = R(1.5, 4); x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 4; k++) { a += R(-.8, .8); px += Math.cos(a) * R(18, 45); py += Math.sin(a) * R(18, 45); x.lineTo(px, py); } x.stroke(); }
+  x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 9; for (let i = 0; i < 5; i++) { const px = R(90, S - 90), py = R(90, S - 90); x.beginPath(); x.moveTo(px, py); x.lineTo(px + R(30, 80), py - R(20, 50)); x.stroke(); }
+  x.fillStyle = '#ffffff'; for (let i = 0; i <= 20; i++) { const t = i / 20 * S; for (const [px, py] of [[t, 0], [t, S], [0, t], [S, t]]) { x.beginPath(); x.arc(px, py, R(14, 30), 0, 6.29); x.fill(); } }   // borde de nieve
+  x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 3;
+  for (let i = 0; i < 14; i++) { const px = R(60, S - 60), py = R(60, S - 60), r = R(7, 14); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; x.beginPath(); x.moveTo(px - Math.cos(a) * r, py - Math.sin(a) * r); x.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r); x.stroke(); } }
+  _lakeTex = new THREE.CanvasTexture(c); _lakeTex.colorSpace = THREE.SRGBColorSpace; return _lakeTex;
+}
+function iceLake(lk, cx, cy) {
+  const geo = new THREE.PlaneGeometry(1, 1), mat = new THREE.MeshBasicMaterial({ map: lakeTexture(), transparent: true, depthWrite: false }), mesh = new THREE.Mesh(geo, mat);
+  geo.rotateX(-Math.PI / 2); mesh.position.copy(W3(cx, cy, .022)); mesh.userData.dispose = () => { geo.dispose(); mat.dispose(); }; B3.scene.add(mesh);
+  sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {
+    p.t += dt; const e = 1 - Math.pow(1 - Math.min(1, p.t / .35), 3), out = p.t > lk.dur - .4 ? Math.max(0, (lk.dur - p.t) / .4) : 1;
+    mesh.scale.setScalar(lk.N * (.55 + .45 * e)); mat.opacity = .93 * out;
+    if (vrand(0, 1) < dt * 14) burstAt(lk.c0 + vrand(.2, lk.N - .2), lk.r0 + vrand(.2, lk.N - .2), vrand(.6, 1.2), '#ffffff', 1, { spd: .15, up: 0, g: .9, life: 1, size: .045 });   // nieva sobre el lago
+    if (p.t >= lk.dur) { p.done = true; dropMesh(p); }
   } });
 }
 function inLake(lk, v) { return v.c >= lk.c0 && v.c < lk.c0 + lk.N && v.r >= lk.r0 && v.r < lk.r0 + lk.N; }
@@ -6229,9 +6297,11 @@ function barnyBats(u, w) {
 function baltorSkull(u, t) {
   schedule(.3, () => {
     if (!u.alive || !t.alive) return; sfx.shoot();
-    shoot(u, t, { kind: 'fskull', color: '#ff6a1a', size: .11, arc: .3, speed: 6, onHit: p => {
-      if (!t.alive) return; damage(t, basicDmg(u), u); charge(u); burstAt(t.gx, t.gy, .5, '#ff7a1a', 10, { glow: true, spd: 1.4, up: 1 });
-      const c = cellOf(t); (sim.embers || (sim.embers = [])).push({ c: c.c, r: c.r, t: 2, tick: .5, team: u.team, src: u, k: u.atk / CHARS.baltor.atk });
+    const ice = skinId(u) === 'nieve';
+    shoot(u, t, { kind: 'fskull', ice, color: ice ? '#2f9bff' : '#ff6a1a', size: .11, arc: .3, speed: 6, onHit: p => {
+      if (!t.alive) return; damage(t, basicDmg(u), u); charge(u); burstAt(t.gx, t.gy, .5, ice ? '#3fb4ff' : '#ff7a1a', 10, { glow: true, spd: 1.4, up: 1 });
+      if (ice) { burstAt(t.gx, t.gy, .6, '#d8f6ff', 6, { glow: true, spd: .6, up: 2.2, g: -2, life: .55 }); iceShards(t.gx, t.gy, .4, 4, .07); }
+      const c = cellOf(t); (sim.embers || (sim.embers = [])).push({ ice, c: c.c, r: c.r, t: 2, tick: .5, team: u.team, src: u, k: u.atk / CHARS.baltor.atk });
     } });
   });
 }
@@ -6243,14 +6313,15 @@ function baltorGate(u, L, A) {
     const sc = n * 1000 - d; if (sc > bn) { bn = sc; best = [c0, r0]; }
   }
   if (!best) return;
-  const k = A / CHARS.baltor.atk * (1 + .1 * (u.kingN || 0)), g = { c0: best[0], r0: best[1], N, team: u.team, src: u, k, t: 0, dur: 3.55, tick: .5, on: false };
+  const k = A / CHARS.baltor.atk * (1 + .1 * (u.kingN || 0)), g = { c0: best[0], r0: best[1], N, team: u.team, src: u, k, t: 0, dur: 3.55, tick: .5, on: false, ice: skinId(u) === 'nieve' };
   const cx = g.c0 + 1.5, cy = g.r0 + 1.5;
   schedule(.55, () => {
     if (!u.alive) return; g.on = true; (sim.gates || (sim.gates = [])).push(g); sfx.boom(); shake = Math.max(shake, 6);
-    for (const v of enemiesOf(u)) if (v.alive && inGate(g, v)) { damage(v, 80 * k, u, 'big'); burstAt(v.gx, v.gy, .5, '#ff3a10', 16, { glow: true, spd: 2.2, up: 2 }); }
-    for (let i = 0; i < 26; i++) burstAt(g.c0 + rand(.1, 2.9), g.r0 + rand(.1, 2.9), .1, pick(['#ff3a10', '#ff8a1a', '#ffd23a']), 2, { glow: true, spd: 1.6, up: 2.6 });
+    for (const v of enemiesOf(u)) if (v.alive && inGate(g, v)) { damage(v, 80 * k, u, 'big'); burstAt(v.gx, v.gy, .5, g.ice ? '#1f6aff' : '#ff3a10', 16, { glow: true, spd: 2.2, up: 2 }); }
+    if (g.ice) for (let i = 0; i < 9; i++) { const x = g.c0 + .5 + i % 3, y = g.r0 + .5 + (i / 3 | 0); fxDecal('fx_suelo_hielo', x, y, 1.15, g.dur, { hold: .85, y: .05 }); iceSpike(x + vrand(-.3, .3), y + vrand(-.3, .3), vrand(.45, .8), 1, vrand(0, .2)); }   // grieta helada
+    for (let i = 0; i < 26; i++) burstAt(g.c0 + rand(.1, 2.9), g.r0 + rand(.1, 2.9), .1, pick(g.ice ? ['#1f6aff', '#3fc0ff', '#d8fbff'] : ['#ff3a10', '#ff8a1a', '#ffd23a']), 2, { glow: true, spd: 1.6, up: 2.6 });
     fx3('fx_lago', { dur: g.dur, tick(p, m, kk) {
-      if (!p.c) { m.material.color.set(0xff3a0a); p.c = 1; }
+      if (!p.c) { m.material.color.set(g.ice ? 0x3a9cff : 0xff3a0a); p.c = 1; }
       const e = Math.min(1, p.t / .3), out = p.t > g.dur - .4 ? (g.dur - p.t) / .4 : 1;
       m.position.copy(W3(cx, cy, .03)); m.scale.set(N * (.4 + .6 * e) * .98, 1, N * (.4 + .6 * e) * .98); m.material.opacity = Math.max(0, out) * (.85 + .15 * Math.sin(p.t * 9));
     } });
@@ -6259,11 +6330,11 @@ function baltorGate(u, L, A) {
 function inGate(g, v) { return v.c >= g.c0 && v.c < g.c0 + g.N && v.r >= g.r0 && v.r < g.r0 + g.N; }
 function baltorTick(dt) {
   if (sim.embers) { for (const e of sim.embers) {
-      e.t -= dt; e.tick -= dt; if (RND() < dt * 10) burstAt(e.c + .5 + rand(-.25, .25), e.r + .5 + rand(-.25, .25), .05, pick(['#ff6a1a', '#ffb43a']), 1, { glow: true, spd: .3, up: 1.1, g: -1.5, life: .45 });
+      e.t -= dt; e.tick -= dt; if (RND() < dt * 10) burstAt(e.c + .5 + rand(-.25, .25), e.r + .5 + rand(-.25, .25), .05, pick(e.ice ? ['#2f8aff', '#8fe4ff'] : ['#ff6a1a', '#ffb43a']), 1, { glow: true, spd: .3, up: 1.1, g: -1.5, life: .45 });
       if (e.tick <= 1e-6) { e.tick += .5; for (const v of units) if (v.alive && v.team !== e.team && !v.ingr && cellOf(v).c === e.c && cellOf(v).r === e.r) damage(v, 5 * e.k, e.src); }
     } sim.embers = sim.embers.filter(e => e.t > 0); }
   if (sim.gates) { for (const g of sim.gates) {
-      g.t += dt; g.tick -= dt; if (RND() < dt * 22) burstAt(g.c0 + rand(.1, 2.9), g.r0 + rand(.1, 2.9), .05, pick(['#ff3a10', '#ff8a1a', '#ffd23a']), 1, { glow: true, spd: .4, up: 1.8, g: -1.5, life: .55 });
+      g.t += dt; g.tick -= dt; if (RND() < dt * 22) burstAt(g.c0 + rand(.1, 2.9), g.r0 + rand(.1, 2.9), .05, pick(g.ice ? ['#1f6aff', '#3fc0ff', '#d8fbff'] : ['#ff3a10', '#ff8a1a', '#ffd23a']), 1, { glow: true, spd: .4, up: 1.8, g: -1.5, life: .55 });
       for (const v of units) if (v.alive && v.team !== g.team && inGate(g, v)) v.slow = Math.max(v.slow || 0, .4);
       if (g.tick <= 1e-6) { g.tick += .5; for (const v of units) if (v.alive && v.team !== g.team && !v.ingr && inGate(g, v)) damage(v, 7.5 * g.k, g.src); }
     } sim.gates = sim.gates.filter(g => g.t < g.dur); }
@@ -6277,9 +6348,9 @@ function baltorBearers(u) {   // ★2: los 4 porteadores sueltan el trono y sale
     let s = null; const want = { c: u.c + dc, r: u.r + dr };
     const cands = []; for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!occ.has(key(c, r))) cands.push({ c, r });
     cands.sort((a, b) => Math.hypot(a.c - want.c, a.r - want.r) - Math.hypot(b.c - want.c, b.r - want.r)); s = cands[0]; if (!s) continue;
-    const d = createUnit('esqueleto', u.team, s.c, s.r, u.level); d.summon = true; d.hp = d.maxHp; d.atk = Math.round(d.atk * P); d.cd = .5; d.root = 0; setOcc(d, s.c, s.r);
+    const d = createUnit('esqueleto', u.team, s.c, s.r, u.level, { tex: u.tex || null }); d.summon = true; d.hp = d.maxHp; d.atk = Math.round(d.atk * P); d.cd = .5; d.root = 0; setOcc(d, s.c, s.r);
     d.gx = u.gx + dc * .3; d.gy = u.gy + dr * .3; d.move = { fc: s.c, fr: s.r, c: s.c, r: s.r, t: 0, dur: .35 };   // sale de su esquina del trono
-    burstAt(d.gx, d.gy, .3, '#e8dcc8', 10, { spd: 1.6, up: 1.4 }); burstAt(d.gx, d.gy, .3, '#ff5a1a', 6, { glow: true, spd: 1.2, up: 1.4 });
+    burstAt(d.gx, d.gy, .3, '#e8dcc8', 10, { spd: 1.6, up: 1.4 }); burstAt(d.gx, d.gy, .3, skinId(u) === 'nieve' ? '#2f9bff' : '#ff5a1a', 6, { glow: true, spd: 1.2, up: 1.4 });
   }
 }
 /* SOLDADOS DE LAS NIEVES (Yuki y Cryo). Sin pasivas: solo básico y súper.
@@ -6798,8 +6869,8 @@ function istianUpdate(u, dt) {
 }
 function istBall(u, t, A, fire, hoop = null) {
   sfx.shoot();
-  const ox = u.gx, oy = u.gy, mesh = createProp('istian_balon', fire ? .3 : .24); B3.scene.add(mesh);
-  sim.proj.push({ free: true, kind: 'ball', mesh, hoop, color: fire ? '#ff7a1a' : '#ff4a3a', size: fire ? .09 : .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: 1, p: 0, quiet: !fire,
+  const elf = skinId(u) === 'elfo', ox = u.gx, oy = u.gy, mesh = createProp(elf ? 'sk_istian_balon' : 'istian_balon', fire ? .3 : .24); B3.scene.add(mesh);
+  sim.proj.push({ free: true, kind: 'ball', mesh, hoop, color: elf ? (fire ? '#ffffff' : '#3fd060') : fire ? '#ff7a1a' : '#ff4a3a', size: fire ? .09 : .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: 1, p: 0, quiet: !fire,
     upd(p, dt) {
       p.p += dt / IST_FLIGHT; const k = Math.min(1, p.p);
       if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
@@ -6808,19 +6879,32 @@ function istBall(u, t, A, fire, hoop = null) {
       p.h = fire ? (k < .75 ? .95 + 1.35 * kx + 2.2 * Math.sin(Math.PI * kx) : 2.3 - (k - .75) / .25 * 1.75) : .95 + Math.sin(Math.PI * k) * 2.6 - k * .45;
       if (p.hoop) p.hoop.position.set(p.tgx - 2.5, 1.75, 4 - p.tgy);   // la canasta sigue al rival
       mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.x -= dt * 9;
-      if (fire && RND() < .9) burstAt(p.x, p.y, p.h, RND() < .5 ? '#ffb02a' : '#ff4a1a', 2, { spd: .3, up: .4, life: .4, size: .09, g: 0, glow: true });
+      if (elf && !fire && vrand(0, 1) < .6) burstAt(p.x, p.y, p.h, vrand(0, 1) < .5 ? '#ffffff' : '#ff3a3a', 1, { spd: .2, up: .1, g: .8, life: .45, size: .05 });
+      if (fire && RND() < .9) burstAt(p.x, p.y, p.h, RND() < .5 ? (elf ? '#2fe060' : '#ffb02a') : (elf ? '#ff2a3a' : '#ff4a1a'), 2, { spd: .3, up: .4, life: .4, size: .09, g: 0, glow: true });
       if (p.p < 1) return;
       p.done = true; dropMesh(p);
       if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
-      if (fire) { damage(t, A, u, 'big'); burstAt(t.gx, t.gy, .6, '#ff8a2a', 22, { glow: true, spd: 2, up: 2 }); sfx.boom(); shake = Math.max(shake, 4); floatText(t, '¡Triple!', 'sup'); return; }
-      damage(t, A, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#ff6a3a', 6, { glow: true, spd: 1.2 });
+      if (fire) { damage(t, A, u, 'big'); burstAt(t.gx, t.gy, .6, elf ? '#2fe060' : '#ff8a2a', 22, { glow: true, spd: 2, up: 2 }); if (elf) { burstAt(t.gx, t.gy, .6, '#ff2a3a', 16, { glow: true, spd: 2.4, up: 2.4 }); burstAt(t.gx, t.gy, .9, '#ffffff', 26, { spd: 2.2, up: 1, g: 2, life: 1, size: .06 }); } sfx.boom(); shake = Math.max(shake, 4); floatText(t, '¡Triple!', 'sup'); return; }
+      damage(t, A, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, elf ? '#3fd060' : '#ff6a3a', 6, { glow: true, spd: 1.2 }); if (elf) burstAt(t.gx, t.gy, .5, '#ffffff', 6, { spd: 1.4, up: 1, size: .06 });
     } });
+}
+// Istian Elfo: tablero azul detrás del aro y luces de Navidad alrededor, parpadeando
+function xmasHoop(hoop) {
+  const own = [], M = c => { const m = new THREE.MeshBasicMaterial({ color: c }); own.push(m); return m; }, add = (geo, c, x, y, z) => { own.push(geo); const o = new THREE.Mesh(geo, M(c)); o.position.set(x, y, z); hoop.add(o); return o; };
+  add(new THREE.BoxGeometry(.95, .62, .04), 0x1e63d8, 0, .46, -.4);
+  for (const [w, h, x, y] of [[.95, .04, 0, .77], [.95, .04, 0, .15], [.04, .62, -.455, .46], [.04, .62, .455, .46], [.36, .035, 0, .53], [.36, .035, 0, .29], [.035, .27, -.165, .41], [.035, .27, .165, .41]]) add(new THREE.BoxGeometry(w, h, .02), 0xe8f4ff, x, y, -.37);
+  const cols = [0xff2a2a, 0xffd21e, 0x2fe060, 0x35b8ff], ball = new THREE.SphereGeometry(.038, 8, 6);
+  for (let i = 0; i < 16; i++) {
+    const a = i / 16 * Math.PI * 2, o = add(ball, cols[i % 4], Math.cos(a) * .36, .24, Math.sin(a) * .36), c = new THREE.Color(cols[i % 4]);
+    o.onBeforeRender = () => o.material.color.copy(c).multiplyScalar((Math.floor(performance.now() / 180) + i) % 3 ? 1 : .45);
+  }
+  const d0 = hoop.userData.dispose; hoop.userData.dispose = () => { d0 && d0(); own.forEach(x => x.dispose()); };
 }
 function istianSuper(u, A, L) {
   const t = istFar(u); if (!t) return;
   const dmg = L >= 3 ? Math.round(A * 76 / 44 * 4) : A * 3;   // ★1: x3 del básico · ★2: x3 (44) · ★3: x4 del básico de ★1 (304)
   u.rig.hideFeet && u.rig.hideFeet(.5);
-  schedule(.3, () => { if (!u.alive || !t.alive) return; const hoop = createProp('istian_canasta', .55); hoop.position.set(t.gx - 2.5, 1.75, 4 - t.gy); B3.scene.add(hoop); istBall(u, t, dmg, true, hoop); });
+  schedule(.3, () => { if (!u.alive || !t.alive) return; const hoop = createProp('istian_canasta', .55); if (skinId(u) === 'elfo') xmasHoop(hoop); hoop.position.set(t.gx - 2.5, 1.75, 4 - t.gy); B3.scene.add(hoop); istBall(u, t, dmg, true, hoop); });
 }
 function rixUpdate(u, dt) {
   const R = u.rx || (u.rx = { st: 'ready', t: 0, bone: null });
@@ -6921,8 +7005,8 @@ function die(t) {
   burstAt(t.gx, t.gy, .5, t.team === 'p' ? '#3d8bfd' : '#ff4d5e', 8, { spd: 2, up: 2, glow: true });
   sfx.die();
   if (!t.summon && G.state === 'fight') for (const j of units) if (j.type === 'jess' && j.alive && j.team === t.team) {
-    j.rage++; j.rig.tint && j.rig.tint(1.25, .8, 1.7); floatText(j, '¡Furia +' + Math.round(j.rage * (j.level >= 3 ? 15 : 10)) + '%!', 'sup');
-    burstAt(j.gx, j.gy, .5, '#c77dff', 18, { spd: 1.6, up: 2.4, glow: true });
+    j.rage++; const js = skinId(j) === 'serif'; j.rig.tint && (js ? j.rig.tint(1.6, 1.05, .7) : j.rig.tint(1.25, .8, 1.7)); floatText(j, '¡Furia +' + Math.round(j.rage * (j.level >= 3 ? 15 : 10)) + '%!', 'sup');
+    burstAt(j.gx, j.gy, .5, js ? '#ffa030' : '#c77dff', 18, { spd: 1.6, up: 2.4, glow: true });
   }
 }
 const FRENZY_AT = 20, FRENZY_SPEED = 2;   // a los 20 s de ronda: momento frenesí, todo va x2
@@ -7144,9 +7228,9 @@ function drawQuakes() {
   for (const q of sim.quakes) {
     q.t = sim.t - q.t0;
     const k = q.t / q.dur, pop = Math.min(1, q.t / .08), a = Math.min(1, (1 - k) / .35);
-    if (!IMG.quake || a <= 0) continue;
+    const qi = q.ice ? IMG.quakeIce : IMG.quake; if (!qi || a <= 0) continue;
     const [x, y] = gridToScreen(q.gx, q.gy), tw = tileW(q.gy), w = tw * 3.15 * (.85 + .15 * pop) * (q.big ? 1.08 : 1), h = w * .62;
-    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y + Math.sin(q.t * 70) * (1 - k) * 2); ctx.drawImage(IMG.quake, -w / 2, -h / 2, w, h); ctx.restore();
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y + Math.sin(q.t * 70) * (1 - k) * 2); ctx.drawImage(qi, -w / 2, -h / 2, w, h); ctx.restore();
   }
   sim.quakes = sim.quakes.filter(q => q.t < q.dur);
 }
@@ -7250,6 +7334,7 @@ function drawBoard() {
   }
 }
 function updateUnitVisual(u, dt) {
+  if (u.rig.tumble && u.rig.feet) { const f = u.rig.feet; f.parent.getWorldQuaternion(_tmpQ); f.quaternion.copy(_tmpQ.invert()).multiply(B3.camera.quaternion); }
   if (u.ghost) greyRig(u);   // sombra de Blob: gris (se repite: el modelo puede cargar después)
   if (u.type === 'artur' && u.alive && G.screen === 'battle' && G.state === 'fight' && RND() < dt * 16)   // ARTUR flota sobre una nube de humo azulado que se mueve sin parar
     burstAt(u.gx + rand(-.22, .22), u.gy + rand(-.12, .12), rand(.02, .12), pick(['#b9cfe8', '#8fb0d8', '#dce8f6', '#6f9ad0']), 1, { spd: .22, up: .18, g: -.25, life: rand(.7, 1.1), size: rand(.09, .15) });
@@ -7331,7 +7416,7 @@ function drawShields(time) {
     const r = (u.sy - u.top) * .62, cy = u.sy - r * .75;
     fx.save(); fx.globalCompositeOperation = 'lighter'; fx.globalAlpha = .3 + Math.sin(time * 6) * .07;
     const g = fx.createRadialGradient(u.sx, cy, r * .3, u.sx, cy, r);
-    const sc = u.domeT > 0 ? '255,205,90' : u.type === 'rogue' ? '70,230,210' : '255,150,50';
+    const sc = u.domeT > 0 ? '255,205,90' : u.type === 'rogue' ? (skinId(u) === 'lava' ? '255,70,40' : '70,230,210') : '255,150,50';
     g.addColorStop(0, `rgba(${sc},0)`); g.addColorStop(.8, `rgba(${sc},.65)`); g.addColorStop(1, `rgba(${sc},0)`);
     fx.fillStyle = g; fx.beginPath(); fx.arc(u.sx, cy, r, 0, Math.PI * 2); fx.fill(); fx.restore();
   }
@@ -7410,6 +7495,7 @@ for (const id of ['#gl', '#hGL']) { const c = $(id); if (!c) continue; let tm = 
   c.addEventListener('webglcontextrestored', () => { lost = false; clearTimeout(tm); }); }
 
 load('assets/jaspe_terremoto.webp').then(i => { IMG.quake = i; }).catch(() => {});
+  load('assets/jaspe_terremoto_hielo.webp').then(i => { IMG.quakeIce = i; }).catch(() => {});
 // escenarios: en PC solo la imagen (fuera, transparente); en el móvil la versión con los bordes rellenos (como antes)
 for (const k of [2, 3, 4]) { load(`assets/tablero${k}.webp`).then(i => { IMG['board' + k] = i; }).catch(() => {}); load(`assets/tablero${k}m.webp`).then(i => { IMG['board' + k + 'm'] = i; }).catch(() => {}); }
 load(BOARD.src).then(i => {

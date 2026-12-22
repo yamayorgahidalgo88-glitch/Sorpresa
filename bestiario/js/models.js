@@ -928,6 +928,7 @@ const GLB = {
   jess: { h: 1.26, style: 'biped', dur: { attack: 0.5, super: 0.85 } },
   sevora: { h: 1.3, style: 'biped', dur: { attack: 0.55, super: 0.85 } },
   reno: { h: 0.95, style: 'cart', ghost: true, file: 'wyrex_ciervo', dur: { attack: 0.3, super: 0.5 } },
+  reno_lava: { h: 0.95, style: 'cart', file: 'sk_wirex_reno', dur: { attack: 0.3, super: 0.5 } },   // skin Wyrex fuego fatuo: su ciervo de lava
 };
 const _glb = {}, _gltf = new GLTFLoader();
 // Carga robusta de .glb: sin caché del navegador (una copia a medias en la caché rompía los modelos en algún PC),
@@ -1010,12 +1011,34 @@ function grayTexture(tex) {   // sombras de Umbra: el mismo modelo en gris claro
   x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.flipY = tex.flipY; t.colorSpace = tex.colorSpace; t.wrapS = tex.wrapS; t.wrapT = tex.wrapT; t.needsUpdate = true;
   _grayTex.set(tex, t); return t;
 }
+// skin de Báltor: gorro de elfo en la cabeza de cada esqueleto
+function elfHat(sc) {
+  const bone = sc.getObjectByName('head'); if (!bone) return;
+  const hat = new THREE.Group(), M = c => new THREE.MeshBasicMaterial({ color: c });
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(.17, .34, 14), M(0x1f8f46)); cone.position.y = .15; cone.rotation.z = -.22;
+  const brim = new THREE.Mesh(new THREE.TorusGeometry(.155, .045, 8, 18), M(0xf4f6ff)); brim.rotation.x = Math.PI / 2;
+  const pom = new THREE.Mesh(new THREE.SphereGeometry(.05, 10, 8), M(0xffc93c)); pom.position.set(.075, .325, 0);
+  hat.add(cone, brim, pom); hat.position.set(0, .9, 0); sc.add(hat); sc.updateWorldMatrix(true, true); bone.attach(hat);
+}
+// skin Dirk bandido: 6 cuchillos, 3 en cada mano
+function handKnives(sc) {
+  sc.updateWorldMatrix(true, true);
+  for (const [name, side] of [['handL', 1], ['handR', -1]]) {
+    const bone = sc.getObjectByName(name); if (!bone) continue;
+    const g = new THREE.Group(); g.position.copy(sc.worldToLocal(bone.getWorldPosition(new THREE.Vector3())));
+    for (let i = -1; i <= 1; i++) {   // en abanico, con la empuñadura en el puño y la hoja hacia abajo
+      const k = new THREE.Group(), blade = createProp('sk_dirk_cuchillo', .25); blade.position.y = -.075; k.add(blade);
+      k.rotation.set(-.35, 0, i * .5 + side * .15); k.position.set(i * .022, 0, .02); g.add(k);
+    }
+    sc.add(g); sc.updateWorldMatrix(true, true); bone.attach(g);
+  }
+}
 const _eyeTex = new Map();
-function eyeTexture(tex) {   // amarillo intenso → morado brillante
+function eyeTexture(tex, ice = false) {   // amarillo intenso → morado brillante (o azul hielo)
   if (_eyeTex.has(tex)) return _eyeTex.get(tex);
   const img = tex.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
   const x = c.getContext('2d'); x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
-  for (let i = 0; i < p.length; i += 4) { const r = p[i], g = p[i + 1], b = p[i + 2]; if (r > 170 && g > 150 && b < 120 && r - b > 90) { const k = (r + g) / 510; p[i] = 175 * k + 20; p[i + 1] = 55 * k; p[i + 2] = 255; } }
+  for (let i = 0; i < p.length; i += 4) { const r = p[i], g = p[i + 1], b = p[i + 2]; if (r > 170 && g > 150 && b < 120 && r - b > 90) { const k = (r + g) / 510; if (ice) { p[i] = 40 * k; p[i + 1] = 215 * k + 30; p[i + 2] = 255; } else { p[i] = 175 * k + 20; p[i + 1] = 55 * k; p[i + 2] = 255; } } }
   x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.flipY = tex.flipY; t.colorSpace = tex.colorSpace; t.wrapS = tex.wrapS; t.wrapT = tex.wrapT; t.needsUpdate = true;
   _eyeTex.set(tex, t); return t;
 }
@@ -1027,8 +1050,9 @@ function skinTexture(url, like) {
     if (like) { t.wrapS = like.wrapS; t.wrapT = like.wrapT; } res(t);
   }, undefined, rej)));
 }
-function createSkinned(type, skinTex = null) {
+function createSkinned(type, skinTex = null, extra = {}) {
   const skinFile = skinTex && skinTex.startsWith('glb:') ? skinTex.slice(4) : null; if (skinFile) skinTex = null;   // skin con modelo propio (mismo esqueleto y animaciones)
+  const ICE_EYES = skinFile === 'sk_jaspe';   // Jaspe navideño: en furia los ojos brillan azul hielo, no morado
   const cfg = SKIN[type], root = new THREE.Group(), all = new THREE.Group(); root.add(all);
   const mats = [], acts = {}, tintC = new THREE.Color(1, 1, 1); let mixer = null, plant = null, tongue = null, alt = null;
   const rig = {
@@ -1096,8 +1120,8 @@ function createSkinned(type, skinTex = null) {
       if (this.grip) updateGrip(this.grip, dt);
       if (this.jug) updateJuggle(this.jug, dt);
       if (this.feet) {
-        if (this.feetT > 0) this.feetT -= dt; this.feet.visible = !(this.feetT > 0);
-        if (this.feetBone) { this.feetBone.updateWorldMatrix(true, false); this.feet.position.copy(all.worldToLocal(this.feetBone.localToWorld(this.feetLocal.clone()))); this.feet.position.y += Math.sin(performance.now() / 260) * .012; this.feet.rotation.y += dt * 1.2; }
+        if (this.feetT > 0) this.feetT -= dt; this.feet.visible = !(this.feetT > 0) && !(this.tumble && !this.inGame);
+        if (this.feetBone) { this.feetBone.updateWorldMatrix(true, false); this.feet.position.copy(all.worldToLocal(this.feetBone.localToWorld(this.feetLocal.clone()))); this.feet.position.y += Math.sin(performance.now() / 260) * .012; if (!this.tumble) this.feet.rotation.y += dt * 1.2; }
       }
       if (this.car && this.car.mixer) {
         const C = this.car; C.mixer.update(dt); C.t += dt;
@@ -1115,7 +1139,7 @@ function createSkinned(type, skinTex = null) {
     const sc = cloneSkinned(g.scene);
     sc.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map, side: cfg.double ? THREE.DoubleSide : THREE.FrontSide }); mats.push(ob.material); ob.castShadow = true; ob.frustumCulled = false;   // double: sin huecos si la malla tiene caras giradas
       if (cfg.gray && ob.material.map) ob.material.map = grayTexture(ob.material.map);
-      if (cfg.eyes && ob.material.map) { const mt = ob.material; mt.userData.baseMap = mt.map; mt.userData.eyeMap = eyeTexture(mt.map); } } });
+      if (cfg.eyes && ob.material.map) { const mt = ob.material; mt.userData.baseMap = mt.map; mt.userData.eyeMap = eyeTexture(mt.map, ICE_EYES); } } });
     sc.scale.setScalar(cfg.h); all.add(sc); rig.mainSc = sc;
     if (cfg.prop) rig.propBone = sc.getObjectByName(cfg.prop) || null;
     if (cfg.bearers) rig.bearB = cfg.bearers.bones.map(n => sc.getObjectByName(n)).filter(Boolean);   // objeto de la mano (bomba de Peipo, hueso de Rix)
@@ -1151,8 +1175,12 @@ function createSkinned(type, skinTex = null) {
       for (let i = 0; i < 5; i++) { pool.n.push(mk(J.file)); pool.o.push(mk(J.file + '_oro')); pool.d.push(mk(J.file + '_diamante')); }
       rig.jug = { pool, t: Math.random() * 3, h: cfg.h, st: { n: 3, have: 3, gold: 0, dia: false } };
     }
+    if (extra.elfo) elfHat(sc);
+    if (skinFile === 'sk_dirk') handKnives(sc);
     if (cfg.feet) {   // objeto suelto del modelo (el balón de Ayew, flotando sobre su mano izquierda: sigue a ese hueso)
-      const F = cfg.feet, f = createProp(F.file, F.size); f.position.set(...F.pos.map(v => v * cfg.h)); all.add(f); rig.feet = f;
+      // skin Remate limpio: su pelota es un arbusto del desierto (plano): solo se ve en partida y siempre de cara a la cámara
+      const F = skinFile === 'sk_ayew' ? { ...cfg.feet, file: 'sk_ayew_arbusto', size: cfg.feet.size * 1.05 } : cfg.feet, f = createProp(F.file, F.size); f.position.set(...F.pos.map(v => v * cfg.h)); all.add(f); rig.feet = f;
+      rig.tumble = skinFile === 'sk_ayew';
       const bone = F.bone && sc.getObjectByName(F.bone);
       if (bone) { sc.updateWorldMatrix(true, true); rig.feetBone = bone; rig.feetLocal = bone.worldToLocal(sc.localToWorld(new THREE.Vector3(...F.pos))); }
     }
@@ -1267,6 +1295,9 @@ function createSkinned(type, skinTex = null) {
   return rig;
 }
 export function createCharacter(type, skinTex = null) {
+  // invocaciones de una skin: ciervo de lava (Wyrex) y esqueletos con gorro de elfo (Báltor de las nieves)
+  if (type === 'reno' && skinTex === 'glb:sk_wirex') return createStatic('reno_lava');
+  if (type === 'esqueleto' && skinTex === 'glb:sk_baltor_nieve') return createSkinned(type, null, { elfo: true });
   if (SKIN[type]) return createSkinned(type, skinTex);
   if (GLB[type]) return createStatic(type);
   const bp = BP[type] || (BP[type] = BUILDERS[type]());
@@ -1353,6 +1384,7 @@ export function createProp(file, size, center = true) {
     .then(me => { mat.map = me.material.map; if (me.geometry.attributes.color) mat.vertexColors = true; mat.needsUpdate = true;   // colores en los vértices (cohetes de Fix)
       const mesh = new THREE.Mesh(me.geometry, mat); me.geometry.computeBoundingBox(); const c = me.geometry.boundingBox.getCenter(new THREE.Vector3()); if (center) mesh.position.copy(c).multiplyScalar(-size); mesh.scale.setScalar(size); g.add(mesh); })
     .catch(e => console.error('objeto', file, e));
+  g.userData.mat = mat;
   g.userData.dispose = () => mat.dispose();
   return g;
 }
