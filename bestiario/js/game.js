@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222v';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222v';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222v';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222w';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222w';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222w';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -377,6 +377,8 @@ let ac = null;
 const SET_KEY = 'bdb_ajustes_v1';
 const SET = Object.assign({ dmgNums: true, mute: false, master: 100, music: 100, battle: 100, chars: 100, ui: 100 },
   (() => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })());
+const pxRatio = () => SET.low ? 1 : Math.min(devicePixelRatio || 1, 2);
+window.__lowGfx = !!SET.low;   // gráficos bajos: sin sombras y a menos resolución (models.js lo lee)
 const applyCb = () => document.body.classList.toggle('cb', !!SET.cb);   // modo daltónico: paleta azul/naranja (rival con rayas), curación en celeste, derrota en violeta y más saturación
 applyCb();
 const saveSet = () => { try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) { } };
@@ -469,7 +471,7 @@ const tileW = gy => { const a = gridToScreen(0, gy), b = gridToScreen(COLS, gy);
 const B3 = {};
 function initBattle3D() {
   const renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(pxRatio());
   const scene = new THREE.Scene(); setupScene(renderer, scene);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(9, 12), new THREE.ShadowMaterial({ opacity: 0.34 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -620,7 +622,7 @@ const ST = {};
 let VW = null;
 function initStage() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.domElement.className = 'stage3d';
+  renderer.setPixelRatio(pxRatio()); renderer.domElement.className = 'stage3d';
   const scene = new THREE.Scene(); setupScene(renderer, scene);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.32 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
@@ -697,7 +699,7 @@ function show(screen) {
   if (screen === 'detail') stageMount(screen);
   if (screen === 'user' && VW && $('#pf3d')) stageMount('profile');
   if (battle) layout();
-  if (screen === 'home') { applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(() => openNews(), 900); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
+  if (screen === 'home') { if (!window.__rkb) { window.__rkb = 1; rkOnBoot(); } applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(() => openNews(), 900); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
 }
 let decksScroll = 0;
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
@@ -1454,6 +1456,7 @@ function setDevNormal(on) {
   location.reload();
 }
 function nameGate() {
+  const pl = $('#ngPass'); if (pl) pl.onclick = () => openPass_('login');
   devBoost(); renderDevBox();
   if (TUT_ON && (isDevAcc() || PROG.devNormal) && PROG.devTut !== 't1' && !PROG.stage) { PROG.tut = 'A'; PROG.devTut = 't1'; saveProg(); }   // cuentas de desarrollo: ver el tutorial una vez (5-12-2026)
   if (PROG.account) { if (PROG.stage) setTimeout(showStage, 300); else if (PROG.tut) setTimeout(tutStart, 900); return; }
@@ -1880,11 +1883,30 @@ async function setPush(on) {
   saveSet(); renderSettings();
 }
 /* ---------- CORREO: vincular la cuenta y entrar con el correo en otro dispositivo ---------- */
+function openPass_(mode) {
+  sfx.click(); if (mode === 'set' && !PROG.account) return lobbyWarn('Primero elige tu nombre');
+  const el = document.createElement('div'); el.className = 'overlay misbox passbox';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">${mode === 'set' ? 'Tu contraseña' : 'Entrar en mi cuenta'}</h2>${mode === 'set' ? `<p class="ngtxt">Apúntala: con ella y tu nombre (<b>${escH(PROG.account.name)}</b>) entras desde otro móvil.</p>` : '<input id="pwName" placeholder="Nombre de jugador" maxlength="14" autocomplete="username">'}<input id="pwPass" type="password" placeholder="Contraseña (mínimo 6)" maxlength="60" autocomplete="${mode === 'set' ? 'new-password' : 'current-password'}"><button class="btn green" id="pwOk">${mode === 'set' ? 'Guardar' : 'Entrar'}</button><p class="note snote" id="pwMsg"></p></div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); document.body.appendChild(el);
+  el.querySelector('#pwOk').onclick = async () => {
+    const pass = el.querySelector('#pwPass').value, m = el.querySelector('#pwMsg'); if (pass.length < 6) { m.textContent = 'Mínimo 6 caracteres'; return sfx.no(); }
+    m.textContent = 'Un momento…';
+    try {
+      if (mode === 'set') { await api('passSet', { pass }); PROG.hasPass = true; saveProg(); await api('cloudSave', { prog: PROG }); el.remove(); sfx.merge(); renderMailBox(); return lobbyWarn('¡Contraseña guardada!<small>Tu partida ya se guarda en la nube</small>'); }
+      const j = await api('passLogin', { name: el.querySelector('#pwName').value.trim(), pass, token: undefined });
+      const np = j.save || {}; np.account = { name: j.name, token: j.token, code: j.me.code }; np.name = j.name; np.hasPass = true; if (!j.save) np.tut = null;
+      localStorage.setItem(SAVE_KEY, JSON.stringify(np)); m.textContent = '¡Listo! Cargando tu partida…'; setTimeout(() => location.reload(), 600);
+    } catch (e) { m.textContent = e.message; sfx.no(); }
+  };
+}
 function renderMailBox() {
   const box = $('#mailBox'); if (!box) return;
   box.innerHTML = PROG.mail ? `<div class="setrow"><div class="stxt"><b>Correo vinculado</b><small>${PROG.mail} · tu partida se guarda en la nube. En otro móvil, entra con «Entrar con mi correo».</small></div></div>`
-    : `<div class="setrow"><div class="stxt"><b>Guardar en la nube</b><small>Vincula tu correo para no perder tu partida y poder jugar desde otro dispositivo.</small></div><button class="btn blue sbtn" id="mailLink">Vincular</button></div>`;
+    : `<div class="setrow hide"><div class="stxt"><b>Guardar en la nube</b><small>Vincula tu correo para no perder tu partida y poder jugar desde otro dispositivo.</small></div><button class="btn blue sbtn" id="mailLink">Vincular</button></div>`;
   const b = $('#mailLink'); if (b) b.onclick = () => { sfx.click(); if (!PROG.account) return lobbyWarn('Primero necesitas una cuenta'); openMail('link'); };
+  box.insertAdjacentHTML('beforeend', `<div class="setrow"><div class="stxt"><b>Contraseña</b><small>Ponla para entrar en tu cuenta desde otro móvil con tu nombre${PROG.hasPass ? ' · ya tienes una' : ''}</small></div><button class="btn blue sbtn" id="passSet">${PROG.hasPass ? 'Cambiar' : 'Crear'}</button></div>
+    <div class="setrow"><div class="stxt"><b>Ya tengo cuenta</b><small>Entra con tu nombre y contraseña</small></div><button class="btn blue sbtn" id="passIn">Entrar</button></div>`);
+  box.querySelector('#passSet').onclick = () => openPass_('set'); box.querySelector('#passIn').onclick = () => openPass_('login');
 }
 function openMail(mode) {
   document.querySelectorAll('.overlay.mailbox').forEach(x => x.remove());
@@ -1912,6 +1934,21 @@ function openMail(mode) {
   };
   step1(); document.body.appendChild(el);
 }
+const ERRLOG = [];
+function logErr(e) { ERRLOG.push(String(e && (e.stack || e.message) || e).slice(0, 300)); if (ERRLOG.length > 10) ERRLOG.shift(); }
+function openBugReport() {
+  sfx.click(); if (!PROG.account) return lobbyWarn('Necesitas una cuenta para enviar el aviso');
+  const el = document.createElement('div'); el.className = 'overlay misbox bugbox';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Reportar un bug</h2><p class="ngtxt">Cuenta qué ha pasado. Se envía junto con tu última partida.</p><textarea id="bugTx" maxlength="600" rows="4"></textarea><button class="btn green" id="bugSend">Enviar</button><p class="note snote" id="bugMsg"></p></div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); document.body.appendChild(el);
+  el.querySelector('#bugSend').onclick = async () => {
+    const text = el.querySelector('#bugTx').value.trim(), m = el.querySelector('#bugMsg'); if (!text) { m.textContent = 'Escribe qué ha pasado'; return; }
+    const v = (document.querySelector('script[src*="game.js"]') || {}).src || '', data = { text, v: v.split('v=')[1] || '', ua: navigator.userAgent, screen: innerWidth + 'x' + innerHeight, errors: ERRLOG, match: (PROG.hist || [])[0] || null };
+    if (JSON.stringify(data).length > 290000) data.match = null;
+    m.textContent = 'Enviando…';
+    try { await api('bugReport', { data }); sfx.merge(); el.remove(); lobbyWarn('¡Gracias!<small>Aviso enviado con tu última partida</small>'); } catch (e) { m.textContent = e.message; sfx.no(); }
+  };
+}
 function renderSettings() {
   renderDiag(); renderDevBox(); renderMailBox();
   renderInstall();
@@ -1921,6 +1958,9 @@ function renderSettings() {
   ps.onclick = () => { sfx.click(); setPush(!SET.push); };
   const lb = $('#langBtn'); lb.textContent = window.LANG === 'en' ? 'Español' : 'English';
   lb.onclick = () => { SET.lang = window.LANG === 'en' ? 'es' : 'en'; saveSet(); sfx.click(); location.reload(); };
+  const lw = $('#lowSw'); lw.classList.toggle('on', !!SET.low); lw.setAttribute('aria-checked', !!SET.low);
+  lw.onclick = () => { SET.low = !SET.low; saveSet(); sfx.click(); location.reload(); };
+  $('#bugBtn').onclick = openBugReport;
   const ds = $('#dmgSw'); ds.classList.toggle('on', SET.dmgNums !== false); ds.setAttribute('aria-checked', SET.dmgNums !== false);
   ds.onclick = () => { SET.dmgNums = SET.dmgNums === false; saveSet(); sfx.click(); renderSettings(); };
   $('#sndBox').innerHTML = `<div class="setrow mute"><div class="stxt"><b>Silenciar todo</b><small>Apaga todos los sonidos del juego</small></div>
@@ -2052,7 +2092,7 @@ function resetHomeFx() {
 }
 function initHome() {
   const gl = $('#hGL'); let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true }); } catch (e) { gfxFail(); throw e; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(pxRatio());
   const scene = new THREE.Scene(); setupScene(renderer, scene, { shadows: false });
   const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -2000, 2000); camera.position.z = 1000;
   const _f = Array.from({ length: 0 }, () => ({ x: RND() * HIMG.w, y: 180 + RND() * 1150, p: RND() * 7, s: .4 + RND() * .8, r: 2 + RND() * 2.5 }));
@@ -2681,12 +2721,14 @@ function netWire(conn) {
   NET.conn = conn;
   conn.on('data', m => {
     if (!m || typeof m !== 'object') return;
-    if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); NET.oppShield = m.shield || null; if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan, shield: PROG.clubShield || null }); const ak = randArena(); netSend({ t: 'start', arena: ak, rule: NET.rule || '' }); friendlyStart(ak, NET.rule); } }
+    if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); NET.oppShield = m.shield || null; NET.oppDeck = Array.isArray(m.deck) ? m.deck.slice(0, 6).filter(x => Array.isArray(x) && CHARS[x[0]]).map(x => [x[0], Math.max(1, +x[1] || 1)]) : null; if (NET.host) { netSend({ t: 'hello', name: PROG.name || 'Anfitrión', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, deck: myDeckInfo(), mastery: myProfile().mastery, clan: myProfile().clan, shield: PROG.clubShield || null }); const ak = randArena(); netSend({ t: 'start', arena: ak, rule: NET.rule || '' }); friendlyStart(ak, NET.rule); } }
     else if (m.t === 'start') friendlyStart(m.arena, m.rule);
     else if (m.t === 'ready') { NET.opp = m; pvpTry(); }
     else if (m.t === 'cancel') { if (NET.opp && NET.opp.round === m.round && !(NET.my && NET.my.round === m.round) && G.state === 'plan') { NET.opp = null; hint('Tu rival ha cancelado, espera a que vuelva a dar a Luchar'); netSend({ t: 'cancelok' }); } else if (!NET.my && !NET.opp && G.state === 'plan') netSend({ t: 'cancelok' }); else netSend({ t: 'cancelno' }); }
     else if (m.t === 'cancelok') { if (NET.cancelling && G.state === 'waiting') pvpUncancel(); NET.cancelling = false; }
     else if (m.t === 'cancelno') NET.cancelling = false;
+    else if (m.t === 'away') NET.oppAway = m.v ? Date.now() : 0;
+    else if (m.t === 'quit') { NET.oppQuit = true; rkWinByQuit(); }
     else if (m.t === 'emo') { if (isEmo(m.e)) showEmoji('e', m.e); }
     else if (m.t === 'rr') {
       const r = { round: +m.round, w: m.w === 'e' ? 'e' : 'p', t: +m.t || 0, sc: Array.isArray(m.sc) ? [+m.sc[0] || 0, +m.sc[1] || 0] : null };
@@ -2702,11 +2744,18 @@ function netWire(conn) {
 }
 function friendlyStart(arena, rule) {
   NET.on = true; NET.arena = arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.rule = MM.on || !RULES[rule] ? '' : rule; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0;
-  if (MM.on) onlineFound();
+  if (MM.on) { onlineFound(); rkStart(); }
   show('battle'); newMatch();
 }
 function friendlyLost(msg) {
   const inMatch = G.screen === 'battle' && G.state !== 'end';
+  if (rkLive() && !inMatch) rkEnd();
+  if (rkLive() && inMatch) {   // ¿quién se ha ido?
+    if (NET.oppQuit || NET.oppAway) return rkWinByQuit();
+    const mine = document.hidden || PROG.rk.away > 20000; rkEnd(); netClose(false); stopMatch(); show('home');
+    if (mine) return rkPenalty();
+    return lobbyWarn('Fallo de conexión<small>Nadie gana ni pierde copas</small>');
+  }
   netClose(false);
   if (inMatch) { stopMatch(); show('home'); }
   modesMsg(msg, true);
@@ -2750,7 +2799,7 @@ async function friendlyJoin(code) {
     Object.assign(NET, { host: false, code, peer });
     peer.on('open', () => {
       const conn = peer.connect('grevos-' + code.toLowerCase(), { reliable: true });
-      netWire(conn); conn.on('open', () => { netSend({ t: 'hello', name: PROG.name || 'Invitado', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, mastery: myProfile().mastery, clan: myProfile().clan, shield: PROG.clubShield || null }); modesMsg('¡Conectado! Empezando…'); });
+      netWire(conn); conn.on('open', () => { netSend({ t: 'hello', name: PROG.name || 'Invitado', ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, deck: myDeckInfo(), mastery: myProfile().mastery, clan: myProfile().clan, shield: PROG.clubShield || null }); modesMsg('¡Conectado! Empezando…'); });
       setTimeout(() => { if (!NET.on && NET.peer === peer) modesMsg('No se encuentra esa sala', true); }, 9000);
     });
     peer.on('error', e => modesMsg(e.type === 'peer-unavailable' ? 'No existe ninguna sala con ese código' : 'No se pudo conectar (' + (e.type || e.message) + ')', true));
@@ -2821,7 +2870,7 @@ function saveReplay(w) {
   if (!G.rec || !G.rec.length || G.tut) return;
   const me = myProfile();
   PROG.hist = [{ v: 1, rule: G.rule || '', when: Date.now(), mode: NET.on ? (NET.online ? 'clasificatoria' : 'amistoso') : G.boss ? 'jefe' : G.tor ? 'torneo' : 'entreno', arena: IMG.arenaKey, win: w === 'p', score: [G.score.p, G.score.e],
-    me: { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame }, opp: NET.on ? { name: NET.oppName || 'Rival', ava: NET.oppAva, frame: NET.oppFrame } : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame }, rounds: G.rec }, ...(PROG.hist || [])].slice(0, 8);
+    me: { name: PROG.name || 'Tú', ava: me.avatar, frame: me.frame }, opp: NET.on ? { name: NET.oppName || 'Rival', ava: NET.oppAva, frame: NET.oppFrame } : { name: G.aiName || 'Rival', ava: G.aiAva, frame: G.aiFrame }, rounds: G.rec, oppDeck: NET.on && NET.online ? NET.oppDeck || null : null }, ...(PROG.hist || [])].slice(0, 10);
   saveProg();
 }
 function watchStart(rep, live) {
@@ -3003,6 +3052,31 @@ function seasonCheck() {   // cambio de mes: premio de la liga, se bajan los tro
   }
   saveProg();
 }
+/* Protección de copas en clasificatoria: quien CIERRA la app (o la deja en segundo plano) pierde; si se corta por un fallo del juego o de la conexión, nadie pierde */
+const AWAY_MAX = 60000;
+function rkStart() { PROG.rk = { t: Date.now(), hidden: 0, quit: 0, err: 0, away: 0 }; saveProg(); NET.oppAway = 0; NET.oppQuit = false; }
+function rkEnd() { if (PROG.rk) { delete PROG.rk; saveProg(); } NET.oppAway = 0; NET.oppQuit = false; }
+const rkLive = () => NET.on && NET.online && !NET.ending && !!PROG.rk;
+document.addEventListener('visibilitychange', () => {
+  if (!rkLive()) return;
+  if (document.hidden) PROG.rk.hidden = Date.now(); else { PROG.rk.away = Math.max(PROG.rk.away, Date.now() - PROG.rk.hidden); PROG.rk.hidden = 0; }
+  saveProg(); netSend({ t: 'away', v: document.hidden ? 1 : 0 });
+});
+addEventListener('pagehide', () => { if (rkLive()) { PROG.rk.quit = 1; saveProg(); netSend({ t: 'quit' }); } });
+function rkPenalty() {
+  seasonCheck(); PROG.trophies = Math.max(0, (PROG.trophies || 0) + TROPHY.loss); PROG.games = (PROG.games || 0) + 1; saveProg(); renderLeagueBtn(); syncProfile();
+  setTimeout(() => lobbyWarn(`Abandonaste una clasificatoria<small>${TROPHY.loss} copas (${PROG.trophies})</small>`), 1200);
+}
+function rkOnBoot() {   // la última clasificatoria no llegó a terminar
+  const k = PROG.rk; if (!k) return; delete PROG.rk; saveProg();
+  if (!k.err && (k.quit || k.hidden)) rkPenalty(); else setTimeout(() => lobbyWarn('La partida se cortó por un fallo<small>No pierdes copas</small>'), 1200);
+}
+function rkWinByQuit() {
+  if (!rkLive()) return; const inMatch = G.screen === 'battle' && G.state !== 'end'; if (!inMatch) return;
+  timers.forEach(clearTimeout); timers = []; closeInfo(); endMatch('p'); $('#endTitle').textContent = '¡Tu rival ha abandonado!';
+}
+setInterval(() => { if (rkLive() && NET.oppAway && !document.hidden && Date.now() - NET.oppAway > AWAY_MAX) rkWinByQuit(); }, 3000);
+for (const ev of ['error', 'unhandledrejection']) addEventListener(ev, e => { logErr(e.reason || e.error || e.message); if (PROG.rk) { PROG.rk.err = 1; saveProg(); } });
 function ladderResult(won) {   // trofeos: SOLO en el modo Clasificatoria (partidas en directo contra jugadores). Los bots no dan trofeos
   if (!(NET.on && NET.online)) return '';
   seasonCheck();
@@ -3136,16 +3210,31 @@ function openMapEditor() {
 function sandboxPlay(spec) { G.sandbox = spec; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0; G.rule = ''; closeModes(); show('battle'); newMatch(); }
 /* ---------- MENÚ (☰): historial de tus últimas partidas y estadísticas de todos ---------- */
 const MODE_LBL = { entreno: 'Entreno', torneo: 'Torneo', jefe: 'Jefe', amistoso: 'Amistoso', online: 'Clasificatoria', draft: 'Draft' };
+const myDeckInfo = () => deckTypes().map(t => [t, (COLLECTION[t] || {}).level || 1]);
+function openOppDeck(r) {   // el mazo que usó el rival en una clasificatoria, con sus niveles; se puede copiar
+  const d = (r.oppDeck || []).filter(x => CHARS[x[0]]), el = document.createElement('div'); el.className = 'overlay misbox oppbox';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Mazo de rival</h2><p class="mdtx small">${(r.opp && r.opp.name) || ''}</p><div class="oppdeck">${d.map(([t, l]) => `<div class="${owns(t) ? '' : 'no'}"><img src="${src(t, 'pose')}" alt=""><b class="o">${CHARS[t].name}</b><small>Nivel ${l}</small></div>`).join('')}</div><button class="btn green" id="oppCopy">Copiar mazo</button></div>`;
+  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
+  el.querySelector('#oppCopy').onclick = () => {
+    const mine = d.map(x => x[0]).filter(owns), miss = d.length - mine.length;
+    if (!mine.length) { sfx.no(); return lobbyWarn('No tienes ninguno de esos personajes'); }
+    if (!confirm('¿Cambiar tu mazo ' + (PROG.deck + 1) + ' por este?')) return;
+    PROG.decks[PROG.deck] = mine; saveProg(); syncHomeDeck(); renderHomeDeck(); sfx.merge(); el.remove();
+    lobbyWarn('¡Mazo copiado!' + (miss ? `<small>Te faltan ${miss} personajes: complétalo en Mazos</small>` : ''));
+  };
+  document.body.appendChild(el);
+}
 function openHistPanel(tab = 'hist') {
   sfx.click(); document.querySelectorAll('.overlay.menubox').forEach(x => x.remove());
   const el = document.createElement('div'); el.className = 'overlay misbox menubox';
   const draw = () => {
-    const H = PROG.hist || [];
-    const hist = H.length ? H.map((r, i) => { const d = new Date(r.when); return `<div class="hrow ${r.win ? 'w' : 'l'}"><div><b class="o">${r.win ? 'Victoria' : 'Derrota'}${r.score ? ' ' + r.score[0] + '-' + r.score[1] : ''}</b><small>vs ${(r.opp && r.opp.name) || '?'} · ${MODE_LBL[r.mode] || r.mode || ''} · ${d.toLocaleDateString('es')} ${d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</small></div><button class="btn green hview" data-i="${i}">🎬</button><button class="btn blue hsend" data-i="${i}">📤</button></div>`; }).join('') : '<p class="mdtx small">Aún no hay partidas guardadas. Juega una y aparecerá aquí.</p>';
+    const H = (PROG.hist || []).slice(0, 10);
+    const hist = H.length ? H.map((r, i) => { const d = new Date(r.when); return `<div class="hrow ${r.win ? 'w' : 'l'}"><div><b class="o">${r.win ? 'Victoria' : 'Derrota'}${r.score ? ' ' + r.score[0] + '-' + r.score[1] : ''}</b><small>vs ${(r.opp && r.opp.name) || '?'} · ${MODE_LBL[r.mode] || r.mode || ''} · ${d.toLocaleDateString('es')} ${d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</small></div><button class="btn green hview" data-i="${i}">🎬</button><button class="btn blue hsend" data-i="${i}">📤</button>${r.oppDeck && r.oppDeck.length ? `<button class="btn gold hdeck" data-i="${i}" title="Mazo del rival">🃏</button>` : ''}</div>`; }).join('') : '<p class="mdtx small">Aún no hay partidas guardadas. Juega una y aparecerá aquí.</p>';
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Historial</h2><div class="rktabs" id="mnTabs"><button data-k="hist" class="${tab === 'hist' ? 'on' : ''}">🕘 Historial</button><button data-k="glob" class="${tab === 'glob' ? 'on' : ''}">🌍 Global</button></div><div id="mnBody">${tab === 'hist' ? hist : '<p class="mdtx small">Cargando…</p>'}</div></div>`;
     el.querySelector('.mdx').onclick = () => el.remove();
     el.querySelectorAll('#mnTabs button').forEach(b => b.onclick = () => { sfx.click(); tab = b.dataset.k; draw(); });
     el.querySelectorAll('.hview').forEach(b => b.onclick = () => { sfx.click(); el.remove(); watchStart(PROG.hist[+b.dataset.i], false); });
+    el.querySelectorAll('.hdeck').forEach(b => b.onclick = () => { sfx.click(); openOppDeck(PROG.hist[+b.dataset.i]); });
     el.querySelectorAll('.hsend').forEach(b => b.onclick = () => { sfx.click(); shareReplay(PROG.hist[+b.dataset.i]); });
     if (tab === 'glob') globHtml().then(h => { const bd = el.querySelector('#mnBody'); if (bd && tab === 'glob') bd.innerHTML = h; });
   };
@@ -3335,6 +3424,11 @@ function missions() {
   }
   return PROG.mis.list;
 }
+function swapMission(i) {   // una vez al día: cambia una misión diaria que no te guste
+  const list = missions(), x = list[i]; if (!x || x.got || PROG.mis.swap) return false;
+  const pool = MISSION_POOL.filter(m => !list.some(y => y.id === m.id)), m = pool[Math.floor(Math.random() * pool.length)], own = TYPES.filter(owns);
+  list[i] = { id: m.id, n: 0, got: false, x: m.id === 'with' ? own[Math.floor(Math.random() * own.length)] : null }; PROG.mis.swap = 1; saveProg(); return true;
+}
 const misDef = m => MISSION_POOL.find(x => x.id === m.id);
 const misTxt = m => misDef(m).txt.replace('{X}', m.x && CHARS[m.x] ? CHARS[m.x].name : '');
 function missionEvent(ev, n = 1, type = null) {
@@ -3368,7 +3462,7 @@ const wDef = m => WEEK_POOL.find(x => x.id === m.id);
 function openMissions() {
   sfx.click(); document.querySelectorAll('.overlay.misbox').forEach(x => x.remove());
   const el = document.createElement('div'); el.className = 'overlay misbox';
-  const row = (x, i, def, txt, w) => { const g = def.goal, k = Math.min(1, x.n / g); return `<div class="misrow${x.got ? ' got' : ''}"><div class="mistx"><b>${txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${Math.min(x.n, g).toLocaleString('es')} / ${g.toLocaleString('es')}</small></div>` +
+  const row = (x, i, def, txt, w) => { const g = def.goal, k = Math.min(1, x.n / g); return `<div class="misrow${x.got ? ' got' : ''}">${!w && !PROG.mis.swap && k < 1 ? `<button class="misswap" data-swap="${i}" title="Cambiar misión">🔄</button>` : ''}<div class="mistx"><b>${txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${Math.min(x.n, g).toLocaleString('es')} / ${g.toLocaleString('es')}</small></div>` +
     (x.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-${w ? 'w' : 'i'}="${i}"${k >= 1 ? '' : ' disabled'}>${w ? WEEK_COINS + ' <img src="assets/moneda.webp" alt="">' : MISSION_COINS + ' <img src="assets/moneda.webp" alt="">'}</button>`) + '</div>'; };
   const draw = () => {
     const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, nx = new Date(d); nx.setHours(0, 0, 0, 0); nx.setDate(nx.getDate() + 7 - ((nx.getDay() + 6) % 7)); const wm = nx - d;
@@ -3376,6 +3470,7 @@ function openMissions() {
       `<div class="mishead"><h3 class="o">Diarias</h3><span>Nuevas en ${Math.floor(m / 36e5)} h ${Math.floor(m / 6e4) % 60} min</span></div>` + (missions().map((x, i) => x.got ? '' : row(x, i, misDef(x), misTxt(x), false)).join('') || '<p class="misdone">¡Todas hechas! Vuelve mañana</p>') +
       `<div class="mishead"><h3 class="o">Semanales</h3><span>Nuevas en ${Math.floor(wm / 864e5)} d ${Math.floor(wm / 36e5) % 24} h</span></div>` + weekMissions().map((x, i) => x.got ? '' : row(x, i, wDef(x), wDef(x).txt, true)).join('') + (() => { const M = megaGet(), k = Math.min(1, M.n / MEGA.goal); if (M.got) return weekMissions().every(x => x.got) ? '<p class="misdone">¡Todas hechas! Nuevas el lunes</p>' : ''; return `<div class="misrow mega${M.got ? ' got' : ''}"><div class="mistx"><b>${MEGA.txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${M.n} / ${MEGA.goal} · Premio: ${MEGA.coins} <img class="pcoin" src="assets/moneda.webp" alt=""> + cofre mínimo azul</small></div>` + (M.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-mega="1"${k >= 1 ? '' : ' disabled'}>Reclamar</button>`) + '</div>'; })() + '</div>';
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
+    el.querySelectorAll('button[data-swap]').forEach(b => b.onclick = () => { if (swapMission(+b.dataset.swap)) { sfx.click(); renderMisBadge(); draw(); } });
     el.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const x = missions()[+b.dataset.i]; if (x.got || x.n < misDef(x).goal) return; x.got = true; PROG.coins += MISSION_COINS; passXp(PASS_XP.mis); saveProg(); renderWallet(); sfx.merge(); renderMisBadge(); draw(); });
     el.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => { const x = weekMissions()[+b.dataset.w]; if (x.got || x.n < wDef(x).goal) return; x.got = true; passXp(PASS_XP.wmis); PROG.coins += WEEK_COINS; saveProg(); renderWallet(); sfx.merge(); renderMisBadge(); draw(); });
     el.querySelectorAll('button[data-mega]').forEach(b => b.onclick = () => { const M = megaGet(); if (M.got || M.n < MEGA.goal) return; M.got = true; passXp(PASS_XP.wmis * 2); PROG.coins += MEGA.coins; giveReward({ box: MEGA.box }); saveProg(); renderWallet(); sfx.merge(); lobbyWarn('¡Megamisión!<small>' + MEGA.coins + ' monedas y un cofre mínimo azul. El cofre se abre en el inicio</small>'); renderMisBadge(); draw(); });
@@ -3386,6 +3481,45 @@ function openMissions() {
 
 const shieldHtml = (sh, px = 48) => shieldSvg(sh, px);
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
+const CLUB_BOSS_LV = 500;
+const clubDay = () => dayNum();
+const clubBossType = () => { const R = seeded('clubboss' + (PROG.clubName || '').toLowerCase() + clubDay()), l = TYPES.filter(t => CHARS[t].cost > 0); return l[Math.floor(R() * l.length)]; };   // al azar, distinto en cada club
+const escH = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+async function clubBossPrize(B) {   // premio solo si el jefe cayó y tú participaste
+  if (!B || B.hp !== 0 || !B.used || B.claimed) return;
+  try { const j = await api('clubBossClaim', { day: B.day }); if (!j.prize) return; B.claimed = true; PROG.coins += 50; PROG.packs = (PROG.packs || 0) + 1; saveProg(); renderWallet(); precargarSobre(); sfx.merge(); lobbyWarn('¡Jefe del club derrotado!<small>50 monedas y un sobre (se abre en el inicio)</small>'); } catch (e) { }
+}
+async function clubBossPane(box) {
+  if (!box) return; box.innerHTML = '<p class="note snote">Cargando…</p>';
+  let B; try { B = (await api('clubBoss', { day: clubDay(), type: clubBossType() })).boss; } catch (e) { box.innerHTML = `<p class="note snote">${escH(e.message)}</p>`; return; }
+  const d = CHARS[B.type] ? B.type : clubBossType(), left = B.hp == null ? 100 : Math.ceil(100 * B.hp / B.maxHp), dead = B.hp === 0;
+  box.innerHTML = `<div class="bossrow"><img src="${src(d, 'pose')}" alt=""><div><b class="o">${CHARS[d].name}</b><small>Nivel ${CLUB_BOSS_LV} · un intento al día · solo uno pelea a la vez</small></div></div>
+    <div class="clbar"><i style="width:${left}%"></i><b class="o">${dead ? '¡Derrotado!' : left + '% de vida'}</b></div>
+    <button class="btn ${dead || B.used || B.busy ? 'gray' : 'green'}" id="cbGo" ${dead || B.used || B.busy ? 'disabled' : ''}>${dead ? '¡Derrotado!' : B.used ? 'Ya has jugado hoy' : B.busy ? escH(B.busy) + ' está peleando…' : '⚔️ Atacar'}</button>
+    <p class="note snote">Si lo matáis entre todos, cada uno que haya participado gana un sobre y 50 monedas.</p>`
+    + B.list.map(x => `<div class="frrow"><b class="o">${escH(x.name)}</b><span class="o">${B.maxHp ? (100 * x.dmg / B.maxHp).toFixed(1) : 0}%</span></div>`).join('');
+  box.querySelector('#cbGo').onclick = async () => {
+    if (!deckFull(PROG.decks[PROG.deck])) { sfx.no(); return lobbyWarn('Tu mazo tiene que tener 6 personajes'); }
+    sfx.click(); initAudio();
+    let S; try { S = (await api('clubBossStart', { day: clubDay(), type: d })).boss; } catch (e) { sfx.no(); lobbyWarn(escH(e.message)); return clubBossPane(box); }
+    storyFight({ club: true, boss: S.type, lv: CLUB_BOSS_LV, elixir: BOSS_ELIXIR, deck: PROG.decks[PROG.deck].filter(owns), name: CHARS[S.type].name, day: S.day, hp: S.hp });
+  };
+  clubBossPrize(B);
+}
+async function clubBossEnd(boss, sp) {
+  const start = sp.start || boss.maxHp, low = Math.max(0, Math.min(boss.hp, boss.low ?? boss.hp)), dmg = Math.round(start - low), pct = (100 * dmg / boss.maxHp).toFixed(1);
+  G.state = 'end'; closeInfo(); sfx[dmg > 0 ? 'win' : 'lose']();
+  $('#endTitle').textContent = `${pct}% DE DAÑO`; $('#endTitle').style.color = '#ffb86a'; $('#endScore').textContent = 'Jefe del club'; $('#end').classList.remove('hide');
+  $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = '<span>Guardando…</span>'; $('#again').classList.add('hide'); $('#endRep').classList.add('hide');
+  missionEvent('boss', 1);
+  for (let i = 0; i < 4; i++) {
+    try {
+      const B = (await api('clubBossHit', { day: sp.day, dmg, maxHp: boss.maxHp })).boss;
+      $('#endPack').innerHTML = `<span>${B.hp === 0 ? '¡Jefe del club derrotado!' : 'Daño guardado'}<small>Le queda un ${Math.ceil(100 * B.hp / B.maxHp)}% de vida</small></span>`;
+      return clubBossPrize(B);
+    } catch (e) { $('#endPack').innerHTML = `<span>No se pudo guardar<small>${escH(e.message)}</small></span>`; await new Promise(r => setTimeout(r, 2500)); }
+  }
+}
 async function openClub() {
   const el = $('#clubsBox'); el.classList.add('clubbox');
   if (!PROG.account) { el.innerHTML = '<p class="note snote">Primero elige tu nombre: los clubs necesitan cuenta.</p>'; return; }
@@ -3394,10 +3528,10 @@ async function openClub() {
   const shell = body => { el.innerHTML = `${body}<p class="note snote clmsg" id="clStatus"></p>`; };
   const msg = (t, bad) => { const m = el.querySelector('#clStatus'); if (m) { m.textContent = t; m.style.color = bad ? '#ff8a8a' : ''; } };
   const act = async (op, data, ok) => { try { const j = await api(op, data); if (ok) lobbyWarn(ok); await draw(); return j; } catch (e) { msg(e.message, true); sfx.no(); } };
-  const draw = async () => {
-    shell('<p class="note snote">Cargando…</p>');
-    let me, info;
-    try { me = (await api('me')).me; FR = { ...FR, ...me }; info = await api('clubInfo'); } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
+  const draw = async (cached) => {
+    if (!cached && !el.querySelector('.clhead')) shell('<p class="note snote">Cargando…</p>');
+    let me, info = cached;
+    if (!cached) try { [me, info] = await Promise.all([api('me').then(j => j.me), api('clubInfo')]); FR = { ...FR, ...me }; openClub.last = info; } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
     const c = info.club; PROG.clubName = c ? c.name : ''; PROG.clubShield = c ? c.shield : null; saveProg(); syncProfile();
     if (c) {
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
@@ -3406,12 +3540,13 @@ async function openClub() {
         ${mine ? `<div class="clnew hide" id="clNm"><input id="clNmIn" maxlength="10" value="${esc(c.name)}" autocomplete="off"><button class="btn green" id="clNmSave">Guardar</button></div><div class="clshield hide" id="clSh"></div>` : ''}`
         + (mine ? `<div class="mishead"><h3 class="o">Entrada al club</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">🔓 Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">🔒 Por invitación</button></div><p class="note snote">${c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.'}</p>` : '')
         + (mine && (c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
-        + `<div class="clopts cltabs" id="clTabs"><button data-tab="mem" class="${clTab === 'mem' ? 'on' : ''}">👥 Miembros</button><button data-tab="chat" class="${clTab === 'chat' ? 'on' : ''}">💬 Chat</button></div>`
+        + `<div class="clopts cltabs" id="clTabs"><button data-tab="mem" class="${clTab === 'mem' ? 'on' : ''}">👥 Miembros</button><button data-tab="chat" class="${clTab === 'chat' ? 'on' : ''}">💬 Chat</button><button data-tab="boss" class="${clTab === 'boss' ? 'on' : ''}">👹 Jefe del día</button></div>`
+        + `<div id="clPaneBoss" class="${clTab === 'boss' ? '' : 'hide'}"></div>`
         + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${(c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && Date.now() - x.t < 300000 && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">⚔️ Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">🗑️</button>` : ''}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>'}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">⚔️ Invitar a un amistoso</button></div>`
         + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">👤 Perfil</button>${isFr ? '' : `<button class="btn green" data-add="${esc(m.name)}">➕ Amigo</button>`}</span>`}</div>`; }).join('') +
         `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span><button class="btn green" data-inv="${esc(n)}">Invitar</button></span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
         `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button></div>`);
-      { const ch = el.querySelector('#clChat'), pane = t => { clTab = t; el.querySelectorAll('#clTabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); el.querySelector('#clPaneChat').classList.toggle('hide', t !== 'chat'); el.querySelector('#clPaneMem').classList.toggle('hide', t !== 'mem'); if (t === 'chat' && ch) ch.scrollTop = ch.scrollHeight; };
+      { const ch = el.querySelector('#clChat'), pane = t => { clTab = t; el.querySelectorAll('#clTabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); el.querySelector('#clPaneChat').classList.toggle('hide', t !== 'chat'); el.querySelector('#clPaneMem').classList.toggle('hide', t !== 'mem'); el.querySelector('#clPaneBoss').classList.toggle('hide', t !== 'boss'); if (t === 'boss') clubBossPane(el.querySelector('#clPaneBoss')); if (t === 'chat' && ch) ch.scrollTop = ch.scrollHeight; };
         el.querySelectorAll('#clTabs button').forEach(b => b.onclick = () => { sfx.click(); pane(b.dataset.tab); }); pane(clTab);
         const send = () => { const t = el.querySelector('#clMsg').value.trim(); if (t) { sfx.click(); act('clubChat', { text: t }); } }; el.querySelector('#clSend').onclick = send; el.querySelector('#clMsg').onkeydown = e => { if (e.key === 'Enter') send(); };
         el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sfx.click(); act('clubChatDel', { t: +b.dataset.del }); });
@@ -3460,6 +3595,7 @@ async function openClub() {
     const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small><img class="cupi" src="assets/copa.webp" alt="">${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = async () => { sfx.click(); const j = await act('clubJoin', { club: b.dataset.join }); if (j) lobbyWarn(j.pending ? 'Solicitud enviada<small>El creador del club tiene que aceptarla</small>' : '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
+  if (openClub.last && openClub.last.club) draw(openClub.last);   // lo último visto, al momento; se actualiza solo
   draw();
 }
 $('#homeMis').onclick = () => { initAudio(); openMissions(); };
@@ -3577,7 +3713,11 @@ function storyFight(spec) {
 function storyRetry() { const sp = G.story; if (sp) { stopMatch(); storyFight(sp); } }
 function storyEnd(w) {
   const sp = G.story; G.state = 'end'; closeInfo(); sfx[w === 'p' ? 'win' : 'lose']();
-  if (w === 'p') { stopMatch(); show('home'); if (window.__story) window.__story.won(sp); return; }
+  if (w === 'p') {   // estrellas según cómo ganes
+    const mine = units.filter(u => u.team === 'p' && !u.summon), alive = mine.length ? mine.filter(u => u.alive).length / mine.length : 0;
+    sp.stars = sp.boss || sp.waves ? (alive >= .5 ? 3 : alive >= .2 ? 2 : 1) : G.score.e <= 0 ? 3 : G.score.e === 1 ? 2 : 1;
+    stopMatch(); show('home'); if (window.__story) window.__story.won(sp); return;
+  }
   $('#endTitle').textContent = sp.boss ? 'No ha sido suficiente' : 'DERROTA'; $('#endTitle').style.color = '#ff9a9a';
   $('#endScore').textContent = sp.boss ? '' : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
   $('#again').classList.remove('hide'); $('#again').textContent = 'Reintentar'; $('#endRep').classList.add('hide');
@@ -3599,6 +3739,7 @@ function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) cont
   hint(`Oleada ${G.round} de ${S.winRounds}: ¡aguanta! Coloca a tus jefes y pulsa Luchar. Tu vida no se recupera entre rondas`);
 }
 function bossEnd(boss) {
+  if (G.story && G.story.club) return clubBossEnd(boss, G.story);
   if (G.story) return storyEnd(boss && boss.hp <= 0 ? 'p' : 'e');
   const pct = boss ? clamp(Math.floor((1 - Math.max(0, Math.min(boss.hp, boss.low ?? boss.hp)) / boss.maxHp) * 100), 0, 100) : 0, B = bossWeek(), ti = bossTierOf(pct);
   B.tries++; B.best = Math.max(B.best, pct); if (B.dk !== dayKey()) { B.dk = dayKey(); B.today = 0; } B.today = Math.max(B.today, pct);
@@ -3742,6 +3883,7 @@ function beginCombat() {
   if (!simRng) { G.rseed = (RND() * 2147483647) | 0; simRng = mulberry(G.rseed); G.ownRng = true; }   // cada ronda con su semilla: así se puede repetir igual
   for (const u of units) if (u.cardLv == null && CHARS[u.type]) u.cardLv = cardLvOf(u);   // nivel de carta FIJO antes de luchar: si no, lo que se invoca o copia miraría la colección de cada móvil
   const snap = { round: G.round, seed: G.rseed, mirror: MIRROR, units: units.filter(u => !u.summon && CHARS[u.type]).map(u => ({ t: u.type, tm: u.team, l: u.level, c: u.hc, r: u.hr, cl: u.cardLv, hp: u.maxHp, atk: u.atk, tex: u.tex || null, b: u.boss ? 1 : 0, um: u.um || 0, uc: u.uc || 0, mk: u.mKills || 0, sm: u.samples || 0 })) };
+  if (G.story && G.story.club && !G.watch) { const b = units.find(u => u.boss); if (b) { if (G.story.hp != null) b.hp = Math.min(b.maxHp, G.story.hp); G.story.start = b.low = b.hp; } }
   if (!G.watch) { (G.rec = G.rec || []).push(snap); if (NET.on && NET.host) specSend({ t: 'specRound', ...snap, mirror: false }); }
   return withSimRng(beginCombat0);
 }
@@ -7171,6 +7313,7 @@ function endMatch(w) {
   for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1;   // personajes con los que has jugado esta batalla
   if (!G.tut) { PROG.games = (PROG.games || 0) + 1; if (w === 'p') PROG.gwins = (PROG.gwins || 0) + 1; if (PROG.account) api('statPush', { chars: [...(G.used || [])], won: w === 'p' }).catch(() => { }); }
   saveReplay(w);
+  if (NET.on && NET.online) rkEnd();
   const amis = NET.on && !NET.online;   // amistoso: no se gana nada (ni sobre, ni misiones, ni pase)
   if (!amis) missionEvent('play', 1); if (w === 'p' && !amis) { missionEvent('win', 1); for (const t of (G.used || [])) missionEvent('with', 1, t); }
   if (!NET.on) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
@@ -7218,7 +7361,7 @@ function newMatch() {
   $('#emoBar').classList.add('hide');
   Object.assign(G, { rec: [], st: {}, round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
     aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + ((COLLECTION[t] || {}).level || DRAFT_MY_LV), 0) / Math.max(1, deckTypes().length) || 1 });
-  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor || (!!G.boss && !G.story) || !!G.draft);   // ni en el torneo ni contra el jefe   // en el torneo no se puede salir (sería perder la vida)
+  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor || (!!G.boss && (!G.story || !!G.story.club)) || !!G.draft);   // ni en el torneo ni contra el jefe   // en el torneo no se puede salir (sería perder la vida)
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
   $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : G.tor ? 'Torneo · Fase ' + G.tor : G.draft ? 'Draft · Partida ' + G.draft : G.story ? G.story.name : G.boss ? 'Jefe final' : botName());
   // foto y marco junto al nombre: los tuyos, los de tu amigo o, en los bots, una foto normal al azar con un marco al azar
@@ -7580,7 +7723,7 @@ load(BOARD.src).then(i => {
 
 // gancho para pruebas automáticas
 window.__sapi = { buy, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn };
-window.__game = { watchSeek, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
+window.__game = { watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.

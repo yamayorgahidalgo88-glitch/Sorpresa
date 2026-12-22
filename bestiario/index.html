@@ -24,11 +24,11 @@ addEventListener('error', function (e) { window.__log.push('ERR ' + (e.message |
 addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' + (e.reason && e.reason.message || e.reason)); });
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261222v"><\/script>')}catch(e){}</script>
-<script src="js/i18n.js?v=20261222v"></script>
+<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261222w"><\/script>')}catch(e){}</script>
+<script src="js/i18n.js?v=20261222w"></script>
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261222v">
+<link rel="stylesheet" href="css/style.css?v=20261222w">
 </head>
 <body>
 <div id="loading">
@@ -48,11 +48,18 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
   })();
   </script>
   <div class="lbar">
+    <p class="ltip" id="ltip"></p>
     <div class="ltxt o">Cargando…</div>
     <div class="ltrack"><img class="lt-bg" src="assets/barra_vacia.webp" alt=""><div class="lt-in"><i id="lfill"></i></div><b id="lpct" class="o">0%</b></div>
   </div>
 </div>
 <script>
+// consejos en la pantalla de carga
+(function () {
+  var T = ['Junta 3 iguales para subir de estrella.', 'El elíxir que no gastas se guarda para la siguiente ronda.', 'Pon a los que aguantan delante y a los de lejos detrás.', 'Toca el nombre de una carta para ver su ficha.', 'Los tríos completos tienen una maestría especial.', 'Las misiones cuentan en clasificatoria.', 'En tu club hay un jefe nuevo cada día.', 'Puedes cambiar una misión diaria al día.', 'Si tu móvil va justo, activa los gráficos bajos en Ajustes.', 'Pon una contraseña en Ajustes para no perder tu cuenta.'];
+  var e = document.getElementById('ltip'), i = Math.floor(Math.random() * T.length);
+  (function next() { if (!e || !e.offsetParent) return; e.textContent = '💡 ' + T[i++ % T.length]; setTimeout(next, 3200); })();
+})();
 // barra de carga: avanza sola hasta ~90% y llega al 100% cuando el juego está listo
 window.__load = { p: 0, done: false, finish: null };
 function __lstart() {
@@ -215,6 +222,8 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div class="setbox">
       <div class="setrow"><div class="stxt"><b>Avisos</b><small>Te avisa cuando hay jefe nuevo y cuando se renuevan las misiones</small></div><button class="switch" id="pushSw" role="switch"><i></i></button></div>
       <div class="setrow"><div class="stxt"><b>Modo daltónico</b><small>Cambia los colores a tonos fáciles de distinguir: tú en azul, el rival en naranja con rayas, curación en celeste y derrota en violeta</small></div><button class="switch" id="cbSw" role="switch"><i></i></button></div>
+      <div class="setrow"><div class="stxt"><b>Gráficos bajos</b><small>Sin sombras y menos resolución, para móviles que van justos (recarga el juego)</small></div><button class="switch" id="lowSw" role="switch"><i></i></button></div>
+      <div class="setrow"><div class="stxt"><b>Reportar un bug</b><small>Envía lo que ha pasado junto con tu última partida</small></div><button class="btn blue sbtn" id="bugBtn">Reportar</button></div>
       <div class="setrow"><div class="stxt"><b>Números de daño</b><small>Muestra el daño que hace cada golpe en la batalla</small></div><button class="switch" id="dmgSw" role="switch"><i></i></button></div>
     </div>
     <details class="setbox diagbox"><summary class="o">🔧 Diagnóstico</summary><pre class="diag" id="diag"></pre><button class="btn blue" id="diagTest" style="margin:4px 0 8px">Hacer prueba</button><canvas id="diagCv" width="160" height="160" style="display:none;width:160px;height:160px;border:2px solid #000;border-radius:10px;background:#fff"></canvas><pre class="diag" id="diag2"></pre></details>
@@ -290,7 +299,8 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <input id="ngName" maxlength="14" placeholder="Tu nombre" autocomplete="off" spellcheck="false">
     <p class="ngmsg" id="ngMsg"></p>
     <button class="btn green" id="ngOk">Confirmar</button>
-    <button class="btn blue" id="ngMail">Ya tengo cuenta: entrar con mi correo</button>
+    <button class="btn blue" id="ngPass">Ya tengo cuenta: entrar con contraseña</button>
+    <button class="btn blue hide" id="ngMail">Ya tengo cuenta: entrar con mi correo</button>
     <button class="btn gray hide" id="ngDev">Volver a la cuenta de desarrollo</button>
   </div>
 </div>
@@ -305,7 +315,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261222v"></script>
-<script defer src="js/historia.js?v=20261222v"></script>
+<script type="module" src="js/game.js?v=20261222w"></script>
+<script defer src="js/historia.js?v=20261222w"></script>
 </body>
 </html>

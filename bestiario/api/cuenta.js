@@ -213,11 +213,53 @@ const OPS = {
     return { ok: true, name: u.name, token: tok, me: meOf(u), save: save && save.prog || null };
   },
   async cloudSave({ name, token, prog }) {
-    const u = await auth(name, token); if (!u.email || !u.code) return { ok: true, skipped: true };
+    const u = await auth(name, token); if (!(u.email || u.pass) || !u.code) return { ok: true, skipped: true };
     const txt = JSON.stringify(prog || {}); if (txt.length > 400000) throw new Err(400, 'Partida demasiado grande');
     await store.write(savePath(u.code), { t: Date.now(), prog }); return { ok: true };
   },
-  async mailInfo({ name, token }) { const u = await auth(name, token); return { ok: true, email: u.email || '', ready: mailReady() }; },
+  /* ---------- CONTRASEÑA: entrar desde otro móvil con nombre + contraseña (no hace falta correo) ---------- */
+  async passSet({ name, token, pass }) {
+    const u = await auth(name, token); pass = String(pass || ''); if (pass.length < 6 || pass.length > 60) throw new Err(400, 'La contraseña debe tener al menos 6 caracteres');
+    const salt = crypto.randomBytes(12).toString('hex'); u.pass = { salt, h: crypto.scryptSync(pass, salt, 32).toString('hex') }; u.passFail = null; await store.write(pathOf(u.name), u); return { ok: true };
+  },
+  async passLogin({ name, pass }) {
+    const u = validName(String(name || '').trim()) && await readUser(String(name).trim()); if (!u || !u.pass) throw new Err(400, 'Nombre o contraseña incorrectos');
+    const f = u.passFail; if (f && f.n >= 6 && Date.now() - f.t < 15 * 60000) throw new Err(429, 'Demasiados intentos. Espera 15 minutos');
+    if (!crypto.timingSafeEqual(crypto.scryptSync(String(pass || ''), u.pass.salt, 32), Buffer.from(u.pass.h, 'hex'))) { u.passFail = { n: (f && Date.now() - f.t < 15 * 60000 ? f.n : 0) + 1, t: Date.now() }; await store.write(pathOf(u.name), u); throw new Err(400, 'Nombre o contraseña incorrectos'); }
+    const tok = crypto.randomBytes(24).toString('base64url'); u.passFail = null; u.tokenHashes = [hash(tok), ...(u.tokenHashes || [])].slice(0, 6); await store.write(pathOf(u.name), u);
+    const save = u.code ? await store.read(savePath(u.code)) : null;
+    return { ok: true, name: u.name, token: tok, me: meOf(u), save: save && save.prog || null };
+  },
+  async bugReport({ name, token, data }) {   // «reportar un bug»: se guarda con la partida
+    const u = await auth(name, token); const txt = JSON.stringify(data || {}); if (txt.length > 300000) throw new Err(400, 'Informe demasiado grande');
+    const id = Date.now().toString(36) + '-' + crypto.randomBytes(3).toString('hex'); await store.write('bugs/' + id + '.json', { by: u.name, t: Date.now(), ...data }); return { ok: true, id };
+  },
+  /* ---------- JEFE DEL CLUB: uno al día, nivel 500, la vida se comparte; un intento por miembro y solo juega uno a la vez ---------- */
+  async clubBoss({ name, token, day, type }) {   // estado de hoy (si no hay jefe todavía, lo fija con el tipo que propone el cliente)
+    const { u, c } = await myClub(name, token), B = await clubBossGet(c, day, type);
+    return { ok: true, boss: bossView(B, u.name) };
+  },
+  async clubBossStart({ name, token, day, type }) {
+    const { u, c } = await myClub(name, token), B = await clubBossGet(c, day, type), k = keyOf(u.name);
+    if (B.hp === 0) throw new Err(400, 'El jefe de hoy ya está derrotado');
+    if (B.tried[k]) throw new Err(400, 'Ya has usado tu intento de hoy');
+    if (B.lock && keyOf(B.lock.name) !== k && Date.now() - B.lock.t < LOCK_MS) throw new Err(409, B.lock.name + ' está peleando ahora. Espera a que termine');
+    B.lock = { name: u.name, t: Date.now() }; B.tried[k] = { name: u.name, dmg: 0 }; await store.write(clubBossPath(c), B);
+    return { ok: true, boss: bossView(B, u.name) };
+  },
+  async clubBossHit({ name, token, day, dmg, maxHp }) {
+    const { u, c } = await myClub(name, token), B = await store.read(clubBossPath(c)), k = keyOf(u.name);
+    if (!B || B.day !== Math.floor(+day) || !B.tried[k] || B.tried[k].done) throw new Err(400, 'Ese ataque ya no cuenta');
+    if (!B.maxHp) { B.maxHp = Math.max(1, Math.min(5e7, Math.round(+maxHp || 0))); B.hp = B.maxHp; }
+    const d = Math.max(0, Math.min(B.hp, Math.round(+dmg || 0))); B.hp -= d; B.tried[k].dmg = d; B.tried[k].done = true; if (B.lock && keyOf(B.lock.name) === k) B.lock = null;
+    await store.write(clubBossPath(c), B); return { ok: true, boss: bossView(B, u.name) };
+  },
+  async clubBossClaim({ name, token, day }) {   // premio solo si el jefe cayó y participaste
+    const { u, c } = await myClub(name, token), B = await store.read(clubBossPath(c)), k = keyOf(u.name);
+    if (!B || B.day !== Math.floor(+day) || B.hp !== 0 || !B.maxHp || !B.tried[k] || B.tried[k].claimed) return { ok: true, prize: false };
+    B.tried[k].claimed = true; await store.write(clubBossPath(c), B); return { ok: true, prize: true };
+  },
+  async mailInfo({ name, token }) { const u = await auth(name, token); return { ok: true, email: u.email || '', pass: !!u.pass, ready: mailReady() }; },
   async statPush({ name, token, chars, won }) {   // estadísticas globales de la semana
     await auth(name, token); chars = (Array.isArray(chars) ? chars : []).map(String).filter(c => /^[a-z]{2,12}$/.test(c)).slice(0, 6);
     const path = 'stats/' + weekId() + '.json', s = (await store.read(path)) || { uses: {}, wins: {}, games: 0 };
@@ -244,7 +286,8 @@ const OPS = {
   async clubList({ q }) {
     const idx = (await store.read('clubidx.json')) || { names: [] }, out = [];
     q = keyOf(q || '');
-    for (const n of idx.names.slice(0, 80)) { if (q && !keyOf(n).includes(q)) continue; let c = await store.read(clubPath(n)); if (c) c = await shrinkClub(c); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false }); }
+    const names = idx.names.slice(0, 80).filter(n => !q || keyOf(n).includes(q)), clubs = await Promise.all(names.map(n => store.read(clubPath(n))));
+    for (let c of clubs) { if (c) c = await shrinkClub(c); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false }); }
     out.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)); return { ok: true, list: out.slice(0, 30) };
   },
   async clubJoin({ name, token, club }) {
@@ -344,12 +387,23 @@ async function shrinkClub(c) {
   for (let i = 0; i < 10; i++) { const cand = i ? [...base].slice(0, 9).join('') + i : base; try { return await renameClub(c, cand); } catch (e) { if (!(e instanceof Err) || e.code !== 409 && e.status !== 409) throw e; } }
   return c;
 }
+const LOCK_MS = 5 * 60000;
+const clubBossPath = c => 'clubboss/' + clubPath(c.name).slice(6);
+async function myClub(name, token) { const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club'); return { u, c }; }
+async function clubBossGet(c, day, type) {
+  day = Math.floor(+day); type = String(type || ''); if (!(day > 19000 && day < 30000) || Math.abs(day - Date.now() / 864e5) > 2 || !/^[a-z0-9]{2,20}$/.test(type)) throw new Err(400, 'Datos no válidos');
+  let B = await store.read(clubBossPath(c));
+  if (!B || B.day < day) { B = { day, type, maxHp: 0, hp: null, lock: null, tried: {} }; await store.write(clubBossPath(c), B); }
+  return B;
+}
+const bossView = (B, me) => { const mine = B.tried[keyOf(me)]; return { day: B.day, type: B.type, maxHp: B.maxHp, hp: B.maxHp ? B.hp : null, busy: B.lock && keyOf(B.lock.name) !== keyOf(me) && Date.now() - B.lock.t < LOCK_MS ? B.lock.name : '', used: !!mine, claimed: !!(mine && mine.claimed), list: Object.values(B.tried).map(x => ({ name: x.name, dmg: x.dmg })).sort((a, b) => b.dmg - a.dmg) }; };
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,10}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }
 async function clubView(c) {   // miembros con sus copas; la suma se guarda en el club
   const members = []; let total = 0;
-  for (const n of c.members) { const m = await readUser(n); const t = m && m.profile ? +m.profile.trophies || 0 : 0; total += t; members.push({ name: n, trophies: t, avatar: m && m.profile ? m.profile.avatar || '' : '', frame: m && m.profile ? m.profile.frame || '' : '' }); }
+  const users = await Promise.all(c.members.map(n => readUser(n)));
+  for (let i = 0; i < c.members.length; i++) { const n = c.members[i], m = users[i]; const t = m && m.profile ? +m.profile.trophies || 0 : 0; total += t; members.push({ name: n, trophies: t, avatar: m && m.profile ? m.profile.avatar || '' : '', frame: m && m.profile ? m.profile.frame || '' : '' }); }
   members.sort((a, b) => b.trophies - a.trophies);
   if (c.total !== total) { c.total = total; await store.write(clubPath(c.name), c); }
   return { name: c.name, owner: c.owner, total, max: CLUB_MAX, members, shield: cleanShield(c.shield) };

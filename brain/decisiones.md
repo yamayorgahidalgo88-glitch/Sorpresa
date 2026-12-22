@@ -395,3 +395,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - 2026-12-22: las maestrías de trío ya NO dan lobby (petición del usuario).
 - 2026-12-22 Barra de emojis: solo frases + animados (dev). Fuera las caritas simples y las de personajes.
 - 2026-12-22 Misiones: solo cuentan en clasificatoria (salvo las de jefe y torneo). Jefe: puntúa el máximo daño alcanzado aunque se cure.
+- 2026-12-22 v w: jefe del club (nivel 500, nuevo cada día, vida compartida, premio solo si cae); copas: cerrar la app pierde, fallo del juego no; acceso con nombre+contraseña (el correo no tiene servicio configurado).

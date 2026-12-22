@@ -1356,7 +1356,7 @@ export function setupScene(renderer, scene, { shadows = true } = {}) {
   scene.add(new THREE.HemisphereLight(0xfff3e6, 0x6a5a9a, 1.5));
   const sun = new THREE.DirectionalLight(0xfff0dc, 2.4); sun.position.set(-4, 10, 7);
   if (shadows) {
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = !window.__lowGfx; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
     Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 6, bottom: -6, near: 1, far: 30 });
     sun.shadow.bias = -0.0015; sun.shadow.normalBias = 0.02; sun.shadow.radius = 4;

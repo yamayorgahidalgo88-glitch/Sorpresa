@@ -58,3 +58,4 @@
   - Subir sus números ya no sirve.
 - Batisko creado (16-12): sin probar en el torneo de equilibrio; si el usuario lo pide, pasarlo por tools/torneo.js.
 - Resto de pendientes: `brain/pendientes.md`. Decisiones históricas: `brain/decisiones.md` (largo; buscar con grep).
+- 2026-12-22 ANTES DE PUBLICAR: `sh tools/antes_de_publicar.sh` (online y repetición deben dar IGUAL). Lo pidió el usuario «sobre todo».
