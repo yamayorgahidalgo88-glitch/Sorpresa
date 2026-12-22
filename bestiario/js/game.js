@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222j';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222j';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222j';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222k';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222k';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222k';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -300,6 +300,7 @@ const TRIO_MASTERY = {
   10: { key: 'fogon', name: 'Menú del día: tú', plate: 'FOGÓN', bg: 't_fogon', lv: TRIO_LADDER() },
   5: { key: 'visitantes', name: 'No venimos en son de paz', plate: 'VISITANTES', bg: 't_visitantes', lv: TRIO_LADDER() },
   14: { key: 'nieves', name: 'Se avecina tormenta', plate: 'NIEVES', bg: 't_nieves', lv: TRIO_LADDER() },
+  13: { key: 'condenados', name: 'Viaja al más allá', plate: 'CONDENADOS', bg: 't_condenados', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
@@ -758,6 +759,10 @@ const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
 const MODO_DULCE = false;
 const SKINS = {
+  // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
+  denton: [{ id: 'mitico', name: 'Lodon mítico', rarity: 'epica', tex: 'glb:sk_lodon_mitico', toro: 'sk_lodon_toro', fxc: '#ffc93c', pose: 'assets/skins/lodon_mitico_pose.webp', dulce: true }],
+  barwinn: [{ id: 'herculeo', name: 'Barwinn Hercúleo', rarity: 'epica', tex: 'glb:sk_barwinn_herculeo', mazo: true, leon: 'sk_barwinn_leon', fxc: '#ffc93c', pose: 'assets/skins/barwinn_herculeo_pose.webp', dulce: true }],
+  barny: [{ id: 'grifo', name: 'Barny Guardagrifos', rarity: 'epica', tex: 'glb:sk_barny_grifo', vuela: 'sk_barny_grifo_vuela', onda: '255,200,50', fxc: '#ffc93c', pose: 'assets/skins/barny_grifo_pose.webp', dulce: true }],
   dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, hilos: 'regaliz', muelle: 'assets/skins/dollix_helado_oreo.webp' }],
   glop: [{ id: 'dulce', name: 'Blob Dulce', rarity: 'epica', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston', sombra: 'rosa' }],
   rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'glb:sk_rogue_lava', fxc: '#ff4028', pose: 'assets/skins/rogue_lava_pose.webp', star: '255,64,40' }],
@@ -3744,7 +3749,7 @@ function beginCombat0() {
       if (L >= 3) { u.shield = Math.round(u.maxHp * .1); burstAt(u.gx, u.gy, .4, '#ff8a2a', 12, { glow: true, spd: 1, up: 1.5 }); }
       u.hold = 1; schedule(.12, () => placaje(u));
     } else if (u.type === 'rogue' && L >= 2) { u.shield = Math.round(u.maxHp * .1); burstAt(u.gx, u.gy, .4, skinId(u) === 'lava' ? '#ff4628' : '#45f5cf', 12, { glow: true, spd: 1, up: 1.5 }); }
-    else if (u.type === 'barwinn') createProp('barwinn_tigre', .1, false).userData.dispose();   // precarga el tigre
+    else if (u.type === 'barwinn') createProp((unitSkin(u) || {}).leon || 'barwinn_tigre', .1, false).userData.dispose();   // precarga el tigre
     else if (u.type === 'tanko') { u.hold = .7; schedule(.2, () => iceCube(u)); }
     else if (u.type === 'denton') { u.hold = .8; schedule(.15, () => windShark(u)); }
     else if (u.type === 'bushi' && L >= 3) { u.hold = .7; schedule(.15, () => jadeWave(u)); }
@@ -4378,19 +4383,22 @@ function iceCube(u, o = { L: u.level, A: u.atk }) {
 const DENTON_ATK = [60, 78, 96], SHARK_DMG = [50, 80, 120];   // Lodon: mordisco y tiburón de cuerda por estrellas (a nivel de carta 1)
 function windShark(u, o = { L: u.level, A: u.atk }) {
   if (!u.alive) return;
-  const f = fwd(u), L = o.L, oy = u.gy; floatText(u, '¡Tiburón de cuerda!', 'sup'); u.rig.play('attack'); sfx.shoot();
-  sim.proj.push({ free: true, kind: 'shark', color: '#6fe8ff', size: .13, gx: u.gx, gy: u.gy, tgx: u.gx + .01 * f, tgy: u.gy + f * 2, x: u.gx, y: u.gy, h: .25,
+  const f = fwd(u), L = o.L, oy = u.gy, toro = (unitSkin(u) || {}).toro; floatText(u, toro ? '¡Toro de cuerda!' : '¡Tiburón de cuerda!', 'sup'); u.rig.play('attack'); sfx.shoot();
+  const mesh = toro ? createProp(toro, .75, false) : null;
+  if (mesh) { mesh.rotation.y = f > 0 ? Math.PI : 0; mesh.position.set(u.gx - 2.5, 0, 4 - u.gy); B3.scene.add(mesh); }
+  sim.proj.push({ free: true, kind: 'shark', mesh, quiet: !!mesh, color: '#6fe8ff', size: .13, gx: u.gx, gy: u.gy, tgx: u.gx + .01 * f, tgy: u.gy + f * 2, x: u.gx, y: u.gy, h: .25,
     upd(p, dt) {
       p.y += f * 4.5 * dt;
+      if (p.mesh) p.mesh.position.set(p.x - 2.5, Math.abs(Math.sin(p.y * 9)) * .03, 4 - p.y);
       const v = enemiesOf(u).find(v => Math.abs(v.gx - p.x) < .45 && Math.abs(v.gy - p.y) < .45);
       if (v) {
-        p.done = true;
+        p.done = true; dropMesh(p);
         const ok = n => { const r = v.r + f * n; return r >= 0 && r < ROWS && !occ.has(key(v.c, r)); }, n = ok(1) ? (ok(2) ? 2 : 1) : 0;
         if (n) { v.move = null; setOcc(v, v.c, v.r + f * n); v.r += f * n; }
         const Li = clamp(L || 1, 1, 3) - 1; damage(v, SHARK_DMG[Li] * o.A / DENTON_ATK[Li], u, L >= 3 ? 'big' : '');   // escala con el nivel de carta (y con la copia de Sevora)
         if (L >= 3 && v.alive) { v.stun = 1; v.stunKind = 'para'; floatText(v, '¡Paralizado!', 'sup'); }
         vfx({ kind: 'star', gx: v.gx, gy: v.gy, h: .5, color: '110,230,255', r: .9, dur: .35 }); burstAt(v.gx, v.gy, .5, '#bff4ff', 16, { spd: 2.6, up: 1.6, glow: true }); sfx.hit(); shake = Math.max(shake, 4);
-      } else if (Math.abs(p.y - oy) >= 2.3) { p.done = true; burstAt(p.x, p.y, .2, '#bff4ff', 6, { spd: 1, up: 1 }); }
+      } else if (Math.abs(p.y - oy) >= 2.3) { p.done = true; dropMesh(p); burstAt(p.x, p.y, .2, '#bff4ff', 6, { spd: 1, up: 1 }); }
     } });
 }
 const JADE_CUT = { 2: 50, 3: 60 };   // daño fijo del corte de jade por nivel (hoy solo existe a nivel 3)
@@ -4630,8 +4638,13 @@ function whipLash(u, t) {
   u.faceT = t; u.lunge = .3; u.lungeAmp = .1; sfx.slash();
   schedule(.2, () => {
     if (!u.alive) return;
-    vfx({ kind: 'slash', u, tgt: { gx: tiles[1].c + .5, gy: tiles[1].r + .5 }, color: '255,90,70', dur: .18 });
-    vfx({ kind: 'slash', u, tgt: { gx: tiles[2].c + .5, gy: tiles[2].r + .5 }, color: '255,210,120', dur: .18, flip: 1 });
+    if ((unitSkin(u) || {}).mazo) {   // skin Hercúleo: mazazo (onda dorada y polvo en las 3 casillas)
+      for (const q of tiles) { vfx({ kind: 'star', gx: q.c + .5, gy: q.r + .5, h: .12, color: '255,200,60', r: .75, dur: .3 }); burstAt(q.c + .5, q.r + .5, .12, '#e8c48a', 7, { spd: 1.6, up: 1.1 }); }
+      sfx.boom(); shake = Math.max(shake, 3);
+    } else {
+      vfx({ kind: 'slash', u, tgt: { gx: tiles[1].c + .5, gy: tiles[1].r + .5 }, color: '255,90,70', dur: .18 });
+      vfx({ kind: 'slash', u, tgt: { gx: tiles[2].c + .5, gy: tiles[2].r + .5 }, color: '255,210,120', dur: .18, flip: 1 });
+    }
     let n = 0;
     for (const v of enemiesOf(u)) { const p = cellOf(v); if (tiles.some(q => q.c === p.c && q.r === p.r)) { n++; damage(v, u.atk, u); burstAt(v.gx, v.gy, .55, '#ff5a46', 8, { glow: true, spd: 1.8 }); } }
     if (n) { sfx.hit(); charge(u, n); }   // cada impacto carga el súper
@@ -4656,7 +4669,7 @@ function tigerHoop(u, t, L, P) {
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.32, .035, 8, 32), new THREE.MeshBasicMaterial({ color: 0xe8b84a, transparent: true }));
   ring.position.set(sx - 2.5, .5, 4 - sy); ring.rotation.y = Math.atan2(t.gx - f0.gx, -(t.gy - f0.gy)); B3.scene.add(ring);
   ring.userData.dispose = () => { ring.geometry.dispose(); ring.material.dispose(); };
-  const tiger = createProp('barwinn_tigre', .62, false); B3.scene.add(tiger);
+  const tiger = createProp((unitSkin(u) || {}).leon || 'barwinn_tigre', .62, false); B3.scene.add(tiger);
   const ticks = Math.max(1, Math.round(dur / .2)); let ti = 0, tk = 0, gone = false, stunned = false;
   sim.proj.push({ free: true, quiet: true, kind: 'tigre', mesh: tiger, hoop: ring, color: '#ff9a3c', size: .1, gx: f0.gx, gy: f0.gy, x: sx, y: sy, h: 0, p: 0,
     upd(p, dt) {
@@ -6257,10 +6270,10 @@ function dunoChain(u, t) {
 function barnyWave(u) {
   schedule(.18, () => {
     if (!u.alive) return; const p = cellOf(u), heal = Math.round(25 * u.atk / 45);
-    vfx({ kind: 'sonar', gx: u.gx, gy: u.gy, color: '176,110,255', dur: .5 }); sfx.shoot();
+    const oro = (unitSkin(u) || {}).onda; vfx({ kind: 'sonar', gx: u.gx, gy: u.gy, color: oro || '176,110,255', dur: .5 }); sfx.shoot();
     for (const v of units) {
       if (!v.alive || v === u) continue; const q = cellOf(v); if (Math.max(Math.abs(q.c - p.c), Math.abs(q.r - p.r)) !== 1) continue;
-      if (v.team !== u.team) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .5, '#b06eff', 6, { glow: true, spd: 1 }); }
+      if (v.team !== u.team) { damage(v, u.atk, u); burstAt(v.gx, v.gy, .5, oro ? '#ffc93c' : '#b06eff', 6, { glow: true, spd: 1 }); }
       else { const h = Math.min(v.maxHp - v.hp, heal); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); burstAt(v.gx, v.gy, .5, '#9dffb0', 6, { glow: true, spd: .8, up: 2, g: -2 }); } }
     }
   });
@@ -6278,19 +6291,20 @@ function batBuff(v, amt) {   // baja la recarga amt segundos durante 3 s
 }
 function barnyBats(u, w) {
   const W = BAT_WAVES[w], f = fwd(u), lv = u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv), dmg = Math.round(W.dmg * (1 + .1 * (Math.max(1, lv || 1) - 1)));
+  const vuela = (unitSkin(u) || {}).vuela, col = vuela && w === 0 ? '#ffc93c' : W.col;
   const spd = w === 0 && u.level >= 2 ? W.spd2 : W.spd, y0 = u.team === 'p' ? 0 : ROWS;   // salen del borde del tablero: a los de la última fila se les ve chocar
   for (let c = 0; c < COLS; c++) {
-    const mesh = createBat(.42, W.tint); mesh.rotation.y = f > 0 ? Math.PI : 0; B3.scene.add(mesh); const ph = RND() * 6;
-    burstAt(c + .5, y0, .5, W.col, 6, { glow: true, spd: 1, up: 1 });
-    sim.proj.push({ free: true, quiet: true, kind: 'bat', mesh, color: W.col, size: .05, x: c + .5, y: y0, h: .55, gx: c + .5, gy: y0, py: y0 - f, p: 0,
+    const mesh = createBat(vuela ? .6 : .42, W.tint, vuela); mesh.rotation.y = f > 0 ? Math.PI : 0; B3.scene.add(mesh); const ph = RND() * 6;
+    burstAt(c + .5, y0, .5, col, 6, { glow: true, spd: 1, up: 1 });
+    sim.proj.push({ free: true, quiet: true, kind: 'bat', mesh, color: col, size: .05, x: c + .5, y: y0, h: .55, gx: c + .5, gy: y0, py: y0 - f, p: 0,
       upd(p, dt) {
         p.py = p.y; p.y += f * spd * dt; p.h = .55 + Math.sin((sim.t + ph) * 5) * .06;
         mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.userData.tick(sim.t + ph);
-        if (RND() < .25) burstAt(p.x, p.y, p.h, W.col, 1, { spd: .1, up: .1, life: .3, size: .04, g: 0, glow: true });
+        if (RND() < .25) burstAt(p.x, p.y, p.h, col, 1, { spd: .1, up: .1, life: .3, size: .04, g: 0, glow: true });
         let hit = null;
         for (const v of units) if (v.alive && Math.abs(v.gx - p.x) < .5 && (v.gy - p.y) * f <= 0 && (v.gy - p.py) * f >= 0) { hit = v; break; }   // cruza la mitad de su casilla
         if (hit) {
-          if (hit.team !== u.team) { damage(hit, dmg, u, 'bat'); burstAt(hit.gx, hit.gy, .5, W.col, 10, { glow: true, spd: 1.3 }); }
+          if (hit.team !== u.team) { damage(hit, dmg, u, 'bat'); burstAt(hit.gx, hit.gy, .5, col, 10, { glow: true, spd: 1.3 }); }
           else {
             batBuff(hit, W.cdr); floatText(hit, '⚡-' + String(W.cdr).replace('.', ',') + 's', 'sup');
             if (W.heal) { const h = Math.min(hit.maxHp - hit.hp, Math.round(hit.maxHp * W.heal)); if (h > 0) { hit.hp += h; floatText(hit, '+' + h, 'heal'); } }

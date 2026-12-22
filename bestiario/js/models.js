@@ -1440,14 +1440,21 @@ export function createPortal(size) {
 }
 /* Murciélago de Barny (barny_bat.glb: 'body', 'wingR', 'wingL' con colores en los vértices). tint = [r, g, b] multiplica
    sus colores (tandas roja y morada). g.userData.tick(t) aletea. Mira hacia +z. */
-let _bat = null;
-export function createBat(size, tint = null) {
+
+const _batT = new Map(), _batF = {};
+function batTint(geo, tint) {   // grifo: se tiñe entero según su luz (multiplicar el color dorado no daba morado)
+  const k = geo.uuid + tint.join(); if (_batT.has(k)) return _batT.get(k);
+  const g2 = geo.clone(), c = g2.getAttribute('color'), a = new Float32Array(c.count * 3);
+  for (let i = 0; i < c.count; i++) { const l = .06 + .3 * c.getX(i) + .59 * c.getY(i) + .11 * c.getZ(i); a[i * 3] = l * tint[0]; a[i * 3 + 1] = l * tint[1]; a[i * 3 + 2] = l * tint[2]; }
+  g2.setAttribute('color', new THREE.BufferAttribute(a, 3)); _batT.set(k, g2); return g2;
+}
+export function createBat(size, tint = null, file = null) {
   const g = new THREE.Group(), mats = [], wings = [];
-  (_bat || (_bat = new Promise((res, rej) => _loader.load('assets/models/barny_bat.glb', r => res(r.scene), undefined, rej))))
+  (_batF[file] || (_batF[file] = new Promise((res, rej) => _loader.load(`assets/models/${file || 'barny_bat'}.glb`, r => res(r.scene), undefined, rej))))
     .then(sc => { sc.traverse(o => { if (!o.isMesh) return;
-        const m = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }); if (tint) m.color.setRGB(...tint); mats.push(m);
-        const me = new THREE.Mesh(o.geometry, m), nm = o.name || (o.parent && o.parent.name) || '';
-        if (/wing/.test(nm)) { const px = /R/.test(nm) ? -.12 : .12, piv = new THREE.Group(); piv.position.x = px * size; me.position.x = -px * size; me.scale.setScalar(size); piv.add(me); piv.userData.s = /R/.test(nm) ? 1 : -1; wings.push(piv); g.add(piv); }
+        const m = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }); if (tint && !file) m.color.setRGB(...tint); mats.push(m);
+        const me = new THREE.Mesh(file && tint ? batTint(o.geometry, tint) : o.geometry, m), nm = o.name || (o.parent && o.parent.name) || '';
+        if (/wing/.test(nm)) { const px = (/R/.test(nm) ? -1 : 1) * (file ? .21 : .12), piv = new THREE.Group(); piv.position.x = px * size; me.position.x = -px * size; me.scale.setScalar(size); piv.add(me); piv.userData.s = /R/.test(nm) ? 1 : -1; wings.push(piv); g.add(piv); }
         else { me.scale.setScalar(size); g.add(me); } }); })
     .catch(e => console.error('murciélago', e));
   g.userData.tick = t => { const a = Math.sin(t * 22) * .7; for (const w of wings) w.rotation.z = a * w.userData.s; };
