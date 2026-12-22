@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222w';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222w';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222w';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222x';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222x';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222x';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3481,9 +3481,9 @@ function openMissions() {
 
 const shieldHtml = (sh, px = 48) => shieldSvg(sh, px);
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
-const CLUB_BOSS_LV = 500;
+const rankHtml = r => `<span class="clrank"><img src="assets/jefe_club.webp" alt="">Nivel de jefe ${(r && r.lv) || 100} · ${(r && r.n) || 0}/5</span>`;
 const clubDay = () => dayNum();
-const clubBossType = () => { const R = seeded('clubboss' + (PROG.clubName || '').toLowerCase() + clubDay()), l = TYPES.filter(t => CHARS[t].cost > 0); return l[Math.floor(R() * l.length)]; };   // al azar, distinto en cada club
+const clubBossTypes = () => { const R = seeded('clubboss' + (PROG.clubName || '').toLowerCase() + clubDay()), l = TYPES.filter(t => CHARS[t].cost > 0); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };   // al azar, distinto en cada club
 const escH = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 async function clubBossPrize(B) {   // premio solo si el jefe cayó y tú participaste
   if (!B || B.hp !== 0 || !B.used || B.claimed) return;
@@ -3491,9 +3491,10 @@ async function clubBossPrize(B) {   // premio solo si el jefe cayó y tú partic
 }
 async function clubBossPane(box) {
   if (!box) return; box.innerHTML = '<p class="note snote">Cargando…</p>';
-  let B; try { B = (await api('clubBoss', { day: clubDay(), type: clubBossType() })).boss; } catch (e) { box.innerHTML = `<p class="note snote">${escH(e.message)}</p>`; return; }
-  const d = CHARS[B.type] ? B.type : clubBossType(), left = B.hp == null ? 100 : Math.ceil(100 * B.hp / B.maxHp), dead = B.hp === 0;
-  box.innerHTML = `<div class="bossrow"><img src="${src(d, 'pose')}" alt=""><div><b class="o">${CHARS[d].name}</b><small>Nivel ${CLUB_BOSS_LV} · un intento al día · solo uno pelea a la vez</small></div></div>
+  let B; try { B = (await api('clubBoss', { day: clubDay(), types: clubBossTypes() })).boss; } catch (e) { box.innerHTML = `<p class="note snote">${escH(e.message)}</p>`; return; }
+  const d = CHARS[B.type] ? B.type : clubBossTypes()[0], left = B.hp == null ? 100 : Math.ceil(100 * B.hp / B.maxHp), dead = B.hp === 0;
+  box.innerHTML = `<div class="bossrow"><img src="${src(d, 'pose')}" alt=""><div><b class="o">${CHARS[d].name}</b><small>Nivel ${B.lv} · un intento al día · solo uno pelea a la vez</small></div></div>
+    <p class="note snote">${rankHtml(B.rank)}<br>Matad 5 jefes distintos a este nivel y el siguiente tendrá 100 niveles más.</p>
     <div class="clbar"><i style="width:${left}%"></i><b class="o">${dead ? '¡Derrotado!' : left + '% de vida'}</b></div>
     <button class="btn ${dead || B.used || B.busy ? 'gray' : 'green'}" id="cbGo" ${dead || B.used || B.busy ? 'disabled' : ''}>${dead ? '¡Derrotado!' : B.used ? 'Ya has jugado hoy' : B.busy ? escH(B.busy) + ' está peleando…' : '⚔️ Atacar'}</button>
     <p class="note snote">Si lo matáis entre todos, cada uno que haya participado gana un sobre y 50 monedas.</p>`
@@ -3501,8 +3502,8 @@ async function clubBossPane(box) {
   box.querySelector('#cbGo').onclick = async () => {
     if (!deckFull(PROG.decks[PROG.deck])) { sfx.no(); return lobbyWarn('Tu mazo tiene que tener 6 personajes'); }
     sfx.click(); initAudio();
-    let S; try { S = (await api('clubBossStart', { day: clubDay(), type: d })).boss; } catch (e) { sfx.no(); lobbyWarn(escH(e.message)); return clubBossPane(box); }
-    storyFight({ club: true, boss: S.type, lv: CLUB_BOSS_LV, elixir: BOSS_ELIXIR, deck: PROG.decks[PROG.deck].filter(owns), name: CHARS[S.type].name, day: S.day, hp: S.hp });
+    let S; try { S = (await api('clubBossStart', { day: clubDay(), types: [d] })).boss; } catch (e) { sfx.no(); lobbyWarn(escH(e.message)); return clubBossPane(box); }
+    storyFight({ club: true, boss: S.type, lv: S.lv, elixir: BOSS_ELIXIR, deck: PROG.decks[PROG.deck].filter(owns), name: CHARS[S.type].name, day: S.day, hp: S.hp });
   };
   clubBossPrize(B);
 }
@@ -3528,6 +3529,12 @@ async function openClub() {
   const shell = body => { el.innerHTML = `${body}<p class="note snote clmsg" id="clStatus"></p>`; };
   const msg = (t, bad) => { const m = el.querySelector('#clStatus'); if (m) { m.textContent = t; m.style.color = bad ? '#ff8a8a' : ''; } };
   const act = async (op, data, ok) => { try { const j = await api(op, data); if (ok) lobbyWarn(ok); await draw(); return j; } catch (e) { msg(e.message, true); sfx.no(); } };
+  const clubRow = (x, join) => `<div class="frrow clrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small><img class="cupi" src="assets/copa.webp" alt="">${x.total.toLocaleString('es')} · ${x.count} miembros</small>${rankHtml(x.rank)}</b>${join ? `<span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button></span>` : ''}</div>`;
+  const moreClubs = () => {   // estando en un club: ver los demás
+    shell(`<button class="btn gray" id="clBack">⬅ Volver a mi club</button><div class="mishead"><h3 class="o">Clubes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar club"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
+    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); if (box.isConnected) box.innerHTML = j.list.length ? j.list.map(x => clubRow(x, false)).join('') : '<p class="note snote">No se ha encontrado ningún club</p>'; } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
+    el.querySelector('#clBack').onclick = () => { sfx.click(); draw(openClub.last); draw(); }; el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
+  };
   const draw = async (cached) => {
     if (!cached && !el.querySelector('.clhead')) shell('<p class="note snote">Cargando…</p>');
     let me, info = cached;
@@ -3536,7 +3543,7 @@ async function openClub() {
     if (c) {
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
       const inv = (FR.friends || []).filter(n => !c.members.some(m => m.name.toLowerCase() === n.toLowerCase()));
-      shell(`<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? '🔓 Abierto' : '🔒 Por invitación'}</small>${mine ? '<button class="btn gold" id="clShBtn">🎨 Personalizar escudo</button><button class="btn gold" id="clNmBtn">✏️ Personalizar nombre</button>' : ''}</div>
+      shell(`<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? '🔓 Abierto' : '🔒 Por invitación'}</small>${rankHtml(c.rank)}${mine ? '<button class="btn gold" id="clShBtn">🎨 Personalizar escudo</button><button class="btn gold" id="clNmBtn">✏️ Personalizar nombre</button>' : ''}</div>
         ${mine ? `<div class="clnew hide" id="clNm"><input id="clNmIn" maxlength="10" value="${esc(c.name)}" autocomplete="off"><button class="btn green" id="clNmSave">Guardar</button></div><div class="clshield hide" id="clSh"></div>` : ''}`
         + (mine ? `<div class="mishead"><h3 class="o">Entrada al club</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">🔓 Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">🔒 Por invitación</button></div><p class="note snote">${c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.'}</p>` : '')
         + (mine && (c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
@@ -3545,7 +3552,8 @@ async function openClub() {
         + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${(c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && Date.now() - x.t < 300000 && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">⚔️ Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">🗑️</button>` : ''}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>'}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">⚔️ Invitar a un amistoso</button></div>`
         + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">👤 Perfil</button>${isFr ? '' : `<button class="btn green" data-add="${esc(m.name)}">➕ Amigo</button>`}</span>`}</div>`; }).join('') +
         `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span><button class="btn green" data-inv="${esc(n)}">Invitar</button></span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
-        `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button></div>`);
+        `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button><button class="btn blue" id="clMore" style="margin-top:8px">🔎 Mirar más clubs</button></div>`);
+      el.querySelector('#clMore').onclick = () => { sfx.click(); moreClubs(); };
       { const ch = el.querySelector('#clChat'), pane = t => { clTab = t; el.querySelectorAll('#clTabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); el.querySelector('#clPaneChat').classList.toggle('hide', t !== 'chat'); el.querySelector('#clPaneMem').classList.toggle('hide', t !== 'mem'); el.querySelector('#clPaneBoss').classList.toggle('hide', t !== 'boss'); if (t === 'boss') clubBossPane(el.querySelector('#clPaneBoss')); if (t === 'chat' && ch) ch.scrollTop = ch.scrollHeight; };
         el.querySelectorAll('#clTabs button').forEach(b => b.onclick = () => { sfx.click(); pane(b.dataset.tab); }); pane(clTab);
         const send = () => { const t = el.querySelector('#clMsg').value.trim(); if (t) { sfx.click(); act('clubChat', { text: t }); } }; el.querySelector('#clSend').onclick = send; el.querySelector('#clMsg').onkeydown = e => { if (e.key === 'Enter') send(); };
@@ -3592,7 +3600,7 @@ async function openClub() {
     el.querySelector('#clMake').onclick = () => { sfx.click(); act('clubCreate', { club: el.querySelector('#clName').value, open: el.querySelector('#clOpenNew .on').dataset.o === '1' }, '¡Club creado!'); };
     el.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.yes }, '¡Te has unido!'); });
     el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvNo', { club: b.dataset.no }); });
-    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map((x, i) => `<div class="frrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small><img class="cupi" src="assets/copa.webp" alt="">${x.total.toLocaleString('es')} · ${x.count} miembros</small></b><span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button></span></div>`).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = async () => { sfx.click(); const j = await act('clubJoin', { club: b.dataset.join }); if (j) lobbyWarn(j.pending ? 'Solicitud enviada<small>El creador del club tiene que aceptarla</small>' : '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
+    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map(x => clubRow(x, true)).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = async () => { sfx.click(); const j = await act('clubJoin', { club: b.dataset.join }); if (j) lobbyWarn(j.pending ? 'Solicitud enviada<small>El creador del club tiene que aceptarla</small>' : '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
   if (openClub.last && openClub.last.club) draw(openClub.last);   // lo último visto, al momento; se actualiza solo

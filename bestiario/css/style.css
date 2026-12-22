@@ -1437,3 +1437,6 @@ body.watching #panel{display:none}
 .bugbox textarea,.passbox input{width:100%;box-sizing:border-box;border:2px solid #000;border-radius:10px;padding:10px;font:inherit;margin:6px 0}
 .ststars{color:#ffd84a;letter-spacing:1px}
 .overlay.oppbox,.overlay.bugbox,.overlay.passbox{z-index:200}
+.clrank{display:flex;align-items:center;gap:6px;justify-content:center;color:#ffd84a;font-size:13px}
+.clrank img{width:22px;height:22px}
+.clrow .clrank{justify-content:flex-start}

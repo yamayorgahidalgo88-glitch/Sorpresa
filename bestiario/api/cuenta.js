@@ -235,24 +235,30 @@ const OPS = {
     const id = Date.now().toString(36) + '-' + crypto.randomBytes(3).toString('hex'); await store.write('bugs/' + id + '.json', { by: u.name, t: Date.now(), ...data }); return { ok: true, id };
   },
   /* ---------- JEFE DEL CLUB: uno al día, nivel 500, la vida se comparte; un intento por miembro y solo juega uno a la vez ---------- */
-  async clubBoss({ name, token, day, type }) {   // estado de hoy (si no hay jefe todavía, lo fija con el tipo que propone el cliente)
-    const { u, c } = await myClub(name, token), B = await clubBossGet(c, day, type);
-    return { ok: true, boss: bossView(B, u.name) };
+  async clubBoss({ name, token, day, types }) {   // estado de hoy (si no hay jefe todavía, lo fija con el tipo que propone el cliente)
+    const { u, c } = await myClub(name, token), B = await clubBossGet(c, day, types);
+    return { ok: true, boss: bossView(B, u.name, c) };
   },
-  async clubBossStart({ name, token, day, type }) {
-    const { u, c } = await myClub(name, token), B = await clubBossGet(c, day, type), k = keyOf(u.name);
+  async clubBossStart({ name, token, day, types }) {
+    const { u, c } = await myClub(name, token), B = await clubBossGet(c, day, types), k = keyOf(u.name);
     if (B.hp === 0) throw new Err(400, 'El jefe de hoy ya está derrotado');
     if (B.tried[k]) throw new Err(400, 'Ya has usado tu intento de hoy');
     if (B.lock && keyOf(B.lock.name) !== k && Date.now() - B.lock.t < LOCK_MS) throw new Err(409, B.lock.name + ' está peleando ahora. Espera a que termine');
     B.lock = { name: u.name, t: Date.now() }; B.tried[k] = { name: u.name, dmg: 0 }; await store.write(clubBossPath(c), B);
-    return { ok: true, boss: bossView(B, u.name) };
+    return { ok: true, boss: bossView(B, u.name, c) };
   },
   async clubBossHit({ name, token, day, dmg, maxHp }) {
     const { u, c } = await myClub(name, token), B = await store.read(clubBossPath(c)), k = keyOf(u.name);
     if (!B || B.day !== Math.floor(+day) || !B.tried[k] || B.tried[k].done) throw new Err(400, 'Ese ataque ya no cuenta');
-    if (!B.maxHp) { B.maxHp = Math.max(1, Math.min(5e7, Math.round(+maxHp || 0))); B.hp = B.maxHp; }
+    if (!B.maxHp) { B.maxHp = Math.max(1, Math.min(1e15, Math.round(+maxHp || 0))); B.hp = B.maxHp; }
     const d = Math.max(0, Math.min(B.hp, Math.round(+dmg || 0))); B.hp -= d; B.tried[k].dmg = d; B.tried[k].done = true; if (B.lock && keyOf(B.lock.name) === k) B.lock = null;
-    await store.write(clubBossPath(c), B); return { ok: true, boss: bossView(B, u.name) };
+    await store.write(clubBossPath(c), B);
+    if (d > 0 && B.hp === 0) {   // jefe derrotado: cuenta para el nivel del club (5 jefes distintos y sube 100)
+      const k2 = [...(c.bossKills || []).filter(t => t !== B.type), B.type];
+      if (k2.length >= BOSS_PER_TIER) { c.bossTier = (c.bossTier || 0) + 1; c.bossKills = []; } else c.bossKills = k2;
+      await store.write(clubPath(c.name), c);
+    }
+    return { ok: true, boss: bossView(B, u.name, c) };
   },
   async clubBossClaim({ name, token, day }) {   // premio solo si el jefe cayó y participaste
     const { u, c } = await myClub(name, token), B = await store.read(clubBossPath(c)), k = keyOf(u.name);
@@ -287,7 +293,7 @@ const OPS = {
     const idx = (await store.read('clubidx.json')) || { names: [] }, out = [];
     q = keyOf(q || '');
     const names = idx.names.slice(0, 80).filter(n => !q || keyOf(n).includes(q)), clubs = await Promise.all(names.map(n => store.read(clubPath(n))));
-    for (let c of clubs) { if (c) c = await shrinkClub(c); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false }); }
+    for (let c of clubs) { if (c) c = await shrinkClub(c); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false, rank: bossRank(c) }); }
     out.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)); return { ok: true, list: out.slice(0, 30) };
   },
   async clubJoin({ name, token, club }) {
@@ -390,13 +396,17 @@ async function shrinkClub(c) {
 const LOCK_MS = 5 * 60000;
 const clubBossPath = c => 'clubboss/' + clubPath(c.name).slice(6);
 async function myClub(name, token) { const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club'); return { u, c }; }
-async function clubBossGet(c, day, type) {
-  day = Math.floor(+day); type = String(type || ''); if (!(day > 19000 && day < 30000) || Math.abs(day - Date.now() / 864e5) > 2 || !/^[a-z0-9]{2,20}$/.test(type)) throw new Err(400, 'Datos no válidos');
+const BOSS_PER_TIER = 5;
+const bossRank = c => ({ lv: ((c.bossTier || 0) + 1) * 100, n: (c.bossKills || []).length });   // nivel del jefe del club y cuántos de 5 lleváis
+async function clubBossGet(c, day, types) {
+  day = Math.floor(+day); types = (Array.isArray(types) ? types : []).slice(0, 80).map(String).filter(t => /^[a-z0-9]{2,20}$/.test(t));   // tipos en orden al azar; se coge el primero que no hayáis matado en este nivel
+  const type = types.find(t => !(c.bossKills || []).includes(t)) || types[0];
+  if (!(day > 19000 && day < 30000) || Math.abs(day - Date.now() / 864e5) > 2 || !type) throw new Err(400, 'Datos no válidos');
   let B = await store.read(clubBossPath(c));
-  if (!B || B.day < day) { B = { day, type, maxHp: 0, hp: null, lock: null, tried: {} }; await store.write(clubBossPath(c), B); }
+  if (!B || B.day < day || !B.lv) { B = { day, type, lv: bossRank(c).lv, maxHp: 0, hp: null, lock: null, tried: {} }; await store.write(clubBossPath(c), B); }
   return B;
 }
-const bossView = (B, me) => { const mine = B.tried[keyOf(me)]; return { day: B.day, type: B.type, maxHp: B.maxHp, hp: B.maxHp ? B.hp : null, busy: B.lock && keyOf(B.lock.name) !== keyOf(me) && Date.now() - B.lock.t < LOCK_MS ? B.lock.name : '', used: !!mine, claimed: !!(mine && mine.claimed), list: Object.values(B.tried).map(x => ({ name: x.name, dmg: x.dmg })).sort((a, b) => b.dmg - a.dmg) }; };
+const bossView = (B, me, c) => { const mine = B.tried[keyOf(me)]; return { day: B.day, type: B.type, lv: B.lv, rank: bossRank(c), maxHp: B.maxHp, hp: B.maxHp ? B.hp : null, busy: B.lock && keyOf(B.lock.name) !== keyOf(me) && Date.now() - B.lock.t < LOCK_MS ? B.lock.name : '', used: !!mine, claimed: !!(mine && mine.claimed), list: Object.values(B.tried).map(x => ({ name: x.name, dmg: x.dmg })).sort((a, b) => b.dmg - a.dmg) }; };
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,10}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }
@@ -406,7 +416,7 @@ async function clubView(c) {   // miembros con sus copas; la suma se guarda en e
   for (let i = 0; i < c.members.length; i++) { const n = c.members[i], m = users[i]; const t = m && m.profile ? +m.profile.trophies || 0 : 0; total += t; members.push({ name: n, trophies: t, avatar: m && m.profile ? m.profile.avatar || '' : '', frame: m && m.profile ? m.profile.frame || '' : '' }); }
   members.sort((a, b) => b.trophies - a.trophies);
   if (c.total !== total) { c.total = total; await store.write(clubPath(c.name), c); }
-  return { name: c.name, owner: c.owner, total, max: CLUB_MAX, members, shield: cleanShield(c.shield) };
+  return { name: c.name, owner: c.owner, total, max: CLUB_MAX, members, shield: cleanShield(c.shield), rank: bossRank(c) };
 }
 
 const weekId = () => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
