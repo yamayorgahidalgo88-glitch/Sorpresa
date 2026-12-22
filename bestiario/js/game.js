@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222q';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222q';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222q';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222r';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222r';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222r';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3525,9 +3525,9 @@ const EMOJIS = ['😀', '😂', '😎', '😡', '😭', '👍', '🔥', '👏', 
 function showEmoji(side, e) {
   const host = $(side === 'p' ? '#avaP' : '#avaE'); if (!host) return;
   host.querySelectorAll('.emob').forEach(x => x.remove());
-  const face = /^face:/.test(e), gift = e === 'gift:regalo', b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : !face && e.length > 2 ? ' txt o' : ''); if (gift) b.innerHTML = `<img src="assets/emo/regalo_anim.webp?t=${Date.now()}" alt="" style="width:84px;height:84px;display:block">`; else if (face) b.innerHTML = `<img src="assets/emo/${e.slice(5)}.webp?v=2" alt="" style="width:44px;height:44px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
+  const face = /^face:/.test(e), gift = e === 'gift:regalo' || e === 'gift:luna', b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : !face && e.length > 2 ? ' txt o' : ''); if (gift) b.innerHTML = `<img src="assets/emo/${e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:84px;height:84px;display:block">`; else if (face) b.innerHTML = `<img src="assets/emo/${e.slice(5)}.webp?v=2" alt="" style="width:44px;height:44px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
-const isEmo = e => EMOJIS.includes(e) || e === 'gift:regalo' || (/^face:[a-z]+$/.test(e) && !!CHARS[String(e).slice(5)]);   // + la carita de los personajes de tu mazo
+const isEmo = e => EMOJIS.includes(e) || e === 'gift:regalo' || e === 'gift:luna' || (/^face:[a-z]+$/.test(e) && !!CHARS[String(e).slice(5)]);   // + la carita de los personajes de tu mazo
 function sendEmoji(e) {
   if (!isEmo(e)) return; $('#emoBar').classList.add('hide'); sfx.click(); showEmoji('p', e);
   if (NET.on) netSend({ t: 'emo', e });
@@ -3536,7 +3536,7 @@ function sendEmoji(e) {
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
 function buildEmoBar() {   // los emojis de siempre + la carita de cada personaje de tu mazo activo
   const faces = [...new Set(deckTypes())].filter(t => CHARS[t]);
-  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + (isDevAcc() ? '<button data-e="gift:regalo" class="face"><img src="assets/emo/regalo.webp" alt="Regalo"></button>' : '') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp?v=${IMGV[t] || 2}" alt="${CHARS[t].name}"></button>`).join('');
+  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + (isDevAcc() ? '<button data-e="gift:regalo" class="face"><img src="assets/emo/regalo.webp" alt="Regalo"></button><button data-e="gift:luna" class="face"><img src="assets/emo/luna_emo.webp" alt="Luna"></button>' : '') + faces.map(t => `<button data-e="face:${t}" class="face"><img src="assets/emo/${t}.webp?v=${IMGV[t] || 2}" alt="${CHARS[t].name}"></button>`).join('');
   $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
 }
 buildEmoBar();
