@@ -1412,3 +1412,6 @@ body.watching #panel{display:none}
 .iinfo{position:absolute;top:-4px;right:-2px;z-index:3;width:34px;height:34px;border-radius:50%;border:2.5px solid #1c1740;background:radial-gradient(circle at 35% 30%,#8fd8ff,#2a8fe0 60%,#1659a8);color:#fff;font:400 20px 'Lilita One',system-ui;line-height:1;display:grid;place-items:center;box-shadow:0 2px 0 #1c1740;cursor:pointer;padding:0}
 .iinfo:active{transform:scale(.92)}
 .ihead.short .icardlv{right:40px}
+
+.afr-tnieves>.ava{inset:24% 19.8% 17.7% 20.8%}.afr-tnieves .afr-im{background-image:url(../assets/marcos/trio_nieves.webp)}.afr-tnieves .afr-eng{display:none}
+.trioBox h2{padding:0 36px}

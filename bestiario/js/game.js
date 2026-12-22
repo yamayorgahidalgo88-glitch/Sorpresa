@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222b';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222c';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222c';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -195,6 +195,11 @@ const CHARS = {
     abilName: 'Tormenta de hielo', desc: 'Súper (se carga con 6 ataques): vacía los depósitos de las dos metralletas en una tormenta de hielo por toda la fila o columna hacia el rival (hasta 5 casillas): daño ×3 a todos los rivales en línea y los ralentiza 2 s. A ★2 el daño es ×3,75. A ★3 además los congela 0,7 s.',
     lv: ['Desbloquea el súper: Tormenta de hielo (daño ×3 en línea y ralentiza 2 s).', 'La tormenta pega ×3,75.', 'La tormenta congela 0,7 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  glacius: { name: 'Glacius', cost: 5, role: 'Rey de las nieves', color: '#3f6fd8', hp: 950, atk: 72, range: 4, ortho: true, as: 1.65, ms: 0.75, abil: 'super', charge: 4,
+    atkName: 'Obús real', atkDesc: 'dispara un obús al rival más lejano que tenga a tiro (hasta 4 casillas en vertical u horizontal): 72 de daño y la mitad a las casillas de al lado. Recarga 1,65 s. Pasiva «Golpe de gracia»: hace +30 % de daño a los rivales ralentizados o congelados.',
+    abilName: 'Decreto helado', desc: 'Súper (se carga con 4 ataques): cae un iceberg en la zona de 2×2 con más rivales: daño ×2,5 y los ralentiza 2 s. A ★2 el daño es ×3,25. A ★3 además los congela 1 s y deja el suelo helado 3 s, que ralentiza a quien lo pise.',
+    lv: ['Desbloquea el súper: Decreto helado (iceberg 2×2, daño ×2,5 y ralentiza 2 s).', 'El iceberg pega ×3,25.', 'El iceberg congela 1 s y deja el suelo helado 3 s.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   willson: { name: 'Willson', cost: 2, role: 'Camarero', color: '#d07a32', hp: 620, atk: 45, range: 2, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Plato volador', atkDesc: 'lanza un plato de su bandeja como un disco contra un rival hasta 2 casillas en vertical u horizontal: 45 de daño. Recarga 1 s.',
     abilName: '¡Marchando un café!', desc: 'Súper (se carga con 5 básicos): sirve un café al aliado con menos vida (en porcentaje), esté donde esté del campo: le cura un 25 % de su vida y le da +25 % de velocidad de ataque durante 3 s. A ★3 sirve a 2 aliados. Habilidad «Galleta rota» (desde ★2): al caer se desmigaja y deja 3 migas en casillas libres de alrededor; el aliado que pise una se cura un 10 %.',
@@ -256,7 +261,7 @@ const TRIOS = [
   ['Hijos de la Selva', '#2e8b3e', ['sevora', 'bolab', 'mauna']], ['El Gran Circo', '#e8402e', ['clomny', 'barwinn', 'dirk']], ['Los de las Profundidades', '#8e5cd9', ['jaspe', 'barny', 'batisko']],
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron', 'willson']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
   ['Los Condenados', '#b8323a', ['caros', 'baltor', 'cerbi']],
-  ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo']],
+  ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -292,6 +297,7 @@ const TRIO_MASTERY = {
   8: { key: 'profundidades', name: 'Nadie sale de la cueva', plate: 'PROFUNDIDADES', bg: 't_profundidades', lv: TRIO_LADDER() },
   10: { key: 'fogon', name: 'Menú del día: tú', plate: 'FOGÓN', bg: 't_fogon', lv: TRIO_LADDER() },
   5: { key: 'visitantes', name: 'No venimos en son de paz', plate: 'VISITANTES', bg: 't_visitantes', lv: TRIO_LADDER() },
+  14: { key: 'nieves', name: 'Se avecina tormenta', plate: 'NIEVES', bg: 't_nieves', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
@@ -1160,7 +1166,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -4700,6 +4706,7 @@ function attack(u, t) {
   if (u.type === 'caros') return carosSweep(u, t);
   if (u.type === 'yuki') return yukiStars(u, t);
   if (u.type === 'cryo') return cryoBurst(u, t);
+  if (u.type === 'glacius') return glaciusShell(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
   if (u.type === 'cerbi') return cerbiBite(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
@@ -4758,6 +4765,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'caros') return carosSuper(u, t, L);
   if (T === 'yuki') return yukiBlizzard(u, L, A);
   if (T === 'cryo') return cryoStorm(u, t, L, A);
+  if (T === 'glacius') return glaciusDecree(u, L, A);
   if (T === 'baltor') return baltorGate(u, L, A);
   if (T === 'cerbi') return cerbiSuper(u, t, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
@@ -6362,6 +6370,51 @@ function cryoStorm(u, t, L, A) {
       if (off !== 0 || d < 1 || d > 5) continue;
       schedule(d * .06, () => { if (!v.alive) return; damage(v, A * mult, u, 'big'); snowFreeze(v, L); burstAt(v.gx, v.gy, .5, '#dff6ff', 16, { glow: true, spd: 2, up: 2 }); });
     }
+  });
+}
+/* GLACIUS (rey pingüino, padre de Mory). Básico = obús al rival más lejano a tiro (la mitad a las casillas de al lado).
+   Súper = iceberg en la zona 2×2 con más rivales (★3: congela 1 s y suelo helado 3 s). Pasiva «Golpe de gracia»: +30 % a ralentizados o congelados. */
+const graceMult = v => v.slow > 0 || (v.stun > 0 && v.stunKind === 'ice') ? 1.3 : 1;
+function glaciusShell(u, t) {
+  const far = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0) && inRange(u, v)).sort((a, b) => manh(u, b) - manh(u, a) || a.hp - b.hp)[0] || t;
+  schedule(.25, () => {
+    if (!u.alive || !far.alive) return; sfx.boom();
+    const [x0, y0] = sPos(u), dur = .35 + manh(u, far) * .06, mesh = createProp('cryo_bala', .65); B3.scene.add(mesh);
+    const c0 = cellOf(far), tx = c0.c + .5, ty = c0.r + .5, at = k => W3(x0 + (tx - x0) * k, y0 + (ty - y0) * k, .95 - .6 * k + Math.sin(k * Math.PI) * 1.1);
+    burstAt(x0, y0, .95, '#ffffff', 10, { glow: true, spd: 1.6, up: .4 });
+    const p = { free: true, quiet: true, mesh, t: 0, upd(p, dt) {
+      p.t += dt; const k = Math.min(1, p.t / dur); mesh.position.copy(at(k)); mesh.lookAt(at(k + .05));
+      burstAt(x0 + (tx - x0) * k, y0 + (ty - y0) * k, .95 - .6 * k + Math.sin(k * Math.PI) * 1.1, '#bdf1ff', 1, { glow: true, spd: .1, up: .05, life: .3, size: .07, g: 0 });
+      if (k < 1) return; p.done = true; dropMesh(p); sfx.hit(); shake = Math.max(shake, 3);
+      vfx({ kind: 'flash', gx: tx, gy: ty, r: 1.3, color: '170,235,255', dur: .4 }); burstAt(tx, ty, .4, '#dff6ff', 20, { glow: true, spd: 2.2, up: 1.8 }); iceSpike(tx, ty, .8, .6);
+      for (const v of enemiesOf(u)) { if (!v.alive || (v.summon && v !== far)) continue; const q = cellOf(v), d = Math.abs(q.c - c0.c) + Math.abs(q.r - c0.r); if (d > 1) continue;
+        damage(v, basicDmg(u) * (d ? .5 : 1) * graceMult(v), u); }
+      charge(u);
+    } };
+    sim.proj.push(p); p.upd(p, 0);
+  });
+}
+function glaciusDecree(u, L, A) {
+  const inSq = (v, c, r) => { const q = cellOf(v); return q.c >= c && q.c <= c + 1 && q.r >= r && q.r <= r + 1; };
+  const foes = () => enemiesOf(u).filter(v => v.alive && !v.summon && !(v.diveT > 0 || v.moltT > 0));
+  schedule(.55, () => {
+    if (!u.alive) return; let best = null, bs = 0;
+    for (let c = 0; c < COLS - 1; c++) for (let r = 0; r < ROWS - 1; r++) { const s = foes().filter(v => inSq(v, c, r)).reduce((a, v) => a + 1000 + (v.maxHp - v.hp) / 100, 0); if (s > bs) { bs = s; best = [c, r]; } }
+    if (!best) return; const [c, r] = best, x = c + 1, y = r + 1;
+    // el iceberg cae del cielo y se clava
+    fx3('fx_pua', { dur: 1.1, tick(p, m, k) { const f = Math.min(1, p.t / .28), fade = k < .65 ? 1 : 1 - (k - .65) / .35; m.position.copy(W3(x, y, 3.2 * (1 - f * f))); m.rotation.set(0, .6, 0); m.scale.set(2.1, 2 * (1 - Math.max(0, k - .75) * 2.5), 2.1); m.material.opacity = fade; } });
+    schedule(.28, () => {
+      sfx.boom(); shake = Math.max(shake, 8); vfx({ kind: 'flash', gx: x, gy: y, r: 1.8, color: '170,235,255', dur: .6 });
+      for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; iceSpike(x + Math.cos(a) * 1.05, y + Math.sin(a) * 1.05, .7, .7, (i % 3) * .02); burstAt(x + Math.cos(a) * .7, y + Math.sin(a) * .7, .3, '#ffffff', 4, { glow: true, spd: 2.4, up: 1.4 }); }
+      for (const v of foes().filter(v => inSq(v, c, r))) {
+        damage(v, A * (L >= 2 ? 3.25 : 2.5) * graceMult(v), u, 'big'); if (!v.alive) continue; v.slow = Math.max(v.slow || 0, 2);
+        if (L >= 3) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'ice'; v.move = null; floatText(v, '¡Congelado!', 'sup'); }
+      }
+      if (L >= 3) {   // suelo helado 3 s
+        fx3('fx_ventisca', { dur: 3, tick(p, m, k) { m.position.copy(W3(x, y, .03)); m.rotation.set(0, p.t * .6, 0); m.scale.setScalar(1.25); m.material.opacity = k < .8 ? .9 : .9 * (1 - k) / .2; } });
+        for (let i = 1; i <= 12; i++) schedule(i * .25, () => { for (const v of foes().filter(v => inSq(v, c, r))) v.slow = Math.max(v.slow || 0, .5); });
+      }
+    });
   });
 }
 /* CAROS (parca, «Los Condenados»). Básico: guadañazo en barrido a las 3 casillas de delante (cada impacto carga el súper; 9 impactos).

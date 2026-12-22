@@ -309,5 +309,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Básico: ráfaga de 3 balas (16 c/u, ralentizan 1 s). Sin pasivas.
 - Súper «Tormenta de hielo»: fila/columna hacia el rival (5 casillas), ×3 (★2 ×3,75), ralentiza 2 s; ★3 congela 0,7 s.
 - Torneo (★3): 49,0 % equipos, 89,5 % duelos.
-- Trío «Soldados de las Nieves» (color #7fd8ff), solo 2 personajes por ahora; sin maestría de trío.
+- Trío «Soldados de las Nieves» (color #7fd8ff): Yuki, Cryo, Glacius; maestría de trío «Se avecina tormenta».
 - VFX 3D hechos en Blender (`tools/blender/nieve_fx.py`): yuki_shuriken, cryo_bala, fx/fx_ventisca, fx/fx_pua, fx/fx_tormenta.
+
+## Glacius (Soldados de las Nieves)
+- Rey pingüino con bazuca, padre de Mory. Coste 5, vida 950, atk 72, rango 4 (cruz), recarga 1,65 s, súper con 4 ataques. Modelo Drive 19j2m-txcIqdhnP8lhxImg50W4KhGUhuz; rig `tools/blender/glacius_rig.py`.
+- Básico «Obús real»: al rival más lejano a tiro; la mitad a las casillas de al lado. Pasiva «Golpe de gracia»: +30 % a ralentizados/congelados.
+- Súper «Decreto helado»: iceberg 2×2, ×2,5 (★2 ×3,25), ralentiza 2 s; ★3 congela 1 s + suelo helado 3 s.
+- Maestría «El frío lo pongo yo» (se consigue como las demás, sin reto especial). Torneo (★2): 52,0 % equipos.
