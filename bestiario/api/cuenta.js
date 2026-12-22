@@ -255,15 +255,16 @@ const OPS = {
     await store.write(clubBossPath(c), B);
     if (d > 0 && B.hp === 0) {   // jefe derrotado: cuenta para el nivel del club (5 jefes distintos y sube 100)
       const k2 = [...(c.bossKills || []).filter(t => t !== B.type), B.type];
+      c.prizes = c.prizes || {}; for (const who of Object.keys(B.tried)) c.prizes[who] = [...(c.prizes[who] || []), k2.length].slice(-20);   // k2.length = qué quinto es (1-5)
       if (k2.length >= BOSS_PER_TIER) { c.bossTier = (c.bossTier || 0) + 1; c.bossKills = []; } else c.bossKills = k2;
       await store.write(clubPath(c.name), c);
     }
     return { ok: true, boss: bossView(B, u.name, c) };
   },
-  async clubBossClaim({ name, token, day }) {   // premio solo si el jefe cayó y participaste
-    const { u, c } = await myClub(name, token), B = await store.read(clubBossPath(c)), k = keyOf(u.name);
-    if (!B || B.day !== Math.floor(+day) || B.hp !== 0 || !B.maxHp || !B.tried[k] || B.tried[k].claimed) return { ok: true, prize: false };
-    B.tried[k].claimed = true; await store.write(clubBossPath(c), B); return { ok: true, prize: true };
+  async clubBossClaim({ name, token }) {   // premios pendientes de los jefes que cayeron y en los que participaste (se guardan aunque entres otro día)
+    const { u, c } = await myClub(name, token), k = keyOf(u.name), steps = (c.prizes || {})[k] || [];
+    if (steps.length) { delete c.prizes[k]; await store.write(clubPath(c.name), c); }
+    return { ok: true, steps };
   },
   async mailInfo({ name, token }) { const u = await auth(name, token); return { ok: true, email: u.email || '', pass: !!u.pass, ready: mailReady() }; },
   async statPush({ name, token, chars, won }) {   // estadísticas globales de la semana
@@ -406,7 +407,7 @@ async function clubBossGet(c, day, types) {
   if (!B || B.day < day || !B.lv) { B = { day, type, lv: bossRank(c).lv, maxHp: 0, hp: null, lock: null, tried: {} }; await store.write(clubBossPath(c), B); }
   return B;
 }
-const bossView = (B, me, c) => { const mine = B.tried[keyOf(me)]; return { day: B.day, type: B.type, lv: B.lv, rank: bossRank(c), maxHp: B.maxHp, hp: B.maxHp ? B.hp : null, busy: B.lock && keyOf(B.lock.name) !== keyOf(me) && Date.now() - B.lock.t < LOCK_MS ? B.lock.name : '', used: !!mine, claimed: !!(mine && mine.claimed), list: Object.values(B.tried).map(x => ({ name: x.name, dmg: x.dmg })).sort((a, b) => b.dmg - a.dmg) }; };
+const bossView = (B, me, c) => { const mine = B.tried[keyOf(me)]; return { day: B.day, type: B.type, lv: B.lv, rank: bossRank(c), maxHp: B.maxHp, hp: B.maxHp ? B.hp : null, busy: B.lock && keyOf(B.lock.name) !== keyOf(me) && Date.now() - B.lock.t < LOCK_MS ? B.lock.name : '', used: !!mine, list: Object.values(B.tried).map(x => ({ name: x.name, dmg: x.dmg })).sort((a, b) => b.dmg - a.dmg) }; };
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,10}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }

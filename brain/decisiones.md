@@ -397,3 +397,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - 2026-12-22 Misiones: solo cuentan en clasificatoria (salvo las de jefe y torneo). Jefe: puntúa el máximo daño alcanzado aunque se cure.
 - 2026-12-22 v w: jefe del club (nivel 500, nuevo cada día, vida compartida, premio solo si cae); copas: cerrar la app pierde, fallo del juego no; acceso con nombre+contraseña (el correo no tiene servicio configurado).
 - 2026-12-22 v x: jefe del club empieza a nivel 100; 5 jefes distintos muertos → +100, sin tope. «Mirar más clubs». Icono bestiario/assets/jefe_club.webp (tools/blender/icono_jefe_club.py, solo líneas).
+- 2026-12-22 v y: premios del jefe del club por quinto: 1º sobre, 2º 50 monedas, 3º sobre, 4º 50 monedas, 5º (sube nivel) sobre mínimo azul; solo participantes, se guardan hasta que entran.

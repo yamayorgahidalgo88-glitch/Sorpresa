@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222x';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222x';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222x';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, THREE } from './models.js?v=20261222y';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261222y';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261222y';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3485,9 +3485,15 @@ const rankHtml = r => `<span class="clrank"><img src="assets/jefe_club.webp" alt
 const clubDay = () => dayNum();
 const clubBossTypes = () => { const R = seeded('clubboss' + (PROG.clubName || '').toLowerCase() + clubDay()), l = TYPES.filter(t => CHARS[t].cost > 0); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };   // al azar, distinto en cada club
 const escH = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-async function clubBossPrize(B) {   // premio solo si el jefe cayó y tú participaste
-  if (!B || B.hp !== 0 || !B.used || B.claimed) return;
-  try { const j = await api('clubBossClaim', { day: B.day }); if (!j.prize) return; B.claimed = true; PROG.coins += 50; PROG.packs = (PROG.packs || 0) + 1; saveProg(); renderWallet(); precargarSobre(); sfx.merge(); lobbyWarn('¡Jefe del club derrotado!<small>50 monedas y un sobre (se abre en el inicio)</small>'); } catch (e) { }
+const CLUB_PRIZES = [null, { box: null, txt: 'un sobre' }, { coins: 50, txt: '50 monedas' }, { box: null, txt: 'un sobre' }, { coins: 50, txt: '50 monedas' }, { box: 'min:azul', txt: 'un sobre mínimo azul' }];   // por cada quinto del jefe del club
+let claiming = false;
+async function clubBossPrize() {   // cobra los premios pendientes de los jefes del club que cayeron y en los que participaste
+  if (claiming) return; claiming = true;
+  try {
+    const got = ((await api('clubBossClaim')).steps || []).map(n => CLUB_PRIZES[n]).filter(Boolean);
+    for (const P of got) { if (P.coins) PROG.coins += P.coins; else { PROG.packs = (PROG.packs || 0) + 1; if (P.box) PROG.packQ = [...(PROG.packQ || []), P.box]; } }
+    if (got.length) { saveProg(); renderWallet(); precargarSobre(); sfx.merge(); lobbyWarn(`¡Jefe del club derrotado!<small>Has ganado ${got.map(P => P.txt).join(' y ')}${got.some(P => !P.coins) ? ' (se abre en el inicio)' : ''}</small>`); }
+  } catch (e) { } finally { claiming = false; }
 }
 async function clubBossPane(box) {
   if (!box) return; box.innerHTML = '<p class="note snote">Cargando…</p>';
@@ -3497,7 +3503,7 @@ async function clubBossPane(box) {
     <p class="note snote">${rankHtml(B.rank)}<br>Matad 5 jefes distintos a este nivel y el siguiente tendrá 100 niveles más.</p>
     <div class="clbar"><i style="width:${left}%"></i><b class="o">${dead ? '¡Derrotado!' : left + '% de vida'}</b></div>
     <button class="btn ${dead || B.used || B.busy ? 'gray' : 'green'}" id="cbGo" ${dead || B.used || B.busy ? 'disabled' : ''}>${dead ? '¡Derrotado!' : B.used ? 'Ya has jugado hoy' : B.busy ? escH(B.busy) + ' está peleando…' : '⚔️ Atacar'}</button>
-    <p class="note snote">Si lo matáis entre todos, cada uno que haya participado gana un sobre y 50 monedas.</p>`
+    <p class="note snote">Premio para cada uno que participe si lo matáis: 1.º sobre · 2.º 50 monedas · 3.º sobre · 4.º 50 monedas · 5.º (subís de nivel) sobre mínimo azul.</p>`
     + B.list.map(x => `<div class="frrow"><b class="o">${escH(x.name)}</b><span class="o">${B.maxHp ? (100 * x.dmg / B.maxHp).toFixed(1) : 0}%</span></div>`).join('');
   box.querySelector('#cbGo').onclick = async () => {
     if (!deckFull(PROG.decks[PROG.deck])) { sfx.no(); return lobbyWarn('Tu mazo tiene que tener 6 personajes'); }
@@ -3505,7 +3511,6 @@ async function clubBossPane(box) {
     let S; try { S = (await api('clubBossStart', { day: clubDay(), types: [d] })).boss; } catch (e) { sfx.no(); lobbyWarn(escH(e.message)); return clubBossPane(box); }
     storyFight({ club: true, boss: S.type, lv: S.lv, elixir: BOSS_ELIXIR, deck: PROG.decks[PROG.deck].filter(owns), name: CHARS[S.type].name, day: S.day, hp: S.hp });
   };
-  clubBossPrize(B);
 }
 async function clubBossEnd(boss, sp) {
   const start = sp.start || boss.maxHp, low = Math.max(0, Math.min(boss.hp, boss.low ?? boss.hp)), dmg = Math.round(start - low), pct = (100 * dmg / boss.maxHp).toFixed(1);
@@ -3517,7 +3522,7 @@ async function clubBossEnd(boss, sp) {
     try {
       const B = (await api('clubBossHit', { day: sp.day, dmg, maxHp: boss.maxHp })).boss;
       $('#endPack').innerHTML = `<span>${B.hp === 0 ? '¡Jefe del club derrotado!' : 'Daño guardado'}<small>Le queda un ${Math.ceil(100 * B.hp / B.maxHp)}% de vida</small></span>`;
-      return clubBossPrize(B);
+      return clubBossPrize();
     } catch (e) { $('#endPack').innerHTML = `<span>No se pudo guardar<small>${escH(e.message)}</small></span>`; await new Promise(r => setTimeout(r, 2500)); }
   }
 }
@@ -3540,6 +3545,7 @@ async function openClub() {
     let me, info = cached;
     if (!cached) try { [me, info] = await Promise.all([api('me').then(j => j.me), api('clubInfo')]); FR = { ...FR, ...me }; openClub.last = info; } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
     const c = info.club; PROG.clubName = c ? c.name : ''; PROG.clubShield = c ? c.shield : null; saveProg(); syncProfile();
+    if (c && !cached) clubBossPrize();
     if (c) {
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
       const inv = (FR.friends || []).filter(n => !c.members.some(m => m.name.toLowerCase() === n.toLowerCase()));
