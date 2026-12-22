@@ -13,3 +13,5 @@
 - Maxer 2.0: publicado. Pendiente opcional: que el disco del brazo desaparezca al lanzarlo.
 - Sise: falta la maestría de trío Visitantes «No venimos en son de paz» (cuando el usuario diga). El tintero (sise_tintero.glb) está sin usar.
 - Volver a meter el tutorial cuando el usuario lo pida: poner TUT_ON = true en bestiario/js/game.js (ver decisiones 112).
+- 3.er personaje de Soldados de las Nieves (con Yuki y Cryo): rey pingüino con bazuca, padre de Mory. Modelo Drive 19j2m-txcIqdhnP8lhxImg50W4KhGUhuz. Ideas de kit propuestas el 22-12; falta que el usuario elija kit y nombre.
+- Skins sk_*.glb: al atacar/súper se deforman brazos (Rogue lava, Pomona, Wyrex, Báltor, Istian, Orión, Nelu); hay que ajustar rigs. El Rogue de lava lo ve todo el mundo.
