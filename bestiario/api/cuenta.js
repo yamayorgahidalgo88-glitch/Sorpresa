@@ -22,6 +22,7 @@ const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ'];   // cuentas de desarrollo: no se re
 const alive = u => !!u && (u.created >= EPOCH || DEV_CODES.includes(u.code));
 async function readUser(name) { const u = await store.read(pathOf(name)); return alive(u) ? u : null; }
 async function load(name) { const u = await readUser(name); if (!u) throw new Err(404, 'No hay ningún jugador con ese código'); return u; }
+const relCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
 async function auth(name, token) {
   let u = await readUser(name);
   if (!u) {
@@ -146,7 +147,10 @@ const OPS = {
     const t = await load(of);
     if (!same(name, of) && !u.friends.some(f => same(f, of)) && !(u.club && t.club && keyOf(u.club) === keyOf(t.club))) throw new Err(403, 'Solo puedes ver el perfil de tus amigos y de tu club');
     const c = t.club && await store.read(clubPath(t.club));
-    return { ok: true, user: { ...pub(t), shield: c ? cleanShield(c.shield) : null } };
+    const us = pub(t); if (us.profile && us.profile.games == null) {   // aún sin estadísticas guardadas: se sacan de su partida en la nube
+      const s = t.code && await store.read(savePath(t.code)), P = s && s.prog; if (P) { const pl = Object.entries(P.plays || {}).sort((x, y) => y[1] - x[1]); us.profile = { ...us.profile, ...cleanProfile({ games: +P.games || 0, gwins: +P.gwins || 0, used: pl.length, top: pl.slice(0, 3).map(x => x.join(':')).join(',') }) }; }
+    }
+    return { ok: true, user: { ...us, shield: c ? cleanShield(c.shield) : null } };
   },
   async rename({ name, token, newName }) {   // cambiar de nombre: mueve la ficha, actualiza el código y las listas de los amigos
     const u = await auth(name, token), nn = String(newName || '').replace(/\s+/g, ' ').trim();
@@ -177,8 +181,17 @@ const OPS = {
   async mm({ name, token, code }) {   // cola online: si alguien espera (hace <15 s), te emparejas con él; si no, esperas tú
     await auth(name, token); code = String(code || '').slice(0, 12);
     const q = await store.read('mm/queue.json'), now = Date.now();
-    if (q && q.code && q.name !== name && now - q.t < 15000) { await store.write('mm/queue.json', {}); return { ok: true, match: q.code }; }
+    const mine = code && await store.read('rel/m-' + relCode(code) + '.json'); if (mine) return { ok: true, match: null, wait: true };   // ya hay alguien viniendo a mi sala
+    if (q && q.code && q.name !== name && now - q.t < 15000) { await store.write('mm/queue.json', {}); await store.write('rel/m-' + relCode(q.code) + '.json', { t: now }); return { ok: true, match: q.code }; }
     await store.write('mm/queue.json', { code, name, t: now }); return { ok: true, match: null };
+  },
+  async rel({ name, token, code, side, msgs, ack }) {   // partida por el servidor cuando no hay conexión directa: cada lado escribe SU fila y lee la del otro
+    await auth(name, token); code = relCode(code); side = side === 'h' ? 'h' : 'g'; if (code.length < 4) throw new Err(400, 'Sala no válida');
+    msgs = (Array.isArray(msgs) ? msgs : []).slice(0, 40); if (JSON.stringify(msgs).length > 60000) throw new Err(400, 'Demasiado grande');
+    const now = Date.now(), P = s => 'rel/' + code + '-' + s + '.json', mine = await store.read(P(side)); if (mine && mine.who !== keyOf(name) && now - mine.t < 60000) throw new Err(403, 'Esa sala no es tuya');
+    const [, o] = await Promise.all([store.write(P(side), { who: keyOf(name), t: now, ack: +ack || 0, msgs }), store.read(P(side === 'h' ? 'g' : 'h'))]);
+    if (Math.random() < .01) for (const r of await store.list('rel/')) if (r.data && now - r.data.t > 36e5) await store.remove(r.path);   // limpieza de partidas viejas
+    return { ok: true, age: o ? now - o.t : null, ack: o ? o.ack : 0, msgs: o ? o.msgs.filter(m => m._n > (+ack || 0)) : [] };
   },
   async mmCancel({ name, token, code }) { await auth(name, token); const q = await store.read('mm/queue.json'); if (q && q.code === code) await store.write('mm/queue.json', {}); return { ok: true }; },
   async repSave({ name, token, rep }) {   // repetición compartida: se guarda con un id corto
@@ -264,15 +277,15 @@ const OPS = {
     if (!B.maxHp) { B.maxHp = Math.max(1, Math.min(1e15, Math.round(+maxHp || 0))); B.hp = B.maxHp; }
     const d = Math.max(0, Math.min(B.hp, Math.round(+dmg || 0))); B.hp -= d; B.tried[k].dmg = d; B.tried[k].done = true; if (B.lock && keyOf(B.lock.name) === k) B.lock = null;
     await store.write(clubBossPath(c), B);
-    if (d > 0 && B.hp === 0) {   // jefe derrotado: cuenta para el nivel del club (5 jefes distintos y sube 100)
+    if (d > 0 && B.hp === 0) {   // jefe derrotado: cuenta para el nivel del club (5 jefes distintos y sube 100). El premio es para todos los miembros, hayan peleado o no
       const k2 = [...(c.bossKills || []).filter(t => t !== B.type), B.type];
-      c.prizes = c.prizes || {}; for (const who of Object.keys(B.tried)) c.prizes[who] = [...(c.prizes[who] || []), k2.length].slice(-20);   // k2.length = qué quinto es (1-5)
+      c.prizes = c.prizes || {}; for (const who of c.members.map(keyOf)) c.prizes[who] = [...(c.prizes[who] || []), k2.length].slice(-20);   // k2.length = qué quinto es (1-5)
       if (k2.length >= BOSS_PER_TIER) { c.bossTier = (c.bossTier || 0) + 1; c.bossKills = []; } else c.bossKills = k2;
       await store.write(clubPath(c.name), c);
     }
     return { ok: true, boss: bossView(B, u.name, c) };
   },
-  async clubBossClaim({ name, token }) {   // premios pendientes de los jefes que cayeron y en los que participaste (se guardan aunque entres otro día)
+  async clubBossClaim({ name, token }) {   // premios pendientes de los jefes que cayeron estando tú en el club (se guardan aunque entres otro día)
     const { u, c } = await myClub(name, token), k = keyOf(u.name), steps = (c.prizes || {})[k] || [];
     if (steps.length) { delete c.prizes[k]; await store.write(clubPath(c.name), c); }
     return { ok: true, steps };
@@ -427,7 +440,7 @@ async function clubBossGet(c, day, types) {
   if (!B || B.day < day || !B.lv) { B = { day, type, lv: bossRank(c).lv, maxHp: 0, hp: null, lock: null, tried: {} }; await store.write(clubBossPath(c), B); }
   return B;
 }
-const bossView = (B, me, c) => { const mine = B.tried[keyOf(me)]; return { day: B.day, type: B.type, lv: B.lv, rank: bossRank(c), maxHp: B.maxHp, hp: B.maxHp ? B.hp : null, busy: B.lock && keyOf(B.lock.name) !== keyOf(me) && Date.now() - B.lock.t < LOCK_MS ? B.lock.name : '', used: !!mine, list: Object.values(B.tried).map(x => ({ name: x.name, dmg: x.dmg })).sort((a, b) => b.dmg - a.dmg) }; };
+const bossView = (B, me, c) => { const mine = B.tried[keyOf(me)]; return { day: B.day, type: B.type, lv: B.lv, rank: bossRank(c), maxHp: B.maxHp, hp: B.maxHp ? B.hp : null, busy: B.lock && keyOf(B.lock.name) !== keyOf(me) && Date.now() - B.lock.t < LOCK_MS ? B.lock.name : '', used: !!mine, prize: ((c.prizes || {})[keyOf(me)] || []).length, list: Object.values(B.tried).map(x => ({ name: x.name, dmg: x.dmg })).sort((a, b) => b.dmg - a.dmg) }; };
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,10}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }

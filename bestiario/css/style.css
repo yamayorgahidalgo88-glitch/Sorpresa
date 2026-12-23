@@ -1242,7 +1242,7 @@ body.watching #panel{display:none}
 #frMain.hide{display:none!important}
 .homemis.hmenu{top:calc(env(safe-area-inset-top) + 260px)}
 
-#homeMis,#homePass,#homeLeague{display:none!important}
+#homeMis,#homeLeague{display:none!important}
 .homemis.hmenu{top:calc(env(safe-area-inset-top) + 68px);width:52px;font-size:26px;padding:6px 0;background:linear-gradient(#8a8fa8,#4a4f68)}
 @media (min-aspect-ratio: 3/4){#home .homemis.hmenu{top:calc(env(safe-area-inset-top) + 8px + min(54px,7.5vh) + 6px)}}
 .hmgrid{grid-template-columns:1fr 1fr}
@@ -1434,7 +1434,7 @@ body.watching #panel{display:none}
 .oppdeck img{width:100%;height:80px;object-fit:contain}
 .oppdeck .no img{filter:grayscale(1);opacity:.6}
 .bugbox textarea,.passbox input{width:100%;box-sizing:border-box;border:2px solid #000;border-radius:10px;padding:10px;font:inherit;margin:6px 0}
-.ststars{color:#ffd84a;letter-spacing:1px}
+
 .overlay.oppbox,.overlay.bugbox,.overlay.passbox{z-index:200}
 .clrank{display:flex;align-items:center;gap:6px;justify-content:center;color:#ffd84a;font-size:13px}
 .clrank img{width:22px;height:22px}
@@ -1491,3 +1491,28 @@ body.watching #panel{display:none}
 .labpick .kpit.no img,.labpick .kpit.no b{filter:grayscale(.9) brightness(.6)}
 
 .kswap{position:absolute;left:5px;bottom:clamp(11px,1.9vh,17px);z-index:2;padding:2px 9px;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(#8ee65a,#3fae4a);color:#fff;font:inherit;font-size:14px;line-height:1.1;cursor:pointer}.kswap:disabled{filter:grayscale(1) brightness(.75);cursor:default}
+
+/* pase a la izquierda de Luchar y modo a la derecha */
+.fightrow .fightbtn{width:min(58vw,300px)}
+.passbtn{position:relative;background:linear-gradient(#ffcf4a,#e08a12);box-shadow:0 5px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.35)}
+.passbtn small{font-size:min(3.6vw,14px)}
+.passbtn.badge::after{content:'!';position:absolute;top:-9px;right:-7px;width:22px;height:22px;border-radius:50%;background:#e8283c;border:2px solid #fff;font:400 15px/18px 'Lilita One',system-ui;text-align:center}
+@media (min-aspect-ratio:3/4){.fightrow .fightbtn{width:min(58vw,300px,34vh)}}
+/* botón «i» y su recuadro gris */
+.itip,.setrow .stxt>b:not(:has(+.fix))::after{content:'i';display:inline-grid;place-items:center;width:22px;height:22px;padding:0;margin:0 0 0 5px;vertical-align:middle;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(#a9b0cc,#6f7796);color:#fff;font:400 14px/1 'Lilita One',system-ui;-webkit-text-stroke:0;text-shadow:none;cursor:pointer;flex:none}
+.itip{position:relative}.itip::before{content:'';position:absolute;inset:-9px}
+.setrow .stxt{cursor:pointer}.setrow .stxt small:not(.fix){display:none}
+.itpop{position:fixed;z-index:400;width:max-content;max-width:min(320px,calc(100vw - 20px));padding:11px 13px;border-radius:14px;border:3px solid var(--ink);background:#4b5066;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.35);animation:rwfade .15s ease-out}
+.itpop b{color:#ffe27a}
+/* maestría de diamante en la ficha */
+.diabox{margin:0 0 12px;padding:9px 11px;border:3px solid var(--ink);border-radius:16px;background:linear-gradient(#2f7fc4,#1d3f86);color:#fff;box-shadow:0 3px 0 var(--ink)}
+.diabox.ok{background:linear-gradient(#41d4f5,#2468c9);box-shadow:0 3px 0 var(--ink),0 0 0 3px #bdf6ff}
+.diabox.no{filter:grayscale(.75) brightness(.8)}
+.diah{display:flex;align-items:center;gap:4px;font-size:17px}.diah small,.diah .btn{margin-left:auto}.diah .btn{font-size:15px;padding:4px 12px}
+.dian{display:block;font-weight:400;font-size:20px;color:#c9f6ff;margin:3px 0 1px}
+.diabox p{margin:0 0 6px;font:600 13.5px/1.3 system-ui,sans-serif}
+.diabar{position:relative;height:22px;border:3px solid var(--ink);border-radius:12px;background:rgba(0,0,0,.4);overflow:hidden}
+.diabar i{display:block;height:100%;background:linear-gradient(#bff8ff,#36c3ee);transition:width .5s}
+.diabar b{position:absolute;inset:0;display:grid;place-items:center;font-weight:400;font-size:13px}
+.r-diamante{color:#8fefff}.mrbig-medal{display:grid;place-items:center;font-size:64px}
+#cbPrize{width:100%;font-size:21px;margin:8px 0;animation:fpulse 1.7s ease-in-out infinite}#endPack .btn.gold{font-size:17px;margin-top:6px}#clTabs button{position:relative}#clTabs button.badge::after{content:'!';position:absolute;top:-8px;right:-4px;width:20px;height:20px;border-radius:50%;background:#e8283c;border:2px solid #fff;color:#fff;font:400 14px/16px 'Lilita One',system-ui;text-align:center}

@@ -71,7 +71,7 @@
     istian: { name: 'Istian', c: '#2fb3d8', img: () => P().src('istian', 'pose') },
     baltor: { name: 'Báltor', c: '#b8323a', img: () => P().src('baltor', 'pose') },
     cerbi: { name: 'Cerbi', c: '#e0301e', img: () => P().src('cerbi', 'pose') },
-    nino: { name: () => T('Matón', 'Bully'), c: '#5a5f78', img: () => IMG('maton') },
+    nino: { name: () => T('Matón', 'Bully'), c: '#5a5f78', img: () => IMG('sil_nino'), sil: 1 },
     hombre: { name: () => T('Entrenador', 'Coach'), c: '#5a5f78', img: () => IMG('sil_hombre'), sil: 1 },
     mujer: { name: () => T('Vecina', 'Neighbor'), c: '#5a5f78', img: () => IMG('sil_mujer'), sil: 1 },
     nina: { name: () => T('Niña', 'Girl'), c: '#5a5f78', img: () => IMG('sil_nina'), sil: 1 },
@@ -162,7 +162,7 @@
           S().sfx[w > 0 ? 'win' : w < 0 ? 'no' : 'click']();
           setTimeout(() => {
             msg.textContent = '';
-            if (sp >= 3) { miniStars = fails ? 1 : se ? 2 : 3; msg.textContent = T('¡Ganaste el set! 🏆', 'You won the set! 🏆'); return setTimeout(() => close('win'), 1300); }
+            if (sp >= 3) { msg.textContent = T('¡Ganaste el set! 🏆', 'You won the set! 🏆'); return setTimeout(() => close('win'), 1300); }
             if (se >= 3) { fails++; msg.textContent = T('Perdiste el set…\nVuelve a empezar', 'You lost the set…\nTry again'); return setTimeout(() => { sp = se = 0; sc.textContent = '0 - 0'; msg.textContent = ''; slotE.className = slotP.className = 'rpsslot'; slotE.textContent = '❓'; slotP.textContent = '❔'; busy = false; }, 1500); }
             slotE.className = slotP.className = 'rpsslot'; slotE.textContent = '❓'; slotP.textContent = '❔'; busy = false;
           }, 1100);
@@ -212,7 +212,7 @@
           resultT += dt; if (fly) { fly.x += fly.vx * dt; fly.y += fly.vy * dt; fly.vy += 900 * dt; fly.s *= .985; }
           if (resultT > 1) {
             fly = null;
-            if (hits >= 4) { miniStars = fails ? 1 : missed ? 2 : 3; state = 'idle'; say(T('¡Home run! 🏆', 'Home run! 🏆'), 1500); setTimeout(() => close('win'), 1400); }
+            if (hits >= 4) { state = 'idle'; say(T('¡Home run! 🏆', 'Home run! 🏆'), 1500); setTimeout(() => close('win'), 1400); }
             else if (miss >= 2) restart(T('Fallaste dos veces…\nVuelve a empezar', 'Two misses…\nStart over'));
             else if (pitch >= 5) restart(T('Necesitas 4 aciertos de 5\nVuelve a empezar', 'You need 4 hits out of 5\nStart over'));
             else { state = 'wait'; wait = .7; }
@@ -276,7 +276,7 @@
           // canasta: cruzar el aro hacia abajo dentro de su anchura
           if (ball.vy > 0 && py < hoop.y && ball.y >= hoop.y && Math.abs(ball.x - hoop.x) < HW * .36) {
             score++; S().sfx.win(); parts.push(...Array.from({ length: 16 }, () => ({ x: hoop.x, y: hoop.y + 10, vx: (Math.random() - .5) * 260, vy: -Math.random() * 220, l: 1 })));
-            if (score >= GOAL) { miniStars = fails ? 1 : left >= TIME / 2 ? 3 : 2; over = true; say(T('¡Partidazo! 🏆', 'What a game! 🏆'), 1500); setTimeout(() => close('win'), 1400); }
+            if (score >= GOAL) { over = true; say(T('¡Partidazo! 🏆', 'What a game! 🏆'), 1500); setTimeout(() => close('win'), 1400); }
             else { nextHoop(); if (fire) say(T('¡Bola en llamas! 🔥\nPesa más', 'Flaming ball! 🔥\nIt\'s heavier')); }
           }
           if (left <= 0 && !over) { over = true; say(T('¡Se acabó el tiempo!\nVuelve a intentarlo', 'Time\'s up!\nTry again'), 1600); setTimeout(restart, 1700); }
@@ -477,7 +477,7 @@
           O.innerHTML = r.opts.map((o, i) => `<button data-i="${i}">${grid(r.n, o)}<b>${'ABC'[i]}</b></button>`).join('');
           O.querySelectorAll('button').forEach(b => b.onclick = () => {
             const good = r.good(r.opts[+b.dataset.i]); O.querySelectorAll('button').forEach((x, i) => { x.disabled = true; x.classList.add(r.good(r.opts[i]) ? 'ok' : x === b ? 'ko' : 'no'); }); G1.innerHTML = grid(r.n, r.ok); S().sfx[good ? 'win' : 'no']();
-            if (good) { k++; if (k >= MAPAS.length) { miniStars = Math.max(1, 3 - fails); say(T('¡Mapa completo! 🏆', 'Map complete! 🏆')); return tm(() => close('win'), 1600); } say(T('¡Eso es!', 'That\'s it!')); return tm(round, 1100); }
+            if (good) { k++; if (k >= MAPAS.length) { say(T('¡Mapa completo! 🏆', 'Map complete! 🏆')); return tm(() => close('win'), 1600); } say(T('¡Eso es!', 'That\'s it!')); return tm(round, 1100); }
             fails++; say(T('Ese no era…\nEl mapa se ha estropeado:\nempezáis de nuevo', 'That wasn\'t it…\nThe map is ruined:\nstart over')); tm(() => { k = 0; round(); }, 2400);
           });
         }, 2800);
@@ -487,15 +487,11 @@
   }
   const mini3d = n => async () => {
     const el = miniShell(...(n === 'tunel' ? [T('🌀 El descenso', '🌀 The descent'), T('Arrastra hacia los lados para esquivar. La máquina aguanta 3 golpes', 'Drag sideways to dodge. The machine can take 3 hits')] : [T('🎒 Sin que te vea', '🎒 Don\'t get caught'), T('Arrastra las cosas hasta el agua. Si Batisko se gira y estás arrastrando algo, te pilla. ¡Lo que pesa va más lento!', 'Drag things into the water. If Batisko turns around while you\'re dragging something, you\'re caught. Heavy things move slower!')]));
-    try { const m = await import(`./historia3d.js?${VER}`); return await m[n]({ el, T, S: S(), FONDO, fit: () => el.querySelector('.stcol').getBoundingClientRect(), stars: x => { miniStars = x; } }); } catch (e) { console.error('minijuego', e); el.remove(); return 'exit'; }
+    try { const m = await import(`./historia3d.js?${VER}`); return await m[n]({ el, T, S: S(), FONDO, fit: () => el.querySelector('.stcol').getBoundingClientRect() }); } catch (e) { console.error('minijuego', e); el.remove(); return 'exit'; }
   };
   const MINIS = { rps: playRps, baseball: playBaseball, basket: playBasket, mapa: playMapa, tunel: mini3d('tunel'), campo: mini3d('campo') };
 
   /* ------------------------------------------------------------------ progreso y flujo */
-  let miniStars = 3;
-  const starsOf = (i, lv) => ((S().PROG.storyStars || {})[i] || {})[lv] || 0;
-  const setStars = (lv, n) => { const p = S().PROG, i = trioIdx(); p.storyStars = p.storyStars || {}; p.storyStars[i] = p.storyStars[i] || {}; if (n > starsOf(i, lv)) { p.storyStars[i][lv] = n; S().saveProg(); } };
-  const starTxt = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   const prog = () => { const p = S().PROG; p.story = p.story || {}; return p.story; };
   const done = () => prog()[trioIdx()] || 0;
   const setDone = n => { const p = prog(), i = trioIdx(); if ((p[i] || 0) < n) { p[i] = n; S().saveProg(); } };
@@ -519,13 +515,13 @@
         const r = await MINIS[L.mini]();
         if (r === 'win') break; if (r === 'exit') return openList();
       }
-      await finish(lv, title, miniStars);
+      await finish(lv, title);
     } else {
       const sp = fightSpec(lv, L); sp.story = true; S().storyFight(sp);   // al ganar, game.js llama a __story.won(sp)
     }
   }
-  async function finish(lv, title, stars) {
-    setStars(lv, stars); await dialog(title, ST.levels[lv].post); setDone(lv + 1); openList();
+  async function finish(lv, title) {
+    await dialog(title, ST.levels[lv].post); setDone(lv + 1); openList();
   }
 
   /* ------------------------------------------------------------------ lista de niveles */
@@ -536,8 +532,8 @@
     const el = listEl = document.createElement('div'); el.className = 'overlay storybox stlist';
     el.innerHTML = `<div class="mdbox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">📖 ${T('Historia', 'Story')} · ${n}</h2>
       <div class="stchars">${l.map(t => `<img src="${S().src(t, 'pose')}" alt="">`).join('')}</div>
-      ${open ? `<p class="cuhint">${T(`Capítulo completado: ${d}/10`, `Chapter progress: ${d}/10`)} · ★ ${ST.levels.reduce((a, _, k) => a + (k < d ? starsOf(i, k) || 1 : 0), 0)}/30</p><p class="cuhint">${T('★★★: gana sin perder ninguna ronda (contra un jefe, con la mitad de tu equipo en pie)', '★★★: win without losing a round (against a boss, with half your team standing)')}</p>` : `<div class="stmaint lock o">🔒 ${T('Bloqueado', 'Locked')}</div><p class="cuhint">${T('Se desbloquea al tener a los 3 personajes del trío a nivel 8.', 'Unlocked when all 3 characters of the trio are at level 8.')}</p>`}
-      ${ST.levels.map((L, k) => { const lock = !open || (k > d && !isDev()), dn = k < d; return `<button class="stlvrow${lock ? ' lock' : ''}${dn ? ' done' : ''}" data-k="${k}" ${lock ? 'disabled' : ''}><span class="n">${dn ? '✓' : k + 1}</span><span>${T(...L.t)}<small>${T(...L.s)}${dn ? ` · <b class="ststars">${starTxt(starsOf(i, k) || 1)}</b>` : ''}</small></span><span class="ic">${lock ? '🔒' : L.ic}</span></button>`; }).join('')}</div>`;
+      ${open ? `<p class="cuhint">${T(`Capítulo completado: ${d}/10`, `Chapter progress: ${d}/10`)}</p>` : `<div class="stmaint lock o">🔒 ${T('Bloqueado', 'Locked')} ${window.iTip(T('Se desbloquea al tener a los 3 personajes del trío a nivel 8.', 'Unlocked when all 3 characters of the trio are at level 8.'))}</div>`}
+      ${ST.levels.map((L, k) => { const lock = !open || (k > d && !isDev()), dn = k < d; return `<button class="stlvrow${lock ? ' lock' : ''}${dn ? ' done' : ''}" data-k="${k}" ${lock ? 'disabled' : ''}><span class="n">${dn ? '✓' : k + 1}</span><span>${T(...L.t)}<small>${T(...L.s)}</small></span><span class="ic">${lock ? '🔒' : L.ic}</span></button>`; }).join('')}</div>`;
     document.body.appendChild(el);
     el.querySelector('.mdx').onclick = closeList; el.onclick = e => { if (e.target === el) closeList(); };
     el.querySelectorAll('.stlvrow:not(.lock)').forEach(b => b.onclick = () => { S().sfx.click(); playLevel(+b.dataset.k); });
@@ -546,7 +542,7 @@
   window.__story = {
     has: i => !!storyOf(i),
     open: i => { ST = storyOf(i) || ST; openList(); },
-    won: async sp => { ST = STORIES.find(h => h.name === sp.st) || ST; const lv = sp.lvIdx; if (lv == null) return; closeList(); await finish(lv, `${HERE()} · ${lv + 1}/10`, sp.stars || 1); },
+    won: async sp => { ST = STORIES.find(h => h.name === sp.st) || ST; const lv = sp.lvIdx; if (lv == null) return; closeList(); await finish(lv, `${HERE()} · ${lv + 1}/10`); },
     back: sp => { if (sp && sp.st) ST = STORIES.find(h => h.name === sp.st) || ST; if (sp && sp.lvIdx != null) openList(); },
     test: { dialog, MINIS, STORIES, mapaRonda, playLevel },
   };

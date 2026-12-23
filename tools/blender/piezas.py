@@ -21,6 +21,12 @@ F = np.array([[v.index for v in f.verts] for f in bm.faces]); nb = [[g.index for
 S = R.weights(Q0[F].mean(1))[1] if hasattr(R, 'CORTES') else W[F].sum(1); S /= S.sum(1, keepdims=True)
 for _ in range(getattr(R, 'ALISAR', 6)): S = np.array([.5 * S[i] + .5 * S[n].mean(0) if n else S[i] for i, n in enumerate(nb)])
 lab = S.argmax(1)
+if hasattr(R, 'semillas'):   # cortes invisibles: por la tela oscura y los pliegues (corte_minimo.py)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from corte_minimo import etiquetas
+    im = next(n.image for n in ob.data.materials[0].node_tree.nodes if n.type == 'TEX_IMAGE'); w, h = im.size; px = np.array(im.pixels[:], np.float32).reshape(h, w, 4)
+    def mira(U): return px[(U[:, 1] % 1 * h).astype(int) % h, (U[:, 0] % 1 * w).astype(int) % w, :3]
+    K = np.array([[l[uv].uv[:] for l in f.loops] for f in bm.faces]); m_ = K.mean(1); co = np.max([mira(m_)] + [mira(K[:, k] * .8 + m_ * .2) for k in range(3)], 0)   # oscura solo si TODA la cara lo es
+    lab = np.array([names.index(k) for k in etiquetas(Q0, F, np.array([P(f.normal) for f in bm.faces]), co, *(R.semillas(Q0[F].mean(1), co) if R.semillas.__code__.co_argcount > 1 else R.semillas(Q0[F].mean(1))))])
 for _ in range(3):   # islitas sueltas: se unen a la pieza de alrededor
     seen = np.full(len(lab), -1); comps = []
     for i in range(len(lab)):
@@ -50,6 +56,7 @@ for j, n in enumerate(names):
             if v not in mp:
                 co = bm.verts[v].co.copy()
                 if v in borde: co += (cen - co).normalized() * 6e-4
+                if hasattr(R, 'semillas'): co = bm.verts[v].co.copy()   # sin encoger: así no queda raya
                 w = me.verts.new(co); w[bl] = j; mp[v] = w
         f = me.faces.new([mp[v] for v in F[i]]); f.smooth = True
         for a, b in zip(f.loops, bm.faces[i].loops): a[ul].uv = b[uv].uv
