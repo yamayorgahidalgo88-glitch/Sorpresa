@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223m';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223m';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223m';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223n';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223n';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223n';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2923,7 +2923,7 @@ function netWire(conn) {
     else if (m.t === 'quit') { NET.oppQuit = true; rkWinByQuit(); }
     else if (m.t === 'emo') { if (isEmo(m.e)) showEmoji('e', m.e); }
     else if (m.t === 'rr') {
-      const r = { round: +m.round, w: m.w === 'e' ? 'e' : 'p', t: +m.t || 0, sc: Array.isArray(m.sc) ? [+m.sc[0] || 0, +m.sc[1] || 0] : null };
+      const r = { round: +m.round, w: m.w === 'e' ? 'e' : 'p', t: +m.at || 0, sc: Array.isArray(m.sc) ? [+m.sc[0] || 0, +m.sc[1] || 0] : null };
       if (r.round < G.round || (r.round === G.round && G.state !== 'fight' && G.state !== 'prefight')) {   // llega tarde (esta ronda ya la cerré yo): solo corrige el marcador con el del anfitrión
         if (r.sc && G.state !== 'end') { G.score.p = r.sc[1]; G.score.e = r.sc[0]; renderHud(); if (G.state === 'plan' || G.state === 'waiting') { const top = G.score.p >= WIN_ROUNDS ? 'p' : G.score.e >= WIN_ROUNDS ? 'e' : null; if (top) endMatch(top); } }
       } else NET.hostRes = r;
@@ -7559,7 +7559,7 @@ function endRound(cw) {
   G._rrSkip = false;
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
   // online: solo vale el resultado del anfitrión de ESTA ronda (uno atrasado cambiaba el marcador: 2-0 → 3-0)
-  const hres = NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round ? NET.hostRes : null; if (NET.on) { if (NET.host) netSend({ t: 'rr', round: G.round, w: cw, t: sim.t, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] }); else NET.hostRes = null; }
+  const hres = NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round ? NET.hostRes : null; if (NET.on) { if (NET.host) netSend({ t: 'rr', round: G.round, w: cw, at: sim.t, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] }); else NET.hostRes = null; }
   if (hres) for (const v of units) if (v.alive && v.team !== cw) { v.alive = false; v.hp = 0; v.dying = .0001; v.stun = 0; if (occ.get(v.occKey) === v) occ.delete(v.occKey); burstAt(v.gx, v.gy, .5, '#ffffff', 10, { spd: 2, up: 2 }); }   // online: el invitado adopta el resultado del anfitrión, así que los del bando perdedor que aún le quedaban en pie caen (si no, se veía «ronda ganada» con el rival todavía con vida)
   if (w === 'p' && units.filter(u => u.team === myTm() && !u.summon).every(u => u.alive)) missionEvent('flaw', 1);
   { const last = G.rec && G.rec[G.rec.length - 1]; if (last && last.round === G.round) last.w = cw; }   // resultado real, para la repetición
@@ -7960,13 +7960,14 @@ let simRng = null;
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function withSimRng(fn) { if (!simRng) return fn(); const R = SIM; SIM = simRng; try { return fn(); } finally { SIM = R; } }
 function loop(now) {
+  requestAnimationFrame(loop);   // lo primero: si un fotograma falla, la partida sigue (antes un solo error la congelaba para siempre)
   const rdt = Math.min(.05, (now - last) / 1000); last = now; time += rdt;
   if (G.screen === 'battle') {
     const late = NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round && sim.t < NET.hostRes.t;   // invitado con el móvil más lento: se pone al día
     const dt = rdt * (G.state === 'fight' ? G.speed * (late ? 4 : 1) : 1);
     if (G.state === 'fight') {
       G.acc = Math.min((G.acc || 0) + dt, .5);
-      while (G.acc >= STEP && G.state === 'fight') { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); G.acc -= STEP; }
+      while (G.acc >= STEP && G.state === 'fight') { G.acc -= STEP; withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }
     } else { G.acc = 0; for (const u of units) updateUnitVisual(u, dt); }
     updateParts(dt); planTick(rdt);
     if (shake > .2) { $('#scene').style.transform = `translate(${rand(-1, 1) * shake}px,${rand(-1, 1) * shake}px)`; shake *= Math.pow(.02, rdt); }
@@ -7979,7 +7980,6 @@ function loop(now) {
   } else if (STG.on) { viewerTick(); stageRender(rdt); }
   else if (G.screen === 'detail' || (G.screen === 'user' && VW)) { viewerTick(); stageRender(rdt); }
   else if (G.screen === 'home') homeTick(rdt);
-  requestAnimationFrame(loop);
 }
 addEventListener('resize', () => { if (G.screen === 'battle') layout(); });
 
