@@ -5,7 +5,7 @@
 - Cada llave = una colección (`LLAVES`): 4 skins + 1 emoji + monedas; se irán añadiendo cosas.
   - vaquero: Pomona Justiciera, Ayew Remate limpio, Dirk bandido, Jess Serif + emoji estrella.
   - historia (llave histórica): Kogi Lunar, Feirón Kraken, Rix Faraón, Umbra Caballero (PENDIENTE: el usuario pasará el modelo; id `umbra:caballero`) + emoji luna.
-  - olimpo: Crowan del Trueno, Barny Guardagrifos, Lodon mítico, Barwinn Hercúleo. Sin emoji todavía (su 15 % va a monedas).
+  - olimpo: Crowan del Trueno, Barny Guardagrifos, Lodon mítico, Barwinn Hercúleo. Emoji Rayo (`assets/emo/rayo_*`).
   - dulce (llave de chuches): Aly, Bolab Chocolate (PENDIENTE, id `bolab:chocolate`), Dollix Helado, Blob Dulce + emoji galleta.
   - navidad: Báltor de las nieves, Istian Elfo, Batisko de nieve, Jaspe navideño + emoji regalo. `hasta: '2026-12-31'` (incluido): después no salen llaves en sobres ni en el pase; las que tengas se pueden usar.
   - lava: Orión, Wirex, Nelu, Rogue + emoji volcán (el emoji lo elegí yo).
@@ -19,3 +19,4 @@
 - v 23f: al tocar una skin salen su foto de perfil, su emoji y el botón «Activar skin». En partida solo salen los emojis de las skins puestas (más frases y emojis ganados).
 - La llave entra recta en vertical, SIN girar en horizontal (pedido por el usuario).
 - (23k) Colección completa: sus llaves dejan de salir en sobres y no entran en la máquina; las sobrantes se cambian 2 por 1 de otra colección (`keyDone`, `keysDrop`, `keySwap`, botón «2 → 1»). Si lo tienes todo de todo, sí se pueden usar.
+- Emojis animados desde un GIF del usuario: `tools/emoji_fondo.py` quita el fondo y saca `_anim.webp` y `_emo.webp`.

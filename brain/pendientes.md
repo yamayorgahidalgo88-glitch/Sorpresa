@@ -16,7 +16,8 @@
 - Skins sk_*.glb: al atacar/súper se deforman brazos (Rogue lava, Pomona, Wyrex, Báltor, Istian, Orión, Nelu); hay que ajustar rigs. El Rogue de lava lo ve todo el mundo.
 - Maestría especial de DIAMANTE AZUL por personaje (idea del usuario, sin hacer): una misión larga propia da un segundo título. Propuestas dadas el 2026-12-23, esperando su visto bueno: Wyrex, invocar 250 renos → «Papá Noel de ultratumba»; Bolab, empujar a 300 rivales con el placaje → «Paso, que mancho»; Orión, paralizar a 200 rivales con el dardo → «Quieto ahí». Lista completa entregada (entregables/maestrias): falta que elija una por personaje.
 - Laboratorio: que una colección completa no sirva para farmear monedas (ideas dadas el 2026-12-23, esperando que elija).
-- Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario) y un emoji para el Olimpo.
+- Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario).
+- Colección de música (sin hacer): el emoji ya está guardado en `entregables/coleccion_musica/`; no activar hasta que el usuario lo diga.
 - **Los celestiales:** Egis hecho (23-12). Faltan los otros 2 personajes y la maestría de trío.
 - **Los juegos:** Syle y Treason hechos (23-12). Falta el 3.º y la maestría de trío.
 - **Juguetes rotos (trío nuevo):** Joki hecho. Maestría de trío elegida: «Se acabó el recreo»; se activa (TRIO_MASTERY 17) cuando estén los otros 2 personajes, con su foto, marco y fondo.

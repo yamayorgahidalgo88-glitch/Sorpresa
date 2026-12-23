@@ -51,3 +51,4 @@
 - `../entregables/maestrias/Maestrias_diamante_definitivas.md` — título y misión de diamante de cada personaje (los que están en el juego)
 - `../entregables/joki/` — Joki repintado (gris roto y dientes blancos): modelo y foto
 - `../tools/prueba_online.js` — partida de clasificatoria real entre dos navegadores (casos: corte, servidor, pierde, lento, error)
+- `../entregables/coleccion_musica/` — emoji de nota musical para la futura colección de música (guardado, sin usar)

@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223s';
-import { DIA } from './diamante.js?v=20261223s';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223s';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223s';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223t';
+import { DIA } from './diamante.js?v=20261223t';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223t';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223t';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -657,7 +657,7 @@ function initStage() {
 }
 const HOME_POS = { tanko: [-2.0, -1.2, 0.35], ogul: [-1.2, -1.2, 0.2], jess: [-0.4, -1.2, 0.07], denton: [0.4, -1.2, -0.07], sevora: [1.2, -1.2, -0.2], osko: [2.0, -1.2, -0.35], bolab: [-1.75, 0.35, 0.35], bushi: [-0.95, 0.5, 0.15], pomona: [0, 0.75, 0], rogue: [0.95, 0.5, -0.15], gloop: [1.75, 0.35, -0.35] };
 function stageMount(mode) {
-  const box = mode === 'home' ? $('#homeStage') : mode === 'profile' ? $('#pf3d') : mode === 'stage' ? $('#stgView') : $('#viewer');
+  const box = mode === 'home' ? $('#homeStage') : mode === 'profile' ? $('#pf3d') : mode === 'fav' ? $('#cu3d') : mode === 'stage' ? $('#stgView') : $('#viewer');
   if (ST.renderer.domElement.parentNode !== box) box.insertBefore(ST.renderer.domElement, box.querySelector('.tip'));
   ST.mode = mode; ST.w = 0;
   // solo se carga el modelo de la criatura que se está viendo (ahorra memoria en el móvil)
@@ -683,6 +683,8 @@ function fitStage(r, type) {
   return false;
 }
 function stageRender(dt) {
+  // en Personalizar → Favorito el 3D pasa a esa ventana y al salir vuelve al perfil (antes de medir: el hueco viejo puede haberse quitado ya)
+  if (VW && (ST.mode === 'profile' || ST.mode === 'fav')) { const cu = $('#cu3d'), m = cu ? 'fav' : 'profile', to = cu || $('#pf3d'); if (to && G.screen === 'user' && (ST.mode !== m || !to.contains(ST.renderer.domElement))) stageMount(m); }
   const { renderer, scene, camera, rigs } = ST, box = renderer.domElement.parentNode; if (!box) return;
   const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
   if (w !== ST.w || h !== ST.h) { ST.w = w; ST.h = h; renderer.setSize(w, h, false); camera.aspect = w / h; }
@@ -698,7 +700,7 @@ function stageRender(dt) {
     }
   } else if (VW) {
     if (ST.mode === 'profile' && G.screen === 'user' && $('#pf3d') && !$('#pf3d').contains(renderer.domElement)) stageMount('profile');   // por si el lienzo se ha perdido
-    const r = rigs[VW.t]; if (!r) return; r.pv.visible = fitStage(r, VW.t);   /* oculto hasta medir el modelo: así no se ve un instante en grande */ const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
+    const r = rigs[VW.t]; if (!r) return; r.pv.visible = fitStage(r, VW.t);   /* oculto hasta medir el modelo: así no se ve un instante en grande */ const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' || ST.mode === 'fav' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
     camera.position.set(0, 0.68 + Math.sin(p) * dist, Math.cos(p) * dist); camera.lookAt(0, 0.68, 0);
     r.pv.rotation.set(0, VW.yaw * Math.PI / 180, 0);
     if (VW.anim === 'attack' || VW.anim === 'super') { VW.loop -= dt; if (VW.loop <= 0) { r.rig.play(VW.anim); if (VW.anim === 'attack' && r.rig.tongueTo) setTimeout(() => r.rig.tongueTo(null), 60); VW.loop = 1.35; } }
@@ -794,7 +796,7 @@ const NEW_EXTRA_CARDS = 5;
 const LLAVES = {
   vaquero: { name: 'Llave vaquera', col: 'Colección Salvaje Oeste', color: '#ffb02a', emo: ['estrella', 'Emoji Estrella de sheriff'], skins: ['pomona:justiciera', 'ayew:remate', 'dirk:bandido', 'jess:serif'] },
   historia: { name: 'Llave histórica', col: 'Colección Histórica', color: '#c9b8ff', emo: ['luna', 'Emoji Luna'], skins: ['kogi:lunar', 'feiron:kraken', 'rix:faraon', 'umbra:caballero'] },
-  olimpo: { name: 'Llave del Olimpo', col: 'Colección del Olimpo', color: '#3aa0ff', skins: ['cromwan:trueno', 'barny:grifo', 'denton:mitico', 'barwinn:herculeo'] },   // aún sin emoji: su parte son monedas
+  olimpo: { name: 'Llave del Olimpo', col: 'Colección del Olimpo', color: '#3aa0ff', emo: ['rayo', 'Emoji Rayo'], skins: ['cromwan:trueno', 'barny:grifo', 'denton:mitico', 'barwinn:herculeo'] },
   dulce: { name: 'Llave de chuches', col: 'Colección de Chuches', color: '#ff5fb8', emo: ['galleta', 'Emoji Galleta'], skins: ['gloop:dulce', 'bolab:chocolate', 'dollix:helado', 'glop:dulce'] },
   navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', emo: ['regalo', 'Emoji Regalo'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
@@ -1431,6 +1433,8 @@ function openCustomize(tab = 'foto') {
       const ft = String(me.avatar || '').split(':')[0], ids = ['', ...(CHARS[ft] ? ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => ft + ':' + v) : []), ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key), ...Object.keys(SFRAMES).map(k => 'sp:' + k)].filter(id => !id || frameOk(id) && frameFits(id, me.avatar));   // solo los marcos del personaje de tu foto (los que has subido con él)
       return `<p class="cuhint">${iTip(`${ids.length > 1 ? '' : 'Aún no tienes marcos de ' + (CHARS[ft] ? CHARS[ft].name : 'esta foto') + '. '}Solo puedes usar los marcos del personaje de tu foto (los de trío, con la foto del trío o de cualquiera de los tres). Se ganan en la Maestría`)}</p><div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}${id && CHARS[id.split(':')[0]] ? ' · ' + CHARS[id.split(':')[0]].name : ''}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div>`;
     }
+    if (tab === 'fav') return `${autoFav() ? '<div class="pf3d cu3d" id="cu3d"></div>' : ''}<button class="mdopt fpauto${PROG.favPick ? '' : ' on'}"><span class="mdic">🎲</span><b class="o">Automático</b><small>El que más batallas has jugado</small></button>
+      <div class="dcoll fpgrid">${TYPES.filter(owns).map(t => miniCard(t, PROG.favPick === t ? '<div class="inDeck o">★</div>' : '')).join('')}</div>`;
     const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(masteryOk).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(diaOk).map(t => ['dia:' + t, '💎 «' + DIA[t][0] + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
     const cur = tab === 'maestria' ? me.mastery : me.bg;
     return `<p class="cuhint">${iTip(tab === 'fondo' ? 'El fondo de tu pantalla de inicio. Más adelante habrá más para elegir' : 'Las maestrías se ganan con un personaje a nivel 10. Las de diamante 💎, con su misión en Clasificatoria')}</p><div class="culist">${Object.entries(list).map(([k, n]) => `<button class="mdopt cuopt noic${tab === 'maestria' && k ? ' cumast' : ''}${k === cur ? ' on' : ''}" data-k="${k}"><b class="o">${n}</b><small>${k === cur ? 'En uso' : ''}</small></button>`).join('')}</div>`;
@@ -1441,7 +1445,9 @@ function openCustomize(tab = 'foto') {
     const prev = `<div class="cuprev"><div class="cuprev-ava">${avatarHtml(me.avatar, me.frame)}</div><div class="cuprev-txt"><b class="o">${PROG.name || ''}</b>${mt ? `<small class="o">«${mt}»</small>` : ''}<span>${BACKS[me.bg] ? 'Lobby: ' + BACKS[me.bg] : ''}</span></div></div>`;
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Personalizar</h2>${prev}<div class="cutabs">${tabs.map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div>${body()}</div>`;
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
-    el.querySelectorAll('.cutabs button').forEach(b => b.onclick = () => { sfx.click(); if (b.dataset.tab === 'fav') { el.remove(); openFavPicker(); return; } tab = b.dataset.tab; draw(); });
+    el.querySelectorAll('.cutabs button').forEach(b => b.onclick = () => { sfx.click(); tab = b.dataset.tab; draw(); });
+    const favOk = t => { sfx.merge(); if (t) PROG.favPick = t; else delete PROG.favPick; saveProg(); renderProfile(); const y = el.querySelector('.mdbox').scrollTop; draw(); el.querySelector('.mdbox').scrollTop = y; };
+    if (tab === 'fav') { el.querySelector('.fpauto').onclick = () => favOk(null); el.querySelectorAll('.fpgrid .dcard').forEach(c => c.onclick = () => favOk(c.dataset.t)); }
     el.querySelectorAll('.cuava[data-id]').forEach(c => c.onclick = () => { if (!avatarOk(c.dataset.id)) return sfx.no(); sfx.merge(); PROG.avatar = c.dataset.id; saveProg(); renderProfile(); renderHomeAvatar(); draw(); });
     el.querySelectorAll('.cuava[data-fr]').forEach(c => c.onclick = () => { sfx.merge(); PROG.frame = c.dataset.fr; saveProg(); renderProfile(); renderHomeAvatar(); draw(); });
     el.querySelectorAll('.cuopt').forEach(c => c.onclick = () => { sfx.click(); const k = c.dataset.k; if (tab === 'maestria') PROG.mastery = k; else PROG.bg = k; saveProg(); renderProfile(); draw(); });
@@ -1449,19 +1455,6 @@ function openCustomize(tab = 'foto') {
   draw(); document.body.appendChild(el); el.onclick = e => { if (e.target === el) el.remove(); };
 }
 $('#pfCustom').onclick = () => { sfx.click(); openCustomize(); };
-// elegir el favorito: lista de tus personajes o "Automático" (el más jugado)
-function openFavPicker() {
-  const el = document.createElement('div'); el.className = 'overlay favpick';
-  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Tu favorito</h2>
-    <button class="mdopt fpauto${PROG.favPick ? '' : ' on'}"><span class="mdic">🎲</span><b class="o">Automático</b><small>El que más batallas has jugado</small></button>
-    <div class="dcoll fpgrid">${TYPES.filter(owns).map(t => miniCard(t, PROG.favPick === t ? '<div class="inDeck o">★</div>' : '')).join('')}</div></div>`;
-  document.body.appendChild(el);
-  const close = () => el.remove(), choose = t => { sfx.merge(); if (t) PROG.favPick = t; else delete PROG.favPick; saveProg(); close(); renderProfile(); if (VW && $('#pf3d')) stageMount('profile'); };
-  el.querySelector('.mdx').onclick = () => { sfx.click(); close(); };
-  el.onclick = e => { if (e.target === el) close(); };
-  el.querySelector('.fpauto').onclick = () => choose(null);
-  el.querySelectorAll('.fpgrid .dcard').forEach(c => c.onclick = () => choose(c.dataset.t));
-}
 
 /* ---------- Cuenta: nombre único (no se puede cambiar) y amigos, guardados en el servidor (/api/cuenta) ---------- */
 const API = '/api/cuenta';
@@ -2602,6 +2595,11 @@ function viewerTick() {
     pf.addEventListener('pointermove', e => { if (!pd || !VW) return; VW.yaw += (e.clientX - pd.x) * 0.6; pd = { x: e.clientX, y: e.clientY }; });
     const pup = () => { pd = null; if (VW) { VW.dragging = false; VW.vel = 0; } };
     pf.addEventListener('pointerup', pup); pf.addEventListener('pointercancel', pup);
+    let cd = null;   // lo mismo en Personalizar → Favorito
+    document.addEventListener('pointerdown', e => { if (VW && e.target.closest && e.target.closest('#cu3d')) { cd = e.clientX; VW.dragging = true; VW.vel = 0; VW.goal = null; } });
+    document.addEventListener('pointermove', e => { if (cd == null || !VW) return; VW.yaw += (e.clientX - cd) * 0.6; cd = e.clientX; });
+    const cup = () => { if (cd == null) return; cd = null; if (VW) { VW.dragging = false; VW.vel = 0; } };
+    document.addEventListener('pointerup', cup); document.addEventListener('pointercancel', cup);
   }
   box.addEventListener('pointerdown', e => { if (!VW) return; d = { x: e.clientX, y: e.clientY }; Object.assign(VW, { auto: false, goal: null, dragging: true, vel: 0 }); box.setPointerCapture(e.pointerId); });
   box.addEventListener('pointermove', e => {
@@ -4007,7 +4005,7 @@ function showEmoji(side, e) {
   host.querySelectorAll('.emob').forEach(x => x.remove());
   const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:58px;height:58px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
-const DEV_EMOS = ['regalo', 'luna', 'estrella', 'galleta', 'volcan', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
+const DEV_EMOS = ['regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
 const skinEmo = e => { const [p, t, id] = String(e).split(':'); return p === 'skin' && skinOf(t, id) ? t + '_' + id : null; };   // emoji de skin «skin:tipo:id»
 const isEmo = e => EMOJIS.includes(e) || DEV_EMOS.some(n => e === 'gift:' + n) || !!skinEmo(e);
 function sendEmoji(e) {

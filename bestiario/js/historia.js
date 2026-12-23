@@ -18,17 +18,19 @@
   #stDlg,#stMini{position:fixed;inset:0;z-index:5200;display:flex;justify-content:center;background:#0b1430}
   .stcol{position:relative;width:min(100vw,calc(100dvh*.62));height:100dvh;overflow:hidden;font-family:'Lilita One',system-ui;color:#fff}
   #stDlg .stcol{background:linear-gradient(180deg,#fff7df 0%,#dff0ff 55%,#bcd9f7 100%)}
+  #stDlg{--h:30%}#stDlg .stbg{bottom:var(--h)!important;background-position:50% 100%!important}
   #stDlg .stbg,#stMini .stbg{position:absolute;inset:0;background-size:cover;background-position:center;animation:stfade .5s}@keyframes stfade{from{opacity:0}}
   .sttitle{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);text-align:center;color:#fff;font-size:20px;letter-spacing:.5px;text-shadow:0 2px 0 #1b1030,0 0 8px #1b1030;z-index:2;padding:0 96px 0 12px}
   .stskip{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:3;background:#2b3a67;color:#fff;border:0;border-radius:14px;padding:6px 12px;font:inherit;font-size:15px;opacity:.85}
-  .stwho{position:absolute;bottom:38%;width:50%;display:flex;flex-direction:column;align-items:center;transition:opacity .25s,transform .25s,filter .25s}
+  .stwho{position:absolute;bottom:calc(var(--h,30%) + 2.5%);width:50%;display:flex;flex-direction:column;align-items:center;transition:opacity .25s,transform .25s,filter .25s}
+  .stwho::before{content:'';position:absolute;left:14%;right:14%;bottom:-1.3dvh;height:2.8dvh;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,.28) 60%,transparent)}.stwho img{position:relative}
   .stwho.l{left:2%}.stwho.r{right:2%}
   .stwho img{max-width:100%;max-height:40dvh;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}
   .stwho .emo{font-size:min(30vw,22dvh);line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}
   .stwho.dim{opacity:.55;filter:grayscale(.35) brightness(.85);transform:scale(.93)}
   .stwho.talk{animation:stbob .5s ease-out}
   @keyframes stbob{0%{transform:translateY(10px)}60%{transform:translateY(-6px)}100%{transform:none}}
-  .stbox{position:absolute;left:3%;right:3%;bottom:calc(env(safe-area-inset-bottom) + 14px);min-height:30%;background:#fff;color:#1c2447;border:4px solid #2b3a67;border-radius:22px;padding:26px 18px 14px;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(18px,5.1vw,24px);line-height:1.35;box-shadow:0 8px 0 rgba(43,58,103,.3)}
+  .stbox{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;min-height:var(--h,30%);background:#fff;color:#1c2447;border:0;border-top:5px solid #2b3a67;padding:26px 20px calc(env(safe-area-inset-bottom) + 16px);font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(18px,5.1vw,24px);line-height:1.35;box-shadow:0 -6px 14px rgba(0,0,0,.28)}
   .stbox b.nm{position:absolute;left:16px;top:-18px;background:var(--c,#2f7de1);color:#fff;border:3px solid #2b3a67;border-radius:14px;padding:3px 14px;font:400 19px 'Lilita One',system-ui}
   .stbox i.nx{position:absolute;right:16px;bottom:8px;font-style:normal;color:#2f7de1;animation:stbl 1s infinite}
   @keyframes stbl{50%{opacity:.2}}
@@ -84,6 +86,14 @@
 
   /* ------------------------------------------------------------------ diálogos */
   let dlgEl = null;
+  function pisa(im) {   // algunas imágenes traen aire debajo de los pies: se baja justo eso para que pisen el suelo
+    try {
+      const c = document.createElement('canvas'), w = c.width = 48, h = c.height = 120, x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+      const a = x.getImageData(0, 0, w, h).data; let y = h - 1;
+      for (; y > 0; y--) { let n = 0; for (let i = 0; i < w; i++) if (a[(y * w + i) * 4 + 3] > 120) n++; if (n > 1) break; }
+      im.style.transform = `translateY(${((h - 1 - y) / h * 100).toFixed(1)}%)`;
+    } catch (e) {}
+  }
   function dialog(title, lines) {   // lines: [quién, es, en] o ['#', fondo]; devuelve una promesa al terminar o saltar
     for (const l of lines) if (l[0] === '#') new Image().src = FONDO(l[1]);
     return new Promise(done => {
@@ -99,6 +109,7 @@
         const s = spk(k), side = order.indexOf(k) % 2 ? 'r' : 'l';
         const d = document.createElement('div'); d.className = 'stwho ' + side;
         d.innerHTML = s.emo ? `<div class="emo">${s.emo}</div>` : `<img src="${s.img()}" alt="" ${s.sil ? 'style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))"' : ''}>`;
+        const im = d.querySelector('img'); if (im) im.complete && im.naturalWidth ? pisa(im) : im.onload = () => pisa(im);
         col.insertBefore(d, box); who.set(k, d); return d;
       };
       let i = -1, typing = null, full = '', finished = true;

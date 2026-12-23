@@ -12,3 +12,5 @@
 - SKIN NUEVA: siempre hay que hacerle también su foto de perfil y su emoji (pedido 23-12-2026): `tools/fotos_skins.js <carpeta> tipo_id` y luego `tools/fotos_skins.py <carpeta>`; el juego las coge solo.
 - Si una animación estira o pega el cuerpo: se elimina y se pone otra más sutil. Todo modelo o skin nuevo pasa por `gestos_suaves.py` después de `despegar.py`.
 - No quiere partes del modelo que se estiren al animarse (Bolab: nunca los ojos). Pasar despegar.py a cada modelo o skin nuevo.
+- Quiere la foto y el marco grandes en todo el juego. NO quiere cambiar los iconos/emojis de los menús (lo pidió y lo canceló el 2026-12-23).
+- Modo historia: los personajes tienen que pisar el suelo del fondo; el cuadro de texto ocupa toda la parte de abajo.
