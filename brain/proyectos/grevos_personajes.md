@@ -259,7 +259,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Dollix (coste 2) — Circuito Prime
 - Vida 520 · «Puño de muelle» 40, alcance 2 en vertical/horizontal, recarga 1 s · súper cada 5 básicos.
-- Súper «Hilos de marioneta»: los hilos dan y se sueltan; controla 2 s a cualquier ★ (jefe: la mitad) al rival que golpea; ataca a su aliado más cercano a tiro (★3: +25 % de daño).
+- Súper «Hilos de marioneta»: los hilos dan y se sueltan; controla 2 s a cualquier ★ (jefe: la mitad) al rival que golpea; camina hacia sus aliados y les pega en cuanto los tiene a tiro (★3: +25 % de daño).
 - Pasiva ★2 «Juguete roto»: al caer aturde 1 s a los rivales pegados (distancia 1).
 - Torneo: 51,3 % en equipos (equilibrada, se queda en coste 2). Maestría «Juguete roto»; maestría de trío «Error 404: piedad no encontrada».
 - Notas: clave 'dollix'. Modelo dollix_anim.glb (tools/blender/dollix_rig.py + dollix_anim.py; fuente Drive 1NPh-sf1N28k2fnrt0GKRUP-298TOhRws). Campos puppetT/puppetBy/spring.
@@ -337,3 +337,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Básico «Baraja»: 3 cartas en abanico (frente y dos lados), rojas y negras por turnos: negra 55; roja 37 y cura 25 al aliado con menos vida.
 - Súper «Mano ganadora»: cartas doradas en 8 direcciones, alcance infinito, no atraviesan: 110 al rival o 50 de cura al aliado. ★3: dos manos.
 - Torneo: 52,7 % equipos, 30,9 % duelos. Maestría «Carta marcada»; diamante «La banca siempre gana». Código: `treasonFan`, `treasonGold`. Cartas: `treason_fx.py`.
+
+## Joki (Juguetes rotos, 1.º de 3)
+- Caja sorpresa diabólica: caja roja, cuello de muelle, rastas, piel gris roto y dientes blancos. Coste 4, vida 860, atk 68, alcance 3, recarga 1,2 s, súper con 4 ataques. Sin pasiva (el usuario no la pidió). Modelo Drive 1h2p5_Dvs_Nb0WybGT64BGUOJ89JukVdG.
+- Se mueve SOLO con las manos: se apoya, balancea la caja y salta; el cuello se encoge (nada de ruedas ni arrastrarse).
+- Básico «Bola loca»: la boca negra de la caja escupe una bola que bota (68). Súper «Mini Jokis»: 3 minis (su columna y las de al lado) caen una casilla sí y otra no, alternados; 136 al aplastar. ★2 aturden 1,5 s. ★3 salen 5, uno por columna.
+- Torneo: 51,2 % equipos, 66,7 % duelos. Maestría «Caja sorpresa»; diamante «¿Quieres jugar?» (2.000 aplastados). Código: `jokiBall`, `jokiMinis`, `jokiMini`; `puppetAct` (Dollix). Pasos del modelo: retexturar.py → joki_pintar.py → joki_separar.py → animar.py (30000 1024) con joki_rig/joki_anim; bola en joki_fx.py.

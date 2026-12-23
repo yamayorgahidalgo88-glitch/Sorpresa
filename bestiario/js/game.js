@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223q';
-import { DIA } from './diamante.js?v=20261223q';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223q';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223q';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223r';
+import { DIA } from './diamante.js?v=20261223r';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223r';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223r';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -196,6 +196,11 @@ const CHARS = {
     abilName: 'Tormenta de hielo', desc: 'Súper (se carga con 6 ataques): vacía los depósitos de las dos metralletas en una tormenta de hielo por toda la fila o columna hacia el rival (hasta 5 casillas): daño ×3 a todos los rivales en línea y los ralentiza 2 s. A ★2 el daño es ×3,75. A ★3 además los congela 0,7 s.',
     lv: ['Desbloquea el súper: Tormenta de hielo (daño ×3 en línea y ralentiza 2 s).', 'La tormenta pega ×3,75.', 'La tormenta congela 0,7 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  joki: { name: 'Joki', cost: 4, role: 'Caja sorpresa', color: '#c23a3a', hp: 860, atk: 68, range: 3, ortho: true, as: 1.2, ms: 0.75, abil: 'super', charge: 4,
+    atkName: 'Bola loca', atkDesc: 'su caja se da cuerda, tiembla y escupe por la boca una bola de juguete que bota hasta el rival y le hace 68 de daño. Recarga 1,2 s.',
+    abilName: 'Mini Jokis', desc: 'Súper (se carga con 4 ataques): salen 3 mini Jokis saltando hacia delante, uno por su columna y otro por cada lado, hasta el final del campo. El del centro cae en la primera casilla, deja una libre, cae en la siguiente, y así; los de los lados van al revés. Al caer aplastan: 136 de daño al rival de esa casilla. A ★2 además lo aturden 1,5 s. A ★3 salen 5, uno por cada columna del campo.',
+    lv: ['Desbloquea el súper: Mini Jokis (3 mini Jokis, 136 de daño).', 'Los mini Jokis aturden 1,5 s.', 'Salen 5 mini Jokis, uno por columna.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   treason: { name: 'Treason', cost: 4, role: 'Mago tramposo', color: '#c9a227', hp: 680, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 6, charge2: 5,
     atkName: 'Baraja', atkDesc: 'lanza 3 cartas en abanico (al frente y a los dos lados), alternando rojas y negras. Las negras hacen 55 de daño. Las rojas hacen 37 y, si dan, curan 25 de vida al aliado con menos vida. Recarga 1,1 s.',
     abilName: 'Mano ganadora', desc: 'Súper (se carga con 6 ataques): lanza cartas doradas en las 8 direcciones (arriba, abajo, a los lados y en las 4 diagonales), con alcance infinito. Cada carta se para en el primero que toca: a un rival le hace el doble de daño (110) y a un aliado le cura el doble (50). A ★2 se carga con 5 ataques. A ★3 lanza una segunda mano de 8 cartas.',
@@ -223,7 +228,7 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   dollix: { name: 'Dollix', cost: 2, role: 'Muñeca robot', color: '#ff3fa4', hp: 520, atk: 40, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 5,
     atkName: 'Puño de muelle', atkDesc: 'su brazo sale disparado con un muelle contra un rival hasta 2 casillas en vertical u horizontal: 40 de daño. Recarga 1 s.',
-    abilName: 'Hilos de marioneta', desc: 'Súper (se carga con 5 básicos): lanza sus hilos al rival al que está atacando; al darle se sueltan y lo controla 2 s: ese rival golpea a sus propios aliados que tenga a tiro (si no tiene ninguno, se queda quieto). Al jefe solo lo controla la mitad de tiempo. Habilidad «Juguete roto» (desde ★2): al caer, su cabeza estalla en chispas y aturde 1 s a los rivales pegados a ella.',
+    abilName: 'Hilos de marioneta', desc: 'Súper (se carga con 5 básicos): lanza sus hilos al rival al que está atacando; al darle se sueltan y lo controla 2 s: durante ese tiempo lucha para tu equipo, va hacia sus propios aliados y les pega en cuanto los tiene a tiro. Al jefe solo lo controla la mitad de tiempo. Habilidad «Juguete roto» (desde ★2): al caer, su cabeza estalla en chispas y aturde 1 s a los rivales pegados a ella.',
     lv: ['Desbloquea el súper: Hilos de marioneta.', '«Juguete roto»: al caer aturde 1 s a los rivales pegados.', 'Los golpes del rival controlado a sus aliados hacen un 25 % más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   maxer: { name: 'Maxer 2.0', cost: 3, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 55, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
@@ -284,6 +289,7 @@ const TRIOS = [
   ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
   ['Los celestiales', '#ffd86b', ['egis']],
   ['Los juegos', '#a78bfa', ['syle', 'treason']],
+  ['Juguetes rotos', '#c23a3a', ['joki']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1252,7 +1258,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -5262,6 +5268,7 @@ function attack(u, t) {
   if (u.type === 'yuki') return yukiStars(u, t);
   if (u.type === 'cryo') return cryoBurst(u, t);
   if (u.type === 'glacius') return glaciusShell(u, t);
+  if (u.type === 'joki') return jokiBall(u, t);
   if (u.type === 'treason') return treasonFan(u, t);
   if (u.type === 'syle') return syleMove(u, t);
   if (u.type === 'egis') return egisPunch(u, t);
@@ -5332,6 +5339,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'yuki') return yukiBlizzard(u, L, A);
   if (T === 'cryo') return cryoStorm(u, t, L, A);
   if (T === 'glacius') return glaciusDecree(u, L, A);
+  if (T === 'joki') return jokiMinis(u, L, A);
   if (T === 'treason') return treasonGold(u, L, A);
   if (T === 'syle') return syleMate(u, L, A);
   if (T === 'egis') return egisWall(u, t, L, A);
@@ -5492,7 +5500,7 @@ function doSuper(u, t, cp = null) {
   }
 }
 // círculo sagrado que cubre 2×2 casillas, centrado en la esquina (cx, cy); a los 0,3 s sale el puño (modelo 3D) y golpea a los que sigan dentro
-setTimeout(() => { try { createProp('kairo_puno', 1); } catch (e) { } }, 3000);   // precarga el puño (si no, el primer súper sale tarde o sin puño)
+setTimeout(() => { try { createProp('kairo_puno', 1); createProp('joki_mini', 1); } catch (e) { } }, 3000);   // precarga el puño (si no, el primer súper sale tarde o sin puño)
 let _auraTex = null;
 // UMBRA: sombras (clones grises) que salen al empezar cada ronda, una por cada ronda que lleva en la partida
 function umbraShadows(u) {
@@ -6345,15 +6353,20 @@ function dollixSuper(u, t, L) {
   t.puppetBy = u; if (!t.summon) dia(u, 'dollix', 1, t.type); t.puppetK = L >= 3 ? 1.25 : 1; t.lock = null;
   floatText(t, '¡Títere!', 'sup'); burstAt(t.gx, t.gy, .9, '#ff7ac8', 16, { glow: true, spd: 1.2, up: 1.6 });
 }
-// el rival controlado: si tiene a un aliado suyo a tiro, le pega (golpe directo con su daño básico); si no, se queda quieto
+// el rival controlado lucha para el equipo de Dollix: va a por el más cercano de los suyos y, en cuanto lo tiene a tiro, le pega (golpe directo con su daño básico)
 function puppetAct(u, dt) {
   u.cd -= dt;
-  if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; } return; }   // acaba el paso que estaba dando
-  const mates = units.filter(v => v !== u && v.alive && v.team === u.team && !(v.diveT > 0 || v.moltT > 0) && inRange(u, v));
-  if (!mates.length || u.cd > 0) return;
-  const v = mates.reduce((a, b) => manh(u, a) <= manh(u, b) ? a : b);
-  u.cd = u.as; u.faceT = v; u.rig.play('attack');
-  schedule(.15, () => { if (!u.alive || !v.alive || !(u.puppetT > 0)) return; damage(v, basicDmg(u) * (u.puppetK || 1), u); sfx.hit(); burstAt(v.gx, v.gy, .5, '#ff7ac8', 8, { glow: true, spd: 1.2 }); });
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }   // acaba el paso que estaba dando
+  if (u.stepRest > 0) u.stepRest -= dt;
+  const mates = units.filter(v => v !== u && v.alive && v.team === u.team && !(v.diveT > 0 || v.moltT > 0)); if (!mates.length) return;
+  const cerca = l => l.reduce((a, b) => manh(u, a) <= manh(u, b) ? a : b), v = cerca(mates), w = mates.filter(m => inRange(u, m));
+  if (!w.length) {
+    if (u.root > 0 || u.throned || u.boss || u.stepRest > 0) return;
+    const s = nextStep(u, v); if (s) { u.prevStep = null; setOcc(u, s.c, s.r); u.move = { fc: u.c, fr: u.r, c: s.c, r: s.r, t: 0 }; } u.faceT = v; return;
+  }
+  const x = cerca(w); u.faceT = x; if (u.cd > 0) return;
+  u.cd = u.as; u.rig.play('attack');
+  schedule(.15, () => { if (!u.alive || !x.alive || !(u.puppetT > 0)) return; damage(x, basicDmg(u) * (u.puppetK || 1), u); sfx.hit(); burstAt(x.gx, x.gy, .5, '#ff7ac8', 8, { glow: true, spd: 1.2 }); });
 }
 function dollixBreak(t) {
   burstAt(t.gx, t.gy, .8, '#ff3fa4', 26, { glow: true, spd: 2.4, up: 2.6 }); burstAt(t.gx, t.gy, .8, '#ffe14a', 14, { glow: true, spd: 2, up: 2.2 }); shake = Math.max(shake, 5);
@@ -7082,6 +7095,52 @@ function egisWall(u, t, L, A) {
       sfx.boom(); shake = Math.max(shake, 6); for (const [x, y, e] of spots) egisLight(x, y, e, .9);
       for (const v of units) { if (!v.alive || v.ingr || v.diveT > 0 || v.moltT > 0) continue; if (v.team !== u.team) { if (out(v)) { damage(v, 60 * k, u, 'big'); burstAt(v.gx, v.gy, .5, '#ffd24a', 12, { glow: true, spd: 2 }); } } else if (inn(v)) egisHeal(v, 60 * k); }
     });
+  });
+}
+/* JOKI (caja sorpresa, «Juguetes rotos»). Básico «Bola loca»: la boca de la caja escupe una bola que bota una vez y pega. Súper «Mini Jokis»: 3 mini Jokis (★3: 5, uno por columna)
+   saltan hacia delante de dos en dos casillas; los de columnas vecinas caen alternados. Al caer hacen ×2 y a ★2 aturden 1,5 s. Sin pasiva. */
+const JK_MINI = 2, JK_SALTO = .34;
+function jokiBall(u, t) {
+  schedule(.3, () => {
+    if (!u.alive || !t.alive) return; const s = cellOf(u), n = Math.max(1, manh(u, t)), dur = .14 + n * .075, a = Math.atan2(t.gx - u.gx, t.gy - u.gy), A0 = [u.gx + Math.sin(a) * .3, u.gy + Math.cos(a) * .3]; let tr = 0, bote = false;
+    sfx.shoot(); burstAt(A0[0], A0[1], .3, '#ffb83a', 6, { glow: true, spd: 1.3, up: .8, size: .07, life: .3 });
+    fx3('fx_joki_bola', { solid: true, dur: dur + .16, tick(p, m, k, dt) {
+      const q = p.t / dur, B = [t.gx, t.gy]; let x, y, h, sx = 1;
+      if (q < 1) { const b = n > 1 ? .55 : 2; x = A0[0] + (B[0] - A0[0]) * q; y = A0[1] + (B[1] - A0[1]) * q; h = q < b ? .3 * (1 - q / Math.min(b, 1)) + Math.sin(q / Math.min(b, 1) * Math.PI) * .22 + .14 + (n > 1 ? 0 : q * .25) : .14 + (q - b) / (1 - b) * .26 + Math.sin((q - b) / (1 - b) * Math.PI) * .3;
+        if (n > 1) { const c = Math.abs(q - b) * dur; if (c < .05) sx = 1 + (1 - c / .05) * .35; if (q >= b && !bote) { bote = true; burstAt(x, y, .06, '#d8d2c4', 6, { spd: 1.2, up: .7, size: .06, life: .3 }); } }
+        for (tr += dt; tr > .035; tr -= .035) burstAt(x, y, h, '#e0453f', 1, { glow: true, spd: .15, up: .1, life: .25, size: .07, g: 0 }); }
+      else { const o = Math.min(1, (p.t - dur) / .16); x = B[0] - Math.sin(a) * o * .35; y = B[1] - Math.cos(a) * o * .35; h = .4 + Math.sin(o * Math.PI) * .3; m.material.opacity = 1 - o; }   // rebota hacia atrás y se va
+      m.position.copy(W3(x, y, h)); m.rotation.set(p.t * 16, a, 0, 'YXZ'); m.scale.set(.3 * sx, .3 / sx, .3 * sx);
+    } });
+    schedule(dur, () => { if (!u.alive) return; charge(u); if (!t.alive) return; damage(t, basicDmg(u), u); sfx.hit(); burstAt(t.gx, t.gy, .45, '#e0453f', 9, { glow: true, spd: 1.6, up: .9 }); });
+  });
+}
+function jokiMini(P, dir) {   // un mini Joki que recorre los puntos P = [[x, y], …] a saltos, aplastándose al caer
+  const mesh = createProp('joki_mini', 1, false); B3.scene.add(mesh); const N = P.length - 1, fin = N * JK_SALTO, D = fin + .22, ry = dir > 0 ? Math.PI : 0;
+  const p = { free: true, quiet: true, mesh, t: 0, fx3: true, upd(p, dt) {
+    p.t += dt; const m = p.mesh; if (!m) { p.done = true; return; } const i = Math.min(N - 1, Math.floor(p.t / JK_SALTO)), q = p.t >= fin ? 1 : (p.t - i * JK_SALTO) / JK_SALTO, A = P[i], B = P[i + 1];
+    const w = clamp((q - .14) / .86, 0, 1), sq = q < .14 || q >= 1 ? 1 : 0, dq = q < .14 ? Math.sin(q / .14 * Math.PI) : q >= 1 ? Math.max(0, 1 - (p.t - fin) / .12) : 0, up = Math.sin(w * Math.PI);   // al tocar el suelo se encoge como un muelle
+    m.position.copy(W3(A[0] + (B[0] - A[0]) * w, A[1] + (B[1] - A[1]) * w, .01 + up * (i ? .62 : .85))); const z = .62 * (i || w > .3 ? 1 : .35 + w * 2.1) * (p.t > fin + .1 ? Math.max(.01, 1 - (p.t - fin - .1) / .12) : 1), y = 1 + up * .16 - sq * dq * .42;
+    m.scale.set(z / Math.sqrt(y), z * y, z / Math.sqrt(y)); m.rotation.set((w - .5) * up * .5, Math.atan2((B[0] - A[0]) * .6, Math.abs(B[1] - A[1])) * (dir > 0 ? -1 : 1) + ry, 0, 'YXZ');
+    if (p.t >= D) { p.done = true; dropMesh(p); burstAt(P[N][0], P[N][1], .3, '#c23a3a', 10, { spd: 1.6, up: 1.3 }); burstAt(P[N][0], P[N][1], .3, '#ffb83a', 6, { glow: true, spd: 1.4, up: 1.2 }); }
+  } };
+  sim.proj.push(p); p.upd(p, 0);
+}
+function jokiMinis(u, L, A) {
+  schedule(.55, () => {
+    if (!u.alive) return; const s = cellOf(u), cols = L >= 3 ? [0, 1, 2, 3, 4] : [s.c - 1, s.c, s.c + 1].filter(c => c >= 0 && c < COLS), foes = () => enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0));
+    const f = fwd(u), cuenta = d => foes().filter(v => { const q = cellOf(v); return cols.includes(q.c) && (q.r - s.r) * d > 0; }).length, dir = cuenta(f) >= cuenta(-f) ? f : -f;   // si los rivales se le han colado detrás, salen hacia atrás
+    sfx.super(); shake = Math.max(shake, 5); vfx({ kind: 'flash', gx: s.c + .5, gy: s.r + .5, r: 1.1, color: '226,80,70', dur: .3 }); burstAt(s.c + .5, s.r + .5, .5, '#ffb83a', 14, { glow: true, spd: 2, up: 2 });
+    for (const c of cols) {
+      const P = [[s.c + .5, s.r + .5]], T = []; for (let r = s.r + dir * (Math.abs(c - s.c) % 2 ? 2 : 1); r >= 0 && r < ROWS; r += dir * 2) { P.push([c + .5, r + .5]); T.push(r); }
+      if (!T.length) continue; jokiMini(P, dir);
+      T.forEach((r, i) => schedule((i + 1) * JK_SALTO, () => {
+        burstAt(c + .5, r + .5, .05, '#d8d2c4', 8, { spd: 1.7, up: .5, size: .07, life: .35 }); shake = Math.max(shake, 2);
+        for (const v of foes()) { const q = cellOf(v); if (q.c !== c || q.r !== r) continue;
+          damage(v, A * JK_MINI, u, 'big'); dia(u, 'joki'); sfx.hit(); shake = Math.max(shake, 4); burstAt(v.gx, v.gy, .4, '#e0453f', 12, { glow: true, spd: 2, up: 1.2 });
+          if (L >= 2 && v.alive) { v.stun = Math.max(v.stun || 0, 1.5); v.stunKind = 'daze'; v.move = null; floatText(v, '¡Aturdido!', 'sup'); } }
+      }));
+    }
   });
 }
 /* TREASON (mago de las cartas, «Los juegos»). Básico «Baraja»: 3 cartas en abanico, rojas (menos daño y curan al aliado con menos vida) y negras (más daño) por turnos.

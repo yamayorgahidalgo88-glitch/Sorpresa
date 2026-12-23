@@ -81,6 +81,7 @@ Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarl
 - **Egis (4)** — Delante, en el centro, con dos aliados justo a su izquierda y a su derecha: la muralla cubre las tres casillas y todo lo que haya detrás. Su puñetazo rinde más si hay otro rival (o un aliado tuyo) justo detrás del que golpea. A ★3 pega a los tuyos a él: el cuadrado los tapa a todos. Para frenarlo, atácalo por los lados o por detrás, o guarda los súpers: atraviesan los escudos.
 - **Syle (3)** — Detrás, a 3 casillas, con un tanque delante que tenga mucha vida: si a Syle le queda poca, el Enroque lo cambia por ese tanque. Rinde contra rivales juntos o en fila (alfil, torre y caballo pegan a varios) y su súper castiga al que más vida tiene. Para frenarlo, llega pegado a él rápido y elimínalo de un golpe fuerte antes de que baje del 30 %.
 - **Treason (4)** — Detrás de un tanque, en una columna del centro: su abanico pega a tres columnas y las rojas curan al que peor esté. Para el súper, que tenga rivales en línea o en diagonal, y aliados heridos en las otras direcciones (las doradas los curan). Ojo: un aliado sano en medio tapa la carta. Para frenarlo, sepárate de sus filas y diagonales o llega pegado a él.
+- **Joki (4)** — Detrás de un tanque, en una columna del centro: así los mini Jokis barren tres columnas llenas (y a ★3 las cinco). A ★2 su aturdimiento frena a todo el que aplasten. Para esquivarlo, no juntes a los tuyos en columnas seguidas delante de él.
 
 ## Qué hace ahora la IA del bot
 - **Al comprar**:

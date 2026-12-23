@@ -21,7 +21,7 @@ Solo cuentan en Clasificatoria y con el personaje conseguido. Datos: `bestiario/
 | Aly | Te vienes conmigo | Abduce 200 veces |
 | Sise | Pájaro de buen agüero | Cura 15.000 de vida con la pluma blanca |
 | E.I.V. | Aparcamiento prohibido | Elimina a 200 rivales con el súper |
-| Sevora | Me lo sé todo | Copia el súper de todos los personajes del juego |
+| Sevora | Me lo sé todo | Copia el súper de 30 personajes distintos |
 | Bolab | Pleno | Embiste a 3 rivales a la vez con el placaje 100 veces |
 | Mauna | Extinción masiva | Haz que 300 rocas golpeen a 3 rivales de una tirada |
 | Clomny | Martillo pilón | Acierta 300 martillos de diamante |
@@ -30,9 +30,9 @@ Solo cuentan en Clasificatoria y con el personaje conseguido. Datos: `bestiario/
 | Jaspe | Piedra, papel y tortazo | Aturde a 3 rivales o más con un solo súper 100 veces |
 | Barny | Mala noche | Toca a 1.000 personajes con tus murciélagos |
 | Batisko | Se ha roto una tubería | Crea 500 lagos |
-| Orión | Lluvia de estrellas | Acierta 500.000 rocas |
+| Orión | Lluvia de estrellas | Acierta 250.000 rocas |
 | Umbra | Fiesta de pijamas | Saca 1.000 sombras al campo |
-| Blob | Menú 5 estrellas | Resucita a todos los personajes del juego |
+| Blob | Menú 5 estrellas | Resucita a 30 personajes distintos |
 | Peipo | Ración para cuatro | Dale a 4 rivales con el mismo postre 100 veces |
 | Feirón | Al dente | Recoge 500 ingredientes con tu equipo |
 | Willson | Invita la casa | Sirve 500 cafés |
@@ -48,5 +48,7 @@ Solo cuentan en Clasificatoria y con el personaje conseguido. Datos: `bestiario/
 | Yuki | Día sin cole | Dale a 4 rivales o más con la misma ventisca 100 veces |
 | Cryo | Pista de hielo | Dale a 3 rivales o más con la misma tormenta 150 veces |
 | Glacius | Bajo cero presión | Aplasta a 3 rivales o más con el mismo iceberg 100 veces |
-| Egis | Todos detrás de mí | Protege a 3 aliados o más con la misma muralla 40 veces |
+| Egis | Todos detrás de mí | Protege a 3 aliados o más con la misma muralla 100 veces |
 | Syle | El rey nunca cae | Gana 500 rondas después de usar el Enroque |
+| Treason | La banca siempre gana | Acierta 5.000 cartas doradas |
+| Joki | ¿Quieres jugar? | Aplasta a 2.000 rivales con los mini Jokis |

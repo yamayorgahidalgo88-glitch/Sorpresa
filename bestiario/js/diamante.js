@@ -47,5 +47,6 @@ export const DIA = {
   glacius: ['Bajo cero presión', 'Aplasta a 3 rivales o más con el mismo iceberg 100 veces', 100],
   egis: ['Todos detrás de mí', 'Protege a 3 aliados o más con la misma muralla 100 veces', 100],
   syle: ['El rey nunca cae', 'Gana 500 rondas después de usar el Enroque', 500],
+  joki: ['¿Quieres jugar?', 'Aplasta a 2.000 rivales con los mini Jokis', 2000],
   treason: ['La banca siempre gana', 'Acierta 5.000 cartas doradas', 5000],
 };
