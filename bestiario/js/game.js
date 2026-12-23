@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223h';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
