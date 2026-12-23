@@ -505,7 +505,7 @@
   function fightSpec(lv, L) {
     const base = { name: '', lvIdx: lv, st: ST.name }, team = ST.team.slice();
     if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, gangT: L.fight.gangT, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
-    if (L.boss) return Object.assign(base, { boss: L.boss, lv: 200, elixir: 100, deck: team, name: SPK[L.boss].name });
+    if (L.boss) return Object.assign(base, { boss: L.boss, lv: L.lv || 200, elixir: 100, deck: team, name: SPK[L.boss].name });
     if (L.waves) return Object.assign(base, { deck: team, mine: team, waveT: L.waveT, noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });
     return base;
   }
