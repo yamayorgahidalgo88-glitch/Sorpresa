@@ -14,5 +14,6 @@
 - Sise: falta la maestría de trío Visitantes «No venimos en son de paz» (cuando el usuario diga). El tintero (sise_tintero.glb) está sin usar.
 - Volver a meter el tutorial cuando el usuario lo pida: poner TUT_ON = true en bestiario/js/game.js (ver decisiones 112).
 - Skins sk_*.glb: al atacar/súper se deforman brazos (Rogue lava, Pomona, Wyrex, Báltor, Istian, Orión, Nelu); hay que ajustar rigs. El Rogue de lava lo ve todo el mundo.
-- Maestría especial de DIAMANTE AZUL por personaje (idea del usuario, sin hacer): una misión larga propia da un segundo título. Propuestas dadas el 2026-12-23, esperando su visto bueno: Wyrex, invocar 250 renos → «Papá Noel de ultratumba»; Bolab, empujar a 300 rivales con el placaje → «Paso, que mancho»; Orión, paralizar a 200 rivales con el dardo → «Quieto ahí».
+- Maestría especial de DIAMANTE AZUL por personaje (idea del usuario, sin hacer): una misión larga propia da un segundo título. Propuestas dadas el 2026-12-23, esperando su visto bueno: Wyrex, invocar 250 renos → «Papá Noel de ultratumba»; Bolab, empujar a 300 rivales con el placaje → «Paso, que mancho»; Orión, paralizar a 200 rivales con el dardo → «Quieto ahí». Lista completa entregada (entregables/maestrias): falta que elija una por personaje.
+- Laboratorio: que una colección completa no sirva para farmear monedas (ideas dadas el 2026-12-23, esperando que elija).
 - Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario) y un emoji para el Olimpo.

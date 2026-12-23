@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223g';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223g';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223h';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -649,7 +649,9 @@ function fitStage(r, type) {
   r.adj.position.set(0, 0, 0); r.adj.scale.setScalar(1); r.pv.rotation.set(0, 0, 0);
   // updateMatrixWorld (no updateWorldMatrix) y esqueleto al día: si no, un modelo recién cargado se mide al doble y sale enano
   r.pv.updateMatrixWorld(true); r.rig.root.traverse(o => { if (o.isSkinnedMesh) o.skeleton.update(); });
-  const b = new THREE.Box3().setFromObject(r.rig.root, true); if (!isFinite(b.min.x) || b.isEmpty()) { r.fr = 0; return false; }
+  const b = new THREE.Box3(), v = new THREE.Vector3();   // solo lo que se ve: la raíz escondida de Sevora mide 20 y la dejaba enana
+  r.rig.root.traverseVisible(o => { if (!o.isMesh || !o.geometry.attributes.position) return; for (let i = 0, n = o.geometry.attributes.position.count; i < n; i++) b.expandByPoint(o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld)); });
+  if (!isFinite(b.min.x) || b.isEmpty()) { r.fr = 0; return false; }
   const sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), s = Math.min(1, 1.55 / sz.y, 1.9 / Math.max(sz.x, sz.z));
   FIT[key] = { p: [-c.x * s, -Math.min(0, b.min.y) * s, -c.z * s], s };
   return false;
@@ -1269,10 +1271,12 @@ function autoFav() {   // el favorito elegido o, si no hay, el más jugado
   let best = '', n = 0; for (const t of TYPES) if ((PROG.plays[t] || 0) > n && owns(t)) { n = PROG.plays[t]; best = t; }
   return best;
 }
+const topPlays = () => Object.entries(PROG.plays || {}).filter(([t]) => CHARS[t]).sort((a, b) => b[1] - a[1]).slice(0, 3);
 function myProfile() {
   const own = TYPES.filter(owns), av = avatarOk(PROG.avatar) ? PROG.avatar : (PROG.favPick && owns(PROG.favPick) ? PROG.favPick : own[0]);
   return { avatar: av, frame: frameOk(PROG.frame) && frameFits(PROG.frame, av) ? PROG.frame || '' : '', mastery: masteryOk(PROG.mastery) ? PROG.mastery || '' : '', bg: PROG.bg && backOk(PROG.bg) ? PROG.bg : 'fantasia', fav: autoFav(), favLv: autoFav() ? cardLv(autoFav()) : 0, streak: PROG.streak || 0, bestStreak: PROG.bestStreak || 0, trophies: PROG.trophies || 0, clan: PROG.clubName || 'Sin clan', wins: PROG.wins || 0,
-    torDay: PROG.tor ? PROG.tor.day : '', torF: PROG.tor ? Math.max(0, (PROG.tor.f || 1) - 1) : 0, bossWk: PROG.boss ? PROG.boss.wk : '', bossPct: PROG.boss ? PROG.boss.best : 0 };
+    torDay: PROG.tor ? PROG.tor.day : '', torF: PROG.tor ? Math.max(0, (PROG.tor.f || 1) - 1) : 0, bossWk: PROG.boss ? PROG.boss.wk : '', bossPct: PROG.boss ? PROG.boss.best : 0,
+    games: PROG.games || 0, gwins: PROG.gwins || 0, used: Object.keys(PROG.plays || {}).length, top: topPlays().map(x => x.join(':')).join(',') };
 }
 function renderHomeAvatar() { const b = $('#homeAva'); if (b) { const m = myProfile(); b.innerHTML = avatarHtml(m.avatar, m.frame); } }
 let PFVIEW = null;   // null = mi perfil; { name, profile } = perfil de un amigo
@@ -1321,18 +1325,19 @@ function renderProfile() {
   $('#pfWins').textContent = pr.streak || 0;
   $('#pfStreak').textContent = pr.bestStreak || 0;
   $('#pfClan').textContent = pr.clan || 'Sin clan';
-  $('#pfCustom').classList.toggle('hide', !mineV); $('#pfStats').classList.toggle('hide', !mineV);
+  { const sh = mineV ? PROG.clubName && PROG.clubShield : PFVIEW.shield; $('#pfShield').innerHTML = sh ? shieldHtml(sh, 48) : ''; $('#pfClan').classList.toggle('withsh', !!sh); }   // escudo del club
+  $('#pfCustom').classList.toggle('hide', !mineV);
   $('#user').classList.toggle('readonly', !mineV);
   // favorito: el elegido; si no hay, el que más batallas has jugado (solo en el mío)
   const fav = $('#pfFav');
   let t = pr.fav && CHARS[pr.fav] ? pr.fav : null;
   if (!t && mineV) { const best = Math.max(0, ...TYPES.map(x => PROG.plays[x] || 0)); if (best) t = pick(TYPES.filter(x => (PROG.plays[x] || 0) === best)); }
   if (!t) { VW = null; fav.innerHTML = `<div class="pfq o">?</div><div class="pfn o">${mineV ? 'Elige tu favorito en Personalizar' : 'Sin favorito'}</div>`; return; }
-  const fl = mineV ? cardLv(t) : (pr.favLv || 0), rank = masteryRank(fl);
+  const fl = mineV ? cardLv(t) : (pr.favLv || 0), rank = masteryRank(fl), mk = 'mk-' + (rank ? rank.id : 'no');   // color del marco según la maestría (negro si no tiene)
   // si ya se ve el mismo favorito en 3D (p. ej. al refrescarse el perfil por el sondeo de amigos), no se toca: así no desaparece ni se resetea el giro
   const pfOld = fav.querySelector('#pf3d');
-  if (pfOld && VW && VW.t === t && ST.renderer && pfOld.contains(ST.renderer.domElement)) { const n = fav.querySelector('.pfn'), m = fav.querySelector('.pfs'); if (n) n.textContent = CHARS[t].name; if (m) { m.className = 'pfs o mrank ' + (rank ? 'r-' + rank.id : ''); m.textContent = rank ? 'Maestría: ' + rank.name : 'Sin maestría'; } return; }
-  fav.innerHTML = `<div class="pf3d" id="pf3d"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
+  if (pfOld && VW && VW.t === t && ST.renderer && pfOld.contains(ST.renderer.domElement)) { pfOld.className = 'pf3d ' + mk; const n = fav.querySelector('.pfn'), m = fav.querySelector('.pfs'); if (n) n.textContent = CHARS[t].name; if (m) { m.className = 'pfs o mrank ' + (rank ? 'r-' + rank.id : ''); m.textContent = rank ? 'Maestría: ' + rank.name : 'Sin maestría'; } return; }
+  fav.innerHTML = `<div class="pf3d ${mk}" id="pf3d"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
   VW = { t, yaw: 0, pitch: 8, auto: false, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: mineV ? undefined : null };   // de cara; solo gira si lo arrastras y se queda donde lo sueltes
 }
 $('#pfBack').onclick = () => { sfx.click(); const back = PFVIEW ? 'friends' : 'home'; PFVIEW = null; show(back); if (back === 'friends') renderFriends(); };
@@ -1672,7 +1677,7 @@ $('#frInvite').onclick = async () => {
   sfx.click(); frMsg('Buscando…'); $('#frFound').innerHTML = '';
   try {
     const { user } = await api('find', { to: n }); frMsg('');
-    const pr = user.profile || {}, already = FR.friends.includes(user.name), sent = FR.sent.includes(user.name);
+    const pr = user.profile || {}, already = FR.friends.includes(user.name), sent = FR.sent.some(f => same2(f, user.name));
     $('#frFound').innerHTML = `<div class="frrow frfound"><span class="frfa">${avatarHtml(pr.avatar, pr.frame)}</span><b class="o">${user.name}<small>#${user.code || ''}</small></b><span>${already ? '<small>Ya sois amigos</small>' : sent ? '<small>Pendiente</small>' : '<button class="btn green" id="frSend">Invitar</button>'}</span></div>`;
     const b = $('#frSend'); if (b) b.onclick = () => frDo('invite', { to: user.code || user.name }).then(() => { $('#frName').value = ''; $('#frFound').innerHTML = ''; });
   } catch (e) { frMsg(e.message, true); }
@@ -2831,7 +2836,12 @@ function _peerLib0() {
 const ICE_BASE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }], ICE = { iceServers: ICE_BASE.slice() };   // + relé TURN de Cloudflare (loadTurn)
 function peerOpts() { const q = new URLSearchParams(location.search).get('peer'); if (!q) return { debug: 1, config: ICE }; const [host, port] = q.split(':'); return { host, port: +port || 9000, path: '/', secure: false, debug: 1 }; }
 const netSend = m => { try { NET.conn && NET.conn.open && NET.conn.send(m); } catch (e) { } };
-function netClose(notify) { NET.hostRes = null;
+// amistoso mandado al chat del club: desaparece del chat si sales del juego, entras en una partida o cierras la sala
+let CINV = null;   // código de la sala anunciada en el chat
+function clubInvSet(on) { if (!CINV || !PROG.account) return; const inv = CINV; if (on === -1) CINV = null; try { fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'clubInv', name: PROG.account.name, token: PROG.account.token, inv, on }) }).catch(() => { }); } catch (e) { } }
+document.addEventListener('visibilitychange', () => clubInvSet(document.hidden ? 0 : 1));
+addEventListener('pagehide', () => clubInvSet(0));
+function netClose(notify) { NET.hostRes = null; clubInvSet(-1);
   if (notify) netSend({ t: 'bye' });
   for (const c of NET.specs || []) { try { c.send({ t: 'specEnd' }); c.close(); } catch (e) { } }
   const c = NET.conn, p = NET.peer; Object.assign(NET, { on: false, ending: false, conn: null, peer: null, my: null, opp: null, specs: [], online: false });
@@ -2863,7 +2873,7 @@ function netWire(conn) {
   conn.on('error', () => { if (NET.on && !NET.ending && NET.conn === conn) friendlyLost('Error de conexión'); });
 }
 function friendlyStart(arena, rule) {
-  NET.on = true; NET.arena = arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.rule = MM.on || !RULES[rule] ? '' : rule; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0;
+  clubInvSet(-1); NET.on = true; NET.arena = arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.rule = MM.on || !RULES[rule] ? '' : rule; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0;
   if (MM.on) { onlineFound(); rkStart(); }
   show('battle'); newMatch();
 }
@@ -3390,12 +3400,14 @@ function openHomeMenu() {
 $('#homeMenu').onclick = () => { initAudio(); openHomeMenu(); };
 function openMyStats() {
   sfx.click(); document.querySelectorAll('.overlay.statbox').forEach(x => x.remove());
-  const g = PROG.games || 0, w = PROG.gwins || 0, tr = PROG.trophies || 0, L = LEAGUES[leagueOf(tr)], B = bossWeek();
-  const top = Object.entries(PROG.plays || {}).filter(([t]) => CHARS[t]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const amigo = PFVIEW, pr = amigo ? amigo.profile || {} : myProfile();   // las tuyas o las del amigo que estás viendo
+  if (amigo && pr.games == null) return lobbyWarn('Aún no hay estadísticas<small>Saldrán cuando ' + escH(amigo.name) + ' vuelva a abrir el juego</small>');
+  const g = pr.games || 0, w = pr.gwins || 0, tr = pr.trophies || 0, L = LEAGUES[leagueOf(tr)], jefe = amigo ? (String(pr.bossWk) === String(dayKey()) ? pr.bossPct || 0 : 0) : bossWeek().best;
+  const top = String(pr.top || '').split(',').map(x => x.split(':')).filter(([t]) => CHARS[t]).map(([t, n]) => [t, +n || 0]);
   const el = document.createElement('div'); el.className = 'overlay misbox statbox';
-  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Tus estadísticas</h2>
-    <div class="stgrid"><div><b class="o">${g}</b><small>Partidas</small></div><div><b class="o">${g ? Math.round(100 * w / g) : 0} %</b><small>Victorias</small></div><div><b class="o">${PROG.bestStreak || 0}</b><small>Mejor racha</small></div><div><b class="o">${L.ic} ${tr}</b><small>${L.n}</small></div><div><b class="o">${B.best} %</b><small>Mejor jefe</small></div><div><b class="o">${Object.keys(PROG.plays || {}).length}</b><small>Personajes usados</small></div></div>
-    <h3 class="sub o">Más usados</h3>${top.length ? top.map(([t, n]) => `<div class="grow"><img src="${src(t, 'pose')}" alt=""><b class="o">${CHARS[t].name}</b><small>${n} partidas</small></div>`).join('') : '<p class="mdtx small">Juega para ver tus favoritos.</p>'}</div>`;
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">${amigo ? 'Estadísticas de ' + escH(amigo.name) : 'Tus estadísticas'}</h2>
+    <div class="stgrid"><div><b class="o">${g}</b><small>Partidas</small></div><div><b class="o">${g ? Math.round(100 * w / g) : 0} %</b><small>Victorias</small></div><div><b class="o">${pr.bestStreak || 0}</b><small>Mejor racha</small></div><div><b class="o">${L.ic} ${tr}</b><small>${L.n}</small></div><div><b class="o">${jefe} %</b><small>Mejor jefe</small></div><div><b class="o">${pr.used || 0}</b><small>Personajes usados</small></div></div>
+    <h3 class="sub o">Más usados</h3>${top.length ? top.map(([t, n]) => `<div class="grow"><img src="${src(t, 'pose')}" alt=""><b class="o">${CHARS[t].name}</b><small>${n} partidas</small></div>`).join('') : `<p class="mdtx small">${amigo ? 'Todavía no ha jugado ninguna partida.' : 'Juega para ver tus favoritos.'}</p>`}</div>`;
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
 }
 $('#pfStats').onclick = openMyStats;
@@ -3662,6 +3674,7 @@ async function openClub() {
     const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); if (box.isConnected) box.innerHTML = j.list.length ? j.list.map(x => clubRow(x, false)).join('') : '<p class="note snote">No se ha encontrado ningún club</p>'; } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clBack').onclick = () => { sfx.click(); draw(openClub.last); draw(); }; el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
+  const chatHtml = c => (c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">⚔️ Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">🗑️</button>` : ''}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>';
   const draw = async (cached) => {
     if (!cached && !el.querySelector('.clhead')) shell('<p class="note snote">Cargando…</p>');
     let me, info = cached;
@@ -3677,21 +3690,28 @@ async function openClub() {
         + (mine && (c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
         + `<div class="clopts cltabs" id="clTabs"><button data-tab="mem" class="${clTab === 'mem' ? 'on' : ''}">👥 Miembros</button><button data-tab="chat" class="${clTab === 'chat' ? 'on' : ''}">💬 Chat</button><button data-tab="boss" class="${clTab === 'boss' ? 'on' : ''}">👹 Jefe del día</button></div>`
         + `<div id="clPaneBoss" class="${clTab === 'boss' ? '' : 'hide'}"></div>`
-        + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${(c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && Date.now() - x.t < 300000 && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">⚔️ Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">🗑️</button>` : ''}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>'}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">⚔️ Invitar a un amistoso</button></div>`
-        + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">👤 Perfil</button>${isFr ? '' : `<button class="btn green" data-add="${esc(m.name)}">➕ Amigo</button>`}</span>`}</div>`; }).join('') +
-        `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span><button class="btn green" data-inv="${esc(n)}">Invitar</button></span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
+        + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${chatHtml(c)}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">⚔️ Invitar a un amistoso</button></div>`
+        + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : ''}${esc(m.name)}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">👤 Perfil</button>${isFr ? '' : (FR.sent || []).some(f => same2(f, m.name)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-add="${esc(m.name)}">➕ Amigo</button>`}</span>`}</div>`; }).join('') +
+        `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span>${(FR.clubSent || []).some(f => same2(f, n)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-inv="${esc(n)}">Invitar</button>`}</span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
         `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button><button class="btn blue" id="clMore" style="margin-top:8px">🔎 Mirar más clubs</button></div>`);
       el.querySelector('#clMore').onclick = () => { sfx.click(); moreClubs(); };
       { const ch = el.querySelector('#clChat'), pane = t => { clTab = t; el.querySelectorAll('#clTabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); el.querySelector('#clPaneChat').classList.toggle('hide', t !== 'chat'); el.querySelector('#clPaneMem').classList.toggle('hide', t !== 'mem'); el.querySelector('#clPaneBoss').classList.toggle('hide', t !== 'boss'); if (t === 'boss') clubBossPane(el.querySelector('#clPaneBoss')); if (t === 'chat' && ch) ch.scrollTop = ch.scrollHeight; };
         el.querySelectorAll('#clTabs button').forEach(b => b.onclick = () => { sfx.click(); pane(b.dataset.tab); }); pane(clTab);
         const send = () => { const t = el.querySelector('#clMsg').value.trim(); if (t) { sfx.click(); act('clubChat', { text: t }); } }; el.querySelector('#clSend').onclick = send; el.querySelector('#clMsg').onkeydown = e => { if (e.key === 'Enter') send(); };
-        el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sfx.click(); act('clubChatDel', { t: +b.dataset.del }); });
-        el.querySelectorAll('[data-join]').forEach(b => b.onclick = () => { initAudio(); sfx.click(); setMode('amistoso'); openModes('amistoso'); friendlyJoin(b.dataset.join); });
+        const chatOn = () => {
+          el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sfx.click(); act('clubChatDel', { t: +b.dataset.del }); });
+          el.querySelectorAll('#clChat [data-join]').forEach(b => b.onclick = async () => {   // antes de entrar se mira si quien lo mandó sigue esperando
+            initAudio(); sfx.click(); b.disabled = true; let ok = true; try { ok = await chatNew(b.dataset.join); } catch (e) { }
+            if (!ok) return msg('Ese amistoso ya no está disponible', true); setMode('amistoso'); openModes('amistoso'); friendlyJoin(b.dataset.join); });
+        };
+        const chatNew = async inv => { const j = await api('clubInfo'); if (!j.club) return false; openClub.last = j; if (ch.isConnected) { const end = ch.scrollHeight - ch.scrollTop - ch.clientHeight < 40, h = chatHtml(j.club); if (h !== ch._h) { ch.innerHTML = ch._h = h; chatOn(); if (end) ch.scrollTop = ch.scrollHeight; } } return !inv || (j.club.chat || []).some(x => x.inv === inv); };
+        ch._h = chatHtml(c); chatOn();
+        clearInterval(openClub.tm); openClub.tm = setInterval(() => { if (!ch.isConnected) return clearInterval(openClub.tm); if (clTab === 'chat' && ch.offsetParent && !document.hidden) chatNew().catch(() => { }); }, 15000);   // el chat se refresca solo mientras lo miras
         el.querySelector('#clBattle').onclick = async () => {   // crea una sala de amistoso y manda el código al chat: el primero que pulse «Unirme» juega contra ti
           if (!deckFull(PROG.decks[PROG.deck])) { sfx.no(); return msg('Tu mazo tiene que tener 6 personajes', true); }
           sfx.click(); setMode('amistoso'); openModes('amistoso'); const code = await friendlyCreate(); if (!code) return;
-          try { await api('clubChat', { text: '⚔️ ¡Quién se atreve a un amistoso!', inv: code }); } catch (e) { }
-          $('#mdRoom p').textContent = 'Invitación enviada al chat del club. Esperando a que alguien se una…';
+          CINV = code; try { await api('clubChat', { text: '⚔️ ¡Quién se atreve a un amistoso!', inv: code }); if (CINV !== code) { CINV = code; clubInvSet(-1); return; } } catch (e) { CINV = null; return modesMsg('No se pudo mandar al chat del club: ' + escH(e.message), true); }   // si has cancelado mientras se mandaba, se borra
+          $('#mdRoom p').textContent = 'Invitación enviada al chat del club. Esperando a que alguien se una… Si entras en otra partida o sales del juego, se quita.';
         };
         el.querySelectorAll('[data-see]').forEach(b => b.onclick = async () => { sfx.click(); try { const j = await api('profile', { of: b.dataset.see }); openProfile(j.user); } catch (e) { msg(e.message, true); sfx.no(); } });
         el.querySelectorAll('[data-add]').forEach(b => b.onclick = async () => { sfx.click(); try { const j = await api('invite', { to: b.dataset.add }); FR = { ...FR, ...j.me }; msg(j.msg || 'Solicitud enviada a ' + b.dataset.add); b.disabled = true; b.textContent = '✓ Enviada'; } catch (e) { msg(e.message, true); sfx.no(); } }); }
@@ -7464,13 +7484,13 @@ function endMatch(w) {
   G.state = 'end';
   $('#endTitle').textContent = w === 'p' ? '¡VICTORIA!' : 'DERROTA'; $('#endTitle').style.color = w === 'p' ? '#ffd84a' : '#ff9a9a';
   $('#endScore').textContent = `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide');
-  for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1;   // personajes con los que has jugado esta batalla
-  if (!G.tut) { PROG.games = (PROG.games || 0) + 1; if (w === 'p') PROG.gwins = (PROG.gwins || 0) + 1; if (PROG.account) api('statPush', { chars: [...(G.used || [])], won: w === 'p' }).catch(() => { }); }
+  if (!G.draft) for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1;   // el draft no cuenta para las estadísticas. Personajes con los que has jugado esta batalla
+  if (!G.tut && !G.draft) { PROG.games = (PROG.games || 0) + 1; if (w === 'p') PROG.gwins = (PROG.gwins || 0) + 1; if (PROG.account) api('statPush', { chars: [...(G.used || [])], won: w === 'p' }).catch(() => { }); }
   saveReplay(w);
   if (NET.on && NET.online) rkEnd();
   const amis = NET.on && !NET.online;   // amistoso: no se gana nada (ni sobre, ni misiones, ni pase)
   if (!amis) missionEvent('play', 1); if (w === 'p' && !amis) { missionEvent('win', 1); for (const t of (G.used || [])) missionEvent('with', 1, t); }
-  if (!NET.on) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
+  if (!NET.on && !G.draft) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
   const friendly = NET.on;
   saveProg();
   if (G.tut === 'guided') PROG.tut = 'C';
@@ -7508,6 +7528,7 @@ const BOT_B = ['Feroz', 'Oscuro', 'Veloz', 'Salvaje', 'Loco', 'Dorado', 'Rojo', 
 const botName = () => { const a = pick(BOT_A), b = pick(BOT_B); return /^[0-9_]/.test(b) ? a + b : RND() < .5 ? a + b : a + ' ' + b; };
 const randArena = () => pick(['board', 'board2', 'board3', 'board4'].filter(k => IMG[k]));
 function newMatch() {
+  if (CINV && !NET.on) netClose(false);   // tenías un amistoso puesto en el club y has entrado en otra partida: se retira
   stopMatch();
   // escenario al azar en cada partida: bosque, templo de la jungla, ciudad o playa (misma rejilla)
   // en amistoso el escenario lo elige el anfitrión y se lo manda al otro: los dos juegan en el mismo toda la partida

@@ -4,7 +4,7 @@
 const crypto = require('crypto');
 
 /* ---------- almacenamiento: ver api/_store.js (Supabase, Vercel Blob o carpeta local) ---------- */
-const store = require('./_store');
+const store = require('./_store'), push = require('./_push');
 
 /* ---------- utilidades ---------- */
 const keyOf = n => String(n || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -12,8 +12,8 @@ const validName = n => typeof n === 'string' && /^[\p{L}\p{N} _.-]{3,14}$/u.test
 // ruta segura: el almacén no encuentra archivos con espacios o %XX en el nombre (las cuentas con espacio no se podían leer: «Dani Repp»)
 const pathOf = n => 'users/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 const hash = t => crypto.createHash('sha256').update(String(t || '')).digest('hex');
-const PUBLIC = ['avatar', 'frame', 'mastery', 'bg', 'fav', 'favLv', 'streak', 'bestStreak', 'trophies', 'clan', 'wins', 'torDay', 'torF', 'bossWk', 'bossPct'];
-const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] !== undefined) o[k] = typeof p[k] === 'number' ? Math.max(0, Math.min(1e6, Math.round(p[k]))) : String(p[k]).slice(0, 40); return o; };
+const PUBLIC = ['avatar', 'frame', 'mastery', 'bg', 'fav', 'favLv', 'streak', 'bestStreak', 'trophies', 'clan', 'wins', 'torDay', 'torF', 'bossWk', 'bossPct', 'games', 'gwins', 'used', 'top'];   // top: los 3 más usados, «personaje:partidas,…»
+const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] !== undefined) o[k] = typeof p[k] === 'number' ? Math.max(0, Math.min(1e6, Math.round(p[k]))) : String(p[k]).slice(0, k === 'top' ? 90 : 40); return o; };
 const pub = u => ({ name: u.name, code: u.code, profile: { ...(u.profile || {}), clan: u.club || 'Sin clan' } });   // el club sale de la cuenta: se ve al momento de aceptarle, sin esperar a que entre
 class Err extends Error { constructor(code, msg) { super(msg); this.code = code; } }
 // REINICIO de todas las cuentas: las creadas antes de este momento ya no cuentan (su nombre y su código quedan libres)
@@ -62,7 +62,7 @@ async function resolve(to) {   // acepta el código (con o sin #) o, si no, el n
   const u = await readUser(to); if (u) return u;
   throw new Err(404, isTag(c) ? `No hay ningún jugador con el código #${c}. Si tu amigo creó la cuenta antes del reinicio, tiene que abrir el juego otra vez para tener su código nuevo.` : 'No hay ningún jugador con ese código o nombre');
 }
-const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {}, renames: u.renames || 0, club: u.club || '', clubInv: u.clubInv || [] });   // codes: código de cada amigo (para ver si está conectado y invitarle)
+const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {}, renames: u.renames || 0, club: u.club || '', clubInv: u.clubInv || [], clubSent: (u.clubSent || []).filter(i => keyOf(i.club) === keyOf(u.club)).map(i => i.to) });   // codes: código de cada amigo (para ver si está conectado y invitarle)
 async function fillCodes(u) {   // guarda el código de cada amigo en tu ficha (los amigos antiguos no lo tenían)
   let ch = false; u.fc = u.fc || {};
   for (const n of u.friends) if (!u.fc[n] || u.fcV !== CODE_V) { try { const f = await load(n); u.fc[n] = await ensureCode(f); ch = true; } catch (e) { } }
@@ -70,6 +70,12 @@ async function fillCodes(u) {   // guarda el código de cada amigo en tu ficha (
 }
 const uniq = a => [...new Set(a)];
 const same = (a, b) => keyOf(a) === keyOf(b);
+
+const INV_MS = 15 * 60000;   // un amistoso del chat del club dura como mucho 15 minutos
+async function sentOff(inv, who) {   // invitación al club aceptada o rechazada: quien la mandó puede volver a invitarle más adelante
+  if (!inv) return; const f = await readUser(inv.from); if (!f || !(f.clubSent || []).some(i => same(i.to, who))) return;
+  f.clubSent = f.clubSent.filter(i => !(same(i.to, who) && keyOf(i.club) === keyOf(inv.club))); await store.write(pathOf(f.name), f);
+}
 
 /* ---------- operaciones ---------- */
 const OPS = {
@@ -115,15 +121,18 @@ const OPS = {
     if (same(name, t.name)) throw new Err(400, 'No puedes invitarte a ti mismo');
     if (u.friends.some(f => same(f, t.name))) throw new Err(400, 'Ya sois amigos');
     if (u.requests.some(f => same(f, t.name))) return OPS.respond({ name, token, from: t.name, accept: true });   // ya te había invitado él: amigos directamente
+    const nueva = !t.requests.some(f => same(f, u.name));
     t.requests = uniq([...t.requests.filter(f => !same(f, u.name)), u.name]); u.sent = uniq([...u.sent.filter(f => !same(f, t.name)), t.name]);
     await store.write(pathOf(t.name), t); await store.write(pathOf(u.name), u);
+    if (nueva) await push.send(t.name, { title: '🤝 Solicitud de amistad', body: u.name + ' quiere ser tu amigo.', tag: 'amigo-' + keyOf(u.name) });
     return { ok: true, msg: 'Invitación enviada a ' + t.name, me: meOf(u) };
   },
   async respond({ name, token, from, accept }) {
-    const u = await auth(name, token), f = await load(from);
+    const u = await auth(name, token), f = await load(from), nuevo = accept && !u.friends.some(x => same(x, f.name));
     u.requests = u.requests.filter(x => !same(x, f.name)); f.sent = f.sent.filter(x => !same(x, u.name));
     if (accept) { u.friends = uniq([...u.friends, f.name]); f.friends = uniq([...f.friends.filter(x => !same(x, u.name)), u.name]); u.sent = u.sent.filter(x => !same(x, f.name)); f.requests = f.requests.filter(x => !same(x, u.name)); await ensureCode(u); await ensureCode(f); u.fc = { ...(u.fc || {}), [f.name]: f.code }; f.fc = { ...(f.fc || {}), [u.name]: u.code }; }
     await store.write(pathOf(f.name), f); await store.write(pathOf(u.name), u);
+    if (nuevo) await push.send(f.name, { title: '🤝 ¡Ya sois amigos!', body: u.name + ' ha aceptado tu solicitud de amistad.', tag: 'amigo-' + keyOf(u.name) });
     return { ok: true, me: meOf(u) };
   },
   async unfriend({ name, token, who }) {
@@ -136,7 +145,8 @@ const OPS = {
     const u = await auth(name, token);
     const t = await load(of);
     if (!same(name, of) && !u.friends.some(f => same(f, of)) && !(u.club && t.club && keyOf(u.club) === keyOf(t.club))) throw new Err(403, 'Solo puedes ver el perfil de tus amigos y de tu club');
-    return { ok: true, user: pub(t) };
+    const c = t.club && await store.read(clubPath(t.club));
+    return { ok: true, user: { ...pub(t), shield: c ? cleanShield(c.shield) : null } };
   },
   async rename({ name, token, newName }) {   // cambiar de nombre: mueve la ficha, actualiza el código y las listas de los amigos
     const u = await auth(name, token), nn = String(newName || '').replace(/\s+/g, ' ').trim();
@@ -146,6 +156,7 @@ const OPS = {
     if (!same(old, nn)) {
       if (!(await store.create(pathOf(nn), u))) { const o = await store.read(pathOf(nn)); if (alive(o)) throw new Err(409, 'Ese nombre ya está en uso'); await store.write(pathOf(nn), u); }
       await store.remove(pathOf(old));
+      try { const sb = await store.read(push.pathOf(old)); if (sb) { await store.write(push.pathOf(nn), sb); await store.remove(push.pathOf(old)); } } catch (e) { console.error('rename aviso', e); }   // los avisos siguen llegando con el nombre nuevo
     } else await store.write(pathOf(nn), u);
     if (u.code) await store.write(tagPath(u.code), { name: nn });
     for (const n of uniq([...(u.friends || []), ...(u.requests || []), ...(u.sent || [])])) {
@@ -287,7 +298,7 @@ const OPS = {
     const u = await auth(name, token); let c = await store.read(clubPath(club || u.club || '')); if (c) c = await shrinkClub(c);
     if (!c) { if (u.club && !club) { u.club = ''; await store.write(pathOf(u.name), u); } return { ok: true, club: null }; }
     const mine = c.members.some(m => keyOf(m) === keyOf(u.name)), v = await clubView(c); v.open = c.open !== false;
-    if (mine) { v.chat = (c.chat || []).slice(-40); if (keyOf(c.owner) === keyOf(u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
+    if (mine) { v.chat = (c.chat || []).filter(x => !x.inv || (!x.off && Date.now() - x.t < INV_MS)).slice(-40); if (keyOf(c.owner) === keyOf(u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
     return { ok: true, club: v, mine };
   },
   async clubList({ q }) {
@@ -301,13 +312,13 @@ const OPS = {
     const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club');
     const c = await store.read(clubPath(club)); if (!c) throw new Err(404, 'Ese club ya no existe');
     if (c.members.length >= CLUB_MAX) throw new Err(400, 'El club está lleno');
-    const invited = (u.clubInv || []).some(i => keyOf(i.club) === keyOf(c.name));
+    const mia = (u.clubInv || []).find(i => keyOf(i.club) === keyOf(c.name)), invited = !!mia;
     if (c.open === false && !invited) {   // por invitación: el creador tiene que aceptar
       c.reqs = (c.reqs || []).filter(r => keyOf(r.name) !== keyOf(u.name)); c.reqs.push({ name: u.name, t: Date.now() }); c.reqs = c.reqs.slice(-30);
       await store.write(clubPath(c.name), c); return { ok: true, pending: true };
     }
     c.members.push(u.name); await store.write(clubPath(c.name), c);
-    u.club = c.name; u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(c.name)); await store.write(pathOf(u.name), u);
+    u.club = c.name; u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(c.name)); await store.write(pathOf(u.name), u); await sentOff(mia, u.name);
     return { ok: true, club: await clubView(c) };
   },
   async clubLeave({ name, token }) {
@@ -325,7 +336,9 @@ const OPS = {
     if (!(u.friends || []).some(f => keyOf(f) === keyOf(friend))) throw new Err(400, 'Solo puedes invitar a tus amigos');
     const f = await readUser(friend); if (!f) throw new Err(404, 'Ese jugador no existe'); if (f.club) throw new Err(400, f.name + ' ya está en un club');
     f.clubInv = (f.clubInv || []).filter(i => keyOf(i.club) !== keyOf(u.club)); f.clubInv.unshift({ club: u.club, from: u.name }); f.clubInv = f.clubInv.slice(0, 10);
-    await store.write(pathOf(f.name), f); return { ok: true };
+    await store.write(pathOf(f.name), f);
+    u.clubSent = (u.clubSent || []).filter(i => keyOf(i.club) === keyOf(u.club) && !same(i.to, f.name)); u.clubSent.push({ to: f.name, club: u.club }); u.clubSent = u.clubSent.slice(-60); await store.write(pathOf(u.name), u);   // para que siga saliendo «Enviada» al volver
+    return { ok: true, me: meOf(u) };
   },
   async clubShield({ name, token, shield }) {   // solo el líder cambia el escudo
     const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún club');
@@ -366,7 +379,14 @@ const OPS = {
     text = String(text || '').trim().slice(0, 140); if (!text) throw new Err(400, 'Escribe algo');
     c.chat = (c.chat || []).slice(-59); const msg = { n: u.name, t: Date.now(), m: text }; if (/^[A-Z0-9]{4,8}$/.test(String(inv || ''))) msg.inv = inv; c.chat.push(msg); await store.write(clubPath(c.name), c); return { ok: true };
   },
-  async clubInvNo({ name, token, club }) { const u = await auth(name, token); u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(club)); await store.write(pathOf(u.name), u); return { ok: true }; },
+  async clubInvNo({ name, token, club }) { const u = await auth(name, token), mia = (u.clubInv || []).find(i => keyOf(i.club) === keyOf(club)); u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(club)); await store.write(pathOf(u.name), u); await sentOff(mia, u.name); return { ok: true }; },
+  // amistoso del chat: solo vale mientras quien lo mandó sigue esperando. on: 1 = visible, 0 = ha salido un momento del juego, -1 = se acabó (se borra)
+  async clubInv({ name, token, inv, on }) {
+    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) return { ok: true };
+    const x = (c.chat || []).find(x => x.inv && x.inv === inv && keyOf(x.n) === keyOf(u.name)); if (!x) return { ok: true };
+    if (on === -1) c.chat = c.chat.filter(y => y !== x); else x.off = !on;
+    await store.write(clubPath(c.name), c); return { ok: true };
+  },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
 
