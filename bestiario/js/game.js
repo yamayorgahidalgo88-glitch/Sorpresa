@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223e';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223f';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -767,7 +767,7 @@ const LLAVES = {
   vaquero: { name: 'Llave vaquera', col: 'Colección Salvaje Oeste', color: '#ffb02a', emo: ['estrella', 'Emoji Estrella de sheriff'], skins: ['pomona:justiciera', 'ayew:remate', 'dirk:bandido', 'jess:serif'] },
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
 };
-const LAB_P = { skin: 10, emo: 15 }, LAB_COINS = [200, 400];   // % de cada skin y del emoji; el resto, monedas (más que en los sobres: 40-150)
+const LAB_P = { skin: 10, emo: 15 }, LAB_COINS = [150, 250];   // % de cada skin y del emoji; el resto, monedas (más que en los sobres: 40-150)
 const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de esos 3 puntos se quitan a los personajes nuevos y 1 a las cartas
 // SKINS (aspectos). Rarezas: 'especial' = solo cambia el color, no cambia los básicos ni nada de la partida.
 const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name: 'Épica', color: '#a24cff' } };   // épica: modelo nuevo (mismas animaciones y la misma partida)
@@ -988,7 +988,8 @@ function showReward(res, tier = 'normal') {
     } else if (res.kind === 'emoji') {
       art = `<div class="rw-key"><img src="assets/emo/${res.e}_anim.webp" alt=""></div>`; title = '¡Emoji nuevo!'; sub = `${res.name}: ya puedes usarlo en las partidas`;
     } else if (res.kind === 'skin') {
-      art = `<div class="rw-key sk"><img src="${res.sk.pose}" alt=""></div>`; title = '¡Skin nueva!'; sub = `${res.sk.name}. Póntela en la ficha del personaje`;
+      art = `<div class="rw-key sk"><img src="${res.sk.pose}" alt=""></div>`; title = '¡Skin nueva!'; sub = res.sk.name; const sid = res.id.split(':')[1];
+      extra = `<div class="rw-got"><span><img src="assets/ava/skin/${res.t}_${sid}.webp" alt=""><small class="o">Foto de perfil</small></span><span class="em"><img src="assets/emo/skin/${res.t}_${sid}_anim.webp" alt=""><small class="o">Emoji</small></span></div><button class="btn green rw-use">Activar skin</button>`;
     } else {
       const ch = CHARS[res.t];
       art = `<div class="bcard rw-card" style="--fam:${ch.color};--trio:${trioC(res.t)}"><img src="${src(res.t, 'pose')}" alt=""><div class="band"><div class="nm">${ch.name}</div></div>${res.kind === 'cartas' ? (res.max ? `<div class="rw-x rw-frag o">💎 +${res.n}</div>` : `<div class="rw-x o">x${res.n}</div>`) : ''}${res.kind === 'cartas' && res.max ? '<div class="rw-cross">✕</div>' : ''}</div>`;
@@ -1000,6 +1001,11 @@ function showReward(res, tier = 'normal') {
     el.innerHTML = `<div class="rw-bg"></div><div class="rw-rays"></div><div class="rw-in">${res.kind === 'nuevo' ? '<div class="rw-tag o">NUEVO</div>' : ''}${art}
       <h2 class="o">${title}</h2><p class="o">${sub}</p>${extra}</div><div class="rw-tap o">Toca para continuar</div>`;
     document.body.appendChild(el);
+    const ub = el.querySelector('.rw-use'); if (ub) {   // ponerse la skin sin salir del premio (tocar el botón no lo cierra)
+      const sid = res.id.split(':')[1], on = () => { ub.disabled = true; ub.className = 'btn gold rw-use'; ub.textContent = '✓ Activada'; };
+      if (PROG.skinOn[res.t] === sid) on();
+      ub.addEventListener('pointerup', e => e.stopPropagation()); ub.onclick = () => { PROG.skinOn[res.t] = sid; saveProg(); sfx.place(); on(); };
+    }
     sfx.merge();
     let stopCoin = null; const rc = el.querySelector('.rw-coin');
     if (rc) { const box = document.createElement('div'); box.className = 'rw-coin3d'; rc.appendChild(box); const im = rc.querySelector('img'); stopCoin = mountCoin(box, { size: 300, onReady: () => im && im.remove() }); }   // el icono se quita justo cuando aparece la moneda 3D (antes se veían las dos un momento)
@@ -3786,7 +3792,7 @@ const EMOJIS = ['¡Hola!', '¡Buena!', '¡Uf!', '¡GG!', '¡Revancha!', '¡Suert
 function showEmoji(side, e) {
   const host = $(side === 'p' ? '#avaP' : '#avaE'); if (!host) return;
   host.querySelectorAll('.emob').forEach(x => x.remove());
-  const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:84px;height:84px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
+  const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:58px;height:58px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
 const DEV_EMOS = ['regalo', 'luna', 'estrella', 'galleta', 'volcan', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
 const skinEmo = e => { const [p, t, id] = String(e).split(':'); return p === 'skin' && skinOf(t, id) ? t + '_' + id : null; };   // emoji de skin «skin:tipo:id»
@@ -3797,8 +3803,8 @@ function sendEmoji(e) {
   else if (Math.random() < .35) setTimeout(() => { if (G.screen === 'battle') showEmoji('e', EMOJIS[Math.floor(Math.random() * EMOJIS.length)]); }, 900 + Math.random() * 900);   // fuera del azar de la partida
 }
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
-function buildEmoBar() {   // las frases, los emojis animados (desarrollo) y los de tus skins
-  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + ((isDevAcc() ? DEV_EMOS : PROG.emos || []).map(n => `<button data-e="gift:${n}" class="face"><img src="assets/emo/${n === 'regalo' ? n : n + '_emo'}.webp" alt="${n}"></button>`).join('')) + mySkins().map(k => `<button data-e="skin:${k.t}:${k.id}" class="face" title="${k.name}"><img src="assets/emo/skin/${k.t}_${k.id}.webp" alt="${k.name}"></button>`).join('');
+function buildEmoBar() {   // las frases, los emojis animados (desarrollo) y los de las skins que llevas puestas
+  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + ((isDevAcc() ? DEV_EMOS : PROG.emos || []).map(n => `<button data-e="gift:${n}" class="face"><img src="assets/emo/${n === 'regalo' ? n : n + '_emo'}.webp" alt="${n}"></button>`).join('')) + mySkins().filter(k => (activeSkin(k.t) || {}).id === k.id).map(k => `<button data-e="skin:${k.t}:${k.id}" class="face" title="${k.name}"><img src="assets/emo/skin/${k.t}_${k.id}.webp" alt="${k.name}"></button>`).join('');
   $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
 }
 buildEmoBar();

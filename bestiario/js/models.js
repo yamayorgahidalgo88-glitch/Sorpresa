@@ -1521,7 +1521,7 @@ export function mountLab(el, o = {}) {
   const N = 46, pp = new Float32Array(N * 3), pd = Array.from({ length: N }, () => ({ a: Math.random() * 6.28, k: Math.random(), r: 2.6 + Math.random() * 2.2 })), pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
   const pm = new THREE.PointsMaterial({ map: glow.material.map, size: 16, sizeAttenuation: false, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending }), pts = new THREE.Points(pg, pm); pts.renderOrder = 6; pts.frustumCulled = false; sc.add(pts);
   const size = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; const d = Math.min(2, window.devicePixelRatio || 1); if (r.domElement.width === Math.round(w * d) && r.domElement.height === Math.round(h * d)) return; r.setPixelRatio(d); r.setSize(w, h, false); cam.left = -8.36 * w / h; cam.right = -cam.left; cam.updateProjectionMatrix(); };
-  const ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, T2 = .5, T3 = .95, T4 = T3 + 3.1;   // se mete · gira · carga
+  const ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, T2 = .55, T3 = .6, T4 = T3 + 3.1;   // se mete recta · carga
   const slot = new THREE.Vector3(), slotAt = () => { mac.updateMatrixWorld(); return mac.localToWorld(slot.set(.366 * SZ, .376 * SZ, .33 * SZ)); };
   // marco de luz de la ranura: late mientras llevas una llave y se enciende del todo cuando la tienes encima
   const mark = (() => { const c = document.createElement('canvas'); c.width = 182; c.height = 224; const x = c.getContext('2d'); x.lineJoin = 'round'; x.shadowColor = '#fff'; for (const [w, b, a] of [[16, 26, .35], [10, 12, .7], [6, 0, 1]]) { x.lineWidth = w; x.shadowBlur = b; x.strokeStyle = `rgba(255,255,255,${a})`; x.beginPath(); x.roundRect(38, 30, 106, 164, 26); x.stroke(); }
@@ -1536,8 +1536,8 @@ export function mountLab(el, o = {}) {
     const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; tm += dt;
     let sx = 0, ry = Math.sin(tm * .8) * .05, ch = 0;
     if (job) { const J = job, t = J.t += dt;
-      if (J.key) { const h = J.key, k2 = ez(Math.min(1, t / T2)), k3 = ez(Math.max(0, Math.min(1, (t - T2) / (T3 - T2)))), q = slotAt(), out = Math.max(0, Math.min(1, (t - T3) / .25));
-        h.a += (1 - h.a) * Math.min(1, dt * 14); pose(h, h.a); h.g.position.set(q.x, q.y, 4.4 - 2.1 * k2 - 1.2 * out); h.g.rotation.z = -1.57 * k3; h.g.scale.multiplyScalar(1 - .2 * k2); h.g.scale.multiplyScalar(1 - out);
+      if (J.key) { const h = J.key, k2 = ez(Math.min(1, t / T2)), q = slotAt(), out = Math.max(0, Math.min(1, (t - T3) / .25));
+        h.a += (1 - h.a) * Math.min(1, dt * 14); pose(h, h.a); h.g.position.set(q.x, q.y, 4.4 - 2.1 * k2 - 1.2 * out); h.g.scale.multiplyScalar(1 - .2 * k2); h.g.scale.multiplyScalar(1 - out);
         if (k2 >= 1 && !J.in) { J.in = 1; J.on('mete'); } if (out >= 1) { sc.remove(h.g); h.i.userData.dispose(); J.key = null; } }
       if (t > T3) { ch = Math.min(1, (t - T3) / (T4 - T3)); const n = Math.floor(ch * 3 + 1e-6); if (n > J.n) { J.n = n; J.on('barra', n); }
         U.bar.value = ch * 3; const c = Math.min(1, ch * 2.2); U.orb.value.copy(GREEN).lerp(J.col, c); U.barC.value.copy(U.orb.value); sx = Math.sin(tm * 70) * .05 * ch * ch; ry *= 1 - ch; }

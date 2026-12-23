@@ -1359,7 +1359,7 @@ body.watching #panel{display:none}
 #goModes .cupi{width:66px;height:66px;margin:0;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
 .mdtile .cupi{width:1.3em;height:1.3em}
 .ladrow .cupi{width:1.6em;height:1.6em}
-#emoBar button.face{padding:0;display:grid;place-items:center}#emoBar button.face img{width:36px;height:36px}
+#emoBar button.face{padding:0;display:grid;place-items:center}#emoBar button.face img{width:28px;height:28px}
 .pfimg{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
 .sx2{font-size:15px;color:#ffd863;line-height:1}
 .sart img{border-radius:10px}
@@ -1473,3 +1473,5 @@ body.watching #panel{display:none}
 .lkbtn.hold{transform:scale(1.07);filter:brightness(1.15)}
 #labHint{position:absolute;left:0;right:0;top:77.2%;text-align:center;font-size:clamp(12px,1.75vh,16px);color:#e6dcff;pointer-events:none;z-index:1}#labHint.pop{animation:lhpop .6s}@keyframes lhpop{30%{transform:scale(1.12);color:#ffd84a}}#lab.busy #labHint{opacity:0}
 #labKeys{top:80%}
+.rw-got{display:flex;justify-content:center;gap:18px;margin:10px 0 12px}.rw-got span{display:grid;justify-items:center;gap:4px}.rw-got img{width:62px;height:62px;border-radius:14px;border:3px solid var(--ink);object-fit:cover;background:#4a2bb8}.rw-got .em img{border-color:transparent;background:none;object-fit:contain}.rw-got small{color:#fff;font-size:13px}
+.rw-use{min-width:170px}
