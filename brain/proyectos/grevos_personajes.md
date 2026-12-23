@@ -324,3 +324,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper «Muralla sagrada»: 3 escudos delante 2,5 s; paran básicos (lejos y cerca), no los súpers ni lo que cae del cielo/suelo. ★2 estallan: 60 daño / 60 cura. ★3 cuadrado de 1 casilla alrededor, 3,5 s. Código: `egisBlocks` (dentro de `damage`).
 - Maestría «Ángel de la guarda». Torneo (★2): 48,7 % equipos, 88,9 % duelos.
 - Modelo en piezas rígidas (`tools/blender/piezas.py` + `egis_rig.py`): sirve para cualquier armadura/robot que necesite mover brazos sin estirarse. Efectos: `egis_fx.py`.
+
+## Syle (Los juegos, 1.º de 3; color del trío #a78bfa)
+- Abuelo maestro de ajedrez. Coste 3, vida 620, atk 46, alcance 3, recarga 1,1 s, súper con 6 jugadas. Diseño aprobado por el usuario.
+- Básico «Jugada» (por turnos): peón, alfil (diagonales, ×0,8), torre (línea recta, ×0,9), caballo (rival + otro en L).
+- Súper «Jaque mate»: corona al rival con más vida y a los 2 s cae un rey: ×4 y aturde 1 s a los de al lado; si lo elimina, +50 % de carga. ★3: ×5, 69 a los de al lado, 1,5 s.
+- Pasiva «Enroque» (★2, `syleCastle`): una vez por ronda, bajo el 30 % de vida, cambia de sitio con el aliado con más vida y gana un 25 % de escudo.
+- Torneo: 54,0 % equipos, 23,9 % duelos. Código: `syleMove`, `syleMate`. Modelo: `syle_rig.py`, `syle_anim.py`; fichas: `syle_fx.py`.

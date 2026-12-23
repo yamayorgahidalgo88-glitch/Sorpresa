@@ -17,5 +17,7 @@
 - Maestría especial de DIAMANTE AZUL por personaje (idea del usuario, sin hacer): una misión larga propia da un segundo título. Propuestas dadas el 2026-12-23, esperando su visto bueno: Wyrex, invocar 250 renos → «Papá Noel de ultratumba»; Bolab, empujar a 300 rivales con el placaje → «Paso, que mancho»; Orión, paralizar a 200 rivales con el dardo → «Quieto ahí». Lista completa entregada (entregables/maestrias): falta que elija una por personaje.
 - Laboratorio: que una colección completa no sirva para farmear monedas (ideas dadas el 2026-12-23, esperando que elija).
 - Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario) y un emoji para el Olimpo.
-- **Syle (personaje nuevo, 23-12):** abuelo maestro de ajedrez (pelo y bigote lila, gafas, tablero en la mano izquierda, brazalete azul con piezas en el brazo derecho). Modelo: Drive id `1jt7-Hzj8_dQSPpdbIFK0KycItQhHErYq` (1,24 M triángulos, sin esqueleto). Falta que el usuario diga básico, súper, trío y coste.
 - **Los celestiales:** Egis hecho (23-12). Faltan los otros 2 personajes y la maestría de trío.
+- **Los juegos:** Syle hecho (23-12), Treason en camino. Falta el 3.º y la maestría de trío.
+- **Treason** (personaje nuevo, trío «Los juegos» con Syle): mago de las cartas con chistera, ojos verde y amarillo. Modelo Drive 1Yyb6yVpE4QfGwFvOQKEsUNic8U-gMOfz (sin esqueleto; reducir con `retexturar.py`). Falta que el usuario apruebe cómo pelea.
+- Título de la maestría de diamante de Syle: provisional «El rey nunca cae»; el usuario tiene que elegir.

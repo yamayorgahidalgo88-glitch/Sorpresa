@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223o';
-import { DIA } from './diamante.js?v=20261223o';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223o';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223o';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223p';
+import { DIA } from './diamante.js?v=20261223p';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223p';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223p';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -196,6 +196,11 @@ const CHARS = {
     abilName: 'Tormenta de hielo', desc: 'Súper (se carga con 6 ataques): vacía los depósitos de las dos metralletas en una tormenta de hielo por toda la fila o columna hacia el rival (hasta 5 casillas): daño ×3 a todos los rivales en línea y los ralentiza 2 s. A ★2 el daño es ×3,75. A ★3 además los congela 0,7 s.',
     lv: ['Desbloquea el súper: Tormenta de hielo (daño ×3 en línea y ralentiza 2 s).', 'La tormenta pega ×3,75.', 'La tormenta congela 0,7 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  syle: { name: 'Syle', cost: 3, role: 'Maestro de ajedrez', color: '#a78bfa', hp: 620, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.7, abil: 'super', charge: 6,
+    atkName: 'Jugada', atkDesc: 'mueve una ficha distinta en cada ataque, siempre en este orden. Peón: 46 de daño al rival. Alfil: 37 al rival y a los que estén en sus diagonales. Torre: 41 a todos los de la línea recta. Caballo: 46 al rival y salta en L a otro. Recarga 1,1 s.',
+    abilName: 'Jaque mate', desc: 'Súper (se carga con 6 jugadas): marca con una corona al rival con más vida. A los 2 s le cae encima un rey gigante: 184 de daño y aturde 1 s a los que tenga al lado. Si lo elimina, Syle recupera media carga del súper. A ★2, Enroque: una vez por ronda, si baja del 30 % de vida, se cambia de sitio con el aliado que más vida tenga y gana un escudo del 25 % de su vida. A ★3 el rey hace 230 de daño, 69 a los de al lado, y los aturde 1,5 s.',
+    lv: ['Desbloquea el súper: Jaque mate (184 de daño y aturde a los de al lado).', 'Enroque: por debajo del 30 % de vida se cambia de sitio con el aliado con más vida y gana un escudo.', 'El rey hace 230 de daño, 69 a los de al lado, y los aturde 1,5 s.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   egis: { name: 'Egis', cost: 4, role: 'Guardián celestial', color: '#ffc93c', hp: 1050, atk: 62, range: 1, ortho: true, as: 1.0, ms: 0.65, abil: 'super', charge: 5,
     atkName: 'Puño de luz', atkDesc: 'puñetazo al rival que tiene pegado (en vertical u horizontal): 62 de daño. El golpe suelta un estallido de luz en la casilla de detrás del rival: si hay otro rival le hace 28 de daño y si hay un aliado le cura 25 de vida. Recarga 1 s.',
     abilName: 'Muralla sagrada', desc: 'Súper (se carga con 5 puñetazos): levanta 3 escudos de luz delante de él y de las casillas de su izquierda y su derecha durante 2,5 s. Mientras duran, los ataques básicos de los rivales (a distancia y cuerpo a cuerpo) no pueden atravesarlos; los súpers y lo que cae del cielo, sí. A ★2, al acabar, los escudos estallan en luz: 60 de daño a los rivales de delante y 60 de cura a los aliados protegidos. A ★3 los escudos rodean a Egis en un cuadrado de 1 casilla alrededor y duran 3,5 s.',
@@ -273,6 +278,7 @@ const TRIOS = [
   ['Los Condenados', '#b8323a', ['caros', 'baltor', 'cerbi']],
   ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
   ['Los celestiales', '#ffd86b', ['egis']],
+  ['Los juegos', '#a78bfa', ['syle']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1241,7 +1247,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -1265,7 +1271,7 @@ const diaSet = k => TYPES.filter(x => CHARS[x].cost > 0 && (k === 'set:todos' ||
 const diaGoal = t => typeof DIA[t][2] === 'number' ? DIA[t][2] : diaSet(DIA[t][2]).length;
 const diaHas = t => (PROG.diaGot || []).includes(t);
 const diaNow = t => { const v = (PROG.dia || {})[t]; return diaHas(t) ? diaGoal(t) : !v ? 0 : t === 'fix' ? Object.values(v).reduce((a, n) => a + Math.min(500, n), 0) : Array.isArray(v) ? v.length : Math.min(diaGoal(t), v); };
-const diaOk = t => !!DIA[t] && (diaHas(t) || (isDevAcc() && !PROG.devNormal));
+const diaOk = t => !!DIA[t] && diaHas(t);   // también en las cuentas de desarrollo hay que ganársela
 // suma n a la misión del personaje t si u es tuyo. who = personaje (misiones de lista) o color del cohete (Fix). No toca la partida: solo cuenta
 function dia(u, t, n = 1, who = null) {
   if (!u || u.type !== t || u.summon || u.team !== myTm() || G.watch || !(NET.on && NET.online) || !(n > 0) || diaHas(t) || !owns(t)) return;
@@ -5251,6 +5257,7 @@ function attack(u, t) {
   if (u.type === 'yuki') return yukiStars(u, t);
   if (u.type === 'cryo') return cryoBurst(u, t);
   if (u.type === 'glacius') return glaciusShell(u, t);
+  if (u.type === 'syle') return syleMove(u, t);
   if (u.type === 'egis') return egisPunch(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
   if (u.type === 'cerbi') return cerbiBite(u, t);
@@ -5319,6 +5326,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'yuki') return yukiBlizzard(u, L, A);
   if (T === 'cryo') return cryoStorm(u, t, L, A);
   if (T === 'glacius') return glaciusDecree(u, L, A);
+  if (T === 'syle') return syleMate(u, L, A);
   if (T === 'egis') return egisWall(u, t, L, A);
   if (T === 'baltor') return baltorGate(u, L, A);
   if (T === 'cerbi') return cerbiSuper(u, t, L, A);
@@ -7067,6 +7075,69 @@ function egisWall(u, t, L, A) {
     });
   });
 }
+/* SYLE (maestro de ajedrez, «Los juegos»). Básico «Jugada»: peón, alfil, torre y caballo por turnos. Súper «Jaque mate»: corona al rival con más vida y a los 2 s le cae un rey gigante.
+   Pasiva «Enroque» (★2): una vez por ronda, bajo el 30 % de vida, cambia de sitio con el aliado con más vida y gana un escudo. */
+function sylePiece(n, a, b, dur, o = {}) {   // ficha que va de a a b [x, y]; hop = altura del salto; al llegar se queda un momento y desaparece
+  const ry = Math.atan2(b[0] - a[0], a[1] - b[1]) + Math.PI, sz = o.size || .5, h0 = o.h0 || 0, stay = o.stay ?? .22; let tr = 0;
+  fx3('fx_syle_' + n, { solid: true, dur: dur + stay, tick(p, m, k, dt) {
+    const q = Math.min(1, p.t / dur), e = o.slide ? 1 - Math.pow(1 - q, 2) : q, x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e, out = clamp((dur + stay - p.t) / .14, 0, 1), land = q >= 1 ? Math.max(0, 1 - (p.t - dur) / .12) : 0;
+    m.position.copy(W3(x, y, .02 + h0 * (1 - q) + Math.sin(q * Math.PI) * (o.hop || 0))); m.rotation.set(o.slide ? 0 : (1 - q) * -.5, ry, 0); const g = Math.min(1, .5 + p.t * 5); m.scale.set(sz * g * (1 + land * .22), sz * g * (1 - land * .22), sz * g * (1 + land * .22)); m.material.opacity = out;
+    if (q < 1) for (tr += dt; tr > .03; tr -= .03) burstAt(x, y, .12 + h0 * (1 - q) + Math.sin(q * Math.PI) * (o.hop || 0), '#9fd8ff', 1, { glow: true, spd: .15, up: .2, life: .3, size: .06, g: 0 });
+  } });
+}
+function syleHit(u, v, k) { if (!v.alive) return; damage(v, basicDmg(u) * k, u); burstAt(v.gx, v.gy, .45, '#bfe4ff', 9, { glow: true, spd: 1.6, up: .9 }); }
+function syleMove(u, t) {
+  const n = (u.sylN || 0) % 4; u.sylN = n + 1; const name = ['peon', 'alfil', 'torre', 'caballo'][n], fly = .2 + manh(u, t) * .045;
+  schedule(.2, () => {
+    if (!u.alive || !t.alive) return; const s = cellOf(u), q = cellOf(t), A0 = [s.c + .5, s.r + .5], T0 = [q.c + .5, q.r + .5];
+    const foes = () => enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), inB = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS;
+    if (name === 'torre') {   // se desliza en línea recta y arrolla a todos
+      const dc = Math.sign(q.c - s.c), dr = dc ? 0 : Math.sign(q.r - s.r) || fwd(u); let m = 0; while (m < 5 && inB(s.c + dc * (m + 1), s.r + dr * (m + 1))) m++;
+      sylePiece('torre', A0, [A0[0] + dc * m, A0[1] + dr * m], .08 * m + .1, { slide: true, size: .62 }); sfx.whoosh && sfx.whoosh();
+      for (let i = 1; i <= m; i++) schedule(.05 + i * .06, () => { for (const v of foes()) { const p = cellOf(v); if (p.c === s.c + dc * i && p.r === s.r + dr * i) { syleHit(u, v, .9); sfx.hit(); shake = Math.max(shake, 2); } } });
+      schedule(.1, () => charge(u)); return;
+    }
+    sylePiece(name, A0, T0, fly, { hop: name === 'caballo' ? .9 : .45, h0: .5, size: .55 });
+    schedule(fly, () => {
+      if (!u.alive) return; const c = t.alive ? cellOf(t) : q, C = [c.c + .5, c.r + .5]; sfx.hit(); shake = Math.max(shake, 2); vfx({ kind: 'flash', gx: C[0], gy: C[1], r: .8, color: '150,205,255', dur: .3 });
+      if (t.alive) syleHit(u, t, name === 'alfil' ? .8 : 1); charge(u);
+      if (name === 'alfil') for (const [x, y] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {   // sale por las cuatro diagonales
+        let m = 0; while (m < 2 && inB(c.c + x * (m + 1), c.r + y * (m + 1))) m++; if (!m) continue;
+        sylePiece('alfil', C, [C[0] + x * m, C[1] + y * m], .1 * m + .06, { slide: true, size: .42, stay: .12 });
+        for (let i = 1; i <= m; i++) schedule(i * .09, () => { for (const v of foes()) { const p = cellOf(v); if (v !== t && p.c === c.c + x * i && p.r === c.r + y * i) syleHit(u, v, .8); } });
+      }
+      if (name === 'caballo') {   // salta en L a otro rival; si no hay ninguno en L, se queda ahí
+        const v = foes().filter(v => { if (v === t) return false; const p = cellOf(v), a = Math.abs(p.c - c.c), b = Math.abs(p.r - c.r); return a + b === 3 && a && b; }).sort((a, b) => a.hp - b.hp)[0]; if (!v) return;
+        const p = cellOf(v); sylePiece('caballo', C, [p.c + .5, p.r + .5], .32, { hop: 1, size: .55 }); schedule(.32, () => { syleHit(u, v, 1); sfx.hit(); });
+      }
+    });
+  });
+}
+function syleMate(u, L, A) {
+  const foes = () => enemiesOf(u).filter(v => v.alive && !v.summon && !(v.diveT > 0 || v.moltT > 0)), top = () => foes().sort((a, b) => b.hp - a.hp || manh(u, a) - manh(u, b))[0];
+  let v = null;
+  schedule(.35, () => {
+    v = top(); if (!v) return; floatText(v, '¡Jaque!', 'sup'); burstAt(v.gx, v.gy, 1.2, '#ffd86b', 14, { glow: true, spd: 1.2, up: 1 });
+    fx3('fx_syle_corona', { solid: true, dur: 2, tick(p, m, k) { if (!v.alive && p.t < 1.6) { const w = top(); if (w) v = w; } const g = Math.min(1, p.t / .2), s = .62 * g * (1 + .1 * Math.sin(p.t * 9)); m.position.copy(W3(v.gx, v.gy, 1.55 + .06 * Math.sin(p.t * 5) + (1 - g) * .8)); m.rotation.set(0, p.t * 2.4, 0); m.scale.setScalar(s); m.material.opacity = k > .93 ? (1 - k) / .07 : 1; } });
+    schedule(1.72, () => {
+      if (!v.alive) v = top(); if (!v) return; const q = cellOf(v), x = q.c + .5, y = q.r + .5, on = w => { const p = cellOf(w); return Math.max(Math.abs(p.c - q.c), Math.abs(p.r - q.r)); };
+      fx3('fx_syle_rey', { solid: true, dur: 1.35, tick(p, m, k) { const f = Math.min(1, p.t / .28), h = Math.max(0, p.t - .28), sq = h < .18 ? Math.sin(h / .18 * Math.PI) * .16 : 0, out = clamp((1.35 - p.t) / .3, 0, 1); m.position.copy(W3(x, y, 4.2 * (1 - f * f))); m.rotation.set(0, .4, 0); m.scale.set(1.75 * (1 + sq), 2 * (1 - sq), 1.75 * (1 + sq)); m.material.opacity = out; } });
+      schedule(.28, () => {
+        sfx.boom(); shake = Math.max(shake, 9); vfx({ kind: 'flash', gx: x, gy: y, r: 1.9, color: '255,216,107', dur: .5 });
+        for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; burstAt(x + Math.cos(a) * .6, y + Math.sin(a) * .6, .15, i % 2 ? '#ffd86b' : '#9fc4ff', 4, { glow: true, spd: 2.4, up: 1.1 }); }
+        for (const w of foes()) { const d = on(w); if (d > 1) continue;
+          if (d === 0) { damage(w, A * (L >= 3 ? 5 : 4), u, 'big', true); if (!w.alive && u.alive && u.type === 'syle') { u.energy = Math.min(100, u.energy + 50); floatText(u, '¡Jaque mate!', 'sup'); } }
+          else { if (L >= 3) damage(w, A * 1.5, u, 'big', true); if (w.alive) { w.stun = Math.max(w.stun || 0, L >= 3 ? 1.5 : 1); w.stunKind = 'daze'; w.move = null; floatText(w, '¡Aturdido!', 'sup'); } } }
+      });
+    });
+  });
+}
+function syleCastle(u) {
+  u.enroc = 1; const n = Math.round(u.maxHp * .25), a = cellOf(u); u.shield += n; floatText(u, '¡Enroque! +' + n, 'sup'); sfx.super(); burstAt(u.gx, u.gy, .6, '#c9b6ff', 18, { glow: true, spd: 1.6, up: 2 });
+  const m = units.filter(v => v !== u && v.alive && v.team === u.team && !v.summon && !v.ingr && !v.throned && !v.bearers && !(v.diveT > 0 || v.moltT > 0 || v.potT > 0 || v.dashT > 0)).sort((x, y) => y.hp - x.hp || manh(u, x) - manh(u, y))[0]; if (!m) return;
+  const b = cellOf(m); for (const [v, f, q] of [[u, a, b], [m, b, a]]) { v.lock = null; v.prevStep = null; setOcc(v, q.c, q.r); v.move = { fc: f.c, fr: f.r, c: q.c, r: q.r, t: 0, dur: .32 }; }
+  sylePiece('torre', [a.c + .5, a.r + .5], [b.c + .5, b.r + .5], .32, { slide: true, size: .5 }); burstAt(m.gx, m.gy, .6, '#9fc4ff', 14, { glow: true, spd: 1.4, up: 1.8 });
+}
 /* GLACIUS (rey pingüino, padre de Mory). Básico = obús al rival más lejano a tiro (la mitad a las casillas de al lado).
    Súper = iceberg en la zona 2×2 con más rivales (★3: congela 1 s y suelo helado 3 s). Pasiva «Golpe de gracia»: +30 % a ralentizados o congelados. */
 const graceMult = v => v.slow > 0 || (v.stun > 0 && v.stunKind === 'ice') ? 1.3 : 1;
@@ -7608,6 +7679,7 @@ function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del ciel
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   if (t.boss) t.low = Math.min(t.low ?? t.maxHp, t.hp);   // lo más bajo que ha llegado el jefe (aunque luego se cure)
+  if (t.type === 'syle' && t.level >= 2 && !t.enroc && !t.summon && t.hp > 0 && t.hp < t.maxHp * .3 && G.state === 'fight') syleCastle(t);
   if (t.type === 'sise' && !t.molted && t.hp > 0 && t.hp < t.maxHp * .3) siseMolt(t);
   if (t.type === 'baltor' && t.level >= 2 && !t.bearers && !t.summon && t.hp > 0 && t.hp < t.maxHp * .4 && G.state === 'fight') baltorBearers(t);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) { so.kills++; if (source.team !== t.team) diaKill(source, t, sky); } if (source.team === myTm()) missionEvent('dmg', amt); }
@@ -7704,7 +7776,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, sylN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
