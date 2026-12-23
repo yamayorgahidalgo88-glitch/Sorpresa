@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223r';
-import { DIA } from './diamante.js?v=20261223r';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223r';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223r';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223s';
+import { DIA } from './diamante.js?v=20261223s';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223s';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223s';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -226,9 +226,9 @@ const CHARS = {
     abilName: '¡Marchando un café!', desc: 'Súper (se carga con 5 básicos): sirve un café al aliado con menos vida (en porcentaje), esté donde esté del campo: le cura un 25 % de su vida y le da +25 % de velocidad de ataque durante 3 s. A ★3 sirve a 2 aliados. Habilidad «Galleta rota» (desde ★2): al caer se desmigaja y deja 3 migas en casillas libres de alrededor; el aliado que pise una se cura un 10 %.',
     lv: ['Desbloquea el súper: ¡Marchando un café!', '«Galleta rota»: al caer deja 3 migas que curan un 10 % al aliado que las pise.', 'El café se sirve a los 2 aliados con menos vida.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  dollix: { name: 'Dollix', cost: 2, role: 'Muñeca robot', color: '#ff3fa4', hp: 520, atk: 40, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 5,
-    atkName: 'Puño de muelle', atkDesc: 'su brazo sale disparado con un muelle contra un rival hasta 2 casillas en vertical u horizontal: 40 de daño. Recarga 1 s.',
-    abilName: 'Hilos de marioneta', desc: 'Súper (se carga con 5 básicos): lanza sus hilos al rival al que está atacando; al darle se sueltan y lo controla 2 s: durante ese tiempo lucha para tu equipo, va hacia sus propios aliados y les pega en cuanto los tiene a tiro. Al jefe solo lo controla la mitad de tiempo. Habilidad «Juguete roto» (desde ★2): al caer, su cabeza estalla en chispas y aturde 1 s a los rivales pegados a ella.',
+  dollix: { name: 'Dollix', cost: 2, role: 'Muñeca robot', color: '#ff3fa4', hp: 620, atk: 48, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 5,
+    atkName: 'Puño de muelle', atkDesc: 'su brazo sale disparado con un muelle contra un rival hasta 2 casillas en vertical u horizontal: 48 de daño. Recarga 1 s.',
+    abilName: 'Hilos de marioneta', desc: 'Súper (se carga con 5 básicos): lanza sus hilos al rival al que está atacando; al darle se sueltan y lo controla 3 s: durante ese tiempo lucha para tu equipo, va hacia sus propios aliados y les pega en cuanto los tiene a tiro. Al jefe solo lo controla la mitad de tiempo. Habilidad «Juguete roto» (desde ★2): al caer, su cabeza estalla en chispas y aturde 1 s a los rivales pegados a ella.',
     lv: ['Desbloquea el súper: Hilos de marioneta.', '«Juguete roto»: al caer aturde 1 s a los rivales pegados.', 'Los golpes del rival controlado a sus aliados hacen un 25 % más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   maxer: { name: 'Maxer 2.0', cost: 3, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 55, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
@@ -1279,16 +1279,18 @@ addEventListener('scroll', () => document.querySelectorAll('.itpop').forEach(x =
 /* ---------- MAESTRÍAS DE DIAMANTE (datos en js/diamante.js): PROG.dia[t] = número o lista de personajes; PROG.diaGot = conseguidas. Id del título: «dia:tipo». Solo cuentan en Clasificatoria ---------- */
 const diaOf = id => { const [a, t] = String(id || '').split(':'); return a === 'dia' && DIA[t] ? t : null; };
 const diaSet = k => TYPES.filter(x => CHARS[x].cost > 0 && (k === 'set:todos' || (x !== 'sevora' && (CHARS[x].abil === 'super' || COPY_START[x]))));
-const diaGoal = t => typeof DIA[t][2] === 'number' ? DIA[t][2] : Math.min(DIA[t][3] || 1e9, diaSet(DIA[t][2]).length);
+const diaGoal = t => typeof DIA[t][2] === 'number' ? DIA[t][2] : Math.min(DIA[t][3] || 1e9, diaSet(DIA[t][2]).length) * (DIA[t][4] || 1);
+const DIA_FIX = DIA.fix[2] / 3;   // cohetes de cada color
+const diaList = (t, l) => { const n = {}, k = DIA[t][4] || 1; for (const x of l) n[x] = Math.min(k, (n[x] || 0) + 1); return Object.values(n).sort((a, b) => b - a).slice(0, diaGoal(t) / k).reduce((a, b) => a + b, 0); };   // misiones de lista: cada personaje sale tantas veces como lo has hecho
 const diaHas = t => (PROG.diaGot || []).includes(t);
-const diaNow = t => { const v = (PROG.dia || {})[t]; return diaHas(t) ? diaGoal(t) : !v ? 0 : t === 'fix' ? Object.values(v).reduce((a, n) => a + Math.min(500, n), 0) : Array.isArray(v) ? Math.min(diaGoal(t), v.length) : Math.min(diaGoal(t), v); };
+const diaNow = t => { const v = (PROG.dia || {})[t]; return diaHas(t) ? diaGoal(t) : !v ? 0 : t === 'fix' ? Object.values(v).reduce((a, n) => a + Math.min(DIA_FIX, n), 0) : Array.isArray(v) ? diaList(t, v) : Math.min(diaGoal(t), v); };
 const diaOk = t => !!DIA[t] && diaHas(t);   // también en las cuentas de desarrollo hay que ganársela
 // suma n a la misión del personaje t si u es tuyo. who = personaje (misiones de lista) o color del cohete (Fix). No toca la partida: solo cuenta
 function dia(u, t, n = 1, who = null) {
   if (!u || u.type !== t || u.summon || u.team !== myTm() || G.watch || !(NET.on && NET.online) || !(n > 0) || diaHas(t) || !owns(t)) return;
   const D = PROG.dia = PROG.dia || {};
   if (t === 'fix') { const o = D.fix = D.fix || {}; o[who] = (o[who] || 0) + n; }
-  else if (typeof DIA[t][2] !== 'number') { const l = D[t] = D[t] || []; if (l.includes(who) || !diaSet(DIA[t][2]).includes(who)) return; l.push(who); }
+  else if (typeof DIA[t][2] !== 'number') { const l = D[t] = D[t] || []; if (l.filter(x => x === who).length >= (DIA[t][4] || 1) || !diaSet(DIA[t][2]).includes(who)) return; l.push(who); }
   else D[t] = (D[t] || 0) + n;
   if (diaNow(t) >= diaGoal(t)) { PROG.diaGot = [...(PROG.diaGot || []), t]; (G.diaNew = G.diaNew || []).push(t); saveProg(); }
 }
@@ -2530,7 +2532,7 @@ function diaPanel(t) {   // debajo de «Maestría»: misión de diamante con su 
   const D = DIA[t]; if (!D) return '';
   const own = owns(t), g = diaGoal(t), n = diaNow(t), ok = diaOk(t), on = myProfile().mastery === 'dia:' + t, f = x => x.toLocaleString('es');
   return `<div class="diabox${ok ? ' ok' : ''}${own ? '' : ' no'}"><div class="diah o">💎 Maestría de diamante ${iTip('Solo cuenta en Clasificatoria y cuando ya tienes el personaje.')}${ok ? (on ? '<small>✓ En uso</small>' : '<button class="btn green" id="diaUse">Usar</button>') : own ? '' : '<small>🔒</small>'}</div>
-    <b class="dian o">«${D[0]}»</b><p>${D[1]}</p>${t === 'fix' ? '<div class="diabar3">' + [['azul', 'Azul'], ['rojo', 'Rojo'], ['morado', 'Morado']].map(([k, nm]) => { const v = ok ? 500 : Math.min(500, ((PROG.dia || {}).fix || {})[k] || 0); return `<div class="diabar ${k}"><i style="width:${v / 5}%"></i><b class="o">${v} / 500</b></div><small>${nm}</small>`; }).join('') + '</div>' : `<div class="diabar"><i style="width:${Math.min(100, 100 * n / g)}%"></i><b class="o">${f(n)} / ${f(g)}</b></div>`}</div>`;
+    <b class="dian o">«${D[0]}»</b><p>${D[1]}</p>${t === 'fix' ? '<div class="diabar3">' + [['azul', 'Azul'], ['rojo', 'Rojo'], ['morado', 'Morado']].map(([k, nm]) => { const v = ok ? DIA_FIX : Math.min(DIA_FIX, ((PROG.dia || {}).fix || {})[k] || 0); return `<div class="diabar ${k}"><i style="width:${100 * v / DIA_FIX}%"></i><b class="o">${f(v)} / ${f(DIA_FIX)}</b></div><small>${nm}</small>`; }).join('') + '</div>' : `<div class="diabar"><i style="width:${Math.min(100, 100 * n / g)}%"></i><b class="o">${f(n)} / ${f(g)}</b></div>`}</div>`;
 }
 function openDetail(t, fromDecks = false) {
   const ch = CHARS[t], lvl = (COLLECTION[t] || { level: 1 }).level, m = cardMult(lvl);
@@ -4730,7 +4732,7 @@ function laser(u, t) {
       bx = u.gx + dx / l * L; by = u.gy + dy / l * L;
       hits = enemiesOf(u).filter(v => v === t || segDist(v.gx, v.gy, u.gx, u.gy, bx, by) < .45);
     }
-    ogulLaser(u, t, bx, by); sfx.shoot(); if (hits.length >= 3) dia(u, 'ogul');
+    ogulLaser(u, t, bx, by); sfx.shoot(); if (hits.length >= 2) dia(u, 'ogul');
     let any = false;
     for (const v of hits) if (v.alive) { any = true; damage(v, u.atk, u); burstAt(v.gx, v.gy, .6, '#ff5a7a', 7, { glow: true, spd: 1.4 }); }
     if (any) charge(u);
@@ -4857,7 +4859,7 @@ function placaje(u, o = { A: u.atk }) {
       if (r != null) { v.move = null; setOcc(v, u.c, r); v.c = u.c; v.r = r; }
       damage(v, o.A * .75, u); burstAt(v.gx, v.gy, .4, '#ff8a2a', 10, { glow: true, spd: 1.8 });
     }
-    if (hit.length >= 3) dia(u, 'bolab');
+    if (hit.length >= 2) dia(u, 'bolab');
     if (hit.length) { sfx.boom(); shake = Math.max(shake, 5); }
   });
 }
@@ -5461,7 +5463,7 @@ function doSuper(u, t, cp = null) {
           if (p.p >= 1) {
             p.done = true; dropMesh(p);
             const tiles = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => ({ c: tc + a, r: tr + b })).filter(q => q.c >= 0 && q.c < COLS && q.r >= 0 && q.r < ROWS);
-            if (enemiesOf(u).filter(v => tiles.some(q => q.c === v.c && q.r === v.r)).length >= 4) dia(u, 'peipo');
+            if (enemiesOf(u).filter(v => tiles.some(q => q.c === v.c && q.r === v.r)).length >= 3) dia(u, 'peipo');
             for (const v of enemiesOf(u)) if (tiles.some(q => q.c === v.c && q.r === v.r)) damage(v, 70 * P, u, 'big');   // súper: 70 de daño
             vfx({ kind: 'flash', gx: tx, gy: ty, r: 1.8, color: '255,170,70', dur: .45 }); fxs.push({ gx: tx, gy: ty, r: 1.6, color: '#ffb347', t: 0, dur: .5 });
             burstAt(tx, ty, .3, '#ff9a3c', 26, { spd: 3.5, up: 2.4, glow: true }); burstAt(tx, ty, .3, '#7a3a14', 14, { spd: 2.6, up: 2, size: .09 }); burstAt(tx, ty, .3, '#ff6fa8', 10, { spd: 3, up: 2.6, size: .06 });
@@ -6348,7 +6350,7 @@ function dollixPunch(u, t) {
 }
 function dollixSuper(u, t, L) {
   if (!t || !t.alive) t = nearestEnemy(u); if (!t) return;
-  const d = 2 * (t.boss ? .5 : 1);
+  const d = 3 * (t.boss ? .5 : 1);
   t.puppetT = d; t.puppetS = .42;   // puppetS: lo que se ven los hilos; al dar se sueltan y el control sigue
   t.puppetBy = u; if (!t.summon) dia(u, 'dollix', 1, t.type); t.puppetK = L >= 3 ? 1.25 : 1; t.lock = null;
   floatText(t, '¡Títere!', 'sup'); burstAt(t.gx, t.gy, .9, '#ff7ac8', 16, { glow: true, spd: 1.2, up: 1.6 });

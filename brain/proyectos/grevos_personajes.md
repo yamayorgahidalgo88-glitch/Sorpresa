@@ -258,10 +258,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: clave 'maxer'. Modelo maxer_anim.glb (tools/blender/maxer_rig.py + maxer_anim.py, piezas rígidas cortadas; fuente Drive 18ZKA1y2hWb3J7ZhWKjycV8Ua490ERL2M); coche piloto_coche.glb (Drive 1fe5LOYg…, solo coche) con modo coche en models.js (SKIN.maxer.car). Disco maxer_disco.glb (tools/blender/maxer_disco.py). Maestría «Vuelta rápida».
 
 ## Dollix (coste 2) — Circuito Prime
-- Vida 520 · «Puño de muelle» 40, alcance 2 en vertical/horizontal, recarga 1 s · súper cada 5 básicos.
-- Súper «Hilos de marioneta»: los hilos dan y se sueltan; controla 2 s a cualquier ★ (jefe: la mitad) al rival que golpea; camina hacia sus aliados y les pega en cuanto los tiene a tiro (★3: +25 % de daño).
+- Vida 620 · «Puño de muelle» 48, alcance 2 en vertical/horizontal, recarga 1 s · súper cada 5 básicos.
+- Súper «Hilos de marioneta»: los hilos dan y se sueltan; controla 3 s a cualquier ★ (jefe: la mitad) al rival que golpea; camina hacia sus aliados y les pega en cuanto los tiene a tiro (★3: +25 % de daño).
 - Pasiva ★2 «Juguete roto»: al caer aturde 1 s a los rivales pegados (distancia 1).
-- Torneo: 51,3 % en equipos (equilibrada, se queda en coste 2). Maestría «Juguete roto»; maestría de trío «Error 404: piedad no encontrada».
+- Torneo: 48,3 % en equipos. Maestría «Juguete roto»; maestría de trío «Error 404: piedad no encontrada».
 - Notas: clave 'dollix'. Modelo dollix_anim.glb (tools/blender/dollix_rig.py + dollix_anim.py; fuente Drive 1NPh-sf1N28k2fnrt0GKRUP-298TOhRws). Campos puppetT/puppetBy/spring.
 
 ## Willson (coste 2) — La Brigada del Fogón

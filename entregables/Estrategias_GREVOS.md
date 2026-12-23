@@ -9,7 +9,7 @@ Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarl
 - **Equipo equilibrado**: 1-2 que aguanten delante, 2-3 de daño a distancia y, si sobra, un apoyo.
 
 ## Circuito Prime
-- **Dollix (2)** — Segunda fila, en la columna del rival que más pegue. Su súper hace que ese rival golpee a sus aliados: rinde más contra equipos amontonados y contra rivales fuertes. ★2: al caer aturde a los que tenga pegados. Para frenarla, sepárate y no la rodees cuerpo a cuerpo.
+- **Dollix (2)** — Segunda fila, en la columna del rival que más pegue. Su súper hace que ese rival vaya 3 s contra los suyos: rinde más contra equipos amontonados y contra rivales fuertes. ★2: al caer aturde a los que tenga pegados. Para frenarla, sepárate y no la rodees cuerpo a cuerpo.
 - **Maxer 2.0 (3)** — Atrás o en un lateral, con columna o fila despejada hacia el rival. El coche atropella a todos los de esa línea hasta el más lejano. Para frenarlo, no alinees a los frágiles.
 - **Ogul (4)** — Atrás, en línea recta hacia el rival (no dispara en diagonal). Su bola castiga a los grupos. Es frágil: necesita un tanque delante.
 

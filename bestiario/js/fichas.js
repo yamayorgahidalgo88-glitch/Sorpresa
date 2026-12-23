@@ -151,7 +151,7 @@ export const FICHA = {
     h: ['Galleta rota', 'Desde ★2. Cuando cae se desmigaja y deja 3 migas en casillas libres de alrededor. El aliado que pise una se cura un 10 % de su vida.'],
     st: ['Desbloquea el súper ¡Marchando un café!', 'Galleta rota: al caer deja 3 migas que curan un 10 %.', 'El café se sirve a los 2 aliados con menos vida.'] },
   dollix: { b: 'Su brazo sale disparado con un muelle y golpea al rival.', br: '2 casillas', ba: cross(2),
-    s: 'Hilos de marioneta: lanza sus hilos al rival al que está atacando; al darle se sueltan y lo controla 2 s. Mientras dura, ese rival lucha para tu equipo: va hacia sus propios aliados y les pega en cuanto los tiene a tiro. Al jefe solo lo controla la mitad de tiempo.', sd: () => '2 s de control', sr: 'El rival al que ataca', sa: cross(2, 'a'),
+    s: 'Hilos de marioneta: lanza sus hilos al rival al que está atacando; al darle se sueltan y lo controla 3 s. Mientras dura, ese rival lucha para tu equipo: va hacia sus propios aliados y les pega en cuanto los tiene a tiro. Al jefe solo lo controla la mitad de tiempo.', sd: () => '3 s de control', sr: 'El rival al que ataca', sa: cross(2, 'a'),
     h: ['Juguete roto', 'Desde ★2. Cuando cae, su cabeza estalla en chispas y aturde 1 s a los rivales que tiene pegados.'],
     st: ['Desbloquea el súper Hilos de marioneta.', 'Juguete roto: al caer aturde 1 s a los rivales pegados.', 'Los golpes del rival controlado a sus aliados hacen un 25 % más.'] },
   maxer: { b: 'Lanza uno de los discos de sus brazos con un barrido.', br: '3 casillas', ba: cross(3),

@@ -19,7 +19,4 @@
 - Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario) y un emoji para el Olimpo.
 - **Los celestiales:** Egis hecho (23-12). Faltan los otros 2 personajes y la maestría de trío.
 - **Los juegos:** Syle y Treason hechos (23-12). Falta el 3.º y la maestría de trío.
-- Título de la maestría de diamante de Syle: provisional «El rey nunca cae»; el usuario tiene que elegir.
-- **Maestrías de diamante parejas (23-12):** medido con 330 combates (partidas aprox. para sacarlas: Sise 13, Báltor 29… Ogul 6.500, Bolab y Peipo casi imposibles). Propuesta enviada para que todas ronden 250 partidas; falta el sí del usuario.
-- **Juguetes rotos (trío nuevo):** Joki hecho y publicado (23-12). Faltan los otros 2 y la maestría de trío (propuestas: «Se acabó el recreo», «No se admiten devoluciones», «Prohibido para menores de 3 años»).
-- **Dollix floja (23-12):** controla 2 s y el rival camina hacia los suyos; 30,8 % en equipos. Falta el sí del usuario para subirle vida y daño.
+- **Juguetes rotos (trío nuevo):** Joki hecho. Maestría de trío elegida: «Se acabó el recreo»; se activa (TRIO_MASTERY 17) cuando estén los otros 2 personajes, con su foto, marco y fondo.
