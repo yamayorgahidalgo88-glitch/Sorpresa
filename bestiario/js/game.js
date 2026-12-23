@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223f';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223f';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223g';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -765,38 +765,44 @@ const NEW_EXTRA_CARDS = 5;
 const LAB_ON = () => isDevAcc();
 const LLAVES = {
   vaquero: { name: 'Llave vaquera', col: 'Colección Salvaje Oeste', color: '#ffb02a', emo: ['estrella', 'Emoji Estrella de sheriff'], skins: ['pomona:justiciera', 'ayew:remate', 'dirk:bandido', 'jess:serif'] },
+  historia: { name: 'Llave histórica', col: 'Colección Histórica', color: '#c9b8ff', emo: ['luna', 'Emoji Luna'], skins: ['kogi:lunar', 'feiron:kraken', 'rix:faraon', 'umbra:caballero'] },
+  olimpo: { name: 'Llave del Olimpo', col: 'Colección del Olimpo', color: '#3aa0ff', skins: ['cromwan:trueno', 'barny:grifo', 'denton:mitico', 'barwinn:herculeo'] },   // aún sin emoji: su parte son monedas
+  dulce: { name: 'Llave de chuches', col: 'Colección de Chuches', color: '#ff5fb8', emo: ['galleta', 'Emoji Galleta'], skins: ['gloop:dulce', 'bolab:chocolate', 'dollix:helado', 'glop:dulce'] },
+  navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', emo: ['regalo', 'Emoji Regalo'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
 };
+const SKIN_PRONTO = { 'umbra:caballero': 'Umbra Caballero', 'bolab:chocolate': 'Bolab Chocolate' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
+// una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
+const keyLive = k => { const h = LLAVES[k].hasta; return !h || Date.now() < new Date(h + 'T23:59:59.999').getTime(); }, keysLive = () => Object.keys(LLAVES).filter(keyLive);
 const LAB_P = { skin: 10, emo: 15 }, LAB_COINS = [150, 250];   // % de cada skin y del emoji; el resto, monedas (más que en los sobres: 40-150)
 const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de esos 3 puntos se quitan a los personajes nuevos y 1 a las cartas
-// SKINS (aspectos). Rarezas: 'especial' = solo cambia el color, no cambia los básicos ni nada de la partida.
-const RARITY = { especial: { name: 'Especial', color: '#ff8a2a' }, epica: { name: 'Épica', color: '#a24cff' } };   // épica: modelo nuevo (mismas animaciones y la misma partida)
+// SKINS (aspectos): todas iguales, sin categorías. No cambian nada de la partida.
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
 const MODO_DULCE = false;
 const SKINS = {
   // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
-  rix: [{ id: 'faraon', name: 'Rix Faraón', rarity: 'epica', tex: 'glb:sk_rix_faraon', hueso: 'rix_ankh', colmillo: 'rix_piramide', fxc: '#ffc93c', pose: 'assets/skins/rix_faraon_pose.webp', dulce: true }],
-  feiron: [{ id: 'kraken', name: 'Feirón Kraken', rarity: 'epica', tex: 'glb:sk_feiron_kraken', agua: true, fxc: '#2aa7ff', pose: 'assets/skins/feiron_kraken_pose.webp', dulce: true }],
-  kogi: [{ id: 'lunar', name: 'Kogi Lunar', rarity: 'epica', tex: 'glb:sk_coggy_lunar', humo: true, losas: true, fxc: '#d9d6ff', pose: 'assets/skins/coggy_lunar_pose.webp', dulce: true }],
-  cromwan: [{ id: 'trueno', name: 'Crowan del Trueno', rarity: 'epica', tex: 'glb:sk_cromwan_trueno', rayo: true, fxc: '#ffc93c', pose: 'assets/skins/cromwan_trueno_pose.webp', dulce: true }],
-  denton: [{ id: 'mitico', name: 'Lodon mítico', rarity: 'epica', tex: 'glb:sk_lodon_mitico', toro: 'sk_lodon_toro', fxc: '#ffc93c', pose: 'assets/skins/lodon_mitico_pose.webp', dulce: true }],
-  barwinn: [{ id: 'herculeo', name: 'Barwinn Hercúleo', rarity: 'epica', tex: 'glb:sk_barwinn_herculeo', mazo: true, leon: 'sk_barwinn_leon', fxc: '#ffc93c', pose: 'assets/skins/barwinn_herculeo_pose.webp', dulce: true }],
-  barny: [{ id: 'grifo', name: 'Barny Guardagrifos', rarity: 'epica', tex: 'glb:sk_barny_grifo', vuela: 'sk_barny_grifo_vuela', onda: '255,200,50', fxc: '#ffc93c', pose: 'assets/skins/barny_grifo_pose.webp', dulce: true }],
-  gloop: [{ id: 'dulce', name: 'Aly Monstruo de chuches', rarity: 'epica', tex: 'glb:sk_aly_dulce', fxc: '#ff6fc0', portal: 'aly_portal_dulce', pose: 'assets/skins/aly_dulce_pose.webp', dulce: true }],
-  dollix: [{ id: 'helado', name: 'Dollix Helado', rarity: 'epica', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, hilos: 'regaliz', muelle: 'assets/skins/dollix_helado_oreo.webp' }],
-  glop: [{ id: 'dulce', name: 'Blob Dulce', rarity: 'epica', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston', sombra: 'rosa' }],
-  rogue: [{ id: 'lava', name: 'Rogue de lava', rarity: 'especial', tex: 'glb:sk_rogue_lava', fxc: '#ff4028', pose: 'assets/skins/rogue_lava_pose.webp', star: '255,64,40' }],
-  jess: [{ id: 'serif', name: 'Jess Serif', rarity: 'especial', tex: 'glb:sk_jess_serif', fxc: '#e8a040', pose: 'assets/skins/jess_serif_pose.webp', dulce: true }],
-  orion: [{ id: 'lava', name: 'Orión de lava', rarity: 'especial', tex: 'glb:sk_orion_lava', fxc: '#ff4a12', pose: 'assets/skins/orion_lava_pose.webp', dulce: true }],
-  nelu: [{ id: 'ardiente', name: 'Nelu flor ardiente', rarity: 'especial', tex: 'glb:sk_nelu', fxc: '#ff4a1c', pose: 'assets/skins/nelu_pose.webp', dulce: true }],
-  osko: [{ id: 'fatuo', name: 'Wyrex fuego fatuo', rarity: 'especial', tex: 'glb:sk_wirex', fxc: '#ff6a1a', pose: 'assets/skins/wirex_pose.webp', dulce: true }],
-  jaspe: [{ id: 'navidad', name: 'Jaspe navideño', rarity: 'especial', tex: 'glb:sk_jaspe', fxc: '#5fd8ff', pose: 'assets/skins/jaspe_pose.webp', dulce: true }],
-  istian: [{ id: 'elfo', name: 'Istian Elfo', rarity: 'especial', tex: 'glb:sk_istian_elfo', fxc: '#2fbf55', pose: 'assets/skins/istian_elfo_pose.webp', dulce: true }],
-  batisko: [{ id: 'nieve', name: 'Batisko de nieve', rarity: 'especial', tex: 'glb:sk_batisko', fxc: '#9fdcff', pose: 'assets/skins/batisko_pose.webp', dulce: true }],
-  baltor: [{ id: 'nieve', name: 'Báltor de las nieves', rarity: 'especial', tex: 'glb:sk_baltor_nieve', fxc: '#2f8fff', pose: 'assets/skins/baltor_nieve_pose.webp', dulce: true }],
-  pomona: [{ id: 'justiciera', name: 'Pomona Justiciera', rarity: 'especial', tex: 'glb:sk_pomona', fxc: '#c8743a', pose: 'assets/skins/pomona_pose.webp', dulce: true }],
-  ayew: [{ id: 'remate', name: 'Ayew Remate limpio', rarity: 'especial', tex: 'glb:sk_ayew', fxc: '#c99a5b', pose: 'assets/skins/ayew_pose.webp', dulce: true }],
-  dirk: [{ id: 'bandido', name: 'Dirk bandido', rarity: 'especial', tex: 'glb:sk_dirk', fxc: '#d8262e', pose: 'assets/skins/dirk_pose.webp', dulce: true }],
+  rix: [{ id: 'faraon', name: 'Rix Faraón', tex: 'glb:sk_rix_faraon', hueso: 'rix_ankh', colmillo: 'rix_piramide', fxc: '#ffc93c', pose: 'assets/skins/rix_faraon_pose.webp', dulce: true }],
+  feiron: [{ id: 'kraken', name: 'Feirón Kraken', tex: 'glb:sk_feiron_kraken', agua: true, fxc: '#2aa7ff', pose: 'assets/skins/feiron_kraken_pose.webp', dulce: true }],
+  kogi: [{ id: 'lunar', name: 'Kogi Lunar', tex: 'glb:sk_coggy_lunar', humo: true, losas: true, fxc: '#d9d6ff', pose: 'assets/skins/coggy_lunar_pose.webp', dulce: true }],
+  cromwan: [{ id: 'trueno', name: 'Crowan del Trueno', tex: 'glb:sk_cromwan_trueno', rayo: true, fxc: '#ffc93c', pose: 'assets/skins/cromwan_trueno_pose.webp', dulce: true }],
+  denton: [{ id: 'mitico', name: 'Lodon mítico', tex: 'glb:sk_lodon_mitico', toro: 'sk_lodon_toro', fxc: '#ffc93c', pose: 'assets/skins/lodon_mitico_pose.webp', dulce: true }],
+  barwinn: [{ id: 'herculeo', name: 'Barwinn Hercúleo', tex: 'glb:sk_barwinn_herculeo', mazo: true, leon: 'sk_barwinn_leon', fxc: '#ffc93c', pose: 'assets/skins/barwinn_herculeo_pose.webp', dulce: true }],
+  barny: [{ id: 'grifo', name: 'Barny Guardagrifos', tex: 'glb:sk_barny_grifo', vuela: 'sk_barny_grifo_vuela', onda: '255,200,50', fxc: '#ffc93c', pose: 'assets/skins/barny_grifo_pose.webp', dulce: true }],
+  gloop: [{ id: 'dulce', name: 'Aly Monstruo de chuches', tex: 'glb:sk_aly_dulce', fxc: '#ff6fc0', portal: 'aly_portal_dulce', pose: 'assets/skins/aly_dulce_pose.webp', dulce: true }],
+  dollix: [{ id: 'helado', name: 'Dollix Helado', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, hilos: 'regaliz', muelle: 'assets/skins/dollix_helado_oreo.webp' }],
+  glop: [{ id: 'dulce', name: 'Blob Dulce', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston', sombra: 'rosa' }],
+  rogue: [{ id: 'lava', name: 'Rogue de lava', tex: 'glb:sk_rogue_lava', fxc: '#ff4028', pose: 'assets/skins/rogue_lava_pose.webp', star: '255,64,40' }],
+  jess: [{ id: 'serif', name: 'Jess Serif', tex: 'glb:sk_jess_serif', fxc: '#e8a040', pose: 'assets/skins/jess_serif_pose.webp', dulce: true }],
+  orion: [{ id: 'lava', name: 'Orión de lava', tex: 'glb:sk_orion_lava', fxc: '#ff4a12', pose: 'assets/skins/orion_lava_pose.webp', dulce: true }],
+  nelu: [{ id: 'ardiente', name: 'Nelu flor ardiente', tex: 'glb:sk_nelu', fxc: '#ff4a1c', pose: 'assets/skins/nelu_pose.webp', dulce: true }],
+  osko: [{ id: 'fatuo', name: 'Wyrex fuego fatuo', tex: 'glb:sk_wirex', fxc: '#ff6a1a', pose: 'assets/skins/wirex_pose.webp', dulce: true }],
+  jaspe: [{ id: 'navidad', name: 'Jaspe navideño', tex: 'glb:sk_jaspe', fxc: '#5fd8ff', pose: 'assets/skins/jaspe_pose.webp', dulce: true }],
+  istian: [{ id: 'elfo', name: 'Istian Elfo', tex: 'glb:sk_istian_elfo', fxc: '#2fbf55', pose: 'assets/skins/istian_elfo_pose.webp', dulce: true }],
+  batisko: [{ id: 'nieve', name: 'Batisko de nieve', tex: 'glb:sk_batisko', fxc: '#9fdcff', pose: 'assets/skins/batisko_pose.webp', dulce: true }],
+  baltor: [{ id: 'nieve', name: 'Báltor de las nieves', tex: 'glb:sk_baltor_nieve', fxc: '#2f8fff', pose: 'assets/skins/baltor_nieve_pose.webp', dulce: true }],
+  pomona: [{ id: 'justiciera', name: 'Pomona Justiciera', tex: 'glb:sk_pomona', fxc: '#c8743a', pose: 'assets/skins/pomona_pose.webp', dulce: true }],
+  ayew: [{ id: 'remate', name: 'Ayew Remate limpio', tex: 'glb:sk_ayew', fxc: '#c99a5b', pose: 'assets/skins/ayew_pose.webp', dulce: true }],
+  dirk: [{ id: 'bandido', name: 'Dirk bandido', tex: 'glb:sk_dirk', fxc: '#d8262e', pose: 'assets/skins/dirk_pose.webp', dulce: true }],
 };
 // TUTORIAL DESACTIVADO (19-12-2026, lo pidió el usuario; se volverá a meter): todo su código sigue igual. Para reactivarlo: TUT_ON = true
 const TUT_ON = false;
@@ -893,7 +899,7 @@ function rollPack() {
   // cartas a personajes que tengas (mejor a los que aún no están al máximo)
   const pool = ex => { const o = TYPES.filter(t => owns(t) && !ex.includes(t)), up = o.filter(t => COLLECTION[t].level < MAX_LEVEL); return up.length ? up : o; };
   const give = (t, n) => { if (!t || n <= 0) return; items.push({ kind: 'cartas', t, n, max: COLLECTION[t].level >= MAX_LEVEL }); COLLECTION[t].cards += n; };   // max: ya está a nivel 10, las cartas se convierten en fragmentos
-  const keyK = LAB_ON() && !forceNew && RND() * 100 < KEY_PACK ? pick(Object.keys(LLAVES)) : null, pNew = LAB_ON() ? Math.max(0, (tier.nuevo - KEY_FROM_NEW) * 100 / (100 - KEY_PACK)) : tier.nuevo;
+  const keyK = LAB_ON() && !forceNew && RND() * 100 < KEY_PACK ? pick(keysLive()) : null, pNew = LAB_ON() ? Math.max(0, (tier.nuevo - KEY_FROM_NEW) * 100 / (100 - KEY_PACK)) : tier.nuevo;
   const newChar = () => { const t = pick(locked); COLLECTION[t] = { level: 1, cards: 0 }; items.push({ kind: 'nuevo', t }); return t; };
   // reparte n cartas entre k personajes al azar (cada uno al menos 2)
   const split = (n, k, ex = []) => {
@@ -1728,7 +1734,7 @@ $('#diagTest').onclick = () => { sfx.click(); diagTest(); };
 const SHOP = {
   packs: [{ n: 5, price: 50 }, { n: 10, price: 95 }, { n: 20, price: 180 }],   // cartas de un personaje
   gift: { coins: [20, 40], cards: [3, 6] },                                     // regalo gratis diario (hueco 1)
-  skinPrice: { especial: 500, epica: 800 },
+  skinPrice: 500,
   lobbyPrice: 500,                                                              // lobby del día
   charPrice: { 2: 800, 3: 1000, 4: 1300, 5: 1600 },                             // personaje bloqueado, según su coste de elíxir
 };
@@ -1812,8 +1818,8 @@ function renderShopPage() {
   const k = weeklySkin(), box = $('#shopSkin');
   if (!k) box.innerHTML = '<p class="note">Aún no hay skins a la venta.</p>';
   else {
-    const has = ownsSkin(k.t, k.id), r = RARITY[k.rarity], price = SHOP.skinPrice[k.rarity] || 500;
-    box.innerHTML = `<div class="sskin"><img src="${k.pose || src(k.t, 'pose')}" alt="" class="${k.pose ? '' : k.t + '-' + k.id}"><div class="sskinfo"><b class="o">${k.name}</b><span class="skrar" style="background:${r.color}">${r.name}</span><small>${r.name === 'Especial' ? 'Solo cambia el aspecto' : 'Modelo nuevo, misma partida'}</small>${has ? '<button class="btn gray" disabled>✓ Ya la tienes</button>' : priceBtn(price, false)}</div></div>`;
+    const has = ownsSkin(k.t, k.id), price = SHOP.skinPrice;
+    box.innerHTML = `<div class="sskin"><img src="${k.pose || src(k.t, 'pose')}" alt="" class="${k.pose ? '' : k.t + '-' + k.id}"><div class="sskinfo"><b class="o">${k.name}</b><small>Solo cambia el aspecto</small>${has ? '<button class="btn gray" disabled>✓ Ya la tienes</button>' : priceBtn(price, false)}</div></div>`;
     const b = box.querySelector('.sbuy'); if (b) b.onclick = () => buyWith(price, () => PROG.skins.push(k.t + ':' + k.id));
   }
   // lobby del día
@@ -1835,15 +1841,16 @@ function addKey(k, n = 1) { PROG.keys = { ...(PROG.keys || {}), [k]: Math.max(0,
 // las cuentas de desarrollo ya tienen todas las skins: para probar, el laboratorio lleva su propia lista de lo que ya ha tocado
 const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : PROG.skins.includes(id);
 function labOdds(k) {   // % ahora mismo: la parte de las skins que ya tienes (o de personajes que no tienes) se reparte entre las otras; la del emoji pasa a las monedas
-  const L = LLAVES[k], sk = L.skins.map(id => { const [t, v] = id.split(':'); return { id, t, sk: skinOf(t, v), has: labHas(id), own: owns(t) }; }), can = sk.filter(s => s.sk && !s.has && s.own);
-  for (const s of sk) s.p = can.includes(s) ? LAB_P.skin * L.skins.length / can.length : 0;
+  const L = LLAVES[k], sk = L.skins.map(id => { const [t, v] = id.split(':'); return { id, t, sk: skinOf(t, v), has: labHas(id), own: owns(t), name: SKIN_PRONTO[id] }; }), can = sk.filter(s => s.sk && !s.has && s.own);
+  for (const s of sk) s.p = can.includes(s) ? LAB_P.skin * sk.filter(x => x.sk).length / can.length : 0;
+  const total = can.length ? LAB_P.skin * sk.filter(x => x.sk).length : 0; if (!L.emo) return { sk, emo: null, coins: 100 - total };
   const emo = { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]) }; emo.p = emo.has ? 0 : LAB_P.emo;
-  return { sk, emo, coins: 100 - emo.p - (can.length ? LAB_P.skin * L.skins.length : 0) };
+  return { sk, emo, coins: 100 - emo.p - total };
 }
 function labRoll(k) {   // gasta la llave y guarda el premio ya (la animación va después: si se cierra el juego no se pierde nada)
   const O = labOdds(k); let q = Math.random() * 100, res = null;
   for (const s of O.sk) if (!res && s.p && (q -= s.p) < 0) res = { kind: 'skin', id: s.id, t: s.t, sk: s.sk };
-  if (!res && O.emo.p && (q -= O.emo.p) < 0) res = { kind: 'emoji', id: O.emo.id, e: O.emo.e, name: O.emo.name };
+  if (!res && O.emo && O.emo.p && (q -= O.emo.p) < 0) res = { kind: 'emoji', id: O.emo.id, e: O.emo.e, name: O.emo.name };
   if (!res) { res = { kind: 'monedas', n: randInt(...LAB_COINS) }; PROG.coins += res.n; }
   else { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
   addKey(k, -1); saveProg(); return res;
@@ -1852,9 +1859,9 @@ const pctTx = n => (Math.round(n * 10) / 10 + '').replace('.', ',') + ' %';
 function keyInfo(k) {
   sfx.click(); const L = LLAVES[k], O = labOdds(k), el = document.createElement('div'); el.className = 'overlay labinfo';
   const row = (img, n, p, st, cls = '') => `<div class="lirow ${cls}"><img src="${img}" alt=""><b class="o">${n}${st ? `<small>${st}</small>` : ''}</b><span class="o">${p}</span></div>`;
-  el.innerHTML = `<div class="mdbox" style="--kc:${L.color}"><button class="mdx" aria-label="Cerrar">✕</button><div class="lihead"><img src="assets/lab/llave_${k}.webp" alt=""><h2 class="o">${L.col}</h2></div>
-    ${O.sk.map(s => row(s.sk.pose, s.sk.name, s.has ? '✓' : s.own ? pctTx(s.p) : '🔒', s.has ? 'Ya la tienes' : s.own ? 'Skin de ' + CHARS[s.t].name : 'Te falta el personaje', s.has ? 'has' : s.own ? '' : 'no')).join('')}
-    ${row(`assets/emo/${O.emo.e}_emo.webp`, O.emo.name, O.emo.has ? '✓' : pctTx(O.emo.p), O.emo.has ? 'Ya lo tienes' : 'Emoji animado', O.emo.has ? 'has' : '')}
+  el.innerHTML = `<div class="mdbox" style="--kc:${L.color}"><button class="mdx" aria-label="Cerrar">✕</button><div class="lihead"><img src="assets/lab/llave_${k}.webp" alt=""><h2 class="o">${L.col}${L.hasta ? `<small>${keyLive(k) ? 'Llaves disponibles hasta el 31 de diciembre' : 'Ya no salen más llaves'}</small>` : ''}</h2></div>
+    ${O.sk.map(s => !s.sk ? row(src(s.t, 'pose'), s.name, '🔒', 'Próximamente', 'no') : row(s.sk.pose, s.sk.name, s.has ? '✓' : s.own ? pctTx(s.p) : '🔒', s.has ? 'Ya la tienes' : s.own ? 'Skin de ' + CHARS[s.t].name : 'Te falta el personaje', s.has ? 'has' : s.own ? '' : 'no')).join('')}
+    ${!O.emo ? '' : row(`assets/emo/${O.emo.e}${O.emo.e === 'regalo' ? '' : '_emo'}.webp`, O.emo.name, O.emo.has ? '✓' : pctTx(O.emo.p), O.emo.has ? 'Ya lo tienes' : 'Emoji animado', O.emo.has ? 'has' : '')}
     ${row('assets/moneda.webp', `${LAB_COINS[0]} a ${LAB_COINS[1]} monedas`, pctTx(O.coins), '')}
     <p class="note">Solo tocan skins de personajes que ya tienes. Cuando consigues una skin, su porcentaje se reparte entre las que faltan; el del emoji pasa a las monedas.</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
@@ -1862,7 +1869,7 @@ function keyInfo(k) {
 // elegir una llave (pase, niveles 1 y 30)
 function pickKey(done) {
   const el = document.createElement('div'); el.className = 'overlay labinfo';
-  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Elige una llave</h2><div class="kpick">${Object.entries(LLAVES).map(([k, L]) => `<div class="kpit" style="--kc:${L.color}"><button class="kinf o" data-i="${k}" aria-label="Información">i</button><img src="assets/lab/llave_${k}.webp" alt=""><b class="o">${L.name}</b><small class="o">Tienes ${keyN(k)}</small><button class="btn green" data-k="${k}">Elegir</button></div>`).join('')}</div></div>`;
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Elige una llave</h2><div class="kpick">${keysLive().map(k => [k, LLAVES[k]]).map(([k, L]) => `<div class="kpit" style="--kc:${L.color}"><button class="kinf o" data-i="${k}" aria-label="Información">i</button><img src="assets/lab/llave_${k}.webp" alt=""><b class="o">${L.name}</b><small class="o">Tienes ${keyN(k)}</small><button class="btn green" data-k="${k}">Elegir</button></div>`).join('')}</div></div>`;
   el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
   el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { el.remove(); done(b.dataset.k); }); document.body.appendChild(el);
@@ -1879,9 +1886,9 @@ function closeLab() { if (labBusy) return; sfx.click(); if (LAB) { LAB.stop(); L
 function renderLab() {
   $('#labCoins').textContent = PROG.coins;
   const left = k => keyN(k) - (labLoose === k ? 1 : 0);
-  $('#labKeys').innerHTML = Object.entries(LLAVES).map(([k, L]) => `<div class="lkey${left(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small></div>`).join('');
+  $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keyLive(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small></div>`).join('');
   $('#labDev').innerHTML = isDevAcc() ? '<button class="btn gray" id="ldAdd">+1 llave</button><button class="btn gray" id="ldRes">Reiniciar</button>' : '';
-  if (isDevAcc()) { $('#ldAdd').onclick = () => { for (const k in LLAVES) addKey(k); saveProg(); sfx.place(); renderLab(); }; $('#ldRes').onclick = () => { PROG.labGot = []; saveProg(); sfx.place(); lobbyWarn('Laboratorio reiniciado<small>Vuelven a poder tocar todas las skins y emojis de las colecciones (solo para probar).</small>'); }; }
+  if (isDevAcc()) { $('#ldAdd').onclick = () => { for (const k of keysLive()) addKey(k); saveProg(); sfx.place(); renderLab(); }; $('#ldRes').onclick = () => { PROG.labGot = []; saveProg(); sfx.place(); lobbyWarn('Laboratorio reiniciado<small>Vuelven a poder tocar todas las skins y emojis de las colecciones (solo para probar).</small>'); }; }
   document.querySelectorAll('#labKeys [data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
 }
 function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arranca la máquina
@@ -2431,8 +2438,7 @@ function renderSkinBar() {
   $('#skPrev').disabled = $('#skNext').disabled = list.length < 2;
   $('#skLock').classList.toggle('hide', ownsSkin(t, VW.skin));
   if (ST.renderer) ST.renderer.domElement.style.filter = ownsSkin(t, VW.skin) ? '' : 'grayscale(1) brightness(.85)';
-  const r = k ? RARITY[k.rarity] : null;
-  $('#skBar').innerHTML = `<div class="skinfo"><b>${k ? k.name : 'Original'}</b>${r ? `<span class="skrar" style="background:${r.color}">${r.name}</span>` : ''}<small>${list.indexOf(VW.skin || null) + 1}/${list.length}</small></div>` +
+  $('#skBar').innerHTML = `<div class="skinfo"><b>${k ? k.name : 'Original'}</b><small>${list.indexOf(VW.skin || null) + 1}/${list.length}</small></div>` +
     (!ownsSkin(t, VW.skin) ? '<button class="btn gray" disabled>🔒 Bloqueada</button>' : inUse ? '<button class="btn gold" disabled>✓ En uso</button>' : `<button class="btn green" id="skUse"${owned ? '' : ' disabled'}>Usar</button>`);
   const b = $('#skUse'); if (b) b.onclick = () => { sfx.merge(); if (VW.skin) PROG.skinOn[t] = VW.skin; else delete PROG.skinOn[t]; saveProg(); renderSkinBar(); };
 }
