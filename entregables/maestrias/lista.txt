@@ -178,3 +178,7 @@ glacius
 *Aplasta a 3 rivales o más con el mismo iceberg, 50 veces|Hundir el Titanic
 Elimina a 150 rivales ralentizados o congelados|Golpe de gracia real
 Haz 30.000 de daño con los obuses|Corona bajo cero
+egis
+*Protege a 3 aliados o más con la misma muralla, 40 veces|Todos detrás de mí
+Para 25.000 de daño con los escudos|De aquí no pasa nadie
+Alcanza a 400 personajes con el estallido de luz|Iluminado

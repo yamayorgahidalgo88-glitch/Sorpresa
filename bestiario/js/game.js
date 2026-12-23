@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223l';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223l';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223l';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223m';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223m';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223m';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -195,6 +195,11 @@ const CHARS = {
     abilName: 'Tormenta de hielo', desc: 'Súper (se carga con 6 ataques): vacía los depósitos de las dos metralletas en una tormenta de hielo por toda la fila o columna hacia el rival (hasta 5 casillas): daño ×3 a todos los rivales en línea y los ralentiza 2 s. A ★2 el daño es ×3,75. A ★3 además los congela 0,7 s.',
     lv: ['Desbloquea el súper: Tormenta de hielo (daño ×3 en línea y ralentiza 2 s).', 'La tormenta pega ×3,75.', 'La tormenta congela 0,7 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  egis: { name: 'Egis', cost: 4, role: 'Guardián celestial', color: '#ffc93c', hp: 1050, atk: 62, range: 1, ortho: true, as: 1.0, ms: 0.65, abil: 'super', charge: 5,
+    atkName: 'Puño de luz', atkDesc: 'puñetazo al rival que tiene pegado (en vertical u horizontal): 62 de daño. El golpe suelta un estallido de luz en la casilla de detrás del rival: si hay otro rival le hace 28 de daño y si hay un aliado le cura 25 de vida. Recarga 1 s.',
+    abilName: 'Muralla sagrada', desc: 'Súper (se carga con 5 puñetazos): levanta 3 escudos de luz delante de él y de las casillas de su izquierda y su derecha durante 2,5 s. Mientras duran, los ataques básicos de los rivales (a distancia y cuerpo a cuerpo) no pueden atravesarlos; los súpers y lo que cae del cielo, sí. A ★2, al acabar, los escudos estallan en luz: 60 de daño a los rivales de delante y 60 de cura a los aliados protegidos. A ★3 los escudos rodean a Egis en un cuadrado de 1 casilla alrededor y duran 3,5 s.',
+    lv: ['Desbloquea el súper: Muralla sagrada (3 escudos delante durante 2,5 s).', 'Al acabar, los escudos estallan: 60 de daño a los rivales y 60 de cura a los aliados protegidos.', 'Los escudos rodean a Egis (1 casilla alrededor) y duran 3,5 s.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   glacius: { name: 'Glacius', cost: 5, role: 'Rey de las nieves', color: '#3f6fd8', hp: 950, atk: 72, range: 4, ortho: true, as: 1.65, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'Obús real', atkDesc: 'dispara un obús al rival más lejano que tenga a tiro (hasta 4 casillas en vertical u horizontal): 72 de daño y la mitad a las casillas de al lado. Recarga 1,65 s. Pasiva «Golpe de gracia»: hace +30 % de daño a los rivales ralentizados o congelados.',
     abilName: 'Decreto helado', desc: 'Súper (se carga con 4 ataques): cae un iceberg en la zona de 2×2 con más rivales: daño ×2,5 y los ralentiza 2 s. A ★2 el daño es ×3,25. A ★3 además los congela 1 s y deja el suelo helado 3 s, que ralentiza a quien lo pise.',
@@ -266,6 +271,7 @@ const TRIOS = [
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron', 'willson']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
   ['Los Condenados', '#b8323a', ['caros', 'baltor', 'cerbi']],
   ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
+  ['Los celestiales', '#ffd86b', ['egis']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1235,7 +1241,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 const masteryName = t => trioOf(t) != null ? TRIO_MASTERY[trioOf(t)].name : MASTERY_NAMES[t] || null;
 const MLV = { bronce: 3, plata: 5, oro: 8, diamante: 9 }, FRAME_LV = { bronce: 3, plata: 5, oro: 8, diamante: 9, nombre: 10 };
 const cardLv = t => (COLLECTION[t] || {}).level || 0;
@@ -4212,7 +4218,7 @@ function updateUnit(u, dt) {
   if (u.type === 'clomny') clomnyTick(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   // súpers que no necesitan tener al rival a tiro: salen en cuanto se llena la barra, haya o no un rival cerca
-  if (INSTANT_SUPER.has(u.type) && u.energy >= 99.9 && u.cd <= .3 && enemiesOf(u).length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, nearestEnemy(u)); return; }
+  if (INSTANT_SUPER.has(u.type) && u.energy >= 99.9 && u.cd <= .3 && enemiesOf(u).length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, nearestEnemy(u) || enemiesOf(u)[0]); return; }
   if (u.type === 'maxer' && u.energy >= 99.9 && u.cd <= .3 && !(u.dashT > 0)) { const col = maxerColumn(u); if (col.length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, col[col.length - 1]); return; } }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
@@ -5138,6 +5144,7 @@ function attack(u, t) {
   if (u.type === 'yuki') return yukiStars(u, t);
   if (u.type === 'cryo') return cryoBurst(u, t);
   if (u.type === 'glacius') return glaciusShell(u, t);
+  if (u.type === 'egis') return egisPunch(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
   if (u.type === 'cerbi') return cerbiBite(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
@@ -5205,6 +5212,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'yuki') return yukiBlizzard(u, L, A);
   if (T === 'cryo') return cryoStorm(u, t, L, A);
   if (T === 'glacius') return glaciusDecree(u, L, A);
+  if (T === 'egis') return egisWall(u, t, L, A);
   if (T === 'baltor') return baltorGate(u, L, A);
   if (T === 'cerbi') return cerbiSuper(u, t, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
@@ -6122,7 +6130,7 @@ function eivSuper(u, t, L, A) {
         for (const o of ovs) { o.m.updateWorldMatrix(true, false); o.m.localToWorld(tip.set(0, -.06 * S, .62 * S)); eivBeam(tip.clone(), B, { w: .055, dur: .32, sparks: 5 }); }
         if (u.alive) eivBeam(muzzleOf(u, v, .4), B, { w: .085, dur: .38, sparks: 10 });
         const tot = (u.alive ? 1 : 0) + ovs.length * mul;
-        schedule(.07, () => { if (!eivHidden(v)) { damage(v, A * tot, u); burstAt(v.gx, v.gy, .6, '#ff2a3a', 18, { glow: true, spd: 2.2, up: 1.6 }); shake = Math.max(shake, 6); sfx.boom(); } });
+        schedule(.07, () => { if (!eivHidden(v)) { damage(v, A * tot, u, '', true); burstAt(v.gx, v.gy, .6, '#ff2a3a', 18, { glow: true, spd: 2.2, up: 1.6 }); shake = Math.max(shake, 6); sfx.boom(); } });
       }
     }
     if (p.t >= 1.5) { p.done = true; dropMesh(p); }
@@ -6767,12 +6775,12 @@ function inGate(g, v) { return v.c >= g.c0 && v.c < g.c0 + g.N && v.r >= g.r0 &&
 function baltorTick(dt) {
   if (sim.embers) { for (const e of sim.embers) {
       e.t -= dt; e.tick -= dt; if (RND() < dt * 10) burstAt(e.c + .5 + rand(-.25, .25), e.r + .5 + rand(-.25, .25), .05, pick(e.ice ? ['#2f8aff', '#8fe4ff'] : ['#ff6a1a', '#ffb43a']), 1, { glow: true, spd: .3, up: 1.1, g: -1.5, life: .45 });
-      if (e.tick <= 1e-6) { e.tick += .5; for (const v of units) if (v.alive && v.team !== e.team && !v.ingr && cellOf(v).c === e.c && cellOf(v).r === e.r) damage(v, 5 * e.k, e.src); }
+      if (e.tick <= 1e-6) { e.tick += .5; for (const v of units) if (v.alive && v.team !== e.team && !v.ingr && cellOf(v).c === e.c && cellOf(v).r === e.r) damage(v, 5 * e.k, e.src, '', true); }
     } sim.embers = sim.embers.filter(e => e.t > 0); }
   if (sim.gates) { for (const g of sim.gates) {
       g.t += dt; g.tick -= dt; if (RND() < dt * 22) burstAt(g.c0 + rand(.1, 2.9), g.r0 + rand(.1, 2.9), .05, pick(g.ice ? ['#1f6aff', '#3fc0ff', '#d8fbff'] : ['#ff3a10', '#ff8a1a', '#ffd23a']), 1, { glow: true, spd: .4, up: 1.8, g: -1.5, life: .55 });
       for (const v of units) if (v.alive && v.team !== g.team && inGate(g, v)) v.slow = Math.max(v.slow || 0, .4);
-      if (g.tick <= 1e-6) { g.tick += .5; for (const v of units) if (v.alive && v.team !== g.team && !v.ingr && inGate(g, v)) damage(v, 7.5 * g.k, g.src); }
+      if (g.tick <= 1e-6) { g.tick += .5; for (const v of units) if (v.alive && v.team !== g.team && !v.ingr && inGate(g, v)) damage(v, 7.5 * g.k, g.src, '', true); }
     } sim.gates = sim.gates.filter(g => g.t < g.dur); }
 }
 function baltorBearers(u) {   // ★2: los 4 porteadores sueltan el trono y salen desde su esquina; Báltor se queda quieto
@@ -6887,6 +6895,58 @@ function cryoStorm(u, t, L, A) {
       if (off !== 0 || d < 1 || d > 5) continue;
       schedule(d * .06, () => { if (!v.alive) return; damage(v, A * mult, u, 'big'); snowFreeze(v, L); burstAt(v.gx, v.gy, .5, '#dff6ff', 16, { glow: true, spd: 2, up: 2 }); });
     }
+  });
+}
+/* EGIS (guardián de Los celestiales). Básico = puñetazo + estallido de luz en la casilla de detrás del rival (28 a un rival, cura 25 a un aliado).
+   Súper = escudos que paran los básicos que los crucen: ★1 tres delante 2,5 s · ★2 estallan al acabar (60 daño / 60 cura) · ★3 cuadrado de 1 casilla alrededor, 3,5 s. */
+function egisDir(u, t) { const a = cellOf(u), b = t ? cellOf(t) : { c: a.c, r: a.r + fwd(u) }, dc = b.c - a.c, dr = b.r - a.r; return Math.abs(dc) > Math.abs(dr) ? [Math.sign(dc), 0] : [0, Math.sign(dr) || fwd(u)]; }
+function egisHeal(v, n) { const h = Math.min(v.maxHp - v.hp, Math.round(n)); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); } burstAt(v.gx, v.gy, .5, '#ffe9a0', 10, { glow: true, spd: .8, up: 2.2, g: -2 }); }
+function egisLight(x, y, d, size = 1) {   // estallido de luz que sale hacia d
+  const ry = Math.atan2(d[0], -d[1]);
+  fx3('fx_egis_luz', { dur: .5, add: true, tick(p, m, k) { const g = 1 - Math.pow(1 - Math.min(1, p.t / .16), 3); m.position.copy(W3(x + d[0] * .25, y + d[1] * .25, .12)); m.rotation.set(0, ry, 0); m.scale.set((.6 + .4 * g) * size, (.6 + .4 * g) * size, (.2 + .9 * g) * size); m.material.opacity = k < .35 ? 1 : 1 - (k - .35) / .65; } });
+}
+function egisPunch(u, t) {
+  schedule(.22, () => {
+    if (!u.alive || !t.alive) return; const d = egisDir(u, t), q = cellOf(t), b = { c: q.c + d[0], r: q.r + d[1] }, k = u.atk / CHARS.egis.atk;
+    damage(t, basicDmg(u), u); charge(u); sfx.hit(); shake = Math.max(shake, 2);
+    burstAt(t.gx - d[0] * .3, t.gy - d[1] * .3, .5, '#fff3c0', 10, { glow: true, spd: 1.8, up: .8 }); egisLight(t.gx, t.gy, d);
+    schedule(.08, () => { for (const v of units) { if (!v.alive || v === t || v === u || v.ingr || v.diveT > 0 || v.moltT > 0) continue; const p = cellOf(v); if (p.c !== b.c || p.r !== b.r) continue;
+      if (v.team !== u.team) { damage(v, 28 * k, u); burstAt(v.gx, v.gy, .5, '#ffd24a', 8, { glow: true, spd: 1.5 }); } else egisHeal(v, 25 * k); } });
+  });
+}
+function egisBlocks(t, s) {   // ¿el golpe de s a t cruza algún escudo del equipo de t?
+  const S = cellOf(s), T = cellOf(t);
+  for (const w of sim.walls) {
+    if (w.team !== t.team || w.until <= sim.t) continue;
+    let hit = null;
+    if (w.ring) { const inn = q => Math.abs(q.c - w.c) <= 1 && Math.abs(q.r - w.r) <= 1; if (inn(T) && !inn(S)) { const m = Math.max(Math.abs(S.c - w.c), Math.abs(S.r - w.r)); hit = [w.c + (S.c - w.c) / m * 1.5, w.r + (S.r - w.r) / m * 1.5]; } }
+    else {
+      const f = q => (q.c - w.c) * w.d[0] + (q.r - w.r) * w.d[1], l = q => (q.c - w.c) * w.d[1] + (q.r - w.r) * w.d[0], a = f(S), b = f(T);
+      if (a > .5 && b < .5) { const x = l(S) + (l(T) - l(S)) * (a - .5) / (a - b); if (Math.abs(x) <= 1.5) hit = [w.c + w.d[0] * .5 + w.d[1] * x, w.r + w.d[1] * .5 + w.d[0] * x]; }
+    }
+    if (!hit) continue;
+    w.flash = .18; w.n++; burstAt(hit[0] + .5, hit[1] + .5, .5, '#fff0b0', 7, { glow: true, spd: 1.5, life: .3 }); return true;
+  }
+  return false;
+}
+function egisWall(u, t, L, A) {
+  const d = egisDir(u, t), dur = L >= 3 ? 3.5 : 2.5, k = A / CHARS.egis.atk;
+  schedule(.45, () => {
+    if (!u.alive) return; const q = cellOf(u), ring = L >= 3, w = { team: u.team, c: q.c, r: q.r, d, ring, until: sim.t + dur, flash: 0, n: 0 };
+    (sim.walls || (sim.walls = [])).push(w); u.camp = Math.max(u.camp || 0, dur);   // se queda sujetando la muralla (puede seguir pegando)
+    sfx.boom(); shake = Math.max(shake, 4);
+    const spots = []; for (const e of ring ? [[0, 1], [0, -1], [1, 0], [-1, 0]] : [d]) for (const i of [-1, 0, 1]) { const o = ring ? 1.5 : .5; spots.push([q.c + .5 + e[0] * o + e[1] * i, q.r + .5 + e[1] * o + e[0] * i, e, Math.abs(i)]); }
+    for (const [x, y, e, i] of spots) {
+      const ry = Math.atan2(e[0], -e[1]), dl = i * .06; burstAt(x, y, .15, '#ffe9a0', 6, { glow: true, spd: 1, up: 2 });
+      fx3('fx_egis_escudo', { dur, tick(p, m) { const g = clamp((p.t - dl) / .22, 0, 1), pop = g < 1 ? 1.12 * Math.sin(g * Math.PI * .56) : 1, out = clamp((dur - p.t) / .25, 0, 1), fl = w.flash > 0 ? .08 : 0;
+        m.position.copy(W3(x, y, .02 + Math.sin(p.t * 3 + i) * .015)); m.rotation.set(0, ry, 0); m.scale.set(1.04 + fl, Math.max(.001, 1.1 * pop + fl), 1); m.material.opacity = (.85 + .15 * Math.sin(p.t * 5)) * out; if (w.flash > 0) w.flash -= 1 / 240; } });
+    }
+    schedule(dur, () => {
+      if (L < 2) return; const inn = v => { const p = cellOf(v), dc = p.c - q.c, dr = p.r - q.r; return ring ? Math.max(Math.abs(dc), Math.abs(dr)) <= 1 : dc * d[0] + dr * d[1] === 0 && Math.abs(dc * d[1] + dr * d[0]) <= 1; };
+      const out = v => { const p = cellOf(v), dc = p.c - q.c, dr = p.r - q.r, f = dc * d[0] + dr * d[1]; return ring ? Math.max(Math.abs(dc), Math.abs(dr)) <= 2 : f === 1 && Math.abs(dc * d[1] + dr * d[0]) <= 1; };
+      sfx.boom(); shake = Math.max(shake, 6); for (const [x, y, e] of spots) egisLight(x, y, e, .9);
+      for (const v of units) { if (!v.alive || v.ingr || v.diveT > 0 || v.moltT > 0) continue; if (v.team !== u.team) { if (out(v)) { damage(v, 60 * k, u, 'big'); burstAt(v.gx, v.gy, .5, '#ffd24a', 12, { glow: true, spd: 2 }); } } else if (inn(v)) egisHeal(v, 60 * k); }
+    });
   });
 }
 /* GLACIUS (rey pingüino, padre de Mory). Básico = obús al rival más lejano a tiro (la mitad a las casillas de al lado).
@@ -7267,7 +7327,7 @@ function fixBurns(dt) {
     if (!v.alive) { v.burn = null; continue; }
     if (RND() < dt * 14) burstAt(v.gx + rand(-.15, .15), v.gy, rand(.2, .7), pick(['#ff8a2a', '#ffcf3a', '#5a8cff']), 1, { spd: .3, up: 1.2, g: -2, life: .45, glow: true });
     b.t -= dt; b.tick -= dt;
-    if (b.tick <= 1e-6) { b.tick += .5; damage(v, b.dmg, b.src); }
+    if (b.tick <= 1e-6) { b.tick += .5; damage(v, b.dmg, b.src, '', true); }
     if (b.t > 1e-6) continue;
     v.burn = null;
     if (b.boom) {   // explosión del súper: al rival y a los que estén justo a su izquierda o derecha
@@ -7409,8 +7469,9 @@ function rixArrive(u) {
   }
   setOcc(u, u.c, u.r);
 }
-function damage(t, amt, source, kind = '') {
+function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del cielo o ya está en el suelo (los escudos de Egis no lo paran)
   if (!t.alive) return;
+  if (!sky && (kind === '' || kind === 'bat') && source && source.team !== t.team && sim.walls && egisBlocks(t, source)) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }
   if (t.diveT > 0 || t.moltT > 0) return;   // Sise mudando / Batisko sumergido en su lago: no le llega nada
   if (source && source.saltB > sim.t && kind !== 'big') amt *= 1.1;   // sal de Feirón: +10 % de daño de los básicos
@@ -7463,11 +7524,11 @@ function combatStep(dt) {
     if (z.kind === 'goo') {
       z.t += dt;
       for (const v of units) if (v.alive && v.team !== z.team && z.tiles.some(q => q.c === v.c && q.r === v.r)) v.goo = .06;
-      if (z.dmg) { z.tick -= dt; if (z.tick <= 0) { z.tick += .75; for (const v of units) if (v.alive && v.team !== z.team && z.tiles.some(q => q.c === v.c && q.r === v.r)) damage(v, z.dmg, z.src); } }
+      if (z.dmg) { z.tick -= dt; if (z.tick <= 0) { z.tick += .75; for (const v of units) if (v.alive && v.team !== z.team && z.tiles.some(q => q.c === v.c && q.r === v.r)) damage(v, z.dmg, z.src, '', true); } }
       continue;
     }
     z.t += dt; z.tick -= dt;
-    if (z.tick <= 0) { z.tick += z.every ?? .5; for (const v of units) if (v.alive && v.team !== z.team && Math.hypot(v.gx - z.gx, v.gy - z.gy) <= z.rad + .05) damage(v, z.dmg, z.src); }
+    if (z.tick <= 0) { z.tick += z.every ?? .5; for (const v of units) if (v.alive && v.team !== z.team && Math.hypot(v.gx - z.gx, v.gy - z.gy) <= z.rad + .05) damage(v, z.dmg, z.src, '', true); }
   }
   sim.zones = sim.zones.filter(z => z.t < z.dur);
   if (NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round && (sim.t >= (NET.hostRes.t || 0) || !units.some(u => u.team === 'p' && u.alive) || !units.some(u => u.team === 'e' && u.alive))) return endRound(NET.hostRes.w);   // online: manda el anfitrión; el invitado adopta SU resultado de la ronda (el combate puede diferir un pelín entre dispositivos)

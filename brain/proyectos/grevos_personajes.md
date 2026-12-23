@@ -317,3 +317,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Básico «Obús real»: al rival más lejano a tiro; la mitad a las casillas de al lado. Pasiva «Golpe de gracia»: +30 % a ralentizados/congelados.
 - Súper «Decreto helado»: iceberg 2×2, ×2,5 (★2 ×3,25), ralentiza 2 s; ★3 congela 1 s + suelo helado 3 s.
 - Maestría «El frío lo pongo yo» (se consigue como las demás, sin reto especial). Torneo (★2): 52,0 % equipos.
+
+## Egis (Los celestiales, 1.º de 3; color del trío #ffd86b, opuesto a Los Condenados)
+- Guardián de armadura blanca y dorada. Coste 4, vida 1050, atk 62, pegado (4 direcciones), recarga 1 s, ms 0,65, súper con 5 ataques. Modelo Drive 1clTgjR4360DLimAtAlGoBTh4im9yjxG6.
+- Básico «Puño de luz»: estallido en la casilla de detrás del rival (28 a un rival, cura 25 a un aliado).
+- Súper «Muralla sagrada»: 3 escudos delante 2,5 s; paran básicos (lejos y cerca), no los súpers ni lo que cae del cielo/suelo. ★2 estallan: 60 daño / 60 cura. ★3 cuadrado de 1 casilla alrededor, 3,5 s. Código: `egisBlocks` (dentro de `damage`).
+- Maestría «Ángel de la guarda». Torneo (★2): 48,7 % equipos, 88,9 % duelos.
+- Modelo en piezas rígidas (`tools/blender/piezas.py` + `egis_rig.py`): sirve para cualquier armadura/robot que necesite mover brazos sin estirarse. Efectos: `egis_fx.py`.

@@ -78,6 +78,7 @@ Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarl
 
 - **Báltor (5)** — Segunda fila, en el centro, con Caros o un tanque delante: su calavera llega a 2 casillas y deja brasas. Guarda la Puerta del infierno para cuando los rivales se amontonen. A ★2, cuando baja del 40 % suelta a sus 4 esqueletos, que protegen el trono; a ★3 cada aliado caído lo hace más fuerte. Para frenarlo, atácalo desde lejos y sepárate: es lentísimo y no persigue a nadie.
 - **Cerbi (2)** — Delante, en el centro: es rápido y barato, ideal para abrir el combate y forzar el súper rival. Sus cabezas laterales muerden las diagonales, así que rinde más con rivales juntos delante. Su súper salta al rival con más vida y quema a 3 rivales; combina con las brasas de Báltor y el fuego de Caros. A ★3 los quemados reciben +15 % de daño de todo tu equipo. Punto débil: rivales a distancia y jefes con mucha vida.
+- **Egis (4)** — Delante, en el centro, con dos aliados justo a su izquierda y a su derecha: la muralla cubre las tres casillas y todo lo que haya detrás. Su puñetazo rinde más si hay otro rival (o un aliado tuyo) justo detrás del que golpea. A ★3 pega a los tuyos a él: el cuadrado los tapa a todos. Para frenarlo, atácalo por los lados o por detrás, o guarda los súpers: atraviesan los escudos.
 
 ## Qué hace ahora la IA del bot
 - **Al comprar**:
