@@ -24,11 +24,11 @@ addEventListener('error', function (e) { window.__log.push('ERR ' + (e.message |
 addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' + (e.reason && e.reason.message || e.reason)); });
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261223v"><\/script>')}catch(e){}</script>
-<script src="js/i18n.js?v=20261223v"></script>
+<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261223w"><\/script>')}catch(e){}</script>
+<script src="js/i18n.js?v=20261223w"></script>
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261223v">
+<link rel="stylesheet" href="css/style.css?v=20261223w">
 </head>
 <body>
 <div id="loading">
@@ -112,12 +112,12 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   <button class="homemis o" id="homeMis" aria-label="Misiones">📜<small>Misiones</small></button>
   <button class="homemis hleague o" id="homeLeague" aria-label="Ligas">🥉<small>Bronce</small></button>
   <button class="homemis hmenu o" id="homeMenu" aria-label="Menú">☰</button>
+  <button class="homemis hpass o" id="homePass" aria-label="Pase de temporada">🎟️<small>Pase</small></button>
   <div class="wrap">
     <div class="htop"><h1 class="logo o logo-img"><img src="assets/logo_grevos.webp" alt="GREVOS"></h1></div>
     <div class="hspace"></div>
     <div class="menu">
       <div class="fightrow">
-        <button class="modesbtn passbtn" id="homePass" aria-label="Pase de temporada"><span>🎟️</span><small class="o">Pase</small></button>
         <button class="fightbtn" id="goBattle" aria-label="Luchar"><img src="assets/luchar.webp" alt="Luchar"></button>
         <button class="modesbtn" id="goModes" aria-label="Modos de juego"></button>
       </div>
@@ -326,8 +326,8 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261223v"></script>
-<script defer src="js/historia_prof.js?v=20261223v"></script>
-<script defer src="js/historia.js?v=20261223v"></script>
+<script type="module" src="js/game.js?v=20261223w"></script>
+<script defer src="js/historia_prof.js?v=20261223w"></script>
+<script defer src="js/historia.js?v=20261223w"></script>
 </body>
 </html>

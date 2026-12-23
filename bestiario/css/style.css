@@ -1105,9 +1105,9 @@ body.watching #panel{display:none}
 .dftab{width:100%;border-collapse:collapse;font-size:14px}.dftab th,.dftab td{padding:4px;border-bottom:1px solid rgba(255,255,255,.15)}
 .dfcoin{width:20px;vertical-align:middle}
 /* inicio: pase y liga debajo de misiones */
-.homemis.hpass{top:calc(env(safe-area-inset-top) + 132px);background:linear-gradient(#ffcf4a,#e08a12)}
+.homemis.hpass{background:linear-gradient(#ffcf4a,#e08a12)}
 .homemis.hleague{top:calc(env(safe-area-inset-top) + 196px);background:linear-gradient(#5ec8ff,#2d6fd6)}
-@media (min-aspect-ratio: 3/4){#home .homemis.hpass{top:calc(env(safe-area-inset-top) + 8px + min(54px,7.5vh) + 70px)}#home .homemis.hleague{top:calc(env(safe-area-inset-top) + 8px + min(54px,7.5vh) + 134px)}}
+@media (min-aspect-ratio: 3/4){#home .homemis.hleague{top:calc(env(safe-area-inset-top) + 8px + min(54px,7.5vh) + 134px)}}
 /* marcos especiales (valen con cualquier foto) */
 .afr-sp{border-radius:26%;overflow:hidden;border:3px solid var(--ink);box-sizing:border-box;background:#222}
 .afr-sp>.ava{position:absolute;inset:11%;width:auto;height:auto;border:2px solid var(--ink);border-radius:20%}
@@ -1492,11 +1492,6 @@ body.watching #panel{display:none}
 .kswap{position:absolute;left:5px;bottom:clamp(11px,1.9vh,17px);z-index:2;padding:2px 9px;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(#8ee65a,#3fae4a);color:#fff;font:inherit;font-size:14px;line-height:1.1;cursor:pointer}.kswap:disabled{filter:grayscale(1) brightness(.75);cursor:default}
 
 /* pase a la izquierda de Luchar y modo a la derecha */
-.fightrow .fightbtn{width:min(58vw,300px)}
-.passbtn{position:relative;background:linear-gradient(#ffcf4a,#e08a12);box-shadow:0 5px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.35)}
-.passbtn small{font-size:min(3.6vw,14px)}
-.passbtn.badge::after{content:'!';position:absolute;top:-9px;right:-7px;width:22px;height:22px;border-radius:50%;background:#e8283c;border:2px solid #fff;font:400 15px/18px 'Lilita One',system-ui;text-align:center}
-@media (min-aspect-ratio:3/4){.fightrow .fightbtn{width:min(58vw,300px,34vh)}}
 /* botón «i» y su recuadro gris */
 .itip,.setrow .stxt>b:not(:has(+.fix))::after{content:'i';display:inline-grid;place-items:center;width:22px;height:22px;padding:0;margin:0 0 0 5px;vertical-align:middle;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(#a9b0cc,#6f7796);color:#fff;font:400 14px/1 'Lilita One',system-ui;-webkit-text-stroke:0;text-shadow:none;cursor:pointer;flex:none}
 .itip{position:relative}.itip::before{content:'';position:absolute;inset:-9px}
@@ -1553,3 +1548,6 @@ body.watching #panel{display:none}
 .afr-tjuguetes>.ava{inset:24.9% 21.0% 19.1% 19.8%;border-radius:8%}.afr-tjuguetes .afr-im{background-image:url(../assets/marcos/trio_juguetes.webp?v=2)}.afr-tjuguetes .afr-eng{display:none}
 .afr-m-k-musica>.ava{inset:22.5% 17.3% 16.2% 16.6%;border-radius:8%}.afr-m-k-musica .afr-im{background-image:url(../assets/marcos2/k-musica.webp?v=2)}
 .rw-marco{width:min(58vw,240px);aspect-ratio:1}
+/* pase: pequeño, justo debajo del botón de menú (☰) y con su mismo ancho */
+.homemis.hpass{top:calc(env(safe-area-inset-top) + 160px);right:18px;width:52px}
+@media (min-aspect-ratio:3/4){#home .homemis.hpass{top:calc(env(safe-area-inset-top) + 70px + min(88px,11vh));right:calc((100vw - var(--col)) / 2 + 18px)}}
