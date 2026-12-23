@@ -18,6 +18,6 @@
 - Laboratorio: que una colección completa no sirva para farmear monedas (ideas dadas el 2026-12-23, esperando que elija).
 - Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario) y un emoji para el Olimpo.
 - **Los celestiales:** Egis hecho (23-12). Faltan los otros 2 personajes y la maestría de trío.
-- **Los juegos:** Syle hecho (23-12), Treason en camino. Falta el 3.º y la maestría de trío.
-- **Treason** (personaje nuevo, trío «Los juegos» con Syle): mago de las cartas con chistera, ojos verde y amarillo. Modelo Drive 1Yyb6yVpE4QfGwFvOQKEsUNic8U-gMOfz (sin esqueleto; reducir con `retexturar.py`). Falta que el usuario apruebe cómo pelea.
+- **Los juegos:** Syle y Treason hechos (23-12). Falta el 3.º y la maestría de trío.
 - Título de la maestría de diamante de Syle: provisional «El rey nunca cae»; el usuario tiene que elegir.
+- **Maestrías de diamante parejas (23-12):** medido con 330 combates (partidas aprox. para sacarlas: Sise 13, Báltor 29… Ogul 6.500, Bolab y Peipo casi imposibles). Propuesta enviada para que todas ronden 250 partidas; falta el sí del usuario.

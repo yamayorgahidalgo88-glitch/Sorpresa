@@ -1,4 +1,4 @@
-// MAESTRÍAS DE DIAMANTE: una por personaje. [título, misión, meta]. Meta 'set:…' = lista de personajes distintos. Solo cuentan en Clasificatoria.
+// MAESTRÍAS DE DIAMANTE: una por personaje. [título, misión, meta]. Meta 'set:…' = lista de personajes distintos (4.º dato: cuántos hacen falta; sin él, todos). Solo cuentan en Clasificatoria.
 export const DIA = {
   tanko: ['Hielo a domicilio', 'Congela a 500 rivales', 500],
   denton: ['Picoteo entre horas', 'Da 2.500 mordiscos', 2500],
@@ -18,7 +18,7 @@ export const DIA = {
   gloop: ['Te vienes conmigo', 'Abduce 200 veces', 200],
   sise: ['Pájaro de buen agüero', 'Cura 15.000 de vida con la pluma blanca', 15000],
   eiv: ['Aparcamiento prohibido', 'Elimina a 200 rivales con el súper', 200],
-  sevora: ['Me lo sé todo', 'Copia el súper de todos los personajes del juego', 'set:copia'],
+  sevora: ['Me lo sé todo', 'Copia el súper de 30 personajes distintos', 'set:copia', 30],
   bolab: ['Pleno', 'Embiste a 3 rivales a la vez con el placaje 100 veces', 100],
   mauna: ['Extinción masiva', 'Haz que 300 rocas golpeen a 3 rivales de una tirada', 300],
   clomny: ['Martillo pilón', 'Acierta 300 martillos de diamante', 300],
@@ -27,9 +27,9 @@ export const DIA = {
   jaspe: ['Piedra, papel y tortazo', 'Aturde a 3 rivales o más con un solo súper 100 veces', 100],
   barny: ['Mala noche', 'Toca a 1.000 personajes con tus murciélagos', 1000],
   batisko: ['Se ha roto una tubería', 'Crea 500 lagos', 500],
-  orion: ['Lluvia de estrellas', 'Acierta 500.000 rocas', 500000],
+  orion: ['Lluvia de estrellas', 'Acierta 250.000 rocas', 250000],
   umbra: ['Fiesta de pijamas', 'Saca 1.000 sombras al campo', 1000],
-  glop: ['Menú 5 estrellas', 'Resucita a todos los personajes del juego', 'set:todos'],
+  glop: ['Menú 5 estrellas', 'Resucita a 30 personajes distintos', 'set:todos', 30],
   peipo: ['Ración para cuatro', 'Dale a 4 rivales con el mismo postre 100 veces', 100],
   feiron: ['Al dente', 'Recoge 500 ingredientes con tu equipo', 500],
   willson: ['Invita la casa', 'Sirve 500 cafés', 500],
@@ -45,6 +45,7 @@ export const DIA = {
   yuki: ['Día sin cole', 'Dale a 4 rivales o más con la misma ventisca 100 veces', 100],
   cryo: ['Pista de hielo', 'Dale a 3 rivales o más con la misma tormenta 150 veces', 150],
   glacius: ['Bajo cero presión', 'Aplasta a 3 rivales o más con el mismo iceberg 100 veces', 100],
-  egis: ['Todos detrás de mí', 'Protege a 3 aliados o más con la misma muralla 40 veces', 40],
+  egis: ['Todos detrás de mí', 'Protege a 3 aliados o más con la misma muralla 100 veces', 100],
   syle: ['El rey nunca cae', 'Gana 500 rondas después de usar el Enroque', 500],
+  treason: ['La banca siempre gana', 'Acierta 5.000 cartas doradas', 5000],
 };

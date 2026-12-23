@@ -1516,3 +1516,7 @@ body.watching #panel{display:none}
 .diabar b{position:absolute;inset:0;display:grid;place-items:center;font-weight:400;font-size:13px}
 .r-diamante{color:#8fefff}.mrbig-medal{display:grid;place-items:center;font-size:64px}
 #cbPrize{width:100%;font-size:21px;margin:8px 0;animation:fpulse 1.7s ease-in-out infinite}#endPack .btn.gold{font-size:17px;margin-top:6px}#clTabs button{position:relative}#clTabs button.badge::after{content:'!';position:absolute;top:-8px;right:-4px;width:20px;height:20px;border-radius:50%;background:#e8283c;border:2px solid #fff;color:#fff;font:400 14px/16px 'Lilita One',system-ui;text-align:center}
+/* Fix: una barra por color de cohete */
+.diabar3{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:2px 6px;text-align:center}
+.diabar3 small{font-size:12px;opacity:.9}
+.diabar.azul i{background:linear-gradient(#7cc8ff,#2f7de1)}.diabar.rojo i{background:linear-gradient(#ff8d7c,#e0322b)}.diabar.morado i{background:linear-gradient(#d59bff,#8a3fe0)}

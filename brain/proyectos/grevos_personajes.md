@@ -259,7 +259,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Dollix (coste 2) — Circuito Prime
 - Vida 520 · «Puño de muelle» 40, alcance 2 en vertical/horizontal, recarga 1 s · súper cada 5 básicos.
-- Súper «Hilos de marioneta»: controla 2 s (★2+: 2,5 s; jefe: la mitad) al rival que golpea; ataca a su aliado más cercano a tiro (★3: +25 % de daño).
+- Súper «Hilos de marioneta»: los hilos dan y se sueltan; controla 2 s a cualquier ★ (jefe: la mitad) al rival que golpea; ataca a su aliado más cercano a tiro (★3: +25 % de daño).
 - Pasiva ★2 «Juguete roto»: al caer aturde 1 s a los rivales pegados (distancia 1).
 - Torneo: 51,3 % en equipos (equilibrada, se queda en coste 2). Maestría «Juguete roto»; maestría de trío «Error 404: piedad no encontrada».
 - Notas: clave 'dollix'. Modelo dollix_anim.glb (tools/blender/dollix_rig.py + dollix_anim.py; fuente Drive 1NPh-sf1N28k2fnrt0GKRUP-298TOhRws). Campos puppetT/puppetBy/spring.
@@ -331,3 +331,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper «Jaque mate»: corona al rival con más vida y a los 2 s cae un rey: ×4 y aturde 1 s a los de al lado; si lo elimina, +50 % de carga. ★3: ×5, 69 a los de al lado, 1,5 s.
 - Pasiva «Enroque» (★2, `syleCastle`): una vez por ronda, bajo el 30 % de vida, cambia de sitio con el aliado con más vida y gana un 25 % de escudo.
 - Torneo: 54,0 % equipos, 23,9 % duelos. Código: `syleMove`, `syleMate`. Modelo: `syle_rig.py`, `syle_anim.py`; fichas: `syle_fx.py`.
+
+## Treason (Los juegos, 2.º de 3)
+- Mago tramposo de las cartas (chistera, ojos verde y amarillo). Coste 4, vida 680, atk 46, alcance 3, recarga 1,1 s, súper con 6 ataques (★2: 5). SIN pasiva (decisión del usuario). Modelo Drive 1Yyb6yVpE4QfGwFvOQKEsUNic8U-gMOfz.
+- Básico «Baraja»: 3 cartas en abanico (frente y dos lados), rojas y negras por turnos: negra 55; roja 37 y cura 25 al aliado con menos vida.
+- Súper «Mano ganadora»: cartas doradas en 8 direcciones, alcance infinito, no atraviesan: 110 al rival o 50 de cura al aliado. ★3: dos manos.
+- Torneo: 52,7 % equipos, 30,9 % duelos. Maestría «Carta marcada»; diamante «La banca siempre gana». Código: `treasonFan`, `treasonGold`. Cartas: `treason_fx.py`.

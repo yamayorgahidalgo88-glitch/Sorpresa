@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223p';
-import { DIA } from './diamante.js?v=20261223p';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223p';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223p';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223q';
+import { DIA } from './diamante.js?v=20261223q';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223q';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223q';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -196,6 +196,11 @@ const CHARS = {
     abilName: 'Tormenta de hielo', desc: 'Súper (se carga con 6 ataques): vacía los depósitos de las dos metralletas en una tormenta de hielo por toda la fila o columna hacia el rival (hasta 5 casillas): daño ×3 a todos los rivales en línea y los ralentiza 2 s. A ★2 el daño es ×3,75. A ★3 además los congela 0,7 s.',
     lv: ['Desbloquea el súper: Tormenta de hielo (daño ×3 en línea y ralentiza 2 s).', 'La tormenta pega ×3,75.', 'La tormenta congela 0,7 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  treason: { name: 'Treason', cost: 4, role: 'Mago tramposo', color: '#c9a227', hp: 680, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 6, charge2: 5,
+    atkName: 'Baraja', atkDesc: 'lanza 3 cartas en abanico (al frente y a los dos lados), alternando rojas y negras. Las negras hacen 55 de daño. Las rojas hacen 37 y, si dan, curan 25 de vida al aliado con menos vida. Recarga 1,1 s.',
+    abilName: 'Mano ganadora', desc: 'Súper (se carga con 6 ataques): lanza cartas doradas en las 8 direcciones (arriba, abajo, a los lados y en las 4 diagonales), con alcance infinito. Cada carta se para en el primero que toca: a un rival le hace el doble de daño (110) y a un aliado le cura el doble (50). A ★2 se carga con 5 ataques. A ★3 lanza una segunda mano de 8 cartas.',
+    lv: ['Desbloquea el súper: Mano ganadora (8 cartas doradas con alcance infinito).', 'Mano ganadora se carga con 5 ataques.', 'Lanza una segunda mano de 8 cartas doradas.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   syle: { name: 'Syle', cost: 3, role: 'Maestro de ajedrez', color: '#a78bfa', hp: 620, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.7, abil: 'super', charge: 6,
     atkName: 'Jugada', atkDesc: 'mueve una ficha distinta en cada ataque, siempre en este orden. Peón: 46 de daño al rival. Alfil: 37 al rival y a los que estén en sus diagonales. Torre: 41 a todos los de la línea recta. Caballo: 46 al rival y salta en L a otro. Recarga 1,1 s.',
     abilName: 'Jaque mate', desc: 'Súper (se carga con 6 jugadas): marca con una corona al rival con más vida. A los 2 s le cae encima un rey gigante: 184 de daño y aturde 1 s a los que tenga al lado. Si lo elimina, Syle recupera media carga del súper. A ★2, Enroque: una vez por ronda, si baja del 30 % de vida, se cambia de sitio con el aliado que más vida tenga y gana un escudo del 25 % de su vida. A ★3 el rey hace 230 de daño, 69 a los de al lado, y los aturde 1,5 s.',
@@ -218,8 +223,8 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   dollix: { name: 'Dollix', cost: 2, role: 'Muñeca robot', color: '#ff3fa4', hp: 520, atk: 40, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 5,
     atkName: 'Puño de muelle', atkDesc: 'su brazo sale disparado con un muelle contra un rival hasta 2 casillas en vertical u horizontal: 40 de daño. Recarga 1 s.',
-    abilName: 'Hilos de marioneta', desc: 'Súper (se carga con 5 básicos): ata con hilos al rival al que está atacando y lo controla 2 s: ese rival golpea a sus propios aliados que tenga a tiro (si no tiene ninguno, se queda quieto). Al jefe solo lo controla la mitad de tiempo. Habilidad «Juguete roto» (desde ★2): al caer, su cabeza estalla en chispas y aturde 1 s a los rivales pegados a ella.',
-    lv: ['Desbloquea el súper: Hilos de marioneta.', '«Juguete roto»: al caer aturde 1 s a los rivales pegados. El control dura 2,5 s.', 'Los golpes del rival controlado a sus aliados hacen un 25 % más.'],
+    abilName: 'Hilos de marioneta', desc: 'Súper (se carga con 5 básicos): lanza sus hilos al rival al que está atacando; al darle se sueltan y lo controla 2 s: ese rival golpea a sus propios aliados que tenga a tiro (si no tiene ninguno, se queda quieto). Al jefe solo lo controla la mitad de tiempo. Habilidad «Juguete roto» (desde ★2): al caer, su cabeza estalla en chispas y aturde 1 s a los rivales pegados a ella.',
+    lv: ['Desbloquea el súper: Hilos de marioneta.', '«Juguete roto»: al caer aturde 1 s a los rivales pegados.', 'Los golpes del rival controlado a sus aliados hacen un 25 % más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   maxer: { name: 'Maxer 2.0', cost: 3, role: 'Piloto robot', color: '#22b8d8', hp: 620, atk: 55, range: 3, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
     atkName: 'Disco de rueda', atkDesc: 'lanza uno de los discos de sus brazos con un barrido horizontal al rival a tiro más cercano (hasta 3 casillas, en vertical u horizontal): 55 de daño. Recarga 1 s.',
@@ -278,7 +283,7 @@ const TRIOS = [
   ['Los Condenados', '#b8323a', ['caros', 'baltor', 'cerbi']],
   ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
   ['Los celestiales', '#ffd86b', ['egis']],
-  ['Los juegos', '#a78bfa', ['syle']],
+  ['Los juegos', '#a78bfa', ['syle', 'treason']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -287,7 +292,7 @@ const TRIO_BG = { 'El Gran Circo': 'circo', 'Los del Último Minuto': 'estadio',
 // dónde está el suelo en cada foto (f: 0 arriba, 1 abajo) y cuánto se amplía (z): así el personaje parece estar de pie en él
 const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25] };
 function placeBg(bg) {   // coloca la foto para que el suelo quede justo donde pisa el personaje (82 % del alto del visor)
-  const v = $('#viewer'); if (!bg) { v.style.backgroundImage = ''; return; }
+  const v = $('#viewer'); if (!bg) { v.style.backgroundImage = v.style.backgroundColor = ''; return; }
   const h = v.clientHeight; if (!h) return requestAnimationFrame(() => placeBg(bg));
   const [f, z] = BG_POS[bg] || [.85, 1.25], col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
   v.style.backgroundColor = col; v.style.backgroundImage = `linear-gradient(to bottom, transparent 75%, ${col}), url(${u})`;
@@ -1247,7 +1252,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -1268,9 +1273,9 @@ addEventListener('scroll', () => document.querySelectorAll('.itpop').forEach(x =
 /* ---------- MAESTRÍAS DE DIAMANTE (datos en js/diamante.js): PROG.dia[t] = número o lista de personajes; PROG.diaGot = conseguidas. Id del título: «dia:tipo». Solo cuentan en Clasificatoria ---------- */
 const diaOf = id => { const [a, t] = String(id || '').split(':'); return a === 'dia' && DIA[t] ? t : null; };
 const diaSet = k => TYPES.filter(x => CHARS[x].cost > 0 && (k === 'set:todos' || (x !== 'sevora' && (CHARS[x].abil === 'super' || COPY_START[x]))));
-const diaGoal = t => typeof DIA[t][2] === 'number' ? DIA[t][2] : diaSet(DIA[t][2]).length;
+const diaGoal = t => typeof DIA[t][2] === 'number' ? DIA[t][2] : Math.min(DIA[t][3] || 1e9, diaSet(DIA[t][2]).length);
 const diaHas = t => (PROG.diaGot || []).includes(t);
-const diaNow = t => { const v = (PROG.dia || {})[t]; return diaHas(t) ? diaGoal(t) : !v ? 0 : t === 'fix' ? Object.values(v).reduce((a, n) => a + Math.min(500, n), 0) : Array.isArray(v) ? v.length : Math.min(diaGoal(t), v); };
+const diaNow = t => { const v = (PROG.dia || {})[t]; return diaHas(t) ? diaGoal(t) : !v ? 0 : t === 'fix' ? Object.values(v).reduce((a, n) => a + Math.min(500, n), 0) : Array.isArray(v) ? Math.min(diaGoal(t), v.length) : Math.min(diaGoal(t), v); };
 const diaOk = t => !!DIA[t] && diaHas(t);   // también en las cuentas de desarrollo hay que ganársela
 // suma n a la misión del personaje t si u es tuyo. who = personaje (misiones de lista) o color del cohete (Fix). No toca la partida: solo cuenta
 function dia(u, t, n = 1, who = null) {
@@ -2519,7 +2524,7 @@ function diaPanel(t) {   // debajo de «Maestría»: misión de diamante con su 
   const D = DIA[t]; if (!D) return '';
   const own = owns(t), g = diaGoal(t), n = diaNow(t), ok = diaOk(t), on = myProfile().mastery === 'dia:' + t, f = x => x.toLocaleString('es');
   return `<div class="diabox${ok ? ' ok' : ''}${own ? '' : ' no'}"><div class="diah o">💎 Maestría de diamante ${iTip('Solo cuenta en Clasificatoria y cuando ya tienes el personaje.')}${ok ? (on ? '<small>✓ En uso</small>' : '<button class="btn green" id="diaUse">Usar</button>') : own ? '' : '<small>🔒</small>'}</div>
-    <b class="dian o">«${D[0]}»</b><p>${D[1]}</p><div class="diabar"><i style="width:${Math.min(100, 100 * n / g)}%"></i><b class="o">${f(n)} / ${f(g)}</b></div></div>`;
+    <b class="dian o">«${D[0]}»</b><p>${D[1]}</p>${t === 'fix' ? '<div class="diabar3">' + [['azul', 'Azul'], ['rojo', 'Rojo'], ['morado', 'Morado']].map(([k, nm]) => { const v = ok ? 500 : Math.min(500, ((PROG.dia || {}).fix || {})[k] || 0); return `<div class="diabar ${k}"><i style="width:${v / 5}%"></i><b class="o">${v} / 500</b></div><small>${nm}</small>`; }).join('') + '</div>' : `<div class="diabar"><i style="width:${Math.min(100, 100 * n / g)}%"></i><b class="o">${f(n)} / ${f(g)}</b></div>`}</div>`;
 }
 function openDetail(t, fromDecks = false) {
   const ch = CHARS[t], lvl = (COLLECTION[t] || { level: 1 }).level, m = cardMult(lvl);
@@ -5257,6 +5262,7 @@ function attack(u, t) {
   if (u.type === 'yuki') return yukiStars(u, t);
   if (u.type === 'cryo') return cryoBurst(u, t);
   if (u.type === 'glacius') return glaciusShell(u, t);
+  if (u.type === 'treason') return treasonFan(u, t);
   if (u.type === 'syle') return syleMove(u, t);
   if (u.type === 'egis') return egisPunch(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
@@ -5326,6 +5332,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'yuki') return yukiBlizzard(u, L, A);
   if (T === 'cryo') return cryoStorm(u, t, L, A);
   if (T === 'glacius') return glaciusDecree(u, L, A);
+  if (T === 'treason') return treasonGold(u, L, A);
   if (T === 'syle') return syleMate(u, L, A);
   if (T === 'egis') return egisWall(u, t, L, A);
   if (T === 'baltor') return baltorGate(u, L, A);
@@ -5497,7 +5504,8 @@ function umbraShadows(u) {
     if (!free.length) for (let r = 0; r < ROWS; r++) if (isZone(u.team, r)) for (let c = 0; c < COLS; c++) if (!occ.has(key(c, r))) free.push({ c, r });
     if (!free.length) break;
     const s = pick(free), d = createUnit(sniper ? 'sombraT' : 'sombra', u.team, s.c, s.r, 1);
-    dia(u, 'umbra'); d.summon = true; d.usrc = u; d.lbl.st.style.display = 'none';   // sin estrellas encima d.maxHp = d.hp = Math.round(d.def.hp * kHp); d.atk = Math.round(d.def.atk * kAtk); d.cd = rand(.3, .8); setOcc(d, s.c, s.r);
+    dia(u, 'umbra'); d.summon = true; d.usrc = u; d.lbl.st.style.display = 'none';   // sin estrellas encima
+    d.maxHp = d.hp = Math.round(d.def.hp * kHp); d.atk = Math.round(d.def.atk * kAtk); d.cd = rand(.3, .8); setOcc(d, s.c, s.r);
     vfx({ kind: 'portal', gx: d.gx, gy: d.gy, color: '150,150,170', dur: .8, s: .7 }); burstAt(d.gx, d.gy, .4, '#8d8d9e', 16, { spd: 2, up: 1.8 });
   }
 }
@@ -6332,8 +6340,9 @@ function dollixPunch(u, t) {
 }
 function dollixSuper(u, t, L) {
   if (!t || !t.alive) t = nearestEnemy(u); if (!t) return;
-  const d = (L >= 2 ? 2.5 : 2) * (t.boss ? .5 : 1);
-  t.puppetT = d; t.puppetBy = u; if (!t.summon) dia(u, 'dollix', 1, t.type); t.puppetK = L >= 3 ? 1.25 : 1; t.lock = null;
+  const d = 2 * (t.boss ? .5 : 1);
+  t.puppetT = d; t.puppetS = .42;   // puppetS: lo que se ven los hilos; al dar se sueltan y el control sigue
+  t.puppetBy = u; if (!t.summon) dia(u, 'dollix', 1, t.type); t.puppetK = L >= 3 ? 1.25 : 1; t.lock = null;
   floatText(t, '¡Títere!', 'sup'); burstAt(t.gx, t.gy, .9, '#ff7ac8', 16, { glow: true, spd: 1.2, up: 1.6 });
 }
 // el rival controlado: si tiene a un aliado suyo a tiro, le pega (golpe directo con su daño básico); si no, se queda quieto
@@ -6367,8 +6376,8 @@ function drawDollix(time) {
       else { fx.fillStyle = '#3a1630'; fx.beginPath(); fx.arc(X, Y, 7, 0, Math.PI * 2); fx.fill(); fx.strokeStyle = '#ff3fa4'; fx.lineWidth = 2; fx.stroke(); }
       u.spring.life -= 1 / 60;
     }
-    if (u.puppetT > 0 && u.alive && u.puppetBy && u.puppetBy.alive) {
-      const b = u.puppetBy, x0 = b.sx, y0 = b.top + (b.sy - b.top) * .45, x1 = u.sx, y1 = u.top;
+    if (u.puppetT > 0 && u.alive && u.puppetS > 0 && u.puppetBy && u.puppetBy.alive) {
+      u.puppetS -= 1 / 60; const go = Math.min(1, (.42 - u.puppetS) / .2), b = u.puppetBy, x0 = b.sx, y0 = b.top + (b.sy - b.top) * .45, x1 = x0 + (u.sx - x0) * go, y1 = y0 + (u.top - y0) * go; fx.globalAlpha = Math.max(0, Math.min(1, u.puppetS / .16));
       const path = i => { fx.beginPath(); fx.moveTo(x0 + i * 6, y0); fx.quadraticCurveTo((x0 + x1) / 2 + i * 10, Math.min(y0, y1) - 30 + Math.sin(time * 6 + i) * 6, x1 + i * 8, y1 + 4); };
       if ((unitSkin(b) || {}).hilos === 'regaliz') {   // skin Dollix Helado: tirabuzones de regaliz rojo (borde oscuro, cuerpo rojo y vetas claras en diagonal que giran)
         fx.lineCap = 'round';
@@ -6380,10 +6389,10 @@ function drawDollix(time) {
         }
         fx.setLineDash([]); fx.lineDashOffset = 0; fx.lineCap = 'butt';
       } else {
-        fx.globalAlpha = .85; fx.strokeStyle = '#ffd1ec'; fx.lineWidth = 1.4;
+        fx.globalAlpha *= .85; fx.strokeStyle = '#ffd1ec'; fx.lineWidth = 1.4;
         for (let i = -1; i <= 1; i++) { path(i); fx.stroke(); }
-        fx.globalAlpha = 1;
       }
+      fx.globalAlpha = 1;
     }
   }
 }
@@ -7075,6 +7084,52 @@ function egisWall(u, t, L, A) {
     });
   });
 }
+/* TREASON (mago de las cartas, «Los juegos»). Básico «Baraja»: 3 cartas en abanico, rojas (menos daño y curan al aliado con menos vida) y negras (más daño) por turnos.
+   Súper «Mano ganadora»: cartas doradas en 8 direcciones, alcance infinito, sin atravesar: ×2 de daño al rival o ×2 de cura al aliado que toquen. ★3: dos manos. Sin pasiva. */
+const TR_NEGRA = 1.2, TR_ROJA = .8, TR_CURA = .54;
+function treasonCard(n, a, b, dur, size = .42) {   // carta girando de a a b [x, y]; al llegar se deshace en brillos
+  const ry = Math.atan2(b[0] - a[0], a[1] - b[1]) + Math.PI, col = { roja: '#ff5a6a', negra: '#8f8bb8', oro: '#ffd86b' }[n]; let tr = 0;
+  fx3('fx_treason_' + n, { solid: true, dur: dur + .1, tick(p, m, k, dt) {
+    const q = Math.min(1, p.t / dur), x = a[0] + (b[0] - a[0]) * q, y = a[1] + (b[1] - a[1]) * q;
+    m.position.copy(W3(x, y, .5 + .1 * Math.sin(q * Math.PI))); m.rotation.set(-Math.PI / 2 + .55, ry, p.t * 22, 'YXZ'); m.scale.setScalar(size * Math.min(1, .5 + p.t * 8)); m.material.opacity = clamp((dur + .1 - p.t) / .1, 0, 1);
+    if (q < 1) for (tr += dt; tr > .03; tr -= .03) burstAt(x, y, .5, col, 1, { glow: true, spd: .15, up: .15, life: .28, size: n === 'oro' ? .09 : .06, g: 0 });
+  } });
+}
+function treasonHeal(u, v, n) { const h = Math.min(v.maxHp - v.hp, Math.round(n)); if (h <= 0) return; v.hp += h; floatText(v, '+' + h, 'heal'); burstAt(v.gx, v.gy, .5, '#9dffb0', 8, { glow: true, spd: .8, up: 2, g: -2 }); }
+function treasonFan(u, t) {
+  const n = u.trN || 0; u.trN = n + 1;
+  schedule(.22, () => {
+    if (!u.alive || !t.alive) return; const s = cellOf(u), q = cellOf(t), A0 = [s.c + .5, s.r + .5], dc0 = q.c - s.c, dr0 = q.r - s.r, vert = Math.abs(dr0) >= Math.abs(dc0), d = Math.sign(vert ? dr0 : dc0) || fwd(u);
+    sfx.whoosh ? sfx.whoosh() : sfx.shoot(); let first = true;
+    for (const sd of [0, -1, 1]) {   // centro, izquierda, derecha: cada carta se para en el primer rival de su fila de casillas
+      const roja = (n + (sd ? 1 : 0)) % 2 === 1, foes = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)); let hit = null, step = 3;
+      for (let i = 1; i <= 3 && !hit; i++) { const c = vert ? s.c + sd : s.c + d * i, r = vert ? s.r + d * i : s.r + sd; hit = foes.find(v => { const p = cellOf(v); return p.c === c && p.r === r; }) || null; if (hit) step = i; }
+      const B = hit ? [hit.gx, hit.gy] : vert ? [A0[0] + sd * 1.1, A0[1] + d * 3] : [A0[0] + d * 3, A0[1] + sd * 1.1], fly = .08 + step * .055;
+      treasonCard(roja ? 'roja' : 'negra', A0, B, fly);
+      if (hit) schedule(fly, () => {
+        if (!hit.alive) return; damage(hit, basicDmg(u) * (roja ? TR_ROJA : TR_NEGRA), u); sfx.hit(); burstAt(hit.gx, hit.gy, .5, roja ? '#ff5a6a' : '#8f8bb8', 8, { glow: true, spd: 1.5, up: .8 });
+        if (roja) { const w = units.filter(v => v.alive && v.team === u.team && !v.summon && !v.ingr && v.hp < v.maxHp).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp || a.seq - b.seq)[0]; if (w) treasonHeal(u, w, basicDmg(u) * TR_CURA); }
+      });
+      if (first) { first = false; charge(u); }
+    }
+  });
+}
+function treasonGold(u, L, A) {
+  const hand = k => schedule(.3 + k * .4, () => {
+    if (!u.alive) return; const s = cellOf(u), A0 = [s.c + .5, s.r + .5]; sfx.super(); vfx({ kind: 'flash', gx: A0[0], gy: A0[1], r: 1.1, color: '255,216,107', dur: .35 });
+    for (const [dc, dr] of [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]]) {
+      let i = 1, w = null; const fly = () => units.filter(v => v !== u && v.alive && !v.summon && !(v.diveT > 0 || v.moltT > 0));
+      const all = fly(); for (; ; i++) { const c = s.c + dc * i, r = s.r + dr * i; if (c < 0 || c >= COLS || r < 0 || r >= ROWS) break; w = all.find(v => { const p = cellOf(v); return p.c === c && p.r === r; }); if (w) break; }
+      const B = w ? [w.gx, w.gy] : [A0[0] + dc * (i - .4), A0[1] + dr * (i - .4)], dur = .1 + i * .05;
+      treasonCard('oro', A0, B, dur, .52); if (!w) continue;
+      schedule(dur, () => {
+        if (!w.alive) return; burstAt(w.gx, w.gy, .5, '#ffd86b', 12, { glow: true, spd: 1.8, up: 1.2 }); dia(u, 'treason');
+        if (w.team === u.team) treasonHeal(u, w, A * TR_CURA * 2); else { damage(w, A * TR_NEGRA * 2, u, 'big'); sfx.hit(); shake = Math.max(shake, 4); }
+      });
+    }
+  });
+  hand(0); if (L >= 3) hand(1);
+}
 /* SYLE (maestro de ajedrez, «Los juegos»). Básico «Jugada»: peón, alfil, torre y caballo por turnos. Súper «Jaque mate»: corona al rival con más vida y a los 2 s le cae un rey gigante.
    Pasiva «Enroque» (★2): una vez por ronda, bajo el 30 % de vida, cambia de sitio con el aliado con más vida y gana un escudo. */
 function sylePiece(n, a, b, dur, o = {}) {   // ficha que va de a a b [x, y]; hop = altura del salto; al llegar se queda un momento y desaparece
@@ -7120,7 +7175,7 @@ function syleMate(u, L, A) {
     v = top(); if (!v) return; floatText(v, '¡Jaque!', 'sup'); burstAt(v.gx, v.gy, 1.2, '#ffd86b', 14, { glow: true, spd: 1.2, up: 1 });
     fx3('fx_syle_corona', { solid: true, dur: 2, tick(p, m, k) { if (!v.alive && p.t < 1.6) { const w = top(); if (w) v = w; } const g = Math.min(1, p.t / .2), s = .62 * g * (1 + .1 * Math.sin(p.t * 9)); m.position.copy(W3(v.gx, v.gy, 1.55 + .06 * Math.sin(p.t * 5) + (1 - g) * .8)); m.rotation.set(0, p.t * 2.4, 0); m.scale.setScalar(s); m.material.opacity = k > .93 ? (1 - k) / .07 : 1; } });
     schedule(1.72, () => {
-      if (!v.alive) v = top(); if (!v) return; const q = cellOf(v), x = q.c + .5, y = q.r + .5, on = w => { const p = cellOf(w); return Math.max(Math.abs(p.c - q.c), Math.abs(p.r - q.r)); };
+      const z = v.alive ? v : top(); if (!z) return; v = z; const q = cellOf(v), x = q.c + .5, y = q.r + .5, on = w => { const p = cellOf(w); return Math.max(Math.abs(p.c - q.c), Math.abs(p.r - q.r)); };
       fx3('fx_syle_rey', { solid: true, dur: 1.35, tick(p, m, k) { const f = Math.min(1, p.t / .28), h = Math.max(0, p.t - .28), sq = h < .18 ? Math.sin(h / .18 * Math.PI) * .16 : 0, out = clamp((1.35 - p.t) / .3, 0, 1); m.position.copy(W3(x, y, 4.2 * (1 - f * f))); m.rotation.set(0, .4, 0); m.scale.set(1.75 * (1 + sq), 2 * (1 - sq), 1.75 * (1 + sq)); m.material.opacity = out; } });
       schedule(.28, () => {
         sfx.boom(); shake = Math.max(shake, 9); vfx({ kind: 'flash', gx: x, gy: y, r: 1.9, color: '255,216,107', dur: .5 });
@@ -7776,7 +7831,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, sylN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
