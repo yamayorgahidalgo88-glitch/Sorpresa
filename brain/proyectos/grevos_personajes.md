@@ -291,7 +291,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Torneo: 1150/55 → 80 %; 950/46 → 56,7 %; final 900/44 con súper 80+15/s → 53,0 % equipos, 97,5 % duelos.
 
 ## Skin dulce de Aly (pendiente)
-- Skin dulce de Aly (gloop): Drive 1WHHXcJ4Fcvdb_mAowH-3Os1x1CNxxTBg (bestiario/_tmp/aly_dulce/aly_dulce.glb): golem de helado de chocolate con nata, cereza, lacasitos y galletas Oreo en los puños; cinturón de barquillo. Va con el modo dulce.
+- Skin dulce de Aly (gloop): Drive 1WHHXcJ4Fcvdb_mAowH-3Os1x1CNxxTBg (bestiario/_tmp/aly_dulce/aly_dulce.glb): golem de helado de chocolate con nata, cereza, lacasitos y galletas Oreo en los puños; cinturón de barquillo. Va con el modo dulce. HECHA (23-12-2026).
 
 ## Cerbi (Los Condenados, maestría «Buen chico») — HECHO 20261220o
 - Cachorro de Cerbero de 3 cabezas (modelo Meshy, rig de 10 huesos: body, head.C/L/R, tail1/2, 4 patas; clips attack/attack2/attack3 por cabeza). Coste 2, 590 vida / 36 daño, as 0,8, ms 0,9, súper con 6 (5 a ★2). Torneo 53,3 % equipos.

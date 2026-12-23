@@ -1441,3 +1441,31 @@ body.watching #panel{display:none}
 .clrank img{width:22px;height:22px}
 .clrow .clrank{justify-content:flex-start}
 .mrrank.r-diamante{background:linear-gradient(#bff4ff,#2fa8d0);color:#fff}
+
+/* ---------- Laboratorio (llaves) ---------- */
+.labgo,.lkbtn,.kinf{font:inherit}
+.labgo{position:relative;display:block;width:100%;padding:0;margin:18px 0 6px;border:0;background:none;cursor:pointer;color:#fff;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45));transition:transform .1s}
+.labgo:active{transform:translateY(3px)}.labgo img{display:block;width:100%}
+.labgo span{position:absolute;left:24%;right:29%;top:50%;transform:translateY(-50%);text-align:center;font-size:clamp(19px,6vw,30px);line-height:1}
+.labgo i{position:absolute;right:1%;top:-6px;min-width:26px;padding:2px 6px;border:3px solid var(--ink);border-radius:14px;background:#e8323f;font-style:normal;font-size:17px;box-sizing:border-box}
+#lab{position:fixed;inset:0;z-index:22;background:#241a6b;display:grid;justify-items:center;overflow:hidden}#lab.hide{display:none}
+.labin{position:relative;height:100vh;height:100dvh;width:min(100vw,56.28vh);width:min(100vw,56.28dvh);background:url(../assets/lab/fondo.webp) center/auto 100%;overflow:hidden}
+#lab3d{position:absolute;inset:0;pointer-events:none;z-index:2}
+#labBack{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:3;font-size:18px}
+.labcoins{position:absolute;right:12px;top:calc(14px + env(safe-area-inset-top));z-index:3}
+#labDev{position:absolute;right:8px;top:calc(48px + env(safe-area-inset-top));z-index:3;display:flex;gap:5px}#labDev .btn{font-size:11px;padding:3px 7px;border-width:2px;-webkit-text-stroke:0;opacity:.8}
+#labKeys{position:absolute;left:0;right:0;top:78.5%;bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:safe center;gap:12px;padding:0 14px;overflow-x:auto;z-index:1}
+.lkey{position:relative;flex:none;width:clamp(84px,12.5vh,130px);text-align:center;transition:opacity .2s}
+.lkbtn{position:relative;display:block;width:100%;aspect-ratio:1;padding:6px;border:3px solid var(--ink);border-radius:18px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--kc) 65%,#fff 10%),#3a1f96 78%);box-shadow:0 4px 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.35);cursor:pointer;color:#fff}
+.lkbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.lkbtn img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.lkbtn b{position:absolute;right:7px;bottom:3px;font-weight:400;font-size:24px}.lkey small{display:block;margin-top:7px;font-size:14px;color:#fff;white-space:nowrap}
+.lkey.no .lkbtn{filter:grayscale(.85) brightness(.6)}#lab.busy .lkey,#lab.busy #labDev,#lab.busy #labBack{opacity:.45;pointer-events:none}
+.kinf{position:absolute;right:-7px;top:-8px;z-index:2;width:28px;height:28px;padding:0;border:3px solid var(--ink);border-radius:50%;background:linear-gradient(#69b8ff,#2f7de1);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.overlay.labinfo{z-index:210}
+.lihead{display:flex;align-items:center;justify-content:center;gap:8px}.lihead img{width:62px;height:62px;object-fit:contain}.lihead h2{margin:0 26px 0 0;font-size:21px;font-weight:400}
+.lirow{display:flex;align-items:center;gap:10px;margin:7px 0;padding:4px 12px 4px 6px;border:3px solid var(--ink);border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--kc) 45%,#3a1f96),#3a2a86)}
+.lirow img{width:52px;height:52px;object-fit:contain;flex:none}.lirow b{flex:1;text-align:left;font-weight:400;font-size:17px;color:#fff;line-height:1.1}.lirow small{display:block;margin-top:3px;font-size:12px;color:#d9d0ff}.lirow span{font-size:21px;color:var(--gold);white-space:nowrap}
+.lirow.has span{color:#86e866}.lirow.has img,.lirow.no img{filter:grayscale(.7);opacity:.7}
+.kpick{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}.kpit{position:relative;width:132px;padding:10px 8px;border:3px solid var(--ink);border-radius:18px;background:linear-gradient(color-mix(in srgb,var(--kc) 55%,#3a1f96),#3a2a86);text-align:center;color:#fff}
+.kpit img{width:92px;height:92px;object-fit:contain}.kpit b{display:block;font-weight:400;font-size:16px}.kpit small{display:block;margin:3px 0 7px;font-size:12px}.kpit .btn{width:100%}
+.rw-key{width:210px;height:210px;animation:rwpop .55s cubic-bezier(.2,1.6,.4,1) both}.rw-key.sk{height:260px}.rw-key img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}

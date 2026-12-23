@@ -4,7 +4,7 @@ import sys, io, os, numpy as np, trimesh, fast_simplification, xatlas
 from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
-src, dst = sys.argv[1], sys.argv[2]; NF = int(sys.argv[3]) if len(sys.argv) > 3 else 30000; yaw = float(sys.argv[4]) if len(sys.argv) > 4 else 0; T = 1024
+src, dst = sys.argv[1], sys.argv[2]; NF = int(sys.argv[3]) if len(sys.argv) > 3 else 30000; yaw = float(sys.argv[4]) if len(sys.argv) > 4 else 0; T = int(sys.argv[5]) if len(sys.argv) > 5 else 1024
 g = trimesh.load(src, force='mesh'); V0 = np.asarray(g.vertices); F0 = g.faces; UV0 = np.asarray(g.visual.uv)
 tex0 = np.asarray(g.visual.material.baseColorTexture.convert('RGB')).astype(np.float32); H, W = tex0.shape[:2]
 def colat(uv):

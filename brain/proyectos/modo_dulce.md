@@ -7,3 +7,4 @@ Se activa solo cuando el usuario diga «activa el modo dulce»; entonces dirá t
 - **Logo de la temporada**: bestiario/assets/dulce/logo_dulce.webp — al activar, sustituye a assets/logo_grevos.webp (index.html .logo-img) SOLO durante la temporada.
 - **Pantalla de carga de la temporada**: assets/dulce/carga_dulce.webp (exclusiva de esa temporada). Ahora solo sale al azar en cuentas de desarrollo (script junto a #limg en index.html, copia de DEV_CODES/DEV_NAMES). Al activar: que salga para todos.
 - Herramientas: tools/blender/dollix_helado_rig.py, glop_dulce_rig.py, glop_dulce_props.py. Fuentes Drive: Dollix 1LhsIcUTgEro7q6Ip5cniVBZ8id26aL4w, Blob 1_LSr7S_GKeJpas_uUoiGmy3yKfjdD1c5.
+- Skin épica **Aly Monstruo de chuches** (gloop:dulce, sk_aly_dulce.glb, solo desarrollo): portal aly_portal_dulce.glb y golosinas aly_d_*.glb (tools/blender/aly_portal_dulce.py, aly_golosinas.py). Llave de la temporada: entregables/llaves/llave_dulce.glb.

@@ -1423,13 +1423,13 @@ export function createOrb(size, tint = null) {   // tint 'celeste': bola de Caro
 }
 /* Portal de abducción de Aly (aly_portal.glb, por capas hechas en Blender: tools/blender/aly_portal.py). Se tumba en el suelo.
    g.userData.tick(t, open) lo anima: open 0..1 abre/cierra (escala del aro, haz que sube, remolino que gira). */
-let _portal = null;
+const _portal = {};   // por archivo: aly_portal (Aly) y aly_portal_dulce (skin de chuches)
 const PORTAL_ADD = { runes: 3, vortex: 2, beam: 5, halo: 1, motes: 6 }, PORTAL_SPIN = { ring: .5, bolts: .5, runes: -1.4, vortex: 3.2, core: 0, beam: .6, halo: 0, shards: .7, motes: -1.1 };
-export function createPortal(size) {
+export function createPortal(size, file = 'aly_portal') {
   const g = new THREE.Group(), flat = new THREE.Group(), mats = [], parts = []; flat.rotation.x = -Math.PI / 2; g.add(flat);
-  (_portal || (_portal = new Promise((res, rej) => _loader.load('assets/models/aly_portal.glb', r => res(r.scene), undefined, rej))))
+  (_portal[file] || (_portal[file] = new Promise((res, rej) => _loader.load(`assets/models/${file}.glb`, r => res(r.scene), undefined, rej))))
     .then(sc => { sc.traverse(o => { if (!o.isMesh) return; let nm = o.name; for (let p = o; p; p = p.parent) if (PORTAL_SPIN[p.name] !== undefined) { nm = p.name; break; }
-        const add = !!PORTAL_ADD[nm], m = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: add, depthWrite: !add, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending });
+        const add = !!PORTAL_ADD[nm], sw = file !== 'aly_portal' && (nm === 'vortex' || nm === 'motes'), m = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: add, depthWrite: !add, blending: add && !sw ? THREE.AdditiveBlending : THREE.NormalBlending });
         const me = new THREE.Mesh(o.geometry, m); me.name = nm; me.renderOrder = PORTAL_ADD[nm] || 0; me.scale.setScalar(size); mats.push(m); parts.push(me); flat.add(me); }); })
     .catch(e => console.error('portal', e));
   g.userData.tick = (t, open = 1) => {
@@ -1490,6 +1490,67 @@ export function mountCoin(el, o = {}) {
   const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent) return; const t = (performance.now() - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); };
   loop();
   return () => { alive = false; cancelAnimationFrame(raf); r.dispose(); try { r.forceContextLoss(); } catch (e) { } r.domElement.remove(); };   // libera el contexto WebGL (el móvil solo admite unos pocos)
+}
+/* LABORATORIO: la máquina de las llaves (lab_maquina.glb) encima de la mesa del fondo. Las unidades de la escena son píxeles/100 de la
+   imagen de fondo (941×1672), así que la máquina queda siempre en su sitio. El orbe y las 3 barras de batería se pintan en el sombreador
+   (zonas verdes de la textura, por su posición en el modelo). Devuelve { run(archivo, color, desde, onPaso), stop }. */
+export function mountLab(el, o = {}) {
+  let r; try { r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: !!o.keep }); } catch (e) { return null; }
+  r.setClearColor(0, 0); r.outputColorSpace = THREE.SRGBColorSpace; r.domElement.style.cssText = 'width:100%;height:100%;display:block'; el.appendChild(r.domElement);
+  const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(-4.7, 4.7, 8.36, -8.36, .1, 60); cam.position.set(0, 0, 30);
+  const Y = px => (836 - px) / 100, SZ = 6.3, BASE = Y(1078), U = { orb: { value: new THREE.Color(.13, 1, .06) }, bar: { value: 0 }, barC: { value: new THREE.Color(.13, 1, .06) }, pul: { value: 0 } };
+  const mac = new THREE.Group(); mac.position.set(0, BASE, 0); mac.rotation.x = .13; sc.add(mac);
+  const blob = (w, h, stops, add) => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach(([p, k]) => g.addColorStop(p, k)); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, depthTest: !add, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })); };
+  const sh = blob(8.4, 1.5, [[0, 'rgba(18,8,60,.85)'], [.6, 'rgba(18,8,60,.55)'], [1, 'rgba(18,8,60,0)']]); sh.position.set(0, BASE - .05, -10); sc.add(sh);
+  const glow = blob(5.6, 5.6, [[0, 'rgba(255,255,255,.75)'], [.35, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']], true); glow.position.set(0, .451 * SZ, 6); glow.renderOrder = 5; mac.add(glow);
+  const flash = blob(12, 12, [[0, '#fff'], [.4, 'rgba(255,255,255,.8)'], [1, 'rgba(255,255,255,0)']], true); flash.position.set(0, BASE + .451 * SZ, 12); flash.renderOrder = 9; flash.material.opacity = 0; sc.add(flash);
+  let alive = true, raf = 0, last = performance.now(), job = null, tm = 0; const GREEN = new THREE.Color(.13, 1, .06), mats = [];
+  _loader.load('assets/models/lab_maquina.glb', g => { let me = null; g.scene.traverse(x => { if (x.isMesh && !me) me = x; }); if (!me || !alive) return;
+    const m = new THREE.MeshBasicMaterial({ map: me.material.map }); mats.push(m);
+    m.onBeforeCompile = s => { s.uniforms.uOrb = U.orb; s.uniforms.uBar = U.bar; s.uniforms.uBarC = U.barC; s.uniforms.uPul = U.pul;
+      s.vertexShader = 'varying vec3 vP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position;');
+      s.fragmentShader = 'varying vec3 vP; uniform vec3 uOrb; uniform vec3 uBarC; uniform float uBar; uniform float uPul;\n' + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        { vec3 k = diffuseColor.rgb; float hi = clamp((min(k.r, k.g) - .13) * 1.3, 0., .8);
+          if (vP.z > 0. && distance(vP.xy, vec2(0., .451)) < .224) { float v = smoothstep(.08, .3, k.g - k.b); diffuseColor.rgb = mix(k, mix(uOrb, vec3(1.), hi) * (.35 + .65 * k.g) * (1. + uPul * .5), v); }
+          else if (vP.z > 0. && vP.x > -.437 && vP.x < -.318 && vP.y > .345 && vP.y < .518) {   // batería: 3 barras, de abajo arriba
+            float n = vP.y < .4105 ? 0. : vP.y < .459 ? 1. : 2., f = clamp(uBar - n, 0., 1.), px = (vP.x + .419) / .086, on = step(px, f) * step(.001, f), v = smoothstep(.03, .25, k.g - k.b);
+            diffuseColor.rgb = mix(k * vec3(.5, .35, .6), mix(vec3(.02, .05, .04) + k.g * .035, mix(uBarC, vec3(1.), hi * .8) * k.g, on), v); } }`); };
+    const q = new THREE.Mesh(me.geometry, m); q.scale.setScalar(SZ); mac.add(q); o.onReady && o.onReady(); }, undefined, e => console.error('máquina', e));
+  const N = 46, pp = new Float32Array(N * 3), pd = Array.from({ length: N }, () => ({ a: Math.random() * 6.28, k: Math.random(), r: 2.6 + Math.random() * 2.2 })), pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+  const pm = new THREE.PointsMaterial({ map: glow.material.map, size: 16, sizeAttenuation: false, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending }), pts = new THREE.Points(pg, pm); pts.renderOrder = 6; pts.frustumCulled = false; sc.add(pts);
+  const size = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; const d = Math.min(2, window.devicePixelRatio || 1); if (r.domElement.width === Math.round(w * d) && r.domElement.height === Math.round(h * d)) return; r.setPixelRatio(d); r.setSize(w, h, false); cam.left = -8.36 * w / h; cam.right = -cam.left; cam.updateProjectionMatrix(); };
+  const ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, T1 = .95, T2 = 1.45, T3 = 1.75, T4 = T3 + 3.1;   // vuela · se mete · gira · carga
+  const slot = new THREE.Vector3();
+  const loop = () => {
+    if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent && !o.keep) return; size();
+    const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; tm += dt;
+    let sx = 0, ry = Math.sin(tm * .8) * .05, ch = 0;
+    if (job) { const J = job, t = J.t += dt;
+      if (J.key) { const g = J.key; mac.updateMatrixWorld(); slot.set(.373 * SZ, .352 * SZ, .33 * SZ); mac.localToWorld(slot);
+        const k = ez(Math.min(1, t / T1)), a = J.from; g.position.set(a.x + (slot.x - a.x) * k, a.y + (slot.y - a.y) * k + Math.sin(Math.PI * k) * 1.1, 12);
+        const s = 1.35 + Math.sin(Math.PI * k) * .9 - .25 * k, k2 = Math.max(0, Math.min(1, (t - T1) / (T2 - T1))), k3 = Math.max(0, Math.min(1, (t - T2) / (T3 - T2)));
+        g.rotation.set(k2 * 1.25, (1 - k) * 6.28, k3 * -1.2); g.scale.setScalar(s * (1 - k2 * .35) * (1 - Math.max(0, (t - T3) / .3)));
+        if (k2 >= 1 && !J.in) { J.in = 1; J.on('mete'); } if (t > T3 + .3) { sc.remove(g); g.userData.dispose(); J.key = null; } }
+      if (t > T3) { ch = Math.min(1, (t - T3) / (T4 - T3)); const n = Math.floor(ch * 3 + 1e-6); if (n > J.n) { J.n = n; J.on('barra', n); }
+        U.bar.value = ch * 3; const c = Math.min(1, ch * 2.2); U.orb.value.copy(GREEN).lerp(J.col, c); U.barC.value.copy(U.orb.value); sx = Math.sin(tm * 70) * .05 * ch * ch; ry *= 1 - ch; }
+      if (t > T4) { const f = (t - T4) / .45; flash.material.opacity = Math.max(0, f < .35 ? f / .35 : 1 - (f - .35) / .65); flash.scale.setScalar(.6 + f * 1.2); if (f >= .3 && !J.end) { J.end = 1; J.on('premio'); }
+        if (f >= 1) { flash.material.opacity = 0; job = null; back = 1; } }
+    }
+    if (back > 0 && !job) { back = Math.max(0, back - dt * .9); U.bar.value = 3 * back; U.orb.value.lerpColors(GREEN, lastC, back); U.barC.value.copy(U.orb.value); }
+    const pu = .5 + .5 * Math.sin(tm * (2 + ch * 16)); U.pul.value = pu * (.18 + ch * .9);
+    glow.material.color.copy(U.orb.value); glow.material.opacity = .28 + pu * .12 + ch * .5; glow.scale.setScalar(1 + ch * .35 + pu * .05);
+    mac.position.x = sx; mac.rotation.y = ry; mac.scale.setScalar(1 + ch * .02 * pu);
+    pm.opacity = Math.min(1, ch * 3) * (job && job.end ? 0 : 1); pm.color.copy(U.orb.value).lerp(new THREE.Color(1, 1, 1), .35);
+    if (ch > 0) { for (let i = 0; i < N; i++) { const d = pd[i]; d.k += dt * (.7 + ch * 1.4); if (d.k >= 1) { d.k = 0; d.a = Math.random() * 6.28; d.r = 2.6 + Math.random() * 2.2; } const q = d.r * (1 - d.k * d.k), a = d.a + d.k * 1.6; pp[i * 3] = Math.cos(a) * q; pp[i * 3 + 1] = BASE + .451 * SZ + Math.sin(a) * q; pp[i * 3 + 2] = 11; } pg.attributes.position.needsUpdate = true; }
+    r.render(sc, cam);
+  };
+  let back = 0; const lastC = new THREE.Color(); loop();
+  return {
+    run(file, color, from, on) { const b = r.domElement.getBoundingClientRect(), u = 16.72 / b.height, key = createProp(file, 1.5); key.position.set((from.x - b.left - b.width / 2) * u, (b.top + b.height / 2 - from.y) * u, 12); sc.add(key); key.traverse(x => x.renderOrder = 8); back = 0; U.bar.value = 0; lastC.set(color);
+      job = { t: 0, key, from: key.position.clone(), col: lastC.clone(), n: 0, on }; },
+    stop() { alive = false; cancelAnimationFrame(raf); mats.forEach(m => m.dispose()); r.dispose(); try { r.forceContextLoss(); } catch (e) { } r.domElement.remove(); }
+  };
 }
 /* Caja de juguete (blíster) de personaje nuevo: se ve de espaldas; al llamar a flip() da la vuelta y dentro del plástico
    está el personaje en 3D. Frente y dorso: assets/caja/frente.webp y dorso.webp (recortes de la imagen del usuario, 646x940).
