@@ -49,4 +49,5 @@
 - 2026-12-16: equilibrio con torneo simulado (ver TRASPASO.md). Pendiente: rediseñar Wyrex.
 - Cerebro con hooks automáticos; responder en español, corto y solo lo pedido.
 - `../entregables/maestrias/Maestrias_diamante_definitivas.md` — título y misión de diamante de cada personaje (los que están en el juego)
+- `../entregables/joki/` — Joki repintado (gris roto y dientes blancos): modelo y foto
 - `../tools/prueba_online.js` — partida de clasificatoria real entre dos navegadores (casos: corte, servidor, pierde, lento, error)

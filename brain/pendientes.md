@@ -22,3 +22,4 @@
 - Título de la maestría de diamante de Syle: provisional «El rey nunca cae»; el usuario tiene que elegir.
 - **Maestrías de diamante parejas (23-12):** medido con 330 combates (partidas aprox. para sacarlas: Sise 13, Báltor 29… Ogul 6.500, Bolab y Peipo casi imposibles). Propuesta enviada para que todas ronden 250 partidas; falta el sí del usuario.
 - **Dollix floja (23-12):** con los hilos de 2 s, 39,2 % en equipos (torneo de 240). Falta que el usuario diga si se le sube algo.
+- **Joki** (personaje nuevo, 23-12; Drive 1h2p5_Dvs_Nb0WybGT64BGUOJ89JukVdG): repintado con piel gris roto claro y dientes blancos (`tools/blender/joki_pintar.py`, modelo en `entregables/joki/joki_gris.glb`, 60.000 caras). Trío NUEVO de juguetes rotos/diabólicos, sin nombre todavía. Falta: visto bueno del color, ataques y datos.
