@@ -1493,7 +1493,8 @@ export function mountCoin(el, o = {}) {
 }
 /* LABORATORIO: la máquina de las llaves (lab_maquina.glb) encima de la mesa del fondo. Las unidades de la escena son píxeles/100 de la
    imagen de fondo (941×1672), así que la máquina queda siempre en su sitio. El orbe y las 3 barras de batería se pintan en el sombreador
-   (zonas verdes de la textura, por su posición en el modelo). Devuelve { run(archivo, color, desde, onPaso), stop }. */
+   (zonas verdes de la textura, por su posición en el modelo). La llave la lleva el jugador:
+   take(archivo, x, y) la saca bajo el dedo, hit/grab la vuelven a coger, move la arrastra (true = encima de la ranura), drop la suelta, run la mete y arranca. */
 export function mountLab(el, o = {}) {
   let r; try { r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: !!o.keep }); } catch (e) { return null; }
   r.setClearColor(0, 0); r.outputColorSpace = THREE.SRGBColorSpace; r.domElement.style.cssText = 'width:100%;height:100%;display:block'; el.appendChild(r.domElement);
@@ -1520,24 +1521,32 @@ export function mountLab(el, o = {}) {
   const N = 46, pp = new Float32Array(N * 3), pd = Array.from({ length: N }, () => ({ a: Math.random() * 6.28, k: Math.random(), r: 2.6 + Math.random() * 2.2 })), pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
   const pm = new THREE.PointsMaterial({ map: glow.material.map, size: 16, sizeAttenuation: false, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending }), pts = new THREE.Points(pg, pm); pts.renderOrder = 6; pts.frustumCulled = false; sc.add(pts);
   const size = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; const d = Math.min(2, window.devicePixelRatio || 1); if (r.domElement.width === Math.round(w * d) && r.domElement.height === Math.round(h * d)) return; r.setPixelRatio(d); r.setSize(w, h, false); cam.left = -8.36 * w / h; cam.right = -cam.left; cam.updateProjectionMatrix(); };
-  const ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, T1 = .95, T2 = 1.45, T3 = 1.75, T4 = T3 + 3.1;   // vuela · se mete · gira · carga
-  const slot = new THREE.Vector3();
+  const ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, T2 = .5, T3 = .95, T4 = T3 + 3.1;   // se mete · gira · carga
+  const slot = new THREE.Vector3(), slotAt = () => { mac.updateMatrixWorld(); return mac.localToWorld(slot.set(.366 * SZ, .376 * SZ, .33 * SZ)); };
+  // marco de luz de la ranura: late mientras llevas una llave y se enciende del todo cuando la tienes encima
+  const mark = (() => { const c = document.createElement('canvas'); c.width = 182; c.height = 224; const x = c.getContext('2d'); x.lineJoin = 'round'; x.shadowColor = '#fff'; for (const [w, b, a] of [[16, 26, .35], [10, 12, .7], [6, 0, 1]]) { x.lineWidth = w; x.shadowBlur = b; x.strokeStyle = `rgba(255,255,255,${a})`; x.beginPath(); x.roundRect(38, 30, 106, 164, 26); x.stroke(); }
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending })); m.position.set(.366 * SZ, .376 * SZ, .37 * SZ); m.renderOrder = 7; mac.add(m); return m; })();
+  let H = null, markK = 0;   // H = llave en la mano o suelta por la pantalla: { g (sitio), i (giro), x, y, held, over, a (0 = normal, 1 = mirando a la ranura) }
+  const pt = (x, y) => { const b = r.domElement.getBoundingClientRect(), u = 16.72 / b.height; return { x: (x - b.left - b.width / 2) * u, y: (b.top + b.height / 2 - y) * u, w: b.width / 2 * u }; };
+  const dropKey = () => { if (!H) return; sc.remove(H.g); H.i.userData.dispose(); H = null; };
+  const pose = (h, k) => { h.i.rotation.set(1.15 * k, 1.571 * k, 0); h.g.scale.setScalar(1.35 - .4 * k); };
+  (o.keys || []).forEach(f => createProp(f, 1).userData.dispose());   // se dejan cargadas para que salgan al momento
   const loop = () => {
     if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent && !o.keep) return; size();
     const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; tm += dt;
     let sx = 0, ry = Math.sin(tm * .8) * .05, ch = 0;
     if (job) { const J = job, t = J.t += dt;
-      if (J.key) { const g = J.key; mac.updateMatrixWorld(); slot.set(.373 * SZ, .352 * SZ, .33 * SZ); mac.localToWorld(slot);
-        const k = ez(Math.min(1, t / T1)), a = J.from; g.position.set(a.x + (slot.x - a.x) * k, a.y + (slot.y - a.y) * k + Math.sin(Math.PI * k) * 1.1, 12);
-        const s = 1.35 + Math.sin(Math.PI * k) * .9 - .25 * k, k2 = Math.max(0, Math.min(1, (t - T1) / (T2 - T1))), k3 = Math.max(0, Math.min(1, (t - T2) / (T3 - T2)));
-        g.rotation.set(k2 * 1.25, (1 - k) * 6.28, k3 * -1.2); g.scale.setScalar(s * (1 - k2 * .35) * (1 - Math.max(0, (t - T3) / .3)));
-        if (k2 >= 1 && !J.in) { J.in = 1; J.on('mete'); } if (t > T3 + .3) { sc.remove(g); g.userData.dispose(); J.key = null; } }
+      if (J.key) { const h = J.key, k2 = ez(Math.min(1, t / T2)), k3 = ez(Math.max(0, Math.min(1, (t - T2) / (T3 - T2)))), q = slotAt(), out = Math.max(0, Math.min(1, (t - T3) / .25));
+        h.a += (1 - h.a) * Math.min(1, dt * 14); pose(h, h.a); h.g.position.set(q.x, q.y, 4.4 - 2.1 * k2 - 1.2 * out); h.g.rotation.z = -1.57 * k3; h.g.scale.multiplyScalar(1 - .2 * k2); h.g.scale.multiplyScalar(1 - out);
+        if (k2 >= 1 && !J.in) { J.in = 1; J.on('mete'); } if (out >= 1) { sc.remove(h.g); h.i.userData.dispose(); J.key = null; } }
       if (t > T3) { ch = Math.min(1, (t - T3) / (T4 - T3)); const n = Math.floor(ch * 3 + 1e-6); if (n > J.n) { J.n = n; J.on('barra', n); }
         U.bar.value = ch * 3; const c = Math.min(1, ch * 2.2); U.orb.value.copy(GREEN).lerp(J.col, c); U.barC.value.copy(U.orb.value); sx = Math.sin(tm * 70) * .05 * ch * ch; ry *= 1 - ch; }
       if (t > T4) { const f = (t - T4) / .45; flash.material.opacity = Math.max(0, f < .35 ? f / .35 : 1 - (f - .35) / .65); flash.scale.setScalar(.6 + f * 1.2); if (f >= .3 && !J.end) { J.end = 1; J.on('premio'); }
         if (f >= 1) { flash.material.opacity = 0; job = null; back = 1; } }
     }
     if (back > 0 && !job) { back = Math.max(0, back - dt * .9); U.bar.value = 3 * back; U.orb.value.lerpColors(GREEN, lastC, back); U.barC.value.copy(U.orb.value); }
+    if (H) { const q = slotAt(), m = Math.min(1, dt * 16), on = H.held && H.over; H.a += ((on ? 1 : 0) - H.a) * m; pose(H, H.a); H.cx += ((on ? q.x : H.x) - H.cx) * (on ? m : 1); H.cy += ((on ? q.y : H.y) - H.cy) * (on ? m : 1); H.g.position.set(H.cx, H.cy, 12 - 7.6 * H.a); }
+    markK += ((H ? 1 : 0) - markK) * Math.min(1, dt * 8); { const on = H && H.held && H.over; mark.material.opacity = markK * (on ? 1 : .45 + .45 * Math.sin(tm * 6)); mark.material.color.set(on ? 0x8dff5a : 0xffe27a); mark.scale.setScalar(on ? 1.12 : 1 + .05 * Math.sin(tm * 6)); }
     const pu = .5 + .5 * Math.sin(tm * (2 + ch * 16)); U.pul.value = pu * (.18 + ch * .9);
     glow.material.color.copy(U.orb.value); glow.material.opacity = .28 + pu * .12 + ch * .5; glow.scale.setScalar(1 + ch * .35 + pu * .05);
     mac.position.x = sx; mac.rotation.y = ry; mac.scale.setScalar(1 + ch * .02 * pu);
@@ -1547,8 +1556,13 @@ export function mountLab(el, o = {}) {
   };
   let back = 0; const lastC = new THREE.Color(); loop();
   return {
-    run(file, color, from, on) { const b = r.domElement.getBoundingClientRect(), u = 16.72 / b.height, key = createProp(file, 1.5); key.position.set((from.x - b.left - b.width / 2) * u, (b.top + b.height / 2 - from.y) * u, 12); sc.add(key); key.traverse(x => x.renderOrder = 8); back = 0; U.bar.value = 0; lastC.set(color);
-      job = { t: 0, key, from: key.position.clone(), col: lastC.clone(), n: 0, on }; },
+    take(file, x, y) { if (job) return; dropKey(); const g = new THREE.Group(), i = createProp(file, 1.5); g.add(i); sc.add(g); H = { g, i, held: true, over: false, a: 0, x: 0, y: 0, dx: 0, dy: .55 }; this.move(x, y); H.cx = H.x; H.cy = H.y; },   // un poco por encima del dedo, para que se vea
+    hit(x, y) { if (!H || job) return false; const p = pt(x, y); return Math.abs(p.x - H.x) < .8 && Math.abs(p.y - H.y) < 1.25; },
+    grab(x, y) { const p = pt(x, y); H.held = true; H.dx = H.x - p.x; H.dy = H.y - p.y; },
+    move(x, y) { if (!H) return false; const p = pt(x, y), q = slotAt(); H.x = Math.max(.5 - p.w, Math.min(p.w - .5, p.x + H.dx)); H.y = Math.max(-7.3, Math.min(7.3, p.y + H.dy)); H.over = Math.abs(H.x - q.x) < .6 && Math.abs(H.y - q.y) < .95; return H.over; },
+    drop() { if (!H) return false; H.held = false; const v = H.over; if (!v) { H.cx = H.x; H.cy = H.y; } return v; },
+    clear: dropKey,
+    run(color, on) { back = 0; U.bar.value = 0; lastC.set(color); job = { t: 0, key: H, col: lastC.clone(), n: 0, on }; H = null; },
     stop() { alive = false; cancelAnimationFrame(raf); mats.forEach(m => m.dispose()); r.dispose(); try { r.forceContextLoss(); } catch (e) { } r.domElement.remove(); }
   };
 }

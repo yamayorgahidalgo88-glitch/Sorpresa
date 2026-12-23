@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223d';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223d';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223d';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223e';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223e';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223e';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1867,25 +1867,46 @@ function renderLabBtn() {
   b.innerHTML = `<button class="labgo" aria-label="Ir al laboratorio"><img src="assets/lab/boton.webp" alt=""><span class="o">Ir al laboratorio</span>${n ? `<i class="o">${n}</i>` : ''}</button>`;
   b.firstChild.onclick = () => { initAudio(); sfx.click(); openLab(); };
 }
-let LAB = null, labBusy = false;
-function openLab() { show('lab'); labBusy = false; $('#lab').classList.remove('busy'); renderLab(); if (!LAB) LAB = mountLab($('#lab3d')); }
+let LAB = null, labBusy = false, labLoose = null;   // labLoose: llave sacada (en la mano o suelta por la pantalla); no se gasta hasta que entra en la ranura
+function openLab() { show('lab'); labBusy = false; labLoose = null; $('#lab').classList.remove('busy'); renderLab(); if (!LAB) LAB = mountLab($('#lab3d'), { keys: Object.keys(LLAVES).filter(keyN).map(k => 'llave_' + k) }); }
 function closeLab() { if (labBusy) return; sfx.click(); if (LAB) { LAB.stop(); LAB = null; } show('shop-page'); renderShopPage(); }
 function renderLab() {
   $('#labCoins').textContent = PROG.coins;
-  $('#labKeys').innerHTML = Object.entries(LLAVES).map(([k, L]) => `<div class="lkey${keyN(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}"><b class="o">x${keyN(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small></div>`).join('');
+  const left = k => keyN(k) - (labLoose === k ? 1 : 0);
+  $('#labKeys').innerHTML = Object.entries(LLAVES).map(([k, L]) => `<div class="lkey${left(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small></div>`).join('');
   $('#labDev').innerHTML = isDevAcc() ? '<button class="btn gray" id="ldAdd">+1 llave</button><button class="btn gray" id="ldRes">Reiniciar</button>' : '';
   if (isDevAcc()) { $('#ldAdd').onclick = () => { for (const k in LLAVES) addKey(k); saveProg(); sfx.place(); renderLab(); }; $('#ldRes').onclick = () => { PROG.labGot = []; saveProg(); sfx.place(); lobbyWarn('Laboratorio reiniciado<small>Vuelven a poder tocar todas las skins y emojis de las colecciones (solo para probar).</small>'); }; }
   document.querySelectorAll('#labKeys [data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
-  document.querySelectorAll('#labKeys [data-k]').forEach(b => b.onclick = () => useKey(b.dataset.k, b));
 }
-function useKey(k, b) {
-  if (labBusy) return; if (!keyN(k)) { sfx.no(); return lobbyWarn('No tienes esta llave<small>Salen en los sobres y en los niveles 1 y 30 del pase.</small>'); }
-  initAudio(); labBusy = true; $('#lab').classList.add('busy'); sfx.click();
-  const q = b.querySelector('img').getBoundingClientRect(), res = labRoll(k), L = LLAVES[k];
+function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arranca la máquina
+  labBusy = true; labLoose = null; const res = labRoll(k); renderLab(); $('#labCoins').textContent = PROG.coins - (res.kind === 'monedas' ? res.n : 0); $('#lab').classList.add('busy');
   const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : res.kind === 'emoji' ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
-  b.querySelector('b').textContent = 'x' + keyN(k); if (!keyN(k)) b.parentElement.classList.add('no');
   if (!LAB) return fin();
-  LAB.run('llave_' + k, L.color, { x: q.left + q.width / 2, y: q.top + q.height / 2 }, (e, n) => { if (e === 'mete') sfx.place(); else if (e === 'barra') sfx.super(); else { sfx.boom(); fin(); } });
+  LAB.run(LLAVES[k].color, (e, n) => { if (e === 'mete') sfx.place(); else if (e === 'barra') sfx.super(); else { sfx.boom(); fin(); } });
+}
+// mantener pulsada una llave y arrastrarla: al mover el dedo sale el modelo 3D. Si se suelta fuera de la ranura se queda ahí y hay que volver a cogerla
+{
+  const box = $('#lab .labin'); let D = null;
+  box.addEventListener('contextmenu', e => e.preventDefault());
+  box.addEventListener('pointerdown', e => {
+    if (labBusy || D || e.button) return; if (e.target.closest('.kinf, #labBack, #labDev')) return; initAudio();
+    if (LAB && LAB.hit(e.clientX, e.clientY)) { e.preventDefault(); D = { id: e.pointerId, k: labLoose, on: true, over: false }; LAB.grab(e.clientX, e.clientY); sfx.click(); return; }
+    const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; e.preventDefault();
+    if (labLoose === k ? keyN(k) < 2 : !keyN(k)) { sfx.no(); if (!keyN(k)) lobbyWarn('No tienes esta llave<small>Salen en los sobres y en los niveles 1 y 30 del pase.</small>'); return; }
+    if (!LAB) return useKey(k);
+    D = { id: e.pointerId, k, on: false, over: false, x: e.clientX, y: e.clientY, b }; b.classList.add('hold'); sfx.click();
+  });
+  addEventListener('pointermove', e => {
+    if (!D || e.pointerId !== D.id || !LAB) return;
+    if (!D.on) { if (Math.hypot(e.clientX - D.x, e.clientY - D.y) < 7) return; D.on = true; LAB.take('llave_' + D.k, e.clientX, e.clientY); labLoose = D.k; renderLab(); }
+    const o = LAB.move(e.clientX, e.clientY); if (o !== D.over) { D.over = o; if (o) sfx.place(); }
+  });
+  const up = (e, ok) => {
+    if (!D || e.pointerId !== D.id) return; const d = D; D = null; if (d.b) d.b.classList.remove('hold'); if (!LAB) return;
+    if (!d.on) { const h = $('#labHint'); h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); return; }   // solo ha tocado: se resalta la ayuda
+    const inside = LAB.drop(); if (inside && ok) useKey(d.k); else sfx.click();
+  };
+  addEventListener('pointerup', e => up(e, true)); addEventListener('pointercancel', e => up(e, false));
 }
 $('#labBack').onclick = closeLab;
 /* ---------- TIENDA DE FRAGMENTOS: las cartas que te salen de personajes a nivel 10 se convierten en fragmentos 💎; con ellos compras lobbies o marcos (las skins ya no) ---------- */
