@@ -56,7 +56,7 @@ for j, n in enumerate(names):
             if v not in mp:
                 co = bm.verts[v].co.copy()
                 if v in borde: co += (cen - co).normalized() * 6e-4
-                if hasattr(R, 'semillas'): co = bm.verts[v].co.copy()   # sin encoger: así no queda raya
+                if hasattr(R, 'semillas'): co = bm.verts[v].co.copy() + ((cen - bm.verts[v].co).normalized() * getattr(R, 'ENCOGER', 0) if v in borde else Vector())   # sin encoger (o solo ENCOGER): así no queda raya
                 w = me.verts.new(co); w[bl] = j; mp[v] = w
         f = me.faces.new([mp[v] for v in F[i]]); f.smooth = True
         for a, b in zip(f.loops, bm.faces[i].loops): a[ul].uv = b[uv].uv

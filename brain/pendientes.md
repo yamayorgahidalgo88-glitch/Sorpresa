@@ -20,4 +20,4 @@
 - Colección de música (sin hacer): el emoji ya está guardado en `entregables/coleccion_musica/`; no activar hasta que el usuario lo diga.
 - **Los celestiales:** Egis hecho (23-12). Faltan los otros 2 personajes y la maestría de trío.
 - **Los juegos:** Syle y Treason hechos (23-12). Falta el 3.º y la maestría de trío.
-- **Juguetes rotos (trío nuevo):** Joki hecho. 2.º = **Gabriel** (oso de peluche con una flecha en la cabeza; modelo en `entregables/gabriel/`), falta que el usuario diga coste, básico, súper y pasiva. Maestría de trío elegida: «Se acabó el recreo»; se activa (TRIO_MASTERY 17) cuando estén los 3 personajes, con su foto, marco y fondo.
+- **Juguetes rotos (trío nuevo):** Joki y Gabriel hechos (23-12). Falta el 3.º. Diamante de Gabriel provisional («Abrazos gratis»): que el usuario elija. Maestría de trío elegida: «Se acabó el recreo»; se activa (TRIO_MASTERY 17) cuando estén los 3 personajes, con su foto, marco y fondo.

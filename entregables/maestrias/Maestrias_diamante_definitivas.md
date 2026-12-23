@@ -50,5 +50,6 @@ Solo cuentan en Clasificatoria y con el personaje conseguido. Datos: `bestiario/
 | Glacius | Bajo cero presión | Aplasta a 3 rivales o más con el mismo iceberg 100 veces |
 | Egis | Todos detrás de mí | Protege a 3 aliados o más con la misma muralla 50 veces |
 | Syle | El rey nunca cae | Gana 100 rondas después de usar el Enroque |
+| Gabriel | Abrazos gratis (provisional) | Pilla a 3 rivales o más con el mismo abrazo 150 veces |
 | Joki | ¿Quieres jugar? | Aplasta a 2.000 rivales con los mini Jokis |
 | Treason | La banca siempre gana | Acierta 5.000 cartas doradas |

@@ -343,3 +343,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Se mueve SOLO con las manos: se apoya, balancea la caja y salta; el cuello se encoge (nada de ruedas ni arrastrarse).
 - Básico «Bola loca»: la boca negra de la caja escupe una bola que bota (68). Súper «Mini Jokis»: 3 minis (su columna y las de al lado) caen una casilla sí y otra no, alternados; 136 al aplastar. ★2 aturden 1,5 s. ★3 salen 5, uno por columna.
 - Torneo: 51,2 % equipos, 66,7 % duelos. Maestría «Caja sorpresa»; diamante «¿Quieres jugar?» (2.000 aplastados). Código: `jokiBall`, `jokiMinis`, `jokiMini`; `puppetAct` (Dollix). Pasos del modelo: retexturar.py → joki_pintar.py → joki_separar.py → animar.py (30000 1024) con joki_rig/joki_anim; bola en joki_fx.py.
+
+## Gabriel (Juguetes rotos, 2.º de 3)
+- Oso de peluche remendado con una flecha de corazón clavada en la cabeza. Coste 3, vida 880, atk 60, pegado, recarga 1,25 s, súper con 5 abrazos. Modelo Drive 1o9IBo3UCOgzKJOuDZCxaOcEqGmt96fX9.
+- Básico «Abrazo de oso» (diseño del usuario): lados 30 → esquinas de delante 30 → delante 60; cura 20 a los aliados que pilla.
+- Súper «Flechazo»: 120 en línea recta, atraviesa y atrae a la casilla libre más cercana a él (al jefe no lo mueve). ★2 aturde 1 s. ★3 tres flechas. Pasiva «Remiendos»: bajo el 50 % recupera un 20 %, una vez por ronda.
+- Torneo: 52,1 % equipos, 68,4 % duelos. Maestría «Dame un abrazo»; diamante PROVISIONAL «Abrazos gratis» (150). Código: `gabrielHug`, `gabrielArrow`, `gabrielSew`. Modelo: gabriel_rig/anim/flecha.py + piezas.py; efectos: gabriel_fx.py.

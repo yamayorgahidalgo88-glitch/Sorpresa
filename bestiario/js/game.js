@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223t';
-import { DIA } from './diamante.js?v=20261223t';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223t';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223t';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223u';
+import { DIA } from './diamante.js?v=20261223u';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223u';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223u';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -196,6 +196,11 @@ const CHARS = {
     abilName: 'Tormenta de hielo', desc: 'Súper (se carga con 6 ataques): vacía los depósitos de las dos metralletas en una tormenta de hielo por toda la fila o columna hacia el rival (hasta 5 casillas): daño ×3 a todos los rivales en línea y los ralentiza 2 s. A ★2 el daño es ×3,75. A ★3 además los congela 0,7 s.',
     lv: ['Desbloquea el súper: Tormenta de hielo (daño ×3 en línea y ralentiza 2 s).', 'La tormenta pega ×3,75.', 'La tormenta congela 0,7 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  gabriel: { name: 'Gabriel', cost: 3, role: 'Peluche remendado', color: '#a5563a', hp: 880, atk: 60, range: 1, ortho: true, as: 1.25, ms: 0.65, abil: 'super', charge: 5,
+    atkName: 'Abrazo de oso', atkDesc: 'abre los brazos y da un abrazo en tres tiempos: primero las casillas de sus lados (30 de daño), luego las dos esquinas de delante (30) y al cerrarlo la de delante (60). Si pilla a un aliado, le cura 20 de vida. Recarga 1,25 s.',
+    abilName: 'Flechazo', desc: 'Súper (se carga con 5 abrazos): se arranca la flecha de la cabeza y la lanza en línea recta hasta el final del campo. Atraviesa a todos los rivales que pilla: les hace 120 de daño y los atrae hacia él. A ★2 además los aturde 1 s. A ★3 lanza 3 flechas: por su línea y por las dos de al lado. Habilidad «Remiendos»: una vez por ronda, al bajar de la mitad de vida, se cose y recupera un 20 % de su vida.',
+    lv: ['Desbloquea el súper: Flechazo (120 de daño y atrae a los rivales).', 'El Flechazo aturde 1 s.', 'Lanza 3 flechas: su línea y las dos de al lado.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   joki: { name: 'Joki', cost: 4, role: 'Caja sorpresa', color: '#c23a3a', hp: 860, atk: 68, range: 3, ortho: true, as: 1.2, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'Bola loca', atkDesc: 'su caja se da cuerda, tiembla y escupe por la boca una bola de juguete que bota hasta el rival y le hace 68 de daño. Recarga 1,2 s.',
     abilName: 'Mini Jokis', desc: 'Súper (se carga con 4 ataques): salen 3 mini Jokis saltando hacia delante, uno por su columna y otro por cada lado, hasta el final del campo. El del centro cae en la primera casilla, deja una libre, cae en la siguiente, y así; los de los lados van al revés. Al caer aplastan: 136 de daño al rival de esa casilla. A ★2 además lo aturden 1,5 s. A ★3 salen 5, uno por cada columna del campo.',
@@ -289,7 +294,7 @@ const TRIOS = [
   ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
   ['Los celestiales', '#ffd86b', ['egis']],
   ['Los juegos', '#a78bfa', ['syle', 'treason']],
-  ['Juguetes rotos', '#c23a3a', ['joki']],
+  ['Juguetes rotos', '#c23a3a', ['joki', 'gabriel']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1260,7 +1265,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -2889,6 +2894,7 @@ function aiArrange(P) {
         if (isFront(e) && !isFront(p)) s += .5 * imp(p) / 3 / (1 + dc);
         // Dollix: que su títere sea un rival que pegue fuerte (en su columna y a tiro tras avanzar un poco)
         if (e.type === 'dollix' && dc === 0 && dr <= 4) s += .5 * (D(p).atk || 40) / 60;
+        if (e.type === 'gabriel' && dc <= 1 && dr <= 4) s += .3;   // Gabriel: rinde con varios rivales delante (abraza lados, esquinas y frente)
         // contra el Juguete roto del jugador: los de cuerpo a cuerpo no se pegan a Dollix si va a caer pronto
         if (p.type === 'dollix' && p.level >= 2 && dc + Math.abs(dr) === 1) s -= .3;
         // defensa: no dejar a los frágiles en la línea de tiro del jugador
@@ -5268,6 +5274,7 @@ function attack(u, t) {
   if (u.type === 'yuki') return yukiStars(u, t);
   if (u.type === 'cryo') return cryoBurst(u, t);
   if (u.type === 'glacius') return glaciusShell(u, t);
+  if (u.type === 'gabriel') return gabrielHug(u, t);
   if (u.type === 'joki') return jokiBall(u, t);
   if (u.type === 'treason') return treasonFan(u, t);
   if (u.type === 'syle') return syleMove(u, t);
@@ -5339,6 +5346,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'yuki') return yukiBlizzard(u, L, A);
   if (T === 'cryo') return cryoStorm(u, t, L, A);
   if (T === 'glacius') return glaciusDecree(u, L, A);
+  if (T === 'gabriel') return gabrielArrow(u, t, L, A);
   if (T === 'joki') return jokiMinis(u, L, A);
   if (T === 'treason') return treasonGold(u, L, A);
   if (T === 'syle') return syleMate(u, L, A);
@@ -7097,6 +7105,56 @@ function egisWall(u, t, L, A) {
     });
   });
 }
+/* GABRIEL (oso de peluche remendado, «Juguetes rotos»). Básico «Abrazo de oso»: lados (×0,5) → esquinas de delante (×0,5) → delante (×1); a los aliados que pilla les cura un poco.
+   Súper «Flechazo»: se arranca la flecha y la lanza en línea recta: ×2, atraviesa y atrae (★2 aturde 1 s; ★3 tres flechas). Pasiva «Remiendos»: bajo el 50 % recupera un 20 %, una vez por ronda. */
+const GB_LADO = .5, GB_CURA = 1 / 3, GB_FLECHA = 2, GB_PASO = .05;
+function gabrielHeart(x, y, h, size, dur, ry = 0) {   // corazoncito de tela que sube y se deshace
+  const vx = vrand(-.25, .25), a = vrand(-.4, .4); fx3('fx_gabriel_corazon', { dur, tick(p, m, k) { m.position.copy(W3(x + vx * k, y, h + k * .55)); m.rotation.set(0, a + Math.sin(p.t * 7) * .35, a * .5); m.scale.setScalar(size * Math.min(1, p.t / .09) * (k > .7 ? (1 - k) / .3 + .001 : 1)); } });
+}
+function gabrielHug(u, t) {
+  const d = egisDir(u, t), l = [d[1], -d[0]], fuera = v => !v.alive || v === u || v.ingr || v.diveT > 0 || v.moltT > 0; let n = 0;
+  const golpe = (cells, k, fin) => {
+    if (!u.alive) return; const q = cellOf(u);
+    for (const [f, s] of cells) {
+      const c = q.c + d[0] * f + l[0] * s, r = q.r + d[1] * f + l[1] * s; if (c < 0 || c >= COLS || r < 0 || r >= ROWS) continue;
+      burstAt(c + .5, r + .5, .4, '#c98a64', 3, { spd: .9, up: .5, size: .07, life: .3 });
+      for (const v of units) {
+        if (fuera(v)) continue; const p = cellOf(v); if ((p.c !== c || p.r !== r) && !(fin && v === t && manh(u, t) <= 1)) continue;
+        if (v.team !== u.team) { n++; damage(v, basicDmg(u) * k, u); sfx.hit(); burstAt(v.gx, v.gy, .5, '#d2304a', fin ? 11 : 6, { glow: true, spd: fin ? 1.9 : 1.3, up: .9 }); if (fin) { shake = Math.max(shake, 2.5); gabrielHeart(v.gx, v.gy, .55, .3, .6); } }
+        else { const h = Math.min(v.maxHp - v.hp, Math.round(u.atk * GB_CURA)); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); gabrielHeart(v.gx, v.gy, .7, .22, .7); } }
+      }
+    }
+  };
+  schedule(.18, () => golpe([[0, 1], [0, -1]], GB_LADO)); schedule(.32, () => golpe([[1, 1], [1, -1]], GB_LADO));
+  schedule(.46, () => { if (!u.alive) return; golpe([[1, 0]], 1, true); charge(u); if (n >= 3) dia(u, 'gabriel'); });
+}
+function gabrielSew(u) {
+  u.cosido = true; const h = Math.round(u.maxHp * .2); u.hp = Math.min(u.maxHp, u.hp + h); floatText(u, '¡Remiendos!', 'sup'); floatText(u, '+' + h, 'heal'); sfx.merge();
+  for (let i = 0; i < 3; i++) schedule(i * .09, () => { burstAt(u.gx, u.gy, .3 + i * .22, '#f6dcc0', 8, { glow: true, spd: 1, up: .6 }); burstAt(u.gx, u.gy, .3 + i * .22, '#a5563a', 5, { spd: 1.2, up: .8, size: .08 }); });
+}
+function gabrielArrow(u, t, L, A) {
+  schedule(.8, () => {
+    if (!u.alive) return; const s = cellOf(u), d = egisDir(u, t && t.alive ? t : null), l = [d[1], -d[0]], ry = Math.atan2(d[0], -d[1]), dado = new Set();
+    sfx.shoot(); shake = Math.max(shake, 4); burstAt(s.c + .5 + d[0] * .4, s.r + .5 + d[1] * .4, .6, '#ff5a72', 12, { glow: true, spd: 1.8, up: .8 });
+    for (const o of L >= 3 ? [0, 1, -1] : [0]) {
+      const T = []; for (let i = 1; i < 9; i++) { const c = s.c + l[0] * o + d[0] * i, r = s.r + l[1] * o + d[1] * i; if (c < 0 || c >= COLS || r < 0 || r >= ROWS) break; T.push([c, r]); } if (!T.length) continue;
+      const x0 = s.c + .5 + l[0] * o * .4, y0 = s.r + .5 + l[1] * o * .4, F = T[T.length - 1], x1 = F[0] + .5 + d[0] * .6, y1 = F[1] + .5 + d[1] * .6, dur = (T.length + .6) * GB_PASO; let tr = 0;
+      fx3('fx_gabriel_flecha', { solid: true, dur: dur + .12, tick(p, m, k, dt) {
+        const q = Math.min(1, p.t / dur), w = Math.min(1, q * T.length); const x = (x0 + (s.c + .5 + l[0] * o - x0) * w) * 1 + d[0] * (Math.abs(x1 - s.c - .5 - l[0] * o)) * q, y = (y0 + (s.r + .5 + l[1] * o - y0) * w) * 1 + d[1] * (Math.abs(y1 - s.r - .5 - l[1] * o)) * q;
+        m.position.copy(W3(x, y, .55)); m.rotation.set(0, ry, p.t * 14, 'YXZ'); m.scale.setScalar(1.05 * Math.min(1, .5 + q * 6)); m.material.opacity = q < 1 ? 1 : 1 - (p.t - dur) / .12;
+        for (tr += dt; tr > .02; tr -= .02) burstAt(x, y, .55, '#ff5a72', 1, { glow: true, spd: .2, up: .1, life: .35, size: .08, g: 0 }); } });
+      T.forEach(([c, r], i) => schedule((i + 1) * GB_PASO, () => {
+        for (const v of enemiesOf(u)) {
+          if (!v.alive || dado.has(v) || v.diveT > 0 || v.moltT > 0) continue; const q = cellOf(v); if (q.c !== c || q.r !== r) continue; dado.add(v);
+          damage(v, A * GB_FLECHA, u, 'big'); sfx.hit(); shake = Math.max(shake, 4); burstAt(v.gx, v.gy, .5, '#ff3a58', 14, { glow: true, spd: 2, up: 1.2 }); gabrielHeart(v.gx, v.gy, .6, .4, .8);
+          if (!v.alive) continue; if (L >= 2) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); }
+          if (v.boss || v.big) continue;
+          for (const [a, b] of T.slice(0, i)) if (!occ.has(key(a, b))) { setOcc(v, a, b); v.move = null; v.c = a; v.r = b; v.chase = null; v.lock = null; v.prevStep = null; v.air = Math.max(v.air || 0, .35); break; }   // a la casilla libre más cercana a él
+        }
+      }));
+    }
+  });
+}
 /* JOKI (caja sorpresa, «Juguetes rotos»). Básico «Bola loca»: la boca de la caja escupe una bola que bota una vez y pega. Súper «Mini Jokis»: 3 mini Jokis (★3: 5, uno por columna)
    saltan hacia delante de dos en dos casillas; los de columnas vecinas caen alternados. Al caer hacen ×2 y a ★2 aturden 1,5 s. Sin pasiva. */
 const JK_MINI = 2, JK_SALTO = .34;
@@ -7794,6 +7852,7 @@ function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del ciel
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   if (t.boss) t.low = Math.min(t.low ?? t.maxHp, t.hp);   // lo más bajo que ha llegado el jefe (aunque luego se cure)
   if (t.type === 'syle' && t.level >= 2 && !t.enroc && !t.summon && t.hp > 0 && t.hp < t.maxHp * .3 && G.state === 'fight') syleCastle(t);
+  if (t.type === 'gabriel' && !t.cosido && !t.summon && t.hp > 0 && t.hp < t.maxHp * .5 && G.state === 'fight') gabrielSew(t);
   if (t.type === 'sise' && !t.molted && t.hp > 0 && t.hp < t.maxHp * .3) siseMolt(t);
   if (t.type === 'baltor' && t.level >= 2 && !t.bearers && !t.summon && t.hp > 0 && t.hp < t.maxHp * .4 && G.state === 'fight') baltorBearers(t);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) { so.kills++; if (source.team !== t.team) diaKill(source, t, sky); } if (source.team === myTm()) missionEvent('dmg', amt); }
@@ -7890,7 +7949,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;

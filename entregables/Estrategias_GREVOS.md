@@ -82,6 +82,7 @@ Para cada uno: **dónde colocarlo**, **cómo sacarle partido** y **cómo frenarl
 - **Syle (3)** — Detrás, a 3 casillas, con un tanque delante que tenga mucha vida: si a Syle le queda poca, el Enroque lo cambia por ese tanque. Rinde contra rivales juntos o en fila (alfil, torre y caballo pegan a varios) y su súper castiga al que más vida tiene. Para frenarlo, llega pegado a él rápido y elimínalo de un golpe fuerte antes de que baje del 30 %.
 - **Treason (4)** — Detrás de un tanque, en una columna del centro: su abanico pega a tres columnas y las rojas curan al que peor esté. Para el súper, que tenga rivales en línea o en diagonal, y aliados heridos en las otras direcciones (las doradas los curan). Ojo: un aliado sano en medio tapa la carta. Para frenarlo, sepárate de sus filas y diagonales o llega pegado a él.
 - **Joki (4)** — Detrás de un tanque, en una columna del centro: así los mini Jokis barren tres columnas llenas (y a ★3 las cinco). A ★2 su aturdimiento frena a todo el que aplasten. Para esquivarlo, no juntes a los tuyos en columnas seguidas delante de él.
+- **Gabriel (3)** — Delante, en el centro, donde se le junten varios rivales: su abrazo pega a los lados, a las esquinas y al frente. Con aliados a los lados los va curando. Su súper trae a primera línea a los que se esconden detrás. Para frenarlo, atácalo de lejos y no pongas a los tuyos en fila.
 
 ## Qué hace ahora la IA del bot
 - **Al comprar**:
