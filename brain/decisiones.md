@@ -400,3 +400,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - 2026-12-22 v y: premios del jefe del club por quinto: 1º sobre, 2º 50 monedas, 3º sobre, 4º 50 monedas, 5º (sube nivel) sobre mínimo azul; solo participantes, se guardan hasta que entran.
 - 2026-12-22 v z: el club del perfil ajeno lo pone el servidor (u.club), no el móvil del otro. Rango de maestría = recompensas: 3 Bronce, 5 Plata, 8 Oro, 9 Diamante, 10 As (quitado «Madera»).
 - 2026-12-22 v 23a: NADA de ilustraciones: cartas (pose/front), avatar, emo y fotos de trío salen de renders del modelo 3D (tools/avatares.py, tools/fotos_trio.py). Consejos de carga debajo de la barra.
+- 2026-12-23 v 23b: cada skin tiene su foto de perfil («tipo:sk-id», assets/ava/skin) y su emoji animado («skin:tipo:id», assets/emo/skin); se tienen al desbloquear la skin.

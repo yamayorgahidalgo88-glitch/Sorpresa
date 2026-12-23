@@ -1064,7 +1064,7 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .endpack{flex-wrap:wrap}
 .fwin{display:flex;align-items:center;gap:8px;width:100%;justify-content:center}.fwin img{width:34px;height:34px}
 /* frases rápidas */
-#emoBar{width:236px}
+#emoBar{width:236px;max-height:min(46dvh,380px);overflow-y:auto;overscroll-behavior:contain}
 #emoBar button.frase{grid-column:span 2;font:400 14px 'Lilita One',system-ui;color:#fff;background:#4a2bb8;border:2px solid var(--ink);border-radius:10px;padding:4px 2px}
 .emob.txt{font:400 15px 'Lilita One',system-ui;color:#fff;background:#4a2bb8;border:2px solid #1b1035;border-radius:10px;padding:3px 8px;white-space:nowrap}
 /* fragmentos */
