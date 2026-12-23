@@ -21,3 +21,4 @@
 - **Los juegos:** Syle y Treason hechos (23-12). Falta el 3.º y la maestría de trío.
 - Título de la maestría de diamante de Syle: provisional «El rey nunca cae»; el usuario tiene que elegir.
 - **Maestrías de diamante parejas (23-12):** medido con 330 combates (partidas aprox. para sacarlas: Sise 13, Báltor 29… Ogul 6.500, Bolab y Peipo casi imposibles). Propuesta enviada para que todas ronden 250 partidas; falta el sí del usuario.
+- **Dollix floja (23-12):** con los hilos de 2 s, 39,2 % en equipos (torneo de 240). Falta que el usuario diga si se le sube algo.
