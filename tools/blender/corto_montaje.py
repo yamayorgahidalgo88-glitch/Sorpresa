@@ -19,7 +19,8 @@ def leer(p, n):
         d = f'{F}/../int_{p}'; os.makedirs(d, exist_ok=True)
         if len(glob.glob(d + '/*.png')) < n - 2: subprocess.run(f"ffmpeg -v error -y -framerate 12 -pattern_type glob -i '{F}/{p}_*.png' -vf minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1 {d}/%03d.png", shell=True, check=True)
         fs = sorted(glob.glob(d + '/*.png'))
-    return [fs[min(i, len(fs) - 1)] for i in range(n)] if fs else None
+    real = lambda i: next((q for q in (f'{F}/{p}_{i:03d}.png', f'{F}/../f2/{p}_{i:03d}.png') if os.path.exists(q)), None)   # f2: intermedios renderizados de verdad (movimientos rápidos)
+    return [real(i) or fs[min(i, len(fs) - 1)] for i in range(n)] if fs else None
 yy, xx = np.mgrid[0:H, 0:W].astype('f'); VI = 1 - .42 * np.clip(np.hypot((xx - W / 2) / (W * .78), (yy - H / 2) / (H * .72)) - .35, 0, 1)[..., None] ** 1.5
 ANG = np.arctan2(yy - H * .5, xx - W * .5); RAD = np.hypot((xx - W / 2) / W, (yy - H / 2) / H)
 def lineas(sem, fuerza):   # líneas de velocidad de anime
