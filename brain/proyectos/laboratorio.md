@@ -1,4 +1,6 @@
-# Laboratorio y llaves (v 20261223d, SOLO cuentas de desarrollo: `LAB_ON` en game.js)
+# Laboratorio y llaves (PÚBLICO desde v 20261223j)
+- Públicas: vaquero, olimpo, navidad (llaves hasta 31-12) y lava. Una colección se hace pública sola cuando sus 4 skins existen en SKINS (`keyPub`): histórica espera a Umbra Caballero; chuches espera a `MODO_DULCE` (y a Bolab Chocolate). Desarrollo las ve todas.
+- Regalo a quien ya tenía cuenta (una vez, `PROG.labGift`): elige llave de una colección de la que tenga personaje sin skin → guía hasta el laboratorio → skin segura (`PROG.labSure`). Si no tiene ninguno, se le guarda. «Reiniciar» del laboratorio (desarrollo) lo vuelve a mostrar.
 - Tienda: 6 ofertas + intercambio + botón «Ir al laboratorio» (provisional, Blender: tools/blender/lab_boton.py). Pantalla `#lab`: fondo del usuario (assets/lab/fondo.webp), máquina 3D (lab_maquina.glb, `mountLab` en models.js) y las llaves abajo (xN + botón «i»).
 - Cada llave = una colección (`LLAVES`): 4 skins + 1 emoji + monedas; se irán añadiendo cosas.
   - vaquero: Pomona Justiciera, Ayew Remate limpio, Dirk bandido, Jess Serif + emoji estrella.
@@ -9,7 +11,7 @@
   - lava: Orión, Wirex, Nelu, Rogue + emoji volcán (el emoji lo elegí yo).
 - Premios: 10 % cada skin, 15 % emoji, resto monedas (150-250, pedido por el usuario). Skin conseguida o de personaje que no tienes: su % se reparte entre las otras; el del emoji pasa a monedas.
 - Dónde salen llaves: pase niveles 1 y 30 (eliges cuál; en lugar de 10 monedas y del sobre dorado) y 3 % en sobres (2 puntos quitados a personajes nuevos, 1 a cartas).
-- Las cuentas de desarrollo ya tienen todas las skins: usan `PROG.labGot` para probar (botones «+1 llave» y «Reiniciar»). Al abrirlo a todos: LAB_ON = true, quitar `dulce: true` a esas skins y ver qué pasa con las que ya las tengan.
+- Las cuentas de desarrollo ya tienen todas las skins: usan `PROG.labGot` para probar (botones «+1 llave» y «Reiniciar»). Las skins del laboratorio conservan `dulce: true` (no salen en la tienda ni a la IA); su marca `llave` es lo que deja usarlas a todos.
 - Llave guardada sin usar: entregables/llaves/llave_maestra.glb (no hacer nada con ella).
 - Las skins pendientes van en `SKIN_PRONTO`: salen como «Próximamente» y no tocan. Icono de llave nueva: tools/icono_llave.js.
 - Skins SIN categorías (se quitaron Especial/Épica).

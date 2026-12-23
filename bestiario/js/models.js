@@ -1560,6 +1560,7 @@ export function mountLab(el, o = {}) {
     hit(x, y) { if (!H || job) return false; const p = pt(x, y); return Math.abs(p.x - H.x) < .8 && Math.abs(p.y - H.y) < 1.25; },
     grab(x, y) { const p = pt(x, y); H.held = true; H.dx = H.x - p.x; H.dy = H.y - p.y; },
     move(x, y) { if (!H) return false; const p = pt(x, y), q = slotAt(); H.x = Math.max(.5 - p.w, Math.min(p.w - .5, p.x + H.dx)); H.y = Math.max(-7.3, Math.min(7.3, p.y + H.dy)); H.over = Math.abs(H.x - q.x) < .6 && Math.abs(H.y - q.y) < .95; return H.over; },
+    slot() { const q = slotAt(), b = r.domElement.getBoundingClientRect(), u = 16.72 / b.height; return { x: b.left + b.width / 2 + q.x / u, y: b.top + b.height / 2 - q.y / u }; },   // dónde está la ranura en la pantalla
     drop() { if (!H) return false; H.held = false; const v = H.over; if (!v) { H.cx = H.x; H.cy = H.y; } return v; },
     clear: dropKey,
     run(color, on) { back = 0; U.bar.value = 0; lastC.set(color); job = { t: 0, key: H, col: lastC.clone(), n: 0, on }; H = null; },

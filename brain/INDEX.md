@@ -18,7 +18,7 @@
 - `../entregables/maestrias/Maestrias_diamante_azul.pdf` — 3 misiones + 3 títulos de diamante azul por personaje (se edita `lista.txt` y se monta con `tools/lista_maestrias.py`)
 - `../entregables/skins/ciervo_wirexlava.glb` — modelo del ciervo de la skin Wirexlava (guardado, sin usar aún; 37 MB, 567k vértices: hay que reducirlo)
 - `../entregables/llaves/` — modelos de las 7 llaves; todas en el juego menos la maestra (guardada, no usar)
-- `proyectos/laboratorio.md` — laboratorio, llaves, colecciones de skins y porcentajes (solo desarrollo)
+- `proyectos/laboratorio.md` — laboratorio, llaves, colecciones de skins, porcentajes y regalo de bienvenida (público)
 - `../entregables/nieve/ninja_reducido.glb` — ninja de la nieve (trío Soldados de la Nieve), 40k caras, pierna repintada; sin usar aún
 - `../entregables/nieve/` — modelos de los Soldados de las Nieves (Yuki en juego; Cryo en `proyectos/grevos_personajes.md`)
 - `../entregables/Estrategias_GREVOS.md` — estrategia de cada personaje y qué tiene en cuenta la IA
