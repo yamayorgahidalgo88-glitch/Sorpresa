@@ -14,7 +14,7 @@
 - `../tools/torneo_auto.sh` — torneo automático de un personaje (ver TRASPASO)
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
-- `proyectos/modo_historia.md` — idea del modo historia (10 niveles por trío, sin implementar)
+- `proyectos/modo_historia.md` — modo historia: 2 tríos en juego (Último Minuto y Profundidades), cómo se añade otro, ideas de minijuegos
 - `../entregables/maestrias/Maestrias_diamante_azul.pdf` — 3 misiones + 3 títulos de diamante azul por personaje (se edita `lista.txt` y se monta con `tools/lista_maestrias.py`)
 - `../entregables/skins/ciervo_wirexlava.glb` — modelo del ciervo de la skin Wirexlava (guardado, sin usar aún; 37 MB, 567k vértices: hay que reducirlo)
 - `../entregables/llaves/` — modelos de las 7 llaves; todas en el juego menos la maestra (guardada, no usar)

@@ -1489,3 +1489,5 @@ body.watching #panel{display:none}
 /* regalo de bienvenida al laboratorio */
 .labgift .mdbox{text-align:center}.labgift .lgkey{width:min(46vw,190px);display:block;margin:4px auto}.labgift .note{font-size:17px;line-height:1.35}.labgift .lgok{margin:10px auto 4px}
 .labpick .kpit.no img,.labpick .kpit.no b{filter:grayscale(.9) brightness(.6)}
+
+.kswap{position:absolute;left:5px;bottom:clamp(11px,1.9vh,17px);z-index:2;padding:2px 9px;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(#8ee65a,#3fae4a);color:#fff;font:inherit;font-size:14px;line-height:1.1;cursor:pointer}.kswap:disabled{filter:grayscale(1) brightness(.75);cursor:default}

@@ -1,6 +1,6 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223j';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223j';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223j';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223k';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223k';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223k';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -241,6 +241,8 @@ const SUMMONS = {
   matonJefe: { name: 'El matón', cost: 0, role: 'Rival', color: '#d8485a', hp: 500, fixedHp: true, atk: 120, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
   sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
   sombraT: { name: 'Sombra francotiradora', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 100, atk: 30, range: 4, ortho: true, as: 1.2, ms: 0.7, abil: 'none', proj: '#b9b9c8' },
+  murci: { name: 'Murciélago salvaje', cost: 0, role: 'Rival', color: '#d8485a', hp: 70, fixedHp: true, atk: 70, range: 1, as: 0.3, ms: 0.6, abil: 'none' },   // historia de Barny (vida, daño y recarga pedidos por el usuario)
+  buscador: { name: 'Buscador de amatistas', cost: 0, role: 'Rival', color: '#ffc22e', hp: 120, fixedHp: true, atk: 16, range: 1, as: 0.8, ms: 0.75, abil: 'none' },   // historia de las Profundidades, nivel 10 (como los esqueletos)
   esqueleto: { name: 'Esqueleto porteador', cost: 0, role: 'Invocación', color: '#e8dcc8', hp: 120, fixedHp: true, atk: 16, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 250, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
 };
@@ -903,7 +905,7 @@ function rollPack() {
   // cartas a personajes que tengas (mejor a los que aún no están al máximo)
   const pool = ex => { const o = TYPES.filter(t => owns(t) && !ex.includes(t)), up = o.filter(t => COLLECTION[t].level < MAX_LEVEL); return up.length ? up : o; };
   const give = (t, n) => { if (!t || n <= 0) return; items.push({ kind: 'cartas', t, n, max: COLLECTION[t].level >= MAX_LEVEL }); COLLECTION[t].cards += n; };   // max: ya está a nivel 10, las cartas se convierten en fragmentos
-  const keyK = !forceNew && RND() * 100 < KEY_PACK ? pick(keysLive()) : null, pNew = Math.max(0, (tier.nuevo - KEY_FROM_NEW) * 100 / (100 - KEY_PACK));
+  const keyK = !forceNew && RND() * 100 < KEY_PACK ? pick(keysDrop()) || null : null, pNew = Math.max(0, (tier.nuevo - KEY_FROM_NEW) * 100 / (100 - KEY_PACK));
   const newChar = () => { const t = pick(locked); COLLECTION[t] = { level: 1, cards: 0 }; items.push({ kind: 'nuevo', t }); return t; };
   // reparte n cartas entre k personajes al azar (cada uno al menos 2)
   const split = (n, k, ex = []) => {
@@ -1844,6 +1846,10 @@ function renderShopPage() {
 }
 /* ---------- LABORATORIO: metes una llave en la máquina y te da una recompensa al azar de su colección ---------- */
 const keyN = k => (PROG.keys || {})[k] || 0;
+// colección completa (sus 4 skins y su emoji): deja de dar llaves; las que sobren se cambian 2 por 1 (así no se sacan monedas sin parar)
+const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && labHas(id); }) && (!L.emo || labHas('emo:' + L.emo[0])); };
+const keysDrop = () => keysLive().filter(k => !keyDone(k));
+const keySwap = k => keyDone(k) && keysDrop().length > 0;   // ya no se usa en la máquina: se cambia (si lo tienes todo de todo, sí se puede usar)
 function addKey(k, n = 1) { PROG.keys = { ...(PROG.keys || {}), [k]: Math.max(0, keyN(k) + n) }; }
 // las cuentas de desarrollo ya tienen todas las skins: para probar, el laboratorio lleva su propia lista de lo que ya ha tocado
 const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : PROG.skins.includes(id);
@@ -1876,13 +1882,13 @@ function keyInfo(k, sure) {
     ${O.sk.map(s => !s.sk ? row(src(s.t, 'pose'), s.name, '🔒', 'Próximamente', 'no') : row(s.sk.pose, s.sk.name, s.has ? '✓' : s.own ? pctTx(s.p) : '🔒', s.has ? 'Ya la tienes' : s.own ? 'Skin de ' + CHARS[s.t].name : 'Te falta el personaje', s.has ? 'has' : s.own ? '' : 'no')).join('')}
     ${!O.emo ? '' : row(`assets/emo/${O.emo.e}${O.emo.e === 'regalo' ? '' : '_emo'}.webp`, O.emo.name, O.emo.has ? '✓' : pctTx(O.emo.p), O.emo.has ? 'Ya lo tienes' : 'Emoji animado', O.emo.has ? 'has' : '')}
     ${row('assets/moneda.webp', `${LAB_COINS[0]} a ${LAB_COINS[1]} monedas`, pctTx(O.coins), '')}
-    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">Solo tocan skins de personajes que ya tienes. Cuando consigues una skin, su porcentaje se reparte entre las que faltan; el del emoji pasa a las monedas.</p></div>`;
+    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">Solo tocan skins de personajes que ya tienes. Cuando consigues una skin, su porcentaje se reparte entre las que faltan; el del emoji pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
 }
 // elegir una llave (pase, niveles 1 y 30)
-function pickKey(done) {
-  const el = document.createElement('div'); el.className = 'overlay labinfo';
-  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Elige una llave</h2><div class="kpick">${keysLive().map(k => [k, LLAVES[k]]).map(([k, L]) => `<div class="kpit" style="--kc:${L.color}"><button class="kinf o" data-i="${k}" aria-label="Información">i</button><img src="assets/lab/llave_${k}.webp" alt=""><b class="o">${L.name}</b><small class="o">Tienes ${keyN(k)}</small><button class="btn green" data-k="${k}">Elegir</button></div>`).join('')}</div></div>`;
+function pickKey(done, from) {   // from: cambiar 2 llaves de una colección completa
+  const ks = keysDrop().length ? keysDrop() : keysLive(), el = document.createElement('div'); el.className = 'overlay labinfo';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Elige una llave</h2>${from ? `<p class="note">Cambias <b>2</b> de <b>${LLAVES[from].name}</b> por <b>1</b> de estas:</p>` : ''}<div class="kpick">${ks.map(k => [k, LLAVES[k]]).map(([k, L]) => `<div class="kpit" style="--kc:${L.color}"><button class="kinf o" data-i="${k}" aria-label="Información">i</button><img src="assets/lab/llave_${k}.webp" alt=""><b class="o">${L.name}</b><small class="o">Tienes ${keyN(k)}</small><button class="btn green" data-k="${k}">Elegir</button></div>`).join('')}</div></div>`;
   el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
   el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { el.remove(); done(b.dataset.k); }); document.body.appendChild(el);
@@ -1939,10 +1945,11 @@ function closeLab() { if (labBusy) return; sfx.click(); if (LAB) { LAB.stop(); L
 function renderLab() {
   $('#labCoins').textContent = PROG.coins;
   const left = k => keyN(k) - (labLoose === k ? 1 : 0);
-  $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keysLive().includes(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small></div>`).join('');
+  $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keysLive().includes(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) && !keySwap(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small>${keySwap(k) && !labLoose ? `<button class="kswap o" data-s="${k}"${keyN(k) < 2 ? ' disabled' : ''}>2 → 1</button>` : ''}</div>`).join('');
   $('#labDev').innerHTML = isDevAcc() ? '<button class="btn gray" id="ldAdd">+1 llave</button><button class="btn gray" id="ldRes">Reiniciar</button>' : '';
   if (isDevAcc()) { $('#ldAdd').onclick = () => { for (const k of keysLive()) addKey(k); saveProg(); sfx.place(); renderLab(); }; $('#ldRes').onclick = () => { PROG.labGot = []; delete PROG.labGift; delete PROG.labSure; saveProg(); sfx.place(); lobbyWarn('Laboratorio reiniciado<small>Vuelven a poder tocar todas las skins y emojis de las colecciones (solo para probar). El regalo de bienvenida saldrá otra vez al volver al inicio.</small>'); }; }
   document.querySelectorAll('#labKeys [data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
+  document.querySelectorAll('#labKeys [data-s]').forEach(b => b.onclick = () => { const a = b.dataset.s; sfx.click(); pickKey(k => { if (keyN(a) < 2) return; addKey(a, -2); addKey(k); saveProg(); sfx.merge(); renderLab(); lobbyWarn(`¡${LLAVES[k].name}!<small>Cambio hecho</small>`); }, a); });
 }
 function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arranca la máquina
   labBusy = true; labLoose = null; const res = labRoll(k); renderLab(); $('#labCoins').textContent = PROG.coins - (res.kind === 'monedas' ? res.n : 0); $('#lab').classList.add('busy');
@@ -1955,10 +1962,11 @@ function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arr
   const box = $('#lab .labin'); let D = null;
   box.addEventListener('contextmenu', e => e.preventDefault());
   box.addEventListener('pointerdown', e => {
-    if (labBusy || D || e.button) return; if (e.target.closest('.kinf, #labBack, #labDev')) return; initAudio();
+    if (labBusy || D || e.button) return; if (e.target.closest('.kinf, .kswap, #labBack, #labDev')) return; initAudio();
     if (LAB && LAB.hit(e.clientX, e.clientY)) { e.preventDefault(); D = { id: e.pointerId, k: labLoose, on: true, over: false }; LAB.grab(e.clientX, e.clientY); sfx.click(); return; }
     const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; e.preventDefault();
     if (labLoose === k ? keyN(k) < 2 : !keyN(k)) { sfx.no(); if (!keyN(k)) lobbyWarn('No tienes esta llave<small>Salen en los sobres y en los niveles 1 y 30 del pase.</small>'); return; }
+    if (keySwap(k)) { sfx.no(); lobbyWarn('¡Colección completa!<small>Esta llave ya no se usa: cambia 2 por 1 de otra colección con el botón «2 → 1».</small>'); return; }
     if (!LAB) return useKey(k);
     D = { id: e.pointerId, k, on: false, over: false, x: e.clientX, y: e.clientY, b }; b.classList.add('hold'); sfx.click();
   });
@@ -3930,6 +3938,7 @@ function storyEnd(w) {
 function storyGang() {   // historia (nivel 1): la pandilla del matón; cada ronda vienen más (2, 4, 5) y siempre con su jefe
   for (const u of units.filter(u => u.team === 'e')) removeUnit(u);
   const n = G.story.gang[Math.min(G.round, G.story.gang.length) - 1];
+  if (G.story.gangT) return [[2, 5], [0, 5], [4, 5], [1, 5], [3, 5], [2, 6], [0, 6], [4, 6], [1, 6], [3, 6], [2, 7], [0, 7], [4, 7], [1, 7], [3, 7]].slice(0, n).forEach(([c, r]) => createUnit(G.story.gangT, 'e', c, r));   // enjambre
   [[2, 4], [1, 4], [3, 4], [0, 5], [4, 5]].slice(0, n).forEach(([c, r], i) => createUnit(i ? 'maton' : 'matonJefe', 'e', c, r));
 }
 function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) contra un campo lleno de esqueletos; tu vida no se reinicia; cada ronda los esqueletos suben de estrella (solo vida y daño)
@@ -3939,7 +3948,7 @@ function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) cont
     for (const t of S.mine || []) { const tl = autoTile('p', t); if (tl) { const m = createUnit(t, 'p', tl.c, tl.r, 3, { cardLv: S.myLv }); m.hc = tl.c; m.hr = tl.r; } }
     G.elixir.p = 0;
   }
-  for (let r = 4; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const d = createUnit('esqueleto', 'e', c, r, 1, { cardLv: S.botLv }); d.summon = true; d.waveK = k; stats(d); d.hp = d.maxHp; }
+  for (let r = 4; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const d = createUnit(S.waveT || 'esqueleto', 'e', c, r, 1, { cardLv: S.botLv }); d.summon = true; d.waveK = k; stats(d); d.hp = d.maxHp; }
   G.elixir.p = 0;
   hint(`Oleada ${G.round} de ${S.winRounds}: ¡aguanta! Coloca a tus jefes y pulsa Luchar. Tu vida no se recupera entre rondas`);
 }
@@ -3993,7 +4002,7 @@ function modeSub(m) {
   if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(DRAFT_MAX, d.w + 1)} de ${DRAFT_MAX} · ${d.w} victorias · ${d.out ? '💔 sin vida' : '❤️ 1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} <img class="pcoin" src="assets/moneda.webp" alt="">`; }
   if (m === 'online') { const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1]; return `${L.ic} ${L.n} · <img class="cupi" src="assets/copa.webp" alt="">${tr}${N ? ` · te faltan ${N.t - tr} para ${N.n}` : ' · liga máxima'}`; }
   if (m === 'amistoso') return 'Juega con un amigo por código';
-  if (m === 'historia') return 'En mantenimiento';
+  if (m === 'historia') return 'La historia de cada trío';
   return 'Monta tu propio combate de prueba';
 }
 function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="cupi" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
@@ -4028,7 +4037,7 @@ function modeInfoHtml(m) {
     return `<div class="lgnow o">${L.ic} ${L.n} · <img class="cupi" src="assets/copa.webp" alt="">${tr}</div><div class="bbar"><i style="width:${pct}%"></i></div><p class="mdtx small">${N ? `Te faltan <b>${N.t - tr}</b> trofeos para ${N.ic} ${N.n}` : '¡Liga máxima!'}</p><p class="mdtx">Partidas en directo contra otros jugadores: ganas +${TROPHY.win} 🏆 y un sobre; pierdes ${-TROPHY.loss} 🏆.</p>`;
   }
   if (m === 'amistoso') return '<p class="mdtx">Juega con un amigo. Crea una sala con las reglas que quieras y pásale el código, o únete con el suyo.</p>';
-  if (m === 'historia') return '<p class="mdtx">Cada trío tiene su historia, con unos 10 niveles. <b>En mantenimiento.</b></p><p class="mdtx small">📓 Diario del trío: se irá rellenando al avanzar la historia.</p>';
+  if (m === 'historia') return '<p class="mdtx">Cada trío tiene su historia, con 10 niveles. Ya puedes jugar la de <b>Los del Último Minuto</b> y la de <b>Los de las Profundidades</b>.</p>';
   return '<p class="mdtx">Monta tu equipo y el del bot (por ejemplo, un Orión nivel 3 contra tu carta) y mira quién gana. Sirve para probar. No da premios ni trofeos.</p>';
 }
 function closeModes() { $('#modes').classList.add('hide'); }
@@ -4341,7 +4350,7 @@ function drawDeer(r, run) {
 }
 function drawSummons(time) {
   for (const u of units) {
-    if (!u.summon || u.usrc || u.ghost || u.dying >= 1) continue;   // las sombras de Umbra y de Blob: sin el brillo verde de los renos
+    if (!u.summon || u.usrc || u.ghost || u.waveK != null || u.dying >= 1) continue;   // las sombras de Umbra y de Blob: sin el brillo verde de los renos
     const [x, y] = gridToScreen(u.gx + u.lx, u.gy + u.ly), tw = tileW(u.gy), r = tw * .2 * (u.pop > 0 ? Math.min(1, u.pop) : 1);
     const dir = u.faceT ? (gridToScreen(u.faceT.gx, u.faceT.gy)[0] >= x ? 1 : -1) : 1;
     fx.save(); fx.translate(x, y - tw * .3 + Math.sin(time * 5 + u.id) * tw * .03); fx.globalAlpha = u.dying > 0 ? 1 - u.dying : (u.flash > 0 ? 1 : .92);
@@ -7945,7 +7954,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); if (isGfxErr(e)) gfxFail(); });
 
 // gancho para pruebas automáticas
-window.__sapi = { buy, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn };
+window.__sapi = { buy, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE };
 window.__game = { watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================

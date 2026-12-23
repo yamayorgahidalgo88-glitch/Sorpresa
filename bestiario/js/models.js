@@ -999,7 +999,7 @@ function createStatic(type) {
 const SOFT_CHEER = { bolab: 1, rogue: 1, peipo: 1, sevora: 1, denton: 1, bushi: 1, ogul: 1, glop: 1, jaspe: 1, barny: 1, gloop: 1, istian: 1, orion: 1, mauna: 1, umbra: 1, sombra: 1, sombraT: 1 };
 const IDLE_K = { barny: .55 };   // reposo más suave (su respiración estiraba un poco los hombros)
 // Cada .glb trae los clips: idle, walk, attack, super y cheer.
-const SKIN = { maton: { file: 'maton_anim', h: 1.15 }, matonJefe: { file: 'maton_anim', h: 1.45 }, cerbi: { file: 'cerbi_anim', h: .68 }, baltor: { file: 'baltor_anim', h: 1.5, bearers: { bones: ['skFL', 'skFR', 'skBL', 'skBR'], drop: .2 } }, esqueleto: { file: 'baltor_esq_anim', h: .62, double: true }, caros: { file: 'caros_anim', h: 1.25 }, yuki: { file: 'yuki_anim', h: 1.15 }, cryo: { file: 'cryo_anim', h: 1.3 }, glacius: { file: 'glacius_anim', h: 1.4 }, eiv: { file: 'eiv_anim', h: 1.1, muzzle: { pos: [0, .27, .8], bone: 'cannon' } }, willson: { file: 'willson_anim', h: 1.25 }, dollix: { file: 'dollix_anim', h: 1.3 }, maxer: { file: 'maxer_anim', h: 1.25, car: { file: 'piloto_coche', scale: .38 } }, sise: { file: 'sise_anim', h: 1.3 }, batisko: { file: 'batisko_anim', h: 1.15, muzzle: { pos: [0, .28, .38], bone: 'body' } }, feiron: { file: 'feiron_anim', h: 1.3, pot: 'feiron_olla', muzzle: { pos: [0, .52, .3], bone: 'body' } }, gloop: { file: 'aly_anim', h: 1.3 }, nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3, muzzle: { pos: [0, .597, .2], bone: 'head' } }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
+const SKIN = { buscador: { file: 'maton_anim', h: 1.05 }, maton: { file: 'maton_anim', h: 1.15 }, matonJefe: { file: 'maton_anim', h: 1.45 }, cerbi: { file: 'cerbi_anim', h: .68 }, baltor: { file: 'baltor_anim', h: 1.5, bearers: { bones: ['skFL', 'skFR', 'skBL', 'skBR'], drop: .2 } }, esqueleto: { file: 'baltor_esq_anim', h: .62, double: true }, caros: { file: 'caros_anim', h: 1.25 }, yuki: { file: 'yuki_anim', h: 1.15 }, cryo: { file: 'cryo_anim', h: 1.3 }, glacius: { file: 'glacius_anim', h: 1.4 }, eiv: { file: 'eiv_anim', h: 1.1, muzzle: { pos: [0, .27, .8], bone: 'cannon' } }, willson: { file: 'willson_anim', h: 1.25 }, dollix: { file: 'dollix_anim', h: 1.3 }, maxer: { file: 'maxer_anim', h: 1.25, car: { file: 'piloto_coche', scale: .38 } }, sise: { file: 'sise_anim', h: 1.3 }, batisko: { file: 'batisko_anim', h: 1.15, muzzle: { pos: [0, .28, .38], bone: 'body' } }, feiron: { file: 'feiron_anim', h: 1.3, pot: 'feiron_olla', muzzle: { pos: [0, .52, .3], bone: 'body' } }, gloop: { file: 'aly_anim', h: 1.3 }, nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3, muzzle: { pos: [0, .597, .2], bone: 'head' } }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
 const _skin = {};
 const loadSkin = (type, file = SKIN[type].file) => _skin[file] || (_skin[file] = new Promise((res, rej) => _loader.load(`assets/models/${file}.glb`, res, undefined, e => { delete _skin[file]; rej(e); })));   // si falla, la próxima vez se reintenta
 const _grayTex = new Map();
@@ -1019,6 +1019,24 @@ function elfHat(sc) {
   const brim = new THREE.Mesh(new THREE.TorusGeometry(.155, .045, 8, 18), M(0xf4f6ff)); brim.rotation.x = Math.PI / 2;
   const pom = new THREE.Mesh(new THREE.SphereGeometry(.05, 10, 8), M(0xffc93c)); pom.position.set(.075, .325, 0);
   hat.add(cone, brim, pom); hat.position.set(0, .9, 0); sc.add(hat); sc.updateWorldMatrix(true, true); bone.attach(hat);
+}
+// historia de las Profundidades: el matón con casco de minero (hist_casco.glb) y los murciélagos salvajes como personajes
+function minerHat(sc) {
+  const bone = sc.getObjectByName('head'); if (!bone) return;
+  _loader.load('assets/models/hist_casco.glb', g => { const h = g.scene; h.traverse(o => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ vertexColors: true }); }); h.scale.setScalar(.19); h.position.set(0, .845, 0); sc.add(h); sc.updateWorldMatrix(true, true); bone.attach(h); }, undefined, e => console.error('casco', e));
+}
+function createWildBat() {
+  const root = new THREE.Group(), all = new THREE.Group(), body = createBat(.62, [1.5, .62, .7]); root.add(all); all.add(body); body.position.y = .62;
+  const rig = {
+    type: 'murci', root, g: { root, all, body }, mats: {}, sp: {}, height: 1, t: Math.random() * 10, atkT: -1, flashK: 0, tintC: new THREE.Color(1, 1, 1),
+    play(n) { if (n === 'attack') this.atkT = 0; }, tint(r, g, b) { this.tintC.setRGB(r, g, b); this.flashK = -1; this.flash(0); },
+    flash(k) { if (k !== this.flashK) { this.flashK = k; body.traverse(o => { if (o.isMesh) o.material.color.setRGB(1.5, .62, .7).multiply(this.tintC).multiplyScalar(1 + k * 1.6); }); } },
+    update(dt, o = {}) {
+      this.t += dt; body.userData.tick(this.t); if (this.atkT >= 0) { this.atkT += dt / .22; if (this.atkT >= 1) this.atkT = -1; }
+      const a = this.atkT >= 0 ? Math.sin(this.atkT * Math.PI) : 0; body.position.set(0, .62 + Math.sin(this.t * 4) * .06 - a * .1, a * .26); body.rotation.x = a * .5;
+    },
+  };
+  rig.update(0); return rig;
 }
 // skin Dirk bandido: 6 cuchillos, 3 en cada mano
 function handKnives(sc) {
@@ -1176,7 +1194,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
       for (let i = 0; i < 5; i++) { pool.n.push(mk(J.file)); pool.o.push(mk(J.file + '_oro')); pool.d.push(mk(J.file + '_diamante')); }
       rig.jug = { pool, t: Math.random() * 3, h: cfg.h, st: { n: 3, have: 3, gold: 0, dia: false } };
     }
-    if (extra.elfo) elfHat(sc);
+    if (extra.elfo) elfHat(sc); if (extra.casco) minerHat(sc);
     if (skinFile === 'sk_dirk') handKnives(sc);
     if (cfg.feet) {   // objeto suelto del modelo (el balón de Ayew, flotando sobre su mano izquierda: sigue a ese hueso)
       // skin Remate limpio: su pelota es un arbusto del desierto (plano): solo se ve en partida y siempre de cara a la cámara
@@ -1307,6 +1325,8 @@ export function createCharacter(type, skinTex = null) {
   // invocaciones de una skin: ciervo de lava (Wyrex) y esqueletos con gorro de elfo (Báltor de las nieves)
   if (type === 'reno' && skinTex === 'glb:sk_wirex') return createStatic('reno_lava');
   if (type === 'esqueleto' && skinTex === 'glb:sk_baltor_nieve') return createSkinned(type, null, { elfo: true });
+  if (type === 'murci') return createWildBat();
+  if (type === 'buscador') return createSkinned(type, null, { casco: true });
   if (SKIN[type]) return createSkinned(type, skinTex);
   if (GLB[type]) return createStatic(type);
   const bp = BP[type] || (BP[type] = BUILDERS[type]());

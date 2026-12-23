@@ -1,5 +1,10 @@
-# Modo historia (IDEA, sin implementar) — 2026-12-14
-> **Cuando el usuario vuelva a pedir el modo historia:** enseñarle de nuevo estas mismas ideas (o una versión más detallada) antes de implementar nada. De momento solo guardado.
+# Modo historia — 2 historias EN JUEGO (diciembre 2026)
+- **Los del Último Minuto** (Paira, Ayew, Istian): `bestiario/js/historia.js` (motor + sus niveles). Fondos de conversación: imagen del usuario (5 escenas de ChatGPT) recortada en trono, bosque, gimnasio, fabrica y patiofab (esta también es el barrio).
+- **Los de las Profundidades** (Batisko, Jaspe, Barny «ella»): `js/historia_prof.js`. 10 niveles: 1 matones, 2 minijuego túnel, 3 jefe Batisko, 4 Jaspe contra Batisko, 5 minijuego robar el campamento, 6 jefe Jaspe, 7 murciélagos (70 vida/70 daño/0,3; 3-5-7-10-15), 8 minijuego del mapa, 9 jefe Barny, 10 buscadores de amatistas (idea de Claude). Jaspe habla primitivo.
+- Minijuegos 3D: `js/historia3d.js` (tunel, campo). Mapa: `playMapa` en historia.js.
+- Fondos en Blender: `tools/blender/historia_fondos.py escena carpeta [escala] [muestras]` → `assets/historia/fondos/`. Objetos: `tools/blender/historia_props.py`.
+- Historia nueva: archivo `js/historia_xxx.js` que hace `window.__historias.push({name, team, spk, levels})` y se carga antes de historia.js; en los diálogos `['#', fondo]` cambia el fondo.
+- Regla del usuario: los fondos de conversaciones y minijuegos, siempre en Blender (salvo que él dé imágenes).
 
 ## Estructura acordada (usuario)
 - Cada trío = un capítulo de 10 niveles. Cada personaje del trío tiene 3 niveles:

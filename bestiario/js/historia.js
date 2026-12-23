@@ -1,5 +1,5 @@
-/* MODO HISTORIA · «Los del Último Minuto» (Paira, Ayew e Istian)
-   Diálogos con retratos, combates especiales y 3 minijuegos (piedra-papel-tijera de voleibol, béisbol y baloncesto).
+/* MODO HISTORIA. «Los del Último Minuto» (Paira, Ayew e Istian) está aquí; las demás historias, en su archivo (js/historia_prof.js…), que se añade a window.__historias.
+   Diálogos con retratos y fondos hechos en Blender (tools/blender/historia_fondos.py), combates especiales y minijuegos (los 3D, en js/historia3d.js).
    Se engancha a game.js mediante window.__sapi (datos y motor de combate) y le da window.__story.
    Textos: T(es, en) elige el idioma. */
 (() => {
@@ -8,8 +8,9 @@
   const T = (es, en) => (EN() ? en : es);
   const S = () => window.__sapi;
   const IMG = n => `assets/historia/${n}.webp`;
-  const TRIO_NAME = 'Los del Último Minuto';
-  const trioIdx = () => S().TRIOS.findIndex(t => t[0] === TRIO_NAME);
+  const FONDO = n => `assets/historia/fondos/${n}.webp`, VER = (document.currentScript && document.currentScript.src.split('?')[1]) || '';
+  let ST = null;   // historia abierta: { name, team, levels }
+  const idxOf = n => S().TRIOS.findIndex(t => t[0] === n), trioIdx = () => idxOf(ST.name);
 
   /* ------------------------------------------------------------------ estilos */
   const css = document.createElement('style');
@@ -17,8 +18,8 @@
   #stDlg,#stMini{position:fixed;inset:0;z-index:5200;display:flex;justify-content:center;background:#0b1430}
   .stcol{position:relative;width:min(100vw,calc(100dvh*.62));height:100dvh;overflow:hidden;font-family:'Lilita One',system-ui;color:#fff}
   #stDlg .stcol{background:linear-gradient(180deg,#fff7df 0%,#dff0ff 55%,#bcd9f7 100%)}
-  #stDlg .stbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%)}
-  .sttitle{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);text-align:center;color:#2b3a67;font-size:20px;letter-spacing:.5px;text-shadow:0 2px 0 #fff}
+  #stDlg .stbg,#stMini .stbg{position:absolute;inset:0;background-size:cover;background-position:center;animation:stfade .5s}@keyframes stfade{from{opacity:0}}
+  .sttitle{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);text-align:center;color:#fff;font-size:20px;letter-spacing:.5px;text-shadow:0 2px 0 #1b1030,0 0 8px #1b1030;z-index:2;padding:0 96px 0 12px}
   .stskip{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:3;background:#2b3a67;color:#fff;border:0;border-radius:14px;padding:6px 12px;font:inherit;font-size:15px;opacity:.85}
   .stwho{position:absolute;bottom:38%;width:50%;display:flex;flex-direction:column;align-items:center;transition:opacity .25s,transform .25s,filter .25s}
   .stwho.l{left:2%}.stwho.r{right:2%}
@@ -48,6 +49,11 @@
   .rpsbtns button img{width:100%;height:84px;object-fit:contain}
   .rpsbtns button:active{transform:translateY(3px)}
   .rpsrule{font:700 13px Inter,system-ui,sans-serif;color:#cfe0ff;text-align:center;line-height:1.5}
+  .mpbox{position:absolute;left:0;right:0;top:17%;bottom:25%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#5a3414}
+  .mpn{font-size:24px;font-weight:400}.mpgrid{width:min(54%,33dvh)}.mpg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4%;aspect-ratio:1;width:100%}
+  .mpg i{aspect-ratio:1;border-radius:18%;background:rgba(122,74,30,.2);box-shadow:inset 0 0 0 2px rgba(110,64,24,.55);display:grid;place-items:center}.mpg i:has(img){background:#5b2aa0;box-shadow:inset 0 0 0 2px #2c1060}.mpg i img{width:86%;height:86%;object-fit:contain;animation:mpop .2s}@keyframes mpop{from{transform:scale(.2)}}.mpg.off{opacity:.55}
+  .mpbar{width:54%;height:12px;border-radius:8px;border:3px solid #5a3414;overflow:hidden;opacity:0}.mpbar i{display:block;height:100%;background:#a64dff;transform-origin:left}.mpbar.run{opacity:1}.mpbar.run i{animation:mpt 2s linear forwards}@keyframes mpt{to{transform:scaleX(0)}}
+  .mpopts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:80%;min-height:21dvh}.mpopts button{align-self:end;padding:7px 7px 3px;border:4px solid #5a3414;border-radius:16px;background:#fff3d2;color:#5a3414;font:400 19px 'Lilita One',system-ui;cursor:pointer}.mpopts button.ok{background:#aef09a;border-color:#2f8a3a}.mpopts button.ko{background:#ffb0a8;border-color:#b02a2a}.mpopts button.no{opacity:.5}
   .stlist .mdbox{max-width:440px}
   .stlvrow{display:flex;align-items:center;gap:10px;width:100%;margin:7px 0;padding:8px 12px;border-radius:16px;border:3px solid var(--ink,#1b1030);background:rgba(255,255,255,.08);color:#fff;font:400 17px 'Lilita One',system-ui;text-align:left}
   .stlvrow .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--trio,#2f7de1);border:3px solid var(--ink,#1b1030)}
@@ -72,12 +78,14 @@
     esq: { name: () => T('Esqueleto', 'Skeleton'), c: '#8a7f6a', img: () => IMG('esq') },
     voz: { name: '', c: '#555', narr: 1 },
   };
+  for (const h of window.__historias || []) for (const [k, d] of Object.entries(h.spk || {})) SPK[k] = { name: d.t ? () => T(...d.t) : d.name, c: d.c, sil: d.sil, img: d.pj ? () => P().src(d.pj, 'pose') : () => IMG(d.im) };
   const spk = k => SPK[k] || { name: k, c: '#555' };
   const nmOf = s => (typeof s.name === 'function' ? s.name() : s.name);
 
   /* ------------------------------------------------------------------ diálogos */
   let dlgEl = null;
-  function dialog(title, lines) {   // lines: [quién, es, en]; devuelve una promesa al terminar o saltar
+  function dialog(title, lines) {   // lines: [quién, es, en] o ['#', fondo]; devuelve una promesa al terminar o saltar
+    for (const l of lines) if (l[0] === '#') new Image().src = FONDO(l[1]);
     return new Promise(done => {
       closeDlg();
       const el = dlgEl = document.createElement('div'); el.id = 'stDlg';
@@ -85,7 +93,7 @@
       document.body.appendChild(el);
       const col = el.querySelector('.stcol'), box = el.querySelector('.stbox'), nm = box.querySelector('.nm'), tx = box.querySelector('.tx');
       const who = new Map(), order = [];   // personaje → elemento
-      lines.forEach(l => { if (!spk(l[0]).narr && !order.includes(l[0])) order.push(l[0]); });
+      lines.forEach(l => { if (l[0] !== '#' && !spk(l[0]).narr && !order.includes(l[0])) order.push(l[0]); });
       const many = order.length > 2;
       const mk = k => {
         const s = spk(k), side = order.indexOf(k) % 2 ? 'r' : 'l';
@@ -97,6 +105,7 @@
       const next = () => {
         if (!finished) { clearInterval(typing); tx.textContent = full; finished = true; return; }
         i++;
+        while (lines[i] && lines[i][0] === '#') { const b = document.createElement('div'), old = col.querySelectorAll('.stbg'); b.className = 'stbg'; b.style.backgroundImage = `url(${FONDO(lines[i][1])})`; old[old.length - 1].after(b); setTimeout(() => old.forEach(x => x.remove()), 550); i++; }
         if (i >= lines.length) { closeDlg(); return done(); }
         const [k, es, en] = lines[i], s = spk(k);
         full = T(es, en); nm.textContent = nmOf(s) || ''; nm.style.display = nmOf(s) ? '' : 'none'; box.style.setProperty('--c', s.c); box.classList.toggle('nar', !!s.narr);
@@ -289,11 +298,11 @@
   }
 
   /* ------------------------------------------------------------------ niveles */
-  const HERE = () => `📖 ${TRIO_NAME}`;
+  const HERE = () => `📖 ${ST.name}`;
   const MY = (extra = {}) => Object.assign({ boss: false }, extra);
   const LEVELS = [
     { ic: '⚔️', t: ['Un sueño de barrio', 'A neighborhood dream'], s: ['Solo Ayew', 'Ayew only'],
-      pre: [['voz', 'Ayew creció en un barrio humilde, entre bloques grises y una pista de tierra con dos porterías sin red.', 'Ayew grew up in a poor neighborhood, among grey blocks and a dirt pitch with two netless goals.'],
+      pre: [['voz', 'Ayew creció en un barrio humilde, entre bloques altos y una vieja pista con la valla llena de grafitis.', 'Ayew grew up in a poor neighborhood, among tall blocks and an old court with a graffiti-covered fence.'],
         ['voz', 'Desde pequeño soñaba con ser futbolista… aunque el balón nunca parecía querer obedecerle.', 'Ever since he was little he dreamed of being a footballer… though the ball never seemed to obey him.'],
         ['mujer', 'Ayew, hijo, que ya es de noche. ¿Otra vez dándole patadas a esa pared?', 'Ayew, dear, it\'s already dark. Kicking that wall again?'],
         ['ayew', 'Cinco minutos más, ¡por favor! Mañana juegan los mayores y quiero estar listo.', 'Five more minutes, please! The big kids play tomorrow and I want to be ready.'],
@@ -435,6 +444,52 @@
         ['paira', '¿Padre…?', 'Father…?'],
         ['voz', 'Los esqueletos regresaron a las sombras. Y los tres amigos volvieron al baloncesto, sin saber que su historia no había hecho más que empezar.', 'The skeletons returned to the shadows. And the three friends went back to basketball, not knowing their story had only just begun.']] },
   ];
+  // fondos de «Los del Último Minuto» (imagen del usuario, recortada en 5): [antes, después] de cada nivel; { línea: fondo }
+  [[{ 0: 'patiofab' }, { 0: 'patiofab', 4: 'gimnasio' }], [{ 0: 'gimnasio' }, { 0: 'gimnasio' }], [{ 0: 'gimnasio' }, { 0: 'gimnasio', 2: 'patiofab' }], [{ 0: 'trono' }, { 0: 'trono' }], [{ 0: 'bosque' }, { 0: 'bosque' }],
+    [{ 0: 'bosque' }, { 0: 'bosque' }], [{ 0: 'fabrica' }, { 0: 'fabrica' }], [{ 0: 'fabrica' }, { 0: 'fabrica' }], [{ 0: 'fabrica' }, { 0: 'fabrica' }], [{ 0: 'patiofab' }, { 0: 'patiofab' }]]
+    .forEach((m, i) => ['pre', 'post'].forEach((k, j) => { LEVELS[i][k] = LEVELS[i][k].flatMap((l, n) => (m[j][n] ? [['#', m[j][n]], l] : [l])); }));
+  const STORIES = [{ name: 'Los del Último Minuto', team: ['paira', 'ayew', 'istian'], levels: LEVELS }, ...(window.__historias || [])];
+  const storyOf = i => STORIES.find(h => idxOf(h.name) === i);
+  ST = STORIES[0];
+
+  /* ------------------------------------------------------------------ minijuego de Barny: memorizar el mapa */
+  const MAPAS = [[3, 2, 9], [4, 4, 3], [4, 5, 2], [5, 6, 2], [5, 7, 1]];   // [lado, cristales, cuántos cambian de sitio en las opciones falsas]
+  function mapaRonda(k) {   // casillas buenas y 3 opciones distintas
+    const [n, q, dif] = MAPAS[k], N = n * n, mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }, all = [...Array(N).keys()], ok = mix(all).slice(0, q), key = a => [...a].sort((x, y) => x - y).join();
+    const opts = [ok], seen = new Set([key(ok)]); while (opts.length < 3) { const d = Math.min(dif, q), keep = mix(ok).slice(0, q - d), free = mix(all.filter(c => !ok.includes(c))).slice(0, d), o = [...keep, ...free]; if (!seen.has(key(o))) { seen.add(key(o)); opts.push(o); } }
+    return { n, ok, opts: mix(opts), good: a => key(a) === key(ok) };
+  }
+  function playMapa() {
+    return new Promise(done => {
+      const el = miniShell(T('🗺️ El mapa', '🗺️ The map'), ''), col = el.querySelector('.stcol'), hint = col.querySelector('.stmhint');
+      col.insertAdjacentHTML('afterbegin', `<div class="stbg" style="background-image:url(${FONDO('mapa')})"></div>`);
+      col.insertAdjacentHTML('beforeend', '<div class="mpbox"><b class="mpn"></b><div class="mpgrid"></div><div class="mpbar"><i></i></div><div class="mpopts"></div></div><div class="stmsg"></div>');
+      const grid = (n, cells) => `<div class="mpg" style="--n:${n}">${Array.from({ length: n * n }, (_, i) => `<i>${cells.includes(i) ? `<img src="${IMG('gema')}" alt="">` : ''}</i>`).join('')}</div>`;
+      const box = col.querySelector('.mpbox'), G1 = box.querySelector('.mpgrid'), bar = box.querySelector('.mpbar'), O = box.querySelector('.mpopts'), msg = col.querySelector('.stmsg'), say = t => { msg.textContent = t; };
+      let k = 0, fails = 0, dead = false; const tm = (f, ms) => setTimeout(() => { if (!dead) f(); }, ms), close = r => { dead = true; el.remove(); done(r); };
+      el.querySelector('.xq').onclick = () => close('exit');
+      const round = () => {
+        const r = mapaRonda(k); el.ronda = r; say(''); O.innerHTML = ''; box.querySelector('.mpn').textContent = T(`Sala ${k + 1} de 5`, `Chamber ${k + 1} of 5`); hint.textContent = T('¡Fíjate bien dónde están los cristales!', 'Look closely at where the crystals are!');
+        G1.innerHTML = grid(r.n, []); bar.className = 'mpbar';
+        tm(() => { G1.innerHTML = grid(r.n, r.ok); S().sfx.place && S().sfx.place(); void bar.offsetWidth; bar.className = 'mpbar run'; }, 800);
+        tm(() => {
+          G1.innerHTML = grid(r.n, []).replace('mpg', 'mpg off'); bar.className = 'mpbar'; hint.textContent = T('¿Cuál era?', 'Which one was it?');
+          O.innerHTML = r.opts.map((o, i) => `<button data-i="${i}">${grid(r.n, o)}<b>${'ABC'[i]}</b></button>`).join('');
+          O.querySelectorAll('button').forEach(b => b.onclick = () => {
+            const good = r.good(r.opts[+b.dataset.i]); O.querySelectorAll('button').forEach((x, i) => { x.disabled = true; x.classList.add(r.good(r.opts[i]) ? 'ok' : x === b ? 'ko' : 'no'); }); G1.innerHTML = grid(r.n, r.ok); S().sfx[good ? 'win' : 'no']();
+            if (good) { k++; if (k >= MAPAS.length) { miniStars = Math.max(1, 3 - fails); say(T('¡Mapa completo! 🏆', 'Map complete! 🏆')); return tm(() => close('win'), 1600); } say(T('¡Eso es!', 'That\'s it!')); return tm(round, 1100); }
+            fails++; say(T('Ese no era…\nEl mapa se ha estropeado:\nempezáis de nuevo', 'That wasn\'t it…\nThe map is ruined:\nstart over')); tm(() => { k = 0; round(); }, 2400);
+          });
+        }, 2800);
+      };
+      round();
+    });
+  }
+  const mini3d = n => async () => {
+    const el = miniShell(...(n === 'tunel' ? [T('🌀 El descenso', '🌀 The descent'), T('Arrastra hacia los lados para esquivar. La máquina aguanta 3 golpes', 'Drag sideways to dodge. The machine can take 3 hits')] : [T('🎒 Sin que te vea', '🎒 Don\'t get caught'), T('Arrastra las cosas hasta el agua. Si Batisko se gira y estás arrastrando algo, te pilla. ¡Lo que pesa va más lento!', 'Drag things into the water. If Batisko turns around while you\'re dragging something, you\'re caught. Heavy things move slower!')]));
+    try { const m = await import(`./historia3d.js?${VER}`); return await m[n]({ el, T, S: S(), FONDO, fit: () => el.querySelector('.stcol').getBoundingClientRect(), stars: x => { miniStars = x; } }); } catch (e) { console.error('minijuego', e); el.remove(); return 'exit'; }
+  };
+  const MINIS = { rps: playRps, baseball: playBaseball, basket: playBasket, mapa: playMapa, tunel: mini3d('tunel'), campo: mini3d('campo') };
 
   /* ------------------------------------------------------------------ progreso y flujo */
   let miniStars = 3;
@@ -448,20 +503,20 @@
   let current = null;
 
   function fightSpec(lv, L) {
-    const base = { name: L.fight ? L.fight.name : '', lvIdx: lv };
-    if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
-    if (L.boss) return Object.assign(base, { boss: L.boss, lv: 200, elixir: 100, deck: ['paira', 'ayew', 'istian'], name: SPK[L.boss].name });
-    if (L.waves) return Object.assign(base, { deck: ['paira', 'ayew', 'istian'], mine: ['paira', 'ayew', 'istian'], noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T('Ejército de Báltor', 'Báltor\'s army') });
+    const base = { name: '', lvIdx: lv, st: ST.name }, team = ST.team.slice();
+    if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, gangT: L.fight.gangT, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
+    if (L.boss) return Object.assign(base, { boss: L.boss, lv: 200, elixir: 100, deck: team, name: SPK[L.boss].name });
+    if (L.waves) return Object.assign(base, { deck: team, mine: team, waveT: L.waveT, noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });
     return base;
   }
   async function playLevel(lv) {
-    const L = LEVELS[lv]; current = lv;
+    const L = ST.levels[lv]; current = lv;
     closeList();
     const title = `${HERE()} · ${lv + 1}/10`;
     await dialog(title, L.pre);
     if (L.mini) {
       for (;;) {
-        const r = await (L.mini === 'rps' ? playRps() : L.mini === 'baseball' ? playBaseball() : playBasket());
+        const r = await MINIS[L.mini]();
         if (r === 'win') break; if (r === 'exit') return openList();
       }
       await finish(lv, title, miniStars);
@@ -470,7 +525,7 @@
     }
   }
   async function finish(lv, title, stars) {
-    setStars(lv, stars); await dialog(title, LEVELS[lv].post); setDone(lv + 1); openList();
+    setStars(lv, stars); await dialog(title, ST.levels[lv].post); setDone(lv + 1); openList();
   }
 
   /* ------------------------------------------------------------------ lista de niveles */
@@ -481,18 +536,18 @@
     const el = listEl = document.createElement('div'); el.className = 'overlay storybox stlist';
     el.innerHTML = `<div class="mdbox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">📖 ${T('Historia', 'Story')} · ${n}</h2>
       <div class="stchars">${l.map(t => `<img src="${S().src(t, 'pose')}" alt="">`).join('')}</div>
-      ${open ? `<p class="cuhint">${T(`Capítulo completado: ${d}/10`, `Chapter progress: ${d}/10`)} · ★ ${LEVELS.reduce((a, _, k) => a + (k < d ? starsOf(i, k) || 1 : 0), 0)}/30</p><p class="cuhint">${T('★★★: gana sin perder ninguna ronda (contra un jefe, con la mitad de tu equipo en pie)', '★★★: win without losing a round (against a boss, with half your team standing)')}</p>` : `<div class="stmaint lock o">🔒 ${T('Bloqueado', 'Locked')}</div><p class="cuhint">${T('Se desbloquea al tener a los 3 personajes del trío a nivel 8.', 'Unlocked when all 3 characters of the trio are at level 8.')}</p>`}
-      ${LEVELS.map((L, k) => { const lock = !open || (k > d && !isDev()), dn = k < d; return `<button class="stlvrow${lock ? ' lock' : ''}${dn ? ' done' : ''}" data-k="${k}" ${lock ? 'disabled' : ''}><span class="n">${dn ? '✓' : k + 1}</span><span>${T(...L.t)}<small>${T(...L.s)}${dn ? ` · <b class="ststars">${starTxt(starsOf(i, k) || 1)}</b>` : ''}</small></span><span class="ic">${lock ? '🔒' : L.ic}</span></button>`; }).join('')}</div>`;
+      ${open ? `<p class="cuhint">${T(`Capítulo completado: ${d}/10`, `Chapter progress: ${d}/10`)} · ★ ${ST.levels.reduce((a, _, k) => a + (k < d ? starsOf(i, k) || 1 : 0), 0)}/30</p><p class="cuhint">${T('★★★: gana sin perder ninguna ronda (contra un jefe, con la mitad de tu equipo en pie)', '★★★: win without losing a round (against a boss, with half your team standing)')}</p>` : `<div class="stmaint lock o">🔒 ${T('Bloqueado', 'Locked')}</div><p class="cuhint">${T('Se desbloquea al tener a los 3 personajes del trío a nivel 8.', 'Unlocked when all 3 characters of the trio are at level 8.')}</p>`}
+      ${ST.levels.map((L, k) => { const lock = !open || (k > d && !isDev()), dn = k < d; return `<button class="stlvrow${lock ? ' lock' : ''}${dn ? ' done' : ''}" data-k="${k}" ${lock ? 'disabled' : ''}><span class="n">${dn ? '✓' : k + 1}</span><span>${T(...L.t)}<small>${T(...L.s)}${dn ? ` · <b class="ststars">${starTxt(starsOf(i, k) || 1)}</b>` : ''}</small></span><span class="ic">${lock ? '🔒' : L.ic}</span></button>`; }).join('')}</div>`;
     document.body.appendChild(el);
     el.querySelector('.mdx').onclick = closeList; el.onclick = e => { if (e.target === el) closeList(); };
     el.querySelectorAll('.stlvrow:not(.lock)').forEach(b => b.onclick = () => { S().sfx.click(); playLevel(+b.dataset.k); });
   }
 
   window.__story = {
-    has: i => i === trioIdx(),
-    open: () => openList(),
-    won: async sp => { const lv = sp.lvIdx; if (lv == null) return; closeList(); await finish(lv, `${HERE()} · ${lv + 1}/10`, sp.stars || 1); },
-    back: sp => { if (sp && sp.lvIdx != null) openList(); },
-    test: { dialog, playRps, playBaseball, playBasket, LEVELS, playLevel },
+    has: i => !!storyOf(i),
+    open: i => { ST = storyOf(i) || ST; openList(); },
+    won: async sp => { ST = STORIES.find(h => h.name === sp.st) || ST; const lv = sp.lvIdx; if (lv == null) return; closeList(); await finish(lv, `${HERE()} · ${lv + 1}/10`, sp.stars || 1); },
+    back: sp => { if (sp && sp.st) ST = STORIES.find(h => h.name === sp.st) || ST; if (sp && sp.lvIdx != null) openList(); },
+    test: { dialog, MINIS, STORIES, mapaRonda, playLevel },
   };
 })();

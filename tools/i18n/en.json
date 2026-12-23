@@ -2008,5 +2008,19 @@
 "sobres": "packs",
 " y en los niveles ": " and at levels ",
 "1 y 30": "1 and 30",
-" del pase.": " of the pass."
+" del pase.": " of the pass.",
+"Solo tocan skins de personajes que ya tienes. Cuando consigues una skin, su porcentaje se reparte entre las que faltan; el del emoji pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.": "You only get skins for characters you own. When you get a skin, its chance is split among the remaining ones; the emoji's chance goes to coins. Once you complete the collection its keys stop dropping, and your spare ones can be swapped 2 for 1.",
+"¡Colección completa!": "Collection complete!",
+"Esta llave ya no se usa: cambia 2 por 1 de otra colección con el botón «2 → 1».": "This key is no longer used: swap 2 for 1 from another collection with the “2 → 1” button.",
+"Cambio hecho": "Swap done",
+"La historia de cada trío": "Each trio's story",
+"Cada trío tiene su historia, con 10 niveles. Ya puedes jugar la de ": "Each trio has its own story, with 10 levels. You can already play ",
+" y la de ": " and ",
+"Murciélago salvaje": "Wild bat",
+"Cambias ": "You swap ",
+" por ": " for ",
+" de estas:": " of these:",
+"Buscador de amatistas": "Amethyst hunter",
+" de ": " of ",
+"Tienes {0}": "You have {0}"
 }

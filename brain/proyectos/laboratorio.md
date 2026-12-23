@@ -18,3 +18,4 @@
 - Uso (v 23e): mantener pulsada la llave y arrastrar (sale el modelo 3D bajo el dedo); la ranura se ilumina; dentro se pone vertical mirando a la ranura; al soltar ahí entra y arranca. Soltada fuera se queda quieta y hay que volver a cogerla. La llave solo se gasta al entrar en la ranura.
 - v 23f: al tocar una skin salen su foto de perfil, su emoji y el botón «Activar skin». En partida solo salen los emojis de las skins puestas (más frases y emojis ganados).
 - La llave entra recta en vertical, SIN girar en horizontal (pedido por el usuario).
+- (23k) Colección completa: sus llaves dejan de salir en sobres y no entran en la máquina; las sobrantes se cambian 2 por 1 de otra colección (`keyDone`, `keysDrop`, `keySwap`, botón «2 → 1»). Si lo tienes todo de todo, sí se pueden usar.
