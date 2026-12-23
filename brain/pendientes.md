@@ -17,7 +17,8 @@
 - Maestría especial de DIAMANTE AZUL por personaje (idea del usuario, sin hacer): una misión larga propia da un segundo título. Propuestas dadas el 2026-12-23, esperando su visto bueno: Wyrex, invocar 250 renos → «Papá Noel de ultratumba»; Bolab, empujar a 300 rivales con el placaje → «Paso, que mancho»; Orión, paralizar a 200 rivales con el dardo → «Quieto ahí». Lista completa entregada (entregables/maestrias): falta que elija una por personaje.
 - Laboratorio: que una colección completa no sirva para farmear monedas (ideas dadas el 2026-12-23, esperando que elija).
 - Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario).
-- Colección de música (sin hacer): el emoji ya está guardado en `entregables/coleccion_musica/`; no activar hasta que el usuario lo diga.
+- Colección de música (sin hacer): el emoji está en `entregables/coleccion_musica/` y el marco ya recortado (`assets/marcos2/k-musica.webp`, CSS puesto); no activar hasta que el usuario lo diga.
 - **Los celestiales:** Egis hecho (23-12). Faltan los otros 2 personajes y la maestría de trío.
 - **Los juegos:** Syle y Treason hechos (23-12). Falta el 3.º y la maestría de trío.
 - **Juguetes rotos (trío nuevo):** Joki y Gabriel hechos (23-12). Falta el 3.º. Diamante de Gabriel provisional («Abrazos gratis»): que el usuario elija. Maestría de trío elegida: «Se acabó el recreo»; se activa (TRIO_MASTERY 17) cuando estén los 3 personajes, con su foto, marco y fondo.
+- **Marcos de trío ya recortados y con CSS** (`trio_celestiales`, `trio_juegos`, `trio_juguetes`): al llegar el 3.º de cada trío, añadir su entrada en TRIO_MASTERY con esa `key` (falta nombre de maestría de Celestiales y Juegos, y foto y lobby de los tres). Soldados de las Nieves sigue sin fondo de ficha.

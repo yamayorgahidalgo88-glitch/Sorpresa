@@ -1414,7 +1414,6 @@ body.watching #panel{display:none}
 .ihead.short .icardlv{right:40px}
 
 .afr-tnieves>.ava{inset:24% 19.8% 17.7% 20.8%}.afr-tnieves .afr-im{background-image:url(../assets/marcos/trio_nieves.webp)}.afr-tnieves .afr-eng{display:none}
-.afr-tcondenados>.ava{inset:24% 19.8% 17.7% 20.8%}.afr-tcondenados .afr-im{background-image:url(../assets/marcos/trio_condenados.webp)}.afr-tcondenados .afr-eng{display:none}
 .trioBox h2{padding:0 36px}
 .lbl .st.solo{font-size:12px;line-height:12px;letter-spacing:0;margin-right:3px;white-space:nowrap;position:relative;z-index:2}
 #battleHud .side.e .hava:empty{display:none}
@@ -1541,3 +1540,16 @@ body.watching #panel{display:none}
 /* marcador en móvil: botones uno encima de otro para dejar sitio a la foto grande, el nombre y los puntos */
 @media (max-width:560px){#mid>div:last-child{flex-direction:column;align-items:center;gap:3px!important}#mid .mini{padding-top:2px;padding-bottom:2px}}
 @media (min-aspect-ratio:3/4){.vs-ava{width:min(21dvh,180px);height:min(21dvh,180px)}}
+/* marcos de las colecciones del laboratorio y de tríos nuevos (recortados con tools/marcos_nuevos.py) */
+.afr-m-k-olimpo>.ava{inset:24.8% 22.5% 17.4% 21.2%;border-radius:8%}.afr-m-k-olimpo .afr-im{background-image:url(../assets/marcos2/k-olimpo.webp?v=2)}
+.afr-m-k-vaquero>.ava{inset:23.7% 19.0% 15.6% 23.1%;border-radius:8%}.afr-m-k-vaquero .afr-im{background-image:url(../assets/marcos2/k-vaquero.webp?v=2)}
+.afr-m-k-dulce>.ava{inset:22.1% 18.2% 13.3% 16.7%;border-radius:8%}.afr-m-k-dulce .afr-im{background-image:url(../assets/marcos2/k-dulce.webp?v=2)}
+.afr-m-k-lava>.ava{inset:21.4% 17.3% 14.5% 17.7%;border-radius:8%}.afr-m-k-lava .afr-im{background-image:url(../assets/marcos2/k-lava.webp?v=2)}
+.afr-m-k-historia>.ava{inset:23.2% 20.2% 13.0% 18.1%;border-radius:8%}.afr-m-k-historia .afr-im{background-image:url(../assets/marcos2/k-historia.webp?v=2)}
+.afr-m-k-navidad>.ava{inset:19.9% 16.9% 12.1% 16.7%;border-radius:8%}.afr-m-k-navidad .afr-im{background-image:url(../assets/marcos2/k-navidad.webp?v=2)}
+.afr-tcondenados>.ava{inset:23.3% 20.2% 18.0% 19.1%;border-radius:8%}.afr-tcondenados .afr-im{background-image:url(../assets/marcos/trio_condenados.webp?v=2)}.afr-tcondenados .afr-eng{display:none}
+.afr-tcelestiales>.ava{inset:26.1% 20.3% 19.8% 22.2%;border-radius:8%}.afr-tcelestiales .afr-im{background-image:url(../assets/marcos/trio_celestiales.webp?v=2)}.afr-tcelestiales .afr-eng{display:none}
+.afr-tjuegos>.ava{inset:21.4% 19.8% 23.8% 17.8%;border-radius:8%}.afr-tjuegos .afr-im{background-image:url(../assets/marcos/trio_juegos.webp?v=2)}.afr-tjuegos .afr-eng{display:none}
+.afr-tjuguetes>.ava{inset:24.9% 21.0% 19.1% 19.8%;border-radius:8%}.afr-tjuguetes .afr-im{background-image:url(../assets/marcos/trio_juguetes.webp?v=2)}.afr-tjuguetes .afr-eng{display:none}
+.afr-m-k-musica>.ava{inset:22.5% 17.3% 16.2% 16.6%;border-radius:8%}.afr-m-k-musica .afr-im{background-image:url(../assets/marcos2/k-musica.webp?v=2)}
+.rw-marco{width:min(58vw,240px);aspect-ratio:1}

@@ -53,3 +53,4 @@
 - `../tools/prueba_online.js` — partida de clasificatoria real entre dos navegadores (casos: corte, servidor, pierde, lento, error)
 - `../entregables/coleccion_musica/` — emoji de nota musical para la futura colección de música (guardado, sin usar)
 - `../entregables/gabriel/` — modelo reducido (60.000 caras) y vistas de Gabriel, 2.º de Juguetes rotos (ya en el juego)
+- `../entregables/originales_marcos/` — láminas originales de marcos y fondos (llaves, tríos, música); se recortan con `tools/marcos_nuevos.py`

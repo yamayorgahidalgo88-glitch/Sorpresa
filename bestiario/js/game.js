@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223u';
-import { DIA } from './diamante.js?v=20261223u';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223u';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223u';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223v';
+import { DIA } from './diamante.js?v=20261223v';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223v';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223v';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -299,18 +299,19 @@ const TRIOS = [
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
 const TRIO_BG = { 'El Gran Circo': 'circo', 'Los del Último Minuto': 'estadio', 'Guardianes de Piedra': 'piedra', 'La Brigada del Fogón': 'fogon', 'Los Ecos': 'ecos', 'Los Engranajes': 'engranajes',
-  'Los Sin Descanso': 'sindescanso', 'Hijos de la Selva': 'selva', 'Clan del Loto': 'loto', 'La Manada Salvaje': 'manada', 'Los de las Profundidades': 'profundidades', 'Los Visitantes': 'visitantes', 'Circuito Prime': 'circuito' };
+  'Los Sin Descanso': 'sindescanso', 'Hijos de la Selva': 'selva', 'Clan del Loto': 'loto', 'La Manada Salvaje': 'manada', 'Los de las Profundidades': 'profundidades', 'Los Visitantes': 'visitantes', 'Circuito Prime': 'circuito',
+  'Los celestiales': 'celestiales', 'Los Condenados': 'condenados', 'Juguetes rotos': 'juguetes', 'Los juegos': 'juegos' };
 // dónde está el suelo en cada foto (f: 0 arriba, 1 abajo) y cuánto se amplía (z): así el personaje parece estar de pie en él
-const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25] };
+const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25], celestiales: [.9, 1.3], condenados: [.88, 1.3], juguetes: [.78, 1.3], juegos: [.8, 1.3] };
 function placeBg(bg) {   // coloca la foto para que el suelo quede justo donde pisa el personaje (82 % del alto del visor)
   const v = $('#viewer'); if (!bg) { v.style.backgroundImage = v.style.backgroundColor = ''; return; }
   const h = v.clientHeight; if (!h) return requestAnimationFrame(() => placeBg(bg));
-  const [f, z] = BG_POS[bg] || [.85, 1.25], col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
+  const [f, z0] = BG_POS[bg] || [.85, 1.25], z = bg === 'juguetes' || bg === 'juegos' ? Math.max(z0, v.clientWidth / h * 1.01) : z0, col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
   v.style.backgroundColor = col; v.style.backgroundImage = `linear-gradient(to bottom, transparent 75%, ${col}), url(${u})`;
   v.style.backgroundSize = `100% 100%, auto ${Math.round(z * h)}px`; v.style.backgroundRepeat = 'no-repeat';
   v.style.backgroundPosition = `0 0, center ${Math.round(.82 * h - f * z * h)}px`;
 }
-const BG_COL = {"circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
+const BG_COL = {"celestiales": "#8f7fd8", "condenados": "#a03048", "juguetes": "#a05c40", "juegos": "#5f4a78", "circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
 const TRIO_LADDER = () => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
@@ -796,21 +797,21 @@ const PACK_TIERS = [
   { id: 'arcoiris', p: 0.1, cards: 30, coins: [100, 150] },   // personaje nuevo seguro + 30 cartas repartidas entre 1 o 2 que tengas (si los tienes todos, solo las cartas)
 ];
 const NEW_EXTRA_CARDS = 5;
-// LLAVES Y LABORATORIO (para todos desde el 23-12-2026): cada llave abre una colección (4 skins + 1 emoji + monedas).
+// LLAVES Y LABORATORIO (para todos desde el 23-12-2026): cada llave abre una colección (4 skins + 1 emoji + 1 marco + monedas).
 // Una colección es pública sola cuando tiene sus 4 skins hechas (ver keyPub); las demás solo las ven las cuentas de desarrollo
 const LLAVES = {
-  vaquero: { name: 'Llave vaquera', col: 'Colección Salvaje Oeste', color: '#ffb02a', emo: ['estrella', 'Emoji Estrella de sheriff'], skins: ['pomona:justiciera', 'ayew:remate', 'dirk:bandido', 'jess:serif'] },
-  historia: { name: 'Llave histórica', col: 'Colección Histórica', color: '#c9b8ff', emo: ['luna', 'Emoji Luna'], skins: ['kogi:lunar', 'feiron:kraken', 'rix:faraon', 'umbra:caballero'] },
-  olimpo: { name: 'Llave del Olimpo', col: 'Colección del Olimpo', color: '#3aa0ff', emo: ['rayo', 'Emoji Rayo'], skins: ['cromwan:trueno', 'barny:grifo', 'denton:mitico', 'barwinn:herculeo'] },
-  dulce: { name: 'Llave de chuches', col: 'Colección de Chuches', color: '#ff5fb8', emo: ['galleta', 'Emoji Galleta'], skins: ['gloop:dulce', 'bolab:chocolate', 'dollix:helado', 'glop:dulce'] },
-  navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', emo: ['regalo', 'Emoji Regalo'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
-  lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
+  vaquero: { name: 'Llave vaquera', col: 'Colección Salvaje Oeste', color: '#ffb02a', emo: ['estrella', 'Emoji Estrella de sheriff'], marco: ['k-vaquero', 'Marco vaquero'], skins: ['pomona:justiciera', 'ayew:remate', 'dirk:bandido', 'jess:serif'] },
+  historia: { name: 'Llave histórica', col: 'Colección Histórica', color: '#c9b8ff', emo: ['luna', 'Emoji Luna'], marco: ['k-historia', 'Marco histórico'], skins: ['kogi:lunar', 'feiron:kraken', 'rix:faraon', 'umbra:caballero'] },
+  olimpo: { name: 'Llave del Olimpo', col: 'Colección del Olimpo', color: '#3aa0ff', emo: ['rayo', 'Emoji Rayo'], marco: ['k-olimpo', 'Marco del Olimpo'], skins: ['cromwan:trueno', 'barny:grifo', 'denton:mitico', 'barwinn:herculeo'] },
+  dulce: { name: 'Llave de chuches', col: 'Colección de Chuches', color: '#ff5fb8', emo: ['galleta', 'Emoji Galleta'], marco: ['k-dulce', 'Marco de chuches'], skins: ['gloop:dulce', 'bolab:chocolate', 'dollix:helado', 'glop:dulce'] },
+  navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', emo: ['regalo', 'Emoji Regalo'], marco: ['k-navidad', 'Marco navideño'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
+  lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
 };
 const SKIN_PRONTO = { 'umbra:caballero': 'Umbra Caballero', 'bolab:chocolate': 'Bolab Chocolate' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
 const keyLive = k => { const h = LLAVES[k].hasta; return !h || Date.now() < new Date(h + 'T23:59:59.999').getTime(); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
 const keyPub = k => (k !== 'dulce' || MODO_DULCE) && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // la de chuches espera al modo dulce
-const LAB_P = { skin: 10, emo: 15 }, LAB_COINS = [150, 250];   // % de cada skin y del emoji; el resto, monedas (más que en los sobres: 40-150)
+const LAB_P = { skin: 10, emo: 15, marco: 15 }, LAB_COINS = [150, 250];   // % de cada skin, del emoji y del marco; el resto, monedas (más que en los sobres: 40-150)
 const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de esos 3 puntos se quitan a los personajes nuevos y 1 a las cartas
 // SKINS (aspectos): todas iguales, sin categorías. No cambian nada de la partida.
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
@@ -1028,6 +1029,8 @@ function showReward(res, tier = 'normal') {
       title = `+${res.n} monedas`; sub = `Ahora tienes ${PROG.coins}`;
     } else if (res.kind === 'llave') {
       const L = LLAVES[res.k]; art = `<div class="rw-key"><img src="assets/lab/llave_${res.k}.webp" alt=""></div>`; title = `¡${L.name}!`; sub = 'Úsala en el laboratorio de la tienda';
+    } else if (res.kind === 'marco') {
+      art = `<div class="rw-key rw-marco">${avatarHtml(myProfile().avatar || 'bushi', 'sp:' + res.k)}</div>`; title = `¡${res.name}!`; sub = 'Póntelo en Personalizar → Marco';
     } else if (res.kind === 'emoji') {
       art = `<div class="rw-key"><img src="assets/emo/${res.e}_anim.webp" alt=""></div>`; title = '¡Emoji nuevo!'; sub = `${res.name}: ya puedes usarlo en las partidas`;
     } else if (res.kind === 'skin') {
@@ -1320,8 +1323,9 @@ const cardLv = t => (COLLECTION[t] || {}).level || 0;
 const avatarOk = id => { if (trioOf(id) != null) return trioHas(trioOf(id), 3); const [t, v] = String(id || '').split(':'); if (String(v).startsWith('sk-')) return !!skinAva(t, v) && PROG.skins.includes(t + ':' + v.slice(3)); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
 /* ---------- MARCOS ESPECIALES: valen con cualquier foto. Se consiguen con fragmentos, en las ligas y en el pase de temporada ---------- */
 const SFRAMES = { neon: ['Marco neón', 'frag'], selva: ['Marco selva', 'frag'], deporte: ['Marco deportivo', 'frag'], tigre: ['Marco tigre', 'frag'], mago: ['Marco mago', 'frag'], espacio: ['Marco espacial', 'frag'], madera: ['Marco de madera', 'frag'], hielo: ['Marco de hielo', 'frag'], lava: ['Marco de lava', 'frag'], arcoiris: ['Marco arcoíris', 'frag'], realeza: ['Marco real', 'frag'], slime: ['Marco de slime', 'frag'], caballero: ['Marco de caballero', 'frag'], dulce: ['Marco de caramelo', 'frag'], cadenas: ['Marco de cadenas', 'frag'], tecno: ['Marco tecno', 'frag'], estandarte: ['Marco estandarte', 'frag'],
+  ...Object.fromEntries(Object.values(LLAVES).map(L => [L.marco[0], [L.marco[1], 'llave']])),   // los de las colecciones del laboratorio (el de música, k-musica, ya está recortado para cuando salga su llave)
   'l-oro': ['Marco Liga Oro', 'liga'], 'l-diamante': ['Marco Liga Diamante', 'liga'], 'l-leyenda': ['Marco Leyenda', 'liga'], 'p-temp': ['Marco de temporada', 'pase'], 'p-elite': ['Marco Élite', 'pase'] };
-const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
+const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
 const isSF = id => String(id || '').startsWith('sp:');
 const sfOwned = k => !!SFRAMES[k] && ((PROG.sframes || []).includes(k) || (isDevAcc() && !PROG.devNormal));
 const giveSF = k => { PROG.sframes = [...new Set([...(PROG.sframes || []), k])]; };
@@ -1915,31 +1919,33 @@ function renderShopPage() {
 }
 /* ---------- LABORATORIO: metes una llave en la máquina y te da una recompensa al azar de su colección ---------- */
 const keyN = k => (PROG.keys || {})[k] || 0;
-// colección completa (sus 4 skins y su emoji): deja de dar llaves; las que sobren se cambian 2 por 1 (así no se sacan monedas sin parar)
-const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && labHas(id); }) && (!L.emo || labHas('emo:' + L.emo[0])); };
+// colección completa (sus 4 skins, su emoji y su marco): deja de dar llaves; las que sobren se cambian 2 por 1 (así no se sacan monedas sin parar)
+const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && labHas(id); }) && (!L.emo || labHas('emo:' + L.emo[0])) && (!L.marco || labHas('marco:' + L.marco[0])); };
 const keysDrop = () => keysLive().filter(k => !keyDone(k));
 const keySwap = k => keyDone(k) && keysDrop().length > 0;   // ya no se usa en la máquina: se cambia (si lo tienes todo de todo, sí se puede usar)
 function addKey(k, n = 1) { PROG.keys = { ...(PROG.keys || {}), [k]: Math.max(0, keyN(k) + n) }; }
 // las cuentas de desarrollo ya tienen todas las skins: para probar, el laboratorio lleva su propia lista de lo que ya ha tocado
-const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : PROG.skins.includes(id);
+const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('marco:') ? (PROG.sframes || []).includes(id.slice(6)) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : PROG.skins.includes(id);
 function labOdds(k, sure = PROG.labSure === k) {   // % ahora mismo: la parte de las skins que ya tienes (o de personajes que no tienes) se reparte entre las otras; la del emoji pasa a las monedas
   const L = LLAVES[k], sk = L.skins.map(id => { const [t, v] = id.split(':'); return { id, t, sk: skinOf(t, v), has: labHas(id), own: owns(t), name: SKIN_PRONTO[id] }; }), can = sk.filter(s => s.sk && !s.has && s.own);
   if (sure && can.length) {   // llave de regalo: skin segura
     for (const s of sk) s.p = can.includes(s) ? 100 / can.length : 0;
-    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, coins: 0 };
+    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, coins: 0 };
   }
   for (const s of sk) s.p = can.includes(s) ? LAB_P.skin * sk.filter(x => x.sk).length / can.length : 0;
-  const total = can.length ? LAB_P.skin * sk.filter(x => x.sk).length : 0; if (!L.emo) return { sk, emo: null, coins: 100 - total };
-  const emo = { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]) }; emo.p = emo.has ? 0 : LAB_P.emo;
-  return { sk, emo, coins: 100 - emo.p - total };
+  const total = can.length ? LAB_P.skin * sk.filter(x => x.sk).length : 0;
+  const ex = (pre, d, p) => { if (!d) return null; const id = pre + ':' + d[0], has = labHas(id); return { id, name: d[1], has, p: has ? 0 : p }; };
+  const emo = ex('emo', L.emo, LAB_P.emo), marco = ex('marco', L.marco, LAB_P.marco); if (emo) emo.e = L.emo[0]; if (marco) marco.k = L.marco[0];
+  return { sk, emo, marco, coins: 100 - (emo ? emo.p : 0) - (marco ? marco.p : 0) - total };
 }
 function labRoll(k) {   // gasta la llave y guarda el premio ya (la animación va después: si se cierra el juego no se pierde nada)
   const O = labOdds(k); let q = Math.random() * 100, res = null;
   for (const s of O.sk) if (!res && s.p && (q -= s.p) < 0) res = { kind: 'skin', id: s.id, t: s.t, sk: s.sk };
   if (!res && O.sure) { const s = O.sk.filter(x => x.p).pop(); res = { kind: 'skin', id: s.id, t: s.t, sk: s.sk }; }   // (redondeos)
   if (!res && O.emo && O.emo.p && (q -= O.emo.p) < 0) res = { kind: 'emoji', id: O.emo.id, e: O.emo.e, name: O.emo.name };
+  if (!res && O.marco && O.marco.p && (q -= O.marco.p) < 0) res = { kind: 'marco', id: O.marco.id, k: O.marco.k, name: O.marco.name };
   if (!res) { res = { kind: 'monedas', n: randInt(...LAB_COINS) }; PROG.coins += res.n; }
-  else { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
+  else { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else if (res.kind === 'marco') giveSF(res.k); else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
   if (PROG.labSure === k) { delete PROG.labSure; PROG.labGift = 'ok'; }
   addKey(k, -1); saveProg(); return res;
 }
@@ -1950,8 +1956,9 @@ function keyInfo(k, sure) {
   el.innerHTML = `<div class="mdbox" style="--kc:${L.color}"><button class="mdx" aria-label="Cerrar">✕</button><div class="lihead"><img src="assets/lab/llave_${k}.webp" alt=""><h2 class="o">${L.col}${L.hasta ? `<small>${keyLive(k) ? 'Llaves disponibles hasta el 31 de diciembre' : 'Ya no salen más llaves'}</small>` : ''}</h2></div>
     ${O.sk.map(s => !s.sk ? row(src(s.t, 'pose'), s.name, '🔒', 'Próximamente', 'no') : row(s.sk.pose, s.sk.name, s.has ? '✓' : s.own ? pctTx(s.p) : '🔒', s.has ? 'Ya la tienes' : s.own ? 'Skin de ' + CHARS[s.t].name : 'Te falta el personaje', s.has ? 'has' : s.own ? '' : 'no')).join('')}
     ${!O.emo ? '' : row(`assets/emo/${O.emo.e}${O.emo.e === 'regalo' ? '' : '_emo'}.webp`, O.emo.name, O.emo.has ? '✓' : pctTx(O.emo.p), O.emo.has ? 'Ya lo tienes' : 'Emoji animado', O.emo.has ? 'has' : '')}
+    ${!O.marco ? '' : row(`assets/marcos2/${O.marco.k}.webp`, O.marco.name, O.marco.has ? '✓' : pctTx(O.marco.p), O.marco.has ? 'Ya lo tienes' : 'Marco para cualquier foto', O.marco.has ? 'has' : '')}
     ${row('assets/moneda.webp', `${LAB_COINS[0]} a ${LAB_COINS[1]} monedas`, pctTx(O.coins), '')}
-    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Cuando consigues una skin, su porcentaje se reparte entre las que faltan; el del emoji pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
+    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Cuando consigues una skin, su porcentaje se reparte entre las que faltan; los del emoji y el marco pasan a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
 }
 // elegir una llave (pase, niveles 1 y 30)
@@ -2022,7 +2029,7 @@ function renderLab() {
 }
 function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arranca la máquina
   labBusy = true; labLoose = null; const res = labRoll(k); renderLab(); $('#labCoins').textContent = PROG.coins - (res.kind === 'monedas' ? res.n : 0); $('#lab').classList.add('busy');
-  const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : res.kind === 'emoji' ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
+  const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : res.kind === 'emoji' || res.kind === 'marco' ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
   if (!LAB) return fin();
   LAB.run(LLAVES[k].color, (e, n) => { if (e === 'mete') sfx.place(); else if (e === 'barra') sfx.super(); else { sfx.boom(); fin(); } });
 }
