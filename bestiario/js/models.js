@@ -1097,7 +1097,6 @@ function createSkinned(type, skinTex = null, extra = {}) {
     flash(k) {
       if (k === this.flashK) return; this.flashK = k;
       mats.forEach(m => m.color.copy(tintC).multiplyScalar(1 + k * 1.6));
-      if (plant) plant.stemMat.color.set(tintC.g > 1.2 ? 0xb6ff2e : 0x5e9a2e);
     },
     update(dt, o = {}) {
       if (!mixer) return;
@@ -1197,9 +1196,13 @@ function createSkinned(type, skinTex = null, extra = {}) {
     }
     if (cfg.plant) {
       // la plantita de su diseño tiene su propio hueso: se estira hacia el enemigo con un tallo y muerde
-      const bone = sc.getObjectByName(cfg.plant.bone), stemMat = new THREE.MeshBasicMaterial({ color: 0x5e9a2e });
-      const stem = new THREE.Mesh(new THREE.BufferGeometry(), stemMat); stem.frustumCulled = false; all.add(stem);
-      plant = bone && { bone, stem, stemMat, p0: bone.position.clone(), q0: bone.quaternion.clone(), s0: bone.scale.clone(), t: -1, target: null, dur: .6 };
+      const bone = sc.getObjectByName(cfg.plant.bone);
+      plant = bone && { bone, s0: bone.scale.clone(), t: -1, target: null, dur: .6, m: null };
+      if (plant) _loader.load('assets/models/sevora_planta.glb', gp => {   // planta con mandíbulas y raíz trenzada (tools/blender/sevora_planta.py)
+        const mt = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), head = new THREE.Group(), get = n => { let q = null; gp.scene.traverse(o => { if (o.isMesh && o.name === n) q = o; }); const k = new THREE.Mesh(q.geometry, mt); k.position.copy(q.position); k.frustumCulled = false; k.castShadow = true; return k; };
+        const up = get('arriba'), lo = get('abajo'), src = get('raiz').geometry, geo = src.clone(), root = new THREE.Mesh(geo, mt); root.frustumCulled = false;
+        head.add(up, lo); head.visible = root.visible = false; all.add(head, root); mats.push(mt); plant.m = { head, up, lo, root, geo, base: src.attributes.position.array }; rig.flashK = -1; rig.flash(0);
+      }, undefined, e => console.error('planta de Sevora', e));
     }
     mixer = new THREE.AnimationMixer(sc);
     for (const c of g.animations) acts[c.name] = mixer.clipAction(c);
@@ -1265,34 +1268,38 @@ function createSkinned(type, skinTex = null, extra = {}) {
       }
     }
   }
+  // Básico de Sevora: la planta de la mano sale disparada con su raíz, muerde y vuelve. Nada se estira: la raíz va SALIENDO de la mano.
+  const _pc = Array.from({ length: 17 }, () => ({ p: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3() }));
   function updatePlant(dt) {
-    const P = plant, B = P.bone, par = B.parent;
-    B.position.copy(P.p0); B.quaternion.copy(P.q0); B.scale.copy(P.s0);
-    let ext = 0;
+    const P = plant, B = P.bone, M = P.m; let ext = 0, k = 0;
     if (P.t >= 0) {
-      P.t += dt / P.dur; const k = Math.min(1, P.t);
-      ext = k < .38 ? 1 - Math.pow(1 - k / .38, 3) : k < .55 ? 1 : 1 - Math.pow((k - .55) / .45, 2);
+      P.t += dt / P.dur; k = Math.min(1, P.t);
+      ext = k < .38 ? 1 - Math.pow(1 - k / .38, 3) : k < .58 ? 1 : 1 - Math.pow((k - .58) / .42, 2);
       if (P.t >= 1) { P.t = -1; ext = 0; }
     }
-    if (ext <= .01) { P.stem.visible = false; return; }
-    par.updateWorldMatrix(true, false); B.updateWorldMatrix(false, false);
-    const rest = B.getWorldPosition(new THREE.Vector3());
-    if (P.target) _t.copy(P.target()); else { _t.set(0, 0, 1.5); all.localToWorld(_t); _t.y = rest.y; }
-    _d.subVectors(_t, rest); const L = _d.length() || 1; _d.divideScalar(L);
-    const reach = Math.max(0, L - .25) * ext;
-    _w.copy(rest).addScaledVector(_d, reach);   // posición nueva de la planta (mundo)
-    const lp = par.worldToLocal(_w.clone()); B.position.copy(lp);
-    // girar la planta para que la boca mire al objetivo
-    _fw.set(0, 0, 1).transformDirection(all.matrixWorld); _fw.y = 0; _fw.normalize();
-    const dirH = _d.clone(); const rot = new THREE.Quaternion().setFromUnitVectors(_fw, dirH);
-    par.getWorldQuaternion(_pq); const local = _pq.clone().invert().multiply(rot).multiply(_pq);
-    B.quaternion.copy(local).multiply(P.q0);
-    const bite = P.t > .36 && P.t < .58 ? Math.abs(Math.sin((P.t - .36) * 42)) : 0;
-    B.scale.copy(P.s0).multiplyScalar(1 + bite * .12);
-    // tallo desde el puño hasta la planta
-    const a = all.worldToLocal(rest.clone()), e = all.worldToLocal(_w.clone()), dd = e.clone().sub(a), side = new THREE.Vector3(-dd.z, 0, dd.x).normalize(), pts = [];
-    for (let i = 0; i <= 7; i++) { const q = i / 7, w = Math.sin(q * Math.PI) * Math.sin(q * 9 + P.t * 30) * .06 * Math.min(1, reach * 2); pts.push(a.clone().addScaledVector(dd, q).addScaledVector(side, w).add(new THREE.Vector3(0, Math.sin(q * Math.PI) * .07 - q * .03, 0))); }
-    P.stem.geometry.dispose(); P.stem.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, .04, 6, false); P.stem.visible = true;
+    const on = !!M && ext > .02;
+    if (M) M.head.visible = M.root.visible = on;
+    if (!on) { B.scale.copy(P.s0); return; }
+    B.updateWorldMatrix(true, false); const a = all.worldToLocal(B.getWorldPosition(new THREE.Vector3())); B.scale.setScalar(1e-3);   // la de la mano es la que sale: mientras tanto no está ahí
+    const H = cfg.h, R = H * (.13 + .045 * Math.min(1, ext * 2));   // tamaño de la cabeza
+    if (P.target) all.worldToLocal(_t.copy(P.target())); else _t.set(a.x * .5, a.y, 1.5 * H);
+    _d.subVectors(_t, a); const dist = _d.length() || 1; _d.divideScalar(dist);
+    const L = Math.max(.02, (dist - R * 1.1) * ext), side = _w.set(-_d.z, 0, _d.x).normalize(), n = _pc.length - 1;
+    // camino de la raíz: serpentea un poco y hace un arco
+    for (let i = 0; i <= n; i++) { const q = i / n, e = Math.sin(q * Math.PI); _pc[i].p.copy(a).addScaledVector(_d, L * q).addScaledVector(side, e * Math.sin(q * 8 + k * 16) * .07 * H * Math.min(1, L)); _pc[i].p.y += e * .1 * H * Math.min(1, L); }
+    let len = 0; for (let i = 0; i <= n; i++) { const c = _pc[i], q0 = _pc[Math.max(0, i - 1)].p, q1 = _pc[Math.min(n, i + 1)].p; _fw.subVectors(q1, q0).normalize(); c.a.crossVectors(_gy, _fw).normalize(); c.b.crossVectors(_fw, c.a); if (i) len += c.p.distanceTo(_pc[i - 1].p); }
+    // cabeza: mira al objetivo; abre la boca al salir, ¡ñam! al llegar y mastica
+    const end = _pc[n].p, open = k < .3 ? .15 + k / .3 * .75 : k < .4 ? .9 * (1 - (k - .3) / .1) : k < .58 ? .22 * Math.abs(Math.sin((k - .4) * 35)) : .12;
+    M.head.position.copy(end); M.head.quaternion.setFromUnitVectors(_h.set(0, 0, 1), _d); M.head.scale.setScalar(R); M.up.rotation.x = -open; M.lo.rotation.x = open * .7;
+    // raíz: cada punto va a su sitio del camino contando desde la cabeza; lo que aún no ha salido queda recogido en la mano
+    const src = M.base, pos = M.geo.attributes.position, out = pos.array, gr = R * .8;
+    for (let i = 0; i < out.length; i += 3) {
+      const s = -src[i + 2] * gr, u = Math.max(0, 1 - s / len) * n, j = Math.min(n - 1, u | 0), f = u - j, A = _pc[j], C = _pc[j + 1], w = Math.min(1, Math.max(0, (len - s) / (gr * 1.2))) * gr, x = src[i] * w, y = src[i + 1] * w;
+      out[i] = A.p.x + (C.p.x - A.p.x) * f + (A.a.x + (C.a.x - A.a.x) * f) * x + (A.b.x + (C.b.x - A.b.x) * f) * y;
+      out[i + 1] = A.p.y + (C.p.y - A.p.y) * f + (A.a.y + (C.a.y - A.a.y) * f) * x + (A.b.y + (C.b.y - A.b.y) * f) * y;
+      out[i + 2] = A.p.z + (C.p.z - A.p.z) * f + (A.a.z + (C.a.z - A.a.z) * f) * x + (A.b.z + (C.b.z - A.b.z) * f) * y;
+    }
+    pos.needsUpdate = true;
   }
   return rig;
 }
