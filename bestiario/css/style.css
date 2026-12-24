@@ -1551,3 +1551,5 @@ body.watching #panel{display:none}
 /* pase: pequeño, justo debajo del botón de menú (☰) y con su mismo ancho */
 .homemis.hpass{top:calc(env(safe-area-inset-top) + 160px);right:18px;width:52px}
 @media (min-aspect-ratio:3/4){#home .homemis.hpass{top:calc(env(safe-area-inset-top) + 70px + min(88px,11vh));right:calc((100vw - var(--col)) / 2 + 18px)}}
+/* puzles de la historia: sin elíxir, sin tienda y sin precios */
+body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .card .cost,body.puzz .card .up{display:none!important}

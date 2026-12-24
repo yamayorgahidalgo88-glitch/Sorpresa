@@ -12,6 +12,7 @@
 - `decisiones.md` — qué se decidió y por qué (cerebro + juego)
 - `pendientes.md` — tareas abiertas
 - `../tools/torneo_auto.sh` — torneo automático de un personaje (ver TRASPASO)
+- `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
 - `proyectos/modo_historia.md` — modo historia: 3 tríos en juego (Último Minuto, Profundidades y Nieves), cómo se añade otro, ideas de minijuegos
@@ -54,3 +55,4 @@
 - `../entregables/coleccion_musica/` — emoji de nota musical para la futura colección de música (guardado, sin usar)
 - `../entregables/gabriel/` — modelo reducido (60.000 caras) y vistas de Gabriel, 2.º de Juguetes rotos (ya en el juego)
 - `../entregables/originales_marcos/` — láminas originales de marcos y fondos (llaves, tríos, música); se recortan con `tools/marcos_nuevos.py`
+- `../entregables/carl/` — modelo reducido (60.000 caras) y vistas de Carl, 3.º de Los juegos (sin montar aún)

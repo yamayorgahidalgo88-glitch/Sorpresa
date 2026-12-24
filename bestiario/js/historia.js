@@ -84,6 +84,15 @@
   const spk = k => SPK[k] || { name: k, c: '#555' };
   const nmOf = s => (typeof s.name === 'function' ? s.name() : s.name);
 
+  // hacia dónde mira cada dibujo: 1 = a la derecha, -1 = a la izquierda (los que no están miran de frente). Al hablar se miran: si hace falta se da la vuelta al dibujo
+  const MIRA = { paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, jefeb: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, alarma: -1, mjefe: -1, merc: -1 };
+  const NOVOLTEAR = { paira: 1 };   // lleva letras en la chaqueta
+  function lados(lines, order) {   // reparte izquierda (0) y derecha (1): los que se contestan, enfrente; y con los menos dibujos girados posible
+    const N = order.length, par = []; let prev = null; for (const l of lines) { if (l[0] === '#') { prev = null; continue; } if (spk(l[0]).narr) continue; if (prev && prev !== l[0]) par.push([order.indexOf(prev), order.indexOf(l[0])]); prev = l[0]; }
+    let best = 0, bc = 1e9; for (let m = 0; m < 1 << N; m++) { let c = 0; for (const [a, b] of par) if ((m >> a & 1) === (m >> b & 1)) c += 10; order.forEach((k, i) => { const q = MIRA[k] || 0; if (q && q !== (m >> i & 1 ? -1 : 1)) c += NOVOLTEAR[k] ? 6 : 1; else if (!q && (m >> i & 1) !== i % 2) c += .1; }); if (c < bc) { bc = c; best = m; } }
+    return new Map(order.map((k, i) => [k, best >> i & 1]));
+  }
+
   /* ------------------------------------------------------------------ diálogos */
   let dlgEl = null;
   function pisa(im) {   // algunas imágenes traen aire debajo de los pies: se baja justo eso para que pisen el suelo
@@ -91,7 +100,7 @@
       const c = document.createElement('canvas'), w = c.width = 48, h = c.height = 120, x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
       const a = x.getImageData(0, 0, w, h).data; let y = h - 1;
       for (; y > 0; y--) { let n = 0; for (let i = 0; i < w; i++) if (a[(y * w + i) * 4 + 3] > 120) n++; if (n > 1) break; }
-      im.style.transform = `translateY(${((h - 1 - y) / h * 100).toFixed(1)}%)`;
+      im.style.transform = `translateY(${((h - 1 - y) / h * 100).toFixed(1)}%)` + (im.dataset.gira ? ' scaleX(-1)' : '');
     } catch (e) {}
   }
   function dialog(title, lines) {   // lines: [quién, es, en] o ['#', fondo]; devuelve una promesa al terminar o saltar
@@ -104,26 +113,26 @@
       const col = el.querySelector('.stcol'), box = el.querySelector('.stbox'), nm = box.querySelector('.nm'), tx = box.querySelector('.tx');
       const who = new Map(), order = [];   // personaje → elemento
       lines.forEach(l => { if (l[0] !== '#' && !spk(l[0]).narr && !order.includes(l[0])) order.push(l[0]); });
-      const many = order.length > 2;
+      const lado = lados(lines, order), cara = [null, null];   // cara: quién está ahora a la izquierda y a la derecha
       const mk = k => {
-        const s = spk(k), side = order.indexOf(k) % 2 ? 'r' : 'l';
+        const s = spk(k), sd = lado.get(k), side = sd ? 'r' : 'l', gira = MIRA[k] && MIRA[k] !== (sd ? -1 : 1);
         const d = document.createElement('div'); d.className = 'stwho ' + side;
-        d.innerHTML = s.emo ? `<div class="emo">${s.emo}</div>` : `<img src="${s.img()}" alt="" ${s.sil ? 'style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))"' : ''}>`;
-        const im = d.querySelector('img'); if (im) im.complete && im.naturalWidth ? pisa(im) : im.onload = () => pisa(im);
+        d.innerHTML = s.emo ? `<div class="emo">${s.emo}</div>` : `<img src="${s.img()}" alt="" ${gira ? 'data-gira="1" ' : ''}${s.sil ? 'style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))"' : ''}>`;
+        const im = d.querySelector('img'); if (im && gira) im.style.transform = 'scaleX(-1)'; if (im) im.complete && im.naturalWidth ? pisa(im) : im.onload = () => pisa(im);
         col.insertBefore(d, box); who.set(k, d); return d;
       };
       let i = -1, typing = null, full = '', finished = true;
       const next = () => {
         if (!finished) { clearInterval(typing); tx.textContent = full; finished = true; return; }
         i++;
-        while (lines[i] && lines[i][0] === '#') { const b = document.createElement('div'), old = col.querySelectorAll('.stbg'); b.className = 'stbg'; b.style.backgroundImage = `url(${FONDO(lines[i][1])})`; old[old.length - 1].after(b); setTimeout(() => old.forEach(x => x.remove()), 550); i++; }
+        while (lines[i] && lines[i][0] === '#') { const b = document.createElement('div'), old = col.querySelectorAll('.stbg'); b.className = 'stbg'; b.style.backgroundImage = `url(${FONDO(lines[i][1])})`; old[old.length - 1].after(b); setTimeout(() => old.forEach(x => x.remove()), 550); cara[0] = cara[1] = null; i++; }
         if (i >= lines.length) { closeDlg(); return done(); }
         const [k, es, en] = lines[i], s = spk(k);
         full = T(es, en); nm.textContent = nmOf(s) || ''; nm.style.display = nmOf(s) ? '' : 'none'; box.style.setProperty('--c', s.c); box.classList.toggle('nar', !!s.narr);
         if (!s.narr) {
-          if (!who.has(k)) mk(k);
-          who.forEach((d, kk) => { const on = kk === k; d.classList.toggle('dim', !on && !many); d.style.display = many && !on ? 'none' : ''; d.classList.remove('talk'); if (on) { void d.offsetWidth; d.classList.add('talk'); } });
-        } else who.forEach(d => { d.classList.add('dim'); d.style.display = many ? 'none' : ''; });
+          if (!who.has(k)) mk(k); cara[lado.get(k)] = k;   // enfrente se queda el último que habló desde el otro lado
+          who.forEach((d, kk) => { const on = kk === k; d.classList.toggle('dim', !on); d.style.display = cara.includes(kk) ? '' : 'none'; d.classList.remove('talk'); if (on) { void d.offsetWidth; d.classList.add('talk'); } });
+        } else who.forEach((d, kk) => { d.classList.add('dim'); d.style.display = cara.includes(kk) ? '' : 'none'; });
         tx.textContent = ''; finished = false; let n = 0;
         typing = setInterval(() => { n += 2; tx.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(typing); finished = true; } }, 22);
         S().sfx.click && S().sfx.click();
@@ -312,7 +321,7 @@
   const HERE = () => `📖 ${ST.name}`;
   const MY = (extra = {}) => Object.assign({ boss: false }, extra);
   const LEVELS = [
-    { ic: '⚔️', t: ['Un sueño de barrio', 'A neighborhood dream'], s: ['Solo Ayew', 'Ayew only'],
+    { ic: '⚔️', t: ['Un sueño de barrio', 'A neighborhood dream'], s: ['Puzles · Solo Ayew', 'Puzzles · Ayew only'],
       pre: [['voz', 'Ayew creció en un barrio humilde, entre bloques altos y una vieja pista con la valla llena de grafitis.', 'Ayew grew up in a poor neighborhood, among tall blocks and an old court with a graffiti-covered fence.'],
         ['voz', 'Desde pequeño soñaba con ser futbolista… aunque el balón nunca parecía querer obedecerle.', 'Ever since he was little he dreamed of being a footballer… though the ball never seemed to obey him.'],
         ['mujer', 'Ayew, hijo, que ya es de noche. ¿Otra vez dándole patadas a esa pared?', 'Ayew, dear, it\'s already dark. Kicking that wall again?'],
@@ -323,7 +332,10 @@
         ['ayew', 'Solo necesito una oportunidad… Una sola.', 'I just need one chance… just one.'],
         ['nino', '¿Una oportunidad? Te la doy: gana tú solo a mis amigos y te dejamos jugar. ¡A ver qué tal!', 'A chance? Here\'s one: beat my friends all by yourself and we\'ll let you play. Let\'s see!'],
         ['ayew', 'Trato hecho. Aunque sean más… no pienso retroceder.', 'Deal. Even if there are more of them… I\'m not backing down.']],
-      fight: { name: 'Los chicos del barrio', deck: ['ayew'], bot: [], gang: [2, 4, 5] },
+      fight: { deck: ['ayew'], name: 'Los chicos del barrio', puz: [
+          { n: 2, seed: 6640, foes: [['matonJefe',3,5],['maton',4,7],['maton',4,4],['maton',3,7],['maton',0,7]] },
+          { n: 3, seed: 6034, foes: [['matonJefe',3,5],['maton',2,4],['maton',4,6],['maton',1,7],['maton',3,7],['maton',0,5],['maton',2,5],['maton',1,5],['maton',3,4]] },
+          { n: 2, seed: 6853, foes: [['matonJefe',3,5],['maton',1,7],['maton',3,4],['maton',0,7],['maton',3,7],['maton',1,6]] }] },
       post: [['nino', 'Tch… has tenido suerte. Pero en el fútbol sigues siendo malísimo.', 'Tch… you got lucky. But at football you\'re still terrible.'],
         ['ayew', '¡Has dicho que si ganaba me dejabais jugar!', 'You said if I won you\'d let me play!'],
         ['nino', '¿Eso dije? Pues ya no me acuerdo. Lárgate, patapalo.', 'Did I? I don\'t remember. Get lost, peg leg.'],
@@ -358,7 +370,7 @@
         ['hombre', 'Ayew… espera. No te vayas así.', 'Ayew… wait. Don\'t leave like this.'],
         ['voz', 'Pero Ayew corrió y corrió hasta que la ciudad quedó atrás. Sin rumbo, con el miedo pegado a la espalda.', 'But Ayew ran and ran until the city was far behind him. Without direction, with fear clinging to his back.'],
         ['ayew', 'No quería hacerle daño… no quería.', 'I didn\'t want to hurt him… I didn\'t.']] },
-    { ic: '⚔️', t: ['El hijo del rey', 'The king\'s son'], s: ['Solo Paira', 'Paira only'],
+    { ic: '⚔️', t: ['El hijo del rey', 'The king\'s son'], s: ['Puzles · Solo Paira', 'Puzzles · Paira only'],
       pre: [['voz', 'En lo más hondo del inframundo, donde el fuego nunca se apaga, el rey Báltor hablaba con su hijo.', 'Deep in the underworld, where the fire never dies, King Báltor spoke with his son.'],
         ['baltor', 'Paira, algún día yo ya no estaré. Tú serás el rey del inframundo.', 'Paira, one day I\'ll be gone. You will be king of the underworld.'],
         ['baltor', 'Para empezar, te regalo a este esqueletito: será tu compañero de juegos.', 'To begin with, I give you this little skeleton: it will be your playmate.'],
@@ -367,7 +379,10 @@
         ['baltor', 'Cerbi guarda las puertas y Caros las barcas. De aquí no sale nadie sin mi permiso.', 'Cerbi guards the gates and Caros the boats. No one leaves here without my permission.'],
         ['paira', 'Entonces tendré que abrirme paso yo solo.', 'Then I\'ll have to make my way out on my own.'],
         ['baltor', '¿Cómo te atreves? ¡Guardias! ¡Que no salga de aquí!', 'How dare you? Guards! Don\'t let him leave!']],
-      fight: { name: 'La guardia del rey', deck: ['paira'], bot: ['cerbi', 'caros', 'baltor'], botLv: 5, botMax: 3, botDup: true },
+      fight: { deck: ['paira'], name: 'La guardia del rey', puz: [
+          { n: 2, el: 8, seed: 9413, foes: [['caros',2,7],['caros',3,7],['cerbi',4,5]] },
+          { n: 3, el: 3, seed: 1454, foes: [['baltor',3,7],['cerbi',1,6],['cerbi',3,6],['cerbi',0,5],['cerbi',4,4],['cerbi',2,7]] },
+          { n: 2, el: 8, seed: 5328, foes: [['caros',2,5],['baltor',4,5],['cerbi',0,7]] }] },
       post: [['paira', 'Me voy. Voy a subir al mundo de arriba… y a elegir mi propio camino.', 'I\'m leaving. I\'m going up to the world above… and I\'ll choose my own path.'],
         ['baltor', 'Allí arriba nadie te conoce. Nadie te querrá por quien eres.', 'Up there nobody knows you. Nobody will love you for who you are.'],
         ['paira', 'Eso ya lo veremos.', 'We\'ll see about that.'],
@@ -400,7 +415,7 @@
         ['paira', 'Pues lo aprenderemos juntos. Gracias, Ayew.', 'Then we\'ll learn it together. Thank you, Ayew.'],
         ['ayew', 'Para eso están los amigos.', 'That\'s what friends are for.'],
         ['voz', 'Desde ese día, Paira y Ayew fueron mejores amigos.', 'From that day on, Paira and Ayew were best friends.']] },
-    { ic: '⚔️', t: ['La fábrica abandonada', 'The abandoned factory'], s: ['Solo Istian', 'Istian only'],
+    { ic: '⚔️', t: ['La fábrica abandonada', 'The abandoned factory'], s: ['Puzles · Solo Istian', 'Puzzles · Istian only'],
       pre: [['voz', 'Un día, persiguiendo una pelota perdida, Ayew y Paira dieron con una fábrica abandonada.', 'One day, chasing a lost ball, Ayew and Paira came across an abandoned factory.'],
         ['paira', 'Parece un buen sitio para investigar…', 'Looks like a good place to investigate…'],
         ['ayew', '¿Buen sitio? Hay cristales rotos, cadenas y un cartel de «no pasar».', 'Good place? There\'s broken glass, chains and a “keep out” sign.'],
@@ -409,7 +424,10 @@
         ['voz', 'Al abrir la caja, la fábrica despertó: se encendieron las luces y las cintas empezaron a moverse.', 'As they opened the crate, the factory woke up: lights came on and the belts started moving.'],
         ['voz', 'De las sombras salieron copias grises del prototipo: los robots de seguridad.', 'Grey copies of the prototype stepped out of the shadows: the security robots.'],
         ['istian', 'Sistema defectuoso… falta un disco… ¡Amenaza detectada! Activando defensa.', 'System faulty… a disc is missing… Threat detected! Activating defense.']],
-      fight: { name: 'Seguridad de la fábrica', deck: ['istian'], bot: ['istian'], botLv: 6, botMax: 3, botDup: true, botGray: true },
+      fight: { deck: ['istian'], name: 'Seguridad de la fábrica', botGray: true, puz: [
+          { n: 2, el: 5, seed: 2969, foes: [['istian',2,4],['istian',1,6],['istian',0,4],['istian',1,5]] },
+          { n: 3, el: 5, seed: 2015, foes: [['istian',3,5],['istian',2,4],['istian',4,5],['istian',2,7],['istian',0,4],['istian',0,7]] },
+          { n: 2, el: 5, seed: 6749, foes: [['istian',2,7],['istian',1,7],['istian',0,6],['istian',2,5],['istian',1,6]] }] },
       post: [['paira', 'Se ha calmado… Parece que le falta algo.', 'He\'s calmed down… It looks like he\'s missing something.'],
         ['istian', 'Memoria incompleta. No recuerdo mi nombre. No recuerdo… para qué fui creado.', 'Memory incomplete. I don\'t remember my name. I don\'t remember… what I was made for.'],
         ['ayew', 'En la caja pone «Istian». Ese puede ser tu nombre.', 'The crate says “Istian”. That can be your name.'],
@@ -518,7 +536,7 @@
 
   function fightSpec(lv, L) {
     const base = { name: '', lvIdx: lv, st: ST.name }, team = ST.team.slice();
-    if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, gangT: L.fight.gangT, fijo: L.fight.fijo, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
+    if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1 && !L.fight.puz, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, gangT: L.fight.gangT, fijo: L.fight.fijo, puz: L.fight.puz, me: L.fight.deck[0], myLv: L.fight.puz ? L.fight.myLv || 8 : undefined, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
     if (L.boss) return Object.assign(base, { boss: L.boss, lv: L.lv || 200, elixir: 100, deck: team, name: SPK[L.boss].name });
     if (L.waves) return Object.assign(base, { deck: team, mine: team, waveT: L.waveT, waveJ: L.waveJ, noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });
     return base;
