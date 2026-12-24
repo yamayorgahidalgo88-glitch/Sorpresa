@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224h';
-import { DIA } from './diamante.js?v=20261224h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224h';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224i';
+import { DIA } from './diamante.js?v=20261224i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -494,6 +494,14 @@ const THEMES = {
   board2: { bpm: 116, root: 62, scale: [0, 2, 3, 5, 7, 9, 10], prog: [0, 6, 3, 4], lead: 'square', bass: 'triangle', drums: 2, mel: [0, -1, 3, 4, 7, -1, 4, 3, 0, -1, 3, 4, 3, 1, 0, -1] },            // templo de la jungla
   board3: { bpm: 124, root: 52, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 3, 5, 4], lead: 'sawtooth', bass: 'square', drums: 3, mel: [7, 7, 4, -1, 7, 9, 7, 4, 2, 2, 0, -1, 2, 4, 2, -1] },        // ciudad
   board4: { bpm: 104, root: 65, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 3, 4, 3], lead: 'triangle', bass: 'sine', drums: 1, mel: [4, -1, 4, 5, 7, -1, 5, 4, 2, -1, 2, 4, 2, 0, 0, -1] },             // playa
+  // ESTADIOS: una para cada uno. mel = 4 compases de corcheas (grados de la escala, «-» = se mantiene); bat = batería en semicorcheas (b bombo, c caja, h charles, p palmada)
+  est_nieve:    { bpm: 100, root: 62, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 4, 5, 3], voz: 'campana', bajo: 'largo', colchon: .022, arp: 'campanitas', bat: { b: 'x.......x.......', h: 'x.x.x.x.x.x.x.x.' }, hv: .035, mel: '4 - 2 4 7 - 4 - | 6 - 4 6 8 - 6 - | 7 - 5 7 9 - 7 5 | 5 4 3 4 5 - - -' },
+  est_casino:   { bpm: 138, root: 57, scale: [0, 2, 3, 5, 7, 9, 10], prog: [0, 3, 0, 4], swing: .33, voz: 'triangle', bajo: 'paseo', arp: 'acordes', bat: { b: 'x.......x.......', c: '....x.......x...', h: 'x...x.x.x...x.x.' }, mel: '4 - 6 4 - 2 0 - | 5 - 7 5 - 4 3 - | 4 2 4 6 7 - 6 4 | 6 - 4 3 2 1 0 -' },
+  est_cuevas:   { bpm: 84, root: 52, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 3, 4], voz: 'sine', eco: 3, bajo: 'largo', colchon: .03, arp: 'gotas', bat: { b: 'x.........x.....' }, mel: '0 - - 4 - - 2 - | 5 - - 7 - - - 4 | 3 - - 5 - - 7 - | 4 - - 6 - - 1 -' },
+  est_minuto:   { bpm: 126, root: 60, scale: [0, 2, 4, 5, 7, 9, 10], prog: [0, 3, 6, 0], voz: 'sawtooth', bajo: 'marcha', arp: '', bat: { b: 'x...x.......x...', p: '........x.......', h: '..x...x...x...x.' }, mel: '0 0 2 4 - 4 2 4 | 5 5 4 3 - 5 7 - | 6 6 5 6 8 - 6 5 | 7 - 4 2 0 - - -' },
+  est_desierto: { bpm: 112, root: 57, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 6, 5, 4], voz: 'silbido', bajo: 'galope', arp: 'guitarra', bat: { b: 'x.......x.......', h: 'x.xxx.xxx.xxx.xx' }, hv: .03, mel: '0 4 4 - 3 4 - - | 6 8 8 - 6 5 - - | 5 7 7 - 8 7 5 - | 4 - 5 4 3 2 1 -' },
+  est_infierno: { bpm: 146, root: 50, scale: [0, 1, 3, 5, 7, 8, 10], prog: [0, 1, 0, 6], voz: 'square', bajo: 'metal', bv: .2, arp: '', bat: { b: 'x.xxx.x.x.xxx.x.', c: '....x.......x...', h: 'x...x...x...x...' }, mel: '0 - 2 0 4 - 3 2 | 1 - 3 1 5 - 4 3 | 7 - 4 2 3 - 2 1 | 6 - 5 4 3 2 1 -' },
+  est_cielo:    { bpm: 78, root: 65, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 2, 3, 4], voz: 'campana', bajo: 'largo', colchon: .035, arp: 'arpa', bat: {}, mel: '4 - - - 7 - - - | 6 - - - 4 - 2 - | 5 - - - 7 - 9 - | 8 - - - - - 4 -' },
   boss:   { bpm: 136, root: 48, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 5, 6, 4], lead: 'sawtooth', bass: 'sawtooth', drums: 3, mel: [0, 3, 7, 3, 8, 7, 3, 0, 6, 4, 2, 4, 7, -1, 7, -1] },
 };
 const MUS = { want: null, cur: null, timer: null, gain: null, step: 0, next: 0 };
@@ -502,10 +510,48 @@ function musicSetVol() { if (MUS.gain && ac) MUS.gain.gain.setTargetAtTime(musVo
 function musNote(f, t, d, type, v, dest) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(dest); o.start(t); o.stop(t + d + .05); }
 function musNoise(t, d, v, hp, dest) { const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), a = b.getChannelData(0); for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = v; s.connect(f).connect(g).connect(dest); s.start(t); }
 const midi = m => 440 * Math.pow(2, (m - 69) / 12);
+// un paso (semicorchea) de la música de un estadio
+function musEstadio(T, st, t, s16, out) {
+  const M = T._m || (T._m = T.mel.split('|').flatMap(b => b.trim().split(/ +/)).map(x => x === '-' ? null : +x)), pos = st % 16, bar = Math.floor(st / 16) % 4, deg = T.prog[bar], sc = T.scale, hz = (d, o = 0) => midi(T.root + sc[((d % 7) + 7) % 7] + 12 * (Math.floor(d / 7) + o)), vuelta = Math.floor(st / 64) % 4;
+  if (T.swing && pos % 4 === 2) t += s16 * 4 * (T.swing / 2);   // corcheas con balanceo (jazz)
+  const n = (f, d, tipo, v, k = 0) => musNote(f, t + k, d, tipo, v, out), camp = (f, d, v) => { n(f, d, 'sine', v); n(f * 2.01, d * .5, 'sine', v * .35); n(f * 5.4, d * .12, 'sine', v * .15); };
+  // bajo
+  if (T.bajo === 'largo') { if (pos % 8 === 0) n(hz(deg, -1), s16 * 8, 'sine', .17); }
+  else if (T.bajo === 'paseo') { if (pos % 4 === 0) n(hz(deg + [0, 2, 4, 5][pos / 4], -1), s16 * 3.6, 'triangle', .17); }
+  else if (T.bajo === 'marcha') { if (pos % 4 === 0) n(hz(deg + (pos % 8 ? 4 : 0), -1), s16 * 2.6, 'triangle', .17); }
+  else if (T.bajo === 'galope') { if ('x.xxx.xx'[pos % 8] === 'x') n(hz(deg + (pos === 12 ? 4 : 0), -1), s16 * 1.4, 'triangle', .13); }
+  else if (T.bajo === 'metal' && 'x.xxx.x.'[pos % 8] === 'x') { n(hz(deg, -1), s16 * 1.3, 'sawtooth', .042); n(hz(deg + 4, -1), s16 * 1.3, 'sawtooth', .024); }
+  // acorde de fondo y acompañamiento
+  if (T.colchon && pos === 0) for (const d of [0, 2, 4]) { n(hz(deg + d), s16 * 17, 'triangle', T.colchon); n(hz(deg + d) * 1.004, s16 * 17, 'sine', T.colchon); }
+  if (T.arp === 'campanitas') { if (pos % 4 === 2) camp(hz(deg + [0, 2, 4, 2][(pos - 2) / 4], 2), s16 * 4, .014); }
+  else if (T.arp === 'acordes') { if (pos === 6 || pos === 12) for (const d of [2, 4, 6]) n(hz(deg + d), s16 * 1.6, 'triangle', .03); }
+  else if (T.arp === 'gotas') { if ([3, 7, 10, 14].includes(pos)) { const f = hz(deg + [4, 2, 7, 9][(pos + bar) % 4], 2); n(f, s16 * 1.2, 'sine', .022); n(f, s16 * 1.2, 'sine', .009, s16 * 3); } }
+  else if (T.arp === 'guitarra') { if (pos % 2 === 0) n(hz(deg + [0, 4, 7, 4, 9, 7, 4, 2][pos / 2]), s16 * 1.7, 'triangle', .04); }
+  else if (T.arp === 'arpa') n(hz(deg + [0, 2, 4, 7, 9, 11, 14, 11, 9, 7, 4, 2, 4, 7, 4, 2][pos]), s16 * 4, 'triangle', .026);
+  // melodía: descansa en una de cada cuatro vueltas para que no canse
+  if (pos % 2 === 0 && vuelta !== 3) {
+    const i = bar * 8 + pos / 2, m = M[i];
+    if (m !== null) {
+      let l = 1; while (i + l < 32 && M[i + l] === null && l < 8) l++; const f = hz(m, 1), d = s16 * 2 * l;
+      if (T.voz === 'campana') camp(f, Math.max(d, s16 * 5), .055);
+      else if (T.voz === 'silbido') { n(f, d * 1.1, 'sine', .06); n(f * 1.006, d * 1.1, 'sine', .03); }
+      else if (T.voz === 'sawtooth') { n(f, d * .95, 'sawtooth', .022); n(f / 2, d * .95, 'sawtooth', .02); n(hz(m + 2, 1), d * .95, 'triangle', .03); }
+      else n(f, d * .95, T.voz, T.voz === 'square' ? .024 : .06);
+      for (let e = 1; e <= (T.eco || 0); e++) n(f, d * .9, T.voz, .06 * Math.pow(.45, e), s16 * 3 * e);
+    }
+  }
+  // batería
+  const B = T.bat, da = k => B[k] && B[k][pos] === 'x';
+  if (da('b')) { n(58, .18, 'sine', T.bv || .32); n(110, .05, 'sine', .15); }
+  if (da('c')) musNoise(t, .12, .11, 1500, out);
+  if (da('p')) for (const k of [0, .012, .026]) musNoise(t + k, .1, .09, 1100, out);
+  if (da('h')) musNoise(t, .04, T.hv || .05, 7000, out);
+}
 function musicTick() {
   const T = THEMES[MUS.cur]; if (!T || !ac) return;
   const s16 = 60 / T.bpm / 4;
   while (MUS.next < ac.currentTime + .25) {
+    if (T.voz) { musEstadio(T, MUS.step++, MUS.next, s16, MUS.gain); MUS.next += s16; continue; }
     const st = MUS.step, t = MUS.next, bar = Math.floor(st / 16) % T.prog.length, deg = T.prog[bar], pos = st % 16, sc = T.scale, nt = d => T.root + sc[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);
     if (pos % 8 === 0) musNote(midi(nt(deg) - 12), t, s16 * 7.5, T.bass, .16, MUS.gain);                                     // bajo
     if (pos % 2 === 0) musNote(midi(nt(deg + [0, 2, 4, 2][(pos / 2) % 4])), t, s16 * 1.8, 'triangle', .045, MUS.gain);        // arpegio
@@ -519,7 +565,6 @@ function musicTick() {
   }
 }
 function musicPlay(key) {
-  if (ESTADIOS[key]) key = ESTADIOS[key].mus;   // cada estadio usa una de las músicas que ya había
   MUS.want = key; if (!ac || !THEMES[key]) return;
   if (MUS.cur === key && MUS.timer) return;
   if (MUS.gain) { const g = MUS.gain; g.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => g.disconnect(), 900); }
@@ -8010,8 +8055,8 @@ function istianUpdate(u, dt) {
 }
 function istBall(u, t, A, fire, hoop = null) {
   sfx.shoot();
-  const elf = skinId(u) === 'elfo', ox = u.gx, oy = u.gy, mesh = createProp(elf ? 'sk_istian_balon' : 'istian_balon', fire ? .3 : .24); B3.scene.add(mesh);
-  sim.proj.push({ free: true, kind: 'ball', mesh, hoop, color: elf ? (fire ? '#ffffff' : '#3fd060') : fire ? '#ff7a1a' : '#ff4a3a', size: fire ? .09 : .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: 1, p: 0, quiet: !fire,
+  const elf = skinId(u) === 'elfo', ox = u.gx, oy = u.gy, mesh = createProp(elf ? 'sk_istian_hielo' : 'istian_balon', fire ? .3 : .24); B3.scene.add(mesh);
+  sim.proj.push({ free: true, kind: 'ball', mesh, hoop, color: elf ? (fire ? '#ffffff' : '#8fd8ff') : fire ? '#ff7a1a' : '#ff4a3a', size: fire ? .09 : .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: 1, p: 0, quiet: !fire,
     upd(p, dt) {
       p.p += dt / IST_FLIGHT; const k = Math.min(1, p.p);
       if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
@@ -8020,13 +8065,13 @@ function istBall(u, t, A, fire, hoop = null) {
       p.h = fire ? (k < .75 ? .95 + 1.35 * kx + 2.2 * Math.sin(Math.PI * kx) : 2.3 - (k - .75) / .25 * 1.75) : .95 + Math.sin(Math.PI * k) * 2.6 - k * .45;
       if (p.hoop) p.hoop.position.set(p.tgx - 2.5, 1.75, 4 - p.tgy);   // la canasta sigue al rival
       mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.x -= dt * 9;
-      if (elf && !fire && vrand(0, 1) < .6) burstAt(p.x, p.y, p.h, vrand(0, 1) < .5 ? '#ffffff' : '#ff3a3a', 1, { spd: .2, up: .1, g: .8, life: .45, size: .05 });
-      if (fire && RND() < .9) burstAt(p.x, p.y, p.h, RND() < .5 ? (elf ? '#2fe060' : '#ffb02a') : (elf ? '#ff2a3a' : '#ff4a1a'), 2, { spd: .3, up: .4, life: .4, size: .09, g: 0, glow: true });
+      if (elf && !fire && vrand(0, 1) < .6) burstAt(p.x, p.y, p.h, vrand(0, 1) < .5 ? '#ffffff' : '#8fd8ff', 1, { spd: .2, up: .1, g: .8, life: .45, size: .05 });
+      if (fire && RND() < .9) burstAt(p.x, p.y, p.h, RND() < .5 ? (elf ? '#7fdcff' : '#ffb02a') : (elf ? '#ff2a3a' : '#ff4a1a'), 2, { spd: .3, up: .4, life: .4, size: .09, g: 0, glow: true });
       if (p.p < 1) return;
       p.done = true; dropMesh(p);
       if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
-      if (fire) { damage(t, A, u, 'big'); burstAt(t.gx, t.gy, .6, elf ? '#2fe060' : '#ff8a2a', 22, { glow: true, spd: 2, up: 2 }); if (elf) { burstAt(t.gx, t.gy, .6, '#ff2a3a', 16, { glow: true, spd: 2.4, up: 2.4 }); burstAt(t.gx, t.gy, .9, '#ffffff', 26, { spd: 2.2, up: 1, g: 2, life: 1, size: .06 }); } sfx.boom(); shake = Math.max(shake, 4); floatText(t, '¡Triple!', 'sup'); return; }
-      damage(t, A, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, elf ? '#3fd060' : '#ff6a3a', 6, { glow: true, spd: 1.2 }); if (elf) burstAt(t.gx, t.gy, .5, '#ffffff', 6, { spd: 1.4, up: 1, size: .06 });
+      if (fire) { damage(t, A, u, 'big'); burstAt(t.gx, t.gy, .6, elf ? '#7fdcff' : '#ff8a2a', 22, { glow: true, spd: 2, up: 2 }); if (elf) { burstAt(t.gx, t.gy, .6, '#ff2a3a', 16, { glow: true, spd: 2.4, up: 2.4 }); burstAt(t.gx, t.gy, .9, '#ffffff', 26, { spd: 2.2, up: 1, g: 2, life: 1, size: .06 }); } sfx.boom(); shake = Math.max(shake, 4); floatText(t, '¡Triple!', 'sup'); return; }
+      damage(t, A, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, elf ? '#8fd8ff' : '#ff6a3a', 6, { glow: true, spd: 1.2 }); if (elf) burstAt(t.gx, t.gy, .5, '#ffffff', 6, { spd: 1.4, up: 1, size: .06 });
     } });
 }
 // Istian Elfo: tablero azul detrás del aro y luces de Navidad alrededor, parpadeando
@@ -8468,8 +8513,8 @@ function drawGoo() {
 // ESTADIOS (imágenes del usuario, tools/estadios.py): salen al azar en cualquier partida y siempre en la historia de su trío. bg = color de fondo alrededor
 const EST_BOX = [63, -170, 840, 1260];   // trozo que ocupa la imagen, en las medidas del tablero (962 × 1024)
 const NOCHE = ['#201e5f', '#26236b'];
-const ESTADIOS = { est_nieve: { trio: 'Soldados de las Nieves', bg: ['#9cc0fb', '#7f9fea'], mus: 'board2' }, est_casino: { trio: 'Los Reyes del Casino', bg: ['#5a2a2c', '#3a2130'], mus: 'board3' }, est_cuevas: { trio: 'Los de las Profundidades', bg: NOCHE, mus: 'board2' },
-  est_minuto: { trio: 'Los del Último Minuto', bg: NOCHE, mus: 'board' }, est_desierto: { trio: '', bg: NOCHE, mus: 'board4' }, est_infierno: { trio: 'Los Condenados', bg: NOCHE, mus: 'board3' }, est_cielo: { trio: 'Los celestiales', bg: NOCHE, mus: 'board4' } };
+const ESTADIOS = { est_nieve: { trio: 'Soldados de las Nieves', bg: ['#9cc0fb', '#7f9fea'] }, est_casino: { trio: 'Los Reyes del Casino', bg: ['#5a2a2c', '#3a2130'] }, est_cuevas: { trio: 'Los de las Profundidades', bg: NOCHE },
+  est_minuto: { trio: 'Los del Último Minuto', bg: NOCHE }, est_desierto: { trio: '', bg: NOCHE }, est_infierno: { trio: 'Los Condenados', bg: NOCHE }, est_cielo: { trio: 'Los celestiales', bg: NOCHE } };
 const estadioDe = n => n && Object.keys(ESTADIOS).find(k => ESTADIOS[k].trio === n);
 const cargaEstadio = k => IMG[k] ? Promise.resolve() : load(`assets/estadios/${k.slice(4)}.webp`).then(i => { IMG[k] = i; }).catch(() => { });
 function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISITOR el rival; suma 1 por ronda ganada
@@ -8699,6 +8744,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); if (isGfxErr(e)) gfxFail(); });
 
 // gancho para pruebas automáticas
+window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
 window.__arena = () => IMG.arenaKey; window.__sapi = { buy, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE };
 window.__game = { puzTry, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 

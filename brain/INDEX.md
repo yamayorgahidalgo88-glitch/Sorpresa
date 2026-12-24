@@ -15,7 +15,7 @@
 - `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
-- `proyectos/carl_y_juegos.md` — Carl, historia de Los Reyes del Casino y jefes con mecánica (HECHO; faltan nombres por confirmar)
+- `proyectos/carl_y_juegos.md` — Carl, historia de Los Reyes del Casino y jefes con mecánica (HECHO; nombres aprobados por el usuario)
 - `proyectos/modo_historia.md` — modo historia: 4 tríos en juego (Último Minuto, Profundidades, Nieves y Casino), cómo se añade otro, ideas de minijuegos
 - `../entregables/maestrias/Maestrias_diamante_azul.pdf` — 3 misiones + 3 títulos de diamante azul por personaje (se edita `lista.txt` y se monta con `tools/lista_maestrias.py`)
 - `../entregables/corto_kairo_paira/kairo_vs_paira.mp4` — vídeo para TikTok Kairo vs Paira (15 s, 1080×1920); se rehace con tools/blender/corto.py + corto_montaje.py
@@ -57,3 +57,4 @@
 - `../entregables/gabriel/` — modelo reducido (60.000 caras) y vistas de Gabriel, 2.º de Juguetes rotos (ya en el juego)
 - `../entregables/originales_marcos/` — láminas originales de marcos y fondos (llaves, tríos, música); se recortan con `tools/marcos_nuevos.py`
 - `../entregables/carl/` — modelo reducido (60.000 caras) y vistas de Carl, 3.º de Los juegos (sin montar aún)
+- `../entregables/musica_estadios.mp3` — muestra de las 7 músicas de los estadios (14 s cada una)
