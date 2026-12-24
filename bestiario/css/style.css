@@ -1484,6 +1484,9 @@ body.watching #panel{display:none}
 .pf3d.mk-as{background:radial-gradient(circle at 50% 42%,#4a35b8,#1d1158 78%) padding-box,linear-gradient(145deg,#ff5a5a,#ffd84a,#5affb0,#5ac8ff,#d45aff) border-box}
 .pfshield{position:absolute;left:50.5%;top:59.3%;width:12%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.5))}.pfshield svg{width:100%;height:100%}
 .pf-clan.withsh{left:62.5%;width:31%}
+/* regalo de Navidad */
+.navgift .note{color:#fff}.navgift .mdbox{position:relative;background:linear-gradient(#c92a3f,#7d1530);border-color:#fff}.navgift .nkeys{display:flex;justify-content:center;margin:8px 0}.navgift .nkeys img{width:31%;animation:nkey 1.8s ease-in-out infinite alternate}.navgift .nkeys img:nth-child(2){animation-delay:-.9s;width:36%}@keyframes nkey{to{transform:translateY(-8px) rotate(4deg)}}
+.navgift .nieve{position:absolute;inset:0;overflow:hidden;pointer-events:none}.navgift .nieve i{position:absolute;top:-16px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:ncopo var(--d) linear infinite}@keyframes ncopo{to{transform:translate(24px,105vh)}}
 /* regalo de bienvenida al laboratorio */
 .labgift .mdbox{text-align:center}.labgift .lgkey{width:min(46vw,190px);display:block;margin:4px auto}.labgift .note{font-size:17px;line-height:1.35}.labgift .lgok{margin:10px auto 4px}
 .labpick .kpit.no img,.labpick .kpit.no b{filter:grayscale(.9) brightness(.6)}

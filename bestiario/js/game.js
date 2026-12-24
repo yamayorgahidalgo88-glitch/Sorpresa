@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224u';
-import { DIA } from './diamante.js?v=20261224u';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224u';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224u';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225a';
+import { DIA } from './diamante.js?v=20261225a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -838,7 +838,7 @@ function show(screen) {
   if (screen === 'detail') stageMount(screen);
   if (screen === 'user' && VW && $('#pf3d')) stageMount('profile');
   if (battle) layout();
-  if (screen === 'home') { if (!window.__rkb) { window.__rkb = 1; rkOnBoot(); } applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(() => openNews(), 900); setTimeout(labWelcome, 1300); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
+  if (screen === 'home') { if (!window.__rkb) { window.__rkb = 1; rkOnBoot(); } applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(() => openNews(), 900); setTimeout(navGift, 1200); setTimeout(labWelcome, 1300); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
 }
 let decksScroll = 0;
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
@@ -2096,7 +2096,17 @@ function pickKey(done, from) {   // from: cambiar 2 llaves de una colección com
 }
 /* REGALO DE BIENVENIDA AL LABORATORIO: una vez, a quien ya tenía cuenta. Elige una llave de una colección de la que tenga algún personaje, se le lleva
    de la mano hasta el laboratorio y esa llave da una skin segura. PROG.labGift: sin poner = pendiente · 'llave' = elegida y sin usar · 'ok' = hecho (o cuenta nueva) */
-let labWT = null;
+let labWT = null, navWT = null;
+/* REGALO DE NAVIDAD: 3 llaves navideñas, una vez por cuenta (PROG.navi26), al llegar al inicio; solo el 25-12-2026 (hora de España) */
+const NAVI_FIN = Date.parse('2026-12-26T00:00:00+01:00');
+function navGift() {
+  clearTimeout(navWT); if (PROG.navi26 || !(Date.now() < NAVI_FIN) || G.screen !== 'home') return;
+  if (!PROG.account || PROG.stage || PROG.tut || TUT.on || STG.on || packBusy || PROG.packs || document.querySelector('.overlay:not(.hide), #reward') || !$('#nameGate').classList.contains('hide') || !$('#loading').classList.contains('hide')) { navWT = setTimeout(navGift, 700); return; }
+  const el = document.createElement('div'), copo = () => `<i style="left:${Math.random() * 100}%;--d:${(4 + Math.random() * 5).toFixed(1)}s;animation-delay:-${(Math.random() * 9).toFixed(1)}s;--s:${(5 + Math.random() * 8).toFixed(0)}px"></i>`; el.className = 'overlay labinfo labgift navgift';
+  el.innerHTML = `<div class="nieve">${Array.from({ length: 36 }, copo).join('')}</div><div class="mdbox"><h2 class="o">¡Feliz Navidad!</h2><div class="nkeys">${'<img src="assets/lab/llave_navidad.webp" alt="">'.repeat(3)}</div><p class="note">Te regalamos <b>3 llaves navideñas</b>. Úsalas en el <b>laboratorio</b>.</p><button class="btn green lgok">¡Gracias!</button></div>`;
+  el.querySelector('.lgok').onclick = () => { if (!PROG.navi26) { PROG.navi26 = 1; addKey('navidad', 3); saveProg(); } initAudio(); sfx.merge(); el.remove(); };
+  document.body.appendChild(el);
+}
 const keySure = k => labOdds(k, true).sure === true;   // ¿puede dar una skin segura? (tiene algún personaje de la colección cuya skin le falta)
 function labWelcome() {
   clearTimeout(labWT); if (PROG.labGift === 'ok' || !PROG.account || isDevAcc() || G.screen !== 'home') return;
