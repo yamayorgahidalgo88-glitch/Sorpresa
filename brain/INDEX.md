@@ -15,8 +15,8 @@
 - `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
-- `proyectos/carl_y_juegos.md` — ENCARGO EN CURSO: Carl, historia de Los juegos y jefes con mecánica
-- `proyectos/modo_historia.md` — modo historia: 3 tríos en juego (Último Minuto, Profundidades y Nieves), cómo se añade otro, ideas de minijuegos
+- `proyectos/carl_y_juegos.md` — Carl, historia de Los Reyes del Casino y jefes con mecánica (HECHO; faltan nombres por confirmar)
+- `proyectos/modo_historia.md` — modo historia: 4 tríos en juego (Último Minuto, Profundidades, Nieves y Casino), cómo se añade otro, ideas de minijuegos
 - `../entregables/maestrias/Maestrias_diamante_azul.pdf` — 3 misiones + 3 títulos de diamante azul por personaje (se edita `lista.txt` y se monta con `tools/lista_maestrias.py`)
 - `../entregables/corto_kairo_paira/kairo_vs_paira.mp4` — vídeo para TikTok Kairo vs Paira (15 s, 1080×1920); se rehace con tools/blender/corto.py + corto_montaje.py
 - `../entregables/skins/ciervo_wirexlava.glb` — modelo del ciervo de la skin Wirexlava (guardado, sin usar aún; 37 MB, 567k vértices: hay que reducirlo)

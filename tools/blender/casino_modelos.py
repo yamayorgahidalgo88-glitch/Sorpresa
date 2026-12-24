@@ -14,17 +14,17 @@ def colado():   # se quiere colar: gabardina, sombrero, gafas de sol y bigote de
     humano('#b58a55', '#f0c09a', pant='#4a3f38', guante='#f0c09a', cab='#f0c09a'); g, o = mate('#b58a55'), mate('#7a5630')
     with H('head'):
         cara('#f0c09a'); boca(1.30, .08); ne = mate('#15161e', rough=.3); dos(lambda s: ball(s * .155, -.425, 1.56, .125, ne, (1.1, .4, .82))); box(0, -.45, 1.59, .12, .03, .03, ne)
-        dos(lambda s: [ball(s * (.05 + i * .06), -.455 + i * .022, 1.395 - .012 * i * i, .062 - i * .010, mate('#5a3218'), (1.2, .7, .8)) for i in range(4)])
+        dos(lambda s: [ball(s * (.05 + i * .048), -.455 + i * .014, 1.395 - .010 * i * i, .062 - i * .010, mate('#5a3218'), (1.2, .7, .8)) for i in range(4)])
         cyl((0, 0, 1.76), (0, 0, 1.80), .60, o, .56, 32); cyl((0, 0, 1.79), (0, .01, 2.06), .43, o, .36, 32); ball(0, .01, 2.05, .36, o, (1, 1, .28)); toro((0, 0, 1.84), .425, .04, mate('#2a2028'), s=(1, 1, 1.4))
     with H('chest'):
-        cyl((0, 0, .98), (0, .0, .34), .33, g, .46, 28); dos(lambda s: placa([(0, 0), (.17, .05), (.20, .25), (.03, .22)] if s > 0 else [(0, 0), (-.03, .22), (-.20, .25), (-.17, .05)], .05, mate('#c89c66'), (s * .03, -.29, .88), (12, 0, 0), .02)); toro((0, 0, .66), .37, .045, o, s=(1, .9, 1.4)); box(0, -.36, .66, .13, .05, .13, oro(), bev=.02); [ball(s * .10, -.385 - (.80 - z) * .16, z, .028, o) for s in (-1, 1) for z in (.80, .52)]
+        cyl((0, 0, .98), (0, .0, .34), .33, g, .46, 28); dos(lambda s: placa([(0, 0), (.17, .05), (.20, .25), (.03, .22)] if s > 0 else [(0, 0), (-.03, .22), (-.20, .25), (-.17, .05)], .05, mate('#c89c66'), (s * .03, -.29, .88), (12, 0, 0), .02)); toro((0, 0, .66), .385, .045, o, s=(1, 1, 1.4)); box(0, -.425, .66, .13, .05, .13, oro(), bev=.02); [ball(s * .10, -.385 - (.80 - z) * .16, z, .028, o) for s in (-1, 1) for z in (.80, .52)]
         toro((0, 0, 1.12), .24, .08, mate('#c89c66'), s=(1.1, 1.05, 1.2))
     with H('arm.R'): w = mate('#f4efe0'); placa([(-.17, -.22), (.17, -.22), (.17, .22), (-.17, .22)], .02, w, (-.63, -.30, .56), (-12, 0, 0), .005); [box(-.63, -.315, .66 - i * .07, .24, .01, .02, mate('#6a6a7a'), (-12, 0, 0)) for i in range(4)]   # periódico con agujeros
 def ladron():   # jersey de rayas, antifaz, gorro y saco con el dólar
     humano('#e8e4ee', '#e6b28a', pant='#2c2f42', guante='#22242e', cab='#e6b28a'); ne = mate('#22242e')
     with H('chest'): [toro((0, 0, z), r, .052, ne, s=(1.02, .80, 1)) for z, r in ((1.02, .27), (.86, .325), (.70, .325))]; toro((0, 0, .58), .285, .05, mate('#6a4326'), s=(1.05, .86, 1.2)); box(0, -.26, .58, .12, .05, .10, oro(), bev=.02)
     def m(s):
-        with H('arm.L' if s > 0 else 'arm.R'): [toro((s * (.42 + .055 * i), -.012 * i, .94 - .085 * i), .125, .028, ne, (0, s * 32, 0)) for i in range(3)]
+        with H('arm.L' if s > 0 else 'arm.R'): [toro((s * (.42 + .055 * i), -.012 * i, .94 - .085 * i), .118, .028, ne, (0, s * -33, 0)) for i in range(3)]
     dos(m)
     with H('head'):
         ball(0, -.02, 1.565, .425, ne, (1.03, .99, .30), 4); cara('#e6b28a', ang=20); dos(lambda s: ball(s * .155, -.372, 1.56, .088, mate('#ffffff', var=0), (1, .5, 1.0))); dos(lambda s: ojo(s * .155, -.385, 1.56, .080, '#2a2230', ceja=1, ang=20, m_ceja='#0e0f16')); boca(1.32, .11)
@@ -44,7 +44,7 @@ def donRuleta():   # jefe de la banda: sombrero con una ruleta que gira, traje r
         dos(lambda s: mesh([(0, 0, 0), (s * .15, -.02, .08), (s * .15, -.02, -.08)], [(0, 1, 2), (2, 1, 0)], or_, loc=(0, -.42, 1.12))); ball(0, -.43, 1.12, .045, or_); line([(-.22, -.38, .70), (-.10, -.42, .63), (.05, -.43, .62), (.2, -.40, .69)], .016, or_); toro((0, 0, .54), .36, .05, ne, s=(1.12, .88, 1.2)); [ball(0, -.40, z, .025, or_) for z in (.74, .84)]
     with H('head'):
         cara('#e2a67e', ang=24, ceja='#1a1420', nariz=.10, ojo_='#5a1a1a'); ball(0, .06, 1.56, .425, ne, (1.03, .98, .9), 4); ball(0, -.03, 1.50, .425, mate('#e2a67e'), (1.0, .98, .86), 4); toro((.155, -.425, 1.56), .11, .014, or_, (90, 0, 0)); boca(1.27, .14); ball(.06, -.425, 1.265, .025, or_)
-        dos(lambda s: [ball(s * (.05 + i * .075), -.44 + i * .04, 1.375 + .012 * i * i, .066 - i * .011, ne, (1.3, .7, .8)) for i in range(5)])
+        dos(lambda s: [ball(s * (.05 + i * .055), -.45 + i * .022, 1.375 + .012 * i * i, .064 - i * .010, ne, (1.3, .7, .8)) for i in range(5)])
         cyl((0, 0, 1.78), (0, 0, 1.83), .60, ne, .60, 36); cyl((0, 0, 1.82), (0, 0, 1.98), .42, ne, .44, 32); toro((0, 0, 1.86), .425, .035, or_)
     J['ruleta'] = (0, 0, 2.0)
     with H('ruleta'):
@@ -53,7 +53,26 @@ def donRuleta():   # jefe de la banda: sombrero con una ruleta que gira, traje r
         cyl((0, 0, 2.08), (0, 0, 2.15), .25, or_, .22, 24); cyl((0, 0, 2.15), (0, 0, 2.30), .05, or_, .03); ball(0, 0, 2.32, .065, or_); ball(.40, .10, 2.155, .05, bl)
     with H('arm.R'):
         x, y = -.76, -.18; cyl((x, y, .04), (x, y, 1.0), .035, ne); toro((x, y, .92), .05, .02, or_); box(x, y, 1.12, .24, .24, .24, bl, (0, 0, 20), .04); pi_ = mate('#c8323e', var=0); q = lambda a, b: (x + .125 * S_(.349) + a * C(.349), y - .125 * C(.349) + a * S_(.349), 1.12 + b); [ball(*q(a, b), .026, pi_) for a, b in ((-.06, -.06), (.06, .06), (0, 0), (-.06, .06), (.06, -.06))]
-PJ = {k: globals()[k] for k in 'colado ladron ganzua donRuleta'.split()}
+def persona(tono, L):   # gente de los diálogos con las piezas del control de la puerta (casino_props.py): L = 'pieza:color pieza…'
+    import casino_props as g
+    for q in ('piel:' + tono + ' manos:' + tono + ' ojosA ' + L).split():
+        f, c = (q.split(':') + ['#ffffff'])[:2]; g.C = lambda x, c=c, **k: mate(c if x == '#ffffff' and not k else x, var=0, **k)
+        with H('root'): getattr(g, f)()
+    persona.solo = 1
+def enroque(): persona('#ffd9b8', 'calva:#d8d8e2 cejasB:#d8d8e2 bigote_fino:#d8d8e2 monoculo bocaB traje_t:#7a2436 traje_f')
+def clienta(): persona('#f0c09a', 'pelo_melena:#e0a030 pamela:#f4e8d0 cejasA:#b87a20 labios pestanas pendientes vestido_t:#d8407a vestido_f')
+def cliente(): persona('#c98f68', 'pelo_corto:#2a2030 cejasA:#2a2030 bigote:#2a2030 bocaA traje_t:#2f6a8a traje_f')
+def capataz(): persona('#e6b28a', 'pelo_base:#6a3a22 casco_obra:#ffc21f cejasB:#6a3a22 barba:#6a3a22 bocaB cuero_t:#e8742a cuero_f')
+def amigo(): persona('#8a5a3c', 'pelo_tupe:#23202e cejasA:#23202e gafas_sol bocaA cuero_t:#3a6a4a cuero_f')
+def carlh(): persona('#f0c09a', 'pelo_rizo:#2a2030 cejasA:#2a2030 bocaA cuero_t:#e88fb4 cuero_f')   # Carl antes de la fusión
+def crupier(): persona('#ffd9b8', 'pelo_corto:#1f1c28 cejasB:#1f1c28 bigote_fino:#1f1c28 bocaB jersey_t:#f4f1ea jersey_f')
+def botin():   # el tesoro del casino: cofre con fichas y oro (minijuego del apagón)
+    w, o = M('#7a3a22', .5, 0, .14, 3), oro(); persona.solo = 1
+    with H('root'):
+        box(0, 0, .32, 1.3, .8, .62, w, bev=.06); [box(x, 0, .32, .10, .84, .66, o, bev=.02) for x in (-.5, 0, .5)]; box(0, -.43, .45, .24, .06, .26, o, bev=.03); cyl((0, -.47, .45), (0, -.48, .45), .045, mate('#2a1a14'))
+        cyl((-.65, .52, .86), (.65, .52, .86), .40, w, n=30); [cyl((x - .05, .52, .86), (x + .05, .52, .86), .42, o, n=30) for x in (-.5, 0, .5)]; ball(0, 0, .60, .56, o, (1.05, .66, .42)); random.seed(5)
+        for i in range(34): a, r = random.uniform(0, 6.28), random.uniform(0, .5); x, y = C(a) * r * 1.05, S_(a) * r * .62; z = .64 + .22 * (1 - (r / .55) ** 2); t = (random.uniform(-30, 30), random.uniform(-30, 30), 0); q = cyl((0, 0, -.025), (0, 0, .025), .11, mate(random.choice(('#e0283a', '#2f6fe0', '#1fa86a', '#8a3ad8', '#ffc93c', '#ffc93c'))), n=20); q.location = (x, y, z); q.rotation_euler = [R(v) for v in t]
+PJ = {k: globals()[k] for k in 'colado ladron ganzua donRuleta enroque clienta cliente capataz amigo carlh crupier botin'.split()}
 def clips(k):
     c = hum()
     if k == 'donRuleta':
@@ -67,4 +86,4 @@ if __name__ == '__main__':
     if k == 'lista': print(*PJ); sys.exit()
     bpy.ops.wm.read_factory_settings(use_empty=True); h.sc = bpy.context.scene; h.FOG = None; random.seed(3); PJ[k](); luces()
     if q != 'glb': foto(k)
-    if q != 'foto': monta(k)
+    if q != 'foto' and not hasattr(persona, 'solo'): monta(k)

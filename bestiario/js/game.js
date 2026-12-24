@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224d';
-import { DIA } from './diamante.js?v=20261224d';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224d';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224d';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224e';
+import { DIA } from './diamante.js?v=20261224e';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224e';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224e';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -211,7 +211,7 @@ const CHARS = {
     abilName: 'Mano ganadora', desc: 'Súper (se carga con 6 ataques): lanza cartas doradas en las 8 direcciones (arriba, abajo, a los lados y en las 4 diagonales), con alcance infinito. Cada carta se para en el primero que toca: a un rival le hace el doble de daño (110) y a un aliado le cura el doble (50). A ★2 se carga con 5 ataques. A ★3 lanza una segunda mano de 8 cartas.',
     lv: ['Desbloquea el súper: Mano ganadora (8 cartas doradas con alcance infinito).', 'Mano ganadora se carga con 5 ataques.', 'Lanza una segunda mano de 8 cartas doradas.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  carl: { name: 'Carl', wip: true, cost: 4, role: 'Guardia de seguridad', color: '#e88fb4', hp: 800, atk: 40, range: 3, vdice: true, as: 1, ms: 0.7, abil: 'super', charge: 5,
+  carl: { name: 'Carl', cost: 4, role: 'Guardia de seguridad', color: '#e88fb4', hp: 800, atk: 40, range: 3, vdice: true, as: 1, ms: 0.7, abil: 'super', charge: 5,
     atkName: 'Tirada en V', atkDesc: 'lanza 2 dados en diagonal, en forma de V, que llegan hasta 3 casillas. Cada dado se para en el primer rival que pilla y le hace 40 de daño. A ★2 lanza un tercer dado, recto hacia delante. Recarga 1 s.',
     abilName: 'La suerte está echada', desc: 'Súper (se carga con 5 ataques): tira un dado gigante y encima de él sale un número del 1 al 6. Lanza ese número de dados, cada uno a un rival distinto, estén donde estén (si sobran dados, se repiten rivales). Cada dado hace 60 de daño y tiene un 50 % de probabilidad de quemar (8 de daño durante 1 s) o aturdir (0,2 s). A ★3 solo pueden salir el 4, el 5 y el 6.',
     lv: ['Desbloquea el súper: La suerte está echada (de 1 a 6 dados de 60 de daño).', 'Su básico lanza 3 dados: los 2 en diagonal y otro recto.', 'En el súper solo pueden salir el 4, el 5 y el 6.'],
@@ -279,7 +279,16 @@ const SUMMONS = {
   pinguJefe: { name: 'Jefe de la manada', cost: 0, role: 'Rival', color: '#d8485a', hp: 500, fixedHp: true, atk: 120, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
   ninja: { name: 'Ninja bandido', info: 'Rápido: corre hacia ti y no para de pegar', cost: 0, role: 'Rival', color: '#d8343f', hp: 260, fixedHp: true, atk: 60, range: 1, as: 0.7, ms: 0.5, abil: 'none' },
   ninjaK: { name: 'Ninja lanzakunáis', info: 'Lanza kunáis desde 3 casillas', cost: 0, role: 'Rival', color: '#f0a83a', hp: 180, fixedHp: true, atk: 45, range: 3, as: 1.2, ms: 0.65, abil: 'none', proj: '#dfe8f6' },
-  lanzabolas: { name: 'Lanzabolas de nieve', info: 'No se mueve. Su bola también hace la mitad de daño alrededor', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 170, fixedHp: true, atk: 80, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },
+// historia de Los Reyes del Casino: fichas de ajedrez (nivel 1), colados (4) y ladrones (10)
+  apeon: { name: 'Peón entrenado', cost: 0, role: 'Rival', color: '#a78bfa', hp: 260, fixedHp: true, atk: 90, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
+  acaballo: { name: 'Caballo de ajedrez', info: 'Rápido: llega el primero y no para de pegar', cost: 0, role: 'Rival', color: '#a78bfa', hp: 280, fixedHp: true, atk: 70, range: 1, as: 0.7, ms: 0.45, abil: 'none' },
+  aalfil: { name: 'Alfil lanzador', info: 'Lanza alfiles desde 3 casillas', cost: 0, role: 'Rival', color: '#a78bfa', hp: 180, fixedHp: true, atk: 60, range: 3, as: 1.2, ms: 0.7, abil: 'none', proj: '#d8c8ff' },
+  atorre: { name: 'Torre de ajedrez', info: 'Lenta, pero con mucha vida y mucha fuerza', cost: 0, role: 'Rival', color: '#7a5ae0', hp: 560, fixedHp: true, atk: 140, range: 1, as: 1.5, ms: 1, abil: 'none' },
+  colado: { name: 'Señor del bigote falso', cost: 0, role: 'Rival', color: '#c89a4a', hp: 280, fixedHp: true, atk: 90, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
+  ganzua: { name: 'Forzudo de la palanca', info: 'Aguanta mucho y pega muy fuerte', cost: 0, role: 'Rival', color: '#d8485a', hp: 480, fixedHp: true, atk: 130, range: 1, as: 1.4, ms: 0.85, abil: 'none' },
+  ladron: { name: 'Ladrón', cost: 0, role: 'Rival', color: '#5a6ab8', hp: 165, fixedHp: true, atk: 26, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  donRuleta: { name: 'Don Ruleta', cost: 0, role: 'Rival', color: '#d8283a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
+    lanzabolas: { name: 'Lanzabolas de nieve', info: 'No se mueve. Su bola también hace la mitad de daño alrededor', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 170, fixedHp: true, atk: 80, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },
   ballesta: { name: 'Ballesta de carámbanos', info: 'No se mueve. Llega a casi todo el campo y pega muy fuerte', cost: 0, role: 'Arma', color: '#9af0ff', hp: 120, fixedHp: true, atk: 140, range: 8, as: 2.6, ms: 1, abil: 'none', fixed: true },
   muneco: { name: 'Muñeco de nieve guardián', info: 'Aguanta muchísimo, pero anda despacio', cost: 0, role: 'Arma', color: '#f4f9ff', hp: 340, fixedHp: true, atk: 95, range: 1, as: 1.4, ms: 1.1, abil: 'none' },
   cristal: { name: 'Cristal helador', info: 'No se mueve. Te ralentiza durante 1,5 s', cost: 0, role: 'Arma', color: '#5ac8ff', hp: 190, fixedHp: true, atk: 40, range: 3, as: 2.4, ms: 1, abil: 'none', fixed: true },
@@ -364,7 +373,7 @@ const TRIO_MASTERY = {
   5: { key: 'visitantes', name: 'No venimos en son de paz', plate: 'VISITANTES', bg: 't_visitantes', lv: TRIO_LADDER() },
   14: { key: 'nieves', name: 'Se avecina tormenta', plate: 'NIEVES', bg: 't_nieves', lv: TRIO_LADDER() },
   13: { key: 'condenados', name: 'Viaja al más allá', plate: 'CONDENADOS', bg: 't_condenados', lv: TRIO_LADDER() },
-  16: { key: 'casino', name: 'Todo al rojo', plate: 'CASINO', bg: 't_casino', lv: TRIO_LADDER() },
+  16: { key: 'juegos', name: 'Todo al rojo', plate: 'CASINO', bg: 't_juegos', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
 if (CHARS.carl.wip) delete TRIO_MASTERY[16];
@@ -5424,7 +5433,7 @@ function attack(u, t) {
   if (u.type === 'egis') return egisPunch(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
   if (u.type === 'lanzabolas') return nvBola(u, t);
-  if (u.type === 'ballesta' || u.type === 'ninjaK') return nvDardo(u, t);
+  if (u.type === 'ballesta' || u.type === 'ninjaK' || u.type === 'aalfil') return nvDardo(u, t);
   if (u.type === 'cristal') return nvPulso(u);
   if (u.type === 'cerbi') return cerbiBite(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
@@ -5479,7 +5488,7 @@ function nvBola(u, t) {   // lanzabolas: bola en parábola; salpica la mitad a l
 function nvDardo(u, t) {   // ballesta (carámbano) y ninja (kunái): tiro recto
   const b = u.type === 'ballesta';
   schedule(b ? .1 : .2, () => {
-    if (!u.alive || !t.alive) return; sfx.shoot(); const mesh = createProp(b ? 'nv_caramb' : 'nv_kunai', b ? .75 : .4); B3.scene.add(mesh); const A = W3(u.gx, u.gy, .6);
+    if (!u.alive || !t.alive) return; sfx.shoot(); const mesh = createProp(b ? 'nv_caramb' : u.type === 'aalfil' ? 'nv_alfil' : 'nv_kunai', b ? .75 : .4); B3.scene.add(mesh); const A = W3(u.gx, u.gy, .6);
     shoot(u, t, { size: .08, color: b ? '#9af0ff' : '#dfe8f6', arc: b ? .05 : .12, speed: b ? 9 : 7, mesh, mtick(p) { const P = W3(p.x, p.y, p.h * .75); mesh.lookAt(P.clone().multiplyScalar(2).sub(A)); mesh.position.copy(P); A.copy(P); if (b && vrand(0, 1) < .5) burstAt(p.x, p.y, p.h * .75, '#c8f6ff', 1, { spd: .15, up: 0, life: .3, size: .05, g: 0, glow: true }); },
       onHit(p) { damage(t, u.atk, u); sfx.hit(); if (b) iceShards(p.tgx, p.tgy, .5, 8, .08); else burstAt(p.tgx, p.tgy, .5, '#ffffff', 6, { glow: true, spd: 1.2 }); } });
   });

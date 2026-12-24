@@ -3,16 +3,16 @@
 import * as THREE from 'three';
 import { piezas, R, clamp, escena, brillo } from './historia3d.js';
 const PI = Math.PI, pick = a => a[Math.random() * a.length | 0];
-const luz = (sc, a, b, k, c, d) => { sc.add(new THREE.HemisphereLight(a, b, k)); const l = new THREE.DirectionalLight(c, d); l.position.set(-3, 7, 4); sc.add(l); };
-function arranca(ctx, fov) {   // lo común: escena, botón de salir y limpieza
+export const luz = (sc, a, b, k, c, d) => { sc.add(new THREE.HemisphereLight(a, b, k)); const l = new THREE.DirectionalLight(c, d); l.position.set(-3, 7, 4); sc.add(l); };
+export function arranca(ctx, fov) {   // lo común: escena, botón de salir y limpieza
   const E = escena(ctx, fov), L = []; let salir; const fin = new Promise(ok => { salir = r => { if (E.dead) return; E.fin(); L.forEach(f => f()); ok(r); }; }); ctx.el.querySelector('.xq').onclick = () => salir('exit'); E.say(ctx.T('Cargando…', 'Loading…'));
   const on = (o, e, f, op) => { o.addEventListener(e, f, op); L.push(() => o.removeEventListener(e, f, op)); }, luego = (f, ms) => setTimeout(() => { if (!E.dead) f(); }, ms);
   const som = document.createElement('div'); som.style.cssText = 'position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 130px);background:linear-gradient(#14224ecc,#14224e00);pointer-events:none;z-index:2'; E.col.appendChild(som); const ay = E.col.querySelector('.stmhint'); if (ay) { ay.style.transition = 'opacity .6s'; luego(() => { ay.style.opacity = 0; }, 9000); }   // la ayuda se quita sola
   const hud = document.createElement('div'); hud.style.cssText = "position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:space-between;align-items:center;font:400 22px 'Lilita One',system-ui;color:#fff;text-shadow:0 2px 4px #0b1430,0 0 8px #0b1430;pointer-events:none;z-index:3"; E.col.appendChild(hud); let hx = ''; const pinta = h => { if (h !== hx) hud.innerHTML = hx = h; };
   return { E, fin, salir, on, luego, pinta, hud };
 }
-const fondoCss = (E, u, z = 0) => { const d = document.createElement('div'); d.className = 'stbg'; d.style.cssText = `background-image:url(${u});background-size:auto 100%;transition:opacity .2s`; E.col.insertBefore(d, E.col.children[z]); return d; };
-function polvo(sc) {   // nieve, hojas o astillas que saltan
+export const fondoCss = (E, u, z = 0) => { const d = document.createElement('div'); d.className = 'stbg'; d.style.cssText = `background-image:url(${u});background-size:auto 100%;transition:opacity .2s`; E.col.insertBefore(d, E.col.children[z]); return d; };
+export function polvo(sc) {   // nieve, hojas o astillas que saltan
   const L = [], G = new THREE.IcosahedronGeometry(1, 0); return { salta(p, n, c, v = 2.4, s = .07) { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(G, new THREE.MeshBasicMaterial({ color: Array.isArray(c) ? pick(c) : c })); m.position.copy(p); m.scale.setScalar(R(.5, 1.2) * s); m.v = [R(-v, v), R(.5, 1.6) * v, R(-v, v)]; m.t = 0; sc.add(m); L.push(m); } },
     tick(dt) { for (let i = L.length - 1; i >= 0; i--) { const m = L[i]; m.t += dt; m.v[1] -= 11 * dt; m.position.x += m.v[0] * dt; m.position.y += m.v[1] * dt; m.position.z += m.v[2] * dt; m.rotation.x += dt * 8; if (m.t > .75) { sc.remove(m); m.material.dispose(); L.splice(i, 1); } } } };
 }

@@ -1,4 +1,4 @@
-# Carl + historia de «Los juegos» (encargo del 2026-12-24) — SALEN JUNTOS
+# Carl + historia de «Los juegos» (encargo del 2026-12-24) — SALEN JUNTOS — HECHO y publicado (24-12, v 20261224e)
 **Orden de trabajo:** 1) laboratorio (repetida → monedas) y túnel de Batisko más rápido, 2) jefes, 3) Carl, 4) historia. Marcar aquí lo hecho.
 
 ## Carl (ficha del usuario)
@@ -21,3 +21,6 @@
 - Dentro de una historia, botón de flecha para volver a la lista de historias (sin salir y volver a entrar).
 - Hay X (cerrar) que tapan el nombre de las historias: arreglarlo.
 - El trío «Los juegos» necesita un nombre nuevo, de casino → elegido por mí «Los Reyes del Casino» (decírselo).
+
+## Por confirmar por el usuario
+- Nombre del trío «Los Reyes del Casino», maestría de trío «Todo al rojo», diamante de Carl «Seis de seis» (sacar un 6, 200 veces), y lo inventado en los niveles 3, 6 y 10.

@@ -325,18 +325,24 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Maestría «Ángel de la guarda». Torneo (★2): 48,7 % equipos, 88,9 % duelos.
 - Modelo en piezas rígidas (`tools/blender/piezas.py` + `egis_rig.py`): sirve para cualquier armadura/robot que necesite mover brazos sin estirarse. Efectos: `egis_fx.py`.
 
-## Syle (Los juegos, 1.º de 3; color del trío #a78bfa)
+## Syle (Los Reyes del Casino, 1.º de 3; color del trío #a78bfa)
 - Abuelo maestro de ajedrez. Coste 3, vida 620, atk 46, alcance 3, recarga 1,1 s, súper con 6 jugadas. Diseño aprobado por el usuario.
 - Básico «Jugada» (por turnos): peón, alfil (diagonales, ×0,8), torre (línea recta, ×0,9), caballo (rival + otro en L).
 - Súper «Jaque mate»: corona al rival con más vida y a los 2 s cae un rey: ×4 y aturde 1 s a los de al lado; si lo elimina, +50 % de carga. ★3: ×5, 69 a los de al lado, 1,5 s.
 - Pasiva «Enroque» (★2, `syleCastle`): una vez por ronda, bajo el 30 % de vida, cambia de sitio con el aliado con más vida y gana un 25 % de escudo.
 - Torneo: 54,0 % equipos, 23,9 % duelos. Código: `syleMove`, `syleMate`. Modelo: `syle_rig.py`, `syle_anim.py`; fichas: `syle_fx.py`.
 
-## Treason (Los juegos, 2.º de 3)
+## Treason (Los Reyes del Casino, 2.º de 3)
 - Mago tramposo de las cartas (chistera, ojos verde y amarillo). Coste 4, vida 680, atk 46, alcance 3, recarga 1,1 s, súper con 6 ataques (★2: 5). SIN pasiva (decisión del usuario). Modelo Drive 1Yyb6yVpE4QfGwFvOQKEsUNic8U-gMOfz.
 - Básico «Baraja»: 3 cartas en abanico (frente y dos lados), rojas y negras por turnos: negra 55; roja 37 y cura 25 al aliado con menos vida.
 - Súper «Mano ganadora»: cartas doradas en 8 direcciones, alcance infinito, no atraviesan: 110 al rival o 50 de cura al aliado. ★3: dos manos.
 - Torneo: 52,7 % equipos, 30,9 % duelos. Maestría «Carta marcada»; diamante «La banca siempre gana». Código: `treasonFan`, `treasonGold`. Cartas: `treason_fx.py`.
+
+## Carl (Los Reyes del Casino, 3.º de 3)
+- Hombre dado, guardia del casino. Coste 4, vida 800, atk 40, alcance 3 en diagonal, recarga 1 s, súper con 5 ataques. Sin pasiva. Diseño del usuario.
+- Básico «Tirada en V»: 2 dados en diagonal, cada uno se para en el primer rival. ★2: un tercero recto.
+- Súper «La suerte está echada»: número del 1 al 6 = dados de 60, cada uno a un rival; 50 % de quemar (8 en 1 s) o aturdir 0,2 s. ★3: solo 4-6.
+- Torneo: 51,4 % equipos (222), 49 % duelos. Maestría «Hoy es mi día de suerte»; diamante provisional «Seis de seis» (sacar un 6, 200 veces). Código: `carlDice`, `carlRoll`. Dado: `carl_dado.py`.
 
 ## Joki (Juguetes rotos, 1.º de 3)
 - Caja sorpresa diabólica: caja roja, cuello de muelle, rastas, piel gris roto y dientes blancos. Coste 4, vida 860, atk 68, alcance 3, recarga 1,2 s, súper con 4 ataques. Sin pasiva (el usuario no la pidió). Modelo Drive 1h2p5_Dvs_Nb0WybGT64BGUOJ89JukVdG.
