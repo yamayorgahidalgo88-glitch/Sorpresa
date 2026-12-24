@@ -18,7 +18,8 @@
 - Laboratorio: que una colección completa no sirva para farmear monedas (ideas dadas el 2026-12-23, esperando que elija).
 - Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario).
 - EN CURSO: 1) Fogón sin facturas/comida/cucarachas como enemigos (personas en su lugar); 2) historia de Los Sin Descanso → proyectos/historia_descanso.md.
-- Música: las 2 skins que faltan son E.I.V. y Mauna (salen como «Próximamente»); el usuario pasará los modelos.
+- Música: faltan E.I.V. y Mauna («Próximamente»). Modelo de Mauna DJ GUARDADO (24-12) en `entregables/coleccion_musica/skins/mauna_dj.glb`, sin usar todavía; falta el de E.I.V.
+- Ángel rubio con lira (alas de murciélago, un ojo rojo) GUARDADO en `entregables/angel_lira/`: falta que el usuario diga quién es (¿skin o personaje nuevo de Los celestiales?).
 - Colección de música: montada SOLO para desarrolladores (`LLAVES.musica`, `dev:true`): Kairo productor y Treason jeque, emoji y marco. Faltan: llave definitiva del usuario (la de ahora es provisional, `llave_musica.glb`), otras skins y quitar `dev` cuando diga que se publica.
 - **Los celestiales:** Egis hecho (23-12). Faltan los otros 2 personajes y la maestría de trío.
 - **Los Reyes del Casino (antes «Los juegos»):** trío, historia y maestrías HECHOS (24-12). Falta que el usuario confirme nombres: trío, maestría de trío «Todo al rojo» y diamante de Carl «Seis de seis».

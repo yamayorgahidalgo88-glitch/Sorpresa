@@ -52,9 +52,24 @@ def pincheG():   # el cocinero grande, con un cucharón
 def gorron():   # viene a cenar sin pagar: muslo de pollo en la mano
     o = U.figura('cascos'); y = rayo(o, -.34, .62) - .06; X = -.42
     with H('chest'): line([(X, y, .52), (X, y, .90)], .03, mate('#fff2dc')); ball(X, y, 1.02, .15, mate('#b8641f'), (1, .9, 1.25)); dos(lambda s: [ball(X + s * .035, y, .50, .04, mate('#fff2dc'))])
+def arturo():   # Artur vivo: caballero y príncipe (piernas, capa y corona añadidas)
+    o = U.figura('arturo'); k = 1.9 / (o.dimensions.z or 1.9); ac, az, no = M('#c2ccd8', .34, .05, .06, metal=.3), mate('#39425a'), oro(); o.location.z = 0
+    def pierna(s): cyl((s * .13, .02, .46), (s * .155, .02, .24), .115, az, .10); ball(s * .155, -.05, .27, .10, ac, (1, 1, .85)); cyl((s * .155, .02, .25), (s * .165, .02, .07), .11, ac, .125); toro((s * .165, .02, .11), .12, .018, no); ball(s * .175, -.06, .07, .12, ac, (.95, 1.45, .6)); box(s * .175, -.04, .012, .12, .20, .014, az, bev=.01)
+    dos(pierna); ball(0, .02, .45, .20, az, (1.1, .8, .5))
+    with H('chest'):   # capa roja
+        n, m = 11, 14; V = []; mc = mate('#b81e30', var=.05)
+        for i in range(m):
+            t = i / (m - 1); z = 1.02 - .90 * t; w = .22 + .24 * t
+            for j in range(n): u = j / (n - 1) * 2 - 1; V.append((u * w, .24 + .16 * t + .035 * math.cos(u * 9) * t - .07 * u * u, z + .03 * u * u * t))
+        mesh(V, [(i * n + j, i * n + j + 1, i * n + n + j + 1, i * n + n + j) for i in range(m - 1) for j in range(n - 1)], mc, True)
+    V = np.array([v.co for v in o.data.vertices]); q = V[(V[:, 2] > 1.25) & (V[:, 2] < 1.32) & (abs(V[:, 0]) < .27)]; x, y = (q[:, :2].max(0) + q[:, :2].min(0)) / 2; rx, ry = (q[:, :2].max(0) - q[:, :2].min(0)) / 2
+    with H('head'):
+        cyl((0, 0, 0), (0, 0, .06), 1, no, 1.0, 40); b = bpy.context.scene.collection.objects[-1]; b.location = (x, y, 1.27); b.scale = (rx * 1.05, ry * 1.05, 1)
+        for a in np.arange(9) * math.tau / 9 - math.pi / 2: p = lambda k, z: (x + math.cos(a) * rx * k, y + math.sin(a) * ry * k, z); cyl(p(1.0, 1.32), p(1.06, 1.45), .05, no, .012); ball(*p(1.07, 1.46), .022, no)
+        ball(x, y - ry * 1.07, 1.30, .03, mate('#d8283a', rough=.3))
 F = lambda n, **k: (lambda: U.figura(n, **k))
 # nombre: (cómo se monta, tipo de cuerpo: h=dos piernas, f=falda o pingüino, m=muñeco, t=arma)
-QUIEN = {'pinche': (pinche, 'h'), 'pincheG': (pincheG, 'h'), 'gorron': (gorron, 'h'), 'agente': (F('agente'), 'h'), 'enroque': (F('ajedrez'), 'h'), 'clienta': (F('damaroja'), 'f'), 'cliente': (F('hawaiano'), 'h'), 'capataz': (capataz, 'h'), 'amigo': (F('crema'), 'h'), 'crupier': (F('croupier'), 'h'), 'colado': (colado, 'h'), 'ladron': (F('caco'), 'h'), 'ganzua': (ganzua, 'h'), 'donRuleta': (don, 'h'), 'critica': (F('damanegra'), 'f'), 'cobrador': (F('galan'), 'h'),
+QUIEN = {'jessviva': (F('jessviva'), 'm'), 'ciervo': (F('ciervo'), 'f'), 'arturo': (arturo, 'h'), 'pinche': (pinche, 'h'), 'pincheG': (pincheG, 'h'), 'gorron': (gorron, 'h'), 'agente': (F('agente'), 'h'), 'enroque': (F('ajedrez'), 'h'), 'clienta': (F('damaroja'), 'f'), 'cliente': (F('hawaiano'), 'h'), 'capataz': (capataz, 'h'), 'amigo': (F('crema'), 'h'), 'crupier': (F('croupier'), 'h'), 'colado': (colado, 'h'), 'ladron': (F('caco'), 'h'), 'ganzua': (ganzua, 'h'), 'donRuleta': (don, 'h'), 'critica': (F('damanegra'), 'f'), 'cobrador': (F('galan'), 'h'),
  'pinguJefe': (F('reyp'), 'f'), 'pingu': (pingu, 'f'), 'cria': (F('criap'), 'f'), 'ninjaJefe': (F('maestro'), 'f'), 'ninjaV': (F('ninjaverde'), 'h'), 'ninja': (F('villano'), 'h'), 'ninjaK': (F('ninjaverde', tinte=U.matiz(.36, .015, .13, 1.15, 1.25, .2)), 'h'), 'merc': (F('calavera', tinte=U.matiz(.75, .24, .12, .75, .95, .25)), 'h'), 'mercJefe': (F('sheriff'), 'h'),
  'profe': (F('cientifico'), 'h'), 'guia': (F('viajera'), 'h'), 'vecina': (F('verde'), 'h'), 'entrenador': (F('portero'), 'h'), 'nina': (F('kimono'), 'f'), 'maton': (F('gorra'), 'h'), 'matonA': (F('rojo'), 'h'), 'buscador': (encap, 'h'),
  'muneco': (F('muneco'), 'm'), 'ballesta': (F('ballesta'), 't'), 'cristal': (F('cristales'), 't'), 'lanzabolas': (F('canon'), 't')}

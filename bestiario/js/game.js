@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224s';
-import { DIA } from './diamante.js?v=20261224s';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224s';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224s';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224t';
+import { DIA } from './diamante.js?v=20261224t';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224t';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224t';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -287,10 +287,10 @@ const SUMMONS = {
   colado: { name: 'Señor del bigote falso', cost: 0, role: 'Rival', color: '#c89a4a', hp: 280, fixedHp: true, atk: 90, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
   ganzua: { name: 'Forzudo de la palanca', info: 'Aguanta mucho y pega muy fuerte', cost: 0, role: 'Rival', color: '#d8485a', hp: 480, fixedHp: true, atk: 130, range: 1, as: 1.4, ms: 0.85, abil: 'none' },
   ladron: { name: 'Ladrón', cost: 0, role: 'Rival', color: '#5a6ab8', hp: 165, fixedHp: true, atk: 26, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
-  tomate: { name: 'Tomate rebelde', info: 'Pega rápido con su tenedor', cost: 0, role: 'Rival', color: '#e8372c', hp: 230, fixedHp: true, atk: 60, range: 1, as: 0.8, ms: 0.7, abil: 'none' },
-  zanahoria: { name: 'Zanahoria lancera', info: 'Ataca a dos casillas con su palillo', cost: 0, role: 'Rival', color: '#ff8a1f', hp: 330, fixedHp: true, atk: 95, range: 2, as: 1.3, ms: 0.8, abil: 'none' },
-  cucaracha: { name: 'Cucaracha', info: 'Vive en las cocinas sucias', cost: 0, role: 'Rival', color: '#8a4a22', hp: 260, fixedHp: true, atk: 75, range: 1, as: 1, ms: 0.6, abil: 'none' },
-  factura: { name: 'Factura', cost: 0, role: 'Rival', color: '#c8b88a', hp: 115, fixedHp: true, atk: 17, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  tomate: { name: 'Cocinero rival', info: 'Pega rápido con su tenedor', cost: 0, role: 'Rival', color: '#e8372c', hp: 230, fixedHp: true, atk: 60, range: 1, as: 0.8, ms: 0.7, abil: 'none' },
+  zanahoria: { name: 'Forzudo del cucharón', info: 'Ataca a dos casillas con su cucharón', cost: 0, role: 'Rival', color: '#ff8a1f', hp: 330, fixedHp: true, atk: 95, range: 2, as: 1.3, ms: 0.8, abil: 'none' },
+  cucaracha: { name: 'Gorrón', info: 'Cena siempre y no paga nunca', cost: 0, role: 'Rival', color: '#8a4a22', hp: 260, fixedHp: true, atk: 75, range: 1, as: 1, ms: 0.6, abil: 'none' },
+  factura: { name: 'Agente de embargos', cost: 0, role: 'Rival', color: '#c8b88a', hp: 115, fixedHp: true, atk: 17, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   cobrador: { name: 'El Cobrador', cost: 0, role: 'Rival', color: '#2f7a5a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   donRuleta: { name: 'Don Ruleta', cost: 0, role: 'Rival', color: '#d8283a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
     lanzabolas: { name: 'Lanzabolas de nieve', info: 'No se mueve. Su bola también hace la mitad de daño alrededor', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 170, fixedHp: true, atk: 80, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },
