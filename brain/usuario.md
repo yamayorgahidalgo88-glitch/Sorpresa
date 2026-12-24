@@ -14,3 +14,4 @@
 - No quiere partes del modelo que se estiren al animarse (Bolab: nunca los ojos). Pasar despegar.py a cada modelo o skin nuevo.
 - Foto y marco grandes SOLO en el lobby y dentro de la partida; en perfil, versus y lo demás, tamaño normal (24-12). NO quiere cambiar los iconos/emojis de los menús (lo pidió y lo canceló el 2026-12-23).
 - Modo historia: los personajes tienen que pisar el suelo del fondo; el cuadro de texto ocupa toda la parte de abajo.
+- En cartas y ficha todos los personajes deben verse más o menos del mismo alto de cuerpo (al añadir uno nuevo, mirar `CARD_Z` en game.js).
