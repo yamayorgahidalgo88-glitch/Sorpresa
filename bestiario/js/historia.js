@@ -85,7 +85,7 @@
   const nmOf = s => (typeof s.name === 'function' ? s.name() : s.name);
 
   // hacia dónde mira cada dibujo: 1 = a la derecha, -1 = a la izquierda (los que no están miran de frente). Al hablar se miran: si hace falta se da la vuelta al dibujo
-  const MIRA = { paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, jefeb: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, alarma: -1, mjefe: -1, merc: -1, enroque: -1, carlh: -1, clienta: -1, cliente: -1, capataz: -1, amigo: -1, crupier: -1, colado: -1, ladron: -1, donRuleta: -1 };
+  const MIRA = { feiron: 1, critica: -1, tomate: -1, cucaracha: -1, factura: -1, cobrador: -1, paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, jefeb: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, alarma: -1, mjefe: -1, merc: -1, enroque: -1, carlh: -1, clienta: -1, cliente: -1, capataz: -1, amigo: -1, crupier: -1, colado: -1, ladron: -1, donRuleta: -1 };
   const NOVOLTEAR = { paira: 1 };   // lleva letras en la chaqueta
   function lados(lines, order) {   // reparte izquierda (0) y derecha (1): los que se contestan, enfrente; y con los menos dibujos girados posible
     const N = order.length, par = []; let prev = null; for (const l of lines) { if (l[0] === '#') { prev = null; continue; } if (spk(l[0]).narr) continue; if (prev && prev !== l[0]) par.push([order.indexOf(prev), order.indexOf(l[0])]); prev = l[0]; }
@@ -528,6 +528,11 @@
     canones: ['historia3d_trios', ['💥 A cañonazos', '💥 Cannon fire'], ['Arrastra a los lados: Cryo dispara solo. Esquiva las bolas de nieve y sal de las franjas rojas', 'Drag sideways: Cryo fires on his own. Dodge the snowballs and leave the red strips']],
     voley: ['historia3d_trios', ['🏐 El partido', '🏐 The match'], ['Toca o arrastra para ir al círculo del balón. Si tocas justo cuando se pone verde… ¡REMATE!', 'Tap or drag to reach the ball\'s circle. Tap right when it turns green for a SPIKE!']],
     cables: ['historia3d_trios', ['⚡ Corriente a la fábrica', '⚡ Power up the factory'], ['Toca las piezas para girarlas y lleva la corriente de la pila a todas las bombillas', 'Tap the tiles to turn them and bring power from the battery to every bulb']],
+    cocina: ['historia3d_fogon', ['🍔 La primera comanda', '🍔 The first order'], ['Toca los ingredientes en el orden del pedido, de abajo arriba, y luego toca al cliente para servirle', 'Tap the ingredients in the order shown, from bottom to top, then tap the customer to serve them']],
+    cortar: ['historia3d_fogon', ['🔪 Ocho cuchillos', '🔪 Eight knives'], ['Desliza el dedo para cortar las verduras en el aire. ¡No cortes las botas!', 'Swipe to slice the vegetables in mid-air. Don\'t slice the boots!']],
+    facturas: ['historia3d_fogon', ['🧾 Pagar justo', '🧾 Exact change'], ['Suma JUSTO lo que pide la factura. Toca otra vez una moneda para quitarla', 'Add up EXACTLY what the bill asks for. Tap a coin again to take it back']],
+    camarero: ['historia3d_fogon', ['🍽️ A servir mesas', '🍽️ Waiting tables'], ['Toca un plato de la barra para cogerlo y luego la mesa que lo ha pedido. Recoge los platos sucios y llévalos al fregadero', 'Tap a dish on the bar to pick it up, then the table that ordered it. Collect dirty plates and take them to the sink']],
+    olla: ['historia3d_fogon', ['🍲 El cocinero de la olla', '🍲 The cook in the pot'], ['Mantén pulsado para cocinar mientras Peipo está de espaldas. ¡Suelta si se gira!', 'Hold to cook while Peipo has his back turned. Let go if he turns around!']],
   };
   const mini3d = n => async () => {
     const [f, t, h] = M3[n], el = miniShell(T(...t), T(...h));
