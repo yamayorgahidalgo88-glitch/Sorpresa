@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224e';
-import { DIA } from './diamante.js?v=20261224e';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224f';
+import { DIA } from './diamante.js?v=20261224f';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4006,16 +4006,28 @@ async function openClub() {
 }
 $('#homeMis').onclick = () => { initAudio(); openMissions(); };
 /* ---------- APP INSTALABLE (PWA): service worker + botón «Instalar» en Ajustes ---------- */
-let installEvt = null;
+let installEvt = window.__instEvt || null;   // el navegador puede avisar antes de que cargue este archivo: lo guarda un script de index.html
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1')) { try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { } }
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (G.screen === 'settings') renderInstall(); });
-addEventListener('appinstalled', () => { installEvt = null; if (G.screen === 'settings') renderInstall(); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+addEventListener('appinstalled', () => { installEvt = null; if (G.screen === 'settings') renderInstall(true); });
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-function renderInstall() {
+function renderInstall(done) {   // el botón sale siempre; si el navegador no deja instalar con un toque, explica los pasos
   const box = $('#appBox'); if (!box) return;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  box.innerHTML = `<div class="setrow"><div class="stxt"><b>Instalar GREVOS</b><small>${isStandalone() ? '✓ Ya lo estás usando como app' : installEvt ? 'Ponlo en tu pantalla de inicio: se abre a pantalla completa y los modos contra bots funcionan sin conexión' : ios ? 'En iPhone: toca el botón Compartir de Safari (□↑) y luego «Añadir a pantalla de inicio»' : 'Desde el menú del navegador: «Instalar aplicación» o «Añadir a pantalla de inicio»'}</small></div>${installEvt && !isStandalone() ? '<button class="btn green" id="appInst">Instalar</button>' : ''}</div>`;
-  const b = $('#appInst'); if (b) b.onclick = async () => { sfx.click(); installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { } installEvt = null; renderInstall(); };
+  if (done || isStandalone()) { box.innerHTML = `<div class="setrow"><div class="stxt"><b>GREVOS</b><small>${done ? '✓ Instalado: búscalo en tu pantalla de inicio' : '✓ Ya lo estás usando como app'}</small></div></div>`; return; }
+  box.innerHTML = '<button class="btn green instbtn" id="appInst">Instalar GREVOS</button>';
+  $('#appInst').onclick = async () => {
+    sfx.click(); const ev = installEvt; if (!ev) return installHelp();
+    installEvt = window.__instEvt = null; try { await ev.prompt(); await ev.userChoice; } catch (e) { installHelp(); }
+  };
+}
+function installHelp() {
+  const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1), dentro = /instagram|fban|fbav|tiktok|musical_ly|bytedance|; wv\)/i.test(ua);
+  const L = dentro ? ['Estás dentro de otra aplicación y desde aquí no se puede instalar', ios ? 'Abre el juego en Safari' : 'Abre el juego en Chrome', 'Vuelve a Ajustes y toca «Instalar GREVOS»']
+    : ios ? ['Toca el botón Compartir (el cuadrado con una flecha hacia arriba)', 'Baja y elige «Añadir a pantalla de inicio»', 'Toca «Añadir»']
+    : ['Abre el menú del navegador (los tres puntos)', 'Elige «Instalar aplicación» o «Añadir a pantalla de inicio»', 'Confirma con «Instalar»'];
+  const el = document.createElement('div'); el.className = 'overlay misbox bugbox';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Instalar GREVOS</h2>${L.map((t, i) => `<div class="inststep"><b class="o">${i + 1}</b><span>${t}</span></div>`).join('')}<button class="btn green" id="instOk">Entendido</button></div>`;
+  el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
 const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
