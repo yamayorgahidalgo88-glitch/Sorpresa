@@ -4,7 +4,7 @@
   name: 'Los de las Profundidades', team: ['batisko', 'jaspe', 'barny'],
   spk: {
     batisko: { name: 'Batisko', c: '#2a9fd6', pj: 'batisko' }, jaspe: { name: 'Jaspe', c: '#8e5cd9', pj: 'jaspe' }, barny: { name: 'Barny', c: '#7a3fb8', pj: 'barny' },
-    profe: { t: ['Profesor', 'Teacher'], c: '#5a5f78', im: 'sil_hombre', sil: 1 }, guia: { t: ['Guía del zoo', 'Zoo guide'], c: '#5a5f78', im: 'sil_mujer', sil: 1 },
+    profe: { t: ['Profesor', 'Teacher'], c: '#5a5f78', im: 'profe' }, guia: { t: ['Guía del zoo', 'Zoo guide'], c: '#5a5f78', im: 'guia' },
     abuson: { t: ['Matón', 'Bully'], c: '#5a5f78', im: 'maton' }, eco: { t: ['Eco', 'Echo'], c: '#a03ad8', im: 'murci' }, jefeb: { t: ['El matón, ya mayor', 'The bully, all grown up'], c: '#d8901a', im: 'buscador' },
   },
   levels: [

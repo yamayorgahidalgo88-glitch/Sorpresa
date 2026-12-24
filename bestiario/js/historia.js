@@ -73,10 +73,10 @@
     istian: { name: 'Istian', c: '#2fb3d8', img: () => P().src('istian', 'pose') },
     baltor: { name: 'Báltor', c: '#b8323a', img: () => P().src('baltor', 'pose') },
     cerbi: { name: 'Cerbi', c: '#e0301e', img: () => P().src('cerbi', 'pose') },
-    nino: { name: () => T('Matón', 'Bully'), c: '#5a5f78', img: () => IMG('sil_nino'), sil: 1 },
-    hombre: { name: () => T('Entrenador', 'Coach'), c: '#5a5f78', img: () => IMG('sil_hombre'), sil: 1 },
-    mujer: { name: () => T('Vecina', 'Neighbor'), c: '#5a5f78', img: () => IMG('sil_mujer'), sil: 1 },
-    nina: { name: () => T('Niña', 'Girl'), c: '#5a5f78', img: () => IMG('sil_nina'), sil: 1 },
+    nino: { name: () => T('Matón', 'Bully'), c: '#5a5f78', img: () => IMG('maton') },
+    hombre: { name: () => T('Entrenador', 'Coach'), c: '#5a5f78', img: () => IMG('entrenador') },
+    mujer: { name: () => T('Vecina', 'Neighbor'), c: '#5a5f78', img: () => IMG('vecina') },
+    nina: { name: () => T('Niña', 'Girl'), c: '#5a5f78', img: () => IMG('nina') },
     esq: { name: () => T('Esqueleto', 'Skeleton'), c: '#8a7f6a', img: () => IMG('esq') },
     voz: { name: '', c: '#555', narr: 1 },
   };
@@ -85,7 +85,7 @@
   const nmOf = s => (typeof s.name === 'function' ? s.name() : s.name);
 
   // hacia dónde mira cada dibujo: 1 = a la derecha, -1 = a la izquierda (los que no están miran de frente). Al hablar se miran: si hace falta se da la vuelta al dibujo
-  const MIRA = { feiron: 1, critica: -1, tomate: -1, cucaracha: -1, factura: -1, cobrador: -1, paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, jefeb: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, alarma: -1, mjefe: -1, merc: -1, enroque: -1, carlh: -1, clienta: -1, cliente: -1, capataz: -1, amigo: -1, crupier: -1, colado: -1, ladron: -1, donRuleta: -1 };
+  const MIRA = { nino: -1, hombre: -1, mujer: -1, profe: -1, guia: -1, abuson: -1, feiron: 1, critica: -1, tomate: -1, cucaracha: -1, factura: -1, cobrador: -1, paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, jefeb: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, alarma: -1, mjefe: -1, merc: -1, enroque: -1, carlh: -1, clienta: -1, cliente: -1, capataz: -1, amigo: -1, crupier: -1, colado: -1, ladron: -1, donRuleta: -1 };
   const NOVOLTEAR = { paira: 1 };   // lleva letras en la chaqueta
   function lados(lines, order) {   // reparte izquierda (0) y derecha (1): los que se contestan, enfrente; y con los menos dibujos girados posible
     const N = order.length, par = []; let prev = null; for (const l of lines) { if (l[0] === '#') { prev = null; continue; } if (spk(l[0]).narr) continue; if (prev && prev !== l[0]) par.push([order.indexOf(prev), order.indexOf(l[0])]); prev = l[0]; }
@@ -514,12 +514,12 @@
   const M3 = {   // minijuegos 3D: [archivo, título, ayuda]
     tunel: ['historia3d', ['🌀 El descenso', '🌀 The descent'], ['Arrastra hacia los lados para esquivar. La máquina aguanta 3 golpes', 'Drag sideways to dodge. The machine can take 3 hits']],
     campo: ['historia3d', ['🎒 Sin que te vea', '🎒 Don\'t get caught'], ['Arrastra las cosas hasta el agua. Si Batisko se gira y estás arrastrando algo, te pilla. ¡Lo que pesa va más lento!', 'Drag things into the water. If Batisko turns around while you\'re dragging something, you\'re caught. Heavy things move slower!']],
-    dianas: ['historia3d_nieves', ['🎯 Bolas de nieve', '🎯 Snowballs'], ['Toca las siluetas con diana antes de que se escondan. La dorada vale 3. ¡A las crías, no!', 'Tap the targets before they hide. The golden one is worth 3. Don\'t hit the chicks!']],
+    dianas: ['historia3d_nieves', ['🎯 Bolas de nieve', '🎯 Snowballs'], ['Toca los pingüinos con diana. El de la corona vale 3. ¡A las crías, no!', 'Tap the target penguins before they hide. The one with the crown is worth 3. Don\'t hit the chicks!']],
     copas: ['historia3d_nieves', ['🥷 La huida', '🥷 The escape'], ['Toca la pantalla para saltar de rama en rama y esquivar los nunchakus', 'Tap the screen to jump from branch to branch and dodge the nunchaku']],
     trampas: ['historia3d_nieves', ['❄️ El valle de las trampas', '❄️ The valley of traps'], ['Toca para avanzar un paso. Desliza el dedo para ir a los lados o hacia atrás', 'Tap to take a step. Swipe to move sideways or back']],
     ajedrez: ['historia3d_casino', ['♟️ La final', '♟️ The final'], ['Toca una ficha blanca y luego una casilla marcada. Gana dando jaque mate… o dejándole sin piezas', 'Tap a white piece, then a marked square. Win by checkmate… or by leaving him without pieces']],
     ruleta: ['historia3d_casino', ['🎡 La banca gana', '🎡 The house wins'], ['Suelta la bola cuando pase por la flecha una casilla SIN fichas', 'Drop the ball when a tile with NO chips passes the arrow']],
-    control: ['historia3d_casino', ['🪪 Carné, por favor', '🪪 ID, please'], ['¿Es la persona del carné? Fíjate en la cara y el pelo: la ropa sí puede cambiar', 'Is it the person on the card? Check the face and hair: clothes may change']],
+    control: ['historia3d_casino', ['🪪 Carné, por favor', '🪪 ID, please'], ['¿Es la persona del carné? Fíjate bien en la cara y en el pelo', 'Is it the person on the card? Check the face and hair carefully']],
     apagon: ['historia3d_casino', ['🔦 Se ha ido la luz', '🔦 Lights out'], ['Arrastra la linterna y alumbra a los ladrones antes de que lleguen al tesoro', 'Drag the flashlight and shine it on the thieves before they reach the treasure']],
     cartas: ['historia3d_casino', ['🃏 Veintiuna', '🃏 Twenty-one'], ['Acércate a 21 sin pasarte. La carta de la manga cambia tu última carta… ¡úsala solo cuando el crupier no mire!', 'Get close to 21 without going over. The sleeve card swaps your last card… use it only when the dealer isn\'t looking!']],
     luz: ['historia3d_trios', ['💎 La luz de los cristales', '💎 Crystal light'], ['Toca los cristales para girarlos y llevar la luz hasta todas las geodas', 'Tap the crystals to turn them and guide the light to every geode']],

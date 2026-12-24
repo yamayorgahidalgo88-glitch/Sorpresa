@@ -1,7 +1,7 @@
 /* Minijuegos 3D de «Soldados de las Nieves». Piezas y fondos hechos en Blender (tools/blender/nieves_props.py y nieves_fondos.py).
    dianas: Glacius lanza bolas de nieve a las siluetas · copas: Yuki huye de rama en rama · trampas: Cryo cruza el valle casilla a casilla */
 import * as THREE from 'three';
-import { piezas, R, clamp, escena, brillo } from './historia3d.js';
+import { piezas, nevado, R, clamp, escena, brillo } from './historia3d.js';
 const PI = Math.PI, pick = a => a[Math.random() * a.length | 0];
 export const luz = (sc, a, b, k, c, d) => { sc.add(new THREE.HemisphereLight(a, b, k)); const l = new THREE.DirectionalLight(c, d); l.position.set(-3, 7, 4); sc.add(l); };
 export function arranca(ctx, fov) {   // lo común: escena, botón de salir y limpieza
@@ -20,12 +20,12 @@ export function polvo(sc) {   // nieve, hojas o astillas que saltan
 /* ---------- GLACIUS: LAS DIANAS DE MADERA ---------- */
 export async function dianas(ctx) {
   const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 73.74), { sc, cam } = E, META = 30, DUR = 45;
-  fondoCss(E, ctx.FONDO('dianas')); const G = await piezas('hist_dianas'); if (E.dead) return fin;
+  fondoCss(E, ctx.FONDO('dianas')); const NV = await nevado(); if (E.dead) return fin; const nm = NV.mat();
   cam.position.set(0, 3.9, 6.4); cam.lookAt(0, 1.75, -6); luz(sc, 0xffffff, 0x8fa8e0, 2.5, 0xffe8c8, 1.5); const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), P = polvo(sc), asp = clamp(E.W / E.H, .4, .62) / .462;
   const sm = new THREE.MeshBasicMaterial({ color: 0x5a78b8, transparent: true, opacity: .28, depthWrite: false }), sombra = (x, z, a, b) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), sm); m.rotation.x = -PI / 2; m.position.set(x, .02, z); m.scale.set(a, b, 1); sc.add(m); };
   // puestos: cada silueta sale de detrás de un muro, un montículo o una caja
   const PU = []; for (const [z, e, L] of [[-.6, .92, [[-1.25, 'muro'], [1.25, 'monton']]], [-3.5, 1.05, [[-2.2, 'monton'], [0, 'caja'], [2.2, 'muro']]], [-7, 1.25, [[-3.3, 'caja'], [-1.1, 'muro'], [1.1, 'monton'], [3.3, 'caja']]]])
-    for (const [x0, q] of L) { const x = x0 * asp, m = new THREE.Mesh(G[q], mat); m.position.set(x, 0, z); m.scale.setScalar(e * .92); m.rotation.y = R(-.12, .12); sc.add(m); sombra(x, z + .15, 1.25 * e, .6 * e); const eje = new THREE.Group(), s = {}; eje.position.set(x, .28 * e, z - .62 * e); for (const n of ['silueta', 'dorada', 'bebe']) { const k = s[n] = new THREE.Mesh(G[n], mat); k.scale.setScalar(e * (n === 'bebe' ? 1.15 : 1.05)); k.visible = false; eje.add(k); } eje.rotation.x = -PI / 2; sc.add(eje); PU.push({ eje, s, x, z: z - .62 * e, e, a: 0, quiere: 0, t: 0, tipo: null, espera: 0, giro: 0 }); }
+    for (const [x0, q] of L) { const x = x0 * asp, m = NV.malla({ muro: 'fuerte', monton: 'rocas', caja: 'cajan' }[q], nm), [a, b, c] = { muro: [1.75, .86, 1], monton: [1.55, .74, 1], caja: [1.15, .68, .8] }[q]; m.position.set(x, 0, z); m.scale.set(a * e, b * e, c * e); m.rotation.y = R(-.08, .08); sc.add(m); sombra(x, z + .15, 1.25 * e, .6 * e); const eje = new THREE.Group(), s = {}; eje.position.set(x, .28 * e, z - .62 * e); for (const n of ['silueta', 'dorada', 'bebe']) { const k = s[n] = NV.malla({ silueta: 'diana', dorada: 'reyp', bebe: 'criap' }[n], nm); k.scale.setScalar(e * (n === 'bebe' ? .95 : n === 'dorada' ? .98 : 1.05)); k.scale.z *= .5; k.visible = false; eje.add(k); } eje.rotation.x = -PI / 2; sc.add(eje); PU.push({ eje, s, x, z: z - .62 * e, e, a: 0, quiere: 0, t: 0, tipo: null, espera: 0, giro: 0 }); }
   const gla = S.createCharacter('glacius', null); gla.root.position.set(0, 0, 2.35); gla.root.rotation.y = PI; sc.add(gla.root); sombra(0, 2.35, .6, .5); let gy = PI, gq = PI;
   const barra = document.createElement('div'); barra.style.cssText = 'position:absolute;left:8%;right:8%;top:calc(env(safe-area-inset-top) + 98px);height:14px;border-radius:9px;border:3px solid #1b2a5a;background:#1b2a5a88;overflow:hidden;z-index:3'; barra.innerHTML = '<i style="display:block;height:100%;background:linear-gradient(#ffe07a,#ff9a2a);transform-origin:left"></i>'; E.col.appendChild(barra); const bi = barra.firstChild;
   let est = 'listo', t = DUR, pts = 0, prox = 0, cd = 0, bolas = [], racha = 0, fallos = 0, lanz = 0;
@@ -36,7 +36,7 @@ export async function dianas(ctx) {
     if (est !== 'juega' || cd > 0) return; cd = .16; lanz++; let mejor = null, md = 1e9;
     for (const p of PU) if (p.tipo && p.quiere) { const [a, b] = pant(centro(p)), [, c] = pant(V.set(p.x, centro(p).y + .62 * p.e, p.z)), r = Math.max(26, (b - c) * 1.25), q = Math.hypot(a - px, (b - py) * .75); if (q < r && q < md) { md = q; mejor = p; } }
     let q; if (mejor) q = centro(mejor); else { ray.setFromCamera({ x: px / E.W * 2 - 1, y: 1 - py / E.H * 2 }, cam); q = ray.ray.intersectPlane(suelo, new THREE.Vector3()); if (!q || q.z < -11) q = ray.ray.intersectPlane(fondo, new THREE.Vector3()) || new THREE.Vector3(0, 1, -11); }
-    const a = new THREE.Vector3(gla.root.position.x + .35, 1.25, 1.9), m = new THREE.Mesh(G.bola, mat); m.scale.setScalar(.42); m.position.copy(a); sc.add(m); bolas.push({ m, a, b: q, t: 0, d: .17 + a.distanceTo(q) * .016, p: mejor }); gq = PI - Math.atan2(q.x - a.x, a.z - q.z); gla.play('attack'); S.sfx.shoot ? S.sfx.shoot() : S.sfx.click();
+    const a = new THREE.Vector3(gla.root.position.x + .35, 1.25, 1.9), m = NV.malla('bola', nm); m.scale.setScalar(.42); m.position.copy(a); sc.add(m); bolas.push({ m, a, b: q, t: 0, d: .17 + a.distanceTo(q) * .016, p: mejor }); gq = PI - Math.atan2(q.x - a.x, a.z - q.z); gla.play('attack'); S.sfx.shoot ? S.sfx.shoot() : S.sfx.click();
   };
   on(E.cv, 'pointerdown', e => { const b = E.cv.getBoundingClientRect(); lanza(e.clientX - b.left, e.clientY - b.top); });
   const da = (b) => {   // la bola llega
@@ -105,8 +105,8 @@ export async function copas(ctx) {
 /* ---------- CRYO: EL VALLE DE LAS TRAMPAS ---------- */
 export async function trampas(ctx) {
   const { T, S } = ctx, W_ = 5.9, D = 13, asp0 = ctx.fit(), { E, fin, salir, on, luego, pinta } = arranca(ctx, 2 * Math.atan(W_ / 2 / D / (asp0.width / asp0.height)) * 180 / PI), { sc, cam } = E;
-  E.col.style.background = 'linear-gradient(#cfe4ff,#eaf4ff)'; const G = await piezas('hist_trampas'); if (E.dead) return fin; luz(sc, 0xffffff, 0x8aa4e0, 2.3, 0xfff0d8, 1.7); sc.fog = new THREE.Fog(0xd4e6ff, 19, 40);
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), P = polvo(sc), mundo = new THREE.Group(); sc.add(mundo); const mk = (n, x, y, z, s, g = mundo) => { const m = new THREE.Mesh(G[n], mat); m.position.set(x, y, z); if (s) m.scale.setScalar(s); g.add(m); return m; };
+  E.col.style.background = 'linear-gradient(#cfe4ff,#eaf4ff)'; const [G, NV] = await Promise.all([piezas('hist_trampas'), nevado()]); if (E.dead) return fin; const nm = NV.mat(), NIE = { arbol: ['pino', 1.55], bolon: ['bola', 1.1], bandera: ['farol', 1] }; luz(sc, 0xffffff, 0x8aa4e0, 2.3, 0xfff0d8, 1.7); sc.fog = new THREE.Fog(0xd4e6ff, 19, 40);
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), P = polvo(sc), mundo = new THREE.Group(); sc.add(mundo); const mk = (n, x, y, z, s, g = mundo) => { const v = NIE[n], m = v ? NV.malla(v[0], nm) : new THREE.Mesh(G[n], mat); if (v) s = (s || 1) * v[1]; m.position.set(x, y, z); if (s) m.scale.setScalar(s); g.add(m); return m; };
   const cry = S.createCharacter('cryo', null); cry.root.scale.multiplyScalar(.74); sc.add(cry.root); const som = new THREE.Mesh(new THREE.CircleGeometry(.36, 20), new THREE.MeshBasicMaterial({ color: 0x1a2a5a, transparent: true, opacity: .3, depthWrite: false })); som.rotation.x = -PI / 2; sc.add(som);
   // recorrido: tramos cada vez más difíciles con un descanso entre ellos; '.' nieve, 'P' pinchos, 'B' bola gigante, 'H' hielo que se rompe, 'A' hacha, 'C' cepos, 'F' bandera (punto de control)
   const TR = ['..P.B.', 'C.PP.F', 'B.HH.A', '.CPB.F', 'HHH.AB', 'PCPBB.', 'F..'], FILAS = ('..' + TR.join('')).split(''), N = FILAS.length;
@@ -123,8 +123,8 @@ export async function trampas(ctx) {
       if (k === 'A') { mk('portico', 0, 0, -z); F.h = mk('hacha', 0, 3.9, -z); F.w = 1.9 + .5 * p; F.f = R(0, 6); }
       if (k === 'C') for (let x = -2; x <= 2; x++) if (x !== q && Math.random() < .68) F.L.push({ x, m: mk('cepo', x, 0, -z, .98) });
       if (k === 'H') for (let x = -2; x <= 2; x++) { if (x !== q && Math.random() < .34) { F.L.push({ x, roto: 1, m: null }); continue; } F.L.push({ x, m: mk('fragil', x, 0, -z), t: -1 }); }
-      if (k === 'F') { mk('bandera', -2.35, 0, -z, .9); mk('bandera', 2.3, 0, -z, .9).rotation.y = PI; }
-      if (z % 2 === 0) for (const s of [-1, 1]) { const m = mk(Math.random() < .55 ? 'pared' : 'arbol', s * R(3.3, 3.7), -.1, -z + R(-.4, .4), R(.85, 1.15)); m.rotation.y = R(0, 6); const m2 = mk('arbol', s * R(4.6, 5.8), 0, -z + R(-.8, .8), R(1, 1.5)); m2.rotation.y = R(0, 6); }
+      if (k === 'F') { mk('bandera', -2.35, 0, -z, .9); mk('bandera', 2.35, 0, -z, .9); }
+      if (z % 2 === 0) for (const s of [-1, 1]) { const pa = Math.random() < .55, m = mk(pa ? 'pared' : 'arbol', s * R(3.3, 3.7), -.1, -z + R(-.4, .4), R(.85, 1.15)); m.rotation.y = pa ? R(0, 6) : R(-.3, .3); const m2 = mk('arbol', s * R(4.6, 5.8), 0, -z + R(-.8, .8), R(1, 1.5)); m2.rotation.y = R(-.3, .3); }
       filas[z] = F;
     }
     lo.count = li; mundo.add(lo); const s = new THREE.Mesh(new THREE.PlaneGeometry(40, N + 60), new THREE.MeshLambertMaterial({ color: 0xe6f0ff })); s.rotation.x = -PI / 2; s.position.set(0, -.55, -N / 2); mundo.add(s); mk('fuerte', 0, 0, -(N + 4.6), 1);

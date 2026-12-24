@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224r';
-import { DIA } from './diamante.js?v=20261224r';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224r';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224r';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224s';
+import { DIA } from './diamante.js?v=20261224s';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224s';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224s';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -902,7 +902,7 @@ const LLAVES = {
   navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', emo: ['regalo', 'Emoji Regalo'], marco: ['k-navidad', 'Marco navideño'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', dev: true, emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // SOLO desarrollo (dev: true), con llave provisional (tools/blender/musica_fx.py) hasta que el usuario pase la suya; faltan E.I.V. y Mauna
-  heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', dev: true, emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe'] },   // SOLO desarrollo hasta tener las 4 skins (falta una). Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
+  heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
 };
 const SKIN_PRONTO = { 'umbra:caballero': 'Umbra Caballero', 'bolab:chocolate': 'Bolab Chocolate', 'eiv:musical': 'E.I.V. musical', 'mauna:musical': 'Mauna musical' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
@@ -918,6 +918,7 @@ const SKINS = {
   // superhéroes: comic: '<quién>' → efectos de cómic hechos en Blender (tools/blender/heroes_vfx.py): tajo, golpe, onomatopeya, nube, torbellino y onda
   paira: [{ id: 'heroe', name: 'Paira Superhéroe', tex: 'glb:sk_paira_heroe', comic: 'paira', fxc: '#8a3cff', pose: 'assets/skins/paira_heroe_pose.webp', dulce: true }],
   bushi: [{ id: 'heroe', name: 'Bushi Superhéroe', tex: 'glb:sk_bushi_heroe', comic: 'bushi', fxc: '#e01f5c', pose: 'assets/skins/bushi_heroe_pose.webp', dulce: true }],
+  artur: [{ id: 'heroe', name: 'Artur Llama Esmeralda', tex: 'glb:sk_artur_heroe', comic: 'artur', fxc: '#2fe05a', pose: 'assets/skins/artur_heroe_pose.webp', dulce: true }],
   peipo: [{ id: 'heroe', name: 'Peipo Superhéroe', tex: 'glb:sk_peipo_heroe', comic: 'peipo', fxc: '#ff2f9a', pose: 'assets/skins/peipo_heroe_pose.webp', dulce: true }],
   // colección musical: efectos propios (musica: true → discos y altavoz de Kairo; vinilo: true → vinilos en vez de cartas)
   kairo: [{ id: 'productor', name: 'Kairo Productor musical', tex: 'glb:sk_kairo_musica', musica: true, fxc: '#c04aff', pose: 'assets/skins/kairo_productor_pose.webp', dulce: true }],
@@ -4731,7 +4732,7 @@ function drawSummons(time) {
 // imágenes de efectos (rayo y bola láser de Ogul)
 const FXIMG = {};
 // efectos de los superhéroes (hojas de fotogramas de Blender): se cargan solo si hay uno en la partida
-const HWORDS = { paira: ['zas', 'pum', 'bum'], bushi: ['chas', 'tajo', 'fium'], peipo: ['chac', 'zis', 'boom'] }, HFX = { paira: ['tajo_paira', 'golpe_paira', 'nube_paira'], bushi: ['tajo_bushi', 'golpe_bushi', 'giro_bushi', 'onda_bushi'], peipo: ['tajo_peipo', 'golpe_peipo'] };
+const HWORDS = { paira: ['zas', 'pum', 'bum'], bushi: ['chas', 'tajo', 'fium'], peipo: ['chac', 'zis', 'boom'], artur: ['clanc', 'crac', 'fuosh'] }, HFX = { paira: ['tajo_paira', 'golpe_paira', 'nube_paira'], bushi: ['tajo_bushi', 'golpe_bushi', 'giro_bushi', 'onda_bushi'], peipo: ['tajo_peipo', 'golpe_peipo'], artur: ['golpe_artur', 'giro_artur'] };
 const heroImg = n => { let i = FXIMG['h_' + n]; if (!i) { i = FXIMG['h_' + n] = new Image(); i.src = `assets/fx/h_${n}.webp`; } return i; }, heroOf = u => (unitSkin(u) || {}).comic, heroLoad = u => { const h = heroOf(u); if (h) for (const n of [...HWORDS[h], ...HFX[h]]) heroImg(n); };
 function heroHoja(n, k, d, cy = .5) { const im = heroImg(n); if (!im.complete || !im.naturalWidth) return; const z = im.naturalHeight, N = Math.round(im.naturalWidth / z), i = Math.min(N - 1, Math.floor(k * N)); fx.globalCompositeOperation = 'source-over'; fx.drawImage(im, i * z, 0, z, z, -d / 2, -d * cy, d, d); }
 for (const n of ['laser', 'bola', 'explo', 'fuego', 'disco', 'disco_musica', 'aura', 'destello']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
@@ -6114,16 +6115,17 @@ function axeMesh() {
   const b = new THREE.Mesh(_axeGeo.blade, _axeGeo.metal); b.position.y = .08; inner.add(b);
   g.userData.inner = inner; g.scale.setScalar(1.5); return g;
 }
+const heroAxe = z => { const g = new THREE.Group(), inner = createProp('sk_artur_heroe_hacha', z); g.add(inner); g.userData.inner = inner; g.userData.dispose = inner.userData.dispose; return g; };   // el hacha del propio modelo
 function arturAxe(u, t) {
   schedule(.24, () => {
     if (!u.alive || !t.alive) return; sfx.shoot();
     u.axeN = (u.axeN || 0) + 1; const big = u.axeN % 5 === 0;
-    const ox = u.gx, oy = u.gy, len = Math.hypot(t.gx - ox, t.gy - oy) || 1, dur = .18 + len * .09, mesh = axeMesh(); B3.scene.add(mesh);
-    sim.proj.push({ free: true, kind: 'axe', mesh, color: '#9fd8ff', size: .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .85, p: 0, quiet: true, stuck: 0,
+    const ox = u.gx, oy = u.gy, len = Math.hypot(t.gx - ox, t.gy - oy) || 1, dur = .18 + len * .09, H = heroOf(u), C = H ? '#2fe05a' : '#4aa8ff', C2 = H ? '#b6ff8a' : '#9fd8ff', mesh = H ? heroAxe(.78) : axeMesh(); B3.scene.add(mesh);
+    sim.proj.push({ free: true, kind: 'axe', mesh, color: C2, size: .05, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .85, p: 0, quiet: true, stuck: 0,
       upd(p, dt) {
         if (p.stuck > 0) {   // clavada en el rival marcado
           p.stuck -= dt; if (p.stuck <= 0 || !t.alive || !(t.markT > 0)) { p.done = true; dropMesh(p); return; }
-          mesh.position.set(t.gx - 2.5 + .14, .8, 4 - t.gy + .12); if (RND() < .25) burstAt(t.gx, t.gy, .9, '#4aa8ff', 1, { spd: .4, up: .6, life: .4, size: .05, glow: true }); return;
+          mesh.position.set(t.gx - 2.5 + .14, .8, 4 - t.gy + .12); if (RND() < .25) burstAt(t.gx, t.gy, .9, C, 1, { spd: .4, up: .6, life: .4, size: .05, glow: true }); return;
         }
         p.p += dt / dur; const k = Math.min(1, p.p);
         if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
@@ -6131,10 +6133,10 @@ function arturAxe(u, t) {
         mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y = Math.atan2(p.tgx - ox, p.tgy - oy) + Math.PI / 2; mesh.userData.inner.rotation.z -= dt * 18;
         if (p.p < 1) return;
         if (!t.alive) { p.done = true; dropMesh(p); return; }
-        damage(t, u.atk, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .6, '#9fd8ff', 7, { spd: 1.5, up: 1.4, size: .05, glow: true });
+        damage(t, u.atk, u); charge(u); sfx.hit(); if (H) heroHit(u, t, big ? 1 : u.axeN % 2 ? 0 : null, big ? 1.3 : 1); burstAt(t.gx, t.gy, .6, C2, 7, { spd: 1.5, up: 1.4, size: .05, glow: true });
         if (big && t.alive) {
           t.markT = 3; t.markK = ARTUR_MARK[(u.level || 1) - 1] || .1; floatText(t, '¡Marcado!', 'sup');
-          burstAt(t.gx, t.gy, .8, '#4aa8ff', 16, { spd: 1.4, up: 2, glow: true });
+          burstAt(t.gx, t.gy, .8, C, 16, { spd: 1.4, up: 2, glow: true });
           p.stuck = 3; mesh.userData.inner.rotation.z = -.6; mesh.rotation.y = 0;
         } else { p.done = true; dropMesh(p); }
       } });
@@ -6142,20 +6144,20 @@ function arturAxe(u, t) {
 }
 // súper: torbellino de espadas que vuela hasta la esquina (cx, cy) y golpea el bloque de 2×2; manda a los rivales al fondo de su campo
 function swordWhirl(u, cx, cy, dmg) {
-  const g = new THREE.Group(), N = 7;
-  for (let i = 0; i < N; i++) { const k = knifeMesh('#4aa8ff'); k.scale.setScalar(2.4); const a = i / N * Math.PI * 2; k.position.set(Math.cos(a) * .55, .15 + (i % 3) * .18, Math.sin(a) * .55); k.rotation.set(Math.PI / 2, 0, -a); g.add(k); }
+  const H = heroOf(u), C = H ? '#2fe05a' : '#4aa8ff', g = new THREE.Group(), N = H ? 5 : 7;
+  for (let i = 0; i < N; i++) { const k = H ? heroAxe(.8) : knifeMesh('#4aa8ff'); if (!H) k.scale.setScalar(2.4); const a = i / N * Math.PI * 2; k.position.set(Math.cos(a) * .55, .15 + (i % 3) * .18, Math.sin(a) * .55); k.rotation.set(Math.PI / 2, 0, -a); g.add(k); }
   B3.scene.add(g); sfx.slash && sfx.slash();
-  const ox = u.gx, oy = u.gy, fly = .35;
-  sim.proj.push({ free: true, kind: 'whirl', mesh: g, color: '#4aa8ff', size: .08, x: ox, y: oy, h: .2, tt: 0, hit: false,
+  const ox = u.gx, oy = u.gy, fly = .35; if (H) schedule(fly - .1, () => vfx({ kind: 'giro', gx: cx, gy: cy, p: 'artur', dur: .85 }));
+  sim.proj.push({ free: true, kind: 'whirl', mesh: g, color: C, size: .08, x: ox, y: oy, h: .2, tt: 0, hit: false,
     upd(p, dt) {
       p.tt += dt; const k = Math.min(1, p.tt / fly);
       p.x = ox + (cx - ox) * k; p.y = oy + (cy - oy) * k; g.position.set(p.x - 2.5, .05, 4 - p.y); g.rotation.y += dt * 16;
       const s = p.tt < fly ? .6 + .4 * k : p.tt > fly + .5 ? Math.max(.001, 1 - (p.tt - fly - .5) / .2) : 1; g.scale.setScalar(s);
-      if (RND() < .8) burstAt(p.x + rand(-.8, .8), p.y + rand(-.8, .8), .4, RND() < .5 ? '#4aa8ff' : '#dff2ff', 1, { spd: .8, up: 1.2, life: .4, size: .05, glow: true });
+      if (RND() < .8) burstAt(p.x + rand(-.8, .8), p.y + rand(-.8, .8), .4, RND() < .5 ? C : (H ? '#d8ffb8' : '#dff2ff'), 1, { spd: .8, up: 1.2, life: .4, size: .05, glow: true });
       if (!p.hit && p.tt >= fly) {
         p.hit = true; sfx.boom(); shake = Math.max(shake, 6);
-        fxs.push({ gx: cx, gy: cy, r: 1.3, color: '#4aa8ff', t: 0, dur: .45 }); vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.5, color: '120,190,255', dur: .4 });
-        for (const e of enemiesOf(u)) if (Math.abs(e.gx - cx) < 1 && Math.abs(e.gy - cy) < 1) { damage(e, dmg, u, 'big'); if (e.alive && pushToBack(e)) dia(u, 'artur'); }
+        fxs.push({ gx: cx, gy: cy, r: 1.3, color: C, t: 0, dur: .45 }); if (H) vfx({ kind: 'comic', u, tgt: { gx: cx, gy: cy - .5 }, n: 2, big: 1.5, dur: .75 }); vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.5, color: H ? '90,255,130' : '120,190,255', dur: .4 });
+        for (const e of enemiesOf(u)) if (Math.abs(e.gx - cx) < 1 && Math.abs(e.gy - cy) < 1) { damage(e, dmg, u, 'big'); heroHit(u, e); if (e.alive && pushToBack(e)) dia(u, 'artur'); }
       }
       if (p.tt >= fly + .7) { p.done = true; dropMesh(p); }
     } });
@@ -8611,7 +8613,7 @@ function updateUnitVisual(u, dt) {
   if (u.rig.tumble && u.rig.feet) { const f = u.rig.feet; f.parent.getWorldQuaternion(_tmpQ); f.quaternion.copy(_tmpQ.invert()).multiply(B3.camera.quaternion); }
   if (u.ghost || u.gray) greyRig(u);   // sombra de Blob: gris (se repite: el modelo puede cargar después)
   if (u.type === 'artur' && u.alive && G.screen === 'battle' && G.state === 'fight' && RND() < dt * 16)   // ARTUR flota sobre una nube de humo azulado que se mueve sin parar
-    burstAt(u.gx + rand(-.22, .22), u.gy + rand(-.12, .12), rand(.02, .12), pick(['#b9cfe8', '#8fb0d8', '#dce8f6', '#6f9ad0']), 1, { spd: .22, up: .18, g: -.25, life: rand(.7, 1.1), size: rand(.09, .15) });
+    burstAt(u.gx + rand(-.22, .22), u.gy + rand(-.12, .12), rand(.02, .12), pick(heroOf(u) ? ['#2fe05a', '#8dff7a', '#c8ffa8', '#18a848'] : ['#b9cfe8', '#8fb0d8', '#dce8f6', '#6f9ad0']), 1, { spd: .22, up: .18, g: -.25, life: rand(.7, 1.1), size: rand(.09, .15) });
   const fighting = G.state === 'fight' || G.state === 'result';
   let lift = 0;
   if (u.dragging && u.dragG) { u.gx += (u.dragG[0] - u.gx) * .5; u.gy += (u.dragG[1] - u.gy) * .5; lift = .4; }

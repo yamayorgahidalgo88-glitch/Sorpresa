@@ -17,7 +17,7 @@
 - Maestría especial de DIAMANTE AZUL por personaje (idea del usuario, sin hacer): una misión larga propia da un segundo título. Propuestas dadas el 2026-12-23, esperando su visto bueno: Wyrex, invocar 250 renos → «Papá Noel de ultratumba»; Bolab, empujar a 300 rivales con el placaje → «Paso, que mancho»; Orión, paralizar a 200 rivales con el dardo → «Quieto ahí». Lista completa entregada (entregables/maestrias): falta que elija una por personaje.
 - Laboratorio: que una colección completa no sirva para farmear monedas (ideas dadas el 2026-12-23, esperando que elija).
 - Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario).
-- Colección de Superhéroes (`LLAVES.heroes`, `dev:true`): hechas Paira, Bushi («Busy») y Peipo («Paper/Paypo»). El usuario pasará una más; al tener las 4, quitar `dev`. Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js; efectos: heroes_vfx.py; rigs: paira_heroe_rig.py, bushi_heroe_rig.py, peipo_heroe_rig.py.
+- EN CURSO: 1) Fogón sin facturas/comida/cucarachas como enemigos (personas en su lugar); 2) historia de Los Sin Descanso → proyectos/historia_descanso.md.
 - Música: las 2 skins que faltan son E.I.V. y Mauna (salen como «Próximamente»); el usuario pasará los modelos.
 - Colección de música: montada SOLO para desarrolladores (`LLAVES.musica`, `dev:true`): Kairo productor y Treason jeque, emoji y marco. Faltan: llave definitiva del usuario (la de ahora es provisional, `llave_musica.glb`), otras skins y quitar `dev` cuando diga que se publica.
 - **Los celestiales:** Egis hecho (23-12). Faltan los otros 2 personajes y la maestría de trío.

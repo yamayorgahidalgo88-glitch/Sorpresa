@@ -4,7 +4,7 @@ import bpy, sys, math, os, numpy as np
 from PIL import Image
 TTF, OUT = sys.argv[1:3]; TAU = 2 * math.pi
 lin = lambda h: tuple(((c / 12.92) if c <= .04045 else ((c + .055) / 1.055) ** 2.4) for c in (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)))
-PAL = {'paira': dict(osc='#4a14a8', col='#8a3cff', luz='#c99bff', am='#ffd21f', bl='#ffffff'), 'bushi': dict(osc='#7a0c34', col='#e01f5c', luz='#ff8fc4', am='#ffb84a', bl='#fff4ec'), 'peipo': dict(osc='#5a0a4a', col='#ff2f9a', luz='#ffa3dc', am='#ffc23a', bl='#ffffff')}
+PAL = {'paira': dict(osc='#4a14a8', col='#8a3cff', luz='#c99bff', am='#ffd21f', bl='#ffffff'), 'bushi': dict(osc='#7a0c34', col='#e01f5c', luz='#ff8fc4', am='#ffb84a', bl='#fff4ec'), 'peipo': dict(osc='#5a0a4a', col='#ff2f9a', luz='#ffa3dc', am='#ffc23a', bl='#ffffff'), 'artur': dict(osc='#0b5a2a', col='#2fe05a', luz='#b6ff8a', am='#ffb03a', bl='#ffffff')}
 TINTA = '#17102a'
 MATS = {}
 def mat(h, luz=.62):   # color de cómic: mitad luz propia, mitad sombreado suave
@@ -112,7 +112,7 @@ def onda(p):   # corte a distancia (habilidad de nivel 3): media luna con llamas
             for w, h, z, l in ((.1, P['col'], .12, .022), (.05, P['luz'], .2, 0)): cinta(np.stack([x + .05 * np.sin(t * 5 + k * TAU + j) * t, y + t * L * (1 if l else .75), 0 * t + z], 1), w * (1 - t) ** .8 + .002, np.tile([1., 0, 0], (10, 1)), np.full(10, .03), h, l)
         for j in range(8): q = (j / 8 + k) % 1; x = (rng.random() - .5) * 1.5; petalo((x, -.35 + q * 1.2, .3), j + k * TAU, .24 * math.sin(q * math.pi), k * TAU + j, (P['luz'], P['am'], P['bl'])[j % 3])
         yield
-TODO = {'h_zas': lambda: palabra('¡ZAS!', 'paira', 0), 'h_pum': lambda: palabra('¡PUM!', 'paira', 1), 'h_bum': lambda: palabra('¡BUUM!', 'paira', 2), 'h_chas': lambda: palabra('¡CHAS!', 'bushi', 0), 'h_tajo': lambda: palabra('¡TAJO!', 'bushi', 1), 'h_chac': lambda: palabra('¡CHAC!', 'peipo', 0), 'h_zis': lambda: palabra('¡ZIS!', 'peipo', 1), 'h_boom': lambda: palabra('¡BOOM!', 'peipo', 2), 'h_fium': lambda: palabra('¡FIUUM!', 'bushi', 2),
+TODO = {'h_clanc': lambda: palabra('¡CLANC!', 'artur', 0), 'h_crac': lambda: palabra('¡CRAC!', 'artur', 1), 'h_fuosh': lambda: palabra('¡FUOSH!', 'artur', 2), 'h_zas': lambda: palabra('¡ZAS!', 'paira', 0), 'h_pum': lambda: palabra('¡PUM!', 'paira', 1), 'h_bum': lambda: palabra('¡BUUM!', 'paira', 2), 'h_chas': lambda: palabra('¡CHAS!', 'bushi', 0), 'h_tajo': lambda: palabra('¡TAJO!', 'bushi', 1), 'h_chac': lambda: palabra('¡CHAC!', 'peipo', 0), 'h_zis': lambda: palabra('¡ZIS!', 'peipo', 1), 'h_boom': lambda: palabra('¡BOOM!', 'peipo', 2), 'h_fium': lambda: palabra('¡FIUUM!', 'bushi', 2),
         **{f'h_{f.__name__}_{p}': (lambda f=f, p=p: f(p)) for p in PAL for f in (tajo, golpe, nube, giro, onda)}}
 for n in sys.argv[3:]:
     im = []; f = f'{OUT}/_{n}.png'

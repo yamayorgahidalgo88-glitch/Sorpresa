@@ -15,6 +15,7 @@
 - `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
+- `proyectos/historia_descanso.md` — guion del usuario para la historia de Los Sin Descanso (EN CURSO)
 - `proyectos/historia_fogon.md` — encargo EN CURSO: historia de La Brigada del Fogón y más minijuegos en las otras historias
 - `proyectos/carl_y_juegos.md` — Carl, historia de Los Reyes del Casino y jefes con mecánica (HECHO; nombres aprobados por el usuario)
 - `proyectos/modo_historia.md` — modo historia: 4 tríos en juego (Último Minuto, Profundidades, Nieves y Casino), cómo se añade otro, ideas de minijuegos

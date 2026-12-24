@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const _pz = {};
 export const piezas = f => _pz[f] || (_pz[f] = new Promise((ok, ko) => new GLTFLoader().load(`assets/models/${f}.glb`, g => { const o = {}; g.scene.traverse(m => { if (m.isMesh) o[m.name] = m.geometry; }); ok(o); }, undefined, e => { delete _pz[f]; ko(e); })));
+let _nv; export const nevado = () => _nv || (_nv = Promise.all([piezas('hist_nevado'), new Promise((ok, ko) => new THREE.TextureLoader().load('assets/models/hist_nevado.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; ok(t); }, undefined, ko))]).then(([G, map]) => ({ G, map, malla(n, mat) { return new THREE.Mesh(G['n_' + n], mat); }, mat: () => new THREE.MeshLambertMaterial({ map }) })).catch(e => { _nv = null; throw e; }));   // piezas de nieve del usuario (tools/blender/historia_usuario.py piezas): pintadas por delante, siempre de frente
 export const R = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export function escena(ctx, fov) {
   const col = ctx.el.querySelector('.stcol'), { width: W, height: H } = ctx.fit(), r = new THREE.WebGLRenderer({ alpha: true, antialias: true });

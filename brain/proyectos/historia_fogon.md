@@ -10,9 +10,10 @@
    - Feirón se esconde en una olla para ayudar a Willson; Peipo cocina mal, así que Feirón cocina desde la olla. Llegan muchas buenas reseñas y Peipo se lleva el mérito.
    - Feirón sale, se enfrentan y al final acaban siendo socios.
 
-5. [ ] DESPUÉS de publicar el punto 4: última skin de superhéroes = Artur (buscar nombre que pegue), modelo https://drive.google.com/file/d/1uIS6X4Y82xHtLxNBMpCfHQrpT-kH_Dhz , efectos con Blender. Y abrir la colección: las llaves superheroicas ya pueden salir y elegirse en cuentas normales (no solo desarrollador).
+5. [x] (v 20261224s) Artur Llama Esmeralda: última skin de superhéroes; la llave heroica ya es para todos.
 
-6. [ ] Junto con Artur: modelos del usuario para el MODO HISTORIA (ninjas, pingüinos, carteles, bolas de nieve, montículos): Drive 1hOdZMosyRjeMW3BwLcCBmmOi58j3z0KE y 1cmKbZ3bd-ZkCFrgiz6Ae9CBIGbogAZtx. Usarlos en las conversaciones y en los minijuegos en vez de los míos. NUNCA enseñarlos por detrás (están mal pintados). Si falta alguno (p. ej. rey pingüino), partir de los suyos y añadirle algo. Publicarlo todo junto.
+6. [x] (v 20261224s) Modelos del usuario en el modo historia (cómo: modo_historia.md). NUNCA enseñarlos por detrás.
+7. [ ] No le gustan los enemigos que son facturas, comida o cucarachas: cambiarlos por PERSONAS (24-12).
 
 ## Hecho
 - v 20261224o: 1 y 2 (`labWelcome` no sale con `isDevAcc()`; la foto del carné tiene su propio lienzo `r2`, 10 personas).

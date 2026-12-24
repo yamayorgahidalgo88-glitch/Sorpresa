@@ -5,7 +5,7 @@ import { piezas, R, clamp } from './historia3d.js';
 import { arranca, luz, fondoCss, polvo } from './historia3d_nieves.js';
 const PI = Math.PI, pick = a => a[Math.random() * a.length | 0], ri = n => Math.random() * n | 0, LIL = "'Lilita One',system-ui", IMG = n => `assets/historia/${n}.webp`;
 const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const VC = (c = 0xffffff, o = {}) => new THREE.MeshLambertMaterial({ vertexColors: true, color: c, side: THREE.DoubleSide, ...o }), GENTE = ['clienta', 'cliente', 'amigo', 'capataz', 'critica'];
+const VC = (c = 0xffffff, o = {}) => new THREE.MeshLambertMaterial({ vertexColors: true, color: c, side: THREE.DoubleSide, ...o }), GENTE = ['clienta', 'cliente', 'amigo', 'capataz', 'critica', 'g_ciber', 'g_bruja', 'g_reina', 'g_pirata', 'g_tenis', 'g_animadora', 'g_agente'];
 const vidasT = (n, m) => `${'❤️'.repeat(Math.max(0, n))}${'🖤'.repeat(m - Math.max(0, n))}`;
 function boton(E, tx, css) { const b = document.createElement('button'); b.textContent = tx; b.style.cssText = `position:absolute;z-index:4;border:0;border-radius:15px;font:400 18px ${LIL};color:#fff;text-shadow:0 2px 3px #0008;padding:11px 16px;box-shadow:0 4px 0 #0006,inset 0 2px 0 #fff5;touch-action:manipulation;background:linear-gradient(#ffb04a,#e0761a);${css}`; E.col.appendChild(b); return b; }
 const _tx = {}, cargaT = u => _tx[u] || (_tx[u] = new Promise(ok => new THREE.TextureLoader().load(u, t => { t.colorSpace = THREE.SRGBColorSpace; ok(t); }, undefined, () => { delete _tx[u]; ok(null); })));

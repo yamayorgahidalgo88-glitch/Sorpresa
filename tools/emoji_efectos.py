@@ -30,6 +30,7 @@ def vena(d, x, y, s):   # marca de enfado
 def rayitas(d, x, y, r0, r1, angs, c=(255, 196, 40, 255)):   # rayas de risa o de susto alrededor de la cabeza
     for a in angs:
         P, Q = (x + r0 * math.cos(a), y + r0 * math.sin(a)), (x + r1 * math.cos(a), y + r1 * math.sin(a)); d.line([P, Q], fill=NEGRO, width=19); d.line([P, Q], fill=c, width=9)
+QUIEN = ['']
 def efectos(g, i, N, hx, hy, R, rnd):   # devuelve (detrás, delante). hx, hy = centro de la cabeza; R = su radio; todo en 480
     A, B = Image.new('RGBA', (480, 480)), Image.new('RGBA', (480, 480)); a, b = ImageDraw.Draw(A), ImageDraw.Draw(B); k = i / N; wr = lambda v: v % 1
     pop = lambda q: max(0, min(1, q / .15, (1 - q) / .2))
@@ -58,10 +59,11 @@ def efectos(g, i, N, hx, hy, R, rnd):   # devuelve (detrás, delante). hx, hy = 
                 q = (k - .38 - j * .09) / .45
                 if 0 < q < 1: r = (13 + 20 * q); al = round(255 * (1 - q) ** .7); x, y = hx + s * (R * .95 + 80 * q), hy - 12 - 46 * q; b.ellipse((x - r - 5, y - r - 5, x + r + 5, y + r + 5), fill=NEGRO[:3] + (al,)); b.ellipse((x - r, y - r, x + r, y + r), fill=(245, 245, 250, al))
     elif g == 'fuego':
+        F1, F2, F3 = ((40, 205, 84), (200, 255, 150), (12, 90, 40)) if QUIEN[0] == 'artur_heroe' else ((255, 96, 24), (255, 210, 60), (150, 40, 10))   # Artur superhéroe: fuego esmeralda
         for j in range(9):
             q = wr(k * 2 + j * .37); x = 40 + j * 50; z = (46 + 26 * math.sin(k * TAU * 2 + j * 2.1)) * (1.15 if j in (0, 1, 7, 8) else .8); y = 480 - z * .55
-            poli(a, pts(_llama, x, y - 14, z, .12 * math.sin(k * TAU * 2 + j)), (255, 96, 24, 255), 6); a.polygon(pts(_llama, x, y + z * .18 - 8, z * .58, .1 * math.sin(k * TAU * 2 + j)), fill=(255, 210, 60, 255))
-        for j in range(12): q = wr(k + rnd.random()); x, y = rnd.random() * 480 + 14 * math.sin(k * TAU + j), 470 - q * 460; r = 7 * (1 - q) + 2; b.ellipse((x - r - 3, y - r - 3, x + r + 3, y + r + 3), fill=(150, 40, 10, 255)); b.ellipse((x - r, y - r, x + r, y + r), fill=(255, 200, 70, 255))
+            poli(a, pts(_llama, x, y - 14, z, .12 * math.sin(k * TAU * 2 + j)), F1 + (255,), 6); a.polygon(pts(_llama, x, y + z * .18 - 8, z * .58, .1 * math.sin(k * TAU * 2 + j)), fill=F2 + (255,))
+        for j in range(12): q = wr(k + rnd.random()); x, y = rnd.random() * 480 + 14 * math.sin(k * TAU + j), 470 - q * 460; r = 7 * (1 - q) + 2; b.ellipse((x - r - 3, y - r - 3, x + r + 3, y + r + 3), fill=F3 + (255,)); b.ellipse((x - r, y - r, x + r, y + r), fill=F2 + (255,))
     elif g == 'risa':
         m = .5 + .5 * math.sin(k * TAU * 6); rayitas(b, hx, hy, R * 1.18 + 8 * m, R * 1.42 + 14 * m, [-2.75, -2.35, -.8, -.4])
         for s in (-1, 1):
@@ -71,6 +73,7 @@ def efectos(g, i, N, hx, hy, R, rnd):   # devuelve (detrás, delante). hx, hy = 
             for j in range(4): q = wr(k * 2 + j / 4 + (s > 0) * .12); z = 24 * pop(q); z > 3 and poli(b, pts(_gota, hx + s * (R * .72 + 78 * q), hy + R * .5 - 48 * math.sin(q * math.pi) + 120 * q * q, z, -s * (1.5 - 1.3 * q)), (110, 195, 255, 255), 5)
     return A, B
 def emoji(n, fr):
+    QUIEN[0] = n
     J = json.load(open(f'{D}/{n}.json')); us = [bbox(f) for f in fr]; u = (min(b[0] for b in us), min(b[1] for b in us), max(b[2] for b in us), max(b[3] for b in us))
     w, h = u[2] - u[0], u[3] - u[1]; s = max(w * 1.12, h * .86); X = (u[0] + u[2]) / 2; top = u[1] - .1 * s; caja = (round(X - s / 2), round(top), round(X + s / 2), round(top + s)); e = 480 / s; out = []
     for i, f in enumerate(fr):

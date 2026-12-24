@@ -9,7 +9,7 @@ LOTE, OUT, MODO = sys.argv[1:4]; NOM = sys.argv[4:]
 FILAS = {   # lote: [(z mín, z máx, nombres de izquierda a derecha)]
  'l1': [(.0, .9, 'rojo ninjaverde voley maestro ajedrez cascos sheriff ciber cientifico futbol'), (-.9, .0, 'monos kimono coleta bruja reina animadora ninjablanca verde tenis pirata')],
  'l2': [(.21, .9, 'mochila gorra viajera gorrolana crema croupier damaroja galan damanegra'), (-.068, .21, 'muneco ballesta canon bola fuerte diana criap reyp'), (-.403, -.068, 'caco capo forzudo encapuchado hawaiano portero agente calavera rosa villano'), (-.9, -.403, 'pedestal pino farol cartel estandarte cajan rocas cristales tocon barril')]}
-CORTE = {'l1': {0: (-.76, -.56, -.352, -.18, 0, .195, .38, .57, .755), 1: (-.747, -.572, -.385, -.164, 0, .20, .38, .574, .754)}}
+CORTE = {'l1': {0: (-.76, -.56, -.349, -.18, 0, .195, .38, .57, .755), 1: (-.747, -.572, -.385, -.164, 0, .20, .38, .574, .754)}}
 def separa(l):
     d = np.load(f'{LOTE}/{l}_malla.npz'); P, F, uv, fl = d['P'], d['F'], d['uv'], d['fl']; T = P[F]; c = T.mean(1); k = fl.max() + 1; cn = np.bincount(fl, minlength=k); cen = np.stack([np.bincount(fl, c[:, i], k) / np.maximum(cn, 1) for i in range(3)], 1)
     lo = np.full((k, 3), 9.); hi = np.full((k, 3), -9.); np.minimum.at(lo, fl, T.min(1)); np.maximum.at(hi, fl, T.max(1)); mid = (lo + hi) / 2
@@ -21,8 +21,12 @@ def separa(l):
             for i in np.nonzero(q)[0]: a[i] = gr.index(i) if i in gr else min(range(len(gr)), key=lambda j: max(lo[gr[j], 0] - mid[i, 0], mid[i, 0] - hi[gr[j], 0], 0) * 9 + abs(mid[i, 0] - mid[gr[j], 0]))
             cual = a[fl]; dentro = q[fl]
         for j, n in enumerate(N):
-            m = dentro & (cual == j); G = F[m]; u, inv = np.unique(G.ravel(), return_inverse=True); V = P[u]; print(n, m.sum(), V.min(0).round(3), V.max(0).round(3)); np.savez(f'{LOTE}/f_{n}.npz', V=V, F=inv.reshape(-1, 3).astype(np.int32), uv=uv[m], l=l)
-import historia_fondos as h
+            m = dentro & (cual == j)
+            if l in CORTE:   # al cortar por el hueco quedan trocitos del vecino: solo se guarda la pieza grande
+                from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+                G = F[m]; _, w = np.unique(np.round(P[G.ravel()] * 20000).astype(np.int64), axis=0, return_inverse=True); G = w.reshape(-1, 3); lab = connected_components(coo_matrix((np.ones(len(G) * 2), (np.r_[G[:, 0], G[:, 1]], np.r_[G[:, 1], G[:, 2]])), shape=(w.max() + 1,) * 2), directed=False)[1][G[:, 0]]; m[np.nonzero(m)[0][lab != np.bincount(lab).argmax()]] = False
+            G = F[m]; u, inv = np.unique(G.ravel(), return_inverse=True); V = P[u]; print(n, m.sum(), V.min(0).round(3), V.max(0).round(3)); np.savez(f'{LOTE}/f_{n}.npz', V=V, F=inv.reshape(-1, 3).astype(np.int32), uv=uv[m], l=l)
+import historia_fondos as h; sys.modules.setdefault("historia_usuario", sys.modules["__main__"])
 import nieves_modelos as nm
 from nieves_modelos import *
 import nieves_modelos as nmod
@@ -54,9 +58,13 @@ def rejilla(L):   # hoja de control con las figuras tal cual
         bpy.ops.wm.read_factory_settings(use_empty=True); h.sc = bpy.context.scene; PARTES.clear(); figura(n); luz(); retrato(n, f'{OUT}/{n}.png', 360, 8)
 def retrato(n, f, px=640, mu=32, giro=0):
     from PIL import Image
+    if giro:   # un poco de lado, mirando a la izquierda (el que habla enfrente)
+        e = bpy.data.objects.new('e', None); h.sc.collection.objects.link(e)
+        for o, _ in PARTES: o.parent = e
+        e.rotation_euler = (0, 0, math.radians(giro))
     bpy.context.view_layer.update(); lo, hi = limites(); c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; c.ortho_scale = max(hi[2] - lo[2], hi[0] - lo[0]) * 1.04; k = bpy.data.objects.new('c', c); k.location = ((lo[0] + hi[0]) / 2, -10, (lo[2] + hi[2]) / 2); k.rotation_euler = (math.pi / 2, 0, 0); h.sc.collection.objects.link(k); h.sc.camera = k
     s = h.sc; cic(mu); s.render.film_transparent = True; s.render.resolution_x = s.render.resolution_y = px; s.render.filepath = f'{OUT}/_{n}.png'; bpy.ops.render.render(write_still=True); im = Image.open(s.render.filepath); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 30 else 0).getbbox()); im.save(f, **({'quality': 90, 'method': 6} if f.endswith('webp') else {})); os.remove(s.render.filepath); print(n, im.size)
 if __name__ == '__main__':
     if MODO == 'trozos': [separa(l) for l in NOM]
     elif MODO == 'hoja': rejilla(NOM)
-    else: import historia_usuario_pj as pj; pj.haz(MODO, NOM)
+    else: import historia_usuario_pj as pj; pj.nevado() if MODO == 'piezas' else pj.haz(MODO, NOM)
