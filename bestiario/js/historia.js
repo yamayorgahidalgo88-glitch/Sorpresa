@@ -85,7 +85,7 @@
   const nmOf = s => (typeof s.name === 'function' ? s.name() : s.name);
 
   // hacia dónde mira cada dibujo: 1 = a la derecha, -1 = a la izquierda (los que no están miran de frente). Al hablar se miran: si hace falta se da la vuelta al dibujo
-  const MIRA = { nino: -1, hombre: -1, mujer: -1, profe: -1, guia: -1, abuson: -1, feiron: 1, critica: -1, pinche: -1, pinchon: -1, gorron: -1, agente: -1, cobrador: -1, paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, jefeb: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, alarma: -1, mjefe: -1, merc: -1, enroque: -1, carlh: -1, clienta: -1, cliente: -1, capataz: -1, amigo: -1, crupier: -1, colado: -1, ladron: -1, donRuleta: -1 };
+  const MIRA = { nino: -1, hombre: -1, mujer: -1, profe: -1, guia: -1, abuson: -1, feiron: 1, critica: -1, pinche: -1, pinchon: -1, gorron: -1, agente: -1, cobrador: -1, paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, jefeb: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, alarma: -1, mjefe: -1, merc: -1, enroque: -1, carlh: -1, clienta: -1, cliente: -1, capataz: -1, amigo: -1, crupier: -1, colado: -1, ladron: -1, donRuleta: -1, ciervo: -1, arturo: -1, jessviva: -1, mago: -1, furtivo: -1, furtivoG: -1, filib: -1, filibG: -1, guardia: -1, fugado: -1, fugadoG: -1, principe: -1, capitana: -1, furtivon: -1, pirata: -1, ancla: -1, fugadon: -1, osko: 1 };
   const NOVOLTEAR = { paira: 1 };   // lleva letras en la chaqueta
   function lados(lines, order) {   // reparte izquierda (0) y derecha (1): los que se contestan, enfrente; y con los menos dibujos girados posible
     const N = order.length, par = []; let prev = null; for (const l of lines) { if (l[0] === '#') { prev = null; continue; } if (spk(l[0]).narr) continue; if (prev && prev !== l[0]) par.push([order.indexOf(prev), order.indexOf(l[0])]); prev = l[0]; }
@@ -533,6 +533,10 @@
     facturas: ['historia3d_fogon', ['🧾 Pagar justo', '🧾 Exact change'], ['Suma JUSTO lo que pide la factura. Toca otra vez una moneda para quitarla', 'Add up EXACTLY what the bill asks for. Tap a coin again to take it back']],
     camarero: ['historia3d_fogon', ['🍽️ A servir mesas', '🍽️ Waiting tables'], ['Toca un plato de la barra para cogerlo y luego la mesa que lo ha pedido. Recoge los platos sucios y llévalos al fregadero', 'Tap a dish on the bar to pick it up, then the table that ordered it. Collect dirty plates and take them to the sink']],
     olla: ['historia3d_fogon', ['🍲 El cocinero de la olla', '🍲 The cook in the pot'], ['Mantén pulsado para cocinar mientras Peipo está de espaldas. ¡Suelta si se gira!', 'Hold to cook while Peipo has his back turned. Let go if he turns around!']],
+    manzanas: ['historia3d_descanso', ['🍎 Un amigo en el bosque', '🍎 A friend in the forest'], ['Toca el arbusto donde se asome el ciervo para lanzarle una manzana. ¡A los furtivos, no!', 'Tap the bush where the deer peeks out to throw it an apple. Not the poachers!']],
+    galope: ['historia3d_descanso', ['🦌 Al galope', '🦌 At a gallop'], ['Desliza a los lados para cambiar de carril y hacia arriba (o toca) para saltar los troncos', 'Swipe sideways to change lanes and swipe up (or tap) to jump over logs']],
+    runas: ['historia3d_descanso', ['🔮 El conjuro', '🔮 The spell'], ['Mira qué runas se encienden y tócalas después en el mismo orden', 'Watch which runes light up, then tap them in the same order']],
+    barca: ['historia3d_descanso', ['🛶 El río de las almas', '🛶 The river of souls'], ['Toca a la izquierda o a la derecha justo cuando el alma llegue al aro. ¡Las calaveras rojas, no!', 'Tap left or right just as the soul reaches the ring. Not the red skulls!']],
   };
   const mini3d = n => async () => {
     const [f, t, h] = M3[n], el = miniShell(T(...t), T(...h));

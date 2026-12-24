@@ -53,6 +53,15 @@ def arturo():
     vis = (Z > .0) & (Y > .535) & (Y < .668) & (np.abs(X + .012) < .085); osc = vis & (lila & (l < 78) | cian); osc = nd.binary_closing(osc, iterations=4); o = pon(o, osc, (246, 196, 158), 1.5)
     for s in (-1, 1): q = vis & cian & ((X + .012) * s > 0); mx = X[q].mean(); o = pon(o, q & (np.abs(X - mx) < .0165) & (Y > .575) & (Y < .650), (24, 18, 26), 1)
     guarda('arturo', P, F, uv, o, lambda x, y, z: (y < .262) & (np.abs(x) < .175))
-def jessviva():   # Jess antes de morir: piel y pelo de persona
-    P, F, uv, im = lee('jess_anim'); N = 1024; a = np.asarray(im.resize((N, N))).astype(float); np.savez(f'{L}/jess_dbg.npz', P=posiciones(P, F, uv, N), a=a); guarda('jessviva', P, F, uv, a)
+def jessviva():   # Jess antes de morir: piel y pelo de persona (morena pelirroja), ojos normales y sin humo
+    import matplotlib.colors as mc
+    P, F, uv, im = lee('jess_anim'); N = 1024; a = np.asarray(im.resize((N, N), Image.LANCZOS)).astype(float); X, Y, Z = np.moveaxis(posiciones(P, F, uv, N), 2, 0); H, S_, V = np.moveaxis(mc.rgb_to_hsv(np.clip(a / 255, 0, 1)), 2, 0)
+    pelo = (H > .42) & (H < .56) & (S_ > .37) & (V > .38); piel = (H > .49) & (H < .60) & (S_ > .10) & (S_ < .37) & (V > .52); tela = (H > .565) & (H < .66) & (S_ > .36) & (V > .30)
+    pelo = nd.binary_opening(pelo, iterations=2); piel &= ~pelo; t = np.clip((V - .45) / .5, 0, 1); o = a.copy()
+    o = pon(o, tela, rampa(np.clip((V - .3) / .5, 0, 1), [(92, 30, 40), (156, 50, 58), (206, 92, 84)]), 1); o = pon(o, pelo, rampa(t, [(116, 34, 14), (196, 76, 26), (244, 142, 62)]), 1); o = pon(o, piel, rampa(np.clip((V - .52) / .42, 0, 1), [(176, 112, 82), (226, 164, 126), (250, 204, 168)]), 1)
+    oj = nd.binary_opening((a.min(2) > 205) & (Y > .60) & (Y < .75), iterations=1); lab, k = nd.label(nd.binary_dilation(oj, iterations=3)); G = sorted(range(1, k + 1), key=lambda i: -(lab == i).sum())[:2]
+    for i in G:
+        q = lab == i; c = np.array([X[q].mean(), Y[q].mean(), Z[q].mean()]); r = np.sqrt((X - c[0]) ** 2 + ((Y - c[1]) * .8) ** 2 + (Z - c[2]) ** 2); print('ojo', c.round(3), q.sum()); q = nd.binary_dilation(q, iterations=4); o = pon(o, q & (r < .0175), (34, 92, 66), 1); o = pon(o, q & (r < .0125), (16, 12, 18), 1); w = np.sqrt((X - c[0]) ** 2 + (Y - c[1] - .008) ** 2 + (Z - c[2]) ** 2); o = pon(o, q & (w < .0055), (255, 255, 255), .6)
+    guarda('jessviva', P, F, uv, o, lambda x, y, z: humo(x, y, z))
+def humo(x, y, z): return (y < .30) & (z < -.16)   # la estela fantasmal de detrás
 for n in sys.argv[2:] or ['ciervo', 'arturo']: globals()[n]()

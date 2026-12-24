@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224t';
-import { DIA } from './diamante.js?v=20261224t';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224t';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224t';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224u';
+import { DIA } from './diamante.js?v=20261224u';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224u';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224u';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -291,6 +291,14 @@ const SUMMONS = {
   zanahoria: { name: 'Forzudo del cucharón', info: 'Ataca a dos casillas con su cucharón', cost: 0, role: 'Rival', color: '#ff8a1f', hp: 330, fixedHp: true, atk: 95, range: 2, as: 1.3, ms: 0.8, abil: 'none' },
   cucaracha: { name: 'Gorrón', info: 'Cena siempre y no paga nunca', cost: 0, role: 'Rival', color: '#8a4a22', hp: 260, fixedHp: true, atk: 75, range: 1, as: 1, ms: 0.6, abil: 'none' },
   factura: { name: 'Agente de embargos', cost: 0, role: 'Rival', color: '#c8b88a', hp: 115, fixedHp: true, atk: 17, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  // historia de Los Sin Descanso: furtivos (nivel 2), piratas rivales (5), guardias del castillo (7) y fugados de la muerte (10)
+  furtivo: { name: 'Cazador furtivo', info: 'Dispara flechas desde 3 casillas', cost: 0, role: 'Rival', color: '#4a8a3a', hp: 190, fixedHp: true, atk: 48, range: 3, as: 1.2, ms: 0.65, abil: 'none', proj: '#f4e2b0' },
+  furtivoG: { name: 'Jefe de los furtivos', info: 'Aguanta mucho y pega muy fuerte', cost: 0, role: 'Rival', color: '#6a8a2e', hp: 420, fixedHp: true, atk: 115, range: 1, as: 1.3, ms: 0.8, abil: 'none' },
+  filib: { name: 'Pirata rival', info: 'Rápido: corre hacia ti y no para de pegar', cost: 0, role: 'Rival', color: '#d8283a', hp: 260, fixedHp: true, atk: 62, range: 1, as: 0.75, ms: 0.55, abil: 'none' },
+  filibG: { name: 'Contramaestre del ancla', info: 'Lento, pero su ancla pega muy fuerte', cost: 0, role: 'Rival', color: '#8a94a8', hp: 500, fixedHp: true, atk: 140, range: 1, as: 1.5, ms: 0.95, abil: 'none' },
+  guardia: { name: 'Guardia del castillo', info: 'Ataca a dos casillas con su lanza', cost: 0, role: 'Rival', color: '#b82a3a', hp: 470, fixedHp: true, atk: 120, range: 2, as: 1.25, ms: 0.8, abil: 'none' },
+  fugado: { name: 'Fugado de la muerte', cost: 0, role: 'Rival', color: '#7ae0d0', hp: 115, fixedHp: true, atk: 17, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  magoJ: { name: 'El mago', cost: 0, role: 'Rival', color: '#7a4ae0', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   cobrador: { name: 'El Cobrador', cost: 0, role: 'Rival', color: '#2f7a5a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   donRuleta: { name: 'Don Ruleta', cost: 0, role: 'Rival', color: '#d8283a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
     lanzabolas: { name: 'Lanzabolas de nieve', info: 'No se mueve. Su bola también hace la mitad de daño alrededor', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 170, fixedHp: true, atk: 80, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },
@@ -8791,7 +8799,7 @@ load(BOARD.src).then(i => {
 
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
-window.__arena = () => IMG.arenaKey; window.__sapi = { buy, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE };
+window.__arena = () => IMG.arenaKey; window.__sapi = { buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE };
 window.__game = { puzTry, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================

@@ -8,5 +8,7 @@ Lo que contó el usuario (seguirlo tal cual y EXPLAYARLA MUCHO):
 5. Los tres acabaron siendo justicieros que se encargan de que nadie se escape de la muerte.
 Además pidió: en La Brigada del Fogón NO le gustan los enemigos que son tickets, comida o cucarachas → cambiarlos por personas.
 
-## Plan de niveles (Claude)
-1 `acecho` (acercarse al ciervo sin asustarlo) · 2 puzles Artur (cazadores furtivos) · 3 `galope` (Artur montado en el ciervo) · 4 `runas` (conjuro del mago; al acabar, disparo de Jess) · 5 puzles Jess (piratas rivales) · 6 `barca` (río del inframundo con Caros) · 7 puzles Wirex (guardias del castillo que no lo reconocen) · 8 jefa Jess (duelo en el barco; mueren los dos) · 9 jefe Artur (ya fantasma, furioso) · 10 oleadas de fugados de la muerte; el jefe es el mago, que lleva 300 años escapándose.
+## HECHA (v 20261224u) — `js/historia_descanso.js`
+Niveles: 1 `manzanas` (dar de comer al ciervo) · 2 puzles Artur (furtivos) · 3 `galope` · 4 `runas` (al acabar, disparo de Jess) · 5 puzles Jess (piratas) · 6 `barca` (Caros) · 7 puzles Wyrex (guardias) · 8 jefa Jess (mueren los dos) · 9 jefe Artur (furioso) · 10 oleadas de fugados; jefe, el mago (300 años escapándose).
+- Minijuegos: `js/historia3d_descanso.js`; piezas `tools/blender/descanso_props.py`; fondos `descanso_fondos.py`; ciervo, Artur y Jess en vida `descanso_texturas.py`; gente `historia_usuario_pj.py`.
+- Hilo: Wyrex quiere decir «Artur» y le falta una letra; Jess guarda la manzana mordida; Caros los contrata (sin descanso… pero con manzanas).
