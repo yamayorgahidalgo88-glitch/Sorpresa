@@ -1,5 +1,5 @@
 # Reduce un modelo enorme SIN romper su pintura: aligera la malla, le hace un mapa de textura nuevo y vuelve a pintar encima mirando el original.
-# (Reducir a secas rompe los bordes del mapa: ojos cortados, manchas de otro color.) Uso: python3 -I retexturar.py original.glb salida.glb [caras=40000] [px=1024]
+# (Reducir a secas rompe los bordes del mapa: ojos cortados, manchas de otro color.) Uso: python3 -I retexturar.py original.glb salida.glb [caras=40000] [px=1024] (CAGE=.0025 si salen manchas de una pieza pegada encima)
 import bpy, sys, bmesh, math, time
 from mathutils import Vector
 SRC, OUT = sys.argv[1:3]; NF = int(sys.argv[3]) if len(sys.argv) > 3 else 40000; PX = int(sys.argv[4]) if len(sys.argv) > 4 else 1024
@@ -27,6 +27,6 @@ for m in hi.data.materials:   # el original se mira a pelo: solo su color, sin l
     if l: t.links.new(l[0].from_socket, e.inputs[0])
     t.links.new(e.outputs[0], next(n for n in t.nodes if n.type == 'OUTPUT_MATERIAL').inputs[0])
 s.render.engine = 'CYCLES'; s.cycles.samples = 4; s.view_settings.view_transform = 'Standard'; hi.select_set(True); low.select_set(True); bpy.context.view_layer.objects.active = low
-bpy.ops.object.bake(type='EMIT', use_selected_to_active=True, cage_extrusion=.006, max_ray_distance=.02, margin=6); print('N pintado', round(time.time() - t0), 's')
+bpy.ops.object.bake(type='EMIT', use_selected_to_active=True, cage_extrusion=float(__import__('os').environ.get('CAGE', '.006')), max_ray_distance=.02, margin=6); print('N pintado', round(time.time() - t0), 's')
 b = nt.nodes['Principled BSDF']; nt.links.new(tx.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .85; b.inputs['Metallic'].default_value = 0; im.pack()
 bpy.data.objects.remove(hi); bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', use_selection=True, export_image_format='JPEG', export_jpeg_quality=92); print('N OK', round(time.time() - t0), 's')

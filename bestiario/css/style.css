@@ -1476,6 +1476,7 @@ body.watching #panel{display:none}
 #labKeys{top:79.6%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:.7vh 10px;max-width:440px;margin:0 auto;padding:0 12px;overflow:visible}
 .lkey{width:auto}.lkbtn{aspect-ratio:auto;height:6.7vh;padding:2px 4px;border-radius:14px}.lkbtn img{width:62%;display:block}.lkbtn b{font-size:clamp(17px,2.7vh,24px);right:9px;bottom:1px}.lkey small{margin-top:2px;font-size:clamp(10px,1.45vh,13px);line-height:1.1}
 .lkey .kinf{top:-5px;right:-5px;transform:scale(.82)}
+#labKeys.m7{grid-template-columns:repeat(4,minmax(0,1fr));gap:.7vh 8px}.m7 .lkey small{font-size:clamp(9px,1.25vh,12px)}
 .kpick{gap:10px}.kpit{width:min(132px,42%)}
 .labinfo .mdbox{max-height:90vh;overflow-y:auto}
 
@@ -1515,26 +1516,19 @@ body.watching #panel{display:none}
 .diabar3 small{font-size:12px;opacity:.9}
 .diabar.azul i{background:linear-gradient(#7cc8ff,#2f7de1)}.diabar.rojo i{background:linear-gradient(#ff8d7c,#e0322b)}.diabar.morado i{background:linear-gradient(#d59bff,#8a3fe0)}
 
-/* ---------- Foto y marco más grandes en todo el juego ---------- */
+/* ---------- Foto y marco grandes SOLO en el lobby y en la partida (el resto, a su tamaño normal) ---------- */
 .homeava{width:88px;height:88px;right:8px}
 #home .wallet{right:104px}
 .homemis.hmenu{top:calc(env(safe-area-inset-top) + 104px);right:18px}
 @media (min-aspect-ratio:3/4){#home .homeava{width:min(88px,11vh);height:min(88px,11vh)}#home .wallet{right:calc((100vw - var(--col)) / 2 + 18px + min(88px,11vh))}#home .homemis.hmenu{top:calc(env(safe-area-inset-top) + 14px + min(88px,11vh));right:calc((100vw - var(--col)) / 2 + 18px)}}
-.pfava{left:5%;top:20%;width:36%}
-.pfav{top:42%;height:39.5%}
-.cuprev-ava{width:124px;height:124px}
 .hava{width:52px;height:52px}
 #top .hava,#top .side .hava{width:56px;height:56px}
 #bossBar .hava{width:56px;height:56px}
-.rkava{width:52px;height:52px}
-.frfa{width:68px;height:68px}
-.vs-ava{width:min(42vw,180px);height:min(42vw,180px)}
 .cu3d{flex:none;height:min(230px,30vh);width:min(230px,70%);margin:0 auto 10px;border-width:4px;border-radius:16px}
 .cu3d .stage3d{position:absolute;inset:0}
 #home .wallet{top:calc(env(safe-area-inset-top) + 12px)}
 /* marcador en móvil: botones uno encima de otro para dejar sitio a la foto grande, el nombre y los puntos */
 @media (max-width:560px){#mid>div:last-child{flex-direction:column;align-items:center;gap:3px!important}#mid .mini{padding-top:2px;padding-bottom:2px}}
-@media (min-aspect-ratio:3/4){.vs-ava{width:min(21dvh,180px);height:min(21dvh,180px)}}
 /* marcos de las colecciones del laboratorio y de tríos nuevos (recortados con tools/marcos_nuevos.py) */
 .afr-m-k-olimpo>.ava{inset:24.8% 22.5% 17.4% 21.2%;border-radius:8%}.afr-m-k-olimpo .afr-im{background-image:url(../assets/marcos2/k-olimpo.webp?v=2)}
 .afr-m-k-vaquero>.ava{inset:23.7% 19.0% 15.6% 23.1%;border-radius:8%}.afr-m-k-vaquero .afr-im{background-image:url(../assets/marcos2/k-vaquero.webp?v=2)}

@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224b';
-import { DIA } from './diamante.js?v=20261224b';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224c';
+import { DIA } from './diamante.js?v=20261224c';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224c';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -818,11 +818,12 @@ const LLAVES = {
   dulce: { name: 'Llave de chuches', col: 'Colección de Chuches', color: '#ff5fb8', emo: ['galleta', 'Emoji Galleta'], marco: ['k-dulce', 'Marco de chuches'], skins: ['gloop:dulce', 'bolab:chocolate', 'dollix:helado', 'glop:dulce'] },
   navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', emo: ['regalo', 'Emoji Regalo'], marco: ['k-navidad', 'Marco navideño'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
+  musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', dev: true, emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque'] },   // SOLO desarrollo (dev: true), con llave provisional (tools/blender/musica_fx.py) hasta que el usuario pase la suya; faltan 2 skins
 };
 const SKIN_PRONTO = { 'umbra:caballero': 'Umbra Caballero', 'bolab:chocolate': 'Bolab Chocolate' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
 const keyLive = k => { const h = LLAVES[k].hasta; return !h || Date.now() < new Date(h + 'T23:59:59.999').getTime(); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
-const keyPub = k => (k !== 'dulce' || MODO_DULCE) && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // la de chuches espera al modo dulce
+const keyPub = k => !LLAVES[k].dev && (k !== 'dulce' || MODO_DULCE) && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // la de chuches espera al modo dulce
 const LAB_P = { skin: 10, emo: 15, marco: 15 }, LAB_COINS = [150, 250];   // % de cada skin, del emoji y del marco; el resto, monedas (más que en los sobres: 40-150)
 const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de esos 3 puntos se quitan a los personajes nuevos y 1 a las cartas
 // SKINS (aspectos): todas iguales, sin categorías. No cambian nada de la partida.
@@ -830,6 +831,9 @@ const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de es
 const MODO_DULCE = false;
 const SKINS = {
   // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
+  // colección musical: efectos propios (musica: true → discos y altavoz de Kairo; vinilo: true → vinilos en vez de cartas)
+  kairo: [{ id: 'productor', name: 'Kairo Productor musical', tex: 'glb:sk_kairo_musica', musica: true, fxc: '#c04aff', pose: 'assets/skins/kairo_productor_pose.webp', dulce: true }],
+  treason: [{ id: 'jeque', name: 'Treason Jeque musical', tex: 'glb:sk_treason_jeque', vinilo: true, fxc: '#ffc93c', pose: 'assets/skins/treason_jeque_pose.webp', dulce: true }],
   rix: [{ id: 'faraon', name: 'Rix Faraón', tex: 'glb:sk_rix_faraon', hueso: 'rix_ankh', colmillo: 'rix_piramide', fxc: '#ffc93c', pose: 'assets/skins/rix_faraon_pose.webp', dulce: true }],
   feiron: [{ id: 'kraken', name: 'Feirón Kraken', tex: 'glb:sk_feiron_kraken', agua: true, fxc: '#2aa7ff', pose: 'assets/skins/feiron_kraken_pose.webp', dulce: true }],
   kogi: [{ id: 'lunar', name: 'Kogi Lunar', tex: 'glb:sk_coggy_lunar', humo: true, losas: true, fxc: '#d9d6ff', pose: 'assets/skins/coggy_lunar_pose.webp', dulce: true }],
@@ -1335,7 +1339,7 @@ const cardLv = t => (COLLECTION[t] || {}).level || 0;
 const avatarOk = id => { if (trioOf(id) != null) return trioHas(trioOf(id), 3); const [t, v] = String(id || '').split(':'); if (String(v).startsWith('sk-')) return !!skinAva(t, v) && PROG.skins.includes(t + ':' + v.slice(3)); return !!CHARS[t] && (PROG.allPass || owns(t)) && (PROG.allPass ||!v || cardLv(t) >= (MLV[v] || 99)); };
 /* ---------- MARCOS ESPECIALES: valen con cualquier foto. Se consiguen con fragmentos, en las ligas y en el pase de temporada ---------- */
 const SFRAMES = { neon: ['Marco neón', 'frag'], selva: ['Marco selva', 'frag'], deporte: ['Marco deportivo', 'frag'], tigre: ['Marco tigre', 'frag'], mago: ['Marco mago', 'frag'], espacio: ['Marco espacial', 'frag'], madera: ['Marco de madera', 'frag'], hielo: ['Marco de hielo', 'frag'], lava: ['Marco de lava', 'frag'], arcoiris: ['Marco arcoíris', 'frag'], realeza: ['Marco real', 'frag'], slime: ['Marco de slime', 'frag'], caballero: ['Marco de caballero', 'frag'], dulce: ['Marco de caramelo', 'frag'], cadenas: ['Marco de cadenas', 'frag'], tecno: ['Marco tecno', 'frag'], estandarte: ['Marco estandarte', 'frag'],
-  ...Object.fromEntries(Object.values(LLAVES).map(L => [L.marco[0], [L.marco[1], 'llave']])),   // los de las colecciones del laboratorio (el de música, k-musica, ya está recortado para cuando salga su llave)
+  ...Object.fromEntries(Object.values(LLAVES).map(L => [L.marco[0], [L.marco[1], 'llave']])),   // los de las colecciones del laboratorio (el de música, de momento, solo en cuentas de desarrollo)
   'l-oro': ['Marco Liga Oro', 'liga'], 'l-diamante': ['Marco Liga Diamante', 'liga'], 'l-leyenda': ['Marco Leyenda', 'liga'], 'p-temp': ['Marco de temporada', 'pase'], 'p-elite': ['Marco Élite', 'pase'] };
 const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
 const isSF = id => String(id || '').startsWith('sp:');
@@ -2033,7 +2037,7 @@ function closeLab() { if (labBusy) return; sfx.click(); if (LAB) { LAB.stop(); L
 function renderLab() {
   $('#labCoins').textContent = PROG.coins;
   const left = k => keyN(k) - (labLoose === k ? 1 : 0);
-  $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keysLive().includes(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) && !keySwap(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small>${keySwap(k) && !labLoose ? `<button class="kswap o" data-s="${k}"${keyN(k) < 2 ? ' disabled' : ''}>2 → 1</button>` : ''}</div>`).join('');
+  $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keysLive().includes(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) && !keySwap(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small>${keySwap(k) && !labLoose ? `<button class="kswap o" data-s="${k}"${keyN(k) < 2 ? ' disabled' : ''}>2 → 1</button>` : ''}</div>`).join(''); $('#labKeys').classList.toggle('m7', $('#labKeys').children.length > 6);
   $('#labDev').innerHTML = isDevAcc() ? '<button class="btn gray" id="ldAdd">+1 llave</button><button class="btn gray" id="ldRes">Reiniciar</button>' : '';
   if (isDevAcc()) { $('#ldAdd').onclick = () => { for (const k of keysLive()) addKey(k); saveProg(); sfx.place(); renderLab(); }; $('#ldRes').onclick = () => { PROG.labGot = []; delete PROG.labGift; delete PROG.labSure; saveProg(); sfx.place(); lobbyWarn('Laboratorio reiniciado<small>Vuelven a poder tocar todas las skins y emojis de las colecciones (solo para probar). El regalo de bienvenida saldrá otra vez al volver al inicio.</small>'); }; }
   document.querySelectorAll('#labKeys [data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
@@ -4036,7 +4040,7 @@ function showEmoji(side, e) {
   host.querySelectorAll('.emob').forEach(x => x.remove());
   const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:58px;height:58px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
-const DEV_EMOS = ['regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
+const DEV_EMOS = ['nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
 const skinEmo = e => { const [p, t, id] = String(e).split(':'); return p === 'skin' && skinOf(t, id) ? t + '_' + id : null; };   // emoji de skin «skin:tipo:id»
 const isEmo = e => EMOJIS.includes(e) || DEV_EMOS.some(n => e === 'gift:' + n) || !!skinEmo(e);
 function sendEmoji(e) {
@@ -4499,7 +4503,7 @@ function drawProjectiles() {
     } else if (p.kind === 'orb' && fxReady('bola')) {
       const im = FXIMG.bola, d = tw * 1.05; fx.globalCompositeOperation = 'lighter'; fx.rotate(sim.t * 5); fx.drawImage(im, -d / 2, -d / 2, d, d * im.naturalHeight / im.naturalWidth);
     } else if (p.kind === 'disc' && fxReady('disco')) {   // disco sagrado de Kairo: pequeño, plano y girando
-      const d = tw * .92; fx.globalCompositeOperation = 'source-over'; fx.scale(1, .72); fx.rotate(sim.t * 14); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d);
+      const d = tw * .92; fx.globalCompositeOperation = 'source-over'; fx.scale(1, .72); fx.rotate(sim.t * 14); fx.drawImage(kairoDisco(p.du), -d / 2, -d / 2, d, d);
     } else if (p.kind === 'cube') {
       glow(r * 2.6, 'rgba(120,200,255,.6)'); fx.rotate(sim.t * 5); fx.fillStyle = 'rgba(170,225,255,.92)'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
       fx.beginPath(); fx.rect(-r, -r, r * 2, r * 2); fx.fill(); fx.stroke(); fx.strokeStyle = 'rgba(255,255,255,.7)'; fx.beginPath(); fx.moveTo(-r * .5, -r * .5); fx.lineTo(r * .3, -r * .5); fx.stroke();
@@ -4548,7 +4552,8 @@ function drawSummons(time) {
 }
 // imágenes de efectos (rayo y bola láser de Ogul)
 const FXIMG = {};
-for (const n of ['laser', 'bola', 'explo', 'fuego', 'disco', 'aura', 'destello']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
+for (const n of ['laser', 'bola', 'explo', 'fuego', 'disco', 'disco_musica', 'aura', 'destello']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
+const kairoDisco = u => (unitSkin(u) || {}).musica && fxReady('disco_musica') ? FXIMG.disco_musica : FXIMG.disco;
 const fxReady = n => FXIMG[n] && FXIMG[n].complete && FXIMG[n].naturalWidth > 0;
 function drawBeams(dt) {
   for (const b of sim.beams) {
@@ -5367,7 +5372,7 @@ function attack(u, t) {
     if (!u.alive) return;
     if (u.type === 'sombraT') { return schedule(.15, () => { if (!u.alive) return; sfx.shoot(); umbraBolt(u, t, .18, () => { if (t.alive) damage(t, u.atk, u); burstAt(t.gx, t.gy, .5, '#6a5cff', 6, { glow: true, spd: 1.2 }); }); }); }   // sale con el empujón de la animación de lanzar
     if (u.type === 'istian') return istBall(u, t, u.atk, false);   // el Istian gris lanza su balón a 2 casillas
-    const P = PROJ[u.type] || { color: u.def.proj, size: .09, arc: .3 };
+    let P = PROJ[u.type] || { color: u.def.proj, size: .09, arc: .3 }; if ((unitSkin(u) || {}).musica) P = { ...P, color: '#c04aff', du: u };
     if (P.kind === 'ball') { sfx.boom(); burstAt(u.gx, u.gy, .6, '#c8c8d8', 6, { spd: .8, up: .8, g: 0, life: .5 }); } else sfx.shoot();
     shoot(u, t, { ...P, onHit: () => { if (t.alive) charge(u); damage(t, u.atk, u); if (P.kind) burstAt(t.gx, t.gy, .5, P.color, 6, { glow: true, spd: 1.2 }); if (P.back && u.alive) shoot(t, u, { ...P, onHit() { } }); } });
     if (skinId(u) === 'justiciera') {   // Pomona Justiciera: lanza su manzana de caramelo y salpica
@@ -5591,7 +5596,7 @@ function doSuper(u, t, cp = null) {
   }
 }
 // círculo sagrado que cubre 2×2 casillas, centrado en la esquina (cx, cy); a los 0,3 s sale el puño (modelo 3D) y golpea a los que sigan dentro
-setTimeout(() => { try { createProp('kairo_puno', 1); createProp('joki_mini', 1); } catch (e) { } }, 3000);   // precarga el puño (si no, el primer súper sale tarde o sin puño)
+setTimeout(() => { try { createProp('kairo_puno', 1); createProp('joki_mini', 1); if (keysLive().includes('musica')) { createProp('kairo_altavoz', 1); for (const n of ['fx_vinilo_negra', 'fx_vinilo_roja', 'fx_vinilo_oro', 'fx_nota']) createFx(n); } } catch (e) { } }, 3000);   // precarga el puño (si no, el primer súper sale tarde o sin puño)
 let _auraTex = null;
 // UMBRA: sombras (clones grises) que salen al empezar cada ronda, una por cada ronda que lleva en la partida
 function umbraShadows(u) {
@@ -7287,7 +7292,8 @@ function jokiMinis(u, L, A) {
 /* TREASON (mago de las cartas, «Los juegos»). Básico «Baraja»: 3 cartas en abanico, rojas (menos daño y curan al aliado con menos vida) y negras (más daño) por turnos.
    Súper «Mano ganadora»: cartas doradas en 8 direcciones, alcance infinito, sin atravesar: ×2 de daño al rival o ×2 de cura al aliado que toquen. ★3: dos manos. Sin pasiva. */
 const TR_NEGRA = 1.2, TR_ROJA = .8, TR_CURA = .54;
-function treasonCard(n, a, b, dur, size = .42) {   // carta girando de a a b [x, y]; al llegar se deshace en brillos
+function treasonCard(n, a, b, dur, size = .42, vin = false) {   // carta girando de a a b [x, y]; al llegar se deshace en brillos
+  if (vin) return treasonVinyl(n, a, b, dur, size);
   const ry = Math.atan2(b[0] - a[0], a[1] - b[1]) + Math.PI, col = { roja: '#ff5a6a', negra: '#8f8bb8', oro: '#ffd86b' }[n]; let tr = 0;
   fx3('fx_treason_' + n, { solid: true, dur: dur + .1, tick(p, m, k, dt) {
     const q = Math.min(1, p.t / dur), x = a[0] + (b[0] - a[0]) * q, y = a[1] + (b[1] - a[1]) * q;
@@ -7295,9 +7301,18 @@ function treasonCard(n, a, b, dur, size = .42) {   // carta girando de a a b [x,
     if (q < 1) for (tr += dt; tr > .03; tr -= .03) burstAt(x, y, .5, col, 1, { glow: true, spd: .15, up: .15, life: .28, size: n === 'oro' ? .09 : .06, g: 0 });
   } });
 }
+function treasonVinyl(n, a, b, dur, size) {   // jeque: vinilos que vuelan planos girando y sueltan notas (negro = daño, rojo = cura, oro = súper)
+  const col = { roja: '#ff5a8a', negra: '#b48aff', oro: '#ffd86b' }[n]; let tr = 0;
+  fx3('fx_vinilo_' + n, { solid: true, dur: dur + .1, tick(p, m, k, dt) {
+    const q = Math.min(1, p.t / dur), x = a[0] + (b[0] - a[0]) * q, y = a[1] + (b[1] - a[1]) * q;
+    m.position.copy(W3(x, y, .5 + .1 * Math.sin(q * Math.PI))); m.rotation.set(-Math.PI / 2 + .5, 0, -p.t * 24, 'XYZ'); m.scale.setScalar(size * 1.05 * Math.min(1, .5 + p.t * 8)); m.material.opacity = clamp((dur + .1 - p.t) / .1, 0, 1);
+    if (q < 1) for (tr += dt; tr > .03; tr -= .03) burstAt(x, y, .5, col, 1, { glow: true, spd: .15, up: .15, life: .28, size: n === 'oro' ? .09 : .06, g: 0 });
+  } });
+  schedule(dur, () => { for (let i = 0; i < (n === 'oro' ? 2 : 1); i++) fxNota(b[0], b[1], .6, n === 'oro' ? '#ffc93c' : col, i + (b[0] * 3 | 0), { size: .17, dur: .7, up: .7, spd: .35 }); });
+}
 function treasonHeal(u, v, n) { const h = Math.min(v.maxHp - v.hp, Math.round(n)); if (h <= 0) return; v.hp += h; floatText(v, '+' + h, 'heal'); burstAt(v.gx, v.gy, .5, '#9dffb0', 8, { glow: true, spd: .8, up: 2, g: -2 }); }
 function treasonFan(u, t) {
-  const n = u.trN || 0; u.trN = n + 1;
+  const n = u.trN || 0, vin = (unitSkin(u) || {}).vinilo; u.trN = n + 1;
   schedule(.22, () => {
     if (!u.alive || !t.alive) return; const s = cellOf(u), q = cellOf(t), A0 = [s.c + .5, s.r + .5], dc0 = q.c - s.c, dr0 = q.r - s.r, vert = Math.abs(dr0) >= Math.abs(dc0), d = Math.sign(vert ? dr0 : dc0) || fwd(u);
     sfx.whoosh ? sfx.whoosh() : sfx.shoot(); let first = true;
@@ -7305,7 +7320,7 @@ function treasonFan(u, t) {
       const roja = (n + (sd ? 1 : 0)) % 2 === 1, foes = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)); let hit = null, step = 3;
       for (let i = 1; i <= 3 && !hit; i++) { const c = vert ? s.c + sd : s.c + d * i, r = vert ? s.r + d * i : s.r + sd; hit = foes.find(v => { const p = cellOf(v); return p.c === c && p.r === r; }) || null; if (hit) step = i; }
       const B = hit ? [hit.gx, hit.gy] : vert ? [A0[0] + sd * 1.1, A0[1] + d * 3] : [A0[0] + d * 3, A0[1] + sd * 1.1], fly = .08 + step * .055;
-      treasonCard(roja ? 'roja' : 'negra', A0, B, fly);
+      treasonCard(roja ? 'roja' : 'negra', A0, B, fly, .42, vin);
       if (hit) schedule(fly, () => {
         if (!hit.alive) return; damage(hit, basicDmg(u) * (roja ? TR_ROJA : TR_NEGRA), u); sfx.hit(); burstAt(hit.gx, hit.gy, .5, roja ? '#ff5a6a' : '#8f8bb8', 8, { glow: true, spd: 1.5, up: .8 });
         if (roja) { const w = units.filter(v => v.alive && v.team === u.team && !v.summon && !v.ingr && v.hp < v.maxHp).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp || a.seq - b.seq)[0]; if (w) treasonHeal(u, w, basicDmg(u) * TR_CURA); }
@@ -7315,13 +7330,14 @@ function treasonFan(u, t) {
   });
 }
 function treasonGold(u, L, A) {
+  const vin = (unitSkin(u) || {}).vinilo;
   const hand = k => schedule(.3 + k * .4, () => {
     if (!u.alive) return; const s = cellOf(u), A0 = [s.c + .5, s.r + .5]; sfx.super(); vfx({ kind: 'flash', gx: A0[0], gy: A0[1], r: 1.1, color: '255,216,107', dur: .35 });
     for (const [dc, dr] of [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]]) {
       let i = 1, w = null; const fly = () => units.filter(v => v !== u && v.alive && !v.summon && !(v.diveT > 0 || v.moltT > 0));
       const all = fly(); for (; ; i++) { const c = s.c + dc * i, r = s.r + dr * i; if (c < 0 || c >= COLS || r < 0 || r >= ROWS) break; w = all.find(v => { const p = cellOf(v); return p.c === c && p.r === r; }); if (w) break; }
       const B = w ? [w.gx, w.gy] : [A0[0] + dc * (i - .4), A0[1] + dr * (i - .4)], dur = .1 + i * .05;
-      treasonCard('oro', A0, B, dur, .52); if (!w) continue;
+      treasonCard('oro', A0, B, dur, .52, vin); if (!w) continue;
       schedule(dur, () => {
         if (!w.alive) return; burstAt(w.gx, w.gy, .5, '#ffd86b', 12, { glow: true, spd: 1.8, up: 1.2 }); dia(u, 'treason');
         if (w.team === u.team) treasonHeal(u, w, A * TR_CURA * 2); else { damage(w, A * TR_NEGRA * 2, u, 'big'); sfx.hit(); shake = Math.max(shake, 4); }
@@ -7587,7 +7603,13 @@ function rixFangs(u, R) {
       if (t >= 1.2) { p.done = true; dropMesh(p); }
     } });
 }
+// nota musical que sube flotando (solo adorno: no usa el azar del combate)
+function fxNota(x, y, h, col, i = 0, o = {}) {
+  const a = i * 2.4, dur = o.dur || .9, sp = o.spd ?? .55, sz = o.size || .2;
+  fx3('fx_nota', { solid: true, dur, tick(p, m, k) { m.position.copy(W3(x + Math.cos(a) * sp * k, y + Math.sin(a) * sp * k * .6, h + (o.up ?? .9) * k)); m.rotation.set(-.35, 0, Math.sin(p.t * 7 + i) * .3); m.scale.setScalar(sz * Math.min(1, k * 7)); m.material.color.set(col); m.material.opacity = Math.min(1, (1 - k) * 3); } });
+}
 function kairoAura(u, dur) {
+  if ((unitSkin(u) || {}).musica) { for (let i = 0; i < 6; i++) schedule(i * .16, () => u.alive && fxNota(u.gx, u.gy, .5, ['#c04aff', '#ff5cf0', '#ffe05a'][i % 3], i)); return musicAura(u, dur); }
   if (!_auraTex) { _auraTex = new THREE.TextureLoader().load('assets/fx/aura.webp'); _auraTex.colorSpace = THREE.SRGBColorSpace; }
   const mat = new THREE.SpriteMaterial({ map: _auraTex, transparent: true, depthWrite: false, opacity: 0 });   // mezcla normal: se ve también sobre suelos claros
   const sp = new THREE.Sprite(mat); sp.userData.dispose = () => mat.dispose(); B3.scene.add(sp);
@@ -7601,18 +7623,30 @@ function kairoAura(u, dur) {
       if (p.tt >= dur || !u.alive) { p.done = true; dropMesh(p); }
     } });
 }
+let _auraMus = null;
+function musicAura(u, dur) {   // el aura de Kairo productor: morada y latiendo al ritmo
+  if (!_auraMus) { _auraMus = new THREE.TextureLoader().load('assets/fx/aura_musica.webp'); _auraMus.colorSpace = THREE.SRGBColorSpace; }
+  const mat = new THREE.SpriteMaterial({ map: _auraMus, transparent: true, depthWrite: false, opacity: 0 }), sp = new THREE.Sprite(mat); sp.userData.dispose = () => mat.dispose(); B3.scene.add(sp);
+  sim.proj.push({ free: true, kind: 'aura', mesh: sp, color: '#c04aff', size: .05, x: u.gx, y: u.gy, h: .6, tt: 0,
+    upd(p, dt) {
+      p.tt += dt; const k = p.tt / dur, r = u.rig.root.position; p.x = u.gx; p.y = u.gy;
+      const w = 1.45 * (u.rig.root.scale.x || 1) * (1 + .12 * Math.pow(1 - (p.tt % .3) / .3, 2)); sp.scale.set(w, w * 1.5, 1); sp.position.set(r.x, r.y + w * .62, r.z - .35);
+      mat.opacity = Math.min(1, k * 6, (1 - k) * 5) * .95; if (p.tt >= dur || !u.alive) { p.done = true; dropMesh(p); }
+    } });
+}
 function templeFist(u, cx, cy, dmg, stun) {
   // la base del modelo mide 1,02 de ancho: así el círculo ocupa justo 2 casillas
-  const g = createProp('kairo_puno', 2 / 1.02, false); g.position.set(cx - 2.5, .01, 4 - cy); g.scale.set(1, .02, 1); B3.scene.add(g);
-  fxs.push({ gx: cx, gy: cy, r: 1.1, color: '#ffd24a', t: 0, dur: .35 }); vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.4, color: '255,200,70', dur: .35 });
-  sim.proj.push({ free: true, kind: 'fist', mesh: g, color: '#ffd24a', size: .08, x: cx, y: cy, h: .15, tt: 0, hit: false,
+  const mus = (unitSkin(u) || {}).musica, C1 = mus ? '#c04aff' : '#ffd24a', C2 = mus ? '#ff5cf0' : '#ff7a2a';   // Kairo productor: sale un altavoz gigante que revienta de graves
+  const g = createProp(mus ? 'kairo_altavoz' : 'kairo_puno', 2 / 1.02, false); g.position.set(cx - 2.5, .01, 4 - cy); g.scale.set(1, .02, 1); B3.scene.add(g);
+  fxs.push({ gx: cx, gy: cy, r: 1.1, color: C1, t: 0, dur: .35 }); vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.4, color: mus ? '190,80,255' : '255,200,70', dur: .35 });
+  sim.proj.push({ free: true, kind: 'fist', mesh: g, color: C1, size: .08, x: cx, y: cy, h: .15, tt: 0, hit: false,
     upd(p, dt) {
       p.tt += dt; const t = p.tt;
       const up = t < .3 ? .02 : t < .42 ? .02 + .98 * (1 - Math.pow(1 - (t - .3) / .12, 3)) : 1, out = t > .8 ? Math.max(.001, 1 - (t - .8) / .25) : 1;
-      if (p.mesh) p.mesh.scale.set(out, up * out * .8, out);
+      const bum = mus && t > .42 && t < .9 ? 1 + .09 * Math.pow(1 - ((t - .42) % .16) / .16, 2) : 1; if (p.mesh) p.mesh.scale.set(out * bum, up * out * .8 * bum, out * bum);
       if (!p.hit && t >= .3) {
-        p.hit = true; sfx.boom(); shake = Math.max(shake, 8);
-        vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.8, color: '255,210,80', dur: .45 }); burstAt(cx, cy, .3, '#ffd24a', 26, { spd: 3.5, up: 3, glow: true }); burstAt(cx, cy, .3, '#ff7a2a', 14, { spd: 2.5, up: 2.4, glow: true });
+        p.hit = true; if (mus) { for (let i = 0; i < 8; i++) fxNota(cx, cy, .5, ['#c04aff', '#ff5cf0', '#ffe05a'][i % 3], i, { spd: 1.3, size: .24 }); for (const q of [0, .16, .32]) schedule(q, () => fxs.push({ gx: cx, gy: cy, r: 1.5, color: q === .16 ? C2 : C1, t: 0, dur: .4 })); } sfx.boom(); shake = Math.max(shake, 8);
+        vfx({ kind: 'flash', gx: cx, gy: cy, r: 1.8, color: mus ? '200,90,255' : '255,210,80', dur: .45 }); burstAt(cx, cy, .3, C1, 26, { spd: 3.5, up: 3, glow: true }); burstAt(cx, cy, .3, C2, 14, { spd: 2.5, up: 2.4, glow: true });
         if (enemiesOf(u).filter(e => Math.abs(e.gx - cx) < 1 && Math.abs(e.gy - cy) < 1).length >= 3) dia(u, 'kairo');
         for (const e of enemiesOf(u)) if (Math.abs(e.gx - cx) < 1 && Math.abs(e.gy - cy) < 1) {
           damage(e, dmg, u, 'big');
@@ -7633,7 +7667,7 @@ function kairoOrbs(dt) {
       if (Math.max(Math.abs(e.c - u.c), Math.abs(e.r - u.r)) !== 1) continue;
       const th = Math.atan2(e.gy - u.gy, e.gx - u.gx);
       for (let i = 0; i < 3; i++) { const o = i * Math.PI * 2 / 3, d0 = wrapA(a0 + o - th), d1 = wrapA(a1 + o - th);
-        if (d0 < 0 && d1 >= 0) { damage(e, u.atk * 15 / 65, u); burstAt(e.gx, e.gy, .45, '#ffc23a', 5, { glow: true, spd: 1.4 }); } }
+        if (d0 < 0 && d1 >= 0) { damage(e, u.atk * 15 / 65, u); burstAt(e.gx, e.gy, .45, (unitSkin(u) || {}).musica ? '#d06aff' : '#ffc23a', 5, { glow: true, spd: 1.4 }); } }
     }
   }
 }
@@ -7644,7 +7678,7 @@ function drawOrbs() {
     if (u.type !== 'kairo' || u.level < 3 || !u.alive || G.state !== 'fight') continue;
     const [x, y] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy), d = tw * .92;
     for (let i = 0; i < 3; i++) { const a = (u.orb || 0) + i * Math.PI * 2 / 3, px = x + Math.cos(a) * tw, py = y + Math.sin(a) * tw * .55 - tw * .12;
-      fx.save(); fx.translate(px, py); fx.scale(1, .72); fx.rotate(sim.t * 20); fx.drawImage(FXIMG.disco, -d / 2, -d / 2, d, d); fx.restore(); }
+      fx.save(); fx.translate(px, py); fx.scale(1, .72); fx.rotate(sim.t * 20); fx.drawImage(kairoDisco(u), -d / 2, -d / 2, d, d); fx.restore(); }
   }
   fx.restore();
 }

@@ -52,7 +52,7 @@
 - `../entregables/maestrias/Maestrias_diamante_definitivas.md` — título y misión de diamante de cada personaje (los que están en el juego)
 - `../entregables/joki/` — Joki repintado (gris roto y dientes blancos): modelo y foto
 - `../tools/prueba_online.js` — partida de clasificatoria real entre dos navegadores (casos: corte, servidor, pierde, lento, error)
-- `../entregables/coleccion_musica/` — emoji de nota musical para la futura colección de música (guardado, sin usar)
+- `../entregables/coleccion_musica/` — emoji de nota y modelos reducidos de las skins de música (Kairo productor y Treason jeque), con vistas
 - `../entregables/gabriel/` — modelo reducido (60.000 caras) y vistas de Gabriel, 2.º de Juguetes rotos (ya en el juego)
 - `../entregables/originales_marcos/` — láminas originales de marcos y fondos (llaves, tríos, música); se recortan con `tools/marcos_nuevos.py`
 - `../entregables/carl/` — modelo reducido (60.000 caras) y vistas de Carl, 3.º de Los juegos (sin montar aún)

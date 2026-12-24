@@ -1075,6 +1075,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
   const ICE_EYES = skinFile === 'sk_jaspe';   // Jaspe navideño: en furia los ojos brillan azul hielo, no morado
   // las skins miden lo mismo que el personaje original: aquí las que por su forma saldrían más grandes (Crowan original llega arriba con la espada)
   let cfg; const ALTO = { sk_cromwan_trueno: .76 }[skinFile] || 1; cfg = ALTO === 1 ? SKIN[type] : { ...SKIN[type], h: SKIN[type].h * ALTO };
+  if (skinFile === 'sk_kairo_musica') cfg = { ...cfg, open: { file: 'sk_kairo_musica_ojos' } };   // sus ojos abiertos (tools/ojos_kairo_musica.py)
   const root = new THREE.Group(), all = new THREE.Group(); root.add(all);
   const mats = [], acts = {}, tintC = new THREE.Color(1, 1, 1); let mixer = null, plant = null, tongue = null, alt = null;
   const rig = {

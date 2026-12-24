@@ -33,9 +33,12 @@ T = {
  'loto': (lambda: escena('loto'), [('kairo', 300, 130, 505), ('bushi', 330, 385, 505), ('nelu', 370, 256, 500)]),
  'piedra': (lambda: adornos(grad((120, 116, 128), (168, 162, 165)), (255, 236, 160, 255)), [('rogue', 320, 130, 505), ('pomona', 310, 385, 505), ('cromwan', 390, 256, 525)]),
  'selva': (lambda: adornos(grad((70, 140, 62), (135, 200, 105)), (50, 110, 45, 255), True), [('sevora', 310, 128, 505), ('bolab', 280, 390, 510), ('mauna', 350, 256, 500)]),
+ 'visitantes': (lambda: escena('visitantes'), [('gloop', 320, 125, 505), ('eiv', 330, 390, 500), ('sise', 350, 256, 520)]),
  'sindescanso': (lambda: adornos(grad((24, 72, 72), (46, 122, 112)), (150, 255, 225, 90)), [('osko', 330, 130, 505), ('jess', 320, 385, 505), ('artur', 380, 256, 520)]),
 }
+import sys
 for key, (fondo, gente) in T.items():
+    if sys.argv[1:] and key not in sys.argv[1:]: continue   # solo los que se pidan
     o = fondo()
     for p in gente: put(o, *p)
     o.convert('RGB').resize((256, 256), Image.LANCZOS).save(A + f'ava/trio_{key}.webp', quality=92)
