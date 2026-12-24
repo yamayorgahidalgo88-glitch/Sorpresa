@@ -17,6 +17,8 @@
 - Maestría especial de DIAMANTE AZUL por personaje (idea del usuario, sin hacer): una misión larga propia da un segundo título. Propuestas dadas el 2026-12-23, esperando su visto bueno: Wyrex, invocar 250 renos → «Papá Noel de ultratumba»; Bolab, empujar a 300 rivales con el placaje → «Paso, que mancho»; Orión, paralizar a 200 rivales con el dardo → «Quieto ahí». Lista completa entregada (entregables/maestrias): falta que elija una por personaje.
 - Laboratorio: que una colección completa no sirva para farmear monedas (ideas dadas el 2026-12-23, esperando que elija).
 - Laboratorio: faltan los modelos de Umbra Caballero y Bolab Chocolate (los pasará el usuario).
+- Colección de Superhéroes (`LLAVES.heroes`, `dev:true`): hecha Paira Superhéroe («Pyra» = Paira). El usuario pasará otras 3 (E.I.V., Mauna y una sin decidir); al tener las 4, quitar `dev`. Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js. Rig: paira_heroe_rig.py.
+- Música: la próxima skin segura es de Bushi (sale como «Próximamente»); la 4.ª sin decidir.
 - Colección de música: montada SOLO para desarrolladores (`LLAVES.musica`, `dev:true`): Kairo productor y Treason jeque, emoji y marco. Faltan: llave definitiva del usuario (la de ahora es provisional, `llave_musica.glb`), otras skins y quitar `dev` cuando diga que se publica.
 - **Los celestiales:** Egis hecho (23-12). Faltan los otros 2 personajes y la maestría de trío.
 - **Los Reyes del Casino (antes «Los juegos»):** trío, historia y maestrías HECHOS (24-12). Falta que el usuario confirme nombres: trío, maestría de trío «Todo al rojo» y diamante de Carl «Seis de seis».

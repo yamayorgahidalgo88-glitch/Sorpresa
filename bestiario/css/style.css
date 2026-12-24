@@ -1541,6 +1541,7 @@ body.watching #panel{display:none}
 .afr-tjuegos>.ava{inset:21.4% 19.8% 23.8% 17.8%;border-radius:8%}.afr-tjuegos .afr-im{background-image:url(../assets/marcos/trio_juegos.webp?v=2)}.afr-tjuegos .afr-eng{display:none}
 .afr-tjuguetes>.ava{inset:24.9% 21.0% 19.1% 19.8%;border-radius:8%}.afr-tjuguetes .afr-im{background-image:url(../assets/marcos/trio_juguetes.webp?v=2)}.afr-tjuguetes .afr-eng{display:none}
 .afr-m-k-musica>.ava{inset:22.5% 17.3% 16.2% 16.6%;border-radius:8%}.afr-m-k-musica .afr-im{background-image:url(../assets/marcos2/k-musica.webp?v=2)}
+.afr-m-k-heroes>.ava{inset:21% 17.6% 14.6% 17.6%;border-radius:8%}.afr-m-k-heroes .afr-im{background-image:url(../assets/marcos2/k-heroes.webp)}
 .rw-marco{width:min(58vw,240px);aspect-ratio:1}
 /* pase: pequeño, justo debajo del botón de menú (☰) y con su mismo ancho */
 .homemis.hpass{top:calc(env(safe-area-inset-top) + 160px);right:18px;width:52px}

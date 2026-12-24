@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224i';
-import { DIA } from './diamante.js?v=20261224i';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224i';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224i';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224j';
+import { DIA } from './diamante.js?v=20261224j';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224j';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224j';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -894,9 +894,10 @@ const LLAVES = {
   dulce: { name: 'Llave de chuches', col: 'Colección de Chuches', color: '#ff5fb8', emo: ['galleta', 'Emoji Galleta'], marco: ['k-dulce', 'Marco de chuches'], skins: ['gloop:dulce', 'bolab:chocolate', 'dollix:helado', 'glop:dulce'] },
   navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', emo: ['regalo', 'Emoji Regalo'], marco: ['k-navidad', 'Marco navideño'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
-  musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', dev: true, emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque'] },   // SOLO desarrollo (dev: true), con llave provisional (tools/blender/musica_fx.py) hasta que el usuario pase la suya; faltan 2 skins
+  musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', dev: true, emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'bushi:musical'] },   // SOLO desarrollo (dev: true), con llave provisional (tools/blender/musica_fx.py) hasta que el usuario pase la suya; faltan 2 skins (una es de Bushi)
+  heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', dev: true, emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'eiv:heroe', 'mauna:heroe'] },   // SOLO desarrollo hasta tener las 4 skins (faltan E.I.V., Mauna y otra). Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
 };
-const SKIN_PRONTO = { 'umbra:caballero': 'Umbra Caballero', 'bolab:chocolate': 'Bolab Chocolate' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
+const SKIN_PRONTO = { 'umbra:caballero': 'Umbra Caballero', 'bolab:chocolate': 'Bolab Chocolate', 'eiv:heroe': 'E.I.V. Superhéroe', 'mauna:heroe': 'Mauna Superhéroe', 'bushi:musical': 'Bushi musical' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
 const keyLive = k => { const h = LLAVES[k].hasta; return !h || Date.now() < new Date(h + 'T23:59:59.999').getTime(); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
 const keyPub = k => !LLAVES[k].dev && (k !== 'dulce' || MODO_DULCE) && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // la de chuches espera al modo dulce
@@ -907,6 +908,8 @@ const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de es
 const MODO_DULCE = false;
 const SKINS = {
   // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
+  // superhéroes: comic: true → golpes con estallido de cómic (vfx 'comic')
+  paira: [{ id: 'heroe', name: 'Paira Superhéroe', tex: 'glb:sk_paira_heroe', comic: true, fxc: '#8a3cff', pose: 'assets/skins/paira_heroe_pose.webp', dulce: true }],
   // colección musical: efectos propios (musica: true → discos y altavoz de Kairo; vinilo: true → vinilos en vez de cartas)
   kairo: [{ id: 'productor', name: 'Kairo Productor musical', tex: 'glb:sk_kairo_musica', musica: true, fxc: '#c04aff', pose: 'assets/skins/kairo_productor_pose.webp', dulce: true }],
   treason: [{ id: 'jeque', name: 'Treason Jeque musical', tex: 'glb:sk_treason_jeque', vinilo: true, fxc: '#ffc93c', pose: 'assets/skins/treason_jeque_pose.webp', dulce: true }],
@@ -1426,7 +1429,7 @@ const avatarOk = id => { if (trioOf(id) != null) return trioHas(trioOf(id), 3); 
 const SFRAMES = { neon: ['Marco neón', 'frag'], selva: ['Marco selva', 'frag'], deporte: ['Marco deportivo', 'frag'], tigre: ['Marco tigre', 'frag'], mago: ['Marco mago', 'frag'], espacio: ['Marco espacial', 'frag'], madera: ['Marco de madera', 'frag'], hielo: ['Marco de hielo', 'frag'], lava: ['Marco de lava', 'frag'], arcoiris: ['Marco arcoíris', 'frag'], realeza: ['Marco real', 'frag'], slime: ['Marco de slime', 'frag'], caballero: ['Marco de caballero', 'frag'], dulce: ['Marco de caramelo', 'frag'], cadenas: ['Marco de cadenas', 'frag'], tecno: ['Marco tecno', 'frag'], estandarte: ['Marco estandarte', 'frag'],
   ...Object.fromEntries(Object.values(LLAVES).map(L => [L.marco[0], [L.marco[1], 'llave']])),   // los de las colecciones del laboratorio (el de música, de momento, solo en cuentas de desarrollo)
   'l-oro': ['Marco Liga Oro', 'liga'], 'l-diamante': ['Marco Liga Diamante', 'liga'], 'l-leyenda': ['Marco Leyenda', 'liga'], 'p-temp': ['Marco de temporada', 'pase'], 'p-elite': ['Marco Élite', 'pase'] };
-const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
+const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica", "k-heroes"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
 const isSF = id => String(id || '').startsWith('sp:');
 const sfOwned = k => !!SFRAMES[k] && ((PROG.sframes || []).includes(k) || (isDevAcc() && !PROG.devNormal));
 const giveSF = k => { PROG.sframes = [...new Set([...(PROG.sframes || []), k])]; };
@@ -4137,7 +4140,7 @@ function showEmoji(side, e) {
   host.querySelectorAll('.emob').forEach(x => x.remove());
   const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:58px;height:58px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
-const DEV_EMOS = ['nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
+const DEV_EMOS = ['antifaz', 'nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
 const skinEmo = e => { const [p, t, id] = String(e).split(':'); return p === 'skin' && skinOf(t, id) ? t + '_' + id : null; };   // emoji de skin «skin:tipo:id»
 const isEmo = e => EMOJIS.includes(e) || DEV_EMOS.some(n => e === 'gift:' + n) || !!skinEmo(e);
 function sendEmoji(e) {
@@ -4803,6 +4806,11 @@ function drawVfx(dt, time) {
       const R = tw * .55, fade = 1 - k, sweep = Math.min(1, k / .45) * 2.4;
       fx.translate(mx, my); fx.rotate(a0 - Math.PI / 2); if (e.flip) fx.scale(-1, 1);
       for (const [w, a] of [[.2, .35], [.1, .8], [.035, 1]]) { fx.strokeStyle = w < .05 ? `rgba(240,255,245,${fade})` : C(a * fade); fx.lineWidth = tw * w; fx.beginPath(); fx.arc(0, 0, R, -1.9 + sweep - 1.1, -1.9 + sweep); fx.stroke(); }
+    } else if (e.kind === 'comic') {   // estallido de cómic con su onomatopeya (Paira Superhéroe)
+      const [x1, y1] = gridToScreen(e.tgt.gx, e.tgt.gy), t1 = tileW(e.tgt.gy), s = (k < .25 ? .35 + k / .25 * .8 : 1.15 - Math.min(1, (k - .25) * 4) * .15) * (e.big || 1), R = t1 * .46 * s;
+      fx.globalCompositeOperation = 'source-over'; fx.globalAlpha = k > .7 ? (1 - k) / .3 : 1; fx.translate(x1 + [.62, -.62, .5][e.n] * t1, y1 - t1 * .75); fx.rotate([-.14, .14, -.06][e.n]); fx.lineJoin = 'round';
+      for (const [q, c, l] of [[1, '#8a3cff', 1], [.8, '#ffe03a', 0]]) { fx.beginPath(); for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10 + .15, h = R * q * (i % 2 ? .7 : 1 + .12 * Math.sin(i * 2.4)); fx.lineTo(Math.cos(a) * h * 1.2, Math.sin(a) * h); } fx.closePath(); if (l) { fx.strokeStyle = '#17142a'; fx.lineWidth = R * .16; fx.stroke(); } fx.fillStyle = c; fx.fill(); }
+      fx.font = `${Math.round(R * .62)}px "Lilita One",sans-serif`; fx.textAlign = 'center'; fx.textBaseline = 'middle'; fx.strokeStyle = '#17142a'; fx.lineWidth = R * .16; fx.strokeText(['¡ZAS!', '¡PUM!', '¡BUM!'][e.n], 0, 0); fx.fillStyle = '#fff'; fx.fillText(['¡ZAS!', '¡PUM!', '¡BUM!'][e.n], 0, 0);
     } else if (e.kind === 'vine') {
       const tg = e.tgt, ext = k < .42 ? 1 - Math.pow(1 - k / .42, 3) : k < .58 ? 1 : 1 - (k - .58) / .42;
       const [x1, y1] = gridToScreen(tg.gx, tg.gy), t1 = tileW(tg.gy), sx = x, sy = y - tw * .5, ex = sx + (x1 - sx) * ext, ey = sy + (y1 - t1 * .5 - sy) * ext;
@@ -5427,7 +5435,7 @@ function tigerHoop(u, t, L, P) {
 }
 // ---------- Paira ----------
 function batSwing(u, t) {
-  const side = u.batSide = -(u.batSide || -1);   // alterna una esquina y la otra
+  const cm = (unitSkin(u) || {}).comic, side = u.batSide = -(u.batSide || -1);   // alterna una esquina y la otra
   const fc = Math.sign(t.c - u.c), fr = Math.sign(t.r - u.r) || (fc ? 0 : fwd(u));
   const front = { c: u.c + fc, r: u.r + fr };
   // las dos casillas junto a la de enfrente que también tocan a Paira; ordenadas izquierda / derecha
@@ -5438,9 +5446,9 @@ function batSwing(u, t) {
   u.faceT = t; u.rig.play(side > 0 ? 'attack' : 'attack2'); u.lunge = .3; u.lungeAmp = .12; sfx.slash();
   schedule(.14, () => {
     if (!u.alive) return;
-    if (corner) vfx({ kind: 'slash', u, tgt: { gx: (front.c + corner.c) / 2 + .5, gy: (front.r + corner.r) / 2 + .5 }, color: '255,120,90', dur: .2, flip: side > 0 ? 0 : 1 });
+    if (corner) vfx({ kind: 'slash', u, tgt: { gx: (front.c + corner.c) / 2 + .5, gy: (front.r + corner.r) / 2 + .5 }, color: cm ? '170,90,255' : '255,120,90', dur: .2, flip: side > 0 ? 0 : 1 });
     let hit = false;
-    for (const v of enemiesOf(u)) if (tiles.some(q => q.c === v.c && q.r === v.r)) { hit = true; damage(v, u.atk * (u.level >= 3 ? .67 : 1), u); burstAt(v.gx, v.gy, .55, '#ff7a5a', 9, { glow: true, spd: 1.8 }); }
+    for (const v of enemiesOf(u)) if (tiles.some(q => q.c === v.c && q.r === v.r)) { hit = true; damage(v, u.atk * (u.level >= 3 ? .67 : 1), u); burstAt(v.gx, v.gy, .55, cm ? '#a45aff' : '#ff7a5a', 9, { glow: true, spd: 1.8 }); if (cm) vfx({ kind: 'comic', u, tgt: { gx: v.gx, gy: v.gy }, n: side > 0 ? 0 : 1, dur: .38 }); }
     if (hit) sfx.hit();
     if (u.level < 3) { u.batAs = Math.max(PAIRA_MIN * PACE, u.batAs * .9); u.as = u.batAs; }   // tarda más en llegar al máximo
   });
@@ -5470,7 +5478,7 @@ function paireSlide(u) {   // deslizada de rodillas hasta el rival más lejano
       if (!v.alive) return;
       v.air = .7; v.stun = Math.max(v.stun || 0, L >= 2 ? 1 : .7); v.stunKind = L >= 2 ? 'daze' : 'air';
       if (L >= 2) floatText(v, '¡Aturdido!', 'sup');
-      burstAt(v.gx, v.gy, .2, '#ffffff', 10, { spd: 2.4, up: 2.6 }); burstAt(v.gx, v.gy, .2, '#ff7a5a', 8, { spd: 2, up: 2.2, glow: true }); sfx.hit(); shake = Math.max(shake, 4);
+      burstAt(v.gx, v.gy, .2, '#ffffff', 10, { spd: 2.4, up: 2.6 }); burstAt(v.gx, v.gy, .2, '#ff7a5a', 8, { spd: 2, up: 2.2, glow: true }); if ((unitSkin(u) || {}).comic) vfx({ kind: 'comic', u, tgt: { gx: v.gx, gy: v.gy }, n: 2, big: 1.45, dur: .6 }); sfx.hit(); shake = Math.max(shake, 4);
     });
   }
 }
@@ -8432,7 +8440,7 @@ function drawMarks() {
   sim.marks = sim.marks.filter(m => sim.t - m.t0 < m.dur);
   for (const tr of sim.trails) {   // polvo y surco de la deslizada
     const u = tr.u; if (!u.alive) continue;
-    if (sim.t - tr.t0 < tr.dur - .3) burstAt(u.gx, u.gy, .02, pick(['#d8c3a5', '#bfa98a', '#fff1d6']), 2, { spd: 1.2, up: .8, life: .5, size: .07 });
+    if (sim.t - tr.t0 < tr.dur - .3) { if ((unitSkin(u) || {}).comic) burstAt(u.gx, u.gy, .3, pick(['#8a3cff', '#c08aff', '#ffe03a']), 3, { spd: .7, up: .7, life: .6, size: .09, glow: true }); else burstAt(u.gx, u.gy, .02, pick(['#d8c3a5', '#bfa98a', '#fff1d6']), 2, { spd: 1.2, up: .8, life: .5, size: .07 }); }
   }
   sim.trails = sim.trails.filter(tr => sim.t - tr.t0 < tr.dur);
 }

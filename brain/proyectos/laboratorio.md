@@ -20,3 +20,4 @@
 - La llave entra recta en vertical, SIN girar en horizontal (pedido por el usuario).
 - (23k) Colección completa: sus llaves dejan de salir en sobres y no entran en la máquina; las sobrantes se cambian 2 por 1 de otra colección (`keyDone`, `keysDrop`, `keySwap`, botón «2 → 1»). Si lo tienes todo de todo, sí se pueden usar.
 - Emojis animados desde un GIF del usuario: `tools/emoji_fondo.py` quita el fondo y saca `_anim.webp` y `_emo.webp`.
+- heroes (llave heroica, SOLO desarrollo): Paira Superhéroe + (pronto) E.I.V., Mauna y otra. Emoji antifaz, marco k-heroes. musica (SOLO desarrollo): Kairo, Treason + (pronto) Bushi y otra.
