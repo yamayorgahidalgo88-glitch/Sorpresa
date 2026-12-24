@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224g';
-import { DIA } from './diamante.js?v=20261224g';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224g';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224h';
+import { DIA } from './diamante.js?v=20261224h';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -519,6 +519,7 @@ function musicTick() {
   }
 }
 function musicPlay(key) {
+  if (ESTADIOS[key]) key = ESTADIOS[key].mus;   // cada estadio usa una de las músicas que ya había
   MUS.want = key; if (!ac || !THEMES[key]) return;
   if (MUS.cur === key && MUS.timer) return;
   if (MUS.gain) { const g = MUS.gain; g.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => g.disconnect(), 900); }
@@ -8300,13 +8301,15 @@ function stopMatch() {
 const BOT_A = ['Garra', 'Sombra', 'Trueno', 'Colmillo', 'Niebla', 'Brasa', 'Escarcha', 'Rayo', 'Cuervo', 'Lobo', 'Zarza', 'Roca', 'Ceniza', 'Tormenta', 'Vortex', 'Pixel', 'Nova', 'Kraken', 'Fénix', 'Titán'];
 const BOT_B = ['Feroz', 'Oscuro', 'Veloz', 'Salvaje', 'Loco', 'Dorado', 'Rojo', 'Bravo', 'Rey', 'Pro', 'XD', '77', '99', '_GG', 'Max', 'Jr', 'Z', '2000', 'Uno', 'Gamer'];
 const botName = () => { const a = pick(BOT_A), b = pick(BOT_B); return /^[0-9_]/.test(b) ? a + b : RND() < .5 ? a + b : a + ' ' + b; };
-const randArena = () => pick(['board', 'board2', 'board3', 'board4'].filter(k => IMG[k]));
+const randArena = () => pick(['board', 'board2', 'board3', 'board4', ...Object.keys(ESTADIOS)].filter(k => IMG[k]));
 function newMatch() {
   if (CINV && !NET.on) netClose(false);   // tenías un amistoso puesto en el club y has entrado en otra partida: se retira
   stopMatch();
   // escenario al azar en cada partida: bosque, templo de la jungla, ciudad o playa (misma rejilla)
   // en amistoso el escenario lo elige el anfitrión y se lo manda al otro: los dos juegan en el mismo toda la partida
-  { const k = NET.on && IMG[NET.arena] ? NET.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k]; if (G.screen === 'battle') layout(); musicPlay(G.boss ? 'boss' : k); }
+  { const fijo = () => NET.on ? (ESTADIOS[NET.arena] ? NET.arena : '') : G.story ? estadioDe(G.story.st) : '', suyo = fijo(), k = NET.on && IMG[NET.arena] ? NET.arena : suyo && IMG[suyo] ? suyo : randArena();   // en la historia, el estadio de su trío
+    if (suyo && k !== suyo) cargaEstadio(suyo).then(() => { if (fijo() === suyo && IMG[suyo]) { IMG.arenaKey = suyo; IMG.arena = IMG[suyo]; if (G.screen === 'battle') layout(); } });   // aún no había cargado: se pone en cuanto llegue
+    IMG.arenaKey = k; IMG.arena = IMG[k]; if (G.screen === 'battle') layout(); musicPlay(G.boss ? 'boss' : k); }
   $('#emoBar').classList.add('hide');
   Object.assign(G, { rec: [], st: {}, round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
     puzK: -1, aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + ((COLLECTION[t] || {}).level || DRAFT_MY_LV), 0) / Math.max(1, deckTypes().length) || 1 });
@@ -8462,12 +8465,29 @@ function drawGoo() {
     ctx.restore();
   }
 }
+// ESTADIOS (imágenes del usuario, tools/estadios.py): salen al azar en cualquier partida y siempre en la historia de su trío. bg = color de fondo alrededor
+const EST_BOX = [63, -170, 840, 1260];   // trozo que ocupa la imagen, en las medidas del tablero (962 × 1024)
+const NOCHE = ['#201e5f', '#26236b'];
+const ESTADIOS = { est_nieve: { trio: 'Soldados de las Nieves', bg: ['#9cc0fb', '#7f9fea'], mus: 'board2' }, est_casino: { trio: 'Los Reyes del Casino', bg: ['#5a2a2c', '#3a2130'], mus: 'board3' }, est_cuevas: { trio: 'Los de las Profundidades', bg: NOCHE, mus: 'board2' },
+  est_minuto: { trio: 'Los del Último Minuto', bg: NOCHE, mus: 'board' }, est_desierto: { trio: '', bg: NOCHE, mus: 'board4' }, est_infierno: { trio: 'Los Condenados', bg: NOCHE, mus: 'board3' }, est_cielo: { trio: 'Los celestiales', bg: NOCHE, mus: 'board4' } };
+const estadioDe = n => n && Object.keys(ESTADIOS).find(k => ESTADIOS[k].trio === n);
+const cargaEstadio = k => IMG[k] ? Promise.resolve() : load(`assets/estadios/${k.slice(4)}.webp`).then(i => { IMG[k] = i; }).catch(() => { });
+function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISITOR el rival; suma 1 por ronda ganada
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const [x, t, n] of [[414.5, 'HOME', G.score.p], [548.5, 'VISITOR', G.score.e]]) {
+    ctx.fillStyle = '#f4f1ff'; ctx.font = `${17 * S}px 'Lilita One', sans-serif`; ctx.fillText(t, OX + x * S, OY + 113 * S);
+    ctx.fillStyle = '#ffd23a'; ctx.font = `${36 * S}px 'Lilita One', sans-serif`; ctx.fillText(n, OX + x * S, OY + 141 * S);
+  }
+  ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+}
 function drawBoard() {
+  const EST = ESTADIOS[IMG.arenaKey];
   if (BG) ctx.drawImage(BG, 0, 0, W, Hs);
-  else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, '#0b2350'); g.addColorStop(1, '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
+  else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, EST ? EST.bg[0] : '#0b2350'); g.addColorStop(1, EST ? EST.bg[1] : '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
   ctx.imageSmoothingQuality = 'high';
   const AR = (W / Hs <= 0.75 && IMG[IMG.arenaKey + 'm']) || IMG.arena || IMG.board;   // móvil: versión con bordes rellenos
-  ctx.drawImage(AR, OX, OY, BOARD.w * S, BOARD.h * S);
+  if (EST) { const [x, y, w, h] = EST_BOX; ctx.drawImage(AR, OX + x * S, OY + y * S, w * S, h * S); if (IMG.arenaKey === 'est_minuto') drawMarcador(); }
+  else ctx.drawImage(AR, OX, OY, BOARD.w * S, BOARD.h * S);
   if (G.state === 'plan') {
     ctx.fillStyle = 'rgba(255,70,70,.16)'; quad(0, 4, COLS, ROWS); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
@@ -8670,6 +8690,7 @@ load('assets/jaspe_terremoto.webp').then(i => { IMG.quake = i; }).catch(() => {}
   load('assets/jaspe_terremoto_hielo.webp').then(i => { IMG.quakeIce = i; }).catch(() => {});
 // escenarios: en PC solo la imagen (fuera, transparente); en el móvil la versión con los bordes rellenos (como antes)
 for (const k of [2, 3, 4]) { load(`assets/tablero${k}.webp`).then(i => { IMG['board' + k] = i; }).catch(() => {}); load(`assets/tablero${k}m.webp`).then(i => { IMG['board' + k + 'm'] = i; }).catch(() => {}); }
+(async () => { for (const k of Object.keys(ESTADIOS)) await cargaEstadio(k); })();   // de uno en uno, sin frenar la entrada al juego
 load(BOARD.src).then(i => {
   IMG.board = i; initBattle3D(); initStage();
   show('home'); requestAnimationFrame(loop);
@@ -8678,7 +8699,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); if (isGfxErr(e)) gfxFail(); });
 
 // gancho para pruebas automáticas
-window.__sapi = { buy, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE };
+window.__arena = () => IMG.arenaKey; window.__sapi = { buy, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE };
 window.__game = { puzTry, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
