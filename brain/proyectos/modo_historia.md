@@ -35,3 +35,4 @@
 - Engranajes: Fix — fuegos artificiales: explotar cohetes a la altura justa. Duno — conectar cables para cerrar el circuito (puzle). Kogi — casillas doradas: lleva aliados a ellas a tiempo.
 - Tríos incompletos (Loto, Visitantes, Profundidades, Fogón, Circuito): esperar a tener los 3 miembros.
 - **Miradas en los diálogos** (usuario, regla fija): los que hablan se miran. `MIRA` en historia.js dice hacia dónde mira cada dibujo; `lados()` reparte los sitios y da la vuelta al dibujo si hace falta. Al añadir un personaje a una historia, ponerlo en `MIRA`.
+- **Lista de historias (biblioteca):** `openStoryList` en game.js + `assets/historia/biblio/`. Trío nuevo: añadirlo a `T` y a una fila `fN` de `tools/blender/biblioteca.py` (hueco en la última, con «Los Reyes del Casino»), sacar la fila en es y en, y pegar su contorno (`bN.json`) en `BIBLIO`. Sin libro, sale como botón al final.

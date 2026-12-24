@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224f';
-import { DIA } from './diamante.js?v=20261224f';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224f';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224g';
+import { DIA } from './diamante.js?v=20261224g';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1205,14 +1205,23 @@ function openStory(i) {
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
   document.body.appendChild(el);
 }
+// BIBLIOTECA: cada estante es una imagen de Blender (tools/blender/biblioteca.py) con sus libros; aquí va el contorno de cada libro (en % de la imagen) para tocarlo
+const BIBLIO = [{"0":[[23.3,30.3],[3.7,6.5],[39.0,5.9],[39.7,5.9],[40.2,84.0],[4.9,84.6],[4.2,84.6]],"1":[[57.6,71.3],[47.9,1.3],[67.4,1.3],[67.4,90.5],[47.9,90.5]],"2":[[80.2,68.7],[63.0,11.5],[81.3,5.2],[92.2,76.3],[92.2,84.2],[73.9,90.5],[63.0,19.5]]},{"3":[[53.1,77.7],[5.0,57.4],[64.7,56.9],[65.8,64.8],[65.8,90.3],[6.2,90.8],[5.0,82.8]],"4":[[51.3,52.8],[8.6,39.6],[11.0,31.7],[66.4,32.6],[66.4,57.6],[64.0,65.5],[8.6,64.6]],"5":[[49.1,27.8],[6.3,8.8],[58.9,7.7],[61.8,15.6],[61.8,39.5],[9.2,40.6],[6.3,32.7]]},{"6":[[16.0,71.3],[5.9,7.6],[26.0,7.6],[26.0,90.5],[5.9,90.5]],"7":[[36.4,71.3],[26.7,0.3],[46.1,0.3],[46.1,90.5],[26.7,90.5]],"8":[[76.9,30.8],[56.2,83.9],[57.1,4.8],[58.1,4.9],[96.0,5.8],[95.2,84.9],[94.2,84.9]]},{"9":[[51.9,76.1],[11.7,55.8],[63.1,55.2],[64.7,62.4],[64.7,89.5],[13.3,90.2],[11.7,82.9]],"10":[[49.3,49.4],[9.4,35.2],[11.5,28.0],[64.2,28.9],[64.2,56.0],[62.1,63.2],[9.4,62.3]],"11":[[81.8,29.1],[64.1,84.2],[65.2,6.2],[66.5,6.2],[98.2,7.3],[97.0,85.3],[95.7,85.3]]},{"12":[[23.9,68.4],[11.4,75.5],[23.2,4.8],[42.0,11.8],[42.0,19.8],[30.3,90.5],[11.4,83.5]],"13":[[50.7,71.3],[40.6,0.3],[60.8,0.3],[60.8,90.5],[40.6,90.5]],"14":[[71.5,71.3],[61.1,3.4],[81.9,3.4],[81.9,90.5],[61.1,90.5]]},{"16":[[52.5,29.7],[31.6,4.5],[69.8,4.0],[70.3,4.0],[70.7,84.2],[32.6,84.7],[32.1,84.7]]}];   // libro: [centro de la foto, ...contorno]
+let bibScroll = 0;
 function openStoryList() {
   document.querySelectorAll('.overlay.storybox').forEach(x => x.remove());
-  const el = document.createElement('div'); el.className = 'overlay storybox';
-  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">📖 Modo historia ${iTip('Cada trío tiene su historia. Se desbloquea con sus 3 personajes a nivel 8.')}</h2>
-    ${Object.keys(TRIO_MASTERY).map(i => { const [n, c, l] = TRIOS[i]; return `<button class="mdopt sttrio" data-i="${i}" style="--trio:${c}"><span class="mdic">${storyOpen(+i) ? '📖' : '🔒'}</span><b class="o">${n}</b><small>${window.__story && window.__story.has(+i) ? (storyOpen(+i) ? 'Disponible' : l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length + '/3 personajes a nivel 8') : storyOpen(+i) ? 'En mantenimiento' : l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length + '/3 personajes a nivel 8'}</small></button>`; }).join('')}</div>`;
-  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
-  el.querySelectorAll('.sttrio').forEach(b => b.onclick = () => { sfx.click(); el.remove(); openStory(+b.dataset.i); });
-  document.body.appendChild(el);
+  const el = document.createElement('div'), en = window.LANG === 'en' ? 'en' : 'es', im = f => `assets/historia/biblio/b${f}.webp`; el.className = 'overlay storybox bibbox';
+  const estado = i => { const l = TRIOS[i][2], n = l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length; return !storyOpen(i) ? ['lock', `🔒 ${n}/3`] : window.__story && window.__story.has(i) ? ['', ''] : ['lock', '🚧']; };
+  const libro = (i, [[cx, cy], ...P]) => { const [c, t] = estado(+i);
+    return `<button class="biblib ${c}" data-i="${i}" aria-label="${TRIOS[i][0]}" style="clip-path:polygon(${P.map(p => p[0] + '% ' + p[1] + '%').join(',')})"></button>${t ? `<span class="biblk o" style="left:${cx}%;top:${cy}%">${t}</span>` : ''}`; };
+  const puestos = new Set(BIBLIO.flatMap(b => Object.keys(b))), sueltos = Object.keys(TRIO_MASTERY).filter(i => !puestos.has(i));   // un trío nuevo sin libro todavía sale como botón
+  el.innerHTML = `<div class="bib"><div class="bibtop"><img src="${im('remate')}" alt=""><h2 class="o">Modo historia ${iTip('Cada trío tiene su historia. Se desbloquea con sus 3 personajes a nivel 8.')}</h2><button class="mdx" aria-label="Cerrar">✕</button></div>
+    ${BIBLIO.map((b, k) => `<div class="bibfila"><img src="${im(k + '_' + en)}" alt=""><svg class="bibsom" viewBox="0 0 100 100" preserveAspectRatio="none">${Object.entries(b).filter(([i]) => estado(+i)[0]).map(([, P]) => `<polygon points="${P.slice(1).join(' ')}"/>`).join('')}</svg>${Object.entries(b).filter(([i]) => TRIO_MASTERY[i]).map(([i, P]) => libro(i, P)).join('')}</div>`).join('')}
+    ${sueltos.map(i => `<button class="mdopt sttrio" data-i="${i}" style="--trio:${TRIOS[i][1]}"><b class="o">${TRIOS[i][0]}</b><small>${estado(+i)[1]}</small></button>`).join('')}<img class="bibbase" src="${im('base')}" alt=""></div>`;
+  const cerrar = () => { bibScroll = el.firstElementChild.scrollTop; el.remove(); };
+  el.querySelector('.mdx').onclick = () => { sfx.click(); cerrar(); }; el.onclick = e => { if (e.target === el) cerrar(); };
+  el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { sfx.click(); cerrar(); openStory(+b.dataset.i); });
+  document.body.appendChild(el); el.firstElementChild.scrollTop = bibScroll;
 }
 // MAESTRÍA DE TRÍO: llega a nivel 10 (maestría) con los tres del trío y te llevas una maestría especial. De momento solo el trío 1
 function openTrioMastery(i) {   // como la maestría de un personaje, pero cada nivel hay que tenerlo con LOS TRES
