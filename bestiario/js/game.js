@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224n';
-import { DIA } from './diamante.js?v=20261224n';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224n';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224n';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224o';
+import { DIA } from './diamante.js?v=20261224o';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224o';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224o';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2085,7 +2085,7 @@ function pickKey(done, from) {   // from: cambiar 2 llaves de una colección com
 let labWT = null;
 const keySure = k => labOdds(k, true).sure === true;   // ¿puede dar una skin segura? (tiene algún personaje de la colección cuya skin le falta)
 function labWelcome() {
-  clearTimeout(labWT); if (PROG.labGift === 'ok' || !PROG.account || G.screen !== 'home') return;
+  clearTimeout(labWT); if (PROG.labGift === 'ok' || !PROG.account || isDevAcc() || G.screen !== 'home') return;
   if (PROG.stage || PROG.tut || TUT.on || STG.on || packBusy || PROG.packs || document.querySelector('.overlay:not(.hide), #reward') || !$('#nameGate').classList.contains('hide')) { labWT = setTimeout(labWelcome, 1000); return; }
   if (PROG.labGift === 'llave') { if (PROG.labSure && keyN(PROG.labSure)) labGuide(PROG.labSure); else { PROG.labGift = 'ok'; delete PROG.labSure; saveProg(); } return; }
   const some = keysLive().some(keySure); if (!some && PROG.labWait) return;   // aún no tiene ningún personaje de estas colecciones: el regalo le espera
@@ -2134,7 +2134,7 @@ function renderLab() {
   const left = k => keyN(k) - (labLoose === k ? 1 : 0);
   $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keysLive().includes(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) && !keySwap(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small>${keySwap(k) && !labLoose ? `<button class="kswap o" data-s="${k}"${keyN(k) < 2 ? ' disabled' : ''}>2 → 1</button>` : ''}</div>`).join(''); $('#labKeys').classList.toggle('m7', $('#labKeys').children.length > 6);
   $('#labDev').innerHTML = isDevAcc() ? '<button class="btn gray" id="ldAdd">+1 llave</button><button class="btn gray" id="ldRes">Reiniciar</button>' : '';
-  if (isDevAcc()) { $('#ldAdd').onclick = () => { for (const k of keysLive()) addKey(k); saveProg(); sfx.place(); renderLab(); }; $('#ldRes').onclick = () => { PROG.labGot = []; delete PROG.labGift; delete PROG.labSure; saveProg(); sfx.place(); lobbyWarn('Laboratorio reiniciado<small>Vuelven a poder tocar todas las skins y emojis de las colecciones (solo para probar). El regalo de bienvenida saldrá otra vez al volver al inicio.</small>'); }; }
+  if (isDevAcc()) { $('#ldAdd').onclick = () => { for (const k of keysLive()) addKey(k); saveProg(); sfx.place(); renderLab(); }; $('#ldRes').onclick = () => { PROG.labGot = []; delete PROG.labSure; saveProg(); sfx.place(); lobbyWarn('Laboratorio reiniciado<small>Vuelven a poder tocar todas las skins y emojis de las colecciones (solo para probar).</small>'); }; }
   document.querySelectorAll('#labKeys [data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
   document.querySelectorAll('#labKeys [data-s]').forEach(b => b.onclick = () => { const a = b.dataset.s; sfx.click(); pickKey(k => { if (keyN(a) < 2) return; addKey(a, -2); addKey(k); saveProg(); sfx.merge(); renderLab(); lobbyWarn(`¡${LLAVES[k].name}!<small>Cambio hecho</small>`); }, a); });
 }
