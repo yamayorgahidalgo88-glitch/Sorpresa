@@ -311,7 +311,7 @@ const OPS = {
     const u = await auth(name, token); let c = await store.read(clubPath(club || u.club || '')); if (c) c = await shrinkClub(c);
     if (!c) { if (u.club && !club) { u.club = ''; await store.write(pathOf(u.name), u); } return { ok: true, club: null }; }
     const mine = c.members.some(m => keyOf(m) === keyOf(u.name)), v = await clubView(c); v.open = c.open !== false;
-    if (mine) { v.chat = (c.chat || []).filter(x => !x.inv || (!x.off && Date.now() - x.t < INV_MS)).slice(-40); if (keyOf(c.owner) === keyOf(u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
+    if (mine) { v.chat = (c.chat || []).filter(x => !x.inv || (!x.off && Date.now() - x.t < INV_MS)).slice(-40); if (manda(c, u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
     return { ok: true, club: v, mine };
   },
   async clubList({ q }) {
@@ -382,9 +382,9 @@ const OPS = {
     const f = await readUser(who); if (f && keyOf(f.club) === keyOf(c.name)) { f.club = ''; await store.write(pathOf(f.name), f); }
     return { ok: true };
   },
-  async clubReq({ name, token, who, accept }) {   // solo el líder: aceptar o rechazar una solicitud
+  async clubReq({ name, token, who, accept }) {   // el líder o el co-líder: aceptar o rechazar una solicitud
     const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
-    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del club puede aceptar');
+    if (!manda(c, u.name)) throw new Err(403, 'Solo el líder o el co-líder pueden aceptar');
     c.reqs = c.reqs || []; if (!c.reqs.some(r => keyOf(r.name) === keyOf(who))) return { ok: true };
     c.reqs = c.reqs.filter(r => keyOf(r.name) !== keyOf(who));
     if (accept) {
@@ -456,6 +456,7 @@ const bossView = (B, me, c) => { const mine = B.tried[keyOf(me)]; return { day: 
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,10}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }
+const manda = (c, n) => keyOf(c.owner) === keyOf(n) || !!c.co && keyOf(c.co) === keyOf(n);   // líder o co-líder
 const perdona = (c, n) => { if (c.out) c.out = c.out.filter(x => x !== keyOf(n)); };   // vuelve a entrar alguien a quien echaron
 // quién será el líder si se va el actual: el co-líder y, si no hay, quien más tiempo lleve en el club (members está en orden de entrada)
 async function heredero(c, sale) {
