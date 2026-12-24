@@ -37,6 +37,7 @@ export async function tunel(ctx) {
   // la máquina
   const nave = new THREE.Group(), rig = S.createCharacter('batisko', null); rig.root.scale.multiplyScalar(.98); rig.root.position.y = -.5; nave.add(rig.root); nave.position.set(0, YM, .2); sc.add(nave); const luz = brillo(0xffd880, 3.4); luz.position.set(0, -.5, -.4); nave.add(luz);
   const mats = { pincho: new THREE.MeshLambertMaterial({ color: 0x8f88c8, flatShading: true }), cristal: new THREE.MeshLambertMaterial({ color: 0x58d8ff, emissive: 0x1a78c0, flatShading: true }), roca: new THREE.MeshLambertMaterial({ color: 0x9a86b8, flatShading: true }) };
+  const TACTIL = matchMedia('(pointer:coarse)').matches; let tramo = 0;
   let obs = [], sig = 12, d = 0, x = 0, tx = 0, vx = 0, vidas = 3, inv = 0, golpes = 0, fallos = 0, est = 'cae', temb = 0, burb = [];
   const hud = document.createElement('div'); hud.className = 'stm3'; hud.style.cssText = "position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:space-between;font:400 21px 'Lilita One',system-ui;color:#fff;text-shadow:0 2px 4px #0b1430,0 0 8px #0b1430;pointer-events:none;z-index:3"; E.col.appendChild(hud); let hudTx = '';
   const crea = dd => {
@@ -47,20 +48,21 @@ export async function tunel(ctx) {
     if (o.x == null) o.x = c; o.m.position.set(o.x, -dd, 0); mundo.add(o.m); obs.push(o);
   };
   const limpia = () => { obs.forEach(o => { mundo.remove(o.m); if (o.m.userData.dispose) o.m.userData.dispose(); }); obs = []; };
-  const empieza = () => { limpia(); f1 = R(0, 6); f2 = R(0, 6); d = 0; x = tx = vx = 0; vidas = 3; inv = 0; sig = 12; est = 'cae'; filas.fill(null); E.say(T('¡Agárrate!', 'Hold on!'), 1000); };
+  const empieza = () => { limpia(); f1 = R(0, 6); f2 = R(0, 6); d = 0; x = tx = vx = 0; vidas = 3; inv = 0; sig = 12; tramo = 0; est = 'cae'; filas.fill(null); E.say(T('¡Agárrate!', 'Hold on!'), 1000); };
   const toque = () => { if (inv > 0 || est !== 'cae') return; vidas--; golpes++; inv = 1.25; temb = .35; S.sfx.boom ? S.sfx.boom() : S.sfx.no(); if (vidas <= 0) { est = 'roto'; fallos++; S.sfx.no(); E.say(T('¡La máquina no aguanta más!\nOtra vez desde arriba', 'The machine can\'t take any more!\nBack to the top')); setTimeout(() => { if (!E.dead) empieza(); }, 1900); } };
   // control: arrastrar en relativo (el dedo no tapa la máquina) o flechas
-  let dedo = null; const esc = () => 2 * Math.tan(cam.fov * Math.PI / 360) * 13 / E.H, tec = {}; E.cv.addEventListener('pointerdown', e => { dedo = { id: e.pointerId, x: e.clientX, u: e.clientX, t: tx }; }); const mv = e => { if (!dedo || e.pointerId !== dedo.id) return; dedo.u = e.clientX; tx = clamp(dedo.t + (e.clientX - dedo.x) * esc() * 1.25, -3.2, 3.2); }, up = () => { dedo = null; }, kd = e => { if (e.code.startsWith('Arrow')) { tec[e.code] = e.type === 'keydown'; e.preventDefault(); } };
+  let dedo = null; const esc = () => 2 * Math.tan(cam.fov * Math.PI / 360) * 13 / E.H, tec = {}; E.cv.addEventListener('pointerdown', e => { dedo = { id: e.pointerId, x: e.clientX, u: e.clientX, t: tx }; }); const mv = e => { if (!dedo || e.pointerId !== dedo.id) return; tx = clamp(tx + (e.clientX - dedo.u) * esc() * (1.25 + 1.1 * Math.min(1, d / META)), -3.2, 3.2); dedo.u = e.clientX; }, up = () => { dedo = null; }, kd = e => { if (e.code.startsWith('Arrow')) { tec[e.code] = e.type === 'keydown'; e.preventDefault(); } };
   addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('keydown', kd); addEventListener('keyup', kd); quita = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', kd); removeEventListener('keyup', kd); };
   empieza(); el.juego = { cen, anc, META, get d() { return d; }, set d(v) { d = v; sig = Math.max(sig, v + 4); }, get x() { return x; }, set tx(v) { tx = v; }, get obs() { return obs; }, get vidas() { return vidas; }, get est() { return est; } };
   E.loop((dt, t) => {
-    const p = Math.min(1, d / META), v = est === 'roto' ? 0 : est === 'fin' ? 2 : 3.1 + 4.7 * Math.pow(p, .8); d += v * dt; inv = Math.max(0, inv - dt); temb = Math.max(0, temb - dt);
+    const p = Math.min(1, d / META), v = est === 'roto' ? 0 : est === 'fin' ? 2 : 3.2 + (TACTIL ? 8 : 6) * p; d += v * dt; if (est === 'cae' && Math.floor(p * 4) > tramo) { tramo = Math.floor(p * 4); if (tramo < 4) { E.say(T(['', '¡Más rápido!', '¡Mucho más rápido!', '¡No hay quien lo frene!'][tramo], ['', 'Faster!', 'Much faster!', 'No stopping it!'][tramo]), 900); S.sfx.whoosh && S.sfx.whoosh(); } }   // cada vez más rápido (en el móvil, más) y el dedo mueve más la máquina
+    inv = Math.max(0, inv - dt); temb = Math.max(0, temb - dt);
     const k = (tec.ArrowRight ? 1 : 0) - (tec.ArrowLeft ? 1 : 0); if (k) tx = clamp(tx + k * 6.5 * dt, -3.2, 3.2);
     const nx = x + clamp((tx - x) * 16 * dt, -9 * dt, 9 * dt); vx += ((nx - x) / Math.max(dt, .001) - vx) * Math.min(1, dt * 10); x = nx;
     const i0 = Math.floor((d - YM - 9) / PASO); for (let i = Math.max(-8, i0); i < i0 + N; i++) { const s = ((i % N) + N) % N; if (filas[s] !== i) pon(s, i); }
     if (est === 'cae') {
       const sep = 3.5 + v * .28; while (sig < d + 15 && sig < META - 10) { crea(sig); sig += sep * R(.85, 1.2); }
-      const c = cen(d), w = anc(d) - RM + .12; if (Math.abs(x - c) > w) { toque(); x = c + Math.sign(x - c) * w; tx = x; if (dedo) { dedo.t = x; dedo.x = dedo.u; } }
+      const c = cen(d), w = anc(d) - RM + .12; if (Math.abs(x - c) > w) { toque(); x = c + Math.sign(x - c) * w; tx = x; }
       for (const o of obs) { if (Math.abs(o.d - d) > 1.6) continue; const ox = o.m.position.x, oy = o.d - d; if (o.bat ? Math.hypot(ox - x, oy) < .30 + RM * .8 : o.c.some(q => Math.hypot(ox + q[0] - x, oy - q[1]) < q[2] + RM * .88)) toque(); }
       if (d >= META) { est = 'fin'; E.say(T('¡Has llegado al fondo! 🏆', 'You reached the bottom! 🏆')); S.sfx.win(); setTimeout(() => { if (!E.dead) salir('win'); }, 1700); }
     }

@@ -365,7 +365,7 @@
         ['ayew', '¿Qué… qué he hecho? ¡Despierta! ¡Despierta, por favor!', 'What… what have I done? Wake up! Please, wake up!'],
         ['mujer', 'Está en coma… ¡y han llamado a la policía! Si te encuentran, te llevarán preso.', 'He\'s in a coma… and they\'ve called the police! If they find you, they\'ll take you away.'],
         ['voz', 'El miedo y la rabia se mezclaron. La fuerza de Ayew se desbordó… y alguien tenía que detenerla.', 'Fear and rage blended together. Ayew\'s strength overflowed… and someone had to stop it.']],
-      boss: 'ayew',
+      boss: 'ayew', lv: 235,
       post: [['voz', 'Cuando volvió en sí, el gimnasio estaba en silencio y todos le miraban como a un extraño.', 'When he came to, the gym was silent and everyone looked at him like a stranger.'],
         ['hombre', 'Ayew… espera. No te vayas así.', 'Ayew… wait. Don\'t leave like this.'],
         ['voz', 'Pero Ayew corrió y corrió hasta que la ciudad quedó atrás. Sin rumbo, con el miedo pegado a la espalda.', 'But Ayew ran and ran until the city was far behind him. Without direction, with fear clinging to his back.'],
@@ -409,7 +409,7 @@
         ['ayew', 'Solo era un sueño.', 'It was only a dream.'],
         ['paira', 'Necesito saber algo. Pelea conmigo en serio. Si soy como él… prefiero saberlo ya.', 'I need to know something. Fight me for real. If I\'m like him… I\'d rather know now.'],
         ['ayew', 'No eres como él. Y yo sé lo que es tener miedo de uno mismo. Pero si necesitas demostrártelo… ¡adelante!', 'You\'re not like him. And I know what it\'s like to fear yourself. But if you need to prove it… go ahead!']],
-      boss: 'paira',
+      boss: 'paira', lv: 180,
       post: [['paira', 'Has caído… y he parado. Ni un golpe de más.', 'You fell… and I stopped. Not one blow too many.'],
         ['ayew', '¿Lo ves? Tú sabes parar. A mí todavía me cuesta creerme que yo también.', 'See? You know how to stop. I still find it hard to believe that I can too.'],
         ['paira', 'Pues lo aprenderemos juntos. Gracias, Ayew.', 'Then we\'ll learn it together. Thank you, Ayew.'],
@@ -451,7 +451,7 @@
         ['paira', 'A mí quisieron elegírmelo. Créeme, es mucho mejor así.', 'Someone tried to choose mine for me. Trust me, it\'s much better this way.'],
         ['istian', '«Elegir» no figura en mi manual. Conflicto de datos… Sobrecarga…', '“Choose” is not in my manual. Data conflict… Overload…'],
         ['istian', 'Activando «Proyecto Fireball». ¡Prueben que no me equivoco!', 'Activating “Project Fireball”. Prove to me I\'m not wrong!']],
-      boss: 'istian',
+      boss: 'istian', lv: 440,
       post: [['istian', 'Datos actualizados: amigos ≠ amos. Me gusta el nuevo concepto.', 'Data updated: friends ≠ masters. I like the new concept.'],
         ['istian', 'Elijo propósito: encestar. Y cuidar de vosotros.', 'Purpose chosen: scoring hoops. And looking after you.'],
         ['ayew', 'Trato hecho. Pero en mi equipo se reparten los remates.', 'Deal. But on my team we share the spikes.'],
@@ -566,12 +566,12 @@
   function openList() {
     closeList(); const i = trioIdx(), [n, c, l] = S().TRIOS[i], open = S().trioHas(i, 8), d = done();
     const el = listEl = document.createElement('div'); el.className = 'overlay storybox stlist';
-    el.innerHTML = `<div class="mdbox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">📖 ${T('Historia', 'Story')} · ${n}</h2>
+    el.innerHTML = `<div class="mdbox" style="--trio:${c}"><button class="stback" aria-label="${T('Volver a las historias', 'Back to the stories')}"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">${n}</h2>
       <div class="stchars">${l.map(t => `<img src="${S().src(t, 'pose')}" alt="">`).join('')}</div>
       ${open ? `<p class="cuhint">${T(`Capítulo completado: ${d}/10`, `Chapter progress: ${d}/10`)}</p>` : `<div class="stmaint lock o">🔒 ${T('Bloqueado', 'Locked')} ${window.iTip(T('Se desbloquea al tener a los 3 personajes del trío a nivel 8.', 'Unlocked when all 3 characters of the trio are at level 8.'))}</div>`}
       ${ST.levels.map((L, k) => { const lock = !open || (k > d && !isDev()), dn = k < d; return `<button class="stlvrow${lock ? ' lock' : ''}${dn ? ' done' : ''}" data-k="${k}" ${lock ? 'disabled' : ''}><span class="n">${dn ? '✓' : k + 1}</span><span>${T(...L.t)}<small>${T(...L.s)}</small></span><span class="ic">${lock ? '🔒' : L.ic}</span></button>`; }).join('')}</div>`;
     document.body.appendChild(el);
-    el.querySelector('.mdx').onclick = closeList; el.onclick = e => { if (e.target === el) closeList(); };
+    el.querySelector('.mdx').onclick = closeList; el.querySelector('.stback').onclick = () => { S().sfx.click(); closeList(); S().openStoryList(); }; el.onclick = e => { if (e.target === el) closeList(); };
     el.querySelectorAll('.stlvrow:not(.lock)').forEach(b => b.onclick = () => { S().sfx.click(); playLevel(+b.dataset.k); });
   }
 

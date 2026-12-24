@@ -49,5 +49,6 @@ export const DIA = {
   syle: ['El rey nunca cae', 'Gana 100 rondas después de usar el Enroque', 100],
   gabriel: ['Abrazos gratis', 'Pilla a 3 rivales o más con el mismo abrazo 150 veces', 150],
   joki: ['¿Quieres jugar?', 'Aplasta a 2.000 rivales con los mini Jokis', 2000],
+  carl: ['Seis de seis', 'Saca un 6 con su súper 200 veces', 200],
   treason: ['La banca siempre gana', 'Acierta 5.000 cartas doradas', 5000],
 };

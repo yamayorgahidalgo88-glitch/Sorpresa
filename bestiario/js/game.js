@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224c';
-import { DIA } from './diamante.js?v=20261224c';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224d';
+import { DIA } from './diamante.js?v=20261224d';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -211,6 +211,11 @@ const CHARS = {
     abilName: 'Mano ganadora', desc: 'Súper (se carga con 6 ataques): lanza cartas doradas en las 8 direcciones (arriba, abajo, a los lados y en las 4 diagonales), con alcance infinito. Cada carta se para en el primero que toca: a un rival le hace el doble de daño (110) y a un aliado le cura el doble (50). A ★2 se carga con 5 ataques. A ★3 lanza una segunda mano de 8 cartas.',
     lv: ['Desbloquea el súper: Mano ganadora (8 cartas doradas con alcance infinito).', 'Mano ganadora se carga con 5 ataques.', 'Lanza una segunda mano de 8 cartas doradas.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  carl: { name: 'Carl', wip: true, cost: 4, role: 'Guardia de seguridad', color: '#e88fb4', hp: 800, atk: 40, range: 3, vdice: true, as: 1, ms: 0.7, abil: 'super', charge: 5,
+    atkName: 'Tirada en V', atkDesc: 'lanza 2 dados en diagonal, en forma de V, que llegan hasta 3 casillas. Cada dado se para en el primer rival que pilla y le hace 40 de daño. A ★2 lanza un tercer dado, recto hacia delante. Recarga 1 s.',
+    abilName: 'La suerte está echada', desc: 'Súper (se carga con 5 ataques): tira un dado gigante y encima de él sale un número del 1 al 6. Lanza ese número de dados, cada uno a un rival distinto, estén donde estén (si sobran dados, se repiten rivales). Cada dado hace 60 de daño y tiene un 50 % de probabilidad de quemar (8 de daño durante 1 s) o aturdir (0,2 s). A ★3 solo pueden salir el 4, el 5 y el 6.',
+    lv: ['Desbloquea el súper: La suerte está echada (de 1 a 6 dados de 60 de daño).', 'Su básico lanza 3 dados: los 2 en diagonal y otro recto.', 'En el súper solo pueden salir el 4, el 5 y el 6.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   syle: { name: 'Syle', cost: 3, role: 'Maestro de ajedrez', color: '#a78bfa', hp: 620, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.7, abil: 'super', charge: 6,
     atkName: 'Jugada', atkDesc: 'mueve una ficha distinta en cada ataque, siempre en este orden. Peón: 46 de daño al rival. Alfil: 37 al rival y a los que estén en sus diagonales. Torre: 41 a todos los de la línea recta. Caballo: 46 al rival y salta en L a otro. Recarga 1,1 s.',
     abilName: 'Jaque mate', desc: 'Súper (se carga con 6 jugadas): marca con una corona al rival con más vida. A los 2 s le cae encima un rey gigante: 184 de daño y aturde 1 s a los que tenga al lado. Si lo elimina, Syle recupera media carga del súper. A ★2, Enroque: una vez por ronda, si baja del 30 % de vida, se cambia de sitio con el aliado que más vida tenga y gana un escudo del 25 % de su vida. A ★3 el rey hace 230 de daño, 69 a los de al lado, y los aturde 1,5 s.',
@@ -281,6 +286,20 @@ const SUMMONS = {
   totem: { name: 'Tótem reparador', info: 'No ataca: cada 3 s cura a los suyos', cost: 0, role: 'Arma', color: '#7dffb0', hp: 150, fixedHp: true, atk: 0, range: 1, as: 3, ms: 1, abil: 'none', fixed: true, heal: 60 },
   merc: { name: 'Mercenario', cost: 0, role: 'Rival', color: '#7a8a5a', hp: 108, fixedHp: true, atk: 14, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   mercJefe: { name: 'Jefe de los mercenarios', cost: 0, role: 'Rival', color: '#d8485a', hp: 216, fixedHp: true, atk: 22, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  // piezas que protegen a los jefes de la historia (MEC): mientras quede una en pie, el jefe casi no recibe daño (tools/blender/jefes_piezas.py)
+  lanzabalones: { name: 'Máquina de saques', info: 'Cada pocos segundos marca a uno de los tuyos y le cae un balonazo. Si se aparta a tiempo, falla', cost: 0, role: 'Protege al jefe', color: '#ff8a2a', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  trofeo: { name: 'Trofeo de oro', info: 'Le da rabia: por cada trofeo en pie, el jefe pega un 30 % más', cost: 0, role: 'Protege al jefe', color: '#ffc23a', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  aro: { name: 'Canasta', info: 'Cada vez que encesta, el jefe gana un escudo', cost: 0, role: 'Protege al jefe', color: '#ff6a1f', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  valvula: { name: 'Tubería rota', info: 'Inunda la zona donde haya más de los tuyos: daño y van más lentos', cost: 0, role: 'Protege al jefe', color: '#4fd0ff', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  geoda: { name: 'Geoda de amatista', info: 'Cura al jefe todo el rato', cost: 0, role: 'Protege al jefe', color: '#b060ff', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  nido: { name: 'Nido de murciélagos', info: 'De él van saliendo murciélagos salvajes', cost: 0, role: 'Protege al jefe', color: '#7a5a9a', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  obelisco: { name: 'Obelisco real', info: 'Congela al que tenga más cerca', cost: 0, role: 'Protege al jefe', color: '#66ccff', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  tronco: { name: 'Tronco ninja', info: 'El jefe se cambia de sitio con él sin avisar', cost: 0, role: 'Protege al jefe', color: '#c98a4a', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  deposito: { name: 'Depósito helado', info: 'Al romperse explota: le quita vida al jefe, pero también a los tuyos que estén pegados', cost: 0, role: 'Protege al jefe', color: '#3a6fc0', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  peon: { name: 'Peón protector', info: 'Solo recibe daño la ficha que brilla, y va cambiando', cost: 0, role: 'Protege al jefe', color: '#a78bfa', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  alfil: { name: 'Alfil protector', info: 'Solo recibe daño la ficha que brilla, y va cambiando', cost: 0, role: 'Protege al jefe', color: '#a78bfa', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  torre: { name: 'Torre protectora', info: 'Solo recibe daño la ficha que brilla, y va cambiando', cost: 0, role: 'Protege al jefe', color: '#a78bfa', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  dadog: { name: 'Dado gigante', info: 'Saca un número del 1 al 6 y deja caer esos dados sobre los tuyos. Mira las casillas marcadas', cost: 0, role: 'Protege al jefe', color: '#e0343f', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
   esqueleto: { name: 'Esqueleto porteador', cost: 0, role: 'Invocación', color: '#e8dcc8', hp: 120, fixedHp: true, atk: 16, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 250, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
 };
@@ -305,14 +324,14 @@ const TRIOS = [
   ['Los Condenados', '#b8323a', ['caros', 'baltor', 'cerbi']],
   ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
   ['Los celestiales', '#ffd86b', ['egis']],
-  ['Los juegos', '#a78bfa', ['syle', 'treason']],
+  ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
   ['Juguetes rotos', '#c23a3a', ['joki', 'gabriel']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
 const TRIO_BG = { 'El Gran Circo': 'circo', 'Los del Último Minuto': 'estadio', 'Guardianes de Piedra': 'piedra', 'La Brigada del Fogón': 'fogon', 'Los Ecos': 'ecos', 'Los Engranajes': 'engranajes',
   'Los Sin Descanso': 'sindescanso', 'Hijos de la Selva': 'selva', 'Clan del Loto': 'loto', 'La Manada Salvaje': 'manada', 'Los de las Profundidades': 'profundidades', 'Los Visitantes': 'visitantes', 'Circuito Prime': 'circuito',
-  'Los celestiales': 'celestiales', 'Los Condenados': 'condenados', 'Juguetes rotos': 'juguetes', 'Los juegos': 'juegos' };
+  'Los celestiales': 'celestiales', 'Los Condenados': 'condenados', 'Juguetes rotos': 'juguetes', 'Los Reyes del Casino': 'juegos' };
 // dónde está el suelo en cada foto (f: 0 arriba, 1 abajo) y cuánto se amplía (z): así el personaje parece estar de pie en él
 const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25], celestiales: [.9, 1.3], condenados: [.88, 1.3], juguetes: [.78, 1.3], juegos: [.8, 1.3] };
 function placeBg(bg) {   // coloca la foto para que el suelo quede justo donde pisa el personaje (82 % del alto del visor)
@@ -345,8 +364,10 @@ const TRIO_MASTERY = {
   5: { key: 'visitantes', name: 'No venimos en son de paz', plate: 'VISITANTES', bg: 't_visitantes', lv: TRIO_LADDER() },
   14: { key: 'nieves', name: 'Se avecina tormenta', plate: 'NIEVES', bg: 't_nieves', lv: TRIO_LADDER() },
   13: { key: 'condenados', name: 'Viaja al más allá', plate: 'CONDENADOS', bg: 't_condenados', lv: TRIO_LADDER() },
+  16: { key: 'casino', name: 'Todo al rojo', plate: 'CASINO', bg: 't_casino', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
+if (CHARS.carl.wip) delete TRIO_MASTERY[16];
 // MAESTRÍA DE TRÍO: ids «trio:manada» / «trio:minuto» sirven de foto, marco y maestría; el lobby es su BACKS (salvaje / estadio)
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
 const trioOf = id => { const [a, k] = String(id || '').split(':'); return a === 'trio' && k in TRIO_KEYS ? TRIO_KEYS[k] : null; };
@@ -1284,7 +1305,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -1942,14 +1963,14 @@ const keySwap = k => keyDone(k) && keysDrop().length > 0;   // ya no se usa en l
 function addKey(k, n = 1) { PROG.keys = { ...(PROG.keys || {}), [k]: Math.max(0, keyN(k) + n) }; }
 // las cuentas de desarrollo ya tienen todas las skins: para probar, el laboratorio lleva su propia lista de lo que ya ha tocado
 const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('marco:') ? (PROG.sframes || []).includes(id.slice(6)) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : PROG.skins.includes(id);
-function labOdds(k, sure = PROG.labSure === k) {   // % ahora mismo: la parte de las skins que ya tienes (o de personajes que no tienes) se reparte entre las otras; la del emoji pasa a las monedas
+function labOdds(k, sure = PROG.labSure === k) {   // % ahora mismo: la parte de las skins que ya tienes, y la del emoji y el marco, pasa a las monedas; la de personajes que no tienes se reparte entre las otras
   const L = LLAVES[k], sk = L.skins.map(id => { const [t, v] = id.split(':'); return { id, t, sk: skinOf(t, v), has: labHas(id), own: owns(t), name: SKIN_PRONTO[id] }; }), can = sk.filter(s => s.sk && !s.has && s.own);
   if (sure && can.length) {   // llave de regalo: skin segura
     for (const s of sk) s.p = can.includes(s) ? 100 / can.length : 0;
     return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, coins: 0 };
   }
-  for (const s of sk) s.p = can.includes(s) ? LAB_P.skin * sk.filter(x => x.sk).length / can.length : 0;
-  const total = can.length ? LAB_P.skin * sk.filter(x => x.sk).length : 0;
+  const total = can.length ? LAB_P.skin * sk.filter(x => x.sk && !x.has).length : 0;   // las conseguidas ya no cuentan: su parte son monedas
+  for (const s of sk) s.p = can.includes(s) ? total / can.length : 0;
   const ex = (pre, d, p) => { if (!d) return null; const id = pre + ':' + d[0], has = labHas(id); return { id, name: d[1], has, p: has ? 0 : p }; };
   const emo = ex('emo', L.emo, LAB_P.emo), marco = ex('marco', L.marco, LAB_P.marco); if (emo) emo.e = L.emo[0]; if (marco) marco.k = L.marco[0];
   return { sk, emo, marco, coins: 100 - (emo ? emo.p : 0) - (marco ? marco.p : 0) - total };
@@ -1974,7 +1995,7 @@ function keyInfo(k, sure) {
     ${!O.emo ? '' : row(`assets/emo/${O.emo.e}${O.emo.e === 'regalo' ? '' : '_emo'}.webp`, O.emo.name, O.emo.has ? '✓' : pctTx(O.emo.p), O.emo.has ? 'Ya lo tienes' : 'Emoji animado', O.emo.has ? 'has' : '')}
     ${!O.marco ? '' : row(`assets/marcos2/${O.marco.k}.webp`, O.marco.name, O.marco.has ? '✓' : pctTx(O.marco.p), O.marco.has ? 'Ya lo tienes' : 'Marco para cualquier foto', O.marco.has ? 'has' : '')}
     ${row('assets/moneda.webp', `${LAB_COINS[0]} a ${LAB_COINS[1]} monedas`, pctTx(O.coins), '')}
-    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Cuando consigues una skin, su porcentaje se reparte entre las que faltan; los del emoji y el marco pasan a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
+    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Cuando consigues una skin, el emoji o el marco, su porcentaje pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
 }
 // elegir una llave (pase, niveles 1 y 30)
@@ -4140,6 +4161,68 @@ function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) cont
   G.elixir.p = 0;
   hint(`Oleada ${G.round} de ${S.winRounds}: ¡aguanta! Coloca a tus jefes y pulsa Luchar. Tu vida no se recupera entre rondas`);
 }
+/* JEFES DE LA HISTORIA: cada uno tiene unas piezas (`p`) en las casillas `at` que le protegen. Mientras quede una en pie recibe solo el 20 % del daño;
+   al romper la última queda aturdido 2,5 s y recibe un 25 % más. Además cada jefe hace una cosa distinta (`k`) cada `every` segundos. `hp`: vida de cada pieza (parte de la del jefe) */
+const MEC = {
+  ayew: { p: ['lanzabalones'], at: [[0, 5], [2, 4], [4, 5]], k: 'balon', every: 1.6, hp: .13, tx: 'Rompe las 3 máquinas de saques. Marcan una casilla y cae un balonazo.' },
+  paira: { p: ['trofeo'], at: [[0, 6], [4, 6], [2, 4]], k: 'furia', every: 1, hp: .13, tx: 'Rompe los 3 trofeos. Por cada uno en pie, Paira pega un 30 % más.' },
+  istian: { p: ['aro'], at: [[1, 5], [3, 5]], k: 'escudo', every: 3, hp: .18, tx: 'Rompe las 2 canastas. Cada vez que encestan, Intian gana un escudo.' },
+  batisko: { p: ['valvula'], at: [[0, 5], [4, 5], [2, 4]], k: 'agua', every: 2.6, hp: .13, tx: 'Rompe las 3 tuberías. Inundan la zona donde estéis más juntos.' },
+  jaspe: { p: ['geoda'], at: [[1, 5], [3, 5], [1, 7], [3, 7]], k: 'cura', every: 1.5, hp: .1, tx: 'Rompe las 4 geodas. Le van curando.' },
+  barny: { p: ['nido'], at: [[0, 5], [4, 5], [2, 4]], k: 'nido', every: 2.2, hp: .13, tx: 'Rompe los 3 nidos. No paran de salir murciélagos.' },
+  glacius: { p: ['obelisco'], at: [[1, 5], [3, 5], [2, 4]], k: 'hielo', every: 2.2, hp: .13, tx: 'Rompe los 3 obeliscos. Congelan al que tengan más cerca.' },
+  yuki: { p: ['tronco'], at: [[0, 4], [4, 4], [2, 5]], k: 'cambio', every: 2.6, hp: .13, tx: 'Rompe los 3 troncos. Yuki se cambia de sitio con ellos.' },
+  cryo: { p: ['deposito'], at: [[1, 5], [3, 5], [2, 7]], k: 'bomba', every: 9, hp: .13, tx: 'Rompe los 3 depósitos. Al explotar le quitan vida, ¡pero no te quedes pegado!' },
+  syle: { p: ['peon', 'torre', 'alfil'], at: [[1, 5], [2, 4], [3, 5]], k: 'orden', every: 3, hp: .13, tx: 'Rompe las 3 fichas. Solo recibe daño la que brilla, y va cambiando.' },
+  carl: { p: ['dadog'], at: [[1, 5], [3, 5]], k: 'dado', every: 3, hp: .18, tx: 'Rompe los 2 dados gigantes. El número que salga es el de dados que os caen encima.' },
+};
+const mecOf = () => G.story && G.story.boss && !G.story.club ? MEC[G.story.boss] || null : null;
+const mecPz = () => units.filter(u => u.alive && u.def.pza);
+function mecPlace(b) { const M = mecOf(); if (!M) return; M.at.forEach(([c, r], i) => { const t = M.p[i % M.p.length], u = createUnit(t, 'e', c, r, 1); u.def = { ...u.def, hp: Math.round(b.maxHp * M.hp) }; stats(u); u.hp = u.maxHp; }); }
+function mecMark(c, r, dur) { sim.marks.push({ c, r, t0: sim.t, dur }); }
+function mecDrop(prop, size, c, r, dur, fn) {   // algo que cae del cielo en una casilla marcada
+  mecMark(c, r, dur + .55); schedule(.55, () => { const m = createProp(prop, size); B3.scene.add(m);
+    shoot({ gx: c + .5, gy: r + .5, team: 'e', id: 0 }, { gx: c + .5, gy: r + .5, alive: true }, { size: .1, color: '#fff', arc: 0, dur, mesh: m, mtick(p) { const k = Math.min(1, p.p); m.position.copy(W3(c + .5, r + .5, 5 * (1 - k * k) + size)); m.rotation.x = k * 7; m.rotation.z = k * 5; }, onHit() { fn(); } }); });
+}
+function mecTick(dt) {
+  const M = mecOf(); if (!M || G.watch) return; const b = units.find(u => u.boss); if (!b) return;
+  if (!b.alive) { if (!sim.mecFin) { sim.mecFin = 1; for (const v of units) if (v !== b && v.alive && v.team === b.team) die(v); } return; }   // sin jefe, cae todo lo suyo
+  const P = mecPz(), foes = units.filter(u => u.alive && u.team !== b.team);
+  if (!sim.mec) sim.mec = { t: 1.2, i: 0, n: P.length, atk: b.atk, lit: null }; const Q = sim.mec;
+  if (P.length < Q.n) { Q.n = P.length; if (M.k === 'bomba') b.hp = Math.max(1, b.hp - Math.round(b.maxHp * .08)); if (P.length) floatText(b, `¡Quedan ${P.length}!`, 'sup'); }
+  b.mecArm = P.length > 0;
+  if (!P.length) { if (!b.mecOpen) { b.mecOpen = true; b.atk = Q.atk; b.stun = Math.max(b.stun || 0, 2.5); b.stunKind = 'daze'; b.move = null; floatText(b, '¡Al descubierto!', 'big'); banner('¡Punto débil!', 'win'); sfx.super(); burstAt(b.gx, b.gy, .8, '#ffd84a', 40, { glow: true, spd: 2.6, up: 2.4 }); } return; }
+  if (M.k === 'furia') { const n = Math.round(Q.atk * (1 + .3 * P.length)); if (b.atk !== n) b.atk = n; }
+  Q.t -= dt; if (Q.t > 0 || !foes.length) return; Q.t += M.every; const u = P[Q.i++ % P.length], any = a => a[Math.floor(RND() * a.length)];
+  if (M.k !== 'bomba' && M.k !== 'furia') u.rig.play('attack');
+  if (M.k === 'balon') { const q = cellOf(any(foes)); mecDrop('ayew_pelota', .3, q.c, q.r, .4, () => { sfx.boom(); burstAt(q.c + .5, q.r + .5, .2, '#ffe0a0', 20, { spd: 2.4, up: 1.6 }); for (const v of enemiesOf(b)) { const w = cellOf(v); if (w.c === q.c && w.r === q.r) damage(v, Q.atk * .8, b, 'big', true); } }); }
+  if (M.k === 'escudo') { const n = Math.round(b.maxHp * .03); if (b.shield < b.maxHp * .12) { b.shield += n; floatText(b, '¡Canasta! +' + n, 'sup'); burstAt(u.gx, u.gy, 1, '#ff8a2a', 16, { glow: true, spd: 1.6, up: 1.4 }); sfx.place(); } }
+  if (M.k === 'cura' && b.hp < b.maxHp) { const n = Math.round(b.maxHp * .012); b.hp = Math.min(b.maxHp, b.hp + n); floatText(b, '+' + n, 'heal'); burstAt(u.gx, u.gy, .8, '#c98aff', 12, { glow: true, spd: 1, up: 2 }); }
+  if (M.k === 'hielo') { const v = foes.filter(v => !(v.stun > 0)).sort((x, y) => manh(u, x) - manh(u, y))[0]; if (v) { v.stun = Math.max(v.stun || 0, 1.3); v.stunKind = 'ice'; floatText(v, '¡Congelado!', 'sup'); iceShards(v.gx, v.gy, .3, 8, .08); fxDecal('fx_suelo_hielo', v.gx, v.gy, 1.1, .8, { hold: .4 }); } }
+  if (M.k === 'nido' && units.filter(v => v.alive && v.type === 'murci').length < 5) {
+    const q = [[0, -1], [1, 0], [-1, 0], [0, 1], [1, -1], [-1, -1]].map(([x, y]) => ({ c: u.c + x, r: u.r + y })).find(q => q.c >= 0 && q.c < COLS && q.r >= 0 && q.r < ROWS && !occ.has(key(q.c, q.r)));
+    if (q) { const m = createUnit('murci', 'e', q.c, q.r, 1); m.summon = true; setOcc(m, q.c, q.r); m.cd = .5; burstAt(u.gx, u.gy, .8, '#7a5aa0', 14, { spd: 1.6, up: 1.4 }); }
+  }
+  if (M.k === 'cambio' && !b.move && !(b.stun > 0)) { const x = cellOf(b), y = cellOf(u); for (const [v, f, q] of [[b, x, y], [u, y, x]]) { v.lock = null; v.prevStep = null; v.move = null; setOcc(v, q.c, q.r); v.c = q.c; v.r = q.r; v.gx = q.c + .5; v.gy = q.r + .5; burstAt(f.c + .5, f.r + .5, .5, '#e8f4ff', 22, { spd: 1.6, up: 1.4, size: .11 }); } for (const v of foes) if (v.lock === b) v.lock = null; floatText(b, '¡Cambio!', 'sup'); sfx.place(); }
+  if (M.k === 'agua') {   // 2×2 donde haya más
+    let B = null, bn = 0; for (let c = 0; c < COLS - 1; c++) for (let r = 0; r < ROWS - 1; r++) { const n = foes.filter(v => { const q = cellOf(v); return q.c >= c && q.c <= c + 1 && q.r >= r && q.r <= r + 1; }).length; if (n > bn) { bn = n; B = [c, r]; } }
+    if (B) { for (const x of [0, 1]) for (const y of [0, 1]) mecMark(B[0] + x, B[1] + y, 1); schedule(1, () => { sfx.boom(); burstAt(B[0] + 1, B[1] + 1, .2, '#7fe0ff', 46, { glow: true, spd: 3, up: 3 }); fxDecal('fx_lago', B[0] + 1, B[1] + 1, 2.1, .9, { hold: .5 }); for (const v of enemiesOf(b)) { const q = cellOf(v); if (v.alive && q.c >= B[0] && q.c <= B[0] + 1 && q.r >= B[1] && q.r <= B[1] + 1) { v.slow = Math.max(v.slow || 0, 2); damage(v, Q.atk * .55, b, 'big', true); } } }); }
+  }
+  if (M.k === 'dado') {
+    const n = 1 + Math.floor(RND() * 6), T = foes.slice().sort((x, y) => x.id - y.id); for (let i = T.length - 1; i > 0; i--) { const j = Math.floor(RND() * (i + 1)); [T[i], T[j]] = [T[j], T[i]]; } floatText(u, '🎲 ' + n, 'big');
+    T.slice(0, n).forEach((v, i) => { const q = cellOf(v); mecDrop('carl_dado', .3, q.c, q.r, .4 + i * .07, () => { sfx.hit(); burstAt(q.c + .5, q.r + .5, .2, '#ff8a8a', 14, { spd: 2, up: 1.4 }); for (const w of enemiesOf(b)) { const z = cellOf(w); if (z.c === q.c && z.r === q.r) damage(w, Q.atk * .7, b, 'big', true); } }); });
+  }
+  if (M.k === 'orden') Q.lit = u;
+}
+function mecBoom(t) {   // depósito de Cryo al romperse
+  sfx.boom(); burstAt(t.gx, t.gy, .4, '#9af0ff', 50, { glow: true, spd: 3.4, up: 2.4 }); burstAt(t.gx, t.gy, .4, '#ffffff', 24, { spd: 2.6, up: 2 }); iceShards(t.gx, t.gy, .4, 14, .1);
+  const b = units.find(u => u.boss); if (b && b.alive) floatText(b, '¡BUM!', 'big'); for (const v of units) if (v.alive && v.team !== t.team && cheb(v, t) <= 1) { damage(v, (sim.mec ? sim.mec.atk : 60) * .9, b, 'big', true); v.slow = Math.max(v.slow || 0, 1.5); }
+}
+function mecIntro() {   // cartel del principio: qué protege al jefe
+  const M = mecOf(); if (!M || G.story.mecVisto || G.ff) return; G.story.mecVisto = 1; const el = document.createElement('div'); el.className = 'overlay labinfo mecinfo';
+  el.innerHTML = `<div class="mdbox"><h2 class="o">Punto débil</h2><div class="mecpz">${M.p.map(p => `<img src="assets/historia/${p}.webp" alt="">`).join('')}</div><p class="note"><b>${M.tx}</b></p><p class="note">Mientras quede una en pie, ${CHARS[G.story.boss].name} casi no recibe daño. Al romperlas todas se queda aturdido y recibe más.</p><button class="btn green">¡Vamos!</button></div>`;
+  el.querySelector('.btn').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
+}
 function bossEnd(boss) {
   if (G.story && G.story.club) return clubBossEnd(boss, G.story);
   if (G.story) return storyEnd(boss && boss.hp <= 0 ? 'p' : 'e');
@@ -4333,6 +4416,7 @@ const inRange = (u, v, c = u.c, r = u.r) => {
     return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);
   }
   if (u.def.aura) return Math.max(dc, dr) === 1;   // Barny: las 8 casillas de alrededor (también en diagonal)
+  if (u.def.vdice) return dc === dr ? dc >= 1 && dc <= u.range : u.level >= 2 && (dc === 0 || dr === 0) && dc + dr <= u.range && dc + dr > 0;   // Carl: solo en diagonal (los dados salen en V); a ★2 también recto
   if (u.def.tri) return kogiDirOf(u, p.c - c, p.r - r) >= 0;   // Kogi: 2 diagonales y 2 casillas rectas hacia delante… o hacia un lado o hacia atrás si ahí no hay nadie
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
@@ -5336,6 +5420,7 @@ function attack(u, t) {
   if (u.type === 'joki') return jokiBall(u, t);
   if (u.type === 'treason') return treasonFan(u, t);
   if (u.type === 'syle') return syleMove(u, t);
+  if (u.type === 'carl') return carlDice(u, t);
   if (u.type === 'egis') return egisPunch(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
   if (u.type === 'lanzabolas') return nvBola(u, t);
@@ -5438,6 +5523,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'joki') return jokiMinis(u, L, A);
   if (T === 'treason') return treasonGold(u, L, A);
   if (T === 'syle') return syleMate(u, L, A);
+  if (T === 'carl') return carlRoll(u, L, A);
   if (T === 'egis') return egisWall(u, t, L, A);
   if (T === 'baltor') return baltorGate(u, L, A);
   if (T === 'cerbi') return cerbiSuper(u, t, L, A);
@@ -7346,6 +7432,53 @@ function treasonGold(u, L, A) {
   });
   hand(0); if (L >= 3) hand(1);
 }
+/* CARL (el hombre dado, guardia del casino). Básico «Tirada en V»: 2 dados en diagonal (3 a ★2, el del centro recto), cada uno se para en el primer rival de su línea.
+   Súper «La suerte está echada»: sale un número del 1 al 6 (★3: 4-6) y lanza esos dados, cada uno a un rival; 50 % de quemar o aturdir. Dado: tools/blender/carl_dado.py */
+const CARL_CARA = { 1: [0, 0], 6: [0, Math.PI], 2: [0, -Math.PI / 2], 5: [0, Math.PI / 2], 3: [Math.PI / 2, 0], 4: [-Math.PI / 2, 0] };   // giro para que cada cara mire hacia +Z
+function carlDie(A, B, dur, size, arc, done, col = '#ffc4dc') {   // dado que vuela de A a B dando vueltas y rebota al llegar
+  const mesh = createProp('carl_dado', size), ax = vrand(0, 6.28); B3.scene.add(mesh); let tr = 0;
+  sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {
+    p.t += dt; const q = Math.min(1, p.t / dur), z = Math.max(0, p.t - dur) / .28, x = A[0] + (B[0] - A[0]) * (q + z * .06), y = A[1] + (B[1] - A[1]) * (q + z * .06);
+    if (p.mesh) { p.mesh.position.copy(W3(x, y, q < 1 ? .55 - .3 * q + arc * Math.sin(q * Math.PI) : .25 + .35 * Math.sin(Math.min(1, z) * Math.PI))); p.mesh.rotation.set(p.t * 15 + ax, p.t * 11, ax); p.mesh.scale.setScalar(z > .6 ? Math.max(.01, 1 - (z - .6) / .4) : 1); }
+    if (q < 1) for (tr += dt; tr > .035; tr -= .035) burstAt(x, y, .5 - .25 * q + arc * Math.sin(q * Math.PI), col, 1, { glow: true, spd: .15, up: .1, life: .28, size: size * .22, g: 0 });
+    if (z >= 1) { p.done = true; dropMesh(p); }
+  } });
+  if (done) schedule(dur, done);
+}
+function carlDice(u, t) {
+  schedule(.22, () => {
+    if (!u.alive) return; const s = cellOf(u), q = cellOf(t), dc = q.c - s.c, dr = q.r - s.r, A0 = [s.c + .5, s.r + .5]; sfx.whoosh ? sfx.whoosh() : sfx.shoot();
+    let dirs; if (dc && dr) { const y = Math.sign(dr), x = Math.sign(dc); dirs = [[x, y], [-x, y], [0, y]]; } else if (dr || !dc) { const y = Math.sign(dr) || fwd(u); dirs = [[1, y], [-1, y], [0, y]]; } else { const x = Math.sign(dc); dirs = [[x, 1], [x, -1], [x, 0]]; }
+    if (u.level < 2) dirs.length = 2; const foes = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), dmg = basicDmg(u);
+    for (const [x, y] of dirs) {
+      let hit = null, step = 3; for (let i = 1; i <= 3 && !hit; i++) { hit = foes.find(v => { const p = cellOf(v); return p.c === s.c + x * i && p.r === s.r + y * i; }) || null; if (hit) step = i; }
+      const B = hit ? [hit.gx, hit.gy] : [clamp(A0[0] + x * 3, .2, COLS - .2), clamp(A0[1] + y * 3, .2, ROWS - .2)], fly = .1 + step * .06;
+      carlDie(A0, B, fly, .3, .22, hit && (() => { if (!hit.alive) return; damage(hit, dmg, u); sfx.hit(); burstAt(hit.gx, hit.gy, .5, '#ffffff', 8, { glow: true, spd: 1.5, up: .8 }); }));
+    }
+    charge(u);
+  });
+}
+function carlRoll(u, L, A) {
+  const n = (L >= 3 ? 4 : 1) + Math.floor(RND() * (L >= 3 ? 3 : 6)), mesh = createProp('carl_dado', .62), T0 = .5, FIN = 1.5, [rx, ry] = CARL_CARA[n]; B3.scene.add(mesh);
+  const G1 = new THREE.Group(); mesh.add(G1); const mete = () => { for (const c of mesh.children.slice()) if (c !== G1) G1.add(c); };   // el dado carga aparte: se mete en el grupo que gira
+  sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {   // sube dando vueltas, y se para enseñando el número a la cámara
+    p.t += dt; mete(); const k = Math.min(1, Math.max(0, (p.t - .3) / T0)), e = 1 - (1 - k) ** 3, h = (u.rig && u.rig.height || 1.4) + .15;
+    if (p.mesh) { p.mesh.position.copy(W3(u.gx, u.gy, h + .55 * Math.min(1, p.t / .35) + Math.sin(p.t * 5) * .03)); p.mesh.quaternion.copy(B3.camera.quaternion); G1.rotation.set(rx + (1 - e) * 13, ry + (1 - e) * 9, 0); p.mesh.scale.setScalar(Math.min(1, p.t * 5) * (k >= 1 ? 1 + .35 * Math.max(0, 1 - (p.t - .8) * 5) : 1) * (p.t > FIN ? Math.max(.01, 1 - (p.t - FIN) * 5) : 1)); }
+    if (p.t > FIN + .2 || !u.alive) { p.done = true; dropMesh(p); }
+  } });
+  schedule(.8, () => {
+    if (!u.alive) return; floatText(u, '¡' + n + '!', 'big'); sfx.place(); burstAt(u.gx, u.gy, 2, '#ffd86b', 10 + n * 4, { glow: true, spd: 1.6, up: 1.2 }); if (n === 6) dia(u, 'carl');
+    const T = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)).sort((a, b) => manh(u, a) - manh(u, b) || a.seq - b.seq); if (!T.length) return;
+    for (let i = 0; i < n; i++) schedule(.12 + i * .09, () => {
+      let v = T[i % T.length]; if (!v.alive) v = T.find(w => w.alive); if (!u.alive || !v) return; const d = Math.hypot(v.gx - u.gx, v.gy - u.gy), fx = RND() < .5 ? (RND() < .5 ? 'fuego' : 'golpe') : null, dur = .22 + d * .045;
+      sfx.whoosh ? sfx.whoosh() : sfx.shoot();
+      carlDie([u.gx, u.gy], [v.gx, v.gy], dur, .4, .9, () => {
+        if (!v.alive) return; damage(v, A * 1.5, u, 'big'); sfx.hit(); shake = Math.max(shake, 3); burstAt(v.gx, v.gy, .5, fx === 'fuego' ? '#ff8a2a' : fx ? '#ffe14a' : '#ffffff', 14, { glow: true, spd: 2, up: 1.2 }); if (!v.alive) return;
+        if (fx === 'fuego') fixBurn(u, v, A * .1, 0, 1.01); else if (fx) { v.stun = Math.max(v.stun || 0, .2); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); }
+      }, fx === 'fuego' ? '#ff8a2a' : fx ? '#ffe14a' : '#ffc4dc');
+    });
+  });
+}
 /* SYLE (maestro de ajedrez, «Los juegos»). Básico «Jugada»: peón, alfil, torre y caballo por turnos. Súper «Jaque mate»: corona al rival con más vida y a los 2 s le cae un rey gigante.
    Pasiva «Enroque» (★2): una vez por ronda, bajo el 30 % de vida, cambia de sitio con el aliado con más vida y gana un escudo. */
 function sylePiece(n, a, b, dur, o = {}) {   // ficha que va de a a b [x, y]; hop = altura del salto; al llegar se queda un momento y desaparece
@@ -7964,6 +8097,8 @@ function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del ciel
   if (t.markT > 0 && source && source.team !== t.team) amt = Math.round(amt * (1 + (t.markK || .1)));   // marcado por el hacha de Artur: recibe un % más
   let a = amt;
   if (t.tigerT > 0) a = Math.round(a * (t.level >= 3 ? .5 : .9));   // Barwinn con el tigre fuera: 10 % menos de daño (50 % a ★3)
+  if (t.mecArm) a = Math.max(1, Math.round(a * .2)); else if (t.mecOpen) a = Math.round(a * 1.25);   // jefes de la historia: con sus piezas en pie casi no reciben daño
+  if (t.def.pza && sim.mec && sim.mec.lit && sim.mec.lit.alive && sim.mec.lit !== t) { t.flash = .06; return; }   // Syle: solo la ficha que brilla
   if (t.potT > 0) a = Math.round(a * .5);   // Feirón dentro de la olla: 50 % menos de daño
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
@@ -7979,6 +8114,7 @@ function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del ciel
 function die(t) {
   t.alive = false; t.hp = 0; t.dying = .0001;
   if (t.cursed) { glopShadow(t); t.cursed = null; }
+  if (t.type === 'deposito' && !(sim.mecFin)) mecBoom(t);
   if (t.type === 'dollix' && t.level >= 2 && !t.summon && G.state === 'fight') dollixBreak(t);
   if (t.type === 'willson' && t.level >= 2 && !t.summon && G.state === 'fight') willsonCrumbs(t);
   if (!t.summon && G.state === 'fight' && t.team !== myTm()) missionEvent('kill', 1);
@@ -8002,7 +8138,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); if (!PUZ()) $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); willsonTick(dt); batiskoTick(dt); baltorTick(dt); siseTick(dt); maxerTick(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); willsonTick(dt); batiskoTick(dt); baltorTick(dt); siseTick(dt); maxerTick(dt); if (G.boss) mecTick(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
@@ -8078,7 +8214,7 @@ function startRound() {
   if (PUZ()) puzRound();
   if (G.story && G.story.gang) storyGang();
   if (G.story && G.story.solo && G.round === 1) G.elixir.p = 10;   // niveles de un solo personaje: empiezas con 10 de elíxir
-  if (G.boss) { G.elixir.p = bossE(); if (!team('e').length) { const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); } }
+  if (G.boss) { G.elixir.p = bossE(); if (!team('e').length) { const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); b.hp = b.maxHp; mecPlace(b); } mecIntro(); }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
   Object.assign(G, { shop: PUZ() ? puzShop() : drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss || PUZ() ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
   banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : 'Ronda ' + G.round); sfx.round();
@@ -8409,6 +8545,13 @@ function drawBossAura(time) {   // aura roja y morada que late alrededor del jef
     if (RND() < .25) burstAt(u.gx + rand(-.4, .4), u.gy + rand(-.3, .3), .1, pick(['#ff4d7a', '#b44dff', '#ffd84a']), 1, { spd: .4, up: 1.6, glow: true, life: .8, size: .06 });
   }
 }
+function drawMec(time) {   // escudo del jefe y rayos hacia las piezas que lo mantienen
+  const M = mecOf(); if (!M) return; const b = units.find(u => u.boss); if (!b || !b.alive) return; const P = mecPz(); if (!P.length) return;
+  const h = b.sy - b.top, cy = b.sy - h * .45, C = P[0].def.color, rgb = hexRgb(C); fx.save(); fx.globalCompositeOperation = 'lighter'; fx.lineCap = 'round';
+  for (const u of P) { const y0 = u.sy - (u.sy - u.top) * .55, on = !sim.mec || !sim.mec.lit || sim.mec.lit === u; for (const [w, a] of [[9, .16], [3, .5]]) { fx.strokeStyle = `rgba(${rgb},${a * (on ? 1 : .35) * (.75 + Math.sin(time * 7 + u.id) * .25)})`; fx.lineWidth = w; fx.beginPath(); fx.moveTo(u.sx, y0); fx.quadraticCurveTo((u.sx + b.sx) / 2 + Math.sin(time * 5 + u.id) * 8, Math.min(y0, cy) - 24, b.sx, cy); fx.stroke(); }
+    if (sim.mec && sim.mec.lit === u) { const r = (u.sy - u.top) * .8, g = fx.createRadialGradient(u.sx, y0, r * .1, u.sx, y0, r); g.addColorStop(0, 'rgba(255,226,110,.75)'); g.addColorStop(1, 'rgba(255,200,60,0)'); fx.fillStyle = g; fx.beginPath(); fx.arc(u.sx, y0, r, 0, 6.283); fx.fill(); } }
+  const r = h * .62, g = fx.createRadialGradient(b.sx, cy, r * .4, b.sx, cy, r); g.addColorStop(0, `rgba(${rgb},0)`); g.addColorStop(.85, `rgba(${rgb},.42)`); g.addColorStop(1, `rgba(${rgb},0)`); fx.fillStyle = g; fx.beginPath(); fx.arc(b.sx, cy, r, 0, 6.283); fx.fill(); fx.restore();
+}
 function drawShields(time) {
   for (const u of units) {
     if (!(u.shield > 0 && u.alive)) continue;
@@ -8465,7 +8608,7 @@ function loop(now) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawBoard();
     B3.renderer.render(B3.scene, B3.camera);
     fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, Hs);
-    drawZones(time); drawDomes(time, dt); drawSummons(time); drawBeams(dt); drawBossAura(time); drawShields(time); drawStatus(time); drawVfx(dt, time); drawFrozen(); drawProjectiles(); drawOrbs(); drawDollix(time); drawParts();
+    drawZones(time); drawDomes(time, dt); drawSummons(time); drawBeams(dt); drawBossAura(time); if (G.boss) drawMec(time); drawShields(time); drawStatus(time); drawVfx(dt, time); drawFrozen(); drawProjectiles(); drawOrbs(); drawDollix(time); drawParts();
     updateLabels(); bossBarTick(); repBarTick();
   } else if (STG.on) { viewerTick(); stageRender(rdt); }
   else if (G.screen === 'detail' || (G.screen === 'user' && VW)) { viewerTick(); stageRender(rdt); }
@@ -8505,7 +8648,7 @@ load(BOARD.src).then(i => {
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); if (isGfxErr(e)) gfxFail(); });
 
 // gancho para pruebas automáticas
-window.__sapi = { buy, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE };
+window.__sapi = { buy, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE };
 window.__game = { puzTry, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================

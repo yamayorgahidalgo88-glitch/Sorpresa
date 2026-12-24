@@ -1547,3 +1547,7 @@ body.watching #panel{display:none}
 @media (min-aspect-ratio:3/4){#home .homemis.hpass{top:calc(env(safe-area-inset-top) + 70px + min(88px,11vh));right:calc((100vw - var(--col)) / 2 + 18px)}}
 /* puzles de la historia: sin elíxir, sin tienda y sin precios */
 body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .card .cost,body.puzz .card .up{display:none!important}
+
+.mecpz{display:flex;justify-content:center;gap:10px;margin:4px 0 8px}.mecpz img{height:104px;width:auto;max-width:30%;object-fit:contain;filter:drop-shadow(0 5px 4px rgba(0,0,0,.4))}.mecinfo .btn{margin-top:8px}
+.mdbox>.mdx+h2{padding:0 42px;overflow-wrap:break-word}.stback{position:absolute;left:10px;top:10px;width:34px;height:34px;padding:0;border-radius:50%;border:3px solid var(--ink);background:#2f7de1;display:grid;place-items:center;cursor:pointer}.stback svg{width:20px;height:20px}.stlist .mdbox>h2,.stlist h2{min-height:34px;display:flex;align-items:center;justify-content:center;line-height:1.1}
+.stlist .mdbox>h2{margin-top:4px}
