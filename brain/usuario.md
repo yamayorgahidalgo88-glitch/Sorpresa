@@ -15,3 +15,4 @@
 - Foto y marco grandes SOLO en el lobby y dentro de la partida; en perfil, versus y lo demás, tamaño normal (24-12). NO quiere cambiar los iconos/emojis de los menús (lo pidió y lo canceló el 2026-12-23).
 - Modo historia: los personajes tienen que pisar el suelo del fondo; el cuadro de texto ocupa toda la parte de abajo.
 - En cartas y ficha todos los personajes deben verse más o menos del mismo alto de cuerpo (al añadir uno nuevo, mirar `CARD_Z` en game.js).
+- En el campo nadie puede verse fuera de su casilla (personaje nuevo: medir con `tools/prueba_casillas.js` y ajustar `ENCAJE` en game.js). Los efectos no deben ocupar mucha pantalla (más o menos una casilla).

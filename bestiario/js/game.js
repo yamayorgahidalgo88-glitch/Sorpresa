@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224m';
-import { DIA } from './diamante.js?v=20261224m';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224m';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224m';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224n';
+import { DIA } from './diamante.js?v=20261224n';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224n';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224n';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -897,9 +897,9 @@ const LLAVES = {
   navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', emo: ['regalo', 'Emoji Regalo'], marco: ['k-navidad', 'Marco navideño'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', dev: true, emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // SOLO desarrollo (dev: true), con llave provisional (tools/blender/musica_fx.py) hasta que el usuario pase la suya; faltan E.I.V. y Mauna
-  heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', dev: true, emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe'] },   // SOLO desarrollo hasta tener las 4 skins (faltan Peipo y otra). Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
+  heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', dev: true, emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe'] },   // SOLO desarrollo hasta tener las 4 skins (falta una). Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
 };
-const SKIN_PRONTO = { 'umbra:caballero': 'Umbra Caballero', 'bolab:chocolate': 'Bolab Chocolate', 'eiv:musical': 'E.I.V. musical', 'mauna:musical': 'Mauna musical', 'peipo:heroe': 'Peipo Superhéroe' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
+const SKIN_PRONTO = { 'umbra:caballero': 'Umbra Caballero', 'bolab:chocolate': 'Bolab Chocolate', 'eiv:musical': 'E.I.V. musical', 'mauna:musical': 'Mauna musical' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
 const keyLive = k => { const h = LLAVES[k].hasta; return !h || Date.now() < new Date(h + 'T23:59:59.999').getTime(); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
 const keyPub = k => !LLAVES[k].dev && (k !== 'dulce' || MODO_DULCE) && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // la de chuches espera al modo dulce
@@ -913,6 +913,7 @@ const SKINS = {
   // superhéroes: comic: '<quién>' → efectos de cómic hechos en Blender (tools/blender/heroes_vfx.py): tajo, golpe, onomatopeya, nube, torbellino y onda
   paira: [{ id: 'heroe', name: 'Paira Superhéroe', tex: 'glb:sk_paira_heroe', comic: 'paira', fxc: '#8a3cff', pose: 'assets/skins/paira_heroe_pose.webp', dulce: true }],
   bushi: [{ id: 'heroe', name: 'Bushi Superhéroe', tex: 'glb:sk_bushi_heroe', comic: 'bushi', fxc: '#e01f5c', pose: 'assets/skins/bushi_heroe_pose.webp', dulce: true }],
+  peipo: [{ id: 'heroe', name: 'Peipo Superhéroe', tex: 'glb:sk_peipo_heroe', comic: 'peipo', fxc: '#ff2f9a', pose: 'assets/skins/peipo_heroe_pose.webp', dulce: true }],
   // colección musical: efectos propios (musica: true → discos y altavoz de Kairo; vinilo: true → vinilos en vez de cartas)
   kairo: [{ id: 'productor', name: 'Kairo Productor musical', tex: 'glb:sk_kairo_musica', musica: true, fxc: '#c04aff', pose: 'assets/skins/kairo_productor_pose.webp', dulce: true }],
   treason: [{ id: 'jeque', name: 'Treason Jeque musical', tex: 'glb:sk_treason_jeque', vinilo: true, fxc: '#ffc93c', pose: 'assets/skins/treason_jeque_pose.webp', dulce: true }],
@@ -4725,7 +4726,7 @@ function drawSummons(time) {
 // imágenes de efectos (rayo y bola láser de Ogul)
 const FXIMG = {};
 // efectos de los superhéroes (hojas de fotogramas de Blender): se cargan solo si hay uno en la partida
-const HWORDS = { paira: ['zas', 'pum', 'bum'], bushi: ['chas', 'tajo', 'fium'] }, HFX = { paira: ['tajo_paira', 'golpe_paira', 'nube_paira'], bushi: ['tajo_bushi', 'golpe_bushi', 'giro_bushi', 'onda_bushi'] };
+const HWORDS = { paira: ['zas', 'pum', 'bum'], bushi: ['chas', 'tajo', 'fium'], peipo: ['chac', 'zis', 'boom'] }, HFX = { paira: ['tajo_paira', 'golpe_paira', 'nube_paira'], bushi: ['tajo_bushi', 'golpe_bushi', 'giro_bushi', 'onda_bushi'], peipo: ['tajo_peipo', 'golpe_peipo'] };
 const heroImg = n => { let i = FXIMG['h_' + n]; if (!i) { i = FXIMG['h_' + n] = new Image(); i.src = `assets/fx/h_${n}.webp`; } return i; }, heroOf = u => (unitSkin(u) || {}).comic, heroLoad = u => { const h = heroOf(u); if (h) for (const n of [...HWORDS[h], ...HFX[h]]) heroImg(n); };
 function heroHoja(n, k, d, cy = .5) { const im = heroImg(n); if (!im.complete || !im.naturalWidth) return; const z = im.naturalHeight, N = Math.round(im.naturalWidth / z), i = Math.min(N - 1, Math.floor(k * N)); fx.globalCompositeOperation = 'source-over'; fx.drawImage(im, i * z, 0, z, z, -d / 2, -d * cy, d, d); }
 for (const n of ['laser', 'bola', 'explo', 'fuego', 'disco', 'disco_musica', 'aura', 'destello']) { const i = new Image(); i.src = `assets/fx/${n}.webp`; FXIMG[n] = i; }
@@ -4815,7 +4816,7 @@ function drawVfx(dt, time) {
       if (RND() < .9 * fade) { const an = RND() * 6.283; burstAt(gx + Math.cos(an) * .5, gy + Math.sin(an) * .5, rand(.1, 1.2), pick(['#5dffb0', '#b6ffd8', '#2fe08a', '#ffffff']), 2, { spd: 2.6, up: 1.2, g: 1, life: .55, size: .07, glow: true }); }
       if (k > .7 && !e.boom) { e.boom = 1; fxs.push({ gx, gy, r: 1.9, color: '#5dffb0', t: 0, dur: .5 }); burstAt(gx, gy, .2, '#5dffb0', 26, { spd: 4, up: 1.2, glow: true, size: .08 }); }
     } else if (e.kind === 'slash' && e.hero) {   // tajo de cómic: la barriga de la media luna mira al rival
-      const [x1, y1] = gridToScreen(e.tgt.gx, e.tgt.gy), a0 = Math.atan2(y1 - y, x1 - x); fx.translate((x + x1) / 2, (y + y1) / 2 - tw * .4); fx.rotate(a0 - Math.PI / 2); if (e.flip) fx.scale(-1, 1); heroHoja('tajo_' + e.hero, k, tw * 2);
+      const [x1, y1] = gridToScreen(e.tgt.gx, e.tgt.gy), a0 = Math.atan2(y1 - y, x1 - x); fx.translate((x + x1) / 2, (y + y1) / 2 - tw * .4); fx.rotate(a0 - Math.PI / 2); if (e.flip) fx.scale(-1, 1); heroHoja('tajo_' + e.hero, k, tw * 1.2);
     } else if (e.kind === 'slash') {   // estela del tajo
       const tg = e.tgt, [x1, y1] = gridToScreen(tg.gx, tg.gy), mx = (x + x1) / 2, my = (y + y1) / 2 - tw * .45, a0 = Math.atan2(y1 - y, x1 - x);
       const R = tw * .55, fade = 1 - k, sweep = Math.min(1, k / .45) * 2.4;
@@ -4823,11 +4824,11 @@ function drawVfx(dt, time) {
       for (const [w, a] of [[.2, .35], [.1, .8], [.035, 1]]) { fx.strokeStyle = w < .05 ? `rgba(240,255,245,${fade})` : C(a * fade); fx.lineWidth = tw * w; fx.beginPath(); fx.arc(0, 0, R, -1.9 + sweep - 1.1, -1.9 + sweep); fx.stroke(); }
     } else if (e.kind === 'comic') {   // onomatopeya de los superhéroes: sale de golpe, rebota y se va
       const [x1, y1] = gridToScreen(e.tgt.gx, e.tgt.gy), t1 = tileW(e.tgt.gy), s = (k < .22 ? .3 + k / .22 * .95 : 1.25 - Math.min(1, (k - .22) * 5) * .2) * (e.big || 1), h = heroOf(e.u) || 'paira';
-      fx.globalAlpha = k > .75 ? (1 - k) / .25 : 1; fx.translate(x1 + [.5, -.5, .35][e.n] * t1, y1 - t1 * (.85 + .15 * k)); fx.rotate([-.1, .12, -.04][e.n] + .05 * Math.sin(k * 30) * (1 - k)); heroHoja(HWORDS[h][e.n], 0, t1 * 1.3 * s);
+      fx.globalAlpha = k > .75 ? (1 - k) / .25 : 1; fx.translate(x1 + [.4, -.4, .2][e.n] * t1, y1 - t1 * (.8 + .15 * k)); fx.rotate([-.1, .12, -.04][e.n] + .05 * Math.sin(k * 30) * (1 - k)); heroHoja(HWORDS[h][e.n], 0, t1 * .72 * s);
     } else if (e.kind === 'golpe') {   // impacto de cómic: fogonazo y humo
-      const [x1, y1] = gridToScreen(e.tgt.gx, e.tgt.gy), t1 = tileW(e.tgt.gy); fx.translate(x1, y1 - t1 * .42); fx.rotate(e.rot || 0); heroHoja('golpe_' + e.p, k, t1 * 1.75 * (e.big || 1));
-    } else if (e.kind === 'nube') { fx.translate(x, y - tw * .12); if (e.flip) fx.scale(-1, 1); heroHoja('nube_paira', k, tw * .85);
-    } else if (e.kind === 'giro') { fx.translate(x, y); heroHoja('giro_' + e.p, k, tw * 4, .62);
+      const [x1, y1] = gridToScreen(e.tgt.gx, e.tgt.gy), t1 = tileW(e.tgt.gy); fx.translate(x1, y1 - t1 * .42); fx.rotate(e.rot || 0); heroHoja('golpe_' + e.p, k, t1 * .95 * (e.big || 1));
+    } else if (e.kind === 'nube') { fx.translate(x, y - tw * .12); if (e.flip) fx.scale(-1, 1); heroHoja('nube_paira', k, tw * .5);
+    } else if (e.kind === 'giro') { fx.translate(x, y); heroHoja('giro_' + e.p, k, tw * 2.6, .62);
     } else if (e.kind === 'vine') {
       const tg = e.tgt, ext = k < .42 ? 1 - Math.pow(1 - k / .42, 3) : k < .58 ? 1 : 1 - (k - .58) / .42;
       const [x1, y1] = gridToScreen(tg.gx, tg.gy), t1 = tileW(tg.gy), sx = x, sy = y - tw * .5, ex = sx + (x1 - sx) * ext, ey = sy + (y1 - t1 * .5 - sy) * ext;
@@ -4876,7 +4877,7 @@ function drawVfx(dt, time) {
       fx.fillStyle = C(.12 * fade); fx.beginPath(); fx.arc(0, 0, R, 0, Math.PI * 2); fx.fill();
     } else if (e.kind === 'wave' && e.hero) {   // corte a distancia de Bushi Superhéroe
       const yy = e.gy + (e.gy1 - e.gy) * k, [xc, yc] = gridToScreen(e.gx, yy), [, y2] = gridToScreen(e.gx, yy + e.f), t2 = tileW(yy), s = .55 + .45 * Math.min(1, k * 4); fx.globalAlpha = Math.min(1, (1 - k) / .2);
-      fx.translate(xc, yc - t2 * .2); if (y2 < yc) fx.rotate(Math.PI); fx.scale(s, s * .85); heroHoja('onda_' + e.hero, (e.t * 2.6) % 1, t2 * 3.9, .55);
+      fx.translate(xc, yc - t2 * .2); if (y2 < yc) fx.rotate(Math.PI); fx.scale(s, s * .85); heroHoja('onda_' + e.hero, (e.t * 2.6) % 1, t2 * 2.6, .55);
     } else if (e.kind === 'wave') {
       for (let i = 0; i < 5; i++) {
         const kk = Math.max(0, k - i * .07), yy = e.gy + (e.gy1 - e.gy) * kk, [xa, ya] = gridToScreen(e.gx - e.w, yy), [xb, yb] = gridToScreen(e.gx + e.w, yy), [, yc] = gridToScreen(e.gx, yy + e.f * .9), t2 = tileW(yy), fade = Math.min(1, (1 - k) / .25);
@@ -5553,7 +5554,7 @@ function attack(u, t) {
   if (u.range <= 1 || u.def.melee) {
     u.lunge = .42; u.lungeAmp = 0;
     if (u.type === 'gloop') { u.punchN = (u.punchN || 0) + 1; u.charged = u.level >= 2 && u.punchN % 5 === 0; u.rig.side = u.punchN % 2; u.rig.charged = u.charged; u.rig.play(u.rig.side ? 'attack2' : 'attack'); if (u.charged) { floatText(u, '¡Puño cargado!', 'sup'); burstAt(u.gx, u.gy, .6, skinId(u) === 'dulce' ? '#ff6fc0' : '#b6ff2e', 10, { spd: 1.4, up: 1.6, glow: true }); } }
-    if (u.type === 'peipo') { sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: .14 })); schedule(.16, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: .14, flip: 1 })); }
+    if (u.type === 'peipo') { const h = heroOf(u); if (h) u.cutN = (u.cutN || 0) + 1; sfx.slash(); schedule(.08, () => u.alive && vfx({ kind: 'slash', u, tgt: t, color: '255,235,225', dur: h ? .2 : .14, hero: h })); schedule(.16, () => { if (!u.alive) return; vfx({ kind: 'slash', u, tgt: t, color: '255,120,100', dur: h ? .22 : .14, hero: h, flip: 1 }); if (h) heroHit(u, t, u.cutN % 3 ? null : u.cutN % 2); }); }   // en la skin, la palabra solo sale cada 3 golpes (pega muy rápido)
     if (u.type === 'cromwan') { sfx.slash(); schedule(.2, () => { if (!u.alive) return; vfx({ kind: 'slash', u, tgt: t, color: '255,200,80', dur: .2 });
       if ((unitSkin(u) || {}).rayo) { vfx({ kind: 'slash', u, tgt: t, color: '255,240,150', dur: .26, flip: 1 }); burstAt(t.gx, t.gy, .5, '#ffd23c', 14, { glow: true, spd: 2.2, up: 1.2 }); vfx({ kind: 'star', gx: t.gx, gy: t.gy, h: .5, color: '255,205,50', r: .7, dur: .28 }); } }); }
     if (u.type === 'bushi') { const h = heroOf(u); sfx.slash(); if (h) u.cutN = (u.cutN || 0) + 1; schedule(.15, () => { if (!u.alive) return; vfx({ kind: 'slash', u, tgt: t, color: '93,255,176', dur: h ? .32 : .24, hero: h, flip: h && u.cutN % 2 ? 1 : 0 }); if (h) heroHit(u, t, u.cutN % 2); }); }
@@ -5743,7 +5744,7 @@ function doSuper(u, t, cp = null) {
     u.rig.hideProp && u.rig.hideProp(.3, flight + .9);
     schedule(.3, () => {
       if (!u.alive) return; sfx.shoot();
-      const mesh = createProp('peipo_bomba', .38); B3.scene.add(mesh);
+      const hero = heroOf(u) === 'peipo', mesh = createProp(hero ? 'sk_peipo_heroe_bomba' : 'peipo_bomba', .38); B3.scene.add(mesh);
       sim.proj.push({ free: true, kind: 'bomb', mesh, color: '#ffb347', size: .1, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .7, p: 0,
         upd(p, dt) {
           p.p += dt / flight; const k = Math.min(1, p.p); p.x = ox + (tx - ox) * k; p.y = oy + (ty - oy) * k; p.h = .7 + Math.sin(Math.PI * k) * 1.4 - k * .55;
@@ -5753,8 +5754,8 @@ function doSuper(u, t, cp = null) {
             const tiles = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => ({ c: tc + a, r: tr + b })).filter(q => q.c >= 0 && q.c < COLS && q.r >= 0 && q.r < ROWS);
             if (enemiesOf(u).filter(v => tiles.some(q => q.c === v.c && q.r === v.r)).length >= 3) dia(u, 'peipo');
             for (const v of enemiesOf(u)) if (tiles.some(q => q.c === v.c && q.r === v.r)) damage(v, 70 * P, u, 'big');   // súper: 70 de daño
-            vfx({ kind: 'flash', gx: tx, gy: ty, r: 1.8, color: '255,170,70', dur: .45 }); fxs.push({ gx: tx, gy: ty, r: 1.6, color: '#ffb347', t: 0, dur: .5 });
-            burstAt(tx, ty, .3, '#ff9a3c', 26, { spd: 3.5, up: 2.4, glow: true }); burstAt(tx, ty, .3, '#7a3a14', 14, { spd: 2.6, up: 2, size: .09 }); burstAt(tx, ty, .3, '#ff6fa8', 10, { spd: 3, up: 2.6, size: .06 });
+            if (hero) heroHit(u, { gx: tx, gy: ty }, 2, 1.6); vfx({ kind: 'flash', gx: tx, gy: ty, r: 1.8, color: hero ? '255,90,180' : '255,170,70', dur: .45 }); fxs.push({ gx: tx, gy: ty, r: 1.6, color: '#ffb347', t: 0, dur: .5 });
+            burstAt(tx, ty, .3, hero ? '#ff2f9a' : '#ff9a3c', 26, { spd: 3.5, up: 2.4, glow: true }); burstAt(tx, ty, .3, '#7a3a14', 14, { spd: 2.6, up: 2, size: .09 }); burstAt(tx, ty, .3, '#ff6fa8', 10, { spd: 3, up: 2.6, size: .06 });
             sfx.boom(); shake = Math.max(shake, 7);
             sim.zones.push({ kind: 'goo', tiles, team: u.team, src: u, t: 0, dur: 1.5 * P, tick: .75, dmg: L >= 3 ? A * .75 : 0, seed: RND() * 1000 });
           }
@@ -8513,6 +8514,7 @@ function drawGold() {
 function drawGoo() {
   for (const z of sim.zones) {
     if (z.kind !== 'goo') continue;
+    const H = heroOf(z.src) === 'peipo', C = H ? ['#ffb3e2', '#ff2f9a', '#a30a68', '#ffc4e8', '#b00f70', '#ff7cc6'] : ['#ffc77a', '#ff9235', '#d4561a', '#ffcf8a', '#d9601e', '#ffb055'];   // rosa en Peipo Superhéroe
     const grow = Math.min(1, z.t / .18), a = Math.min(1, (z.dur - z.t) / .35), sp = 1 - Math.pow(1 - grow, 3);
     let rnd = z.seed; const R = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;
     const blobs = z.tiles.map(q => ({ q, pts: Array.from({ length: 10 }, () => .42 + R() * .2) }));
@@ -8520,10 +8522,10 @@ function drawGoo() {
     const path = b => { ctx.beginPath(); for (let i = 0; i <= 10; i++) { const an = (i % 10) / 10 * 6.283, rr = b.pts[i % 10] * sp, [px, py] = gridToScreen(b.q.c + .5 + Math.cos(an) * rr, b.q.r + .5 + Math.sin(an) * rr); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); };
     ctx.save(); ctx.globalAlpha = a; ctx.lineJoin = 'round';
     // sombra/borde oscuro
-    ctx.fillStyle = 'rgba(120,40,8,.55)'; for (const b of blobs) { ctx.save(); ctx.translate(0, 3); path(b); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle = H ? 'rgba(80,8,60,.55)' : 'rgba(120,40,8,.55)'; for (const b of blobs) { ctx.save(); ctx.translate(0, 3); path(b); ctx.fill(); ctx.restore(); }
     // cuerpo del caramelo
     const [cx, cy] = gridToScreen(z.tiles[0].c + .5, z.tiles[0].r + .5), tw = tileW(z.tiles[0].r + .5);
-    const g = ctx.createRadialGradient(cx - tw * .3, cy - tw * .4, tw * .1, cx, cy, tw * 1.8); g.addColorStop(0, '#ffc77a'); g.addColorStop(.45, '#ff9235'); g.addColorStop(1, '#d4561a');
+    const g = ctx.createRadialGradient(cx - tw * .3, cy - tw * .4, tw * .1, cx, cy, tw * 1.8); g.addColorStop(0, C[0]); g.addColorStop(.45, C[1]); g.addColorStop(1, C[2]);
     ctx.fillStyle = g; for (const b of blobs) { path(b); ctx.fill(); }
     // brillos
     ctx.strokeStyle = 'rgba(255,245,225,.75)'; ctx.lineWidth = Math.max(2, tw * .05); ctx.lineCap = 'round';
@@ -8532,13 +8534,13 @@ function drawGoo() {
     // gotas sueltas alrededor
     for (const d of drops) {
       const [dx, dy] = gridToScreen(d.gx, d.gy), r = tileW(d.gy) * d.s * sp;
-      ctx.fillStyle = 'rgba(120,40,8,.5)'; ctx.beginPath(); ctx.ellipse(dx, dy + 2, r, r * .7, 0, 0, 6.283); ctx.fill();
-      const gd = ctx.createRadialGradient(dx - r * .35, dy - r * .35, r * .1, dx, dy, r); gd.addColorStop(0, '#ffcf8a'); gd.addColorStop(1, '#d9601e');
+      ctx.fillStyle = H ? 'rgba(80,8,60,.5)' : 'rgba(120,40,8,.5)'; ctx.beginPath(); ctx.ellipse(dx, dy + 2, r, r * .7, 0, 0, 6.283); ctx.fill();
+      const gd = ctx.createRadialGradient(dx - r * .35, dy - r * .35, r * .1, dx, dy, r); gd.addColorStop(0, C[3]); gd.addColorStop(1, C[4]);
       ctx.fillStyle = gd; ctx.beginPath(); ctx.ellipse(dx, dy, r, r * .7, 0, 0, 6.283); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(dx - r * .35, dy - r * .25, r * .22, 0, 6.283); ctx.fill();
     }
     // burbuja que sube y estalla de vez en cuando
-    if (RND() < .15) { const q = pick(z.tiles); burstAt(q.c + .5 + rand(-.3, .3), q.r + .5 + rand(-.3, .3), .02, '#ffb055', 1, { spd: .1, up: .5, g: 1, life: .4, size: .05 }); }
+    if (RND() < .15) { const q = pick(z.tiles); burstAt(q.c + .5 + rand(-.3, .3), q.r + .5 + rand(-.3, .3), .02, C[5], 1, { spd: .1, up: .5, g: 1, life: .4, size: .05 }); }
     ctx.restore();
   }
 }
@@ -8595,6 +8597,11 @@ function drawBoard() {
     ctx.beginPath(); ctx.ellipse(x, y, tw * .3, tw * .2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
 }
+// ENCAJE: los que son más anchos o largos que su casilla se ven algo más pequeños (solo en el campo), y todos pisan un poco por delante del centro y, en las
+// columnas de los lados, un poco hacia dentro: así nadie parece estar fuera del estadio. Frente = cuánto sobresale por delante a nivel 1 (tools/prueba_casillas.js). Solo visual.
+const ENCAJE = { gloop: .82, baltor: .86, eiv: .8, rix: .76, mauna: .9, joki: .9, caros: .92, batisko: .86, feiron: .88, ogul: .92, orion: .92, yuki: .94, carl: .94, umbra: .94, cerbi: .94 };
+const FRENTE = { rix: .69, eiv: .57, jess: .44, cerbi: .37, tanko: .36, bolab: .35, baltor: .35, denton: .33, feiron: .32, jaspe: .3 };
+const encaje = u => u.boss ? 1 : ENCAJE[u.type] || 1, adelanto = u => u.boss ? 0 : clamp(.48 - (FRENTE[u.type] || .28) * 1.17 * encaje(u), 0, .17);
 function updateUnitVisual(u, dt) {
   if (u.rig.tumble && u.rig.feet) { const f = u.rig.feet; f.parent.getWorldQuaternion(_tmpQ); f.quaternion.copy(_tmpQ.invert()).multiply(B3.camera.quaternion); }
   if (u.ghost || u.gray) greyRig(u);   // sombra de Blob: gris (se repite: el modelo puede cargar después)
@@ -8629,18 +8636,18 @@ function updateUnitVisual(u, dt) {
   if (G.state === 'result' && u.cheer > 0) want = 0;
   u.face += angDiff(want, u.face) * Math.min(1, dt * 9);
   if (u.flash > 0) u.flash -= dt;
-  let sc = LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : 1);
+  let sc = LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : encaje(u));
   if (u.gs != null) { const g = u.lvB && fighting ? (u.cwT > 0 ? 1.35 : 1.1) : 1; u.gs += (g - u.gs) * Math.min(1, dt * 6); sc *= u.gs; }   // Crowan (y aliados) crecen con los niveles extra
   if (u.pop > 0) { u.pop += dt * 3; const p = Math.min(1, u.pop); sc *= 1 + Math.sin(p * Math.PI) * .3 - (p < .25 ? (1 - p * 4) * .5 : 0); if (u.pop >= 1) u.pop = 0; }
   let spin = 0;
   if (u.dying > 0) { u.dying += dt * 2.6; sc *= Math.max(0.001, 1 - u.dying); spin = u.dying * 6; if (u.dying >= 1) u.rig.root.visible = false; }
   const root = u.rig.root;
-  root.position.set(u.gx + u.lx - 2.5, lift, 4 - (u.gy + u.ly));
+  { const ad = adelanto(u) * (MIRROR ? -1 : 1), lado = u.boss ? 0 : (2.5 - u.gx) * .025; root.position.set(u.gx + u.lx + lado - 2.5, lift, 4 - (u.gy + u.ly) + ad); }
   root.rotation.y = u.face * Math.PI / 180 + spin; root.scale.setScalar(sc);
   u.rig.flash(u.flash > 0 ? 1 : 0);
   u.rig.update(dt, { moving: !!u.move && !u.dragging, cheer: u.cheer > 0 && u.alive });
   const [sx, sy] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy);
-  u.sx = sx; u.sy = sy; u.dw = tw * .9; u.top = sy - (u.rig.height * LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : 1) * .74 + lift) * tw;
+  u.sx = sx; u.sy = sy; u.dw = tw * .9; u.top = sy - (u.rig.height * LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : encaje(u)) * .74 + lift - adelanto(u) * .7) * tw;
 }
 function drawDomes(time, dt) {
   for (const d of sim.domes) {
