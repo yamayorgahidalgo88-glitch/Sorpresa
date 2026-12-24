@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const _pz = {};
-const piezas = f => _pz[f] || (_pz[f] = new Promise((ok, ko) => new GLTFLoader().load(`assets/models/${f}.glb`, g => { const o = {}; g.scene.traverse(m => { if (m.isMesh) o[m.name] = m.geometry; }); ok(o); }, undefined, e => { delete _pz[f]; ko(e); })));
-const R = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-function escena(ctx, fov) {
+export const piezas = f => _pz[f] || (_pz[f] = new Promise((ok, ko) => new GLTFLoader().load(`assets/models/${f}.glb`, g => { const o = {}; g.scene.traverse(m => { if (m.isMesh) o[m.name] = m.geometry; }); ok(o); }, undefined, e => { delete _pz[f]; ko(e); })));
+export const R = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+export function escena(ctx, fov) {
   const col = ctx.el.querySelector('.stcol'), { width: W, height: H } = ctx.fit(), r = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   r.setPixelRatio(Math.min(window.__lowGfx ? 1 : 2, devicePixelRatio || 1)); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; r.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:none'; col.insertBefore(r.domElement, col.querySelector('.stmhd'));
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, W / H, .1, 80), msg = document.createElement('div'); msg.className = 'stmsg'; col.appendChild(msg);
@@ -14,11 +14,11 @@ function escena(ctx, fov) {
     fin() { e.dead = true; clearTimeout(e._m); sc.traverse(o => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()); }); r.dispose(); r.forceContextLoss(); ctx.el.remove(); } };
   return e;
 }
-function brillo(c, s) {   // resplandor suave (sprite)
+export function brillo(c, s) {   // resplandor suave (sprite)
   const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.4, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
   const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(k), color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); m.scale.setScalar(s); return m;
 }
-const tex = (u, f) => new Promise(ok => new THREE.TextureLoader().load(u, t => { t.colorSpace = THREE.SRGBColorSpace; if (f) f(t); ok(t); }, undefined, () => ok(null)));
+export const tex = (u, f) => new Promise(ok => new THREE.TextureLoader().load(u, t => { t.colorSpace = THREE.SRGBColorSpace; if (f) f(t); ok(t); }, undefined, () => ok(null)));
 
 /* ---------- EL DESCENSO ---------- */
 export async function tunel(ctx) {

@@ -1,4 +1,4 @@
-/* MODO HISTORIA. «Los del Último Minuto» (Paira, Ayew e Istian) está aquí; las demás historias, en su archivo (js/historia_prof.js…), que se añade a window.__historias.
+/* MODO HISTORIA. «Los del Último Minuto» (Paira, Ayew e Istian) está aquí; las demás historias, en su archivo (js/historia_prof.js, js/historia_nieves.js…), que se añade a window.__historias.
    Diálogos con retratos y fondos hechos en Blender (tools/blender/historia_fondos.py), combates especiales y minijuegos (los 3D, en js/historia3d.js).
    Se engancha a game.js mediante window.__sapi (datos y motor de combate) y le da window.__story.
    Textos: T(es, en) elige el idioma. */
@@ -56,7 +56,7 @@
   .mpg i{aspect-ratio:1;border-radius:18%;background:rgba(122,74,30,.2);box-shadow:inset 0 0 0 2px rgba(110,64,24,.55);display:grid;place-items:center}.mpg i:has(img){background:#5b2aa0;box-shadow:inset 0 0 0 2px #2c1060}.mpg i img{width:86%;height:86%;object-fit:contain;animation:mpop .2s}@keyframes mpop{from{transform:scale(.2)}}.mpg.off{opacity:.55}
   .mpbar{width:54%;height:12px;border-radius:8px;border:3px solid #5a3414;overflow:hidden;opacity:0}.mpbar i{display:block;height:100%;background:#a64dff;transform-origin:left}.mpbar.run{opacity:1}.mpbar.run i{animation:mpt 2s linear forwards}@keyframes mpt{to{transform:scaleX(0)}}
   .mpopts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:80%;min-height:21dvh}.mpopts button{align-self:end;padding:7px 7px 3px;border:4px solid #5a3414;border-radius:16px;background:#fff3d2;color:#5a3414;font:400 19px 'Lilita One',system-ui;cursor:pointer}.mpopts button.ok{background:#aef09a;border-color:#2f8a3a}.mpopts button.ko{background:#ffb0a8;border-color:#b02a2a}.mpopts button.no{opacity:.5}
-  .stlist .mdbox{max-width:440px}
+  .stlist .mdbox{max-width:440px} .stlist .mdbox h2{padding:0 34px}
   .stlvrow{display:flex;align-items:center;gap:10px;width:100%;margin:7px 0;padding:8px 12px;border-radius:16px;border:3px solid var(--ink,#1b1030);background:rgba(255,255,255,.08);color:#fff;font:400 17px 'Lilita One',system-ui;text-align:left}
   .stlvrow .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--trio,#2f7de1);border:3px solid var(--ink,#1b1030)}
   .stlvrow small{display:block;font:600 12.5px Inter,system-ui,sans-serif;opacity:.8}
@@ -496,11 +496,18 @@
       round();
     });
   }
-  const mini3d = n => async () => {
-    const el = miniShell(...(n === 'tunel' ? [T('🌀 El descenso', '🌀 The descent'), T('Arrastra hacia los lados para esquivar. La máquina aguanta 3 golpes', 'Drag sideways to dodge. The machine can take 3 hits')] : [T('🎒 Sin que te vea', '🎒 Don\'t get caught'), T('Arrastra las cosas hasta el agua. Si Batisko se gira y estás arrastrando algo, te pilla. ¡Lo que pesa va más lento!', 'Drag things into the water. If Batisko turns around while you\'re dragging something, you\'re caught. Heavy things move slower!')]));
-    try { const m = await import(`./historia3d.js?${VER}`); return await m[n]({ el, T, S: S(), FONDO, fit: () => el.querySelector('.stcol').getBoundingClientRect() }); } catch (e) { console.error('minijuego', e); el.remove(); return 'exit'; }
+  const M3 = {   // minijuegos 3D: [archivo, título, ayuda]
+    tunel: ['historia3d', ['🌀 El descenso', '🌀 The descent'], ['Arrastra hacia los lados para esquivar. La máquina aguanta 3 golpes', 'Drag sideways to dodge. The machine can take 3 hits']],
+    campo: ['historia3d', ['🎒 Sin que te vea', '🎒 Don\'t get caught'], ['Arrastra las cosas hasta el agua. Si Batisko se gira y estás arrastrando algo, te pilla. ¡Lo que pesa va más lento!', 'Drag things into the water. If Batisko turns around while you\'re dragging something, you\'re caught. Heavy things move slower!']],
+    dianas: ['historia3d_nieves', ['🎯 Bolas de nieve', '🎯 Snowballs'], ['Toca las siluetas con diana antes de que se escondan. La dorada vale 3. ¡A las crías, no!', 'Tap the targets before they hide. The golden one is worth 3. Don\'t hit the chicks!']],
+    copas: ['historia3d_nieves', ['🥷 La huida', '🥷 The escape'], ['Toca la pantalla para saltar de rama en rama y esquivar los nunchakus', 'Tap the screen to jump from branch to branch and dodge the nunchaku']],
+    trampas: ['historia3d_nieves', ['❄️ El valle de las trampas', '❄️ The valley of traps'], ['Toca para avanzar un paso. Desliza el dedo para ir a los lados o hacia atrás', 'Tap to take a step. Swipe to move sideways or back']],
   };
-  const MINIS = { rps: playRps, baseball: playBaseball, basket: playBasket, mapa: playMapa, tunel: mini3d('tunel'), campo: mini3d('campo') };
+  const mini3d = n => async () => {
+    const [f, t, h] = M3[n], el = miniShell(T(...t), T(...h));
+    try { const m = await import(`./${f}.js?${VER}`); return await m[n]({ el, T, S: S(), FONDO, fit: () => el.querySelector('.stcol').getBoundingClientRect() }); } catch (e) { console.error('minijuego', e); el.remove(); return 'exit'; }
+  };
+  const MINIS = { rps: playRps, baseball: playBaseball, basket: playBasket, mapa: playMapa, ...Object.fromEntries(Object.keys(M3).map(n => [n, mini3d(n)])) };
 
   /* ------------------------------------------------------------------ progreso y flujo */
   const prog = () => { const p = S().PROG; p.story = p.story || {}; return p.story; };
@@ -511,9 +518,9 @@
 
   function fightSpec(lv, L) {
     const base = { name: '', lvIdx: lv, st: ST.name }, team = ST.team.slice();
-    if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, gangT: L.fight.gangT, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
+    if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, gangT: L.fight.gangT, fijo: L.fight.fijo, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
     if (L.boss) return Object.assign(base, { boss: L.boss, lv: L.lv || 200, elixir: 100, deck: team, name: SPK[L.boss].name });
-    if (L.waves) return Object.assign(base, { deck: team, mine: team, waveT: L.waveT, noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });
+    if (L.waves) return Object.assign(base, { deck: team, mine: team, waveT: L.waveT, waveJ: L.waveJ, noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });
     return base;
   }
   async function playLevel(lv) {

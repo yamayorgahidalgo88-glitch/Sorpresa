@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261223w';
-import { DIA } from './diamante.js?v=20261223w';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261223w';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261223w';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261224a';
+import { DIA } from './diamante.js?v=20261224a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261224a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261224a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -269,6 +269,18 @@ const SUMMONS = {
   sombraT: { name: 'Sombra francotiradora', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 100, atk: 30, range: 4, ortho: true, as: 1.2, ms: 0.7, abil: 'none', proj: '#b9b9c8' },
   murci: { name: 'Murciélago salvaje', cost: 0, role: 'Rival', color: '#d8485a', hp: 70, fixedHp: true, atk: 70, range: 1, as: 0.3, ms: 0.6, abil: 'none' },   // historia de Barny (vida, daño y recarga pedidos por el usuario)
   buscador: { name: 'Buscador de amatistas', cost: 0, role: 'Rival', color: '#ffc22e', hp: 120, fixedHp: true, atk: 16, range: 1, as: 0.8, ms: 0.75, abil: 'none' },   // historia de las Profundidades, nivel 10 (como los esqueletos)
+  // historia de las Nieves: soldados pingüinos (nivel 1), ninjas (4), armas de la fortaleza (7) y mercenarios (10)
+  pingu: { name: 'Soldado pingüino', cost: 0, role: 'Rival', color: '#4a6fd8', hp: 300, fixedHp: true, atk: 100, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
+  pinguJefe: { name: 'Jefe de la manada', cost: 0, role: 'Rival', color: '#d8485a', hp: 500, fixedHp: true, atk: 120, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
+  ninja: { name: 'Ninja bandido', cost: 0, role: 'Rival', color: '#d8343f', hp: 260, fixedHp: true, atk: 60, range: 1, as: 0.7, ms: 0.5, abil: 'none' },
+  ninjaK: { name: 'Ninja lanzakunáis', cost: 0, role: 'Rival', color: '#f0a83a', hp: 180, fixedHp: true, atk: 45, range: 3, as: 1.2, ms: 0.65, abil: 'none', proj: '#dfe8f6' },
+  lanzabolas: { name: 'Lanzabolas de nieve', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 320, fixedHp: true, atk: 50, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },
+  ballesta: { name: 'Ballesta de carámbanos', cost: 0, role: 'Arma', color: '#9af0ff', hp: 200, fixedHp: true, atk: 90, range: 8, as: 2.6, ms: 1, abil: 'none', fixed: true },
+  muneco: { name: 'Muñeco de nieve guardián', cost: 0, role: 'Arma', color: '#f4f9ff', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.4, ms: 1.1, abil: 'none' },
+  cristal: { name: 'Cristal helador', cost: 0, role: 'Arma', color: '#5ac8ff', hp: 380, fixedHp: true, atk: 25, range: 3, as: 2.4, ms: 1, abil: 'none', fixed: true },
+  totem: { name: 'Tótem reparador', cost: 0, role: 'Arma', color: '#7dffb0', hp: 280, fixedHp: true, atk: 0, range: 1, as: 3, ms: 1, abil: 'none', fixed: true, heal: 80 },
+  merc: { name: 'Mercenario', cost: 0, role: 'Rival', color: '#7a8a5a', hp: 108, fixedHp: true, atk: 14, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  mercJefe: { name: 'Jefe de los mercenarios', cost: 0, role: 'Rival', color: '#d8485a', hp: 216, fixedHp: true, atk: 22, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   esqueleto: { name: 'Esqueleto porteador', cost: 0, role: 'Invocación', color: '#e8dcc8', hp: 120, fixedHp: true, atk: 16, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 250, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
 };
@@ -4078,6 +4090,7 @@ function storyEnd(w) {
 function storyGang() {   // historia (nivel 1): la pandilla del matón; cada ronda vienen más (2, 4, 5) y siempre con su jefe
   for (const u of units.filter(u => u.team === 'e')) removeUnit(u);
   const n = G.story.gang[Math.min(G.round, G.story.gang.length) - 1];
+  if (Array.isArray(n)) return n.forEach(([t, c, r]) => createUnit(t, 'e', c, r));   // historia de las Nieves: cada ronda con su lista de rivales [tipo, columna, fila]
   if (G.story.gangT) return [[2, 5], [0, 5], [4, 5], [1, 5], [3, 5], [2, 6], [0, 6], [4, 6], [1, 6], [3, 6], [2, 7], [0, 7], [4, 7], [1, 7], [3, 7]].slice(0, n).forEach(([c, r]) => createUnit(G.story.gangT, 'e', c, r));   // enjambre
   [[2, 4], [1, 4], [3, 4], [0, 5], [4, 5]].slice(0, n).forEach(([c, r], i) => createUnit(i ? 'maton' : 'matonJefe', 'e', c, r));
 }
@@ -4089,6 +4102,7 @@ function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) cont
     G.elixir.p = 0;
   }
   for (let r = 4; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const d = createUnit(S.waveT || 'esqueleto', 'e', c, r, 1, { cardLv: S.botLv }); d.summon = true; d.waveK = k; stats(d); d.hp = d.maxHp; }
+  if (S.waveJ && k >= S.winRounds - 1) { const o = units.find(u => u.team === 'e' && u.hc === 2 && u.hr === 5); if (o) removeUnit(o); const j = createUnit(S.waveJ, 'e', 2, 5, 1, { cardLv: S.botLv }); j.summon = true; j.waveK = k; stats(j); j.hp = j.maxHp; }   // en la última oleada viene su jefe
   G.elixir.p = 0;
   hint(`Oleada ${G.round} de ${S.winRounds}: ¡aguanta! Coloca a tus jefes y pulsa Luchar. Tu vida no se recupera entre rondas`);
 }
@@ -4227,7 +4241,7 @@ function planTick(dt) {
 function startFight() {
   if (G.state !== 'plan') return;
   if (G.round === 1 && !team('p').length) { sfx.no(); hint('Coloca al menos un personaje para poder luchar'); return; }
-  closeInfo(); G.state = 'prefight'; (G.used = G.used || new Set()); team('p').forEach(u => { if (!u.summon) G.used.add(u.type); }); umbraCount('p'); if (NET.on) return pvpReady(); if (!G.boss && !(G.story && G.story.waves)) { aiPlan(); aiArrange(G.seenP || []); } umbraCount('e'); showEnemies();
+  closeInfo(); G.state = 'prefight'; (G.used = G.used || new Set()); team('p').forEach(u => { if (!u.summon) G.used.add(u.type); }); umbraCount('p'); if (NET.on) return pvpReady(); if (!G.boss && !(G.story && (G.story.waves || G.story.fijo))) { aiPlan(); aiArrange(G.seenP || []); } umbraCount('e'); showEnemies();
   G.seenP = team('p').map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // lo que verá el rival en la ronda siguiente
   G.lastE = team('e').filter(u => !u.summon).map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // botón 👁: lo que hizo el rival
   renderHud();
@@ -4347,6 +4361,7 @@ function updateUnit(u, dt) {
   if (u.hold > 0) { u.hold -= dt; return; }
   if (u.bone) return;
   u.cd -= dt;
+  if (u.def.heal) return nvTotem(u);
   if (u.type === 'rix') return rixUpdate(u, dt);
   if (u.type === 'istian' && !u.gray) return istianUpdate(u, dt);
   if (u.type === 'umbra') umbraSpeed(u);
@@ -4357,7 +4372,7 @@ function updateUnit(u, dt) {
   if (u.type === 'maxer' && u.energy >= 99.9 && u.cd <= .3 && !(u.dashT > 0)) { const col = maxerColumn(u); if (col.length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, col[col.length - 1]); return; } }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
-  const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || u.throned || resting;
+  const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || u.throned || u.def.fixed || resting;
   const bal = dirkBalloonFor(u);   // globo de Dirk (★3): sus aliados van a por él
   if (bal) {
     if (inRange(u, bal)) { u.faceT = bal; if (u.cd <= 0) popBalloonBy(u, bal); return; }
@@ -5287,6 +5302,9 @@ function attack(u, t) {
   if (u.type === 'syle') return syleMove(u, t);
   if (u.type === 'egis') return egisPunch(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
+  if (u.type === 'lanzabolas') return nvBola(u, t);
+  if (u.type === 'ballesta' || u.type === 'ninjaK') return nvDardo(u, t);
+  if (u.type === 'cristal') return nvPulso(u);
   if (u.type === 'cerbi') return cerbiBite(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
@@ -5327,6 +5345,33 @@ function attack(u, t) {
       const hit = pr.onHit; pr.onHit = p => { hit(p); burstAt(p.tgx, p.tgy, .5, '#e02a3c', 9, { spd: 1.8, up: 1.6, size: .08 }); burstAt(p.tgx, p.tgy, .4, '#c8822c', 7, { spd: 1.2, up: .8, size: .09 }); };
     }
   });
+}
+/* ---------- historia de las Nieves: armas de la fortaleza y kunáis ---------- */
+function nvBola(u, t) {   // lanzabolas: bola en parábola; salpica la mitad a las casillas de alrededor
+  schedule(.12, () => {
+    if (!u.alive || !t.alive) return; sfx.boom(); const mesh = createProp('nv_bola', .3); B3.scene.add(mesh); burstAt(u.gx, u.gy, .8, '#ffffff', 12, { spd: 1.4, up: .8 });
+    shoot(u, t, { size: .1, color: '#ffffff', arc: 1.5, speed: 5, mesh, mtick(p, dt) { mesh.position.copy(W3(p.x, p.y, p.h)); mesh.rotation.x += dt * 6; if (vrand(0, 1) < .4) burstAt(p.x, p.y, p.h, '#eaf6ff', 1, { spd: .15, up: 0, g: 2, life: .35, size: .06 }); },
+      onHit(p) { const c = clamp(Math.floor(p.tgx), 0, COLS - 1), r = clamp(Math.floor(p.tgy), 0, ROWS - 1); sfx.hit(); burstAt(p.tgx, p.tgy, .4, '#ffffff', 18, { spd: 2.2, up: 1.8, size: .09 }); vfx({ kind: 'flash', gx: p.tgx, gy: p.tgy, r: 1.2, color: '220,240,255', dur: .35 });
+        for (const v of enemiesOf(u)) { const q = cellOf(v), d = Math.max(Math.abs(q.c - c), Math.abs(q.r - r)); if (v.alive && d <= 1) damage(v, u.atk * (d ? .5 : 1), u); } } });
+  });
+}
+function nvDardo(u, t) {   // ballesta (carámbano) y ninja (kunái): tiro recto
+  const b = u.type === 'ballesta';
+  schedule(b ? .1 : .2, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot(); const mesh = createProp(b ? 'nv_caramb' : 'nv_kunai', b ? .75 : .4); B3.scene.add(mesh); const A = W3(u.gx, u.gy, .6);
+    shoot(u, t, { size: .08, color: b ? '#9af0ff' : '#dfe8f6', arc: b ? .05 : .12, speed: b ? 9 : 7, mesh, mtick(p) { const P = W3(p.x, p.y, p.h * .75); mesh.lookAt(P.clone().multiplyScalar(2).sub(A)); mesh.position.copy(P); A.copy(P); if (b && vrand(0, 1) < .5) burstAt(p.x, p.y, p.h * .75, '#c8f6ff', 1, { spd: .15, up: 0, life: .3, size: .05, g: 0, glow: true }); },
+      onHit(p) { damage(t, u.atk, u); sfx.hit(); if (b) iceShards(p.tgx, p.tgy, .5, 8, .08); else burstAt(p.tgx, p.tgy, .5, '#ffffff', 6, { glow: true, spd: 1.2 }); } });
+  });
+}
+function nvPulso(u) {   // cristal helador: onda a su alrededor; hiere poco y deja a todos a cámara lenta 1,5 s
+  schedule(.2, () => {
+    if (!u.alive) return; sfx.place && sfx.place(); fxDecal('fx_suelo_hielo', u.gx, u.gy, 2.6, .8, { hold: .3 }); burstAt(u.gx, u.gy, .8, '#9af0ff', 22, { glow: true, spd: 3, up: .6 });
+    for (const v of enemiesOf(u)) if (v.alive && inRange(u, v)) { damage(v, u.atk, u); v.slow = Math.max(v.slow || 0, 1.5); iceShards(v.gx, v.gy, .2, 4, .06); }
+  });
+}
+function nvTotem(u) {   // tótem reparador: cada 3 s repara el arma más dañada
+  if (u.cd > 0) return; const w = units.filter(v => v.alive && v.team === u.team && v !== u && v.hp < v.maxHp).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if (!w) return;
+  u.cd = u.as; u.rig.play('attack'); w.hp = Math.min(w.maxHp, w.hp + u.def.heal); floatText(w, '+' + u.def.heal, 'heal'); burstAt(w.gx, w.gy, .7, '#7dffb0', 14, { glow: true, spd: 1, up: 1.6 }); burstAt(u.gx, u.gy, 1.1, '#7dffb0', 8, { glow: true, spd: .8, up: 1 });
 }
 function aoe(source, c, r, rad, dmg) {
   for (const v of units) if (v.alive && v.team !== source.team && Math.max(Math.abs(v.c - c), Math.abs(v.r - r)) <= rad) damage(v, dmg, source, 'big');
@@ -6376,7 +6421,7 @@ function puppetAct(u, dt) {
   const mates = units.filter(v => v !== u && v.alive && v.team === u.team && !(v.diveT > 0 || v.moltT > 0)); if (!mates.length) return;
   const cerca = l => l.reduce((a, b) => manh(u, a) <= manh(u, b) ? a : b), v = cerca(mates), w = mates.filter(m => inRange(u, m));
   if (!w.length) {
-    if (u.root > 0 || u.throned || u.boss || u.stepRest > 0) return;
+    if (u.root > 0 || u.throned || u.def.fixed || u.boss || u.stepRest > 0) return;
     const s = nextStep(u, v); if (s) { u.prevStep = null; setOcc(u, s.c, s.r); u.move = { fc: u.c, fr: u.r, c: s.c, r: s.r, t: 0 }; } u.faceT = v; return;
   }
   const x = cerca(w); u.faceT = x; if (u.cd > 0) return;
