@@ -1302,7 +1302,7 @@ function openStory(i) {
   document.body.appendChild(el);
 }
 // BIBLIOTECA: cada estante es una imagen de Blender (tools/blender/biblioteca.py) con sus libros; aquí va el contorno de cada libro (en % de la imagen) para tocarlo
-const BIBLIO = [{"0":[[23.3,30.3],[3.7,6.5],[39.0,5.9],[39.7,5.9],[40.2,84.0],[4.9,84.6],[4.2,84.6]],"1":[[57.6,71.3],[47.9,1.3],[67.4,1.3],[67.4,90.5],[47.9,90.5]],"2":[[80.2,68.7],[63.0,11.5],[81.3,5.2],[92.2,76.3],[92.2,84.2],[73.9,90.5],[63.0,19.5]]},{"3":[[53.1,77.7],[5.0,57.4],[64.7,56.9],[65.8,64.8],[65.8,90.3],[6.2,90.8],[5.0,82.8]],"4":[[51.3,52.8],[8.6,39.6],[11.0,31.7],[66.4,32.6],[66.4,57.6],[64.0,65.5],[8.6,64.6]],"5":[[49.1,27.8],[6.3,8.8],[58.9,7.7],[61.8,15.6],[61.8,39.5],[9.2,40.6],[6.3,32.7]]},{"6":[[16.0,71.3],[5.9,7.6],[26.0,7.6],[26.0,90.5],[5.9,90.5]],"7":[[36.4,71.3],[26.7,0.3],[46.1,0.3],[46.1,90.5],[26.7,90.5]],"8":[[76.9,30.8],[56.2,83.9],[57.1,4.8],[58.1,4.9],[96.0,5.8],[95.2,84.9],[94.2,84.9]]},{"9":[[51.9,76.1],[11.7,55.8],[63.1,55.2],[64.7,62.4],[64.7,89.5],[13.3,90.2],[11.7,82.9]],"10":[[49.3,49.4],[9.4,35.2],[11.5,28.0],[64.2,28.9],[64.2,56.0],[62.1,63.2],[9.4,62.3]],"11":[[81.8,29.1],[64.1,84.2],[65.2,6.2],[66.5,6.2],[98.2,7.3],[97.0,85.3],[95.7,85.3]]},{"12":[[23.9,68.4],[11.4,75.5],[23.2,4.8],[42.0,11.8],[42.0,19.8],[30.3,90.5],[11.4,83.5]],"13":[[50.7,71.3],[40.6,0.3],[60.8,0.3],[60.8,90.5],[40.6,90.5]],"14":[[71.5,71.3],[61.1,3.4],[81.9,3.4],[81.9,90.5],[61.1,90.5]]},{"16":[[52.5,29.7],[31.6,4.5],[69.8,4.0],[70.3,4.0],[70.7,84.2],[32.6,84.7],[32.1,84.7]]}];   // libro: [centro de la foto, ...contorno]
+const BIBLIO = [{"0":[[22.6,34.8],[3.7,11.8],[37.6,11.2],[38.3,11.2],[38.8,84.0],[4.9,84.5],[4.2,84.5]],"1":[[54.9,71.3],[45.1,8.6],[64.6,8.6],[64.6,90.5],[45.1,90.5]],"2":[[82.2,71.3],[72.8,13.8],[91.6,13.8],[91.6,90.5],[72.8,90.5]]},{"3":[[52.5,78.2],[5.6,58.0],[65.3,58.0],[65.3,90.5],[5.6,90.5]],"4":[[51.9,53.8],[9.0,34.0],[64.6,34.0],[64.6,65.7],[9.0,65.7]],"5":[[48.0,30.3],[7.6,10.9],[60.4,10.9],[60.4,41.8],[7.6,41.8]]},{"6":[[15.3,71.3],[5.6,12.8],[25.0,12.8],[25.0,90.5],[5.6,90.5]],"7":[[36.8,71.3],[27.1,8.6],[46.5,8.6],[46.5,90.5],[27.1,90.5]],"8":[[75.4,35.0],[56.0,84.1],[56.5,10.3],[57.2,10.3],[93.2,10.9],[92.7,84.7],[92.0,84.7]]},{"9":[[48.0,76.8],[12.8,56.6],[60.8,56.6],[60.8,89.9],[12.8,89.9]],"10":[[47.6,50.6],[11.8,30.3],[60.4,30.3],[60.4,63.6],[11.8,63.6]],"11":[[79.6,33.3],[63.2,84.5],[63.8,11.7],[64.4,11.7],[94.2,12.2],[93.7,85.0],[93.0,85.0]]},{"12":[[17.4,71.3],[7.6,12.8],[27.1,12.8],[27.1,90.5],[7.6,90.5]],"13":[[40.0,71.3],[30.3,8.6],[49.7,8.6],[49.7,90.5],[30.3,90.5]],"14":[[62.8,71.3],[52.7,10.7],[72.8,10.7],[72.8,90.5],[52.7,90.5]]},{"15":[[16.0,71.3],[6.2,11.8],[25.7,11.8],[25.7,90.5],[6.2,90.5]],"16":[[48.3,33.3],[29.9,9.5],[64.6,9.5],[64.6,9.5],[64.6,84.4],[29.9,84.4]],"17":[[75.7,71.3],[66.0,13.8],[85.4,13.8],[85.4,90.5],[66.0,90.5]]}];
 let bibScroll = 0;
 function openStoryList() {
   document.querySelectorAll('.overlay.storybox').forEach(x => x.remove());
@@ -4153,7 +4153,6 @@ const NEWS = { v: 'n8', title: '¡Novedades en GREVOS!', items: [
   ['⚔️', 'Guerra de clanes', 'Cada semana, 4 clanes luchan por conquistar un mapa. Tienes 3 intentos al día.'],
   ['💎', 'Maestrías de diamante', 'Ahora también cuentan en el torneo diario.'],
   ['🎲', 'Carl y los súpers', 'Carl ataca en vertical y horizontal, y a ★2 también en diagonal. Los súpers que no necesitan objetivo salen nada más llenarse la barra.'],
-  ['🎪', 'Historia de El Gran Circo', 'Descubre cómo se conocieron Barwinn, Clomny y Dirk.'],
 ] };
 function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v)) return; PROG.news = NEWS.v; saveProg();
@@ -9003,6 +9002,15 @@ for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) addEventLi
 
 // textos del tutorial en inglés (la frase entera, no a trozos)
 const TUT_EN = {
+  "Ahora toca <b>Clan</b>.": "Now tap <b>Clan</b>.",
+  "Aquí añades a un amigo con su <b>código</b>. El tuyo también sale ahí.": "Add a friend here with their <b>code</b>. Yours is shown there too.",
+  "Aquí salen tus <b>amigos</b>: quién está conectado, para invitarlo a jugar o ver su perfil.": "Your <b>friends</b> are here: see who's online, invite them to play or view their profile.",
+  "El <b>estandarte</b>: aquí creas un clan o te unes a uno. Después verás su escudo, sus copas y sus ajustes.": "The <b>banner</b>: create a clan or join one here. Then you'll see its shield, trophies and settings.",
+  "El <b>tablón</b>: los miembros del clan y los mensajes.": "The <b>board</b>: clan members and messages.",
+  "Esta es la <b>plaza</b>. Por aquí pasean los personajes que más usas.": "This is the <b>plaza</b>. The characters you use most stroll around here.",
+  "Vuelve a la plaza.": "Go back to the plaza.",
+  "Y la <b>mesa</b>: la <b>guerra de clanes</b>. Cada semana, 4 clanes luchan por un mapa. Tienes 3 intentos al día.": "And the <b>table</b>: the <b>clan war</b>. Every week, 4 clans fight over a map. You have 3 attempts a day.",
+  "Y por último, el <b>apartado social</b>. Tócalo.": "And lastly, the <b>social area</b>. Tap it.",
   "Ahora luchan <b>solos</b>. Gana la ronda quien deje al otro sin personajes. ¡Mira!": "Now they fight <b>on their own</b>. You win the round by knocking out the whole other team. Watch!",
   "¡A por ellos!": "Go get them!",
   "Este es tu <b>mazo</b>: los 6 personajes que te pueden salir en la batalla.": "This is your <b>deck</b>: the 6 characters you can get in battle.",

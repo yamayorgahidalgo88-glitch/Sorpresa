@@ -24,6 +24,10 @@ for i,t in sorted(en.items()):
 out.update({'🤝 {0} y {1} más quieren ser tu amigo':'🤝 {0} and {1} more want to be your friend','🤝 {0} quiere ser tu amigo':'🤝 {0} wants to be your friend','🤝 Tienes {0} solicitudes de amistad':'🤝 You have {0} friend requests','🤝 Tienes 1 solicitud de amistad':'🤝 You have 1 friend request','Cargando…':'Loading…'})
 out.update(json.load(open('extras.json',encoding='utf8')))
 for k in ['🤝 {0}{1} quiere{2} ser tu amigo','🤝 Tienes {0} solicitud{1} de amistad']: out.pop(k,None)
+for k in list(out):   # los clubs ahora se llaman clanes: cada texto con «club» vale también con «clan»
+    if re.search('club',k,re.I):
+        c=lambda x:x.replace('Clubes','Clanes').replace('clubes','clanes').replace('Clubs','Clanes').replace('clubs','clanes').replace('Club','Clan').replace('club','clan')
+        out.setdefault(c(k),out[k].replace('Club','Clan').replace('club','clan'))
 bad=[b for b in bad if b[0] not in (599,600)]
 print(len(en),len(out),'sin traducir:',len(ks)-len(en))
 for b in bad: print('PH',b)
