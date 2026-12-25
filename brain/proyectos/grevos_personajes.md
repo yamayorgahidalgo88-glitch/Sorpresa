@@ -1,9 +1,9 @@
 # Personajes de GREVOS (copia en texto del Excel `archivos/Personajes_GREVOS.xlsx`)
 Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nivel 3: ×1,6. Valoración = estimación mía, no de partidas reales.
 
-## Bushi — coste 3, vida 560, valoración: Normal
-- Básico: daño 60, alcance 1 casilla (cuerpo a cuerpo), recarga 1 s
-- Súper: daño 82, alcance Círculo de 1 casilla de radio a su alrededor, recarga 5 golpes
+## Bushi — coste 3, vida 700, valoración: Normal
+- Básico: daño 75, alcance 1 casilla (cuerpo a cuerpo), recarga 1 s
+- Súper: daño 102, alcance Círculo de 1 casilla de radio a su alrededor, recarga 5 golpes
 - Habilidad: Sí; alcance Nivel 3: corte de 3 casillas de ancho que avanza 2 casillas
 - Niveles: N1 Desbloquea el súper: Giro de jade. | N2 El Giro de jade también cura un 15 % de la vida a los aliados que estén en su radio. | N3 Al empezar cada ronda lanza un corte de 3 casillas de ancho que avanza 2 casillas. Hace 60 de daño.
 - Notas: Súper en círculo de 1 casilla. Habilidad a nivel 3: corte al empezar la ronda (60 de daño fijo).
@@ -48,13 +48,13 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Antes: vida 650, básico 55 (≈75 en N2), súper puñetazo 75 trayendo al rival, N3 −10 % vida.
 
 - Modelo (2026-12-15): robot alienígena 3D del usuario (aly_anim.glb; tools/blender/aly_rig.py + aly_anim.py, pesos suavizados). Clips: attack (derecha) / attack2 (izquierda), super con portal 3D aly_portal.glb (tools/blender/aly_portal.py, 9 capas). El modelo antiguo (buildGloop, gloop.glb) borrado.
-## Mory — coste 4, vida 850, valoración: Normal
-- Básico: daño 70, alcance 4 casillas hacia delante en línea recta (sin diagonal), recarga 1.5 s
+## Mory — coste 4, vida 930, valoración: Normal
+- Básico: daño 85, alcance 4 casillas hacia delante en línea recta (sin diagonal), recarga 1.4 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Cubo de hielo: hacia delante hasta dar a alguien o salir del tablero
 - Niveles: N1 Cubo de hielo al empezar la ronda: ralentiza 2 segundos al enemigo que golpee. | N2 El cubo congela 1 segundo y después ralentiza 2 segundos. | N3 El hielo también ralentiza 2 segundos a los enemigos cercanos (sin daño).
 - Notas: Sin súper. Habilidad: cubo de hielo al empezar la ronda.
-- Por qué la valoración: Mucha vida (850) y alcance de 4 casillas, pero ahora hace unos 47 de daño por segundo; el hielo ralentiza.
+- Por qué la valoración: Mucha vida (930) y alcance de 4 casillas; hace unos 61 de daño por segundo; el hielo ralentiza.
 
 ## Lodon — coste 3, vida 850, valoración: Normal
 - Básico: daño 60 (★2 78, ★3 96), alcance 1 casilla (cuerpo a cuerpo), recarga 0,9 s
@@ -88,8 +88,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Sin súper. Habilidad: saque bombeado al empezar la ronda (cae en 0,5 s, siempre acierta, 150 de daño).
 - Por qué la valoración: Remate de 130, pero solo cada dos ataques (cada 1,25 s; el otro cura) y en línea recta. El saque cae rápido (0,5 s).
 
-## Paira — coste 5, vida 720, valoración: Normal
-- Básico: daño 45, alcance Casilla de enfrente + una esquina de delante (alterna lado), recarga 1.0 s
+## Paira — coste 5, vida 800, valoración: Normal
+- Básico: daño 52, alcance Casilla de enfrente + una esquina de delante (alterna lado), recarga 1.0 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Deslizada: hasta el rival más lejano (todo el tablero)
 - Niveles: N1 Deslizada hacia el rival más lejano al empezar la ronda. | N2 Los que se cruza quedan aturdidos 1 segundo. | N3 Los batazos van siempre a la máxima velocidad, pero con daño bajo.
@@ -164,8 +164,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Trío Los del Último Minuto (con Paira y Ayew). Modelo de Drive: cuerpo + balón (istian_balon) + canasta (istian_canasta). Maestría «En tu cara».
 - Por qué la valoración: llega a cualquiera, pero el balón tarda y no elige al más débil.
 
-## Umbra — coste 3, vida 700 (500 francotirador), valoración: Fuerte (a partir de la ronda 3)
-- Básico: dos modos (se cambia en su ficha solo durante la colocación; empieza siempre en cuerpo a cuerpo). Cuerpo a cuerpo 🐾: zarpazo 70, alcance 1, cada 1,2 s. Francotirador ⌖: disparo de sombra 60, alcance 4 (línea recta), cada 1,4 s.
+## Umbra — coste 3, vida 800 (570 francotirador), valoración: Fuerte (a partir de la ronda 3)
+- Básico: dos modos (se cambia en su ficha solo durante la colocación; empieza siempre en cuerpo a cuerpo). Cuerpo a cuerpo 🐾: zarpazo 80, alcance 1, cada 1,2 s. Francotirador ⌖: disparo de sombra 70, alcance 4 (línea recta), cada 1,4 s.
 - Súper: no tiene.
 - Habilidad: Sí. Sombras: una por cada ronda ya luchada (la ronda en que se coloca no cuenta: desde ronda 1 → 1 sombra en la 2, 3 en la 4). Al empezar la ronda salen todas, grises y de tipo al azar: cuerpo a cuerpo (150 vida, 50 daño, 1,2 s, alcance 1, en las 2 filas de delante) o francotirador (100, 30, 1,2 s, alcance 4, en las 2 de atrás). Escalan solo con el nivel de carta (no con las estrellas); sin estrellas encima.
 - Niveles: N1 con alguna sombra se mueve x2. | N2 velocidad x(sombras vivas + 1): 1→x2, 2→x3, 3→x4, 4→x5. | N3 cuando muere una sombra, su siguiente ataque hace +30.
@@ -197,21 +197,21 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Niveles: N1 +5 niveles 3 s. | N2 +7, aliados de alrededor +1 nivel 3 s, escudo 10 % de su vida actual (5 % a aliados). | N3 +10 niveles 4,5 s, básico cada 1,5 s mientras.
 - Notas: Trío Guardianes de Piedra (Rogue, Pomona, Crowan; maestría de trío «Me has dejado de piedra», foto y marco de piedra). Maestría «El rey del jardín». Modelo cromwan_anim.glb (tools/blender/cromwan_rig.py + cromwan_anim.py, OX=0.02).
 
-## Dirk — coste 4, vida 660, valoración: Media
-- Básico: ráfaga de 3 dagas (20 cada una) a 2 casillas, recarga 1,3 s, con el brazo izquierdo. Sin súper.
-- Daga de la suerte: la 3.ª daga puede quemar (20/s 2 s), desangrar (40), paralizar 1,5 s o explotar (20 a rivales pegados). N1: 20 % cada una + 20 % nada. N2: 25 % cada especial.
+## Dirk — coste 4, vida 720, valoración: Media
+- Básico: ráfaga de 3 dagas (25 cada una) a 2 casillas, recarga 1,3 s, con el brazo izquierdo. Sin súper.
+- Daga de la suerte: la 3.ª daga puede quemar (20/s 2 s), desangrar (50), paralizar 1,5 s o explotar (20 a rivales pegados). N1: 20 % cada una + 20 % nada. N2: 25 % cada especial.
 - N3: globo al inicio y cada 8 s en casilla al azar (flota, no ocupa casilla, 1 de vida, solo lo atacan sus aliados). Al explotarlo, 3 s en que cada daga es especial al azar.
 - Notas: Trío El Gran Circo (Clomny, Barwinn, Dirk: completo). Maestría «Te tengo a tiro». Modelo dirk_anim.glb (tools/blender/dirk_rig.py + dirk_anim.py), del Meshy «Starblade Ringmaster».
 
-## Blob — coste 3, vida 840, valoración: Media
-- Básico: tenedor a 1 casilla (30, recarga 0,6 s). Si no hay nadie pegado, lanza el cuchillo a 2 casillas (40): se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.
+## Blob — coste 3, vida 950, valoración: Media
+- Básico: tenedor a 1 casilla (40, recarga 0,6 s). Si no hay nadie pegado, lanza el cuchillo a 2 casillas (53): se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.
 - Habilidad (sin súper): Maldición. Cada pinchazo maldice; si un maldito muere, sale su sombra gris en tu equipo (súper y habilidades incluidas) hasta el final de la ronda.
 - Niveles: N1 sombras al 15 % de vida y daño, sin estrellas · N2 al 25 % · N3 con las estrellas del rival.
 - Notas: clave interna 'glop' (antes «Glop»). Trío Los Ecos (Orión, Umbra, Blob: completo). Maestría «Buen provecho». Modelo glop_anim.glb (tools/blender/glop_rig.py + glop_anim.py).
 
-## Artur — coste 2, vida 600, valoración: Media
-- Básico: lanza el hacha a un rival hasta a 3 casillas (50, recarga 1,3 s). Cada 5 hachas, la 5.ª se queda clavada y marca al rival 3 s: recibe un % más de daño de Artur y sus aliados.
-- Súper (5 básicos): Torbellino de espadas: vuela al rival y en 2×2 hace 40 y manda a los rivales al fondo de su campo.
+## Artur — coste 2, vida 720, valoración: Media
+- Básico: lanza el hacha a un rival hasta a 3 casillas (65, recarga 1,3 s). Cada 5 hachas, la 5.ª se queda clavada y marca al rival 3 s: recibe un % más de daño de Artur y sus aliados.
+- Súper (4 básicos): Torbellino de espadas: vuela al rival y en 2×2 hace 52 y manda a los rivales al fondo de su campo.
 - Niveles: N1 desbloquea el súper (marca +10 %); N2 marca +15 %; N3 marca +20 %.
 - Notas: clave 'artur'. Trío Los Sin Descanso (Wyrex, Jess, Artur: completo; maestría de trío «Por encima de mi cadáver»). Maestría «Hasta la muerte». Modelo artur_anim.glb (tools/blender/artur_rig.py + artur_anim.py).
 

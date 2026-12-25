@@ -2627,5 +2627,15 @@
 "Chef forzudo": "Bruiser chef",
 "Ataca a dos casillas": "Attacks two tiles away",
 "Contramaestre forzudo": "Strong bosun",
-"Lento, pero pega muy fuerte": "Slow, but hits very hard"
+"Lento, pero pega muy fuerte": "Slow, but hits very hard",
+"tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 800, zarpazo de 80 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 570, disparo de sombra de 70 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.": "has two modes. Melee 🐾 (the default): 800 health, an 80-damage swipe at 1 tile every 1.2 s. Sniper ⌖: 570 health, a 70-damage shadow shot at 4 tiles in a straight line (never diagonally) every 1.4 s. The mode is switched on its card, only while you're placing.",
+"lanza una ráfaga de 3 dagas al rival a 2 casillas (25 de daño cada una), moviendo el brazo izquierdo hacia delante. Recarga 1,3 s.": "throws a volley of 3 daggers at the rival 2 tiles away (25 damage each), swinging its left arm forward. Cooldown 1.3 s.",
+"con un rival pegado le pincha con el tenedor (40 de daño, recarga 0,6 s). Si no hay nadie a 1 casilla, lanza el cuchillo a 2 casillas (53 de daño); el cuchillo se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.": "with a rival next to it it stabs with the fork (40 damage, cooldown 0.6 s). If nobody is within 1 tile, it throws the knife 2 tiles (53 damage); the knife stays stuck in the rival, Blob goes for it, recovers it and goes back to the fork.",
+"lanza su hacha a un rival hasta a 3 casillas (65 de daño, recarga 1,3 s). Cada 5 hachas, la quinta se queda clavada y marca al rival 3 segundos: mientras dura, recibe un 10 % más de daño de Artur y de sus aliados.": "throws its axe at a rival up to 3 tiles away (65 damage, cooldown 1.3 s). Every 5 axes, the fifth sticks in and marks the rival for 3 seconds: while it lasts, it takes 10 % more damage from Artur and his allies.",
+"Súper (se carga con 4 básicos): lanza un torbellino de espadas hacia el rival; en un área de 2×2 casillas hace 52 de daño y manda a los rivales que pilla al fondo de su campo.": "Super (charges with 4 basic attacks): throws a whirlwind of swords at the rival; in a 2×2-tile area it deals 52 damage and sends the rivals it catches to the back of their field.",
+"Desbloquea el súper: Torbellino de espadas (52 de daño en 2×2 y los manda al fondo de su campo).": "Unlocks the super: Sword whirlwind (52 damage in 2×2 and sends them to the back of their field).",
+"Pincha con el tenedor al rival que tiene pegado (cada 0,6 s). Si no tiene a nadie pegado, lanza un cuchillo a 2 casillas (53) que se queda clavado, y luego va a recogerlo.": "Stabs the adjacent rival with the fork (every 0.6 s). If nobody is adjacent, throws a knife 2 tiles (53) that sticks in, and then goes to pick it up.",
+"Lanza una ráfaga de 3 dagas (25 cada una). La tercera puede ser especial.": "Throws a burst of 3 daggers (25 each). The third can be special.",
+"25 por daga": "25 per dagger",
+"Torbellino de espadas: hace 52 de daño en una zona de 2×2 y manda a los rivales al fondo de su campo.": "Whirlwind of swords: deals 52 damage in a 2×2 area and sends the rivals to the back of their field."
 }

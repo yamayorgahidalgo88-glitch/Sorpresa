@@ -20,6 +20,4 @@
 - **Los Reyes del Casino (antes «Los juegos»):** trío, historia y maestrías HECHOS (24-12). Falta que el usuario confirme nombres: trío, maestría de trío «Todo al rojo» y diamante de Carl «Seis de seis».
 - **Juguetes rotos (trío nuevo):** Joki y Gabriel hechos (23-12). Falta el 3.º. Diamante de Gabriel: «Abrazos gratis» (confirmado). Maestría de trío elegida: «Se acabó el recreo»; se activa (TRIO_MASTERY 17) cuando estén los 3 personajes, con su foto, marco y fondo.
 - **Marcos de trío ya recortados y con CSS** (`trio_celestiales`, `trio_juguetes`): al llegar el 3.º de cada trío, añadir su entrada en TRIO_MASTERY con esa `key` (Celestiales ya activo). Soldados de las Nieves sigue sin fondo de ficha.
-- **Equilibrio (25-12):** Wyrex gana el 80,8 % en equipos (los demás, 32-66 %). Preguntado al usuario si se recorta.
-- Más adelante (lo pidió el 25-12): proponer cambios de equilibrio para que no haya personajes muy débiles (ver hoja «Ranking»: Mory, Artur, Bushi, Dirk, Paira…; y Wyrex por arriba). Primero dar propuestas, sin tocar nada.
-- **Propuesta de equilibrio (25-12, simulada con 150 combates cada una, SIN aplicar, esperando su sí):** Wyrex vida 700→640, daño 50→45, súper con 6/6/5 impactos, reno 250/30→200/25 (79 %→51 %). Mory 930 vida, 85 daño, recarga 1,4 (47 %). Artur 720, 65, súper con 4 (53 %). Bushi 700, 75 (52 %). Dirk 720, dagas 25 (50 %). Paira 800, 52 (48 %). Blob 950, 40 (55 %). Umbra 800, 80 (47 %).
+- 50 ideas nuevas para el juego dadas el 25-12 (`proyectos/ideas_50.md`); esperando que elija.

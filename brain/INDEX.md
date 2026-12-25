@@ -14,6 +14,7 @@
 - `../tools/torneo_auto.sh` — torneo automático de un personaje (ver TRASPASO)
 - `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
+- `proyectos/ideas_50.md` — 50 ideas nuevas dadas el 25-12, a la espera de que el usuario elija
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
 - `proyectos/reinicio.md` — reinicio total de cuentas: PREPARADO, se hace solo cuando el usuario lo diga (`tools/reinicio.sh`)
 - `../tools/limpiar_figuras.py` — limpia la pintura de los personajes de la historia (ver modo_historia.md)

@@ -34,9 +34,9 @@
           ['principe', 'No es un bicho. Es Wyrex. Y yo no soy una lata. Bueno, por fuera sí.', 'He\'s not a beast. He\'s Wyrex. And I\'m not a can. Well, on the outside I am.'], ['furtivo', 'Jefe… creo que es el príncipe.', 'Boss… I think that\'s the prince.'],
           ['furtivon', 'Mejor. Hoy vendemos cuernos y pedimos un rescate. ¡A por los dos!', 'Even better. Today we sell antlers AND ask for a ransom. Get them both!'], ['principe', 'Ponte detrás de mí, Wyrex. Esto lo arreglo yo.', 'Get behind me, Wyrex. I\'ll handle this.']],
         fight: { deck: ['artur'], nameT: ['Los cazadores furtivos', 'The poachers'], puz: [
-          { n: 2, seed: 3008, foes: [['furtivoG', 4, 5], ['furtivoG', 3, 5], ['furtivo', 2, 6]] },
-          { n: 2, seed: 1540, foes: [['furtivoG', 4, 6], ['furtivo', 1, 6], ['furtivo', 4, 4], ['furtivo', 3, 6], ['furtivo', 1, 4]] },
-          { n: 3, seed: 6663, foes: [['furtivoG', 4, 6], ['furtivoG', 0, 4], ['furtivoG', 4, 4], ['furtivo', 3, 5], ['furtivoG', 3, 7]] }] },
+          { n: 2, seed: 1870, foes: [['furtivoG', 3, 5], ['furtivo', 1, 7], ['furtivo', 4, 7], ['furtivoG', 4, 6], ['furtivo', 2, 6]] },
+          { n: 2, seed: 5593, foes: [['furtivoG', 3, 4], ['furtivo', 4, 6], ['furtivo', 2, 5], ['furtivo', 0, 4], ['furtivoG', 4, 4]] },
+          { n: 3, seed: 8929, foes: [['furtivoG', 4, 5], ['furtivo', 0, 5], ['furtivo', 2, 4], ['furtivoG', 3, 6], ['furtivoG', 0, 4], ['furtivoG', 3, 5], ['furtivoG', 3, 4]] }] },
         post: [['#', 'claro'], ['furtivon', '¡Ay! ¡Mi casco! ¡Mi garrote! ¡Mi orgullo!', 'Ow! My helmet! My club! My pride!'], ['principe', 'Como vuelva a veros cerca de él, no uso la parte plana del hacha.', 'If I ever see you near him again, I won\'t use the flat side of the axe.'],
           ['furtivo', 'Jefe, ¿el príncipe acaba de defender a un ciervo?', 'Boss, did the prince just defend a deer?'], ['furtivon', 'Corre y calla. Que ese ciervo, un día, alguien lo caza. Ya lo verás.', 'Shut up and run. Someone will get that deer one day. You\'ll see.'],
           ['voz', 'Nadie hizo caso a aquella frase. Ojalá alguien le hubiera hecho caso.', 'Nobody paid attention to those words. If only somebody had.']] },

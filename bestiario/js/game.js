@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225h';
-import { DIA } from './diamante.js?v=20261225h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225h';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225i';
+import { DIA } from './diamante.js?v=20261225i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -9,7 +9,7 @@ import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r'
    ========================================================= */
 // Estadísticas y habilidades PROVISIONALES: las definirá el diseñador.
 const CHARS = {
-  bushi: { name: 'Bushi', cost: 3, role: 'Luchador', color: '#2fbf86', hp: 560, atk: 60, range: 1, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
+  bushi: { name: 'Bushi', cost: 3, role: 'Luchador', color: '#2fbf86', hp: 700, atk: 75, range: 1, as: 1.0, ms: 0.6, abil: 'super', charge: 5,
     atkName: 'Tajo', atkDesc: 'golpea con su espada al enemigo de la casilla de al lado. Daño medio.',
     abilName: 'Giro de jade', desc: 'Súper (se carga con 5 básicos): gira con su espada y golpea a todos los rivales en un círculo de 1 casilla de radio. Daño medio-alto.',
     lv: ['Desbloquea el súper: Giro de jade.', 'El Giro de jade también cura un 15% de la vida a los aliados que estén en su radio.', 'Al empezar cada ronda lanza un corte de 3 casillas de ancho que avanza 2 casillas. Hace 60 de daño.'],
@@ -39,7 +39,7 @@ const CHARS = {
     abilName: 'Abducción', desc: 'Súper (se carga con 5 básicos): se hunde en un portal y sale por otro junto al rival con menos vida (en una casilla libre de alrededor; si no hay ninguna, empuja a quien la ocupe). Allí se marca un halo de luz verde de 1 casilla de radio que, en 0,5 segundos, hace daño medio a todos los rivales dentro.',
     lv: ['Desbloquea el súper: Abducción, con halo de luz verde que hace daño en 1 casilla de radio.', 'Cada quinto puñetazo se carga (el puño se pone verde) y hace daño alto.', 'El súper además quema al rival con menos vida durante 4 segundos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  tanko: { name: 'Mory', cost: 4, role: 'Artillero', color: '#7d86c8', hp: 850, atk: 70, range: 4, fwd: true, as: 1.5, ms: 0.9, abil: 'clash', sheet: true,
+  tanko: { name: 'Mory', cost: 4, role: 'Artillero', color: '#7d86c8', hp: 930, atk: 85, range: 4, fwd: true, as: 1.4, ms: 0.9, abil: 'clash', sheet: true,
     atkName: 'Cañonazo', atkDesc: 'dispara una bala de cañón hacia delante en línea recta (nunca en diagonal), hasta 4 casillas. Daño alto. No atraviesa.',
     abilName: 'Cubo de hielo', desc: 'No tiene súper. Al empezar cada ronda lanza un cubo de hielo hacia delante que avanza hasta dar a alguien o salir del tablero, y ralentiza 2 segundos al enemigo golpeado. Daño muy bajo.',
     lv: ['Cubo de hielo al empezar la ronda: ralentiza 2 segundos al enemigo que golpee.', 'El cubo congela 1 segundo y después ralentiza 2 segundos.', 'El hielo también ralentiza 2 segundos a los enemigos cercanos (sin daño).'],
@@ -64,7 +64,7 @@ const CHARS = {
     abilName: 'Saque bombeado', desc: 'No tiene súper. Al empezar cada ronda lanza un balón bombeado al rival más alejado: tarda 0,5 segundos en caer y siempre acierta. Hace 150 de daño.',
     lv: ['Saque bombeado al rival más alejado al empezar la ronda.', 'El remate rebota contra los que estén detrás del objetivo en la misma línea, y el toque de dedos cura un 10%.', 'El saque lanza 3 balones a los 3 rivales más alejados, de 150 de daño cada uno.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  paira: { name: 'Paira', cost: 5, role: 'Luchador', color: '#e8282e', hp: 720, atk: 45, range: 1, front3: true, as: 1.0, ms: 0.65, abil: 'clash',
+  paira: { name: 'Paira', cost: 5, role: 'Luchador', color: '#e8282e', hp: 800, atk: 52, range: 1, front3: true, as: 1.0, ms: 0.65, abil: 'clash',
     atkName: 'Batazo', atkDesc: 'golpea con su bate la casilla de enfrente y una de las esquinas de delante, alternando izquierda y derecha. Daño medio-bajo. Empieza con 1 s de recarga y cada batazo es un poco más rápido, hasta 0,25 s.',
     abilName: 'Deslizada', desc: 'No tiene súper. Al empezar cada ronda se desliza de rodillas, como al llegar a una base, hasta el rival más lejano, y manda por los aires a todos los que se cruzan (sin daño).',
     lv: ['Deslizada hacia el rival más lejano al empezar la ronda.', 'Los que se cruza quedan aturdidos 1 segundo.', 'Los batazos van siempre a la máxima velocidad, pero con daño bajo.'],
@@ -114,8 +114,8 @@ const CHARS = {
     abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Istian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (228).',
     lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 228).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 44. El súper se carga con 6 balones (triple: 132).', 'El balón de fuego del súper hace x4 el daño del básico de nivel 1 (304).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 700, atk: 70, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
-    atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 700, zarpazo de 70 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 500, disparo de sombra de 60 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
+  umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 800, atk: 80, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
+    atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 800, zarpazo de 80 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 570, disparo de sombra de 70 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
     abilName: 'Sombras', desc: 'No tiene súper. Por cada ronda que ya ha luchado acumula una sombra (la ronda en que lo colocas no cuenta: si está desde la ronda 1, en la 2 sale 1 sombra y en la 4 salen 3). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con el nivel de carta de Umbra (no con sus estrellas).',
     lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Velocidad según sombras vivas: 1 = x2, 2 = x3, 3 = x4, 4 = x5 (baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -136,8 +136,8 @@ const CHARS = {
     abilName: '¡Salta, tigre!', desc: 'Súper (se carga con 8 impactos del látigo): Barwinn retrocede una casilla y donde estaba aparece su tigre saltando a través de un aro. El tigre paraliza al rival de enfrente 1,2 s y le hace 120 de daño repartido. Si Barwinn no puede retroceder, el tigre aparece detrás del rival. Mientras está el tigre, Barwinn no ataca ni se mueve y recibe un 10 % menos de daño. Los rivales no pueden atacar al tigre ni pasar por su casilla. Si el rival muere, el tigre se va antes.',
     lv: ['Desbloquea el súper: ¡Salta, tigre! (parálisis 1,2 s y 120 de daño).', 'El tigre paraliza 1,6 s y hace 160 de daño.', 'Mientras está el tigre, Barwinn recibe un 50 % menos de daño, y el súper se carga con 6 impactos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  dirk: { name: 'Dirk', cost: 4, role: 'Lanzacuchillos', color: '#d4202c', hp: 660, atk: 20, range: 2, as: 1.3, ms: 0.7, abil: 'dirk',
-    atkName: 'Ráfaga de dagas', atkDesc: 'lanza una ráfaga de 3 dagas al rival a 2 casillas (20 de daño cada una), moviendo el brazo izquierdo hacia delante. Recarga 1,3 s.',
+  dirk: { name: 'Dirk', cost: 4, role: 'Lanzacuchillos', color: '#d4202c', hp: 720, atk: 25, range: 2, as: 1.3, ms: 0.7, abil: 'dirk',
+    atkName: 'Ráfaga de dagas', atkDesc: 'lanza una ráfaga de 3 dagas al rival a 2 casillas (25 de daño cada una), moviendo el brazo izquierdo hacia delante. Recarga 1,3 s.',
     abilName: 'Daga de la suerte', desc: 'No tiene súper. La tercera daga de cada ráfaga puede hacer algo especial: quemar (20 por segundo durante 2 s), desangrar (hace el doble de daño), paralizar 1,5 s o explotar (20 de daño a los rivales pegados al objetivo).',
     lv: ['Tercera daga: 20 % quemar, 20 % desangre, 20 % parálisis, 20 % explosión y 20 % nada.', 'Siempre hace algo especial: 25 % cada una.', 'Al empezar la ronda, y después cada 8 s, aparece un globo flotando en una casilla al azar. Solo tus personajes van a por él (1 de vida). Al explotarlo, durante 3 s cada daga de Dirk hace una especial al azar.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -261,8 +261,8 @@ const CHARS = {
     abilName: 'Reacción en cadena', desc: 'No tiene súper. Cada 5 golpes de Zip al mismo rival, lo paraliza 0,8 segundos. Si hay rivales pegados a él (a una casilla en vertical u horizontal), un rayo rojo los encadena y también los paraliza, y así sigue de uno a otro mientras haya rivales pegados. Todos los encadenados se paralizan a la vez.',
     lv: ['Cada 5 golpes al mismo rival: reacción en cadena que paraliza 0,8 segundos.', 'La parálisis dura 2 segundos.', 'Los encadenados además se queman mientras están paralizados: 30 de daño por segundo (60 en total).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  glop: { name: 'Blob', cost: 3, role: 'Glotón maldito', color: '#5b3f8c', hp: 840, atk: 30, range: 2, ortho: true, as: 0.6, ms: 0.7, abil: 'glop',
-    atkName: 'Tenedor y cuchillo', atkDesc: 'con un rival pegado le pincha con el tenedor (30 de daño, recarga 0,6 s). Si no hay nadie a 1 casilla, lanza el cuchillo a 2 casillas (40 de daño); el cuchillo se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.',
+  glop: { name: 'Blob', cost: 3, role: 'Glotón maldito', color: '#5b3f8c', hp: 950, atk: 40, range: 2, ortho: true, as: 0.6, ms: 0.7, abil: 'glop',
+    atkName: 'Tenedor y cuchillo', atkDesc: 'con un rival pegado le pincha con el tenedor (40 de daño, recarga 0,6 s). Si no hay nadie a 1 casilla, lanza el cuchillo a 2 casillas (53 de daño); el cuchillo se queda clavado en el rival, Blob va a por él, lo recupera y sigue con el tenedor.',
     abilName: 'Maldición', desc: 'No tiene súper. Cada pinchazo de tenedor maldice al rival. Si un rival maldito muere, en su casilla aparece una sombra gris de él que lucha para ti (con su súper y sus habilidades) hasta que acaba la ronda.',
     lv: ['Las sombras tienen el 15 % de la vida y del daño del rival, sin estrellas.', 'Las sombras tienen el 25 % de la vida y del daño.', 'Las sombras tienen las estrellas del rival.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -271,10 +271,10 @@ const CHARS = {
     abilName: 'Lluvia de meteoritos', desc: 'Súper (se carga con 7 básicos): sobre un rival empiezan a caer meteoritos. El fuego quema primero 1 casilla (120 de daño), al segundo se agranda a 2×2 (80) y al otro segundo a 3×3 (60). Cada rival solo recibe daño una vez.',
     lv: ['Desbloquea el súper: Lluvia de meteoritos.', 'La primera roca de cada ronda rebota sí o sí en 3 rivales (los más cercanos, estén donde estén).', 'La roca siempre quema: 10 por segundo si golpea a 1 rival, 20 si golpea a 2 y 30 si golpea a 3 (3 segundos).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  artur: { name: 'Artur', cost: 2, role: 'Caballero fantasma', color: '#4aa8ff', hp: 600, atk: 50, range: 3, as: 1.3, ms: 0.7, abil: 'super', charge: 5,
-    atkName: 'Hacha errante', atkDesc: 'lanza su hacha a un rival hasta a 3 casillas (50 de daño, recarga 1,3 s). Cada 5 hachas, la quinta se queda clavada y marca al rival 3 segundos: mientras dura, recibe un 10 % más de daño de Artur y de sus aliados.',
-    abilName: 'Torbellino de espadas', desc: 'Súper (se carga con 5 básicos): lanza un torbellino de espadas hacia el rival; en un área de 2×2 casillas hace 40 de daño y manda a los rivales que pilla al fondo de su campo.',
-    lv: ['Desbloquea el súper: Torbellino de espadas (40 de daño en 2×2 y los manda al fondo de su campo).', 'El rival marcado recibe un 15 % más de daño.', 'El rival marcado recibe un 20 % más de daño.'],
+  artur: { name: 'Artur', cost: 2, role: 'Caballero fantasma', color: '#4aa8ff', hp: 720, atk: 65, range: 3, as: 1.3, ms: 0.7, abil: 'super', charge: 4,
+    atkName: 'Hacha errante', atkDesc: 'lanza su hacha a un rival hasta a 3 casillas (65 de daño, recarga 1,3 s). Cada 5 hachas, la quinta se queda clavada y marca al rival 3 segundos: mientras dura, recibe un 10 % más de daño de Artur y de sus aliados.',
+    abilName: 'Torbellino de espadas', desc: 'Súper (se carga con 4 básicos): lanza un torbellino de espadas hacia el rival; en un área de 2×2 casillas hace 52 de daño y manda a los rivales que pilla al fondo de su campo.',
+    lv: ['Desbloquea el súper: Torbellino de espadas (52 de daño en 2×2 y los manda al fondo de su campo).', 'El rival marcado recibe un 15 % más de daño.', 'El rival marcado recibe un 20 % más de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
@@ -755,7 +755,7 @@ function stats(u) {
   if (u.team === 'e' && u.type === 'istian' && G.story && G.story.botGray && !NET.on) u.gray = true;   // robots de la fábrica: Istian gris, alcance 2 y la mitad de daño
   if (u.gray) u.atk = Math.round(u.atk / 2);
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .4 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
-  if (u.type === 'umbra' && u.um) { u.maxHp = Math.round(u.maxHp * 500 / 700); u.atk = Math.round(u.atk * 60 / 70); u.range = G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0); u.as = u.baseAs = 1.4 * PACE; }   // Umbra francotirador
+  if (u.type === 'umbra' && u.um) { u.maxHp = Math.round(u.maxHp * 570 / 800); u.atk = Math.round(u.atk * 70 / 80); u.range = G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0); u.as = u.baseAs = 1.4 * PACE; }   // Umbra francotirador
   if (u.gray) u.range = 2;
   if (G.state !== 'fight') u.hp = u.maxHp;
 }
@@ -2731,7 +2731,7 @@ function openDetail(t, fromDecks = false) {
     const draw = k => {
       let o = { lvl: 1, hp: Math.round(ch.hp * m), atk: atkAt(t, 1, m), as: +(ch.as * PACE).toFixed(2), range: rangeOf(t, 1), cl: lvl, live: false };
       if (t === 'fix') o = { ...o, lvl: k, hp: Math.round(ch.hp * LVL_MULT[k] * m), atk: atkAt(t, k, m), as: +([1, 1, 1.2][k - 1] * PACE).toFixed(2), range: rangeOf(t, k), bt: FIXB[k - 1], br: ['3 casillas', '5 casillas', '3 casillas'][k - 1] };
-      if (t === 'umbra') o = k ? { ...o, hp: Math.round(ch.hp * m * 500 / 700), atk: Math.round(atkAt(t, 1, m) * 60 / 70), as: +(1.4 * PACE).toFixed(2), range: 4, br: '4 casillas', bt: 'Dispara una bala de sombra a un rival hasta a 4 casillas.' } : { ...o, br: 'Pegado', bt: 'Da un zarpazo al rival que tiene pegado.' };
+      if (t === 'umbra') o = k ? { ...o, hp: Math.round(ch.hp * m * 570 / 800), atk: Math.round(atkAt(t, 1, m) * 70 / 80), as: +(1.4 * PACE).toFixed(2), range: 4, br: '4 casillas', bt: 'Dispara una bala de sombra a un rival hasta a 4 casillas.' } : { ...o, br: 'Pegado', bt: 'Da un zarpazo al rival que tiene pegado.' };
       $('#fichaBox').innerHTML = (MODES ? `<div class="fmodes">${MODES.map(([n, v]) => `<button class="${v === k ? 'on' : ''}" data-k="${v}">${n}</button>`).join('')}</div>` : '') + fichaHtml(t, o);
       document.querySelectorAll('#fichaBox .fmodes button').forEach(b => b.onclick = () => { sfx.click(); draw(+b.dataset.k); });
     };
