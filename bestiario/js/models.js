@@ -1079,6 +1079,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
   // las skins miden lo mismo que el personaje original: aquí las que por su forma saldrían más grandes (Crowan original llega arriba con la espada)
   let cfg; const ALTO = { sk_cromwan_trueno: .76, sk_paira_heroe: .92 }[skinFile] || 1; cfg = ALTO === 1 ? SKIN[type] : { ...SKIN[type], h: SKIN[type].h * ALTO };
   if (skinFile === 'sk_kairo_musica') cfg = { ...cfg, open: { file: 'sk_kairo_musica_ojos' } };   // sus ojos abiertos (tools/ojos_kairo_musica.py)
+  if (skinFile === 'sk_eiv_musica') cfg = { ...cfg, muzzle: { pos: [0, .34, .62], bone: 'ship' } };   // el rayo sale de las teclas
   const root = new THREE.Group(), all = new THREE.Group(); root.add(all);
   const mats = [], acts = {}, tintC = new THREE.Color(1, 1, 1); let mixer = null, plant = null, tongue = null, alt = null;
   const rig = {
@@ -1184,7 +1185,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
       rig.car = { sc: s3, mixer: m3, acts: a3, one: null, on: false, t: 0, back: null }; rig.flashK = -1; rig.flash(0);
     });
     if (cfg.tongue) {
-      const g = new THREE.Group(), inner = createProp(cfg.tongue.file, 1, false); inner.scale.set(1, cfg.tongue.width, cfg.tongue.width); g.add(inner); g.visible = false; all.add(g);
+      const g = new THREE.Group(), inner = createProp(cfg.tongue.file, 1, false); if (skinFile === 'sk_bolab_chocolate') inner.userData.mat.color.setRGB(.5, .42, .2); inner.scale.set(1, cfg.tongue.width, cfg.tongue.width); g.add(inner); g.visible = false; all.add(g);
       tongue = { g, t: -1, target: null, dur: .55, o: new THREE.Vector3(...cfg.tongue.origin).multiplyScalar(cfg.h * (cfg.alt ? cfg.alt.scale : 1)) };
     }
     if (cfg.grip) {   // bate agarrado por el mango: el pivote va pegado al puño y el bate gira alrededor de la mano

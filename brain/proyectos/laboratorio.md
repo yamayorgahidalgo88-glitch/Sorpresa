@@ -1,12 +1,12 @@
 # Laboratorio y llaves (PÚBLICO desde v 20261223j)
-- Públicas: vaquero, olimpo, navidad (llaves hasta 31-12) y lava. Una colección se hace pública sola cuando sus 4 skins existen en SKINS (`keyPub`): histórica espera a Umbra Caballero; chuches espera a `MODO_DULCE` (y a Bolab Chocolate). Desarrollo las ve todas.
+- Públicas: vaquero, histórica (desde v 20261225b), olimpo, navidad (llaves hasta 31-12) y lava. Una colección se hace pública sola cuando sus 4 skins existen en SKINS (`keyPub`): chuches ya tiene sus 4 y solo espera a `MODO_DULCE`. Desarrollo las ve todas.
 - Regalo a quien ya tenía cuenta (una vez, `PROG.labGift`): elige llave de una colección de la que tenga personaje sin skin → guía hasta el laboratorio → skin segura (`PROG.labSure`). Si no tiene ninguno, se le guarda. «Reiniciar» del laboratorio (desarrollo) lo vuelve a mostrar.
 - Tienda: 6 ofertas + intercambio + botón «Ir al laboratorio» (provisional, Blender: tools/blender/lab_boton.py). Pantalla `#lab`: fondo del usuario (assets/lab/fondo.webp), máquina 3D (lab_maquina.glb, `mountLab` en models.js) y las llaves abajo (xN + botón «i»).
 - Cada llave = una colección (`LLAVES`): 4 skins + 1 emoji + monedas; se irán añadiendo cosas.
   - vaquero: Pomona Justiciera, Ayew Remate limpio, Dirk bandido, Jess Serif + emoji estrella.
-  - historia (llave histórica): Kogi Lunar, Feirón Kraken, Rix Faraón, Umbra Caballero (PENDIENTE: el usuario pasará el modelo; id `umbra:caballero`) + emoji luna.
+  - historia (llave histórica): Kogi Lunar, Feirón Kraken, Rix Faraón, Umbra Caballero (cristales morados; sus sombras llevan la armadura) + emoji luna.
   - olimpo: Crowan del Trueno, Barny Guardagrifos, Lodon mítico, Barwinn Hercúleo. Emoji Rayo (`assets/emo/rayo_*`).
-  - dulce (llave de chuches): Aly, Bolab Chocolate (PENDIENTE, id `bolab:chocolate`), Dollix Helado, Blob Dulce + emoji galleta.
+  - dulce (llave de chuches): Aly, Bolab Chocolate (rastro y salpicaduras de chocolate), Dollix Helado, Blob Dulce + emoji galleta.
   - navidad: Báltor de las nieves, Istian Elfo, Batisko de nieve, Jaspe navideño + emoji regalo. `hasta: '2026-12-31'` (incluido): después no salen llaves en sobres ni en el pase; las que tengas se pueden usar.
   - lava: Orión, Wirex, Nelu, Rogue + emoji volcán (el emoji lo elegí yo).
 - Premios: 10 % cada skin, 15 % emoji, resto monedas (150-250, pedido por el usuario). Skin conseguida o de personaje que no tienes: lo conseguido (skin, emoji o marco) pasa a MONEDAS (24-12, pedido por el usuario); solo lo de personajes que no tienes se reparte entre las otras.
