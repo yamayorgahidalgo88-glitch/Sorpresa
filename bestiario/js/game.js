@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225d';
-import { DIA } from './diamante.js?v=20261225d';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225d';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225d';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225e';
+import { DIA } from './diamante.js?v=20261225e';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225e';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225e';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -231,6 +231,11 @@ const CHARS = {
     abilName: 'Obertura celestial', desc: 'Habilidad: al empezar la ronda provoca una explosión musical y todos sus aliados con súper empiezan con 2 impactos de carga. A ★2 su música también cura 15 a los aliados que tienen súper, y cura 40 a los que no tienen. A ★3 la explosión musical da además a todos sus aliados un escudo del 10 % de su vida.',
     lv: ['Al empezar la ronda, todos sus aliados con súper ganan 2 impactos de carga.', 'Su música cura 40 a los aliados sin súper; a los que tienen súper les carga 1 impacto y les cura 15.', 'Al empezar la ronda da a todos sus aliados un escudo del 10 % de su vida.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  nimbo: { name: 'Nimbo', cost: 2, role: 'Dragón de nube', color: '#ffb52e', hp: 690, atk: 34, range: 2, ortho: true, as: 0.9, ms: 0.75, abil: 'super', charge: 5,
+    atkName: 'Nubarrada', atkDesc: 'sopla una nubecita al rival que tenga a 2 casillas o menos en vertical u horizontal: 34 de daño. Cada tercera nube es de tormenta: suelta además un rayo de 17 de daño a los rivales pegados al que golpea. Recarga 0,9 s.',
+    abilName: 'Panzazo celestial', desc: 'Súper (se carga con 5 nubes): vuela hasta el aliado con menos vida, esté donde esté, y cae de panza a su lado: 60 de daño a los rivales de alrededor. Deja una nube de 3×3 casillas durante 3 s que cura 20 de vida por segundo a tus personajes. A ★2 la nube dura 4 s y cura 30 por segundo. Habilidad «Cabeza en las nubes» (★3): como va volando, no le afecta nada de lo que haya en el suelo (hielo, brasas, lagos, charcos), y su primer panzazo de cada ronda cura 100 de golpe a ese aliado.',
+    lv: ['Desbloquea el súper: Panzazo celestial (60 de daño y nube que cura 20 por segundo durante 3 s).', 'La nube dura 4 s y cura 30 por segundo.', 'Cabeza en las nubes: no le afecta nada del suelo y su primer panzazo de la ronda cura 100 al aliado.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   glacius: { name: 'Glacius', cost: 5, role: 'Rey de las nieves', color: '#3f6fd8', hp: 950, atk: 72, range: 4, ortho: true, as: 1.65, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'Obús real', atkDesc: 'dispara un obús al rival más lejano que tenga a tiro (hasta 4 casillas en vertical u horizontal): 72 de daño y la mitad a las casillas de al lado. Recarga 1,65 s. Pasiva «Golpe de gracia»: hace +30 % de daño a los rivales ralentizados o congelados.',
     abilName: 'Decreto helado', desc: 'Súper (se carga con 4 ataques): cae un iceberg en la zona de 2×2 con más rivales: daño ×2,5 y los ralentiza 2 s. A ★2 el daño es ×3,25. A ★3 además los congela 1 s y deja el suelo helado 3 s, que ralentiza a quien lo pise.',
@@ -350,7 +355,7 @@ const TRIOS = [
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron', 'willson']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
   ['Los Condenados', '#b8323a', ['caros', 'baltor', 'cerbi']],
   ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
-  ['Los celestiales', '#ffd86b', ['egis', 'serafo']],
+  ['Los celestiales', '#ffd86b', ['egis', 'serafo', 'nimbo']],
   ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
   ['Juguetes rotos', '#c23a3a', ['joki', 'gabriel']],
 ];
@@ -391,6 +396,7 @@ const TRIO_MASTERY = {
   5: { key: 'visitantes', name: 'No venimos en son de paz', plate: 'VISITANTES', bg: 't_visitantes', lv: TRIO_LADDER() },
   14: { key: 'nieves', name: 'Se avecina tormenta', plate: 'NIEVES', bg: 't_nieves', lv: TRIO_LADDER() },
   13: { key: 'condenados', name: 'Viaja al más allá', plate: 'CONDENADOS', bg: 't_condenados', lv: TRIO_LADDER() },
+  15: { key: 'celestiales', name: 'Que baje Dios y lo vea', plate: 'CELESTIALES', bg: 't_celestiales', lv: TRIO_LADDER() },
   16: { key: 'juegos', name: 'Todo al rojo', plate: 'CASINO', bg: 't_juegos', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
@@ -1403,7 +1409,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -2560,7 +2566,7 @@ function homeTick(dt) {
     const fl = LOBBY.floats && k >= 4 ? LOBBY.floats[k - 4] : null, R = HS.rigs[k], [x, y0] = HROCKS[k], y = y0 + (fl ? Math.sin(T * 1.6 + fl.ph) * 5 : 0), [px, py] = P(x, y), size = 165 * s * (0.92 + y / HIMG.h * .16);
     R.next -= dt; if (R.next <= 0) { R.cheer = 1.4; R.next = 7 + RND() * 9; }
     if (R.cheer > 0) R.cheer -= dt;
-    R.rig.root.position.set(px, -py, y * .1); R.rig.root.scale.setScalar(size * (R.type === 'cerbi' ? 1.5 : 1));   /* Cerbi es un cachorro (mide la mitad): en el lobby se agranda para que no se vea enano */ R.rig.root.rotation.set(.32, R.yaw + Math.sin(T * .4 + +k) * .12, 0);
+    R.rig.root.position.set(px, -py, y * .1); R.rig.root.scale.setScalar(size * (R.type === 'cerbi' ? 1.5 : R.type === 'nimbo' ? 1.35 : 1));   /* Cerbi es un cachorro (mide la mitad): en el lobby se agranda para que no se vea enano */ R.rig.root.rotation.set(.32, R.yaw + Math.sin(T * .4 + +k) * .12, 0);
     R.rig.update(dt, { cheer: R.cheer > 0 });
   }
   HS.renderer.render(HS.scene, HS.camera);
@@ -3023,9 +3029,9 @@ function aiNeed(t) {
 }
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1 };          // solo atacan en línea recta (sin diagonal)
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1, nimbo: 1 };          // solo atacan en línea recta (sin diagonal)
 const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0, mauna: 1, nelu: 1, duno: 1, feiron: 1, batisko: 1, dollix: 1, fix: 1, kairo: 1 };   // castigan ir amontonados
-const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1, serafo: 1 };   // curan o protegen a los aliados de alrededor
+const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1, serafo: 1, nimbo: 1 };   // curan o protegen a los aliados de alrededor
 function aiArrange(P) {
   const E = team('e'); if (E.length < 2 && !P.length) return;
   const D = u => CHARS[u.type] || SUMMONS[u.type];
@@ -5575,6 +5581,7 @@ function attack(u, t) {
   if (u.type === 'carl') return carlDice(u, t);
   if (u.type === 'egis') return egisPunch(u, t);
   if (u.type === 'serafo') return serafoNote(u, t);
+  if (u.type === 'nimbo') return nimboPuff(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
   if (u.type === 'lanzabolas') return nvBola(u, t);
   if (u.type === 'ballesta' || u.type === 'ninjaK' || u.type === 'aalfil') return nvDardo(u, t);
@@ -5680,6 +5687,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'egis') return egisWall(u, t, L, A);
   if (T === 'baltor') return baltorGate(u, L, A);
   if (T === 'cerbi') return cerbiSuper(u, t, L, A);
+  if (T === 'nimbo') return nimboFlop(u, t, L, A);
   if (T === 'nelu') return neluGarden(u, L, A);
   if (T === 'bolab') return placaje(u, { A });
   if (T === 'barwinn') return tigerHoop(u, t, L, P);
@@ -6534,7 +6542,7 @@ function batiskoTick(dt) {
     lk.tickP += dt; const pulse = lk.tickP >= 1; if (pulse) lk.tickP -= 1;
     for (const v of units) {
       if (!v.alive || !inLake(lk, v)) continue;
-      if (v.team !== lk.team) { v.wetT = Math.max(v.wetT || 0, .15); if (pulse) addPressure(v, lk.src, 1); }
+      if (v.team !== lk.team) { if (vuela(v)) continue; v.wetT = Math.max(v.wetT || 0, .15); if (pulse) addPressure(v, lk.src, 1); }
       else if (v === lk.src && v.type === 'batisko' && !lk.dived.has(v)) {   // se sumerge en su lago: 1,5 s sin que le puedan atacar
         lk.dived.add(v); v.diveT = 1.5; floatText(v, '¡Inmersión!', 'sup'); batSplash(chestOf(v, .3), 1.2);
       }
@@ -7281,12 +7289,12 @@ function inGate(g, v) { return v.c >= g.c0 && v.c < g.c0 + g.N && v.r >= g.r0 &&
 function baltorTick(dt) {
   if (sim.embers) { for (const e of sim.embers) {
       e.t -= dt; e.tick -= dt; if (RND() < dt * 10) burstAt(e.c + .5 + rand(-.25, .25), e.r + .5 + rand(-.25, .25), .05, pick(e.ice ? ['#2f8aff', '#8fe4ff'] : ['#ff6a1a', '#ffb43a']), 1, { glow: true, spd: .3, up: 1.1, g: -1.5, life: .45 });
-      if (e.tick <= 1e-6) { e.tick += .5; for (const v of units) if (v.alive && v.team !== e.team && !v.ingr && cellOf(v).c === e.c && cellOf(v).r === e.r) { if (e.did !== v) { e.did = v; dia(e.src, 'baltor'); } damage(v, 5 * e.k, e.src, '', true); } }
+      if (e.tick <= 1e-6) { e.tick += .5; for (const v of units) if (v.alive && v.team !== e.team && !v.ingr && !vuela(v) && cellOf(v).c === e.c && cellOf(v).r === e.r) { if (e.did !== v) { e.did = v; dia(e.src, 'baltor'); } damage(v, 5 * e.k, e.src, '', true); } }
     } sim.embers = sim.embers.filter(e => e.t > 0); }
   if (sim.gates) { for (const g of sim.gates) {
       g.t += dt; g.tick -= dt; if (RND() < dt * 22) burstAt(g.c0 + rand(.1, 2.9), g.r0 + rand(.1, 2.9), .05, pick(g.ice ? ['#1f6aff', '#3fc0ff', '#d8fbff'] : ['#ff3a10', '#ff8a1a', '#ffd23a']), 1, { glow: true, spd: .4, up: 1.8, g: -1.5, life: .55 });
-      for (const v of units) if (v.alive && v.team !== g.team && inGate(g, v)) v.slow = Math.max(v.slow || 0, .4);
-      if (g.tick <= 1e-6) { g.tick += .5; for (const v of units) if (v.alive && v.team !== g.team && !v.ingr && inGate(g, v)) { g.did = g.did || new Set(); if (!g.did.has(v)) { g.did.add(v); dia(g.src, 'baltor'); } damage(v, 7.5 * g.k, g.src, '', true); } }
+      for (const v of units) if (v.alive && v.team !== g.team && !vuela(v) && inGate(g, v)) v.slow = Math.max(v.slow || 0, .4);
+      if (g.tick <= 1e-6) { g.tick += .5; for (const v of units) if (v.alive && v.team !== g.team && !v.ingr && !vuela(v) && inGate(g, v)) { g.did = g.did || new Set(); if (!g.did.has(v)) { g.did.add(v); dia(g.src, 'baltor'); } damage(v, 7.5 * g.k, g.src, '', true); } }
     } sim.gates = sim.gates.filter(g => g.t < g.dur); }
 }
 function baltorBearers(u) {   // ★2: los 4 porteadores sueltan el trono y salen desde su esquina; Báltor se queda quieto
@@ -7464,6 +7472,44 @@ function serafoOpen(u, L) {   // explosión musical del principio de la ronda
     if (L >= 3) { const e = Math.round(v.maxHp * .1); v.shield += e; floatText(v, '+' + e, 'sup'); burstAt(v.gx, v.gy, .4, '#fff3c0', 10, { glow: true, spd: 1, up: 1.5 }); }
   });
 }
+/* NIMBO (mascota de Los celestiales, coste 2; dragón gordito que siempre vuela). Básico = nubecita a 2 casillas (34); cada 3.ª es de tormenta: rayo de 17 a los pegados.
+   Súper = vuela al lado del aliado con menos vida y cae de panza: 60 alrededor y nube 3×3 que cura 20/s 3 s (★2 30/s 4 s). ★3: no le afecta el suelo (vuela()) y el primer panzazo de la ronda cura 100.  Modelos: tools/blender/nimbo_*.py */
+const vuela = v => v.type === 'nimbo' && v.level >= 3;
+function nimboPuff(u, t) {
+  const n = u.puffN = (u.puffN || 0) + 1, storm = n % 3 === 0;
+  schedule(.22, () => {
+    if (!u.alive) return; const d = egisDir(u, t), x0 = u.gx + d[0] * .4, y0 = u.gy + d[1] * .4, dur = .2; sfx.shoot(); burstAt(x0, y0, .55, '#efeaff', 6, { spd: .8, up: .4, g: 0, life: .35 });
+    fx3(storm ? 'fx_nimbo_trueno' : 'fx_nimbo_nube', { solid: true, dur: dur + .08, tick(p, m) { const q = Math.min(1, p.t / dur); m.position.copy(W3(x0 + (t.gx - x0) * q, y0 + (t.gy - y0) * q, .55 + Math.sin(q * Math.PI) * .12)); m.rotation.set(-.35, 0, Math.sin(p.t * 20) * .12); const k = (storm ? .5 : .4) * (.5 + .5 * q); m.scale.set(k, k * (1 - .15 * Math.sin(p.t * 26)), k); m.material.opacity = p.t < dur ? 1 : 1 - (p.t - dur) / .08; } });
+    schedule(dur, () => {
+      if (!u.alive || !t.alive) return; const q = cellOf(t); damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#efeaff', 10, { spd: 1.3, up: .6, g: 0, life: .4 });
+      if (!storm) return; nimboBolt(t.gx, t.gy, .9); shake = Math.max(shake, 2);
+      for (const v of enemiesOf(u)) { if (v === t || !v.alive || v.ingr || v.diveT > 0 || v.moltT > 0) continue; const p = cellOf(v); if (Math.max(Math.abs(p.c - q.c), Math.abs(p.r - q.r)) > 1) continue; damage(v, 17 * u.atk / CHARS.nimbo.atk, u); nimboBolt(v.gx, v.gy, .7); }
+    });
+  });
+}
+function nimboBolt(x, y, s = 1) {   // rayo dorado que cae
+  fx3('fx_nimbo_rayo', { solid: true, dur: .28, tick(p, m, k) { m.position.copy(W3(x, y, .1)); m.rotation.set(-.2, 0, 0); m.scale.set(s * (k < .5 ? 1 : 2 - 2 * k), s * Math.min(1, p.t / .05), s); m.material.opacity = k < .5 ? 1 : 2 - 2 * k; } }); burstAt(x, y, .3, '#ffe05a', 8, { glow: true, spd: 1.6, up: 1 });
+}
+function nimboFlop(u, t, L, A) {
+  const k = A / CHARS.nimbo.atk, al = units.filter(v => v !== u && v.alive && v.team === u.team && !v.summon && !v.ingr && !v.balloon).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp || a.seq - b.seq)[0]; let dest = null;
+  u.cd = Math.max(u.cd, 1.45); u.move = null;
+  schedule(.3, () => {   // la casilla libre pegada al aliado donde más rivales pille
+    if (!u.alive) return; const o = al && al.alive ? cellOf(al) : { c: u.c, r: u.r }, rv = enemiesOf(u).filter(v => v.alive && !v.ingr).map(cellOf); let bs = -1e9;
+    for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) { const mine = c === u.c && r === u.r; if (!mine && occ.has(key(c, r))) continue; const e = Math.max(Math.abs(c - o.c), Math.abs(r - o.r)), sc = -Math.max(1, e) * 100 + rv.filter(q => Math.max(Math.abs(q.c - c), Math.abs(q.r - r)) <= 1).length * 10 - (Math.abs(c - u.c) + Math.abs(r - u.r)) * .1 - (c * 8 + r) * 1e-4; if (sc > bs) { bs = sc; dest = { c, r }; } }
+    burstAt(u.gx, u.gy, .3, '#efeaff', 12, { spd: 1.2, up: .3, g: 0, life: .5 });
+    if (dest && (dest.c !== u.c || dest.r !== u.r)) { const f = { fc: u.c, fr: u.r }; setOcc(u, dest.c, dest.r); u.move = { ...f, c: dest.c, r: dest.r, t: 0, dur: .4 }; }
+  });
+  schedule(.74, () => {
+    if (!u.alive || !dest) return; const { c, r } = dest, x = c + .5, y = r + .5, dentro = v => { const q = cellOf(v); return Math.max(Math.abs(q.c - c), Math.abs(q.r - r)) <= 1; }, dur = L >= 2 ? 4 : 3; let n = 0;
+    sfx.boom(); shake = Math.max(shake, 6); for (let i = 0; i < 18; i++) burstAt(x + vrand(-.9, .9), y + vrand(-.9, .9), .1, i % 3 ? '#efeaff' : '#ffe9a0', 1, { spd: 1.4, up: 1.4, g: 1, life: .6 });
+    for (const v of enemiesOf(u)) if (v.alive && !v.ingr && !(v.diveT > 0) && !(v.moltT > 0) && dentro(v)) { n++; damage(v, 60 * k, u, 'big'); }
+    if (n >= 3) dia(u, 'nimbo');
+    if (L >= 3 && u.flopS !== sim) { u.flopS = sim; if (al && al.alive) nimboHeal(al, 100 * k); }
+    fx3('fx_nimbo_suelo', { solid: true, dur, tick(p, m, q) { const g = Math.min(1, p.t / .25), out = Math.min(1, (dur - p.t) / .4); m.position.copy(W3(x, y, .01)); m.rotation.set(0, p.t * .25, 0); m.scale.set(.3 + .7 * g, g * (.9 + .12 * Math.sin(p.t * 4)) * out + .001, .3 + .7 * g); m.material.opacity = .82 * out; } });
+    for (let i = 1; i <= dur * 2; i++) schedule(i * .5, () => { for (const v of units) if (v.alive && v.team === u.team && !v.ingr && !v.balloon && dentro(v)) nimboHeal(v, (L >= 2 ? 15 : 10) * k); });
+  });
+}
+function nimboHeal(v, n) { const h = Math.min(v.maxHp - v.hp, Math.round(n)); if (h <= 0) return; v.hp += h; floatText(v, '+' + h, 'heal'); burstAt(v.gx, v.gy, .4, '#d9ffe4', 4, { glow: true, spd: .5, up: 1.4, g: -1, life: .5 }); }
 function egisBlocks(t, s) {   // ¿el golpe de s a t cruza algún escudo del equipo de t?
   const S = cellOf(s), T = cellOf(t);
   for (const w of sim.walls) {
@@ -7827,7 +7873,7 @@ function glaciusDecree(u, L, A) {
       if (L >= 3) {   // suelo helado 3 s
         fx3('fx_suelo_hielo', { dur: 3, tick(p, m, k) { m.position.copy(W3(x, y, .022)); m.rotation.set(0, .7, 0); m.scale.setScalar(1.35 * Math.min(1, .6 + p.t * 2)); m.material.opacity = k < .8 ? 1 : (1 - k) / .2; } });
         fx3('fx_ventisca', { dur: 3, tick(p, m, k) { m.position.copy(W3(x, y, .04)); m.rotation.set(0, p.t * .6, 0); m.scale.setScalar(1.2); m.material.opacity = k < .8 ? .55 : .55 * (1 - k) / .2; } });
-        for (let i = 1; i <= 12; i++) schedule(i * .25, () => { for (const v of foes().filter(v => inSq(v, c, r))) v.slow = Math.max(v.slow || 0, .5); });
+        for (let i = 1; i <= 12; i++) schedule(i * .25, () => { for (const v of foes().filter(v => inSq(v, c, r) && !vuela(v))) v.slow = Math.max(v.slow || 0, .5); });
       }
     });
   });
@@ -8362,12 +8408,12 @@ function combatStep(dt) {
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
-      for (const v of units) if (v.alive && v.team !== z.team && z.tiles.some(q => q.c === v.c && q.r === v.r)) v.goo = .06;
-      if (z.dmg) { z.tick -= dt; if (z.tick <= 0) { z.tick += .75; for (const v of units) if (v.alive && v.team !== z.team && z.tiles.some(q => q.c === v.c && q.r === v.r)) damage(v, z.dmg, z.src, '', true); } }
+      for (const v of units) if (v.alive && v.team !== z.team && !vuela(v) && z.tiles.some(q => q.c === v.c && q.r === v.r)) v.goo = .06;
+      if (z.dmg) { z.tick -= dt; if (z.tick <= 0) { z.tick += .75; for (const v of units) if (v.alive && v.team !== z.team && !vuela(v) && z.tiles.some(q => q.c === v.c && q.r === v.r)) damage(v, z.dmg, z.src, '', true); } }
       continue;
     }
     z.t += dt; z.tick -= dt;
-    if (z.tick <= 0) { z.tick += z.every ?? .5; for (const v of units) if (v.alive && v.team !== z.team && Math.hypot(v.gx - z.gx, v.gy - z.gy) <= z.rad + .05) damage(v, z.dmg, z.src, '', true); }
+    if (z.tick <= 0) { z.tick += z.every ?? .5; for (const v of units) if (v.alive && v.team !== z.team && !vuela(v) && Math.hypot(v.gx - z.gx, v.gy - z.gy) <= z.rad + .05) damage(v, z.dmg, z.src, '', true); }
   }
   sim.zones = sim.zones.filter(z => z.t < z.dur);
   if (NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round && (sim.t >= (NET.hostRes.t || 0) || !units.some(u => u.team === 'p' && u.alive) || !units.some(u => u.team === 'e' && u.alive))) return endRound(NET.hostRes.w);   // online: manda el anfitrión; el invitado adopta SU resultado de la ronda (el combate puede diferir un pelín entre dispositivos)

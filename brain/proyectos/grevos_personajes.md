@@ -332,6 +332,12 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Orión recibe un ataque entero (5 u 8 rocas) por impacto, porque carga con cada roca. Las invocaciones se curan pero no reciben la obertura.
 - Torneo (★2): 50,7 % equipos, 13,7 % duelos (con vida 950 y curas 50/20 daba 63,7 %). Maestría «Música celestial»; diamante «Bis, bis, ¡otra!» (20.000 impactos regalados). Código: `serafoNote`, `serafoOpen`. Modelo y efectos: `serafo_rig.py`, `serafo_anim.py`, `serafo_fx.py`.
 
+## Nimbo (Los celestiales, 3.º de 3: la mascota)
+- Dragón amarillo gordito con nubes (modelo del usuario, 25-12). Coste 2, vida 690, atk 34, alcance 2 recto, recarga 0,9 s, súper con 5. SIEMPRE vuela; solo toca el suelo en el panzazo.
+- Básico «Nubarrada»: cada 3.ª nube es de tormenta (rayo de 17 a los pegados al objetivo). Súper «Panzazo celestial»: junto al aliado con menos vida, 60 alrededor y nube 3×3 que cura 20/s 3 s (★2: 30/s 4 s). ★3 «Cabeza en las nubes»: no le afecta el suelo (`vuela()`) y el primer panzazo de la ronda cura 100.
+- Torneo (★2): 50,3 % equipos, 9,6 % duelos. Maestría «En las nubes»; diamante «Aterrizaje forzoso» (100 panzazos a 3+ rivales). Código: `nimboPuff`, `nimboFlop`. Modelo y efectos: `nimbo_rig.py`, `nimbo_anim.py`, `nimbo_fx.py`.
+- Trío completo: maestría de trío «Que baje Dios y lo vea» (TRIO_MASTERY 15), con foto y marco. Sin historia todavía.
+
 ## Syle (Los Reyes del Casino, 1.º de 3; color del trío #a78bfa)
 - Abuelo maestro de ajedrez. Coste 3, vida 620, atk 46, alcance 3, recarga 1,1 s, súper con 6 jugadas. Diseño aprobado por el usuario.
 - Básico «Jugada» (por turnos): peón, alfil (diagonales, ×0,8), torre (línea recta, ×0,9), caballo (rival + otro en L).

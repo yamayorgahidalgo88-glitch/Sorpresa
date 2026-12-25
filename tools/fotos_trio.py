@@ -25,6 +25,10 @@ def fondo_historia(n):   # fondo del modo historia, desenfocado un poco
     im = Image.open(f'{A}historia/fondos/{n}.webp').convert('RGBA'); w = im.width
     return im.crop((0, int(w * .30), w, int(w * 1.30))).resize((W, W), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2))
 
+def ficha(n):   # fondo de la ficha del trío (assets/fondos), desenfocado un poco
+    im = Image.open(f'{A}fondos/{n}.webp').convert('RGBA'); q = min(im.size); x = (im.width - q) // 2
+    return im.crop((x, im.height - q, x + q, im.height)).resize((W, W), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2))
+
 def put(o, t, h, cx, by):
     im = Image.open(f'{A}{t}_front.webp').convert('RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox())
     k = min(h / im.height, W * .56 / im.width); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
@@ -38,6 +42,7 @@ T = {
  'piedra': (lambda: adornos(grad((120, 116, 128), (168, 162, 165)), (255, 236, 160, 255)), [('rogue', 320, 130, 505), ('pomona', 310, 385, 505), ('cromwan', 390, 256, 525)]),
  'selva': (lambda: adornos(grad((70, 140, 62), (135, 200, 105)), (50, 110, 45, 255), True), [('sevora', 310, 128, 505), ('bolab', 280, 390, 510), ('mauna', 350, 256, 500)]),
  'visitantes': (lambda: escena('visitantes'), [('gloop', 320, 125, 505), ('eiv', 330, 390, 500), ('sise', 350, 256, 520)]),
+ 'celestiales': (lambda: ficha('celestiales'), [('serafo', 330, 128, 505), ('egis', 350, 388, 505), ('nimbo', 230, 256, 518)]),
  'juegos': (lambda: fondo_historia('casino'), [('treason', 350, 125, 508), ('carl', 320, 392, 508), ('syle', 350, 256, 520)]),
  'sindescanso': (lambda: adornos(grad((24, 72, 72), (46, 122, 112)), (150, 255, 225, 90)), [('osko', 330, 130, 505), ('jess', 320, 385, 505), ('artur', 380, 256, 520)]),
 }
