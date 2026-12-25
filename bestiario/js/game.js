@@ -1312,7 +1312,7 @@ function openStoryList() {
     return `<button class="biblib ${c}" data-i="${i}" aria-label="${TRIOS[i][0]}" style="clip-path:polygon(${P.map(p => p[0] + '% ' + p[1] + '%').join(',')})"></button>${t ? `<span class="biblk o" style="left:${cx}%;top:${cy}%">${t}</span>` : ''}`; };
   const puestos = new Set(BIBLIO.flatMap(b => Object.keys(b))), sueltos = Object.keys(TRIO_MASTERY).filter(i => !puestos.has(i));   // un trío nuevo sin libro todavía sale como botón
   el.innerHTML = `<div class="bib"><div class="bibtop"><img src="${im('remate')}" alt=""><h2 class="o">Modo historia ${iTip('Cada trío tiene su historia. Se desbloquea con sus 3 personajes a nivel 8.')}</h2><button class="mdx" aria-label="Cerrar">✕</button></div>
-    ${BIBLIO.map((b, k) => `<div class="bibfila"><img src="${im(k + '_' + en)}" alt=""><svg class="bibsom" viewBox="0 0 100 100" preserveAspectRatio="none">${Object.entries(b).filter(([i]) => estado(+i)[0]).map(([, P]) => `<polygon points="${P.slice(1).join(' ')}"/>`).join('')}</svg>${Object.entries(b).filter(([i]) => TRIO_MASTERY[i]).map(([i, P]) => libro(i, P)).join('')}</div>`).join('')}
+    ${BIBLIO.map((b, k) => `<div class="bibfila"><img src="${im(k + '_' + en)}" alt=""><svg class="bibsom" viewBox="0 0 100 100" preserveAspectRatio="none">${Object.entries(b).filter(([i]) => estado(+i)[0]).map(([, P]) => `<polygon points="${P.slice(1).join(' ')}"/>`).join('')}</svg>${Object.entries(b).filter(([i]) => TRIOS[i]).map(([i, P]) => libro(i, P)).join('')}</div>`).join('')}
     ${sueltos.map(i => `<button class="mdopt sttrio" data-i="${i}" style="--trio:${TRIOS[i][1]}"><b class="o">${TRIOS[i][0]}</b><small>${estado(+i)[1]}</small></button>`).join('')}<img class="bibbase" src="${im('base')}" alt=""></div>`;
   const cerrar = () => { bibScroll = el.firstElementChild.scrollTop; el.remove(); };
   el.querySelector('.mdx').onclick = () => { sfx.click(); cerrar(); }; el.onclick = e => { if (e.target === el) cerrar(); };
@@ -1437,7 +1437,7 @@ addEventListener('click', e => {
 }, true);
 addEventListener('scroll', () => document.querySelectorAll('.itpop').forEach(x => x.remove()), true);
 
-/* ---------- MAESTRÍAS DE DIAMANTE (datos en js/diamante.js): PROG.dia[t] = número o lista de personajes; PROG.diaGot = conseguidas. Id del título: «dia:tipo». Solo cuentan en Clasificatoria ---------- */
+/* ---------- MAESTRÍAS DE DIAMANTE (datos en js/diamante.js): PROG.dia[t] = número o lista de personajes; PROG.diaGot = conseguidas. Id del título: «dia:tipo». Cuentan en Clasificatoria y en el torneo diario ---------- */
 const diaOf = id => { const [a, t] = String(id || '').split(':'); return a === 'dia' && DIA[t] ? t : null; };
 const diaSet = k => TYPES.filter(x => CHARS[x].cost > 0 && (k === 'set:todos' || (x !== 'sevora' && (CHARS[x].abil === 'super' || COPY_START[x]))));
 const diaGoal = t => typeof DIA[t][2] === 'number' ? DIA[t][2] : Math.min(DIA[t][3] || 1e9, diaSet(DIA[t][2]).length) * (DIA[t][4] || 1);
@@ -1448,7 +1448,7 @@ const diaNow = t => { const v = (PROG.dia || {})[t]; return diaHas(t) ? diaGoal(
 const diaOk = t => !!DIA[t] && diaHas(t);   // también en las cuentas de desarrollo hay que ganársela
 // suma n a la misión del personaje t si u es tuyo. who = personaje (misiones de lista) o color del cohete (Fix). No toca la partida: solo cuenta
 function dia(u, t, n = 1, who = null) {
-  if (!u || u.type !== t || u.summon || u.team !== myTm() || G.watch || !(NET.on && NET.online) || !(n > 0) || diaHas(t) || !owns(t)) return;
+  if (!u || u.type !== t || u.summon || u.team !== myTm() || G.watch || !(NET.on ? NET.online : G.tor && !G.sandbox && !G.story) || !(n > 0) || diaHas(t) || !owns(t)) return;
   const D = PROG.dia = PROG.dia || {};
   if (t === 'fix') { const o = D.fix = D.fix || {}; o[who] = (o[who] || 0) + n; }
   else if (typeof DIA[t][2] !== 'number') { const l = D[t] = D[t] || []; if (l.filter(x => x === who).length >= (DIA[t][4] || 1) || !diaSet(DIA[t][2]).includes(who)) return; l.push(who); }
@@ -1597,7 +1597,7 @@ function openCustomize(tab = 'foto') {
       <div class="dcoll fpgrid">${TYPES.filter(owns).map(t => miniCard(t, PROG.favPick === t ? '<div class="inDeck o">★</div>' : '')).join('')}</div>`;
     const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(masteryOk).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(diaOk).map(t => ['dia:' + t, '💎 «' + DIA[t][0] + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
     const cur = tab === 'maestria' ? me.mastery : me.bg;
-    return `<p class="cuhint">${iTip(tab === 'fondo' ? 'El fondo de tu pantalla de inicio. Más adelante habrá más para elegir' : 'Las maestrías se ganan con un personaje a nivel 10. Las de diamante 💎, con su misión en Clasificatoria')}</p><div class="culist">${Object.entries(list).map(([k, n]) => `<button class="mdopt cuopt noic${tab === 'maestria' && k ? ' cumast' : ''}${k === cur ? ' on' : ''}" data-k="${k}"><b class="o">${n}</b><small>${k === cur ? 'En uso' : ''}</small></button>`).join('')}</div>`;
+    return `<p class="cuhint">${iTip(tab === 'fondo' ? 'El fondo de tu pantalla de inicio. Más adelante habrá más para elegir' : 'Las maestrías se ganan con un personaje a nivel 10. Las de diamante 💎, con su misión en Clasificatoria o en el torneo diario')}</p><div class="culist">${Object.entries(list).map(([k, n]) => `<button class="mdopt cuopt noic${tab === 'maestria' && k ? ' cumast' : ''}${k === cur ? ' on' : ''}" data-k="${k}"><b class="o">${n}</b><small>${k === cur ? 'En uso' : ''}</small></button>`).join('')}</div>`;
   };
   const draw = () => {
     const me = myProfile(), mt = me.mastery && masteryName(me.mastery);
@@ -2697,7 +2697,7 @@ function openMastery(t) {
 function diaPanel(t) {   // debajo de «Maestría»: misión de diamante con su barra
   const D = DIA[t]; if (!D) return '';
   const own = owns(t), g = diaGoal(t), n = diaNow(t), ok = diaOk(t), on = myProfile().mastery === 'dia:' + t, f = x => x.toLocaleString('es');
-  return `<div class="diabox${ok ? ' ok' : ''}${own ? '' : ' no'}"><div class="diah o">💎 Maestría de diamante ${iTip('Solo cuenta en Clasificatoria y cuando ya tienes el personaje.')}${ok ? (on ? '<small>✓ En uso</small>' : '<button class="btn green" id="diaUse">Usar</button>') : own ? '' : '<small>🔒</small>'}</div>
+  return `<div class="diabox${ok ? ' ok' : ''}${own ? '' : ' no'}"><div class="diah o">💎 Maestría de diamante ${iTip('Solo cuenta en Clasificatoria y en el torneo diario, y cuando ya tienes el personaje.')}${ok ? (on ? '<small>✓ En uso</small>' : '<button class="btn green" id="diaUse">Usar</button>') : own ? '' : '<small>🔒</small>'}</div>
     <b class="dian o">«${D[0]}»</b><p>${D[1]}</p>${t === 'fix' ? '<div class="diabar3">' + [['azul', 'Azul'], ['rojo', 'Rojo'], ['morado', 'Morado']].map(([k, nm]) => { const v = ok ? DIA_FIX : Math.min(DIA_FIX, ((PROG.dia || {}).fix || {})[k] || 0); return `<div class="diabar ${k}"><i style="width:${100 * v / DIA_FIX}%"></i><b class="o">${f(v)} / ${f(DIA_FIX)}</b></div><small>${nm}</small>`; }).join('') + '</div>' : `<div class="diabar"><i style="width:${Math.min(100, 100 * n / g)}%"></i><b class="o">${f(n)} / ${f(g)}</b></div>`}</div>`;
 }
 function openDetail(t, fromDecks = false) {
@@ -4152,6 +4152,7 @@ const NEWS = { v: 'n8', title: '¡Novedades en GREVOS!', items: [
   ['🛡️', 'El salón del clan', 'El estandarte (escudo, copas y ajustes), el tablón (miembros y mensajes) y la mesa de guerra. Verás pasear a los favoritos de quien esté conectado.'],
   ['⚔️', 'Guerra de clanes', 'Cada semana, 4 clanes luchan por conquistar un mapa. Tienes 3 intentos al día.'],
   ['💎', 'Maestrías de diamante', 'Ahora también cuentan en el torneo diario.'],
+  ['🎲', 'Carl y los súpers', 'Carl ataca en vertical y horizontal, y a ★2 también en diagonal. Los súpers que no necesitan objetivo salen nada más llenarse la barra.'],
   ['🎪', 'Historia de El Gran Circo', 'Descubre cómo se conocieron Barwinn, Clomny y Dirk.'],
 ] };
 function openNews(force) {
@@ -7693,10 +7694,8 @@ function carlDice(u, t) {
   schedule(.22, () => {
     if (!u.alive) return; const s = cellOf(u), q = cellOf(t), dc = q.c - s.c, dr = q.r - s.r, A0 = [s.c + .5, s.r + .5]; sfx.whoosh ? sfx.whoosh() : sfx.shoot();
     const foes = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), dmg = basicDmg(u), f = fwd(u);
-    // uno en vertical y otro en horizontal (y a ★2 otro en diagonal): cada uno sale hacia el lado donde hay un rival más cerca; el del objetivo va siempre hacia él
-    const ve = ([x, y]) => { for (let i = 1; i <= 3; i++) if (foes.some(v => { const p = cellOf(v); return p.c === s.c + x * i && p.r === s.r + y * i; })) return i; return 9; };
-    const elige = L => { const m = L.find(([x, y]) => x === Math.sign(dc) && y === Math.sign(dr) && (!dc || !dr || Math.abs(dc) === Math.abs(dr))); return m || L.reduce((a, b) => ve(b) < ve(a) ? b : a); };
-    const dirs = [elige([[0, f], [0, -f]]), elige([[f, 0], [-f, 0]])]; if (u.level >= 2) dirs.push(elige([[f, f], [-f, f], [f, -f], [-f, -f]]));
+    // uno en vertical y otro en horizontal (y a ★2 otro en diagonal), siempre hacia el lado del objetivo; si está justo en línea, el otro sale hacia delante o hacia el centro del campo
+    const x0 = Math.sign(dc) || (s.c < COLS / 2 - .5 ? 1 : -1), y0 = Math.sign(dr) || f, dirs = [[0, y0], [x0, 0]]; if (u.level >= 2) dirs.push([x0, y0]);
     for (const [x, y] of dirs) {
       let hit = null, step = 3; for (let i = 1; i <= 3 && !hit; i++) { hit = foes.find(v => { const p = cellOf(v); return p.c === s.c + x * i && p.r === s.r + y * i; }) || null; if (hit) step = i; }
       const B = hit ? [hit.gx, hit.gy] : [clamp(A0[0] + x * 3, .2, COLS - .2), clamp(A0[1] + y * 3, .2, ROWS - .2)], fly = .1 + step * .06;

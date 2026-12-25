@@ -43,6 +43,7 @@ T = {
  'selva': (lambda: adornos(grad((70, 140, 62), (135, 200, 105)), (50, 110, 45, 255), True), [('sevora', 310, 128, 505), ('bolab', 280, 390, 510), ('mauna', 350, 256, 500)]),
  'visitantes': (lambda: escena('visitantes'), [('gloop', 320, 125, 505), ('eiv', 330, 390, 500), ('sise', 350, 256, 520)]),
  'celestiales': (lambda: ficha('celestiales'), [('serafo', 330, 128, 505), ('egis', 350, 388, 505), ('nimbo', 230, 256, 518)]),
+ 'juguetes': (lambda: ficha('juguetes'), [('joki', 350, 160, 508), ('gabriel', 340, 355, 515)]),
  'juegos': (lambda: fondo_historia('casino'), [('treason', 350, 125, 508), ('carl', 320, 392, 508), ('syle', 350, 256, 520)]),
  'sindescanso': (lambda: adornos(grad((24, 72, 72), (46, 122, 112)), (150, 255, 225, 90)), [('osko', 330, 130, 505), ('jess', 320, 385, 505), ('artur', 380, 256, 520)]),
 }

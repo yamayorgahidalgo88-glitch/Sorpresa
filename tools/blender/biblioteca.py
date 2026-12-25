@@ -14,7 +14,7 @@ T = {0: ('manada', '#d07a2a', 'La Manada|Salvaje', 'The Wild|Pack'), 1: ('sindes
   3: ('minuto', '#2f7de1', 'Los del|Último Minuto', 'The Last|Minute Crew'), 4: ('piedra', '#8a8f99', 'Guardianes|de Piedra', 'Stone|Guardians'), 5: ('visitantes', '#7fd13b', 'Los|Visitantes', 'The|Visitors'),
   6: ('selva', '#2e8b3e', 'Hijos de|la Selva', 'Children of|the Jungle'), 7: ('circo', '#e8402e', 'El Gran|Circo', 'The Grand|Circus'), 8: ('profundidades', '#8e5cd9', 'Los de las|Profundidades', 'The Deep|Ones'),
   9: ('ecos', '#3b3f6e', 'Los|Ecos', 'The|Echoes'), 10: ('fogon', '#f0a020', 'La Brigada|del Fogón', 'The Stove|Brigade'), 11: ('engranajes', '#b5651d', 'Los|Engranajes', 'The|Gears'),
-  12: ('circuito', '#22b8d8', 'Circuito|Prime', 'Circuit|Prime'), 13: ('condenados', '#b8323a', 'Los|Condenados', 'The|Damned'), 14: ('nieves', '#7fd8ff', 'Soldados de|las Nieves', 'Snow|Soldiers'), 16: ('juegos', '#a78bfa', 'Los Reyes|del Casino', 'The Casino|Kings')}
+  12: ('circuito', '#22b8d8', 'Circuito|Prime', 'Circuit|Prime'), 13: ('condenados', '#b8323a', 'Los|Condenados', 'The|Damned'), 14: ('nieves', '#7fd8ff', 'Soldados de|las Nieves', 'Snow|Soldiers'), 15: ('celestiales', '#e8b83a', 'Los|Celestiales', 'The|Celestials'), 17: ('juguetes', '#c23a3a', 'Juguetes|Rotos', 'Broken|Toys'), 16: ('juegos', '#a78bfa', 'Los Reyes|del Casino', 'The Casino|Kings')}
 def tono(c, k): return '#' + ''.join('%02x' % min(255, int(int(c[i:i + 2], 16) * k)) for i in (1, 3, 5))
 _w = {}
 def madera(c, eje):   # vetas a lo largo del eje
@@ -41,14 +41,18 @@ def libro(i, mat, t=1.2, d=2.4, a=3.5):   # t grosor, d fondo, a alto. Sin girar
     key, c, es, en = T[i]; nom = en if ID == 'en' else es; ant = set(bpy.data.objects); cu = M(c, .42, var=.07, sc_=1.5); os_ = M(tono(c, .42), .5, var=.05); au = M('#ffc84a', .28, .06, .05, metal=.6); pa = M('#fff0cf', .9, var=.08, sc_=9); cr = M('#fff6dc', .5, .25, 0)
     L = []; pon = lambda o, m=None: L.append((o, m))
     box(0, .06, a / 2, t - .2, d - .12, a - .16, pa, bev=.01); [box(s * (t / 2 - .05), 0, a / 2, .1, d, a, cu, bev=.04) for s in (-1, 1)]; box(0, -d / 2 + .06, a / 2, t, .16, a, cu, bev=.07)
-    [box(0, -d / 2 - .02, z, t + .03, .1, .07, au, bev=.02) for z in (.24, .36, a - .24, a - .36)]
-    r = min(.36 * t, .42); zf = .36 + .14 + r; z0, z1 = zf + r + .16, a - .5   # lomo: medallón abajo y nombre arriba
-    box(0, -d / 2 - .02, (z0 + z1) / 2, t * .84, .05, z1 - z0, os_, bev=.02); o, k = letra(nom, cr, (z1 - z0) * .92, t * .66); pon(o, Matrix.Translation((0, -d / 2 - .06, (z0 + z1) / 2)) @ Matrix.Rotation(R(90), 4, 'Y') @ Matrix.Rotation(R(90), 4, 'X') @ k)
-    pon(foto(key, r), Matrix.Translation((0, -d / 2 - .05, zf)) @ Matrix.Rotation(R(GIRO.get(i, 0)), 4, 'Y') @ Matrix.Rotation(R(90), 4, 'X')); pon(toro((0, 0, 0), r, .035, au, n=40), Matrix.Translation((0, -d / 2 - .05, zf)) @ Matrix.Rotation(R(90), 4, 'X'))
-    X = t / 2; al = lambda y, z, s=0: Matrix.Translation((X + .01 + s, y, z)) @ Matrix.Rotation(R(90), 4, 'Z') @ Matrix.Rotation(R(90), 4, 'X')   # tapa: marco dorado, foto y nombre
-    [box(X, y, a / 2, .05, .05, a - .3, au, bev=.015) for y in (-d / 2 + .3, d / 2 - .14)]; [box(X, .08, z, .05, d - .44, .05, au, bev=.015) for z in (.15, a - .15)]
-    rr = min(d * .33, a * .27); zc = a - .3 - rr; pon(foto(key, rr), al(.08, zc, .03)); pon(toro((0, 0, 0), rr, .055, au, n=56), al(.08, zc, .03)); zb, zt = .26, zc - rr - .12
-    box(X, .08, (zb + zt) / 2, .05, d - .6, zt - zb, os_, bev=.02); o, k = letra(nom, cr, (d - .6) * .92, (zt - zb) * .8); pon(o, al(.08, (zb + zt) / 2, .03) @ k)
+    r = min(.36 * t, .42); zf = .36 + .14 + r
+    if not FRENTE:   # los que se ven de frente no llevan lomo: asomaba por el lado como una sombra rara
+        [box(0, -d / 2 - .02, z, t + .03, .1, .07, au, bev=.02) for z in (.24, .36, a - .24, a - .36)]
+        z0, z1 = zf + r + .16, a - .5   # lomo: medallón abajo y nombre arriba
+        box(0, -d / 2 - .02, (z0 + z1) / 2, t * .84, .05, z1 - z0, os_, bev=.02); o, k = letra(nom, cr, (z1 - z0) * .92, t * .66); pon(o, Matrix.Translation((0, -d / 2 - .06, (z0 + z1) / 2)) @ Matrix.Rotation(R(90), 4, 'Y') @ Matrix.Rotation(R(90), 4, 'X') @ k)
+        pon(foto(key, r), Matrix.Translation((0, -d / 2 - .05, zf)) @ Matrix.Rotation(R(GIRO.get(i, 0)), 4, 'Y') @ Matrix.Rotation(R(90), 4, 'X')); pon(toro((0, 0, 0), r, .035, au, n=40), Matrix.Translation((0, -d / 2 - .05, zf)) @ Matrix.Rotation(R(90), 4, 'X'))
+    X = t / 2; rr = min(d * .33, a * .27); zc = a - .3 - rr
+    if FRENTE:   # la tapa solo se dibuja si se ve
+        al = lambda y, z, s=0: Matrix.Translation((X + .01 + s, y, z)) @ Matrix.Rotation(R(90), 4, 'Z') @ Matrix.Rotation(R(90), 4, 'X')   # tapa: marco dorado, foto y nombre
+        [box(X, y, a / 2, .05, .05, a - .3, au, bev=.015) for y in (-d / 2 + .3, d / 2 - .14)]; [box(X, .08, z, .05, d - .44, .05, au, bev=.015) for z in (.15, a - .15)]
+        pon(foto(key, rr), al(.08, zc, .03)); pon(toro((0, 0, 0), rr, .055, au, n=56), al(.08, zc, .03)); zb, zt = .26, zc - rr - .12
+        box(X, .08, (zb + zt) / 2, .05, d - .6, zt - zb, os_, bev=.02); o, k = letra(nom, cr, (d - .6) * .92, (zt - zb) * .8); pon(o, al(.08, (zb + zt) / 2, .03) @ k)
     bpy.context.view_layer.update(); dic = {o.name: m for o, m in L}; piezas = [o for o in set(bpy.data.objects) - ant]
     for o in piezas: o.matrix_world = mat @ (dic[o.name] if dic.get(o.name) is not None else o.matrix_world.copy())
     MED[i] = mat @ (Vector((X, .08, zc)) if FRENTE else Vector((0, -d / 2, zf)))   # centro de la foto que se ve: ahí va el candado
@@ -65,9 +69,14 @@ def tumbado(i, x, z, y=0, giro=0, **k): GIRO[i] = 90; libro(i, TR(x, y, z + k.ge
 # adornos
 def vela(x, y, a=1.1):
     o = M('#ffc84a', .28, .06, .05, metal=.6); cyl((x, y, 0), (x, y, .1), .42, o, n=28); toro((x, y, .12), .4, .045, o, n=32); cyl((x, y, .1), (x, y, a), .2, M('#fff2d8', .5, .12, .04)); cyl((x, y, a), (x, y, a + .1), .015, M('#3a2a20')); ball(x, y, a + .25, .11, M('#ffb63a', .5, 7, 0), (.8, .8, 1.6)); point(x, y - .35, a + .35, 26, '#ffb050', .15)
+def tierra(s):   # mar y continentes PINTADOS (sin relieve), con costa clara
+    m = bpy.data.materials.new('tierra'); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; b = n['Principled BSDF']; b.inputs['Roughness'].default_value = .35
+    g = n.new('ShaderNodeNewGeometry'); no = n.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 1.15 / s; no.inputs['Detail'].default_value = 2.2; mp = n.new('ShaderNodeMapping'); mp.inputs['Location'].default_value = SEM
+    rp = n.new('ShaderNodeValToRGB'); e = rp.color_ramp.elements; rp.color_ramp.interpolation = 'CONSTANT'; e[0].position = 0; e[0].color = hx('#3f9be0'); e[1].position = .49; e[1].color = hx('#8fd0f5'); q = e.new(.505); q.color = hx('#5fc25a')
+    l.new(g.outputs['Position'], mp.inputs[0]); l.new(mp.outputs[0], no.inputs['Vector']); l.new(no.outputs['Fac'], rp.inputs[0]); l.new(rp.outputs[0], b.inputs['Base Color']); return m
+SEM = (3.1, 0, .4)
 def globo(x, y, s=1):
-    o = M('#ffc84a', .28, .06, .05, metal=.6); w = M('#6a3a22', .4); cyl((x, y, 0), (x, y, .14 * s), .5 * s, w, .42 * s, 28); cyl((x, y, .1 * s), (x, y, .5 * s), .07 * s, o); ball(x, y, 1.22 * s, .66 * s, M('#3f9be0', .35, .03, .1)); random.seed(4)
-    for _ in range(11): a, b = random.random() * 6.28, random.uniform(-.9, .9); ball(x + .5 * s * math.cos(a) * math.cos(b), y + .5 * s * math.sin(a) * math.cos(b), 1.22 * s + .5 * s * math.sin(b), .24 * s, M('#5fc25a', .6, .02, .1), sub=2)
+    o = M('#ffc84a', .28, .06, .05, metal=.6); w = M('#6a3a22', .4); cyl((x, y, 0), (x, y, .14 * s), .5 * s, w, .42 * s, 28); cyl((x, y, .1 * s), (x, y, .5 * s), .07 * s, o); ball(x, y, 1.22 * s, .66 * s, tierra(s), sub=5)
     t = toro((0, 0, 0), .76 * s, .045 * s, o, n=48); t.matrix_world = TR(x, y, 1.22 * s) @ RO('Y', 20) @ RO('X', 90)
 def planta(x, y, s=1):
     cyl((x, y, 0), (x, y, .72 * s), .34 * s, M('#e0703a', .6), .48 * s, 24); cyl((x, y, .66 * s), (x, y, .82 * s), .54 * s, M('#f08a4a', .6), n=24); random.seed(9); v = [M(c, .5, .03, .1) for c in ('#3fae4a', '#5fcf5a', '#2f9444')]
@@ -76,12 +85,13 @@ def planta(x, y, s=1):
 def reloj(x, y, s=1):
     o = M('#ffc84a', .28, .06, .05, metal=.6); v = M('#cfeaff', .1, .25, 0); a = M('#ffcf6a', .8, .2, 0); [cyl((x, y, z * s), (x, y, (z + .12) * s), .46 * s, o, n=28) for z in (0, 1.58)]; [cyl((x + .38 * s * math.cos(g), y + .38 * s * math.sin(g), .1 * s), (x + .38 * s * math.cos(g), y + .38 * s * math.sin(g), 1.6 * s), .035 * s, o) for g in (.5, 2.6, 4.7)]
     cyl((x, y, .12 * s), (x, y, .4 * s), .32 * s, a, .2 * s); cyl((x, y, .4 * s), (x, y, .85 * s), .3 * s, v, .05 * s); cyl((x, y, .85 * s), (x, y, 1.2 * s), .05 * s, a, .26 * s); cyl((x, y, 1.2 * s), (x, y, 1.58 * s), .27 * s, v, .32 * s)
-def f0(): frente(0, -2.0, .35, 4, a=3.7, d=2.55); pie(1, .55, 0, t=1.4, a=3.9); pie(2, 2.38, 0, -13, t=1.35, a=3.5)
-def f1(): tumbado(3, -1.05, 0, 0, 2, t=1.22, a=4.3); tumbado(4, -.9, 1.22, 0, -4, t=1.2, a=4.0); tumbado(5, -1.15, 2.42, 0, 5, t=1.15, a=3.8); globo(2.3, -.1, 1.15)
-def f2(): pie(6, -2.45, 0, t=1.45, a=3.6); pie(7, -.98, 0, t=1.4, a=3.95); frente(8, 1.85, .3, -6, a=3.75, d=2.75)
-def f3(): vela(-2.95, -.95, .85); tumbado(9, -.85, 0, .1, 3, t=1.3, a=3.7, d=2.2); tumbado(10, -.95, 1.3, .1, -4, t=1.3, a=3.8, d=2.2); frente(11, 2.2, .2, -8, a=3.7, d=2.3)
-def f4(): pie(12, -2.1, 0, 14, t=1.4, a=3.5); pie(13, .05, 0, t=1.45, a=3.95); pie(14, 1.55, 0, t=1.5, a=3.8); 
-def f5(): planta(-2.35, -.1, 1.2); frente(16, .1, .3, 3, a=3.8, d=2.75); reloj(2.45, -.1, 1.15)
+# ningún libro pasa de 3,55 de alto (si no, la balda de arriba lo corta) y entre dos libros siempre queda aire
+def f0(): frente(0, -2.05, .35, 4, a=3.45, d=2.45); pie(1, .35, 0, t=1.4, a=3.55); pie(2, 2.32, 0, 0, t=1.35, a=3.3)
+def f1(): tumbado(3, -1.05, 0, 0, 0, t=1.18, a=4.3); tumbado(4, -.95, 1.19, 0, 0, t=1.14, a=4.0); tumbado(5, -1.15, 2.34, 0, 0, t=1.1, a=3.8); globo(2.3, -.1, 1.15)
+def f2(): pie(6, -2.5, 0, t=1.4, a=3.35); pie(7, -.95, 0, t=1.4, a=3.55); frente(8, 1.75, .3, -4, a=3.5, d=2.6)
+def f3(): vela(-2.95, -.95, .85); tumbado(9, -.95, 0, .1, 0, t=1.25, a=3.45, d=2.2); tumbado(10, -1.0, 1.26, .1, 0, t=1.25, a=3.5, d=2.2); frente(11, 2.05, .2, -4, a=3.45, d=2.15)
+def f4(): pie(12, -2.35, 0, t=1.4, a=3.35); pie(13, -.72, 0, t=1.4, a=3.55); pie(14, .92, 0, t=1.45, a=3.45); planta(2.6, -.2, .85)
+def f5(): pie(15, -2.45, 0, t=1.4, a=3.4); frente(16, -.2, .3, 0, a=3.55, d=2.5); pie(17, 1.85, 0, t=1.4, a=3.3); reloj(2.98, -.6, .62)
 CL, OSC = '#9a5a30', '#5a3120'
 def mueble(z0=0, n=1):   # fondo de tablas, baldas y laterales
     box(0, 1.75, P / 2, W + 2, .1, P * 4, M('#2a140c', .9, var=0), bev=0)
