@@ -70,9 +70,9 @@
         ['batisko', '¡Vuelve! ¡Es por la ciencia!', 'Come back! It\'s for science!'],
         ['jaspe', '¡Ciencia dar miedo!', 'Science scary!']],
       fight: { deck: ['jaspe'], nameT: ['Batisko, por la ciencia', 'Batisko, for science'], puz: [
-          { n: 2, el: 12, seed: 8659, foes: [['batisko',3,6,2]] },
+          { n: 2, el: 9, seed: 3805, foes: [['batisko',2,5,2]] },
           { n: 3, el: 30, seed: 1037, foes: [['batisko',1,6,3]] },
-          { n: 2, el: 16, seed: 6423, foes: [['batisko',4,6,2]] }] },
+          { n: 2, el: 10, seed: 8673, foes: [['batisko',3,6,2]] }] },
       post: [['#', 'amatista'], ['batisko', '¡Se me escapa! ¡Pesa trescientos kilos y corre más que yo!', 'It\'s getting away! It weighs three hundred kilos and it\'s faster than me!'],
         ['jaspe', 'Jaspe esconder. Jaspe quieto. Jaspe… piedra normal.', 'Jaspe hide. Jaspe still. Jaspe… normal rock.'],
         ['voz', 'Batisko pasó tres veces por delante de aquella «piedra normal». A la cuarta se sentó encima a descansar.', 'Batisko walked past that “normal rock” three times. The fourth time, he sat on it to rest.'],

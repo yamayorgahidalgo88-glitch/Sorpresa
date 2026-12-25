@@ -386,8 +386,8 @@
         ['baltor', '¿Cómo te atreves? ¡Guardias! ¡Que no salga de aquí!', 'How dare you? Guards! Don\'t let him leave!']],
       fight: { deck: ['paira'], name: 'La guardia del rey', puz: [
           { n: 2, el: 13, seed: 9413, foes: [['caros',2,7],['caros',3,7],['cerbi',4,5]] },
-          { n: 3, el: 7, seed: 1454, foes: [['baltor',3,7],['cerbi',1,6],['cerbi',3,6],['cerbi',0,5],['cerbi',4,4],['cerbi',2,7]] },
-          { n: 2, el: 14, seed: 5328, foes: [['caros',2,5],['baltor',4,5],['cerbi',0,7]] }] },
+          { n: 3, el: 7, seed: 2430, foes: [['baltor',2,6],['cerbi',1,6],['cerbi',2,5],['cerbi',3,6],['cerbi',1,7],['cerbi',0,7],['cerbi',2,7]] },
+          { n: 2, el: 14, seed: 122, foes: [['baltor',2,7],['cerbi',2,4],['cerbi',0,7]] }] },
       post: [['paira', 'Me voy. Voy a subir al mundo de arriba… y a elegir mi propio camino.', 'I\'m leaving. I\'m going up to the world above… and I\'ll choose my own path.'],
         ['baltor', 'Allí arriba nadie te conoce. Nadie te querrá por quien eres.', 'Up there nobody knows you. Nobody will love you for who you are.'],
         ['paira', 'Eso ya lo veremos.', 'We\'ll see about that.'],

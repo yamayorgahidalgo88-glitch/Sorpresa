@@ -55,9 +55,9 @@
           ['syle', 'Un vigilante con seis caras. Podría mirar a seis sitios a la vez. ¿Quieres trabajar en mi casino?', 'A guard with six faces. Able to watch six places at once. Do you want to work at my casino?'], ['carl', '¿Puedo tirar los dados en los descansos?', 'Can I roll dice on my breaks?'], ['syle', 'Contratado.', 'Hired.'],
           ['#', 'entrada'], ['colado', 'Buenas noches. Soy… el sobrino… del primo… de la ruleta.', 'Good evening. I\'m… the nephew… of the cousin… of the roulette.'], ['carl', 'La ruleta no tiene primos. Y se te está cayendo un colmillo.', 'The roulette has no cousins. And one of your fangs is falling out.'], ['colado', '¡Nos ha pillado! ¡Todos adentro, corred!', 'We\'re busted! Everyone in, run!']],
         fight: { deck: ['carl'], nameT: ['Los que quieren colarse', 'The gatecrashers'], puz: [
-          { n: 2, seed: 5474, foes: [['ganzua',3,7],['colado',4,7],['colado',2,4],['colado',3,5],['colado',4,4]] },
-          { n: 3, seed: 3460, foes: [['ganzua',1,7],['ganzua',3,6],['colado',2,5],['colado',2,7],['colado',0,6],['colado',0,7],['colado',0,4]] },
-          { n: 2, seed: 9897, foes: [['ganzua',4,7],['colado',0,5],['colado',2,6],['colado',1,5],['colado',2,4]] }] },
+          { n: 2, seed: 959, foes: [['ganzua',0,6],['colado',3,7],['colado',0,4],['colado',3,6],['colado',0,7],['colado',4,7],['colado',3,4],['colado',2,5]] },
+          { n: 3, seed: 1761, foes: [['ganzua',0,6],['ganzua',1,4],['ganzua',1,5],['colado',0,4],['colado',3,4],['colado',1,6],['colado',0,7],['colado',3,6],['colado',2,4],['colado',3,5],['colado',0,5],['colado',4,4],['colado',4,6]] },
+          { n: 2, seed: 1323, foes: [['ganzua',0,6],['colado',1,7],['colado',0,5],['colado',3,6],['colado',0,7],['colado',1,4],['colado',0,4],['colado',4,6]] }] },
         post: [['colado', '¡Me rindo! ¿Me devuelves el colmillo?', 'I give up! Can I have my fang back?'], ['carl', 'Pasa a recogerlo mañana. Por la puerta.', 'Come and pick it up tomorrow. Through the door.'],
           ['syle', 'Veinte colados en una noche. Ninguno dentro. Buen trabajo.', 'Twenty gatecrashers in one night. None got in. Good work.'], ['carl', 'He sacado un seis en el descanso. Hoy tenía suerte.', 'I rolled a six on my break. Today was my lucky day.']] },
       { ic: '🪪', t: ['Carné, por favor', 'ID, please'], s: ['Minijuego · Control de la entrada', 'Minigame · Door control'], mini: 'control',
