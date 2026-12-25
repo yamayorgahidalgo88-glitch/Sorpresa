@@ -15,6 +15,8 @@
 - `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
+- `proyectos/reinicio.md` — reinicio total de cuentas: PREPARADO, se hace solo cuando el usuario lo diga (`tools/reinicio.sh`)
+- `../tools/limpiar_figuras.py` — limpia la pintura de los personajes de la historia (ver modo_historia.md)
 - `proyectos/historia_descanso.md` — historia de Los Sin Descanso (HECHA, v 20261224u): guion del usuario, niveles y archivos
 - `proyectos/historia_fogon.md` — encargo HECHO: historia de La Brigada del Fogón y más minijuegos en las otras historias
 - `proyectos/carl_y_juegos.md` — Carl, historia de Los Reyes del Casino y jefes con mecánica (HECHO; nombres aprobados por el usuario)

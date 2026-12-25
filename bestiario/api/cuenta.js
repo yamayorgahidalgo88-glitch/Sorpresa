@@ -14,12 +14,15 @@ const pathOf = n => 'users/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? 
 const hash = t => crypto.createHash('sha256').update(String(t || '')).digest('hex');
 const PUBLIC = ['avatar', 'frame', 'mastery', 'bg', 'fav', 'favLv', 'streak', 'bestStreak', 'trophies', 'clan', 'wins', 'torDay', 'torF', 'bossWk', 'bossPct', 'games', 'gwins', 'used', 'top'];   // top: los 3 más usados, «personaje:partidas,…»
 const cleanProfile = p => { const o = {}; for (const k of PUBLIC) if (p && p[k] !== undefined) o[k] = typeof p[k] === 'number' ? Math.max(0, Math.min(1e6, Math.round(p[k]))) : String(p[k]).slice(0, k === 'top' ? 90 : 40); return o; };
-const pub = u => ({ name: u.name, code: u.code, profile: { ...(u.profile || {}), clan: u.club || 'Sin clan' } });   // el club sale de la cuenta: se ve al momento de aceptarle, sin esperar a que entre
+const pub = (u, yo) => ({ name: u.name, code: u.code, profile: { ...(u.profile || {}), clan: u.club && !secreto(u.club, yo) ? u.club : 'Sin clan' } });   // el club sale de la cuenta: se ve al momento de aceptarle, sin esperar a que entre
 class Err extends Error { constructor(code, msg) { super(msg); this.code = code; } }
 // REINICIO de todas las cuentas: las creadas antes de este momento ya no cuentan (su nombre y su código quedan libres)
 const EPOCH = 1796464101000;   // 3º reinicio total (5-12-2026)
-const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ'];   // cuentas de desarrollo: no se reinician
-const alive = u => !!u && (u.created >= EPOCH || DEV_CODES.includes(u.code));
+const REINICIO = 0;   // PRÓXIMO reinicio (0 = no activado). Se activa con tools/reinicio.sh SOLO cuando lo pida el usuario (ver brain/proyectos/reinicio.md)
+const DEV_CODES = ['LUVP9LJJ', 'V9UCGRVJ', 'G9CYCJPL', '2VQ9YRL9'], DEV_NAMES = ['pro 777 grv', 'pro777 grv'], DEV_CLUB = 'hkmood';   // cuentas de desarrollo y su club: no se reinician
+const isDev = u => DEV_CODES.includes(u.code) || DEV_NAMES.includes(keyOf(u.name)) || keyOf(u.club) === DEV_CLUB;
+const alive = u => !!u && (u.created >= Math.max(EPOCH, REINICIO) || isDev(u));
+const secreto = (club, u) => keyOf(club) === DEV_CLUB && !(u && keyOf(u.club) === DEV_CLUB);   // el club de desarrollo solo lo ven sus miembros
 async function readUser(name) { const u = await store.read(pathOf(name)); return alive(u) ? u : null; }
 async function load(name) { const u = await readUser(name); if (!u) throw new Err(404, 'No hay ningún jugador con ese código'); return u; }
 const relCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
@@ -115,7 +118,7 @@ const OPS = {
     try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); } return { ok: true, me: meOf(u) };
   },
   async save({ name, token, profile }) { const u = await auth(name, token); u.profile = cleanProfile(profile); await store.write(pathOf(u.name), u); return { ok: true }; },
-  async find({ name, token, to }) { await auth(name, token); const u = await resolve(to); return { ok: true, user: pub(u) }; },
+  async find({ name, token, to }) { const yo = await auth(name, token), u = await resolve(to); return { ok: true, user: pub(u, yo) }; },
   async invite({ name, token, to }) {
     const u = await auth(name, token);
     const t = await resolve(to);
@@ -146,8 +149,8 @@ const OPS = {
     const u = await auth(name, token);
     const t = await load(of);
     if (!same(name, of) && !u.friends.some(f => same(f, of)) && !(u.club && t.club && keyOf(u.club) === keyOf(t.club))) throw new Err(403, 'Solo puedes ver el perfil de tus amigos y de tu club');
-    const c = t.club && await store.read(clubPath(t.club));
-    const us = pub(t); if (us.profile && us.profile.games == null) {   // aún sin estadísticas guardadas: se sacan de su partida en la nube
+    const c = t.club && !secreto(t.club, u) && await store.read(clubPath(t.club));
+    const us = pub(t, u); if (us.profile && us.profile.games == null) {   // aún sin estadísticas guardadas: se sacan de su partida en la nube
       const s = t.code && await store.read(savePath(t.code)), P = s && s.prog; if (P) { const pl = Object.entries(P.plays || {}).sort((x, y) => y[1] - x[1]); us.profile = { ...us.profile, ...cleanProfile({ games: +P.games || 0, gwins: +P.gwins || 0, used: pl.length, top: pl.slice(0, 3).map(x => x.join(':')).join(',') }) }; }
     }
     return { ok: true, user: { ...us, shield: c ? cleanShield(c.shield) : null } };
@@ -308,22 +311,23 @@ const OPS = {
     return { ok: true, club: await clubView(c) };
   },
   async clubInfo({ name, token, club }) {
-    const u = await auth(name, token); let c = await store.read(clubPath(club || u.club || '')); if (c) c = await shrinkClub(c);
+    const u = await auth(name, token); let c = secreto(club, u) && !(u.clubInv || []).some(i => keyOf(i.club) === DEV_CLUB) ? null : await store.read(clubPath(club || u.club || '')); if (c) c = await shrinkClub(c);
     if (!c) { if (u.club && !club) { u.club = ''; await store.write(pathOf(u.name), u); } return { ok: true, club: null }; }
     const mine = c.members.some(m => keyOf(m) === keyOf(u.name)), v = await clubView(c); v.open = c.open !== false;
     if (mine) { v.chat = (c.chat || []).filter(x => !x.inv || (!x.off && Date.now() - x.t < INV_MS)).slice(-40); if (manda(c, u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
     return { ok: true, club: v, mine };
   },
-  async clubList({ q }) {
+  async clubList({ q, name, token }) {
+    const yo = name && token ? await auth(name, token).catch(() => null) : null;
     const idx = (await store.read('clubidx.json')) || { names: [] }, out = [];
     q = keyOf(q || '');
-    const names = idx.names.slice(0, 80).filter(n => !q || keyOf(n).includes(q)), clubs = await Promise.all(names.map(n => store.read(clubPath(n))));
+    const names = idx.names.slice(0, 80).filter(n => (!q || keyOf(n).includes(q)) && !secreto(n, yo)), clubs = await Promise.all(names.map(n => store.read(clubPath(n))));
     for (let c of clubs) { if (c) c = await shrinkClub(c); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false, rank: bossRank(c) }); }
     out.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)); return { ok: true, list: out.slice(0, 30) };
   },
   async clubJoin({ name, token, club }) {
     const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club');
-    const c = await store.read(clubPath(club)); if (!c) throw new Err(404, 'Ese club ya no existe');
+    const c = secreto(club, u) && !(u.clubInv || []).some(i => keyOf(i.club) === DEV_CLUB) ? null : await store.read(clubPath(club)); if (!c) throw new Err(404, 'Ese club ya no existe');
     if (c.members.length >= CLUB_MAX) throw new Err(400, 'El club está lleno');
     const mia = (u.clubInv || []).find(i => keyOf(i.club) === keyOf(c.name)), fuera = (c.out || []).includes(keyOf(u.name)), invited = !!mia && (!fuera || keyOf(mia.from) === keyOf(c.owner));
     if ((c.open === false || fuera) && !invited) {   // por invitación (o le echaron de este club): el líder tiene que aceptar
@@ -411,6 +415,18 @@ const OPS = {
     const x = (c.chat || []).find(x => x.inv && x.inv === inv && keyOf(x.n) === keyOf(u.name)); if (!x) return { ok: true };
     if (on === -1) c.chat = c.chat.filter(y => y !== x); else x.off = !on;
     await store.write(clubPath(c.name), c); return { ok: true };
+  },
+  async limpiar() {   // después de un reinicio: borra de verdad todo lo de las cuentas que ya no cuentan. No hace nada si no hay reinicio activado; se repite hasta quedan = 0
+    if (!REINICIO) return { ok: true, off: true };
+    const t0 = Date.now(), us = await store.list('users/'), vivos = us.map(x => x.data).filter(alive), code = new Set(vivos.map(u => u.code)), key = new Set(vivos.map(u => keyOf(u.name))), fuera = us.filter(x => !alive(x.data)).map(x => x.path);
+    const mira = async (pre, ok) => { for (const x of await store.list(pre)) if (!ok(x)) fuera.push(x.path); };
+    await mira('tags/', x => code.has(x.path.slice(5, -5)) || x.data && key.has(keyOf(x.data.name))); await mira('save/', x => code.has(x.path.slice(5, -5)));
+    await mira('email/', x => x.data && (code.has(x.data.code) || vivos.some(u => isDev(u) && same(u.name, x.data.name)))); await mira('push/', x => vivos.some(u => push.pathOf(u.name) === x.path || x.path === 'push/' + encodeURIComponent(u.name.toLowerCase()) + '.json'));
+    await mira('clubs/', x => x.data && (keyOf(x.data.name) === DEV_CLUB || x.data.created >= REINICIO)); await mira('clubboss/', x => x.path === 'clubboss/' + clubPath(DEV_CLUB).slice(6) || x.data && x.data.day > REINICIO / 864e5);
+    const c = await store.read(clubPath(DEV_CLUB)); if (c && c.members.some(m => !key.has(keyOf(m)))) { c.members = c.members.filter(m => key.has(keyOf(m))); c.reqs = []; await store.write(clubPath(DEV_CLUB), c); }
+    let n = 0; while (n < fuera.length && Date.now() - t0 < 7000) { const L = fuera.slice(n, n + 20); await Promise.all(L.map(p => store.remove(p))); n += L.length; }
+    const cl = await store.list('clubs/'); await store.write('clubidx.json', { names: cl.map(x => x.data).filter(x => x && (keyOf(x.name) === DEV_CLUB || x.created >= REINICIO)).map(x => x.name) });
+    return { ok: true, borrados: n, quedan: fuera.length - n, cuentas: vivos.length };
   },
   async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };

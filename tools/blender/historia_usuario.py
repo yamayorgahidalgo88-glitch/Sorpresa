@@ -36,17 +36,21 @@ def textura(l):
 def figura(n, alto=ALT, tinte=None):   # carga una figura del lote: pies en z=0, mira a -Y
     d = np.load(f'{LOTE}/f_{n}.npz'); V = d['V'].astype(float); lo, hi = V.min(0), V.max(0); e = alto / (hi[2] - lo[2]); pie = V[V[:, 2] < lo[2] + (hi[2] - lo[2]) * .08]; cx = (pie[:, 0].min() + pie[:, 0].max()) / 2; cy = (pie[:, 1].min() + pie[:, 1].max()) / 2
     V = (V - (cx, cy, lo[2])) * e; me = bpy.data.meshes.new(n); F = d['F']; me.vertices.add(len(V)); me.vertices.foreach_set('co', V.ravel()); me.loops.add(F.size); me.loops.foreach_set('vertex_index', F.ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start', np.arange(0, F.size, 3)); me.update(calc_edges=True); u = me.uv_layers.new(name='uv'); u.data.foreach_set('uv', d['uv'].ravel())
+    lim = f'{LOTE}/f_{n}_lim.npz'; lim = np.load(lim) if os.path.exists(lim) and not os.environ.get('SINLIM') else None   # pintura limpia de costados y bordes (tools/limpiar_figuras.py)
+    if lim: q = me.attributes.new('lim', 'FLOAT_COLOR', 'CORNER'); q.data.foreach_set('color', np.dstack([lim['col'], lim['mk']]).astype(np.float32).ravel())
     import bmesh
     b = bmesh.new(); b.from_mesh(me); bmesh.ops.remove_doubles(b, verts=b.verts, dist=alto * 1e-4); b.to_mesh(me); b.free(); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
     m = bpy.data.materials.new('lote'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); t = nt.nodes.new('ShaderNodeTexImage'); t.image = textura(str(d['l'])); sale = t.outputs[0]
+    if lim: at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'lim'; mz = nt.nodes.new('ShaderNodeMix'); mz.data_type = 'RGBA'; nt.links.new(at.outputs['Alpha'], mz.inputs[0]); nt.links.new(sale, mz.inputs[6]); nt.links.new(at.outputs['Color'], mz.inputs[7]); sale = mz.outputs[2]
     if tinte: sale = tinte(nt, sale)
     df = nt.nodes.new('ShaderNodeBsdfDiffuse'); nt.links.new(sale, df.inputs[0]); nt.links.new(df.outputs[0], o.inputs[0]); m['sale'] = 1; me.materials.append(m); ob = bpy.data.objects.new(n, me); h.sc.collection.objects.link(ob); ob['lote'] = 1; PARTES.append((ob, 'fig')); return ob
+ZN = []   # límites de zona de los tintes: al hornear la figura se escala a 1 de alto y hay que escalarlos igual
 def matiz(de, a, ancho=.08, sat=1, val=1, smin=.25, zona=None):   # cambia un color (tono «de» 0-1) por otro; zona = (z mín, z máx, y máx) en la figura
     def f(nt, s):
         N = nt.nodes.new; L = nt.links.new; sp = N('ShaderNodeSeparateColor'); sp.mode = 'HSV'; L(s, sp.inputs[0]); r = N('ShaderNodeMath'); r.operation = 'COMPARE'; L(sp.outputs[0], r.inputs[0]); r.inputs[1].default_value = de; r.inputs[2].default_value = ancho; g = N('ShaderNodeMath'); g.operation = 'GREATER_THAN'; L(sp.outputs[1], g.inputs[0]); g.inputs[1].default_value = smin; k = N('ShaderNodeMath'); k.operation = 'MULTIPLY'; L(r.outputs[0], k.inputs[0]); L(g.outputs[0], k.inputs[1]); k = k.outputs[0]
         if zona:
             gm = N('ShaderNodeNewGeometry'); xz = N('ShaderNodeSeparateXYZ'); L(gm.outputs['Position'], xz.inputs[0])
-            for i, op, v in ((2, 'GREATER_THAN', zona[0]), (2, 'LESS_THAN', zona[1])): q = N('ShaderNodeMath'); q.operation = op; L(xz.outputs[i], q.inputs[0]); q.inputs[1].default_value = v; w = N('ShaderNodeMath'); w.operation = 'MULTIPLY'; L(k, w.inputs[0]); L(q.outputs[0], w.inputs[1]); k = w.outputs[0]
+            for i, op, v in ((2, 'GREATER_THAN', zona[0]), (2, 'LESS_THAN', zona[1])): q = N('ShaderNodeMath'); q.operation = op; L(xz.outputs[i], q.inputs[0]); q.inputs[1].default_value = v; ZN.append(q.inputs[1]); w = N('ShaderNodeMath'); w.operation = 'MULTIPLY'; L(k, w.inputs[0]); L(q.outputs[0], w.inputs[1]); k = w.outputs[0]
         cb = N('ShaderNodeCombineColor'); cb.mode = 'HSV'; cb.inputs[0].default_value = a
         for i, v in ((1, sat), (2, val)): q = N('ShaderNodeMath'); q.operation = 'MULTIPLY'; q.use_clamp = True; L(sp.outputs[i], q.inputs[0]); q.inputs[1].default_value = v; L(q.outputs[0], cb.inputs[i])
         mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(k, mx.inputs[0]); L(s, mx.inputs[6]); L(cb.outputs[0], mx.inputs[7]); return mx.outputs[2]

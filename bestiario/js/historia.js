@@ -103,6 +103,12 @@
       im.style.transform = `translateY(${((h - 1 - y) / h * 100).toFixed(1)}%)` + (im.dataset.gira ? ' scaleX(-1)' : '');
     } catch (e) {}
   }
+  // al cerrar un diálogo, el mismo toque no puede pulsar lo que aparece debajo (abría un nivel cualquiera de la lista): una capa invisible se lo come
+  let dedo = false; for (const [e, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) addEventListener(e, () => { dedo = v; }, true);
+  function tapa() {
+    const t = document.createElement('div'); t.className = 'sttapa'; t.style.cssText = 'position:fixed;inset:0;z-index:99999;touch-action:none'; document.body.appendChild(t);
+    const t0 = Date.now(), k = setInterval(() => { if (dedo && Date.now() - t0 < 2500) return; clearInterval(k); setTimeout(() => t.remove(), 320); }, 40);
+  }
   function dialog(title, lines) {   // lines: [quién, es, en] o ['#', fondo]; devuelve una promesa al terminar o saltar
     for (const l of lines) if (l[0] === '#') new Image().src = FONDO(l[1]);
     return new Promise(done => {
@@ -142,7 +148,7 @@
       next();
     });
   }
-  function closeDlg() { if (dlgEl) { dlgEl.remove(); dlgEl = null; } }
+  function closeDlg() { if (dlgEl) { dlgEl.remove(); dlgEl = null; tapa(); } }
 
   /* ------------------------------------------------------------------ minijuego: piedra-papel-tijera de voleibol */
   function miniShell(title, hint) {

@@ -7,7 +7,7 @@
     spk: {
       osko: { name: 'Wyrex', c: '#1f8f6a', pj: 'osko' }, jess: { name: 'Jess', c: '#2f8f92', pj: 'jess' }, artur: { name: 'Artur', c: '#2f78c8', pj: 'artur' }, caros: { name: 'Caros', c: '#3a78b8', pj: 'caros' },
       ciervo: { name: 'Wyrex', c: '#8a5a30', im: 'ciervo' }, principe: { t: ['Príncipe Artur', 'Prince Artur'], c: '#b8303a', im: 'arturo' }, capitana: { t: ['Capitana Jess', 'Captain Jess'], c: '#c85a20', im: 'jessviva' }, mago: { t: ['El mago', 'The wizard'], c: '#6a3ac0', im: 'mago' },
-      furtivo: { t: ['Cazador furtivo', 'Poacher'], c: '#4a7a3a', im: 'furtivo' }, furtivon: { t: ['Jefe de los furtivos', 'Poacher chief'], c: '#5a6a2a', im: 'furtivoG' }, pirata: { t: ['Pirata rival', 'Rival pirate'], c: '#b8283a', im: 'filib' }, ancla: { t: ['Contramaestre del ancla', 'Anchor bosun'], c: '#4a5a78', im: 'filibG' },
+      furtivo: { t: ['Cazador furtivo', 'Poacher'], c: '#4a7a3a', im: 'furtivo' }, furtivon: { t: ['Jefe de los furtivos', 'Poacher chief'], c: '#5a6a2a', im: 'furtivoG' }, pirata: { t: ['Pirata rival', 'Rival pirate'], c: '#b8283a', im: 'filib' }, ancla: { t: ['Contramaestre forzudo', 'Strong bosun'], c: '#4a5a78', im: 'filibG' },
       guardia: { t: ['Guardia del castillo', 'Castle guard'], c: '#a02838', im: 'guardia' }, fugado: { t: ['Fugado de la muerte', 'Death dodger'], c: '#2f8a7a', im: 'fugado' }, fugadon: { t: ['Fugado de la bola', 'Ball-and-chain fugitive'], c: '#3a6a7a', im: 'fugadoG' },
     },
     levels: [

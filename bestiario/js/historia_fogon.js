@@ -7,7 +7,7 @@
     spk: {
       feiron: { name: 'Feirón', c: '#c8283f', pj: 'feiron' }, willson: { name: 'Willson', c: '#b8601f', pj: 'willson' }, peipo: { name: 'Peipo', c: '#7a5aa8', pj: 'peipo' }, syle: { name: 'Syle', c: '#7a5ae0', pj: 'syle' },
       clienta: { t: ['Clienta', 'Customer'], c: '#d8407a', im: 'clienta' }, cliente: { t: ['Cliente', 'Customer'], c: '#2f6f8a', im: 'cliente' }, critica: { t: ['Doña Cuchara, crítica', 'Madame Spoon, food critic'], c: '#6a3a8a', im: 'critica' },
-      pinche: { t: ['Cocinero rival', 'Rival cook'], c: '#b8483a', im: 'pinche' }, pinchon: { t: ['Forzudo del cucharón', 'Ladle bruiser'], c: '#8a5a30', im: 'pincheG' }, gorron: { t: ['Gorrón', 'Freeloader'], c: '#5a3aa0', im: 'gorron' }, agente: { t: ['Agente de embargos', 'Repo agent'], c: '#5a4038', im: 'agente' }, cobrador: { t: ['El Cobrador', 'The Collector'], c: '#2f6a50', im: 'cobrador' },
+      pinche: { t: ['Cocinero rival', 'Rival cook'], c: '#b8483a', im: 'pinche' }, pinchon: { t: ['Chef forzudo', 'Bruiser chef'], c: '#8a5a30', im: 'pincheG' }, gorron: { t: ['Gorrón', 'Freeloader'], c: '#5a3aa0', im: 'gorron' }, agente: { t: ['Agente de embargos', 'Repo agent'], c: '#5a4038', im: 'agente' }, cobrador: { t: ['El Cobrador', 'The Collector'], c: '#2f6a50', im: 'cobrador' },
     },
     levels: [
       { ic: '🍔', t: ['Un sueño con ocho patas', 'An eight-legged dream'], s: ['Minijuego: la primera comanda', 'Minigame: the first order'],

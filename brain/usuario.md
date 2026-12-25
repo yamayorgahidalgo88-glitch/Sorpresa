@@ -18,3 +18,4 @@
 - En el campo nadie puede verse fuera de su casilla (personaje nuevo: medir con `tools/prueba_casillas.js` y ajustar `ENCAJE` en game.js). Los efectos no deben ocupar mucha pantalla (más o menos una casilla).
 - Modos de juego: al tocar un modo quiere entrar directo, sin pantallas intermedias.
 - Tutorial: SIEMPRE todo oscuro menos el recuadro iluminado de lo que hay que tocar (importantísimo, 25-12).
+- Modelos de la historia: NUNCA añadir manos, brazos ni objetos en la mano (parecía que tenían 3 brazos); y revisar que la pintura quede limpia.
