@@ -21,3 +21,4 @@
 - **Juguetes rotos (trío nuevo):** Joki y Gabriel hechos (23-12). Falta el 3.º. Diamante de Gabriel: «Abrazos gratis» (confirmado). Maestría de trío elegida: «Se acabó el recreo»; se activa (TRIO_MASTERY 17) cuando estén los 3 personajes, con su foto, marco y fondo.
 - **Marcos de trío ya recortados y con CSS** (`trio_celestiales`, `trio_juguetes`): al llegar el 3.º de cada trío, añadir su entrada en TRIO_MASTERY con esa `key` (Celestiales ya activo). Soldados de las Nieves sigue sin fondo de ficha.
 - 50 ideas nuevas para el juego dadas el 25-12 (`proyectos/ideas_50.md`); esperando que elija.
+- 150 ideas más dadas el 25-12 (`proyectos/ideas_150.md`): no hacer nada hasta que elija.
