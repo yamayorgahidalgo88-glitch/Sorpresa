@@ -7,7 +7,7 @@
 - `usuario.md` — quién es el usuario y sus preferencias
 - `proyectos/grevos.md` — juego GREVOS: estado, archivos clave, despliegue
 - `proyectos/sorpresa.md` — el repo y su `main`
-- `archivos/Personajes_GREVOS.xlsx` — Excel de personajes del usuario (se actualiza aquí)
+- `archivos/Personajes_GREVOS.xlsx` — Excel de personajes del usuario (se actualiza aquí; hoja «Ranking» del mejor al peor, 25-12)
 - `proyectos/grevos_personajes.md` — la misma tabla en texto (leer esta para consultar personajes)
 - `decisiones.md` — qué se decidió y por qué (cerebro + juego)
 - `pendientes.md` — tareas abiertas

@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225e';
-import { DIA } from './diamante.js?v=20261225e';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225f';
+import { DIA } from './diamante.js?v=20261225f';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -850,7 +850,7 @@ function show(screen) {
   if (screen === 'detail') stageMount(screen);
   if (screen === 'user' && VW && $('#pf3d')) stageMount('profile');
   if (battle) layout();
-  if (screen === 'home') { if (!window.__rkb) { window.__rkb = 1; rkOnBoot(); } applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(() => openNews(), 900); setTimeout(navGift, 1200); setTimeout(labWelcome, 1300); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
+  if (screen === 'home') { if (!window.__rkb) { window.__rkb = 1; rkOnBoot(); } applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(() => openNews(), 900); setTimeout(navGift, 1200); setTimeout(labWelcome, 1300); setTimeout(dosLlaves, 1450); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
 }
 let decksScroll = 0;
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
@@ -2112,7 +2112,7 @@ function pickKey(done, from) {   // from: cambiar 2 llaves de una colección com
 }
 /* REGALO DE BIENVENIDA AL LABORATORIO: una vez, a quien ya tenía cuenta. Elige una llave de una colección de la que tenga algún personaje, se le lleva
    de la mano hasta el laboratorio y esa llave da una skin segura. PROG.labGift: sin poner = pendiente · 'llave' = elegida y sin usar · 'ok' = hecho (o cuenta nueva) */
-let labWT = null, navWT = null;
+let labWT = null, navWT = null, dosWT = null;
 /* REGALO DE NAVIDAD: 3 llaves navideñas, una vez por cuenta (PROG.navi26), al llegar al inicio; solo el 25-12-2026 (hora de España) */
 const NAVI_FIN = Date.parse('2026-12-26T00:00:00+01:00');
 function navGift() {
@@ -2121,6 +2121,16 @@ function navGift() {
   const el = document.createElement('div'), copo = () => `<i style="left:${Math.random() * 100}%;--d:${(4 + Math.random() * 5).toFixed(1)}s;animation-delay:-${(Math.random() * 9).toFixed(1)}s;--s:${(5 + Math.random() * 8).toFixed(0)}px"></i>`; el.className = 'overlay labinfo labgift navgift';
   el.innerHTML = `<div class="nieve">${Array.from({ length: 36 }, copo).join('')}</div><div class="mdbox"><h2 class="o">¡Feliz Navidad!</h2><div class="nkeys">${'<img src="assets/lab/llave_navidad.webp" alt="">'.repeat(3)}</div><p class="note">Te regalamos <b>3 llaves navideñas</b>. Úsalas en el <b>laboratorio</b>.</p><button class="btn green lgok">¡Gracias!</button></div>`;
   el.querySelector('.lgok').onclick = () => { if (!PROG.navi26) { PROG.navi26 = 1; addKey('navidad', 3); saveProg(); } initAudio(); sfx.merge(); el.remove(); };
+  document.body.appendChild(el);
+}
+/* REGALO: ya están la llave musical y la histórica; se elige UNA, una vez por cuenta (PROG.dosLl), al llegar al inicio */
+function dosLlaves() {
+  clearTimeout(dosWT); if (PROG.dosLl || G.screen !== 'home') return;
+  if (!PROG.account || PROG.labGift === 'llave' || PROG.stage || PROG.tut || TUT.on || STG.on || packBusy || PROG.packs || document.querySelector('.overlay:not(.hide), #reward') || !$('#nameGate').classList.contains('hide') || !$('#loading').classList.contains('hide')) { dosWT = setTimeout(dosLlaves, 800); return; }
+  const el = document.createElement('div'); el.className = 'overlay labinfo labgift';
+  el.innerHTML = `<div class="mdbox"><h2 class="o">¡Nuevas llaves!</h2><p class="note">Ya están disponibles la <b>llave musical</b> y la <b>llave histórica</b>. Te regalamos una: ¡elige!</p><div class="kpick">${['musica', 'historia'].map(k => { const L = LLAVES[k]; return `<div class="kpit" style="--kc:${L.color}"><button class="kinf o" data-i="${k}" aria-label="Información">i</button><img src="assets/lab/llave_${k}.webp" alt=""><b class="o">${L.name}</b><small class="o">${keySwap(k) ? 'Colección completa' : 'Tienes ' + keyN(k)}</small><button class="btn green" data-k="${k}">Elegir</button></div>`; }).join('')}</div><p class="note">Se usa en el <b>laboratorio</b>.</p></div>`;
+  el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
+  el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (PROG.dosLl) return; PROG.dosLl = b.dataset.k; addKey(b.dataset.k); saveProg(); initAudio(); sfx.merge(); el.remove(); });
   document.body.appendChild(el);
 }
 const keySure = k => labOdds(k, true).sure === true;   // ¿puede dar una skin segura? (tiene algún personaje de la colección cuya skin le falta)
@@ -4406,39 +4416,10 @@ function modeSub(m) {
   return 'Monta tu propio combate de prueba';
 }
 function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="cupi" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
-function showModeInfo(m) {
+function showModeInfo(m) {   // solo el amistoso
   $('#mdGrid').classList.add('hide'); $('#mdInfo').classList.remove('hide'); $('#mdTitle').textContent = MODE_NAME[m];
-  $('#mdInfoBody').innerHTML = modeInfoHtml(m);
-  const pick = $('#mdPick'); pick.dataset.m = m; pick.classList.toggle('hide', m === 'amistoso');
-  pick.textContent = m === 'historia' ? '📖 Abrir historias' : m === 'mapas' ? '🗺️ Crear partida' : G.mode === m ? '✓ Modo elegido: volver' : 'Elegir este modo';
-  if (m === 'amistoso') { setMode('amistoso'); $('#mdFriend').classList.remove('hide'); renderModesOnline(); probeFriends(); } else $('#mdFriend').classList.add('hide');
-}
-function modeInfoHtml(m) {
-  const coin = '<img class="pcoin" src="assets/moneda.webp" alt="">';
-  if (m === 'entreno') return '<p class="mdtx">Partidas contra bots para practicar. No dan sobres ni trofeos.</p>';
-  if (m === 'torneo') {
-    const f = torFase(), out = torOut(), d = new Date(), ms = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, h = Math.floor(ms / 36e5), mi = Math.floor(ms / 6e4) % 60, won = Math.min(5, f - 1);
-    return `<p class="mdtx">Tienes <b>una sola vida</b> al día: 5 fases contra bots cada vez más fuertes. Si ganas las 5: <b>sobre mínimo rojo</b>. Ganadas hoy: <b>${won} de 5</b>.</p>
-      <div class="tphases">${TOR_LV.map((lv, i) => { const st = i < won ? 'done' : i === won ? (out ? 'lost' : 'now') : ''; return `<div class="tph ${st}"><b class="o">${st === 'done' ? '✓' : st === 'lost' ? '✗' : i + 1}</b><small>Nv ${[].concat(lv).join('-')}</small></div>`; }).join('')}</div>
-      <p class="mdtx small">${out && f <= 5 ? 'Has gastado tu vida de hoy.' : f > 5 ? '¡Torneo completado!' : 'Siguiente: fase ' + f + '.'} Se reinicia en ${h} h ${mi} min.</p>`;
-  }
-  if (m === 'jefe') {
-    const B = bossWeek(), td = B.dk === dayKey() ? B.today || 0 : 0, bar = v => `<div class="bbar"><i style="width:${v}%"></i>${BOSS_TIERS.map(t => `<u style="left:${t.at}%"></u>`).join('')}</div>`;
-    return `<div class="bossrow"><img src="${src(bossType(), 'pose')}" alt=""><div><b class="o">${CHARS[bossType()].name}</b><small>Nivel ${BOSS_LV} · intentos ilimitados ${iTip('Premios al 25, 50, 75 y 100 % (una vez cada día). Jefe nuevo cada día.')}</small></div></div>
-      <p class="mdtx small">Daño de hoy: <b>${td} %</b></p>${bar(td)}<p class="mdtx small">Mejor de hoy: <b>${B.best} %</b></p>${bar(B.best)}`;
-  }
-  if (m === 'draft') {
-    const d = PROG.draft;
-    return (d ? `<p class="mdtx">Draft en curso: <b>${d.w} de ${DRAFT_MAX}</b> victorias.</p><p class="mdtx">${d.out ? '💔 <b>Vida gastada</b>: ya perdiste o saliste.' : '❤️ <b>Vida intacta</b>: si pierdes, se acaba.'}</p>`
-      : `<p class="mdtx">Entrada <b>${DRAFT_COST}</b> ${coin}. Eliges 6 cartas entre 3 al azar y juegas hasta ${DRAFT_MAX} partidas con <b>una sola vida</b>. Cuantas más ganes, más probabilidad de mejor sobre (con ${DRAFT_MAX}: mínimo rojo).</p>`);
-  }
-  if (m === 'online') {
-    const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1], pct = N ? Math.round((tr - L.t) / (N.t - L.t) * 100) : 100;
-    return `<div class="lgnow o">${L.ic} ${L.n} · <img class="cupi" src="assets/copa.webp" alt="">${tr}</div><div class="bbar"><i style="width:${pct}%"></i></div><p class="mdtx small">${N ? `Te faltan <b>${N.t - tr}</b> trofeos para ${N.ic} ${N.n}` : '¡Liga máxima!'}</p><p class="mdtx">Partidas en directo contra otros jugadores: ganas +${TROPHY.win} 🏆 y un sobre; pierdes ${-TROPHY.loss} 🏆.</p>`;
-  }
-  if (m === 'amistoso') return '<p class="mdtx">Juega con un amigo. Crea una sala con las reglas que quieras y pásale el código, o únete con el suyo.</p>';
-  if (m === 'historia') return '<p class="mdtx">Cada trío tiene su historia, con 10 niveles. Ya puedes jugar la de <b>Los del Último Minuto</b> y la de <b>Los de las Profundidades</b>.</p>';
-  return '<p class="mdtx">Monta tu equipo y el del bot (por ejemplo, un Orión nivel 3 contra tu carta) y mira quién gana. Sirve para probar. No da premios ni trofeos.</p>';
+  $('#mdInfoBody').innerHTML = '<p class="mdtx">Juega con un amigo. Crea una sala con las reglas que quieras y pásale el código, o únete con el suyo.</p>';
+  setMode('amistoso'); $('#mdFriend').classList.remove('hide'); renderModesOnline(); probeFriends();
 }
 function closeModes() { $('#modes').classList.add('hide'); }
 // en la clasificatoria los avisos van en su propia ventana: no se abre la de amistoso
@@ -4450,9 +4431,14 @@ function setMode(m) {
 }
 $('#goModes').onclick = () => { initAudio(); sfx.click(); openModes(); };
 $('#mdClose').onclick = () => { sfx.click(); closeModes(); };
-document.querySelectorAll('#modes .mdtile').forEach(b => b.onclick = () => { sfx.click(); showModeInfo(b.dataset.m); });
+document.querySelectorAll('#modes .mdtile').forEach(b => b.onclick = () => { initAudio(); sfx.click(); goMode(b.dataset.m); });
 $('#mdBack').onclick = () => { sfx.click(); showModeGrid(); };
-$('#mdPick').onclick = () => { sfx.click(); const m = $('#mdPick').dataset.m; if (m === 'historia') { closeModes(); return openStoryList(); } if (m === 'mapas') { closeModes(); return openMapEditor(); } setMode(m); closeModes(); };
+// tocar un modo lleva directo a él (sin pantalla intermedia); el amistoso abre su sala, que hace falta para poner el código
+function goMode(m) {
+  if (m === 'amistoso') return showModeInfo(m);
+  closeModes(); if (m === 'historia') return openStoryList(); if (m === 'mapas') return openMapEditor();
+  setMode(m); if (m === 'draft') openDraft(); else openPrebattle();
+}
 $('#mdRule').innerHTML = Object.entries(RULES).map(([k, [n, d]]) => `<option value="${k}">${n} — ${d}</option>`).join('');
 $('#mdCreate').onclick = () => { sfx.click(); friendlyCreate(); };
 $('#mdJoin').onclick = () => { sfx.click(); friendlyJoin($('#mdCode').value); };
