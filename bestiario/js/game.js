@@ -212,9 +212,9 @@ const CHARS = {
     lv: ['Desbloquea el súper: Mano ganadora (8 cartas doradas con alcance infinito).', 'Mano ganadora se carga con 5 ataques.', 'Lanza una segunda mano de 8 cartas doradas.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   carl: { name: 'Carl', cost: 4, role: 'Guardia de seguridad', color: '#e88fb4', hp: 800, atk: 40, range: 3, vdice: true, as: 1, ms: 0.7, abil: 'super', charge: 5,
-    atkName: 'Tirada en V', atkDesc: 'lanza 2 dados en diagonal, en forma de V, que llegan hasta 3 casillas. Cada dado se para en el primer rival que pilla y le hace 40 de daño. A ★2 lanza un tercer dado, recto hacia delante. Recarga 1 s.',
+    atkName: 'Tirada en cruz', atkDesc: 'lanza 2 dados a la vez, uno en vertical y otro en horizontal, que llegan hasta 3 casillas. Cada dado se para en el primer rival que pilla y le hace 40 de daño. A ★2 lanza un tercer dado en diagonal. Recarga 1 s.',
     abilName: 'La suerte está echada', desc: 'Súper (se carga con 5 ataques): tira un dado gigante y encima de él sale un número del 1 al 6. Lanza ese número de dados, cada uno a un rival distinto, estén donde estén (si sobran dados, se repiten rivales). Cada dado hace 60 de daño y tiene un 50 % de probabilidad de quemar (8 de daño durante 1 s) o aturdir (0,2 s). A ★3 solo pueden salir el 4, el 5 y el 6.',
-    lv: ['Desbloquea el súper: La suerte está echada (de 1 a 6 dados de 60 de daño).', 'Su básico lanza 3 dados: los 2 en diagonal y otro recto.', 'En el súper solo pueden salir el 4, el 5 y el 6.'],
+    lv: ['Desbloquea el súper: La suerte está echada (de 1 a 6 dados de 60 de daño).', 'Su básico lanza 3 dados: uno en vertical, otro en horizontal y otro en diagonal.', 'En el súper solo pueden salir el 4, el 5 y el 6.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   syle: { name: 'Syle', cost: 3, role: 'Maestro de ajedrez', color: '#a78bfa', hp: 620, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.7, abil: 'super', charge: 6,
     atkName: 'Jugada', atkDesc: 'mueve una ficha distinta en cada ataque, siempre en este orden. Peón: 46 de daño al rival. Alfil: 37 al rival y a los que estén en sus diagonales. Torre: 41 a todos los de la línea recta. Caballo: 46 al rival y salta en L a otro. Recarga 1,1 s.',
@@ -4513,7 +4513,7 @@ const inRange = (u, v, c = u.c, r = u.r) => {
     return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);
   }
   if (u.def.aura) return Math.max(dc, dr) === 1;   // Barny: las 8 casillas de alrededor (también en diagonal)
-  if (u.def.vdice) return dc === dr ? dc >= 1 && dc <= u.range : u.level >= 2 && (dc === 0 || dr === 0) && dc + dr <= u.range && dc + dr > 0;   // Carl: solo en diagonal (los dados salen en V); a ★2 también recto
+  if (u.def.vdice) return dc === 0 || dr === 0 ? dc + dr <= u.range && dc + dr > 0 : u.level >= 2 && dc === dr && dc <= u.range;   // Carl: en vertical y horizontal; a ★2 también en diagonal
   if (u.def.tri) return kogiDirOf(u, p.c - c, p.r - r) >= 0;   // Kogi: 2 diagonales y 2 casillas rectas hacia delante… o hacia un lado o hacia atrás si ahí no hay nadie
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
@@ -4584,7 +4584,7 @@ function updateUnit(u, dt) {
   if (u.type === 'clomny') clomnyTick(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   // súpers que no necesitan tener al rival a tiro: salen en cuanto se llena la barra, haya o no un rival cerca
-  if (INSTANT_SUPER.has(u.type) && u.energy >= 99.9 && u.cd <= .3 && enemiesOf(u).length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, nearestEnemy(u) || enemiesOf(u)[0]); return; }
+  if (u.energy >= 99.9 && superYa(u)) { const t = nearestEnemy(u) || enemiesOf(u)[0], F = u.type === 'gabriel' ? enemiesOf(u).filter(v => inRange(u, v) || cellOf(v).c === cellOf(u).c || cellOf(v).r === cellOf(u).r).sort((a, b) => manh(u, a) - manh(u, b) || a.seq - b.seq)[0] : null; u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, F || t); return; }
   if (u.type === 'maxer' && u.energy >= 99.9 && u.cd <= .3 && !(u.dashT > 0)) { const col = maxerColumn(u); if (col.length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, col[col.length - 1]); return; } }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
@@ -5626,7 +5626,17 @@ function aoe(source, c, r, rad, dmg) {
   for (const v of units) if (v.alive && v.team !== source.team && Math.max(Math.abs(v.c - c), Math.abs(v.r - r)) <= rad) damage(v, dmg, source, 'big');
 }
 // cp = súper copiado por Sevora: { type, level, atk, pow }
-const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna']);
+const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius']);
+// súpers que salen alrededor o en línea: no esperan al ataque, pero sí a que vayan a dar a alguien
+const superVe = (u, f) => { const s = cellOf(u); return enemiesOf(u).some(v => { if (v.ingr || v.diveT > 0 || v.moltT > 0) return false; const q = cellOf(v); return f(q.c - s.c, q.r - s.r); }); };
+const SUPER_SI = {
+  cerbi: u => enemiesOf(u).some(v => !v.summon && !v.ingr && manh(u, v) <= 4),
+  yuki: u => superVe(u, (c, r) => Math.max(Math.abs(c), Math.abs(r)) <= (u.level >= 3 ? 3 : 2)),
+  treason: u => superVe(u, (c, r) => !c || !r || Math.abs(c) === Math.abs(r)),
+  gabriel: u => superVe(u, (c, r) => !c || !r),
+  joki: u => superVe(u, (c, r) => r && (u.level >= 3 || Math.abs(c) <= 1)),
+};
+const superYa = u => INSTANT_SUPER.has(u.type) ? enemiesOf(u).length > 0 : !!SUPER_SI[u.type] && SUPER_SI[u.type](u);
 function doSuper(u, t, cp = null) {
   if (u.team === myTm()) missionEvent('super', 1); const __s = window.__supN || (window.__supN = {}); __s[cp ? cp.type : u.type] = (__s[cp ? cp.type : u.type] || 0) + 1;   // contador para el torneo
   const T = cp ? cp.type : u.type, L = cp ? cp.level : u.level, P = cp ? cp.pow : 1, A = (cp ? cp.atk : u.atk) * P, D = CHARS[T];
@@ -6875,7 +6885,7 @@ function siseShot(u, o) {
     if (o.wiggle) { mesh.rotateY(Math.sin(p.t * 24) * .35); mesh.position.x += Math.sin(p.t * 24 + 1) * .04; }
     if (o.flap) mesh.rotateZ(Math.sin(p.t * 18) * .45);
     mesh.scale.setScalar(grow);
-    if (o.trail && RND() < .18) burstAt(x, y, h, o.trail, 1, { spd: .15, up: .1, life: .18, g: 0 });
+    if (o.trail && vrand(0, 1) < .18) burstAt(x, y, h, o.trail, 1, { spd: .15, up: .1, life: .18, g: 0 });
     for (const v of units) {
       if (!v.alive || v === u || hit.has(v) || v.diveT > 0 || v.moltT > 0) continue; const [vx, vy] = sPos(v); if (Math.hypot(vx - x, vy - y) > .42) continue;
       if (v.team !== u.team) { hit.add(v); o.foe(v); if (!o.pierce) { p.d = tot; p.stop = true; break; } }
@@ -7682,8 +7692,11 @@ function carlDie(A, B, dur, size, arc, done, col = '#ffc4dc') {   // dado que vu
 function carlDice(u, t) {
   schedule(.22, () => {
     if (!u.alive) return; const s = cellOf(u), q = cellOf(t), dc = q.c - s.c, dr = q.r - s.r, A0 = [s.c + .5, s.r + .5]; sfx.whoosh ? sfx.whoosh() : sfx.shoot();
-    let dirs; if (dc && dr) { const y = Math.sign(dr), x = Math.sign(dc); dirs = [[x, y], [-x, y], [0, y]]; } else if (dr || !dc) { const y = Math.sign(dr) || fwd(u); dirs = [[1, y], [-1, y], [0, y]]; } else { const x = Math.sign(dc); dirs = [[x, 1], [x, -1], [x, 0]]; }
-    if (u.level < 2) dirs.length = 2; const foes = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), dmg = basicDmg(u);
+    const foes = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), dmg = basicDmg(u), f = fwd(u);
+    // uno en vertical y otro en horizontal (y a ★2 otro en diagonal): cada uno sale hacia el lado donde hay un rival más cerca; el del objetivo va siempre hacia él
+    const ve = ([x, y]) => { for (let i = 1; i <= 3; i++) if (foes.some(v => { const p = cellOf(v); return p.c === s.c + x * i && p.r === s.r + y * i; })) return i; return 9; };
+    const elige = L => { const m = L.find(([x, y]) => x === Math.sign(dc) && y === Math.sign(dr) && (!dc || !dr || Math.abs(dc) === Math.abs(dr))); return m || L.reduce((a, b) => ve(b) < ve(a) ? b : a); };
+    const dirs = [elige([[0, f], [0, -f]]), elige([[f, 0], [-f, 0]])]; if (u.level >= 2) dirs.push(elige([[f, f], [-f, f], [f, -f], [-f, -f]]));
     for (const [x, y] of dirs) {
       let hit = null, step = 3; for (let i = 1; i <= 3 && !hit; i++) { hit = foes.find(v => { const p = cellOf(v); return p.c === s.c + x * i && p.r === s.r + y * i; }) || null; if (hit) step = i; }
       const B = hit ? [hit.gx, hit.gy] : [clamp(A0[0] + x * 3, .2, COLS - .2), clamp(A0[1] + y * 3, .2, ROWS - .2)], fly = .1 + step * .06;
