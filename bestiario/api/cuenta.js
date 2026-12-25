@@ -108,8 +108,9 @@ const OPS = {
     }
     return { ok: true, me: meOf(u) };
   },
-  async me({ name, token }) {
+  async me({ name, token, hb }) {
     const u = await auth(name, token);
+    if (hb && u.club) try { await store.write(onPath(u.club) + (u.code || keyOf(u.name)) + '.json', { n: u.name, t: Date.now(), fav: /^[a-z0-9]{2,20}$/.test(String(hb.fav)) ? hb.fav : '', sk: /^[\w-]{1,24}$/.test(String(hb.sk || '')) ? hb.sk : '' }); } catch (e) { console.error('conectado', e); }   // «estoy conectado», para el salón del clan
     try {   // quita de sus listas a los jugadores que ya no existen (reinicio)
       let ch = false;
       for (const k of ['friends', 'requests', 'sent']) { const keep = []; for (const n of u[k] || []) { if (await readUser(n)) keep.push(n); else ch = true; } u[k] = keep; }
@@ -148,7 +149,7 @@ const OPS = {
   async profile({ name, token, of }) {   // solo puedes ver el perfil de tus amigos
     const u = await auth(name, token);
     const t = await load(of);
-    if (!same(name, of) && !u.friends.some(f => same(f, of)) && !(u.club && t.club && keyOf(u.club) === keyOf(t.club))) throw new Err(403, 'Solo puedes ver el perfil de tus amigos y de tu club');
+    if (!same(name, of) && !u.friends.some(f => same(f, of)) && !(u.club && t.club && keyOf(u.club) === keyOf(t.club))) throw new Err(403, 'Solo puedes ver el perfil de tus amigos y de tu clan');
     const c = t.club && !secreto(t.club, u) && await store.read(clubPath(t.club));
     const us = pub(t, u); if (us.profile && us.profile.games == null) {   // aún sin estadísticas guardadas: se sacan de su partida en la nube
       const s = t.code && await store.read(savePath(t.code)), P = s && s.prog; if (P) { const pl = Object.entries(P.plays || {}).sort((x, y) => y[1] - x[1]); us.profile = { ...us.profile, ...cleanProfile({ games: +P.games || 0, gwins: +P.gwins || 0, used: pl.length, top: pl.slice(0, 3).map(x => x.join(':')).join(',') }) }; }
@@ -261,33 +262,7 @@ const OPS = {
     const u = await auth(name, token); const txt = JSON.stringify(data || {}); if (txt.length > 300000) throw new Err(400, 'Informe demasiado grande');
     const id = Date.now().toString(36) + '-' + crypto.randomBytes(3).toString('hex'); await store.write('bugs/' + id + '.json', { by: u.name, t: Date.now(), ...data }); return { ok: true, id };
   },
-  /* ---------- JEFE DEL CLUB: uno al día, nivel 500, la vida se comparte; un intento por miembro y solo juega uno a la vez ---------- */
-  async clubBoss({ name, token, day, types }) {   // estado de hoy (si no hay jefe todavía, lo fija con el tipo que propone el cliente)
-    const { u, c } = await myClub(name, token), B = await clubBossGet(c, day, types);
-    return { ok: true, boss: bossView(B, u.name, c) };
-  },
-  async clubBossStart({ name, token, day, types }) {
-    const { u, c } = await myClub(name, token), B = await clubBossGet(c, day, types), k = keyOf(u.name);
-    if (B.hp === 0) throw new Err(400, 'El jefe de hoy ya está derrotado');
-    if (B.tried[k]) throw new Err(400, 'Ya has usado tu intento de hoy');
-    if (B.lock && keyOf(B.lock.name) !== k && Date.now() - B.lock.t < LOCK_MS) throw new Err(409, B.lock.name + ' está peleando ahora. Espera a que termine');
-    B.lock = { name: u.name, t: Date.now() }; B.tried[k] = { name: u.name, dmg: 0 }; await store.write(clubBossPath(c), B);
-    return { ok: true, boss: bossView(B, u.name, c) };
-  },
-  async clubBossHit({ name, token, day, dmg, maxHp }) {
-    const { u, c } = await myClub(name, token), B = await store.read(clubBossPath(c)), k = keyOf(u.name);
-    if (!B || B.day !== Math.floor(+day) || !B.tried[k] || B.tried[k].done) throw new Err(400, 'Ese ataque ya no cuenta');
-    if (!B.maxHp) { B.maxHp = Math.max(1, Math.min(1e15, Math.round(+maxHp || 0))); B.hp = B.maxHp; }
-    const d = Math.max(0, Math.min(B.hp, Math.round(+dmg || 0))); B.hp -= d; B.tried[k].dmg = d; B.tried[k].done = true; if (B.lock && keyOf(B.lock.name) === k) B.lock = null;
-    await store.write(clubBossPath(c), B);
-    if (d > 0 && B.hp === 0) {   // jefe derrotado: cuenta para el nivel del club (5 jefes distintos y sube 100). El premio es para todos los miembros, hayan peleado o no
-      const k2 = [...(c.bossKills || []).filter(t => t !== B.type), B.type];
-      c.prizes = c.prizes || {}; for (const who of c.members.map(keyOf)) c.prizes[who] = [...(c.prizes[who] || []), k2.length].slice(-20);   // k2.length = qué quinto es (1-5)
-      if (k2.length >= BOSS_PER_TIER) { c.bossTier = (c.bossTier || 0) + 1; c.bossKills = []; } else c.bossKills = k2;
-      await store.write(clubPath(c.name), c);
-    }
-    return { ok: true, boss: bossView(B, u.name, c) };
-  },
+  // el jefe diario del club se quitó (25-12-2026, ahora hay guerra de clanes): solo queda cobrar los premios que hubiera pendientes
   async clubBossClaim({ name, token }) {   // premios pendientes de los jefes que cayeron estando tú en el club (se guardan aunque entres otro día)
     const { u, c } = await myClub(name, token), k = keyOf(u.name), steps = (c.prizes || {})[k] || [];
     if (steps.length) { delete c.prizes[k]; await store.write(clubPath(c.name), c); }
@@ -303,10 +278,10 @@ const OPS = {
   async statGet() { const s = (await store.read('stats/' + weekId() + '.json')) || { uses: {}, wins: {}, games: 0 }; return { ok: true, week: weekId(), ...s }; },
   /* ---------- CLUBES: crear, unirse, invitar amigos; las copas del club = suma de las de sus miembros ---------- */
   async clubCreate({ name, token, club, shield, open }) {
-    const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club. Sal primero');
-    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del club debe tener de 3 a 10 letras, números o espacios');
+    const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un clan. Sal primero');
+    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del clan debe tener de 3 a 10 letras, números o espacios');
     const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now(), shield: cleanShield(shield), open: open !== false, reqs: [], chat: [] };
-    if (!(await store.create(clubPath(club), c))) throw new Err(409, 'Ya existe un club con ese nombre');
+    if (!(await store.create(clubPath(club), c))) throw new Err(409, 'Ya existe un clan con ese nombre');
     u.club = club; await store.write(pathOf(u.name), u); await idxEdit(a => { if (!a.includes(club)) a.push(club); });
     return { ok: true, club: await clubView(c) };
   },
@@ -322,13 +297,13 @@ const OPS = {
     const idx = (await store.read('clubidx.json')) || { names: [] }, out = [];
     q = keyOf(q || '');
     const names = idx.names.slice(0, 80).filter(n => (!q || keyOf(n).includes(q)) && !secreto(n, yo)), clubs = await Promise.all(names.map(n => store.read(clubPath(n))));
-    for (let c of clubs) { if (c) c = await shrinkClub(c); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false, rank: bossRank(c) }); }
+    for (let c of clubs) { if (c) c = await shrinkClub(c); if (c) out.push({ name: c.name, owner: c.owner, count: c.members.length, total: c.total || 0, shield: cleanShield(c.shield), open: c.open !== false }); }
     out.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)); return { ok: true, list: out.slice(0, 30) };
   },
   async clubJoin({ name, token, club }) {
-    const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un club');
-    const c = secreto(club, u) && !(u.clubInv || []).some(i => keyOf(i.club) === DEV_CLUB) ? null : await store.read(clubPath(club)); if (!c) throw new Err(404, 'Ese club ya no existe');
-    if (c.members.length >= CLUB_MAX) throw new Err(400, 'El club está lleno');
+    const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un clan');
+    const c = secreto(club, u) && !(u.clubInv || []).some(i => keyOf(i.club) === DEV_CLUB) ? null : await store.read(clubPath(club)); if (!c) throw new Err(404, 'Ese clan ya no existe');
+    if (c.members.length >= CLUB_MAX) throw new Err(400, 'El clan está lleno');
     const mia = (u.clubInv || []).find(i => keyOf(i.club) === keyOf(c.name)), fuera = (c.out || []).includes(keyOf(u.name)), invited = !!mia && (!fuera || keyOf(mia.from) === keyOf(c.owner));
     if ((c.open === false || fuera) && !invited) {   // por invitación (o le echaron de este club): el líder tiene que aceptar
       c.reqs = (c.reqs || []).filter(r => keyOf(r.name) !== keyOf(u.name)); c.reqs.push({ name: u.name, t: Date.now() }); c.reqs = c.reqs.slice(-30);
@@ -349,64 +324,68 @@ const OPS = {
     return { ok: true };
   },
   async clubInvite({ name, token, friend }) {
-    const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún club');
+    const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún clan');
     if (!(u.friends || []).some(f => keyOf(f) === keyOf(friend))) throw new Err(400, 'Solo puedes invitar a tus amigos');
-    const f = await readUser(friend); if (!f) throw new Err(404, 'Ese jugador no existe'); if (f.club) throw new Err(400, f.name + ' ya está en un club');
+    const f = await readUser(friend); if (!f) throw new Err(404, 'Ese jugador no existe'); if (f.club) throw new Err(400, f.name + ' ya está en un clan');
     f.clubInv = (f.clubInv || []).filter(i => keyOf(i.club) !== keyOf(u.club)); f.clubInv.unshift({ club: u.club, from: u.name }); f.clubInv = f.clubInv.slice(0, 10);
     await store.write(pathOf(f.name), f);
     u.clubSent = (u.clubSent || []).filter(i => keyOf(i.club) === keyOf(u.club) && !same(i.to, f.name)); u.clubSent.push({ to: f.name, club: u.club }); u.clubSent = u.clubSent.slice(-60); await store.write(pathOf(u.name), u);   // para que siga saliendo «Enviada» al volver
     return { ok: true, me: meOf(u) };
   },
   async clubShield({ name, token, shield }) {   // solo el líder cambia el escudo
-    const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún club');
-    const c = await store.read(clubPath(u.club)); if (!c) throw new Err(404, 'Ese club ya no existe');
-    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del club puede cambiar el escudo');
+    const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún clan');
+    const c = await store.read(clubPath(u.club)); if (!c) throw new Err(404, 'Ese clan ya no existe');
+    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del clan puede cambiar el escudo');
     c.shield = cleanShield(shield); await store.write(clubPath(c.name), c); return { ok: true, shield: c.shield };
   },
   async clubOpen({ name, token, open }) {   // solo el líder: abierto o por invitación
-    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
-    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del club puede cambiarlo');
+    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan');
+    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del clan puede cambiarlo');
     c.open = !!open; await store.write(clubPath(c.name), c); return { ok: true, open: c.open };
   },
   async clubRename({ name, token, club }) {   // solo el líder: cambia el nombre del club
-    const u = await auth(name, token); let c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
-    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del club puede cambiar el nombre');
-    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del club debe tener de 3 a 10 letras, números o espacios');
+    const u = await auth(name, token); let c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan');
+    if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del clan puede cambiar el nombre');
+    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del clan debe tener de 3 a 10 letras, números o espacios');
     c = await renameClub(c, club); return { ok: true, name: c.name };
   },
   async clubCo({ name, token, who }) {   // solo el líder: nombra al co-líder (uno solo; who vacío = quitarlo). Si el líder se va, el co-líder pasa a líder
-    const { u, c } = await myClub(name, token); if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del club puede elegir al co-líder');
-    const m = who ? c.members.find(x => keyOf(x) === keyOf(who)) : ''; if (who && !m) throw new Err(404, 'Ese jugador ya no está en el club'); if (m && keyOf(m) === keyOf(c.owner)) throw new Err(400, 'Tú ya eres el líder');
+    const { u, c } = await myClub(name, token); if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del clan puede elegir al co-líder');
+    const m = who ? c.members.find(x => keyOf(x) === keyOf(who)) : ''; if (who && !m) throw new Err(404, 'Ese jugador ya no está en el clan'); if (m && keyOf(m) === keyOf(c.owner)) throw new Err(400, 'Tú ya eres el líder');
     c.co = m; await store.write(clubPath(c.name), c); return { ok: true, co: c.co };
   },
   async clubKick({ name, token, who }) {   // solo el líder: echar a alguien. Para volver tiene que aceptarle o invitarle el líder
-    const { u, c } = await myClub(name, token); if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del club puede echar a alguien');
+    const { u, c } = await myClub(name, token); if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del clan puede echar a alguien');
     const k = keyOf(who); if (k === keyOf(u.name)) throw new Err(400, 'No puedes echarte a ti'); if (!c.members.some(m => keyOf(m) === k)) return { ok: true };
     c.members = c.members.filter(m => keyOf(m) !== k); if (keyOf(c.co) === k) c.co = ''; if (c.prizes) delete c.prizes[k]; c.out = [...(c.out || []).filter(x => x !== k), k].slice(-60); await store.write(clubPath(c.name), c);
     const f = await readUser(who); if (f && keyOf(f.club) === keyOf(c.name)) { f.club = ''; await store.write(pathOf(f.name), f); }
     return { ok: true };
   },
   async clubReq({ name, token, who, accept }) {   // el líder o el co-líder: aceptar o rechazar una solicitud
-    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
+    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan');
     if (!manda(c, u.name)) throw new Err(403, 'Solo el líder o el co-líder pueden aceptar');
     c.reqs = c.reqs || []; if (!c.reqs.some(r => keyOf(r.name) === keyOf(who))) return { ok: true };
     c.reqs = c.reqs.filter(r => keyOf(r.name) !== keyOf(who));
     if (accept) {
       const f = await readUser(who); if (!f) { await store.write(clubPath(c.name), c); throw new Err(404, 'Ese jugador ya no existe'); }
-      if (f.club) { await store.write(clubPath(c.name), c); throw new Err(400, f.name + ' ya está en otro club'); }
-      if (c.members.length >= CLUB_MAX) throw new Err(400, 'El club está lleno');
+      if (f.club) { await store.write(clubPath(c.name), c); throw new Err(400, f.name + ' ya está en otro clan'); }
+      if (c.members.length >= CLUB_MAX) throw new Err(400, 'El clan está lleno');
       c.members.push(f.name); perdona(c, f.name); f.club = c.name; await store.write(pathOf(f.name), f);
     }
     await store.write(clubPath(c.name), c); return { ok: true };
   },
   async clubChatDel({ name, token, t }) {   // borrar un mensaje propio del chat
-    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
+    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan');
     c.chat = (c.chat || []).filter(x => !(x.t === +t && keyOf(x.n) === keyOf(u.name))); await store.write(clubPath(c.name), c); return { ok: true };
   },
   async clubChat({ name, token, text, inv }) {   // chat del club: solo miembros
-    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club');
+    const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan');
     text = String(text || '').trim().slice(0, 140); if (!text) throw new Err(400, 'Escribe algo');
     c.chat = (c.chat || []).slice(-59); const msg = { n: u.name, t: Date.now(), m: text }; if (/^[A-Z0-9]{4,8}$/.test(String(inv || ''))) msg.inv = inv; c.chat.push(msg); await store.write(clubPath(c.name), c); return { ok: true };
+  },
+  async clubOn({ name, token }) {   // miembros conectados ahora mismo, con su personaje favorito y su skin
+    const { c } = await myClub(name, token), M = new Set(c.members.map(keyOf)), L = (await store.list(onPath(c.name))).map(x => x.data).filter(x => x && Date.now() - x.t < 150000 && M.has(keyOf(x.n)));
+    return { ok: true, list: L.sort((a, b) => b.t - a.t).slice(0, 12).map(x => ({ n: x.n, fav: x.fav, sk: x.sk })) };
   },
   async clubInvNo({ name, token, club }) { const u = await auth(name, token), mia = (u.clubInv || []).find(i => keyOf(i.club) === keyOf(club)); u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(club)); await store.write(pathOf(u.name), u); await sentOff(mia, u.name); return { ok: true }; },
   // amistoso del chat: solo vale mientras quien lo mandó sigue esperando. on: 1 = visible, 0 = ha salido un momento del juego, -1 = se acabó (se borra)
@@ -422,7 +401,7 @@ const OPS = {
     const mira = async (pre, ok) => { for (const x of await store.list(pre)) if (!ok(x)) fuera.push(x.path); };
     await mira('tags/', x => code.has(x.path.slice(5, -5)) || x.data && key.has(keyOf(x.data.name))); await mira('save/', x => code.has(x.path.slice(5, -5)));
     await mira('email/', x => x.data && (code.has(x.data.code) || vivos.some(u => isDev(u) && same(u.name, x.data.name)))); await mira('push/', x => vivos.some(u => push.pathOf(u.name) === x.path || x.path === 'push/' + encodeURIComponent(u.name.toLowerCase()) + '.json'));
-    await mira('clubs/', x => x.data && (keyOf(x.data.name) === DEV_CLUB || x.data.created >= REINICIO)); await mira('clubboss/', x => x.path === 'clubboss/' + clubPath(DEV_CLUB).slice(6) || x.data && x.data.day > REINICIO / 864e5);
+    await mira('clubs/', x => x.data && (keyOf(x.data.name) === DEV_CLUB || x.data.created >= REINICIO)); await mira('clubboss/', () => false); await mira('on/', () => false); await mira('guerra/', x => x.data && x.data.t0 >= REINICIO); await mira('gu/', x => code.has(x.path.slice(3, -5)));
     const c = await store.read(clubPath(DEV_CLUB)); if (c && c.members.some(m => !key.has(keyOf(m)))) { c.members = c.members.filter(m => key.has(keyOf(m))); c.reqs = []; await store.write(clubPath(DEV_CLUB), c); }
     let n = 0; while (n < fuera.length && Date.now() - t0 < 7000) { const L = fuera.slice(n, n + 20); await Promise.all(L.map(p => store.remove(p))); n += L.length; }
     const cl = await store.list('clubs/'); await store.write('clubidx.json', { names: cl.map(x => x.data).filter(x => x && (keyOf(x.name) === DEV_CLUB || x.created >= REINICIO)).map(x => x.name) });
@@ -443,7 +422,7 @@ const cleanShield = x => { x = x || {}; const o = { f: 'escudo', d: 'corona', fc
 async function renameClub(c, nuevo) {
   const old = c.name; if (keyOf(old) === keyOf(nuevo) && old === nuevo) return c;
   const same = keyOf(old) === keyOf(nuevo); const n = { ...c, name: nuevo };
-  if (same) await store.write(clubPath(old), n); else { if (!(await store.create(clubPath(nuevo), n))) throw new Err(409, 'Ya existe un club con ese nombre'); await store.remove(clubPath(old)); }
+  if (same) await store.write(clubPath(old), n); else { if (!(await store.create(clubPath(nuevo), n))) throw new Err(409, 'Ya existe un clan con ese nombre'); await store.remove(clubPath(old)); }
   for (const m of c.members) { const f = await readUser(m); if (f && f.club && keyOf(f.club) === keyOf(old)) { f.club = nuevo; await store.write(pathOf(f.name), f); } }
   await idxEdit(a => { const i = a.indexOf(old); if (i >= 0) a.splice(i, 1); if (!a.includes(nuevo)) a.push(nuevo); });
   return n;
@@ -455,22 +434,10 @@ async function shrinkClub(c) {
   for (let i = 0; i < 10; i++) { const cand = i ? [...base].slice(0, 9).join('') + i : base; try { return await renameClub(c, cand); } catch (e) { if (!(e instanceof Err) || e.code !== 409 && e.status !== 409) throw e; } }
   return c;
 }
-const LOCK_MS = 5 * 60000;
-const clubBossPath = c => 'clubboss/' + clubPath(c.name).slice(6);
-async function myClub(name, token) { const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún club'); return { u, c }; }
-const BOSS_PER_TIER = 5;
-const bossRank = c => ({ lv: ((c.bossTier || 0) + 1) * 100, n: (c.bossKills || []).length });   // nivel del jefe del club y cuántos de 5 lleváis
-async function clubBossGet(c, day, types) {
-  day = Math.floor(+day); types = (Array.isArray(types) ? types : []).slice(0, 80).map(String).filter(t => /^[a-z0-9]{2,20}$/.test(t));   // tipos en orden al azar; se coge el primero que no hayáis matado en este nivel
-  const type = types.find(t => !(c.bossKills || []).includes(t)) || types[0];
-  if (!(day > 19000 && day < 30000) || Math.abs(day - Date.now() / 864e5) > 2 || !type) throw new Err(400, 'Datos no válidos');
-  let B = await store.read(clubBossPath(c));
-  if (!B || B.day < day || !B.lv) { B = { day, type, lv: bossRank(c).lv, maxHp: 0, hp: null, lock: null, tried: {} }; await store.write(clubBossPath(c), B); }
-  return B;
-}
-const bossView = (B, me, c) => { const mine = B.tried[keyOf(me)]; return { day: B.day, type: B.type, lv: B.lv, rank: bossRank(c), maxHp: B.maxHp, hp: B.maxHp ? B.hp : null, busy: B.lock && keyOf(B.lock.name) !== keyOf(me) && Date.now() - B.lock.t < LOCK_MS ? B.lock.name : '', used: !!mine, prize: ((c.prizes || {})[keyOf(me)] || []).length, list: Object.values(B.tried).map(x => ({ name: x.name, dmg: x.dmg })).sort((a, b) => b.dmg - a.dmg) }; };
+async function myClub(name, token) { const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan'); return { u, c }; }
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,10}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
+const onPath = n => 'on/' + clubPath(n).slice(6, -5) + '/';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }
 const manda = (c, n) => keyOf(c.owner) === keyOf(n) || !!c.co && keyOf(c.co) === keyOf(n);   // líder o co-líder
 const perdona = (c, n) => { if (c.out) c.out = c.out.filter(x => x !== keyOf(n)); };   // vuelve a entrar alguien a quien echaron
@@ -486,7 +453,7 @@ async function clubView(c) {   // miembros con sus copas; la suma se guarda en e
   for (let i = 0; i < c.members.length; i++) { const n = c.members[i], m = users[i]; const t = m && m.profile ? +m.profile.trophies || 0 : 0; total += t; members.push({ name: n, trophies: t, avatar: m && m.profile ? m.profile.avatar || '' : '', frame: m && m.profile ? m.profile.frame || '' : '' }); }
   members.sort((a, b) => b.trophies - a.trophies);
   if (c.total !== total) { c.total = total; await store.write(clubPath(c.name), c); }
-  return { name: c.name, owner: c.owner, co: c.co || '', next: await heredero(c, c.owner), total, max: CLUB_MAX, members, shield: cleanShield(c.shield), rank: bossRank(c) };
+  return { name: c.name, owner: c.owner, co: c.co || '', next: await heredero(c, c.owner), total, max: CLUB_MAX, members, shield: cleanShield(c.shield) };
 }
 
 const weekId = () => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
@@ -501,6 +468,8 @@ async function sendMail(to, subject, html) {   // Resend o Brevo, el que tenga c
   else { const m = from.match(/^(.*?)\s*<(.+)>$/); r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ sender: m ? { name: m[1] || 'GREVOS', email: m[2] } : { name: 'GREVOS', email: from }, to: [{ email: to }], subject, htmlContent: html }) }); }
   if (!r.ok) { console.error('correo', r.status, await r.text().catch(() => '')); throw new Err(502, 'No se pudo enviar el correo'); }
 }
+
+Object.assign(OPS, require('./_guerra')({ Err, keyOf, cleanShield, DEV_CLUB, myClub, auth }));   // guerra de clanes
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');

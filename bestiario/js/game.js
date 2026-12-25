@@ -839,7 +839,7 @@ const TAB_SCREEN = { shop: 'shop-page', bestiary: 'decks', battle: 'home', frien
 function show(screen) {
   G.screen = screen; if (screen !== 'battle') { G.sandbox = null; G.story = null; const sb = $('#sbStart'); if (sb) sb.remove(); }
   for (const id of SCREENS) $('#' + id).classList.toggle('hide', id !== screen);
-  const tab = Object.keys(TAB_SCREEN).find(k => TAB_SCREEN[k] === screen);
+  const tab = Object.keys(TAB_SCREEN).find(k => TAB_SCREEN[k] === screen); if (screen === 'friends') socVe('plaza'); else socFin();
   $('#nav').classList.toggle('hide', !tab);
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const battle = screen === 'battle'; if (!battle) musicPlay('lobby');
@@ -873,13 +873,13 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
   if (G.screen === TAB_SCREEN[t]) return;
   if (t === 'bestiary') openDecks();
   else if (t === 'settings') { renderSettings(); show('settings'); }
-  else if (t === 'friends') { renderFriends(); show('friends'); refreshFriends().then(probeFriends); }
+  else if (t === 'friends') { show('friends'); refreshFriends().then(probeFriends); }
   else if (t === 'shop') { renderShopPage(); show('shop-page'); }
   else show(TAB_SCREEN[t]);
 });
 $('#exit').onclick = () => { sfx.click(); if (SPEC.conn) specLeave(); if (NET.on) netClose(true); const st = G.story; stopMatch(); show('home'); if (st && window.__story) window.__story.back(st); };
 $('#endRep').onclick = () => { $('#end').classList.add('hide'); if (NET.on) netClose(false); openReplayMenu(); };
-$('#endMenu').onclick = () => { $('#end').classList.add('hide'); const st = G.story; stopMatch(); show('home'); if (st && window.__story) window.__story.back(st); if (PROG.tut) setTimeout(tutStart, 500); };
+$('#endMenu').onclick = () => { $('#end').classList.add('hide'); const st = G.story; stopMatch(); if (st && st.guerra) { show('friends'); socVe('clan'); return window.__guerra.abre(); } show('home'); if (st && window.__story) window.__story.back(st); if (PROG.tut) setTimeout(tutStart, 500); };
 $('#again').onclick = () => { $('#end').classList.add('hide'); if (G.story) return storyRetry(); if (G.sandbox) return sandboxPlay(G.sandbox); if (G.draft) return draftPlay(); if (G.boss) { if (bossUsedToday()) return; bossWeek().day = dayKey(); saveProg(); return newMatch(); } if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
 
 /* =========================================================
@@ -1618,7 +1618,9 @@ $('#pfCustom').onclick = () => { sfx.click(); openCustomize(); };
 
 /* ---------- Cuenta: nombre único (no se puede cambiar) y amigos, guardados en el servidor (/api/cuenta) ---------- */
 const API = '/api/cuenta';
+let _hbT = 0;
 async function api(op, data = {}) {
+  if (op === 'me' && PROG.clubName && Date.now() - _hbT > 55000) { _hbT = Date.now(); const f = autoFav() || TYPES.find(owns) || ''; data = { ...data, hb: { fav: f, sk: f && activeSkin(f) ? PROG.skinOn[f] : '' } }; }   // «estoy conectado» (salón del clan)
   const acc = PROG.account || {};
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, name: acc.name, token: acc.token, ...data }) });
   let j = null; try { j = await r.json(); } catch (e) { }
@@ -1749,18 +1751,18 @@ function nameGate() {
 }
 /* ---------- Amigos ---------- */
 let FR = { friends: [], requests: [], sent: [] };
-let frMsg = (t, err) => { const m = $('#frMsg'); m.textContent = t || ''; m.className = 'frmsg' + (err ? ' warn' : ''); };
+let frMsg = (t, err) => { for (const m of [$('#frMsg'), $('#frMsg2')]) { m.textContent = t || ''; m.className = 'frmsg' + (err ? ' warn' : ''); } };
 function renderFriends() {
   const code = FR.code || (PROG.account && PROG.account.code) || '';
   $('#frMe').innerHTML = (PROG.name || '') + (code ? ` · <span id="frCode" title="Toca para copiar">#${code}</span>` : (_frErr ? ' · <small>ID: ' + _frErr.slice(0, 40) + '</small>' : ''));
   const fc = $('#frCode'); if (fc) fc.onclick = () => { sfx.click(); try { navigator.clipboard.writeText(code); } catch (e) { } frMsg('Tu código es #' + code + ' (copiado). Díselo a tus amigos.'); };
-  const row = (n, btns, dot) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${dot ? `<i class="dot${ON[n] ? ' on' : ''}" title="${ON[n] ? 'Conectado' : 'Desconectado'}"></i>` : ''}${n}</b><span>${btns}</span></div>`;
+  const row = (n, btns, dot) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${dot ? `<i class="dot${ON[n] ? ' on' : ''}" ></i>` : ''}<em>${n}</em>${dot ? `<small class="${ON[n] ? 'on' : ''}">${ON[n] ? 'Conectado' : 'Desconectado'}</small>` : ''}</b><span>${btns}</span></div>`;
   $('#frReqBox').classList.toggle('hide', !FR.requests.length);
   $('#frReq').innerHTML = FR.requests.map(n => row(n, '<button class="btn green frok">Aceptar</button><button class="btn red frno">✕</button>')).join('');
-  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>⚔️ Invitar</button>` + (ROOM[n] ? `<button class="btn purple frwatch" data-room="${ROOM[n]}">👁 Ver</button>` : '') + `<button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
+  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, (ROOM[n] ? `<button class="btn purple frwatch" data-room="${ROOM[n]}">👁 Ver partida</button>` : `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>Invitar</button>`) + `<button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
   $('#frSentBox').classList.toggle('hide', !FR.sent.length);
   $('#frSent').innerHTML = FR.sent.map(n => row(n, '<small>Pendiente</small>')).join('');
-  const nameOf = b => b.closest('.frrow').dataset.n;
+  socAvisos(); const nameOf = b => b.closest('.frrow').dataset.n;
   document.querySelectorAll('#frList .frwatch').forEach(b => b.onclick = () => { initAudio(); sfx.click(); specJoin(b.dataset.room, nameOf(b)); });
   document.querySelectorAll('#frReq .frok').forEach(b => b.onclick = () => frDo('respond', { from: nameOf(b), accept: true }, '¡Ahora sois amigos!'));
   document.querySelectorAll('#frReq .frno').forEach(b => b.onclick = () => frDo('respond', { from: nameOf(b), accept: false }, 'Solicitud rechazada'));
@@ -1786,8 +1788,8 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
     const n = FR.requests.length; document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', n > 0);
     document.querySelector('#nav [data-tab=friends]').dataset.n = n;
     const fresh = FR.requests.filter(x => !(_seenReq || []).includes(x));
-    if (_seenReq && fresh.length) notify(fresh.length > 1 ? `🤝 ${fresh[0]} y ${fresh.length - 1} más quieren ser tu amigo` : `🤝 ${fresh[0]} quiere ser tu amigo`, () => { renderFriends(); show('friends'); });
-    else if (!_seenReq && n) notify(n > 1 ? `🤝 Tienes ${n} solicitudes de amistad` : '🤝 Tienes 1 solicitud de amistad', () => { renderFriends(); show('friends'); });
+    if (_seenReq && fresh.length) notify(fresh.length > 1 ? `🤝 ${fresh[0]} y ${fresh.length - 1} más quieren ser tu amigo` : `🤝 ${fresh[0]} quiere ser tu amigo`, () => { show('friends'); socVe('amigos'); });
+    else if (!_seenReq && n) notify(n > 1 ? `🤝 Tienes ${n} solicitudes de amistad` : '🤝 Tienes 1 solicitud de amistad', () => { show('friends'); socVe('amigos'); });
     _seenReq = FR.requests.slice();
     if (G.screen === 'friends') renderFriends();
     presenceStart();
@@ -1884,20 +1886,8 @@ async function inviteFriend(n, fromModes = false) {
   netClose(false); modesMsg(''); closeModes(); ON[n] = false; renderFriends(); renderModesOnline();
   frMsg(r && r.t === 'busy' ? n + ' está en otra partida' : n + ' no ha recibido la invitación', true);
 }
-/* RANKING (pestaña Amigos, encima de tus amigos): torneo de hoy (fases ganadas) y jefe de la semana (mejor % de daño) entre tú y tus amigos */
-let RK = { k: 'tor', list: null };
-function renderRanking() {
-  const box = $('#rkList'); if (!box) return;
-  document.querySelectorAll('#rkTabs button').forEach(b => b.classList.toggle('on', b.dataset.k === RK.k));
-  if (!RK.list) { box.innerHTML = '<p class="frnone">Cargando…</p>'; return; }
-  const tor = RK.k === 'tor', val = x => tor ? (x.torDay === dayKey() ? x.torF : 0) : (x.bossWk === dayKey() ? x.bossPct : 0);
-  const me = PROG.account ? PROG.account.name : '', L = RK.list.map(x => same2(x.name, me) ? { ...x, ...myProfile(), name: x.name } : x).sort((a, b) => val(b) - val(a) || a.name.localeCompare(b.name));
-  box.innerHTML = L.map((x, i) => `<div class="rkrow${same2(x.name, me) ? ' me' : ''}"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(x.avatar, x.frame)}</span><span class="rknm">${x.name}</span><b class="rkval o">${tor ? val(x) + ' / 5 fases' : val(x) + '%'}</b></div>`).join('') + (L.length < 2 ? '<p class="frnone">Añade amigos para competir con ellos</p>' : '');
-}
 const same2 = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
-async function refreshRanking() { if (!PROG.account) return; try { RK.list = (await api('ranking')).list; } catch (e) { RK.list = RK.list || []; } renderRanking(); }
-document.querySelectorAll('#rkTabs button').forEach(b => b.onclick = () => { sfx.click(); RK.k = b.dataset.k; renderRanking(); });
-async function refreshFriends() { refreshRanking(); if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; PROG.clubName = FR.club || ''; if (FR.club) api('clubInfo').then(j => { PROG.clubShield = j.club ? j.club.shield : null; saveProg(); }).catch(() => { }); else PROG.clubShield = null; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
+async function refreshFriends() { if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; PROG.clubName = FR.club || ''; if (FR.club) api('clubInfo').then(j => { PROG.clubShield = j.club ? j.club.shield : null; saveProg(); }).catch(() => { }); else PROG.clubShield = null; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
 // buscar por código: primero aparece el jugador encontrado (foto, nombre y código) y desde ahí se le invita
 $('#frInvite').onclick = async () => {
   const n = $('#frName').value.trim(); if (!n) return frMsg('Escribe el código de tu amigo', true);
@@ -2819,12 +2809,12 @@ function renderShop(fresh = false) {
 }
 function renderHud() {
   $('#elixirNum').textContent = G.elixir.p;
-  $('#roundLbl').textContent = G.boss && G.story ? 'Jefe' : G.boss ? 'Jefe del día' : PUZ() ? `Puzle ${Math.min(G.score.p + 1, G.story.puz.length)}/${G.story.puz.length}` : 'Ronda ' + Math.max(1, G.round) + (G.rule && RULES[G.rule] ? ' · ' + RULES[G.rule][0] : ''); $('#battleHud').classList.toggle('bossm', !!G.boss); document.body.classList.toggle('puzz', !!PUZ());
+  $('#roundLbl').textContent = G.boss && G.story ? 'Jefe' : G.boss ? 'Jefe del día' : G.story && G.story.guerra ? 'Guerra de clanes' : PUZ() ? `Puzle ${Math.min(G.score.p + 1, G.story.puz.length)}/${G.story.puz.length}` : 'Ronda ' + Math.max(1, G.round) + (G.rule && RULES[G.rule] ? ' · ' + RULES[G.rule][0] : ''); $('#battleHud').classList.toggle('bossm', !!G.boss); document.body.classList.toggle('puzz', !!PUZ());
   document.querySelectorAll('#pipsP i').forEach((p, i) => p.classList.toggle('on', i < G.score.p));
   document.querySelectorAll('#pipsE i').forEach((p, i) => p.classList.toggle('on', i < G.score.e));
   const plan = G.state === 'plan', rr = $('#reroll');
-  rr.disabled = !plan || (!G.freeRoll && !G.boss && G.elixir.p < 1);
-  rr.innerHTML = `↻<small>${G.freeRoll || G.boss ? 'Gratis' : '1 elíxir'}</small>`;
+  rr.disabled = !plan || (!G.freeRoll && !G.boss && !(G.story && G.story.foes) && G.elixir.p < 1);
+  rr.innerHTML = `↻<small>${G.freeRoll || G.boss || G.story && G.story.foes ? 'Gratis' : '1 elíxir'}</small>`;
   const rd = $('#ready');
   const wt = G.state === 'waiting' && NET.on;
   rd.disabled = wt ? false : (!plan || (G.round === 1 && !team('p').length));
@@ -2880,7 +2870,7 @@ function buy(i, tile = null) {
 }
 function reroll() {
   if (G.state !== 'plan') return;
-  if (G.boss) { /* jefe del día: reroll siempre gratis */ } else if (!G.freeRoll) { if (G.elixir.p < 1) return; G.elixir.p -= 1; } else G.freeRoll = 0;
+  if (G.boss || G.story && G.story.foes) { /* jefe del día y guerra de clanes: reroll siempre gratis */ } else if (!G.freeRoll) { if (G.elixir.p < 1) return; G.elixir.p -= 1; } else G.freeRoll = 0;
   G.shop = drawShop(); sfx.click(); renderHud(); renderShop(true);
 }
 const sellValue = u => Math.max(1, u.def.cost * u.level - 1);
@@ -3786,7 +3776,6 @@ function openMyStats() {
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
 }
 $('#pfStats').onclick = openMyStats;
-document.querySelectorAll('#frTabs button').forEach(b => b.onclick = () => { sfx.click(); document.querySelectorAll('#frTabs button').forEach(x => x.classList.toggle('on', x === b)); $('#frMain').classList.toggle('hide', b.dataset.k === 'clubs'); $('#clubsBox').classList.toggle('hide', b.dataset.k !== 'clubs'); if (b.dataset.k === 'clubs') openClub(); });
 function sandboxBegin() {
   const S = G.sandbox; document.body.classList.add('watching');
   for (const u of units.slice()) removeUnit(u);
@@ -3987,66 +3976,67 @@ function openMissions() {
 }
 
 const shieldHtml = (sh, px = 48) => shieldSvg(sh, px);
+/* ---------- APARTADO SOCIAL: plaza (con la fuente) → amigos o clan. El dibujo en movimiento y los personajes que pasean están en js/plaza.js ---------- */
+const SOC = { v: '', t: 0 };
+const masUsados = () => { const L = TYPES.filter(owns).sort((a, b) => (PROG.plays[b] || 0) - (PROG.plays[a] || 0)), j = L.filter(t => PROG.plays[t]); return (j.length >= 3 ? j : L).slice(0, 10); };   // los 10 que más usas (si has jugado con menos, los que haya)
+const socPon = (sitio, gente) => { const F = () => { if (G.screen !== 'friends' || SOC.v !== sitio) return; const A = window.__plaza.monta($('#socV'), sitio, gente); A.talla = socSitios; if (A.w) socSitios(A); }; if (window.__plaza) F(); else addEventListener('plaza-lista', F, { once: true }); };
+function socSitios(A) { $('#socV').querySelectorAll('[data-b]').forEach(b => { const [x0, y0, x1, y1] = b.dataset.b.split(',').map(Number); b.style.cssText = `left:${(x0 - A.ox) * A.esc}px;top:${(y0 - A.oy) * A.esc}px;width:${(x1 - x0) * A.esc}px;height:${(y1 - y0) * A.esc}px;font-size:${A.esc * 34}px`; }); }
+function socFin() { if (!SOC.v) return; if (window.__guerra && window.__guerra.cierra) window.__guerra.cierra(); SOC.v = ''; clearInterval(SOC.t); if (window.__plaza) window.__plaza.quita(); $('#clPanel').classList.add('hide'); }
+function socVe(v) {
+  clearInterval(SOC.t); SOC.v = v; const p = $('#friends'); p.dataset.v = v; $('#nav').classList.toggle('hide', v !== 'plaza'); $('#clPanel').classList.add('hide'); $('#frAdd').classList.add('hide'); if (window.__plaza) window.__plaza.quita();
+  const V = $('#socV'); V.style.backgroundImage = v === 'amigos' ? '' : `url(assets/social/${v}.webp)`; V.style.backgroundPosition = v === 'clan' ? '84% 50%' : '50% 50%';
+  if (v === 'plaza') {
+    V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
+    $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
+    socPon('plaza', masUsados().map(t => ({ t, tex: activeSkinTex(t) })));
+  } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
+  else {
+    V.innerHTML = `<button data-b="315,245,550,525" class="soczona" id="socEst" aria-label="Estandarte del clan"><span id="socEsc"></span></button><button data-b="640,405,908,670" class="soczona" id="socTab" aria-label="Tablón del clan"><i class="socp o">Miembros</i></button><button data-b="440,690,900,1010" class="soczona" id="socMesa" aria-label="Guerra de clanes"><i class="socp o">Guerra de clanes</i></button>`;
+    const panel = q => () => { sfx.click(); if (PROG.account && !PROG.clubName) q = 'info'; $('#clPanel').classList.remove('hide'); $('#clPT').textContent = !PROG.clubName ? 'Clan' : q === 'info' ? 'Estandarte' : 'Tablón'; openClub(q); };
+    $('#socEst').onclick = panel('info'); $('#socTab').onclick = panel('gente');
+    $('#socMesa').onclick = () => { if (!PROG.clubName) { sfx.no(); lobbyWarn('Primero necesitas un clan'); return panel('info')(); } sfx.click(); initAudio(); window.__guerra.abre(); };
+    socClan(PROG.clubName ? { name: PROG.clubName, shield: PROG.clubShield } : null);
+    if (!PROG.clubName) { socPon('clan', []); if (!TUT.on) panel('info')(); return; }
+    let firma = ''; const yo = () => ({ n: PROG.name, fav: autoFav() || TYPES.find(owns), sk: '' });
+    const gente = async () => { let L = []; try { L = (await api('clubOn')).list; } catch (e) { } if (SOC.v !== 'clan') return; L = [yo(), ...L.filter(x => !same2(x.n, PROG.name))].slice(0, 10); const f = L.map(x => x.n + x.fav + x.sk).sort().join(); if (f === firma) return; firma = f;
+      socPon('clan', L.map((x, i) => { const t = CHARS[x.fav] ? x.fav : TYPES[(x.n.length * 7 + i) % TYPES.length]; return { t, n: x.n, tex: i ? (skinOf(t, x.sk) || {}).tex || null : activeSkinTex(t) }; })); };
+    gente(); SOC.t = setInterval(() => { if (!document.hidden && !$('#friends').classList.contains('hide')) gente(); }, 30000); clubBossPrize();
+  }
+}
+function socClan(c) { const e = $('#socEsc'); if (e) e.innerHTML = c ? shieldSvg(c.shield, 100) : '<i class="socp o">Crear o unirse</i>'; }
+function socAvisos() { const b = $('#socAmi'); if (b) { b.classList.toggle('badge', FR.requests.length > 0); b.dataset.n = FR.requests.length; } const c = $('#socClan'), n = (FR.clubInv || []).length; if (c) { c.classList.toggle('badge', !PROG.clubName && n > 0); c.dataset.n = n; } }
+function socAmigos() {   // el marco de piedra se adapta al alto del móvil: arriba y abajo no se deforman, los pilares se repiten
+  if (SOC.v !== 'amigos') return; const w = $('#friends').clientWidth, h = $('#friends').clientHeight, k = Math.min(w / 566, h / 890), M = h / k - 887, n = Math.max(1, Math.round(M / 180)), F = $('#frScr'); F.style.setProperty('--k', k + 'px'); F.style.setProperty('--m', Math.max(0, M) / n * k + 'px');
+}
+addEventListener('resize', socAmigos);
+$('#socBack').onclick = () => { sfx.click(); socVe('plaza'); }; $('#clPX').onclick = () => { sfx.click(); $('#clPanel').classList.add('hide'); }; $('#clPanel').onclick = e => { if (e.target.id === 'clPanel') $('#clPanel').classList.add('hide'); };
+$('#frAddBtn').onclick = () => { sfx.click(); $('#frAdd').classList.remove('hide'); }; $('#frAddX').onclick = () => { sfx.click(); $('#frAdd').classList.add('hide'); }; $('#frAdd').onclick = e => { if (e.target.id === 'frAdd') $('#frAdd').classList.add('hide'); };
+$('#socV').addEventListener('click', e => { const A = window.__plaza && window.__plaza.act; if (!A || e.target.closest('button')) return; const r = $('#socV').getBoundingClientRect(); if (A.toca(e.clientX - r.left, e.clientY - r.top)) sfx.click(); });
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
-const rankHtml = r => `<span class="clrank"><img src="assets/jefe_club.webp" alt="">Nivel de jefe ${(r && r.lv) || 100} · ${(r && r.n) || 0}/5</span>`;
-const clubDay = () => dayNum();
-const clubBossTypes = () => { const R = seeded('clubboss' + (PROG.clubName || '').toLowerCase() + clubDay()), l = TYPES.filter(t => CHARS[t].cost > 0); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };   // al azar, distinto en cada club
 const escH = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+// (el jefe diario del club se quitó el 25-12-2026: ahora hay guerra de clanes; solo se cobran los premios que quedaran)
 const CLUB_PRIZES = [null, { box: null, txt: 'un sobre' }, { coins: 50, txt: '50 monedas' }, { box: null, txt: 'un sobre' }, { coins: 50, txt: '50 monedas' }, { box: 'min:azul', txt: 'un sobre mínimo azul' }];   // por cada quinto del jefe del club
 let claiming = false;
-async function clubBossPrize() {   // botón «Reclamar recompensa»: cobra los premios de los jefes que ha derrotado tu club, aunque tú no hayas peleado
+async function clubBossPrize() {
   if (claiming) return; claiming = true;
   try {
     const got = ((await api('clubBossClaim')).steps || []).map(n => CLUB_PRIZES[n]).filter(Boolean);
     for (const P of got) { if (P.coins) PROG.coins += P.coins; else { PROG.packs = (PROG.packs || 0) + 1; if (P.box) PROG.packQ = [...(PROG.packQ || []), P.box]; } }
-    if (got.length) { saveProg(); renderWallet(); precargarSobre(); sfx.merge(); lobbyWarn(`¡Jefe del club derrotado!<small>Has ganado ${got.map(P => P.txt).join(' y ')}${got.some(P => !P.coins) ? ' (se abre en el inicio)' : ''}</small>`); }
+    if (got.length) { saveProg(); renderWallet(); precargarSobre(); sfx.merge(); lobbyWarn(`¡Jefe del clan derrotado!<small>Has ganado ${got.map(P => P.txt).join(' y ')}${got.some(P => !P.coins) ? ' (se abre en el inicio)' : ''}</small>`); }
   } catch (e) { } finally { claiming = false; }
 }
-async function clubBossPane(box) {
-  if (!box) return; box.innerHTML = '<p class="note snote">Cargando…</p>';
-  let B; try { B = (await api('clubBoss', { day: clubDay(), types: clubBossTypes() })).boss; } catch (e) { box.innerHTML = `<p class="note snote">${escH(e.message)}</p>`; return; }
-  const d = CHARS[B.type] ? B.type : clubBossTypes()[0], left = B.hp == null ? 100 : Math.ceil(100 * B.hp / B.maxHp), dead = B.hp === 0;
-  box.innerHTML = `<div class="bossrow"><img src="${src(d, 'pose')}" alt=""><div><b class="o">${CHARS[d].name}</b><small>Nivel ${B.lv} · un intento al día · solo uno pelea a la vez</small></div></div>
-    ${B.prize ? '<button class="btn gold" id="cbPrize">🎁 Reclamar recompensa</button>' : ''}
-    <p class="note snote">${rankHtml(B.rank)} ${iTip('Matad 5 jefes distintos a este nivel y el siguiente tendrá 100 niveles más.<br><br>Si alguien del club lo mata, <b>todos</b> podéis reclamar la recompensa, aunque no hayáis peleado: 1.º sobre · 2.º 50 monedas · 3.º sobre · 4.º 50 monedas · 5.º (subís de nivel) sobre mínimo azul.')}</p>
-    <div class="clbar"><i style="width:${left}%"></i><b class="o">${dead ? '¡Derrotado!' : left + '% de vida'}</b></div>
-    <button class="btn ${dead || B.used || B.busy ? 'gray' : 'green'}" id="cbGo" ${dead || B.used || B.busy ? 'disabled' : ''}>${dead ? '¡Derrotado!' : B.used ? 'Ya has jugado hoy' : B.busy ? escH(B.busy) + ' está peleando…' : '⚔️ Atacar'}</button>`
-    + B.list.map(x => `<div class="frrow"><b class="o">${escH(x.name)}</b><span class="o">${B.maxHp ? (100 * x.dmg / B.maxHp).toFixed(1) : 0}%</span></div>`).join('');
-  { const b = box.querySelector('#cbPrize'); if (b) b.onclick = async () => { sfx.click(); b.disabled = true; await clubBossPrize(); const tb = document.querySelector('#clTabs [data-tab="boss"]'); if (tb) tb.classList.remove('badge'); clubBossPane(box); }; }
-  box.querySelector('#cbGo').onclick = async () => {
-    if (!deckFull(PROG.decks[PROG.deck])) { sfx.no(); return lobbyWarn('Tu mazo tiene que tener 6 personajes'); }
-    sfx.click(); initAudio();
-    let S; try { S = (await api('clubBossStart', { day: clubDay(), types: [d] })).boss; } catch (e) { sfx.no(); lobbyWarn(escH(e.message)); return clubBossPane(box); }
-    storyFight({ club: true, boss: S.type, lv: S.lv, elixir: BOSS_ELIXIR, deck: PROG.decks[PROG.deck].filter(owns), name: CHARS[S.type].name, day: S.day, hp: S.hp });
-  };
-}
-async function clubBossEnd(boss, sp) {
-  const start = sp.start || boss.maxHp, low = Math.max(0, Math.min(boss.hp, boss.low ?? boss.hp)), dmg = Math.round(start - low), pct = (100 * dmg / boss.maxHp).toFixed(1);
-  G.state = 'end'; closeInfo(); sfx[dmg > 0 ? 'win' : 'lose']();
-  $('#endTitle').textContent = `${pct}% DE DAÑO`; $('#endTitle').style.color = '#ffb86a'; $('#endScore').textContent = 'Jefe del club'; $('#end').classList.remove('hide');
-  $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = '<span>Guardando…</span>'; $('#again').classList.add('hide'); $('#endRep').classList.add('hide');
-  missionEvent('boss', 1);
-  for (let i = 0; i < 4; i++) {
-    try {
-      const B = (await api('clubBossHit', { day: sp.day, dmg, maxHp: boss.maxHp })).boss;
-      $('#endPack').innerHTML = `<span>${B.hp === 0 ? '¡Jefe del club derrotado!' : 'Daño guardado'}<small>Le queda un ${Math.ceil(100 * B.hp / B.maxHp)}% de vida</small></span>`;
-      if (B.prize) { const b = document.createElement('button'); b.className = 'btn gold'; b.textContent = '🎁 Reclamar recompensa'; b.onclick = async () => { b.disabled = true; await clubBossPrize(); b.remove(); }; $('#endPack').appendChild(b); }
-      return;
-    } catch (e) { $('#endPack').innerHTML = `<span>No se pudo guardar<small>${escH(e.message)}</small></span>`; await new Promise(r => setTimeout(r, 2500)); }
-  }
-}
-async function openClub() {
-  const el = $('#clubsBox'); el.classList.add('clubbox');
-  if (!PROG.account) { el.innerHTML = '<p class="note snote">Primero elige tu nombre: los clubs necesitan cuenta.</p>'; return; }
+async function openClub(parte = 'info') {   // parte: 'info' = estandarte (escudo, copas, ajustes del líder) · 'gente' = tablón (miembros y chat). Sin clan: crear o unirse
+  const el = $('#clubsBox'); el.classList.add('clubbox'); const info0 = parte === 'info';
+  if (!PROG.account) { el.innerHTML = '<p class="note snote">Primero elige tu nombre: los clanes necesitan cuenta.</p>'; return; }
   const esc = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
   let clTab = 'mem';   // pestaña abierta: miembros o chat
   const shell = body => { el.innerHTML = `${body}<p class="note snote clmsg" id="clStatus"></p>`; };
   const msg = (t, bad) => { const m = el.querySelector('#clStatus'); if (m) { m.textContent = t; m.style.color = bad ? '#ff8a8a' : ''; } };
   const act = async (op, data, ok) => { try { const j = await api(op, data); if (ok) lobbyWarn(ok); await draw(); return j; } catch (e) { msg(e.message, true); sfx.no(); } };
-  const clubRow = (x, join) => `<div class="frrow clrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small><img class="cupi" src="assets/copa.webp" alt="">${x.total.toLocaleString('es')} · ${x.count} miembros</small>${rankHtml(x.rank)}</b>${join ? `<span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button></span>` : ''}</div>`;
+  const clubRow = (x, join) => `<div class="frrow clrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small><img class="cupi" src="assets/copa.webp" alt="">${x.total.toLocaleString('es')} · ${x.count} miembros</small></b>${join ? `<span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button></span>` : ''}</div>`;
   const moreClubs = () => {   // estando en un club: ver los demás
-    shell(`<button class="btn gray" id="clBack">⬅ Volver a mi club</button><div class="mishead"><h3 class="o">Clubes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar club"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
-    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); if (box.isConnected) box.innerHTML = j.list.length ? j.list.map(x => clubRow(x, false)).join('') : '<p class="note snote">No se ha encontrado ningún club</p>'; } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
+    shell(`<button class="btn gray" id="clBack">⬅ Volver a mi clan</button><div class="mishead"><h3 class="o">Clanes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar clan"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
+    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); if (box.isConnected) box.innerHTML = j.list.length ? j.list.map(x => clubRow(x, false)).join('') : '<p class="note snote">No se ha encontrado ningún clan</p>'; } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clBack').onclick = () => { sfx.click(); draw(openClub.last); draw(); }; el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
   const chatHtml = c => (c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">⚔️ Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">🗑️</button>` : ''}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>';
@@ -4054,24 +4044,23 @@ async function openClub() {
     if (!cached && !el.querySelector('.clhead')) shell('<p class="note snote">Cargando…</p>');
     let me, info = cached;
     if (!cached) try { [me, info] = await Promise.all([api('me').then(j => j.me), api('clubInfo')]); FR = { ...FR, ...me }; openClub.last = info; } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
-    const c = info.club; PROG.clubName = c ? c.name : ''; PROG.clubShield = c ? c.shield : null; saveProg(); syncProfile();
-    if (c && !cached) api('clubBoss', { day: clubDay(), types: clubBossTypes() }).then(j => { const b = el.querySelector('#clTabs [data-tab="boss"]'); if (b) b.classList.toggle('badge', !!j.boss.prize); }).catch(() => { });   // aviso en la pestaña si hay recompensa sin reclamar
+    const c = info.club; PROG.clubName = c ? c.name : ''; PROG.clubShield = c ? c.shield : null; saveProg(); syncProfile(); socClan(c);
     if (c) {
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
       const isCo = m => !!c.co && m.name.toLowerCase() === c.co.toLowerCase();
       const inv = (FR.friends || []).filter(n => !c.members.some(m => m.name.toLowerCase() === n.toLowerCase()));
-      shell(`<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? '🔓 Abierto' : '🔒 Por invitación'}</small>${rankHtml(c.rank)}${mine ? '<button class="btn gold" id="clShBtn">🎨 Personalizar escudo</button><button class="btn gold" id="clNmBtn">✏️ Personalizar nombre</button>' : ''}</div>
+      shell(info0 ? `<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? '🔓 Abierto' : '🔒 Por invitación'}</small>${mine ? '<button class="btn gold" id="clShBtn">🎨 Personalizar escudo</button><button class="btn gold" id="clNmBtn">✏️ Personalizar nombre</button>' : ''}</div>
         ${mine ? `<div class="clnew hide" id="clNm"><input id="clNmIn" maxlength="10" value="${esc(c.name)}" autocomplete="off"><button class="btn green" id="clNmSave">Guardar</button></div><div class="clshield hide" id="clSh"></div>` : ''}`
-        + (mine ? `<div class="mishead"><h3 class="o">Entrada al club ${iTip(c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.')}</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">🔓 Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">🔒 Por invitación</button></div>` : '')
-        + ((c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
-        + `<div class="clopts cltabs" id="clTabs"><button data-tab="mem" class="${clTab === 'mem' ? 'on' : ''}">👥 Miembros</button><button data-tab="chat" class="${clTab === 'chat' ? 'on' : ''}">💬 Chat</button><button data-tab="boss" class="${clTab === 'boss' ? 'on' : ''}">👹 Jefe del día</button></div>`
-        + `<div id="clPaneBoss" class="${clTab === 'boss' ? '' : 'hide'}"></div>`
+        + (mine ? `<div class="mishead"><h3 class="o">Entrada al clan ${iTip(c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.')}</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">🔓 Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">🔒 Por invitación</button></div>` : '')
+        + `<button class="btn blue" id="clMore" style="margin-top:12px">🔎 Mirar más clanes</button><button class="btn red" id="clLeave" style="margin-top:8px">Salir del clan</button>`
+        : ((c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
+        + `<div class="clopts cltabs" id="clTabs"><button data-tab="mem" class="${clTab === 'mem' ? 'on' : ''}">👥 Miembros</button><button data-tab="chat" class="${clTab === 'chat' ? 'on' : ''}">💬 Mensajes</button></div>`
         + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${chatHtml(c)}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">⚔️ Invitar a un amistoso</button></div>`
-        + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros${mine ? ' ' + iTip('Puedes elegir a <b>un</b> co-líder: puede aceptar solicitudes, pero no echar a nadie. Si te vas del club, pasa a ser el líder. Si no hay co-líder, lo será quien más tiempo lleve en el club.') : ''}</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : isCo(m) ? '⭐ ' : ''}${esc(m.name)}${isCo(m) ? ' <small class="clco">Co-líder</small>' : ''}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">👤 Perfil</button>${isFr ? '' : (FR.sent || []).some(f => same2(f, m.name)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-add="${esc(m.name)}">➕ Amigo</button>`}</span>`}${mine && !isMe ? `<span class="clmact"><button class="btn ${isCo(m) ? 'gray' : 'gold'}" data-co="${esc(m.name)}" data-on="${isCo(m) ? '' : 1}">${isCo(m) ? 'Quitar co-líder' : '⭐ Hacer co-líder'}</button><button class="btn red" data-kick="${esc(m.name)}">Echar</button></span>` : ''}</div>`; }).join('') +
-        `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span>${(FR.clubSent || []).some(f => same2(f, n)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-inv="${esc(n)}">Invitar</button>`}</span></div>`).join('') : '<p class="note snote">No tienes amigos sin club para invitar.</p>') +
-        `<button class="btn red" id="clLeave" style="margin-top:12px">Salir del club</button><button class="btn blue" id="clMore" style="margin-top:8px">🔎 Mirar más clubs</button></div>`);
-      el.querySelector('#clMore').onclick = () => { sfx.click(); moreClubs(); };
-      { const ch = el.querySelector('#clChat'), pane = t => { clTab = t; el.querySelectorAll('#clTabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); el.querySelector('#clPaneChat').classList.toggle('hide', t !== 'chat'); el.querySelector('#clPaneMem').classList.toggle('hide', t !== 'mem'); el.querySelector('#clPaneBoss').classList.toggle('hide', t !== 'boss'); if (t === 'boss') clubBossPane(el.querySelector('#clPaneBoss')); if (t === 'chat' && ch) ch.scrollTop = ch.scrollHeight; };
+        + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros${mine ? ' ' + iTip('Puedes elegir a <b>un</b> co-líder: puede aceptar solicitudes, pero no echar a nadie. Si te vas del clan, pasa a ser el líder. Si no hay co-líder, lo será quien más tiempo lleve en el clan.') : ''}</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : isCo(m) ? '⭐ ' : ''}${esc(m.name)}${isCo(m) ? ' <small class="clco">Co-líder</small>' : ''}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">👤 Perfil</button>${isFr ? '' : (FR.sent || []).some(f => same2(f, m.name)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-add="${esc(m.name)}">➕ Amigo</button>`}</span>`}${mine && !isMe ? `<span class="clmact"><button class="btn ${isCo(m) ? 'gray' : 'gold'}" data-co="${esc(m.name)}" data-on="${isCo(m) ? '' : 1}">${isCo(m) ? 'Quitar co-líder' : '⭐ Hacer co-líder'}</button><button class="btn red" data-kick="${esc(m.name)}">Echar</button></span>` : ''}</div>`; }).join('') +
+        `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span>${(FR.clubSent || []).some(f => same2(f, n)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-inv="${esc(n)}">Invitar</button>`}</span></div>`).join('') : '<p class="note snote">No tienes amigos sin clan para invitar.</p>') +
+        '</div>');
+      if (info0) el.querySelector('#clMore').onclick = () => { sfx.click(); moreClubs(); };
+      else { const ch = el.querySelector('#clChat'), pane = t => { clTab = t; el.querySelectorAll('#clTabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); el.querySelector('#clPaneChat').classList.toggle('hide', t !== 'chat'); el.querySelector('#clPaneMem').classList.toggle('hide', t !== 'mem'); if (t === 'chat' && ch) ch.scrollTop = ch.scrollHeight; };
         el.querySelectorAll('#clTabs button').forEach(b => b.onclick = () => { sfx.click(); pane(b.dataset.tab); }); pane(clTab);
         const send = () => { const t = el.querySelector('#clMsg').value.trim(); if (t) { sfx.click(); act('clubChat', { text: t }); } }; el.querySelector('#clSend').onclick = send; el.querySelector('#clMsg').onkeydown = e => { if (e.key === 'Enter') send(); };
         const chatOn = () => {
@@ -4086,15 +4075,15 @@ async function openClub() {
         el.querySelector('#clBattle').onclick = async () => {   // crea una sala de amistoso y manda el código al chat: el primero que pulse «Unirme» juega contra ti
           if (!deckFull(PROG.decks[PROG.deck])) { sfx.no(); return msg('Tu mazo tiene que tener 6 personajes', true); }
           sfx.click(); setMode('amistoso'); openModes('amistoso'); const code = await friendlyCreate(); if (!code) return;
-          CINV = code; try { await api('clubChat', { text: '⚔️ ¡Quién se atreve a un amistoso!', inv: code }); if (CINV !== code) { CINV = code; clubInvSet(-1); return; } } catch (e) { CINV = null; return modesMsg('No se pudo mandar al chat del club: ' + escH(e.message), true); }   // si has cancelado mientras se mandaba, se borra
-          $('#mdRoom p').textContent = 'Invitación enviada al chat del club. Esperando a que alguien se una… Si entras en otra partida o sales del juego, se quita.';
+          CINV = code; try { await api('clubChat', { text: '⚔️ ¡Quién se atreve a un amistoso!', inv: code }); if (CINV !== code) { CINV = code; clubInvSet(-1); return; } } catch (e) { CINV = null; return modesMsg('No se pudo mandar al chat del clan: ' + escH(e.message), true); }   // si has cancelado mientras se mandaba, se borra
+          $('#mdRoom p').textContent = 'Invitación enviada al chat del clan. Esperando a que alguien se una… Si entras en otra partida o sales del juego, se quita.';
         };
         el.querySelectorAll('[data-see]').forEach(b => b.onclick = async () => { sfx.click(); try { const j = await api('profile', { of: b.dataset.see }); openProfile(j.user); } catch (e) { msg(e.message, true); sfx.no(); } });
         el.querySelectorAll('[data-add]').forEach(b => b.onclick = async () => { sfx.click(); try { const j = await api('invite', { to: b.dataset.add }); FR = { ...FR, ...j.me }; msg(j.msg || 'Solicitud enviada a ' + b.dataset.add); b.disabled = true; b.textContent = '✓ Enviada'; } catch (e) { msg(e.message, true); sfx.no(); } }); }
       el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { sfx.click(); act('clubOpen', { open: b.dataset.open === '1' }); });
       el.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { sfx.click(); act('clubReq', { who: b.dataset.acc, accept: true }, '¡Aceptado!'); });
       el.querySelectorAll('[data-rej]').forEach(b => b.onclick = () => { sfx.click(); act('clubReq', { who: b.dataset.rej, accept: false }); });
-      if (mine) {   // editor del escudo (solo el creador): todas las formas y dibujos a la vista + 3 colores; se guarda con «Guardar»
+      if (mine && info0) {   // editor del escudo (solo el creador): todas las formas y dibujos a la vista + 3 colores; se guarda con «Guardar»
         const box = el.querySelector('#clSh'), E = cleanSh(c.shield), CL = [['fc', 'Color del marco'], ['pc', 'Color principal'], ['sc', 'Color secundario']];
         el.querySelector('#clShBtn').onclick = () => { sfx.click(); box.classList.toggle('hide'); };
         el.querySelector('#clNmBtn').onclick = () => { sfx.click(); el.querySelector('#clNm').classList.toggle('hide'); };
@@ -4112,21 +4101,21 @@ async function openClub() {
         };
         ed();
       }
-      el.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvite', { friend: b.dataset.inv }, 'Invitación enviada<small>' + esc(b.dataset.inv) + ' la verá en su menú Club</small>'); });
-      el.querySelector('#clLeave').onclick = () => { if (confirm(tr('¿Salir del club?') + (mine && c.next ? '\n' + tr('El nuevo líder será') + ' ' + c.next : ''))) act('clubLeave', {}); };
+      el.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvite', { friend: b.dataset.inv }, 'Invitación enviada<small>' + esc(b.dataset.inv) + ' la verá en su menú Clan</small>'); });
+      if (info0) el.querySelector('#clLeave').onclick = () => { if (confirm(tr('¿Salir del clan?') + (mine && c.next ? '\n' + tr('El nuevo líder será') + ' ' + c.next : ''))) act('clubLeave', {}); };
       el.querySelectorAll('[data-co]').forEach(b => b.onclick = () => { sfx.click(); const n = b.dataset.co, on = !!b.dataset.on; if (on && c.co && !confirm(tr('Solo puede haber un co-líder. ¿Cambiar?') + '\n' + c.co + ' → ' + n)) return; act('clubCo', { who: on ? n : '' }, on ? esc(n) + '<small>Ahora es co-líder</small>' : 'Co-líder quitado'); });
-      el.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => { sfx.click(); const n = b.dataset.kick; if (confirm(tr('¿Echar del club a este jugador?') + '\n' + n)) act('clubKick', { who: n }, esc(n) + '<small>Ya no está en el club</small>'); });
+      el.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => { sfx.click(); const n = b.dataset.kick; if (confirm(tr('¿Echar del clan a este jugador?') + '\n' + n)) act('clubKick', { who: n }, esc(n) + '<small>Ya no está en el clan</small>'); });
       return;
     }
     const invs = FR.clubInv || [];
-    shell(`<div class="mishead"><h3 class="o">Crear un club (gratis)</h3></div><div class="clnew"><input id="clName" maxlength="10" placeholder="Nombre (máx. 10 letras)" autocomplete="off"><button class="btn green" id="clMake">Crear</button></div><div class="clopts clopen" id="clOpenNew"><button data-o="1" class="on">🔓 Abierto</button><button data-o="0">🔒 Por invitación</button></div>` +
+    shell(`<div class="mishead"><h3 class="o">Crear un clan (gratis)</h3></div><div class="clnew"><input id="clName" maxlength="10" placeholder="Nombre (máx. 10 letras)" autocomplete="off"><button class="btn green" id="clMake">Crear</button></div><div class="clopts clopen" id="clOpenNew"><button data-o="1" class="on">🔓 Abierto</button><button data-o="0">🔒 Por invitación</button></div>` +
       (invs.length ? `<div class="mishead"><h3 class="o">Invitaciones</h3></div>` + invs.map(i => `<div class="frrow"><b class="o">${esc(i.club)} <small>de ${esc(i.from)}</small></b><span><button class="btn green" data-yes="${esc(i.club)}">Unirme</button><button class="btn red" data-no="${esc(i.club)}">✕</button></span></div>`).join('') : '') +
-      `<div class="mishead"><h3 class="o">Clubes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar club"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
+      `<div class="mishead"><h3 class="o">Clanes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar clan"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
     el.querySelectorAll('#clOpenNew button').forEach(b => b.onclick = () => { sfx.click(); el.querySelectorAll('#clOpenNew button').forEach(x => x.classList.toggle('on', x === b)); });
-    el.querySelector('#clMake').onclick = () => { sfx.click(); act('clubCreate', { club: el.querySelector('#clName').value, open: el.querySelector('#clOpenNew .on').dataset.o === '1' }, '¡Club creado!'); };
+    el.querySelector('#clMake').onclick = () => { sfx.click(); act('clubCreate', { club: el.querySelector('#clName').value, open: el.querySelector('#clOpenNew .on').dataset.o === '1' }, '¡Clan creado!'); };
     el.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => { sfx.click(); act('clubJoin', { club: b.dataset.yes }).then(j => { if (j) lobbyWarn(j.pending ? 'Solicitud enviada<small>El líder o el co-líder tienen que aceptarla</small>' : '¡Te has unido!'); }); });
     el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { sfx.click(); act('clubInvNo', { club: b.dataset.no }); });
-    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map(x => clubRow(x, true)).join('') : '<p class="note snote">No hay clubes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = async () => { sfx.click(); const j = await act('clubJoin', { club: b.dataset.join }); if (j) lobbyWarn(j.pending ? 'Solicitud enviada<small>El líder o el co-líder tienen que aceptarla</small>' : '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
+    const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); box.innerHTML = j.list.length ? j.list.map(x => clubRow(x, true)).join('') : '<p class="note snote">No hay clanes todavía. ¡Crea el primero!</p>'; box.querySelectorAll('[data-join]').forEach(b => b.onclick = async () => { sfx.click(); const j = await act('clubJoin', { club: b.dataset.join }); if (j) lobbyWarn(j.pending ? 'Solicitud enviada<small>El líder o el co-líder tienen que aceptarla</small>' : '¡Te has unido!'); }); } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
   if (openClub.last && openClub.last.club) draw(openClub.last);   // lo último visto, al momento; se actualiza solo
@@ -4158,30 +4147,12 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n7', title: '¡Novedades en GREVOS!', items: [
-  ['🟦', 'Modos en cuadrados', 'Cada modo enseña su información: fases del torneo, daño al jefe, tu liga…'],
-  ['🗺️', 'Creación de mapas', 'Monta tu equipo y el del bot y mira quién gana.'],
-  ['🕘', 'Historial y estadísticas', 'El botón ☰ del inicio guarda tus últimas partidas y las estadísticas globales. En tu perfil, tus estadísticas.'],
-  ['🎲', 'Amistoso con reglas', 'Elige reglas al crear la sala (cuerpo a cuerpo, francotiradores, súper cargada, gigantes).'],
-  ['🛡️', 'Clubs', 'Pestaña Clubs dentro de Amigos: crea un club gratis, únete a uno o invita a tus amigos. Las copas del club son la suma de las de sus miembros.'],
-  ['📖', 'Modo historia', 'Lleva a los 3 personajes de un trío a nivel 8 y desbloqueas su historia (ahora en mantenimiento). '],
-  ['🏆', 'Ligas', 'Gana trofeos y sube de Bronce a Leyenda. Cada mes, premio según tu liga (¡con marcos exclusivos!).'],
-  ['🎟️', 'Pase de temporada', '35 niveles con premios. Ganas XP jugando y con las misiones.'],
-  ['🖼️', 'Marcos especiales', 'Marcos animados que valen con cualquier foto: en la tienda de fragmentos, las ligas y el pase.'],
-  ['📧', 'Guarda tu partida', 'Vincula tu correo en Ajustes → Cuenta y juega desde cualquier dispositivo.'],
-  ['🃏', 'Draft', 'Entrada de 200 monedas: elige 6 cartas entre 3 al azar y gana hasta 10 partidas. Más victorias, más probabilidad de mejor sobre (rival de tu mismo nivel).'],
-  ['🏆', 'Clasificatoria', 'Juega en directo contra otros jugadores para ganar trofeos y subir de liga. Los bots ya no dan trofeos.'],
-  ['🎬', 'Repeticiones', 'Vuelve a ver tu última partida o envíasela a un amigo con un enlace.'],
-  ['👁', 'Ver partidas de amigos', 'Si un amigo está jugando, en Amigos sale «Ver partida» para verla en directo.'],
-  ['🔔', 'Avisos', 'Actívalos en Ajustes → Partida: te avisamos del jefe nuevo y de las misiones.'],
-  ['👹', 'Jefe del día', 'Un personaje gigante a nivel 300, distinto cada día y al azar (no se repite hasta que salgan todos). Intentos ilimitados, con 50 de elíxir y personajes repetidos.'],
-  ['📜', 'Misiones', '3 diarias (50 monedas) y 3 semanales (una caja cada una). Botón debajo de tu foto.'],
-  ['💬', 'Emojis y frases', 'Botón 😀 abajo, junto al elíxir.'],
-  ['💎', 'Tienda de fragmentos', 'Las cartas de personajes a nivel 10 se convierten en fragmentos para lobbies y marcos especiales.'],
-  ['🏅', 'Ranking', 'Torneo de hoy y jefe del día contra tus amigos, en la pestaña Amigos.'],
-  ['🎵', 'Música', 'Cada escenario tiene su música. Ajústala en Ajustes → Sonido.'],
-  ['🎨', 'Modo daltónico', 'En Ajustes → Partida: colores más distinguibles (azul / naranja con rayas, curación en celeste, derrota en violeta).'],
-  ['🎬', 'Vídeo de cada personaje', 'En el Bestiario, abajo del todo en la ficha de cada personaje.'],
+const NEWS = { v: 'n8', title: '¡Novedades en GREVOS!', items: [
+  ['⛲', 'La plaza', 'El botón de amigos ahora abre una plaza por la que pasean los personajes que más usas. Desde ahí entras en Amigos y en Clan.'],
+  ['🛡️', 'El salón del clan', 'El estandarte (escudo, copas y ajustes), el tablón (miembros y mensajes) y la mesa de guerra. Verás pasear a los favoritos de quien esté conectado.'],
+  ['⚔️', 'Guerra de clanes', 'Cada semana, 4 clanes luchan por conquistar un mapa. Tienes 3 intentos al día.'],
+  ['💎', 'Maestrías de diamante', 'Ahora también cuentan en el torneo diario.'],
+  ['🎪', 'Historia de El Gran Circo', 'Descubre cómo se conocieron Barwinn, Clomny y Dirk.'],
 ] };
 function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v)) return; PROG.news = NEWS.v; saveProg();
@@ -4259,7 +4230,7 @@ function storyFight(spec) {
 }
 function storyRetry() { const sp = G.story; if (sp) { stopMatch(); storyFight(sp); } }
 function storyEnd(w) {
-  const sp = G.story; G.state = 'end'; closeInfo(); sfx[w === 'p' ? 'win' : 'lose']();
+  const sp = G.story; G.state = 'end'; closeInfo(); if (sp.guerra) return window.__guerra.fin(w, sp); sfx[w === 'p' ? 'win' : 'lose']();
   if (w === 'p') {
     stopMatch(); show('home'); if (window.__story) window.__story.won(sp); return;
   }
@@ -4373,7 +4344,7 @@ function mecIntro() {   // cartel del principio: qué protege al jefe
   el.querySelector('.btn').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 function bossEnd(boss) {
-  if (G.story && G.story.club) return clubBossEnd(boss, G.story);
+  if (G.story && G.story.club) return window.__guerra.finJefe(boss, G.story);
   if (G.story) return storyEnd(boss && boss.hp <= 0 ? 'p' : 'e');
   const pct = boss ? clamp(Math.floor((1 - Math.max(0, Math.min(boss.hp, boss.low ?? boss.hp)) / boss.maxHp) * 100), 0, 100) : 0, B = bossWeek(), ti = bossTierOf(pct);
   B.tries++; B.best = Math.max(B.best, pct); if (B.dk !== dayKey()) { B.dk = dayKey(); B.today = 0; } B.today = Math.max(B.today, pct);
@@ -8476,13 +8447,14 @@ function startRound() {
   if (G.story && G.story.waves) storyWave();
   if (PUZ()) puzRound();
   if (G.story && G.story.gang) storyGang();
+  if (G.story && G.story.foes) { G.elixir.p = G.story.elixir; if (!team('e').length) { for (const f of G.story.foes) { const tl = autoTile('e', f.t); if (tl) createUnit(f.t, 'e', tl.c, tl.r, f.s, { cardLv: f.l, tex: null }); } aiArrange([]); for (const u of team('e')) { u.hidPlan = false; u.rig.root.visible = true; } } }   // guerra de clanes: los 6 rivales de la casilla, a la vista
   if (G.story && G.story.solo && G.round === 1) G.elixir.p = 10;   // niveles de un solo personaje: empiezas con 10 de elíxir
   if (G.boss) { G.elixir.p = bossE(); if (!team('e').length) { const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); b.hp = b.maxHp; mecPlace(b); } mecIntro(); }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
-  Object.assign(G, { shop: PUZ() ? puzShop() : drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss || PUZ() ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
-  banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : 'Ronda ' + G.round); sfx.round();
+  Object.assign(G, { shop: PUZ() ? puzShop() : drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss || PUZ() || G.story && G.story.foes ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
+  banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : G.story && G.story.guerra ? '¡A por la casilla!' : 'Ronda ' + G.round); sfx.round();
   if (G.boss) { hint(G.story ? `Tienes ${bossE()} de elíxir y sin límite de tiempo. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro` : `Tienes ${BOSS_ELIXIR} de elíxir, sin límite de tiempo, y una sola pelea (un intento al día). Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
-  hint(PUZ() ? 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
+  hint(G.story && G.story.foes ? `Tienes ${G.story.elixir} de elíxir, una sola ronda y sin límite de tiempo. Toca a un rival para ver qué hace` : PUZ() ? 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }
 function endMatch(w) {
@@ -8544,7 +8516,7 @@ function newMatch() {
   $('#emoBar').classList.add('hide');
   Object.assign(G, { rec: [], st: {}, round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
     puzK: -1, aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + ((COLLECTION[t] || {}).level || DRAFT_MY_LV), 0) / Math.max(1, deckTypes().length) || 1 });
-  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor || (!!G.boss && (!G.story || !!G.story.club)) || !!G.draft);   // ni en el torneo ni contra el jefe   // en el torneo no se puede salir (sería perder la vida)
+  $('#exit').classList.toggle('hide', !!NET.on || !!G.tut || !!G.tor || (!!G.boss && (!G.story || !!G.story.club)) || !!(G.story && G.story.guerra) || !!G.draft);   // ni en el torneo ni contra el jefe   // en el torneo no se puede salir (sería perder la vida)
   $('#battleHud .side.p .nm').textContent = PROG.name || 'Tú';
   $('#battleHud .side.e .nm').textContent = NET.on ? (NET.oppName || 'Amigo') : (G.aiName = G.tut === 'guided' ? 'Bot tutorial' : G.tut === 'test' ? 'Prueba 1' : G.tor ? 'Torneo · Fase ' + G.tor : G.draft ? 'Draft · Partida ' + G.draft : G.story ? G.story.name : G.boss ? 'Jefe final' : botName());
   // foto y marco junto al nombre: los tuyos, los de tu amigo o, en los bots, una foto normal al azar con un marco al azar
@@ -8937,7 +8909,7 @@ load(BOARD.src).then(i => {
 
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
-window.__arena = () => IMG.arenaKey; window.__sapi = { buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE };
+window.__arena = () => IMG.arenaKey; window.__sapi = { buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
 window.__game = { puzTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
@@ -9186,10 +9158,18 @@ const TUT_D = () => [
   { sel: '#shopLab', text: 'Este es el <b>laboratorio</b>. Aquí se usan las <b>llaves</b>: metes una en la máquina y te da un premio.' },
   { sel: '#shopLab', text: 'Hay una llave por cada <b>colección</b>. Puede tocarte una skin, después su emoji y su foto, un marco o monedas.' },
   { sel: '#shopLab', text: 'Las llaves salen en los <b>sobres</b> y en el <b>pase</b>, y a veces de regalo.' },
-  { sel: '#nav [data-tab=friends]', click: true, text: 'Toca <b>Amigos</b>.' },
-  { sel: '.frinv', text: 'Escribe aquí el <b>código</b> de un amigo para añadirlo y jugar juntos. El tuyo está arriba.' },
-  { sel: '#frTabs [data-k=clubs]', text: 'Y aquí puedes crear un <b>club</b> o unirte a uno.' },
   { sel: '#nav [data-tab=settings]', text: 'En <b>Ajustes</b> cambias el sonido, el idioma y los avisos.' },
+  { sel: '#nav [data-tab=friends]', click: true, text: 'Y por último, el <b>apartado social</b>. Tócalo.' },
+  { sel: '#socV', delay: 900, text: 'Esta es la <b>plaza</b>. Por aquí pasean los personajes que más usas.' },
+  { sel: '#socAmi', click: true, text: 'Toca <b>Amigos</b>.' },
+  { sel: '.frpan', text: 'Aquí salen tus <b>amigos</b>: quién está conectado, para invitarlo a jugar o ver su perfil.' },
+  { sel: '#frAddBtn', text: 'Aquí añades a un amigo con su <b>código</b>. El tuyo también sale ahí.' },
+  { sel: '#socBack', click: true, text: 'Vuelve a la plaza.' },
+  { sel: '#socClan', click: true, text: 'Ahora toca <b>Clan</b>.' },
+  { sel: '#socEst', delay: 700, text: 'El <b>estandarte</b>: aquí creas un clan o te unes a uno. Después verás su escudo, sus copas y sus ajustes.' },
+  { sel: '#socTab', text: 'El <b>tablón</b>: los miembros del clan y los mensajes.' },
+  { sel: '#socMesa', text: 'Y la <b>mesa</b>: la <b>guerra de clanes</b>. Cada semana, 4 clanes luchan por un mapa. Tienes 3 intentos al día.' },
+  { sel: '#socBack', click: true, text: 'Vuelve a la plaza.' },
   { sel: '#nav [data-tab=battle]', click: true, text: 'Vuelve al <b>inicio</b>.' },
   { text: '¡Enhorabuena! 🎉 Ya sabes jugar a <b>GREVOS</b>. ¡Mucha suerte!' },
 ];

@@ -1,0 +1,19 @@
+# Plaza social, guerra de clanes, maestrías x2, biblioteca y circo (encargo 25-12-2026, EN CURSO)
+Imágenes (chatgpt.com/s/): 1 `m_6b2ee58a95fc819196ffeb6ee9ae3b28`, 2 `m_6b2ee5cac230819186664f87c1e512cd`, 3 `m_6b2ee5dc3050819181a6d01e5184f86a0`, 4 `m_6b2ee97f4dc8819198f6c712f8230d99`.
+1. **Plaza** (img 3): al tocar el botón de amigos sale la plaza con la fuente EN MOVIMIENTO; se toca «Amigos» o «Clan». Flecha para volver.
+2. **Amigos** (img 2, está dividida en dos: solo la parte de amigos): abajo agregar amigos; lista con TODO el fondo del mismo gris, sin rectángulos; por amigo solo Invitar, Ver perfil y si está conectado. Sin ranking. Flecha arriba para volver a la plaza.
+3. **Clan** (img 1, salón, hacerla un poco más grande): estandarte azul del fondo = escudo del clan → al tocarlo: trofeos, nombre, y si eres líder abierto/por invitación, cambiar escudo, cambiar nombre. Tablón → miembros y mensajes. Mesa → guerra de clanes.
+4. **Guerra de clanes** (img 4 = tablero blanco): 1 por semana, 4 clanes al azar. Una esquina por clan: rojo, azul, amarillo, verde, con su escudo. Mapa desplazable en móvil. 3 intentos al día por persona. Las 16 casillas del medio, doradas y muy bien pintadas. Solo se tocan casillas que toquen tu color. 15 casillas con X.
+   - Normal: 6 personajes, estrellas y niveles al azar; ganarles con tu mazo. X: jefe al azar nivel 500, 50 de elixir, el daño se queda guardado. TODO en tiempo real para todos.
+   - QUITAR el jefe diario del club. Arriba, panel: % de mapa por clan, el mejor de cada equipo, recompensas, y botón «i» de cómo se juega.
+   - Decidir y CONTARLE: recompensas, qué pasa si no hay clanes múltiplo de 4, y lo que se le haya pasado.
+5. **Maestrías de diamante**: también cuentan en el torneo diario; todas las metas x2.
+6. **Biblioteca**: que salgan ya los libros de los Celestiales y los Juguetes (sin acabar). Arreglar sombras raras, libros que se comen a otros (arriba) y la bola del mundo sin relieve raro.
+7. **Historia del Gran Circo** (niveles a mi criterio):
+   - Barwinn: de pequeño tenía un perro y era buenísimo adiestrando; su abuela siempre le apoyaba. De mayor quiso ser domador, pero no tenía circo: estudió Adiestramiento de animales, todo matrícula de honor. Un día, volviendo a casa, encontró en una caja un gatito naranja con solo 3 patas y lo adoptó. Había leído que si convences a un animal de que es otro, se convierte en ese otro: le pintó rayas negras y lo adiestró como a un tigre. Así empezó su circo.
+   - Clomny: de pequeña era un genio de los malabares (hachas, cuchillos, martillos); su madre le decía que tuviera cuidado y le daba igual. Siempre disfrazada de payaso arcoíris. Se enteró de que buscaban gente para un circo, hizo la entrevista y Barwinn la contrató. Socios… bueno, el jefe era Barwinn.
+   - Dirk: desde pequeño le encantaba lanzar cosas, sobre todo dardos. En un bar los rivales se enfadaron porque siempre ganaba y hubo pelea; dejó los dardos, traumatizado. Se enteró del circo y fue, sin trabajo. Probó con cuchillos, se le daba bien y no le recordaban a los dardos. Dirk y Clomny empezaron a salir.
+8. (2.º mensaje, 25-12) Plaza: imagen subida por el usuario (la 3 no se podía abrir). **Tutorial**: todo esto debe salir al final del todo.
+   - Plaza: por ella pasean los 10 personajes que MÁS usas (si tienes menos, los que haya): dan vueltas, se paran como hablando, hacen animaciones.
+   - Clan: pasean los personajes FAVORITOS de los miembros conectados (mirar la mesa, el estandarte, el tablón…), con el nombre de la persona encima. Con su skin si la llevan.
+   - Skin de E.I.V.: por detrás se le ven unos ojos grises; pintarlo todo como la piel.

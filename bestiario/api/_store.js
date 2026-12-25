@@ -2,7 +2,7 @@
 //  1) Supabase (gratis, sin tarjeta) si hay SUPABASE_URL y SUPABASE_KEY  → tabla «kv» (path text primary key, data jsonb)
 //  2) Vercel Blob si hay BLOB_READ_WRITE_TOKEN
 //  3) carpeta local (pruebas)
-// Operaciones: read, create (falla si existe), write, remove, list(prefijo).
+// Operaciones: read, create (falla si existe), write, swap (solo si la versión v no ha cambiado), ver, remove, list(prefijo).
 const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, ''), SB_KEY = process.env.SUPABASE_KEY || '';
 
 module.exports = SB_URL && SB_KEY ? (() => {
@@ -16,6 +16,10 @@ module.exports = SB_URL && SB_KEY ? (() => {
       return rows.length > 0;
     },
     async write(path, data) { await call(T, { method: 'POST', headers: H({ Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify({ path, data }) }); },
+    async swap(path, v, data) {   // escribe solo si nadie lo ha cambiado antes (data.v sigue siendo v): varios jugadores a la vez sin pisarse
+      const rows = await (await call(`${T}?path=eq.${q(path)}&data->>v=eq.${+v}&select=path`, { method: 'PATCH', headers: H({ Prefer: 'return=representation' }), body: JSON.stringify({ data }) })).json(); return rows.length > 0;
+    },
+    async ver(path) { const rows = await (await call(`${T}?path=eq.${q(path)}&select=v:data->>v`, { headers: H() })).json(); return rows.length ? +rows[0].v : null; },   // solo el número de versión
     async remove(path) { await call(`${T}?path=eq.${q(path)}`, { method: 'DELETE', headers: H({ Prefer: 'return=minimal' }) }); },
     async list(prefix) { return (await (await call(`${T}?path=like.${q(prefix)}*&select=path,data`, { headers: H() })).json()); },
   };
@@ -32,6 +36,8 @@ module.exports = SB_URL && SB_KEY ? (() => {
       catch (e) { if (/exist|already|precondition|conflict/i.test(e.name + e.message)) return false; throw e; }
     },
     async write(path, data) { await put(path, JSON.stringify(data), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' }); },
+    async swap(path, v, data) { const d = await this.read(path); if (!d || d.v !== v) return false; await this.write(path, data); return true; },
+    async ver(path) { const d = await this.read(path); return d ? d.v : null; },
     async remove(path) { await del(path); },
     async list(prefix) {
       const out = []; let cursor;
@@ -47,6 +53,8 @@ module.exports = SB_URL && SB_KEY ? (() => {
     async read(p) { try { return JSON.parse(fs.readFileSync(f(p), 'utf8')); } catch (e) { return null; } },
     async create(p, d) { try { fs.writeFileSync(f(p), JSON.stringify(d), { flag: 'wx' }); return true; } catch (e) { return false; } },
     async write(p, d) { fs.writeFileSync(f(p), JSON.stringify(d)); },
+    async swap(p, v, d) { let o = null; try { o = JSON.parse(fs.readFileSync(f(p), 'utf8')); } catch (e) { } if (!o || o.v !== v) return false; fs.writeFileSync(f(p), JSON.stringify(d)); return true; },
+    async ver(p) { const d = await this.read(p); return d ? d.v : null; },
     async remove(p) { try { fs.unlinkSync(f(p)); } catch (e) { } },
     async list(prefix) { const k = prefix.replace(/\//g, '__'); return fs.readdirSync(dir).filter(n => n.startsWith(k)).map(n => ({ path: n.replace(/__/g, '/'), data: JSON.parse(fs.readFileSync(require('path').join(dir, n), 'utf8')) })); },
   };
