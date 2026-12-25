@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225f';
-import { DIA } from './diamante.js?v=20261225f';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225f';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225g';
+import { DIA } from './diamante.js?v=20261225g';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -879,7 +879,7 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
 });
 $('#exit').onclick = () => { sfx.click(); if (SPEC.conn) specLeave(); if (NET.on) netClose(true); const st = G.story; stopMatch(); show('home'); if (st && window.__story) window.__story.back(st); };
 $('#endRep').onclick = () => { $('#end').classList.add('hide'); if (NET.on) netClose(false); openReplayMenu(); };
-$('#endMenu').onclick = () => { $('#end').classList.add('hide'); const st = G.story; stopMatch(); show('home'); if (st && window.__story) window.__story.back(st); if (PROG.tut && !TUT.on) setTimeout(tutStart, 500); };
+$('#endMenu').onclick = () => { $('#end').classList.add('hide'); const st = G.story; stopMatch(); show('home'); if (st && window.__story) window.__story.back(st); if (PROG.tut) setTimeout(tutStart, 500); };
 $('#again').onclick = () => { $('#end').classList.add('hide'); if (G.story) return storyRetry(); if (G.sandbox) return sandboxPlay(G.sandbox); if (G.draft) return draftPlay(); if (G.boss) { if (bossUsedToday()) return; bossWeek().day = dayKey(); saveProg(); return newMatch(); } if (G.tor) { G.tor = torFase(); if (G.tor > 5 || torOut()) return; G.torD = torDeck(G.tor); PROG.tor.out = true; saveProg(); } newMatch(); };
 
 /* =========================================================
@@ -970,8 +970,8 @@ const SKINS = {
   ayew: [{ id: 'remate', name: 'Ayew Remate limpio', tex: 'glb:sk_ayew', fxc: '#c99a5b', pose: 'assets/skins/ayew_pose.webp', dulce: true }],
   dirk: [{ id: 'bandido', name: 'Dirk bandido', tex: 'glb:sk_dirk', fxc: '#d8262e', pose: 'assets/skins/dirk_pose.webp', dulce: true }],
 };
-// TUTORIAL DESACTIVADO (19-12-2026, lo pidió el usuario; se volverá a meter): todo su código sigue igual. Para reactivarlo: TUT_ON = true
-const TUT_ON = false;
+// TUTORIAL: activo desde el 25-12-2026 para las cuentas nuevas (código al final del archivo). Para quitarlo: TUT_ON = false
+const TUT_ON = true;
 const SAVE_KEY = 'bdb_progreso_v1';
 const RESET_ID = 'r3';   // reinicio de todas las cuentas (3º, 5-12-2026): cambiarlo vuelve a empezar de cero en todos los dispositivos
 // CUENTAS DE DESARROLLO (por su código): no se reinician, lo tienen todo y en Ajustes pueden pasar a «modo normal» para probar
@@ -984,7 +984,7 @@ const DEV_SAVE_KEY = 'bdb_dev_guardado', NORMAL_SAVE_KEY = 'bdb_normal_guardado'
 function freshProg() {
   const all = TYPES.slice(); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(RND() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const picked = all.slice(0, 6);
-  return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, tut: TUT_ON ? 'A' : null, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
+  return { epoch: RESET_ID, coins: 0, packs: 0, stage: 1, tut: TUT_ON ? 'B' : null, picked, chars: Object.fromEntries(picked.map(t => [t, { level: 1, cards: 0 }])) };
 }
 const PROG = (() => {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -1000,7 +1000,7 @@ const PROG = (() => {
   return freshProg();
 })();
 for (const k in PROG.chars) if (!CHARS[k]) delete PROG.chars[k];
-if (!TUT_ON && PROG.tut) delete PROG.tut;
+if (!TUT_ON && PROG.tut) delete PROG.tut; else if (PROG.tut && !['B', 'M', 'C', 'D'].includes(PROG.tut)) PROG.tut = 'B';
 // PRUEBAS (2-12-2026): todos los personajes desbloqueados en todas las cuentas (los 6 de los focos siguen siendo los iniciales)
 for (const t of ALWAYS_UNLOCKED) if (!PROG.chars[t]) PROG.chars[t] = { level: 1, cards: 0 };   // cuentas de antes: todos (pruebas); las nuevas solo sus 6
 const COLLECTION = PROG.chars;
@@ -1054,7 +1054,9 @@ function rollPack() {
   let r = RND() * 100, tier = PACK_TIERS[0];
   for (const T of PACK_TIERS) { if ((r -= T.p) < 0) { tier = T; break; } }
   let force = (PROG.packQ && PROG.packQ.length ? PROG.packQ.shift() : null) || new URLSearchParams(location.search).get('cofre');   // PRUEBAS: ?cofre=azul|roja|dorada|arcoiris fuerza el tipo
-  const forceNew = force && force.startsWith('nuevo:') ? force.slice(6) : null; if (forceNew) force = null;   // sobre que da ese personaje (sobre de prueba)
+  let forceNew = force && force.startsWith('nuevo:') ? force.slice(6) : null; if (forceNew) force = null;
+  if (forceNew === 'azar') { forceNew = pick(TYPES.filter(t => !owns(t))) || null; PROG.tutNew = forceNew; }   // sobres del tutorial: siempre un personaje que no tienes
+    // sobre que da ese personaje (sobre de prueba)
   if (force && force.startsWith('min:')) {   // sobre «mínimo X»: las probabilidades de los peores pasan a X; los mejores siguen igual
     const k = force.slice(4), mi = PACK_TIERS.findIndex(T => T.id === k);
     const P = k === 'dorada' ? PACK_TIERS.map(T => T.id === 'dorada' ? 90 : T.id === 'arcoiris' ? 10 : 0)   // mínimo dorado: 90 % dorado, 10 % arcoíris
@@ -1112,7 +1114,7 @@ async function openPendingPacks() {
   try {
     while (PROG.packs > 0 && G.screen === 'home') {
       const res = rollPack();
-      await abrirSobre({ luz: res.tier });
+      await abrirSobre({ luz: res.tier, ...(PROG.tut ? { textoToca: '¡Pasa el dedo por el sobre para abrirlo!' } : {}) });
       for (const it of res.items) await showReward(it, res.tier);
       await showSummary(res.items, res.tier);   // al final: recuento de todo lo que te ha tocado
       cerrarSobre();
@@ -1715,7 +1717,6 @@ function setDevNormal(on) {
 function nameGate() {
   const pl = $('#ngPass'); if (pl) pl.onclick = () => openPass_('login');
   devBoost(); renderDevBox();
-  if (TUT_ON && (isDevAcc() || PROG.devNormal) && PROG.devTut !== 't1' && !PROG.stage) { PROG.tut = 'A'; PROG.devTut = 't1'; saveProg(); }   // cuentas de desarrollo: ver el tutorial una vez (5-12-2026)
   if (PROG.account) { if (PROG.stage) setTimeout(showStage, 300); else if (PROG.tut) setTimeout(tutStart, 900); return; }
   const g = $('#nameGate'), inp = $('#ngName'), msg = $('#ngMsg'), ok = $('#ngOk'); g.classList.remove('hide');
   inp.value = PROG.name || '';
@@ -2794,7 +2795,7 @@ const bestUpgrade = (tm, type) => team(tm).filter(u => u.type === type && u.leve
 const priceFor = (type, target) => CHARS[type].cost + (target && target.level === 2 ? 1 : 0);
 // El jugador solo recibe en la tienda las bestias de su mazo seleccionado; la máquina puede usar todas.
 // cada jugador solo puede tener un personaje de cada tipo: la tienda no ofrece los que ya tiene al máximo (★3)
-const drawShop = (tm = 'p') => { if (G.story && G.story.noShop && tm === 'p') return [null, null, null]; const base = tm === 'p' ? deckTypes() : G.story && G.story.bot ? G.story.bot : G.tor && G.torD ? G.torD.deck : G.draft && G.draftBot ? G.draftBot : TYPES, maxed = t => !(G.boss && tm === 'p') && !(G.story && G.story.solo && tm === 'p') && !(G.story && G.story.botDup && tm === 'e') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
+const drawShop = (tm = 'p') => { if (G.story && G.story.noShop && tm === 'p') return [null, null, null]; if (G.tut === 'guided' && tm === 'p') return tutShop(); const base = tm === 'p' ? deckTypes() : G.story && G.story.bot ? G.story.bot : G.tor && G.torD ? G.torD.deck : G.draft && G.draftBot ? G.draftBot : TYPES, maxed = t => !(G.boss && tm === 'p') && !(G.story && G.story.solo && tm === 'p') && !(G.story && G.story.botDup && tm === 'e') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
 function renderShop(fresh = false) {
   cards.forEach((el, i) => {
     const t = G.shop[i];
@@ -2950,13 +2951,13 @@ let drag = null, hl = null;
 const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (!PUZ() && team('p').some(u => u.type === type)) return true; return !unitAtHome(c, r); };
 cards.forEach((el, i) => el.addEventListener('pointerdown', e => {
   if (!G.shop[i]) return;
-  if (G.state !== 'plan' || e.target.closest('.band')) { shopInfo(i); return; }   // la franja de color con el nombre (o ya le diste a luchar): ficha
+  if (G.state !== 'plan' || e.target.closest('.band') && !(TUT.on && TUT.s && !TUT.s.free && !TUT.s.info)) { shopInfo(i); return; }   // la franja de color con el nombre (o ya le diste a luchar): ficha
   drag = { kind: 'card', i, sx: e.clientX, sy: e.clientY, moved: false };
 }));
 canvas.addEventListener('pointerdown', e => {
   if (G.screen !== 'battle') return;
   const u = unitAtScreen(e.clientX, e.clientY); if (!u) return;
-  if (TUT.on && TUT.s && !TUT.s.free && (TUT.s.onlyUnit ? u !== tutUnit() : !TUT.s.moveOk)) return;   // tutorial: solo el personaje señalado
+  if (TUT.on && TUT.s && !TUT.s.free && u !== tutUnit()) return;   // tutorial: solo el personaje señalado
   if (G.state === 'plan' && (u.team === 'p' || G.sandbox)) drag = { kind: 'unit', u, sx: e.clientX, sy: e.clientY, moved: false };
   else if (!u.summon) openInfo(u.type, u);
 });
@@ -2985,7 +2986,7 @@ addEventListener('pointerup', e => {
   if (d.kind === 'card') { if (!d.moved) buy(d.i); else { const t = tileAt(e.clientX, e.clientY + 10); if (t) buy(d.i, t); } return; }
   d.u.dragging = false; showSell(null);
   if (!d.moved) { openInfo(d.u.type, d.u); return; }
-  if (!G.sandbox && overShop(e.clientY) && G.state === 'plan') { sell(d.u); return; }
+  if (!G.sandbox && overShop(e.clientY) && G.state === 'plan') { if (!(TUT.on && TUT.s && TUT.s.noSell)) sell(d.u); return; }
   const t = tileAt(e.clientX, e.clientY + 26);
   if (!t || !(G.sandbox || isZone('p', t.r))) return;   // creación de mapas: cualquier casilla
   const o = unitAtHome(t.c, t.r); if (o === d.u) return;
@@ -8488,14 +8489,13 @@ function endMatch(w) {
   if (!NET.on && !G.draft) { if (w === 'p') { PROG.wins++; PROG.streak++; PROG.bestStreak = Math.max(PROG.bestStreak, PROG.streak); } else PROG.streak = 0; }   // el amistoso no cuenta
   const friendly = NET.on;
   saveProg();
-  if (G.tut === 'guided') PROG.tut = 'C';
-  if (G.tut === 'test' && w === 'p') PROG.tut = 'D';
-  if (G.tut) saveProg();
-  let pack = w === 'p' && ((NET.on && NET.online) || G.tut === 'test');   // las batallas contra bots ya no dan cofres (salvo la de prueba del tutorial y el torneo)
+  if (G.tut === 'guided') PROG.tut = 'M';
+  if (G.tut === 'test') { if (w === 'p') PROG.tut = 'D'; else PROG.tutF = (PROG.tutF || 0) + 1; }
+  let pack = w === 'p' && ((NET.on && NET.online) || G.tut);   // las batallas contra bots ya no dan cofres (salvo la de prueba del tutorial y el torneo)
   let torTxt = '';
   if (G.tor && w === 'p') { torTxt = torWin(G.tor); pack = G.tor < 5; }
   if (G.draft) torTxt = draftResult(w === 'p');
-  if (pack) { PROG.packs = (PROG.packs || 0) + 1; saveProg(); precargarSobre(); }
+  if (pack) { PROG.packs = (PROG.packs || 0) + 1; if (G.tut) PROG.packQ = [...(PROG.packQ || []), 'nuevo:azar']; saveProg(); precargarSobre(); }
   $('#endPack').classList.toggle('hide', !pack && !torTxt);
   $('#endPack').innerHTML = torTxt || '<img src="assets/sobre.png" alt=""><span>¡Has ganado un sobre!<small>Se abrirá al volver al menú</small></span>';
   $('#again').classList.toggle('hide', friendly || G.tut === 'guided' || (G.tut === 'test' && w === 'p')); $('#again').textContent = G.tut === 'test' ? 'Reintentar' : 'Revancha';
@@ -8931,63 +8931,74 @@ window.__arena = () => IMG.arenaKey; window.__sapi = { buy, tone, openStoryList,
 window.__game = { puzTry, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
-   TUTORIAL (cuentas nuevas): tras los focos, enseña todo el juego. Hasta acabarlo no se puede jugar libre.
-   PROG.tut: 'A' recorrido por el menú · 'B' batalla guiada (siempre ganas) · 'C' partida de prueba contra «Prueba 1» (si ganas, sobre) · 'D' mensaje final
+   TUTORIAL (cuentas nuevas), rehecho el 25-12-2026. Tras los focos (6 personajes al azar) enseña el juego paso a paso.
+   SIEMPRE todo oscuro menos lo que hay que tocar o mirar; lo demás no responde. Hasta acabarlo no se puede jugar libre.
+   PROG.tut: 'B' batalla guiada (siempre ganas → sobre con personaje nuevo) · 'M' meter el nuevo en el mazo · 'C' batalla tú solo (si ganas → otro sobre con personaje nuevo) · 'D' paseo por el menú y fin. Total: 8 personajes
+   Un paso: sel/rect (lo iluminado) · click (se avanza al tocarlo) · wait (se avanza al cumplirse) · si (si no se cumple, se salta) · mira (solo se mira: nada se puede tocar) · free (sin nada encima) · unit (personaje que se puede arrastrar) · dragTo
    ========================================================= */
-const TUT = { on: false, steps: [], i: -1, s: null, t0: 0, el: null, poll: null, done: null };
+const TUT = { on: false, steps: [], i: -1, s: null, t0: 0, el: null, poll: null, done: null, retry: 0 };
+const tutSel = s => typeof s.sel === 'function' ? s.sel() : s.sel;
 const tutQ = sel => { if (!sel) return null; for (const e of document.querySelectorAll(sel)) { const r = e.getBoundingClientRect(); if (r.width > 2 && r.height > 2) return e; } return null; };
 function tutBuild() {
   if (TUT.el) return;
-  const el = document.createElement('div'); el.id = 'tut';
+  const el = document.createElement('div'); el.id = 'tut'; el.style.display = 'none';
   el.innerHTML = `<div class="tut-hole"></div><div class="tut-hand"><img src="assets/tut_mano.webp" alt=""></div><div class="tut-box"><p class="tut-txt"></p><small class="tut-tap">Toca para continuar</small></div>`;
   document.body.appendChild(el); TUT.el = el;
 }
 function tutRun(steps, done) { tutBuild(); TUT.on = true; TUT.steps = steps; TUT.i = -1; TUT.done = done; tutNext(); }
 function tutNext() {
   clearInterval(TUT.poll); const prev = TUT.s; TUT.s = null; if (prev && prev.after) prev.after();
-  TUT.i++; const s = TUT.steps[TUT.i];
+  do TUT.i++; while (TUT.steps[TUT.i] && TUT.steps[TUT.i].si && !TUT.steps[TUT.i].si());
+  const s = TUT.steps[TUT.i];
   if (!s) { TUT.on = false; TUT.el.className = ''; TUT.el.style.display = 'none'; const d = TUT.done; TUT.done = null; if (d) d(); return; }
   if (s.do) s.do();
-  TUT.el.style.display = 'none';
+  TUT.el.classList.add('gap');   // entre un paso y otro sigue oscuro: solo se esconden el texto y la mano
   setTimeout(() => { TUT.s = s; TUT.t0 = Date.now(); tutShow(s); }, s.delay ?? 300);
 }
 function tutShow(s) {
-  const el = TUT.el; el.style.display = '';
-  el.className = (s.free ? 'free' : '') + (s.text ? '' : ' notext');
-  el.querySelector('.tut-txt').innerHTML = s.text || '';
-  el.querySelector('.tut-tap').style.display = s.click || s.wait || s.free ? 'none' : '';
+  const el = TUT.el; el.className = s.text ? '' : 'notext'; el.style.display = s.free ? 'none' : '';
+  el.querySelector('.tut-txt').innerHTML = tutTx(s.text);
+  el.querySelector('.tut-tap').style.display = s.click || s.wait ? 'none' : '';
+  const hole = el.querySelector('.tut-hole'), hand = el.querySelector('.tut-hand'), box = el.querySelector('.tut-box');
+  const target = () => {
+    if (s.dragTo && drag && drag.moved || s.drop && drag && drag.moved) return tutDropRect(s);   // arrastrando: se ilumina donde hay que soltarlo
+    if (s.rect) return s.rect(); const e = tutQ(tutSel(s)); return e && e.getBoundingClientRect();
+  };
   const place = () => {
-    const hole = el.querySelector('.tut-hole'), hand = el.querySelector('.tut-hand'), box = el.querySelector('.tut-box');
-    const dz = s.drop && drag && drag.moved ? tutDropRect() : null;   // arrastrando: se ilumina donde hay que soltarlo
-    const t = dz ? { getBoundingClientRect: () => dz } : s.rect ? (s.rect() && { getBoundingClientRect: s.rect }) : tutQ(s.sel), W = innerWidth, H = innerHeight;
-    if (!t || s.free) { hole.style.cssText = `left:${W / 2}px;top:${H / 2}px;width:0;height:0`; hand.style.display = 'none'; }
+    if (s.free) return true;
+    const r = target(), W = innerWidth, H = innerHeight, dz = drag && drag.moved;
+    if (!r) { hole.style.cssText = `left:${W / 2}px;top:${H / 2}px;width:0;height:0;visibility:hidden;box-shadow:none`; el.classList.add('todo'); hand.style.display = 'none'; }
     else {
-      const r = t.getBoundingClientRect(), p = 6;
-      hole.style.cssText = `left:${r.left - p}px;top:${r.top - p}px;width:${r.width + p * 2}px;height:${r.height + p * 2}px`;
-      hand.style.display = s.hand === false || dz ? 'none' : '';
+      const p = 6, l = Math.max(3, r.left - p), t = Math.max(3, r.top - p), R = Math.min(W - 3, r.right + p), B = Math.min(H - 3, r.bottom + p);
+      el.classList.remove('todo'); hole.style.cssText = `left:${l}px;top:${t}px;width:${R - l}px;height:${B - t}px`;
+      hand.style.display = s.mira || s.hand === false || dz || !(s.click || s.wait) ? 'none' : '';
       const hw = 96, hh = hw * 189 / 300, tipY = hh * .27;
       let tx = r.width > 220 ? r.left + r.width / 2 : r.left, ty = r.top + Math.min(r.height / 2, 60), flip = tx - hw < 4;
       if (flip) tx = r.width > 220 ? tx : r.right;
       hand.className = 'tut-hand' + (flip ? ' flip' : '') + (s.dragTo ? ' drag' : '');
-      if (s.dragTo) { const d = tutQ(s.dragTo); if (d) { const q = d.getBoundingClientRect(); hand.style.setProperty('--dx', (q.left + q.width / 2 - tx) + 'px'); hand.style.setProperty('--dy', (q.top + 20 - ty) + 'px'); } }
+      if (s.dragTo) { const q = s.dragTo(); hand.style.setProperty('--dx', (q[0] - tx) + 'px'); hand.style.setProperty('--dy', (q[1] - ty) + 'px'); }
       hand.style.left = (flip ? tx : tx - hw) + 'px'; hand.style.top = (ty - tipY) + 'px';
     }
-    const r = t && !s.free ? t.getBoundingClientRect() : null;
     if (s.ttl) el.classList.toggle('notext', Date.now() - TUT.t0 > s.ttl);
-    const top = s.box ? s.box === 'top' : r ? r.top + r.height / 2 > H * .5 : false;
-    box.style.top = top ? 'max(14px, env(safe-area-inset-top))' : 'auto'; box.style.bottom = top ? 'auto' : 'max(14px, env(safe-area-inset-bottom))';
-    if (s.free) { box.style.top = 'auto'; box.style.bottom = '150px'; }
-    if (r && !s.free) {   // que la caja no tape lo señalado
-      const b = box.getBoundingClientRect();
-      if (b.bottom > r.top && b.top < r.bottom) { if (top) { box.style.top = 'auto'; box.style.bottom = Math.max(14, H - r.top + 70) + 'px'; } else { box.style.bottom = 'auto'; box.style.top = Math.min(H - b.height - 10, r.bottom + 70) + 'px'; } }
-    }
+    // el texto, siempre donde más hueco haya para no tapar lo iluminado
+    const b = box.offsetHeight, up = r ? r.top - 20 : 0, dn = r ? H - r.bottom - 20 : 0;
+    if (!r) box.style.top = Math.max(14, (H - b) / 2) + 'px';
+    else if (Math.max(up, dn) < b) box.style.top = (r.top + r.height / 2 > H / 2 ? 14 : H - b - 14) + 'px';
+    else if (up >= b && up >= dn) box.style.top = Math.max(14, r.top - b - 80) + 'px';
+    else box.style.top = Math.min(H - b - 14, r.bottom + 80) + 'px';
+    return !!r || !(s.sel || s.rect);
   };
-  { const t = !s.free && !s.rect && tutQ(s.sel); if (t && !s.noScroll) { const r = t.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 110) t.scrollIntoView({ block: 'center' }); } }
-  place();
-  TUT.poll = setInterval(() => { if (TUT.s !== s) return; place(); if (!s.info && !s.free && G.screen === 'battle' && !$('#info').classList.contains('hide')) closeInfo(); if (s.wait && s.wait()) tutNext(); }, 150);
+  { const t = !s.free && !s.rect && tutQ(tutSel(s)); if (t) { const r = t.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 90) t.scrollIntoView({ block: 'center' }); } }
+  place(); let lost = 0;
+  TUT.poll = setInterval(() => {
+    if (TUT.s !== s) return;
+    if (place()) lost = 0; else if (++lost > 40 && !s.mira) return tutNext();   // lo señalado no aparece en 6 s: se salta el paso (nunca se queda atascado)
+    if (!s.info && !s.free && G.screen === 'battle' && !$('#info').classList.contains('hide')) closeInfo();
+    if (s.wait && s.wait()) tutNext();
+  }, 150);
 }
 // mientras el tutorial está activo solo se puede tocar lo que señala (el resto avanza o no hace nada)
-const tutAllowed = (s, e) => [...(s.allow || []), ...(s.click && s.sel ? [s.sel] : [])].some(sel => e.target.closest && e.target.closest(sel));
+const tutAllowed = (s, e) => { const q = tutSel(s); return [...(s.allow || []), ...((s.click || s.toca) && q ? [q] : []), ...(s.unit ? ['#scene'] : [])].some(sel => e.target.closest && e.target.closest(sel)); };
 for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) addEventListener(ev, e => {
   if (!TUT.on) return; const s = TUT.s;
   if (s && s.free) return;
@@ -8996,97 +9007,189 @@ for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) addEventLi
   if (ev === 'pointerdown' && s && !s.click && !s.wait && Date.now() - TUT.t0 > 450) tutNext();
 }, { capture: true, passive: false });
 
-const TUT_A = () => [
-  { text: '¡Bienvenido a <b>GREVOS</b>! 👋 Antes de jugar te voy a enseñar cómo funciona todo.', do: () => { if (G.screen !== 'home') show('home'); } },
-  { sel: '#homeAva', click: true, text: 'Este es tu <b>perfil</b>. Tócalo para verlo.' },
-  { sel: '#pfName', text: 'Aquí está tu nombre. Con el pincel puedes cambiarlo: <b>la primera vez es gratis</b>.' },
-  { sel: '#pfCode', text: 'Este es tu <b>código</b> de jugador. Es único: con él tus amigos te encuentran.' },
-  { sel: '#pfCustom', click: true, text: 'Toca <b>Personalizar</b>.' },
-  { sel: '.favpick .mdbox', box: 'bottom', text: 'Aquí eliges tu <b>foto</b>, tu <b>marco</b>, tu <b>maestría</b>, el fondo de tu pantalla de inicio (<b>Lobby</b>) y tu personaje <b>favorito</b>. Las fotos y marcos nuevos se ganan subiendo de nivel a tus personajes.' },
-  { sel: '.favpick .mdx', click: true, text: 'Ciérralo.' },
-  { sel: '#pfFav', text: 'Aquí sale tu <b>personaje favorito</b>: el que más usas, o el que elijas en Personalizar.' },
-  { sel: '#pfBack', click: true, text: 'Vuelve al inicio.' },
-  { sel: '.wallet', text: 'Estas son tus <b>monedas</b> 🪙. Sirven para subir de nivel a tus personajes y para comprar en la tienda.' },
-  { sel: '#homeMenu', text: 'Las tres rayas ☰ abren el <b>menú</b>: tus <b>misiones</b> (3 al día, 7 a la semana y una megamisión), tu <b>liga</b> (los trofeos se ganan en la clasificatoria) y el <b>historial</b> de tus partidas.' },
-  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>. Cada cuadrado te enseña la información de su modo: <b>torneo diario</b>, <b>jefe del día</b>, <b>draft</b>, <b>clasificatoria</b> (ahí se ganan los trofeos), <b>amistoso</b> con reglas, <b>historia</b> y <b>creación de mapas</b> para probar combinaciones.' },
-  { sel: '#nav [data-tab=shop]', click: true, text: 'Vamos a la <b>tienda</b>.' },
-  { sel: '#shopDaily', allow: ['#shopDaily .sitem.gift .sbuy'], text: 'Cada día hay ofertas nuevas y siempre hay un <b>regalo gratis</b>. ¡Recógelo todos los días! Puedes recoger ya el de hoy.' },
-  { sel: '#shopSkin', text: 'Cada semana sale a la venta una <b>skin</b> nueva, que cambia el aspecto de un personaje.' },
-  { sel: '#shopFrag', text: 'Cuando un personaje llega a <b>nivel 10</b>, sus cartas nuevas se convierten en <b>fragmentos</b> 💎. Aquí los cambias por lobbies y <b>marcos especiales</b> que valen con cualquier foto.' },
-  { sel: '#nav [data-tab=bestiary]', click: true, text: 'Ahora, el <b>Bestiario</b>: aquí están tus personajes y tus mazos.' },
-  { sel: '#dslots', text: 'Este es tu <b>mazo</b>: los 6 personajes con los que luchas. Puedes tener 5 mazos distintos (las pestañas del 1 al 5).' },
-  { sel: '#dslots .dcard', click: true, text: 'Para <b>sacar</b> un personaje del mazo, tócalo. ¡Prueba!' },
-  { sel: '#dkRandom', allow: ['#dkRandom'], wait: () => deckFull(PROG.decks[editDeck]), text: 'Para <b>meter</b> uno, mantén pulsada su carta de abajo y arrástrala al hueco. También puedes tocar el <b>dado</b> para rellenar el mazo al azar. ¡Rellénalo!' },
-  { sel: '#dkClear', text: 'La <b>papelera</b> vacía el mazo entero (antes te pregunta si estás seguro).' },
-  { sel: '#dkSelect', text: 'El botón <b>amarillo</b> elige este mazo para jugar. El mazo que usas lleva un ✓.' },
-  { sel: '#dksort', text: 'Aquí <b>ordenas</b> tus personajes por coste, nivel o nombre (tócalo otra vez para darle la vuelta ▲▼). Con <b>Mejora</b> salen arriba los que puedes subir de nivel. Los grises aún no los tienes: se consiguen en los <b>sobres</b>.' },
-  { sel: '#dcoll .dcard:not(.locked)', click: true, text: 'Toca un personaje para ver toda su <b>información</b>.' },
-  { sel: '#viewer', text: 'Aquí lo ves en 3D: gíralo con el dedo. Si tiene <b>skins</b>, se cambian con las flechas.' },
-  { sel: '#dInfo .lvup', text: 'Con <b>cartas y monedas</b> le subes de nivel (hasta el 10): cada nivel le da más vida y más daño. Las cartas salen en los sobres y en la tienda.' },
-  { sel: '#mastBtn', text: 'Al subir de nivel ganas premios: <b>fotos y marcos</b> en los niveles 3, 5, 8 y 9, y en el <b>nivel 10</b> (el máximo) una <b>maestría exclusiva</b> que puedes poner en tu perfil.' },
-  { sel: '#detail .bar [data-back]', click: true, text: 'Vuelve atrás.' },
-  { sel: '#nav [data-tab=friends]', click: true, text: 'Ahora, <b>Amigos</b>.' },
-  { sel: '#frMe', text: 'Arriba a la derecha tienes <b>tu código</b>. Pásaselo a un amigo para que te añada.' },
-  { sel: '.frinv', text: 'Y aquí escribes el <b>código de tu amigo</b> para invitarle. Cuando seáis amigos podréis jugar partidas amistosas, y si un amigo está jugando, con <b>👁 Ver partida</b> la ves en directo.' },
-  { sel: '.rkhead', text: 'Y aquí está el <b>ranking</b> entre tus amigos: el torneo de hoy y el jefe de la semana.' },
-  { sel: '#nav [data-tab=settings]', text: 'En <b>Ajustes</b> cambias el sonido y la música, activas los <b>avisos</b> (jefe nuevo, misiones), el <b>modo daltónico</b> o <b>instalas el juego</b> como app en tu móvil.' },
-  { sel: '#nav [data-tab=battle]', click: true, text: '¡Muy bien! Ahora vamos a jugar tu <b>primera batalla</b>.' },
-];
-const TUT_GO = (txt) => [
+// textos del tutorial en inglés (la frase entera, no a trozos)
+const TUT_EN = {
+  "Ahora luchan <b>solos</b>. Gana la ronda quien deje al otro sin personajes. ¡Mira!": "Now they fight <b>on their own</b>. You win the round by knocking out the whole other team. Watch!",
+  "¡A por ellos!": "Go get them!",
+  "Este es tu <b>mazo</b>: los 6 personajes que te pueden salir en la batalla.": "This is your <b>deck</b>: the 6 characters you can get in battle.",
+  "Toca <b>Confirmar</b> para empezar.": "Tap <b>Confirm</b> to start.",
+  "¡Bienvenido a <b>GREVOS</b>! 👋 Te enseño a jugar en un momento. Toca siempre lo que veas <b>iluminado</b>.": "Welcome to <b>GREVOS</b>! 👋 I'll teach you to play in a moment. Always tap whatever is <b>lit up</b>.",
+  "Vamos a tu primera batalla. Toca <b>Luchar</b>.": "Let's go to your first battle. Tap <b>Fight</b>.",
+  "Esta mitad del campo es la <b>tuya</b>. La de arriba es la del rival.": "This half of the field is <b>yours</b>. The top half is your rival's.",
+  "Esto es tu <b>elíxir</b>. Sirve para colocar personajes. Cada ronda recibes más, y el que no gastes se guarda.": "This is your <b>elixir</b>. You use it to place characters. You get more every round, and whatever you don't spend is saved.",
+  "Este número es lo que <b>cuesta</b> la carta en elíxir.": "This number is how much elixir the card <b>costs</b>.",
+  "<b>Toca la carta</b> para colocar a tu personaje. También puedes arrastrarla a la casilla que quieras.": "<b>Tap the card</b> to place your character. You can also drag it to any tile you like.",
+  "Para <b>moverlo</b>, mantenlo pulsado y arrástralo a otra casilla. ¡Prueba!": "To <b>move it</b>, press and hold, then drag it to another tile. Try it!",
+  "Consejo: los que aguantan mucho, <b>delante</b>. Los que atacan de lejos, <b>detrás</b>.": "Tip: tough characters go in <b>front</b>. Long-range ones go at the <b>back</b>.",
+  "Aún te queda elíxir: coloca <b>otro personaje</b>.": "You still have elixir: place <b>another character</b>.",
+  "Toca el <b>nombre</b> de una carta para saber qué hace ese personaje.": "Tap a card's <b>name</b> to see what that character does.",
+  "Aquí ves qué gana con cada <b>estrella</b>. En la «i» están su vida, su daño y su alcance.": "Here you see what it gains with each <b>star</b>. The “i” shows its health, damage and range.",
+  "Aquí ves las rondas ganadas. Gana la batalla quien llegue antes a <b>3 rondas</b>.": "Here you see the rounds won. The first to win <b>3 rounds</b> wins the battle.",
+  "¡Todo listo! Toca <b>Luchar</b>.": "All set! Tap <b>Fight</b>.",
+  "¡Ronda ganada! 🎉 Tus personajes <b>siguen en el campo</b> para la siguiente ronda.": "Round won! 🎉 Your characters <b>stay on the field</b> for the next round.",
+  "¡Te ha salido otra vez! Tócala: al repetir un personaje sube a <b>★2</b> y se hace más fuerte. Lo máximo es ★3.": "You got it again! Tap it: repeating a character raises it to <b>★2</b> and makes it stronger. The maximum is ★3.",
+  "¿No te gustan las cartas? Este botón las <b>cambia</b>. La primera vez de cada ronda es gratis; después cuesta 1 de elíxir. ¡Tócalo!": "Don't like the cards? This button <b>swaps</b> them. The first time each round is free; after that it costs 1 elixir. Tap it!",
+  "Coloca <b>este personaje</b> con el elíxir que te queda.": "Place <b>this character</b> with the elixir you have left.",
+  "¡A por la segunda ronda! Toca <b>Luchar</b>.": "On to round two! Tap <b>Fight</b>.",
+  "Para <b>vender</b> un personaje, arrástralo hasta las cartas de abajo. Recuperas parte de su elíxir. ¡Prueba!": "To <b>sell</b> a character, drag it down to the cards. You get part of its elixir back. Try it!",
+  "¡Vendido! Ahora coloca <b>otro</b> en su lugar.": "Sold! Now place <b>another one</b> instead.",
+  "Con este botón ves cómo se colocó <b>el rival</b> en la ronda anterior.": "This button shows how <b>your rival</b> lined up in the previous round.",
+  "¡Última ronda! Toca <b>Luchar</b>.": "Last round! Tap <b>Fight</b>.",
+  "¡Has ganado tu primera batalla y un <b>sobre</b>! Dentro hay un personaje nuevo.": "You won your first battle and a <b>pack</b>! There's a new character inside.",
+  "Vuelve al <b>menú</b> para abrirlo.": "Go back to the <b>menu</b> to open it.",
+  "Vamos a meter a tu personaje nuevo en el mazo. Toca el <b>Bestiario</b>.": "Let's put your new character in your deck. Tap the <b>Bestiary</b>.",
+  "Arriba está tu <b>mazo</b>: siempre lleva 6 personajes.": "At the top is your <b>deck</b>: it always holds 6 characters.",
+  "Esta es su <b>ficha</b>: aquí lo ves en 3D y más abajo tienes todo lo que hace.": "This is its <b>profile</b>: see it in 3D here, and everything it does further down.",
+  "Con <b>cartas y monedas</b> subes de nivel a tus personajes: más vida y más daño. Las cartas salen en los sobres y en la tienda.": "Use <b>cards and coins</b> to level up your characters: more health and more damage. Cards come from packs and the shop.",
+  "Toca <b>Usar</b> para meterlo en tu mazo.": "Tap <b>Use</b> to put it in your deck.",
+  "Ahora toca el personaje del mazo que quieres <b>cambiar</b> por él.": "Now tap the character in your deck you want to <b>swap</b> for it.",
+  "¡Perfecto! Ya está en tu <b>mazo</b>.": "Perfect! It's in your <b>deck</b> now.",
+  "Vuelve atrás.": "Go back.",
+  "Volvemos a la <b>batalla</b>.": "Back to the <b>battle</b> screen.",
+  "Ahora te toca <b>a ti solo</b>. Si ganas, te llevas otro <b>sobre</b> con un personaje nuevo. Toca Luchar.": "Now it's <b>your turn, alone</b>. If you win, you get another <b>pack</b> with a new character. Tap Fight.",
+  "¡Lo has conseguido <b>tú solo</b>! Te llevas otro sobre con un personaje nuevo.": "You did it <b>all by yourself</b>! You get another pack with a new character.",
+  "¡Casi! Inténtalo otra vez: junta <b>cartas repetidas</b> para subir de estrella y gasta bien tu elíxir.": "So close! Try again: collect <b>repeated cards</b> to gain stars and spend your elixir wisely.",
+  "Tu <b>perfil</b>: aquí cambias tu nombre, tu foto y tu marco.": "Your <b>profile</b>: change your name, photo and frame here.",
+  "Tus <b>monedas</b>: para subir de nivel a tus personajes y comprar en la tienda.": "Your <b>coins</b>: use them to level up your characters and buy in the shop.",
+  "En este menú están tus <b>misiones</b>, tu liga y el historial de tus partidas.": "This menu has your <b>missions</b>, your league and your match history.",
+  "Aquí eliges el <b>modo de juego</b>: torneo diario, jefe del día, draft, clasificatoria, amistoso, historia…": "Choose the <b>game mode</b> here: daily tournament, boss of the day, draft, ranked, friendly, story…",
+  "Toca la <b>tienda</b>.": "Tap the <b>shop</b>.",
+  "Cada día hay ofertas nuevas y un <b>regalo gratis</b>. ¡No te olvides de recogerlo!": "Every day there are new offers and a <b>free gift</b>. Don't forget to collect it!",
+  "Con las <b>llaves</b> abres premios en el laboratorio, y pueden tocarte skins.": "With <b>keys</b> you open prizes in the laboratory, and you can get skins.",
+  "Toca <b>Amigos</b>.": "Tap <b>Friends</b>.",
+  "Escribe aquí el <b>código</b> de un amigo para añadirlo y jugar juntos. El tuyo está arriba.": "Enter a friend's <b>code</b> here to add them and play together. Yours is at the top.",
+  "Y aquí puedes crear un <b>club</b> o unirte a uno.": "And here you can create a <b>club</b> or join one.",
+  "En <b>Ajustes</b> cambias el sonido, el idioma y los avisos.": "In <b>Settings</b> you change the sound, the language and the notifications.",
+  "Vuelve al <b>inicio</b>.": "Go back to the <b>home</b> screen.",
+  "¡Enhorabuena! 🎉 Ya sabes jugar a <b>GREVOS</b>. ¡Mucha suerte!": "Congratulations! 🎉 You know how to play <b>GREVOS</b>. Good luck!",
+};
+const tutTx = x => (typeof x === 'function' ? x = x() : x) && window.LANG === 'en' && TUT_EN[x] || x || '';
+const tutName = t => (CHARS[t] || {}).name || '';
+const tutCard = t => { const i = (G.shop || []).indexOf(t); return i < 0 ? '#nada' : `#shop .card[data-i="${i}"]`; };
+const tutHas = t => team('p').some(u => u.type === t && !u.summon);
+const tutPay = t => !!t && (G.shop || []).includes(t) && priceFor(t, team('p').find(u => u.type === t && !u.summon) || null) <= G.elixir.p;
+const tutNew = () => (G.shop || []).filter(t => t && !tutHas(t) && tutPay(t)).sort((a, b) => CHARS[b].cost - CHARS[a].cost)[0];   // carta nueva que se puede pagar
+// cartas de la batalla guiada: siempre salen las que se están explicando
+function tutShop() {
+  const D = shuffle(deckTypes().slice()), good = D.filter(t => !SUPPORT_TYPES[t] && !['serafo', 'willson', 'nimbo', 'dollix'].includes(t)), S = good.length ? good : D;
+  if (G.round === 1 && !TUT.a) {
+    let best = null; for (const a of S) for (const b of D) { const c = CHARS[a].cost + CHARS[b].cost; if (a !== b && c <= 6 && (!best || c > best[2])) best = [a, b, c]; }
+    TUT.a = best ? best[0] : S.sort((x, y) => CHARS[x].cost - CHARS[y].cost)[0]; TUT.b = best ? best[1] : null;
+  }
+  const A = TUT.a, rest = D.filter(t => t !== A && t !== TUT.b), libre = D.filter(t => !tutHas(t)).sort((x, y) => CHARS[x].cost - CHARS[y].cost);
+  if (G.round === 1) return [A, TUT.b || rest[1], rest[0]];
+  if (G.round === 2 && G.freeRoll !== 0 && !TUT.r2) { TUT.r2 = 1; return [rest[0], A, TUT.b || rest[1]]; }
+  return [libre[0] || rest[0], TUT.b || rest[1], libre[1] || rest[2] || rest[0]];
+}
+const tutCell = (c, r) => gridToScreen(c + .5, r + .5);
+const tutField = (r0, r1, up) => () => {   // recuadro del campo entre dos filas
+  const P = [[0, r0], [COLS, r0], [0, r1], [COLS, r1]].map(([x, y]) => gridToScreen(x, y)), X = P.map(p => p[0]), Y = P.map(p => p[1]);
+  const left = Math.min(...X), right = Math.max(...X), top = Math.min(...Y) - (up || 0), bottom = Math.max(...Y); return { left, top, right, bottom, width: right - left, height: bottom - top };
+};
+function tutDropRect(s) {   // carta o mover: tu mitad del campo · vender: la barra de abajo
+  if (s.vender) { const e = $('#sellDrop'), r = e && e.getBoundingClientRect(); return r && r.width ? r : $('#panel').getBoundingClientRect(); }
+  return tutField(0, 4)();
+}
+const tutUnit = () => TUT.s && TUT.s.unit ? TUT.s.unit() : null;
+const tutU = f => () => {   // recuadro alrededor de un personaje del campo
+  const u = f(); if (!u || !u.sx) return null;
+  const w = Math.max(50, u.dw || 50); return { left: u.sx - w / 2, top: u.top - 6, width: w, height: u.sy - u.top + 16, right: u.sx + w / 2, bottom: u.sy + 10 };
+};
+const tutMine = () => team('p').find(u => u.type === TUT.a && !u.summon) || team('p').find(u => !u.summon);
+const tutSold = () => team('p').filter(u => !u.summon && u.type !== TUT.a).sort((a, b) => a.def.cost - b.def.cost)[0];
+const tutPut = (text, f = tutNew, si = () => !!f()) => ({ si, do: () => { TUT.t = f(); }, sel: () => tutCard(TUT.t), toca: true, drop: true, wait: () => tutHas(TUT.t), text });
+const tutLucha = n => ({ mira: true, ttl: 5000, rect: tutField(0, ROWS, 40), text: n === 1 ? 'Ahora luchan <b>solos</b>. Gana la ronda quien deje al otro sin personajes. ¡Mira!' : '¡A por ellos!', wait: () => G.state === 'end' || G.state === 'plan' && G.round === n + 1 });
+const TUT_GO = txt => [
   { sel: '#goBattle', click: true, text: txt, do: () => { if (G.screen !== 'home') show('home'); } },
-  { sel: '#pbGo', click: true, text: 'Este es el mazo con el que vas a jugar. <b>Confirma</b> para empezar.' },
+  { sel: '#pbSlots', text: 'Este es tu <b>mazo</b>: los 6 personajes que te pueden salir en la batalla.' },
+  { sel: '#pbGo', click: true, text: 'Toca <b>Confirmar</b> para empezar.' },
 ];
 const TUT_B = () => [
-  ...TUT_GO('Toca aquí para <b>luchar</b>.'),
+  { text: '¡Bienvenido a <b>GREVOS</b>! 👋 Te enseño a jugar en un momento. Toca siempre lo que veas <b>iluminado</b>.', do: () => { TUT.a = TUT.b = null; TUT.r2 = TUT.sold = 0; if (G.screen !== 'home') show('home'); } },
+  ...TUT_GO('Vamos a tu primera batalla. Toca <b>Luchar</b>.'),
   { free: true, wait: () => G.state === 'plan' && G.round === 1 },
-  { sel: '#elixir', text: 'Esto es tu <b>elíxir</b> 💧. Con él colocas personajes. Cada ronda recibes más, y el que no gastes se guarda.' },
-  { sel: '#shop .card .cost', text: 'El número de cada carta es lo que <b>cuesta</b> en elíxir.' },
-  { sel: '#shop .card .band', info: true, allow: ['#shop .card .band'], wait: () => !$('#info').classList.contains('hide'), text: 'Toca el <b>nombre</b> de una carta para ver su información.' },
-  { sel: '#sheet', info: true, text: 'Aquí ves su vida, su ataque, su alcance y su habilidad.', after: closeInfo },
-  { sel: '#shop', drop: true, allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: 'Ahora <b>toca una carta</b>, o arrástrala a tu mitad del campo, para colocar ese personaje.' },
-  { sel: '#shop', drop: true, allow: ['#shop .card', '#scene'], text: 'Si te sobra elíxir, puedes poner más. Cuando termines, toca este cuadro para seguir.' },
-  { rect: tutUnitRect, dragTo: '#shop', box: 'top', drop: true, onlyUnit: true, allow: ['#scene'], do: () => { TUT.n0 = team('p').length; }, wait: () => team('p').length < TUT.n0, text: 'Para <b>vender</b> un personaje, mantenlo pulsado y <b>arrástralo hacia abajo</b>, hasta las cartas. Recuperas elíxir. ¡Pruébalo!' },
-  { sel: '#shop', drop: true, allow: ['#shop .card', '#scene'], wait: () => team('p').length > 0, text: '¡Vendido! 💰 Ahora vuelve a <b>colocar</b> un personaje.' },
-  { rect: tutUnitRect, info: true, onlyUnit: true, allow: ['#scene'], wait: () => !$('#info').classList.contains('hide'), text: 'También puedes <b>tocar</b> a tu personaje en el campo para ver su información.' },
-  { sel: '#iSell', info: true, box: 'top', text: 'Desde su ficha también puedes <b>venderlo</b> con este botón rojo.', after: closeInfo },
-  { sel: '#reroll', text: 'Este botón <b>cambia las cartas</b>: la primera vez de cada ronda es gratis; después cuesta 1 de elíxir.' },
-  { sel: '#peek', text: 'Con <b>👁 Rival</b> ves cómo colocó el rival sus personajes en la ronda anterior.' },
-  { sel: '#emoBtn', text: 'Con este botón mandas <b>emojis y frases</b> durante la partida.' },
-  { sel: '#top', text: 'Arriba ves las rondas que lleva ganadas cada uno. Gana la partida el primero que gane <b>3 rondas</b>.' },
-  { sel: '#ready', click: true, text: '¡Cuando estés listo, toca <b>Luchar</b>!' },
-  { free: true, ttl: 2500, text: 'Ahora luchan solos: gana la ronda quien deje al rival sin personajes. ¡Mira!', wait: () => G.state === 'plan' && G.round === 2 },
-  { sel: '#hint', text: '¡Ronda ganada! 🎉 Tus personajes siguen en el campo, y el que pierde una ronda recibe más elíxir para remontar.' },
-  { sel: '#shop', text: 'Si compras otra carta de un personaje que ya tienes en el campo, se <b>fusionan</b> y sube a ★2 (y luego a ★3): más vida, más daño y a veces poderes nuevos.' },
-  { free: true, ttl: 2500, text: 'Ahora tú solo: coloca, mejora y lucha. ¡Gana la partida!', wait: () => G.state !== 'plan' },
-  { free: true, wait: () => G.state === 'end' },
-  { sel: '#endMenu', click: true, delay: 900, text: '¡Has ganado tu <b>primera batalla</b>! Vuelve al menú.' },
+  // ronda 1: colocar
+  { rect: tutField(0, 4), delay: 1200, text: 'Esta mitad del campo es la <b>tuya</b>. La de arriba es la del rival.' },
+  { sel: '#elixir', text: 'Esto es tu <b>elíxir</b>. Sirve para colocar personajes. Cada ronda recibes más, y el que no gastes se guarda.' },
+  { sel: () => tutCard(TUT.a) + ' .cost', text: 'Este número es lo que <b>cuesta</b> la carta en elíxir.' },
+  { sel: () => tutCard(TUT.a), toca: true, drop: true, do: () => { TUT.t = TUT.a; }, wait: () => tutHas(TUT.a), text: '<b>Toca la carta</b> para colocar a tu personaje. También puedes arrastrarla a la casilla que quieras.' },
+  { rect: tutU(tutMine), unit: tutMine, noSell: true, do: () => { const u = tutMine(); TUT.c0 = [u.hc, u.hr]; }, dragTo: () => { const [c, r] = TUT.c0; return tutCell(c >= 2 ? c - 2 : c + 2, r); }, wait: () => { const u = tutMine(); return u && !u.dragging && (u.hc !== TUT.c0[0] || u.hr !== TUT.c0[1]); }, text: 'Para <b>moverlo</b>, mantenlo pulsado y arrástralo a otra casilla. ¡Prueba!' },
+  { rect: tutU(tutMine), text: 'Consejo: los que aguantan mucho, <b>delante</b>. Los que atacan de lejos, <b>detrás</b>.' },
+  tutPut('Aún te queda elíxir: coloca <b>otro personaje</b>.'),
+  { sel: () => tutCard(G.shop.find(t => t)) + ' .band', info: true, toca: true, si: () => G.shop.some(t => t), wait: () => !$('#info').classList.contains('hide'), text: 'Toca el <b>nombre</b> de una carta para saber qué hace ese personaje.' },
+  { sel: '#sheet', info: true, si: () => !$('#info').classList.contains('hide'), after: () => closeInfo(), text: 'Aquí ves qué gana con cada <b>estrella</b>. En la «i» están su vida, su daño y su alcance.' },
+  { sel: '#top', text: 'Aquí ves las rondas ganadas. Gana la batalla quien llegue antes a <b>3 rondas</b>.' },
+  { sel: '#ready', click: true, text: '¡Todo listo! Toca <b>Luchar</b>.' },
+  tutLucha(1),
+  // ronda 2: estrellas y cambiar cartas
+  { rect: tutField(0, 4, 30), delay: 1200, text: '¡Ronda ganada! 🎉 Tus personajes <b>siguen en el campo</b> para la siguiente ronda.' },
+  { si: () => tutPay(TUT.a), sel: () => tutCard(TUT.a), toca: true, drop: true, wait: () => { const u = tutMine(); return u && u.level >= 2; }, text: '¡Te ha salido otra vez! Tócala: al repetir un personaje sube a <b>★2</b> y se hace más fuerte. Lo máximo es ★3.' },
+  { sel: '#reroll', click: true, text: '¿No te gustan las cartas? Este botón las <b>cambia</b>. La primera vez de cada ronda es gratis; después cuesta 1 de elíxir. ¡Tócalo!' },
+  tutPut('Coloca <b>este personaje</b> con el elíxir que te queda.'),
+  { sel: '#ready', click: true, text: '¡A por la segunda ronda! Toca <b>Luchar</b>.' },
+  tutLucha(2),
+  // ronda 3: vender
+  { si: () => !!tutSold(), delay: 1200, rect: tutU(() => tutSold()), unit: () => tutSold(), vender: true, do: () => { TUT.n0 = team('p').length; TUT.sold = 1; }, dragTo: () => { const r = $('#shop').getBoundingClientRect(); return [r.left + r.width / 2, r.top + 30]; }, wait: () => team('p').length < TUT.n0, text: 'Para <b>vender</b> un personaje, arrástralo hasta las cartas de abajo. Recuperas parte de su elíxir. ¡Prueba!' },
+  tutPut('¡Vendido! Ahora coloca <b>otro</b> en su lugar.', tutNew, () => TUT.sold && !!tutNew()),
+  tutPut('Aún te queda elíxir: coloca <b>otro personaje</b>.'),
+  { sel: '#peek', text: 'Con este botón ves cómo se colocó <b>el rival</b> en la ronda anterior.' },
+  { sel: '#ready', click: true, text: '¡Última ronda! Toca <b>Luchar</b>.' },
+  tutLucha(3),
+  { sel: '#endPack', delay: 900, text: '¡Has ganado tu primera batalla y un <b>sobre</b>! Dentro hay un personaje nuevo.' },
+  { sel: '#endMenu', click: true, text: 'Vuelve al <b>menú</b> para abrirlo.' },
 ];
-const TUT_C = () => [...TUT_GO('Ahora juega una <b>partida de prueba</b> tú solo, sin ayuda, contra «Prueba 1». ¡Si ganas te llevas un <b>sobre</b>!'),
+const tutDeckHas = () => PROG.decks[PROG.deck].includes(PROG.tutNew);
+const TUT_M = () => [
+  { sel: '#nav [data-tab=bestiary]', click: true, do: () => { if (G.screen !== 'home') show('home'); }, text: 'Vamos a meter a tu personaje nuevo en el mazo. Toca el <b>Bestiario</b>.' },
+  { sel: '#dslots', text: 'Arriba está tu <b>mazo</b>: siempre lleva 6 personajes.' },
+  { si: () => !!PROG.tutNew, sel: () => `#dcoll .dcard[data-t="${PROG.tutNew}"]`, click: true, text: () => window.LANG === 'en' ? `And here is <b>${tutName(PROG.tutNew)}</b>, your new character. Tap it.` : `Y aquí está <b>${tutName(PROG.tutNew)}</b>, tu personaje nuevo. Tócalo.` },
+  { sel: '#viewer', text: 'Esta es su <b>ficha</b>: aquí lo ves en 3D y más abajo tienes todo lo que hace.' },
+  { sel: '#dInfo .lvup', text: 'Con <b>cartas y monedas</b> subes de nivel a tus personajes: más vida y más daño. Las cartas salen en los sobres y en la tienda.' },
+  { si: () => !tutDeckHas(), sel: '#dUse', click: true, text: 'Toca <b>Usar</b> para meterlo en tu mazo.' },
+  { si: () => !tutDeckHas(), sel: '#dslots', toca: true, wait: tutDeckHas, text: 'Ahora toca el personaje del mazo que quieres <b>cambiar</b> por él.' },
+  { si: () => G.screen === 'decks', sel: '#dslots', text: '¡Perfecto! Ya está en tu <b>mazo</b>.' },
+  { si: () => G.screen === 'detail', sel: '#detail .bar [data-back]', click: true, text: 'Vuelve atrás.' },
+  { sel: '#nav [data-tab=battle]', click: true, text: 'Volvemos a la <b>batalla</b>.' },
+];
+const TUT_C = () => [
+  ...TUT_GO('Ahora te toca <b>a ti solo</b>. Si ganas, te llevas otro <b>sobre</b> con un personaje nuevo. Toca Luchar.'),
   { free: true, wait: () => G.state === 'plan' && G.round === 1 },
-  { sel: '#planBar', text: 'En cada ronda tienes <b>' + PLAN_TIME + ' segundos</b> para colocar tus personajes (esta barra amarilla). Cuando se acaba el tiempo, empieza la lucha. ¡Suerte!' },
+  { sel: '#planBar', delay: 1200, text: () => window.LANG === 'en' ? `You have <b>${PLAN_TIME} seconds</b> per round to place your team, as shown by this bar. When it runs out, the fight starts. Good luck!` : `Tienes <b>${PLAN_TIME} segundos</b> por ronda para colocar: los marca esta barra. Al acabarse, empieza la lucha. ¡Suerte!` },
+  ...TUT_S(),
+];
+const TUT_S = () => [   // la batalla sin ayuda: solo vuelve a hablar al terminar
+  { free: true, wait: () => G.state === 'end' },
+  { si: () => PROG.tut === 'D', sel: '#endPack', delay: 900, text: '¡Lo has conseguido <b>tú solo</b>! Te llevas otro sobre con un personaje nuevo.' },
+  { si: () => PROG.tut === 'D', sel: '#endMenu', click: true, text: 'Vuelve al <b>menú</b> para abrirlo.' },
+  { si: () => PROG.tut === 'C', sel: '#again', click: true, delay: 900, text: '¡Casi! Inténtalo otra vez: junta <b>cartas repetidas</b> para subir de estrella y gasta bien tu elíxir.' },
 ];
 const TUT_D = () => [
-  { free: true, wait: () => Date.now() - TUT.t0 > 1500 && !packBusy && !PROG.packs },
-  { text: '¡Enhorabuena! 🎉 Ya sabes jugar a GREVOS. Gana batallas, abre sobres, completa tus <b>misiones</b> y prueba el <b>torneo diario</b> y el <b>jefe del día</b>. ¡Mucha suerte!' },
+  { do: () => { if (G.screen !== 'home') show('home'); }, text: () => window.LANG === 'en' ? `You already have <b>${TYPES.filter(owns).length} characters</b>! Let's see what's in the menu.` : `¡Ya tienes <b>${TYPES.filter(owns).length} personajes</b>! Solo falta ver qué hay en el menú.` },
+  { sel: '#homeAva', text: 'Tu <b>perfil</b>: aquí cambias tu nombre, tu foto y tu marco.' },
+  { sel: '.wallet', text: 'Tus <b>monedas</b>: para subir de nivel a tus personajes y comprar en la tienda.' },
+  { sel: '#homeMenu', text: 'En este menú están tus <b>misiones</b>, tu liga y el historial de tus partidas.' },
+  { sel: '#goModes', text: 'Aquí eliges el <b>modo de juego</b>: torneo diario, jefe del día, draft, clasificatoria, amistoso, historia…' },
+  { sel: '#nav [data-tab=shop]', click: true, text: 'Toca la <b>tienda</b>.' },
+  { sel: '#shopDaily', text: 'Cada día hay ofertas nuevas y un <b>regalo gratis</b>. ¡No te olvides de recogerlo!' },
+  { sel: '#shopLab', text: 'Con las <b>llaves</b> abres premios en el laboratorio, y pueden tocarte skins.' },
+  { sel: '#nav [data-tab=friends]', click: true, text: 'Toca <b>Amigos</b>.' },
+  { sel: '.frinv', text: 'Escribe aquí el <b>código</b> de un amigo para añadirlo y jugar juntos. El tuyo está arriba.' },
+  { sel: '#frTabs [data-k=clubs]', text: 'Y aquí puedes crear un <b>club</b> o unirte a uno.' },
+  { sel: '#nav [data-tab=settings]', text: 'En <b>Ajustes</b> cambias el sonido, el idioma y los avisos.' },
+  { sel: '#nav [data-tab=battle]', click: true, text: 'Vuelve al <b>inicio</b>.' },
+  { text: '¡Enhorabuena! 🎉 Ya sabes jugar a <b>GREVOS</b>. ¡Mucha suerte!' },
 ];
+let tutT = null;
 function tutStart() {
-  if (!TUT_ON || !PROG.tut || PROG.stage || TUT.on || $('#nameGate').classList.contains('hide') === false) return;
-  const ph = PROG.tut;
-  if (ph === 'A') tutRun(TUT_A(), () => { PROG.tut = 'B'; saveProg(); tutStart(); });
-  else if (ph === 'B') tutRun(TUT_B(), () => setTimeout(tutStart, 500));
-  else if (ph === 'C') tutRun(TUT_C(), () => { });
-  else if (ph === 'D') tutRun(TUT_D(), () => { delete PROG.tut; saveProg(); });
+  clearTimeout(tutT);
+  if (!TUT_ON || !PROG.tut || TUT.on) return;
+  if (PROG.stage || STG.on || G.screen !== 'home' || packBusy || PROG.packs || document.querySelector('#reward, .overlay:not(.hide)') || !$('#loading').classList.contains('hide')) { tutT = setTimeout(tutStart, 400); return; }   // espera a que se cierren los sobres
+  const ph = PROG.tut, sig = p => () => { if (p) { PROG.tut = p; saveProg(); } tutStart(); };
+  if (ph === 'M') tutRun(TUT_M(), sig('C'));
+  else if (ph === 'C') { const fin = () => PROG.tut === 'C' ? tutRun(TUT_S(), fin) : tutStart(); tutRun(TUT_C(), fin); }
+  else if (ph === 'D') tutRun(TUT_D(), () => { delete PROG.tut; delete PROG.tutNew; delete PROG.tutF; PROG.news = NEWS.v; saveProg(); show('home'); });
+  else tutRun(TUT_B(), sig());
 }
-function tutDropRect() {   // carta: tu mitad del campo · personaje del campo: la barra de vender
-  if (drag.kind === 'unit') { const e = $('#sellDrop'), r = e && e.getBoundingClientRect(); return r && r.width ? r : $('#panel').getBoundingClientRect(); }
-  const pts = [[0, 0], [COLS, 0], [0, 4], [COLS, 4]].map(([x, y]) => gridToScreen(x, y)), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-  const l = Math.min(...xs), t = Math.min(...ys), w = Math.max(...xs) - l, h = Math.max(...ys) - t; return { left: l, top: t, width: w, height: h, right: l + w, bottom: t + h };
-}
-const tutUnit = () => team('p').find(u => !u.summon);
-function tutUnitRect() {   // recuadro alrededor de tu primer personaje en el campo
-  const u = tutUnit(); if (!u || !u.sx) return null;
-  const w = Math.max(50, u.dw || 50); return { left: u.sx - w / 2, top: u.top - 6, width: w, height: u.sy - u.top + 16, right: u.sx + w / 2, bottom: u.sy + 10 };
-}
-// el rival del tutorial es flojo (en la guiada va mejorando un poco, pero siempre ganas)
-const tutWeak = () => G.tut === 'guided' ? [.3, .4, .5][clamp(G.round || 1, 1, 3) - 1] : G.tut === 'test' ? .6 : 1;
+// el rival del tutorial es flojo (en la guiada siempre ganas; en la tuya, más flojo cada vez que pierdes)
+const tutWeak = () => G.tut === 'guided' ? [.25, .3, .35][clamp(G.round || 1, 1, 3) - 1] : G.tut === 'test' ? Math.max(.3, .6 - .1 * (PROG.tutF || 0)) : 1;
 window.__tut = TUT;

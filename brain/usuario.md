@@ -17,3 +17,4 @@
 - En cartas y ficha todos los personajes deben verse más o menos del mismo alto de cuerpo (al añadir uno nuevo, mirar `CARD_Z` en game.js).
 - En el campo nadie puede verse fuera de su casilla (personaje nuevo: medir con `tools/prueba_casillas.js` y ajustar `ENCAJE` en game.js). Los efectos no deben ocupar mucha pantalla (más o menos una casilla).
 - Modos de juego: al tocar un modo quiere entrar directo, sin pantallas intermedias.
+- Tutorial: SIEMPRE todo oscuro menos el recuadro iluminado de lo que hay que tocar (importantísimo, 25-12).

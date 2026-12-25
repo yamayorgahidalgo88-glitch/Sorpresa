@@ -912,9 +912,10 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .rename{z-index:130}
 /* tutorial */
 #tut{position:fixed;inset:0;z-index:9000;pointer-events:none}
-#tut .tut-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(5,4,20,.62),0 0 0 3px #ffd84a,0 0 22px 6px rgba(255,216,74,.7);transition:all .35s ease;animation:tutglow 1.2s ease-in-out infinite alternate}
-#tut.free .tut-hole{box-shadow:none;animation:none}
-@keyframes tutglow{to{box-shadow:0 0 0 9999px rgba(5,4,20,.62),0 0 0 4px #fff3b0,0 0 30px 10px rgba(255,216,74,.9)}}
+#tut .tut-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(5,4,20,.76),0 0 0 3px #ffd84a,0 0 22px 6px rgba(255,216,74,.7);transition:all .35s ease;animation:tutglow 1.2s ease-in-out infinite alternate}
+#tut.todo{background:rgba(5,4,20,.76)}#tut.todo .tut-hole{animation:none}
+#tut.gap .tut-box,#tut.gap .tut-hand{visibility:hidden}
+@keyframes tutglow{to{box-shadow:0 0 0 9999px rgba(5,4,20,.76),0 0 0 4px #fff3b0,0 0 30px 10px rgba(255,216,74,.9)}}
 #tut .tut-hand{position:fixed;width:96px;transition:left .35s ease,top .35s ease;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 #tut .tut-hand img{width:100%;display:block;animation:tutpoint .8s ease-in-out infinite alternate}
 #tut .tut-hand.flip img{transform:scaleX(-1);animation-name:tutpointf}
@@ -928,7 +929,6 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 @keyframes tutblink{to{opacity:.35}}
 @keyframes tutin{from{opacity:0;transform:translateX(-50%) scale(.9)}}
 #tut .tut-box{pointer-events:auto}
-#tut.free .tut-box{pointer-events:none;opacity:.92}
 #tut .tut-hand.drag img{animation:tutdrag 1.6s ease-in-out infinite}
 @keyframes tutdrag{0%,15%{transform:translate(0,0)}70%,85%{transform:translate(var(--dx,0),var(--dy,0))}100%{transform:translate(0,0);opacity:.2}}
 #dksort .sdir{font-style:normal;font-size:.75em;margin-left:3px}
