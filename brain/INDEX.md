@@ -24,6 +24,7 @@
 - `../entregables/skins/ciervo_wirexlava.glb` — modelo del ciervo de la skin Wirexlava (guardado, sin usar aún; 37 MB, 567k vértices: hay que reducirlo)
 - `../entregables/skins/umbra_caballero.glb` y `bolab_chocolate.glb` — modelos del usuario (150k caras) de esas skins, ya montadas
 - `../entregables/angel_lira/` y `../entregables/coleccion_musica/skins/mauna_dj.glb`, `eiv_dj.glb` — modelos del usuario (el ángel es Serafo; todos ya montados)
+- `../entregables/dragon_nubes/referencia.png` — mascota de Los celestiales (dragón con nubes): imagen del usuario, falta el modelo 3D (ver pendientes)
 - `../entregables/llaves/` — modelos de las 7 llaves; todas en el juego menos la maestra (guardada, no usar)
 - `proyectos/laboratorio.md` — laboratorio, llaves, colecciones de skins, porcentajes y regalo de bienvenida (público)
 - `../entregables/nieve/ninja_reducido.glb` — ninja de la nieve (trío Soldados de la Nieve), 40k caras, pierna repintada; sin usar aún
