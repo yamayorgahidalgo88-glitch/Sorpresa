@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225c';
-import { DIA } from './diamante.js?v=20261225c';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225d';
+import { DIA } from './diamante.js?v=20261225d';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -226,6 +226,11 @@ const CHARS = {
     abilName: 'Muralla sagrada', desc: 'Súper (se carga con 5 puñetazos): levanta 3 escudos de luz delante de él y de las casillas de su izquierda y su derecha durante 2,5 s. Mientras duran, los ataques básicos de los rivales (a distancia y cuerpo a cuerpo) no pueden atravesarlos; los súpers y lo que cae del cielo, sí. A ★2, al acabar, los escudos estallan en luz: 60 de daño a los rivales de delante y 60 de cura a los aliados protegidos. A ★3 los escudos rodean a Egis en un cuadrado de 1 casilla alrededor y duran 3,5 s.',
     lv: ['Desbloquea el súper: Muralla sagrada (3 escudos delante durante 2,5 s).', 'Al acabar, los escudos estallan: 60 de daño a los rivales y 60 de cura a los aliados protegidos.', 'Los escudos rodean a Egis (1 casilla alrededor) y duran 3,5 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  serafo: { name: 'Serafo', cost: 4, role: 'Músico celestial', color: '#ffd24a', hp: 880, atk: 40, range: 2, ortho: true, as: 0.9, ms: 0.7, abil: 'serafo',
+    atkName: 'Nota celestial', atkDesc: 'toca su lira y lanza una nota musical en línea recta que atraviesa a todos los rivales hasta 2 casillas: 40 de daño a cada uno. Al tocar, los aliados que tenga alrededor ganan 1 impacto de carga de su súper; los que no tienen súper se curan 30 de vida. Recarga 0,9 s.',
+    abilName: 'Obertura celestial', desc: 'Habilidad: al empezar la ronda provoca una explosión musical y todos sus aliados con súper empiezan con 2 impactos de carga. A ★2 su música también cura 15 a los aliados que tienen súper, y cura 40 a los que no tienen. A ★3 la explosión musical da además a todos sus aliados un escudo del 10 % de su vida.',
+    lv: ['Al empezar la ronda, todos sus aliados con súper ganan 2 impactos de carga.', 'Su música cura 40 a los aliados sin súper; a los que tienen súper les carga 1 impacto y les cura 15.', 'Al empezar la ronda da a todos sus aliados un escudo del 10 % de su vida.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   glacius: { name: 'Glacius', cost: 5, role: 'Rey de las nieves', color: '#3f6fd8', hp: 950, atk: 72, range: 4, ortho: true, as: 1.65, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'Obús real', atkDesc: 'dispara un obús al rival más lejano que tenga a tiro (hasta 4 casillas en vertical u horizontal): 72 de daño y la mitad a las casillas de al lado. Recarga 1,65 s. Pasiva «Golpe de gracia»: hace +30 % de daño a los rivales ralentizados o congelados.',
     abilName: 'Decreto helado', desc: 'Súper (se carga con 4 ataques): cae un iceberg en la zona de 2×2 con más rivales: daño ×2,5 y los ralentiza 2 s. A ★2 el daño es ×3,25. A ★3 además los congela 1 s y deja el suelo helado 3 s, que ralentiza a quien lo pise.',
@@ -345,7 +350,7 @@ const TRIOS = [
   ['Los Ecos', '#3b3f6e', ['orion', 'umbra', 'glop']], ['La Brigada del Fogón', '#f0a020', ['peipo', 'feiron', 'willson']], ['Los Engranajes', '#b5651d', ['fix', 'duno', 'kogi']], ['Circuito Prime', '#22b8d8', ['ogul', 'maxer', 'dollix']],
   ['Los Condenados', '#b8323a', ['caros', 'baltor', 'cerbi']],
   ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
-  ['Los celestiales', '#ffd86b', ['egis']],
+  ['Los celestiales', '#ffd86b', ['egis', 'serafo']],
   ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
   ['Juguetes rotos', '#c23a3a', ['joki', 'gabriel']],
 ];
@@ -1398,7 +1403,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -3018,9 +3023,9 @@ function aiNeed(t) {
 }
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1 };          // solo atacan en línea recta (sin diagonal)
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1 };          // solo atacan en línea recta (sin diagonal)
 const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0, mauna: 1, nelu: 1, duno: 1, feiron: 1, batisko: 1, dollix: 1, fix: 1, kairo: 1 };   // castigan ir amontonados
-const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1 };   // curan o protegen a los aliados de alrededor
+const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1, serafo: 1 };   // curan o protegen a los aliados de alrededor
 function aiArrange(P) {
   const E = team('e'); if (E.length < 2 && !P.length) return;
   const D = u => CHARS[u.type] || SUMMONS[u.type];
@@ -4513,6 +4518,7 @@ function beginCombat0() {
     else if (u.type === 'ayew') { u.setNext = true; u.hold = .6; schedule(.15, () => serveBalls(u)); }
     else if (u.type === 'umbra' && u.uc > 1) umbraShadows(u);
     else if (u.type === 'barny') { u.rig.play('super'); barnyBats(u, 0); if (L >= 2) schedule(5, () => u.alive && barnyBats(u, 1)); if (L >= 3) schedule(10, () => u.alive && barnyBats(u, 2)); }   // u.uc cuenta también la ronda actual: sombras = rondas ya luchadas
+    else if (u.type === 'serafo') { u.hold = 1; u.rig.play('super'); schedule(.55, () => serafoOpen(u, L)); }
     else if (u.type === 'paira') { u.batAs = (L >= 3 ? PAIRA_MIN : u.def.as) * PACE; u.as = u.batAs; u.batSide = -1; u.hold = .3; schedule(.1, () => paireSlide(u)); }
   }
   if (G.rule === 'supercarga') for (const u of units) u.energy = 100;
@@ -5568,6 +5574,7 @@ function attack(u, t) {
   if (u.type === 'syle') return syleMove(u, t);
   if (u.type === 'carl') return carlDice(u, t);
   if (u.type === 'egis') return egisPunch(u, t);
+  if (u.type === 'serafo') return serafoNote(u, t);
   if (u.type === 'baltor') return baltorSkull(u, t);
   if (u.type === 'lanzabolas') return nvBola(u, t);
   if (u.type === 'ballesta' || u.type === 'ninjaK' || u.type === 'aalfil') return nvDardo(u, t);
@@ -7414,6 +7421,47 @@ function egisPunch(u, t) {
     burstAt(t.gx - d[0] * .3, t.gy - d[1] * .3, .5, '#fff3c0', 10, { glow: true, spd: 1.8, up: .8 }); egisLight(t.gx, t.gy, d);
     schedule(.08, () => { for (const v of units) { if (!v.alive || v === t || v === u || v.ingr || v.diveT > 0 || v.moltT > 0) continue; const p = cellOf(v); if (p.c !== b.c || p.r !== b.r) continue;
       if (v.team !== u.team) { damage(v, 28 * k, u); burstAt(v.gx, v.gy, .5, '#ffd24a', 8, { glow: true, spd: 1.5 }); } else egisHeal(v, 25 * k); } });
+  });
+}
+/* SERAFO (músico de Los celestiales). Básico = nota que atraviesa 2 casillas en línea (40 a cada rival) y, al tocar, +1 impacto de súper a los aliados de alrededor (los que no tienen súper se curan 30).
+   ★1 al empezar la ronda: +2 impactos a todos los aliados · ★2 el aura cura 40 (sin súper) y 15 (con súper) · ★3 la obertura da escudo del 10 % de su vida.  Modelos: tools/blender/serafo_*.py */
+const SF_COL = ['#ffd24a', '#ffffff', '#ff5a4a'];
+function serafoCharge(v, n) {   // n impactos de carga (Orión carga con cada roca: un ataque suyo entero). Devuelve cuánto ha subido
+  const e = v.energy; charge(v, v.type === 'orion' ? n * (v.level >= 2 ? 8 : 5) : n); return v.energy - e;
+}
+const serafoAllies = u => units.filter(v => v !== u && v.alive && v.team === u.team && !v.ingr && !v.balloon);
+function serafoRing(u, R, dur, y = .03) {   // onda de pentagrama que crece desde Serafo
+  fx3('fx_serafo_onda', { solid: true, dur, tick(p, m, k) { const g = 1 - Math.pow(1 - k, 2.2); m.position.copy(W3(u.gx, u.gy, y)); m.rotation.set(0, p.t * 1.3, 0); m.scale.set(.25 + (R - .25) * g, .6 + R * .4, .25 + (R - .25) * g); m.material.opacity = Math.min(1, (1 - k) * 2.4); } });
+}
+function serafoNote(u, t) {
+  schedule(.2, () => {
+    if (!u.alive) return; const s = cellOf(u), d = egisDir(u, t && t.alive ? t : null), k = u.atk / CHARS.serafo.atk, dado = new Set(), paso = .11, N = 2, dur = (N + .5) * paso, x0 = s.c + .5, y0 = s.r + .5, i0 = u.sfN = (u.sfN || 0) + 1;
+    sfx.shoot(); serafoRing(u, 1.3, .5);
+    fx3('fx_serafo_nota', { solid: true, dur: dur + .1, tick(p, m, q0, dt) {
+      const q = Math.min(1, p.t / dur) * (N + .35), x = x0 + d[0] * (.25 + q), y = y0 + d[1] * (.25 + q); m.position.copy(W3(x, y, .55 + Math.sin(p.t * 22) * .03)); m.rotation.set(-.45, 0, Math.sin(p.t * 24) * .2); m.scale.setScalar(.42 * Math.min(1, .4 + p.t * 9)); m.material.opacity = p.t < dur ? 1 : 1 - (p.t - dur) / .1;
+      for (p.tr = (p.tr || 0) + dt; p.tr > .025; p.tr -= .025) burstAt(x, y, .55, SF_COL[i0 % 2], 1, { glow: true, spd: .3, up: .2, life: .35, size: .07, g: 0 }); } });
+    for (let i = 1; i <= N; i++) schedule(i * paso, () => {
+      const c = s.c + d[0] * i, r = s.r + d[1] * i;
+      for (const v of enemiesOf(u)) { if (!v.alive || dado.has(v) || v.diveT > 0 || v.moltT > 0) continue; const q = cellOf(v); if (q.c !== c || q.r !== r) continue; dado.add(v); damage(v, basicDmg(u), u); sfx.hit(); burstAt(v.gx, v.gy, .5, '#ffd24a', 8, { glow: true, spd: 1.5, up: .8 }); fxNota(v.gx, v.gy, .5, '#ffffff', i, { size: .13, dur: .5, up: .5 }); }
+    });
+    let n = 0;
+    serafoAllies(u).forEach((v, i) => {   // el aura: las 8 casillas de alrededor
+      const q = cellOf(v); if (Math.max(Math.abs(q.c - s.c), Math.abs(q.r - s.r)) > 1) return;
+      if (v.def.abil === 'super') { if (serafoCharge(v, 1) > 0) { n++; fxNota(v.gx, v.gy, .75, '#ffd24a', i + i0, { size: .17, dur: .7, up: .6, spd: .25 }); } if (u.level >= 2) serafoHeal(v, 15 * k, i); }
+      else serafoHeal(v, (u.level >= 2 ? 40 : 30) * k, i);
+    });
+    dia(u, 'serafo', n);
+  });
+}
+function serafoHeal(v, n, i = 0) { const h = Math.min(v.maxHp - v.hp, Math.round(n)); if (h <= 0) return; v.hp += h; floatText(v, '+' + h, 'heal'); fxNota(v.gx, v.gy, .7, '#7dff9a', i, { size: .15, dur: .7, up: .6, spd: .25 }); }
+function serafoOpen(u, L) {   // explosión musical del principio de la ronda
+  if (!u.alive) return; let n = 0; sfx.super(); shake = Math.max(shake, 5); floatText(u, '¡Obertura celestial!', 'sup');
+  serafoRing(u, 1.5, .55); schedule(.12, () => serafoRing(u, 2.6, .8, .05)); schedule(.26, () => serafoRing(u, 3.6, .95, .07));
+  burstAt(u.gx, u.gy, .8, '#ffd24a', 30, { glow: true, spd: 2.6, up: 2 }); for (let i = 0; i < 10; i++) fxNota(u.gx, u.gy, .6, SF_COL[i % 3], i, { size: .24, dur: 1.1, up: 1.1, spd: 1.2 });
+  for (const v of serafoAllies(u)) schedule(.1 + .07 * cheb(u, v), () => {
+    if (!v.alive || v.summon) return;
+    if (v.def.abil === 'super' && serafoCharge(v, 2) > 0) { dia(u, 'serafo', 2); burstAt(v.gx, v.gy, .6, '#ffd24a', 12, { glow: true, spd: 1.2, up: 1.8 }); for (let i = 0; i < 2; i++) fxNota(v.gx, v.gy, .7, '#ffd24a', i, { size: .19, up: .8, spd: .3 }); }
+    if (L >= 3) { const e = Math.round(v.maxHp * .1); v.shield += e; floatText(v, '+' + e, 'sup'); burstAt(v.gx, v.gy, .4, '#fff3c0', 10, { glow: true, spd: 1, up: 1.5 }); }
   });
 }
 function egisBlocks(t, s) {   // ¿el golpe de s a t cruza algún escudo del equipo de t?

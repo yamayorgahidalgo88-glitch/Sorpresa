@@ -46,6 +46,7 @@ export const DIA = {
   cryo: ['Pista de hielo', 'Dale a 3 rivales o más con la misma tormenta 50 veces', 50],
   glacius: ['Bajo cero presión', 'Aplasta a 3 rivales o más con el mismo iceberg 100 veces', 100],
   egis: ['Todos detrás de mí', 'Protege a 3 aliados o más con la misma muralla 50 veces', 50],
+  serafo: ['Bis, bis, ¡otra!', 'Regala 20.000 impactos de súper a tus aliados', 20000],
   syle: ['El rey nunca cae', 'Gana 100 rondas después de usar el Enroque', 100],
   gabriel: ['Abrazos gratis', 'Pilla a 3 rivales o más con el mismo abrazo 150 veces', 150],
   joki: ['¿Quieres jugar?', 'Aplasta a 2.000 rivales con los mini Jokis', 2000],

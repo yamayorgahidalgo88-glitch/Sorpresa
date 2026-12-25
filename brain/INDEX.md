@@ -23,7 +23,7 @@
 - `../entregables/corto_kairo_paira/kairo_vs_paira.mp4` — vídeo para TikTok Kairo vs Paira (15 s, 1080×1920); se rehace con tools/blender/corto.py + corto_montaje.py
 - `../entregables/skins/ciervo_wirexlava.glb` — modelo del ciervo de la skin Wirexlava (guardado, sin usar aún; 37 MB, 567k vértices: hay que reducirlo)
 - `../entregables/skins/umbra_caballero.glb` y `bolab_chocolate.glb` — modelos del usuario (150k caras) de esas skins, ya montadas
-- `../entregables/angel_lira/` y `../entregables/coleccion_musica/skins/mauna_dj.glb`, `eiv_dj.glb` — modelos del usuario (ángel sin usar; Mauna y E.I.V. ya montados)
+- `../entregables/angel_lira/` y `../entregables/coleccion_musica/skins/mauna_dj.glb`, `eiv_dj.glb` — modelos del usuario (el ángel es Serafo; todos ya montados)
 - `../entregables/llaves/` — modelos de las 7 llaves; todas en el juego menos la maestra (guardada, no usar)
 - `proyectos/laboratorio.md` — laboratorio, llaves, colecciones de skins, porcentajes y regalo de bienvenida (público)
 - `../entregables/nieve/ninja_reducido.glb` — ninja de la nieve (trío Soldados de la Nieve), 40k caras, pierna repintada; sin usar aún

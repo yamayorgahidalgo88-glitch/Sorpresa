@@ -8,7 +8,7 @@ const PORT = +process.argv[2] || 8124, SECS = +process.argv[3] || 240, CASO = pr
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
   let relN = 0; const T0 = Date.now(), t = () => ((Date.now() - T0) / 1000).toFixed(0).padStart(3), TK = n => n + '-ficha-de-prueba-0123456789';
-  const pool = 'bushi bolab ogul rogue osko gloop tanko denton pomona jess ayew paira jaspe peipo orion sevora rix kairo clomny fix istian barny cromwan barwinn dirk kogi nelu feiron batisko sise eiv caros baltor cerbi yuki cryo glacius egis gabriel willson dollix maxer duno glop mauna artur'.split(' ').sort(() => Math.random() - .5);
+  const pool = 'bushi bolab ogul rogue osko gloop tanko denton pomona jess ayew paira jaspe peipo orion sevora rix kairo clomny fix istian barny cromwan barwinn dirk kogi nelu feiron batisko sise eiv caros baltor cerbi yuki cryo glacius egis serafo gabriel willson dollix maxer duno glop mauna artur'.split(' ').sort(() => Math.random() - .5);
   const mk = async (name, deck) => {
     const c = await b.newContext({ viewport: { width: 200, height: 380 } }), p = await c.newPage();
     p.on('pageerror', e => console.log(t(), name, 'ERR', String(e.stack || e.message).slice(0, 300)));

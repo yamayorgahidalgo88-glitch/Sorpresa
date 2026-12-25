@@ -325,6 +325,13 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Maestría «Ángel de la guarda». Torneo (★2): 48,7 % equipos, 88,9 % duelos.
 - Modelo en piezas rígidas (`tools/blender/piezas.py` + `egis_rig.py`): sirve para cualquier armadura/robot que necesite mover brazos sin estirarse. Efectos: `egis_fx.py`.
 
+## Serafo (Los celestiales, 2.º de 3)
+- Ángel rubio con lira (diseño del usuario, 25-12). Coste 4, vida 880, atk 40, alcance 2 en línea, recarga 0,9 s. NO tiene súper.
+- Básico «Nota celestial»: atraviesa. Al tocar, los aliados de las 8 casillas de alrededor ganan 1 impacto de súper; los que no tienen súper se curan 30. ★2: cura 40 (sin súper) y 15 (con súper, además de cargar).
+- «Obertura celestial» (al empezar la ronda): +2 impactos de súper a todo el equipo; ★3 además escudo del 10 % de la vida.
+- Orión recibe un ataque entero (5 u 8 rocas) por impacto, porque carga con cada roca. Las invocaciones se curan pero no reciben la obertura.
+- Torneo (★2): 50,7 % equipos, 13,7 % duelos (con vida 950 y curas 50/20 daba 63,7 %). Maestría «Música celestial»; diamante «Bis, bis, ¡otra!» (20.000 impactos regalados). Código: `serafoNote`, `serafoOpen`. Modelo y efectos: `serafo_rig.py`, `serafo_anim.py`, `serafo_fx.py`.
+
 ## Syle (Los Reyes del Casino, 1.º de 3; color del trío #a78bfa)
 - Abuelo maestro de ajedrez. Coste 3, vida 620, atk 46, alcance 3, recarga 1,1 s, súper con 6 jugadas. Diseño aprobado por el usuario.
 - Básico «Jugada» (por turnos): peón, alfil (diagonales, ×0,8), torre (línea recta, ×0,9), caballo (rival + otro en L).
