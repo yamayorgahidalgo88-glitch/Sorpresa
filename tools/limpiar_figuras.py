@@ -18,7 +18,17 @@ MAL = {   # manchas sueltas que quedan de frente: qué puntos son (P de 0 a 1 de
     'ajedrez': lambda P, C: (P[:, 2] > .955) & (C[:, 0] < .7) | (P[:, 2] > .955) & (C[:, 2] > .5), 'portero': lambda P, C: (P[:, 2] > .55) & (P[:, 2] < .68) & (P[:, 0] < .16) & (C.max(1) < .86), 'pirata': lambda P, C: (P[:, 2] < .1) & (C[:, 2] > .4),
     'sheriff': lambda P, C: (P[:, 2] < .1) & (C[:, 2] > .3), 'bruja': lambda P, C: (P[:, 2] > .72) & piel(C) & (C[:, 1] < .62), 'reyp': lambda P, C: (P[:, 2] > .4) & (P[:, 2] < .56) & (P[:, 0] < .36) & (C[:, 2] > C[:, 1] + .07) & (C[:, 1] > .5) | (P[:, 2] > .8) & (C[:, 0] < .84) & (C[:, 0] > .35), 'rojo': lambda P, C: (P[:, 2] > .42) & (P[:, 2] < .54) & piel(C) & (P[:, 0] > .2) & (P[:, 0] < .34),
     'muneco': lambda P, C: (P[:, 2] > .93) & (C[:, 1] < .62), 'ninjaverde': lambda P, C: piel(C) & (P[:, 2] < .6) & (C[:, 0] > C[:, 1] + .1),
+    'soldado': lambda P, C: (P[:, 2] < .1) & (C[:, 0] > .45) | (P[:, 0] < .16) & (P[:, 2] > .2) & (P[:, 2] < .42) & (C[:, 1] > C[:, 0] * .8) & (C[:, 0] > .3), 'aviador': lambda P, C: (P[:, 2] > .93) & (C.max(1) > .4), 'embozado': lambda P, C: (P[:, 2] > .74) & (C.max(1) > .38), 'bufon': lambda P, C: (P[:, 2] > .72) & (C.max(1) < .42), 'hechicero': lambda P, C: (P[:, 0] < .22) & (P[:, 2] > .72) & (C[:, 0] > C[:, 2] - .05),
     'criap': lambda P, C: (P[:, 2] < .32) & (C.max(1) < .84) & (C.min(1) > .25)}
+MORADO = 'caballero soldado minero forajido obrero vaquero'.split()   # no llevan nada morado: ese tono es siempre una mancha del borde
+ALA = (lambda P, C: (P[:, 2] > .69) & ((P[:, 0] < .17) | (P[:, 0] > .49)) & (C[:, 0] > .4), (.30, .16, .11))   # el ala del sombrero por debajo
+CASCO = lambda P: ((P[:, 0] - .31) / .222) ** 2 + ((P[:, 1] - .29) / .235) ** 2 + ((P[:, 2] - .66) / .19) ** 2 < 1.12   # la bola del casco del caballero, sin el penacho
+AZUL, ACERO = (.13, .36, .86), (.56, .55, .66); AZ = lambda C: C[:, 2] > C[:, 0] + .22
+CABALLERO = [   # de espaldas (minijuego del galope): casco y hombros de acero, penacho y capa azules, sin parches
+    (lambda P, C: (P[:, 2] > .5) & CASCO(P) & ((P[:, 1] > .27) | AZ(C)), ACERO), (lambda P, C: (P[:, 2] > .74) & ~CASCO(P) & (P[:, 1] > .3), AZUL),
+    (lambda P, C: (P[:, 2] > .37) & (P[:, 2] < .54) & ((P[:, 1] > .36) | (P[:, 0] > .42) & (C[:, 0] > C[:, 2] + .04) & (C.max(1) < .5) & (P[:, 1] > .14)), ACERO),
+    (lambda P, C: (P[:, 2] > .035) & (P[:, 2] <= .4) & (P[:, 1] > .405), AZUL), (lambda P, C: (P[:, 2] < .05) & (P[:, 1] < .43) & (P[:, 0] > .09) & AZ(C), ACERO)]
+RETOQUE = {'caballero': CABALLERO, 'forajido': [ALA], 'vaquero': [ALA, (lambda P, C: (P[:, 2] > .555) & (P[:, 2] < .665) & (P[:, 0] > .18) & (P[:, 0] < .52) & (C[:, 0] - C[:, 1] < np.where(P[:, 2] > .59, .8, .5)) & (C.max(1) > .34), (.93, .73, .63))]}   # zona que se pinta de un color fijo (la boca del vaquero venía manchada)
 def limpia(n, R=560, NY=.52, B=7, SALTO=.012, CH=.0016):
     d = np.load(f'{L}/f_{n}.npz'); V, F, uv, l = d['V'].astype(float), d['F'], d['uv'], str(d['l'])
     V = (V - V.min(0)); V /= V[:, 2].max()
@@ -35,6 +45,7 @@ def limpia(n, R=560, NY=.52, B=7, SALTO=.012, CH=.0016):
     bien = (N[:, 1] < -NY) & (P[:, 1] <= Z[iz, ix] + .012) & (P[:, 1] - cerca[iz, ix] < SALTO + 1.6 * B / R * np.sqrt(np.maximum(1 / np.maximum(N[:, 1] ** 2, .02) - 1, 0)))
     E = np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]); E = np.unique(np.sort(E, 1), axis=0); E = E[E[:, 0] != E[:, 1]]; lg = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1); lg = lg * (1 + 6 * np.clip(1 - (N[E[:, 0]] * N[E[:, 1]]).sum(1), 0, 1)) + 1e-6
     if n in MAL: bien &= ~MAL[n](P, C)
+    if n in MORADO: bien &= ~((C[:, 2] - C[:, 1] > .45 * C[:, 2]) & (C[:, 0] > C[:, 1] + .05) & (C[:, 2] > C[:, 0] * .95) & (C[:, 2] > .2))
     for _ in range(1):   # trocitos de otro color pegados a la zona mala: también son mancha (los ojos, la boca o los botones no la tocan)
         e = E[bien[E[:, 0]] & bien[E[:, 1]] & (((C[E[:, 0]] - C[E[:, 1]]) ** 2).sum(1) < .0035)]; lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(k, k)), directed=False)[1]
         tam = np.bincount(lab, bien, len(lab)); x = E[bien[E[:, 0]] != bien[E[:, 1]]]; toca = np.bincount(lab[np.where(bien[x[:, 0]], x[:, 0], x[:, 1])], minlength=len(lab))
@@ -46,6 +57,7 @@ def limpia(n, R=560, NY=.52, B=7, SALTO=.012, CH=.0016):
     D = C.copy(); D[ok] = C[src[ok]]; sol = ~np.isfinite(dist); b = np.nonzero(bien)[0]; D[sol] = C[b[cKDTree(P[b]).query(P[sol])[1]]]
     for _ in range(10):   # suaviza lo rellenado sin mezclar colores distintos
         a, z = np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]]; p = np.exp(-((D[a] - D[z]) ** 2).sum(1) / .012); s = np.bincount(a, p, k) + 1; M = np.stack([(np.bincount(a, p * D[z, i], k) + D[:, i]) / s for i in range(3)], 1); D[~bien] = M[~bien]
+    for f, c in RETOQUE.get(n, []): q = f(P, np.where(bien[:, None], C, D)); D[q] = c; bien &= ~q
     lin = np.where(D <= .04045, D / 12.92, ((D + .055) / 1.055) ** 2.4); mk = (~bien).astype(np.float32)
     np.savez_compressed(f'{L}/f_{n}_lim.npz', col=lin[G].astype(np.float32), mk=mk[G]); print(n, f'{bien.mean():.2f} bien')
 for n in sys.argv[2:]: limpia(n, **OPC.get(n, {}))

@@ -138,7 +138,7 @@
           ['cryo', 'Yo lo pregunto siempre. Y tú nunca contestas.', 'I always ask. And you never answer.'],
           ['mjefe', 'Está escondido en la cima de la montaña. Tú vas delante, Cryo. Por preguntón.', 'He\'s hiding at the top of the mountain. You go first, Cryo. For asking so many questions.'],
           ['#', 'valle'], ['voz', 'Lo que no sabían es que Glacius y Yuki se habían hecho muy amigos. Y que las tardes en la nieve son muy largas.', 'What they didn\'t know was that Glacius and Yuki had become great friends. And that afternoons in the snow are very long.'],
-          ['voz', 'Unos hacen punto. Ellos hacían armas: un lanzabolas, una ballesta de carámbanos, un cristal helador, un tótem que lo repara todo… y un muñeco de nieve con muy mal genio.', 'Some people knit. They built weapons: a snowball cannon, an icicle ballista, a freezing crystal, a totem that repairs everything… and a snowman with a very bad temper.'],
+          ['voz', 'Unos hacen punto. Ellos hacían armas: un lanzabolas, una ballesta de carámbanos, un cristal helador, un robot que lo repara todo… y un muñeco de nieve con muy mal genio.', 'Some people knit. They built weapons: a snowball cannon, an icicle ballista, a freezing crystal, a robot that repairs everything… and a snowman with a very bad temper.'],
           ['cryo', '¿Ese muñeco de nieve acaba de… ponerse en guardia?', 'Did that snowman just… take a fighting stance?']],
         mini: 'canones',
         post: [['#', 'fortaleza'], ['cryo', 'He tenido que bombardear un muñeco de nieve. Llevaba una escoba. Esto no lo pongo en el informe.', 'I had to bombard a snowman. He was carrying a broom. I\'m not putting that in the report.'],

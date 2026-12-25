@@ -5,89 +5,16 @@ import __main__ as U
 import nieves_modelos as nm
 from nieves_modelos import *
 h = nm.h; P = nm.P
-def rayo(ob, x, z):   # y de la superficie de delante en (x, z)
-    ok, p, *_ = ob.ray_cast(Vector((x, -5, z)), Vector((0, 1, 0))); return p.y if ok else 0
-def corte(ob, z, e=.03, ancho=None):   # centro y radios a una altura
-    V = np.zeros(len(ob.data.vertices) * 3); ob.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3); V = V[abs(V[:, 2] - z) < e]; a, b = V.min(0), V.max(0); return (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[0] - a[0]) / 2, (b[1] - a[1]) / 2
-def oro(): return M('#ffc93c', .3, .06, .08, metal=.35)
-def casco(ob, z, k=1.06, luz=0, c='#ffc21f', dx=0):
-    x, y, rx, ry = corte(ob, z); x += dx; m = mate(c, var=.03); rx *= k; ry *= k
-    with H('head'):
-        V = [(x + rx * math.cos(a) * math.cos(b), y + ry * math.sin(a) * math.cos(b), z + .36 * math.sin(b)) for b in np.linspace(0, 1.5708, 12) for a in np.linspace(0, 6.2832, 40, endpoint=False)]; mesh(V, [(i * 40 + j, i * 40 + (j + 1) % 40, i * 40 + 40 + (j + 1) % 40, i * 40 + 40 + j) for i in range(11) for j in range(40)], m, True); cyl((0, 0, 0), (0, 0, .035), 1, m, .96, 40); b = bpy.context.scene.collection.objects[-1]; b.location = (x, y - .03, z - .01); b.scale = (rx * 1.16, ry * 1.2, 1); [box(x + i, y, z + .34 - abs(i) * .4, .045, ry * 1.5, .10, m, bev=.02) for i in (-.11, 0, .11)]
-        if luz: cyl((x, y - ry * .92, z + .14), (x, y - ry - .10, z + .12), .10, mate('#5a6070'), .11, 24); ball(x, y - ry - .10, z + .12, .085, M('#fff6c8', .3, 1.4, 0), (1, .4, 1))
-def bigote_(ob, x, z, g=0, c='#3a2214', k=1.0):
-    m = mate(c); y = rayo(ob, x, z) - .012
-    with H('head'): dos(lambda s: [ball(x + s * (.035 + i * .042) * k, y + i * .012, z - (.006 * i * i - .004 * i ** 3 / 2) * k + s * g * i, (.050 - i * .008) * k, m, (1.2, .7, .8)) for i in range(5)])
-def capataz(): o = U.figura('portero'); casco(o, 1.70, 1.10)
-def encap(): o = U.figura('encapuchado'); casco(o, 1.68, 1.10, luz=1, c='#ff9a1f')
-def colado():
-    o = U.figura('mochila'); bigote_(o, .03, 1.225, .006, k=1.35); x, y, rx, ry = corte(o, 1.62); m, n = mate('#8a6238'), mate('#4a3018')
-    with H('head'): cyl((0, 0, 0), (0, 0, .035), 1, m, .97, 40); b = bpy.context.scene.collection.objects[-1]; b.location = (x, y, 1.62); b.scale = (rx * 1.28, ry * 1.25, 1); b.rotation_euler = (R(-7), R(-5), 0); cyl((x, y, 1.62), (x - .02, y + .03, 1.96), rx * .86, m, rx * .70, 36); cyl((x, y, 1.645), (x - .004, y + .006, 1.71), rx * .885, n, rx * .87, 36)
-def don():
-    o = U.figura('capo'); x, y, rx, ry = corte(o, 1.80); or_ = oro(); z = 1.86; r = .52; J['ruleta'] = (x, y, z)
-    with H('ruleta'):
-        cyl((x, y, z), (x, y, z + .09), r * .92, mate('#5a3018'), r, 36); toro((x, y, z + .09), r * .98, .03, or_)
-        for i in range(12): a, b = i * .5236, (i + 1) * .5236; q = lambda t, k: (x + math.cos(t) * r * k, y + math.sin(t) * r * k, z + .115 + .03 * (1 - k)); mesh([q(a, .42), q(a, .94), q((a + b) / 2, .95), q(b, .94), q(b, .42)], [(0, 1, 2, 3, 4)], mate(('#d8323e', '#1a1420')[i % 2] if i else '#2aa85a', var=0))
-        cyl((x, y, z + .09), (x, y, z + .16), r * .42, or_, r * .36, 24); cyl((x, y, z + .15), (x, y, z + .32), .045, or_, .03); ball(x, y, z + .34, .06, or_); [cyl((x, y, z + .2), (x + math.cos(i * 1.5708) * r * .36, y + math.sin(i * 1.5708) * r * .36, z + .2), .02, or_) for i in range(4)]; ball(x + r * .66, y - r * .2, z + .17, .05, mate('#f6f2ea', var=0))
-    bpy.context.view_layer.update(); G = Matrix.Translation((x, y, z)) @ Matrix.Rotation(R(17), 4, 'X') @ Matrix.Translation((-x, -y, -z))   # inclinada hacia quien mira
-    for ob_, b in PARTES:
-        if b == 'ruleta': ob_.matrix_world = G @ ob_.matrix_world
-def pingu():
-    o = U.figura('criap', tinte=U.matiz(.55, .985, .07, 1.35, .95, .2, (.3, 1.06))); x, y, rx, ry = corte(o, 1.78)
-    with H('head'): crystal(x, y, 1.86, .34, .09, hielo()); [crystal(x + s * .16, y, 1.82, .2, .06, hielo(), (0, s * 22)) for s in (-1, 1)]
-# SIN armas ni objetos en la mano: las figuras tienen las manos cerradas y habría que añadir otra mano (parecía que tenían 3 brazos; el usuario no lo quiere)
-def ganzua(): U.figura('forzudo')
-def gorro(o, z, k=1.0, dy=0, a=8):   # gorro de cocinero
-    x, y, rx, ry = corte(o, z); y += dy; r = max(rx, ry) * .92 * k; m = mate('#ffffff', var=.02); G = Matrix.Translation((x, y, z)) @ Matrix.Rotation(R(a), 4, 'Y'); q = lambda *v: tuple(G @ Vector(v))
-    with H('head'): cyl(q(0, 0, -.02), q(0, 0, .20), r * .86, m, r * .90, 36); [ball(*q(math.cos(i * .8976) * r * .62, math.sin(i * .8976) * r * .62, .30 + .03 * (i % 2)), r * .52, m) for i in range(7)]; ball(*q(0, 0, .36), r * .72, m, (1, 1, .75))
-def panuelo(o, z, c): x, y, rx, ry = corte(o, z); m = mate(c); y1 = rayo(o, x, z - .06) - .03; toro((x, y, z), rx * .80, .05, m); ball(x, y1, z - .05, .06, m); dos(lambda s: [cone((x + s * .02, y1 - .01, z - .06), (x + s * .11, y1 - .01, z - .22), .02, m, .06)])
-def pinche(): gorro(U.figura('crema'), 1.70, .92)   # cocinero de la competencia
-def pincheG(): gorro(U.figura('forzudo'), 1.66, 1.0, a=-6)   # el cocinero grande
-def gorron(): U.figura('cascos')   # viene a cenar sin pagar
-def arturo():   # Artur vivo: caballero y príncipe (piernas, capa y corona añadidas)
-    o = U.figura('arturo'); k = 1.9 / (o.dimensions.z or 1.9); ac, az, no = M('#c2ccd8', .34, .05, .06, metal=.3), mate('#39425a'), oro(); o.location.z = 0
-    def pierna(s): cyl((s * .13, .02, .46), (s * .155, .02, .24), .115, az, .10); ball(s * .155, -.05, .27, .10, ac, (1, 1, .85)); cyl((s * .155, .02, .25), (s * .165, .02, .07), .11, ac, .125); toro((s * .165, .02, .11), .12, .018, no); ball(s * .175, -.06, .07, .12, ac, (.95, 1.45, .6)); box(s * .175, -.04, .012, .12, .20, .014, az, bev=.01)
-    dos(pierna); ball(0, .02, .45, .20, az, (1.1, .8, .5))
-    with H('chest'):   # capa roja
-        n, m = 11, 14; V = []; mc = mate('#b81e30', var=.05)
-        for i in range(m):
-            t = i / (m - 1); z = 1.02 - .90 * t; w = .22 + .24 * t
-            for j in range(n): u = j / (n - 1) * 2 - 1; V.append((u * w, .24 + .16 * t + .035 * math.cos(u * 9) * t - .07 * u * u, z + .03 * u * u * t))
-        mesh(V, [(i * n + j, i * n + j + 1, i * n + n + j + 1, i * n + n + j) for i in range(m - 1) for j in range(n - 1)], mc, True)
-    V = np.array([v.co for v in o.data.vertices]); q = V[(V[:, 2] > 1.25) & (V[:, 2] < 1.32) & (abs(V[:, 0]) < .27)]; x, y = (q[:, :2].max(0) + q[:, :2].min(0)) / 2; rx, ry = (q[:, :2].max(0) - q[:, :2].min(0)) / 2
-    with H('head'):
-        cyl((0, 0, 0), (0, 0, .06), 1, no, 1.0, 40); b = bpy.context.scene.collection.objects[-1]; b.location = (x, y, 1.27); b.scale = (rx * 1.05, ry * 1.05, 1)
-        for a in np.arange(9) * math.tau / 9 - math.pi / 2: p = lambda k, z: (x + math.cos(a) * rx * k, y + math.sin(a) * ry * k, z); cyl(p(1.0, 1.32), p(1.06, 1.45), .05, no, .012); ball(*p(1.07, 1.46), .022, no)
-        ball(x, y - ry * 1.07, 1.30, .03, mate('#d8283a', rough=.3))
-def mago():   # el mago del bosque: sombrero de estrellas
-    o = U.figura('maestro', tinte=U.matiz(.97, .72, .05, .85, .9, .45)); x, y, rx, ry = corte(o, 1.42); m = mate('#3a2a8a', var=.06); no = oro(); r = max(rx, ry) * 1.02
-    with H('head'):
-        cyl((x, y, 1.42), (x, y, 1.47), r * 1.45, m, r * 1.40, 40); toro((x, y, 1.50), r * 1.09, .035, no); P0 = [(x, y, 1.47), (x, y, 1.74), (x + .05, y, 1.96), (x + .17, y, 2.10), (x + .31, y, 2.10)]; W = [r * 1.10, r * .72, r * .36, r * .16, .02]
-        for i in range(4): cyl(P0[i], P0[i + 1], W[i], m, W[i + 1], 30); ball(*P0[i + 1], W[i + 1] * .99, m)
-        for a, z, q in ((-.5, 1.62, .045), (.15, 1.78, .04), (.6, 1.60, .04)): k = r * (1.11 - (z - 1.47) * 1.35); ball(x + math.sin(a) * k, y - math.cos(a) * k, z, q, no, (1, .5, 1))
-def furtivo(): U.figura('encapuchado', tinte=U.matiz(.80, .30, .17, .9, .9, .15))
-def furtivoG():   # el jefe de los furtivos: sombrero con pluma
-    o = U.figura('forzudo'); x, y, rx, ry = corte(o, 1.62); r = max(rx, ry); m = mate('#4a6a2e', var=.08)
-    with H('head'): cyl((x, y, 1.60), (x, y, 1.65), r * 1.5, m, r * 1.45, 36); cyl((x, y, 1.64), (x, y, 1.88), r * 1.12, m, r * .70, 30); toro((x, y, 1.67), r * 1.12, .03, mate('#5a3420')); line([(x + r * .95, y - .06, 1.68), (x + r * 1.15, y, 1.86), (x + r * 1.18, y + .03, 2.02)], .035, mate('#e0483a'))
-def filib(): U.figura('pirata')
-def filibG(): panuelo_cabeza(U.figura('forzudo'), 1.60, '#c8283a')   # contramaestre: pañuelo
-def cupula(x, y, z, rx, ry, a, m, n=36, k=10): V = [(x + rx * math.cos(i / k * math.pi / 2) * math.cos(j * math.tau / n), y + ry * math.cos(i / k * math.pi / 2) * math.sin(j * math.tau / n), z + a * math.sin(i / k * math.pi / 2)) for i in range(k) for j in range(n)] + [(x, y, z + a)]; return mesh(V, [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(k - 1) for j in range(n)] + [((k - 1) * n + j, (k - 1) * n + (j + 1) % n, k * n) for j in range(n)], m, True)
-def panuelo_cabeza(o, z, c):
-    x, y, rx, ry = corte(o, z); m = mate(c, var=.03)
-    with H('head'): cupula(x, y, z, rx * 1.10, ry * 1.10, .40, m); toro((x, y, z - .02), max(rx, ry) * 1.03, .035, m); dos(lambda s: [cyl((x + rx * 1.0, y, z - .02), (x + rx * 1.0 + .16, y, z - .10 + s * .06), .05, m, .02)]); [ball(x + rx * 1.03 * math.sin(a), y - ry * 1.10 * math.cos(a), z + .08, .028, mate('#ffffff'), (1, .6, 1)) for a in (-.9, -.3, .3, .9)]
-def guardia():   # guardia del castillo: casco
-    o = U.figura('crema'); ac = mate('#aab4c4', rough=.35); no = oro(); x, y, rx, ry = corte(o, 1.60)
-    with H('head'): q = max(rx, ry); cupula(x, y, 1.58, q * 1.10, q * 1.10, .42, ac); toro((x, y, 1.59), q * 1.09, .035, no); line([(x, y - .24, 1.96), (x, y, 2.03), (x, y + .26, 1.94)], .06, mate('#c8283a'))
-PALIDO = U.matiz(.5, .47, .51, .55, 1.0, -1)
-def fugado(): U.figura('gorrolana', tinte=PALIDO)
-def fugadoG(): U.figura('capo', tinte=PALIDO)
+# LOS PERSONAJES SON LAS FIGURAS DEL USUARIO TAL CUAL: nada de gorros, cascos, bigotes, armas ni piezas hechas en Blender (lo pidió el 25-12). Como mucho, un cambio de color.
 F = lambda n, **k: (lambda: U.figura(n, **k))
 # nombre: (cómo se monta, tipo de cuerpo: h=dos piernas, f=falda o pingüino, m=muñeco, t=arma)
-QUIEN = {'mago': (mago, 'f'), 'furtivo': (furtivo, 'h'), 'furtivoG': (furtivoG, 'h'), 'filib': (filib, 'h'), 'filibG': (filibG, 'h'), 'guardia': (guardia, 'h'), 'fugado': (fugado, 'h'), 'fugadoG': (fugadoG, 'h'), 'jessviva': (F('jessviva'), 'm'), 'ciervo': (F('ciervo'), 'f'), 'arturo': (arturo, 'h'), 'pinche': (pinche, 'h'), 'pincheG': (pincheG, 'h'), 'gorron': (gorron, 'h'), 'agente': (F('agente'), 'h'), 'enroque': (F('ajedrez'), 'h'), 'clienta': (F('damaroja'), 'f'), 'cliente': (F('hawaiano'), 'h'), 'capataz': (capataz, 'h'), 'amigo': (F('crema'), 'h'), 'crupier': (F('croupier'), 'h'), 'colado': (colado, 'h'), 'ladron': (F('caco'), 'h'), 'ganzua': (ganzua, 'h'), 'donRuleta': (don, 'h'), 'critica': (F('damanegra'), 'f'), 'cobrador': (F('galan'), 'h'),
- 'pinguJefe': (F('reyp'), 'f'), 'pingu': (pingu, 'f'), 'cria': (F('criap'), 'f'), 'ninjaJefe': (F('maestro'), 'f'), 'ninjaV': (F('ninjaverde'), 'h'), 'ninja': (F('villano'), 'h'), 'ninjaK': (F('ninjaverde', tinte=U.matiz(.36, .015, .13, 1.15, 1.25, .2)), 'h'), 'merc': (F('calavera', tinte=U.matiz(.75, .24, .12, .75, .95, .25)), 'h'), 'mercJefe': (F('sheriff'), 'h'),
- 'profe': (F('cientifico'), 'h'), 'guia': (F('viajera'), 'h'), 'vecina': (F('verde'), 'h'), 'entrenador': (F('portero'), 'h'), 'nina': (F('kimono'), 'f'), 'maton': (F('gorra'), 'h'), 'matonA': (F('rojo'), 'h'), 'buscador': (encap, 'h'),
+QUIEN = {'furtivo': (F('forajido'), 'h'), 'furtivoG': (F('lenador'), 'h'), 'filib': (F('pirata'), 'h'), 'filibG': (F('bucanero'), 'f'), 'guardia': (F('caballero', tinte=U.matiz(.61, .985, .10, 1.0, .85, .5)), 'f'), 'fugado': (F('momia'), 'h'), 'fugadoG': (F('reyfantasma'), 'f'), 'jessviva': (F('piratesa'), 'h'), 'ciervo': (F('ciervo'), 'f'), 'arturo': (F('caballero'), 'f'),   # Los Sin Descanso (el mago es Ogul, el del juego)
+ 'pinche': (F('camarera'), 'h'), 'pincheG': (F('cocinero'), 'h'), 'gorron': (F('cascos'), 'h'), 'agente': (F('agente'), 'h'), 'cobrador': (F('galan'), 'h'), 'critica': (F('damanegra'), 'f'), 'clienta': (F('damaroja'), 'f'), 'cliente': (F('hawaiano'), 'h'), 'amigo': (F('crema'), 'h'),   # Fogón
+ 'enroque': (F('ajedrez'), 'h'), 'apeon': (F('bufon'), 'h'), 'acaballo': (F('vaquero'), 'h'), 'aalfil': (F('hechicero'), 'f'), 'atorre': (F('samurai'), 'f'), 'capataz': (F('obrero'), 'h'), 'carlh': (F('aviador'), 'h'), 'crupier': (F('croupier'), 'h'), 'colado': (F('vampiro'), 'f'), 'ladron': (F('caco'), 'h'), 'ganzua': (F('forzudo'), 'h'), 'donRuleta': (F('capo'), 'h'),   # casino
+ 'pinguJefe': (F('reyp'), 'f'), 'pingu': (F('criap', tinte=U.matiz(.55, .985, .07, 1.35, .95, .2, (.3, 1.06))), 'f'), 'cria': (F('criap'), 'f'), 'ninjaJefe': (F('maestro'), 'f'), 'ninjaV': (F('ninjaverde'), 'h'), 'ninja': (F('villano'), 'h'), 'ninjaK': (F('embozado'), 'f'), 'merc': (F('soldado'), 'h'), 'mercJefe': (F('sheriff'), 'h'), 'totem': (F('robot'), 'h'),   # nieves
+ 'profe': (F('cientifico'), 'h'), 'guia': (F('viajera'), 'h'), 'vecina': (F('verde'), 'h'), 'entrenador': (F('portero'), 'h'), 'nina': (F('kimono'), 'f'), 'maton': (F('gorra'), 'h'), 'matonA': (F('rojo'), 'h'), 'buscador': (F('minero'), 'h'),   # Paira y Profundidades
  'muneco': (F('muneco'), 'm'), 'ballesta': (F('ballesta'), 't'), 'cristal': (F('cristales'), 't'), 'lanzabolas': (F('canon'), 't')}
-for n in 'mochila cascos ciber futbol monos coleta bruja reina animadora tenis pirata gorrolana agente voley rojo'.split(): QUIEN['g_' + n] = (F(n), 'h')
+for n in 'mochila cascos ciber futbol monos coleta bruja reina animadora tenis pirata gorrolana agente voley rojo reportera princesa aviador minero inventor lenador camarera soldado'.split(): QUIEN['g_' + n] = (F(n), 'h')
 def pesos(co, tipo, B):   # suaves y con ángulos pequeños: nada se estira
     x, y, z = co.T; W = np.zeros((len(co), len(B))); I = B.index; s = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1))
     if tipo == 't': W[:, I('chest')] = 1; return W
@@ -106,9 +33,6 @@ def clips(n, tipo):
     c = {'idle': [(0, P()), (.8, P(-.004, chest=[(X, 1.5)], head=[(X, 2.5)])), (1.6, P())], 'walk': [(0, P(root=[(Z, t)], **lg(24))), (.15, P(.035)), (.3, P(root=[(Z, -t)], **lg(-24))), (.45, P(.035)), (.6, P(root=[(Z, t)], **lg(24)))],
          'attack': [(0, P()), (.13, P(0, -.03, chest=[(Y, -18), (X, -5)], head=[(Y, 10)])), (.23, P(0, .07, root=[(X, 10)], chest=[(Y, 18), (X, 6)], head=[(Y, -10)])), (.35, P(0, .05, root=[(X, 7)], chest=[(Y, 10)])), (.55, P())],
          'cheer': [(0, P()), (.2, P(.11, chest=[(X, -5)], head=[(X, -6)])), (.42, P()), (.62, P(.09, root=[(Z, 5)], head=[(X, -6)])), (.86, P())]}
-    if n == 'donRuleta':
-        for q, v in c.items(): T_ = v[-1][0]; c[q] = [(a, {**p, 'ruleta': [(Y, 360 * a / T_)]}) for a, p in v]
-        c['idle'] = [(i * .4, {**P(-.004 * (i % 2)), 'ruleta': [(Y, i * 90)]}) for i in range(5)]
     return c
 def baja(n, caras, TEX):   # malla ligera + textura horneada de la figura (y de lo añadido); devuelve el objeto y qué trozos son de cada hueso
     dg = bpy.context.evaluated_depsgraph_get(); lo, hi = limites(); al = hi[2] - lo[2]; [setattr(q, 'default_value', q.default_value / al) for q in U.ZN]; esc = Matrix.Scale(1 / al, 4) @ Matrix.Translation((0, 0, -lo[2])); alta = []; b_ = []
@@ -156,7 +80,7 @@ def glb(n, tipo, caras=6500, TEX=768):
                 if pb.name == 'root': pb.location = m.inverted() @ V(k.get('loc', (0, 0, 0))); pb.keyframe_insert('location', frame=t * fps)
         tr = arm.animation_data.nla_tracks.new(); tr.name = c; tr.strips.new(c, 0, ac); arm.animation_data.action = None; tr.mute = True
     sel([ob, arm]); f = nm.A + f'models/nv_{n}.glb'; bpy.ops.export_scene.gltf(filepath=f, export_format='GLB', use_selection=True, export_animations=True, export_animation_mode='NLA_TRACKS', export_image_format='JPEG', export_jpeg_quality=88, export_force_sampling=True, export_frame_step=2); print(n, os.path.getsize(f) // 1024, 'KB', len(ob.data.polygons), 'caras')
-GIRO = {}
+GIRO = {n: 0 for n in 'arturo guardia jessviva filibG furtivo furtivoG fugado fugadoG buscador pinche pincheG capataz carlh colado merc totem'.split()}   # el lote nuevo, de frente del todo: la pintura sale más limpia
 def haz(modo, L):   # una figura por proceso (los materiales se guardan en caché)
     for n in L[:1]:
         bpy.ops.wm.read_factory_settings(use_empty=True); h.sc = bpy.context.scene; h.FOG = None; PARTES.clear(); J.clear(); random.seed(3); f, t = QUIEN[n]; f(); U.luz()

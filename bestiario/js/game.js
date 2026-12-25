@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225i';
-import { DIA } from './diamante.js?v=20261225i';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225i';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225i';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261225j';
+import { DIA } from './diamante.js?v=20261225j';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261225j';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261225j';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -290,32 +290,32 @@ const SUMMONS = {
   ninja: { name: 'Ninja bandido', info: 'Rápido: corre hacia ti y no para de pegar', cost: 0, role: 'Rival', color: '#d8343f', hp: 260, fixedHp: true, atk: 60, range: 1, as: 0.7, ms: 0.5, abil: 'none' },
   ninjaK: { name: 'Ninja lanzakunáis', info: 'Lanza kunáis desde 3 casillas', cost: 0, role: 'Rival', color: '#f0a83a', hp: 180, fixedHp: true, atk: 45, range: 3, as: 1.2, ms: 0.65, abil: 'none', proj: '#dfe8f6' },
 // historia de Los Reyes del Casino: fichas de ajedrez (nivel 1), colados (4) y ladrones (10)
-  apeon: { name: 'Peón entrenado', cost: 0, role: 'Rival', color: '#a78bfa', hp: 260, fixedHp: true, atk: 90, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
-  acaballo: { name: 'Caballo de ajedrez', info: 'Rápido: llega el primero y no para de pegar', cost: 0, role: 'Rival', color: '#a78bfa', hp: 280, fixedHp: true, atk: 70, range: 1, as: 0.7, ms: 0.45, abil: 'none' },
-  aalfil: { name: 'Alfil lanzador', info: 'Lanza alfiles desde 3 casillas', cost: 0, role: 'Rival', color: '#a78bfa', hp: 180, fixedHp: true, atk: 60, range: 3, as: 1.2, ms: 0.7, abil: 'none', proj: '#d8c8ff' },
-  atorre: { name: 'Torre de ajedrez', info: 'Lenta, pero con mucha vida y mucha fuerza', cost: 0, role: 'Rival', color: '#7a5ae0', hp: 560, fixedHp: true, atk: 140, range: 1, as: 1.5, ms: 1, abil: 'none' },
-  colado: { name: 'Señor del bigote falso', cost: 0, role: 'Rival', color: '#c89a4a', hp: 280, fixedHp: true, atk: 90, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
+  apeon: { name: 'Bufón peón', cost: 0, role: 'Rival', color: '#a78bfa', hp: 260, fixedHp: true, atk: 90, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
+  acaballo: { name: 'Vaquero caballo', info: 'Rápido: llega el primero y no para de pegar', cost: 0, role: 'Rival', color: '#a78bfa', hp: 280, fixedHp: true, atk: 70, range: 1, as: 0.7, ms: 0.45, abil: 'none' },
+  aalfil: { name: 'Mago alfil', info: 'Lanza bolas de magia desde 3 casillas', cost: 0, role: 'Rival', color: '#a78bfa', hp: 180, fixedHp: true, atk: 60, range: 3, as: 1.2, ms: 0.7, abil: 'none', proj: '#d8c8ff' },
+  atorre: { name: 'Samurái torre', info: 'Lento, pero con mucha vida y mucha fuerza', cost: 0, role: 'Rival', color: '#7a5ae0', hp: 560, fixedHp: true, atk: 140, range: 1, as: 1.5, ms: 1, abil: 'none' },
+  colado: { name: 'Vampiro de mentira', cost: 0, role: 'Rival', color: '#c89a4a', hp: 280, fixedHp: true, atk: 90, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
   ganzua: { name: 'Forzudo de la banda', info: 'Aguanta mucho y pega muy fuerte', cost: 0, role: 'Rival', color: '#d8485a', hp: 480, fixedHp: true, atk: 130, range: 1, as: 1.4, ms: 0.85, abil: 'none' },
   ladron: { name: 'Ladrón', cost: 0, role: 'Rival', color: '#5a6ab8', hp: 165, fixedHp: true, atk: 26, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
-  tomate: { name: 'Cocinero rival', info: 'Pega rápido con su tenedor', cost: 0, role: 'Rival', color: '#e8372c', hp: 230, fixedHp: true, atk: 60, range: 1, as: 0.8, ms: 0.7, abil: 'none' },
-  zanahoria: { name: 'Chef forzudo', info: 'Ataca a dos casillas', cost: 0, role: 'Rival', color: '#ff8a1f', hp: 330, fixedHp: true, atk: 95, range: 2, as: 1.3, ms: 0.8, abil: 'none' },
+  tomate: { name: 'Camarera rival', info: 'Pega rápido con su bandeja', cost: 0, role: 'Rival', color: '#e8372c', hp: 230, fixedHp: true, atk: 60, range: 1, as: 0.8, ms: 0.7, abil: 'none' },
+  zanahoria: { name: 'Chef rival', info: 'Ataca a dos casillas', cost: 0, role: 'Rival', color: '#ff8a1f', hp: 330, fixedHp: true, atk: 95, range: 2, as: 1.3, ms: 0.8, abil: 'none' },
   cucaracha: { name: 'Gorrón', info: 'Cena siempre y no paga nunca', cost: 0, role: 'Rival', color: '#8a4a22', hp: 260, fixedHp: true, atk: 75, range: 1, as: 1, ms: 0.6, abil: 'none' },
   factura: { name: 'Agente de embargos', cost: 0, role: 'Rival', color: '#c8b88a', hp: 115, fixedHp: true, atk: 17, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   // historia de Los Sin Descanso: furtivos (nivel 2), piratas rivales (5), guardias del castillo (7) y fugados de la muerte (10)
-  furtivo: { name: 'Cazador furtivo', info: 'Dispara flechas desde 3 casillas', cost: 0, role: 'Rival', color: '#4a8a3a', hp: 190, fixedHp: true, atk: 48, range: 3, as: 1.2, ms: 0.65, abil: 'none', proj: '#f4e2b0' },
+  furtivo: { name: 'Cazador furtivo', info: 'Dispara desde 3 casillas', cost: 0, role: 'Rival', color: '#4a8a3a', hp: 190, fixedHp: true, atk: 48, range: 3, as: 1.2, ms: 0.65, abil: 'none', proj: '#f4e2b0' },
   furtivoG: { name: 'Jefe de los furtivos', info: 'Aguanta mucho y pega muy fuerte', cost: 0, role: 'Rival', color: '#6a8a2e', hp: 420, fixedHp: true, atk: 115, range: 1, as: 1.3, ms: 0.8, abil: 'none' },
   filib: { name: 'Pirata rival', info: 'Rápido: corre hacia ti y no para de pegar', cost: 0, role: 'Rival', color: '#d8283a', hp: 260, fixedHp: true, atk: 62, range: 1, as: 0.75, ms: 0.55, abil: 'none' },
-  filibG: { name: 'Contramaestre forzudo', info: 'Lento, pero pega muy fuerte', cost: 0, role: 'Rival', color: '#8a94a8', hp: 500, fixedHp: true, atk: 140, range: 1, as: 1.5, ms: 0.95, abil: 'none' },
+  filibG: { name: 'Contramaestre', info: 'Lento, pero pega muy fuerte', cost: 0, role: 'Rival', color: '#8a94a8', hp: 500, fixedHp: true, atk: 140, range: 1, as: 1.5, ms: 0.95, abil: 'none' },
   guardia: { name: 'Guardia del castillo', info: 'Ataca a dos casillas', cost: 0, role: 'Rival', color: '#b82a3a', hp: 470, fixedHp: true, atk: 120, range: 2, as: 1.25, ms: 0.8, abil: 'none' },
   fugado: { name: 'Fugado de la muerte', cost: 0, role: 'Rival', color: '#7ae0d0', hp: 115, fixedHp: true, atk: 17, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
-  magoJ: { name: 'El mago', cost: 0, role: 'Rival', color: '#7a4ae0', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
+  magoJ: { name: 'Ogul', cost: 0, role: 'Rival', color: '#7a4ae0', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   cobrador: { name: 'El Cobrador', cost: 0, role: 'Rival', color: '#2f7a5a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   donRuleta: { name: 'Don Ruleta', cost: 0, role: 'Rival', color: '#d8283a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
     lanzabolas: { name: 'Lanzabolas de nieve', info: 'No se mueve. Su bola también hace la mitad de daño alrededor', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 170, fixedHp: true, atk: 80, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },
   ballesta: { name: 'Ballesta de carámbanos', info: 'No se mueve. Llega a casi todo el campo y pega muy fuerte', cost: 0, role: 'Arma', color: '#9af0ff', hp: 120, fixedHp: true, atk: 140, range: 8, as: 2.6, ms: 1, abil: 'none', fixed: true },
   muneco: { name: 'Muñeco de nieve guardián', info: 'Aguanta muchísimo, pero anda despacio', cost: 0, role: 'Arma', color: '#f4f9ff', hp: 340, fixedHp: true, atk: 95, range: 1, as: 1.4, ms: 1.1, abil: 'none' },
   cristal: { name: 'Cristal helador', info: 'No se mueve. Te ralentiza durante 1,5 s', cost: 0, role: 'Arma', color: '#5ac8ff', hp: 190, fixedHp: true, atk: 40, range: 3, as: 2.4, ms: 1, abil: 'none', fixed: true },
-  totem: { name: 'Tótem reparador', info: 'No ataca: cada 3 s cura a los suyos', cost: 0, role: 'Arma', color: '#7dffb0', hp: 150, fixedHp: true, atk: 0, range: 1, as: 3, ms: 1, abil: 'none', fixed: true, heal: 60 },
+  totem: { name: 'Robot reparador', info: 'No ataca: cada 3 s cura a los suyos', cost: 0, role: 'Arma', color: '#7dffb0', hp: 150, fixedHp: true, atk: 0, range: 1, as: 3, ms: 1, abil: 'none', fixed: true, heal: 60 },
   merc: { name: 'Mercenario', cost: 0, role: 'Rival', color: '#7a8a5a', hp: 108, fixedHp: true, atk: 14, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   mercJefe: { name: 'Jefe de los mercenarios', cost: 0, role: 'Rival', color: '#d8485a', hp: 216, fixedHp: true, atk: 22, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   // piezas que protegen a los jefes de la historia (MEC): mientras quede una en pie, el jefe casi no recibe daño (tools/blender/jefes_piezas.py)
@@ -5582,6 +5582,7 @@ function attack(u, t) {
   if (u.type === 'lanzabolas') return nvBola(u, t);
   if (u.type === 'ballesta' || u.type === 'ninjaK' || u.type === 'aalfil') return nvDardo(u, t);
   if (u.type === 'cristal') return nvPulso(u);
+  if (u.type === 'magoJ') return schedule(.17, () => { if (!u.alive || !t.alive) return; ogulLaser(u, t, t.gx, t.gy); sfx.shoot(); damage(t, u.atk, u); });   // Ogul en Los Sin Descanso: su láser
   if (u.type === 'cerbi') return cerbiBite(u, t);
   if (u.type === 'nelu') return neluLotus(u, t);
   if (u.type === 'dirk') return dirkVolley(u, t);
@@ -5635,8 +5636,8 @@ function nvBola(u, t) {   // lanzabolas: bola en parábola; salpica la mitad a l
 function nvDardo(u, t) {   // ballesta (carámbano) y ninja (kunái): tiro recto
   const b = u.type === 'ballesta';
   schedule(b ? .1 : .2, () => {
-    if (!u.alive || !t.alive) return; sfx.shoot(); const mesh = createProp(b ? 'nv_caramb' : u.type === 'aalfil' ? 'nv_alfil' : 'nv_kunai', b ? .75 : .4); B3.scene.add(mesh); const A = W3(u.gx, u.gy, .6);
-    shoot(u, t, { size: .08, color: b ? '#9af0ff' : '#dfe8f6', arc: b ? .05 : .12, speed: b ? 9 : 7, mesh, mtick(p) { const P = W3(p.x, p.y, p.h * .75); mesh.lookAt(P.clone().multiplyScalar(2).sub(A)); mesh.position.copy(P); A.copy(P); if (b && vrand(0, 1) < .5) burstAt(p.x, p.y, p.h * .75, '#c8f6ff', 1, { spd: .15, up: 0, life: .3, size: .05, g: 0, glow: true }); },
+    if (!u.alive || !t.alive) return; sfx.shoot(); const mesh = u.type === 'aalfil' ? new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 12), new THREE.MeshBasicMaterial({ color: 0x6ab8ff })) : createProp(b ? 'nv_caramb' : 'nv_kunai', b ? .75 : .4); B3.scene.add(mesh); const A = W3(u.gx, u.gy, .6);
+    shoot(u, t, { size: .08, color: b ? '#9af0ff' : u.type === 'aalfil' ? '#4a8aff' : '#dfe8f6', arc: b ? .05 : .12, speed: b ? 9 : 7, mesh, mtick(p) { const P = W3(p.x, p.y, p.h * .75); mesh.lookAt(P.clone().multiplyScalar(2).sub(A)); mesh.position.copy(P); A.copy(P); if ((b || u.type === 'aalfil') && Math.random() < .5) burstAt(p.x, p.y, p.h * .75, b ? '#c8f6ff' : '#6a5aff', 1, { spd: .15, up: 0, life: .3, size: .05, g: 0, glow: true }); },
       onHit(p) { damage(t, u.atk, u); sfx.hit(); if (b) iceShards(p.tgx, p.tgy, .5, 8, .08); else burstAt(p.tgx, p.tgy, .5, '#ffffff', 6, { glow: true, spd: 1.2 }); } });
   });
 }

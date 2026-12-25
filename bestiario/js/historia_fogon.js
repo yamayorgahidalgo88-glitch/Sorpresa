@@ -7,7 +7,7 @@
     spk: {
       feiron: { name: 'Feirón', c: '#c8283f', pj: 'feiron' }, willson: { name: 'Willson', c: '#b8601f', pj: 'willson' }, peipo: { name: 'Peipo', c: '#7a5aa8', pj: 'peipo' }, syle: { name: 'Syle', c: '#7a5ae0', pj: 'syle' },
       clienta: { t: ['Clienta', 'Customer'], c: '#d8407a', im: 'clienta' }, cliente: { t: ['Cliente', 'Customer'], c: '#2f6f8a', im: 'cliente' }, critica: { t: ['Doña Cuchara, crítica', 'Madame Spoon, food critic'], c: '#6a3a8a', im: 'critica' },
-      pinche: { t: ['Cocinero rival', 'Rival cook'], c: '#b8483a', im: 'pinche' }, pinchon: { t: ['Chef forzudo', 'Bruiser chef'], c: '#8a5a30', im: 'pincheG' }, gorron: { t: ['Gorrón', 'Freeloader'], c: '#5a3aa0', im: 'gorron' }, agente: { t: ['Agente de embargos', 'Repo agent'], c: '#5a4038', im: 'agente' }, cobrador: { t: ['El Cobrador', 'The Collector'], c: '#2f6a50', im: 'cobrador' },
+      pinche: { t: ['Camarera rival', 'Rival waitress'], c: '#b8483a', im: 'pinche' }, pinchon: { t: ['Chef rival', 'Rival chef'], c: '#8a5a30', im: 'pincheG' }, gorron: { t: ['Gorrón', 'Freeloader'], c: '#5a3aa0', im: 'gorron' }, agente: { t: ['Agente de embargos', 'Repo agent'], c: '#5a4038', im: 'agente' }, cobrador: { t: ['El Cobrador', 'The Collector'], c: '#2f6a50', im: 'cobrador' },
     },
     levels: [
       { ic: '🍔', t: ['Un sueño con ocho patas', 'An eight-legged dream'], s: ['Minijuego: la primera comanda', 'Minigame: the first order'],
@@ -31,14 +31,14 @@
           ['feiron', '¿Y mis tomates? ¿Y mis zanahorias? ¡Si las dejé aquí anoche, tapaditas!', 'Where are my tomatoes? And my carrots? I left them right here last night, all tucked in!'],
           ['pinche', 'Las tenemos nosotros. Somos de «El Tenedor Triste», el restaurante de enfrente. Desde que abriste, no entra ni una mosca.', 'We\'ve got them. We\'re from "The Sad Fork", the restaurant across the street. Since you opened, not even a fly comes in.'],
           ['feiron', '¿Y por eso me robáis los tomates?', 'And that\'s why you\'re stealing my tomatoes?'], ['pinchon', 'Y las zanahorias. Las zanahorias las llevo yo.', 'And the carrots. I\'m carrying the carrots.'],
-          ['pinche', '¡Sin tomates no hay restaurante! ¡COCINEROS, A LAS ARMAS!', 'No tomatoes, no restaurant! COOKS, TO ARMS!'],
+          ['pinche', '¡Sin tomates no hay restaurante! ¡BANDEJAS EN ALTO!', 'No tomatoes, no restaurant! TRAYS UP!'],
           ['feiron', 'Vosotros tenéis un tenedor. Yo tengo ocho patas. Vamos a hacer cuentas.', 'You have a fork. I have eight legs. Let\'s do the maths.']],
         fight: { deck: ['feiron'], nameT: ['Los de El Tenedor Triste', 'The Sad Fork crew'], puz: [
           { n: 2, seed: 1605, foes: [['tomate', 0, 7], ['tomate', 1, 6], ['zanahoria', 2, 7], ['zanahoria', 1, 4], ['zanahoria', 4, 6], ['tomate', 2, 4]] },
           { n: 2, seed: 268, foes: [['tomate', 2, 6], ['tomate', 3, 5], ['zanahoria', 2, 4], ['zanahoria', 4, 5], ['zanahoria', 4, 6], ['tomate', 0, 5]] },
           { n: 3, seed: 6538, foes: [['tomate', 4, 6], ['tomate', 2, 5], ['zanahoria', 1, 7], ['zanahoria', 4, 5], ['tomate', 1, 4], ['tomate', 2, 6], ['tomate', 2, 4], ['zanahoria', 1, 6], ['tomate', 0, 7], ['zanahoria', 4, 4]] }] },
         post: [['#', 'cocina'], ['pinche', 'Vale… Tus tomates. Todos. Bueno, uno me lo he comido. Estaba buenísimo.', 'Fine… Your tomatoes. All of them. Well, I ate one. It was delicious.'],
-          ['feiron', '¿Cuánto hace que no cenáis?', 'How long since you lot had dinner?'], ['pinchon', 'Desde que cocina él.', 'Since he started cooking.'], ['#', 'restaurante'], ['voz', 'Feirón hizo gazpacho con los tomates rescatados. Y puso dos platos de más.', 'Feirón made gazpacho with the rescued tomatoes. And set two extra places.'], ['pinche', '¡Qué gazpacho! ¡Tiene… carácter!', 'What a gazpacho! It has… character!'], ['feiron', 'Tiene pelea. Se nota en el sabor.', 'It\'s got fight. You can taste it.']] },
+          ['feiron', '¿Cuánto hace que no cenáis?', 'How long since you lot had dinner?'], ['pinchon', 'Desde que cocino yo.', 'Since I started cooking.'], ['#', 'restaurante'], ['voz', 'Feirón hizo gazpacho con los tomates rescatados. Y puso dos platos de más.', 'Feirón made gazpacho with the rescued tomatoes. And set two extra places.'], ['pinche', '¡Qué gazpacho! ¡Tiene… carácter!', 'What a gazpacho! It has… character!'], ['feiron', 'Tiene pelea. Se nota en el sabor.', 'It\'s got fight. You can taste it.']] },
       { ic: '🔪', t: ['Ocho cuchillos', 'Eight knives'], s: ['Minijuego: a cortar', 'Minigame: chop chop'],
         pre: [['#', 'calle'], ['voz', 'La noticia voló por el barrio. El viernes, la cola daba la vuelta a la manzana.', 'Word spread through the neighbourhood. By Friday, the queue went round the block.'],
           ['critica', 'Soy Doña Cuchara, de la revista «Buen Diente». Vengo a cenar. Y a opinar.', 'I\'m Madame Spoon, from "Sweet Tooth" magazine. I\'ve come to dine. And to have opinions.'],

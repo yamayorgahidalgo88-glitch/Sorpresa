@@ -1,4 +1,4 @@
-# Personajes y piezas de la historia sacados de los DOS lotes de modelos del usuario («Chibi Character Lineup» y «Winter Heist Collection»).
+# Personajes y piezas de la historia sacados de los TRES lotes de modelos del usuario («Chibi Character Lineup», «Winter Heist Collection» y el del 25-12 con caballero, piratas…).
 # Los lotes están pintados solo por delante: en los diálogos y los juegos se ven SIEMPRE de frente.
 #   python3 -I historia_usuario.py <carpeta del lote> <salida> <trozos|foto|glb|pieza> nombre…     (trozos: separa cada lote en figuras .npz; ver parte.py en el propio archivo: separa())
 import bpy, sys, os, math, json
@@ -8,7 +8,8 @@ from mathutils import Vector, Quaternion, Matrix
 LOTE, OUT, MODO = sys.argv[1:4]; NOM = sys.argv[4:]
 FILAS = {   # lote: [(z mín, z máx, nombres de izquierda a derecha)]
  'l1': [(.0, .9, 'rojo ninjaverde voley maestro ajedrez cascos sheriff ciber cientifico futbol'), (-.9, .0, 'monos kimono coleta bruja reina animadora ninjablanca verde tenis pirata')],
- 'l2': [(.21, .9, 'mochila gorra viajera gorrolana crema croupier damaroja galan damanegra'), (-.068, .21, 'muneco ballesta canon bola fuerte diana criap reyp'), (-.403, -.068, 'caco capo forzudo encapuchado hawaiano portero agente calavera rosa villano'), (-.9, -.403, 'pedestal pino farol cartel estandarte cajan rocas cristales tocon barril')]}
+ 'l2': [(.21, .9, 'mochila gorra viajera gorrolana crema croupier damaroja galan damanegra'), (-.068, .21, 'muneco ballesta canon bola fuerte diana criap reyp'), (-.403, -.068, 'caco capo forzudo encapuchado hawaiano portero agente calavera rosa villano'), (-.9, -.403, 'pedestal pino farol cartel estandarte cajan rocas cristales tocon barril')],
+ 'l3': [(.19, .9, 'caballero soldado cocinero bucanero piratesa hechicero fantasma reyfantasma'), (-.19, .19, 'robot minero reportera camarera forajido lenador princesa embozado aviador'), (-.9, -.19, 'samurai momia vampiro inventor bufon astronauta obrero vaquero india')]}   # lote del 25-12 («modelos para el modo historia»)
 CORTE = {'l1': {0: (-.76, -.56, -.349, -.18, 0, .195, .38, .57, .755), 1: (-.747, -.572, -.385, -.164, 0, .20, .38, .574, .754)}}
 def separa(l):
     d = np.load(f'{LOTE}/{l}_malla.npz'); P, F, uv, fl = d['P'], d['F'], d['uv'], d['fl']; T = P[F]; c = T.mean(1); k = fl.max() + 1; cn = np.bincount(fl, minlength=k); cen = np.stack([np.bincount(fl, c[:, i], k) / np.maximum(cn, 1) for i in range(3)], 1)

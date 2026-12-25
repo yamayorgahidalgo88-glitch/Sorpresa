@@ -1,6 +1,6 @@
 /* MODO HISTORIA · «Los Reyes del Casino» (Syle, Treason y Carl). Datos: los usa js/historia.js.
    Diálogo: [quién, español, inglés] · ['#', fondo] cambia la escena. Minijuegos: ajedrez, ruleta, control, apagon y cartas (js/historia3d_casino.js).
-   Enemigos: SUMMONS de game.js; modelos en tools/blender/casino_modelos.py y fondos en casino_fondos.py. */
+   Enemigos: SUMMONS de game.js; modelos: figuras del usuario tal cual (tools/blender/historia_usuario_pj.py); fondos en casino_fondos.py. */
 (() => {
   (window.__historias = window.__historias || []).push({
     name: 'Los Reyes del Casino', team: ['syle', 'treason', 'carl'],
@@ -8,7 +8,7 @@
       syle: { name: 'Syle', c: '#7a5ae0', pj: 'syle' }, treason: { name: 'Treason', c: '#2f8a5a', pj: 'treason' }, carl: { name: 'Carl', c: '#c8568a', pj: 'carl' }, carlh: { name: 'Carl', c: '#c8568a', im: 'carlh' },
       enroque: { t: ['Gran Maestro Enroque', 'Grand Master Castling'], c: '#8a2a3a', im: 'enroque' }, clienta: { t: ['Clienta', 'Customer'], c: '#d8407a', im: 'clienta' }, cliente: { t: ['Cliente', 'Customer'], c: '#2f6f8a', im: 'cliente' },
       capataz: { t: ['Capataz', 'Foreman'], c: '#c87a1a', im: 'capataz' }, amigo: { t: ['Un amigo', 'A friend'], c: '#3f8a4a', im: 'amigo' }, crupier: { t: ['Crupier', 'Dealer'], c: '#7a2a3a', im: 'crupier' },
-      colado: { t: ['Señor del bigote falso', 'Man with a fake moustache'], c: '#8a6a3a', im: 'colado' }, ladron: { t: ['Ladrón', 'Thief'], c: '#3a4060', im: 'ladron' }, donRuleta: { t: ['Don Ruleta', 'Don Roulette'], c: '#a8283a', im: 'donRuleta' },
+      colado: { t: ['Vampiro de mentira', 'Fake vampire'], c: '#8a6a3a', im: 'colado' }, ladron: { t: ['Ladrón', 'Thief'], c: '#3a4060', im: 'ladron' }, donRuleta: { t: ['Don Ruleta', 'Don Roulette'], c: '#a8283a', im: 'donRuleta' },
     },
     levels: [
       { ic: '♟️', t: ['El niño que nunca perdía', 'The kid who never lost'], s: ['Puzles · Solo Syle', 'Puzzles · Syle only'],
@@ -18,11 +18,11 @@
           ['voz', 'Ganó un campeonato del mundo. Y otro. Y otro. Y otro. Y otro.', 'Then came a world championship win. And another. And another. And another. And another.'],
           ['enroque', '¿Cinco seguidos? ¿Un mocoso? ¡Imposible! ¡Yo llevo cuarenta años diciendo que soy el mejor!', 'Five in a row? A brat? Impossible! I\'ve spent forty years saying I\'m the best!'],
           ['syle', 'Decirlo es fácil. La probabilidad de que sea verdad es del 0,3 %.', 'Saying it is easy. The probability of it being true is 0.3%.'],
-          ['enroque', '¡Insolente! ¡Mañana jugaremos la final! Pero esta noche… ¡conocerás a mis fichas! ¡Las he entrenado yo mismo!', 'Insolent! Tomorrow we play the final! But tonight… you\'ll meet my pieces! I trained them myself!'],
-          ['syle', '¿Has… entrenado… a unas fichas de ajedrez?', 'You… trained… chess pieces?'],
-          ['enroque', '¡Hacen flexiones todas las mañanas! ¡A por el mocoso!', 'They do push-ups every morning! Get that brat!'],
+          ['enroque', '¡Insolente! ¡Mañana jugaremos la final! Pero esta noche… ¡conocerás a mis alumnos! ¡Un bufón de peón, un vaquero de caballo, un mago de alfil y un samurái de torre!', 'Insolent! Tomorrow we play the final! But tonight… you\'ll meet my pupils! A jester for a pawn, a cowboy for a knight, a wizard for a bishop and a samurai for a rook!'],
+          ['syle', '¿Has… disfrazado… a tus alumnos de fichas de ajedrez?', 'You… dressed your pupils up… as chess pieces?'],
+          ['enroque', '¡Y hacen flexiones todas las mañanas! ¡A por el mocoso!', 'And they do push-ups every morning! Get that brat!'],
           ['syle', 'Vale. Torre en frente, caballo a la izquierda, peones por todas partes… Déjame pensar.', 'Okay. Rook in front, knight on the left, pawns everywhere… Let me think.']],
-        fight: { deck: ['syle'], nameT: ['Las fichas de Enroque', 'Castling\'s pieces'], puz: [
+        fight: { deck: ['syle'], nameT: ['Los alumnos de Enroque', 'Castling\'s pupils'], puz: [
           { n: 2, seed: 5328, foes: [['acaballo',4,7],['apeon',3,4],['apeon',1,4],['apeon',2,4],['apeon',3,6]] },
           { n: 3, seed: 8582, foes: [['atorre',0,6],['acaballo',4,6],['apeon',0,5],['apeon',3,5],['acaballo',3,6],['apeon',1,5],['acaballo',1,6],['acaballo',4,4]] },
           { n: 2, seed: 3327, foes: [['acaballo',2,5],['aalfil',3,4],['apeon',0,7],['apeon',1,7],['aalfil',4,6],['apeon',1,6]] }] },
@@ -53,16 +53,16 @@
           ['capataz', '¡¿Carl?! ¡Di algo!', 'Carl?! Say something!'], ['carl', '…¿Qué ha salido?', '…What did it land on?'], ['capataz', '…Tú. Has salido tú.', '…You. It landed on you.'],
           ['#', 'despacho'], ['voz', 'La historia salió en todos los periódicos. Syle la leyó tres veces.', 'The story was in every newspaper. Syle read it three times.'],
           ['syle', 'Un vigilante con seis caras. Podría mirar a seis sitios a la vez. ¿Quieres trabajar en mi casino?', 'A guard with six faces. Able to watch six places at once. Do you want to work at my casino?'], ['carl', '¿Puedo tirar los dados en los descansos?', 'Can I roll dice on my breaks?'], ['syle', 'Contratado.', 'Hired.'],
-          ['#', 'entrada'], ['colado', 'Buenas noches. Soy… el sobrino… del primo… de la ruleta.', 'Good evening. I\'m… the nephew… of the cousin… of the roulette.'], ['carl', 'La ruleta no tiene primos. Y se te está cayendo el bigote.', 'The roulette has no cousins. And your moustache is falling off.'], ['colado', '¡Nos ha pillado! ¡Todos adentro, corred!', 'We\'re busted! Everyone in, run!']],
+          ['#', 'entrada'], ['colado', 'Buenas noches. Soy… el sobrino… del primo… de la ruleta.', 'Good evening. I\'m… the nephew… of the cousin… of the roulette.'], ['carl', 'La ruleta no tiene primos. Y se te está cayendo un colmillo.', 'The roulette has no cousins. And one of your fangs is falling out.'], ['colado', '¡Nos ha pillado! ¡Todos adentro, corred!', 'We\'re busted! Everyone in, run!']],
         fight: { deck: ['carl'], nameT: ['Los que quieren colarse', 'The gatecrashers'], puz: [
           { n: 2, seed: 5474, foes: [['ganzua',3,7],['colado',4,7],['colado',2,4],['colado',3,5],['colado',4,4]] },
           { n: 3, seed: 3460, foes: [['ganzua',1,7],['ganzua',3,6],['colado',2,5],['colado',2,7],['colado',0,6],['colado',0,7],['colado',0,4]] },
           { n: 2, seed: 9897, foes: [['ganzua',4,7],['colado',0,5],['colado',2,6],['colado',1,5],['colado',2,4]] }] },
-        post: [['colado', '¡Me rindo! ¿Me devuelves el bigote?', 'I give up! Can I have my moustache back?'], ['carl', 'Pasa a recogerlo mañana. Por la puerta.', 'Come and pick it up tomorrow. Through the door.'],
+        post: [['colado', '¡Me rindo! ¿Me devuelves el colmillo?', 'I give up! Can I have my fang back?'], ['carl', 'Pasa a recogerlo mañana. Por la puerta.', 'Come and pick it up tomorrow. Through the door.'],
           ['syle', 'Veinte colados en una noche. Ninguno dentro. Buen trabajo.', 'Twenty gatecrashers in one night. None got in. Good work.'], ['carl', 'He sacado un seis en el descanso. Hoy tenía suerte.', 'I rolled a six on my break. Today was my lucky day.']] },
       { ic: '🪪', t: ['Carné, por favor', 'ID, please'], s: ['Minijuego · Control de la entrada', 'Minigame · Door control'], mini: 'control',
         pre: [['#', 'entrada'], ['voz', 'Como nadie podía colarse corriendo, empezaron a colarse disfrazados.', 'Since nobody could sneak in by running, they started sneaking in wearing disguises.'],
-          ['syle', 'A partir de hoy, todos los socios tienen carné con foto. Compara la cara y ya está.', 'From today, every member has a photo card. Just compare the face.'], ['carl', '¿Y si han ido a la peluquería?', 'What if they\'ve been to the hairdresser?'], ['syle', 'Fuera.', 'Out.'], ['carl', '¿Y si llevan otro jersey?', 'What if they\'re wearing a different sweater?'],
+          ['syle', 'A partir de hoy, todos los socios tienen carné con foto. Compara la cara, mira la fecha y ya está.', 'From today, every member has a photo card. Compare the face, check the date, done.'], ['carl', '¿Y si han ido a la peluquería?', 'What if they\'ve been to the hairdresser?'], ['syle', 'Fuera.', 'Out.'], ['carl', '¿Y si llevan otro jersey?', 'What if they\'re wearing a different sweater?'],
           ['syle', 'Eso sí vale. La gente se cambia de jersey, Carl.', 'That\'s fine. People change sweaters, Carl.'], ['carl', 'Yo no.', 'I don\'t.'],
           ['clienta', '¡Yo soy yo! ¡Mira, mira qué foto! Salgo fatal, pero soy yo.', 'I\'m me! Look, look at this photo! I look awful, but it\'s me.'], ['carl', 'De uno en uno. Y sin empujar, que tengo muchos ojos.', 'One at a time. And no pushing, I\'ve got plenty of eyes.']],
         post: [['carl', 'Uno venía con la foto de su perro.', 'One came with a photo of his dog.'], ['syle', '¿Y qué hiciste?', 'And what did you do?'], ['carl', 'Dejé pasar al perro. El perro era socio.', 'I let the dog in. The dog was a member.'],
@@ -72,8 +72,8 @@
           ['clienta', '¡No veo nada! ¿He ganado?', 'I can\'t see a thing! Did I win?'], ['syle', 'No. Carl, alguien ha cortado los cables. La probabilidad de que sea un accidente es del 2 %.', 'No. Carl, someone cut the cables. The probability of it being an accident is 2%.'],
           ['ladron', '(Chsss… Seguidme. El cofre está al fondo.)', '(Shhh… Follow me. The chest is at the back.)'], ['ladron', '(¡Ay! ¡Eso es mi pie!)', '(Ouch! That\'s my foot!)'],
           ['carl', 'Oigo pies. Muchos pies. Voy a por la linterna.', 'I hear feet. Lots of feet. I\'m getting the flashlight.'], ['syle', '¿Tenemos linterna?', 'We have a flashlight?'], ['carl', 'Era mía. Leo de noche las instrucciones del parchís.', 'It\'s mine. I read the Ludo rulebook at night.']],
-        post: [['ladron', '¡Vale, vale! ¡Apaga eso, que me deslumbras!', 'Okay, okay! Turn that off, you\'re blinding me!'], ['carl', '¿Quién os manda?', 'Who sent you?'], ['ladron', 'No puedo decirlo. Solo sé que gira.', 'I can\'t say. All I know is that he spins.'],
-          ['syle', '¿Gira?', 'Spins?'], ['voz', 'Desde un tejado, alguien con un sombrero muy raro lo había visto todo. Y no parecía contento.', 'From a rooftop, someone in a very strange hat had seen it all. And didn\'t look happy.']] },
+        post: [['ladron', '¡Vale, vale! ¡Apaga eso, que me deslumbras!', 'Okay, okay! Turn that off, you\'re blinding me!'], ['carl', '¿Quién os manda?', 'Who sent you?'], ['ladron', 'No puedo decirlo. Solo sé que huele a puro.', 'I can\'t say. All I know is that he smells of cigars.'],
+          ['syle', '¿A puro?', 'Cigars?'], ['voz', 'Desde un tejado, alguien con un sombrero blanco y un bigote enorme lo había visto todo. Y no parecía contento.', 'From a rooftop, someone with a white hat and an enormous moustache had seen it all. And didn\'t look happy.']] },
       { ic: '🎩', t: ['Nada por aquí…', 'Nothing up my sleeve…'], s: ['Batalla · Carl, el guardia', 'Battle · Carl, the guard'], boss: 'carl', lv: 175,
         pre: [['#', 'bar'], ['voz', 'En la otra punta de la ciudad, Treason ganaba a las cartas. Como siempre. Y, como siempre, con cinco ases.', 'Across town, Treason was winning at cards. As usual. And, as usual, with five aces.'],
           ['amigo', 'Treason, la baraja solo tiene cuatro.', 'Treason, the deck only has four.'], ['treason', 'Qué baraja tan generosa, ¿verdad?', 'What a generous deck, right?'],
@@ -103,11 +103,11 @@
         waves: 1, waveT: 'ladron', waveJ: 'donRuleta', wname: ['La banda de Don Ruleta', 'Don Roulette\'s gang'],
         pre: [['#', 'casino'], ['voz', 'El casino volvió a abrir con un cartel nuevo: «AQUÍ SE PUEDE GANAR». Había cola hasta la calle de al lado.', 'The casino reopened with a new sign: "YOU CAN WIN HERE". The queue went round the block.'],
           ['clienta', '¡HE GANADO! ¡Un euro! ¡HE GANADO UN EURO!', 'I WON! One euro! I WON ONE EURO!'], ['syle', 'Es la moneda que más ilusión me ha hecho perder en toda mi vida.', 'That\'s the happiest I\'ve ever been to lose a coin.'],
-          ['treason', '¿Oís eso? Como… una bola dando vueltas.', 'Do you hear that? Like… a ball going round and round.'], ['voz', 'Las puertas saltaron por los aires. Y entró un sombrero. Debajo, venía él.', 'The doors burst open. And in came a hat. Underneath it, there he was.'],
+          ['treason', '¿Oléis eso? Como… a puro caro.', 'Do you smell that? Like… an expensive cigar.'], ['voz', 'Las puertas saltaron por los aires. Y entró una nube de humo. Detrás, venía él.', 'The doors burst open. And in came a cloud of smoke. Behind it, there he was.'],
           ['donRuleta', '¡Rien ne va plus! ¡Soy Don Ruleta, el dueño del SEGUNDO mejor casino de la ciudad! ¡Y estoy harto de ser segundo!', 'Rien ne va plus! I am Don Roulette, owner of the SECOND best casino in town! And I\'m sick of being second!'],
-          ['carl', 'Gira. Es él.', 'He spins. It\'s him.'], ['donRuleta', '¡Mi banda se lo va a llevar todo! ¡Las fichas, las mesas y hasta la alfombra!', 'My gang is taking everything! The chips, the tables and even the carpet!'],
+          ['carl', 'Huele a puro. Es él.', 'Smells of cigars. It\'s him.'], ['donRuleta', '¡Mi banda se lo va a llevar todo! ¡Las fichas, las mesas y hasta la alfombra!', 'My gang is taking everything! The chips, the tables and even the carpet!'],
           ['treason', '¿Probabilidades, socio?', 'What are the odds, partner?'], ['syle', 'Veinte contra tres. Muy malas.', 'Twenty against three. Terrible.'], ['syle', '…Me encanta.', '…I love it.'], ['carl', 'Tiro yo.', 'My roll.']],
-        post: [['donRuleta', '¡Me… mareo…! ¡Que alguien pare el sombrero!', 'I\'m… dizzy…! Somebody stop the hat!'], ['carl', 'Ha salido rojo. Rojo y morado, del golpe.', 'It landed on red. Red and purple, from the bump.'],
+        post: [['donRuleta', '¡Mi bigote! ¡Mi puro! ¡Mi segundo puesto!', 'My moustache! My cigar! My second place!'], ['carl', 'Ha salido rojo. Rojo y morado, del golpe.', 'It landed on red. Red and purple, from the bump.'],
           ['treason', 'Don Ruleta, una carta. La que quieras. ¡Vaya! «Ve a la cárcel sin pasar por la salida».', 'Don Roulette, pick a card. Any card. Oh dear! "Go to jail. Do not pass Go".'], ['#', 'despacho'],
           ['voz', 'Esa noche no contaron el dinero. Sacaron una mesa pequeña, tres sillas y un parchís.', 'That night they didn\'t count the money. They brought out a small table, three chairs and a Ludo board.'],
           ['carl', 'Un seis. Vuelvo a tirar.', 'A six. I roll again.'], ['syle', 'Treason, esa ficha estaba tres casillas más atrás.', 'Treason, that piece was three squares further back.'], ['treason', '¿Cuál? ¿Esta? Qué ficha tan inquieta.', 'Which one? This one? What a restless little piece.'],
