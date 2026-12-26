@@ -1,7 +1,7 @@
 # Colección cavernícola: roca y bloque de hielo de Mory; plato, café y carne de Willson; y la llave. Todo tallado en facetas.
-# Uso: python3.11 cueva_fx.py bestiario/assets → models/cav_{roca,hielo,plato,cafe,carne}.glb y models/llave_cueva.glb
+# Uso: python3.11 cueva_fx.py bestiario/assets → models/cav_{roca,hielo,plato,cafe,carne,llama,hoguera}.glb y models/llave_cueva.glb
 import os, sys, re, math, random
-_s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'musica_fx.py')).read(); exec(_s[:_s.index('def vinilo(')])   # forma, circ, rect, T, pon, exporta…
+_s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'musica_fx.py')).read(); _s = _s[:_s.index('def vinilo(')].replace('np.array(col, float), luz, M', 'col if callable(col) else np.array(col, float), luz, M').replace('np.clip(col * k', 'np.clip((np.array(col(me.vertices[i].co)) if callable(col) else col) * k'); exec(_s)   # forma, circ, rect, T, pon, exporta…
 import bmesh
 from mathutils import noise
 PIEDRA, PIEDRA2, HUESO, HUESO2, CUERO, CUERO2, NAR = (.56, .5, .58), (.4, .35, .42), (.96, .86, .74), (.86, .72, .6), (.55, .33, .2), (.3, .17, .12), (.93, .56, .24)
@@ -30,7 +30,7 @@ def bola(col, r, M=Matrix(), n=2, luz=1):
     for v in bm.verts: v.co = (v.co.x * r[0], v.co.y * r[1], v.co.z * r[2])
     for f in bm.faces: f.smooth = True
     me = bpy.data.meshes.new('b'); bm.to_mesh(me); bm.free(); pon(me, col, luz, M)
-def tubo(pts, rad, col, n=9, M=Matrix()):   # tubo por una curva; rad por punto
+def tubo(pts, rad, col, n=9, M=Matrix(), luz=1):   # tubo por una curva; rad por punto
     bm = bmesh.new(); A = []
     for i, p in enumerate(pts):
         p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized(); u = d.cross(Vector((0, 0, 1)) if abs(d.z) < .9 else Vector((1, 0, 0))).normalized(); w = d.cross(u)
@@ -39,7 +39,7 @@ def tubo(pts, rad, col, n=9, M=Matrix()):   # tubo por una curva; rad por punto
         for k in range(n): bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
     bm.faces.new(A[0]); bm.faces.new(A[-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     for f in bm.faces: f.smooth = len(f.verts) == 4
-    me = bpy.data.meshes.new('t'); bm.to_mesh(me); bm.free(); pon(me, col, 1, M)
+    me = bpy.data.meshes.new('t'); bm.to_mesh(me); bm.free(); pon(me, col, luz, M)
 def hueso(L, r, M=Matrix(), col=HUESO):   # a lo largo de X
     tubo([(-L / 2, 0, 0), (-L / 4, 0, 0), (0, 0, 0), (L / 4, 0, 0), (L / 2, 0, 0)], [r, r * .82, r * .75, r * .82, r], col, M=M)
     for s in (-1, 1):
@@ -47,7 +47,7 @@ def hueso(L, r, M=Matrix(), col=HUESO):   # a lo largo de X
 def cuerda(R0, g, col, M=Matrix(), n=0):   # aro de cuerda (eje Y)
     n = 2 * round(TAU * R0 / g / 2.7)
     for i in range(n): a = i / n * TAU; bola(np.array(col) * (.88 if i % 2 else 1.06), (g * .95, g * 1.15, g * .95), M @ Matrix.Translation((R0 * math.cos(a), 0, R0 * math.sin(a))) @ Matrix.Rotation(-a, 4, 'Y') @ Matrix.Rotation(.6, 4, 'X'), 1)
-q = sys.argv[2:] or ['roca', 'hielo', 'plato', 'cafe', 'carne', 'llave']
+q = sys.argv[2:] or ['roca', 'hielo', 'plato', 'cafe', 'carne', 'llave', 'llama', 'hoguera']
 if 'roca' in q: limpia(); roca(PIEDRA, (.5, .46, .5), 24, semilla=4); exporta('models/cav_roca.glb', False)
 if 'hielo' in q:   # bloque de hielo prehistórico con una raspa de pescado dentro (pintada justo sobre las caras)
     limpia(); B = .43; bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2 * B); bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.085, segments=1, affect='EDGES'); bm.normal_update()
@@ -80,3 +80,29 @@ if 'llave' in q:   # disco de roca tallada con un hueso de mango, cuerda y dos c
     hueso(.4, .085, T(0, .25, 0) @ Matrix.Rotation(math.pi / 2, 4, 'Z')); [cuerda(.085, .026, CUERO, T(0, y, 0)) for y in (.45, .41, .37)]
     for y, L in ((.2, .2), (.08, .25)): cuerda(.078, .022, CUERO, T(0, y, 0)); tubo([(.03, y, 0), (.03 + L * .45, y - .012, 0), (.03 + L * .8, y + .012, 0), (.03 + L, y + .065, 0)], [.062, .052, .034, .006], HUESO)
     exporta('models/llave_cueva.glb', False)
+# fuego de Duno, inventor del fuego: llama (como la de su modelo: amarilla abajo, roja en la punta) y hoguera de piedras y troncos que rodea al rival paralizado
+def calor(y0, y1):   # degradado por altura
+    P = [(0, (1, .86, .22)), (.3, (1, .66, .12)), (.6, (1, .38, .08)), (1, (.95, .12, .1))]
+    def c(p):
+        t = min(1, max(0, (p.y - y0) / (y1 - y0)))
+        for (a, u), (b, v) in zip(P, P[1:]):
+            if t <= b: k = (t - a) / (b - a); return [u[i] + (v[i] - u[i]) * k for i in range(3)]
+        return P[-1][1]
+    return c
+def lengua(h, r, tw, M=Matrix(), col=None, n=14):   # gota de fuego con la punta en S
+    pts, rad = [], []
+    for i in range(17):
+        t = i / 16; pts.append((tw * math.sin(t * math.pi * 1.7) * t ** .8, t * h, tw * .3 * math.sin(t * 4) * t)); u = max(0, (t - .24) / .76)
+        rad.append(max(.003, r * (math.sin(math.pi / 2 * (.35 + .65 * t / .24)) if t < .24 else (1 - u) ** 1.35 * (1 + .55 * u))))
+    tubo(pts, rad, col, n, M, 0)
+if 'llama' in q:
+    limpia(); C = calor(.02, .95); lengua(1, .27, .2, col=C)
+    for a, h, x in ((.35, .6, .15), (2.5, .5, .16), (4.4, .56, .15)): lengua(h, .15, -.07, Matrix.Rotation(a, 4, 'Y') @ T(x, .02, 0) @ Matrix.Rotation(-.34, 4, 'Z'), calor(-.05, .62), 12)
+    exporta('models/cav_llama.glb', False)
+if 'hoguera' in q:   # ancho 1: queda dentro de una casilla
+    limpia()
+    for i in range(11): a = i / 11 * TAU; roca((PIEDRA, PIEDRA2, (.5, .44, .53))[i % 3], (.115, .085, .1), 16, Matrix.Translation((.42 * math.cos(a), .06, .42 * math.sin(a))) @ Matrix.Rotation(-a, 4, 'Y'), semilla=40 + i, var=.07)
+    for i in range(5):   # troncos tumbados entre las piedras, con la punta en brasa
+        a = i / 5 * TAU + .3; M = Matrix.Rotation(a, 4, 'Y'); tubo([(.36, .07, 0), (.25, .1, .01), (.13, .12, 0)], [.05, .052, .046], CUERO, 8, M); bola((1, .45, .1), (.03, .044, .044), M @ T(.12, .12, 0), 1); bola((.8, .56, .34), (.012, .042, .042), M @ T(.365, .07, 0), 1)
+    for i in range(9): a = i * 2.4; roca((1, .42, .1) if i % 2 else (.36, .14, .1), (.06, .03, .055), 12, T((.05 + .022 * i) * math.cos(a), .03, (.05 + .022 * i) * math.sin(a)), semilla=70 + i)
+    exporta('models/cav_hoguera.glb', False)

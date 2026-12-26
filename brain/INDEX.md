@@ -16,7 +16,7 @@
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/ideas_50.md` — 50 ideas nuevas dadas el 25-12, a la espera de que el usuario elija
 - `proyectos/ideas_150.md` — 150 ideas más (personajes, social con Guerra de territorios, colección)
-- `proyectos/plaza_y_guerra.md` — plaza, clan, guerra, maestrías x2, biblioteca y circo (EN CURSO)
+- `proyectos/plaza_y_guerra.md` — plaza, clan, guerra, maestrías x2, biblioteca, circo y charlas de la plaza
 - `proyectos/modo_cavernicola.md` — temporada cavernícola (solo dev): skins Mory y Willson, llave, marco y emoji; hecha, sin activar
 - `proyectos/carl_y_supers.md` — Carl en cruz y súpers inmediatos, por rehacer
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría

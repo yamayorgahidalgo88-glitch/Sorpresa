@@ -17,3 +17,7 @@ Imágenes (chatgpt.com/s/): 1 `m_6b2ee58a95fc819196ffeb6ee9ae3b28`, 2 `m_6b2ee5c
    - Plaza: por ella pasean los 10 personajes que MÁS usas (si tienes menos, los que haya): dan vueltas, se paran como hablando, hacen animaciones.
    - Clan: pasean los personajes FAVORITOS de los miembros conectados (mirar la mesa, el estandarte, el tablón…), con el nombre de la persona encima. Con su skin si la llevan.
    - Skin de E.I.V.: por detrás se le ven unos ojos grises; pintarlo todo como la piel.
+## Plaza viva (v 20261226d, `js/plaza.js`)
+- Pasean los 6 del mazo + el favorito si no está en él (máx. 7). Perspectiva: siluetas invisibles `tapa` (fuente, casa, árboles…) que tapan a quien pasa por detrás. Choques: nadie se pisa, se rodean.
+- Charlas al cruzarse: `js/charlas.js`, generado con `python3 tools/charlas/montar.py` desde `voces1/2.txt` (5 temas por personaje) y `parejas.txt` (25 parejas con historia común, 5 propias). Las demás parejas juntan las voces por tema. Al salir la historia de un trío: escribir sus 3 parejas en `parejas.txt`. Personaje nuevo: añadirlo a voces.
+- Prueba: `node tools/prueba_plaza.js <carpeta> [ancho alto es|en plaza|clan]` (tiene que dar «malos: 0»).

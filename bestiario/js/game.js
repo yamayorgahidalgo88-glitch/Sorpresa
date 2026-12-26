@@ -737,7 +737,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   u.rig = createCharacter(type, tex); u.rig.inGame = true; B3.scene.add(u.rig.root); heroLoad(u);
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
   { const k = unitSkin(u); if (k && (k.cristal || k.choco || k.guitarra || k.musica)) for (const n of k.cristal ? ['fx_cristal_morado'] : k.choco ? ['fx_choco_charco', 'fx_choco_gota'] : ['fx_nota']) createFx(n); if (k && k.choco) createProp('choco_onza', 1); if (k && k.guitarra) createProp('mauna_guitarra', 1); if (k && k.musica) createProp('kairo_altavoz', 1); }
-  if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
+  if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : type === 'duno' ? ['sk_duno_bola', 'cav_llama', 'cav_hoguera'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
   if (type === 'rix') { createProp('rix_colmillo', 1); if (String(tex).includes('faraon')) { createProp('rix_piramide', 1); createProp('rix_ankh', 1); } }   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
   u.lbl = makeLabel(u); units.push(u); stats(u);
@@ -934,7 +934,7 @@ const LLAVES = {
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
-  cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
+  cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
 };
 const SKIN_PRONTO = {};   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
@@ -949,6 +949,7 @@ const SKINS = {
   // modo cavernícola (solo desarrollo): cueva: true → proyectiles de piedra, hielo y carne (cavProp)
   tanko: [{ id: 'cueva', name: 'Mory Cavernícola', tex: 'glb:sk_mory_cueva', cueva: true, fxc: '#c9a184', pose: 'assets/skins/mory_cueva_pose.webp', dulce: true }],
   willson: [{ id: 'neolitico', name: 'Willson, mayordomo del Neolítico', tex: 'glb:sk_willson_neolitico', cueva: true, fxc: '#c9a184', pose: 'assets/skins/willson_neolitico_pose.webp', dulce: true }],
+  duno: [{ id: 'fuego', name: 'Duno, inventor del fuego', tex: 'glb:sk_duno_fuego', cueva: true, fxc: '#ff7a1e', pose: 'assets/skins/duno_fuego_pose.webp', dulce: true }],
   // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
   // superhéroes: comic: '<quién>' → efectos de cómic hechos en Blender (tools/blender/heroes_vfx.py): tajo, golpe, onomatopeya, nube, torbellino y onda
   paira: [{ id: 'heroe', name: 'Paira Superhéroe', tex: 'glb:sk_paira_heroe', comic: 'paira', fxc: '#8a3cff', pose: 'assets/skins/paira_heroe_pose.webp', dulce: true }],
@@ -4657,10 +4658,11 @@ const dropAllMeshes = () => sim.proj.forEach(dropMesh);
 function shoot(u, t, o) { sim.proj.push({ gx: u.gx, gy: u.gy, t, tgx: t.gx, tgy: t.gy, p: 0, dur: Math.max(.2, Math.hypot(t.gx - u.gx, t.gy - u.gy) / (o.speed || 6)), ...o }); }
 function updateProjectiles(dt) {
   for (const p of sim.proj) {
-    if (p.free) { p.upd(p, dt); if (!p.quiet && RND() < (p.mesh ? .25 : .7)) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true }); continue; }
+    if (p.free) { p.upd(p, dt); if (!p.quiet && RND() < (p.mesh ? .25 : .7)) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true }); else if (p.azar) RND(); continue; }
     p.p += dt / p.dur; if (p.t.alive) { p.tgx = p.t.gx; p.tgy = p.t.gy; }
     const k = Math.min(1, p.p); p.x = p.gx + (p.tgx - p.gx) * k; p.y = p.gy + (p.tgy - p.gy) * k; p.h = (p.low ? .06 : .75) + Math.sin(Math.PI * k) * (p.arc ?? .6);
-    if (p.mtick) p.mtick(p, dt); else if (RND() < .7) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true });
+    // azar: proyectil con dibujo propio de una skin; gasta la misma tirada que el normal (si no, quien ve la skin y quien no la ve acaban con combates distintos)
+    if (p.mtick) { if (p.azar) RND(); p.mtick(p, dt); } else if (RND() < .7) burstAt(p.x, p.y, p.h, p.color, 1, { spd: .15, up: .1, life: .35, size: p.size * .7, g: 0, glow: true });
     if (p.p >= 1) { p.done = true; p.onHit(p); dropMesh(p); }
   }
   sim.proj = sim.proj.filter(p => !p.done);
@@ -4971,7 +4973,7 @@ function drawStatus(time) {
         for (let k = 0; k < 10; k++) { const a2 = k * Math.PI / 5 - Math.PI / 2, rr = k % 2 ? r * .45 : r; fx.lineTo(px + Math.cos(a2) * rr, py + Math.sin(a2) * rr); } fx.closePath(); fx.fill(); fx.stroke(); }
       fx.restore();
     }
-    if (u.stun > 0 && (u.stunKind === 'para' || u.stunKind === 'zap')) {
+    if (u.stun > 0 && (u.stunKind === 'para' || (u.stunKind === 'zap' && !u.stunFuego))) {
       fx.save(); fx.globalCompositeOperation = 'lighter'; fx.strokeStyle = u.stunKind === 'zap' ? 'rgba(255,70,50,.95)' : 'rgba(255,235,90,.95)'; fx.lineWidth = 2.5; fx.lineJoin = 'round';
       for (let i = 0; i < 3; i++) { const an = time * 6 + i * 2.094, px = cx + Math.cos(an) * u.dw * .42, py = u.top + h * .12 + Math.sin(an) * h * .08, z = u.dw * .12; fx.beginPath(); fx.moveTo(px - z, py - z); fx.lineTo(px + z * .2, py - z * .1); fx.lineTo(px - z * .2, py + z * .1); fx.lineTo(px + z, py + z); fx.stroke(); }
       fx.restore();
@@ -5150,11 +5152,35 @@ function placaje(u, o = { A: u.atk }) {
 // skins cavernícolas: objetos de piedra y lascas al chocar (solo dibujo)
 const esCueva = u => !!(unitSkin(u) || {}).cueva;
 const lascas = (gx, gy, h, n = 8) => { burstAt(gx, gy, h, '#8f8296', n, { spd: 1.9, up: 1.7, size: .09 }); burstAt(gx, gy, h, '#c9bccf', Math.ceil(n / 2), { spd: 1.4, up: 1.3, size: .06 }); };
+// Duno, inventor del fuego: llamas y hoguera de Blender (cueva_fx.py). Solo dibujo: usan vrand, no el azar del combate
+const FUEGO = ['#ffd23a', '#ff8a1e', '#ff3d1a'];
+function llama(gx, gy, h, size, dur, o = {}) {   // llama que baila; o: vx, vy, vh (vuela), sigue (unidad), wait
+  const m = createProp('cav_llama', size, false), f0 = vrand(0, 6), an = vrand(0, 6), P = { free: true, kind: 'llama', mesh: m, quiet: true, color: '#ff7a1e', size: 0, gx, gy, tgx: gx, tgy: gy, x: gx, y: gy, h, p: 0 };
+  m.visible = false; m.rotation.y = an; B3.scene.add(m);
+  P.upd = (p, dt) => {
+    p.p += dt; const t = p.p - (o.wait || 0); if (t < 0) return; const s = o.sigue;
+    if (t >= dur || (s && (!s.alive || !(s.stun > 0)))) { p.done = true; dropMesh(p); return; }
+    if (s) { p.x = s.gx + (o.dx || 0); p.y = s.gy + (o.dy || 0); } else { p.x += (o.vx || 0) * dt; p.y += (o.vy || 0) * dt; if (o.vh !== undefined) p.h = Math.max(0, h + o.vh * t - 4 * t * t); }
+    const k = Math.min(1, t / .12, (dur - t) / .18), w = Math.sin(t * 17 + f0);
+    m.visible = true; m.position.set(p.x - 2.5, p.h, 4 - p.y); m.scale.set(k * (1 - .1 * w), k * (1 + .18 * w), k * (1 - .1 * w)); m.rotation.set(0, an + Math.sin(t * 5 + f0) * .5, .1 * Math.sin(t * 9 + f0));
+  };
+  sim.proj.push(P);
+}
+function hoguera(v, dur) {   // el rival paralizado queda dentro de un corro de piedras ardiendo
+  const m = createProp('cav_hoguera', .94, false), P = { free: true, kind: 'hoguera', mesh: m, quiet: true, color: '#ff7a1e', size: 0, gx: v.gx, gy: v.gy, tgx: v.gx, tgy: v.gy, x: v.gx, y: v.gy, h: .02, p: 0 }, g = vrand(0, 6);
+  m.visible = false; m.rotation.y = g; B3.scene.add(m);
+  P.upd = (p, dt) => {
+    p.p += dt; if (p.p >= dur || !v.alive || !(v.stun > 0)) { p.done = true; dropMesh(p); return; }
+    const k = Math.min(1, p.p / .16, (dur - p.p) / .16); p.x = v.gx; p.y = v.gy; m.visible = true; m.position.set(p.x - 2.5, .02, 4 - p.y); m.scale.setScalar(k * (1 + .12 * Math.sin(Math.PI * Math.min(1, p.p / .3))));
+  };
+  sim.proj.push(P);
+  for (let i = 0; i < 6; i++) { const a = g + i / 6 * Math.PI * 2; llama(v.gx, v.gy, .04, vrand(.3, .42), dur, { sigue: v, dx: Math.cos(a) * .3, dy: Math.sin(a) * .3, wait: i * .03 }); }
+}
 function iceCube(u, o = { L: u.level, A: u.atk }) {
   if (!u.alive) return;
   const f = fwd(u), L = o.L; floatText(u, '¡Cubo de hielo!', 'sup'); u.rig.play('attack'); sfx.shoot();
   const mesh = esCueva(u) ? createProp('cav_hielo', .5) : null; if (mesh) { mesh.position.set(u.gx - 2.5, .5, 4 - u.gy); B3.scene.add(mesh); }
-  sim.proj.push({ free: true, kind: 'cube', mesh, quiet: !!mesh, color: '#8fd4ff', size: .14, gx: u.gx, gy: u.gy, tgx: u.gx, tgy: u.gy + f * 8, x: u.gx, y: u.gy, h: .6,
+  sim.proj.push({ free: true, kind: 'cube', mesh, quiet: !!mesh, azar: !!mesh, color: '#8fd4ff', size: .14, gx: u.gx, gy: u.gy, tgx: u.gx, tgy: u.gy + f * 8, x: u.gx, y: u.gy, h: .6,
     upd(p, dt) {
       p.y += f * 7 * dt; if (mesh) { mesh.position.set(p.x - 2.5, .32 + Math.abs(Math.sin(p.y * 3)) * .2, 4 - p.y); mesh.rotation.x -= f * dt * 8; }
       const v = enemiesOf(u).find(v => Math.abs(v.gx - p.x) < .45 && Math.abs(v.gy - p.y) < .45);
@@ -5172,7 +5198,7 @@ function windShark(u, o = { L: u.level, A: u.atk }) {
   const f = fwd(u), L = o.L, oy = u.gy, toro = (unitSkin(u) || {}).toro; floatText(u, toro ? '¡Toro de cuerda!' : '¡Tiburón de cuerda!', 'sup'); u.rig.play('attack'); sfx.shoot();
   const mesh = toro ? createProp(toro, .75, false) : null;
   if (mesh) { mesh.rotation.y = f > 0 ? Math.PI : 0; mesh.position.set(u.gx - 2.5, 0, 4 - u.gy); B3.scene.add(mesh); }
-  sim.proj.push({ free: true, kind: 'shark', mesh, quiet: !!mesh, color: '#6fe8ff', size: .13, gx: u.gx, gy: u.gy, tgx: u.gx + .01 * f, tgy: u.gy + f * 2, x: u.gx, y: u.gy, h: .25,
+  sim.proj.push({ free: true, kind: 'shark', mesh, quiet: !!mesh, azar: !!mesh, color: '#6fe8ff', size: .13, gx: u.gx, gy: u.gy, tgx: u.gx + .01 * f, tgy: u.gy + f * 2, x: u.gx, y: u.gy, h: .25,
     upd(p, dt) {
       p.y += f * 4.5 * dt;
       if (p.mesh) p.mesh.position.set(p.x - 2.5, Math.abs(Math.sin(p.y * 9)) * .03, 4 - p.y);
@@ -5609,12 +5635,12 @@ function attack(u, t) {
     if (P.kind === 'ball') { sfx.boom(); burstAt(u.gx, u.gy, .6, '#c8c8d8', 6, { spd: .8, up: .8, g: 0, life: .5 }); } else sfx.shoot();
     shoot(u, t, { ...P, onHit: () => { if (t.alive) charge(u); damage(t, u.atk, u); if (P.kind) burstAt(t.gx, t.gy, .5, P.color, 6, { glow: true, spd: 1.2 }); if (P.back && u.alive) shoot(t, u, { ...P, onHit() { } }); } });
     if (u.type === 'tanko' && esCueva(u)) {   // Mory cavernícola: bala de roca que deja polvo y se rompe en lascas
-      const pr = sim.proj[sim.proj.length - 1], mesh = createProp('cav_roca', .34); B3.scene.add(mesh); pr.mesh = mesh; pr.color = '#9d8fa4';
+      const pr = sim.proj[sim.proj.length - 1], mesh = createProp('cav_roca', .34); B3.scene.add(mesh); pr.mesh = mesh; pr.azar = true; pr.color = '#9d8fa4';
       pr.mtick = (p, dt) => { mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.x -= dt * 9; mesh.rotation.z += dt * 4; if (vrand(0, 1) < .4) burstAt(p.x, p.y, p.h, '#c4b4a4', 1, { spd: .15, up: .1, g: .5, life: .35, size: .06 }); };
       const hit = pr.onHit; pr.onHit = p => { hit(p); lascas(p.tgx, p.tgy, .5); };
     }
     if (skinId(u) === 'justiciera') {   // Pomona Justiciera: lanza su manzana de caramelo y salpica
-      const pr = sim.proj[sim.proj.length - 1], mesh = createProp('sk_pomona_manzana', .3); B3.scene.add(mesh); pr.mesh = mesh; pr.color = '#b86a24';
+      const pr = sim.proj[sim.proj.length - 1], mesh = createProp('sk_pomona_manzana', .3); B3.scene.add(mesh); pr.mesh = mesh; pr.azar = true; pr.color = '#b86a24';
       pr.mtick = (p, dt) => { mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.x -= dt * 7; mesh.rotation.z += dt * 3; if (vrand(0, 1) < .5) burstAt(p.x, p.y, p.h - .08, '#b87424', 1, { spd: .15, up: 0, g: 2, life: .4, size: .06 }); };
       const hit = pr.onHit; pr.onHit = p => { hit(p); burstAt(p.tgx, p.tgy, .5, '#e02a3c', 9, { spd: 1.8, up: 1.6, size: .08 }); burstAt(p.tgx, p.tgy, .4, '#c8822c', 7, { spd: 1.2, up: .8, size: .09 }); };
     }
@@ -5893,18 +5919,20 @@ function dunoZip(u, t) {
   u.rig.hideFeet && u.rig.hideFeet(.75);
   schedule(.2, () => {
     if (!u.alive || !t.alive) return; sfx.shoot();
-    const ox = u.gx, oy = u.gy, dur = Math.max(.25, Math.hypot(t.gx - ox, t.gy - oy) / 7), mesh = createProp('duno_zip', .3); B3.scene.add(mesh);
+    const ox = u.gx, oy = u.gy, dur = Math.max(.25, Math.hypot(t.gx - ox, t.gy - oy) / 7), cav = esCueva(u), mesh = createProp(cav ? 'sk_duno_bola' : 'duno_zip', cav ? .36 : .3); B3.scene.add(mesh); let est = 0;
     sim.proj.push({ free: true, kind: 'zip', mesh, color: '#ff3a2a', size: .06, gx: ox, gy: oy, tgx: t.gx, tgy: t.gy, x: ox, y: oy, h: .9, p: 0, quiet: true,
       upd(p, dt) {
         p.p += dt / dur; const k = Math.min(1, p.p);
         if (t.alive) { p.tgx = t.gx; p.tgy = t.gy; }
         p.x = ox + (p.tgx - ox) * k; p.y = oy + (p.tgy - oy) * k; p.h = .9 - .35 * k + Math.sin(Math.PI * k) * .35;
-        mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.y += dt * 10;
-        if (RND() < .7) burstAt(p.x, p.y, p.h, RND() < .5 ? '#ff3a2a' : '#ffb0a0', 1, { spd: .3, up: .3, life: .3, size: .06, g: 0, glow: true });
+        mesh.position.set(p.x - 2.5, p.h, 4 - p.y);
+        if (cav) { mesh.rotation.set(0, Math.sin(p.p * 9) * .35, Math.sin(p.p * 14) * .18); if ((est += dt) > .05) { est = 0; llama(p.x, p.y, p.h - .12, vrand(.14, .22), .26); } } else mesh.rotation.y += dt * 10;
+        if (RND() < .7) burstAt(p.x, p.y, p.h, RND() < .5 ? (cav ? FUEGO[1] : '#ff3a2a') : cav ? FUEGO[0] : '#ffb0a0', 1, { spd: .3, up: .3, life: .3, size: .06, g: 0, glow: true });
         if (p.p < 1) return;
         p.done = true; dropMesh(p);
         if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
-        damage(t, u.atk, u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#ff4a3a', 8, { glow: true, spd: 1.4 });
+        damage(t, u.atk, u); sfx.hit(); burstAt(t.gx, t.gy, .5, cav ? FUEGO[1] : '#ff4a3a', 8, { glow: true, spd: 1.4 });
+        if (cav) for (let i = 0; i < 5; i++) { const a = i * 1.257 + vrand(0, .6); llama(t.gx, t.gy, .4, vrand(.16, .24), .42, { vx: Math.cos(a) * .8, vy: Math.sin(a) * .8, vh: 1.5 }); }
         const n = ((u.zipN || (u.zipN = {}))[t.id] || 0) + 1; u.zipN[t.id] = n % 5;
         if (n >= 5) dunoChain(u, t);
       } });
@@ -7187,18 +7215,20 @@ function popBalloonBy(u, b) {
   });
 }
 function dunoChain(u, t) {
-  const dur = u.level >= 2 ? 2 : .8, chain = [t], links = [], seen = new Set([t]);
+  const cav = esCueva(u), dur = u.level >= 2 ? 2 : .8, chain = [t], links = [], seen = new Set([t]);
   for (let i = 0; i < chain.length; i++) {   // se va encadenando de uno a otro mientras haya rivales pegados (vertical u horizontal)
     const a = chain[i], pa = cellOf(a);
     for (const v of enemiesOf(u)) { if (seen.has(v)) continue; const q = cellOf(v); if (Math.abs(q.c - pa.c) + Math.abs(q.r - pa.r) === 1) { seen.add(v); chain.push(v); links.push([a, v]); } }
   }
   if (chain.length >= 4) dia(u, 'duno');
   for (const v of chain) {   // todos a la vez
-    v.stun = Math.max(v.stun || 0, dur); v.stunKind = 'zap'; v.move = null; floatText(v, '¡Paralizado!', 'sup');
+    v.stun = Math.max(v.stun || 0, dur); v.stunKind = 'zap'; v.stunFuego = cav; v.move = null; floatText(v, '¡Paralizado!', 'sup');
     if (u.level >= 3) fixBurn(u, v, 15, 0, dur);   // ★3: 30 de daño por segundo mientras dura la parálisis
-    vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: .8, color: '255,60,40', dur: .3 }); burstAt(v.gx, v.gy, .5, '#ff5a4a', 12, { glow: true, spd: 2 });
+    vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: .8, color: cav ? '255,150,40' : '255,60,40', dur: .3 }); burstAt(v.gx, v.gy, .5, cav ? FUEGO[0] : '#ff5a4a', 12, { glow: true, spd: 2 });
+    if (cav) hoguera(v, dur);
   }
-  for (const [a, b] of links) vfx({ kind: 'bolt', gx: a.gx, gy: a.gy, bx: b.gx, by: b.gy, color: '255,50,40', dur: .6 });
+  if (cav) { for (const [a, b] of links) for (let i = 1; i < 6; i++) { const k = i / 6; llama(a.gx + (b.gx - a.gx) * k, a.gy + (b.gy - a.gy) * k, .03, .34 - .1 * Math.abs(k - .5), .75, { wait: i * .045 }); } }   // reguero de fuego de uno a otro
+  else for (const [a, b] of links) vfx({ kind: 'bolt', gx: a.gx, gy: a.gy, bx: b.gx, by: b.gy, color: '255,50,40', dur: .6 });
   sfx.boom(); shake = Math.max(shake, links.length ? 5 : 3);
 }
 function barnyWave(u) {
@@ -8318,7 +8348,7 @@ function rixUpdate(u, dt) {
       sim.proj.push(pr); R.bone = { c, r, pr }; R.st = 'wait'; R.t = .5; dia(u, 'rix');
     } });
     if (sk.hueso) {   // skin: la llave vuela en 3D dando vueltas
-      const pj = sim.proj[sim.proj.length - 1], m = createProp(hueso, .42); B3.scene.add(m); pj.mesh = m;
+      const pj = sim.proj[sim.proj.length - 1], m = createProp(hueso, .42); B3.scene.add(m); pj.mesh = m; pj.azar = true;
       pj.mtick = q => { m.position.set(q.x - 2.5, q.h, 4 - q.y); m.rotation.set(q.p * 11, 0, q.p * 7); if (Math.random() < .7) burstAt(q.x, q.y, q.h, hc, 1, { spd: .15, up: .1, life: .35, size: .06, g: 0, glow: true }); };
       pj.mtick(pj);
     }

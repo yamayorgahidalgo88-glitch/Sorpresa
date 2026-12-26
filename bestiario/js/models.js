@@ -1201,7 +1201,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
     if (skinFile === 'sk_dirk') handKnives(sc);
     if (cfg.feet) {   // objeto suelto del modelo (el balón de Ayew, flotando sobre su mano izquierda: sigue a ese hueso)
       // skin Remate limpio: su pelota es un arbusto del desierto (plano): solo se ve en partida y siempre de cara a la cámara
-      const F = skinFile === 'sk_ayew' ? { ...cfg.feet, file: 'sk_ayew_arbusto', size: cfg.feet.size * 1.05 } : skinFile === 'sk_istian_elfo' ? { ...cfg.feet, file: 'sk_istian_hielo' } : cfg.feet, f = createProp(F.file, F.size); f.position.set(...F.pos.map(v => v * cfg.h)); all.add(f); rig.feet = f;
+      const F = skinFile === 'sk_ayew' ? { ...cfg.feet, file: 'sk_ayew_arbusto', size: cfg.feet.size * 1.05 } : skinFile === 'sk_istian_elfo' ? { ...cfg.feet, file: 'sk_istian_hielo' } : skinFile === 'sk_duno_fuego' ? { ...cfg.feet, file: 'sk_duno_bola', size: .367, pos: [.256, .668, .215] } : cfg.feet, f = createProp(F.file, F.size); f.position.set(...F.pos.map(v => v * cfg.h)); all.add(f); rig.feet = f;
       rig.tumble = skinFile === 'sk_ayew';
       const bone = F.bone && sc.getObjectByName(F.bone);
       if (bone) { sc.updateWorldMatrix(true, true); rig.feetBone = bone; rig.feetLocal = bone.worldToLocal(sc.localToWorld(new THREE.Vector3(...F.pos))); }
