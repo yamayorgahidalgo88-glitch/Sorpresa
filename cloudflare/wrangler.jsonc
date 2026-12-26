@@ -8,6 +8,6 @@
 	"preview_urls": false,
 	"assets": { "directory": "../bestiario", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
 	"alias": { "@vercel/blob": "./vacio.js", "web-push": "./node_modules/web-push/src/index.js" },   // el almacén de Vercel no se usa aquí
-	"vars": { "SUPABASE_URL": "https://kjlrtrydbbnmwhqrewxp.supabase.co" }
+	"vars": { "SUPABASE_URL": "https://vogzckooyyipnjlylgzi.supabase.co" }
 	// SUPABASE_KEY es secreta: se pone en el panel de Cloudflare, nunca aquí
 }
