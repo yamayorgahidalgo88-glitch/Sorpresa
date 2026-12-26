@@ -339,9 +339,9 @@
         ['nino', '¿Una oportunidad? Te la doy: gana tú solo a mis amigos y te dejamos jugar. ¡A ver qué tal!', 'A chance? Here\'s one: beat my friends all by yourself and we\'ll let you play. Let\'s see!'],
         ['ayew', 'Trato hecho. Aunque sean más… no pienso retroceder.', 'Deal. Even if there are more of them… I\'m not backing down.']],
       fight: { deck: ['ayew'], name: 'Los chicos del barrio', puz: [
-          { n: 2, seed: 6640, foes: [['matonJefe',3,5],['maton',4,7],['maton',4,4],['maton',3,7],['maton',0,7]] },
-          { n: 3, seed: 6034, foes: [['matonJefe',3,5],['maton',2,4],['maton',4,6],['maton',1,7],['maton',3,7],['maton',0,5],['maton',2,5],['maton',1,5],['maton',3,4]] },
-          { n: 2, seed: 5497, foes: [['matonJefe',2,4],['maton',4,4],['maton',0,7],['maton',4,5],['maton',1,7]] }] },
+          { n: 2, es: 1, seed: 6640, foes: [['matonJefe',3,5],['maton',4,7],['maton',4,4],['maton',3,7],['maton',0,7]] },
+          { n: 3, es: 2, seed: 6034, foes: [['matonJefe',3,5],['maton',2,4],['maton',4,6],['maton',1,7],['maton',3,7],['maton',0,5],['maton',2,5],['maton',1,5],['maton',3,4]] },
+          { n: 2, es: 1, seed: 5497, foes: [['matonJefe',2,4],['maton',4,4],['maton',0,7],['maton',4,5],['maton',1,7]] }] },
       post: [['nino', 'Tch… has tenido suerte. Pero en el fútbol sigues siendo malísimo.', 'Tch… you got lucky. But at football you\'re still terrible.'],
         ['ayew', '¡Has dicho que si ganaba me dejabais jugar!', 'You said if I won you\'d let me play!'],
         ['nino', '¿Eso dije? Pues ya no me acuerdo. Lárgate, patapalo.', 'Did I? I don\'t remember. Get lost, peg leg.'],
@@ -385,9 +385,9 @@
         ['paira', 'Entonces tendré que abrirme paso yo solo.', 'Then I\'ll have to make my way out on my own.'],
         ['baltor', '¿Cómo te atreves? ¡Guardias! ¡Que no salga de aquí!', 'How dare you? Guards! Don\'t let him leave!']],
       fight: { deck: ['paira'], name: 'La guardia del rey', puz: [
-          { n: 2, el: 13, seed: 9413, foes: [['caros',2,7],['caros',3,7],['cerbi',4,5]] },
-          { n: 3, el: 7, seed: 2430, foes: [['baltor',2,6],['cerbi',1,6],['cerbi',2,5],['cerbi',3,6],['cerbi',1,7],['cerbi',0,7],['cerbi',2,7]] },
-          { n: 2, el: 14, seed: 122, foes: [['baltor',2,7],['cerbi',2,4],['cerbi',0,7]] }] },
+          { n: 2, es: 2, el: 13, seed: 9413, foes: [['caros',2,7],['caros',3,7],['cerbi',4,5]] },
+          { n: 3, es: 2, el: 7, seed: 2430, foes: [['baltor',2,6],['cerbi',1,6],['cerbi',2,5],['cerbi',3,6],['cerbi',1,7],['cerbi',0,7],['cerbi',2,7]] },
+          { n: 2, es: 2, el: 14, seed: 122, foes: [['baltor',2,7],['cerbi',2,4],['cerbi',0,7]] }] },
       post: [['paira', 'Me voy. Voy a subir al mundo de arriba… y a elegir mi propio camino.', 'I\'m leaving. I\'m going up to the world above… and I\'ll choose my own path.'],
         ['baltor', 'Allí arriba nadie te conoce. Nadie te querrá por quien eres.', 'Up there nobody knows you. Nobody will love you for who you are.'],
         ['paira', 'Eso ya lo veremos.', 'We\'ll see about that.'],
@@ -414,7 +414,7 @@
         ['ayew', 'Solo era un sueño.', 'It was only a dream.'],
         ['paira', 'Necesito saber algo. Pelea conmigo en serio. Si soy como él… prefiero saberlo ya.', 'I need to know something. Fight me for real. If I\'m like him… I\'d rather know now.'],
         ['ayew', 'No eres como él. Y yo sé lo que es tener miedo de uno mismo. Pero si necesitas demostrártelo… ¡adelante!', 'You\'re not like him. And I know what it\'s like to fear yourself. But if you need to prove it… go ahead!']],
-      boss: 'paira', lv: 180,
+      boss: 'paira', lv: 180, k: 0.65,
       post: [['paira', 'Has caído… y he parado. Ni un golpe de más.', 'You fell… and I stopped. Not one blow too many.'],
         ['ayew', '¿Lo ves? Tú sabes parar. A mí todavía me cuesta creerme que yo también.', 'See? You know how to stop. I still find it hard to believe that I can too.'],
         ['paira', 'Pues lo aprenderemos juntos. Gracias, Ayew.', 'Then we\'ll learn it together. Thank you, Ayew.'],
@@ -565,7 +565,7 @@
   function fightSpec(lv, L) {
     const base = { name: '', lvIdx: lv, st: ST.name }, team = ST.team.slice();
     if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1 && !L.fight.puz, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, gangT: L.fight.gangT, fijo: L.fight.fijo, puz: L.fight.puz, me: L.fight.deck[0], myLv: L.fight.puz ? L.fight.myLv || 8 : undefined, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
-    if (L.boss) return Object.assign(base, { boss: L.boss, lv: L.lv || 200, elixir: 100, deck: team, name: SPK[L.boss].name });
+    if (L.boss) return Object.assign(base, { boss: L.boss, k: L.k, lv: L.lv || 200, elixir: 100, deck: team, name: SPK[L.boss].name });
     if (L.waves) return Object.assign(base, { deck: team, mine: team, waveT: L.waveT, waveJ: L.waveJ, noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });
     return base;
   }

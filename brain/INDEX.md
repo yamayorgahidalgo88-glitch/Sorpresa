@@ -13,6 +13,7 @@
 - `pendientes.md` — tareas abiertas
 - `../tools/torneo_auto.sh` — torneo automático de un personaje (ver TRASPASO)
 - `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
+- `../tools/dificultad_historia.js` — mide si los puzles y jefes de la historia se pueden ganar
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/ideas_50.md` — 50 ideas nuevas dadas el 25-12, a la espera de que el usuario elija
 - `proyectos/ideas_150.md` — 150 ideas más (personajes, social con Guerra de territorios, colección)

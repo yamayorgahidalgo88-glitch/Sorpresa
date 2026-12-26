@@ -13,7 +13,8 @@
 ## Estructura acordada (usuario)
 - Cada trío = un capítulo de 10 niveles. Cada personaje del trío tiene 3 niveles:
   1. **Jefe**: te enfrentas a él (versión jefe, más vida/ataque).
-  2. **Puzles** (niveles 1, 4 y 7; antes «en solitario», que se ganaba subiendo estrellas): 3 puzles seguidos con 1-3 copias del personaje, sin elixir ni estrellas ni tiempo; el rival se ve entero y solo ganan unas pocas colocaciones. Si fallas, repites el mismo. Datos en `fight.puz` (`n` copias, `seed`, `foes` [tipo, columna, fila, estrellas], `el` nivel del rival). Se buscan y se cuentan con `tools/puzles.js` (servidor 8124 encendido). **Si se cambia el daño, la vida o el movimiento de Ayew, Paira, Istian, Batisko, Jaspe, Barny, Glacius, Yuki, Cryo o sus rivales, volver a contar** (`node tools/puzles.js contar 0/4`): podrían quedarse sin solución.
+  2. **Puzles**: 3 seguidos con 2-3 copias del personaje, sin elixir ni tiempo. Desde el 26-12 (usuario: «no se podía ganar ni el primero») hay ESTRELLAS para repartir (`es` en cada puzle, 1-2) y cada fallo da +1 (y nivel cuando no caben más). Objetivo: colocando al azar se gana el 40-100 % a la primera y casi siempre a la segunda. Datos en `fight.puz` (`n`, `es`, `seed`, `foes`, `el`).
+     Jefes: `k` = fuerza (vida y daño); cada derrota les quita otro 10 % (máx. la mitad). Los fallos se guardan en el dispositivo (`bdb_hist_fallos`) y se borran al ganar. **Medir al cambiar daño/vida de un personaje o crear niveles:** `node tools/dificultad_historia.js puzles|jefes 0/3` (servidor 8124). `tools/puzles.js` sigue sirviendo para buscar puzles nuevos.
   3. **Especial**: minijuego propio (ej. Jess: tienes sus manos y disparas a dianas móviles).
 - Nivel 10: los 3 del trío como jefes a la vez, con el nivel bajado.
 

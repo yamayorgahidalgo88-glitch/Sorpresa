@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226g';
-import { DIA } from './diamante.js?v=20261226g';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226g';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226h';
+import { DIA } from './diamante.js?v=20261226h';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -2814,7 +2814,8 @@ const drawShop = (tm = 'p') => { if (G.story && G.story.noShop && tm === 'p') re
 function renderShop(fresh = false) {
   cards.forEach((el, i) => {
     const t = G.shop[i];
-    if (!t) { el.className = 'card empty'; el.innerHTML = PUZ() ? (i < PUZ().n ? 'Colocado' : '') : 'Comprado'; el.style.visibility = PUZ() && i >= PUZ().n ? 'hidden' : ''; return; } el.style.visibility = '';
+    if (!t) { el.className = 'card empty'; el.innerHTML = PUZ() ? (i < PUZ().n ? 'Colocado' : '') : 'Comprado'; el.style.visibility = PUZ() && i >= PUZ().n ? 'hidden' : ''; return; }
+    if (PUZ() && team('p').length >= PUZ().n) { el.className = 'card pzest'; el.style.visibility = ''; el.innerHTML = '<b>⭐</b><div class="band"><div class="nm">Estrella</div></div>'; return; } el.style.visibility = '';
     const d = CHARS[t], ex = PUZ() ? null : bestUpgrade('p', t), so = G.story && G.story.solo ? team('p').find(u => u.type === t && !u.summon) : null;
     const price = so && so.level >= 3 ? d.cost + Math.floor((so.xs || 0) / 3) : priceFor(t, ex);
     el.className = 'card' + (G.elixir.p < price && !PUZ() ? ' poor' : '') + (fresh ? ' fresh' : '');
@@ -2860,8 +2861,13 @@ function buy(i, tile = null) {
   const d = CHARS[type], n = team('p').length;
   const fail = m => { sfx.no(); hint(m); return false; };
   if (PUZ()) {
+    const en = tile && unitAtHome(tile.c, tile.r), todos = n >= PUZ().n;
+    if (todos || en && en.team === 'p' && en.level < 3 && puzEst() > 0) {   // estrella: tocarla la da al que más tenga; soltarla encima de uno, a ese
+      const u = tile ? (en && en.team === 'p' && en.level < 3 ? en : null) : bestUpgrade('p', type); if (!u || puzEst() <= 0) return fail(tile ? 'Suelta la estrella encima de uno de los tuyos' : 'Ya están al máximo');
+      upgrade(u); sfx.merge(); G.shop = puzShop(); hint(puzEst() > 0 ? `Te ${puzEst() === 1 ? 'queda 1 estrella' : 'quedan ' + puzEst() + ' estrellas'}. Tócala o suéltala encima de uno` : 'Estrellas repartidas. Para cambiarlas, quita al personaje y vuelve a ponerlo'); renderHud(); return true;
+    }
     if (tile && !isZone('p', tile.r)) return fail('Solo puedes colocar en tu mitad (abajo)'); if (tile && unitAtHome(tile.c, tile.r)) return fail('Casilla ocupada');
-    const t = tile || autoTile('p', type); if (!t) return false; puzMine(PUZ(), t.c, t.r); G.shop[i] = null; sfx.place(); hint('Arrastra tus criaturas para moverlas · tócalas para ver su ficha'); renderHud(); return true;
+    const t = tile || autoTile('p', type); if (!t) return false; puzMine(PUZ(), t.c, t.r); G.shop[i] = null; if (n + 1 >= PUZ().n) G.shop = puzShop(); sfx.place(); hint(n + 1 >= PUZ().n && puzEst() > 0 ? `¡Reparte tus estrellas! Tienes ${puzEst()}: tócala o suéltala encima de uno` : 'Arrastra tus criaturas para moverlas · tócalas para ver su ficha'); renderHud(); return true;
   }
   let own = team('p').find(u => u.type === type && !u.summon);   // no se puede tener dos iguales: si ya lo tienes, se mejora
   if (G.boss) {   // modo jefe: puedes repetir. Soltarla en una casilla vacía pone otro; tocarla o soltarla encima de uno igual lo mejora
@@ -2963,7 +2969,7 @@ function unitAtScreen(x, y) {
   const t = tileAt(x, y), h = t ? unitAtHome(t.c, t.r) : null; return h && !h.hidPlan ? h : null;
 }
 let drag = null, hl = null;
-const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (!PUZ() && team('p').some(u => u.type === type)) return true; return !unitAtHome(c, r); };
+const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (!PUZ() && team('p').some(u => u.type === type)) return true; const u = unitAtHome(c, r); return PUZ() && team('p').length >= PUZ().n ? !!u && u.level < 3 : !u; };
 cards.forEach((el, i) => el.addEventListener('pointerdown', e => {
   if (!G.shop[i]) return;
   if (G.state !== 'plan' || e.target.closest('.band') && !(TUT.on && TUT.s && !TUT.s.free && !TUT.s.info)) { shopInfo(i); return; }   // la franja de color con el nombre (o ya le diste a luchar): ficha
@@ -2980,7 +2986,7 @@ addEventListener('pointermove', e => {
   if (!drag) return;
   if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 8) {
     drag.moved = true;
-    if (drag.kind === 'card') { const g = $('#ghost'); g.src = skinImg(G.shop[drag.i], 'front', activeSkin(G.shop[drag.i])); g.style.display = 'block'; }
+    if (drag.kind === 'card') { const g = $('#ghost'); g.src = PUZ() && team('p').length >= PUZ().n ? 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="70" font-size="58" text-anchor="middle">⭐</text></svg>' : skinImg(G.shop[drag.i], 'front', activeSkin(G.shop[drag.i])); g.style.display = 'block'; }
     else drag.u.dragging = true;
   }
   if (!drag.moved) return;
@@ -4021,11 +4027,11 @@ function socVe(v) {
     gente(); SOC.t = setInterval(() => { if (!document.hidden && !$('#friends').classList.contains('hide')) gente(); }, 30000); clubBossPrize();
   }
 }
-// logo del clan en los 4 estandartes morados del castillo de la plaza (sin clan, nada). [x, y, tamaño, giro, inclinación]
+// logo del clan en el escudo grande del castillo (clan_muro.webp tapa la corona dibujada) y en los 4 estandartes morados (sin clan se queda el dibujo). [x, y, tamaño, giro, inclinación]
 const BANDERAS = [[156, 446, 45, -3, -14], [286, 336, 42, 4, -11], [489, 280, 38, 0, -11], [604, 353, 37, 2, -10]];
 function socBand() {
   const V = $('#socV'); if (SOC.v !== 'plaza') return; V.querySelectorAll('.socban').forEach(e => e.remove()); if (!PROG.clubName || !PROG.clubShield) return;
-  V.insertAdjacentHTML('afterbegin', BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
+  V.insertAdjacentHTML('afterbegin', `<span class="socban" data-b="310,215,470,380"><img src="assets/social/clan_muro.webp" alt=""></span><span class="socban gran" data-b="308,212,470,384"><i style="transform:rotate(-3deg)">${shieldSvg(PROG.clubShield, 160)}</i></span>` + BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
 }
 function socClan(c) { const e = $('#socEsc'); if (e) e.innerHTML = c ? shieldSvg(c.shield, 100) : '<i class="socp o">Crear o unirse</i>'; }
 function socAvisos() { const b = $('#socAmi'); if (b) { b.classList.toggle('badge', FR.requests.length > 0); b.dataset.n = FR.requests.length; } const c = $('#socClan'), n = (FR.clubInv || []).length; if (c) { c.classList.toggle('badge', !PROG.clubName && n > 0); c.dataset.n = n; } }
@@ -4252,36 +4258,55 @@ const bossUsedToday = () => false;   // intentos infinitos
 const bossTierOf = pct => BOSS_TIERS.findIndex(t => pct >= t.at);   // índice (0 = el mejor) o -1
 /* ---------- MODO HISTORIA: motor de combates (los textos, diálogos y minijuegos están en js/historia.js) ---------- */
 function storyFight(spec) {
-  G.draft = 0; G.tor = 0; G.tut = null; G.rule = ''; G.sandbox = null; G.boss = !!spec.boss; closeModes(); show('battle'); G.story = spec; newMatch();
+  G.draft = 0; G.tor = 0; G.tut = null; G.rule = ''; G.sandbox = null; G.boss = !!spec.boss; closeModes(); show('battle'); G.story = spec;
+  if (spec.boss && !spec.club) spec.fl = histF(histK()); if (spec.puz) spec.pzF = spec.puz.map((_, i) => histF(histK(i)));
+  newMatch();
 }
 function storyRetry() { const sp = G.story; if (sp) { stopMatch(); storyFight(sp); } }
+/* AYUDA POR INTENTOS (historia): los fallos de cada nivel se guardan en el dispositivo. Puzles: +1 estrella por fallo. Jefes: 10 % menos de vida y daño por fallo (como mucho, la mitad) */
+const histF = k => { try { return JSON.parse(localStorage.getItem('bdb_hist_fallos') || '{}')[k] || 0; } catch (e) { return 0; } };
+const histFmas = (k, n) => { try { const o = JSON.parse(localStorage.getItem('bdb_hist_fallos') || '{}'); if (n) o[k] = n; else delete o[k]; localStorage.setItem('bdb_hist_fallos', JSON.stringify(o)); } catch (e) { } };
+const histK = i => G.story.st + '|' + G.story.lvIdx + (i == null ? '' : '|' + i);
+const jefeK = () => 1 - .1 * Math.min(5, G.story.fl || 0);
+function jefeFlojo(b) { if (!G.story || G.story.club || !G.story.boss) return; const k = jefeK() * (G.story.k || 1); b.hp = b.maxHp = Math.round(b.maxHp * k); b.atk = Math.round(b.atk * k); }
 function storyEnd(w) {
   const sp = G.story; G.state = 'end'; closeInfo(); if (sp.guerra) return window.__guerra.fin(w, sp); sfx[w === 'p' ? 'win' : 'lose']();
+  if (sp.boss) histFmas(histK(), w === 'p' ? 0 : (sp.fl || 0) + 1);
   if (w === 'p') {
     stopMatch(); show('home'); if (window.__story) window.__story.won(sp); return;
   }
   $('#endTitle').textContent = sp.boss ? 'No ha sido suficiente' : 'DERROTA'; $('#endTitle').style.color = '#ff9a9a';
-  $('#endScore').textContent = sp.boss ? '' : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
+  $('#endScore').style.fontSize = sp.boss ? '18px' : ''; $('#endScore').textContent = sp.boss ? ((sp.fl || 0) < 5 ? 'En el próximo intento, el jefe tendrá un 10 % menos de vida y daño' : 'El jefe ya está a la mitad de fuerzas') : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
   $('#again').classList.remove('hide'); $('#again').textContent = 'Reintentar'; $('#endRep').classList.add('hide');
 }
-/* PUZLES de la historia (niveles de un solo personaje): el rival se ve desde el principio y tienes N copias que colocar, sin tienda ni estrellas.
+/* PUZLES de la historia (niveles de un solo personaje): el rival se ve desde el principio y tienes N copias que colocar, sin tienda, y unas estrellas para repartir entre ellas (Z.es). Cada vez que fallas ganas una estrella más y, cuando ya no caben, nivel: así siempre se acaba ganando.
    Mismo sitio = mismo resultado siempre (semilla fija y unidades creadas en orden). Las soluciones se cuentan con tools/puzles.js */
 const PUZ = () => G.story && G.story.puz ? G.story.puz[Math.min(G.score.p, G.story.puz.length - 1)] : null;
 function puzFoes(Z) { for (const [t, c, r, lv] of Z.foes) { const u = createUnit(t, 'e', c, r, lv || 1, { cardLv: Z.el || 8, tex: null }); u.hidPlan = false; u.rig.root.visible = true; } }
-const puzMine = (Z, c, r) => createUnit(G.story.me, 'p', c, r, Z.s || 1, { cardLv: G.story.myLv });
+const puzF = () => (G.story.pzF || [])[G.score.p] || 0, puzCabe = Z => Z.n * (3 - (Z.s || 1));   // fallos en este puzle · estrellas que caben en total
+const puzNv = Z => G.story.myLv + 3 * Math.max(0, (Z.es || 0) + puzF() - puzCabe(Z));
+const puzEst = () => { const Z = PUZ(); return Math.min(puzCabe(Z), (Z.es || 0) + puzF()) - team('p').filter(u => !u.summon).reduce((a, u) => a + u.level - (Z.s || 1), 0); };   // estrellas que quedan por repartir
+const puzMine = (Z, c, r, lv) => createUnit(G.story.me, 'p', c, r, lv || Z.s || 1, { cardLv: puzNv(Z) });
 function puzRound() {   // prepara el puzle; si lo repites, tus personajes siguen donde los dejaste
   const Z = PUZ(); for (const u of units.filter(u => u.team === 'e' || G.puzK !== G.score.p)) removeUnit(u); G.puzK = G.score.p; puzFoes(Z);
+  for (const u of team('p')) if (u.cardLv !== undefined && u.cardLv !== puzNv(Z)) { u.cardLv = puzNv(Z); stats(u); u.hp = u.maxHp; }
 }
-const puzShop = () => { const Z = PUZ(), k = Math.max(0, Z.n - team('p').length); return [0, 1, 2].map(i => i < k ? G.story.me : null); };
+const puzShop = () => { const Z = PUZ(), k = Math.max(0, Z.n - team('p').length) || Math.max(0, puzEst()); return [0, 1, 2].map(i => i < k ? G.story.me : null); };   // primero los que faltan por poner; con todos puestos, las estrellas
 function puzReady(pos) {   // antes de luchar: todos creados de nuevo y en el mismo orden, con la semilla del puzle
-  const Z = PUZ(), P = (pos || team('p').map(u => [u.hc, u.hr])).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-  for (const u of units.slice()) removeUnit(u); puzFoes(Z); for (const [c, r] of P) puzMine(Z, c, r); for (const u of units) u.pop = 0;
+  const Z = PUZ(), P = (pos || team('p').map(u => [u.hc, u.hr, u.level])).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  for (const u of units.slice()) removeUnit(u); puzFoes(Z); for (const [c, r, lv] of P) puzMine(Z, c, r, lv); for (const u of units) u.pop = 0;
   G.rseed = Z.seed || 7; simRng = mulberry(G.rseed); G.ownRng = true;
 }
 function puzTry(spec, pos) {   // para tools/puzles.js: resuelve una colocación sin dibujar; devuelve quién gana, segundos y vida que queda
   parts = []; fxs = []; timers = []; G.ff = true;
   G.story = spec; G.boss = false; G.score = { p: 0, e: 0 }; G.round = 1; let w = null; spec.probe = x => { w = x; G.state = 'result'; }; puzReady(pos); G.state = 'prefight'; beginCombat(); G.state = 'fight'; let k = 0; while (!w && k++ < 9000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } G.ff = false;   // igual que en la partida: el combate mira también las animaciones
   const f = tm => { const T = units.filter(u => u.team === tm && !u.summon); return T.reduce((a, u) => a + (u.alive ? Math.max(0, u.hp) : 0), 0) / Math.max(1, T.reduce((a, u) => a + u.maxHp, 0)); }; return [w, +sim.t.toFixed(1), +f(w === 'p' ? 'p' : 'e').toFixed(2)];
+}
+function jefeTry(spec, P) {   // para tools/dificultad_historia.js: pelea contra un jefe sin dibujar, con tu equipo ya puesto [tipo, columna, fila, estrellas]; devuelve [vida que le queda, segundos]
+  parts = []; fxs = []; timers = []; G.ff = true; for (const u of units.slice()) removeUnit(u); let w = null;
+  G.story = spec; G.boss = true; G.score = { p: 0, e: 0 }; G.round = 1; G.state = 'plan'; spec.probe = x => { w = x; G.state = 'result'; };
+  const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); b.hp = b.maxHp; jefeFlojo(b); mecPlace(b); for (const [t, c, r, l] of P) createUnit(t, 'p', c, r, l, { cardLv: spec.myLv }); for (const u of units) u.pop = 0;
+  G.state = 'prefight'; beginCombat(); G.state = 'fight'; let k = 0; while (!w && k++ < 9000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } G.ff = false; return [+(Math.max(0, b.hp) / b.maxHp).toFixed(3), +sim.t.toFixed(1)];
 }
 function rivalInfo(u) {   // ficha corta de los rivales de la historia (no están en el bestiario)
   const d = u.def, q = (a, b) => `<div class="fchip"><b>${fmtN(a)}</b><small>${b}</small></div>`;
@@ -4391,7 +4416,7 @@ function bossEnd(boss) {
   else txt = `<span>Sin premio<small>Quítale al menos un 25% para ganar algo</small></span>`;
   missionEvent('boss', 1); saveProg(); syncProfile();
   G.state = 'end'; $('#endTitle').textContent = pct >= 100 ? '¡JEFE DERROTADO!' : `${pct}% DE DAÑO`; $('#endTitle').style.color = pct >= 100 ? '#ffd84a' : '#ffb86a';
-  $('#endScore').textContent = `Tu mejor marca esta semana: ${B.best}%`; $('#end').classList.remove('hide');
+  $('#endScore').style.fontSize = ''; $('#endScore').textContent = `Tu mejor marca esta semana: ${B.best}%`; $('#end').classList.remove('hide');
   $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = txt;
   $('#again').classList.toggle('hide', bossUsedToday()); $('#again').textContent = 'Reintentar';   // un intento al día (dev: sin límite)
   showDevStats();
@@ -8495,11 +8520,12 @@ function endRound(cw) {
   if (w === 'p') for (const u of units) if (u.type === 'syle' && u.enroc) dia(u, 'syle');
   if (NET.on && NET.online) saveProg();
   { const last = G.rec && G.rec[G.rec.length - 1]; if (last && last.round === G.round) last.w = cw; }   // resultado real, para la repetición
-  G.state = 'result'; closeInfo(); if (w === 'p' || !PUZ()) G.score[w]++; if (hres && hres.sc) { G.score.p = hres.sc[1]; G.score.e = hres.sc[0]; } G.lastLoser = w === 'p' ? 'e' : 'p'; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; sim.vfx = []; sim.quakes = []; sim.marks = []; sim.trails = []; sim.vfx = []; sim.events = [];
+  G.state = 'result'; closeInfo(); if (w === 'p' || !PUZ()) G.score[w]++; else { const F = G.story.pzF = G.story.pzF || []; F[G.score.p] = (F[G.score.p] || 0) + 1; histFmas(histK(G.score.p), F[G.score.p]); }
+  if (w === 'p' && G.story && G.story.puz) histFmas(histK(G.score.p - 1), 0); if (hres && hres.sc) { G.score.p = hres.sc[1]; G.score.e = hres.sc[0]; } G.lastLoser = w === 'p' ? 'e' : 'p'; dropAllMeshes(); sim.proj = []; sim.domes = []; sim.beams = []; sim.zones = []; sim.vfx = []; sim.quakes = []; sim.marks = []; sim.trails = []; sim.vfx = []; sim.events = [];
   const pz = !!(G.story && G.story.puz);
-  banner(pz ? (w === 'p' ? '¡Puzle resuelto!' : '¡Casi! Prueba otro sitio') : w === 'p' ? '¡Ronda ganada!' : 'Ronda perdida', w === 'p' ? 'win' : 'lose'); (w === 'p' ? sfx.win : sfx.lose)();
+  banner(pz ? (w === 'p' ? '¡Puzle resuelto!' : (PUZ().es || 0) + puzF() > puzCabe(PUZ()) ? '¡Casi! Subes de nivel' : '¡Casi! +1 estrella') : w === 'p' ? '¡Ronda ganada!' : 'Ronda perdida', w === 'p' ? 'win' : 'lose'); (w === 'p' ? sfx.win : sfx.lose)();
   for (const u of units) { u.move = null; if (u.alive && u.team === cw) u.cheer = 2; }
-  hint(pz ? (w === 'p' ? '¡Bien pensado!' : 'Mueve a tus personajes y vuelve a intentarlo: no hay límite') : w === 'p' ? '¡Bien hecho! El perdedor recibe más elíxir: ¡prepárate!' : 'Recibes 9 de elíxir para remontar');
+  hint(pz ? (w === 'p' ? '¡Bien pensado!' : 'Prueba otro sitio: por cada intento fallido te haces un poco más fuerte') : w === 'p' ? '¡Bien hecho! El perdedor recibe más elíxir: ¡prepárate!' : 'Recibes 9 de elíxir para remontar');
   renderHud();
   later(2300, () => {   // gana el que llegue a 3 según el marcador (que en online es el del anfitrión)
     if (G.state === 'end') return;
@@ -8524,12 +8550,12 @@ function startRound() {
   if (G.story && G.story.gang) storyGang();
   if (G.story && G.story.foes) { G.elixir.p = G.story.elixir; if (!team('e').length) { for (const f of G.story.foes) { const tl = autoTile('e', f.t); if (tl) createUnit(f.t, 'e', tl.c, tl.r, f.s, { cardLv: f.l, tex: null }); } aiArrange([]); for (const u of team('e')) { u.hidPlan = false; u.rig.root.visible = true; } } }   // guerra de clanes: los 6 rivales de la casilla, a la vista
   if (G.story && G.story.solo && G.round === 1) G.elixir.p = 10;   // niveles de un solo personaje: empiezas con 10 de elíxir
-  if (G.boss) { G.elixir.p = bossE(); if (!team('e').length) { const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); b.hp = b.maxHp; mecPlace(b); } mecIntro(); }
+  if (G.boss) { G.elixir.p = bossE(); if (!team('e').length) { const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); b.hp = b.maxHp; jefeFlojo(b); mecPlace(b); } mecIntro(); }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
   Object.assign(G, { shop: PUZ() ? puzShop() : drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss || PUZ() || G.story && G.story.foes ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
   banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : G.story && G.story.guerra ? '¡A por la casilla!' : 'Ronda ' + G.round); sfx.round();
   if (G.boss) { hint(G.story ? `Tienes ${bossE()} de elíxir y sin límite de tiempo. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro` : `Tienes ${BOSS_ELIXIR} de elíxir, sin límite de tiempo, y una sola pelea (un intento al día). Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
-  hint(G.story && G.story.foes ? `Tienes ${G.story.elixir} de elíxir, una sola ronda y sin límite de tiempo. Toca a un rival para ver qué hace` : PUZ() ? 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
+  hint(G.story && G.story.foes ? `Tienes ${G.story.elixir} de elíxir, una sola ronda y sin límite de tiempo. Toca a un rival para ver qué hace` : PUZ() ? PUZ().es + puzF() ? 'Coloca a todos y reparte tus estrellas. Toca a un rival para ver qué hace' : 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }
 function endMatch(w) {
@@ -8985,7 +9011,7 @@ load(BOARD.src).then(i => {
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
 window.__arena = () => IMG.arenaKey; window.__sapi = { buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
-window.__game = { puzTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
+window.__game = { puzTry, jefeTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas), rehecho el 25-12-2026. Tras los focos (6 personajes al azar) enseña el juego paso a paso.
