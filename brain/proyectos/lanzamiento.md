@@ -14,3 +14,4 @@
 - `/api/cuenta`: sin SUPABASE_KEY en Cloudflare pasa las llamadas a Vercel (misma base de datos). Con la clave (la pone el usuario en el panel, como Secret) funciona sola. Probado en local: registro, contraseña y entrar.
 - 26-12: el usuario entró con contraseña en la web nueva y jugó una partida competitiva: funciona. Siguiente: que ponga SUPABASE_KEY (clave nueva de Supabase) como Secret en `juega`; si algo falla, borrarla y vuelve a pasar por Vercel.
 - Falta para dejar Vercel: clave en Cloudflare, TURN, avisos diarios (claves VAPID nuevas) y ver si las contraseñas caben en los 10 ms de CPU del plan gratis (si no, plan de 5 $).
+- 26-12: el usuario NO encuentra la cuenta de Supabase (proyecto `grevos` creado el 11-12 entre 9:15 y 10:25, hora de España). Plan B propuesto: base nueva en su cuenta actual y copiar todo desde el servidor de Vercel, que tiene la clave; cambiar las dos webs a la vez.
