@@ -1,0 +1,637 @@
+# Temas 6-10 de cada personaje: el tiempo, música y baile, miedos, cumpleaños, viajes. Mismo formato que voces1.txt
+@tanko
+{n}, ¿qué te parece este tiempo? Yo lo veo caluroso.|A cinco bajo cero estaría de lujo. Así, regular.|Anotado en el parte del día.
+{n}, ¿tú bailas?|El tanque da vueltas. Yo voy encima. Cuenta como baile.|Permiso para bailar concedido.
+{n}, ¿hay algo que te dé miedo?|Que se acabe el hielo. No hago bromas con eso.|Tranquilidad. Tengo un cañón para esas cosas.
+{n}, ¿qué quieres por tu cumpleaños?|Una bufanda para el cañón. Pasa frío. Bueno, no, pero le quedaría bien.|Orden recibida. Preparo el lazo.
+{n}, si pudieras viajar, ¿adónde irías?|Al polo. En tanque. Llego en ocho meses.|Buen destino. Avisa y te escolto.
+=
+{n}, what do you think of this weather? Bit hot for me.|Five below zero would be lovely. Like this, meh.|Noted in the daily report.
+{n}, do you dance?|The tank spins. I sit on top. It counts as dancing.|Permission to dance granted.
+{n}, is there anything that scares you?|Running out of ice. I don't joke about that.|Easy. I have a cannon for these things.
+{n}, what do you want for your birthday?|A scarf for the cannon. It's cold. Well, no, but it'd suit it.|Order received. Preparing the bow.
+{n}, if you could travel, where would you go?|The pole. By tank. I'd arrive in eight months.|Good destination. Let me know and I'll escort you.
+@denton
+{n}, ¿tú crees que lloverá? ¡Ojalá!|¡Si llueve, nado por la calle!|¡Yo voy sacando el flotador!
+¡{n}! ¿Te sabes alguna canción de barcos?|Me sé una que solo hace «tun tun, tun tun». La gente se va corriendo.|¡Qué ritmo! ¡Se me mueve la aleta!
+{n}, ¿a qué le tienes miedo tú?|Al dentista. Me cobra por diente.|Si aparece, le doy un mordisquito.
+{n}, ¿cuándo es tu cumple? ¡Quiero tarta!|El día que sea, con velas y dos tartas. Una es para morderla entera.|¡Llevo yo los dientes! Digo, los platos.
+{n}, ¿playa o montaña?|Playa. En la montaña me miran raro.|¡Pues hacemos la maleta! ¡Con bañador!
+=
+{n}, do you think it'll rain? I hope so!|If it rains, I'll swim down the street!|I'll get the floaties ready!
+{n}! Know any sea songs?|I know one that just goes "dun dun, dun dun". People run away.|What a beat! My fin is moving!
+{n}, what are you afraid of?|The dentist. He charges per tooth.|If it shows up, I'll give it a little bite.
+{n}, when's your birthday? I want cake!|Any day, with candles and two cakes. One is for biting whole.|I'll bring the teeth! I mean, the plates.
+{n}, beach or mountains?|Beach. In the mountains they stare at me.|Let's pack, then! Swimsuits too!
+@rix
+{n}, ¿sol caliente o sol frío hoy?|Rexy tener calor. Rexy sacar lengua. Lengua muy larga.|Uga. Rix sentarse en sombra.
+{n}, ¿tú hacer música? ¡Rix sí! ¡Pum, pum!|Rix tocar tambor. Tambor ser piedra. Rexy cantar mal.|¡Más pum! ¡Más pum!
+{n}, ¿tú tener miedo de algo?|Rix no miedo. Bueno, trueno. Rexy esconderse debajo de Rix.|Rix y Rexy proteger. Uga.
+{n}, ¿cuándo tú nacer?|Rix no saber. Rix cumplir cuando haber carne.|¡Fiesta! ¡Rexy traer hueso con lazo!
+{n}, ¿tú ir lejos algún día?|Rix ir detrás de montaña. Haber otra montaña. Mucha emoción.|Uga. Rexy llevar a los dos. Tú, atrás.
+=
+{n}, hot sun or cold sun today?|Rexy hot. Rexy stick out tongue. Very long tongue.|Ooga. Rix sit in shade.
+{n}, you make music? Rix yes! Boom, boom!|Rix play drum. Drum is rock. Rexy sing bad.|More boom! More boom!
+{n}, you scared of something?|Rix not scared. Well, thunder. Rexy hide under Rix.|Rix and Rexy protect. Ooga.
+{n}, when you born?|Rix not know. Rix have birthday when there is meat.|Party! Rexy bring bone with bow!
+{n}, you go far one day?|Rix go behind mountain. There another mountain. Very exciting.|Ooga. Rexy carry us both. You, in back.
+@osko
+{n}, ¿no le parece que hace un día precioso?|Sopla un poco de viento. Me silba entre las costillas. Es agradable.|¡Qué suerte pasear con este tiempo!
+{n}, ¿le gusta la música?|Mucho. Yo pongo la percusión: castañeteo solo.|¡Magnífico! ¡Casi me desmonto de alegría!
+{n}, ¿puedo preguntarle qué le da miedo?|Los perros. Me miran las piernas con hambre.|Gracias por contármelo. Así asusta la mitad.
+{n}, ¿celebra usted su cumpleaños?|Celebro dos: el de nacer y el de volver.|¡Le regalaré una manzana! ¡O dos!
+{n}, ¿adónde le gustaría viajar?|Al bosque de al lado. Ya lo conozco, pero me encanta.|Si quiere compañía, tengo cuatro patas y tiempo libre.
+=
+{n}, isn't it a beautiful day?|A bit windy. It whistles through my ribs. Rather pleasant.|How lucky to stroll in this weather!
+{n}, do you like music?|Very much. I'm the percussion: I rattle on my own.|Magnificent! I nearly fell apart with joy!
+{n}, may I ask what scares you?|Dogs. They look at my legs hungrily.|Thank you for telling me. Now it's half as scary.
+{n}, do you celebrate your birthday?|I celebrate two: the day I was born and the day I came back.|I'll give you an apple! Or two!
+{n}, where would you like to travel?|The forest next door. I know it already, but I love it.|If you want company, I've got four legs and free time.
+@jess
+{n}, ¿hueles eso? Viene tormenta.|Buen viento. Lástima no tener las velas puestas.|He navegado con cosas peores. Y sin paraguas.
+{n}, ¿te sabes alguna canción pirata?|Me sé doscientas. Ninguna se puede cantar aquí.|Ja. Te contrataría para cubierta.
+{n}, dime la verdad: ¿qué te asusta?|Quedarme en tierra. Lo demás ya lo he visto.|Eso no sale de aquí. Palabra de capitana.
+{n}, ¿tú cumples años? Yo dejé de contar.|Los míos, con ron de mentira y pólvora de verdad.|Te guardaré algo del próximo botín.
+{n}, ¿a qué puerto irías?|A una isla que no sale en los mapas. La borré yo.|Si hay sitio en mi barco, te aviso. No lo habrá.
+=
+{n}, smell that? Storm's coming.|Good wind. Shame my sails aren't up.|I've sailed through worse. Without an umbrella.
+{n}, know any pirate songs?|Two hundred. None I can sing here.|Ha. I'd hire you for the deck.
+{n}, the truth: what scares you?|Being stuck on land. I've seen everything else.|It stays between us. Captain's word.
+{n}, do you have birthdays? I stopped counting.|Mine come with fake rum and real gunpowder.|I'll save you something from the next loot.
+{n}, which port would you sail to?|An island that's on no map. I erased it myself.|If there's room on my ship, I'll tell you. There won't be.
+@artur
+{n}, ¿no hace un día espléndido?|Precioso. El sol me atraviesa, así que ni me quemo.|Un tiempo digno de desfile.
+{n}, ¿sabes bailar un vals?|Me enseñaron. Pisaba a todas las duquesas. Ahora ya no piso a nadie.|Un baile así merece un salón. O una plaza.
+{n}, ¿qué temes tú?|Las fiestas de palacio. Tres horas de discursos.|El valor es ir igual. Me lo enseñó un ciervo.
+{n}, ¿cómo celebras tu cumpleaños?|Sin corona, sin trompetas y con amigos. Me costó conseguirlo.|Que así sea. Y que haya tarta.
+{n}, ¿qué lugar te gustaría visitar?|El mar, pero sin que nadie me dispare.|Iría contigo. Ocupo poco sitio.
+=
+{n}, isn't it a splendid day?|Lovely. The sun goes right through me, so I don't even burn.|Weather worthy of a parade.
+{n}, can you waltz?|I was taught. I stepped on every duchess. Now I can't step on anyone.|A dance like that deserves a ballroom. Or a plaza.
+{n}, what do you fear?|Palace parties. Three hours of speeches.|Courage is going anyway. A deer taught me that.
+{n}, how do you celebrate your birthday?|No crown, no trumpets, just friends. It took me a while to manage.|So be it. And let there be cake.
+{n}, what place would you like to visit?|The sea, but without anyone shooting at me.|I'd come with you. I take up little room.
+@kairo
+{n}, ¿sientes el viento?|Lo siento. Le he pedido perdón y ha seguido soplando.|El cielo cambia. Nosotros también. Más despacio.
+{n}, ¿qué música oyes cuando hay silencio?|Mi estómago. Es un tambor sincero.|Toda música acaba en silencio. Y en aplausos.
+{n}, ¿qué temes?|Los mosquitos. Interrumpen cualquier meditación.|Míralo de frente y respira. Si pica, ráscate.
+{n}, ¿cuántos inviernos cumples?|Los años no se cumplen. Las tartas, sí.|Mi regalo será el silencio. No ocupa sitio.
+{n}, ¿hacia dónde va tu camino?|A la cima. Luego hay que bajar. Eso no lo cuentan.|Todo viaje empieza levantándose del cojín.
+=
+{n}, do you feel the wind?|I do. I apologized to it and it kept blowing.|The sky changes. So do we. More slowly.
+{n}, what music do you hear in silence?|My stomach. It is an honest drum.|All music ends in silence. And applause.
+{n}, what do you fear?|Mosquitoes. They ruin any meditation.|Face it and breathe. If it itches, scratch.
+{n}, how many winters have you seen?|Years do not matter. Cakes do.|My gift will be silence. It takes no space.
+{n}, where does your path lead?|To the summit. Then you must come down. Nobody mentions that.|Every journey begins by getting off the cushion.
+@bushi
+{n}, ¿crees que lloverá?|Si llueve, el bigote se me riza. Es mi único punto débil.|Un guerrero no teme al tiempo. Pero lleva paraguas.
+{n}, ¿tocas algún instrumento?|La flauta de bambú. El vecino se mudó.|El arte también es un combate.
+{n}, ¿qué hace temblar tu espada?|Las tijeras de barbero. No hablemos más.|Reconocerlo es de valientes.
+{n}, ¿con qué honores celebras tu cumpleaños?|Con té, una reverencia y un pastel cortado de un solo tajo.|Acepta mi reverencia por adelantado.
+{n}, ¿a qué tierras viajarías?|A mi aldea en primavera. Los cerezos no se podan solos.|Que el camino sea corto y la posada, limpia.
+=
+{n}, do you think it will rain?|When it rains, my mustache curls. My only weakness.|A warrior does not fear the weather. But he brings an umbrella.
+{n}, do you play an instrument?|The bamboo flute. My neighbor moved out.|Art is also a battle.
+{n}, what makes your sword tremble?|A barber's scissors. Let us speak no more of it.|It takes courage to admit it.
+{n}, with what honors do you celebrate your birthday?|Tea, a bow, and a cake cut in a single slash.|Accept my bow in advance.
+{n}, to which lands would you travel?|My village in spring. Those cherry trees won't trim themselves.|May the road be short and the inn, clean.
+@nelu
+{n}, ¿no te apetece que llueva un poquito?|Con sol, me abro. Con lluvia, crezco. Todo me viene bien.|Las plantas te lo agradecen. Y yo.
+{n}, ¿bailas alguna vez?|Como un junco. Me muevo mucho sin moverme del sitio.|Qué delicadeza. Se me ha caído otro pétalo.
+{n}, ¿hay algo que te asuste?|Los caracoles. Muy lentos, muy hambrientos.|Te plantaré algo que dé calma.
+{n}, ¿qué flor te regalo por tu cumpleaños?|Una con raíces, que dure. Y agua, que no se olvide.|Lo anoto en una hoja. En una mía.
+{n}, ¿a qué jardín viajarías?|A un lago que no haya visto nadie. Se lo contaría a los nenúfares.|Manda una postal. Con semillas.
+=
+{n}, wouldn't a little rain be nice?|In the sun I open. In the rain I grow. It all suits me.|The plants thank you. So do I.
+{n}, do you ever dance?|Like a reed. I move a lot without leaving the spot.|So delicate. I just dropped another petal.
+{n}, is there anything that frightens you?|Snails. Very slow, very hungry.|I'll plant you something calming.
+{n}, which flower shall I give you for your birthday?|One with roots, so it lasts. And water, don't forget.|I'll write it on a leaf. One of mine.
+{n}, which garden would you travel to?|A lake nobody has seen. I'd tell the water lilies.|Send a postcard. With seeds.
+@paira
+{n}, ¿tú tienes frío? Yo nunca.|Se está genial. En mi casa hoy es día de lluvia de ceniza.|¡Día perfecto para jugar fuera!
+{n}, ¿qué música escuchas?|Algo con mucha batería. Golpear cosas es lo mío.|¡Ponla alta la próxima vez!
+{n}, ¿qué te da miedo a ti?|Pasarme de fuerza. Por eso practico lo de parar.|Pues ya lo sabemos dos. Así pesa menos.
+{n}, ¿qué hacemos el día de tu cumple?|Partido, pizza y ninguna corona.|¡Hecho! Yo enciendo las velas. Desde lejos.
+{n}, ¿adónde te escaparías?|Ya me escapé una vez. Ahora viajo con billete de vuelta.|¡Me apunto! Tengo la mochila hecha.
+=
+{n}, are you cold? I never am.|It's great out. Back home it's ash rain today.|Perfect day to play outside!
+{n}, what music do you listen to?|Anything with loud drums. Hitting things is my thing.|Turn it up next time!
+{n}, what scares you?|Using too much force. That's why I practice stopping.|Now two of us know. That makes it lighter.
+{n}, what are we doing for your birthday?|A game, pizza and no crowns.|Deal! I'll light the candles. From a distance.
+{n}, where would you run away to?|I already ran away once. Now I buy a return ticket.|I'm in! My bag's packed.
+@ayew
+{n}, qué buen día para jugar fuera, ¿no?|Sin viento, el balón va donde le digo. Hoy es de esos días.|¡Pues aprovechémoslo!
+{n}, ¿qué canción te anima?|La que ponen antes de salir a la pista. Se me acelera todo.|Qué buena. La pongo en el calentamiento.
+{n}, ¿a ti qué te da miedo?|El silencio cuando fallas. Pero siempre hay alguien que aplaude.|Gracias por decírmelo. Estoy contigo.
+{n}, ¿qué te hace ilusión por tu cumple?|Que vengan todos. Lo del regalo me da igual.|Allí estaré. Y llevo globos, que se rematan bien.
+{n}, ¿a qué sitio te gustaría ir?|A una playa con red. Y con gente que quiera jugar.|Un día vamos en equipo.
+=
+{n}, great day to play outside, right?|With no wind, the ball goes where I tell it. It's one of those days.|Let's make the most of it!
+{n}, what song cheers you up?|The one they play before we walk on court. My heart races.|Nice one. It's going in my warm-up.
+{n}, what scares you?|The silence when you miss. But someone always claps.|Thanks for telling me. I'm with you.
+{n}, what would you love for your birthday?|Everyone coming. I don't mind about the gift.|I'll be there. With balloons, they're great to spike.
+{n}, where would you like to go?|A beach with a net. And people who want to play.|We'll go as a team one day.
+@istian
+{n}, temperatura: 22 grados. ¿Es «buen tiempo»?|Sí. Con lluvia me oxido un 0,3 %. Con sol, brillo.|Guardado: «hace bueno».
+{n}, ¿por qué los cuerpos se mueven con la música?|No lo sé. Ayer mi pie se movió solo. No era una avería.|Voy a probar. Bip. Bip. Me gusta.
+{n}, ¿qué te asusta?|La batería al 1 %. Y que alguien se quede solo.|Entendido. Te haré compañía. Es mi mejor función.
+{n}, ¿qué día te fabricaron?|Celebro el día en que me encontraron. Es mejor fecha.|Programando «cumpleaños feliz». Con tu nombre.
+{n}, ¿a qué coordenadas irías de vacaciones?|A cualquiera con canasta. He contado 9.341.|Ruta calculada. Falta comprar bocadillos.
+=
+{n}, temperature: 22 degrees. Is this "nice weather"?|Yes. In the rain I rust 0.3%. In the sun I shine.|Saved: "lovely day".
+{n}, why do bodies move with music?|I do not know. Yesterday my foot moved by itself. It was not a fault.|I will try it. Beep. Beep. I like it.
+{n}, what scares you?|Battery at 1%. And someone being left alone.|Understood. I will keep you company. It is my best function.
+{n}, on what day were you built?|I celebrate the day I was found. It is a better date.|Programming "happy birthday". With your name.
+{n}, which coordinates for your holidays?|Any with a hoop. I have counted 9,341.|Route calculated. We still need sandwiches.
+@rogue
+{n}, ¿te molesta este viento?|A mí el viento no me mueve. Lo ha intentado.|Ponte detrás de mí y no te enteras.
+{n}, ¿tú cantas?|Una vez. Se rompió un cristal. No era por lo agudo.|Bien. Yo doy palmas. Con cuidado.
+{n}, ¿qué te da miedo?|No llegar a tiempo. Por eso siempre llego antes.|Lo que sea, primero tendrá que pasar por mí.
+{n}, ¿qué se te regala a ti por tu cumpleaños?|Un ladrillo. Me dura una tarde.|Apuntado. Te doy un abrazo flojito.
+{n}, ¿harías un viaje largo?|A pie. Con mochila de piedras. Si no, no cuenta.|Buen plan. Yo llevo las maletas. Todas.
+=
+{n}, does this wind bother you?|Wind doesn't move me. It has tried.|Stand behind me and you won't notice.
+{n}, do you sing?|Once. A window broke. Not because of the high note.|Good. I'll clap. Carefully.
+{n}, what scares you?|Not getting there in time. That's why I'm always early.|Whatever it is, it'll have to get past me first.
+{n}, what do people give you for your birthday?|A brick. It lasts me an afternoon.|Noted. Here's a gentle hug.
+{n}, would you go on a long trip?|On foot. With a backpack full of stones. Otherwise it doesn't count.|Good plan. I'll carry the bags. All of them.
+@pomona
+{n}, ¿te da bien el sol?|De maravilla. El mármol se calienta y parezco casi viva.|Tiempo de fruta madura. Mi favorito.
+{n}, ¿escuchas cantar a los pájaros?|Se posan en mi hombro. Me sé el repertorio entero.|Qué oído tan fino. Te doy un aplauso de piedra.
+{n}, ¿qué te quita el sueño?|Los gusanos. Dentro de una manzana, son traición.|Deja, que te presto mi escudo un rato.
+{n}, ¿qué te pongo en la cesta de cumpleaños?|Manzanas rojas, manzanas verdes y un pañito para el polvo.|Hecho. Llevará una nota y un lacito.
+{n}, ¿adónde irías de viaje?|A Grecia. Tengo allí primas en un museo.|Lleva fruta para el camino. Hazme caso.
+=
+{n}, is the sun treating you well?|Wonderfully. The marble warms up and I look almost alive.|Ripe fruit weather. My favorite.
+{n}, can you hear the birds singing?|They land on my shoulder. I know their whole repertoire.|Such a fine ear. A stone round of applause for you.
+{n}, what keeps you awake?|Worms. Inside an apple, that's betrayal.|Here, borrow my shield for a while.
+{n}, what shall I put in your birthday basket?|Red apples, green apples and a little cloth for the dust.|Done. It'll have a note and a bow.
+{n}, where would you travel?|Greece. I have cousins there, in a museum.|Take fruit for the road. Trust me.
+@cromwan
+{n}, he ordenado que hoy haga sol. ¿De nada?|La lluvia me lava. Es el baño real.|El cielo obedece. A veces tarda.
+{n}, ¿tocarías la trompeta cuando yo entre?|Mi himno dura una hora. Es solo el principio.|Quedas en la banda real. No se cobra.
+{n}, confiesa ante tu rey: ¿qué temes?|El cincel. Un día de más y pierdo la nariz.|Tu secreto queda bajo losa.
+{n}, ¿qué ofrenda te gustaría por tu cumpleaños?|Un pedestal nuevo. Más alto que el de los demás.|Se te concede. Lo pagas tú.
+{n}, ¿qué reino visitarías?|Todos. Yo no visito: me instalan.|Llévate mi bandera. Pesa cuarenta kilos.
+=
+{n}, I ordered sunshine for today. You're welcome?|Rain washes me. It's the royal bath.|The sky obeys. Sometimes it's slow.
+{n}, would you play the trumpet when I enter?|My anthem lasts an hour. That's only the beginning.|You're in the royal band. It's unpaid.
+{n}, confess to your king: what do you fear?|The chisel. One day too many and there goes my nose.|Your secret is safe under a slab.
+{n}, what offering would you like for your birthday?|A new pedestal. Taller than everyone else's.|Granted. You're paying.
+{n}, which kingdom would you visit?|All of them. I don't visit: I get installed.|Take my flag. It weighs forty kilos.
+@gloop
+{n}, ¿por qué el cielo gotea a veces?|En mi planeta llueve hacia arriba. Los paraguas van en los pies.|Clima aceptado. Sin quejas al universo.
+{n}, ¿para qué sirve bailar?|He analizado un baile. Es caerse, pero corrigiendo.|Fascinante. Lo intentaré en gravedad cero.
+{n}, ¿qué te produce la alarma llamada «miedo»?|Los estornudos. No sé de dónde salen ni adónde van.|Lo clasifico como «normal». Aquí todos lo tienen.
+{n}, ¿celebran aquí que uno envejece?|He cumplido 612. Aparento 590.|Te traeré una roca de otro planeta. Muerde un poco.
+{n}, ¿has salido alguna vez de este planeta?|Vine de vacaciones. Sigo sin encontrar la nave.|Reservo dos asientos. Uno es para una vaca.
+=
+{n}, why does the sky leak sometimes?|On my planet it rains upwards. Umbrellas go on your feet.|Climate accepted. No complaints to the universe.
+{n}, what is dancing for?|I analyzed a dance. It is falling, but correcting it.|Fascinating. I will try it in zero gravity.
+{n}, what triggers the alarm called "fear"?|Sneezes. I do not know where they come from or where they go.|Filed as "normal". Everyone here has it.
+{n}, do people here celebrate getting older?|I have turned 612. I look 590.|I will bring you a rock from another planet. It bites a little.
+{n}, have you ever left this planet?|I came on vacation. I still cannot find the ship.|I am booking two seats. One is for a cow.
+@sise
+{n}, ¿sol o sombra?|Mitad y mitad. La serpiente al sol y el pájaro a la rama.|A mis dos mitades les parece bien. Hoy es fiesta.
+{n}, ¿cantas o bailas?|El pájaro canta y la serpiente baila. Yo solo cobro la entrada.|¡Bravo! Aplaudo con un ala.
+{n}, ¿qué te da miedo?|A la serpiente, las águilas. Al pájaro, las serpientes. Imagínate los lunes.|Normal. A mí me pasa el doble.
+{n}, ¿cuántas tartas quieres por tu cumple?|Dos. No pienso discutir conmigo otra vez.|Te haré un regalo por cada mitad.
+{n}, ¿viajar por tierra o por aire?|Por aire a la ida. Arrastrándome a la vuelta, del cansancio.|Yo llevo el ala y tú las maletas.
+=
+{n}, sun or shade?|Half and half. Snake in the sun, bird on the branch.|Both my halves agree. That calls for a party.
+{n}, do you sing or dance?|The bird sings and the snake dances. I just sell the tickets.|Bravo! I'm clapping with one wing.
+{n}, what scares you?|The snake: eagles. The bird: snakes. Picture my Mondays.|Normal. I get it twice as much.
+{n}, how many cakes for your birthday?|Two. I'm not arguing with myself again.|I'll get you a gift for each half.
+{n}, travel by land or by air?|Air on the way there. Crawling on the way back, from tiredness.|I'll bring the wing, you bring the bags.
+@eiv
+{n}, ¿este tiempo es natural o un arma?|El sol recarga la nave. Se lo he agradecido por escrito.|Informe: cielo despejado. Bueno para invadir.
+{n}, ¿qué himno tiene tu planeta?|El nuestro lleva láseres. El público acaba en el suelo.|Pegadizo. Lo pondremos en el desfile.
+{n}, ¿qué temen los tuyos?|Las palomas. Aterrizan sin pedir permiso.|Información secreta. La olvidaré en cuanto la envíe.
+{n}, ¿qué regalo pedirías en tu día?|Un planeta pequeño. Con jardín.|Solicitud enviada a la base. Tardan un siglo.
+{n}, ¿qué planeta recomiendas para descansar?|Este. Por eso lo quiero invadir.|Subid a la nave. Ventanilla para mí.
+=
+{n}, is this weather natural or a weapon?|The sun recharges the ship. I thanked it in writing.|Report: clear skies. Good for invading.
+{n}, what's your planet's anthem?|Ours has lasers. The audience ends up on the floor.|Catchy. We'll play it at the parade.
+{n}, what do your people fear?|Pigeons. They land without permission.|Classified information. I'll forget it once I've sent it.
+{n}, what gift would you ask for on your day?|A small planet. With a garden.|Request sent to base. They take a century.
+{n}, which planet do you recommend for a rest?|This one. That's why I want to invade it.|All aboard the ship. Window seat for me.
+@sevora
+{n}, qué sol más rico, ¿verdad?|Me lo estoy comiendo ahora mismo. Le falta sal.|Un día así alimenta. Casi no tengo hambre. Casi.
+{n}, ¿te gusta la música? Dicen que a las plantas nos sienta bien.|Me pusieron violín y crecí tres hojas. Luego mordí el violín.|Sigue, sigue. Me están saliendo brotes.
+{n}, ¿qué te da miedo? A mí, las tijeras de podar.|Las vacas. Vienen, miran y mastican.|Si se acerca, le doy un bocado. Gratis.
+{n}, ¿te traigo algo por tu cumpleaños?|Una maceta más grande. O un cartero. Una maceta, una maceta.|Prometo no comérmelo por el camino.
+{n}, ¿viajas mucho? Yo tengo raíces.|En maceta y con ventanilla. Es la única manera.|Tráeme tierra de allí. De la buena.
+=
+{n}, such tasty sunshine, right?|I'm eating it right now. Needs salt.|A day like this is filling. I'm hardly hungry. Hardly.
+{n}, do you like music? They say it's good for us plants.|They played me violin and I grew three leaves. Then I bit the violin.|Keep going. I'm sprouting.
+{n}, what scares you? Pruning shears, for me.|Cows. They come, they stare and they chew.|If it comes near, I'll bite it. For free.
+{n}, shall I bring you something for your birthday?|A bigger pot. Or a postman. A pot, a pot.|I promise not to eat it on the way.
+{n}, do you travel much? I've got roots.|In a pot, by the window. It's the only way.|Bring me some soil from there. The good kind.
+@bolab
+{n}, ¿tú calor? ¡Bolab siempre calor!|Lluvia hacer pssss en Bolab. Bolab ser nube.|¡Día bueno! ¡Bolab rodar!
+{n}, ¿tú bailar? ¡Bolab bailar!|Bolab saltar. Suelo hacer agujero. Fin de baile.|¡Otra vez! ¡Pum! ¡Pum!
+{n}, ¿tú miedo de qué?|Cubo de agua. Bolab no hablar de cubo.|Bolab dar calorcito. Miedo derretir.
+{n}, ¿haber cumpleaños? ¿Haber tarta?|Bolab soplar vela. Vela arder más.|¡Bolab llevar piedra con lazo! ¡Lazo quemarse!
+{n}, ¿tú ir a volcán de vacaciones?|Bolab ir a ver a mamá volcán. Mamá volcán eructar de alegría.|¡Bolab ir! ¡Bolab llevar toalla! Toalla quemarse.
+=
+{n}, you hot? Bolab always hot!|Rain go psssh on Bolab. Bolab become cloud.|Good day! Bolab roll!
+{n}, you dance? Bolab dance!|Bolab jump. Floor get hole. End of dance.|Again! Boom! Boom!
+{n}, what you scared of?|Bucket of water. Bolab not talk about bucket.|Bolab give warm. Fear melt.
+{n}, there birthday? There cake?|Bolab blow candle. Candle burn more.|Bolab bring rock with bow! Bow burn!
+{n}, you go volcano for holiday?|Bolab visit mommy volcano. Mommy volcano burp with joy.|Bolab go! Bolab bring towel! Towel burn.
+@mauna
+{n}, qué solecito, ¿eh, colega?|De lujo. Yo ya vengo caliente de casa.|Nada, nada, a disfrutarlo sin prisa.
+{n}, ¿nos marcamos un hula?|Muevo la falda y la montaña detrás. Cuidado con los temblores.|¡Ese ritmo, ese ritmo! ¡Me sale humo!
+{n}, ¿te asusta algo, colega?|Las prisas. Y que se me apague la cabeza.|Suéltalo, colega. Que se lo lleve la marea.
+{n}, ¿fiesta en la playa por tu cumple?|Con coco, collar de flores y las velas ya encendidas. Soy yo.|¡Aloha, fiesta! Yo pongo la barbacoa.
+{n}, ¿conoces mi isla?|De isla en isla, sin zapatos y sin reloj.|Te guardo una hamaca. A la sombra, que yo caliento.
+=
+{n}, lovely sunshine, eh, pal?|Bliss. I leave home already warm.|No rush, just enjoy it.
+{n}, shall we do the hula?|I sway my skirt and the mountain follows. Mind the tremors.|That rhythm, that rhythm! I'm steaming!
+{n}, anything scare you, pal?|Being in a hurry. And my head going out.|Let it go, pal. The tide will take it.
+{n}, beach party for your birthday?|Coconut, flower necklace and candles already lit. That's me.|Aloha, party! I'll do the barbecue.
+{n}, have you been to my island?|Island to island, no shoes and no watch.|I'll save you a hammock. In the shade, I run hot.
+@clomny
+{n}! ¿A que hoy el cielo está de fiesta?|¡Si llueve, bailo! ¡Si no llueve, bailo también!|¡YUJUUU! ¡Qué día más día!
+{n}! ¡Baila conmigo! ¡Un, dos, tres!|¡Cha, cha, chá! ¡Con una hacha en cada mano!|¡Mi público favorito! ¡Y mi baile favorito!
+{n}, ¿te da miedo algo? ¡Prometo no reírme! ¡Mucho!|¡Las tartas que son de mentira! ¡Qué crueldad!|¡Le ponemos una nariz roja y ya no da miedo!
+{n}! ¡¿Cuándo es tu cumple?! ¡Dímelo, dímelo!|¡Hoy! ¡Bueno, no! ¡Pero lo celebro casi todos los días!|¡SORPRESA! ¡Uy, me he adelantado!
+{n}, ¿te vienes de gira conmigo?|¡En una caravana de colores! ¡Con catorce maletas de martillos!|¡Pido ventanilla! ¡Y pido techo!
+=
+{n}! Isn't the sky in a party mood today?|If it rains, I dance! If it doesn't, I dance too!|WOOHOOO! What a day of a day!
+{n}! Dance with me! One, two, three!|Cha, cha, cha! With an axe in each hand!|My favorite audience! And my favorite dance!
+{n}, does anything scare you? I promise not to laugh! Much!|Cakes that turn out to be fake! So cruel!|We'll put a red nose on it and it won't be scary!
+{n}! When's your birthday?! Tell me, tell me!|Today! Well, no! But I celebrate it almost every day!|SURPRISE! Oops, too early!
+{n}, will you come on tour with me?|In a rainbow caravan! With fourteen suitcases of hammers!|I call the window! And the roof!
+@barwinn
+{n}, ¿crees que lloverá sobre la función?|Con lluvia, la carpa gotea. Lo anunciamos como «número acuático».|¡Haga el tiempo que haga, hay función!
+{n}, ¿qué música pondrías al entrar en la pista?|Trompetas y bombo. Y un tigre que lleve el compás, más o menos.|¡Maestro, súbale el volumen!
+{n}, entre artistas: ¿qué te da miedo?|Una grada vacía. Y mi abuela enfadada. Sobre todo, mi abuela.|El miedo, como los tigres: se le mira y se sienta.
+{n}, ¿te organizo un cumpleaños de circo?|Con redoble, confeti y las croquetas de la abuela.|¡Señoras y señores: la tarta!
+{n}, ¿adónde llevarías tú mi circo?|A todos los pueblos con sitio para aparcar elefantes. No tenemos, pero por si acaso.|¡Recogemos la carpa y nos vamos!
+=
+{n}, do you think it'll rain on the show?|When it rains, the tent leaks. We bill it as a "water act".|Rain or shine, the show goes on!
+{n}, what music would you play entering the ring?|Trumpets and a bass drum. And a tiger keeping time, more or less.|Maestro, turn it up!
+{n}, between artists: what scares you?|An empty stand. And my grandma angry. Mostly my grandma.|Fear is like tigers: stare at it and it sits.
+{n}, shall I throw you a circus birthday?|With a drumroll, confetti and grandma's croquettes.|Ladies and gentlemen: the cake!
+{n}, where would you take my circus?|Every town with parking for elephants. We have none, but just in case.|Pack up the tent, we're off!
+@dirk
+{n}, hace viento, ¿no?|Un poco a la izquierda. Lo tengo en cuenta. Siempre.|Bueno. Mejor que una tormenta de sillas.
+{n}, ¿tú bailas? Yo no.|Muevo un pie. Es lo más salvaje que hago.|No se lo cuentes a Clomny o nos apunta a algo.
+{n}, ¿qué te da miedo?|Ganar. Antes, cuando ganaba, volaban cosas.|Vale. No diré nada. Sé guardar silencio.
+{n}, ¿celebras tu cumpleaños?|Con poca gente y una tarta sin sorpresas. Pido eso cada año.|Te llevaré algo. Pequeño. Afilado, no.
+{n}, ¿te irías lejos?|Ya vine de lejos. Aquí estoy bien.|Si te vas, avisa. Me fijaría.
+=
+{n}, windy, isn't it?|A bit to the left. I factor it in. Always.|Well. Better than a storm of chairs.
+{n}, do you dance? I don't.|I move one foot. That's as wild as I get.|Don't tell Clomny or she'll sign us up for something.
+{n}, what scares you?|Winning. When I used to win, things started flying.|Okay. I won't say a word. I'm good at that.
+{n}, do you celebrate your birthday?|Few people and a cake with no surprises. I ask for that every year.|I'll bring you something. Small. Not sharp.
+{n}, would you go far away?|I came from far away. I'm fine here.|If you leave, tell me. I'd notice.
+@jaspe
+{n}, ¿tú ver sol? ¡Sol grande!|Jaspe brillar con sol. Hacer lucecitas moradas.|¡Bonito! Jaspe guardar día en cabeza.
+{n}, ¿tú tener canción?|Jaspe hacer «tin» con cristal. Una nota. Bonita.|¡Otra vez! Jaspe escuchar sin moverse.
+{n}, ¿tú tener miedo a oscuro?|Picos. Los de picar. Jaspe no gustar picos.|Jaspe dar lucecita. Ya no oscuro.
+{n}, ¿qué querer por cumpleaños?|Piedrecita. Redonda. Jaspe cuidar siempre.|Jaspe regalar cristal. Crecer otro.
+{n}, ¿tú salir de casa lejos?|Jaspe salir de cueva. Eso ya ser muy lejos. Muy bonito.|Jaspe ir despacio. Tú esperar a Jaspe.
+=
+{n}, you see sun? Big sun!|Jaspe shine in sun. Make little purple lights.|Pretty! Jaspe keep day in head.
+{n}, you have song?|Jaspe go "ting" with crystal. One note. Pretty.|Again! Jaspe listen without moving.
+{n}, you scared of dark?|Pickaxes. For digging. Jaspe not like pickaxes.|Jaspe give little light. No more dark.
+{n}, what you want for birthday?|Little stone. Round. Jaspe take care forever.|Jaspe give crystal. Another one grow.
+{n}, you go far from home?|Jaspe leave cave. That already very far. Very pretty.|Jaspe go slow. You wait for Jaspe.
+@barny
+{n}, ¿a que se está mejor con nubes?|Con sol, Eco se mete en mi capucha. Ronca.|Eco dice que buen día para explorar.
+{n}, ¿cómo cantas tú?|Fuerte. En la ducha contesta medio barrio.|¡Qué bien suena! ¡Suena… suena… suena!
+{n}, ¿te da miedo la oscuridad?|A mí no. Lo que me da cosa es la gente que se ríe por lo bajo. Lo oigo todo.|Te entiendo. Y mira, con amigos se pasa.
+{n}, ¿qué te pido por tu cumple?|Una linterna, un libro de bichos y fruta para Eco.|¡Eco lo envuelve! Bueno, lo muerde.
+{n}, ¿te vienes de expedición?|A una selva con ranas que nadie haya visto. Llevo tres cuadernos.|¡Mochila, linterna y Eco! ¡Listo!
+=
+{n}, clouds are nicer, aren't they?|When it's sunny, Echo gets in my hood. He snores.|Echo says it's a good day to explore.
+{n}, how do you sing?|Loud. In the shower half the street answers.|That sounds great! Great… great… great!
+{n}, are you afraid of the dark?|Not me. What bothers me is people snickering. I hear everything.|I get it. And look, friends make it better.
+{n}, what shall I get you for your birthday?|A torch, a bug book and fruit for Echo.|Echo will wrap it! Well, bite it.
+{n}, coming on an expedition?|To a jungle with frogs nobody has seen. I've got three notebooks.|Backpack, torch and Echo! Ready!
+@batisko
+{n}, ¿tú también notas la humedad? ¡Qué gusto!|Mis bigotes dicen que lloverá a las seis. Fallan mucho.|Lo compararé con mis notas de los últimos nueve años.
+{n}, ¿qué se canta ahora? Llevo años sin novedades.|En la cueva solo oía gotas. Tenían un estribillo buenísimo.|¡Sorprendente! ¡Y se baila de pie!
+{n}, ¿qué te asusta? Pregunto por ciencia.|Que me hablen tres personas a la vez. Es demasiado seguido.|Un miedo muy bien descrito. Diez de diez.
+{n}, ¿en qué fecha naciste? Yo perdí el calendario.|He calculado que he cumplido entre cuarenta y setenta.|Te regalaré una piedra con historia. Es larga.
+{n}, ¿qué lugar querrías estudiar?|Una cueva distinta. Dicen que hay varias.|¡Prepararé el mapa! Eco se come las esquinas, ojo.
+=
+{n}, feel the humidity too? Delightful!|My whiskers say rain at six. They're often wrong.|I'll compare it with my notes from the last nine years.
+{n}, what do people sing now? I'm years behind.|In the cave I only heard drips. They had a great chorus.|Astonishing! And you dance standing up!
+{n}, what scares you? I ask for science.|Three people talking to me at once. It's too much in a row.|A very well-described fear. Ten out of ten.
+{n}, what date were you born? I lost my calendar.|I've worked out I've turned somewhere between forty and seventy.|I'll give you a stone with a story. It's a long one.
+{n}, what place would you like to study?|A different cave. I hear there are several.|I'll prepare the map! Echo eats the corners, mind you.
+@orion
+{n}, ¿ese cielo lo has pintado tú?|De noche mejora. Le pongo estrellas.|Bonito. Lo soñaré con otro color.
+{n}, ¿a qué suena tu sueño favorito?|A una nana muy lenta. Siempre me duermo antes del final.|Lo oí una vez. O lo soñé. Da igual.
+{n}, ¿qué pesadilla te visita?|El despertador. No tiene piedad.|Esta noche paso por tu sueño y la echo.
+{n}, ¿qué deseo pides al soplar las velas?|Cinco minutos más. De dormir.|Se cumplirá. Tarde, mientras no miras.
+{n}, ¿adónde vas cuando sueñas?|A la luna. Tengo allí una almohada.|Nos vemos a mitad de camino. Trae manta.
+=
+{n}, did you paint that sky?|It improves at night. I add the stars.|Pretty. I'll dream it in another color.
+{n}, what does your favorite dream sound like?|A very slow lullaby. I always fall asleep before the end.|I heard it once. Or dreamed it. Same thing.
+{n}, what nightmare visits you?|The alarm clock. It has no mercy.|I'll drop by your dream tonight and kick it out.
+{n}, what do you wish for on your candles?|Five more minutes. Of sleep.|It will come true. Late, while you're not looking.
+{n}, where do you go when you dream?|The moon. I keep a pillow there.|Let's meet halfway. Bring a blanket.
+@umbra
+{n}, demasiado sol, ¿no crees?|Cuanto más sol, más larga soy. No está mal.|…Me voy a la sombra. A la mía.
+{n}, ¿tú haces ruido al bailar? Yo no.|Bailo en la pared. De lado quedo muy bien.|Precioso. He copiado cada paso.
+{n}, ¿qué te asusta? Me interesa por trabajo.|Una luz desde todas partes. Ahí no quepo.|Gracias. No lo usaré. Hoy.
+{n}, ¿notaste que fui a tu cumpleaños?|Celebro el día más corto del año. O sea, la noche más larga.|Dejaré un regalo en un rincón. Ya lo encontrarás.
+{n}, ¿adónde vas? Total, te sigo.|A donde haya un eclipse. Son mis vacaciones.|Ve tranquilamente. Yo ya estoy allí.
+=
+{n}, too much sun, don't you think?|The more sun, the longer I get. Not bad.|…I'm off to the shade. My own.
+{n}, do you make noise when you dance? I don't.|I dance on the wall. I look great sideways.|Beautiful. I copied every step.
+{n}, what scares you? Professional interest.|Light from every side. I don't fit there.|Thank you. I won't use it. Today.
+{n}, did you notice I came to your birthday?|I celebrate the shortest day. That is, the longest night.|I'll leave a gift in a corner. You'll find it.
+{n}, where are you going? I'll follow anyway.|Wherever there's an eclipse. That's my holiday.|Take your time. I'm already there.
+@glop
+{n}, ¿el sol se puede comer?|Las nubes las he probado. Aire frío. Un timo.|Este tiempo me abre el apetito. Todos me lo abren.
+{n}, ¿ese sonido es música o es mi tripa?|Mi barriga toca el contrabajo. Concierto cada diez minutos.|Buen ritmo. Ritmo de masticar.
+{n}, ¿qué te da miedo?|Una nevera vacía. Con la luz encendida. Brrr.|Cómetelo. Funciona con casi todo.
+{n}, ¿habrá tarta en tu cumpleaños? ¿Cuánta?|Una tarta de tres pisos. Para mí. A los demás, las velas.|Voy. No sé quién eres, pero voy.
+{n}, ¿a qué país se va a comer mejor?|A todos. Un plato en cada uno. Vuelta al mundo en ochenta cenas.|Llevo tenedor. Lo demás se encuentra allí.
+=
+{n}, can you eat the sun?|I've tried the clouds. Cold air. A rip-off.|This weather makes me hungry. They all do.
+{n}, is that sound music or my tummy?|My belly plays double bass. A concert every ten minutes.|Good rhythm. Chewing rhythm.
+{n}, what scares you?|An empty fridge. With the light on. Brrr.|Eat it. Works with almost everything.
+{n}, will there be cake at your birthday? How much?|A three-tier cake. For me. Everyone else gets the candles.|I'm coming. No matter whose it is, I'm coming.
+{n}, which country has the best food?|All of them. One dish in each. Around the world in eighty dinners.|I'll bring a fork. The rest we'll find there.
+@peipo
+{n}, ¡qué luz! ¿Me ves más guapo de lo normal?|Con este calor se me baja el merengue. Es una tragedia.|El sol sale para que se me vea. Es así.
+{n}, ¿bailas tan bien como yo cocino?|Giro sobre un pie con una bandeja en alto. ¡Ovación!|Nada mal. Yo lo haría con más nariz.
+{n}, ¿qué te asusta? A mí, nada. Casi nada.|Una mala crítica. Solo tengo una. La he enmarcado al revés.|Que quede entre nosotros. Yo también tiemblo a veces.
+{n}, ¿quién hace tu tarta de cumpleaños? Yo, ¿verdad?|Me la hago yo. Con una estatua mía encima. De azúcar.|¡Será la mejor tarta de tu vida! Aléjate al encender las velas.
+{n}, ¿a qué restaurante del mundo irías?|A los famosos. A decirles en qué fallan. Con educación. Ahora ya, con educación.|¡Bien! Firmaré servilletas en el camino.
+=
+{n}, what light! Do I look more handsome than usual?|This heat melts my meringue. A tragedy.|The sun comes out so people can see me. That's how it is.
+{n}, do you dance as well as I cook?|I spin on one foot with a tray held high. Ovation!|Not bad. I'd do it with more nose.
+{n}, what scares you? Nothing scares me. Almost nothing.|A bad review. I only have one. I framed it backwards.|Between us, I tremble sometimes too.
+{n}, who makes your birthday cake? Me, right?|I make my own. With a statue of me on top. In sugar.|It'll be the best cake of your life! Step back when lighting the candles.
+{n}, which restaurant in the world would you visit?|The famous ones. To tell them their mistakes. Politely. I'm polite now.|Good! I'll sign napkins on the way.
+@feiron
+{n}, con este tiempo apetece caldito, ¿no?|Si refresca, enciendo los fogones y me quedo tan a gusto.|Haga lo que haga, yo tengo algo al fuego.
+{n}, ¿tú tarareas mientras trabajas?|Toco las cacerolas. Ocho patas, ocho baquetas.|¡Con eso se friega el doble de rápido!
+{n}, ¿qué te da miedo?|Que alguien se vaya sin cenar. No lo puedo soportar.|Ven, siéntate. Con un plato delante, todo asusta menos.
+{n}, ¿de qué te hago la tarta de cumpleaños?|De lo que haya. Lo bueno es cocinar con la mesa llena.|Pues la dejo hecha. Tú trae a la gente.
+{n}, ¿qué mercado del mundo visitarías?|El de las especias. Con ocho cestas. Una por pata.|Traerás hambre, así que te espero con la mesa puesta.
+=
+{n}, broth weather, isn't it?|If it gets chilly, I light the stoves and I'm happy.|Whatever the weather, I've got something on the fire.
+{n}, do you hum while you work?|I play the pans. Eight legs, eight drumsticks.|You could wash up twice as fast to that!
+{n}, what scares you?|Someone leaving without dinner. I can't bear it.|Come, sit down. Everything's less scary with a plate in front of you.
+{n}, what flavor for your birthday cake?|Whatever's there. The best part is cooking for a full table.|I'll have it ready. You bring the people.
+{n}, which market in the world would you visit?|The spice one. With eight baskets. One per leg.|You'll come back hungry, so I'll have the table set.
+@willson
+{n}, ¿le molesta el sol? ¿Le traigo una sombrilla?|Si llueve, me ablando. Literalmente. Soy de galleta.|Ay, menos mal. Digo, qué tiempo tan correcto.
+{n}, ¿le pongo un poco de música?|Bailo con la bandeja. Tres saltitos. El cuarto es peligroso.|Ay, qué bonito. Me tiemblan hasta los botones.
+{n}, ¿le puedo contar un miedo? ¿Y usted a mí?|Las palomas. Miran mis migas. Las cuentan.|Ay, pobrecito. Le traigo una servilleta.
+{n}, ¿a cuántas mesas le celebro el cumpleaños?|El mío fue un martes. Me felicitó una clienta. Lloré en una taza.|Todo listo. Las velas, derechas. Lo he medido.
+{n}, ¿adónde va usted de vacaciones?|A una cafetería. Pero sentado. ¿Se imagina?|Le preparo la maleta. Y una muda. Y otra.
+=
+{n}, is the sun bothering you? Shall I fetch a parasol?|If it rains I go soft. Literally. I'm a cookie.|Oh, good. I mean, what proper weather.
+{n}, shall I put on some music?|I dance with the tray. Three little hops. The fourth is risky.|Oh, how lovely. Even my buttons are trembling.
+{n}, may I tell you a fear? And you tell me one?|Pigeons. They look at my crumbs. They count them.|Oh dear, you poor thing. I'll bring a napkin.
+{n}, how many tables for your birthday?|Mine was on a Tuesday. A customer congratulated me. I cried into a cup.|All set. The candles are straight. I measured.
+{n}, where are you going on holiday?|To a café. But sitting down. Can you imagine?|I'll pack your suitcase. With spare clothes. And spare spares.
+@fix
+{n}, ¿ese trueno he sido yo?|Con lluvia se me mojan las mechas. ¡Un desastre!|¡Cielo despejado! ¡Perfecto para lanzar cosas!
+{n}, ¿a que las explosiones tienen ritmo?|¡Pum, pum, fiuuu, PUM! Es mi canción. Dura poco.|¡Con fuegos artificiales al final, un éxito!
+{n}, ¿qué te da miedo? ¿Los silencios?|Una mecha que no hace nada. Nunca sabes.|¡Tápate los oídos y no pasa nada! Casi nunca.
+{n}, ¿te preparo las velas del cumpleaños?|¡Un cohete por año! ¡El vecindario ya tiene casco!|¡Tres, dos, uno… felicidades! ¡Al suelo!
+{n}, ¿probamos mi cohete para viajar?|Fui a la luna en pruebas. Llegó mi zapato.|¡Abróchate el cinturón! ¿Le puse cinturón?
+=
+{n}, was that thunder me?|Rain gets my fuses wet. A disaster!|Clear skies! Perfect for launching things!
+{n}, explosions have rhythm, right?|Boom, boom, wheee, BOOM! That's my song. It's short.|With fireworks at the end, a hit!
+{n}, what scares you? Silence?|A fuse that does nothing. You never know.|Cover your ears and you'll be fine! Mostly.
+{n}, shall I prepare your birthday candles?|One rocket per year! The neighbors already have helmets!|Three, two, one… happy birthday! Get down!
+{n}, want to try my travel rocket?|I went to the moon in testing. My shoe got there.|Fasten your seatbelt! Did I install a seatbelt?
+@duno
+{n}, ¿tú crees que habrá tormenta? Zip está nervioso.|Con tormenta, Zip saca la cabeza por la ventana. Hace amigos.|Bien. Zip se ha calmado. Un poco. No.
+{n}, ¿te gusta la música eléctrica?|Zip zumba en si bemol. Todo el día. Todo.|Zip parpadea al compás. Le ha gustado.
+{n}, ¿qué te asusta? A Zip, los globos.|Un apagón. Me quedo a solas con mis pensamientos.|Zip se ofrece a iluminar. Con cuidado.
+{n}, ¿qué se te regala por tu cumpleaños?|Un enchufe nuevo. El otro se lo comió Zip.|Zip enciende las velas. A dos metros, por favor.
+{n}, ¿viajarías con nosotros? Zip no paga.|En tren eléctrico. Zip lo adelanta y vuelve.|Hecho. Zip hace de farola por la noche.
+=
+{n}, think there'll be a storm? Zip is restless.|In storms, Zip sticks his head out the window. He makes friends.|Good. Zip calmed down. A bit. No.
+{n}, do you like electric music?|Zip hums in B flat. All day. All of it.|Zip is blinking to the beat. He liked it.
+{n}, what scares you? Zip fears balloons.|A blackout. I'm left alone with my thoughts.|Zip offers to light the way. Carefully.
+{n}, what do people get you for your birthday?|A new socket. Zip ate the other one.|Zip will light the candles. Two meters back, please.
+{n}, would you travel with us? Zip rides free.|By electric train. Zip overtakes it and comes back.|Done. Zip is our streetlight at night.
+@kogi
+{n}, ¿la humedad te afecta a los engranajes?|Con calor me dilato un milímetro. Las puertas lo notan.|Tomo nota. Le pondré una junta al cielo.
+{n}, ¿qué te suena mejor, un motor o un violín?|Construí un violín que se toca solo. Desafina con mucha precisión.|Bien afinado. Yo le apretaría una clavija.
+{n}, ¿qué te da miedo?|El óxido. Llega sin hacer ruido.|Eso se arregla. Casi todo se arregla.
+{n}, ¿qué te construyo por tu cumpleaños?|Me regalo una herramienta cada año. Este año, otra llave inglesa. La novena.|Lo tendré listo. Las instrucciones, no.
+{n}, ¿en qué máquina viajarías?|En una bici con seis marchas, techo y tostadora.|Le hago un plano esta noche. ¿Con cuántas ruedas?
+=
+{n}, does humidity affect your gears?|Heat expands me by a millimeter. Doors notice.|Noted. I'll fit the sky with a gasket.
+{n}, which sounds better, an engine or a violin?|I built a violin that plays itself. It's out of tune very precisely.|Well tuned. I'd tighten one peg.
+{n}, what scares you?|Rust. It arrives without a sound.|That can be fixed. Almost everything can.
+{n}, what shall I build you for your birthday?|I give myself a tool each year. This time, another wrench. The ninth.|It'll be ready. The instructions won't.
+{n}, what machine would you travel in?|A bike with six gears, a roof and a toaster.|I'll draw it up tonight. How many wheels?
+@ogul
+{n}, ¿quieres saber si mañana lloverá?|Lo vi todo: sol, nubes y una sardina. La sardina no la entiendo.|Tal como mostró el caldero. Más o menos.
+{n}, ¿conoces la danza de la luna roja?|La bailo con túnica. Me la piso. Es parte del ritual.|El conjuro está completo. O te has cansado.
+{n}, ¿qué temes? Mi ojo ya lo sabe.|El champú. Solo tengo un ojo y siempre entra ahí.|Yo no se lo diré a nadie. El caldero, no sé.
+{n}, ¿cuántos años cumples según las estrellas?|Trescientos. Según mi madre, treinta.|Te echaré la buenaventura. La buena, tranquilidad.
+{n}, ¿adónde te llevan los astros?|A una torre alta. Con ascensor, si puede ser.|Yo ya he visto las fotos. Lo pasas bien.
+=
+{n}, want to know if it'll rain tomorrow?|I saw it all: sun, clouds and a sardine. I don't get the sardine.|Just as the cauldron showed. More or less.
+{n}, do you know the dance of the red moon?|I dance it in a robe. I trip on it. Part of the ritual.|The spell is complete. Or you got tired.
+{n}, what do you fear? My eye already knows.|Shampoo. I only have one eye and it always goes there.|I won't tell a soul. The cauldron, I can't promise.
+{n}, how old are you according to the stars?|Three hundred. According to my mother, thirty.|I'll tell your fortune. The good one, relax.
+{n}, where do the stars take you?|To a tall tower. With a lift, if possible.|I've already seen the photos. You have fun.
+@maxer
+{n}, ¿pista seca o mojada?|Con lluvia, derrapo. Sin lluvia, derrapo también.|¡Condiciones perfectas! ¡Motores en marcha!
+{n}, ¿qué suena en tu radio?|El motor a siete mil vueltas. Es mi canción favorita.|¡Súbelo! ¡Que lo oigan en la última curva!
+{n}, ¿qué te da miedo?|Un semáforo en rojo. Eterno. Con nadie cruzando.|¡Acelera y lo dejas atrás!
+{n}, ¿qué te regalo por tu cumpleaños?|Un trofeo. O ruedas. ¡Un trofeo con ruedas!|¡Bandera a cuadros y tarta! ¡Hecho!
+{n}, ¿un viaje en coche conmigo?|La vuelta al mundo en una tarde. Sin paradas. Bueno, una.|¡Copiloto a bordo! ¡Agárrate a algo!
+=
+{n}, dry track or wet?|In the rain, I drift. Without rain, I drift too.|Perfect conditions! Start your engines!
+{n}, what's playing on your radio?|The engine at seven thousand revs. My favorite song.|Turn it up! Let them hear it on the last bend!
+{n}, what scares you?|A red light. Endless. With nobody crossing.|Step on it and leave it behind!
+{n}, what shall I get you for your birthday?|A trophy. Or wheels. A trophy with wheels!|Checkered flag and cake! Done!
+{n}, a road trip with me?|Around the world in an afternoon. No stops. Well, one.|Co-driver on board! Hold on to something!
+@dollix
+{n}, ¿hoy hace día de paseo o de caja?|Si llueve, se me corre la pin-tu-ra. Y sonrío del revés.|Qué día tan mono. Lo guardaré en mi cajita.
+{n}, ¿bailas? Yo te doy cuerda.|Tres vueltas a la llave y giro hasta la noche.|Un, dos, tres. Un, dos, tres. No pa-res.
+{n}, ¿qué te da miedo? Dímelo al o-í-do.|El desván. Allí van los juguetes que nadie recuerda.|Chis. Ya pa-só. Te arropo.
+{n}, ¿me invitas a tu cumpleaños?|Vienen todos mis muñecos. Se quedan sen-ta-di-tos.|Llevaré un regalo que ca-mi-na solo.
+{n}, ¿adónde vamos de excursión?|A la casa de muñecas. Es peque-ñita. Se entra encogiéndose.|Yo voy en la mo-chi-la. Asomo la cabeza.
+=
+{n}, is it a strolling day or a box day?|If it rains, my paint runs. Then I smile up-side down.|What a cute day. I'll keep it in my little box.
+{n}, do you dance? I'll wind you up.|Three turns of the key and I spin till night.|One, two, three. One, two, three. Don't stop.
+{n}, what scares you? Whis-per it.|The attic. That's where forgotten toys go.|Shh. It's o-ver. I'll tuck you in.
+{n}, am I invited to your birthday?|All my dolls come. They sit very still.|I'll bring a gift that walks by it-self.
+{n}, where shall we go on a trip?|To the dollhouse. It's ti-ny. You shrink to get in.|I'll ride in the back-pack. Peeking out.
+@caros
+{n}. Hay niebla. Es buen día.|Hace un día triste. Precioso.|Así está bien. No hace falta más.
+{n}, ¿oyes esa campana?|Solo conozco el chapoteo del remo. Es un disco largo.|Me ha gustado. No se me nota, pero me ha gustado.
+{n}, ¿qué temes? A mí me lo cuentan todos.|Quedarme sin cambio. Todos pagan con dos monedas.|No es para tanto. Hazme caso, sé de esto.
+{n}, ¿cuántos años llevas ya?|Dejé de contar. Luego dejé de tener dedos.|Felicidades. Uno menos. Digo, uno más.
+{n}, ¿un viaje en barca? Hago ida.|Al otro lado. Y vuelta. La vuelta solo la hago yo.|Te haré descuento. No tengas prisa en usarlo.
+=
+{n}. It's foggy. A good day.|A sad day. Beautiful.|It's fine like this. No need for more.
+{n}, do you hear that bell?|I only know the splash of the oar. It's a long record.|I liked it. You can't tell, but I liked it.
+{n}, what do you fear? Everybody tells me.|Running out of change. Everyone pays with two coins.|It's not so bad. Trust me, I know about this.
+{n}, how many years is it now?|I stopped counting. Then I ran out of fingers.|Congratulations. One less. I mean, one more.
+{n}, a boat trip? One way.|To the other side. And back. Only I do the way back.|I'll give you a discount. Don't rush to use it.
+@baltor
+{n}, ¿quién ha permitido este fresco?|Le falta un poco de azufre. Por lo demás, aceptable.|Que siga así. El cielo ha hecho lo que ha podido.
+{n}, ¿sabes tocar algo digno de un rey?|Mis esqueletos hacen de xilófono. Se ofrecieron ellos.|Otra. Es una petición. Casi una orden.
+{n}, ¿a qué temes? Habla con libertad.|¿Yo? A nada. Bueno, a las reuniones de padres.|Hmm. Un rey también tiene noches así.
+{n}, ¿cuántas velas soplas este año?|No las soplo. Se apagan por respeto.|Enviaré un cofre. Los porteadores van incluidos.
+{n}, ¿conoces el inframundo en primavera?|Fui a una playa. Mandé que bajaran el mar.|Ve en silla de manos. Es la única forma de viajar.
+=
+{n}, who allowed this chill?|It lacks a little sulfur. Otherwise acceptable.|Carry on. The sky did what it could.
+{n}, can you play something worthy of a king?|My skeletons are the xylophone. They volunteered.|Another one. It's a request. Almost an order.
+{n}, what do you fear? Speak freely.|Me? Nothing. Well, parent-teacher meetings.|Hmm. Even a king has nights like that.
+{n}, how many candles this year?|I don't blow them out. They go out of respect.|I shall send a chest. Bearers included.
+{n}, do you know the underworld in spring?|I went to a beach. I ordered the sea lowered.|Go by sedan chair. It's the only way to travel.
+@cerbi
+¡{n}! ¡Sol! ¡Sol! ¿Siesta?|¡Charco! ¡Pisamos charco! ¡Doce patas! No, cuatro.|¡Buen día! ¡Día bueno! ¡Zzz!
+¡{n}! ¿Aullamos juntos? ¡Auuu!|¡Auuu! ¡Auuu! ¡Desafina el del medio!|¡Coro! ¡Coro de tres! ¡Guau!
+{n}, ¿a qué tienes miedo? ¡Yo, a nada! ¡Yo, al baño!|¡La aspiradora! ¡Nos odia! ¡A los tres!|¡Ladramos y se va! ¡Siempre se va!
+¡{n}! ¿Cumple? ¿Hueso? ¿Cumple con hueso?|¡Tres tartas! ¡Una cada uno! ¡Yo me como la suya!|¡Lamemos a {n}! ¡Muchas veces!
+¡{n}! ¿Paseo? ¿Paseo? ¿PASEO?|¡Al parque! ¡Al otro parque! ¡A casa a dormir!|¡La correa! ¡Trae la correa! ¡Vamos!
+=
+{n}! Sun! Sun! Nap?|Puddle! We step in puddle! Twelve paws! No, four.|Good day! Day good! Zzz!
+{n}! Shall we howl together? Awooo!|Awooo! Awooo! The middle one is off-key!|Choir! Choir of three! Woof!
+{n}, what are you scared of? Me, nothing! Me, the bath!|The vacuum cleaner! It hates us! All three!|We bark and it leaves! It always leaves!
+{n}! Birthday? Bone? Birthday with bone?|Three cakes! One each! I eat his!|We lick {n}! Many times!
+{n}! Walk? Walk? WALK?|The park! The other park! Home to sleep!|The leash! Get the leash! Let's go!
+@yuki
+{n}, ¿tú también echas de menos la nieve?|Con sol se me ven las huellas. Muy poco ninja.|Clima aprobado. Capucha arriba, por si acaso.
+{n}, ¿sabes bailar sin hacer ruido?|Sí. Hasta que me tropiezo. Entonces ya hay música.|Chis… eso ha molado mucho.
+{n}, ¿qué te da miedo? No se lo cuento a nadie.|Tener los labios azules otra vez. Pero ahora hay mantas.|Vale. Yo vigilo desde las sombras. Con galletas.
+{n}, ¿te gustan las fiestas sorpresa?|Me escondí en la mía. Tardaron tres horas en encontrarme.|Apareceré sin avisar. Y con regalo.
+{n}, ¿cómo viajarías tú?|De tejado en tejado. Se ve todo. También se cae uno mucho.|Voy delante, en silencio. Si oyes «ay», soy yo.
+=
+{n}, do you miss the snow too?|Sunshine shows my footprints. Not very ninja.|Weather approved. Hood up, just in case.
+{n}, can you dance silently?|Yes. Until I trip. Then there's music.|Shh… that was really cool.
+{n}, what scares you? I won't tell anyone.|Having blue lips again. But now there are blankets.|Okay. I'll keep watch from the shadows. With cookies.
+{n}, do you like surprise parties?|I hid at mine. It took them three hours to find me.|I'll show up unannounced. With a gift.
+{n}, how would you travel?|Roof to roof. You see everything. You also fall a lot.|I'll go ahead, silently. If you hear "ouch", that's me.
+@cryo
+{n}. Cielo despejado.|Visibilidad buena. Y hace… agradable.|Sí. Buen día. Lo digo yo.
+{n}. ¿Eso es una canción?|Antes solo marchaba. Es parecido, pero con sonrisa.|…He movido la cabeza. Dos veces.
+{n}. ¿Tienes miedo de algo?|De volver a ser una orden. Ya no lo soy.|Estoy aquí. Eso ayuda.
+{n}. ¿Qué es lo normal en un cumpleaños?|Elegí un día. El que llegué aquí. Hubo sopa.|Iré. Llevaré… algo. Con lazo.
+{n}. ¿Vas a algún sitio?|A ver un amanecer. Sin misión.|Vuelve. O avisa y voy.
+=
+{n}. Clear skies.|Good visibility. And it's… pleasant.|Yes. Good day. My own opinion.
+{n}. Is that a song?|I used to only march. It's similar, but with a smile.|…I moved my head. Twice.
+{n}. Are you afraid of anything?|Of being an order again. I'm not one anymore.|I'm here. That helps.
+{n}. What is normal at a birthday?|I chose a day. The one I arrived here. There was soup.|I'll go. I'll bring… something. With a bow.
+{n}. Going somewhere?|To watch a sunrise. No mission.|Come back. Or call and I'll go.
+@glacius
+{n}, ¿no os asáis con este sol?|A la sombra y con un cubito en la cabeza, se aguanta.|Si te da calor, mi puerta está abierta. Y helada.
+{n}, ¿bailamos el paso del pingüino?|Un pasito, otro pasito y resbalón. Es el baile oficial.|¡Muy bien! La manada estaría orgullosa.
+{n}, ¿qué te preocupa? A mí me lo puedes contar.|Que alguien me tenga miedo. Ya pasé por eso.|Nadie tiene que pasarlo solo. Es una norma de casa.
+{n}, ¿vendrás a celebrar tu cumpleaños a mi fortaleza?|Con todos alrededor de la mesa. Y una tarta de… sí, de pescado.|Pondré una manta más y un plato más.
+{n}, ¿adónde iría tu manada de viaje?|A ver a mi hijo, aunque diga que está de patrulla.|Abrígate, come bien y escribe al llegar.
+=
+{n}, aren't you roasting in this sun?|In the shade with an ice cube on my head, it's bearable.|If you get hot, my door is open. And frozen.
+{n}, shall we do the penguin step?|One little step, another, and slip. It's the official dance.|Very good! The colony would be proud.
+{n}, what worries you? You can tell me.|Someone being afraid of me. I've been through that.|Nobody should go through it alone. House rule.
+{n}, will you celebrate your birthday at my fortress?|With everyone around the table. And a cake made of… yes, fish.|I'll set out one more blanket and one more plate.
+{n}, where would your colony travel?|To see my son, even if he says he's on patrol.|Wrap up, eat well and write when you arrive.
+@egis
+{n}, ¿la luz del sol te hace bien?|Con sol, mi escudo deslumbra. Pido perdón a diario.|Que el buen tiempo os acompañe a todos.
+{n}, ¿te gustan los coros?|Canto bajito dentro del casco. Hay mucho eco.|Hermoso. He bajado el escudo para oír mejor.
+{n}, ¿qué te inquieta?|Que alguien quede fuera de la muralla.|Mientras yo esté en pie, eso no te toca.
+{n}, ¿cómo guardas tu cumpleaños?|Haciendo guardia. Me trajeron tarta a la muralla. Fue precioso.|Vigilaré las velas. Con un cubo cerca.
+{n}, ¿qué camino te gustaría recorrer?|Uno con muchos puentes. Me gusta comprobar que aguantan.|Iré a tu lado. Por la parte del precipicio.
+=
+{n}, does the sunlight do you good?|In the sun, my shield dazzles. I apologize daily.|May good weather be with you all.
+{n}, do you like choirs?|I sing softly inside my helmet. There's a lot of echo.|Beautiful. I lowered my shield to hear better.
+{n}, what troubles you?|Someone being left outside the wall.|While I stand, it won't touch you.
+{n}, how do you keep your birthday?|On guard duty. They brought cake to the wall. It was lovely.|I'll watch the candles. With a bucket nearby.
+{n}, which road would you like to walk?|One with many bridges. I like checking that they hold.|I'll walk beside you. On the cliff side.
+@serafo
+{n}, este viento está en tono menor, ¿lo oyes?|La lluvia toca los tejados y yo hago la melodía.|¡Un día para cantar! Como todos.
+{n}, ¿me haces la segunda voz?|Yo pongo el arpa, el coro y los aplausos si hace falta.|¡Qué armonía! ¡Bis, bis!
+{n}, ¿qué nota te da miedo?|Un gallo en mitad del solo. Me pasó en mayo.|Tararea. El miedo no soporta los estribillos.
+{n}, ¿qué canción quieres por tu cumpleaños?|Una que no acabe en «y que cumplas muchos más». Ya me la sé.|¡Cumpleaños feliiiz! Estoy calentando la voz.
+{n}, ¿te vienes de gira por las nubes?|Un concierto en cada nube. La acústica es esponjosa.|¡Afino el arpa y salimos!
+=
+{n}, this wind is in a minor key, hear it?|The rain plays the rooftops and I do the melody.|A day for singing! Like every day.
+{n}, will you sing harmony?|I'll provide the harp, the choir and the applause if needed.|What harmony! Encore, encore!
+{n}, what note scares you?|My voice cracking mid-solo. It happened in May.|Hum. Fear can't stand choruses.
+{n}, which song for your birthday?|One that isn't the usual. I know that one.|Happy biiirthday! I'm warming up my voice.
+{n}, coming on tour through the clouds?|A concert on every cloud. The acoustics are fluffy.|I'll tune the harp and we're off!
+@nimbo
+{n}, ¿te pongo una nube o te la quito?|Hoy el cielo está blandito. He dormido en él.|¡Guardo este día en una nube!
+{n}, ¿sabes bailar flotando?|¡Reboto! ¡Boing! ¡De barriga! ¡Boing!|¡Qué risa! ¡Se me ha escapado una gotita!
+{n}, ¿a ti qué te asusta?|Las cometas. Tienen cuerda y mucha prisa.|Ven debajo de mi nube. Es blandita y no pincha.
+{n}, ¿qué forma de nube quieres por tu cumple?|Una tarta. Saldrá una patata, pero con velas.|¡Yo soplo! ¡Uy, he soplado la mesa entera!
+{n}, ¿adónde te llevo volando?|¡Más arriba del arcoíris! ¡Allí huele a jabón!|¡Súbete! ¡Peso máximo: un poquito!
+=
+{n}, shall I give you a cloud or take one away?|The sky is soft today. I slept on it.|I'm saving this day in a cloud!
+{n}, can you dance while floating?|I bounce! Boing! On my belly! Boing!|So funny! I let out a little drop!
+{n}, what scares you?|Kites. They have a string and they're in such a hurry.|Come under my cloud. It's soft and doesn't sting.
+{n}, what cloud shape for your birthday?|A cake. It'll come out as a potato, but with candles.|I'll blow! Oops, I blew the whole table away!
+{n}, where shall I fly you?|Higher than the rainbow! It smells of soap up there!|Hop on! Maximum weight: a little bit!
+@syle
+{n}, hay un 12 % de posibilidades de lluvia. ¿Trae paraguas?|Las nubes van por la izquierda. Es una apertura muy clásica.|Tal y como estaba previsto. Una lástima.
+{n}, ¿le parece que la música es matemática?|El vals son tres casillas y vuelta. Lo bailo con regla.|Exquisito. Ha fallado un paso, y ha sido lo mejor.
+{n}, ¿qué le inquieta?|Saberlo todo de antemano. Por eso agradezco las sorpresas.|Comprendo. Eso no lo había calculado.
+{n}, ¿acierto si digo la fecha de su cumpleaños?|Adivino todos los regalos por el peso. Menos los de Treason.|Le regalaré algo improbable.
+{n}, ¿adónde viajaría? Escríbalo y lo adivino.|A un sitio elegido al azar. Me tiembla la mano solo de pensarlo.|Buen movimiento. Yo haría la maleta en cuatro jugadas.
+=
+{n}, there's a 12% chance of rain. Got an umbrella?|The clouds are moving up the left. A very classic opening.|Exactly as foreseen. A pity.
+{n}, would you say music is mathematics?|The waltz is three squares and a turn. I dance it with a ruler.|Exquisite. You missed a step, and it was the best part.
+{n}, what troubles you?|Knowing everything in advance. That's why I treasure surprises.|I see. I had not calculated that.
+{n}, shall I guess your birthday?|I guess every gift by its weight. Except Treason's.|I shall give you something improbable.
+{n}, where would you travel? Write it down and I'll guess.|Somewhere chosen at random. My hand shakes just thinking of it.|Good move. I'd pack in four turns.
+@treason
+{n}, ¿apostamos a que no llueve?|He guardado un rayo de sol en el sombrero. No preguntes de quién era.|Y si se nubla, fue parte del número.
+{n}, ¿bailas? Yo llevo. Y me llevo cosas.|Muy bien. La gente me mira los pies y nadie me mira las manos.|¡Bravo! Toma, tu reloj. Lo tenía yo.
+{n}, dime un miedo y te lo hago desaparecer.|Un público que no parpadea. Es agotador.|Uno, dos, tres… ¿Sigue ahí? Vaya. A veces tarda.
+{n}, ¿cuándo cumples años? Es para un truco.|Nací el 30 de febrero. Consúltalo cuando quieras.|Tu regalo ya está en tu bolsillo. ¿No? Entonces en el mío.
+{n}, ¿desaparecemos unos días?|Con una maleta de doble fondo y tres pasaportes.|Yo compro los billetes. Digo, los encuentro.
+=
+{n}, bet it won't rain?|I've got a sunbeam in my hat. Don't ask whose it was.|And if it clouds over, it was part of the act.
+{n}, do you dance? I lead. I also take things.|Very well. People watch my feet and nobody watches my hands.|Bravo! Here, your watch. I had it.
+{n}, tell me a fear and I'll make it disappear.|An audience that doesn't blink. Exhausting.|One, two, three… Still there? Oh. Sometimes it takes a while.
+{n}, when's your birthday? It's for a trick.|I was born on February 30th. Look it up any time.|Your gift is already in your pocket. No? Then it's in mine.
+{n}, shall we vanish for a few days?|With a false-bottomed suitcase and three passports.|I'll buy the tickets. I mean, find them.
+@carl
+{n}, ¿trae paraguas? Hay que registrarlo.|He tirado para saber si llovía. Un tres. Llovizna.|Correcto. Puede seguir disfrutando del tiempo.
+{n}, ¿sabe bailar? Se lo pregunto fuera de servicio.|Giro sobre una esquina. Tengo ocho para elegir.|Muy buen ritmo. No ha tirado ninguna valla.
+{n}, ¿algo que declarar? Un miedo, por ejemplo.|Quedarme de canto. No sabes qué ha salido.|Declarado y sellado. Eso no pasa de la puerta.
+{n}, ¿me enseña el carné? Es para ver su cumpleaños.|Salí de la fábrica un lunes. Con garantía de dos años.|Apuntado. Ese día entra usted sin hacer cola.
+{n}, ¿viaje de ida o de vuelta?|Uno a la playa, dos a la montaña… Lo que salga, voy.|Buen viaje. Que le salga un seis.
+=
+{n}, carrying an umbrella? I need to check it.|I rolled to see if it would rain. A three. Drizzle.|All correct. You may go on enjoying the weather.
+{n}, can you dance? I'm asking off duty.|I spin on one corner. I've got eight to choose from.|Very good rhythm. No barriers knocked over.
+{n}, anything to declare? A fear, for example.|Landing on my edge. Nobody knows what came up.|Declared and stamped. It won't get past the door.
+{n}, may I see your ID? It's to check your birthday.|I left the factory on a Monday. With a two-year warranty.|Noted. That day you skip the line.
+{n}, one way or return?|One for the beach, two for the mountains… Whatever comes up, I go.|Safe travels. May you roll a six.
+@joki
+{n}, ¿y si llueven payasos? ¡Ji, ji!|¡Con viento me balanceo! ¡Ñiiic, ñiiic!|¡Ja, ja! ¡Me encanta! ¡Todo me encanta!
+{n}, ¿te doy a la manivela y bailas?|¡Tiroriro, tiroriro… POP! ¡Ese soy yo!|¡Otra, otra! ¡Más rápido! ¡Más!
+{n}, ¿qué te asusta? ¡Dímelo, dímelo, que tomo nota!|Una tapa cerrada con llave. Eso no hace gracia.|¡BUU! …Perdón. No me he podido aguantar.
+{n}, ¿salgo de tu tarta de cumpleaños?|¡Todos los días son mi cumpleaños! ¡Nadie me lo ha discutido!|¡Uno de los regalos soy yo! ¡Adivina cuál!
+{n}, ¿viajas en caja? ¡Es comodísimo!|¡Por correo! ¡Con sello en la nariz!|¡Voy en la maleta! ¡No la abras! ¡O sí!
+=
+{n}, what if it rained clowns? Hee hee!|In the wind I sway! Squeak, squeak!|Ha ha! I love it! I love everything!
+{n}, if I turn the crank, will you dance?|Tooroo-roo, tooroo-roo… POP! That's me!|Again, again! Faster! More!
+{n}, what scares you? Tell me, tell me, I'm taking notes!|A lid locked with a key. That's not funny.|BOO! …Sorry. Couldn't help it.
+{n}, shall I pop out of your birthday cake?|Every day is my birthday! Nobody has argued!|One of the gifts is me! Guess which!
+{n}, do you travel by box? So comfy!|By mail! With a stamp on my nose!|I'll go in the suitcase! Don't open it! Or do!
+@gabriel
+{n}, ¿tienes frío? Doy calorcito.|Si llueve, peso el doble. Pero abrazo igual.|Qué día más bueno para estar cerca.
+{n}, ¿bailamos despacito?|Me balanceo. Es como un abrazo, pero con música.|Se me ha descosido la sonrisa de lo grande que es.
+{n}, ¿qué te da miedo por las noches?|Que me olviden en una estantería. Pero hoy no.|Dame la mano. De noche, abrázame fuerte y ya.
+{n}, ¿me dejas ir a tu cumpleaños?|El mío es el día que me abrazaron por primera vez.|Te haré un abrazo de regalo. No hace falta envolverlo.
+{n}, si te vas de viaje, ¿me llevas?|En brazos de alguien. Es mi asiento preferido.|Quepo en cualquier maleta. Pero mejor fuera.
+=
+{n}, are you cold? I'm warm.|If it rains I weigh double. I hug just the same.|What a good day to be close.
+{n}, shall we slow dance?|I sway. It's like a hug, but with music.|My smile came unstitched, it's so big.
+{n}, what scares you at night?|Being forgotten on a shelf. But not today.|Give me your hand. At night, hug me tight and that's it.
+{n}, may I come to your birthday?|Mine is the day someone first hugged me.|I'll give you a hug. No wrapping needed.
+{n}, if you go on a trip, will you take me?|In someone's arms. My favorite seat.|I fit in any suitcase. But I'd rather be outside.

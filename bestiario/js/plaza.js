@@ -98,7 +98,7 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   let CH = null, prox = 5; const vistos = new Set(), dichas = {};
   const visible = P => { const x = (P.x - E.ox) * E.esc, y = (P.y - E.oy) * E.esc; return x > 34 && x < E.w - 34 && y > 90 && y < E.h - 120 && !tapado(P); };
   const libre = P => P.listo && P.frio <= 0 && (P.est === 'anda' || P.est === 'para');
-  const habla = (P, Q) => { const L = window.__charlas; if (CH || !L || P.t === Q.t) return false; const k = [P.t, Q.t].sort().join(), ya = dichas[k] || (dichas[k] = []); if (ya.length >= 5) ya.length = 0; let i; do i = Math.floor(Math.random() * 5); while (ya.includes(i)); const T = L.saca(P.t, Q.t, i); if (!T) return false; ya.push(i);
+  const habla = (P, Q) => { const L = window.__charlas; if (CH || !L || P.t === Q.t) return false; const k = [P.t, Q.t].sort().join(), ya = dichas[k] || (dichas[k] = []); if (ya.length >= 20) ya.length = 0; let i; do i = Math.floor(Math.random() * 20); while (ya.includes(i)); const T = L.saca(P.t, Q.t, i); if (!T) return false; ya.push(i);
     CH = { p: [P, Q], T, n: -1, t: .5 }; for (const [a, b] of [[P, Q], [Q, P]]) { a.est = 'habla'; mira(a, b.x - a.x, Math.max(b.y - a.y, -12) + 16); } return true; };
   const calla = () => { boc.classList.remove('on'); for (const P of CH.p) { P.est = 'para'; P.espera = R(.2, .7); P.frio = R(7, 13); } CH = null; prox = R(4, 8); };
   const hablando = dt => { if ((CH.t -= dt) > 0) return; const l = CH.T[++CH.n]; if (!l) return calla(); const P = CH.p[l[0]]; CH.t = 1.5 + l[1].length * .055; CH.q = P; boc.firstChild.textContent = l[1]; boc.classList.add('on'); CH.w = 0; if (/[!¡]/.test(l[1]) || Math.random() < .3) P.salto = .9; };

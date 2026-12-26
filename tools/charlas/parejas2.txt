@@ -1,0 +1,776 @@
+# Charlas 6-20 de las parejas con historia en común. Mismo formato que parejas.txt
+@paira ayew
+0Hoy he bateado una bola y no ha vuelto.|1¿Más allá de los árboles, como la primera?|0Más allá de los árboles de más allá.
+0I batted a ball today and it never came back.|1Past the trees, like the first one?|0Past the trees past the trees.
+1¿Sigues guardando el bate del primer día?|0Claro. Es el primero que usé para algo bueno.|1Pues ya va siendo hora de ponerle nombre.
+1Do you still have the bat from day one?|0Of course. The first one I used for something good.|1Then it's about time you named it.
+0¿Has llamado a tu madre?|1Sí. Me ha preguntado si sigo dando patadas a la pared.|0¿Y qué le has dicho?|1Que ahora remato a la pared.
+0Did you call your mom?|1Yes. She asked if I still kick balls against the wall.|0What did you say?|1That now I spike them.
+1Mi entrenador diría que saltas mal.|0¿Y tú qué dices?|1Que saltas mal, pero con muchas ganas.
+1My coach would say you jump wrong.|0What do you say?|1That you jump wrong, but with real heart.
+0En el inframundo no hay polideportivo.|1¿Y dónde jugabais?|0Yo no jugaba. Por eso me fui.|1Pues hoy recuperamos una hora.
+0There's no sports center in the underworld.|1So where did you play?|0I didn't. That's why I left.|1Then today we make up an hour.
+1Un niño me ha llamado «patapalo».|0¿Le caliento el balón?|1No hace falta. Le he enseñado a rematar.
+1A kid called me "peg leg".|0Shall I heat up his ball?|1No need. I taught him how to spike.
+0¿Peleamos en broma, como aquella vez?|1Aquella vez era en serio.|0Ya. Pero hoy hay merienda.
+0Shall we play-fight, like that time?|1That time was for real.|0I know. But today there's a snack.
+1¿Te asusta parecerte a tu padre?|0Hoy se me ha escapado un «¡inclínate!».|1¿A quién?|0A una farola.
+1Are you scared of being like your dad?|0Today I let slip a "bow down!".|1To whom?|0A lamppost.
+0¿Cómo era eso de respirar antes de saltar?|1Coges aire, miras el balón y te olvidas de todos.|0Yo cojo aire y sale humo.
+0How does that breathing thing go?|1Breathe in, look at the ball, forget everyone.|0I breathe in and smoke comes out.
+1He encontrado mis primeras zapatillas.|0¿Las rotas?|1Tienen más agujeros que zapatilla. No las tiro.
+1I found my first sneakers.|0The torn ones?|1More hole than shoe. I'm not throwing them away.
+0Un esqueleto me ha pedido un autógrafo.|1¿De los que te perseguían?|0El mismo. Dice que juega de portero.
+0A skeleton asked for my autograph.|1One of those who chased you?|0The very same. Says he's a goalkeeper now.
+1¿Capitán hoy, tú o yo?|0Tú. Yo ya renuncié a un trono.|1Es un brazalete, no una corona.|0Por si acaso.
+1Who's captain today, you or me?|0You. I already gave up a throne.|1It's an armband, not a crown.|0Just in case.
+0¿Por qué me ayudaste, si no me conocías?|1Tenías cara de no haber jugado nunca.|0¿Tanto se notaba?|1Cogías la pelota como un huevo.
+0Why did you help me? You didn't know me.|1You looked like you'd never played.|0Was it that obvious?|1You held the ball like an egg.
+1Hoy no he salido corriendo.|0¿De qué?|1De nada en concreto. Pero me ha gustado quedarme.
+1I didn't run away today.|0From what?|1Nothing in particular. But I liked staying.
+0Dime la verdad: ¿bateo mejor o peor que ayer?|1Mejor. Hoy solo has roto una nube.|0¡Récord!
+0Honestly: am I batting better than yesterday?|1Better. You only broke one cloud today.|0A record!
+@paira istian
+1Informe: esta mañana he sonreído sin motivo.|0Eso es felicidad, Istian.|1Buscando «felicidad»… Coincide.
+1Report: this morning I smiled for no reason.|0That's happiness, Istian.|1Searching "happiness"… It matches.
+0¿Te acuerdas de cuando nos llamaste amos?|1Error antiguo. Ya está corregido.|0Menos mal. Bastante tengo con lo de «alteza».
+0Remember when you called us masters?|1Old error. Already fixed.|0Good. I get enough of "your highness".
+1He calculado tu bateo: 214 km/h.|0¿Eso es mucho?|1El balón ha presentado una queja.
+1I calculated your swing: 214 km/h.|0Is that a lot?|1The ball has filed a complaint.
+0¿No te da calor estar a mi lado?|1Mi ventilador se enciende solo. Es de cariño.|0Es del fuego, Istian.|1De las dos cosas.
+0Don't you overheat next to me?|1My fan starts by itself. It is affection.|0It's the fire, Istian.|1It is both.
+1Consulta: ¿qué es un «príncipe»?|0Alguien a quien nadie le dice que no.|1Yo te digo que no con frecuencia.|0Por eso eres mi amigo.
+1Query: what is a "prince"?|0Someone nobody says no to.|1I say no to you often.|0That's why you're my friend.
+0He pasado por la fábrica. Sigue en pie.|1¿Y el aro?|0Lo que quedaba de él, sí.|1Le tengo aprecio. Fue mi primer aro.
+0I passed by the factory. It's still standing.|1And the hoop?|0What was left of it, yes.|1I am fond of it. It was my first hoop.
+1Paira, ¿los príncipes duermen la siesta?|0Los que se escapan, sí.|1Dato útil. Te cubro.
+1Paira, do princes take naps?|0The ones who run away do.|1Useful data. I will cover for you.
+0¿Qué harías si te volviera a fallar el disco?|1Os buscaría a vosotros. Funcionó la primera vez.|0…Se me ha metido ceniza en el ojo.
+0What would you do if your disc failed again?|1I would look for you two. It worked the first time.|0…I've got ash in my eye.
+1He contado los esqueletos de aquel día. Eran 312.|0¿Y te quedaste?|1Probabilidad de irme: cero. Ya te lo dije.
+1I counted the skeletons that day. There were 312.|0And you stayed?|1Probability of leaving: zero. I told you.
+0Mi padre ha preguntado si eres de los que se oxidan.|1¿Es una amenaza?|0Quiere regalarte un paraguas.
+0My father asked if you're the rusting kind.|1Is that a threat?|0He wants to give you an umbrella.
+1¿Por qué el fuego azul quema más que el rojo?|0Porque está más enfadado.|1Explicación poco científica. Me gusta.
+1Why is blue fire hotter than red?|0Because it's angrier.|1Unscientific explanation. I like it.
+0Te reto a un partido: bate contra canasta.|1¿Reglas?|0Ninguna.|1Error. Digo… vale.
+0I challenge you: bat versus hoop.|1Rules?|0None.|1Error. I mean… okay.
+1He aprendido un chiste. ¿Procedo?|0Procede.|1¿Qué hace una abeja en el gimnasio? Zumba.|0Eres oficialmente del equipo.
+1I learned a joke. Shall I proceed?|0Go ahead.|1Why did the robot go on holiday? To recharge.|0You're officially on the team.
+0¿Tú echas de menos la caja?|1No. Dentro solo cabía yo.|0Aquí cabemos todos. Hasta el trono.
+0Do you miss the box?|1No. There was only room for me.|0There's room for all of us here. Even the throne.
+1Aviso: llevas cuatro horas sin beber agua.|0Yo echo vapor cuando bebo.|1Por eso traigo la botella grande.
+1Warning: four hours without water.|0I steam when I drink.|1That is why I brought the big bottle.
+@ayew istian
+0¿Hoy qué tal el aro?|1Hemos hablado. Yo lanzo, él escucha.|0Me pasa lo mismo con la red.
+0How's the hoop today?|1We talked. I shoot, it listens.|0Same thing with me and the net.
+1Ayew, ¿por qué los humanos chocan las manos?|0Para decir «bien hecho» sin hablar.|1Dame veinte. Has hecho veinte cosas bien.
+1Ayew, why do humans high-five?|0To say "well done" without talking.|1Give me twenty. You did twenty things well.
+0¿Te sigue sonando la rodilla?|1Hace «ñic» en los saltos.|0A mi entrenador también. Le pone crema.|1¿Aceite?|0Eso, aceite.
+0Is your knee still noisy?|1It goes "squeak" when I jump.|0So does my coach's. He rubs cream on it.|1Oil?|0Right, oil.
+1Fuiste tú quien leyó mi nombre en la caja.|0Lo ponía muy grande.|1Aun así. Lo tengo guardado en favoritos.
+1You were the one who read my name on the box.|0It was in big letters.|1Even so. I saved it in favorites.
+0¿Entrenamos mañana a las siete?|1Estoy listo desde las tres.|0¿De la tarde?|1De la madrugada. No duermo.
+0Training tomorrow at seven?|1I will be ready from three.|0In the afternoon?|1In the morning. I do not sleep.
+1Tienes un 12 % menos de cara triste que el mes pasado.|0¿Eso se mide?|1Yo sí.
+1Your sad face is down 12% from last month.|0Can that be measured?|1I can.
+0Un crío me ha pedido que le enseñe a encestar.|1¿Y qué le dijiste?|0Que hable con el experto. Tú.|1…Actualizando currículum.
+0A kid asked me to teach him to shoot hoops.|1What did you say?|0To talk to the expert. You.|1…Updating my résumé.
+1Ayew, he tropezado con mis propios pies.|0Bienvenido al club. Yo empecé así.|1¿Y luego?|0Probé con las manos.
+1Ayew, I tripped over my own feet.|0Welcome to the club. That's how I started.|1And then?|0I tried using my hands.
+0¿Qué harías si te dan un balón de fútbol?|1Encestarlo.|0Yo también. Ojalá se me hubiera ocurrido de niño.
+0What if someone gave you a soccer ball?|1I would dunk it.|0Me too. Wish I'd thought of that as a kid.
+1Pregunta: ¿el miedo se desinstala?|0No. Pero se hace pequeñito si tienes compañía.|1Entonces me quedo cerca.
+1Question: can fear be uninstalled?|0No. But it shrinks when you've got company.|1Then I will stay close.
+0He traído un silbato nuevo.|1Permíteme. Piiii. Yo ya venía con uno.|0Pues lo devuelvo.
+0I brought a new whistle.|1Allow me. Tweeeet. I came with one built in.|0I'll return it, then.
+1He leído un reglamento de voleibol. Tiene 87 páginas.|0¿Y qué has aprendido?|1Que tú te saltas la 14.|0Es que salto mucho.
+1I read a volleyball rulebook. It has 87 pages.|0What did you learn?|1That you skip page 14.|0I do jump a lot.
+0¿Echas una carrera hasta la fuente?|1Ganaría yo. ¿Quieres que pierda?|0No. Quiero correr contigo.
+0Race you to the fountain?|1I would win. Shall I lose?|0No. I just want to run with you.
+1Me han preguntado si tengo familia.|0¿Y qué has dicho?|1Que uno remata y otro echa fuego.|0Lo has clavado.
+1Someone asked if I have a family.|0What did you say?|1That one spikes and the other is on fire.|0Nailed it.
+0La tostadora ha vuelto a echar humo.|1Por favor, no uses el extintor.|0Tarde.|1Voy a por servilletas.
+0The toaster is smoking again.|1Please do not use the extinguisher.|0Too late.|1I will get napkins.
+@syle treason
+1Socio, ¿me prestas tu sombrero?|0Lo llevas puesto.|1Anda. Pues gracias.
+1Partner, may I borrow your hat?|0You're wearing it.|1Oh. Well, thanks.
+0Tu ficha del parchís vuelve a estar tres casillas más adelante.|1Tiene mucha ilusión por llegar.|0Déjala. Me da ternura.
+0Your ludo piece is three squares ahead again.|1It's so excited to get there.|0Leave it. I find it touching.
+1¿Te acuerdas de cuando me llamaste tramposo?|0Con admiración.|1Lo tengo bordado en un cojín.
+1Remember when you called me a cheat?|0With admiration.|1I had it embroidered on a cushion.
+0Hoy un cliente ha ganado un euro y se ha puesto a llorar.|1¿Y tú?|0Yo también, un poco. Se me empañaron las gafas.
+0A customer won one euro today and cried.|1And you?|0Me too, a little. My glasses fogged up.
+1Piensa una carta.|0El siete de tréboles.|1¡No tenías que decirla!|0La adivinabas con un 98 %. He preferido ayudar.
+1Think of a card.|0The seven of clubs.|1You weren't supposed to say it!|0You had a 98% chance. I thought I'd help.
+0He cambiado la cerradura de la caja fuerte.|1Muy bonita. Me gusta más por dentro.|0…¿Por dentro?
+0I changed the lock on the safe.|1Very nice. I prefer it from the inside.|0…From the inside?
+1¿Cenas solo una sopa otra vez?|0Hoy no. Somos tres.|1Cuatro. He invitado a un conejo.
+1Dining alone on soup again?|0Not today. There are three of us.|1Four. I invited a rabbit.
+0Don Ruleta nos ha mandado una postal.|1¿Desde la cárcel?|0Dice que allí es el segundo mejor jugando al dominó.
+0Don Ruleta sent us a postcard.|1From prison?|0He says he's second best at dominoes there.
+1Enséñame ajedrez, jefe.|0Eso es mi rey.|1¿Cuál? Aquí no hay ningún rey.|0Devuélvelo.
+1Teach me chess, boss.|0That is my king.|1Which? I see no king here.|0Give it back.
+0Sin ti ganaría un 40 % más.|1¿Y te aburrirías?|0Un 400 % más. Quédate.
+0I'd earn 40% more without you.|1And be bored?|0400% more. Stay.
+1He perdido a cara o cruz con un niño.|0¿Hiciste trampas?|1Sí. Él mejor. Tiene futuro.
+1I lost a coin toss to a kid.|0Did you cheat?|1Yes. He did it better. Bright future.
+0¿Cuántos ases llevas hoy?|1Uno.|0¿Uno?|1En cada manga, en cada calcetín y detrás de cada punto de Carl.
+0How many aces are you carrying today?|1One.|0One?|1In each sleeve, each sock and behind each of Carl's dots.
+1¿Sabes qué va a pasar mañana?|0Contigo cerca, no tengo ni idea.|1De nada, socio.
+1Do you know what will happen tomorrow?|0With you around, I have no idea.|1You're welcome, partner.
+0Alguien ha vendido el yate de mi yate.|1Qué barbaridad. ¿A buen precio?|0Al doble. Estoy impresionado.
+0Somebody sold my yacht's yacht.|1Outrageous. For a good price?|0Double. I'm impressed.
+1Yo pongo la magia y tú los números. ¿Quién pone las mesas?|0Carl.|1Qué bien organizados estamos.
+1I do the magic, you do the numbers. Who sets the tables?|0Carl.|1We're so well organized.
+@syle carl
+1Jefe, uno venía con su propia foto dibujada.|0¿Se parecía?|1Mucho. Le pedí un retrato.
+1Boss, a man came with a hand-drawn ID photo.|0Was it a good likeness?|1Very. I asked him for a portrait.
+0Tienes seis caras, Carl. ¿Con cuál me miras?|1Con la buena.|0¿Cuál es la buena?|1La que toca.
+0You have six faces, Carl. Which one looks at me?|1The good one.|0Which is the good one?|1Whichever comes up.
+1¿Puedo cogerme el día libre, jefe?|0Naturalmente. ¿Para qué?|1Para venir al casino.
+1May I take a day off, boss?|0Naturally. What for?|1To visit the casino.
+0He calculado que has rodado 40 kilómetros este año.|1Me noto las esquinas más redondas.|0Te compraré unas nuevas.
+0I calculate you've rolled 40 kilometers this year.|1My corners do feel rounder.|0I'll buy you new ones.
+1Ha venido otra vez el sobrino del primo de la ruleta.|0¿Y el colmillo?|1Se lo devolví. Por la puerta.
+1The roulette's cousin's nephew came back.|0And his fang?|1I returned it. Through the front door.
+0¿Eras feliz en la fábrica?|1Fusioné un pez y un reloj. Siempre llegaba tarde al agua.|0Tomo eso como un no.
+0Were you happy at the factory?|1I merged a fish and a clock. It was always late for water.|0I'll take that as a no.
+1Jefe, ¿usted cree en la suerte?|0No. Creo en ti.|1Es casi lo mismo.
+1Boss, do you believe in luck?|0No. I believe in you.|1That's almost the same.
+0Han intentado colarse disfrazados de alfombra.|1Los sacudí en el patio.|0Impecable, como siempre.
+0Someone tried to sneak in dressed as a rug.|1I beat them out in the yard.|0Impeccable, as always.
+1He leído las instrucciones del parchís otra vez.|0¿Alguna novedad?|1El final sigue siendo bueno.
+1I read the ludo rules again.|0Anything new?|1The ending is still good.
+0Eres el primero que me hizo reír, Carl.|1¿Con lo del perro socio?|0Con lo del perro socio.|1Ha renovado el carné.
+0You were the first to make me laugh, Carl.|1The dog with the membership?|0The dog with the membership.|1It just renewed.
+1Jefe, si lanzo dos dados, ¿soy tres?|0…Es la mejor pregunta del año.|1Pues la he hecho en el descanso.
+1Boss, if I roll two dice, am I three?|0…That is the best question of the year.|1And I asked it on my break.
+0¿Todo tranquilo en la puerta?|1Un señor quería pagar con una zanahoria.|0¿Y la aceptaste?|1Le di el cambio en guisantes.
+0All quiet at the door?|1A man wanted to pay with a carrot.|0Did you take it?|1I gave him his change in peas.
+1Me han propuesto trabajar en otro casino.|0¿Te lo has jugado a los dados?|1No. Hay cosas que no se tiran.
+1Another casino offered me a job.|0Did you roll for it?|1No. Some things you don't roll for.
+0¿Tienes frío ahí fuera de noche?|1Me pongo sobre el uno. Es el lado más gordito.|0Mandaré poner una estufa.
+0Are you cold out there at night?|1I sit on the one. It's the cozy side.|0I'll have a heater installed.
+1He pillado a Treason colándose en su propia oficina.|0¿Le pediste el carné?|1Me dio el de usted.
+1I caught Treason sneaking into his own office.|0Did you ask for ID?|1He gave me yours.
+@treason carl
+0Grandullón, ¿me guardas este conejo?|1¿Está inscrito?|0Se llama «Don Conejo».|1Me vale. Que firme.
+0Big guy, will you hold this rabbit?|1Is it registered?|0His name is "Mister Rabbit".|1Good enough. He signs here.
+1Vacía los bolsillos.|0Un pañuelo, otro pañuelo, otro pañuelo…|1¿Cuántos quedan?|0Coge una silla.
+1Empty your pockets.|0A scarf, another scarf, another scarf…|1How many are left?|0Get a chair.
+0Hoy he entrado por la puerta, ¿eh?|1Dos veces. Y no te vi salir.|0Ahí está la gracia.
+0I used the door today, see?|1Twice. And I never saw you leave.|0That's the fun part.
+1Me falta un punto.|0¿Uno negro, redondito?|1Sí.|0Ni idea. Toma, un botón muy parecido.
+1I'm missing a dot.|0A round, black one?|1Yes.|0No idea. Here, a very similar button.
+0¿Qué cara llevas hoy, socio?|1El cinco.|0Te sienta bien. El tres te hacía serio.
+0What face are you wearing today, partner?|1The five.|0It suits you. The three made you look serious.
+1El humo morado activa la alarma.|0Lo haré verde.|1También la activa.|0¿Y sin humo?|1Entonces se te ve.
+1Purple smoke sets off the alarm.|0I'll make it green.|1That one does too.|0And without smoke?|1Then we can see you.
+0Elige una carta, Carl.|1Lo decido con el dado.|0¡Me estropeas el truco!|1Ha salido el cuatro. Dame la cuarta.
+0Pick a card, Carl.|1I'll roll for it.|0You're ruining my trick!|1It's a four. Give me the fourth.
+1Me caíste mal tres minutos.|0¿Y luego?|1Luego pediste perdón. Nadie pide perdón a una puerta.
+1I disliked you for three minutes.|0And then?|1Then you apologized. Nobody apologizes to a doorman.
+0Te he hecho un carné nuevo.|1Pone «Majestad».|0¿Y no te gusta?|1…Me lo quedo.
+0I made you a new ID card.|1It says "Your Majesty".|0Don't you like it?|1…I'm keeping it.
+1¿Dónde está mi linterna?|0Alumbrando mi número de las ocho.|1Que vuelva con pilas.
+1Where's my flashlight?|0Lighting up my eight o'clock act.|1Bring it back with batteries.
+0¿Sabes por qué me gusta jugar contigo?|1Porque pierdo.|0Porque no te enfadas.|1Me enfado con el dos. Contigo no.
+0Know why I like playing with you?|1Because I lose.|0Because you don't get angry.|1I get angry at the two. Not at you.
+1He visto cuatro como tú entrando a la vez.|0Espejos.|1Les pedí el carné a los cuatro.|0¿Y lo tenían?|1Todos.
+1I saw four of you walk in at once.|0Mirrors.|1I asked all four for ID.|0Did they have it?|1Every one.
+0Tú pones la suerte y yo la magia. ¿Y si cambiamos?|1Nada por aquí.|0¿Y?|1Ya está. No sé más.
+0You bring the luck, I bring the magic. Shall we swap?|1Nothing here.|0And?|1That's it. That's all I know.
+1Una carta decía «Vale por un abrazo».|0Ah, esa la escondí yo.|1Vengo a cobrarla.
+1One card said "Good for one hug".|0Ah, I hid that one.|1I'm here to cash it in.
+0Un día haré desaparecer el casino entero.|1Avísame antes. Tengo la merienda dentro.|0Te sacaré a ti y la merienda.
+0One day I'll make the whole casino vanish.|1Tell me first. My lunch is inside.|0I'll save you and the lunch.
+@clomny barwinn
+1Clomny, ¿por qué hay una tarta en mi sombrero?|0¡Estaba enfriándose!|1¿Y el sombrero?|0¡Ese ya está frío!
+1Clomny, why is there a cake in my hat?|0It was cooling down!|1And the hat?|0Already cold!
+0¡Jefe, tu abuela me ha enseñado a hacer croquetas!|1¿Y qué tal?|0¡Las lanzo de tres en tres!
+0Boss, your grandma taught me to make croquettes!|1How did it go?|0I throw them three at a time!
+1Hoy la función dura dos horas. Ni un minuto más.|0¿Y si el público pide otra?|1…Dos horas y pico.
+1Tonight's show is two hours. Not a minute more.|0What if they want an encore?|1…Two hours and a bit.
+0¿Micho sabe que es un gato?|1¡Chsss! Que tiene muy buen oído.|0¡Es un tigre! ¡ES UN TIGRE, HE DICHO!
+0Does Micho know he's a cat?|1Shhh! He has excellent hearing.|0He's a tiger! I SAID HE'S A TIGER!
+1Las gradas están llenas.|0¿Hay seis?|1Seiscientos. Y mi abuela, con tres sombreros.
+1The stands are full.|0Six people?|1Six hundred. And my grandma, in three hats.
+0¿Quién manda hoy, jefe?|1Yo.|0¿Y mañana?|1Yo también.|0¡Perfecto! ¡Pues ya he pintado la carpa de rosa!
+0Who's in charge today, boss?|1Me.|0And tomorrow?|1Me too.|0Perfect! I already painted the tent pink!
+1El hombre bala ha llamado. Quiere volver.|0¿Desde dónde llama?|1Aún no ha aterrizado.
+1The human cannonball called. He wants to come back.|0Calling from where?|1He hasn't landed yet.
+0Mi madre viene a la función. ¡Llevo tiritas!|1¿Para ti?|0¡Para ella, del susto!
+0My mom's coming to the show! I packed plasters!|1For you?|0For her, from the shock!
+1Me han dicho que sin fiera solo era un señor que grita.|0¿Y con nosotros?|1Un señor que grita acompañado.
+1They said without a beast I was just a man who shouts.|0And with us?|1A man who shouts in good company.
+0¡He enseñado a Micho a dar la pata!|1Tiene tres, que no la pierda.|0¡Me la ha devuelto!
+0I taught Micho to shake hands!|1He's only got three, don't lose it.|0He took it back!
+1¿Qué hay en esa maleta?|0Martillos.|1¿Y en esa?|0Martillos de fiesta.
+1What's in that suitcase?|0Hammers.|1And that one?|0Party hammers.
+0Jefe, te estás riendo.|1Imposible. Estoy ensayando.|0¡Pues ensayas fenomenal!
+0Boss, you're laughing.|1Impossible. I'm rehearsing.|0You rehearse beautifully!
+1Los payasos de Don Fabuloso piden trabajo otra vez.|0¡Prueba práctica!|1Se han ido corriendo otra vez.
+1Don Fabuloso's clowns want a job again.|0Practical test!|1They ran away again.
+0¿Me dejas domar a mí?|1Prueba. Di «sentado».|0¡SENTADO!|1…Me he sentado yo.
+0Can I tame something?|1Try. Say "sit".|0SIT!|1…I sat down.
+1Sin ti, esto sería un circo muy ordenado.|0¡Qué horror!|1Eso digo yo. Gracias, socia.
+1Without you, this would be a very tidy circus.|0How awful!|1My point exactly. Thank you, partner.
+@clomny dirk
+1Hola. Te he traído una flor.|0¿Es de las que echan agua?|1No. Es normal.|0¡Qué original!
+1Hi. I brought you a flower.|0Does it squirt water?|1No. It's normal.|0How original!
+0¡Hoy en la rueda quiero girar al revés!|1Ya girabas al revés.|0¡Pues al derecho! ¡Qué locura!
+0Today I want the wheel to spin backwards!|1It already did.|0Forwards, then! How wild!
+1¿No te asusta que falle?|0¿Tú? ¿Fallar? ¡Eso sí que sería un número nuevo!|1Prefiero el de siempre.
+1Aren't you scared I'll miss?|0You? Miss? Now that would be a new act!|1I prefer the usual one.
+0¿Te acuerdas de nuestra primera cena?|1Lanzaste la sopa.|0¡Y tú la cogiste en el plato!|1Ahí supe que iba en serio.
+0Remember our first dinner?|1You threw the soup.|0And you caught it in the bowl!|1That's when I knew it was serious.
+1Me han invitado a una partida de dardos.|0¿Y qué has dicho?|1Que esa noche ceno contigo.|0¡Aaay!
+1Someone invited me to play darts.|0What did you say?|1That I'm having dinner with you.|0Aaaw!
+0¡Te he pintado un cuchillo de arcoíris!|1Se me va a ver venir.|0¡Pero qué bien se te va a ver!
+0I painted you a rainbow knife!|1People will see it coming.|0But it'll look so good coming!
+1Eres muy ruidosa.|0¿Y eso es malo?|1No. Antes había demasiado silencio.
+1You're very loud.|0Is that bad?|1No. It used to be too quiet.
+0¡Di algo bonito!|1Algo bonito.|0¡Trampa!|1…Tú.
+0Say something nice!|1Something nice.|0Cheater!|1…You.
+1He tirado una moneda y ha caído de canto.|0¿Qué has pedido?|1Que se te cure el dedo.|0¡Si ni me duele!
+1I tossed a coin and it landed on its edge.|0What did you wish for?|1That your finger gets better.|0It doesn't even hurt!
+0Micho se pone celoso si te doy un beso.|1Dale uno a Micho.|0Ya. Me ha dejado la nariz sin pintura.
+0Micho gets jealous when I kiss you.|1Kiss Micho, then.|0I did. He licked my nose paint off.
+1¿Cuántas hachas hay en el aire?|0¡Siete!|1Veo seis.|0…¡Agáchate!
+1How many axes are in the air?|0Seven!|1I see six.|0…Duck!
+0¿Qué fue lo primero que pensaste de mí?|1Que hacías mucho ruido.|0¿Y lo segundo?|1Que no te callaras.
+0What did you first think of me?|1That you were very loud.|0And second?|1Please don't stop.
+1Tu madre me ha escrito.|0¿Qué dice?|1«Apunta bien».|0¡Eso es que le gustas!
+1Your mom wrote to me.|0What does she say?|1"Aim well."|0That means she likes you!
+0¡Vamos a bailar!|1No sé.|0¡Yo giro y tú pones cara seria!|1Eso sí sé.
+0Let's dance!|1I can't.|0I spin and you look serious!|1That I can do.
+1He guardado el papel de «Se buscan artistas».|0¿El que te pegó el viento en la cara?|1Buena puntería, la del viento.
+1I kept the "Artists wanted" flyer.|0The one the wind slapped on your face?|1The wind had good aim.
+@barwinn dirk
+1Jefe, ¿hoy ensayamos?|0Una hora. Con merienda en medio.|1Entonces, media.
+1Boss, are we rehearsing today?|0One hour. With a snack in the middle.|1Half an hour, then.
+0¿Cómo haces para no temblar?|1Miro el sitio, no el cuchillo.|0A los tigres les digo lo mismo. Más o menos.
+0How do you keep from shaking?|1I look at the spot, not the knife.|0I tell tigers the same. More or less.
+1La abuela me ha tejido una funda para los cuchillos.|0¿De qué color?|1Con pompones.|0Te ha aceptado en la familia.
+1Grandma knitted me a knife cover.|0What color?|1With pom-poms.|0You're family now.
+0El público pregunta si sonríes alguna vez.|1Los martes.|0Hoy es martes.|1Pues mírame bien.
+0The audience asks if you ever smile.|1On Tuesdays.|0Today's Tuesday.|1Then look closely.
+1Micho se ha dormido encima de mi capa.|0No lo despiertes, que sueña que caza.|1Está maullando.|0Con acento extranjero.
+1Micho fell asleep on my cape.|0Don't wake him, he's dreaming of hunting.|1He's meowing.|0With a foreign accent.
+0Me dijeron que volviera cuando tuviera tigre.|1Y volviste con dos mil personas.|0Y un tigre. Casi.
+0They told me to come back when I had a tiger.|1You came back with two thousand people.|0And a tiger. Almost.
+1Han venido los del bar. Los de los dardos.|0¿A pelear?|1A pedir entradas. Fila seis.|0Cóbrales el taburete.
+1The folks from the darts bar came.|0To fight?|1For tickets. Row six.|0Charge them for the stool.
+0¿Te ha pagado Clomny lo que te debe?|1En abrazos.|0Uy. ¿Y te salen las cuentas?|1Me sobran.
+0Did Clomny pay you back?|1In hugs.|0Oh. Do the numbers add up?|1I'm in profit.
+1¿Puedo pedir algo, jefe?|0Lo que quieras.|1Menos trompetas al presentarme.|0Una menos.|1Son veinte.
+1May I ask for something, boss?|0Anything.|1Fewer trumpets when you introduce me.|0One fewer.|1There are twenty.
+0Has partido una mosca en dos otra vez.|1Molestaba a Micho.|0Eso es cariño. Con filo, pero cariño.
+0You sliced a fly in half again.|1It was bothering Micho.|0That's affection. Sharp, but affection.
+1Cuando llegué no sabía si servía para algo.|0Yo tampoco sabía si tenía circo.|1Pues mira.|0Mira, sí.
+1When I arrived I didn't know if I was any use.|0I didn't know if I had a circus.|1Well, look.|0Look indeed.
+0Prohibidos los besos en la pista, ¿eh?|1¿Y en la mejilla?|0…Lo consultaré con Micho.
+0No kissing in the ring, remember?|1What about on the cheek?|0…I'll check with Micho.
+1El látigo está desgastado.|0Es de darle al aire. Nunca ha tocado a nadie.|1Lo sé. Por eso me quedé.
+1Your whip is worn out.|0From hitting the air. It has never touched anyone.|1I know. That's why I stayed.
+0¿Tortitas o tostadas mañana?|1Tostadas. Siempre caen de pie.|0Porque las lanzas tú.
+0Pancakes or toast tomorrow?|1Toast. It always lands right side up.|0Because you throw it.
+1Hoy un niño quería ser como yo.|0¿Y qué le has dicho?|1Que empezara con guisantes.|0Sabio consejo.
+1A kid today wanted to be like me.|0What did you tell him?|1To start with peas.|0Wise advice.
+@osko jess
+1¿Otra vez diciendo «barandilla»?|0Es una palabra preciosa, capitana.|1Barandilla. …Pues sí que lo es.
+1Saying "banister" again?|0It's a beautiful word, Captain.|1Banister. …Huh. It is.
+0¿Sigue el barco navegando solo?|1Sí. Y cada noche pasa por delante a saludar.|0¡Saludemos! ¡Hola, barco!
+0Is the ship still sailing by itself?|1Yes. It drifts by every night to say hello.|0Let's wave! Hello, ship!
+1Me quité el sombrero una vez por ti. No te acostumbres.|0Le queda muy bien el pelo, capitana.|1…Cállate y come.
+1I took my hat off for you once. Don't get used to it.|0Your hair looks lovely, Captain.|1…Hush and eat.
+0¿De verdad comían galletas con gorgojos?|1Los gorgojos eran lo más sabroso.|0Ahora entiendo lo de la caza.
+0Did you really eat biscuits with weevils?|1The weevils were the tasty part.|0Now I understand the hunting.
+1Dispárame una pregunta, ciervo.|0¿Tiene que ser «dispárame»?|1…Hazme una pregunta.
+1Fire a question at me, deer.|0Must it be "fire"?|1…Ask me a question.
+0Hoy he dicho 1.400 palabras.|1Las he contado. Han sido 1.600.|0¡Es que estaba muy contento!
+0I said 1,400 words today.|1I counted. It was 1,600.|0I was in a very good mood!
+1Artur ronca.|0Los fantasmas no respiran.|1Pues él ronca. Por orgullo.
+1Artur snores.|0Ghosts don't breathe.|1Well, he snores. Out of pride.
+0¿Me enseña a apuntar?|1Cierra un ojo.|0No tengo ninguno.|1Pues ya vas adelantado.
+0Will you teach me to aim?|1Close one eye.|0I don't have any.|1Then you're ahead already.
+1Lo oí, ¿sabes? Aquel «Artu».|0Sonaba mejor con la erre.|1Ya. Yo la echo de menos desde entonces.
+1I heard it, you know. That "Artu".|0It sounded better with the final R.|1I know. I've missed that letter ever since.
+0¿Le puedo colgar el sombrero en un cuerno?|1Nadie toca mi sombrero.|0Solo lo ofrecía.|1…El izquierdo. Y con cuidado.
+0May I hang your hat on my antler?|1Nobody touches my hat.|0Just offering.|1…The left one. Carefully.
+1¿Verdes o rojas?|0Rojas. Las verdes están ácidas.|1Bien. Las verdes las robé por si acaso.
+1Green or red?|0Red. The green ones are sour.|1Good. I stole the green ones just in case.
+0Capitana, la noche está llena de estrellas.|1Con esas se navega. Aquella es el norte.|0Con esa hablaba yo.
+0Captain, the night is full of stars.|1We sail by those. That one's north.|0I used to talk to that one.
+1Se te ha caído un hueso.|0¿Cuál?|1Uno pequeño. Me lo quedo de recuerdo.|0Es que me hace falta para andar.
+1You dropped a bone.|0Which one?|1A small one. I'll keep it as a souvenir.|0I do need it for walking.
+0¿Nos hacemos una foto los dos?|1Las piratas no sonríen.|0Yo no puedo parar. Es mi cara.
+0Shall we take a photo together?|1Pirates don't smile.|0I can't stop. It's my face.
+1Si alguien se mete contigo, me lo dices.|0¿Y usted qué haría?|1Asustarlo. Matar, ya no. Casi nunca.
+1If anyone bothers you, tell me.|0What would you do?|1Scare them. No killing anymore. Hardly ever.
+@osko artur
+1¿Tú crees que mi padre nos vería ahora?|0Diría que un rey no tiene huesos por amigos.|1Pues este príncipe sí.
+1Do you think my father could see us now?|0He'd say a king has no bones for friends.|1Well, this prince does.
+0¿Me perdonaron lo del tapiz?|1Mi abuelo salía sin nariz. Quedó mejor.|0Estaba riquísimo.
+0Did they forgive me for the tapestry?|1Grandpa ended up without a nose. An improvement.|0It was delicious.
+1Dime una cosa que nunca me dijiste.|0Que roncabas en la hierba.|1¿Y otra?|0Que me gustaba.
+1Tell me something you never told me.|0You used to snore on the grass.|1Something else?|0I liked it.
+0¡Brrrf!|1¿Qué significa eso?|0Nada. Es por los viejos tiempos.
+0Brrrf!|1What does that mean?|0Nothing. It's for old times' sake.
+1Hoy no me he enfadado con nadie.|0¿Ni con la capitana?|1Un poco. Pero se lo dije bajito.
+1I didn't get angry at anyone today.|0Not even the captain?|1A little. But I said it quietly.
+0¿Llevas el hacha de tu abuelo?|1Siempre. Ahora corta leña y tartas.|0¡Las tartas, mejor!
+0Got your grandfather's axe?|1Always. Now it cuts wood and cakes.|0Cakes are better!
+1¿Osko o Wyrex? ¿Cómo prefieres?|0Wyrex, si eres tú. Ese nombre me lo pusiste tú.|1Wyrex, entonces.
+1Osko or Wyrex? Which do you prefer?|0Wyrex, coming from you. You gave me that name.|1Wyrex, then.
+0¿Hacemos lo del caballo elegante?|1La última vez se desmayó un guardia.|0¡Era de la emoción!
+0Shall we do the elegant horse thing?|1Last time a guard fainted.|0From joy!
+1Se te ha caído la costilla de siempre.|0Es que me has abrazado.|1No pienso disculparme.
+1Your usual rib fell off.|0You hugged me, that's why.|1I'm not apologizing.
+0¿Miramos las estrellas esta noche?|1Tú pones los cuernos con hojas.|0¿Y tú la armadura?|1Pesa menos desde que floto.
+0Stargazing tonight?|1You bring the leafy antlers.|0And you the armor?|1It's lighter now that I float.
+1Cuando quieras te enseño a saludar desde el balcón.|0¿Se saluda distinto?|1Más lento y con menos ganas.
+1I can teach you to wave from a balcony.|0Is it different?|1Slower and with less enthusiasm.
+0¿Puedo contarte yo mi día, por una vez?|1Llevo un año debiéndote eso.|0Bien. Pues me levanté. Y entonces…
+0May I tell you about my day, for once?|1I've owed you that for a year.|0Good. So, I got up. And then…
+1Te lo digo poco: gracias por volver.|0Me faltaba una letra.|1Una letra muy importante.
+1I don't say it enough: thanks for coming back.|0I was one letter short.|1A very important letter.
+0Hay furtivos en el bosque otra vez.|1¿Vamos a saludar?|0¡Yo digo «hola» y tú sales de la pared!
+0There are poachers in the woods again.|1Shall we say hello?|0I say "hi" and you come out of the wall!
+1¿Al lado o detrás?|0Al lado, Artur. Siempre al lado.|1Ya lo sabía. Me gusta oírlo.
+1Beside me or behind me?|0Beside, Artur. Always beside.|1I knew that. I like hearing it.
+@jess artur
+0Artu.|1Con erre.|0Ya. Es que me gusta cómo te enfadas.
+0Artu.|1With an R.|0I know. I like how angry you get.
+1¿Sabes cuánto pesa una armadura remando de noche?|0¿Y por qué no te la quitaste?|1No se me ocurrió.
+1Know how heavy armor is when rowing at night?|0Why didn't you take it off?|1It didn't occur to me.
+0Tregua hasta la cena.|1¿Y después?|0Después hay postre. Tregua hasta mañana.
+0Truce until dinner.|1And after?|0There's dessert after. Truce until tomorrow.
+1Me has robado el escudo.|0Te lo he tomado prestado. Es una bandeja estupenda.|1¡Lleva mi blasón!|0Y ahora, sardinas.
+1You stole my shield.|0Borrowed. It makes a great tray.|1It has my coat of arms!|0And now sardines.
+0¿Los príncipes sabéis hacer nudos?|1El de la corbata.|0Madre mía. Trae esa cuerda.
+0Can princes tie knots?|1Bow ties.|0Good grief. Hand me that rope.
+1Nunca te he visto sin sombrero.|0Una vez. Y estabas gritando.|1…Es verdad. Lo siento.
+1I've never seen you without the hat.|0Once. And you were yelling.|1…True. Sorry.
+0Apuesto a que le doy a esa hoja.|1Apuesto a que yo la corto antes.|0…A la vez. Otra vez.
+0Bet I can hit that leaf.|1Bet I'll cut it first.|0…Same time. Again.
+1¿Tú duermes por las noches?|0Mal desde lo del ciervo. Mejor desde lo de la manzana.|1Yo también.
+1Do you sleep at night?|0Badly since the deer. Better since the apple.|1Me too.
+0¿Tu castillo tenía tesoro?|1Una sala entera.|0¿Y me lo cuentas ahora, que atravieso paredes?
+0Did your castle have treasure?|1A whole room.|0And you tell me now that we walk through walls?
+1Caros dice que discutimos mucho.|0No discutimos. Hablamos fuerte.|1¡Eso le dije yo!|0¡Pues eso!
+1Caros says we argue a lot.|0We don't argue. We talk loudly.|1That's what I said!|0Exactly!
+0Remas fatal, principito.|1Remé hasta tu barco y llegué.|0Dabas vueltas. Lo vimos.
+0You row terribly, princeling.|1I rowed to your ship and got there.|0In circles. We watched.
+1Si hubiéramos hablado antes de pelear…|0Estaríamos vivos y aburridos.|1Tú, con gorgojos.|0Y tú, saludando.
+1If we'd talked before fighting…|0We'd be alive and bored.|1You, with weevils.|0And you, waving.
+0¿Qué te da más miedo, el mar o yo?|1El mar no contesta.|0Buena respuesta.
+0What scares you more, the sea or me?|1The sea doesn't talk back.|0Good answer.
+1Wyrex quiere que nos demos la mano.|0Se atraviesan.|1Yo ya he cumplido.|0Y yo.
+1Wyrex wants us to shake hands.|0They go right through.|1I did my part.|0So did I.
+0Si algún día te aburres, en mi barco hace falta un grumete.|1Soy príncipe.|0Pues un grumete muy limpio.
+0If you ever get bored, my ship needs a cabin boy.|1I'm a prince.|0A very clean cabin boy, then.
+@peipo feiron
+1¿Has contado tú las raciones?|0¡Claro! ¡Una para el cliente y dos para el artista!|1Vuelve a contar.
+1Did you count the portions?|0Of course! One for the customer, two for the artist!|1Count again.
+0¡Me has cambiado la sal por el azúcar!|1Era al revés, Peipo. Te lo he arreglado.|0…Lo sabía.
+0You swapped my salt for sugar!|1It was the other way round. I fixed it.|0…I knew that.
+1Hoy ha venido Doña Cuchara.|0¡¿Y qué ha dicho de mi tarta?!|1Que le ha levantado el sombrero.|0¡Eso es bueno!
+1Madam Spoon came today.|0What did she say about my cake?!|1That it blew her hat off.|0That's good!
+0¿Qué haces con ocho cuchillos a la vez?|1Una ensalada.|0Yo con uno ya me corto.
+0What do you do with eight knives at once?|1A salad.|0I cut myself with just one.
+1Te he visto sin gorro.|0¡Mentira! ¡Olvídalo! ¿Y… qué tal?|1Muy bien, Peipo. Te queda bien la cabeza.
+1I saw you without the hat.|0Lies! Forget it! And… how was it?|1Very nice, Peipo. Your head suits you.
+0Voy a hacer una tarta de cinco pisos.|1¿Con ascensor?|0Con mecha.
+0I'm making a five-tier cake.|1With a lift?|0With a fuse.
+1El Tenedor Triste nos pide consejo.|0¡Que me lo pidan a mí!|1Quieren aprender a no quemar el agua.|0…Ve tú.
+1The Sad Fork wants our advice.|0They should ask me!|1They want to learn not to burn water.|0…You go.
+0¿Es verdad que vivías en la olla mientras yo mandaba?|1Se oía todo.|0¿También cuando ensayaba discursos?|1Esos, sobre todo.
+0Did you really live in the pot while I was in charge?|1I heard everything.|0Even me rehearsing speeches?|1Especially those.
+1El horno hace un ruido raro.|0¿«Fiuuu»?|1Sí.|0¡Al suelo! ¡Es el merengue!
+1The oven's making a strange noise.|0"Wheee"?|1Yes.|0Get down! It's the meringue!
+0Dime que soy el mejor chef del mundo.|1Eres el mejor pastelero de esta cocina.|0…Me gusta más ese.
+0Tell me I'm the best chef in the world.|1You're the best pastry chef in this kitchen.|0…I like that one better.
+1Hoy pelas tú las patatas.|0¿Cuántas?|1Un saco.|0¡Han quedado cuadradas!|1Pues patatas al dado.
+1You're peeling the potatoes today.|0How many?|1A sack.|0They came out square!|1Diced potatoes, then.
+0¿Por qué me ayudaste con el del embargo?|1Tu postre estaba buenísimo.|0¿Solo por eso?|1Y porque estabas asustado.
+0Why did you help me with the debt collector?|1Your dessert was delicious.|0Only that?|1And you were scared.
+1Una mesa quiere conocer al cocinero.|0¡Voy!|1A los dos.|0…¡Vamos!
+1A table wants to meet the chef.|0I'm coming!|1Both of us.|0…Let's go!
+0He inventado una sopa que explota.|1La sopa no explota.|0Mira el techo.
+0I invented exploding soup.|1Soup doesn't explode.|0Look at the ceiling.
+1Buen servicio hoy, socio.|0¿Lo dices en serio?|1Solo hemos perdido una ventana.
+1Good service today, partner.|0You mean it?|1We only lost one window.
+@peipo willson
+1Chef, la mesa tres pide un flan.|0¿De los normales o de los que hacen «pum»?|1Llevan casco, chef.|0¡De los buenos, entonces!
+1Chef, table three wants a flan.|0A normal one or the "boom" kind?|1They brought helmets, chef.|0The good kind, then!
+0¿Ves? Hoy no he gritado ni una vez.|1Ha gritado «¡no estoy gritando!», chef.|0Eso no cuenta.
+0See? I haven't shouted once today.|1You shouted "I'm not shouting!", chef.|0That doesn't count.
+1¿Le ayudo con el gorro, chef?|0Está torcido, ¿verdad?|1Un poquito. Le hace más simpático.|0Déjalo torcido.
+1Shall I fix your hat, chef?|0It's crooked, isn't it?|1A bit. It makes you friendlier.|0Leave it crooked.
+0Te he subido el sueldo.|1¿Tengo sueldo?|0Ahora sí. Y encima, subido.
+0I gave you a raise.|1I have a salary?|0You do now. And it's been raised.
+1Chef, ha sobrado un trocito de postre.|0¿Y lo quieres?|1Me sale humo por las orejas.|0Eso es que está en su punto.
+1Chef, there's a bit of dessert left.|0Do you want it?|1It makes smoke come out of my ears.|0That means it's just right.
+0¿Me sale bien la reverencia?|1Más abajo, chef.|0¿Así?|1Así ya es fregar. ¡Aproveche!
+0Is my bow any good?|1Lower, chef.|0Like this?|1That's scrubbing. Carry on, then!
+1Hoy he dicho que no a un cliente.|0¡Willson! ¿Y qué pasó?|1Se rio y pidió otra cosa. ¡No se acabó el mundo!
+1I said no to a customer today.|0Willson! What happened?|1They laughed and ordered something else. The world didn't end!
+0¿Tú me tienes miedo todavía?|1Un poquito, los lunes.|0¿Y hoy?|1Hoy le he traído café, chef.
+0Are you still scared of me?|1A little, on Mondays.|0And today?|1Today I brought you coffee, chef.
+1Las bandejas brillan, chef.|0¿Las has limpiado tú?|1Las ha limpiado usted. Anoche. Le vi.|0Chsss.
+1The trays are gleaming, chef.|0Did you clean them?|1You did. Last night. I saw you.|0Shhh.
+0Sonríe, Willson. Bueno, si te apetece.|1¿Y si no me apetece?|0Pues no. Estoy aprendiendo.|1…Ahora sí me apetece.
+0Smile, Willson. Well, if you feel like it.|1And if I don't?|0Then don't. I'm learning.|1…Now I feel like it.
+1Se me ha caído una miga, chef.|0¿Te duele?|1No. Pero le tenía cariño.|0Te la pego con caramelo.
+1I dropped a crumb, chef.|0Does it hurt?|1No. But I was fond of it.|0I'll stick it back with caramel.
+0¿Te acuerdas de los cuarenta platos?|1Sí, chef. Perdón, chef.|0Fue lo mejor que le ha pasado a este sitio.
+0Remember the forty plates?|1Yes, chef. Sorry, chef.|0Best thing that ever happened to this place.
+1Chef, ¿ha usado mi trapo para sonarse?|0¡Era una emergencia!|1Tengo otro. Siempre tengo otro.
+1Chef, did you blow your nose on my cloth?|0It was an emergency!|1I have another. I always have another.
+0Hoy sirvo yo las mesas.|1¡Ay! ¿Y yo qué hago?|0Sentarte y pedir.|1…Un vaso de agua. ¿Es mucho pedir?
+0I'm waiting tables today.|1Oh! What do I do?|0Sit down and order.|1…A glass of water. Is that too much?
+1Chef, usted no es mal jefe.|0¿No?|1Es muy buen pastelero.|0Willson, eso es lo más listo que he oído.
+1Chef, you're not a bad boss.|0No?|1You're a very good pastry chef.|0Willson, that's the cleverest thing I've heard.
+@feiron willson
+0Willson, siéntate cinco minutos.|1¿Cinco? ¿Seguidos?|0Seguidos.|1Me quedo de pie, pero muy relajado.
+0Willson, sit down for five minutes.|1Five? In a row?|0In a row.|1I'll stand, but very relaxed.
+1Jefe, el primer día me puso una pajarita.|0Te quedaba grande.|1Y ahora me queda perfecta.
+1Boss, on day one you gave me a bow tie.|0It was too big.|1And now it fits perfectly.
+0¿Has cenado tú, Willson?|1He servido cuarenta cenas.|0No es lo mismo. Ven aquí, que te pongo un plato.
+0Have you had dinner, Willson?|1I served forty dinners.|0Not the same. Come here, I'll fix you a plate.
+1¿Soy lo mejor que le ha pasado al restaurante?|0Después del horno.|1¡Sigo segundo! ¡Qué honor!
+1Am I the best thing that's happened to the restaurant?|0After the oven.|1Still second! What an honor!
+0Las cucharas de oro están torcidas.|1Las enderezo cada mañana, jefe.|0¿Y quién las tuerce?|1El postre de las nueve.
+0The golden spoons are crooked.|1I straighten them every morning, boss.|0Who tilts them?|1The nine o'clock dessert.
+1Un cliente me ha dado propina.|0¿Cuánto?|1Un botón.|0Guárdalo. Con uno así empezamos.
+1A customer left me a tip.|0How much?|1A button.|0Keep it. We started out with one like that.
+0¿Qué tal con Peipo?|1Ayer me pidió las cosas por favor.|0¿Y te asustaste?|1Muchísimo.
+0How's it going with Peipo?|1Yesterday he said please.|0Did it scare you?|1Terribly.
+1Jefe, ¿el armario de las escobas lo tiramos?|0Lo he convertido en despensa.|1Huele mejor. Ya no huele a mí.
+1Boss, are we throwing out the broom closet?|0I turned it into a pantry.|1Smells better. It doesn't smell of me anymore.
+0Coge esta pata y bailamos.|1¿Cuál de las ocho?|0La que no esté fregando.
+0Take a leg and let's dance.|1Which of the eight?|0Any that isn't washing up.
+1He soñado que se me rompía un plato.|0¿Y qué pasaba?|1Nada. Usted lo barría cantando.|0Eso no es un sueño, fue el jueves.
+1I dreamed I broke a plate.|0What happened?|1Nothing. You swept it up, singing.|0That wasn't a dream, it was Thursday.
+0¿Inventamos un postre, como antes?|1¿De galleta?|0¿No te da cosa?|1De galleta de otra familia.
+0Shall we invent a dessert, like before?|1With cookies?|0Doesn't that bother you?|1Cookies from another family.
+1Jefe, hay cola hasta la fuente.|0¿Y tenemos sopa?|1Una olla.|0Le echo agua y cariño, y llega.
+1Boss, the queue reaches the fountain.|0Do we have soup?|1One pot.|0I'll add water and love, it'll stretch.
+0Cuando vendí el restaurante, solo pensaba en ti.|1Y yo en la olla, que hacía ruiditos.|0Era yo, saludando.
+0When I sold the restaurant, I only thought of you.|1And I of the pot, which made little noises.|0That was me, waving.
+1¿Me tiemblan mucho las manos hoy?|0Lo justo. El café llega con espumita.|1¡Es mi especialidad!
+1Are my hands shaking a lot today?|0Just enough. The coffee arrives frothy.|1It's my specialty!
+0Mañana cerramos y vamos de excursión.|1¿Y las mesas?|0Se quedan aquí, Willson.|1¿Solitas?
+0Tomorrow we're closed. We're going on a trip.|1And the tables?|0They're staying here, Willson.|1All alone?
+@yuki cryo
+1He hecho otro muñeco de nieve.|0¿Con escoba?|1Sin escoba. Me dan respeto.
+1I built another snowman.|0With a broom?|1No broom. I respect those.
+0¿Me enseñas a no tropezar?|1Mira al suelo.|0¿Y tú cómo miras con la máscara?|1Con práctica.
+0Teach me not to trip?|1Look at the ground.|0How do you see with that mask?|1Practice.
+1Tu clan pagó una fortuna por encontrarte.|0¿Mucho?|1Mucho.|0Pues me pienso subir el precio de los abrazos.
+1Your clan paid a fortune to find you.|0A lot?|1A lot.|0Then I'm charging more for hugs.
+0Hoy friegas tú.|1¿Es una orden?|0Es que yo cociné.|1…Justo. Voy.
+0You're washing up today.|1Is that an order?|0I did the cooking.|1…Fair. On it.
+1He dormido toda la noche.|0¡Cryo! ¡Eso es genial!|1Roncabas. Me ayudó.
+1I slept all night.|0Cryo! That's great!|1You were snoring. It helped.
+0¿Qué llevas en la mochila?|1Vendas, cuerda y galletas.|0¿Galletas?|1Para ti.
+0What's in your backpack?|1Bandages, rope and cookies.|0Cookies?|1For you.
+1Te vi escondido detrás de la columna.|0¿Cómo?|1Saludaste.|0Es que ibas muy serio.
+1I saw you hiding behind the column.|0How?|1You waved.|0You looked so serious.
+0En mi clan no existía la palabra «casi».|1En mi tropa no existía «gracias».|0Menudos diccionarios.
+0My clan had no word for "almost".|1My squad had none for "thanks".|0What terrible dictionaries.
+1¿Cómo se juega sin ganar?|0Te ríes, te caes y meriendas.|1Entendido. Empiezo por la merienda.
+1How do you play without winning?|0You laugh, fall over and have a snack.|1Understood. Starting with the snack.
+0Le debo tres monedas a un ninja.|1¿Te persigue por eso?|0Creo que ahora solo por eso.
+0I owe three coins to a ninja.|1Is that why he's after you?|0These days, I think that's the only reason.
+1La alarma me ha dado los buenos días.|0¿A gritos?|1Sí. Pero con cariño.
+1The alarm said good morning to me.|0Screaming?|1Yes. But fondly.
+0¿Tienes un color favorito?|1El blanco.|0¿Por la nieve?|1Por la capucha que me tejiste.
+0Do you have a favorite color?|1White.|0Because of the snow?|1Because of the hood you knitted me.
+1Tus shurikens están en mi almohada.|0Los puse a secar.|1…Pinchan.|0Los pondré en la de Glacius.
+1Your shurikens are on my pillow.|0They were drying.|1…They're sharp.|0I'll use Glacius's pillow.
+0Si pudieras pedir una cosa, ¿qué pedirías?|1Otro día como hoy.|0¡Eso es facilísimo!
+0If you could ask for one thing?|1Another day like today.|0That's so easy!
+1No sé contar chistes.|0Inténtalo.|1Era un soldado. Fin.|0…Me ha dado mucha risa.
+1I can't tell jokes.|0Try.|1There was a soldier. The end.|0…That was hilarious.
+@yuki glacius
+1He ampliado la despensa.|0¿Con más pescado?|1Con otro tipo de pescado.
+1I expanded the pantry.|0With more fish?|1With a different kind of fish.
+0Glacius, ¿por qué la fortaleza tiene catorce habitaciones?|1Por si venía alguien.|0¿Y tardó mucho?|1Años. Llegaste tú.
+0Glacius, why fourteen rooms?|1In case someone came.|0Did it take long?|1Years. Then you arrived.
+1Yuki, sal de detrás de la cortina.|0¿Cómo me has visto?|1La cortina ha estornudado.
+1Yuki, come out from behind the curtain.|0How did you see me?|1The curtain sneezed.
+0¡Guerra de bolas de nieve!|1Es una orden que acepto encantado.|0¡Pero sin catapulta!|1…Eso ya no lo prometo.
+0Snowball war!|1An order I gladly accept.|0But no catapult!|1…That I can't promise.
+1¿Has hablado hoy con tus pies?|0El derecho está enfadado.|1Ponle dos calcetines.
+1Did you talk to your feet today?|0The right one is upset.|1Give it two socks.
+0¿Me haces sitio en el trono?|1No es un trono. Es una silla grande.|0Pues cabemos los tres.
+0Make room for me on the throne?|1It's not a throne. It's a big chair.|0Then all three of us fit.
+1Las crías me han escrito.|0¿Qué cuentan?|1Que mandan muy bien. Y que me echan de menos.|0Pues vamos a verlas.
+1The chicks wrote to me.|0What do they say?|1That they're good leaders. And they miss me.|0Let's go see them, then.
+0He cocinado yo. Sin pescado.|1¿Y qué lleva?|0Arroz.|1¿Y qué más?|0Más arroz.
+0I cooked. No fish.|1What's in it?|0Rice.|1What else?|0More rice.
+1No te disculpes tanto, Yuki.|0Perdón.|1¿Ves?|0Perdón por lo del perdón.
+1Stop apologizing so much, Yuki.|0Sorry.|1See?|0Sorry about the sorry.
+0¿Alguna vez has intentado andar sin ruido?|1Una vez. Se rompió el suelo.|0Lo tuyo es otro estilo.
+0Have you ever tried walking quietly?|1Once. The floor broke.|0You have a different style.
+1Cometer un error no te quita el nombre.|0¿Y el clan?|1Clan ya tienes. Come.
+1A mistake doesn't take away your name.|0And my clan?|1You have a clan. Eat.
+0La alarma me ha llamado «intruso» otra vez.|1Es la costumbre.|0¡Vivo aquí!|1Dile la contraseña: «sopa».
+0The alarm called me "intruder" again.|1Force of habit.|0I live here!|1Tell it the password: "soup".
+1¿Qué le has hecho a mi capa?|0Un fuerte. Tiene dos plantas.|1…¿Puedo entrar?
+1What did you do to my cape?|0A fort. It has two floors.|1…Can I come in?
+0¿Tú de pequeño eras así de grande?|1Era una bola con patas.|0¡Como ahora!|1Yuki.|0Perdón.
+0Were you this big as a kid?|1I was a ball with feet.|0Like now!|1Yuki.|0Sorry.
+1Hoy has aterrizado de pie.|0¡Lo has visto!|1Lo he apuntado en la pared.
+1You landed on your feet today.|0You saw it!|1I wrote it on the wall.
+@cryo glacius
+0Comandante.|1Glacius.|0Comandante Glacius.|1Bueno. Vamos avanzando.
+0Commander.|1Glacius.|0Commander Glacius.|1Fine. We're getting there.
+1¿Repites sopa?|0¿Se puede?|1Hasta que se acabe la olla.|0…Entonces, tres más.
+1More soup?|0Is that allowed?|1Until the pot is empty.|0…Three more, then.
+0He arreglado la alarma.|1¿Y qué dice ahora?|0«Piii, buenos días».|1Mucho mejor.
+0I fixed the alarm.|1What does it say now?|0"Beeep, good morning."|1Much better.
+1No hace falta que duermas de pie, Cryo.|0Costumbre.|1Te he comprado una almohada.|0…Es blanda.
+1You don't need to sleep standing up, Cryo.|0Habit.|1I bought you a pillow.|0…It's soft.
+0¿Por qué me lanzaste la cuerda aquel día?|1Estabas solo ahí fuera.|0Os había atacado.|1Y estabas solo.
+0Why did you throw me the rope that day?|1You were alone out there.|0I had attacked you.|1And you were alone.
+1¿Cuántas trampas pisaste al subir?|0Ninguna. Las marqué.|1Me dolió un poco, ¿sabes?|0Eran buenas trampas.
+1How many traps did you step on?|0None. I marked them.|1That hurt a bit, you know.|0They were good traps.
+0Las crías me han puesto un gorro.|1Te queda pequeño.|0No me lo voy a quitar.
+0The chicks put a hat on me.|1It's too small.|0I'm not taking it off.
+1Di una cosa que te guste.|0El silencio.|1¿Otra?|0Cuando lo rompéis.
+1Name something you like.|0Silence.|1Something else?|0When you two break it.
+0Hoy no he contado las salidas.|1¿Y eso?|0No pensaba irme.
+0I didn't count the exits today.|1How come?|0I wasn't planning to leave.
+1Baja los cañones en la mesa, hijo.|0Perdón. ¿Dónde los dejo?|1Con los paraguas.
+1No cannons at the table, son.|0Sorry. Where do I leave them?|1With the umbrellas.
+0¿Echa de menos a su manada?|1Todos los días. Pero ahora cuento tres y me salen bien las cuentas.|0…Tres. Sí.
+0Do you miss your colony?|1Every day. But now I count to three and it adds up.|0…Three. Yes.
+1¿Quieres dar tú la orden hoy?|0¿Cuál?|1La que quieras.|0…Siesta.|1¡A sus órdenes!
+1Want to give the order today?|0Which one?|1Any.|0…Nap time.|1Yes, sir!
+0He bombardeado un muñeco de nieve.|1¿El de la escoba?|0Otra vez.|1Es que tiene muy mal genio.
+0I bombed a snowman.|1The one with the broom?|0Again.|1It does have a temper.
+1¿Qué llevas ahí?|0Un dibujo. De las crías. Soy yo.|1Te han pintado sonriendo.|0…Se han fijado bien.
+1What's that?|0A drawing. By the chicks. It's me.|1They drew you smiling.|0…They pay attention.
+0Glacius. Gracias por la invitación.|1Hace meses de eso.|0Ya. Pero no lo había dicho.
+0Glacius. Thanks for the invitation.|1That was months ago.|0I know. I hadn't said it.
+@jaspe barny
+1Jaspe, ¿qué estás haciendo?|0Jaspe ser piedra normal.|1Estás en medio de la plaza.|0Piedra normal de plaza.
+1Jaspe, what are you doing?|0Jaspe be normal rock.|1You're in the middle of the plaza.|0Normal plaza rock.
+0¿Bicho dormir en cabeza de Jaspe?|1Dice que estás fresquito.|0Jaspe no moverse hasta mañana.
+0Bug sleep on Jaspe head?|1He says you're nice and cool.|0Jaspe not move until tomorrow.
+1Hoy un niño se ha reído de mis orejas.|0¿Jaspe aplastar?|1No. Luego quiso tocar a Eco y ya somos amigos.
+1A kid laughed at my ears today.|0Jaspe squash?|1No. Then he wanted to pet Echo and now we're friends.
+0Orejas grandes oír lejos. ¿Qué oír ahora?|1Alguien está haciendo sopa.|0¡Orejas grandes ser las mejores!
+0Big ears hear far. What hear now?|1Somebody's making soup.|0Big ears the best!
+1¿Cuántos inviernos tienes, Jaspe?|0Mil. Y uno contigo.|1Oh.|0Ese último ser más corto.
+1How many winters old are you, Jaspe?|0Thousand. And one with you.|1Oh.|0That last one feel shorter.
+0Jaspe aprender palabra nueva: «murciélago».|1¡Muy bien! ¡Es difícil!|0Bicho gustar más.
+0Jaspe learn new word: "echolocation".|1Wow! That's a hard one!|0Bug better.
+1¿Jugamos al escondite?|0Jaspe esconder. Uno, dos…|1Se cuenta al buscar, Jaspe.|0Ah. Jaspe encontrar a Jaspe.
+1Hide and seek?|0Jaspe hide. One, two…|1The seeker counts, Jaspe.|0Oh. Jaspe find Jaspe.
+0León dormir mucho.|1Veinte horas al día. Ya te lo dije.|0Jaspe querer ser león.
+0Lion sleep a lot.|1Twenty hours a day. I told you.|0Jaspe want be lion.
+1Eco ha traído otra piedrecita.|0¿Para Jaspe?|1Es para tu colección.|0Bicho regalar. Jaspe llorar cristalitos.
+1Echo brought another little stone.|0For Jaspe?|1For your collection.|0Bug give gift. Jaspe cry little crystals.
+0Orejas grandes caer en cueva con «aaah».|1Muy largo, el «aaah».|0Jaspe escuchar. Jaspe pensar: canción.
+0Big ears fall in cave with "aaah".|1A very long "aaah".|0Jaspe hear. Jaspe think: song.
+1Mi clase ha ido al zoo otra vez.|0¿Tú ir?|1Me he quedado contigo. Eres más raro que el león.|0¡Gracias!
+1My class went to the zoo again.|0You go?|1I stayed with you. You're odder than the lion.|0Thanks!
+0¿Hacer muro con piedras?|1¿Para qué?|0Para saltar muro.|1¡Me apunto!
+0Make wall with rocks?|1What for?|0For jump wall.|1I'm in!
+1¿Te hace cosquillas cuando grito?|0Aquí, en cristal de atrás. Hacer «triiin».|1¡Eres un xilófono!
+1Does my shouting tickle?|0Here, back crystal. Go "triiing".|1You're a xylophone!
+0Sombreros amarillos no volver, ¿verdad?|1No. Y si vuelven, somos cuatro.|0Cuatro con bicho.
+0Yellow hats not come back, right?|1No. And if they do, there's four of us.|0Four with bug.
+1¿Un abrazo?|0Jaspe poner lado sin pinchos.|1Es un lado muy pequeñito.|0Tú ser pequeñita.
+1Hug?|0Jaspe use side with no spikes.|1That's a very small side.|0You very small.
+@jaspe batisko
+0Hombre bola, olla estar en lago.|1¿Otra vez?|0Olla querer nadar.
+0Ball man, pot in lake.|1Again?|0Pot want swim.
+1Jaspe, ¿sabes que eres amatista?|0Jaspe ser Jaspe.|1Tienes razón. Lo corrijo en el libro.
+1Jaspe, did you know you're amethyst?|0Jaspe is Jaspe.|1You're right. I'll correct the book.
+0¿Por qué tirar cuaderno al agua aquel día?|1Porque importabas más que mis notas.|0Jaspe guardar cuaderno. Estar seco ya.
+0Why throw notebook in water that day?|1Because you mattered more than my notes.|0Jaspe keep notebook. Dry now.
+1¿Quién se ha llevado mi baúl?|0Lago.|1El lago no tiene manos.|0Ji, ji, ji.
+1Who took my trunk?|0Lake.|1Lakes don't have hands.|0Hee, hee, hee.
+0Hombre bola rodar. ¿Jaspe empujar?|1Despacito, Jas… ¡AAAAH!|0Hombre bola rodar muy bien.
+0Ball man roll. Jaspe push?|1Gently, Jas… AAAAH!|0Ball man roll very good.
+1Hoy la sopa lleva setas de las buenas.|0¿Y alga?|1Y alga.|0¿Y piedrecita?|1Esa la pones tú.
+1Tonight's soup has the good mushrooms.|0And seaweed?|1And seaweed.|0And little stone?|1That part's yours.
+0Jaspe contar muestras. Siete.|1Hay cuatrocientas catorce.|0Siete y muchas.
+0Jaspe count samples. Seven.|1There are four hundred and fourteen.|0Seven and many.
+1¿Te dan miedo los picos todavía?|0Un poco.|1El mío se rompió hace años. Lo uso de perchero.
+1Still scared of pickaxes?|0A little.|1Mine broke years ago. I use it as a coat rack.
+0Geodas brillar bonito.|1Las giré una a una. Tardé un mes.|0Jaspe verte. Jaspe aplaudir bajito.
+0Geodes shine pretty.|1I turned them one by one. It took a month.|0Jaspe watch. Jaspe clap quietly.
+1Quiero presentarte en un congreso de geología.|0¿Haber sopa?|1Hay canapés.|0Jaspe pensarlo.
+1I'd like to introduce you at a geology conference.|0There soup?|1There are canapés.|0Jaspe think about it.
+0¿Profe de siesta venir a cueva?|1¿El de biología? Se dormiría él.|0Jaspe hacer cama de musgo.
+0Sleepy teacher come to cave?|1The biology one? He'd fall asleep.|0Jaspe make moss bed.
+1Tu huella mide más que mi máquina.|0Jaspe andar de puntillas.|1Se nota. Solo ha temblado medio lago.
+1Your footprint is bigger than my machine.|0Jaspe walk on tiptoe.|1I can tell. Only half the lake shook.
+0Hombre bola hablar con otras piedras.|1¿Estás celoso?|0Jaspe no. …¿Qué decir ellas?|1Que eres el más guapo.
+0Ball man talk to other rocks.|1Are you jealous?|0Jaspe no. …What they say?|1That you're the prettiest.
+1Podía irme a casa y me quedé.|0¿Por sopa?|1Por con quién la tomo.|0Jaspe brillar ahora.
+1I could have gone home and I stayed.|0For soup?|1For who I have it with.|0Jaspe shine now.
+0¿Hombre bola enseñar a leer a Jaspe?|1¡Claro! Esta es la J.|0Jota parecer anzuelo.|1Esa es la tuya.
+0Ball man teach Jaspe read?|1Of course! This is a J.|0J look like hook.|1That one's yours.
+@barny batisko
+1Barny, ¿cuántas salas nos faltan en el mapa?|0Eco dice que seis.|1¿Y cómo lo sabe?|0Ha chocado con cinco.
+1Barny, how many rooms are left to map?|0Echo says six.|1How does he know?|0He bumped into five.
+0¿Es verdad que dibujaste una sala del revés?|1Tres años tardé.|0¿Y le das la vuelta al papel?|1…Tres años.
+0Did you really draw a room upside down?|1It took me three years.|0Why not flip the paper?|1…Three years.
+1¿Qué has traído del mundo de fuera?|0Deberes.|1¡Qué maravilla! ¿Puedo?|0Son todos tuyos.
+1What did you bring from outside?|0Homework.|1Wonderful! May I?|0They're all yours.
+0Batisko, llevas una seta en el bigote.|1Es la cena.|0Eco la quiere.|1Que pida turno.
+0Batisko, there's a mushroom in your mustache.|1That's dinner.|0Echo wants it.|1He can wait his turn.
+1Cuando caíste, creí que eras una alucinación.|0¿Por qué?|1Decías frases enteras.
+1When you fell in, I thought you were a hallucination.|0Why?|1You spoke in full sentences.
+0En el cole se ríen de lo que me gusta.|1A mí me llamaban friki de las piedras.|0¿Y qué hacías?|1Seguir. Mira qué bien me va.
+0At school they laugh at what I like.|1They called me the rock nerd.|0What did you do?|1Kept going. Look how well it turned out.
+1¿Eco ve en la oscuridad o solo oye?|0Oye tan bien que es como ver.|1¡Lo apunto! ¡Página nueva!
+1Does Echo see in the dark or just hear?|0He hears so well it's like seeing.|1I'm noting that! New page!
+0Tu máquina hace «ñiiic».|1Lleva tres luces, por si fallan dos.|0Van fallando cuatro.|1Pues qué mal cuento.
+0Your machine squeaks.|1It has three lights, in case two fail.|0Four are out.|1I'm terrible at counting, then.
+1¿Hoy tienes examen?|0De biología.|1Te acompaño en el sentimiento.|0¡Es mi favorita!|1Qué juventud.
+1Test today?|0Biology.|1My condolences.|0It's my favorite!|1Kids these days.
+0¿Tú tienes casa fuera?|1Con la nevera abierta desde hace años.|0…No volvamos nunca.
+0Do you have a house outside?|1With the fridge open for years.|0…Let's never go back.
+1He puesto tu nombre a una geoda.|0¿Cómo es?|1Pequeña, ruidosa y brilla por dentro.|0¡Eh! …Gracias.
+1I named a geode after you.|0What's it like?|1Small, loud and sparkly inside.|0Hey! …Thanks.
+0Eco ha dormido en tu casco.|1Ya lo sé. Ha dejado propina.|0Perdón.|1Es abono. Las setas están encantadas.
+0Echo slept in your helmet.|1I know. He left a tip.|0Sorry.|1It's fertilizer. The mushrooms are thrilled.
+1¿Qué se oye hoy en la plaza?|0Agua, pasos y una tripa.|1La tripa soy yo.
+1What can you hear in the plaza today?|0Water, footsteps and a tummy.|1The tummy is me.
+0Si gritas en esta plaza, no contesta nadie.|1En la cueva siempre te contestabas tú.|0Aquí me contestas tú.
+0Shout in this plaza and nobody answers.|1In the cave you always answered yourself.|0Here you answer me.
+1Cinco minutos, dije. Solo a asomarme.|0¿Y cuánto llevas?|1He perdido la cuenta. Han merecido la pena.
+1Five minutes, I said. Just a peek.|0How long has it been?|1I lost count. Worth every one.
+@tanko glacius
+0Papá, no me peines delante de la tropa.|1Tienes una pluma levantada.|0¡Es una antena!
+0Dad, don't fix my feathers in front of the troops.|1One is sticking up.|0It's an antenna!
+1¿El tanque pasa la revisión?|0Todos los años.|1¿Y el pingüino?|0…El pingüino, no tanto.
+1Does the tank get serviced?|0Every year.|1And the penguin?|0…The penguin, less so.
+0He traído un informe.|1¿Es un dibujo?|0Es un informe con ceras.|1Va a la nevera.
+0I brought a report.|1Is it a drawing?|0It's a report in crayon.|1It goes on the fridge.
+1De pequeño dormías dentro de mi casco.|0¡Papá!|1Con chupete.|0¡PAPÁ!
+1You used to sleep in my helmet.|0Dad!|1With a pacifier.|0DAD!
+0¿Me dejas tu cañón un ratito?|1¿Has acabado los deberes?|0Soy comandante de tanque.|1Eso no es un sí.
+0Can I borrow your cannon for a bit?|1Did you finish your homework?|0I'm a tank commander.|1That's not a yes.
+1Te he puesto sardinas en la guantera.|0Olía raro. Creí que era el motor.|1¿Desde cuándo?|0Desde marzo.
+1I put sardines in your glove box.|0It smelled odd. I thought it was the engine.|1Since when?|0March.
+0¡Carrera cuesta abajo! ¡Tanque contra barriga!|1Con la barriga no me gana nadie.|0¡Trampa! ¡Tienes más!
+0Downhill race! Tank versus belly!|1Nobody beats me on my belly.|0No fair! You've got more!
+1¿Llamas cuando llegas?|0Papá, estoy a dos calles.|1Dos calles también se llaman.
+1Will you call when you arrive?|0Dad, I'm two streets away.|1Two streets still count.
+0Hoy he ganado sin disparar.|1¿Cómo?|0Hablé con ellos. Y saqué sardinas.|1…Ese es mi hijo.
+0I won today without firing.|1How?|0I talked to them. And took out sardines.|1…That's my son.
+1¿Conoces a Yuki y a Cryo?|0Sí. Yuki se escondió en mi cañón.|1¿Y qué pasó?|0Voló muy bien.
+1Have you met Yuki and Cryo?|0Yes. Yuki hid in my cannon.|1What happened?|0He flew beautifully.
+0¿De quién he sacado yo la puntería?|1De mí.|0¿Y el despiste?|1De tu abuelo.
+0Who did I get my aim from?|1From me.|0And my clumsiness?|1Your grandfather.
+1Ese tanque necesita una manta.|0Es de hierro.|1Hierro frío. Peor me lo pones.
+1That tank needs a blanket.|0It's made of iron.|1Cold iron. Even worse.
+0Papá, ¿tú tuviste miedo alguna vez?|1Cuando rompiste el huevo.|0¿De mí?|1De hacerlo mal.
+0Dad, were you ever scared?|1When you hatched.|0Of me?|1Of doing it wrong.
+1¿Me llevas en el tanque?|0Hay que agachar la cabeza.|1Me he quedado encajado.|0Otra vez, papá.
+1Give me a ride in the tank?|0You have to duck.|1I'm stuck.|0Again, Dad.
+0¡Saludo militar!|1Abrazo.|0¡Saludo!|1Abrazo.|0…Vale. Pero rápido, que miran.
+0Military salute!|1Hug.|0Salute!|1Hug.|0…Fine. Quick, people are looking.
+@paira baltor
+0Papá, ¿has venido andando?|1En silla. Con cuatro porteadores.|0Eso no es andar.|1Ellos sí andaban.
+0Dad, did you walk here?|1By sedan chair. Four bearers.|0That's not walking.|1They walked.
+1El esqueletito pregunta por ti.|0¿El que me regalaste?|1Se ha aprendido el béisbol. Usa su propio brazo de bate.
+1The little skeleton asks about you.|0The one you gave me?|1He learned baseball. He bats with his own arm.
+0¿Por qué dijiste que nadie me querría aquí?|1Me equivoqué.|0¿Puedes repetirlo?|1Un rey solo se equivoca una vez al día.
+0Why did you say nobody would love me up here?|1I was wrong.|0Can you repeat that?|1A king is wrong only once a day.
+1He redecorado tu cuarto.|0¿Más calaveras?|1Un póster de béisbol. Con una calavera pequeña.
+1I redecorated your room.|0More skulls?|1A baseball poster. With one small skull.
+0Ayew dice que des menos miedo.|1¿Y cómo se hace?|0Sonríe.|1…|0Vale, mejor sin sonreír.
+0Ayew says you should be less scary.|1How?|0Smile.|1…|0Okay, better without the smile.
+1Tus amigos no se fueron cuando llegó mi ejército.|0Ni se lo pensaron.|1Yo sí lo pensé. Mucho rato, después.
+1Your friends didn't leave when my army came.|0They didn't think twice.|1I did. For a long time, afterwards.
+0¿Cuidas de Cerbi?|1Duerme en mi cama. Los tres.|0¡A mí no me dejabas!|1He madurado.
+0Are you looking after Cerbi?|1He sleeps in my bed. All three.|0You never let me!|1I've matured.
+1¿Qué significa «strike»?|0Que has fallado.|1Entonces no me interesa.|0Todos fallan, papá.|1…Explícame más.
+1What is a "strike"?|0It means you missed.|1Not interested, then.|0Everyone misses, Dad.|1…Tell me more.
+0¿Me firmas la autorización del partido?|1«Yo, Báltor, Señor de las Llamas…».|0Solo la firma, papá.
+0Will you sign my permission slip?|1"I, Báltor, Lord of the Flames…"|0Just the signature, Dad.
+1Aquí arriba hay demasiada luz.|0Te regalo una gorra.|1¿Encima de la corona?|0Al revés mola más.
+1There's too much light up here.|0Have a cap.|1Over the crown?|0It looks cooler backwards.
+0¿Quién reina cuando vienes a verme?|1Caros.|0¿Y qué hace?|1Suspirar. Funciona muy bien.
+0Who rules when you visit me?|1Caros.|0What does he do?|1He sighs. It works very well.
+1Me han pedido que no abra portales en el estadio.|0Es que se cayó el árbitro.|1Se lo devolví. Un poco tostado.
+1They asked me not to open portals in the stadium.|0The referee fell in.|1I returned him. Slightly toasted.
+0¿Te sientas con mis amigos en la grada?|1El robot me ha ofrecido palomitas.|0¿Y?|1He dicho «gracias». No lo cuentes.
+0Will you sit with my friends in the stands?|1The robot offered me popcorn.|0And?|1I said "thank you". Tell no one.
+1De joven yo también quise escaparme.|0¿Y por qué no lo hiciste?|1Porque no tenía un Ayew.
+1When I was young I wanted to run away too.|0Why didn't you?|1I had no Ayew.
+0Papá, ¿vienes el domingo a comer?|1Tengo un reino que gobernar.|0Hay costillas.|1…El reino puede esperar.
+0Dad, lunch on Sunday?|1I have a kingdom to rule.|0There are ribs.|1…The kingdom can wait.
+@osko ogul
+0¡Buenos días, señor Ogul!|1Un año evitándome sería lo normal.|0Prefiero saludar. Me hace ilusión hablar.
+0Good morning, Mr. Ogul!|1Most would avoid me for a year.|0I'd rather greet you. I love talking.
+1Ciervo, ¿la voz que te di funciona bien?|0De maravilla. Barandilla, ¿ve?|1No la hice para eso.
+1Deer, does the voice I gave you work well?|0Wonderfully. Banister, see?|1I didn't make it for that.
+0¿Ya sabe usted estornudar?|1Lo ensayo. «A… chís».|0Le falta polvo.|1Y nariz.
+0Can you sneeze yet?|1I practice. "A… choo."|0You need dust.|1And a nose.
+1Un alma pesa muy poco. Podrías prestármela.|0Está en uso.|1Los jueves.|0Tampoco los jueves.
+1A soul weighs very little. You could lend me yours.|0It's in use.|1On Thursdays.|0Not on Thursdays either.
+0Esta noche miramos las estrellas. ¿Se viene?|1¿Yo?|0Hay sitio en la hierba.|1…Llevaré el caldero. Por si refresca.
+0We're stargazing tonight. Coming?|1Me?|0There's room on the grass.|1…I'll bring the cauldron. In case it gets chilly.
+1Se me ha oxidado un tornillo.|0¿Le duele?|1No siento nada.|0Pues ha puesto cara de «ay».
+1One of my screws has rusted.|0Does it hurt?|1I feel nothing.|0You made an "ouch" face, though.
+0¿Qué fue del tejón que estornudó?|1Es una tetera muy feliz.|0¿Cómo lo sabe?|1Silba.
+0What became of the badger that sneezed?|1It's a very happy teapot.|0How do you know?|1It whistles.
+1Tu amigo el príncipe me mira mal.|0Es por el hacha. Siempre mira así con el hacha.|1Siempre lleva el hacha.
+1Your friend the prince glares at me.|0It's the axe. He always looks like that with it.|1He always has it.
+0Hoy llueve. ¿Lo nota?|1Noto gotas. No noto lluvia.|0Quédese un rato. A mí también me costó.
+0It's raining. Can you feel it?|1I feel drops. Not rain.|0Stay a while. It took me time too.
+1Te hice daño y me traes fruta. No lo entiendo.|0Yo tampoco entendía a la gente. Tardé un año.
+1I hurt you and you bring me fruit. I don't get it.|0I didn't understand people either. It took me a year.
+0¿Le enseño a tener cosquillas?|1Imposible. Soy de metal. Je.|0¿Eso ha sido un «je»?|1Un fallo del ojo.
+0Shall I teach you to be ticklish?|1Impossible. I'm metal. Heh.|0Was that a "heh"?|1An eye malfunction.
+1He visto tu futuro, ciervo.|0¿Hay manzanas?|1Demasiadas.|0¡Entonces es bueno!
+1I saw your future, deer.|0Are there apples?|1Too many.|0Then it's a good one!
+0¿Quién le fabricó, señor Ogul?|1Alguien con prisa.|0Pues le quedó un sombrero muy bonito.
+0Who built you, Mr. Ogul?|1Someone in a hurry.|0Well, the hat turned out lovely.
+1Ayer parpadeé dos veces.|0¡Enhorabuena!|1Pensaba en aquello que me dijiste. Lo de ser amigo.
+1I blinked twice yesterday.|0Congratulations!|1I was thinking of what you said. About being friends.
+0Si algún día tiene alma, ¿qué hará primero?|1Pedirte perdón. Bien pedido.|0Eso ya se lo he notado.
+0If you ever get a soul, what will you do first?|1Apologize to you. Properly.|0I think you just did.
+@syle feiron
+1¿Mesa para uno, como antes?|0Para cuatro. Las cosas han mejorado.|1¡Marchando cuatro sopas!
+1Table for one, like before?|0For four. Things have improved.|1Four soups coming up!
+0Llevo un tenedor en el bolsillo desde aquel día.|1¿Once días mirándome soñar?|0Doce. El primero no te lo dije.
+0I've carried a fork since that day.|1Eleven days watching me dream?|0Twelve. I never mentioned the first.
+1¿Sigues guardando el botón?|0Lo recuperé. Está enmarcado.|1Nuestra primera caja.
+1Do you still have the button?|0I got it back. It's framed.|1Our first savings.
+0Su plato del día pierde veinte céntimos.|1Pero hace feliz a mucha gente.|0Lo he puesto en otra columna. Sale ganando.
+0Your dish of the day loses twenty cents.|1But it makes people happy.|0I put that in another column. You're in profit.
+1Prueba esto y dime qué lleva.|0Pimentón, laurel y un 3 % de nostalgia.|1¡Has acertado hasta el laurel!
+1Taste this and tell me what's in it.|0Paprika, bay leaf and 3% nostalgia.|1You even got the bay leaf!
+0¿Ha pensado en abrir otro restaurante?|1Tengo ocho patas, no dieciséis.|0Yo pondría las mesas. Usted, el corazón.
+0Have you thought of opening a second restaurant?|1I have eight legs, not sixteen.|0I'd supply the tables. You, the heart.
+1Treason se llevó tres cucharas.|0Cinco. Devolverá dos y dirá que son un regalo.|1Son mis cucharas.|0Finja sorpresa.
+1Treason took three spoons.|0Five. He'll return two and call them a gift.|1They're my spoons.|0Act surprised.
+0¿Cómo decide cuánta sal echar?|1A ojo.|0¿Sin calcular nada?|1Nada.|0…Admirable. Aterrador, pero admirable.
+0How do you decide how much salt?|1By eye.|0No calculations?|1None.|0…Admirable. Terrifying, but admirable.
+1Te limpiaste las gafas con la primera cucharada.|0Creí que veía mal. Una sopa no podía ser así.|1¡Y repetiste!
+1You wiped your glasses after the first spoonful.|0I thought I was seeing things. No soup could be like that.|1And you had seconds!
+0He traído las cuentas del mes.|1¿Salen?|0Salen, bailan y saludan.
+0I brought this month's accounts.|1Do they add up?|0They add up, dance and take a bow.
+1Peipo quiere otra estatua.|0Presupuesto: cero euros.|1¿Y de merengue?|0Aprobada. Se come el sábado.
+1Peipo wants another statue.|0Budget: zero.|1What about meringue?|0Approved. We'll eat it on Saturday.
+0¿Le enseño a jugar al ajedrez?|1Muevo todas las piezas a la vez, ¿vale?|0No. Pero me encantaría verlo.
+0Shall I teach you chess?|1I move all the pieces at once, right?|0No. But I'd love to see it.
+1Cuando te conocí, no sonreías.|0Tenía un casino en el que nadie ganaba.|1¿Y ahora?|0Ahora pierdo y repito postre.
+1When I met you, you didn't smile.|0I had a casino where nobody won.|1And now?|0Now I lose and have seconds of dessert.
+0Pude alquilar aquel local cien veces.|1¿Y por qué no lo hiciste?|0Me gustaba verle entrar a soñar.
+0I could have rented those premises a hundred times.|1Why didn't you?|0I liked watching you come in to dream.
+1Hoy invito yo.|0Eso baja sus beneficios un 0,4 %.|1¿Y qué?|0Que sean dos postres.
+1It's on me today.|0That lowers your profit by 0.4%.|1So what?|0So make it two desserts.
