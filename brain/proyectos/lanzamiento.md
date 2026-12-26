@@ -5,3 +5,10 @@
 - Comisión de Google (EEE, compras nuevas): 10 % hasta 1 M$ al año + 5 % si se cobra con su sistema.
 - Servidor: Vercel gratis no permite uso comercial. Propuesta: Cloudflare (archivos gratis y sin límite de tráfico). Alternativas: Hetzner (~6 €/mes, 20 TB) o Vercel Pro (~20 $/mes). Precios por confirmar en su web.
 - Kling gratis: con marca de agua y sin uso comercial; de pago ~10 $/mes. Meshy gratis: hay que citar a Meshy (CC BY); de pago: los modelos son nuestros.
+
+## Cloudflare (en marcha, 26-12)
+- Cuenta creada por el usuario; dirección `juega.grevos.workers.dev` (subdominio `grevos` reservado). Token guardado como secreto de red del entorno (api.cloudflare.com), sin verlo.
+- Carpeta `cloudflare/`: `wrangler.jsonc`, `worker.js`; los archivos son los de `bestiario/` (`.assetsignore` y `_headers` allí). Vercel sigue igual y es el oficial.
+- Desde Claude NO se puede hacer `wrangler deploy` (el proxy cambia la clave temporal de subida: 401). Se publica con Workers Builds: Cloudflare lee GitHub, rama `main`, carpeta `cloudflare`, `npx wrangler deploy`.
+- `/api/cuenta`: sin SUPABASE_KEY en Cloudflare pasa las llamadas a Vercel (misma base de datos). Con la clave (la pone el usuario en el panel, como Secret) funciona sola. Probado en local: registro, contraseña y entrar.
+- Falta para dejar Vercel: clave en Cloudflare, TURN, avisos diarios (claves VAPID nuevas) y ver si las contraseñas caben en los 10 ms de CPU del plan gratis (si no, plan de 5 $).
