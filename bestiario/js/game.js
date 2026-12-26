@@ -727,6 +727,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   u.rig = createCharacter(type, tex); u.rig.inGame = true; B3.scene.add(u.rig.root); heroLoad(u);
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
   { const k = unitSkin(u); if (k && (k.cristal || k.choco || k.guitarra || k.musica)) for (const n of k.cristal ? ['fx_cristal_morado'] : k.choco ? ['fx_choco_charco', 'fx_choco_gota'] : ['fx_nota']) createFx(n); if (k && k.choco) createProp('choco_onza', 1); if (k && k.guitarra) createProp('mauna_guitarra', 1); if (k && k.musica) createProp('kairo_altavoz', 1); }
+  if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
   if (type === 'rix') { createProp('rix_colmillo', 1); if (String(tex).includes('faraon')) { createProp('rix_piramide', 1); createProp('rix_ankh', 1); } }   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
   u.lbl = makeLabel(u); units.push(u); stats(u);
@@ -923,6 +924,7 @@ const LLAVES = {
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
+  cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
 };
 const SKIN_PRONTO = {};   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
@@ -934,6 +936,9 @@ const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de es
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
 const MODO_DULCE = false;
 const SKINS = {
+  // modo cavernícola (solo desarrollo): cueva: true → proyectiles de piedra, hielo y carne (cavProp)
+  tanko: [{ id: 'cueva', name: 'Mory Cavernícola', tex: 'glb:sk_mory_cueva', cueva: true, fxc: '#c9a184', pose: 'assets/skins/mory_cueva_pose.webp', dulce: true }],
+  willson: [{ id: 'neolitico', name: 'Willson, mayordomo del Neolítico', tex: 'glb:sk_willson_neolitico', cueva: true, fxc: '#c9a184', pose: 'assets/skins/willson_neolitico_pose.webp', dulce: true }],
   // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
   // superhéroes: comic: '<quién>' → efectos de cómic hechos en Blender (tools/blender/heroes_vfx.py): tajo, golpe, onomatopeya, nube, torbellino y onda
   paira: [{ id: 'heroe', name: 'Paira Superhéroe', tex: 'glb:sk_paira_heroe', comic: 'paira', fxc: '#8a3cff', pose: 'assets/skins/paira_heroe_pose.webp', dulce: true }],
@@ -1476,7 +1481,7 @@ const avatarOk = id => { if (trioOf(id) != null) return trioHas(trioOf(id), 3); 
 const SFRAMES = { neon: ['Marco neón', 'frag'], selva: ['Marco selva', 'frag'], deporte: ['Marco deportivo', 'frag'], tigre: ['Marco tigre', 'frag'], mago: ['Marco mago', 'frag'], espacio: ['Marco espacial', 'frag'], madera: ['Marco de madera', 'frag'], hielo: ['Marco de hielo', 'frag'], lava: ['Marco de lava', 'frag'], arcoiris: ['Marco arcoíris', 'frag'], realeza: ['Marco real', 'frag'], slime: ['Marco de slime', 'frag'], caballero: ['Marco de caballero', 'frag'], dulce: ['Marco de caramelo', 'frag'], cadenas: ['Marco de cadenas', 'frag'], tecno: ['Marco tecno', 'frag'], estandarte: ['Marco estandarte', 'frag'],
   ...Object.fromEntries(Object.values(LLAVES).map(L => [L.marco[0], [L.marco[1], 'llave']])),   // los de las colecciones del laboratorio (el de música, de momento, solo en cuentas de desarrollo)
   'l-oro': ['Marco Liga Oro', 'liga'], 'l-diamante': ['Marco Liga Diamante', 'liga'], 'l-leyenda': ['Marco Leyenda', 'liga'], 'p-temp': ['Marco de temporada', 'pase'], 'p-elite': ['Marco Élite', 'pase'] };
-const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica", "k-heroes"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
+const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica", "k-heroes", "k-cueva"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
 const isSF = id => String(id || '').startsWith('sp:');
 const sfOwned = k => !!SFRAMES[k] && ((PROG.sframes || []).includes(k) || (isDevAcc() && !PROG.devNormal));
 const giveSF = k => { PROG.sframes = [...new Set([...(PROG.sframes || []), k])]; };
@@ -2182,7 +2187,7 @@ function closeLab() { if (labBusy) return; sfx.click(); if (LAB) { LAB.stop(); L
 function renderLab() {
   $('#labCoins').textContent = PROG.coins;
   const left = k => keyN(k) - (labLoose === k ? 1 : 0);
-  $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keysLive().includes(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) && !keySwap(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small>${keySwap(k) && !labLoose ? `<button class="kswap o" data-s="${k}"${keyN(k) < 2 ? ' disabled' : ''}>2 → 1</button>` : ''}</div>`).join(''); $('#labKeys').classList.toggle('m7', $('#labKeys').children.length > 6);
+  $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keysLive().includes(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) && !keySwap(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small>${keySwap(k) && !labLoose ? `<button class="kswap o" data-s="${k}"${keyN(k) < 2 ? ' disabled' : ''}>2 → 1</button>` : ''}</div>`).join(''); $('#labKeys').classList.toggle('m7', $('#labKeys').children.length > 6); $('#labKeys').classList.toggle('m9', $('#labKeys').children.length > 8);
   $('#labDev').innerHTML = isDevAcc() ? '<button class="btn gray" id="ldAdd">+1 llave</button><button class="btn gray" id="ldRes">Reiniciar</button>' : '';
   if (isDevAcc()) { $('#ldAdd').onclick = () => { for (const k of keysLive()) addKey(k); saveProg(); sfx.place(); renderLab(); }; $('#ldRes').onclick = () => { PROG.labGot = []; delete PROG.labSure; saveProg(); sfx.place(); lobbyWarn('Laboratorio reiniciado<small>Vuelven a poder tocar todas las skins y emojis de las colecciones (solo para probar).</small>'); }; }
   document.querySelectorAll('#labKeys [data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
@@ -4181,7 +4186,7 @@ function showEmoji(side, e) {
   host.querySelectorAll('.emob').forEach(x => x.remove());
   const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:58px;height:58px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
-const DEV_EMOS = ['antifaz', 'nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
+const DEV_EMOS = ['trofeo', 'antifaz', 'nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
 const skinEmo = e => { const [p, t, id] = String(e).split(':'); return p === 'skin' && skinOf(t, id) ? t + '_' + id : null; };   // emoji de skin «skin:tipo:id»
 const isEmo = e => EMOJIS.includes(e) || DEV_EMOS.some(n => e === 'gift:' + n) || !!skinEmo(e);
 function sendEmoji(e) {
@@ -5131,19 +5136,23 @@ function placaje(u, o = { A: u.atk }) {
     if (hit.length) { sfx.boom(); shake = Math.max(shake, 5); }
   });
 }
+// skins cavernícolas: objetos de piedra y lascas al chocar (solo dibujo)
+const esCueva = u => !!(unitSkin(u) || {}).cueva;
+const lascas = (gx, gy, h, n = 8) => { burstAt(gx, gy, h, '#8f8296', n, { spd: 1.9, up: 1.7, size: .09 }); burstAt(gx, gy, h, '#c9bccf', Math.ceil(n / 2), { spd: 1.4, up: 1.3, size: .06 }); };
 function iceCube(u, o = { L: u.level, A: u.atk }) {
   if (!u.alive) return;
   const f = fwd(u), L = o.L; floatText(u, '¡Cubo de hielo!', 'sup'); u.rig.play('attack'); sfx.shoot();
-  sim.proj.push({ free: true, kind: 'cube', color: '#8fd4ff', size: .14, gx: u.gx, gy: u.gy, tgx: u.gx, tgy: u.gy + f * 8, x: u.gx, y: u.gy, h: .6,
+  const mesh = esCueva(u) ? createProp('cav_hielo', .5) : null; if (mesh) { mesh.position.set(u.gx - 2.5, .5, 4 - u.gy); B3.scene.add(mesh); }
+  sim.proj.push({ free: true, kind: 'cube', mesh, quiet: !!mesh, color: '#8fd4ff', size: .14, gx: u.gx, gy: u.gy, tgx: u.gx, tgy: u.gy + f * 8, x: u.gx, y: u.gy, h: .6,
     upd(p, dt) {
-      p.y += f * 7 * dt;
+      p.y += f * 7 * dt; if (mesh) { mesh.position.set(p.x - 2.5, .32 + Math.abs(Math.sin(p.y * 3)) * .2, 4 - p.y); mesh.rotation.x -= f * dt * 8; }
       const v = enemiesOf(u).find(v => Math.abs(v.gx - p.x) < .45 && Math.abs(v.gy - p.y) < .45);
       if (v) {
-        p.done = true; damage(v, o.A * .15, u); v.slow = 2; if (L >= 2) { v.stun = 1; v.stunKind = 'ice'; floatText(v, '¡Congelado!', 'sup'); dia(u, 'tanko'); }
+        p.done = true; if (mesh) dropMesh(p); damage(v, o.A * .15, u); v.slow = 2; if (L >= 2) { v.stun = 1; v.stunKind = 'ice'; floatText(v, '¡Congelado!', 'sup'); dia(u, 'tanko'); }
         if (L >= 3) for (const w of enemiesOf(u)) if (w !== v && cheb(w, v) <= 1) w.slow = Math.max(w.slow || 0, 2);
         vfx({ kind: 'flash', gx: v.gx, gy: v.gy, r: L >= 3 ? 1.5 : .8, color: '170,225,255', dur: .5 }); fxs.push({ gx: v.gx, gy: v.gy, r: L >= 3 ? 1.6 : 1, color: '#8fd4ff', t: 0, dur: .5 });
         burstAt(v.gx, v.gy, .4, '#cfeaff', 20, { spd: 2.6, up: 2, glow: true }); sfx.hit();
-      } else if (p.y < -.2 || p.y > ROWS + .2) p.done = true;
+      } else if (p.y < -.2 || p.y > ROWS + .2) { p.done = true; if (mesh) dropMesh(p); }
     } });
 }
 const DENTON_ATK = [60, 78, 96], SHARK_DMG = [50, 80, 120];   // Lodon: mordisco y tiburón de cuerda por estrellas (a nivel de carta 1)
@@ -5588,6 +5597,11 @@ function attack(u, t) {
     let P = PROJ[u.type] || { color: u.def.proj, size: .09, arc: .3 }; if ((unitSkin(u) || {}).musica) P = { ...P, color: '#c04aff', du: u };
     if (P.kind === 'ball') { sfx.boom(); burstAt(u.gx, u.gy, .6, '#c8c8d8', 6, { spd: .8, up: .8, g: 0, life: .5 }); } else sfx.shoot();
     shoot(u, t, { ...P, onHit: () => { if (t.alive) charge(u); damage(t, u.atk, u); if (P.kind) burstAt(t.gx, t.gy, .5, P.color, 6, { glow: true, spd: 1.2 }); if (P.back && u.alive) shoot(t, u, { ...P, onHit() { } }); } });
+    if (u.type === 'tanko' && esCueva(u)) {   // Mory cavernícola: bala de roca que deja polvo y se rompe en lascas
+      const pr = sim.proj[sim.proj.length - 1], mesh = createProp('cav_roca', .34); B3.scene.add(mesh); pr.mesh = mesh; pr.color = '#9d8fa4';
+      pr.mtick = (p, dt) => { mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.x -= dt * 9; mesh.rotation.z += dt * 4; if (vrand(0, 1) < .4) burstAt(p.x, p.y, p.h, '#c4b4a4', 1, { spd: .15, up: .1, g: .5, life: .35, size: .06 }); };
+      const hit = pr.onHit; pr.onHit = p => { hit(p); lascas(p.tgx, p.tgy, .5); };
+    }
     if (skinId(u) === 'justiciera') {   // Pomona Justiciera: lanza su manzana de caramelo y salpica
       const pr = sim.proj[sim.proj.length - 1], mesh = createProp('sk_pomona_manzana', .3); B3.scene.add(mesh); pr.mesh = mesh; pr.color = '#b86a24';
       pr.mtick = (p, dt) => { mesh.position.set(p.x - 2.5, p.h, 4 - p.y); mesh.rotation.x -= dt * 7; mesh.rotation.z += dt * 3; if (vrand(0, 1) < .5) burstAt(p.x, p.y, p.h - .08, '#b87424', 1, { spd: .15, up: 0, g: 2, life: .4, size: .06 }); };
@@ -6626,15 +6640,15 @@ function eivSuper(u, t, L, A) {
 const WILLSON_HEAL = .25;
 function willsonPlate(u, t) {
   schedule(.2, () => {
-    if (!u.alive || !t.alive) return; sfx.shoot();
-    const mesh = createProp('willson_plato', .3); B3.scene.add(mesh);
+    if (!u.alive || !t.alive) return; sfx.shoot(); const cav = esCueva(u);
+    const mesh = createProp(cav ? 'cav_plato' : 'willson_plato', cav ? .36 : .3); B3.scene.add(mesh);
     const [x0, y0] = sPos(u), d = Math.max(1, manh(u, cellOf(t)));
     const p = { free: true, quiet: true, mesh, t: 0, dur: Math.max(.22, d / 7), upd(p, dt) {
       p.t += dt; const k = Math.min(1, p.t / p.dur), [tx, ty] = sPos(t);
       mesh.position.copy(W3(x0 + (tx - x0) * k, y0 + (ty - y0) * k, .55 + Math.sin(k * Math.PI) * .2)); mesh.rotation.set(.3, p.t * 22, 0);
       if (k >= 1) {
         p.done = true; dropMesh(p);
-        if (t.alive && !(t.diveT > 0 || t.moltT > 0)) { damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#fff4e6', 9, { spd: 1.5, up: 1.4 }); burstAt(t.gx, t.gy, .5, '#8a1420', 4, { spd: 1.2, up: 1 }); }
+        if (t.alive && !(t.diveT > 0 || t.moltT > 0)) { damage(t, basicDmg(u), u); charge(u); sfx.hit(); if (cav) lascas(t.gx, t.gy, .5, 9); else { burstAt(t.gx, t.gy, .5, '#fff4e6', 9, { spd: 1.5, up: 1.4 }); burstAt(t.gx, t.gy, .5, '#8a1420', 4, { spd: 1.2, up: 1 }); } }
       }
     } };
     sim.proj.push(p); p.upd(p, 0);
@@ -6644,7 +6658,7 @@ function willsonCoffee(u, L) {
   const mates = units.filter(v => v.alive && v.team === u.team && !v.ingr && v.maxHp > 0).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp).slice(0, L >= 3 ? 2 : 1);
   floatText(u, '¡Marchando!', 'sup');
   for (const v of mates) {
-    const mesh = createProp('willson_cafe', .32); B3.scene.add(mesh);
+    const mesh = createProp(esCueva(u) ? 'cav_cafe' : 'willson_cafe', esCueva(u) ? .42 : .32); B3.scene.add(mesh);
     const [x0, y0] = sPos(u);
     const p = { free: true, quiet: true, mesh, t: 0, dur: .55, upd(p, dt) {
       p.t += dt; const k = Math.min(1, p.t / p.dur), [tx, ty] = sPos(v);
@@ -6666,9 +6680,9 @@ function willsonCrumbs(t) {
   for (let rr = 1; rr <= 2 && free.length < 3; rr++)
     for (let c = c0.c - rr; c <= c0.c + rr; c++) for (let r = c0.r - rr; r <= c0.r + rr; r++)
       if (c >= 0 && c < COLS && r >= 0 && r < ROWS && Math.max(Math.abs(c - c0.c), Math.abs(r - c0.r)) === rr && !occ.has(key(c, r)) && !sim.blocks.has(key(c, r)) && !sim.proj.some(p => p.miga && !p.done && p.c === c && p.r === r)) free.push([c, r]);
-  burstAt(t.gx, t.gy, .6, '#c8742a', 22, { spd: 2, up: 2.2 }); burstAt(t.gx, t.gy, .7, '#fff4e6', 10, { spd: 1.6, up: 2 });
+  const cav = esCueva(t); if (cav) lascas(t.gx, t.gy, .6, 20); else { burstAt(t.gx, t.gy, .6, '#c8742a', 22, { spd: 2, up: 2.2 }); burstAt(t.gx, t.gy, .7, '#fff4e6', 10, { spd: 1.6, up: 2 }); }
   for (const [c, r] of shuffle(free).slice(0, 3)) {
-    const mesh = createProp('willson_miga', .22); B3.scene.add(mesh);
+    const mesh = createProp(cav ? 'cav_carne' : 'willson_miga', cav ? .4 : .22); B3.scene.add(mesh);
     const b = { free: true, quiet: true, miga: true, team: t.team, mesh, c, r, gx: c + .5, gy: r + .5, t0: sim.t,
       upd(p) { mesh.position.copy(W3(p.gx, p.gy, .1 + Math.abs(Math.sin((sim.t - p.t0) * 3)) * .05)); mesh.rotation.set(0, (sim.t - p.t0) * 1.5, 0); } };
     b.upd(b); sim.proj.push(b);
