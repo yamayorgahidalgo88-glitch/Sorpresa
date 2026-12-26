@@ -16,3 +16,4 @@
 - Falta para dejar Vercel: clave en Cloudflare, TURN, avisos diarios (claves VAPID nuevas) y ver si las contraseñas caben en los 10 ms de CPU del plan gratis (si no, plan de 5 $).
 - 26-12: el usuario NO encuentra la cuenta de Supabase (proyecto `grevos` creado el 11-12 entre 9:15 y 10:25, hora de España). Plan B propuesto: base nueva en su cuenta actual y copiar todo desde el servidor de Vercel, que tiene la clave; cambiar las dos webs a la vez.
 - Plan B aceptado. `bestiario/api/migra.js` (temporal, probado con datos falsos): info/copia/compara/sobra, protegido con un código que está solo en el scratchpad. El usuario crea la base nueva y pone en Vercel SUPABASE_URL_NUEVA y SUPABASE_KEY_NUEVA; luego: copiar, parar el servidor unos minutos, repasar, cambiar `_store.js` y Cloudflare a la nueva, borrar migra.js.
+- Base nueva: `vogzckooyyipnjlylgzi` (SUPABASE_URL_NUEVA ya puesta en Vercel, 26-12). Falta que el usuario ponga SUPABASE_KEY_NUEVA.
