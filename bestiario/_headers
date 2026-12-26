@@ -1,0 +1,20 @@
+/assets/models/*
+  Content-Type: application/octet-stream
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-transform, public, max-age=0, must-revalidate
+
+/js/*
+  Cache-Control: no-cache, must-revalidate
+
+/css/*
+  Cache-Control: no-cache, must-revalidate
+
+/
+  Cache-Control: no-cache, must-revalidate
+
+/assets/*.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+  Service-Worker-Allowed: /
