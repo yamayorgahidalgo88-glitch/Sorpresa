@@ -12,4 +12,5 @@
 - Carpeta `cloudflare/`: `wrangler.jsonc`, `worker.js`; los archivos son los de `bestiario/` (`.assetsignore` y `_headers` allí). Vercel sigue igual y es el oficial.
 - Desde Claude NO se puede hacer `wrangler deploy` (el proxy cambia la clave temporal de subida: 401). Se publica con Workers Builds: Cloudflare lee GitHub, rama `main`, carpeta `cloudflare`, `npx wrangler deploy`.
 - `/api/cuenta`: sin SUPABASE_KEY en Cloudflare pasa las llamadas a Vercel (misma base de datos). Con la clave (la pone el usuario en el panel, como Secret) funciona sola. Probado en local: registro, contraseña y entrar.
+- 26-12: el usuario entró con contraseña en la web nueva y jugó una partida competitiva: funciona. Siguiente: que ponga SUPABASE_KEY (clave nueva de Supabase) como Secret en `juega`; si algo falla, borrarla y vuelve a pasar por Vercel.
 - Falta para dejar Vercel: clave en Cloudflare, TURN, avisos diarios (claves VAPID nuevas) y ver si las contraseñas caben en los 10 ms de CPU del plan gratis (si no, plan de 5 $).
