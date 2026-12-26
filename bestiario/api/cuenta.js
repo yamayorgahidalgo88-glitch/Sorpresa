@@ -280,7 +280,7 @@ const OPS = {
   async clubCreate({ name, token, club, shield, open }) {
     const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un clan. Sal primero');
     club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del clan debe tener de 3 a 10 letras, números o espacios');
-    const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now(), shield: cleanShield(shield), open: open !== false, reqs: [], chat: [] };
+    const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now(), shield: cleanShield({ ...(shield || {}), e: 0 }), open: open !== false, reqs: [], chat: [] };
     if (!(await store.create(clubPath(club), c))) throw new Err(409, 'Ya existe un clan con ese nombre');
     u.club = club; await store.write(pathOf(u.name), u); await idxEdit(a => { if (!a.includes(club)) a.push(club); });
     return { ok: true, club: await clubView(c) };
@@ -288,7 +288,7 @@ const OPS = {
   async clubInfo({ name, token, club }) {
     const u = await auth(name, token); let c = secreto(club, u) && !(u.clubInv || []).some(i => keyOf(i.club) === DEV_CLUB) ? null : await store.read(clubPath(club || u.club || '')); if (c) c = await shrinkClub(c);
     if (!c) { if (u.club && !club) { u.club = ''; await store.write(pathOf(u.name), u); } return { ok: true, club: null }; }
-    const mine = c.members.some(m => keyOf(m) === keyOf(u.name)), v = await clubView(c); v.open = c.open !== false;
+    const mine = c.members.some(m => keyOf(m) === keyOf(u.name)); if (mine) await victorias(c); const v = await clubView(c); v.open = c.open !== false;
     if (mine) { v.chat = (c.chat || []).filter(x => !x.inv || (!x.off && Date.now() - x.t < INV_MS)).slice(-40); if (manda(c, u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
     return { ok: true, club: v, mine };
   },
@@ -336,7 +336,7 @@ const OPS = {
     const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún clan');
     const c = await store.read(clubPath(u.club)); if (!c) throw new Err(404, 'Ese clan ya no existe');
     if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del clan puede cambiar el escudo');
-    c.shield = cleanShield(shield); await store.write(clubPath(c.name), c); return { ok: true, shield: c.shield };
+    c.shield = cleanShield({ ...(shield || {}), e: (c.shield || {}).e }); await store.write(clubPath(c.name), c); return { ok: true, shield: c.shield };
   },
   async clubOpen({ name, token, open }) {   // solo el líder: abierto o por invitación
     const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan');
@@ -416,7 +416,7 @@ const SH_DRAWS = ['rayas', 'cuadros', 'espiral', 'camuflaje', 'corona', 'llama',
 const hexC = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
 const cleanShield = x => { x = x || {}; const o = { f: 'escudo', d: 'corona', fc: '#f2b21f', pc: '#f2b21f', sc: '#2a2045' };
   if (SH_FRAMES.includes(x.f)) o.f = x.f; else if (x.s) o.f = { redondo: 'circulo', hexagono: 'hexagono', rombo: 'rombo', estrella: 'estrella' }[x.s] || 'escudo';
-  if (SH_DRAWS.includes(x.d)) o.d = x.d; for (const k of ['fc', 'pc', 'sc']) if (hexC(x[k])) o[k] = x[k].toLowerCase(); if (!x.pc && hexC(x.c)) o.pc = x.c; return o; };
+  if (SH_DRAWS.includes(x.d)) o.d = x.d; for (const k of ['fc', 'pc', 'sc']) if (hexC(x[k])) o[k] = x[k].toLowerCase(); if (!x.pc && hexC(x.c)) o.pc = x.c; if (x.e > 0) o.e = Math.min(10, x.e | 0); return o; };   // e = estrellas (guerras ganadas): solo las cambia el servidor
 
 // Renombra un club: crea el nuevo, actualiza a los miembros y el índice, borra el viejo
 async function renameClub(c, nuevo) {
@@ -469,7 +469,7 @@ async function sendMail(to, subject, html) {   // Resend o Brevo, el que tenga c
   if (!r.ok) { console.error('correo', r.status, await r.text().catch(() => '')); throw new Err(502, 'No se pudo enviar el correo'); }
 }
 
-Object.assign(OPS, require('./_guerra')({ Err, keyOf, cleanShield, DEV_CLUB, myClub, auth }));   // guerra de clanes
+const GUERRA = require('./_guerra')({ Err, keyOf, cleanShield, DEV_CLUB, myClub, auth, guardaClub: c => store.write(clubPath(c.name), c) }), { victorias } = GUERRA; delete GUERRA.victorias; Object.assign(OPS, GUERRA);   // guerra de clanes
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');

@@ -11,6 +11,7 @@ export const cleanSh = x => {
   if (SH_FRAMES.includes(x.f)) o.f = x.f; else if (x.s) o.f = { redondo: 'circulo', hexagono: 'hexagono', rombo: 'rombo', estrella: 'estrella' }[x.s] || 'escudo';
   if (SH_DRAWS.includes(x.d)) o.d = x.d;
   for (const k of ['fc', 'pc', 'sc']) if (hex(x[k])) o[k] = x[k];
+  if (x.e > 0) o.e = Math.min(10, x.e | 0);   // estrellas: una por cada 3 guerras de clanes ganadas (las pone el servidor)
   if (!x.pc && hex(x.c)) o.pc = x.c;   // escudos antiguos {s,c,i}
   return o;
 };
@@ -53,12 +54,15 @@ const ART = {
   biopeligro: (P, S) => { const at = (r, a) => [50 + r * Math.cos(a * Math.PI / 180), 52 + r * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(1)); const A = [-90, 30, 150];
     return `<g fill="${P}">${A.map(a => { const [x, y] = at(15, a); return `<circle cx="${x}" cy="${y}" r="15"/>`; }).join('')}</g><g fill="${S}">${A.map(a => { const [x, y] = at(20, a); return `<circle cx="${x}" cy="${y}" r="10.5"/>`; }).join('')}${A.map(a => { const [x, y] = at(8, a + 60); return `<circle cx="${x}" cy="${y}" r="2.6"/>`; }).join('')}<circle cx="50" cy="52" r="5"/></g><circle cx="50" cy="52" r="15" fill="none" stroke="${P}" stroke-width="3.5"/><circle cx="50" cy="52" r="3" fill="${P}"/>`; },
 };
+// estrellas doradas encima del escudo, en arco: 1 en el medio, 2 separadas, 3 con la del medio más alta… hasta 10
+const estrellas = n => { const dx = n < 2 ? 0 : n === 2 ? 38 : n === 3 ? 34 : 94 / (n - 1), R = n < 4 ? 15 : Math.max(7.5, dx * .5), L = []; for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * dx; L.push([50 + u, -11 + u * u * .0085]); }
+  return L.map(([x, y]) => `<path d="${star(5, R, R * .47, x, y)}" fill="#ffc92e" stroke="#4a2408" stroke-width="${R * .32}" stroke-linejoin="round" paint-order="stroke"/><path d="${star(5, R * .55, R * .27, x, y - R * .06)}" fill="#fff3b0"/>`).join(''); };
 let _uid = 0;
 export function shieldSvg(sh, px = 48) {
   const s = cleanSh(sh), id = 'shc' + (++_uid), d = FRAME[s.f];
-  return `<svg class="cshield" viewBox="0 0 100 100" width="${px}" height="${px}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>`
+  return `<svg class="cshield" viewBox="${s.e ? '-15 -30 130 130' : '0 0 100 100'}" width="${px}" height="${px}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>`
     + `<path d="${d}" fill="${s.sc}" stroke="#14101f" stroke-width="15" stroke-linejoin="round"/>`
     + `<g clip-path="url(#${id})"><path d="${d}" fill="${s.sc}"/>${ART[s.d](s.pc, s.sc)}</g>`
     + `<path d="${d}" fill="none" stroke="${s.fc}" stroke-width="8" stroke-linejoin="round"/>`
-    + `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round" transform="translate(50 50) scale(.97) translate(-50 -50)"/></svg>`;
+    + `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round" transform="translate(50 50) scale(.97) translate(-50 -50)"/>${s.e ? estrellas(s.e) : ''}</svg>`;
 }

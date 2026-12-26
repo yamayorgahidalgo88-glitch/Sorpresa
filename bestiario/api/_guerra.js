@@ -34,12 +34,12 @@ function defiende(M, k, e) {
 const puntos = M => { const p = [0, 0, 0, 0]; for (let k = 0; k < N; k++) if (M.own[k] !== '.') p[+M.own[k]] += valor(k, M.X); return p; };
 const toma = (M, k, s) => { M.own = M.own.slice(0, k) + s + M.own.slice(k + 1); };
 const apunta = (M, x) => { M.log = [...(M.log || []), { ...x, t: ahora() }].slice(-25); };
-const PASO = HORA / 2;
-function robots(M) {   // cada clan robot avanza una casilla cada media hora (solo casillas libres: nunca le quitan nada a nadie)
+const PASO = HORA / 2, HM = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }), duermen = t => { const h = +HM.format(new Date(t)); return h < 9 || h >= 20; };
+function robots(M) {   // cada clan robot avanza una casilla cada media hora, de 9:00 a 20:00 de Madrid (solo casillas libres: nunca le quitan nada a nadie)
   if (!M.lados.some(l => l.bot)) return false; const fin = Math.min(ahora(), finDe(M.sem)); let ch = false;
   const cerca = k => Math.abs(k % W - 14.5) + Math.abs((k / W | 0) - 15.5), libre = k => M.own[k] === '.' && !M.X[k] && !M.lock[k];
   while (fin - M.bt >= PASO) {
-    M.bt += PASO; ch = true;
+    M.bt += PASO; ch = true; if (duermen(M.bt - 1)) continue;
     M.lados.forEach((l, i) => {
       if (!l.bot) return; const b = new Set(); for (let k = 0; k < N; k++) if (M.own[k] === String(i)) for (const v of vecinas(k)) if (libre(v)) b.add(v);
       const L = [...b]; if (!L.length) return; const a = L[crypto.randomInt(0, L.length)], z = L[crypto.randomInt(0, L.length)]; toma(M, cerca(a) <= cerca(z) ? a : z, i);
@@ -51,7 +51,7 @@ async function cambia(path, fn) {   // lee, cambia y guarda; si otro ha escrito 
   for (let i = 0; i < 9; i++) { const M = await store.read(path); if (!M) return null; const v = M.v, r = await fn(M); if (r === false) return M; M.v = v + 1; if (await store.swap(path, v, M)) return M; await new Promise(z => setTimeout(z, 40 + Math.random() * 160 * (i + 1))); }
   const e = new Error('Hay mucha gente a la vez. Inténtalo otra vez'); e.code = 409; throw e;
 }
-module.exports = ({ Err, keyOf, cleanShield, DEV_CLUB, myClub, auth }) => {
+module.exports = ({ Err, keyOf, cleanShield, DEV_CLUB, myClub, auth, guardaClub }) => {
   const k0 = u => u.code || keyOf(u.name), guP = u => 'gu/' + k0(u) + '.json';
   async function reparto(sem) {   // el primero que entra en la semana hace los grupos al azar con todos los clanes que hay
     const P = `guerra/${sem}.json`; let R = await store.read(P); if (R) return R;
@@ -87,9 +87,16 @@ module.exports = ({ Err, keyOf, cleanShield, DEV_CLUB, myClub, auth }) => {
     return { sem, puesto, pct: +(100 * p[g.s] / total(M)).toFixed(1), mvp, clan: M.lados[g.s].name };
   }
   const nota = f => f.c + f.o * (ORO - 1) + (f.x || 0) * (EQUIS - 1) + (f.dp || 0) / 10;   // para elegir al mejor de cada clan: casillas (lo que valen) + 1 por cada 10 % de vida quitada a un jefe
+  async function victorias(c) {   // al terminar una guerra se apunta al clan si la ganó (c.gan) y su escudo lleva una estrella por cada 3. c.gsem = última guerra ya mirada
+    const ult = lunes(ahora(), 1); if ((c.gsem || '') >= ult) return c; let gan = c.gan || 0;
+    for (const a of [3, 2, 1]) { const sem = lunes(ahora(), a); if (sem <= (c.gsem || '')) continue; const R = await store.read(`guerra/${sem}.json`), g = R && R.de[c.created], M = g == null ? null : await store.read(ruta(sem, g)); if (!M) continue;
+      const s = lado(M, c), p = puntos(M); if (s >= 0 && p.every(x => x <= p[s]) && Object.values(M.st).some(f => f.s === s && nota(f) > 0)) gan++; }
+    c.gsem = ult; c.gan = gan; const e = Math.min(10, Math.floor(gan / 3)); if (e) c.shield = { ...cleanShield(c.shield), e }; await guardaClub(c); return c;
+  }
   return {
+    victorias,
     async guerra({ name, token, v }) {   // estado del mapa; si no ha cambiado desde la versión v, responde solo «igual»
-      const { u, c } = await myClub(name, token), P = await miMapa(c, lunes());
+      const { u, c } = await myClub(name, token), P = await miMapa(c, lunes()); await victorias(c);
       if (+v && await store.ver(P) === +v) return { ok: true, igual: true };
       let M = await store.read(P); const l = M.lados[lado(M, c)], cam = l && (l.name !== c.name || JSON.stringify(l.shield) !== JSON.stringify(c.shield || null));
       if (cam || (M.nx || 15) < NX || (M.lados.some(x => x.bot) && Math.min(ahora(), finDe(M.sem)) - M.bt >= PASO)) M = await cambia(P, M => { const l = M.lados[lado(M, c)]; if (l) { l.name = c.name; l.shield = c.shield || null; } if ((M.nx || 15) < NX) jefes(M); robots(M); });

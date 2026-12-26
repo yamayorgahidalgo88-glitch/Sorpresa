@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226f';
-import { DIA } from './diamante.js?v=20261226f';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226f';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226f';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226g';
+import { DIA } from './diamante.js?v=20261226g';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226g';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226g';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -1903,7 +1903,7 @@ async function inviteFriend(n, fromModes = false) {
   frMsg(r && r.t === 'busy' ? n + ' está en otra partida' : n + ' no ha recibido la invitación', true);
 }
 const same2 = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
-async function refreshFriends() { if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; PROG.clubName = FR.club || ''; if (FR.club) api('clubInfo').then(j => { PROG.clubShield = j.club ? j.club.shield : null; saveProg(); }).catch(() => { }); else PROG.clubShield = null; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
+async function refreshFriends() { if (!PROG.account) return frMsg('Primero elige tu nombre', true); try { FR = (await api('me')).me; PROG.clubName = FR.club || ''; if (FR.club) api('clubInfo').then(j => { PROG.clubShield = j.club ? j.club.shield : null; saveProg(); socBand(); }).catch(() => { }); else { PROG.clubShield = null; socBand(); } _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); } catch (e) { frMsg(/fetch/i.test(e.message) ? 'No hay conexión con el servidor' : e.message, true); } }
 // buscar por código: primero aparece el jugador encontrado (foto, nombre y código) y desde ahí se le invita
 $('#frInvite').onclick = async () => {
   const n = $('#frName').value.trim(); if (!n) return frMsg('Escribe el código de tu amigo', true);
@@ -3999,11 +3999,13 @@ const socPon = (sitio, gente) => { const F = () => { if (G.screen !== 'friends' 
 function socSitios(A) { $('#socV').querySelectorAll('[data-b]').forEach(b => { const [x0, y0, x1, y1] = b.dataset.b.split(',').map(Number); b.style.cssText = `left:${(x0 - A.ox) * A.esc}px;top:${(y0 - A.oy) * A.esc}px;width:${(x1 - x0) * A.esc}px;height:${(y1 - y0) * A.esc}px;font-size:${A.esc * 34}px`; }); }
 function socFin() { if (!SOC.v) return; if (window.__guerra && window.__guerra.cierra) window.__guerra.cierra(); SOC.v = ''; clearInterval(SOC.t); if (window.__plaza) window.__plaza.quita(); $('#clPanel').classList.add('hide'); }
 function socVe(v) {
-  clearInterval(SOC.t); SOC.v = v; const p = $('#friends'); p.dataset.v = v; $('#nav').classList.toggle('hide', v !== 'plaza'); $('#clPanel').classList.add('hide'); $('#frAdd').classList.add('hide'); if (window.__plaza) window.__plaza.quita();
+  const sinClan = v === 'clan' && !PROG.clubName && !TUT.on; if (sinClan) v = 'plaza';   // sin clan no se entra al salón: sale directamente crear o buscar clan (en el tutorial sí, para enseñarlo)
+  clearInterval(SOC.t); SOC.v = v; const p = $('#friends'); p.dataset.v = v; $('#nav').classList.toggle('hide', v !== 'plaza' || sinClan); $('#clPanel').classList.add('hide'); $('#frAdd').classList.add('hide'); if (window.__plaza) window.__plaza.quita();
   const V = $('#socV'); V.style.backgroundImage = v === 'amigos' ? '' : `url(assets/social/${v}.webp)`; V.style.backgroundPosition = v === 'clan' ? '84% 50%' : '50% 50%';
   if (v === 'plaza') {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
+    socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4012,12 +4014,18 @@ function socVe(v) {
     $('#socEst').onclick = panel('info'); $('#socTab').onclick = panel('gente');
     $('#socMesa').onclick = () => { if (!PROG.clubName) { sfx.no(); lobbyWarn('Primero necesitas un clan'); return panel('info')(); } sfx.click(); initAudio(); window.__guerra.abre(); };
     socClan(PROG.clubName ? { name: PROG.clubName, shield: PROG.clubShield } : null);
-    if (!PROG.clubName) { socPon('clan', []); if (!TUT.on) panel('info')(); return; }
+    if (!PROG.clubName) return socPon('clan', []);
     let firma = ''; const yo = () => ({ n: PROG.name, fav: autoFav() || TYPES.find(owns), sk: '' });
     const gente = async () => { let L = []; try { L = (await api('clubOn')).list; } catch (e) { } if (SOC.v !== 'clan') return; L = [yo(), ...L.filter(x => !same2(x.n, PROG.name))].slice(0, 10); const f = L.map(x => x.n + x.fav + x.sk).sort().join(); if (f === firma) return; firma = f;
       socPon('clan', L.map((x, i) => { const t = CHARS[x.fav] ? x.fav : TYPES[(x.n.length * 7 + i) % TYPES.length]; return { t, n: x.n, tex: i ? (skinOf(t, x.sk) || {}).tex || null : activeSkinTex(t) }; })); };
     gente(); SOC.t = setInterval(() => { if (!document.hidden && !$('#friends').classList.contains('hide')) gente(); }, 30000); clubBossPrize();
   }
+}
+// logo del clan en los 4 estandartes morados del castillo de la plaza (sin clan, nada). [x, y, tamaño, giro, inclinación]
+const BANDERAS = [[156, 446, 45, -3, -14], [286, 336, 42, 4, -11], [489, 280, 38, 0, -11], [604, 353, 37, 2, -10]];
+function socBand() {
+  const V = $('#socV'); if (SOC.v !== 'plaza') return; V.querySelectorAll('.socban').forEach(e => e.remove()); if (!PROG.clubName || !PROG.clubShield) return;
+  V.insertAdjacentHTML('afterbegin', BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
 }
 function socClan(c) { const e = $('#socEsc'); if (e) e.innerHTML = c ? shieldSvg(c.shield, 100) : '<i class="socp o">Crear o unirse</i>'; }
 function socAvisos() { const b = $('#socAmi'); if (b) { b.classList.toggle('badge', FR.requests.length > 0); b.dataset.n = FR.requests.length; } const c = $('#socClan'), n = (FR.clubInv || []).length; if (c) { c.classList.toggle('badge', !PROG.clubName && n > 0); c.dataset.n = n; } }
@@ -4025,7 +4033,7 @@ function socAmigos() {   // el marco de piedra se adapta al alto del móvil: arr
   if (SOC.v !== 'amigos') return; const w = $('#friends').clientWidth, h = $('#friends').clientHeight, k = Math.min(w / 566, h / 890), M = h / k - 887, n = Math.max(1, Math.round(M / 180)), F = $('#frScr'); F.style.setProperty('--k', k + 'px'); F.style.setProperty('--m', Math.max(0, M) / n * k + 'px');
 }
 addEventListener('resize', socAmigos);
-$('#socBack').onclick = () => { sfx.click(); socVe('plaza'); }; $('#clPX').onclick = () => { sfx.click(); $('#clPanel').classList.add('hide'); }; $('#clPanel').onclick = e => { if (e.target.id === 'clPanel') $('#clPanel').classList.add('hide'); };
+$('#socBack').onclick = () => { sfx.click(); socVe('plaza'); }; const clCierra = () => { $('#clPanel').classList.add('hide'); if (SOC.v === 'plaza') $('#nav').classList.remove('hide'); }; $('#clPX').onclick = () => { sfx.click(); clCierra(); }; $('#clPanel').onclick = e => { if (e.target.id === 'clPanel') clCierra(); };
 $('#frAddBtn').onclick = () => { sfx.click(); $('#frAdd').classList.remove('hide'); }; $('#frAddX').onclick = () => { sfx.click(); $('#frAdd').classList.add('hide'); }; $('#frAdd').onclick = e => { if (e.target.id === 'frAdd') $('#frAdd').classList.add('hide'); };
 $('#socV').addEventListener('click', e => { const A = window.__plaza && window.__plaza.act; if (!A || e.target.closest('button')) return; const r = $('#socV').getBoundingClientRect(); if (A.toca(e.clientX - r.left, e.clientY - r.top)) sfx.click(); });
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
@@ -4061,6 +4069,7 @@ async function openClub(parte = 'info') {   // parte: 'info' = estandarte (escud
     let me, info = cached;
     if (!cached) try { [me, info] = await Promise.all([api('me').then(j => j.me), api('clubInfo')]); FR = { ...FR, ...me }; openClub.last = info; } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
     const c = info.club; PROG.clubName = c ? c.name : ''; PROG.clubShield = c ? c.shield : null; saveProg(); syncProfile(); socClan(c);
+    if (!TUT.on && SOC.v === (c ? 'plaza' : 'clan')) return socVe('clan');   // acaba de entrar en un clan → al salón; acaba de salir → a buscar clan
     if (c) {
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
       const isCo = m => !!c.co && m.name.toLowerCase() === c.co.toLowerCase();

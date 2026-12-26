@@ -1069,11 +1069,15 @@ function skinTexture(url, like) {
     if (like) { t.wrapS = like.wrapS; t.wrapT = like.wrapT; } res(t);
   }, undefined, rej)));
 }
+// TALLA de las skins: [alto, ancho] para que abulten como el personaje original (los modelos vienen a la misma altura total, contando cuernos, sombreros o espadas). Se mira con tools/comparar_skins.js
+const TALLA = {
+  sk_cromwan_trueno: [.76, 1], sk_paira_heroe: [.92, 1.08], sk_umbra_caballero: [1.08, 1.25], sk_mory_cueva: [1, .87], sk_duno_fuego: [1.06, .94], sk_eiv_musica: [.92, .92], sk_treason_jeque: [.94, .9], sk_barwinn_herculeo: [.95, 1],
+  sk_jaspe: [.98, .88], sk_rix_faraon: [1, 1.18], sk_bushi_heroe: [1.03, 1.14], sk_coggy_lunar: [1, 1.1], sk_kairo_musica: [1, 1.1], sk_pomona: [1, 1.12], sk_nelu: [1, 1.12], sk_rogue_lava: [1, 1.1], sk_orion_lava: [1, 1.1], sk_batisko: [1, 1.1],
+};
 function createSkinned(type, skinTex = null, extra = {}) {
   const skinFile = skinTex && skinTex.startsWith('glb:') ? skinTex.slice(4) : null; if (skinFile) skinTex = null;   // skin con modelo propio (mismo esqueleto y animaciones)
   const ICE_EYES = skinFile === 'sk_jaspe';   // Jaspe navideño: en furia los ojos brillan azul hielo, no morado
-  // las skins miden lo mismo que el personaje original: aquí las que por su forma saldrían más grandes (Crowan original llega arriba con la espada)
-  let cfg; const ALTO = { sk_cromwan_trueno: .76, sk_paira_heroe: .92 }[skinFile] || 1; cfg = ALTO === 1 ? SKIN[type] : { ...SKIN[type], h: SKIN[type].h * ALTO };
+  let cfg; const [ALTO, ANCHO] = TALLA[skinFile] || [1, 1]; cfg = ALTO === 1 ? SKIN[type] : { ...SKIN[type], h: SKIN[type].h * ALTO };
   if (skinFile === 'sk_kairo_musica') cfg = { ...cfg, open: { file: 'sk_kairo_musica_ojos' } };   // sus ojos abiertos (tools/ojos_kairo_musica.py)
   if (skinFile === 'sk_eiv_musica') cfg = { ...cfg, muzzle: { pos: [0, .34, .62], bone: 'ship' } };   // el rayo sale de las teclas
   const root = new THREE.Group(), all = new THREE.Group(); root.add(all);
@@ -1162,14 +1166,14 @@ function createSkinned(type, skinTex = null, extra = {}) {
     sc.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map, side: cfg.double ? THREE.DoubleSide : THREE.FrontSide }); mats.push(ob.material); ob.castShadow = true; ob.frustumCulled = false;   // double: sin huecos si la malla tiene caras giradas
       if (cfg.gray && ob.material.map) ob.material.map = grayTexture(ob.material.map);
       if (cfg.eyes && ob.material.map) { const mt = ob.material; mt.userData.baseMap = mt.map; mt.userData.eyeMap = eyeTexture(mt.map, ICE_EYES); } } });
-    sc.scale.setScalar(cfg.h); all.add(sc); rig.mainSc = sc;
+    sc.scale.set(cfg.h * ANCHO, cfg.h, cfg.h * ANCHO); all.add(sc); rig.mainSc = sc;
     if (cfg.prop) rig.propBone = sc.getObjectByName(cfg.prop) || null;
     if (cfg.bearers) rig.bearB = cfg.bearers.bones.map(n => sc.getObjectByName(n)).filter(Boolean);   // objeto de la mano (bomba de Peipo, hueso de Rix)
     if (skinTex && mats[0]) skinTexture(skinTex, mats[0].map).then(t => mats.forEach(mt => { mt.map = t; mt.needsUpdate = true; })).catch(e => console.error('skin', skinTex, e));
     // Bolab: modelo con la boca abierta (se ve mientras saca la lengua) y la lengua 3D (se borraron sin querer en un cambio de Paira)
     if (cfg.alt) _loader.load(`assets/models/${cfg.alt.file}.glb`, ga => {
       const s2 = cloneSkinned(ga.scene); s2.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
-      s2.scale.setScalar(cfg.h * cfg.alt.scale); s2.visible = false; all.add(s2);
+      s2.scale.set(ANCHO, 1, ANCHO).multiplyScalar(cfg.h * cfg.alt.scale); s2.visible = false; all.add(s2);
       const m2 = new THREE.AnimationMixer(s2), a2 = {}; for (const c of ga.animations) a2[c.name] = m2.clipAction(c);
       for (const n of ['idle', 'walk', 'cheer']) if (a2[n]) a2[n].play();
       alt = { sc: s2, mixer: m2, acts: a2, one: null }; rig.flashK = -1; rig.flash(0);
@@ -1201,7 +1205,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
     if (skinFile === 'sk_dirk') handKnives(sc);
     if (cfg.feet) {   // objeto suelto del modelo (el balón de Ayew, flotando sobre su mano izquierda: sigue a ese hueso)
       // skin Remate limpio: su pelota es un arbusto del desierto (plano): solo se ve en partida y siempre de cara a la cámara
-      const F = skinFile === 'sk_ayew' ? { ...cfg.feet, file: 'sk_ayew_arbusto', size: cfg.feet.size * 1.05 } : skinFile === 'sk_istian_elfo' ? { ...cfg.feet, file: 'sk_istian_hielo' } : skinFile === 'sk_duno_fuego' ? { ...cfg.feet, file: 'sk_duno_bola', size: .367, pos: [.256, .668, .215] } : cfg.feet, f = createProp(F.file, F.size); f.position.set(...F.pos.map(v => v * cfg.h)); all.add(f); rig.feet = f;
+      const F = skinFile === 'sk_ayew' ? { ...cfg.feet, file: 'sk_ayew_arbusto', size: cfg.feet.size * 1.05 } : skinFile === 'sk_istian_elfo' ? { ...cfg.feet, file: 'sk_istian_hielo' } : skinFile === 'sk_duno_fuego' ? { ...cfg.feet, file: 'sk_duno_bola', size: .367, pos: [.256, .668, .215] } : cfg.feet, f = createProp(F.file, F.size); f.position.set(...F.pos.map((v, i) => v * cfg.h * (i === 1 ? 1 : ANCHO))); all.add(f); rig.feet = f;
       rig.tumble = skinFile === 'sk_ayew';
       const bone = F.bone && sc.getObjectByName(F.bone);
       if (bone) { sc.updateWorldMatrix(true, true); rig.feetBone = bone; rig.feetLocal = bone.worldToLocal(sc.localToWorld(new THREE.Vector3(...F.pos))); }
@@ -1233,7 +1237,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
     if (cfg.open) _loader.load(`assets/models/${cfg.open.file}.glb`, g2 => {   // mismo esqueleto y animaciones: se ve en su lugar cuando toca
       const s2 = cloneSkinned(g2.scene);
       s2.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
-      s2.scale.setScalar(cfg.h); s2.visible = false; all.add(s2);
+      s2.scale.set(cfg.h * ANCHO, cfg.h, cfg.h * ANCHO); s2.visible = false; all.add(s2);
       const m2 = new THREE.AnimationMixer(s2), a2 = {};
       for (const c of g2.animations) a2[c.name] = m2.clipAction(c);
       for (const n of ['idle', 'walk', 'cheer']) if (a2[n]) { a2[n].play(); a2[n].setEffectiveWeight(n === 'idle' ? 1 : 0); }
