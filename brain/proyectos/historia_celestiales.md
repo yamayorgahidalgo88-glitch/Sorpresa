@@ -1,7 +1,11 @@
-# Modo historia de Los Celestiales (pedido 26-12; PENDIENTE, va después de la plaza y de la skin de Sise)
+# Modo historia de Los Celestiales (HECHA el 26-12, v 20261226k)
 - Misma distribución y orden que los demás modos historia. Yo ordeno los niveles e invento minijuegos.
 - **Jefes: al usuario NO le convencen** (o muy fáciles o imposibles, sin gracia). Pensar otra cosa en su lugar.
 1. **Egis (armadura dorada).** Nace bebé en la ciudad celestial, ya grandote y fuerte. Lo entrenan para ser el guardián de la puerta principal (minijuego de entreno). Un día los del inframundo se rebelan y atacan la fortaleza (combate). Acaba cuando ve que va a tener un hermano y nace Serafo.
 2. **Serafo (arpa).** Al nacer todos se asustan: un ojo rojo y alas como de demonio. Creen que es un demonio, cuchichean y algunos van a por él (combate de los dos hermanos contra gente de la ciudad). Acaba huyendo de la ciudad, perseguido.
 3. **Nimbo (dragón).** A su madre dragona la atacan monstruos voladores que roban huevos para comer; los defiende, pero un huevo cae sin que nadie lo vea en el bosque al que huyó Serafo. Serafo lo encuentra, lo cuida y nace Nimbo; se hacen muy amigos. En la ciudad no se permiten mascotas: Serafo intenta colarse con él → minijuego tipo «un, dos, tres, escondite inglés»: avanzar cuando Egis, en la puerta, no mira, y esconderse tras nubes u obstáculos cuando mira.
 4. **Final.** Se cuelan, alguien los ve y grita que ha vuelto el demonio con un dragón a atacar. Egis, que estaba muy preocupado por su hermano, se emociona al verlo proteger al dragón y los defiende contra la ciudad (combate o minijuego). Los aceptan y los tres pasan a ser los guardianes de la ciudad celestial.
+## Cómo quedó
+- Niveles: 1 `entreno`, 2 puzles Egis (inframundo), 3 batalla Egis+Serafo contra la ciudad (`gang` + `fijo`), 4 `huida`, 5 `nido` (la dragona), 6 `nana` (lira), 7 puzles Nimbo (cazadores), 8 `escondite`, 9 `escudos`, 10 oleadas de toda la ciudad (`waveT` con lista = un enemigo por fila). Sin jefes.
+- Medido: puzles 53-98 % a la primera al azar, 90-100 % con una estrella más; los 6 minijuegos ganados por un robot y con derrota comprobada.
+- Archivos: `js/historia_celestiales.js`, `js/historia3d_celestiales.js`, `tools/blender/celestial_fondos.py` y `celestial_props.py` (hist_celeste.glb), `tools/celestiales_fotos.py` y `celestiales_huevo.js` (de pequeños, dragona y huevo).

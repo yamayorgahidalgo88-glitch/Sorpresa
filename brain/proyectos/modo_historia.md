@@ -1,4 +1,5 @@
-# Modo historia — 6 historias EN JUEGO (diciembre 2026)
+# Modo historia — 8 historias EN JUEGO (diciembre 2026)
+- **Los celestiales** (Egis, Serafo, Nimbo): ver `historia_celestiales.md`. Sin jefes: al usuario no le convencen (muy fáciles o imposibles); en historias nuevas, minijuegos en su lugar.
 - **Los del Último Minuto** (Paira, Ayew, Istian): `bestiario/js/historia.js` (motor + sus niveles). Fondos de conversación: imagen del usuario (5 escenas de ChatGPT) recortada en trono, bosque, gimnasio, fabrica y patiofab (esta también es el barrio).
 - **Los de las Profundidades** (Batisko, Jaspe, Barny «ella»): `js/historia_prof.js`. 10 niveles: 1 matones, 2 minijuego túnel, 3 jefe Batisko, 4 Jaspe contra Batisko, 5 minijuego robar el campamento, 6 jefe Jaspe, 7 murciélagos (70 vida/70 daño/0,3; 3-5-7-10-15), 8 minijuego del mapa, 9 jefe Barny, 10 buscadores de amatistas (idea de Claude). Jaspe habla primitivo.
 - **Soldados de las Nieves** (Glacius, Yuki, Cryo): `js/historia_nieves.js`. 1 pingüinos, 2 minijuego dianas, 3 jefe Glacius, 4 ninjas, 5 minijuego copas (huida), 6 jefe Yuki, 7 armas de la fortaleza (`fijo`: no se mueven), 8 minijuego trampas, 9 jefe Cryo, 10 oleadas de mercenarios (`waveJ`: su jefe en la última). Al jefe pingüino NUNCA llamarle «dictador», es «jefe de la manada».

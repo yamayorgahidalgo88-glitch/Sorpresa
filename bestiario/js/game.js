@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226j';
-import { DIA } from './diamante.js?v=20261226j';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226j';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226j';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226k';
+import { DIA } from './diamante.js?v=20261226k';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226k';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226k';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -319,6 +319,19 @@ const SUMMONS = {
   dardosG: { name: 'Campeona del bar', info: 'Aguanta mucho y pega muy fuerte', cost: 0, role: 'Rival', color: '#e83aa8', hp: 460, fixedHp: true, atk: 125, range: 1, as: 1.35, ms: 0.8, abil: 'none' },
   payaso: { name: 'Payaso de Don Fabuloso', cost: 0, role: 'Rival', color: '#d8283a', hp: 115, fixedHp: true, atk: 17, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   fabulosoJ: { name: 'Don Fabuloso', cost: 0, role: 'Rival', color: '#2faa6a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
+  // historia de Los celestiales: rebeldes del inframundo (nivel 2), gente de la ciudad (3), cazadores de dragones (7) y toda la ciudad (10)
+  infra: { name: 'Encapuchado del inframundo', info: 'Rápido: corre hacia ti y no para de pegar', cost: 0, role: 'Rival', color: '#d8283a', hp: 250, fixedHp: true, atk: 60, range: 1, as: 0.75, ms: 0.55, abil: 'none' },
+  infraB: { name: 'Bruja del inframundo', info: 'Lanza fuego desde 3 casillas', cost: 0, role: 'Rival', color: '#ff4a5a', hp: 210, fixedHp: true, atk: 55, range: 3, as: 1.25, ms: 0.7, abil: 'none', proj: '#ff6a2a' },
+  infraG: { name: 'Forzudo del inframundo', info: 'Lento, pero con mucha vida y mucha fuerza', cost: 0, role: 'Rival', color: '#b83a2a', hp: 500, fixedHp: true, atk: 130, range: 1, as: 1.5, ms: 0.95, abil: 'none' },
+  vecinoC: { name: 'Vecino asustado', info: 'Rápido, pero aguanta poco', cost: 0, role: 'Rival', color: '#8a9a5a', hp: 240, fixedHp: true, atk: 45, range: 1, as: 0.8, ms: 0.6, abil: 'none' },
+  damaC: { name: 'Dama celestial', info: 'Lanza estrellas desde 3 casillas', cost: 0, role: 'Rival', color: '#ffc83a', hp: 220, fixedHp: true, atk: 50, range: 3, as: 1.3, ms: 0.7, abil: 'none', proj: '#ffe08a' },
+  guardiaC: { name: 'Capitán de la guardia', info: 'Aguanta mucho y pega fuerte', cost: 0, role: 'Rival', color: '#e8a02a', hp: 480, fixedHp: true, atk: 95, range: 1, as: 1.3, ms: 0.8, abil: 'none' },
+  anciano: { name: 'Sabio de la ciudad', info: 'Lanza hechizos desde 2 casillas', cost: 0, role: 'Rival', color: '#4a7ad8', hp: 300, fixedHp: true, atk: 60, range: 2, as: 1.1, ms: 0.8, abil: 'none', proj: '#8ac8ff' },
+  cazaD: { name: 'Cazadora de dragones', info: 'Dispara desde 3 casillas', cost: 0, role: 'Rival', color: '#8a4ad0', hp: 190, fixedHp: true, atk: 48, range: 3, as: 1.2, ms: 0.65, abil: 'none', proj: '#c89aff' },
+  cazaG: { name: 'Jefe de los cazadores', info: 'Aguanta mucho y pega muy fuerte', cost: 0, role: 'Rival', color: '#6a3a98', hp: 420, fixedHp: true, atk: 110, range: 1, as: 1.3, ms: 0.8, abil: 'none' },
+  turbaD: { name: 'Dama de la ciudad', info: 'Lanza estrellas desde 3 casillas', cost: 0, role: 'Rival', color: '#ffc83a', hp: 145, fixedHp: true, atk: 36, range: 3, as: 1.3, ms: 0.75, abil: 'none', proj: '#ffe08a' },
+  turbaC: { name: 'Vecino de la ciudad', cost: 0, role: 'Rival', color: '#8a9a5a', hp: 185, fixedHp: true, atk: 41, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  turbaG: { name: 'Guardia de la ciudad', cost: 0, role: 'Rival', color: '#e8a02a', hp: 290, fixedHp: true, atk: 49, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   cobrador: { name: 'El Cobrador', cost: 0, role: 'Rival', color: '#2f7a5a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   donRuleta: { name: 'Don Ruleta', cost: 0, role: 'Rival', color: '#d8283a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
     lanzabolas: { name: 'Lanzabolas de nieve', info: 'No se mueve. Su bola también hace la mitad de daño alrededor', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 170, fixedHp: true, atk: 80, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },
@@ -4179,7 +4192,8 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n9', title: '¡Novedades en GREVOS!', items: [
+const NEWS = { v: 'n10', title: '¡Novedades en GREVOS!', items: [
+  ['☁️', 'Historia de Los celestiales', 'Descubre cómo Egis, Serafo y Nimbo acabaron guardando la misma puerta.'],
   ['🎪', 'Historia de El Gran Circo', 'Descubre cómo se conocieron Barwinn, Clomny y Dirk.'],
   ['⛲', 'La plaza', 'El botón de amigos ahora abre una plaza por la que pasean los 6 personajes de tu mazo y tu favorito. Desde ahí entras en Amigos y en Clan.'],
   ['🛡️', 'El salón del clan', 'El estandarte (escudo, copas y ajustes), el tablón (miembros y mensajes) y la mesa de guerra. Verás pasear a los favoritos de quien esté conectado.'],
@@ -4328,7 +4342,7 @@ function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) cont
     for (const t of S.mine || []) { const tl = autoTile('p', t); if (tl) { const m = createUnit(t, 'p', tl.c, tl.r, 3, { cardLv: S.myLv }); m.hc = tl.c; m.hr = tl.r; } }
     G.elixir.p = 0;
   }
-  for (let r = 4; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const d = createUnit(S.waveT || 'esqueleto', 'e', c, r, 1, { cardLv: S.botLv }); d.summon = true; d.waveK = k; stats(d); d.hp = d.maxHp; }
+  for (let r = 4; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const T = [].concat(S.waveT || 'esqueleto'), d = createUnit(T[(r - 4) % T.length], 'e', c, r, 1, { cardLv: S.botLv }); d.summon = true; d.waveK = k; stats(d); d.hp = d.maxHp; }
   if (S.waveJ && k >= S.winRounds - 1) { const o = units.find(u => u.team === 'e' && u.hc === 2 && u.hr === 5); if (o) removeUnit(o); const j = createUnit(S.waveJ, 'e', 2, 5, 1, { cardLv: S.botLv }); j.summon = true; j.waveK = k; stats(j); j.hp = j.maxHp; }   // en la última oleada viene su jefe
   G.elixir.p = 0;
   hint(`Oleada ${G.round} de ${S.winRounds}: ¡aguanta! Coloca a tus jefes y pulsa Luchar. Tu vida no se recupera entre rondas`);
