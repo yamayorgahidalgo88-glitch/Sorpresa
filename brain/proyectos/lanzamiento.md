@@ -6,7 +6,8 @@
 - Servidor: Vercel gratis no permite uso comercial. Propuesta: Cloudflare (archivos gratis y sin límite de tráfico). Alternativas: Hetzner (~6 €/mes, 20 TB) o Vercel Pro (~20 $/mes). Precios por confirmar en su web.
 - Kling gratis: con marca de agua y sin uso comercial; de pago ~10 $/mes. Meshy gratis: hay que citar a Meshy (CC BY); de pago: los modelos son nuestros.
 
-## Cloudflare (en marcha, 26-12)
+## Cloudflare (PUBLICADO 26-12: https://juega.grevos.workers.dev)
+- Conectado a GitHub (worker `juega`): cada push a `main` lo publica solo, en 1-2 min. Al publicar una versión hay que seguir desplegando Vercel a mano y comprobar las DOS webs. Primera vez: 1.537 archivos iguales y sin errores.
 - Cuenta creada por el usuario; dirección `juega.grevos.workers.dev` (subdominio `grevos` reservado). Token guardado como secreto de red del entorno (api.cloudflare.com), sin verlo.
 - Carpeta `cloudflare/`: `wrangler.jsonc`, `worker.js`; los archivos son los de `bestiario/` (`.assetsignore` y `_headers` allí). Vercel sigue igual y es el oficial.
 - Desde Claude NO se puede hacer `wrangler deploy` (el proxy cambia la clave temporal de subida: 401). Se publica con Workers Builds: Cloudflare lee GitHub, rama `main`, carpeta `cloudflare`, `npx wrangler deploy`.
