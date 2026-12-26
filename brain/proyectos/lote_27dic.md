@@ -1,0 +1,21 @@
+# Lote pedido el 26-12 (tarde) — marcar [x] al terminar
+- [ ] 1 Amigos: el nombre sale cortado
+- [ ] 2 Conversaciones (p. ej. trío del casino): aún salen modelos antiguos de Blender → quitarlos
+- [ ] 3 Minijuego del casino (adivinar qué cambia): que cambien DETALLES (bigote, cicatriz…), no todo el personaje
+- [ ] 4 Plaza: arrastrar un personaje hacia otro para que hablen; al arrastrar se paran todas las charlas y se pone dorado con quien hablaría; al soltar, hablan
+- [ ] 5 Plaza: 5 s entre conversación y conversación
+- [ ] 6 IDEAS para bajar a Carl (solo ideas)
+- [ ] 7 Social: circulito rojo con número si hay solicitud o algo del clan; dentro de la plaza, el rótulo de amigos/clan en rojo
+- [ ] 8 Tienda: circulito verde si hay algo gratis; se va al reclamarlo. Ajuste para quitar los circulitos
+- [ ] 9 Personajes → encima de «tus mazos», «Emojis»: elegir 9 entre todos los que tienes, frases incluidas
+- [ ] 10 Historia coherente con los modelos: cambiar el TEXTO (p. ej. «malabares con hachas» y lleva martillos), nunca el modelo
+- [ ] 11 Repintar personajes de la historia mal pintados: mirar todas las historias, perfectos
+- [ ] 12 Celestiales: los del infierno que suben = fantasmas (modelo ya pasado) y esqueletos
+- [ ] 13 IDEAS de recompensa por inicio de sesión diario (solo ideas)
+- [ ] 14 Skin de Dirk: cuchillos en los nudillos como la original; si no se puede, sin cuchillos
+- [ ] 15 Sonido: silenciado en Ajustes → mover las barras no lo quita
+- [ ] 16 Escenarios que en el móvil se ven con el borde morado
+- [ ] 17 Historia: conversaciones sin fondo → hacerles fondo
+- [ ] 18 Historia de Dirk: de lanzador de dardos a lanzador de cuchillos, trauma, Clomny le ayuda a salir, acaban de novios
+- [ ] 19 Jefes de la historia y último nivel más difíciles
+- [ ] 20 Charlas Clomny–Dirk sobre su relación
