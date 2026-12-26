@@ -591,7 +591,8 @@
     }
   }
   async function finish(lv, title) {
-    await dialog(title, ST.levels[lv].post); setDone(lv + 1); openList();
+    const fin = lv === ST.levels.length - 1 && done() < ST.levels.length, n = ST.name; await dialog(title, ST.levels[lv].post); setDone(lv + 1); if (fin) await S().premioEst(n);   // al terminar la historia por primera vez, el estadio del trío
+    openList();
   }
 
   /* ------------------------------------------------------------------ lista de niveles */

@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261227a';
-import { DIA } from './diamante.js?v=20261227a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261227a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261227a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261228a';
+import { DIA } from './diamante.js?v=20261228a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261228a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261228a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -435,7 +435,7 @@ const trioOf = id => { const [a, k] = String(id || '').split(':'); return a === 
 const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0));
 const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
-const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp?v=2" alt=""></div>`;
+const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp?v=3" alt=""></div>`;
 const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : M.key === 'engranajes' ? 't_engranajes_2' : M.key === 'loto' ? 't_loto' : M.key === 'fogon' ? 't_fogon_2' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
@@ -558,6 +558,16 @@ const THEMES = {
   est_cementerio: { bpm: 96, root: 55, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 3, 5, 4], voz: 'theremin', bajo: 'paseo', colchon: .02, arp: 'huesos', bat: { b: 'x.........x.....', h: '....x.......x...' }, hv: .025, mel: '0 - - 2 4 - 3 2 | 3 - - 5 7 - - - | 5 - 4 5 7 - 5 - | 4 - 6 - 8 - 7 -' },
   est_loto:     { bpm: 92, root: 62, scale: [0, 2, 4, 7, 9, 12, 14], prog: [0, 4, 1, 3], voz: 'koto', bajo: 'largo', colchon: .018, arp: 'koto', bat: { b: 'x.....x...x.....', p: '............x...' }, bv: .24, mel: '4 - 3 4 5 - - - | 4 3 2 - 1 - 2 - | 3 - 4 - 5 - 4 3 | 2 - 1 - 0 - - -' },
   est_espacio:  { bpm: 118, root: 53, scale: [0, 2, 4, 6, 7, 9, 11], prog: [0, 1, 5, 4], voz: 'triangle', eco: 2, bajo: 'galope', colchon: .022, arp: 'laser', bat: { b: 'x...x...x...x...', c: '....x.......x...', h: '..x...x...x...x.' }, hv: .035, mel: '0 - 4 - 3 - 7 - | 6 - 5 3 4 - - - | 2 - 5 - 7 - 9 - | 8 - 7 6 4 - 2 -' },
+  est_ecos:     { bpm: 88, root: 49, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 5, 0, 4], voz: 'theremin', eco: 2, bajo: 'largo', colchon: .03, arp: 'gotas', bat: { b: 'x.....x.........', h: '............x...' }, hv: .025, mel: '4 - - 3 2 - - - | 5 - - 4 3 - 1 - | 2 - 3 - 4 - 7 - | 6 - - - 4 - - -' },
+  est_juguetes: { bpm: 120, root: 67, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 3, 1, 4], voz: 'campana', bajo: 'marcha', arp: 'campanitas', bat: { b: 'x.......x.......', p: '....x.......x...' }, bv: .2, mel: '4 2 4 2 0 - 2 - | 5 3 5 3 1 - 3 - | 3 4 5 3 1 2 3 - | 4 - 6 - 7 - - -' },
+  est_navidad:  { bpm: 112, root: 65, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 3, 4, 0], voz: 'campana', bajo: 'marcha', colchon: .018, arp: 'campanitas', bat: { b: 'x.......x.......', h: 'x.x.x.x.x.x.x.x.' }, hv: .045, mel: '4 - 5 4 2 - 0 - | 3 - 5 7 5 - 3 - | 4 - 6 8 6 - 4 - | 7 - 4 2 0 - - -' },
+  est_olimpo:   { bpm: 90, root: 62, scale: [0, 2, 4, 5, 7, 9, 10], prog: [0, 6, 3, 0], voz: 'sawtooth', bajo: 'marcha', colchon: .024, arp: 'arpa', bat: { b: 'x.....x.x.......', p: '............x...' }, mel: '0 - 4 - 7 - 6 5 | 6 - 8 - 6 - 4 - | 5 - 7 - 5 4 3 - | 4 - - 2 0 - - -' },
+  est_cueva:    { bpm: 104, root: 50, scale: [0, 3, 5, 7, 10, 12, 15], prog: [0, 0, 2, 3], voz: 'silbido', bajo: 'galope', arp: 'huesos', bat: { b: 'x..x..x.x..x..x.', p: '....x.......x...' }, bv: .4, mel: '0 - 2 3 4 - - - | 3 - 2 0 - - 1 - | 4 - 5 4 3 - 2 - | 3 - 1 - 0 - - -' },
+  est_heroes:   { bpm: 134, root: 60, scale: [0, 2, 4, 5, 7, 9, 10], prog: [0, 3, 6, 4], voz: 'sawtooth', bajo: 'galope', arp: 'acordes', bat: { b: 'x...x...x...x...', c: '....x.......x...', h: '..x...x...x...x.' }, mel: '0 - 0 4 - - 7 - | 5 - 5 7 - - 9 - | 8 - 6 - 8 - 9 8 | 7 - - - 4 - - -' },
+  est_lava:     { bpm: 140, root: 48, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 5, 3, 4], voz: 'square', bajo: 'metal', bv: .3, arp: '', bat: { b: 'x..x..x.x..x..x.', c: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' }, hv: .03, mel: '7 - 7 6 7 - 4 - | 5 - 5 4 5 - 2 - | 3 4 5 7 5 - 3 - | 4 - 6 - 8 - 6 -' },
+  est_musica:   { bpm: 126, root: 57, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 2, 6], voz: 'sawtooth', eco: 1, bajo: 'galope', colchon: .02, arp: 'laser', bat: { b: 'x...x...x...x...', p: '....x.......x...', h: '..x...x...x...x.' }, hv: .05, mel: '7 - 7 4 - 4 7 - | 9 - 7 5 - 5 7 - | 6 - 4 2 - 4 6 - | 8 - 6 4 - 6 8 -' },
+  est_dulce:    { bpm: 128, root: 67, scale: [0, 2, 4, 7, 9, 12, 14], prog: [0, 3, 1, 4], voz: 'square', bajo: 'marcha', arp: 'organillo', bat: { b: 'x.......x.......', p: '....x..x....x...', h: '..x...x...x...x.' }, hv: .03, mel: '2 3 4 - 2 - 0 - | 3 4 5 - 3 - 1 - | 4 - 3 2 3 - 1 - | 2 - 0 - 0 - - -' },
+  est_historia: { bpm: 98, root: 59, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 4, 5, 3], voz: 'triangle', eco: 1, bajo: 'paseo', colchon: .026, arp: 'arpa', bat: { b: 'x.......x.x.....', h: '....x.......x...' }, hv: .03, mel: '0 - 2 4 7 - - 6 | 4 - 6 8 - - 7 - | 5 - 7 9 - 8 7 5 | 7 - 5 4 3 - 4 -' },
   boss:   { bpm: 136, root: 48, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 5, 6, 4], lead: 'sawtooth', bass: 'sawtooth', drums: 3, mel: [0, 3, 7, 3, 8, 7, 3, 0, 6, 4, 2, 4, 7, -1, 7, -1] },
 };
 const MUS = { want: null, cur: null, timer: null, gain: null, step: 0, next: 0 };
@@ -671,9 +681,9 @@ function layout() {
   if (IMG.arenaKey && IMG.arenaKey !== 'board' && W / Hs <= 0.75) S *= 0.86;   // móvil: los escenarios nuevos un poco más alejados para que se vean enteros
   OX = W / 2 - (x0 + x1) / 2 * S; OY = topH + availH / 2 - (y0 + y1) / 2 * S;
   // pantallas anchas (PC): fondo con el propio tablero difuminado en lugar de franjas lisas a los lados
-  BG = null;
+  BG = null; MIXC = null;
   const AR = IMG.arena || IMG.board;
-  if (W / Hs > 0.75 && AR === IMG.board) {   // los escenarios nuevos se ven solo con su imagen (sin relleno a los lados)
+  if (W / Hs > 0.75 && AR === IMG.board && (!IMG.arenaKey || IMG.arenaKey === 'board')) {   // los escenarios nuevos se ven solo con su imagen (sin relleno a los lados)
     BG = document.createElement('canvas'); BG.width = Math.round(W * dpr / 2); BG.height = Math.round(Hs * dpr / 2);
     const b = BG.getContext('2d'), k = Math.max(BG.width / BOARD.w, BG.height / BOARD.h);
     b.filter = 'blur(10px) brightness(.5) saturate(1.2)';
@@ -889,7 +899,7 @@ function show(screen) {
   if (screen === 'detail') stageMount(screen);
   if (screen === 'user' && VW && $('#pf3d')) stageMount('profile');
   if (battle) layout();
-  if (screen === 'home') { if (!window.__rkb) { window.__rkb = 1; rkOnBoot(); } applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(() => openNews(), 900); setTimeout(navGift, 1200); setTimeout(labWelcome, 1300); setTimeout(dosLlaves, 1450); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
+  if (screen === 'home') { if (!window.__rkb) { window.__rkb = 1; rkOnBoot(); } applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(calAuto, 1500); setTimeout(() => openNews(), 900); setTimeout(navGift, 1200); setTimeout(labWelcome, 1300); setTimeout(dosLlaves, 1450); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
 }
 let decksScroll = 0;
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
@@ -963,16 +973,22 @@ const LLAVES = {
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', frase: '¡Que no pare la música!', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', frase: '¡Al rescate!', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
   cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, frase: '¡Uga, uga!', emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
+  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: [] },   // temporada futura, solo desarrollo: faltan sus 4 skins y poner su estadio (brain/archivos/estadio_zombi.webp). tools/blender/zombi_fx.py y tools/zombi_img.js
 };
+for (const k in LLAVES) if (k !== 'zombi') LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
+// TEMPORADAS de 2 meses: su llave solo sale mientras dura; al acabar desaparece 6 meses y después vuelve a salir como las demás.
+// Con TEMP_ON en false no empieza ninguna (solo se ven en cuentas de desarrollo): el usuario dice cuándo se encienden
+const TEMP_ON = false, TEMPORADAS = { dulce: ['2027-01-18', '2027-03-18'], cueva: ['2027-03-18', '2027-05-18'], zombi: ['2027-05-18', '2027-07-18'] };
+const tempFase = (k, hoy = new Date()) => { const T = TEMPORADAS[k]; if (!T) return 'libre'; const [a, b] = T.map(x => new Date(x + 'T00:00:00')), v = new Date(b); v.setMonth(v.getMonth() + 6); return hoy < a ? 'antes' : hoy < b ? 'dentro' : hoy < v ? 'pausa' : 'libre'; };
+const tempVis = k => TEMP_ON && tempFase(k) !== 'antes';
 const SKIN_PRONTO = {};   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
-const keyLive = k => { const h = LLAVES[k].hasta; return !h || Date.now() < new Date(h + 'T23:59:59.999').getTime(); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
-const keyPub = k => !LLAVES[k].dev && (k !== 'dulce' || MODO_DULCE) && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // la de chuches espera al modo dulce
-const LAB_P = { skin: 10, emo: 15, frase: 15, marco: 15 }, LAB_COINS = [150, 250];   // % de cada skin, del emoji, de la frase (se usa como un emoji) y del marco; el resto, monedas (más que en los sobres: 40-150)
+const keyLive = k => { const h = LLAVES[k].hasta; return (!h || Date.now() < new Date(h + 'T23:59:59.999').getTime()) && (!TEMP_ON || tempFase(k) !== 'pausa'); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
+const keyPub = k => (TEMPORADAS[k] ? tempVis(k) : !LLAVES[k].dev) && LLAVES[k].skins.length > 3 && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // las de temporada esperan a la suya
+const LAB_P = { skin: 10, emo: 15, frase: 15, marco: 15, est: 5 }, LAB_COINS = [150, 250];   // % de cada skin, del emoji, de la frase (se usa como un emoji), del marco y del estadio; el resto, monedas (más que en los sobres: 40-150)
 const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de esos 3 puntos se quitan a los personajes nuevos y 1 a las cartas
 // SKINS (aspectos): todas iguales, sin categorías. No cambian nada de la partida.
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
-const MODO_DULCE = false;
 const SKINS = {
   // modo cavernícola (solo desarrollo): cueva: true → proyectiles de piedra, hielo y carne (cavProp)
   tanko: [{ id: 'cueva', name: 'Mory Cavernícola', tex: 'glb:sk_mory_cueva', cueva: true, fxc: '#c9a184', pose: 'assets/skins/mory_cueva_pose.webp', dulce: true }],
@@ -1061,7 +1077,7 @@ for (const k of ['trophies', 'wins', 'streak', 'bestStreak']) if (!(PROG[k] >= 0
 if (!PROG.plays || typeof PROG.plays !== 'object') PROG.plays = {};
 if (!Array.isArray(PROG.skins)) PROG.skins = [];
 if (!PROG.skinOn || typeof PROG.skinOn !== 'object') PROG.skinOn = {};
-const skinVis = k => !k.dulce || MODO_DULCE;   // a la venta / la IA puede llevarla
+const skinVis = k => !k.dulce || tempVis(k.cueva ? 'cueva' : 'dulce');   // a la venta / la IA puede llevarla
 const skinTry = k => skinVis(k) || !!k.llave || isDevAcc();   // se puede ver y usar en la ficha
 const skinOf = (t, id) => (SKINS[t] || []).find(k => k.id === id) || null;
 for (const k in LLAVES) if (keyPub(k)) for (const id of LLAVES[k].skins) { const [t, v] = id.split(':'); SKINS[t].find(x => x.id === v).llave = k; }   // skins que se consiguen en el laboratorio
@@ -1213,6 +1229,8 @@ function showReward(res, tier = 'normal') {
       art = `<div class="rw-key rw-marco">${avatarHtml(myProfile().avatar || 'bushi', 'sp:' + res.k)}</div>`; title = `¡${res.name}!`; sub = 'Póntelo en Personalizar → Marco';
     } else if (res.kind === 'frase') {
       art = `<div class="rw-key"><b class="rw-frase o">${res.name}</b></div>`; title = '¡Frase nueva!'; sub = 'Ya puedes usarla como emoji en las partidas';
+    } else if (res.kind === 'est') {
+      art = `<div class="rw-key rw-est"><img src="${estMini(res.k)}" alt=""></div>`; title = '¡Estadio nuevo!'; sub = res.name || estN(res.k); extra = `<p class="rw-next">Póntelo en tu perfil: Personalizar → Estadio</p>`;
     } else if (res.kind === 'emoji') {
       art = `<div class="rw-key"><img src="assets/emo/${res.e}_anim.webp" alt=""></div>`; title = '¡Emoji nuevo!'; sub = `${res.name}: ya puedes usarlo en las partidas`;
     } else if (res.kind === 'semo') {
@@ -1523,8 +1541,8 @@ const avatarOk = id => { if (trioOf(id) != null) return trioHas(trioOf(id), 3); 
 /* ---------- MARCOS ESPECIALES: valen con cualquier foto. Se consiguen con fragmentos, en las ligas y en el pase de temporada ---------- */
 const SFRAMES = { neon: ['Marco neón', 'frag'], selva: ['Marco selva', 'frag'], deporte: ['Marco deportivo', 'frag'], tigre: ['Marco tigre', 'frag'], mago: ['Marco mago', 'frag'], espacio: ['Marco espacial', 'frag'], madera: ['Marco de madera', 'frag'], hielo: ['Marco de hielo', 'frag'], lava: ['Marco de lava', 'frag'], arcoiris: ['Marco arcoíris', 'frag'], realeza: ['Marco real', 'frag'], slime: ['Marco de slime', 'frag'], caballero: ['Marco de caballero', 'frag'], dulce: ['Marco de caramelo', 'frag'], cadenas: ['Marco de cadenas', 'frag'], tecno: ['Marco tecno', 'frag'], estandarte: ['Marco estandarte', 'frag'],
   ...Object.fromEntries(Object.values(LLAVES).map(L => [L.marco[0], [L.marco[1], 'llave']])),   // los de las colecciones del laboratorio (el de música, de momento, solo en cuentas de desarrollo)
-  'l-oro': ['Marco Liga Oro', 'liga'], 'l-diamante': ['Marco Liga Diamante', 'liga'], 'l-leyenda': ['Marco Leyenda', 'liga'], 'p-temp': ['Marco de temporada', 'pase'], 'p-elite': ['Marco Élite', 'pase'] };
-const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica", "k-heroes", "k-cueva"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
+  'l-oro': ['Marco Liga Oro', 'liga'], 'l-diamante': ['Marco Liga Diamante', 'liga'], 'l-leyenda': ['Marco Leyenda', 'liga'], 'p-temp': ['Marco de temporada', 'pase'], 'p-elite': ['Marco Élite', 'pase'], calendario: ['Marco del calendario', 'calendario'] };
+const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica", "k-heroes", "k-cueva", "k-zombi", "calendario"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
 const isSF = id => String(id || '').startsWith('sp:');
 const sfOwned = k => !!SFRAMES[k] && ((PROG.sframes || []).includes(k) || (isDevAcc() && !PROG.devNormal));
 const giveSF = k => { PROG.sframes = [...new Set([...(PROG.sframes || []), k])]; };
@@ -1634,6 +1652,7 @@ function renderProfile() {
 $('#pfBack').onclick = () => { sfx.click(); const back = PFVIEW ? 'friends' : 'home'; PFVIEW = null; show(back); if (back === 'friends') { if (PFDE) socVe(PFDE); renderFriends(); } PFDE = ''; };
 $('#homeAva').onclick = () => { initAudio(); sfx.click(); openProfile(null); };
 // personalizar: foto, marco, maestría y fondo (de momento solo hay uno de cada salvo la foto)
+const estComo = k => { const i = estHist(k), l = Object.keys(LLAVES).find(x => LLAVES[x].est === k); return i >= 0 ? (window.__story && window.__story.has(i) ? 'Termina la historia de ' + TRIOS[i][0] : 'Historia de ' + TRIOS[i][0] + ': próximamente') : l ? LLAVES[l].col : ''; };
 function openCustomize(tab = 'foto') {
   const el = document.createElement('div'); el.className = 'overlay favpick';
   const tabs = [['foto', 'Foto'], ['marco', 'Marco'], ['maestria', 'Maestría'], ['fondo', 'Lobby'], ['fav', 'Favorito']];
@@ -1647,6 +1666,10 @@ function openCustomize(tab = 'foto') {
       const ft = String(me.avatar || '').split(':')[0], ids = ['', ...(CHARS[ft] ? ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => ft + ':' + v) : []), ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key), ...Object.keys(SFRAMES).map(k => 'sp:' + k)].filter(id => !id || frameOk(id) && frameFits(id, me.avatar));   // solo los marcos del personaje de tu foto (los que has subido con él)
       return `<p class="cuhint">${iTip(`${ids.length > 1 ? '' : 'Aún no tienes marcos de ' + (CHARS[ft] ? CHARS[ft].name : 'esta foto') + '. '}Solo puedes usar los marcos del personaje de tu foto (los de trío, con la foto del trío o de cualquiera de los tres). Se ganan en la Maestría`)}</p><div class="dcoll fpgrid">${ids.map(id => `<div class="cuava cufr${me.frame === id ? ' on' : ''}" data-fr="${id}" title="${frameName(id)}${id && CHARS[id.split(':')[0]] ? ' · ' + CHARS[id.split(':')[0]].name : ''}">${avatarHtml(me.avatar, id)}</div>`).join('')}</div>`;
     }
+    if (tab === 'estadio') {
+      const cur = PROG.est && estOk(PROG.est) ? PROG.est : '', L = [...estMios(), ...Object.keys(ESTADIOS).filter(k => !estOk(k) && (estHist(k) >= 0 || Object.keys(LLAVES).some(l => LLAVES[l].est === k && keysLive().includes(l))))];
+      return `<p class="cuhint">${iTip('Online, abajo se ve tu estadio y arriba el de tu rival. Contra bots y jefes sale solo el tuyo. Los de los tríos se ganan al terminar su historia y los de las colecciones, en el laboratorio.')}</p><button class="mdopt cuest${cur ? '' : ' on'}" data-e=""><span class="mdic">🎲</span><b class="o">Automático</b><small>Uno de los tuyos al azar</small></button><div class="cuests">${L.map(k => { const ok = estOk(k); return `<button class="cuest cuestc${ok ? '' : ' locked'}${k === cur ? ' on' : ''}" data-e="${k}"><img src="${estMini(k)}" alt="" loading="lazy"><b class="o">${estN(k)}</b><small>${k === cur ? 'En uso' : ok ? '' : '🔒 ' + estComo(k)}</small></button>`; }).join('')}</div>`;
+    }
     if (tab === 'fav') return `${autoFav() ? '<div class="pf3d cu3d" id="cu3d"></div>' : ''}<button class="mdopt fpauto${PROG.favPick ? '' : ' on'}"><span class="mdic">🎲</span><b class="o">Automático</b><small>El que más batallas has jugado</small></button>
       <div class="dcoll fpgrid">${TYPES.filter(owns).map(t => miniCard(t, PROG.favPick === t ? '<div class="inDeck o">★</div>' : '')).join('')}</div>`;
     const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(masteryOk).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(diaOk).map(t => ['dia:' + t, '💎 «' + DIA[t][0] + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
@@ -1657,8 +1680,9 @@ function openCustomize(tab = 'foto') {
     const me = myProfile(), mt = me.mastery && masteryName(me.mastery);
     // vista previa: cómo queda tu perfil ahora mismo (se actualiza con cada cambio)
     const prev = `<div class="cuprev"><div class="cuprev-ava">${avatarHtml(me.avatar, me.frame)}</div><div class="cuprev-txt"><b class="o">${PROG.name || ''}</b>${mt ? `<small class="o">«${mt}»</small>` : ''}<span>${BACKS[me.bg] ? 'Lobby: ' + BACKS[me.bg] : ''}</span></div></div>`;
-    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Personalizar</h2>${prev}<div class="cutabs">${tabs.map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div>${body()}</div>`;
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Personalizar</h2>${prev}<div class="cutabs">${tabs.map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}<button class="cuestb${tab === 'estadio' ? ' on' : ''}" data-tab="estadio">Estadio</button></div>${body()}</div>`;
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
+    el.querySelectorAll('.cuest[data-e]').forEach(c => c.onclick = () => { const k = c.dataset.e; if (k && !estOk(k)) { sfx.no(); return lobbyWarn(estN(k) + '<small>' + estComo(k) + '</small>'); } sfx.merge(); if (k) { PROG.est = k; if (ESTADIOS[k]) cargaEstadio(k); } else delete PROG.est; saveProg(); const y = el.querySelector('.mdbox').scrollTop; draw(); el.querySelector('.mdbox').scrollTop = y; });
     el.querySelectorAll('.cutabs button').forEach(b => b.onclick = () => { sfx.click(); tab = b.dataset.tab; draw(); });
     const favOk = t => { sfx.merge(); if (t) PROG.favPick = t; else delete PROG.favPick; saveProg(); renderProfile(); const y = el.querySelector('.mdbox').scrollTop; draw(); el.querySelector('.mdbox').scrollTop = y; };
     if (tab === 'fav') { el.querySelector('.fpauto').onclick = () => favOk(null); el.querySelectorAll('.fpgrid .dcard').forEach(c => c.onclick = () => favOk(c.dataset.t)); }
@@ -2114,24 +2138,24 @@ function renderShopPage() {
 /* ---------- LABORATORIO: metes una llave en la máquina y te da una recompensa al azar de su colección ---------- */
 const keyN = k => (PROG.keys || {})[k] || 0;
 // colección completa (sus 4 skins, su emoji y su marco): deja de dar llaves; las que sobren se cambian 2 por 1 (así no se sacan monedas sin parar)
-const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && !labStage(id); }) && (!L.emo || labHas('emo:' + L.emo[0])) && (!L.frase || labHas('frase:' + k)) && (!L.marco || labHas('marco:' + L.marco[0])); };
+const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && !labStage(id); }) && (!L.emo || labHas('emo:' + L.emo[0])) && (!L.frase || labHas('frase:' + k)) && (!L.marco || labHas('marco:' + L.marco[0])) && (!L.est || labHas('est:' + L.est)); };
 const keysDrop = () => keysLive().filter(k => !keyDone(k));
 const keySwap = k => keyDone(k) && keysDrop().length > 0;   // ya no se usa en la máquina: se cambia (si lo tienes todo de todo, sí se puede usar)
 function addKey(k, n = 1) { PROG.keys = { ...(PROG.keys || {}), [k]: Math.max(0, keyN(k) + n) }; }
 // las cuentas de desarrollo ya tienen todas las skins: para probar, el laboratorio lleva su propia lista de lo que ya ha tocado
-const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('marco:') ? (PROG.sframes || []).includes(id.slice(6)) : id.startsWith('frase:') ? (PROG.frases || []).includes(id.slice(6)) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : /^s(emo|ava):/.test(id) ? skxHas(id.slice(0, 4), id.slice(5)) : PROG.skins.includes(id);
+const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('marco:') ? (PROG.sframes || []).includes(id.slice(6)) : id.startsWith('frase:') ? (PROG.frases || []).includes(id.slice(6)) : id.startsWith('est:') ? (PROG.ests || []).includes(id.slice(4)) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : /^s(emo|ava):/.test(id) ? skxHas(id.slice(0, 4), id.slice(5)) : PROG.skins.includes(id);
 const labStage = id => !labHas(id) ? 'skin' : !labHas('semo:' + id) ? 'semo' : !labHas('sava:' + id) ? 'sava' : '';   // qué puede tocar de cada skin: la skin → su emoji → su foto → nada (ya lo tienes todo)
 function labOdds(k, sure = PROG.labSure === k) {   // % ahora mismo: cada skin da por tandas skin → emoji → foto con el mismo %; la parte de las que ya tienes completas, y la del emoji y el marco, pasa a las monedas; la de personajes que no tienes se reparte entre las otras
   const L = LLAVES[k], sk = L.skins.map(id => { const [t, v] = id.split(':'); return { id, t, sk: skinOf(t, v), st: labStage(id), has: !labStage(id), own: owns(t), name: SKIN_PRONTO[id] }; }), can = sk.filter(s => s.sk && !s.has && s.own), nue = can.filter(s => s.st === 'skin');
   if (sure && nue.length) {   // llave de regalo: skin segura
     for (const s of sk) s.p = nue.includes(s) ? 100 / nue.length : 0;
-    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, frase: L.frase ? { id: 'frase:' + k, name: L.frase, has: labHas('frase:' + k), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, coins: 0 };
+    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, frase: L.frase ? { id: 'frase:' + k, name: L.frase, has: labHas('frase:' + k), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, est: L.est ? { id: 'est:' + L.est, k: L.est, name: estN(L.est), has: labHas('est:' + L.est), p: 0 } : null, coins: 0 };
   }
   const total = can.length ? LAB_P.skin * sk.filter(x => x.sk && !x.has).length : 0;   // las conseguidas ya no cuentan: su parte son monedas
   for (const s of sk) s.p = can.includes(s) ? total / can.length : 0;
   const ex = (pre, d, p) => { if (!d) return null; const id = pre + ':' + d[0], has = labHas(id); return { id, name: d[1], has, p: has ? 0 : p }; };
-  const emo = ex('emo', L.emo, LAB_P.emo), marco = ex('marco', L.marco, LAB_P.marco), frase = ex('frase', L.frase && [k, L.frase], LAB_P.frase); if (emo) emo.e = L.emo[0]; if (marco) marco.k = L.marco[0];
-  return { sk, emo, frase, marco, coins: 100 - (emo ? emo.p : 0) - (frase ? frase.p : 0) - (marco ? marco.p : 0) - total };
+  const emo = ex('emo', L.emo, LAB_P.emo), marco = ex('marco', L.marco, LAB_P.marco), frase = ex('frase', L.frase && [k, L.frase], LAB_P.frase), est = ex('est', L.est && [L.est, estN(L.est)], LAB_P.est); if (est) est.k = L.est; if (emo) emo.e = L.emo[0]; if (marco) marco.k = L.marco[0];
+  return { sk, emo, frase, marco, est, coins: 100 - (est ? est.p : 0) - (emo ? emo.p : 0) - (frase ? frase.p : 0) - (marco ? marco.p : 0) - total };
 }
 function labRoll(k) {   // gasta la llave y guarda el premio ya (la animación va después: si se cierra el juego no se pierde nada)
   const O = labOdds(k); let q = Math.random() * 100, res = null;
@@ -2140,22 +2164,25 @@ function labRoll(k) {   // gasta la llave y guarda el premio ya (la animación v
   if (!res && O.emo && O.emo.p && (q -= O.emo.p) < 0) res = { kind: 'emoji', id: O.emo.id, e: O.emo.e, name: O.emo.name };
   if (!res && O.frase && O.frase.p && (q -= O.frase.p) < 0) res = { kind: 'frase', id: O.frase.id, k, name: O.frase.name };
   if (!res && O.marco && O.marco.p && (q -= O.marco.p) < 0) res = { kind: 'marco', id: O.marco.id, k: O.marco.k, name: O.marco.name };
+  if (!res && O.est && O.est.p && (q -= O.est.p) < 0) res = { kind: 'est', id: O.est.id, k: O.est.k, name: O.est.name };
   if (!res) { res = { kind: 'monedas', n: randInt(...LAB_COINS) }; PROG.coins += res.n; }
-  else { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else if (res.kind === 'semo' || res.kind === 'sava') PROG.skx = [...new Set([...PROG.skx, res.id])]; else if (res.kind === 'marco') giveSF(res.k); else if (res.kind === 'frase') PROG.frases = [...new Set([...(PROG.frases || []), k])]; else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
+  else { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else if (res.kind === 'semo' || res.kind === 'sava') PROG.skx = [...new Set([...PROG.skx, res.id])]; else if (res.kind === 'marco') giveSF(res.k); else if (res.kind === 'est') PROG.ests = [...new Set([...(PROG.ests || []), res.k])]; else if (res.kind === 'frase') PROG.frases = [...new Set([...(PROG.frases || []), k])]; else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
   if (PROG.labSure === k) { delete PROG.labSure; PROG.labGift = 'ok'; }
   addKey(k, -1); saveProg(); return res;
 }
 const pctTx = n => (Math.round(n * 10) / 10 + '').replace('.', ',') + ' %';
+const tempDia = d => new Date(d + 'T12:00:00').toLocaleDateString(window.LANG === 'en' ? 'en' : 'es', { day: 'numeric', month: 'long' });
 function keyInfo(k, sure) {
   sfx.click(); const L = LLAVES[k], O = labOdds(k, sure), el = document.createElement('div'); el.className = 'overlay labinfo';
   const row = (img, n, p, st, cls = '') => `<div class="lirow ${cls}"><img src="${img}" alt=""><b class="o">${n}${st ? `<small>${st}</small>` : ''}</b><span class="o">${p}</span></div>`;
-  el.innerHTML = `<div class="mdbox" style="--kc:${L.color}"><button class="mdx" aria-label="Cerrar">✕</button><div class="lihead"><img src="assets/lab/llave_${k}.webp" alt=""><h2 class="o">${L.col}${L.hasta ? `<small>${keyLive(k) ? 'Llaves disponibles hasta el 31 de diciembre' : 'Ya no salen más llaves'}</small>` : ''}</h2></div>
+  el.innerHTML = `<div class="mdbox" style="--kc:${L.color}"><button class="mdx" aria-label="Cerrar">✕</button><div class="lihead"><img src="assets/lab/llave_${k}.webp" alt=""><h2 class="o">${L.col}${TEMP_ON && TEMPORADAS[k] ? `<small>${{ dentro: 'Llaves disponibles hasta el ' + tempDia(TEMPORADAS[k][1]), pausa: 'Temporada terminada: vuelve a los 6 meses', libre: '', antes: '' }[tempFase(k)]}</small>` : ''}${L.hasta ? `<small>${keyLive(k) ? 'Llaves disponibles hasta el 31 de diciembre' : 'Ya no salen más llaves'}</small>` : ''}</h2></div>
     ${O.sk.map(s => !s.sk ? row(src(s.t, 'pose'), s.name, '🔒', 'Próximamente', 'no') : row(s.has || s.st === 'skin' ? s.sk.pose : `assets/${s.st === 'semo' ? 'emo' : 'ava'}/skin/${s.t}_${s.sk.id}.webp`, s.sk.name, s.has ? '✓' : s.own ? pctTx(s.p) : '🔒', s.has ? 'La tienes con su emoji y su foto' : s.st === 'semo' ? 'Emoji de esta skin' : s.st === 'sava' ? 'Foto de esta skin' : s.own ? 'Skin de ' + CHARS[s.t].name : 'Te falta el personaje', s.has ? 'has' : s.own ? '' : 'no')).join('')}
     ${!O.emo ? '' : row(`assets/emo/${O.emo.e}${O.emo.e === 'regalo' ? '' : '_emo'}.webp`, O.emo.name, O.emo.has ? '✓' : pctTx(O.emo.p), O.emo.has ? 'Ya lo tienes' : 'Emoji animado', O.emo.has ? 'has' : '')}
     ${!O.frase ? '' : row('', O.frase.name, O.frase.has ? '✓' : pctTx(O.frase.p), O.frase.has ? 'Ya la tienes' : 'Frase para usar como emoji', O.frase.has ? 'has' : '').replace('<img src="" alt="">', '<i class="lifr o">💬</i>')}
     ${!O.marco ? '' : row(`assets/marcos2/${O.marco.k}.webp`, O.marco.name, O.marco.has ? '✓' : pctTx(O.marco.p), O.marco.has ? 'Ya lo tienes' : 'Marco para cualquier foto', O.marco.has ? 'has' : '')}
+    ${!O.est ? '' : row(estMini(O.est.k), O.est.name, O.est.has ? '✓' : pctTx(O.est.p), O.est.has ? 'Ya lo tienes' : 'Estadio para tus partidas', 'liest' + (O.est.has ? ' has' : ''))}
     ${row('assets/moneda.webp', `${LAB_COINS[0]} a ${LAB_COINS[1]} monedas`, pctTx(O.coins), '')}
-    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Al conseguir una skin, su porcentaje pasa a ser el de su emoji, y después el de su foto. Cuando ya lo tienes todo (o el emoji, la frase o el marco de la colección), pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
+    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Al conseguir una skin, su porcentaje pasa a ser el de su emoji, y después el de su foto. Cuando ya lo tienes todo (o el emoji, la frase, el marco o el estadio de la colección), pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
 }
 // elegir una llave (pase, niveles 1 y 30)
@@ -2178,6 +2205,38 @@ function navGift() {
   el.innerHTML = `<div class="nieve">${Array.from({ length: 36 }, copo).join('')}</div><div class="mdbox"><h2 class="o">¡Feliz Navidad!</h2><div class="nkeys">${'<img src="assets/lab/llave_navidad.webp" alt="">'.repeat(3)}</div><p class="note">Te regalamos <b>3 llaves navideñas</b>. Úsalas en el <b>laboratorio</b>.</p><button class="btn green lgok">¡Gracias!</button></div>`;
   el.querySelector('.lgok').onclick = () => { if (!PROG.navi26) { PROG.navi26 = 1; addKey('navidad', 3); saveProg(); } initAudio(); sfx.merge(); el.remove(); };
   document.body.appendChild(el);
+}
+/* CALENDARIO DEL MES: una casilla por cada día que entras (en orden, aunque te saltes alguno). Dibujo del usuario según los días del mes (assets/calendario/<28-31>.webp).
+   PROG.cal = { m: mes, n: casillas recogidas, d: último día recogido } */
+const CAL_C = { 28: [596, 496, 46, 74.3, 70, [[134, 70], [208, 70], [282, 70], [356, 78]]], 29: [592, 496, 44, 74.6, 71, [[133, 68], [204, 68], [276, 66], [346, 61], [411, 50]]], 30: [578, 496, 35, 73.4, 69, [[126, 70], [200, 67], [270, 66], [340, 61], [405, 56]]], 31: [592, 496, 40, 74.2, 70, [[126, 70], [200, 67], [270, 66], [340, 61], [405, 56]]] };   // ancho, alto, x de la 1.ª columna, paso, ancho y [y, alto] de cada fila
+const CAL_M = [['Enero', 'January'], ['Febrero', 'February'], ['Marzo', 'March'], ['Abril', 'April'], ['Mayo', 'May'], ['Junio', 'June'], ['Julio', 'July'], ['Agosto', 'August'], ['Septiembre', 'September'], ['Octubre', 'October'], ['Noviembre', 'November'], ['Diciembre', 'December']];
+const calHoy = () => { const d = new Date(), p = x => String(x).padStart(2, '0'), m = d.getFullYear() + '-' + p(d.getMonth() + 1); return { m, d: m + '-' + p(d.getDate()), mes: d.getMonth(), dias: new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() }; };
+function calGet() { const H = calHoy(); if (!PROG.cal || PROG.cal.m !== H.m) PROG.cal = { m: H.m, n: 0, d: '' }; return PROG.cal; }
+const calPuede = () => { const C = calGet(), H = calHoy(); return C.d !== H.d && C.n < H.dias; };
+// cada semana, mejor: monedas 10 → 15 → 20 → 25 → 30; sobre el 7, el 14 y el 21; llave el 28; y el último día, el marco (si ya lo tienes, otra llave)
+const calPremio = (n, dias) => n === dias ? ((PROG.sframes || []).includes('calendario') ? { key: 1 } : { sf: 'calendario' }) : n === 28 ? { key: 1 } : n % 7 === 0 ? { box: ['rand', 'min:azul', 'min:roja'][n / 7 - 1] } : { c: 10 + 5 * Math.floor((n - 1) / 7) };
+const calIco = r => r.key ? '<img src="assets/lab/llave_negra.webp" alt="">' : r.sf ? '<img src="assets/marcos2/calendario.webp" alt="">' : r.box ? '<img src="assets/sobre.png" alt="">' : `<img class="m" src="assets/moneda.webp" alt=""><b class="o">${r.c}</b>`;
+function openCal() {
+  document.querySelectorAll('.overlay.calbox').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'overlay calbox';
+  const pinta = () => {
+    const H = calHoy(), C = calGet(), [w, h, x0, dx, cw, F] = CAL_C[H.dias], pu = calPuede(), pc = (v, t) => (v / t * 100).toFixed(2) + '%';
+    el.innerHTML = `<div class="calin"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">${CAL_M[H.mes][window.LANG === 'en' ? 1 : 0]}</h2><div class="calp" style="aspect-ratio:${w}/${h};background-image:url(assets/calendario/${H.dias}.webp)">${Array.from({ length: H.dias }, (_, i) => { const n = i + 1, [y, hh] = F[Math.floor(i / 7)], got = n <= C.n, ya = pu && n === C.n + 1, r = calPremio(n, H.dias); return `<button class="calc${got ? ' got' : ''}${ya ? ' ya' : ''}${r.c ? '' : ' esp'}" data-n="${n}" style="left:${pc(x0 + dx * (i % 7), w)};top:${pc(y, h)};width:${pc(cw, w)};height:${pc(hh, h)}">${got && r.sf ? calIco(r) : calIco(r)}${got ? '<i class="o">✓</i>' : ''}</button>`; }).join('')}</div>
+      ${pu ? '<button class="btn green calok">Recoger</button>' : `<p class="note">${C.n >= H.dias ? '¡Calendario completo!' : 'Vuelve mañana a por la siguiente casilla'}</p>`}</div>`;
+    el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); }; const ok = el.querySelector('.calok'); if (ok) ok.onclick = coge; const y = el.querySelector('.calc.ya'); if (y) y.onclick = coge;
+    el.querySelectorAll('.calc:not(.ya)').forEach(b => b.onclick = () => { const r = calPremio(+b.dataset.n, H.dias); sfx.click(); lobbyWarn(r.key ? 'Una llave<small>La eliges tú</small>' : rewardTxt(r)); });
+  };
+  const coge = () => {
+    if (!calPuede()) return; const H = calHoy(), C = calGet(), n = C.n + 1, r = calPremio(n, H.dias), hecho = () => { C.n = n; C.d = H.d; setTimeout(syncMenuBadge); };
+    if (r.key) return pickKey(k => { if (!calPuede()) return; hecho(); addKey(k); saveProg(); sfx.merge(); pinta(); lobbyWarn(`¡${LLAVES[k].name}!<small>Úsala en el laboratorio de la tienda</small>`); });
+    hecho(); const tx = giveReward(r); saveProg(); renderWallet(); sfx.merge(); pinta(); lobbyWarn('¡' + tx + '!' + (r.box ? '<small>Se abre al cerrar el calendario</small>' : r.sf ? '<small>Póntelo en Personalizar → Marco</small>' : ''));
+  };
+  pinta(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
+}
+let calWT = null, calVisto = '';
+function calAuto() {   // sale solo la primera vez que llegas al inicio cada día, si hay casilla por recoger
+  clearTimeout(calWT); if (G.screen !== 'home' || !PROG.account || calVisto === calHoy().d || !calPuede()) return;
+  if (PROG.labGift === 'llave' || PROG.stage || PROG.tut || TUT.on || STG.on || packBusy || PROG.packs || document.querySelector('.overlay:not(.hide), #reward') || !$('#nameGate').classList.contains('hide') || !$('#loading').classList.contains('hide')) { calWT = setTimeout(calAuto, 900); return; }
+  calVisto = calHoy().d; openCal();
 }
 /* REGALO: ya están la llave musical y la histórica; se elige UNA, una vez por cuenta (PROG.dosLl), al llegar al inicio */
 function dosLlaves() {
@@ -2246,7 +2305,7 @@ function renderLab() {
 }
 function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arranca la máquina
   labBusy = true; labLoose = null; const res = labRoll(k); renderLab(); $('#labCoins').textContent = PROG.coins - (res.kind === 'monedas' ? res.n : 0); $('#lab').classList.add('busy');
-  const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : ['emoji', 'frase', 'marco', 'semo', 'sava'].includes(res.kind) ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
+  const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : res.kind === 'est' ? 'dorada' : ['emoji', 'frase', 'marco', 'semo', 'sava'].includes(res.kind) ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
   if (!LAB) return fin();
   LAB.run(LLAVES[k].color, (e, n) => { if (e === 'mete') sfx.place(); else if (e === 'barra') sfx.super(); else { sfx.boom(); fin(); } });
 }
@@ -3269,9 +3328,9 @@ function netWire(conn) {
   conn.on('close', () => cae('Se ha perdido la conexión con tu amigo'));
   conn.on('error', () => cae('Error de conexión'));
 }
-const helloMsg = d => ({ t: 'hello', rel: 1, name: PROG.name || d, ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, deck: myDeckInfo(), mastery: myProfile().mastery, clan: myProfile().clan, shield: PROG.clubShield || null });
+const helloMsg = d => ({ t: 'hello', rel: 1, est: NET.miEst = miEst(), name: PROG.name || d, ava: myProfile().avatar, frame: myProfile().frame, cups: myProfile().trophies || 0, deck: myDeckInfo(), mastery: myProfile().mastery, clan: myProfile().clan, shield: PROG.clubShield || null });
 function netMsg(m) {
-  if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); NET.oppShield = m.shield || null; NET.oppDeck = Array.isArray(m.deck) ? m.deck.slice(0, 6).filter(x => Array.isArray(x) && CHARS[x[0]]).map(x => [x[0], Math.max(1, +x[1] || 1)]) : null; if (m.rel) NET.rel = true; if (NET.host && !NET.on) { netSend(helloMsg('Anfitrión')); const ak = randArena(); netSend({ t: 'start', arena: ak, rule: NET.rule || '' }); friendlyStart(ak, NET.rule); } }
+  if (m.t === 'hello') { NET.oppName = (m.name || 'Amigo').slice(0, 14); NET.oppAva = String(m.ava || ''); NET.oppFrame = String(m.frame || ''); NET.oppCups = +m.cups || 0; NET.oppMastery = String(m.mastery || ''); NET.oppClan = String(m.clan || 'Sin clan').slice(0, 20); NET.oppShield = m.shield || null; NET.oppDeck = Array.isArray(m.deck) ? m.deck.slice(0, 6).filter(x => Array.isArray(x) && CHARS[x[0]]).map(x => [x[0], Math.max(1, +x[1] || 1)]) : null; if (m.rel) NET.rel = true; NET.oppEst = estEs(m.est) ? m.est : ''; if (NET.host && !NET.on) { netSend(helloMsg('Anfitrión')); const ak = randArena(); netSend({ t: 'start', arena: ak, rule: NET.rule || '' }); friendlyStart(ak, NET.rule); } }
   else if (m.t === 'start') { if (!NET.on) friendlyStart(m.arena, m.rule); }
   else if (m.t === 'rrq') { if (NET.host && NET.lastRR && NET.lastRR.round === m.round) netSend(NET.lastRR); }
   else if (m.t === 'ready') { NET.opp = m; pvpTry(); }
@@ -3292,7 +3351,7 @@ function netMsg(m) {
 }
 function friendlyStart(arena, rule) {
   NET.relay = false; NET.seen = Math.max(NET.seen, performance.now() - 8000); NET.seenR = performance.now();
-  clubInvSet(-1); NET.on = true; NET.arena = arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.rule = MM.on || !RULES[rule] ? '' : rule; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0;
+  clubInvSet(-1); NET.on = true; NET.arena = NET.oppEst && NET.miEst ? mixEst(NET.oppEst, NET.miEst) : arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.rule = MM.on || !RULES[rule] ? '' : rule; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0;
   if (MM.on) { onlineFound(); rkStart(); }
   show('battle'); newMatch();
 }
@@ -3436,13 +3495,13 @@ function saveReplay(w) {
 }
 function watchStart(rep, live) {
   stopMatch(); closeModes(); document.querySelectorAll('.overlay.repbox').forEach(x => x.remove());
-  const k = IMG[rep.arena] ? rep.arena : randArena(); IMG.arenaKey = k; IMG.arena = IMG[k];
+  const k = estVale(rep.arena) ? rep.arena : randArena(); ponArena(k);
   G.watch = { rep, live, i: 0, busy: false, done: false, res: [] }; G.rule = RULES[rep.rule] ? rep.rule : ''; G.boss = false; G.tor = 0; G.tut = null; G.draft = 0;
   Object.assign(G, { round: 0, score: { p: 0, e: 0 }, state: 'watch', speed: 1, st: {}, rec: [] });
   show('battle'); layout(); document.body.classList.add('watching'); $('#exit').classList.remove('hide');
   $('#battleHud .side.p .nm').textContent = rep.me.name; $('#battleHud .side.e .nm').textContent = rep.opp.name;
   $('#avaP').innerHTML = avatarHtml(rep.me.ava, rep.me.frame); $('#avaE').innerHTML = avatarHtml(rep.opp.ava, rep.opp.frame);
-  musicPlay(k); renderHud(); $('#roundLbl').textContent = live ? '👁 En directo' : '🎬 Repetición';
+  musicPlay(arenaMus(k)); renderHud(); $('#roundLbl').textContent = live ? '👁 En directo' : '🎬 Repetición';
   repBarInit();
   hint(live ? 'Viendo la partida en directo' : 'Repetición de la partida'); watchNext();
 }
@@ -3812,7 +3871,7 @@ async function globHtml() {
     return `<p class="mdtx small">Esta semana · ${s.games} partidas de todos los jugadores</p><h3 class="sub o">Más usados</h3>${top.map(t => row(t, s.uses[t] + ' partidas')).join('')}<h3 class="sub o">Más victoriosos</h3>${best.map(t => row(t, rate(t) + ' % de victorias')).join('') || '<p class="mdtx small">Faltan partidas</p>'}`;
   } catch (e) { return '<p class="mdtx small">No se pudo cargar</p>'; }
 }
-function syncMenuBadge() { $('#homeMenu').classList.toggle('badge', $('#homeMis').classList.contains('badge')); }
+function syncMenuBadge() { $('#homeMenu').classList.toggle('badge', $('#homeMis').classList.contains('badge') || calPuede()); }
 function openHomeMenu() {
   sfx.click(); const old = document.querySelector('.dropscrim'); if (old) { old.remove(); return; }
   const el = document.createElement('div'); el.className = 'dropscrim';
@@ -3821,9 +3880,10 @@ function openHomeMenu() {
   el.innerHTML = `<div class="dropmenu" style="top:${Math.round(r.bottom + 8)}px;right:${Math.max(10, Math.round(innerWidth - r.right))}px">
     <button data-k="hist"><span>🕘</span><b class="o">Historial</b></button>
     <button data-k="league"><span>${LEAGUES[leagueOf(PROG.trophies || 0)].ic}</span><b class="o">Liga</b></button>
+    <button data-k="cal"><span>📅</span><b class="o">Calendario</b>${calPuede() ? '<i class="dot"></i>' : ''}</button>
     <button data-k="mis"><span>📜</span><b class="o">Misiones</b>${bd('#homeMis')}</button></div>`;
   el.onclick = e => { if (e.target === el) el.remove(); };
-  el.querySelectorAll('.dropmenu button').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else openHistPanel(); });
+  el.querySelectorAll('.dropmenu button').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else if (k === 'cal') openCal(); else openHistPanel(); });
   document.body.appendChild(el);
 }
 $('#homeMenu').onclick = () => { initAudio(); openHomeMenu(); };
@@ -4233,13 +4293,13 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n12', title: '¡Novedades en GREVOS!', items: [
-  ['🏟️', '4 escenarios nuevos', 'El circo, el cementerio, el templo del loto y el espacio, cada uno con su música'],
-  ['💬', 'Frases en las colecciones', 'Cada llave puede darte una frase para usarla como emoji. Ahora salen menos monedas'],
-  ['🎲', 'Cambios en Carl', 'El dado en diagonal llega a ★3 y, en el súper, repetir rival hace la mitad'],
-  ['👋', 'Salón del clan', 'Toca a un compañero para ver su perfil y añadirlo de amigo'],
-  ['📌', 'Tablón de la plaza', 'Tócalo para ver las últimas novedades'],
-  ['🏐', 'El partido de Ayew', 'El rival te devuelve 2 de cada 3 remates']] };
+const NEWS = { v: 'n13', title: '¡Novedades en GREVOS!', items: [
+  ['🏟️', 'Elige tu estadio', 'En tu perfil: Personalizar → Estadio. Online, tu mitad se ve abajo y la de tu rival, arriba.'],
+  ['✨', 'Estadios nuevos', 'Los de los tríos se ganan al terminar su historia. Los de las colecciones salen en el laboratorio.'],
+  ['📅', 'Calendario del mes', 'Entra cada día y recoge una casilla. Las recompensas van mejorando hasta el último día.'],
+  ['🖼️', 'Fotos de trío nuevas', 'Todos los tríos tienen foto nueva, con su propio fondo.'],
+  ['😀', 'Personalizar emojis', 'Tus emojis se eligen ahora con un botón del Bestiario.'],
+] };
 function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v)) return; PROG.news = NEWS.v; saveProg();
   const el = document.createElement('div'); el.className = 'overlay newsbox';
@@ -4267,7 +4327,7 @@ function showEmoji(side, e) {
   host.querySelectorAll('.emob').forEach(x => x.remove());
   const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:58px;height:58px;display:block">`; else b.textContent = fraseTx(e); host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
-const DEV_EMOS = ['trofeo', 'antifaz', 'nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
+const DEV_EMOS = ['mano', 'trofeo', 'antifaz', 'nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
 const skinEmo = e => { const [p, t, id] = String(e).split(':'); return p === 'skin' && skinOf(t, id) ? t + '_' + id : null; };   // emoji de skin «skin:tipo:id»
 const fraseTx = e => { const k = String(e).startsWith('frase:') && e.slice(6); return k && LLAVES[k] ? LLAVES[k].frase : e; };   // frases de las colecciones «frase:llave»
 const isEmo = e => EMOJIS.includes(e) || Object.keys(LLAVES).some(k => e === 'frase:' + k) || DEV_EMOS.some(n => e === 'gift:' + n) || !!skinEmo(e);
@@ -4285,10 +4345,9 @@ function buildEmoBar() {   // en la partida salen los que has elegido en Persona
   $('#emoBar').innerHTML = emoSel().map(e => emoBtn(e)).join('');
   $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
 }
-function renderEmoSel() {   // Personajes: tus 9 emojis, encima de los mazos
-  const box = $('#emoSel'); if (!box) return; const L = emoSel();
-  box.innerHTML = Array.from({ length: EMO_MAX }, (_, i) => L[i] ? emoBtn(L[i]) : '<button class="vac">+</button>').join('');
-  box.querySelectorAll('button').forEach(b => b.onclick = () => { sfx.click(); openEmoSel(); });
+function renderEmoSel() {   // Bestiario: un botón que abre tus 9 emojis
+  const box = $('#emoSel'); if (!box) return;
+  box.innerHTML = '<button class="btn blue emopers">Personalizar emojis</button>'; box.firstChild.onclick = () => { sfx.click(); openEmoSel(); };
 }
 function openEmoSel() {
   const el = document.createElement('div'); el.className = 'overlay emoovl'; let L = emoSel();
@@ -8696,15 +8755,13 @@ function stopMatch() {
 const BOT_A = ['Garra', 'Sombra', 'Trueno', 'Colmillo', 'Niebla', 'Brasa', 'Escarcha', 'Rayo', 'Cuervo', 'Lobo', 'Zarza', 'Roca', 'Ceniza', 'Tormenta', 'Vortex', 'Pixel', 'Nova', 'Kraken', 'Fénix', 'Titán'];
 const BOT_B = ['Feroz', 'Oscuro', 'Veloz', 'Salvaje', 'Loco', 'Dorado', 'Rojo', 'Bravo', 'Rey', 'Pro', 'XD', '77', '99', '_GG', 'Max', 'Jr', 'Z', '2000', 'Uno', 'Gamer'];
 const botName = () => { const a = pick(BOT_A), b = pick(BOT_B); return /^[0-9_]/.test(b) ? a + b : RND() < .5 ? a + b : a + ' ' + b; };
-const randArena = () => pick(['board', 'board2', 'board3', 'board4', ...Object.keys(ESTADIOS)].filter(k => IMG[k]));
+const randArena = () => pick(Object.keys(TABLEROS).filter(k => IMG[k]));
 function newMatch() {
   if (CINV && !NET.on) netClose(false);   // tenías un amistoso puesto en el club y has entrado en otra partida: se retira
   stopMatch();
-  // escenario al azar en cada partida: bosque, templo de la jungla, ciudad o playa (misma rejilla)
-  // en amistoso el escenario lo elige el anfitrión y se lo manda al otro: los dos juegan en el mismo toda la partida
-  { const fijo = () => NET.on ? (ESTADIOS[NET.arena] ? NET.arena : '') : G.story ? estadioDe(G.story.st) : '', suyo = fijo(), k = NET.on && IMG[NET.arena] ? NET.arena : suyo && IMG[suyo] ? suyo : randArena();   // en la historia, el estadio de su trío
-    if (suyo && k !== suyo) cargaEstadio(suyo).then(() => { if (fijo() === suyo && IMG[suyo]) { IMG.arenaKey = suyo; IMG.arena = IMG[suyo]; if (G.screen === 'battle') layout(); } });   // aún no había cargado: se pone en cuanto llegue
-    IMG.arenaKey = k; IMG.arena = IMG[k]; if (G.screen === 'battle') layout(); musicPlay(G.boss ? 'boss' : k); }
+  // ESTADIO: online, mitad y mitad (NET.arena); en la historia, el de su trío; contra bots, jefes y en la guerra, solo el tuyo
+  { const k = NET.on ? (estVale(NET.arena) ? NET.arena : miEst()) : G.tut ? 'board' : (G.story && estadioDe(G.story.st)) || miEst();
+    ponArena(k); musicPlay(G.boss ? 'boss' : arenaMus(k)); }
   $('#emoBar').classList.add('hide');
   Object.assign(G, { rec: [], st: {}, round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
     puzK: -1, aiCardLv: G.tut ? 1 : deckTypes().reduce((a, t) => a + ((COLLECTION[t] || {}).level || DRAFT_MY_LV), 0) / Math.max(1, deckTypes().length) || 1 });
@@ -8861,12 +8918,50 @@ function drawGoo() {
     ctx.restore();
   }
 }
-// ESTADIOS (imágenes del usuario, tools/estadios.py): salen al azar en cualquier partida y siempre en la historia de su trío. bg = color de fondo alrededor
+// ESTADIOS (imágenes del usuario, tools/estadios.py): cada uno elige el suyo en su perfil; la historia usa siempre el de su trío. bg = color de fondo alrededor
 const EST_BOX = [63, -170, 840, 1260];   // trozo que ocupa la imagen, en las medidas del tablero (962 × 1024)
 const NOCHE = ['#201e5f', '#26236b'];
 const ESTADIOS = { est_nieve: { trio: 'Soldados de las Nieves', bg: ['#9cc0fb', '#7f9fea'] }, est_casino: { trio: 'Los Reyes del Casino', bg: ['#5a2a2c', '#3a2130'] }, est_cuevas: { trio: 'Los de las Profundidades', bg: NOCHE, mov: ['#2a2168', '#231d59'] },
   est_minuto: { trio: 'Los del Último Minuto', bg: NOCHE, mov: ['#20402c', '#1f2f3a'] }, est_desierto: { trio: '', bg: NOCHE, mov: ['#5e2a34', '#502231'] }, est_infierno: { trio: 'Los Condenados', bg: NOCHE, mov: ['#8a2a20', '#5a1c1c'] }, est_cielo: { trio: 'Los celestiales', bg: NOCHE, mov: ['#8d93cf', '#5560a6'] },
-  est_circo: { trio: 'El Gran Circo', bg: NOCHE, mov: ['#4a1030', '#5a1838'] }, est_cementerio: { trio: 'Los Sin Descanso', bg: NOCHE, mov: ['#16264a', '#1d3a3c'] }, est_loto: { trio: 'Clan del Loto', bg: NOCHE, mov: ['#2c1f58', '#7a3040'] }, est_espacio: { trio: 'Visitantes', bg: NOCHE, mov: ['#120a38', '#3a22a8'] } };
+  est_circo: { trio: 'El Gran Circo', bg: NOCHE, mov: ['#4a1030', '#5a1838'] }, est_cementerio: { trio: 'Los Sin Descanso', bg: NOCHE, mov: ['#16264a', '#1d3a3c'] }, est_loto: { trio: 'Clan del Loto', bg: NOCHE, mov: ['#2c1f58', '#7a3040'] }, est_espacio: { trio: 'Los Visitantes', bg: NOCHE, mov: ['#120a38', '#3a22a8'] },
+  est_ecos: { trio: 'Los Ecos', bg: NOCHE, mov: ['#250c44', '#2b0f55'] }, est_juguetes: { trio: 'Juguetes rotos', bg: NOCHE, mov: ['#5a2f34', '#8a4a34'] },
+  // de las colecciones del laboratorio (LLAVES[k].est)
+  est_navidad: { bg: NOCHE, mov: ['#161a60', '#9f8fd0'] }, est_olimpo: { bg: NOCHE, mov: ['#4a99fe', '#f0dcc0'] }, est_cueva: { bg: NOCHE, mov: ['#3d8afd', '#8f9a30'] }, est_heroes: { bg: NOCHE, mov: ['#3a86f0', '#3a3a7c'] }, est_lava: { bg: NOCHE, mov: ['#7a5a90', '#d0541c'] }, est_musica: { bg: NOCHE, mov: ['#1c1a7a', '#2a1670'] }, est_dulce: { bg: NOCHE, mov: ['#4a9af0', '#8a4a3c'] }, est_historia: { bg: NOCHE, mov: ['#0c1c70', '#b7a9d8'] } };
+// NOMBRES (Personalizar → Estadio). Los 4 tableros de siempre son de todos; los de trío se ganan al terminar su historia y los de colección, en el laboratorio
+const TABLEROS = { board: 'Bosque', board2: 'Templo de la jungla', board3: 'Ciudad', board4: 'Playa' };
+const EST_N = { est_nieve: 'Fortaleza nevada', est_casino: 'Gran Casino', est_cuevas: 'Cuevas de amatista', est_minuto: 'Último Minuto', est_desierto: 'Salvaje Oeste', est_infierno: 'Inframundo', est_cielo: 'Reino celestial', est_circo: 'Gran Circo', est_cementerio: 'Cementerio', est_loto: 'Templo del Loto', est_espacio: 'Base espacial', est_ecos: 'Guarida de los Ecos', est_juguetes: 'Cuarto de juguetes', est_navidad: 'Aldea navideña', est_olimpo: 'Monte Olimpo', est_cueva: 'Valle de los huesos', est_heroes: 'Ciudad heroica', est_lava: 'Volcán', est_musica: 'Gran Concierto', est_dulce: 'Reino de las chuches', est_historia: 'Viaje en el tiempo' };
+const estN = k => TABLEROS[k] || EST_N[k] || '', estMini = k => `assets/estadios/mini/${k}.webp`, estEs = k => !!(Object.hasOwn(TABLEROS, k) || Object.hasOwn(ESTADIOS, k));
+const estHist = k => { const n = (ESTADIOS[k] || {}).trio; return n ? TRIOS.findIndex(x => x[0] === n) : -1; };   // trío cuya historia lo da
+const estOk = k => !!TABLEROS[k] || estEs(k) && ((isDevAcc() && !PROG.devNormal) || (PROG.ests || []).includes(k) || (estHist(k) >= 0 && ((PROG.story || {})[estHist(k)] || 0) >= 10));
+const estMios = () => [...Object.keys(TABLEROS), ...Object.keys(ESTADIOS)].filter(estOk);
+const miEst = () => { if (PROG.est && estOk(PROG.est)) return PROG.est; const L = estMios(), c = L.filter(k => IMG[k]); return (c.length ? c : L)[Math.floor(Math.random() * (c.length || L.length))]; };   // el que elegiste o, en automático, uno de los tuyos al azar (fuera del azar de la partida)
+// MITAD Y MITAD (online): «mix:rival|tuyo». Arriba el estadio del rival y abajo el tuyo; cada uno se ve abajo
+const mixEst = (riv, yo) => riv === yo ? yo : `mix:${riv}|${yo}`, estPartes = k => String(k || '').startsWith('mix:') ? k.slice(4).split('|') : [k, k], estVale = k => { const P = estPartes(k); return P.length === 2 && P.every(estEs); };
+let MIXC = null;   // lienzo ya mezclado: se rehace al cambiar de tamaño o de estadio
+function ponArena(k) {
+  const P = [...new Set(estPartes(k))], ya = () => { IMG.arena = IMG[P[P.length - 1]] || IMG.board; MIXC = null; if (G.screen === 'battle') layout(); }; IMG.arenaKey = k; ya();
+  for (const e of P) if (!IMG[e]) cargaEstadio(e).then(() => { if (IMG.arenaKey === k && IMG[e]) ya(); });   // aún no había cargado: se pone en cuanto llegue
+}
+const arenaMus = k => estPartes(k)[1];   // cada uno oye la música de su estadio
+function pintaMitad(c, k) {   // un estadio entero (fondo incluido) en un lienzo del tamaño de la pantalla
+  const E = ESTADIOS[k], movil = innerWidth / innerHeight <= .75, F = E ? (E.mov && movil ? E.mov : E.bg) : movil ? ['#0b2350', '#393766'] : NOCHE, g = c.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, F[0]); g.addColorStop(1, F[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hs);
+  const I = (movil && IMG[k + 'm']) || IMG[k]; if (!I) return; c.imageSmoothingQuality = 'high';
+  if (k === 'board' && !movil) {   // el bosque no trae bordes: se difuminan como los de los demás
+    const v = document.createElement('canvas'); v.width = BOARD.w; v.height = BOARD.h; const d = v.getContext('2d'); d.drawImage(I, 0, 0, BOARD.w, BOARD.h); d.globalCompositeOperation = 'destination-in';
+    for (const [x, y] of [[BOARD.w, 0], [0, BOARD.h]]) { const f = d.createLinearGradient(0, 0, x, y); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(.09, '#000'); f.addColorStop(.91, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); d.fillStyle = f; d.fillRect(0, 0, BOARD.w, BOARD.h); }
+    return void c.drawImage(v, OX, OY, BOARD.w * S, BOARD.h * S);
+  }
+  if (E) { const [x, y, w, h] = EST_BOX; c.drawImage(I, OX + x * S, OY + y * S, w * S, h * S); } else c.drawImage(I, OX, OY, BOARD.w * S, BOARD.h * S);
+}
+function mezclaArena() {
+  const [riv, yo] = estPartes(IMG.arenaKey), hoja = () => { const v = document.createElement('canvas'); v.width = canvas.width; v.height = canvas.height; const c = v.getContext('2d'); c.scale(dpr, dpr); return [v, c]; };
+  const [A, a] = hoja(), [B, b] = hoja(), [M, m] = hoja(); pintaMitad(a, riv); pintaMitad(b, yo); m.drawImage(B, 0, 0, W, Hs);
+  const y = gridToScreen(0, 4)[1], q = 34 * S, g = m.createLinearGradient(0, y - q, 0, y + q); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); m.globalCompositeOperation = 'destination-in'; m.fillStyle = g; m.fillRect(0, 0, W, Hs);
+  a.drawImage(M, 0, 0, W, Hs);   // alrededor se funden; dentro, el corte va justo por la línea del centro
+  const [O, o] = hoja(); pintaMitad(o, riv); const trozo = (r0, r1, im) => { a.save(); a.beginPath(); [[0, r0], [COLS, r0], [COLS, r1], [0, r1]].forEach(([x, z], i) => a[i ? 'lineTo' : 'moveTo'](...gridToScreen(x, z))); a.closePath(); a.clip(); a.drawImage(im, 0, 0, W, Hs); a.restore(); };
+  if (!MIRROR) { trozo(4, ROWS, O); trozo(0, 4, B); } else { trozo(0, 4, O); trozo(4, ROWS, B); }
+  return A;
+}
 const estadioDe = n => n && Object.keys(ESTADIOS).find(k => ESTADIOS[k].trio === n);
 const cargaEstadio = k => IMG[k] ? Promise.resolve() : load(`assets/estadios/${k.slice(4)}${ESTADIOS[k].bg === NOCHE && innerWidth / innerHeight <= .75 ? '_m' : ''}.webp`)   /* _m = móvil: sin borde transparente (tools/estadios_movil.py) */.then(i => { IMG[k] = i; }).catch(() => { });
 function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISITOR el rival; suma 1 por ronda ganada
@@ -8878,6 +8973,7 @@ function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISIT
   ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
 }
 function drawBoard() {
+  if (String(IMG.arenaKey).startsWith('mix:')) { if (!MIXC) MIXC = mezclaArena(); ctx.drawImage(MIXC, 0, 0, W, Hs); if (estPartes(IMG.arenaKey)[0] === 'est_minuto') drawMarcador(); return drawBoard2(); }
   const EST = ESTADIOS[IMG.arenaKey], FB = EST && (EST.mov && innerWidth / innerHeight <= .75 ? EST.mov : EST.bg);
   if (BG) ctx.drawImage(BG, 0, 0, W, Hs);
   else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, EST ? FB[0] : '#0b2350'); g.addColorStop(1, EST ? FB[1] : '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
@@ -8885,6 +8981,9 @@ function drawBoard() {
   const AR = (W / Hs <= 0.75 && IMG[IMG.arenaKey + 'm']) || IMG.arena || IMG.board;   // móvil: versión con bordes rellenos
   if (EST) { const [x, y, w, h] = EST_BOX; ctx.drawImage(AR, OX + x * S, OY + y * S, w * S, h * S); if (IMG.arenaKey === 'est_minuto') drawMarcador(); }
   else ctx.drawImage(AR, OX, OY, BOARD.w * S, BOARD.h * S);
+  drawBoard2();
+}
+function drawBoard2() {   // lo que va encima del tablero
   if (G.state === 'plan') {
     ctx.fillStyle = 'rgba(255,70,70,.16)'; quad(0, 4, COLS, ROWS); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
@@ -9092,7 +9191,7 @@ load('assets/jaspe_terremoto.webp').then(i => { IMG.quake = i; }).catch(() => {}
   load('assets/jaspe_terremoto_hielo.webp').then(i => { IMG.quakeIce = i; }).catch(() => {});
 // escenarios: en PC solo la imagen (fuera, transparente); en el móvil la versión con los bordes rellenos (como antes)
 for (const k of [2, 3, 4]) { load(`assets/tablero${k}.webp`).then(i => { IMG['board' + k] = i; }).catch(() => {}); load(`assets/tablero${k}m.webp`).then(i => { IMG['board' + k + 'm'] = i; }).catch(() => {}); }
-(async () => { for (const k of Object.keys(ESTADIOS)) await cargaEstadio(k); })();   // de uno en uno, sin frenar la entrada al juego
+(async () => { for (const k of [PROG.est, ...estMios()]) if (ESTADIOS[k] && estOk(k)) await cargaEstadio(k); })();   // solo los tuyos, de uno en uno; los demás se piden cuando salen
 load(BOARD.src).then(i => {
   IMG.board = i; initBattle3D(); initStage();
   show('home'); requestAnimationFrame(loop);
@@ -9102,8 +9201,8 @@ load(BOARD.src).then(i => {
 
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
-window.__arena = () => IMG.arenaKey; window.__sapi = { buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
-window.__game = { puzTry, jefeTry, oleadasTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
+window.__arena = () => IMG.arenaKey; window.__sapi = { premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
+window.__game = { openDecks, openCustomize, premioEst: k => showReward({ kind: 'est', k }, 'dorada'), ponArena, mixEst, openCal, calPremio, calGet, tempFase, estMios, estOk, miEst, IMG, ESTADIOS, helloMsg, netMsg, puzTry, jefeTry, oleadasTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas), rehecho el 25-12-2026. Tras los focos (6 personajes al azar) enseña el juego paso a paso.
