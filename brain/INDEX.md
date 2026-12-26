@@ -17,7 +17,7 @@
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/lote_27dic.md` — lote de 21 puntos del 26-12 (hecho; ya eligió las ideas)
 - `proyectos/lote_27dic_b.md` — lote del 27-12 (hecho; esperan: calendario del mes, estadio mitad y mitad)
-- `proyectos/lote_28dic.md` — lote del 28-12 (hecho; esperan respuesta: temporada dulce, subir de nivel, pase de 100)
+- `proyectos/lote_28dic.md` — lote del 28-12 (hecho; incluye 20261228b: Clomny Zombi, pase de 100, coste de nivel; espera: temporada dulce)
 - `proyectos/historia_celestiales.md` — historia de Egis, Serafo y Nimbo contada por el usuario y cómo quedó (HECHA)
 - `proyectos/ideas_50.md` — 50 ideas nuevas dadas el 25-12, a la espera de que el usuario elija
 - `proyectos/ideas_150.md` — 150 ideas más (personajes, social con Guerra de territorios, colección)

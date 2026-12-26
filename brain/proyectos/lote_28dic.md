@@ -17,5 +17,10 @@
 - Los 4 tableros de siempre son de todos; los de trío se ganan al acabar su historia (nivel 10); los de colección, 5 % en su llave (de las monedas). `PROG.est` = elegido, `PROG.ests` = ganados en el laboratorio
 - Calendario: `openCal`/`calPremio`; casillas EN ORDEN (una por día que entras). Monedas 10→30, sobres el 7/14/21, llave el 28, marco el último día (si ya lo tiene, otra llave)
 - Temporadas: tabla `TEMPORADAS` y `TEMP_ON = false` (sustituye a MODO_DULCE). Para encenderlas: `TEMP_ON = true` (cada una empieza y acaba sola por fecha)
-- Zombi: `LLAVES.zombi` solo cuentas de desarrollo; faltan 4 skins y el estadio. Arte: `tools/zombi_img.js`+`.py`, `tools/blender/zombi_fx.py`
+- Zombi: `LLAVES.zombi` solo cuentas de desarrollo; tiene `clomny:zombi`; faltan 3 skins y el estadio. Arte: `tools/zombi_img.js`+`.py`, `tools/blender/zombi_fx.py`
 - Fotos de trío: `tools/fotos_trio.py` (busca el tamaño mayor sin que se tapen)
+
+## 20261228b
+- Clomny Zombi (`clomny:zombi`, sk_clomny_zombi.glb): `reducir.py` 17 000 → `clomny_zombi_rig/anim.py` → despegar → gestos_suaves. Malabares con brazos arrancados (`clomny_zombi_fx.py`: zombi_brazo, _oro, _diamante) y baba verde al golpear. Solo desarrollo. `zombi: true` en SKINS → temporada zombi
+- Pase: 100 niveles × 150 XP, 2 meses (`passKey`, empieza el 18 de ene/mar/may…, aparte de la liga mensual). Llaves en 25/50/75/100, cofres en 8, 18… 98 (10), 10 monedas el resto (860). El pase viejo conserva nivel y llaves sin cobrar (`deb`)
+- Coste de subir de nivel (`LEVEL_COST`, solo monedas): 50, 150, 350, 650, 1000, 1500, 2100, 2900, 4000 (total 12 700; antes 3 325)

@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261228a';
-import { DIA } from './diamante.js?v=20261228a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261228a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261228a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261228b';
+import { DIA } from './diamante.js?v=20261228b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261228b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261228b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -776,6 +776,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
   { const k = unitSkin(u); if (k && (k.cristal || k.choco || k.guitarra || k.musica)) for (const n of k.cristal ? ['fx_cristal_morado'] : k.choco ? ['fx_choco_charco', 'fx_choco_gota'] : ['fx_nota']) createFx(n); if (k && k.choco) createProp('choco_onza', 1); if (k && k.guitarra) createProp('mauna_guitarra', 1); if (k && k.musica) createProp('kairo_altavoz', 1); }
   if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : type === 'duno' ? ['sk_duno_bola', 'cav_llama', 'cav_hoguera'] : type === 'sise' ? ['cav_serpiente', 'cav_pluma_blanca', 'cav_pluma_negra'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
+  if (esZombi(u)) for (const n of ['', '_oro', '_diamante']) createProp('zombi_brazo' + n, 1);
   if (type === 'rix') { createProp('rix_colmillo', 1); if (String(tex).includes('faraon')) { createProp('rix_piramide', 1); createProp('rix_ankh', 1); } }   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
   u.lbl = makeLabel(u); units.push(u); stats(u);
@@ -948,8 +949,8 @@ const MAX_LEVEL = 10, CARD_STEP = 0.03;
 const cardMult = L => 1 + CARD_STEP * (Math.max(1, L || 1) - 1);
 // Coste PROVISIONAL para subir de nivel: [nivel destino] = { cartas, monedas } (cada nivel cuesta más)
 const LEVEL_COST = {
-  2: { cards: 5, coins: 25 }, 3: { cards: 10, coins: 50 }, 4: { cards: 20, coins: 100 }, 5: { cards: 35, coins: 175 }, 6: { cards: 50, coins: 275 },
-  7: { cards: 75, coins: 400 }, 8: { cards: 100, coins: 550 }, 9: { cards: 150, coins: 750 }, 10: { cards: 200, coins: 1000 },
+  2: { cards: 5, coins: 50 }, 3: { cards: 10, coins: 150 }, 4: { cards: 20, coins: 350 }, 5: { cards: 35, coins: 650 }, 6: { cards: 50, coins: 1000 },
+  7: { cards: 75, coins: 1500 }, 8: { cards: 100, coins: 2100 }, 9: { cards: 150, coins: 2900 }, 10: { cards: 200, coins: 4000 },
 };
 // COFRES (sobres): 4 tipos según la luz de la garra. % de cada tipo, cartas repartidas entre 2 personajes, monedas y % de personaje nuevo.
 // Si sale personaje nuevo: el nuevo + 5 cartas de otro que ya tengas + las monedas.
@@ -973,7 +974,7 @@ const LLAVES = {
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', frase: '¡Que no pare la música!', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', frase: '¡Al rescate!', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
   cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, frase: '¡Uga, uga!', emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
-  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: [] },   // temporada futura, solo desarrollo: faltan sus 4 skins y poner su estadio (brain/archivos/estadio_zombi.webp). tools/blender/zombi_fx.py y tools/zombi_img.js
+  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi'] },   // temporada futura, solo desarrollo: faltan 3 de sus 4 skins y poner su estadio (brain/archivos/estadio_zombi.webp). tools/blender/zombi_fx.py y tools/zombi_img.js
 };
 for (const k in LLAVES) if (k !== 'zombi') LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
 // TEMPORADAS de 2 meses: su llave solo sale mientras dura; al acabar desaparece 6 meses y después vuelve a salir como las demás.
@@ -990,6 +991,8 @@ const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de es
 // SKINS (aspectos): todas iguales, sin categorías. No cambian nada de la partida.
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
 const SKINS = {
+  // modo zombi (solo desarrollo): zombi: true → malabares con brazos arrancados (tools/blender/clomny_zombi_*.py)
+  clomny: [{ id: 'zombi', name: 'Clomny Zombi', tex: 'glb:sk_clomny_zombi', zombi: true, fxc: '#7fd13b', pose: 'assets/skins/clomny_zombi_pose.webp', dulce: true }],
   // modo cavernícola (solo desarrollo): cueva: true → proyectiles de piedra, hielo y carne (cavProp)
   tanko: [{ id: 'cueva', name: 'Mory Cavernícola', tex: 'glb:sk_mory_cueva', cueva: true, fxc: '#c9a184', pose: 'assets/skins/mory_cueva_pose.webp', dulce: true }],
   willson: [{ id: 'neolitico', name: 'Willson, mayordomo del Neolítico', tex: 'glb:sk_willson_neolitico', cueva: true, fxc: '#c9a184', pose: 'assets/skins/willson_neolitico_pose.webp', dulce: true }],
@@ -1077,7 +1080,7 @@ for (const k of ['trophies', 'wins', 'streak', 'bestStreak']) if (!(PROG[k] >= 0
 if (!PROG.plays || typeof PROG.plays !== 'object') PROG.plays = {};
 if (!Array.isArray(PROG.skins)) PROG.skins = [];
 if (!PROG.skinOn || typeof PROG.skinOn !== 'object') PROG.skinOn = {};
-const skinVis = k => !k.dulce || tempVis(k.cueva ? 'cueva' : 'dulce');   // a la venta / la IA puede llevarla
+const skinVis = k => !k.dulce || tempVis(k.zombi ? 'zombi' : k.cueva ? 'cueva' : 'dulce');   // a la venta / la IA puede llevarla
 const skinTry = k => skinVis(k) || !!k.llave || isDevAcc();   // se puede ver y usar en la ficha
 const skinOf = (t, id) => (SKINS[t] || []).find(k => k.id === id) || null;
 for (const k in LLAVES) if (keyPub(k)) for (const id of LLAVES[k].skins) { const [t, v] = id.split(':'); SKINS[t].find(x => x.id === v).llave = k; }   // skins que se consiguen en el laboratorio
@@ -2185,7 +2188,7 @@ function keyInfo(k, sure) {
     ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Al conseguir una skin, su porcentaje pasa a ser el de su emoji, y después el de su foto. Cuando ya lo tienes todo (o el emoji, la frase, el marco o el estadio de la colección), pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
 }
-// elegir una llave (pase, niveles 1 y 30)
+// elegir una llave (pase, niveles 25, 50, 75 y 100)
 function pickKey(done, from) {   // from: cambiar 2 llaves de una colección completa
   const ks = keysDrop().length ? keysDrop() : keysLive(), el = document.createElement('div'); el.className = 'overlay labinfo';
   el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Elige una llave</h2>${from ? `<p class="note">Cambias <b>2</b> de <b>${LLAVES[from].name}</b> por <b>1</b> de estas:</p>` : ''}<div class="kpick">${ks.map(k => [k, LLAVES[k]]).map(([k, L]) => `<div class="kpit" style="--kc:${L.color}"><button class="kinf o" data-i="${k}" aria-label="Información">i</button><img src="assets/lab/llave_${k}.webp" alt=""><b class="o">${L.name}</b><small class="o">Tienes ${keyN(k)}</small><button class="btn green" data-k="${k}">Elegir</button></div>`).join('')}</div></div>`;
@@ -3661,7 +3664,7 @@ function giveReward(r) {
   return out.join(' + ');
 }
 const rewardTxt = r => [r.c && r.c + ' <img class="pcoin" src="assets/moneda.webp" alt="">', r.box && DRAFT_PNAME[r.box], r.sf && SFRAMES[r.sf][0]].filter(Boolean).join(' + ');
-function seasonCheck() {   // cambio de mes: premio de la liga, se bajan los trofeos y empieza un pase nuevo
+function seasonCheck() {   // cambio de mes: premio de la liga y se bajan los trofeos (el pase va aparte: passKey)
   const k = seasonKey(); if (PROG.season && PROG.season.k === k) return;
   const old = PROG.season; PROG.season = { k, best: PROG.trophies || 0 };
   if (old && old.k) {
@@ -3717,17 +3720,26 @@ function openLeagues() {
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
   document.body.appendChild(el);
 }
-// PASE DE TEMPORADA: siempre 35 niveles, 100 XP cada uno. Gratis para todos; el Élite (1000 monedas) añade más premios
-const PASS_LV = 35, PASS_STEP = 100, PASS_PRICE = 1000, PASS_XP = { win: 30, loss: 10, mis: 50, wmis: 100 };
-// gratis: 10 monedas por nivel; en el 3 y luego cada 5 niveles (8, 13, 18…) un sobre en lugar de las monedas, alternando «al azar» y «mínimo azul»
-const passFree = L => (L === 1 || L === 30) ? { key: 1 } : L === PASS_LV ? { box: 'min:roja' } : L % 5 === 3 ? { box: (L - 3) / 5 % 2 === 0 ? 'rand' : 'min:azul' } : { c: 10 };   // niveles 3, 8, 13…: solo sobre, sin monedas
+// PASE DE TEMPORADA: 100 niveles de 150 XP en 2 meses (empieza el 18 de enero, marzo, mayo…, como las temporadas de colección). 4 llaves en todo el pase
+const PASS_LV = 100, PASS_STEP = 150, PASS_PRICE = 1000, PASS_XP = { win: 30, loss: 10, mis: 50, wmis: 100 };
+// llave en el 25, 50, 75 y 100; en el 8, 18, 28… un cofre (alterna «al azar» y «mínimo azul»; el 98, «mínimo rojo»); el resto, 10 monedas
+const passFree = L => L % 25 === 0 ? { key: 1 } : L === 98 ? { box: 'min:roja' } : L % 10 === 8 ? { box: (L - 8) / 10 % 2 === 0 ? 'rand' : 'min:azul' } : { c: 10 };
 // élite: cada 5 niveles alterna «mínimo azul» y «mínimo rojo»; el 30, mínimo dorado (90 % dorado, 10 % arcoíris) + marco Élite
 const passElite = L => L === 30 ? { c: 60, box: 'min:dorada', sf: 'p-elite' } : L % 5 === 0 ? { c: 60, box: L % 10 === 5 ? 'min:azul' : 'min:roja', ...(L === 15 ? { sf: 'p-temp' } : {}) } : { c: 60 };
 const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).reduce((a, b) => a + b, 0), passBoxes = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).box ? 1 : 0).reduce((a, b) => a + b, 0);
-function passGet() { const k = seasonKey(); if (!PROG.pass || PROG.pass.k !== k) { PROG.pass = { k, xp: 0, elite: false, f: [], e: [] }; } return PROG.pass; }
+const passIni = (d = new Date()) => { const m = d.getMonth() - (d.getDate() < 18 ? 1 : 0); return new Date(d.getFullYear(), m - Math.abs(m % 2), 18); };   // día 18 de enero, marzo, mayo, julio, septiembre o noviembre
+const passFin = () => { const a = passIni(); return new Date(a.getFullYear(), a.getMonth() + 2, 18); }, passLeft = () => Math.max(1, Math.ceil((passFin() - new Date()) / 864e5));
+const passKey = () => { const a = passIni(); return 'p' + a.getFullYear() + '-' + (a.getMonth() + 1); };
+function passGet() {
+  const k = passKey(), P = PROG.pass; if (P && P.k === k) return P;
+  PROG.pass = { k, xp: 0, elite: false, f: [], e: [] };
+  // quien venía del pase mensual de 35 niveles conserva su nivel y lo ya cobrado; si tenía llaves sin cobrar (niveles 1 y 30) se le guardan en «deb»
+  if (P && k === 'p2026-11' && ['2026-12', '2027-1'].includes(P.k)) { const L = Math.min(35, Math.floor(P.xp / 100)), f = P.f || []; Object.assign(PROG.pass, { xp: Math.min(5250, Math.round(P.xp * 1.5)), f, deb: [1, 30].filter(n => n <= L && !f.includes(n)).length }); }
+  return PROG.pass;
+}
 const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
 function passXp(n) { const P = passGet(), b = passLv(); if (P.seenXp == null) P.seenXp = P.xp; P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
-function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = false; for (let i = 1; i <= L; i++) if (!P.f.includes(i)) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
+function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = P.deb > 0; for (let i = 1; i <= L; i++) if (!P.f.includes(i)) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
 // imagen de cada premio: el cofre y las monedas de siempre del juego (el tipo de cofre va escrito debajo: «mín. azul»…)
 const passIcon = r => r.key ? 'assets/lab/llave_negra.webp' : r.box ? 'assets/sobre.png' : 'assets/moneda.webp';
 const passCap = r => r.key ? 'Llave' : r.box ? DRAFT_PNAME[r.box].replace('Cofre ', '').replace('mín. ', 'mín. ') : '+' + r.c;
@@ -3752,11 +3764,11 @@ const PS_STAR = '<svg class="psstar" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.
 function openPass() {
   seasonCheck(); sfx.click(); const el = document.createElement('div'); el.className = 'overlay misbox passbox';
   const P = passGet(); let shown = P.seenXp == null ? P.xp : Math.min(P.seenXp, P.xp); const gain = P.xp - shown; P.seenXp = P.xp; saveProg();
-  const left = seasonLeft();
+  const left = passLeft();
   const draw = (keepScroll) => {
     const L = passLv(), old = el.querySelector('.pstrack'), sl = old ? old.scrollLeft : null;
     const st = n => P.f.includes(n) ? 'got' : n <= L ? 'can' : 'lock';
-    const node = n => { const r = passFree(n), s = st(n), hito = n % 10 === 0;
+    const node = n => { const r = passFree(n), s = st(n), hito = n % 10 === 0 || r.key;
       return `<div class="psnode ${s}${hito ? ' hito' : ''}${n <= L ? ' on' : ''}" data-n="${n}">${n > 1 ? `<i class="psroad${n <= L ? ' on' : ''}"></i>` : ''}
         <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button>
         <span class="pscap o">${passCap(r)}</span><b class="psn">${n}</b></div>`; };
@@ -3772,7 +3784,7 @@ function openPass() {
         <div class="psfin ${sFin}" title="Premio final"><small class="o">Premio final</small><div class="psped"><i class="psrays"></i><img class="psico" src="${passIcon(fin)}" alt=""></div><b class="o">Nv. ${PASS_LV}</b></div></div>
       ${nCan >= 2 ? `<button class="btn gold psall">Cobrar todo (${nCan})</button>` : ''}
       <i class="psbot">${PS_CROWN}</i></div>`;
-    const inf = el.querySelector('.psinfo'); inf.onclick = e => { e.stopPropagation(); sfx.click(); openTip(inf, `Gana XP jugando: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis} y semanal +${PASS_XP.wmis}. Cada ${PASS_STEP} XP subes un nivel y desbloqueas su premio (monedas, un cofre o una llave). Toca un premio brillante para cobrarlo. Si lo completas: ${passSum(passFree)} monedas + ${passBoxes(passFree)} cofres. El pase se reinicia cada temporada.`); };
+    const inf = el.querySelector('.psinfo'); inf.onclick = e => { e.stopPropagation(); sfx.click(); openTip(inf, `Gana XP jugando: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis} y semanal +${PASS_XP.wmis}. Cada ${PASS_STEP} XP subes un nivel y desbloqueas su premio (monedas, un cofre o una llave). Toca un premio brillante para cobrarlo. Si lo completas: ${passSum(passFree)} monedas + ${passBoxes(passFree)} cofres + 4 llaves. Cada pase dura 2 meses.`); };
     el.querySelector('.mdx').onclick = () => el.remove();
     const tr = el.querySelector('.pstrack'), arrL = el.querySelector('.psarr.l'), arrR = el.querySelector('.psarr.r');
     const goN = (n, smooth) => { const d = tr.querySelector(`.psnode[data-n="${n}"]`); if (d) tr.scrollTo({ left: d.offsetLeft - tr.firstElementChild.offsetLeft - tr.clientWidth / 2 + d.offsetWidth / 2, behavior: smooth ? 'smooth' : 'auto' }); };   // offsetLeft cuenta desde .pswrap (incluye la flecha): se resta el inicio de la pista
@@ -3791,7 +3803,7 @@ function openPass() {
       let v = d.v * 16; const glide = () => { if (Math.abs(v) < .5) { tr.style.scrollSnapType = ''; return; } tr.scrollLeft -= v; v *= .92; requestAnimationFrame(glide); }; glide(); };
     tr.onpointerup = dgEnd; tr.onpointercancel = dgEnd; tr.addEventListener('click', ev => { if (tr._noClick) { ev.stopPropagation(); ev.preventDefault(); } }, true);
     tr.onscroll = arrows; el.querySelector('.psfin').onclick = () => { sfx.click(); goN(PASS_LV, true); };
-    // llave a elegir (niveles 1 y 30): primero eliges cuál y entonces se cobra
+    // llave a elegir (niveles 25, 50, 75 y 100): primero eliges cuál y entonces se cobra
     const claimKey = (n, next) => pickKey(k => { if (P.f.includes(n)) return; P.f.push(n); addKey(k); saveProg(); sfx.merge(); renderPassBadge(); draw(true); lobbyWarn(`¡${LLAVES[k].name}!<small>Úsala en el laboratorio de la tienda</small>`); if (next) next(); });
     const claim = (n, quiet) => { if (P.f.includes(n) || n > passLv()) return ''; const d = tr.querySelector(`.psnode[data-n="${n}"] .psmed`), r = passFree(n);
       passFly(d, passIcon(r), !r.box); P.f.push(n); const t = giveReward(r); saveProg(); renderWallet(); sfx.merge(); return t; };
@@ -3804,6 +3816,7 @@ function openPass() {
   const setXp = x => { const lv = Math.min(PASS_LV, Math.floor(x / PASS_STEP)), r = x - lv * PASS_STEP; const f = el.querySelector('#psFill'); if (!f) return;
     f.style.width = (lv >= PASS_LV ? 100 : r / PASS_STEP * 100) + '%'; el.querySelector('#psLv').textContent = lv; el.querySelector('#psTxt').textContent = lv >= PASS_LV ? '¡Completo!' : `${r}/${PASS_STEP} XP`; };
   draw(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
+  const debe = () => { if (P.deb > 0) pickKey(k => { if (!(P.deb > 0)) return; P.deb--; addKey(k); saveProg(); sfx.merge(); renderPassBadge(); lobbyWarn(`¡${LLAVES[k].name}!<small>Úsala en el laboratorio de la tienda</small>`); debe(); }); }; debe();   // llaves que quedaron sin cobrar del pase anterior
   if (gain > 0) { const a = shown, t0 = performance.now(), D = 900 + Math.min(1200, gain * 4); const step = t => { const k = Math.min(1, (t - t0 - 350) / D); if (k > 0) { shown = Math.round(a + gain * (1 - Math.pow(1 - k, 3))); setXp(shown); } if (k < 1 && el.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 }
 $('#homePass').onclick = () => { initAudio(); openPass(); };
@@ -4293,12 +4306,9 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n13', title: '¡Novedades en GREVOS!', items: [
-  ['🏟️', 'Elige tu estadio', 'En tu perfil: Personalizar → Estadio. Online, tu mitad se ve abajo y la de tu rival, arriba.'],
-  ['✨', 'Estadios nuevos', 'Los de los tríos se ganan al terminar su historia. Los de las colecciones salen en el laboratorio.'],
-  ['📅', 'Calendario del mes', 'Entra cada día y recoge una casilla. Las recompensas van mejorando hasta el último día.'],
-  ['🖼️', 'Fotos de trío nuevas', 'Todos los tríos tienen foto nueva, con su propio fondo.'],
-  ['😀', 'Personalizar emojis', 'Tus emojis se eligen ahora con un botón del Bestiario.'],
+const NEWS = { v: 'n14', title: '¡Novedades en GREVOS!', items: [
+  ['👑', 'Pase de 100 niveles', 'Ahora dura 2 meses y tiene 4 llaves. Conservas el nivel que llevabas.'],
+  ['🪙', 'Subir de nivel cuesta más', 'Mejorar tus cartas pide ahora más monedas. El número de cartas no cambia.'],
 ] };
 function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v)) return; PROG.news = NEWS.v; saveProg();
@@ -5332,7 +5342,7 @@ function placaje(u, o = { A: u.atk }) {
   });
 }
 // skins cavernícolas: objetos de piedra y lascas al chocar (solo dibujo)
-const esCueva = u => !!(unitSkin(u) || {}).cueva;
+const esCueva = u => !!(unitSkin(u) || {}).cueva, esZombi = u => !!(unitSkin(u) || {}).zombi;
 const lascas = (gx, gy, h, n = 8) => { burstAt(gx, gy, h, '#8f8296', n, { spd: 1.9, up: 1.7, size: .09 }); burstAt(gx, gy, h, '#c9bccf', Math.ceil(n / 2), { spd: 1.4, up: 1.3, size: .06 }); };
 // Duno, inventor del fuego: llamas y hoguera de Blender (cueva_fx.py). Solo dibujo: usan vrand, no el azar del combate
 const FUEGO = ['#ffd23a', '#ff8a1e', '#ff3d1a'];
@@ -8342,8 +8352,8 @@ function clomnyThrow(u, t) {
 function hammerShot(u, t, kind, A = u.atk) {
   sfx.shoot();
   const ox = u.gx, oy = u.gy, tx = t.gx, ty = t.gy, len = Math.hypot(tx - ox, ty - oy) || 1, dur = .14 + len * .1;
-  const mesh = createProp('clomny_martillo' + (kind === 'o' ? '_oro' : kind === 'd' ? '_diamante' : ''), .34); B3.scene.add(mesh);
-  const color = kind === 'o' ? '#ffd84a' : kind === 'd' ? '#9ff3ff' : '#ff6a5a';
+  const zom = esZombi(u), mesh = createProp((zom ? 'zombi_brazo' : 'clomny_martillo') + (kind === 'o' ? '_oro' : kind === 'd' ? '_diamante' : ''), .34); B3.scene.add(mesh);
+  const color = kind === 'o' ? '#ffd84a' : kind === 'd' ? '#9ff3ff' : zom ? '#8fe04a' : '#ff6a5a';
   sim.proj.push({ free: true, kind: 'hammer', mesh, color, size: .06, gx: ox, gy: oy, tgx: tx, tgy: ty, x: ox, y: oy, h: .9, p: 0, quiet: kind === 'n',
     upd(p, dt) {
       p.p += dt / dur; const k = Math.min(1, p.p);
@@ -8353,6 +8363,7 @@ function hammerShot(u, t, kind, A = u.atk) {
       if (p.p < 1) return;
       p.done = true; dropMesh(p);
       if (!t.alive || Math.hypot(t.gx - p.tgx, t.gy - p.tgy) > .8) return;
+      if (zom) { burstAt(t.gx, t.gy, .55, '#4f9a3a', 7, { spd: 1.5, up: 1.7, size: .08 }); burstAt(t.gx, t.gy, .5, '#8a4fc0', 4, { spd: 1.2, up: 1.4, size: .06 }); }   // zombi: baba verde y morada (solo dibujo)
       if (kind === 'd') { dia(u, 'clomny'); damage(t, A * 120 / CHARS.clomny.atk, u, 'big'); burstAt(t.gx, t.gy, .5, '#bff8ff', 14, { glow: true, spd: 1.8, up: 1.6 }); sfx.boom(); shake = Math.max(shake, 3); return; }
       damage(t, A, u); sfx.hit(); burstAt(t.gx, t.gy, .5, color, kind === 'o' ? 12 : 6, { glow: true, spd: 1.3 });
       if (kind === 'o') { if (t.alive) { t.stun = Math.max(t.stun || 0, .4); t.stunKind = 'daze'; floatText(t, '¡Aturdido!', 'sup'); } }
