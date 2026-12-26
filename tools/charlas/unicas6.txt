@@ -3,7 +3,7 @@ jaspe|¡JASPE! ¡LÁNZAME UN CRISTAL!|Crecer en espalda. No salir.|¡PUES TE LAN
 barny|¡ECO! ¡VUELA ENTRE LOS MARTILLOS!|Se ha metido en mi capucha.|¡ES EL MÁS LISTO DEL CIRCO!||ECHO! FLY BETWEEN THE HAMMERS!|He's hiding in my hood.|SMARTEST ONE IN THE CIRCUS!
 batisko|¡TUS PIEDRAS SON PERFECTAS PARA LANZAR!|¡Esa es Josefina! ¡Bájala!|¡JOSEFINA VUELA GENIAL!||YOUR ROCKS ARE PERFECT TO THROW!|That's Josephine! Put her down!|JOSEPHINE FLIES GREAT!
 orion|¡DESPIERTA, ORIÓN! ¡HAY FUNCIÓN!|¿Ya?|¡HACE TRES HORAS! ¡HAS SIDO EL MEJOR PÚBLICO!||WAKE UP, ORION! SHOWTIME!|Already?|THREE HOURS AGO! YOU WERE THE BEST AUDIENCE!
-umbra|¡MI SOMBRA LANZA MÁS HACHAS QUE YO!|Una más. Por presumir.|¡AHORA SACO SIETE!||MY SHADOW JUGGLES MORE AXES THAN ME!|One more. To show off.|THEN I'M DOING SEVEN!
+umbra|¡MI SOMBRA LANZA MÁS MARTILLOS QUE YO!|Uno más. Por presumir.|¡AHORA SACO SIETE!||MY SHADOW JUGGLES MORE HAMMERS THAN ME!|One more. To show off.|THEN I'M DOING SEVEN!
 glop|¡HAS ABIERTO LA BOCA Y HA ENTRADO EL MARTILLO!|Lleva hierro. Es sano.|¡DEVUÉLVEMELO PARA EL FINAL!||YOU OPENED YOUR MOUTH AND THE HAMMER WENT IN!|It has iron. Healthy.|I NEED IT FOR THE FINALE!
 peipo|¡TARTAS! ¡PÁSAME SEIS!|¡Mis obras no se lanzan!|¡DEMASIADO TARDE! ¡PREPARA LA CARA!||CAKES! HAND ME SIX!|My works are not for throwing!|TOO LATE! GET YOUR FACE READY!
 feiron|¡CON OCHO BRAZOS SERÍAS EL REY DEL MALABAR!|Ya lo hago con platos calientes.|¡ENSÉÑAME! ¡POR FAVOR!||WITH EIGHT ARMS YOU'D BE THE JUGGLING KING!|I already do it with hot plates.|TEACH ME! PLEASE!
@@ -23,11 +23,11 @@ glacius|¡GLACIUS! ¡MALABARES CON PECES!|A mí me llega la cena volando. Perfec
 egis|¡PONTE DEBAJO CON EL ESCUDO!|¿Por si se cae algo?|¡CUANDO SE CAIGA ALGO!||STAND UNDERNEATH WITH YOUR SHIELD!|In case something falls?|FOR WHEN SOMETHING FALLS!
 serafo|¡NECESITO UN REDOBLE!|Tengo arpa.|¡UN REDOBLE FINITO! ¡VALE!||I NEED A DRUMROLL!|I have a harp.|A TINY DRUMROLL! FINE!
 nimbo|¡NIMBO! ¡TÍRAME UN RAYITO DE SOL!|¡Solo tengo gotas!|¡MALABARES CON GOTAS! ¡ME HE MOJADO!||NIMBO! THROW ME A SUNBEAM!|I only have raindrops!|RAINDROP JUGGLING! I'M SOAKED!
-syle|¡CUENTA CUÁNTAS HACHAS HAY!|Seis. No, cinco. …Agáchese.|¡BUENA CUENTA!||COUNT THE AXES!|Six. No, five. …Duck.|GOOD COUNTING!
-treason|¡HAS SACADO MI MARTILLO DEL SOMBRERO!|Y tu hacha. Y un pato.|¡QUIERO TRABAJAR CONTIGO!||YOU PULLED MY HAMMER OUT OF YOUR HAT!|And your axe. And a duck.|I WANT TO WORK WITH YOU!
+syle|¡CUENTA CUÁNTOS MARTILLOS HAY!|Seis. No, cinco. …Agáchese.|¡BUENA CUENTA!||COUNT THE HAMMERS!|Six. No, five. …Duck.|GOOD COUNTING!
+treason|¡HAS SACADO MI MARTILLO DEL SOMBRERO!|Y otro. Y un pato.|¡QUIERO TRABAJAR CONTIGO!||YOU PULLED MY HAMMER OUT OF YOUR HAT!|And another one. And a duck.|I WANT TO WORK WITH YOU!
 carl|¡CARL! ¡TE LANZO A TI!|Caballero, estoy de serv… ¡Seis!|¡HA SALIDO UN SEIS! ¡OTRA!||CARL! I'M THROWING YOU!|Sir, I'm on du… Six!|IT'S A SIX! AGAIN!
 joki|¡UN PAYASO CON MUELLE!|¡BUU! ¡JA, JA!|¡JA, JA, JA! ¿QUIÉN PARA PRIMERO?||A CLOWN ON A SPRING!|BOO! HA, HA!|HA, HA, HA! WHO STOPS FIRST?
-gabriel|¿UN ABRAZO? ¡ESPERA, QUE SUELTO LAS HACHAS!|¡Hacia arriba no!|¡CORRE, GABRIEL, CORRE!||A HUG? WAIT, LET ME DROP THE AXES!|Not upwards!|RUN, GABRIEL, RUN!
+gabriel|¿UN ABRAZO? ¡ESPERA, QUE SUELTO LOS MARTILLOS!|¡Hacia arriba no!|¡CORRE, GABRIEL, CORRE!||A HUG? WAIT, LET ME DROP THE HAMMERS!|Not upwards!|RUN, GABRIEL, RUN!
 @barwinn
 jaspe|¡Señoras y señores, el gigante de cristal!|¿Jaspe hacer qué?|Nada, amigo. Ya aplauden.||Ladies and gentlemen, the crystal giant!|Jaspe do what?|Nothing, friend. They're already clapping.
 barny|¿Un murciélago trapecista?|Eco es vago, pero cuelga bien.|¡Medio número hecho!||A trapeze bat?|Echo's lazy, but he hangs well.|That's half the act!
@@ -79,7 +79,7 @@ baltor|Tu trono tiene un mosquito. Tenía.|¡Me has rozado la corona!|El mosquit
 cerbi|No traigas el cuchillo, chucho.|¡Lo tengo! ¡Au! ¡Pincha!|Suelta. …Toma, un palo.||Don't fetch the knife, mutt.|Got it! Ow! It's sharp!|Drop it. …Here, a stick.
 yuki|He clavado un cuchillo en tu bufanda.|¡No me había visto nadie!|Yo tampoco. Ha sido suerte.||I pinned your scarf with a knife.|Nobody had seen me!|I hadn't either. Lucky shot.
 cryo|…|…|Da gusto hablar contigo.||…|…|Always nice talking to you.
-glacius|¿Los pingüinos no juegan a los dardos?|Con carámbanos.|Me apunto. Si no gritan.||Do penguins play darts?|With icicles.|I'm in. If nobody shouts.
+glacius|¿Los pingüinos no lanzan cuchillos?|Con carámbanos.|Me apunto. Si no gritan.||Do penguins throw knives?|With icicles.|I'm in. If nobody shouts.
 egis|Tu escudo es la única diana que me gana.|¿Quieres que lo baje?|Ni se te ocurra. Así entreno.||Your shield is the only target that beats me.|Should I lower it?|Don't you dare. It's good practice.
 serafo|Cada cuchillo suena distinto al clavarse.|¡Tienes una escala entera!|…No se lo cuentes a nadie.||Each knife sounds different when it lands.|You've got a whole scale!|…Don't tell anyone.
 nimbo|Nimbo, me desvías los cuchillos.|¡Perdón! ¡Soplo cuando me río!|Pues cuéntame algo triste.||Nimbo, you're blowing my knives off course.|Sorry! I puff when I laugh!|Then I'll say something sad.

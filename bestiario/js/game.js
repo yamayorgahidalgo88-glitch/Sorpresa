@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226k';
-import { DIA } from './diamante.js?v=20261226k';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226k';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226k';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226l';
+import { DIA } from './diamante.js?v=20261226l';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226l';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226l';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -315,14 +315,14 @@ const SUMMONS = {
   bala: { name: 'Hombre bala', info: 'Lento, pero con mucha vida y mucha fuerza', cost: 0, role: 'Rival', color: '#c8d0f0', hp: 520, fixedHp: true, atk: 135, range: 1, as: 1.5, ms: 0.95, abil: 'none' },
   trape: { name: 'Princesa del trapecio', info: 'Rapidísima, pero aguanta poco', cost: 0, role: 'Rival', color: '#2f6ae0', hp: 220, fixedHp: true, atk: 58, range: 1, as: 0.65, ms: 0.45, abil: 'none' },
   fuego: { name: 'Doctor Chispazo', info: 'Lanza frascos desde 3 casillas', cost: 0, role: 'Rival', color: '#7ad84a', hp: 260, fixedHp: true, atk: 75, range: 3, as: 1.4, ms: 0.75, abil: 'none', proj: '#8aff5a' },
-  dardos: { name: 'Mal perdedor', info: 'Lanza dardos desde 2 casillas', cost: 0, role: 'Rival', color: '#7a3ad0', hp: 240, fixedHp: true, atk: 55, range: 2, as: 0.95, ms: 0.65, abil: 'none', proj: '#c89aff' },
+  dardos: { name: 'Mal perdedor', info: 'Lanza cuchillos desde 2 casillas', cost: 0, role: 'Rival', color: '#7a3ad0', hp: 240, fixedHp: true, atk: 55, range: 2, as: 0.95, ms: 0.65, abil: 'none', proj: '#c89aff' },
   dardosG: { name: 'Campeona del bar', info: 'Aguanta mucho y pega muy fuerte', cost: 0, role: 'Rival', color: '#e83aa8', hp: 460, fixedHp: true, atk: 125, range: 1, as: 1.35, ms: 0.8, abil: 'none' },
   payaso: { name: 'Payaso de Don Fabuloso', cost: 0, role: 'Rival', color: '#d8283a', hp: 115, fixedHp: true, atk: 17, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   fabulosoJ: { name: 'Don Fabuloso', cost: 0, role: 'Rival', color: '#2faa6a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   // historia de Los celestiales: rebeldes del inframundo (nivel 2), gente de la ciudad (3), cazadores de dragones (7) y toda la ciudad (10)
-  infra: { name: 'Encapuchado del inframundo', info: 'Rápido: corre hacia ti y no para de pegar', cost: 0, role: 'Rival', color: '#d8283a', hp: 250, fixedHp: true, atk: 60, range: 1, as: 0.75, ms: 0.55, abil: 'none' },
-  infraB: { name: 'Bruja del inframundo', info: 'Lanza fuego desde 3 casillas', cost: 0, role: 'Rival', color: '#ff4a5a', hp: 210, fixedHp: true, atk: 55, range: 3, as: 1.25, ms: 0.7, abil: 'none', proj: '#ff6a2a' },
-  infraG: { name: 'Forzudo del inframundo', info: 'Lento, pero con mucha vida y mucha fuerza', cost: 0, role: 'Rival', color: '#b83a2a', hp: 500, fixedHp: true, atk: 130, range: 1, as: 1.5, ms: 0.95, abil: 'none' },
+  infra: { name: 'Esqueleto del inframundo', info: 'Rápido: corre hacia ti y no para de pegar', cost: 0, role: 'Rival', color: '#d8283a', hp: 250, fixedHp: true, atk: 60, range: 1, as: 0.75, ms: 0.55, abil: 'none' },
+  infraB: { name: 'Fantasma del inframundo', info: 'Lanza fuego fatuo desde 3 casillas', cost: 0, role: 'Rival', color: '#ff4a5a', hp: 210, fixedHp: true, atk: 55, range: 3, as: 1.25, ms: 0.7, abil: 'none', proj: '#ff6a2a' },
+  infraG: { name: 'Rey de los fantasmas', info: 'Lento, pero con mucha vida y mucha fuerza', cost: 0, role: 'Rival', color: '#b83a2a', hp: 500, fixedHp: true, atk: 130, range: 1, as: 1.5, ms: 0.95, abil: 'none' },
   vecinoC: { name: 'Vecino asustado', info: 'Rápido, pero aguanta poco', cost: 0, role: 'Rival', color: '#8a9a5a', hp: 240, fixedHp: true, atk: 45, range: 1, as: 0.8, ms: 0.6, abil: 'none' },
   damaC: { name: 'Dama celestial', info: 'Lanza estrellas desde 3 casillas', cost: 0, role: 'Rival', color: '#ffc83a', hp: 220, fixedHp: true, atk: 50, range: 3, as: 1.3, ms: 0.7, abil: 'none', proj: '#ffe08a' },
   guardiaC: { name: 'Capitán de la guardia', info: 'Aguanta mucho y pega fuerte', cost: 0, role: 'Rival', color: '#e8a02a', hp: 480, fixedHp: true, atk: 95, range: 1, as: 1.3, ms: 0.8, abil: 'none' },
@@ -355,6 +355,11 @@ const SUMMONS = {
   alfil: { name: 'Alfil protector', info: 'Solo recibe daño la ficha que brilla, y va cambiando', cost: 0, role: 'Protege al jefe', color: '#a78bfa', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
   torre: { name: 'Torre protectora', info: 'Solo recibe daño la ficha que brilla, y va cambiando', cost: 0, role: 'Protege al jefe', color: '#a78bfa', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
   dadog: { name: 'Dado gigante', info: 'Saca un número del 1 al 6 y deja caer esos dados sobre los tuyos. Mira las casillas marcadas', cost: 0, role: 'Protege al jefe', color: '#e0343f', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  arofuego: { name: 'Aro de fuego', info: 'Quema una fila entera de tu campo. Mira las casillas marcadas', cost: 0, role: 'Protege al jefe', color: '#ff7a1a', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  horno: { name: 'Horno de galletas', info: 'No para de sacar galletas que curan al jefe', cost: 0, role: 'Protege al jefe', color: '#c8643a', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  barrilb: { name: 'Barril de bombas', info: 'Lanza una bomba que también salpica a los lados', cost: 0, role: 'Protege al jefe', color: '#8a5a34', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  canonj: { name: 'Cañón pirata', info: 'Dispara a una columna entera. Mira las casillas marcadas', cost: 0, role: 'Protege al jefe', color: '#5a6888', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
+  estand: { name: 'Estandarte del reino', info: 'Le da ánimos: cada pocos segundos el jefe gana un escudo', cost: 0, role: 'Protege al jefe', color: '#2f6fe0', hp: 400, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true, pza: true },
   esqueleto: { name: 'Esqueleto porteador', cost: 0, role: 'Invocación', color: '#e8dcc8', hp: 120, fixedHp: true, atk: 16, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   reno: { name: 'Reno fantasma', cost: 0, role: 'Invocación', color: '#5dffb8', hp: 250, fixedHp: true, atk: 30, range: 1, as: 0.4, ms: 0.42, abil: 'none' },
 };
@@ -770,7 +775,7 @@ function stats(u) {
   const cm = CHARS[u.type] ? cardMult(u.cardLv ?? (u.team === 'p' ? (COLLECTION[u.type] || {}).level : G.aiCardLv)) : 1;   // nivel de carta (bestiario); el rival usa el nivel medio de tu mazo
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);
   if (u.xs) { const x = Math.pow(1.2, u.xs); u.maxHp = Math.round(u.maxHp * x); u.atk = Math.round(u.atk * x); }   // estrellas extra (historia, un solo personaje)
-  if (u.waveK != null) { const f = [3, 5, 6.5][Math.min(2, u.waveK)]; u.maxHp = Math.round(u.def.hp * f); u.atk = Math.round(u.def.atk * f); }   // modo historia (oleadas): cada ronda el esqueleto sube de ★ (vida y daño)   // los renos de Wyrex: vida fija (150)
+  if (u.waveK != null) { const f = [3, 5, 6.5][Math.min(2, u.waveK)] * (G.story && G.story.wk || 1); u.maxHp = Math.round(u.def.hp * f); u.atk = Math.round(u.def.atk * f); }   // modo historia (oleadas): cada ronda el esqueleto sube de ★ (vida y daño)   // los renos de Wyrex: vida fija (150)
   if (u.type === 'istian') u.atk = Math.round([76, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
@@ -1272,6 +1277,7 @@ function openDecks() {
   editDeck = PROG.deck; renderDecks(); show('decks'); $('#decks').scrollTop = 0;
 }
 function renderDecks() {
+  renderEmoSel();
   const deck = PROG.decks[editDeck];
   $('#dkCount').textContent = `Mazo ${PROG.deck + 1} en uso · ${TYPES.filter(owns).length}/${TYPES.length} personajes`;
   $('#dtabs').innerHTML = PROG.decks.map((d, i) => `<button class="dtab${i === editDeck ? ' on' : ''}${i === PROG.deck ? ' sel' : ''}" data-i="${i}">${i + 1}${i === PROG.deck ? '<i>✓</i>' : ''}</button>`).join('');
@@ -1799,7 +1805,7 @@ function renderFriends() {
   document.querySelectorAll('#frList .frfight').forEach(b => b.onclick = () => inviteFriend(nameOf(b)));
   document.querySelectorAll('#frList .frsee').forEach(b => b.onclick = async () => { sfx.click(); frMsg('Cargando perfil…'); try { const j = await api('profile', { of: nameOf(b) }); frMsg(''); openProfile(j.user); } catch (e) { frMsg(e.message, true); } });
 }
-async function frDo(op, data, okMsg) { sfx.click(); try { const j = await api(op, data); FR = j.me; _seenReq = FR.requests.slice(); document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', FR.requests.length > 0); document.querySelector('#nav [data-tab=friends]').dataset.n = FR.requests.length; renderFriends(); frMsg(j.msg || okMsg); sfx.merge(); } catch (e) { frMsg(e.message, true); sfx.no(); } }
+async function frDo(op, data, okMsg) { sfx.click(); try { const j = await api(op, data); FR = { ...FR, ...j.me }; _seenReq = FR.requests.slice(); navAvisos(); renderFriends(); frMsg(j.msg || okMsg); sfx.merge(); } catch (e) { frMsg(e.message, true); sfx.no(); } }
 let _seenReq = null, _frErr = '';
 async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en Amigos + mensaje)
   if (!PROG.account || document.hidden) return;
@@ -1811,12 +1817,11 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
       const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: PROG.account.name, token: PROG.account.token, profile: myProfile() }) }).then(x => x.json());
       if (!j.ok) throw new Error(j.msg || 'No se pudo recuperar la cuenta'); r = { me: j.me };
     }
-    FR = r.me; _frErr = ''; if (r.me.renames != null && PROG.renames !== r.me.renames) { PROG.renames = r.me.renames; saveProg(); }
+    FR = { ...r.me, requests: r.me && r.me.requests || [] }; _frErr = ''; if (r.me && r.me.renames != null && PROG.renames !== r.me.renames) { PROG.renames = r.me.renames; saveProg(); }
     if (FR.code && PROG.account && PROG.account.code !== FR.code) { PROG.account.code = FR.code; saveProg(); }   // cuentas antiguas: guarda su código nuevo
     claimGifts(); devBoost(); renderDevBox();
     if (G.screen === 'user') renderProfile();
-    const n = FR.requests.length; document.querySelector('#nav [data-tab=friends]').classList.toggle('badge', n > 0);
-    document.querySelector('#nav [data-tab=friends]').dataset.n = n;
+    const n = FR.requests.length; navAvisos();
     const fresh = FR.requests.filter(x => !(_seenReq || []).includes(x));
     if (_seenReq && fresh.length) notify(fresh.length > 1 ? `🤝 ${fresh[0]} y ${fresh.length - 1} más quieren ser tu amigo` : `🤝 ${fresh[0]} quiere ser tu amigo`, () => { show('friends'); socVe('amigos'); });
     else if (!_seenReq && n) notify(n > 1 ? `🤝 Tienes ${n} solicitudes de amistad` : '🤝 Tienes 1 solicitud de amistad', () => { show('friends'); socVe('amigos'); });
@@ -2053,6 +2058,7 @@ function renderPromo() {
 }
 setInterval(() => { if (G.screen === 'shop-page') renderPromo(); }, 1000);
 function renderShopPage() {
+  navAvisos();
   renderPromo();
   $('#shopCoins').textContent = PROG.coins; shopTimers();
   const offers = dailyOffers(), bought = PROG.shop.bought;
@@ -2409,14 +2415,15 @@ function renderSettings() {
   lb.onclick = () => { SET.lang = window.LANG === 'en' ? 'es' : 'en'; saveSet(); sfx.click(); location.reload(); };
   const lw = $('#lowSw'); lw.classList.toggle('on', !!SET.low); lw.setAttribute('aria-checked', !!SET.low);
   lw.onclick = () => { SET.low = !SET.low; saveSet(); sfx.click(); location.reload(); };
+  const av = $('#avSw'); av.classList.toggle('on', avisosOn()); av.setAttribute('aria-checked', avisosOn()); av.onclick = () => { SET.avisos = !avisosOn(); saveSet(); sfx.click(); renderSettings(); navAvisos(); };
   $('#bugBtn').onclick = openBugReport;
   const ds = $('#dmgSw'); ds.classList.toggle('on', SET.dmgNums !== false); ds.setAttribute('aria-checked', SET.dmgNums !== false);
   ds.onclick = () => { SET.dmgNums = SET.dmgNums === false; saveSet(); sfx.click(); renderSettings(); };
   $('#sndBox').innerHTML = `<div class="setrow mute"><div class="stxt"><b>Silenciar todo</b><small>Apaga todos los sonidos del juego</small></div>
     <button class="switch${SET.mute ? ' on' : ''}" id="muteAll" role="switch" aria-checked="${!!SET.mute}"><i></i></button></div>` +
     SND_ROWS.map(([k, ic, nm, sub]) => `<div class="setrow vol" data-k="${k}"><span class="sic">${ic}</span><div class="stxt"><b>${nm}</b><small>${sub}</small>
-      <div class="sl"><input type="range" min="0" max="100" step="5" value="${SET[k]}" aria-label="${nm}"><output class="o">${SET[k]}</output></div></div></div>`).join('');
-  const refresh = () => $('#sndBox').classList.toggle('muted', !!SET.mute);
+      <div class="sl"><input type="range" min="0" max="100" step="5" value="${SET[k]}" aria-label="${nm}"${SET.mute ? ' disabled' : ''}><output class="o">${SET[k]}</output></div></div></div>`).join('');
+  const refresh = () => { $('#sndBox').classList.toggle('muted', !!SET.mute); document.querySelectorAll('#sndBox .vol input').forEach(i => { i.disabled = !!SET.mute; }); };   // en silencio las barras no se mueven: primero hay que quitarlo
   refresh();
   $('#muteAll').onclick = e => {
     SET.mute = !SET.mute; saveSet(); musicSetVol(); e.currentTarget.classList.toggle('on', SET.mute); e.currentTarget.setAttribute('aria-checked', SET.mute); refresh(); initAudio(); sfx.click();
@@ -2424,7 +2431,7 @@ function renderSettings() {
   document.querySelectorAll('#sndBox .vol').forEach(row => {
     const k = row.dataset.k, inp = row.querySelector('input'), out = row.querySelector('output'), probe = SND_ROWS.find(r => r[0] === k)[4];
     inp.oninput = () => { SET[k] = +inp.value; out.textContent = inp.value; inp.style.setProperty('--v', inp.value + '%'); musicSetVol(); };
-    inp.onchange = () => { saveSet(); initAudio(); if (SET.mute) { SET.mute = false; saveSet(); renderSettings(); return; } sfx[probe](); };
+    inp.onchange = () => { saveSet(); initAudio(); sfx[probe](); };
     inp.style.setProperty('--v', inp.value + '%');
   });
 }
@@ -4048,14 +4055,27 @@ function socBand() {
   V.insertAdjacentHTML('afterbegin', BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
 }
 function socClan(c) { const e = $('#socEsc'); if (e) e.innerHTML = c ? shieldSvg(c.shield, 100) : '<i class="socp o">Crear o unirse</i>'; }
-function socAvisos() { const b = $('#socAmi'); if (b) { b.classList.toggle('badge', FR.requests.length > 0); b.dataset.n = FR.requests.length; } const c = $('#socClan'), n = (FR.clubInv || []).length; if (c) { c.classList.toggle('badge', !PROG.clubName && n > 0); c.dataset.n = n; } }
+const avisosOn = () => SET.avisos !== false, avClan = () => PROG.clubName ? (FR.clubReq || 0) : (FR.clubInv || []).length;   // clan: invitaciones que te han llegado o, si lo diriges, gente que pide entrar
+function navAvisos() {   // círculo rojo en Social (amigos + clan) y verde en la Tienda si hay algo gratis sin recoger. Se quitan en Ajustes
+  const S = document.querySelector('#nav [data-tab=friends]'), n = FR.requests.length + avClan(); S.dataset.n = n; S.classList.toggle('badge', avisosOn() && n > 0);
+  const T = document.querySelector('#nav [data-tab=shop]'), g = tiendaGratis(); T.dataset.n = g; T.classList.toggle('badge', avisosOn() && g > 0); T.classList.add('verde'); socAvisos();
+}
+function tiendaGratis() { let n = dailyOffers().filter((x, i) => !x.price && !PROG.shop.bought.includes(i)).length; if (Date.now() < PROMO.until) n += PROMO.tiers.filter(([t]) => !(PROG.promos || []).includes(PROMO.tag + ':' + t)).length; if (testBoxPending() && !testBoxHas('recogido')) n++; return n; }
+setInterval(() => { if (!document.hidden && !$('#nav').classList.contains('hide')) navAvisos(); }, 4000);
+function socAvisos() { for (const [id, n] of [['#socAmi', FR.requests.length], ['#socClan', avClan()]]) { const b = $(id); if (!b) continue; b.classList.toggle('badge', avisosOn() && n > 0); b.dataset.n = n; } }   // en la plaza, además del número, el cartel se pone en rojo
 function socAmigos() {   // el marco de piedra se adapta al alto del móvil: arriba y abajo no se deforman, los pilares se repiten
   if (SOC.v !== 'amigos') return; const w = $('#friends').clientWidth, h = $('#friends').clientHeight, k = Math.min(w / 566, h / 890), M = h / k - 887, n = Math.max(1, Math.round(M / 180)), F = $('#frScr'); F.style.setProperty('--k', k + 'px'); F.style.setProperty('--m', Math.max(0, M) / n * k + 'px');
 }
 addEventListener('resize', socAmigos);
 $('#socBack').onclick = () => { sfx.click(); socVe('plaza'); }; const clCierra = () => { $('#clPanel').classList.add('hide'); if (SOC.v === 'plaza') $('#nav').classList.remove('hide'); }; $('#clPX').onclick = () => { sfx.click(); clCierra(); }; $('#clPanel').onclick = e => { if (e.target.id === 'clPanel') clCierra(); };
 $('#frAddBtn').onclick = () => { sfx.click(); $('#frAdd').classList.remove('hide'); }; $('#frAddX').onclick = () => { sfx.click(); $('#frAdd').classList.add('hide'); }; $('#frAdd').onclick = e => { if (e.target.id === 'frAdd') $('#frAdd').classList.add('hide'); };
-$('#socV').addEventListener('click', e => { const A = window.__plaza && window.__plaza.act; if (!A || e.target.closest('button')) return; const r = $('#socV').getBoundingClientRect(); if (A.toca(e.clientX - r.left, e.clientY - r.top)) sfx.click(); });
+{ // coger a un personaje con el dedo y llevarlo hasta otro para que hablen (js/plaza.js); si solo se toca, salta
+  const V = $('#socV'); let M = null, corta = 0; const xy = e => { const r = V.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, act = () => window.__plaza && window.__plaza.act;
+  V.addEventListener('pointerdown', e => { const A = act(); if (!A || M || e.button > 0) return; const P = A.coge(...xy(e)); if (P) M = { P, id: e.pointerId, x: e.clientX, y: e.clientY, A, on: false }; }, true);
+  addEventListener('pointermove', e => { if (!M || e.pointerId !== M.id) return; if (!M.on) { if (Math.hypot(e.clientX - M.x, e.clientY - M.y) < 9) return; M.on = true; sfx.click(); } if (act() === M.A) M.A.lleva(M.P, ...xy(e)); });
+  const fin = e => { if (!M || e.pointerId !== M.id) return; if (M.on) { corta = performance.now(); if (act() === M.A) M.A.deja(); sfx.place(); } M = null; }; addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
+  V.addEventListener('click', e => { if (performance.now() - corta < 350) { e.stopPropagation(); e.preventDefault(); return; } const A = act(); if (!A || e.target.closest('button')) return; if (A.toca(...xy(e))) sfx.click(); }, true);
+}
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
 const escH = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 // (el jefe diario del club se quitó el 25-12-2026: ahora hay guerra de clanes; solo se cobran los premios que quedaran)
@@ -4087,7 +4107,7 @@ async function openClub(parte = 'info') {   // parte: 'info' = estandarte (escud
   const draw = async (cached) => {
     if (!cached && !el.querySelector('.clhead')) shell('<p class="note snote">Cargando…</p>');
     let me, info = cached;
-    if (!cached) try { [me, info] = await Promise.all([api('me').then(j => j.me), api('clubInfo')]); FR = { ...FR, ...me }; openClub.last = info; } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
+    if (!cached) try { [me, info] = await Promise.all([api('me').then(j => j.me), api('clubInfo')]); FR = { ...FR, ...me, clubReq: ((info.club || {}).reqs || []).length }; openClub.last = info; navAvisos(); } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
     const c = info.club; PROG.clubName = c ? c.name : ''; PROG.clubShield = c ? c.shield : null; saveProg(); syncProfile(); socClan(c);
     if (!TUT.on && SOC.v === (c ? 'plaza' : 'clan')) return socVe('clan');   // acaba de entrar en un clan → al salón; acaba de salir → a buscar clan
     if (c) {
@@ -4192,14 +4212,12 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n10', title: '¡Novedades en GREVOS!', items: [
-  ['☁️', 'Historia de Los celestiales', 'Descubre cómo Egis, Serafo y Nimbo acabaron guardando la misma puerta.'],
-  ['🎪', 'Historia de El Gran Circo', 'Descubre cómo se conocieron Barwinn, Clomny y Dirk.'],
-  ['⛲', 'La plaza', 'El botón de amigos ahora abre una plaza por la que pasean los 6 personajes de tu mazo y tu favorito. Desde ahí entras en Amigos y en Clan.'],
-  ['🛡️', 'El salón del clan', 'El estandarte (escudo, copas y ajustes), el tablón (miembros y mensajes) y la mesa de guerra. Verás pasear a los favoritos de quien esté conectado.'],
-  ['⚔️', 'Guerra de clanes', 'Cada 2 semanas, 4 clanes luchan por conquistar un mapa. Tienes 5 intentos al día.'],
-  ['💎', 'Maestrías de diamante', 'Ahora también cuentan en el torneo diario.'],
-  ['🎲', 'Carl y los súpers', 'Carl ataca en vertical y horizontal, y a ★2 también en diagonal. Los súpers que no necesitan objetivo salen nada más llenarse la barra.'],
+const NEWS = { v: 'n11', title: '¡Novedades en GREVOS!', items: [
+  ['⛲', 'Mueve a los personajes en la plaza', 'Arrastra a uno hasta otro y se pondrán a hablar entre ellos'],
+  ['😄', 'Elige tus 9 emojis', 'En Personajes, encima de tus mazos: los que quieras llevar a la partida, frases incluidas'],
+  ['👑', 'Historia más difícil', 'Jefes con mecánicas nuevas y un último nivel que cuesta de verdad'],
+  ['🎨', 'Personajes de la historia repintados', 'Y ahora los del inframundo son esqueletos y fantasmas'],
+  ['⚔️', 'Guerra de clanes más justa', 'Para atacar una casilla tienes el mismo elixir que gastó el rival en su mazo, contando las estrellas'],
 ] };
 function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v)) return; PROG.news = NEWS.v; saveProg();
@@ -4237,9 +4255,25 @@ function sendEmoji(e) {
   else if (Math.random() < .35) setTimeout(() => { if (G.screen === 'battle') showEmoji('e', EMOJIS[Math.floor(Math.random() * EMOJIS.length)]); }, 900 + Math.random() * 900);   // fuera del azar de la partida
 }
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
-function buildEmoBar() {   // las frases, los emojis animados (desarrollo) y los de las skins que llevas puestas
-  $('#emoBar').innerHTML = EMOJIS.map(e => `<button data-e="${e}" class="${e.length > 2 ? 'frase o' : ''}">${e}</button>`).join('') + ((isDevAcc() ? DEV_EMOS : PROG.emos || []).map(n => `<button data-e="gift:${n}" class="face"><img src="assets/emo/${n === 'regalo' ? n : n + '_emo'}.webp" alt="${n}"></button>`).join('')) + mySkins('semo').filter(k => (activeSkin(k.t) || {}).id === k.id).map(k => `<button data-e="skin:${k.t}:${k.id}" class="face" title="${k.name}"><img src="assets/emo/skin/${k.t}_${k.id}.webp" alt="${k.name}"></button>`).join('');
+const EMO_MAX = 9, emoImg = e => e.startsWith('gift:') ? `assets/emo/${e === 'gift:regalo' ? 'regalo' : e.slice(5) + '_emo'}.webp` : e.startsWith('skin:') ? `assets/emo/skin/${skinEmo(e)}.webp` : null;
+const emoMios = () => [...EMOJIS, ...(isDevAcc() ? DEV_EMOS : PROG.emos || []).map(n => 'gift:' + n), ...mySkins('semo').map(k => `skin:${k.t}:${k.id}`)].filter(isEmo);   // todos los que tienes: frases, emojis y los de tus skins
+const emoSel = () => { const M = emoMios(); return (Array.isArray(PROG.emoSel) ? PROG.emoSel : M).filter(e => M.includes(e)).slice(0, EMO_MAX); };   // los 9 que llevas a la partida
+const emoBtn = (e, x = '') => { const im = emoImg(e); return `<button data-e="${e}" class="${im ? 'face' : 'frase o'} ${x}">${im ? `<img src="${im}" alt="">` : e}</button>`; };
+function buildEmoBar() {   // en la partida salen los que has elegido en Personajes
+  $('#emoBar').innerHTML = emoSel().map(e => emoBtn(e)).join('');
   $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
+}
+function renderEmoSel() {   // Personajes: tus 9 emojis, encima de los mazos
+  const box = $('#emoSel'); if (!box) return; const L = emoSel();
+  box.innerHTML = Array.from({ length: EMO_MAX }, (_, i) => L[i] ? emoBtn(L[i]) : '<button class="vac">+</button>').join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { sfx.click(); openEmoSel(); });
+}
+function openEmoSel() {
+  const el = document.createElement('div'); el.className = 'overlay emoovl'; let L = emoSel();
+  const pinta = () => { el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Tus emojis</h2><p class="note"><b>${L.length}/${EMO_MAX}</b> <span>Toca los que quieras llevar a la partida</span></p><div class="emogrid">${emoMios().map(e => emoBtn(e, L.includes(e) ? 'on' : '')).join('')}</div><button class="btn green">Listo</button></div>`;
+    el.querySelector('.mdx').onclick = el.querySelector('.btn').onclick = () => { sfx.click(); el.remove(); };
+    el.querySelectorAll('.emogrid button').forEach(b => b.onclick = () => { const e = b.dataset.e; if (L.includes(e)) L = L.filter(x => x !== e); else if (L.length < EMO_MAX) L = [...L, e]; else { sfx.no(); el.querySelector('.note').innerHTML = '<b class="bad">Ya tienes 9: quita uno primero</b>'; return; } sfx.click(); PROG.emoSel = L; saveProg(); const y = el.querySelector('.emogrid').scrollTop; pinta(); el.querySelector('.emogrid').scrollTop = y; renderEmoSel(); buildEmoBar(); }); };
+  pinta(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
 }
 buildEmoBar();
 
@@ -4323,6 +4357,14 @@ function jefeTry(spec, P) {   // para tools/dificultad_historia.js: pelea contra
   const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); b.hp = b.maxHp; jefeFlojo(b); mecPlace(b); for (const [t, c, r, l] of P) createUnit(t, 'p', c, r, l, { cardLv: spec.myLv }); for (const u of units) u.pop = 0;
   G.state = 'prefight'; beginCombat(); G.state = 'fight'; let k = 0; while (!w && k++ < 9000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } G.ff = false; return [+(Math.max(0, b.hp) / b.maxHp).toFixed(3), +sim.t.toFixed(1)];
 }
+function oleadasTry(spec, P) {   // para tools/dificultad_historia.js: último nivel (3 oleadas) sin dibujar; P = casillas de tus 3 personajes; devuelve [oleadas ganadas, vida que queda 0-1]
+  parts = []; fxs = []; timers = []; G.ff = true; for (const u of units.slice()) removeUnit(u); G.story = spec; G.boss = false; G.score = { p: 0, e: 0 }; let g = 0;
+  for (let r = 1; r <= spec.winRounds; r++) {
+    let w = null; spec.probe = x => { w = x; G.state = 'result'; }; G.round = r; G.state = 'plan'; if (r > 1) resetBoard(); storyWave(); if (r === 1) team('p').forEach((u, i) => { [u.hc, u.hr] = P[i]; [u.c, u.r] = P[i]; }); for (const u of units) u.pop = 0;
+    G.state = 'prefight'; beginCombat(); G.state = 'fight'; let k = 0; while (!w && k++ < 12000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } if (w !== 'p') break; g++;
+  }
+  const T = team('p').filter(u => !u.summon); G.ff = false; return [g, +(T.reduce((a, u) => a + (u.alive ? Math.max(0, u.hp) / u.maxHp : 0), 0) / 3).toFixed(2)];
+}
 function rivalInfo(u) {   // ficha corta de los rivales de la historia (no están en el bestiario)
   const d = u.def, q = (a, b) => `<div class="fchip"><b>${fmtN(a)}</b><small>${b}</small></div>`;
   $('#sheet').innerHTML = `<div class="ihead short"><div><div class="iname">${d.name}</div><div class="itags"><span style="background:${d.color};color:#fff">${d.role}</span></div></div></div><div class="fwrap"><div class="fbox"><p>${d.info || (u.range > 1 ? 'Ataca desde lejos' : 'Se acerca y pega cuerpo a cuerpo')}</p><div class="fchips">${q(u.maxHp, 'Vida')}${d.heal ? q(d.heal, 'Cura') : q(u.atk, 'Daño')}</div><div class="fchips">${q(+(u.baseAs ?? u.as).toFixed(2) + ' s', 'Recarga')}${q(u.range === 1 ? 'Pegado' : u.range + ' casillas', 'Alcance')}</div></div></div><div class="ibtns"><button class="btn gray" id="iClose">Cerrar</button></div>`;
@@ -4361,6 +4403,11 @@ const MEC = {
   cryo: { p: ['deposito'], at: [[1, 5], [3, 5], [2, 7]], k: 'bomba', every: 9, hp: .13, tx: 'Rompe los 3 depósitos. Al explotar le quitan vida, ¡pero no te quedes pegado!' },
   syle: { p: ['peon', 'torre', 'alfil'], at: [[1, 5], [2, 4], [3, 5]], k: 'orden', every: 3, hp: .13, tx: 'Rompe las 3 fichas. Solo recibe daño la que brilla, y va cambiando.' },
   carl: { p: ['dadog'], at: [[1, 5], [3, 5]], k: 'dado', every: 3, hp: .18, tx: 'Rompe los 2 dados gigantes. El número que salga es el de dados que os caen encima.' },
+  barwinn: { p: ['arofuego'], at: [[1, 5], [3, 5], [2, 4]], k: 'fila', every: 2.8, hp: .13, tx: 'Rompe los 3 aros de fuego. Queman una fila entera: mira las casillas marcadas.' },
+  willson: { p: ['horno'], at: [[0, 5], [4, 5], [2, 4]], k: 'cura', every: 1.5, hp: .13, tx: 'Rompe los 3 hornos. No paran de sacar galletas que le curan.' },
+  peipo: { p: ['barrilb'], at: [[0, 5], [2, 4], [4, 5]], k: 'balon', prop: 'peipo_bomba', lados: true, every: 2, hp: .13, tx: 'Rompe los 3 barriles. Lanzan bombas que también salpican a los lados.' },
+  jess: { p: ['canonj'], at: [[1, 5], [3, 5]], k: 'columna', every: 2.4, hp: .18, tx: 'Rompe los 2 cañones. Disparan a una columna entera: mira las casillas marcadas.' },
+  artur: { p: ['estand'], at: [[0, 6], [4, 6], [2, 4]], k: 'escudo', di: '¡Por el reino!', every: 2.8, hp: .13, tx: 'Rompe los 3 estandartes. Le dan ánimos y cada poco gana un escudo.' },
 };
 const mecOf = () => G.story && G.story.boss && !G.story.club ? MEC[G.story.boss] || null : null;
 const mecPz = () => units.filter(u => u.alive && u.def.pza);
@@ -4381,8 +4428,13 @@ function mecTick(dt) {
   if (M.k === 'furia') { const n = Math.round(Q.atk * (1 + .3 * P.length)); if (b.atk !== n) b.atk = n; }
   Q.t -= dt; if (Q.t > 0 || !foes.length) return; Q.t += M.every; const u = P[Q.i++ % P.length], any = a => a[Math.floor(RND() * a.length)];
   if (M.k !== 'bomba' && M.k !== 'furia') u.rig.play('attack');
-  if (M.k === 'balon') { const q = cellOf(any(foes)); mecDrop('ayew_pelota', .3, q.c, q.r, .4, () => { sfx.boom(); burstAt(q.c + .5, q.r + .5, .2, '#ffe0a0', 20, { spd: 2.4, up: 1.6 }); for (const v of enemiesOf(b)) { const w = cellOf(v); if (w.c === q.c && w.r === q.r) damage(v, Q.atk * .8, b, 'big', true); } }); }
-  if (M.k === 'escudo') { const n = Math.round(b.maxHp * .03); if (b.shield < b.maxHp * .12) { b.shield += n; floatText(b, '¡Canasta! +' + n, 'sup'); burstAt(u.gx, u.gy, 1, '#ff8a2a', 16, { glow: true, spd: 1.6, up: 1.4 }); sfx.place(); } }
+  if (M.k === 'balon') { const q = cellOf(any(foes)); if (M.lados) for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (q.c + x >= 0 && q.c + x < COLS && q.r + y >= 0 && q.r + y < ROWS) mecMark(q.c + x, q.r + y, .95);
+    mecDrop(M.prop || 'ayew_pelota', .3, q.c, q.r, .4, () => { sfx.boom(); burstAt(q.c + .5, q.r + .5, .2, '#ffe0a0', 20, { spd: 2.4, up: 1.6 }); for (const v of enemiesOf(b)) { const w = cellOf(v), d = Math.abs(w.c - q.c) + Math.abs(w.r - q.r); if (d <= (M.lados ? 1 : 0)) damage(v, Q.atk * (d ? .4 : .8), b, 'big', true); } }); }
+  if (M.k === 'fila' || M.k === 'columna') {   // la fila (o columna) donde haya más de los tuyos
+    const col = M.k === 'columna', n = new Map(); for (const v of foes) { const q = cellOf(v), k = col ? q.c : q.r; n.set(k, (n.get(k) || 0) + 1); } const k = [...n].sort((x, y) => y[1] - x[1] || x[0] - y[0])[0][0], L = Array.from({ length: col ? ROWS : COLS }, (_, i) => col ? [k, i] : [i, k]); for (const [c, r] of L) mecMark(c, r, 1);
+    schedule(1, () => { sfx.boom(); for (const [c, r] of L) burstAt(c + .5, r + .5, .2, col ? '#ffe0a0' : '#ff8a2a', 10, { glow: !col, spd: 1.2, up: 1.8 }); for (const v of enemiesOf(b)) { const q = cellOf(v); if (v.alive && (col ? q.c : q.r) === k) damage(v, Q.atk * .5, b, 'big', true); } });
+  }
+  if (M.k === 'escudo') { const n = Math.round(b.maxHp * .03); if (b.shield < b.maxHp * .12) { b.shield += n; floatText(b, (M.di || '¡Canasta!') + ' +' + n, 'sup'); burstAt(u.gx, u.gy, 1, '#ff8a2a', 16, { glow: true, spd: 1.6, up: 1.4 }); sfx.place(); } }
   if (M.k === 'cura' && b.hp < b.maxHp) { const n = Math.round(b.maxHp * .012); b.hp = Math.min(b.maxHp, b.hp + n); floatText(b, '+' + n, 'heal'); burstAt(u.gx, u.gy, .8, '#c98aff', 12, { glow: true, spd: 1, up: 2 }); }
   if (M.k === 'hielo') { const v = foes.filter(v => !(v.stun > 0)).sort((x, y) => manh(u, x) - manh(u, y))[0]; if (v) { v.stun = Math.max(v.stun || 0, 1.3); v.stunKind = 'ice'; floatText(v, '¡Congelado!', 'sup'); iceShards(v.gx, v.gy, .3, 8, .08); fxDecal('fx_suelo_hielo', v.gx, v.gy, 1.1, .8, { hold: .4 }); } }
   if (M.k === 'nido' && units.filter(v => v.alive && v.type === 'murci').length < 5) {
@@ -4406,7 +4458,7 @@ function mecBoom(t) {   // depósito de Cryo al romperse
 }
 function mecIntro() {   // cartel del principio: qué protege al jefe
   const M = mecOf(); if (!M || G.story.mecVisto || G.ff) return; G.story.mecVisto = 1; const el = document.createElement('div'); el.className = 'overlay labinfo mecinfo';
-  el.innerHTML = `<div class="mdbox"><h2 class="o">Punto débil</h2><div class="mecpz">${M.p.map(p => `<img src="assets/historia/${p}.webp" alt="">`).join('')}</div><p class="note"><b>${M.tx}</b></p><p class="note">Mientras quede una en pie, ${CHARS[G.story.boss].name} casi no recibe daño. Al romperlas todas se queda aturdido y recibe más.</p><button class="btn green">¡Vamos!</button></div>`;
+  el.innerHTML = `<div class="mdbox"><h2 class="o">Punto débil</h2><div class="mecpz">${M.p.map(p => `<img src="assets/historia/${p}.webp?27" alt="">`).join('')}</div><p class="note"><b>${M.tx}</b></p><p class="note">Mientras quede una en pie, ${CHARS[G.story.boss].name} casi no recibe daño. Al romperlas todas se queda aturdido y recibe más.</p><button class="btn green">¡Vamos!</button></div>`;
   el.querySelector('.btn').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 function bossEnd(boss) {
@@ -8790,10 +8842,10 @@ function drawGoo() {
 // ESTADIOS (imágenes del usuario, tools/estadios.py): salen al azar en cualquier partida y siempre en la historia de su trío. bg = color de fondo alrededor
 const EST_BOX = [63, -170, 840, 1260];   // trozo que ocupa la imagen, en las medidas del tablero (962 × 1024)
 const NOCHE = ['#201e5f', '#26236b'];
-const ESTADIOS = { est_nieve: { trio: 'Soldados de las Nieves', bg: ['#9cc0fb', '#7f9fea'] }, est_casino: { trio: 'Los Reyes del Casino', bg: ['#5a2a2c', '#3a2130'] }, est_cuevas: { trio: 'Los de las Profundidades', bg: NOCHE },
-  est_minuto: { trio: 'Los del Último Minuto', bg: NOCHE }, est_desierto: { trio: '', bg: NOCHE }, est_infierno: { trio: 'Los Condenados', bg: NOCHE }, est_cielo: { trio: 'Los celestiales', bg: NOCHE } };
+const ESTADIOS = { est_nieve: { trio: 'Soldados de las Nieves', bg: ['#9cc0fb', '#7f9fea'] }, est_casino: { trio: 'Los Reyes del Casino', bg: ['#5a2a2c', '#3a2130'] }, est_cuevas: { trio: 'Los de las Profundidades', bg: NOCHE, mov: ['#2a2168', '#231d59'] },
+  est_minuto: { trio: 'Los del Último Minuto', bg: NOCHE, mov: ['#20402c', '#1f2f3a'] }, est_desierto: { trio: '', bg: NOCHE, mov: ['#5e2a34', '#502231'] }, est_infierno: { trio: 'Los Condenados', bg: NOCHE, mov: ['#8a2a20', '#5a1c1c'] }, est_cielo: { trio: 'Los celestiales', bg: NOCHE, mov: ['#8d93cf', '#5560a6'] } };
 const estadioDe = n => n && Object.keys(ESTADIOS).find(k => ESTADIOS[k].trio === n);
-const cargaEstadio = k => IMG[k] ? Promise.resolve() : load(`assets/estadios/${k.slice(4)}.webp`).then(i => { IMG[k] = i; }).catch(() => { });
+const cargaEstadio = k => IMG[k] ? Promise.resolve() : load(`assets/estadios/${k.slice(4)}${ESTADIOS[k].bg === NOCHE && innerWidth / innerHeight <= .75 ? '_m' : ''}.webp`)   /* _m = móvil: sin borde transparente (tools/estadios_movil.py) */.then(i => { IMG[k] = i; }).catch(() => { });
 function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISITOR el rival; suma 1 por ronda ganada
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const [x, t, n] of [[414.5, 'HOME', G.score.p], [548.5, 'VISITOR', G.score.e]]) {
@@ -8803,9 +8855,9 @@ function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISIT
   ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
 }
 function drawBoard() {
-  const EST = ESTADIOS[IMG.arenaKey];
+  const EST = ESTADIOS[IMG.arenaKey], FB = EST && (EST.mov && innerWidth / innerHeight <= .75 ? EST.mov : EST.bg);
   if (BG) ctx.drawImage(BG, 0, 0, W, Hs);
-  else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, EST ? EST.bg[0] : '#0b2350'); g.addColorStop(1, EST ? EST.bg[1] : '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
+  else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, EST ? FB[0] : '#0b2350'); g.addColorStop(1, EST ? FB[1] : '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
   ctx.imageSmoothingQuality = 'high';
   const AR = (W / Hs <= 0.75 && IMG[IMG.arenaKey + 'm']) || IMG.arena || IMG.board;   // móvil: versión con bordes rellenos
   if (EST) { const [x, y, w, h] = EST_BOX; ctx.drawImage(AR, OX + x * S, OY + y * S, w * S, h * S); if (IMG.arenaKey === 'est_minuto') drawMarcador(); }
@@ -9028,7 +9080,7 @@ load(BOARD.src).then(i => {
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
 window.__arena = () => IMG.arenaKey; window.__sapi = { buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
-window.__game = { puzTry, jefeTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
+window.__game = { puzTry, jefeTry, oleadasTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas), rehecho el 25-12-2026. Tras los focos (6 personajes al azar) enseña el juego paso a paso.

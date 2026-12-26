@@ -66,8 +66,8 @@
 0Perdona otra vez por lo del día que nos conocimos.|1Seis caras y ninguna mirando atrás. Fue culpa mía.|0Eres el guardia más honrado que he engañado nunca.
 0Sorry again about the day we met.|1Six faces and none looking back. My fault.|0You're the most honest guard I've ever fooled.
 @clomny barwinn
-0¡Jefe! ¡Al cincuenta por ciento!|1Al cien. Pero el jefe soy yo.|0¡Claro, claro! ¿Me sujetas esta hacha, jefe?
-0Boss! Fifty-fifty!|1One hundred. But I'm the boss.|0Sure, sure! Hold this axe for me, boss?
+0¡Jefe! ¡Al cincuenta por ciento!|1Al cien. Pero el jefe soy yo.|0¡Claro, claro! ¿Me sujetas este martillo, jefe?
+0Boss! Fifty-fifty!|1One hundred. But I'm the boss.|0Sure, sure! Hold this hammer for me, boss?
 1Clomny, hoy ensayamos solo una hora.|0¿Quién eres tú y qué has hecho con Barwinn?|1Uno que aprendió la lección. Y ha traído tostadas.
 1Clomny, today we rehearse for just one hour.|0Who are you and what have you done with Barwinn?|1Someone who learned his lesson. And brought toast.
 0¿Y si Micho hace malabares conmigo?|1Tiene tres patas. Le falta una para eso.|0¡Pues tres martillos! ¡Uno por pata!
@@ -77,16 +77,16 @@
 0¿Te acuerdas de mi entrevista de trabajo?|1Pusiste tu nombre en la puerta antes de que te contratara.|0¡Es que soy muy puntual!
 0Remember my job interview?|1You put your name on the door before I hired you.|0I'm very punctual!
 @clomny dirk
-0¡Dirk! ¿Cenamos hoy? ¡Hay tarta!|1¿Para comer o para lanzar?|0¡Primero una cosa y luego la otra!
-0Dirk! Dinner tonight? There's cake!|1For eating or for throwing?|0First one, then the other!
+0¿Qué tal la mano hoy?|1Quieta. Lleva quieta desde aquel calcetín.|0¡Todavía lo tengo! ¡Con su lacito!
+0How's the hand today?|1Still. It's been still since that sock.|0I still have it! With its little ribbon!
 1Clomny… hoy no he fallado ni un cuchillo.|0¡Porque tienes cara de no fallar nunca!|1Contigo en la diana me tiembla todo menos la mano.
 1Clomny… I didn't miss a single knife today.|0Because you've got the face of someone who never misses!|1With you on the target, everything shakes but my hand.
 0¿Sonríes? ¡Dirk está sonriendo! ¡Que lo vea todo el mundo!|1No. Es un tic.|0¡Qué tic más bonito!
 0Are you smiling? Dirk is smiling! Everybody look!|1No. It's a twitch.|0What a lovely twitch!
 1¿Tus martillos o mis cuchillos?|0¡Los dos a la vez y con una canción!|1Sabía que dirías eso. Ya he traído tiritas.
 1Your hammers or my knives?|0Both at once, with a song!|1I knew you'd say that. I brought plasters.
-0Mi madre pregunta si eres prudente.|1Trabajo tirando cuchillos.|0¡Le he dicho que sí!
-0My mom asks if you're careful.|1I throw knives for a living.|0I told her yes!
+1Anoche volví a soñar con el bar.|0¿Y qué pasaba?|1Entrabas tú gritando. Y ya no daba miedo.|0¡ESE ES MI TRABAJO!
+1I dreamed about the bar again last night.|0What happened?|1You came in shouting. And it wasn't scary anymore.|0THAT'S MY JOB!
 @barwinn dirk
 0Dirk, gran función la de ayer.|1Gané y nadie se enfadó. Todavía no me acostumbro.|0En este circo, al que acierta se le aplaude.
 0Dirk, great show yesterday.|1I won and nobody got angry. I'm still not used to it.|0In this circus, we applaud those who hit the mark.
@@ -96,8 +96,8 @@
 0Shall we rehearse again?|1One hour or fourteen?|0…One. Grandma hid my whip.
 1¿Alguna vez has fallado, jefe?|0Una noche os grité a todos. Eso cuenta como diez fallos.|1Pero hiciste tostadas. Eso cuenta como diana.
 1Have you ever missed, boss?|0One night I yelled at all of you. That counts as ten misses.|1But you made toast. That counts as a bullseye.
-0¿Quieres jugar a los dardos?|1No.|0Perdón. ¿Croquetas?
-0Want to play darts?|1No.|0Sorry. Croquettes?
+0¿Quieres lanzar cuchillos?|1No.|0Perdón. ¿Croquetas?
+0Want to throw knives?|1No.|0Sorry. Croquettes?
 @osko jess
 0Capitana, ¿tiene usted buena tarde?|1Llámame Jess, saco de huesos. Que hay confianza.|0¡Buena tarde, capitana Jess!
 0Captain, are you having a good evening?|1Call me Jess, bag of bones. We go way back.|0Good evening, Captain Jess!

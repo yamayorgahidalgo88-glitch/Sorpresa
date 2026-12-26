@@ -223,22 +223,22 @@
 0Today I want the wheel to spin backwards!|1It already did.|0Forwards, then! How wild!
 1¿No te asusta que falle?|0¿Tú? ¿Fallar? ¡Eso sí que sería un número nuevo!|1Prefiero el de siempre.
 1Aren't you scared I'll miss?|0You? Miss? Now that would be a new act!|1I prefer the usual one.
-0¿Te acuerdas de nuestra primera cena?|1Lanzaste la sopa.|0¡Y tú la cogiste en el plato!|1Ahí supe que iba en serio.
-0Remember our first dinner?|1You threw the soup.|0And you caught it in the bowl!|1That's when I knew it was serious.
-1Me han invitado a una partida de dardos.|0¿Y qué has dicho?|1Que esa noche ceno contigo.|0¡Aaay!
-1Someone invited me to play darts.|0What did you say?|1That I'm having dinner with you.|0Aaaw!
+0¿Te acuerdas del primer día? ¡Te lancé un calcetín!|1Lo cogí con la cara.|0¡Y te reíste! ¡Por primera vez en meses!|1Fue un tic.
+0Remember the first day? I threw you a sock!|1I caught it with my face.|0And you laughed! First time in months!|1It was a twitch.
+1Me ha escrito el camarero del bar.|0¿Y qué dice?|1Que su hijo quiere ser lanzacuchillos.|0¡Que empiece por un calcetín!
+1The waiter from the bar wrote to me.|0What does he say?|1His son wants to be a knife thrower.|0Tell him to start with a sock!
 0¡Te he pintado un cuchillo de arcoíris!|1Se me va a ver venir.|0¡Pero qué bien se te va a ver!
 0I painted you a rainbow knife!|1People will see it coming.|0But it'll look so good coming!
 1Eres muy ruidosa.|0¿Y eso es malo?|1No. Antes había demasiado silencio.
 1You're very loud.|0Is that bad?|1No. It used to be too quiet.
 0¡Di algo bonito!|1Algo bonito.|0¡Trampa!|1…Tú.
 0Say something nice!|1Something nice.|0Cheater!|1…You.
-1He tirado una moneda y ha caído de canto.|0¿Qué has pedido?|1Que se te cure el dedo.|0¡Si ni me duele!
-1I tossed a coin and it landed on its edge.|0What did you wish for?|1That your finger gets better.|0It doesn't even hurt!
+1Nunca te he dado las gracias.|0¿Por qué?|1Por quedarte sentada en el suelo aquella noche.|0¡Es que estaba cansadísima! …Es broma. De nada, Dirk.
+1I never thanked you.|0For what?|1For sitting on the floor with me that night.|0I was just exhausted! …Kidding. You're welcome, Dirk.
 0Micho se pone celoso si te doy un beso.|1Dale uno a Micho.|0Ya. Me ha dejado la nariz sin pintura.
 0Micho gets jealous when I kiss you.|1Kiss Micho, then.|0I did. He licked my nose paint off.
-1¿Cuántas hachas hay en el aire?|0¡Siete!|1Veo seis.|0…¡Agáchate!
-1How many axes are in the air?|0Seven!|1I see six.|0…Duck!
+0Si te vuelve a temblar la mano, ¿qué haces?|1Te la doy.|0¡Y tiembla la mitad cada uno!|1Esa es la idea.
+0If your hand shakes again, what do you do?|1I give it to you.|0And we each shake by half!|1That's the idea.
 0¿Qué fue lo primero que pensaste de mí?|1Que hacías mucho ruido.|0¿Y lo segundo?|1Que no te callaras.
 0What did you first think of me?|1That you were very loud.|0And second?|1Please don't stop.
 1Tu madre me ha escrito.|0¿Qué dice?|1«Apunta bien».|0¡Eso es que le gustas!
@@ -260,8 +260,8 @@
 1Micho fell asleep on my cape.|0Don't wake him, he's dreaming of hunting.|1He's meowing.|0With a foreign accent.
 0Me dijeron que volviera cuando tuviera tigre.|1Y volviste con dos mil personas.|0Y un tigre. Casi.
 0They told me to come back when I had a tiger.|1You came back with two thousand people.|0And a tiger. Almost.
-1Han venido los del bar. Los de los dardos.|0¿A pelear?|1A pedir entradas. Fila seis.|0Cóbrales el taburete.
-1The folks from the darts bar came.|0To fight?|1For tickets. Row six.|0Charge them for the stool.
+1Han venido los del bar. Los de los cuchillos.|0¿A pelear?|1A pedir entradas. Fila seis.|0Cóbrales el taburete.
+1The folks from the knife bar came.|0To fight?|1For tickets. Row six.|0Charge them for the stool.
 0¿Te ha pagado Clomny lo que te debe?|1En abrazos.|0Uy. ¿Y te salen las cuentas?|1Me sobran.
 0Did Clomny pay you back?|1In hugs.|0Oh. Do the numbers add up?|1I'm in profit.
 1¿Puedo pedir algo, jefe?|0Lo que quieras.|1Menos trompetas al presentarme.|0Una menos.|1Son veinte.

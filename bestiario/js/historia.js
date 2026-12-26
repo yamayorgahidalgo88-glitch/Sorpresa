@@ -7,8 +7,8 @@
   const EN = () => window.LANG === 'en';
   const T = (es, en) => (EN() ? en : es);
   const S = () => window.__sapi;
-  const IMG = n => `assets/historia/${n}.webp`;
-  const FONDO = n => `assets/historia/fondos/${n}.webp`, VER = (document.currentScript && document.currentScript.src.split('?')[1]) || '';
+  const IMG = n => `assets/historia/${n}.webp?27`;
+  const FONDO = n => `assets/historia/fondos/${n}.webp?27`, VER = (document.currentScript && document.currentScript.src.split('?')[1]) || '';
   let ST = null;   // historia abierta: { name, team, levels }
   const idxOf = n => S().TRIOS.findIndex(t => t[0] === n), trioIdx = () => idxOf(ST.name);
 
@@ -414,7 +414,7 @@
         ['ayew', 'Solo era un sueño.', 'It was only a dream.'],
         ['paira', 'Necesito saber algo. Pelea conmigo en serio. Si soy como él… prefiero saberlo ya.', 'I need to know something. Fight me for real. If I\'m like him… I\'d rather know now.'],
         ['ayew', 'No eres como él. Y yo sé lo que es tener miedo de uno mismo. Pero si necesitas demostrártelo… ¡adelante!', 'You\'re not like him. And I know what it\'s like to fear yourself. But if you need to prove it… go ahead!']],
-      boss: 'paira', lv: 180, k: 0.65,
+      boss: 'paira', lv: 180, k: 0.72,
       post: [['paira', 'Has caído… y he parado. Ni un golpe de más.', 'You fell… and I stopped. Not one blow too many.'],
         ['ayew', '¿Lo ves? Tú sabes parar. A mí todavía me cuesta creerme que yo también.', 'See? You know how to stop. I still find it hard to believe that I can too.'],
         ['paira', 'Pues lo aprenderemos juntos. Gracias, Ayew.', 'Then we\'ll learn it together. Thank you, Ayew.'],
@@ -454,7 +454,7 @@
         ['paira', 'A mí quisieron elegírmelo. Créeme, es mucho mejor así.', 'Someone tried to choose mine for me. Trust me, it\'s much better this way.'],
         ['istian', '«Elegir» no figura en mi manual. Conflicto de datos… Sobrecarga…', '“Choose” is not in my manual. Data conflict… Overload…'],
         ['istian', 'Activando «Proyecto Fireball». ¡Prueben que no me equivoco!', 'Activating “Project Fireball”. Prove to me I\'m not wrong!']],
-      boss: 'istian', lv: 440,
+      boss: 'istian', lv: 440, k: 1.12,
       post: [['istian', 'Datos actualizados: amigos ≠ amos. Me gusta el nuevo concepto.', 'Data updated: friends ≠ masters. I like the new concept.'],
         ['istian', 'Elijo propósito: encestar. Y cuidar de vosotros.', 'Purpose chosen: scoring hoops. And looking after you.'],
         ['ayew', 'Trato hecho. Pero en mi equipo se reparten los remates.', 'Deal. But on my team we share the spikes.'],
@@ -468,7 +468,7 @@
         ['ayew', 'La última vez que tuve miedo, salí corriendo. Hoy no. Tendrán que pasar por nosotros.', 'Last time I was afraid, I ran. Not today. They\'ll have to go through us.'],
         ['istian', 'Probabilidad de victoria: baja. Probabilidad de abandonarte: cero.', 'Probability of victory: low. Probability of abandoning you: zero.'],
         ['esq', '¡Clac, clac, clac! ¡Por el rey!', 'Clack, clack, clack! For the king!']],
-      waves: 1,
+      waves: 1, wk: 1.17,
       post: [['voz', 'El último esqueleto cayó y, entre el humo, apareció el propio rey.', 'The last skeleton fell and, through the smoke, the king himself appeared.'],
         ['baltor', 'He visto cómo te defienden. A mí nadie me ha defendido así sin que yo se lo ordenara.', 'I saw how they defend you. No one has ever defended me like that without being ordered to.'],
         ['paira', 'No voy a volver para reinar, padre. Pero… puedes venir a vernos jugar.', 'I\'m not coming back to rule, Father. But… you can come and watch us play.'],
@@ -545,7 +545,7 @@
     rayas: ['historia3d_circo', ['🎨 De gato a tigre', '🎨 From cat to tiger'], ['Pinta las rayas con el dedo y gira a Micho para llegar a todas. Si avisa de que tiene cosquillas, ¡no le toques!', 'Paint the stripes with your finger and turn Micho to reach them all. When he gets ticklish, hands off!']],
     aros: ['historia3d_circo', ['🔥 Por el aro', '🔥 Through the hoop'], ['Toca para restallar el látigo y que Micho salte por el aro. Si el aro está alto, toca otra vez en el aire', 'Tap to crack the whip so Micho jumps through the hoop. If the hoop is high, tap again in mid-air']],
     malabares: ['historia3d_circo', ['🤹 Que no se caiga nada', '🤹 Don\'t drop a thing'], ['Arrastra a Clomny y ponla debajo de cada cosa: el círculo del suelo te dice dónde va a caer', 'Drag Clomny under each object: the circle on the floor shows where it will land']],
-    dardos: ['historia3d_circo', ['🎯 Noche de dardos', '🎯 Darts night'], ['La mira no se está quieta: toca cuando pase por el centro. Tienes 3 dardos por ronda', 'The aim never stays still: tap when it crosses the center. You get 3 darts per round']],
+    dardos: ['historia3d_circo', ['🔪 Noche de cuchillos', '🔪 Knife night'], ['La mira no se está quieta: toca cuando pase por el centro. Tienes 3 cuchillos por ronda', 'The aim never stays still: tap when it crosses the center. You get 3 knives per round']],
     rueda: ['historia3d_circo', ['🔪 La rueda de la valiente', '🔪 The wheel of the brave'], ['Toca para lanzar al círculo amarillo cuando pase un globo. ¡Ni a la cabeza ni a los pies de Clomny!', 'Tap to throw at the yellow circle when a balloon passes by. Never near Clomny\'s head or feet!']],
     entreno: ['historia3d_celestiales', ['🛡️ El entrenamiento', '🛡️ Training day'], ['Desliza a los lados para cambiar de carril y embiste los maniquíes. ¡Los jarrones y las rocas, no! Las vallas se saltan deslizando hacia arriba o tocando', 'Swipe sideways to change lanes and ram the dummies. Not the vases or the rocks! Swipe up or tap to jump over barriers']],
     huida: ['historia3d_celestiales', ['🪽 La huida', '🪽 The escape'], ['Mantén pulsado para subir y suelta para bajar. Pasa entre las torres y esquiva las redes: el círculo rojo te avisa', 'Hold to rise and let go to drop. Fly between the towers and dodge the nets: the red circle warns you']],
@@ -572,7 +572,7 @@
     const base = { name: '', lvIdx: lv, st: ST.name }, team = ST.team.slice();
     if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1 && !L.fight.puz, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, gangT: L.fight.gangT, fijo: L.fight.fijo, puz: L.fight.puz, me: L.fight.deck[0], myLv: L.fight.puz ? L.fight.myLv || 8 : undefined, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
     if (L.boss) return Object.assign(base, { boss: L.boss, k: L.k, lv: L.lv || 200, elixir: 100, deck: team, name: SPK[L.boss].name });
-    if (L.waves) return Object.assign(base, { deck: team, mine: team, waveT: L.waveT, waveJ: L.waveJ, noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });
+    if (L.waves) return Object.assign(base, { deck: team, mine: team, waveT: L.waveT, waveJ: L.waveJ, wk: L.wk, noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });
     return base;
   }
   async function playLevel(lv) {

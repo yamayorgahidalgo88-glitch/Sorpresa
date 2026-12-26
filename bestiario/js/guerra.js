@@ -22,9 +22,7 @@ export function rivales(g, k) {
   const oro = esOro(k); return a.map(t => { const s = oro ? (R() < .55 ? 3 : 2) : R() < (d - .2) * .7 ? 3 : R() < .05 + d * .8 ? 2 : 1; return { t, s, l: Math.max(1, Math.round((oro ? 11 : 1 + 9 * d) + (R() - .5) * 3) + Math.min(3, n)) }; });
 }
 export function jefeDe(g, k) { const { CHARS } = S(), TY = Object.keys(CHARS).filter(t => CHARS[t].cost > 0 && !CHARS[t].dev).sort(), R = azar(g.seed * 17 + k * 6151); R(); R(); return TY[R() * TY.length | 0]; }
-const elixir = (f, facil = 0) => { const { CHARS } = S(); return Math.min(70, Math.max(18, Math.round(f.reduce((a, q) => a + CHARS[q.t].cost * [0, 1, 2, 3][q.s], 0) * (1.12 + .5 * facil)))); };
-
-/* (cuanto más lejos del centro, también algo más de elíxir para el que ataca) */
+const elixir = f => { const { CHARS } = S(); return f.reduce((a, q) => a + CHARS[q.t].cost * q.s + (q.s > 2 ? 1 : 0), 0); };   // el mismo elíxir que ha costado el equipo rival: cada estrella cuesta lo que el personaje y la tercera, 1 más (priceFor)
 
 /* ---------- dibujo de las casillas (cada tipo se pinta una vez en grande y se reutiliza) ---------- */
 const FI = {};
@@ -106,7 +104,7 @@ async function ataca(k, b) {
   let r; try { r = await A.api('guerraGo', { cell: k }); } catch (e) { ocupado = false; A.sfx.no(); A.lobbyWarn(esc(e.message)); await trae(true); if (vivo && sel === k) hoja(k); return; } ocupado = false; G = r.g; const g = G; cierra();
   const base = { guerra: { id: r.id, k }, deck: mazo, st: Object.keys(A.TRIOS || {})[0] };
   if (r.jefe) { const t = jefeDe(g, k); A.storyFight({ ...base, club: true, boss: t, lv: 500, elixir: 50, name: A.CHARS[t].name, hp: r.hp }); }
-  else { const F = rivales(g, k); A.storyFight({ ...base, foes: F, elixir: elixir(F, defensa(g, k) ? 0 : 1 - dureza(k)), cap: 99, fijo: 1, winRounds: 1, loseRounds: 1, name: T('Casilla ', 'Tile ') + (k % W + 1) + '-' + ((k / W | 0) + 1) }); }
+  else { const F = rivales(g, k); A.storyFight({ ...base, foes: F, elixir: elixir(F), cap: 99, fijo: 1, winRounds: 1, loseRounds: 1, name: T('Casilla ', 'Tile ') + (k % W + 1) + '-' + ((k / W | 0) + 1) }); }
 }
 /* el equipo con el que has luchado: los 6 del mazo, cada uno con las estrellas que llegó a tener (1 si no lo pusiste) */
 const miEquipo = sp => { const { unitsNow, cardLv } = S(), U = unitsNow().filter(u => u.team === 'p' && !u.summon); return sp.deck.map(t => ({ t, s: Math.max(1, ...U.filter(u => u.type === t).map(u => u.level)), l: cardLv(t) })); };

@@ -25,11 +25,11 @@ addEventListener('error', function (e) { window.__log.push('ERR ' + (e.message |
 addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' + (e.reason && e.reason.message || e.reason)); });
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261226k"><\/script>')}catch(e){}</script>
-<script src="js/i18n.js?v=20261226k"></script>
+<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261226l"><\/script>')}catch(e){}</script>
+<script src="js/i18n.js?v=20261226l"></script>
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261226k">
+<link rel="stylesheet" href="css/style.css?v=20261226l">
 </head>
 <body>
 <div id="loading">
@@ -130,7 +130,9 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
 <div id="decks" class="page hide">
   <div class="wrap">
     <div class="bar"><h2 class="o">Bestiario</h2><span class="count" id="dkCount"></span></div>
-    <h3 class="sub o first">Tus mazos <button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>Toca un personaje para ver sus datos. <b>Mantén pulsada</b> su carta (en el ordenador, arrástrala sin más) y llévala encima de una del mazo para cambiarlas. Toca una carta del mazo para sacarla. Los que están en gris aún no los tienes: puedes verlos, pero no elegirlos. Para jugar, el mazo tiene que tener 6.</span></h3>
+    <h3 class="sub o first">Tus emojis</h3>
+    <div class="emosel" id="emoSel"></div>
+    <h3 class="sub o">Tus mazos <button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>Toca un personaje para ver sus datos. <b>Mantén pulsada</b> su carta (en el ordenador, arrástrala sin más) y llévala encima de una del mazo para cambiarlas. Toca una carta del mazo para sacarla. Los que están en gris aún no los tienes: puedes verlos, pero no elegirlos. Para jugar, el mazo tiene que tener 6.</span></h3>
     <div class="dtabs" id="dtabs"></div>
     <div class="deckbox">
       <div class="dslots" id="dslots"></div>
@@ -242,6 +244,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
       <div class="setrow"><div class="stxt"><b>Modo daltónico</b><small>Cambia los colores a tonos fáciles de distinguir: tú en azul, el rival en naranja con rayas, curación en celeste y derrota en violeta</small></div><button class="switch" id="cbSw" role="switch"><i></i></button></div>
       <div class="setrow"><div class="stxt"><b>Gráficos bajos</b><small>Sin sombras y menos resolución, para móviles que van justos (recarga el juego)</small></div><button class="switch" id="lowSw" role="switch"><i></i></button></div>
       <div class="setrow"><div class="stxt"><b>Reportar un bug</b><small>Envía lo que ha pasado junto con tu última partida</small></div><button class="btn blue sbtn" id="bugBtn">Reportar</button></div>
+      <div class="setrow"><div class="stxt"><b>Círculos de aviso</b><small>El rojo avisa de solicitudes de amistad y del clan; el verde, de que hay algo gratis en la tienda</small></div><button class="switch" id="avSw" role="switch"><i></i></button></div>
       <div class="setrow"><div class="stxt"><b>Números de daño</b><small>Muestra el daño que hace cada golpe en la batalla</small></div><button class="switch" id="dmgSw" role="switch"><i></i></button></div>
     </div>
     <details class="setbox diagbox"><summary class="o">🔧 Diagnóstico</summary><pre class="diag" id="diag"></pre><button class="btn blue" id="diagTest" style="margin:4px 0 8px">Hacer prueba</button><canvas id="diagCv" width="160" height="160" style="display:none;width:160px;height:160px;border:2px solid #000;border-radius:10px;background:#fff"></canvas><pre class="diag" id="diag2"></pre></details>
@@ -333,16 +336,16 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261226k"></script>
-<script type="module" src="js/plaza.js?v=20261226k"></script>
-<script type="module" src="js/guerra.js?v=20261226k"></script>
-<script defer src="js/historia_prof.js?v=20261226k"></script>
-<script defer src="js/historia_nieves.js?v=20261226k"></script>
-<script defer src="js/historia_casino.js?v=20261226k"></script>
-<script defer src="js/historia_fogon.js?v=20261226k"></script>
-<script defer src="js/historia_descanso.js?v=20261226k"></script>
-<script defer src="js/historia_circo.js?v=20261226k"></script>
-<script defer src="js/historia_celestiales.js?v=20261226k"></script>
-<script defer src="js/historia.js?v=20261226k"></script>
+<script type="module" src="js/game.js?v=20261226l"></script>
+<script type="module" src="js/plaza.js?v=20261226l"></script>
+<script type="module" src="js/guerra.js?v=20261226l"></script>
+<script defer src="js/historia_prof.js?v=20261226l"></script>
+<script defer src="js/historia_nieves.js?v=20261226l"></script>
+<script defer src="js/historia_casino.js?v=20261226l"></script>
+<script defer src="js/historia_fogon.js?v=20261226l"></script>
+<script defer src="js/historia_descanso.js?v=20261226l"></script>
+<script defer src="js/historia_circo.js?v=20261226l"></script>
+<script defer src="js/historia_celestiales.js?v=20261226l"></script>
+<script defer src="js/historia.js?v=20261226l"></script>
 </body>
 </html>

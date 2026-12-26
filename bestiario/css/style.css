@@ -7,7 +7,7 @@ img{-webkit-user-drag:none}
 #scene{position:fixed;inset:0;will-change:transform}
 #scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #gl,#fx{pointer-events:none}
-#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
 .lbl{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;will-change:transform}
 .lbl .row{display:flex;align-items:center;gap:1px}
 .lbl .st{font-size:8px;line-height:8px;color:#ffd84a;-webkit-text-stroke:2px #1d1530;paint-order:stroke fill;letter-spacing:-1.5px;margin-right:1px}
@@ -350,7 +350,7 @@ img{-webkit-user-drag:none}
 .switch{position:relative;flex:none;width:62px;height:34px;border-radius:20px;border:3px solid var(--ink);background:#4a4670;cursor:pointer;padding:0;transition:background .15s}
 .switch i{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-sizing:content-box;width:20px;height:20px;transition:transform .15s}
 .switch.on{background:#e04a5a}.switch.on i{transform:translateX(28px)}
-.setbox.muted .vol{opacity:.45}
+.setbox.muted .vol{opacity:.45;pointer-events:none}
 .setrow .btn{font-size:17px;padding:8px 14px;flex:none}
 #nav button{transform-origin:50% 100%}
 
@@ -1567,8 +1567,8 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 .biblk{position:absolute;transform:translate(-50%,-50%);pointer-events:none;background:rgba(20,12,30,.86);border:2px solid #ffc84a;border-radius:12px;padding:3px 8px;color:#fff;font-size:15px;white-space:nowrap}
 /* ---------- APARTADO SOCIAL: plaza, amigos y salón del clan ---------- */
 #friends{overflow:hidden;touch-action:manipulation;background:#8f7fc4}#friends::before,#friends::after{display:none}
-#socV{position:absolute;inset:0;background:center/cover no-repeat;overflow:hidden}
-.plz3d,.plznom{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.plznom{overflow:hidden;z-index:2}
+#socV{touch-action:none;position:absolute;inset:0;background:center/cover no-repeat;overflow:hidden}
+.plz3d,.plznom{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.plznom{overflow:hidden;z-index:4}
 .plzn{position:absolute;left:0;top:0;font-size:14px;color:#fff;white-space:nowrap;text-shadow:0 0 3px #1c1740,0 2px 0 #1c1740,1px 1px 0 #1c1740,-1px 1px 0 #1c1740;will-change:transform}
 .plzt{position:absolute;left:0;top:0;width:max-content;max-width:min(190px,56vw);box-sizing:border-box;padding:7px 11px 8px;border-radius:14px;background:#fff;border:2.5px solid #1c1740;box-shadow:0 3px 0 rgba(28,23,64,.45);color:#2a1f55;font-size:14px;line-height:1.18;text-align:center;opacity:0;z-index:9999;will-change:transform;-webkit-text-stroke:0;text-shadow:none}.plzt.on{opacity:1}
 .plzt span{display:block;text-wrap:balance}.plzt i{position:absolute;bottom:-8px;width:12px;height:12px;margin-left:-6px;background:#fff;border:solid #1c1740;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
@@ -1585,7 +1585,7 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 .frtit{position:absolute;left:0;right:0;top:calc(94*var(--k));height:calc(74*var(--k));line-height:calc(74*var(--k));margin:0;text-align:center;font-size:calc(54*var(--k));text-transform:uppercase;color:#fff}
 .frpan{position:absolute;left:50%;width:calc(424*var(--k));transform:translateX(-50%);top:calc(204*var(--k));bottom:calc(252*var(--k));overflow:hidden auto;touch-action:pan-y;padding:4px calc(8*var(--k)) 10px;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 18px),transparent)}
 .frpan h3{margin:10px 0 0;font-size:18px;color:#fff;font-weight:400;text-align:center}.frpan .frmsg{margin:8px 0 0;color:#3a2352;text-shadow:none}.frpan .frmsg:empty{display:none}.frpan .note{color:#4a2f63;text-align:center;margin-top:24px}
-.frpan .frrow{flex-wrap:wrap;gap:7px 8px;padding:12px 2px;border-bottom:2px solid rgba(90,50,110,.18)}.frpan .frrow b{flex:1 1 100%;display:flex;align-items:center;gap:7px;color:#fff;font-size:20px;text-shadow:0 2px 0 rgba(50,25,75,.8),0 0 3px rgba(50,25,75,.7)}.frpan .frrow b em{font-style:normal;overflow:hidden;text-overflow:ellipsis}.frpan .frrow small{margin-left:auto;-webkit-text-stroke:0;font:700 12.5px system-ui;color:#5b4470;text-shadow:none}.frpan .frrow small.on{color:#0c6b34}
+.frpan .frrow{flex-wrap:wrap;gap:7px 8px;padding:12px 2px;border-bottom:2px solid rgba(90,50,110,.18)}.frpan .frrow b{flex:1 1 100%;display:flex;flex-wrap:wrap;overflow:visible;align-items:center;gap:7px;color:#fff;font-size:19px;text-shadow:0 2px 0 rgba(50,25,75,.8),0 0 3px rgba(50,25,75,.7)}.frpan .frrow b em{font-style:normal;white-space:nowrap}.frpan .frrow small{margin-left:auto;-webkit-text-stroke:0;font:700 12.5px system-ui;color:#5b4470;text-shadow:none}.frpan .frrow small.on{color:#0c6b34}
 .frpan .frrow span{flex:1 1 100%;gap:8px}.frpan .frrow .btn{flex:1;font-size:15px;padding:8px 6px}
 #frAddBtn{position:absolute;left:50%;transform:translateX(-50%);width:calc(362*var(--k));height:calc(100*var(--k));bottom:calc(42*var(--k));background:none;border:0;color:#fff;font-family:inherit;font-size:calc(38*var(--k));text-transform:uppercase;letter-spacing:.01em}#frAddBtn:active{transform:translateX(-50%) scale(.97)}
 .socpan{position:absolute;inset:0;z-index:8;background:rgba(18,10,48,.62);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px)}.socpan.hide{display:none}
@@ -1612,3 +1612,16 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 #friends #frAdd>div.setbox{background:linear-gradient(#4a2f9a,#2c1a66);border:4px solid #f0a93a;border-radius:22px;padding:14px 14px 16px}
 .socban{position:absolute;z-index:0;pointer-events:none}.socban i{display:block;width:100%;height:100%}.socban svg{width:100%!important;height:100%!important;display:block}
 .card.pzest{justify-content:center;border-color:#ffd84a;background:linear-gradient(#5b3fb0,#38237c)}.card.pzest>b{font-size:44px;line-height:1;margin-bottom:22px;filter:drop-shadow(0 0 8px #ffd84a)}
+#nav button.verde.badge::after{background:#1fae4b}
+#socClan.badge{background:url(../assets/social/clan_rojo.webp) center/100% 100%}#socAmi.badge{background:url(../assets/social/amigos_rojo.webp) center/100% 100%}#socAmi.en.badge{background-image:url(../assets/social/amigos_en_rojo.webp)}.soczona.cart.badge{animation-duration:1.4s;animation-delay:0s}
+
+/* 9 emojis elegidos (Personajes) y barra de la partida de 3 en 3 */
+#emoBar{grid-template-columns:repeat(3,1fr)}#emoBar button.frase{grid-column:auto;font-size:12.5px;padding:4px 0;min-height:32px}#emoBar button.face img{width:38px;height:38px}
+.emosel{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.emosel button,.emogrid button{aspect-ratio:1;min-width:0;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:2px;display:grid;place-items:center;cursor:pointer;overflow:hidden;color:#fff}
+.emosel button img,.emogrid button img{width:94%;height:94%;object-fit:contain}
+.emosel button.frase{background:#4a2bb8;font:400 clamp(7px,1.75vw,11px)/1 'Lilita One',system-ui;padding:0}.emosel button.vac{background:rgba(0,0,0,.22);border-style:dashed;font-size:20px;color:#fff9}
+.emogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:52dvh;overflow-y:auto;padding:4px;margin:8px 0 12px}
+.emogrid button{position:relative;border-width:3px;border-radius:14px;overflow:visible}.emogrid button.frase{background:#4a2bb8;font:400 15px 'Lilita One',system-ui;padding:0}
+.emogrid button.on{outline:4px solid #37d67a}.emogrid button.on::after{content:'✓';position:absolute;right:-5px;top:-7px;width:20px;height:20px;border-radius:50%;background:#1f9a54;color:#fff;font:400 13px/20px 'Lilita One',system-ui;text-align:center}
+.emoovl .note .bad{color:#e0343f}

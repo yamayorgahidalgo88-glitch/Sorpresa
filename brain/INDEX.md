@@ -15,7 +15,7 @@
 - `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
 - `../tools/dificultad_historia.js` — mide si los puzles y jefes de la historia se pueden ganar
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
-- `proyectos/lote_27dic.md` — LOTE EN CURSO (20 puntos pedidos el 26-12 por la tarde)
+- `proyectos/lote_27dic.md` — lote de 21 puntos del 26-12 (hecho; ideas de Carl y del inicio diario esperando que elija)
 - `proyectos/historia_celestiales.md` — historia de Egis, Serafo y Nimbo contada por el usuario y cómo quedó (HECHA)
 - `proyectos/ideas_50.md` — 50 ideas nuevas dadas el 25-12, a la espera de que el usuario elija
 - `proyectos/ideas_150.md` — 150 ideas más (personajes, social con Guerra de territorios, colección)
@@ -25,7 +25,7 @@
 - `proyectos/lanzamiento.md` — salida en Play Store en enero: prioridades, servidor, pagos, fechas
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
 - `proyectos/reinicio.md` — reinicio total de cuentas: PREPARADO, se hace solo cuando el usuario lo diga (`tools/reinicio.sh`)
-- `../tools/limpiar_figuras.py` — limpia la pintura de los personajes de la historia (ver modo_historia.md)
+- `../tools/repintar_figuras.py` — repinta los personajes de la historia (usa zonas de `limpiar_figuras.py`; ver modo_historia.md)
 - `proyectos/historia_descanso.md` — historia de Los Sin Descanso (HECHA, v 20261224u): guion del usuario, niveles y archivos
 - `proyectos/historia_circo.md` — historia de El Gran Circo (HECHA): niveles, archivos y herramientas
 - `proyectos/historia_fogon.md` — encargo HECHO: historia de La Brigada del Fogón y más minijuegos en las otras historias

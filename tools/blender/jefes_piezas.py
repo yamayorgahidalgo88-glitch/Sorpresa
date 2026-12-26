@@ -90,7 +90,44 @@ def peon(): ficha('peon')
 def alfil(): ficha('alfil')
 def torre(): ficha('torre')
 def caballo(): ficha('caballo')
-PJ = {k: globals()[k] for k in 'lanzabalones trofeo aro valvula geoda nido obelisco tronco deposito dadog peon alfil torre caballo'.split()}
+def arofuego():   # Barwinn: aro de fuego de circo
+    ro, bl, o, f1, f2 = mate('#d8283a'), mate('#fbf7f0'), oro(), M('#ff7a1a', .3, 1.8, 0), M('#ffd23a', .3, 2.2, 0); J.update({'chest': (0, 0, .5)})
+    with H('root'): cyl((0, 0, 0), (0, 0, .20), .48, ro, .44, 32); toro((0, 0, .20), .44, .035, o); [ball(C(a) * .46, S(a) * .46, .10, .045, bl) for a in [k * .5236 for k in range(12)]]; cyl((0, 0, .2), (0, 0, .42), .07, o)
+    with H('chest'):
+        toro((0, 0, .92), .46, .055, ro, rot=(90, 0, 0)); [cyl((C(a) * .46, -.005, .92 + S(a) * .46), (C(a + .26) * .46, -.005, .92 + S(a + .26) * .46), .062, bl) for a in [k * 1.0472 for k in range(6)]]
+        for k in range(18):
+            a = k * .349; l = .17 + .06 * ((k * 7) % 3); x, z = C(a) * .50, .92 + S(a) * .50; cyl((x, 0, z), (x + C(a) * l * .5, 0, z + S(a) * l * .5 + l * .5), .075, f1, .004, 10); cyl((x, -.03, z), (x + C(a) * l * .25, -.03, z + S(a) * l * .25 + l * .3), .045, f2, .004, 8)
+def horno():   # Willson: horno de leña del que salen galletas que le curan
+    la, l2, ne, fu, f2, ga, ch, pi = mate('#c8643a'), mate('#a84a2a'), mate('#2a1a18'), M('#ff7a1a', .3, 1.8, 0), M('#ffd23a', .3, 2.2, 0), mate('#c98a4a'), mate('#5a2f1a'), mate('#8a7a74'); J.update({'chest': (0, 0, .7)})
+    with H('root'): box(0, 0, .15, .98, .84, .30, pi, bev=.06); ball(0, .02, .44, .47, la, (1, .88, 1.0), 4)
+    with H('chest'):
+        cyl((0, -.30, .46), (0, -.445, .46), .285, l2, .285, 28); cyl((0, -.36, .46), (0, -.455, .46), .215, ne, .215, 28)
+        [cyl((x, -.46, .30), (x * .8, -.465, .30 + l), .06, fu, .005, 10) for x, l in ((-.11, .19), (0, .28), (.11, .20))]; [cyl((x, -.475, .30), (x, -.48, .30 + l), .035, f2, .004, 8) for x, l in ((-.06, .11), (.05, .14))]
+        cyl((.16, .14, .80), (.16, .14, 1.24), .10, l2, .10, 20); toro((.16, .14, 1.24), .10, .035, la); [ball(C(a) * .40, -S(a) * .30 - .06, .80 - .22 * abs(C(a)), .052, l2) for a in (.5, 1.1, 2.0, 2.6)]
+        cyl((-.14, -.10, .93), (-.14, -.13, 1.0), .19, ga, .19, 24); [ball(-.14 + x, -.13 + y, 1.0, .03, ch) for x, y in ((-.08, .02), (.05, .07), (.07, -.05), (-.03, -.08))]
+def barrilb():   # Peipo: barril lleno de bombas de postre
+    w, w2, me, ne, o, f, ro = mate('#a5673a'), mate('#8a5230'), M('#5a6888', .4, 0, .12, 3, .3), mate('#24222e'), oro(), M('#ffb02a', .3, 2.4, 0), mate('#ff7fb0'); J.update({'chest': (0, 0, .5)})
+    with H('root'):
+        for k in range(14): a = k * .4488; [cyl((C(a) * r0, S(a) * r0, z0), (C(a) * r1, S(a) * r1, z1), .105, w if k % 2 else w2, .105, 10) for r0, z0, r1, z1 in ((.33, .03, .41, .36), (.41, .36, .34, .70))]
+        cyl((0, 0, .03), (0, 0, .60), .34, w2, .34, 28); toro((0, 0, .16), .465, .045, me); toro((0, 0, .56), .465, .045, me)
+    with H('chest'):
+        for x, y, z, r in ((-.15, -.10, .78, .19), (.17, -.08, .76, .17), (.02, .14, .84, .20)): ball(x, y, z, r, ne); cyl((x, y, z + r * .85), (x, y, z + r * 1.2), .055, o); cyl((x, y, z + r * 1.2), (x + .05, y, z + r * 1.6), .016, mate('#e8ddc0')); ball(x + .055, y, z + r * 1.68, .045, f)
+        ball(-.15, -.235, .88, .055, ro); ball(.17, -.20, .85, .05, ro)
+def canonj():   # Jess: cañón de barco pirata
+    w, w2, ne, n2, o, f = mate('#8a5230'), mate('#6e3f24'), M('#343848', .35, 0, .15, 3, .35), mate('#15141c'), oro(), M('#ffb02a', .3, 2.4, 0); J.update({'chest': (0, .05, .45)})
+    with H('root'):
+        dos(lambda s: (box(s * .25, .05, .24, .10, .84, .24, w, bev=.03), box(s * .25, .24, .42, .10, .42, .18, w, bev=.03), [(cyl((s * .30, y, .13), (s * .40, y, .13), .13, w2, .13, 22), cyl((s * .40, y, .13), (s * .425, y, .13), .045, o)) for y in (-.24, .32)])); box(0, .05, .20, .46, .60, .10, w2, bev=.02)
+    with H('chest'):
+        cyl((0, .36, .50), (0, -.52, .66), .235, ne, .175, 30); ball(0, .38, .495, .235, ne); ball(0, .62, .455, .07, ne); toro((0, -.51, .658), .175, .05, ne, rot=(80, 0, 0)); cyl((0, -.50, .656), (0, -.565, .668), .125, n2, .125, 24)
+        [toro((0, y, z), r, .028, o, rot=(80, 0, 0)) for y, z, r in ((.26, .518, .232), (-.02, .57, .215), (-.32, .624, .197))]; cyl((0, .33, .70), (.02, .35, .84), .018, mate('#e8ddc0')); ball(.02, .35, .86, .045, f); dos(lambda s: cyl((s * .2, .06, .53), (s * .33, .06, .53), .05, o))
+def estand():   # Artur: estandarte del reino, con la flor de lis de su escudo
+    w, az, a2, o = mate('#7a4a2a'), mate('#2a5fd8'), mate('#1c449e'), oro(); J.update({'chest': (0, 0, .9)})
+    with H('root'): cyl((0, .04, 0), (0, .04, .14), .36, mate('#8d8f9e'), .30, 28); toro((0, .04, .14), .29, .03, o); cyl((0, .04, .1), (0, .04, 1.62), .045, w); ball(0, .04, 1.68, .085, o); cyl((0, .04, 1.72), (0, .04, 1.90), .055, o, .005, 12)
+    with H('chest'):
+        cyl((-.42, -.02, 1.52), (.42, -.02, 1.52), .035, w); dos(lambda s: ball(s * .44, -.02, 1.52, .055, o))
+        placa([(-.36, 0), (.36, 0), (.36, -.72), (0, -.98), (-.36, -.72)][::-1], .05, o, (0, -.03, 1.50), (0, 0, 0), .01); placa([(-.31, -.03), (.31, -.03), (.31, -.69), (0, -.92), (-.31, -.69)][::-1], .05, az, (0, -.055, 1.50), (0, 0, 0), .01)
+        placa([(0, .24), (.075, .10), (.045, -.04), (.045, -.20), (0, -.26), (-.045, -.20), (-.045, -.04), (-.075, .10)][::-1], .05, o, (0, -.09, 1.09), (0, 0, 0), .012); dos(lambda s: placa([(s * .05, -.05), (s * .10, .06), (s * .19, .10), (s * .23, .02), (s * .18, -.05), (s * .17, .02), (s * .12, -.02), (s * .08, -.12)][::-s], .05, o, (0, -.09, 1.09), (0, 0, 0), .010)); box(0, -.105, 1.02, .24, .05, .05, o, bev=.01)
+PJ = {k: globals()[k] for k in 'arofuego horno barrilb canonj estand lanzabalones trofeo aro valvula geoda nido obelisco tronco deposito dadog peon alfil torre caballo'.split()}
 def tor2(a, sac=0):   # reposo: gira/late; ataque: sacudida
     idle = [(0, P()), (.9, P(chest=[(Y, a)])), (1.8, P(chest=[(Y, -a)])), (2.4, P())]; at = [(0, P()), (.1, P(.02, 0, chest=[(X, -10)])), (.2, P(chest=[(X, 8)])), (.45, P())]; return {'idle': idle, 'walk': idle, 'cheer': idle, 'attack': at}
 def anda():

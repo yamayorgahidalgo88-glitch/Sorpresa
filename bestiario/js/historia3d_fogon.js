@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { piezas, R, clamp } from './historia3d.js';
 import { arranca, luz, fondoCss, polvo } from './historia3d_nieves.js';
-const PI = Math.PI, pick = a => a[Math.random() * a.length | 0], ri = n => Math.random() * n | 0, LIL = "'Lilita One',system-ui", IMG = n => `assets/historia/${n}.webp`;
+const PI = Math.PI, pick = a => a[Math.random() * a.length | 0], ri = n => Math.random() * n | 0, LIL = "'Lilita One',system-ui", IMG = n => `assets/historia/${n}.webp?27`;
 const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const VC = (c = 0xffffff, o = {}) => new THREE.MeshLambertMaterial({ vertexColors: true, color: c, side: THREE.DoubleSide, ...o }), GENTE = ['clienta', 'cliente', 'amigo', 'capataz', 'critica', 'g_ciber', 'g_bruja', 'g_reina', 'g_pirata', 'g_tenis', 'g_animadora', 'g_monos'];
 const vidasT = (n, m) => `${'❤️'.repeat(Math.max(0, n))}${'🖤'.repeat(m - Math.max(0, n))}`;

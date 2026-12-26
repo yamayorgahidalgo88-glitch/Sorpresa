@@ -116,7 +116,9 @@ const OPS = {
       for (const k of ['friends', 'requests', 'sent']) { const keep = []; for (const n of u[k] || []) { if (await readUser(n)) keep.push(n); else ch = true; } u[k] = keep; }
       if (ch) await store.write(pathOf(u.name), u);
     } catch (e) { console.error('limpieza', e); }
-    try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); } return { ok: true, me: meOf(u) };
+    try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); }
+    let clubReq = 0; if (u.club) try { const c = await store.read(clubPath(u.club)); if (c && manda(c, u.name)) clubReq = (c.reqs || []).length; } catch (e) { }   // gente que pide entrar (solo para quien puede aceptarla)
+    return { ok: true, me: { ...meOf(u), clubReq } };
   },
   async save({ name, token, profile }) { const u = await auth(name, token); u.profile = cleanProfile(profile); await store.write(pathOf(u.name), u); return { ok: true }; },
   async find({ name, token, to }) { const yo = await auth(name, token), u = await resolve(to); return { ok: true, user: pub(u, yo) }; },
