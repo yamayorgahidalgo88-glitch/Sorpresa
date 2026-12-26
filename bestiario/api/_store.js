@@ -3,7 +3,8 @@
 //  2) Vercel Blob si hay BLOB_READ_WRITE_TOKEN
 //  3) carpeta local (pruebas)
 // Operaciones: read, create (falla si existe), write, swap (solo si la versión v no ha cambiado), ver, remove, list(prefijo).
-const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, ''), SB_KEY = process.env.SUPABASE_KEY || '';
+const E = process.env, NUEVA = E.SUPABASE_URL_NUEVA && E.SUPABASE_KEY_NUEVA;   // en Vercel manda la base nueva (26-12-2026); en Cloudflare SUPABASE_URL ya es la nueva
+const SB_URL = ((NUEVA ? E.SUPABASE_URL_NUEVA : E.SUPABASE_URL) || '').replace(/\/+$/, ''), SB_KEY = (NUEVA ? E.SUPABASE_KEY_NUEVA : E.SUPABASE_KEY) || '';
 
 module.exports = SB_URL && SB_KEY ? (() => {
   const H = (extra = {}) => ({ apikey: SB_KEY, ...(SB_KEY.startsWith('eyJ') ? { Authorization: 'Bearer ' + SB_KEY } : {}), 'Content-Type': 'application/json', ...extra });

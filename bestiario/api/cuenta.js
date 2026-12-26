@@ -471,7 +471,7 @@ async function sendMail(to, subject, html) {   // Resend o Brevo, el que tenga c
 
 const GUERRA = require('./_guerra')({ Err, keyOf, cleanShield, DEV_CLUB, myClub, auth, guardaClub: c => store.write(clubPath(c.name), c) }), { victorias } = GUERRA; delete GUERRA.victorias; Object.assign(OPS, GUERRA);   // guerra de clanes
 
-const PAUSA = true;   // mudanza de la base de datos
+const PAUSA = false;   // true: cierra las cuentas unos minutos (mudanzas de la base de datos)
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.statusCode = 405; return res.end(JSON.stringify({ ok: false, msg: 'Usa POST' })); }
