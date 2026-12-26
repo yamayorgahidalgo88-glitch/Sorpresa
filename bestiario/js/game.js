@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226i';
-import { DIA } from './diamante.js?v=20261226i';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226i';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226i';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226j';
+import { DIA } from './diamante.js?v=20261226j';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226j';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226j';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -737,7 +737,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   u.rig = createCharacter(type, tex); u.rig.inGame = true; B3.scene.add(u.rig.root); heroLoad(u);
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
   { const k = unitSkin(u); if (k && (k.cristal || k.choco || k.guitarra || k.musica)) for (const n of k.cristal ? ['fx_cristal_morado'] : k.choco ? ['fx_choco_charco', 'fx_choco_gota'] : ['fx_nota']) createFx(n); if (k && k.choco) createProp('choco_onza', 1); if (k && k.guitarra) createProp('mauna_guitarra', 1); if (k && k.musica) createProp('kairo_altavoz', 1); }
-  if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : type === 'duno' ? ['sk_duno_bola', 'cav_llama', 'cav_hoguera'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
+  if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : type === 'duno' ? ['sk_duno_bola', 'cav_llama', 'cav_hoguera'] : type === 'sise' ? ['cav_serpiente', 'cav_pluma_blanca', 'cav_pluma_negra'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
   if (type === 'rix') { createProp('rix_colmillo', 1); if (String(tex).includes('faraon')) { createProp('rix_piramide', 1); createProp('rix_ankh', 1); } }   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
   u.lbl = makeLabel(u); units.push(u); stats(u);
@@ -934,7 +934,7 @@ const LLAVES = {
   lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
-  cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
+  cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
 };
 const SKIN_PRONTO = {};   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
@@ -950,6 +950,7 @@ const SKINS = {
   tanko: [{ id: 'cueva', name: 'Mory Cavernícola', tex: 'glb:sk_mory_cueva', cueva: true, fxc: '#c9a184', pose: 'assets/skins/mory_cueva_pose.webp', dulce: true }],
   willson: [{ id: 'neolitico', name: 'Willson, mayordomo del Neolítico', tex: 'glb:sk_willson_neolitico', cueva: true, fxc: '#c9a184', pose: 'assets/skins/willson_neolitico_pose.webp', dulce: true }],
   duno: [{ id: 'fuego', name: 'Duno, inventor del fuego', tex: 'glb:sk_duno_fuego', cueva: true, fxc: '#ff7a1e', pose: 'assets/skins/duno_fuego_pose.webp', dulce: true }],
+  sise: [{ id: 'chaman', name: 'Sise, chamán del Paleolítico', tex: 'glb:sk_sise_chaman', cueva: true, fxc: '#c9a184', pose: 'assets/skins/sise_chaman_pose.webp', dulce: true }],
   // skins del Olimpo: modelo propio y sus criaturas (de momento solo en cuentas de desarrollo)
   // superhéroes: comic: '<quién>' → efectos de cómic hechos en Blender (tools/blender/heroes_vfx.py): tajo, golpe, onomatopeya, nube, torbellino y onda
   paira: [{ id: 'heroe', name: 'Paira Superhéroe', tex: 'glb:sk_paira_heroe', comic: 'paira', fxc: '#8a3cff', pose: 'assets/skins/paira_heroe_pose.webp', dulce: true }],
@@ -6959,7 +6960,9 @@ function siseDir(u, t) {   // dirección recta (fila o columna) hacia el objetiv
   return { f, l: [Math.abs(f[1]), Math.abs(f[0])] };
 }
 // proyectil que recorre una lista de puntos (coordenadas de casilla) y toca lo que encuentra
+const SISE_CAV = { sise_serpiente: ['cav_serpiente', '#e8d2b4', 1.12], sise_pluma_blanca: ['cav_pluma_blanca', '#f4e4cf', 1.25], sise_pluma_negra: ['cav_pluma_negra', '#b8243c', 1.25] };   // chamán del Paleolítico: serpiente fósil y dardos de sílex y obsidiana (cueva_fx.py)
 function siseShot(u, o) {
+  const cav = esCueva(u) ? SISE_CAV[o.file] : null; if (cav) { const foe = o.foe; o = { ...o, file: cav[0], trail: cav[1], size: o.size * cav[2], foe(v) { foe(v); lascas(v.gx, v.gy, .45, 6); } }; }   // solo dibujo
   const pts = o.pts.map(q => ({ x: q[0], y: q[1] })), seg = [];
   let tot = 0; for (let i = 1; i < pts.length; i++) { const L = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); seg.push(L); tot += L; }
   const mesh = createProp(o.file, o.size); B3.scene.add(mesh);
@@ -7030,7 +7033,7 @@ function siseMolt(u) {
   const need = u.level >= 2 ? Math.max(u.maxHp * .1, u.maxHp * .5 - u.hp) : u.maxHp * .1;
   u.moltRate = need / 1.5; u.moltAcc = 0;
   floatText(u, '¡Muda de piel!', 'sup'); sfx.super && sfx.super();
-  burstAt(u.gx, u.gy, .6, '#c8ccd6', 16, { glow: true, spd: 1.4, up: 1.8 });
+  const cav = esCueva(u); burstAt(u.gx, u.gy, .6, cav ? '#d98a4a' : '#c8ccd6', 16, { glow: !cav, spd: 1.4, up: 1.8 });   // el chamán deja una pintura rupestre de ocre
   for (const v of units) if (v.alive && v.team !== u.team) { if (v.lock === u) v.lock = null; if (v.faceT === u) v.faceT = null; }
   // la copia gris se queda donde estaba y Sise retrocede hacia su lado del campo
   const gx0 = u.gx, gy0 = u.gy, face0 = u.face, dir = u.team === 'p' ? 1 : -1;
@@ -7042,8 +7045,8 @@ function siseMolt(u) {
   const ghost = createCharacter('sise', u.tex), gm = [];
   const grayOut = () => ghost.root.traverse(o => { if (o.isMesh && o.material && !o.userData.gray) {   // el modelo se carga después de crearlo: se pasa a gris en cuanto aparece
     o.userData.gray = 1; const m = o.material = o.material.clone(); m.transparent = true; m.depthWrite = false;
-    m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = vec3(dot(diffuseColor.rgb, vec3(.299, .587, .114)) * .85 + .1) * vec3(.82, .86, .95);'); };
-    m.customProgramCacheKey = () => 'sise-gris'; gm.push(m);
+    m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n ' + (cav ? 'float oc = dot(diffuseColor.rgb, vec3(.299, .587, .114)); diffuseColor.rgb = mix(vec3(.26, .05, .02), vec3(.95, .42, .14), smoothstep(.01, .4, oc));' : 'diffuseColor.rgb = vec3(dot(diffuseColor.rgb, vec3(.299, .587, .114)) * .85 + .1) * vec3(.82, .86, .95);')); };
+    m.customProgramCacheKey = () => cav ? 'sise-ocre' : 'sise-gris'; gm.push(m);
   } });
   ghost.root.userData.dispose = () => gm.forEach(m => m.dispose());
   ghost.root.position.set(gx0 - 2.5, 0, 4 - gy0); ghost.root.rotation.y = face0 * Math.PI / 180; ghost.root.scale.setScalar(LVL_SCALE[u.level] || 1);

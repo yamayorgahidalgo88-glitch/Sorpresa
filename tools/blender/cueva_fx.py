@@ -47,7 +47,7 @@ def hueso(L, r, M=Matrix(), col=HUESO):   # a lo largo de X
 def cuerda(R0, g, col, M=Matrix(), n=0):   # aro de cuerda (eje Y)
     n = 2 * round(TAU * R0 / g / 2.7)
     for i in range(n): a = i / n * TAU; bola(np.array(col) * (.88 if i % 2 else 1.06), (g * .95, g * 1.15, g * .95), M @ Matrix.Translation((R0 * math.cos(a), 0, R0 * math.sin(a))) @ Matrix.Rotation(-a, 4, 'Y') @ Matrix.Rotation(.6, 4, 'X'), 1)
-q = sys.argv[2:] or ['roca', 'hielo', 'plato', 'cafe', 'carne', 'llave', 'llama', 'hoguera']
+q = sys.argv[2:] or ['roca', 'hielo', 'plato', 'cafe', 'carne', 'llave', 'llama', 'hoguera', 'sise']
 if 'roca' in q: limpia(); roca(PIEDRA, (.5, .46, .5), 24, semilla=4); exporta('models/cav_roca.glb', False)
 if 'hielo' in q:   # bloque de hielo prehistórico con una raspa de pescado dentro (pintada justo sobre las caras)
     limpia(); B = .43; bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2 * B); bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.085, segments=1, affect='EDGES'); bm.normal_update()
@@ -106,3 +106,33 @@ if 'hoguera' in q:   # ancho 1: queda dentro de una casilla
         a = i / 5 * TAU + .3; M = Matrix.Rotation(a, 4, 'Y'); tubo([(.36, .07, 0), (.25, .1, .01), (.13, .12, 0)], [.05, .052, .046], CUERO, 8, M); bola((1, .45, .1), (.03, .044, .044), M @ T(.12, .12, 0), 1); bola((.8, .56, .34), (.012, .042, .042), M @ T(.365, .07, 0), 1)
     for i in range(9): a = i * 2.4; roca((1, .42, .1) if i % 2 else (.36, .14, .1), (.06, .03, .055), 12, T((.05 + .022 * i) * math.cos(a), .03, (.05 + .022 * i) * math.sin(a)), semilla=70 + i)
     exporta('models/cav_hoguera.glb', False)
+# Sise, chamán del Paleolítico: serpiente fósil (vértebras, costillas y calavera con ojos morados) y dardos de pluma con punta de sílex o de obsidiana. Largo 1, cabeza en +Z.
+if 'sise' in q:
+    HOSC, MOR, GRANA, CIR = (.42, .3, .3), (.62, .2, 1), (.72, .13, .24), (.3, .1, .2)
+    limpia(); C = lambda t: Vector((.085 * math.sin(t * 9), 0, -.5 + .68 * t))   # la columna ondula; t = 0 cola, 1 cuello
+    N = 12; tubo([C(i / 24) for i in range(25)], [.012 + .02 * min(1, i / 12) for i in range(25)], HOSC, 7)
+    for i in range(N):
+        t = (i + .5) / N; r = .026 + .034 * min(1, t * 1.7); d = (C(t + .02) - C(t - .02)).normalized(); M = Matrix.Translation(C(t)) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        bola(HUESO if i % 2 else HUESO2, (r * 1.15, r, r * .82), M, 2); tubo([(0, r * .6, 0), (0, r * 1.5, -r * .3), (0, r * 2, -r)], [r * .42, r * .3, .003], HUESO, 7, M)
+        if i > 1:
+            for s in (-1, 1): tubo([(s * r * .8, 0, 0), (s * r * 2.1, -r * .1, -r * .3), (s * r * 2.7, -r * .9, -r * 1.1)], [r * .4, r * .32, .003], HUESO2, 7, M)
+    K = T(C(1).x * .5, .01, .3)   # calavera
+    bola(HUESO, (.115, .07, .13), K, 3); bola(HUESO, (.075, .048, .12), K @ T(0, -.012, .1), 3); bola(HUESO2, (.07, .024, .13), K @ T(0, -.075, .06) @ Matrix.Rotation(.3, 4, 'X'), 2)
+    for s in (-1, 1):
+        bola((.2, .1, .22), (.04, .036, .045), K @ T(s * .072, .03, .035), 2); bola(MOR, (.026, .024, .028), K @ T(s * .088, .045, .048), 2, 0)
+        tubo([(s * .045, -.03, .17), (s * .048, -.075, .185), (s * .042, -.12, .165)], [.018, .014, .002], (1, .97, .9), 7, K); bola(HOSC, (.01, .01, .014), K @ T(s * .022, .02, .205), 1)
+    exporta('models/cav_serpiente.glb', False)
+    def dardo(pl, pl2, raq, punta, fil, sal):
+        limpia(); A = Matrix.Rotation(math.pi / 2, 4, 'X')   # la silueta (XY) queda tumbada: +Y pasa a +Z
+        L = [(0, -.5), (.075, -.4), (.05, -.385), (.12, -.27), (.095, -.25), (.14, -.12), (.12, -.1), (.135, .02), (.1, .1), (.03, .17)]
+        forma(L + [(-x, y) for x, y in L[:0:-1]], pl, .04, .012, A); forma([(x * .62, y * .9 - .01) for x, y in L] + [(-x * .62, y * .9 - .01) for x, y in L[:0:-1]], pl2, .062, .012, A)
+        tubo([(0, 0, -.46), (0, 0, 0), (0, 0, .3)], [.008, .02, .026], raq, 8)
+        for z in (.14, .17, .2): cuerda(.032, .02, CUERO, T(0, 0, z) @ Matrix.Rotation(math.pi / 2, 4, 'X'))
+        bm = bmesh.new(); P = [(0, .5), (.052, .39), (.085, .28), (.045, .2), (-.045, .2), (-.085, .28), (-.052, .39)]   # punta tallada: silueta con cresta y lascas
+        a, b = bm.verts.new((0, .05, .3)), bm.verts.new((0, -.05, .3)); V = [bm.verts.new((x, 0, z)) for x, z in P]
+        for i in range(7): bm.faces.new((V[i], V[(i + 1) % 7], a)); bm.faces.new((V[(i + 1) % 7], V[i], b))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        for i, f in enumerate(bm.faces): b2 = bmesh.new(); b2.faces.new([b2.verts.new(v.co) for v in f.verts]); me = bpy.data.meshes.new('p'); b2.to_mesh(me); b2.free(); pon(me, fil if i % 3 == 0 else punta)
+        exporta(sal, False)
+    dardo((.98, .88, .8), (.93, .74, .7), HUESO2, (.62, .56, .62), (.86, .8, .84), 'models/cav_pluma_blanca.glb')
+    dardo(GRANA, CIR, HOSC, (.16, .1, .24), (.5, .32, .78), 'models/cav_pluma_negra.glb')

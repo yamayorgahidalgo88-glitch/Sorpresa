@@ -1071,7 +1071,7 @@ function skinTexture(url, like) {
 }
 // TALLA de las skins: [alto, ancho] para que abulten como el personaje original (los modelos vienen a la misma altura total, contando cuernos, sombreros o espadas). Se mira con tools/comparar_skins.js
 const TALLA = {
-  sk_cromwan_trueno: [.76, 1], sk_paira_heroe: [.92, 1.08], sk_umbra_caballero: [1.08, 1.25], sk_mory_cueva: [1, .87], sk_duno_fuego: [1.06, .94], sk_eiv_musica: [.92, .92], sk_treason_jeque: [.94, .9], sk_barwinn_herculeo: [.95, 1],
+  sk_cromwan_trueno: [.76, 1], sk_paira_heroe: [.92, 1.08], sk_umbra_caballero: [1.08, 1.25], sk_mory_cueva: [1, .87], sk_duno_fuego: [1.06, .94], sk_sise_chaman: [1, .93], sk_eiv_musica: [.92, .92], sk_treason_jeque: [.94, .9], sk_barwinn_herculeo: [.95, 1],
   sk_jaspe: [.98, .88], sk_rix_faraon: [1, 1.18], sk_bushi_heroe: [1.03, 1.14], sk_coggy_lunar: [1, 1.1], sk_kairo_musica: [1, 1.1], sk_pomona: [1, 1.12], sk_nelu: [1, 1.12], sk_rogue_lava: [1, 1.1], sk_orion_lava: [1, 1.1], sk_batisko: [1, 1.1],
 };
 function createSkinned(type, skinTex = null, extra = {}) {
