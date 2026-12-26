@@ -341,7 +341,7 @@
       fight: { deck: ['ayew'], name: 'Los chicos del barrio', puz: [
           { n: 2, seed: 6640, foes: [['matonJefe',3,5],['maton',4,7],['maton',4,4],['maton',3,7],['maton',0,7]] },
           { n: 3, seed: 6034, foes: [['matonJefe',3,5],['maton',2,4],['maton',4,6],['maton',1,7],['maton',3,7],['maton',0,5],['maton',2,5],['maton',1,5],['maton',3,4]] },
-          { n: 2, seed: 6853, foes: [['matonJefe',3,5],['maton',1,7],['maton',3,4],['maton',0,7],['maton',3,7],['maton',1,6]] }] },
+          { n: 2, seed: 5497, foes: [['matonJefe',2,4],['maton',4,4],['maton',0,7],['maton',4,5],['maton',1,7]] }] },
       post: [['nino', 'Tch… has tenido suerte. Pero en el fútbol sigues siendo malísimo.', 'Tch… you got lucky. But at football you\'re still terrible.'],
         ['ayew', '¡Has dicho que si ganaba me dejabais jugar!', 'You said if I won you\'d let me play!'],
         ['nino', '¿Eso dije? Pues ya no me acuerdo. Lárgate, patapalo.', 'Did I? I don\'t remember. Get lost, peg leg.'],
