@@ -1,5 +1,5 @@
 # Cerebro — Índice (leer primero)
-Última actualización: 2026-12-25
+Última actualización: 2026-12-26
 
 ## Archivos
 - `TRASPASO.md` — ESTADO ACTUAL y cómo trabajar (se carga solo al iniciar)
@@ -23,6 +23,7 @@
 - `proyectos/reinicio.md` — reinicio total de cuentas: PREPARADO, se hace solo cuando el usuario lo diga (`tools/reinicio.sh`)
 - `../tools/limpiar_figuras.py` — limpia la pintura de los personajes de la historia (ver modo_historia.md)
 - `proyectos/historia_descanso.md` — historia de Los Sin Descanso (HECHA, v 20261224u): guion del usuario, niveles y archivos
+- `proyectos/historia_circo.md` — historia de El Gran Circo (HECHA): niveles, archivos y herramientas
 - `proyectos/historia_fogon.md` — encargo HECHO: historia de La Brigada del Fogón y más minijuegos en las otras historias
 - `proyectos/carl_y_juegos.md` — Carl, historia de Los Reyes del Casino y jefes con mecánica (HECHO; nombres aprobados por el usuario)
 - `proyectos/modo_historia.md` — modo historia: 4 tríos en juego (Último Minuto, Profundidades, Nieves y Casino), cómo se añade otro, ideas de minijuegos
