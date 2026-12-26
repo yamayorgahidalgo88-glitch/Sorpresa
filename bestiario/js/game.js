@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226c';
-import { DIA } from './diamante.js?v=20261226c';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226d';
+import { DIA } from './diamante.js?v=20261226d';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226d';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3993,7 +3993,7 @@ function openMissions() {
 const shieldHtml = (sh, px = 48) => shieldSvg(sh, px);
 /* ---------- APARTADO SOCIAL: plaza (con la fuente) → amigos o clan. El dibujo en movimiento y los personajes que pasean están en js/plaza.js ---------- */
 const SOC = { v: '', t: 0 };
-const masUsados = () => { const L = TYPES.filter(owns).sort((a, b) => (PROG.plays[b] || 0) - (PROG.plays[a] || 0)), j = L.filter(t => PROG.plays[t]); return (j.length >= 3 ? j : L).slice(0, 10); };   // los 10 que más usas (si has jugado con menos, los que haya)
+const paseantes = () => { const D = PROG.decks[PROG.deck] || [], f = autoFav(), L = [...new Set(D)].filter(t => CHARS[t]).slice(0, 6); if (f && !L.includes(f)) L.push(f); return L.length ? L : TYPES.filter(owns).slice(0, 6); };   // los 6 de tu mazo y, si no está en él, tu favorito (7 como mucho)
 const socPon = (sitio, gente) => { const F = () => { if (G.screen !== 'friends' || SOC.v !== sitio) return; const A = window.__plaza.monta($('#socV'), sitio, gente); A.talla = socSitios; if (A.w) socSitios(A); }; if (window.__plaza) F(); else addEventListener('plaza-lista', F, { once: true }); };
 function socSitios(A) { $('#socV').querySelectorAll('[data-b]').forEach(b => { const [x0, y0, x1, y1] = b.dataset.b.split(',').map(Number); b.style.cssText = `left:${(x0 - A.ox) * A.esc}px;top:${(y0 - A.oy) * A.esc}px;width:${(x1 - x0) * A.esc}px;height:${(y1 - y0) * A.esc}px;font-size:${A.esc * 34}px`; }); }
 function socFin() { if (!SOC.v) return; if (window.__guerra && window.__guerra.cierra) window.__guerra.cierra(); SOC.v = ''; clearInterval(SOC.t); if (window.__plaza) window.__plaza.quita(); $('#clPanel').classList.add('hide'); }
@@ -4003,7 +4003,7 @@ function socVe(v) {
   if (v === 'plaza') {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
-    socPon('plaza', masUsados().map(t => ({ t, tex: activeSkinTex(t) })));
+    socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
     V.innerHTML = `<button data-b="315,245,550,525" class="soczona" id="socEst" aria-label="Estandarte del clan"><span id="socEsc"></span></button><button data-b="640,405,908,670" class="soczona" id="socTab" aria-label="Tablón del clan"><i class="socp o">Miembros</i></button><button data-b="440,690,900,1010" class="soczona" id="socMesa" aria-label="Guerra de clanes"><i class="socp o">Guerra de clanes</i></button>`;
@@ -4164,7 +4164,7 @@ function installHelp() {
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
 const NEWS = { v: 'n9', title: '¡Novedades en GREVOS!', items: [
   ['🎪', 'Historia de El Gran Circo', 'Descubre cómo se conocieron Barwinn, Clomny y Dirk.'],
-  ['⛲', 'La plaza', 'El botón de amigos ahora abre una plaza por la que pasean los personajes que más usas. Desde ahí entras en Amigos y en Clan.'],
+  ['⛲', 'La plaza', 'El botón de amigos ahora abre una plaza por la que pasean los 6 personajes de tu mazo y tu favorito. Desde ahí entras en Amigos y en Clan.'],
   ['🛡️', 'El salón del clan', 'El estandarte (escudo, copas y ajustes), el tablón (miembros y mensajes) y la mesa de guerra. Verás pasear a los favoritos de quien esté conectado.'],
   ['⚔️', 'Guerra de clanes', 'Cada semana, 4 clanes luchan por conquistar un mapa. Tienes 3 intentos al día.'],
   ['💎', 'Maestrías de diamante', 'Ahora también cuentan en el torneo diario.'],
@@ -9032,7 +9032,7 @@ const TUT_EN = {
   "Aquí salen tus <b>amigos</b>: quién está conectado, para invitarlo a jugar o ver su perfil.": "Your <b>friends</b> are here: see who's online, invite them to play or view their profile.",
   "El <b>estandarte</b>: aquí creas un clan o te unes a uno. Después verás su escudo, sus copas y sus ajustes.": "The <b>banner</b>: create a clan or join one here. Then you'll see its shield, trophies and settings.",
   "El <b>tablón</b>: los miembros del clan y los mensajes.": "The <b>board</b>: clan members and messages.",
-  "Esta es la <b>plaza</b>. Por aquí pasean los personajes que más usas.": "This is the <b>plaza</b>. The characters you use most stroll around here.",
+  "Esta es la <b>plaza</b>. Por aquí pasean los personajes de tu mazo y tu favorito.": "This is the <b>plaza</b>. The characters in your deck and your favorite stroll around here.",
   "Vuelve a la plaza.": "Go back to the plaza.",
   "Y la <b>mesa</b>: la <b>guerra de clanes</b>. Cada semana, 4 clanes luchan por un mapa. Tienes 3 intentos al día.": "And the <b>table</b>: the <b>clan war</b>. Every week, 4 clans fight over a map. You have 3 attempts a day.",
   "Y por último, el <b>apartado social</b>. Tócalo.": "And lastly, the <b>social area</b>. Tap it.",
@@ -9205,7 +9205,7 @@ const TUT_D = () => [
   { sel: '#shopLab', text: 'Las llaves salen en los <b>sobres</b> y en el <b>pase</b>, y a veces de regalo.' },
   { sel: '#nav [data-tab=settings]', text: 'En <b>Ajustes</b> cambias el sonido, el idioma y los avisos.' },
   { sel: '#nav [data-tab=friends]', click: true, text: 'Y por último, el <b>apartado social</b>. Tócalo.' },
-  { sel: '#socV', delay: 900, text: 'Esta es la <b>plaza</b>. Por aquí pasean los personajes que más usas.' },
+  { sel: '#socV', delay: 900, text: 'Esta es la <b>plaza</b>. Por aquí pasean los personajes de tu mazo y tu favorito.' },
   { sel: '#socAmi', click: true, text: 'Toca <b>Amigos</b>.' },
   { sel: '.frpan', text: 'Aquí salen tus <b>amigos</b>: quién está conectado, para invitarlo a jugar o ver su perfil.' },
   { sel: '#frAddBtn', text: 'Aquí añades a un amigo con su <b>código</b>. El tuyo también sale ahí.' },

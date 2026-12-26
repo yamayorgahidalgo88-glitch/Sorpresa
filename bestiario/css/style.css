@@ -1570,8 +1570,8 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 #socV{position:absolute;inset:0;background:center/cover no-repeat;overflow:hidden}
 .plz3d,.plznom{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.plznom{overflow:hidden;z-index:2}
 .plzn{position:absolute;left:0;top:0;font-size:14px;color:#fff;white-space:nowrap;text-shadow:0 0 3px #1c1740,0 2px 0 #1c1740,1px 1px 0 #1c1740,-1px 1px 0 #1c1740;will-change:transform}
-.plzb{position:absolute;left:0;top:0;display:flex;gap:3px;padding:5px 8px;border-radius:12px;background:#fff;box-shadow:0 2px 0 rgba(28,23,64,.5);opacity:0;transition:opacity .2s;z-index:9999}.plzb.on{opacity:1}
-.plzb u{width:5px;height:5px;border-radius:50%;background:#4a4080;animation:plzb .9s infinite}.plzb u:nth-child(2){animation-delay:.15s}.plzb u:nth-child(3){animation-delay:.3s}@keyframes plzb{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
+.plzt{position:absolute;left:0;top:0;width:max-content;max-width:min(190px,56vw);box-sizing:border-box;padding:7px 11px 8px;border-radius:14px;background:#fff;border:2.5px solid #1c1740;box-shadow:0 3px 0 rgba(28,23,64,.45);color:#2a1f55;font-size:14px;line-height:1.18;text-align:center;opacity:0;z-index:9999;will-change:transform;-webkit-text-stroke:0;text-shadow:none}.plzt.on{opacity:1}
+.plzt span{display:block;text-wrap:balance}.plzt i{position:absolute;bottom:-8px;width:12px;height:12px;margin-left:-6px;background:#fff;border:solid #1c1740;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .soczona{position:absolute;z-index:3;background:none;border:0;padding:0;color:#fff;font-family:inherit;display:grid;place-items:center;cursor:pointer}.soczona:active{transform:scale(.97)}
 .soczona.cart{animation:socl 2.6s ease-in-out infinite}.soczona.cart.gira{animation-delay:1.3s}@keyframes socl{0%,70%,100%{filter:none}82%{filter:brightness(1.35) drop-shadow(0 0 8px #ffe27a)}}
 .soczona.gira.en{background:url(../assets/social/amigos_en.webp) center/100% 100%}

@@ -1,0 +1,253 @@
+# Cada personaje: 5 temas (saludo, comida, combate, plaza, tiempo libre). En cada línea: lo que dice para empezar | lo que contesta | cómo remata. {n} = nombre del otro
+@tanko
+¡Atención, {n}! ¿Todo en orden?|Todo en orden. El cañón, brillante. Yo, un poco menos.|Recibido. Sigo de patrulla. Muy despacio.
+{n}, informe de comida: ¿qué has comido hoy?|Sardinas. Y de postre, sardinas más pequeñas.|Anotado. Lo pasaré a la cocina del tanque.
+{n}, ¿cómo llevas el próximo combate?|Bien. Yo disparo de lejos y luego digo que ha sido cerquísima.|Me gusta tu plan. El mío hace más ruido.
+¿Has visto la fuente, {n}? Le falta hielo.|Es bonita, pero con cuatro grados menos sería perfecta.|Tomo nota. De momento, no la bombardeo.
+{n}, ¿qué haces cuando no peleas?|Cubitos. Grandes. Con cañón.|Cada uno tiene sus manías. Yo tengo un tanque.
+=
+Attention, {n}! All in order?|All in order. The cannon is shiny. Me, not so much.|Copy that. Back on patrol. Very slowly.
+{n}, food report: what did you eat today?|Sardines. And for dessert, smaller sardines.|Noted. I'll pass it on to the tank's kitchen.
+{n}, how's the next battle looking?|Good. I shoot from far away, then say it was super close.|I like your plan. Mine is louder.
+Seen the fountain, {n}? It needs ice.|It's pretty, but four degrees colder would be perfect.|Noted. I won't bomb it for now.
+{n}, what do you do when you're not fighting?|Ice cubes. Big ones. With a cannon.|We all have our quirks. Mine is a tank.
+@denton
+¡{n}! ¡Choca esa aleta! ¿Qué tal?|¡Como un tiburón en el agua! Bueno, soy un tiburón fuera del agua.|¡Así me gusta! ¡Con dientes!
+{n}, tengo hambre. ¿Tú qué has comido?|Un bocadillo. Con bandeja. No la había visto.|Suena rico. ¿Queda?
+{n}, ¿cómo vas para el próximo combate?|¡Con ganas de morder! ¡A los malos, eh, a los malos!|¡Pues que se preparen!
+{n}, ¿tú crees que quepo en la fuente?|Me metí ayer. Media aleta. Me echaron.|Un día la llenamos hasta arriba y hacemos olas.
+¿Y tú qué haces en tu tiempo libre, {n}?|Me cepillo los dientes. Son trescientos. Se me va la tarde.|¡Qué planazo! Me apunto.
+=
+{n}! Give me some fin! How's it going?|Like a shark in water! Well, I'm a shark out of water.|That's the spirit! With teeth!
+{n}, I'm hungry. What did you eat?|A sandwich. And the tray. Didn't see it.|Sounds tasty. Any left?
+{n}, ready for the next battle?|Ready to bite! The bad guys, I mean, the bad guys!|They'd better watch out!
+{n}, do you think I'd fit in the fountain?|I got in yesterday. Half a fin. They kicked me out.|One day we'll fill it to the top and make waves.
+What do you do in your free time, {n}?|I brush my teeth. There are three hundred. Takes all afternoon.|What a plan! Count me in.
+@rix
+¡Uga, {n}! ¿Qué tal?|¡Rix bien! Rexy también. Rexy saluda. No acercar mano.|¡Uga! Tú caer bien a Rexy. Eso raro.
+{n}, ¿tú comer hoy?|Hueso. Compartido con Rexy. Rexy no saber compartir.|¡Mmm! Rix guardar receta en piedra.
+{n}, ¿tú preparar pelea grande?|Rix lanzar hueso. Rexy correr. Rival también correr.|¡Bien! ¡Mucho uga!
+{n}, ¿tú ver agua que baila?|Rexy beber media fuente. Ahora fuente medio fuente.|Rix pensar igual. Más o menos.
+{n}, ¿qué hacer cuando no pelea?|Rix pintar pared. Rexy borrar pared. Con cola.|Buen plan. Mañana, Rix y Rexy ir.
+=
+Ooga, {n}! How you?|Rix good! Rexy too. Rexy say hi. Keep hand away.|Ooga! Rexy like you. That strange.
+{n}, you eat today?|Bone. Shared with Rexy. Rexy bad at sharing.|Mmm! Rix save recipe on rock.
+{n}, you ready big fight?|Rix throw bone. Rexy run. Rival run too.|Good! Much ooga!
+{n}, you see dancing water?|Rexy drink half fountain. Now half a fountain.|Rix think same. More or less.
+{n}, what you do when no fight?|Rix paint wall. Rexy erase wall. With tail.|Good plan. Tomorrow Rix and Rexy come.
+@osko
+¡Hola, {n}! ¿Me permites un saludo con cuernos?|Muy bien, gracias. Me falta una costilla, pero ya aparecerá.|¡Cuánto me alegro! Perdona los cuernos, que se enganchan.
+{n}, ¿has comido? ¿Había manzanas?|Una manzana roja. Se me cayó entera por las costillas.|Qué maravilla. Yo le pondría una manzana.
+{n}, ¿te preocupa el próximo combate?|Nada. Lo peor ya me pasó, y mírame: hablando contigo.|Con esa actitud, no te gana ni la muerte.
+Qué plaza tan bonita, ¿verdad, {n}?|Preciosa. Aunque le faltan un bosque y unas estrellas.|Da gusto charlar. Con lo que me costó aprender.
+{n}, ¿tú qué haces cuando nadie te mira?|Correr. Muy rápido. Luego vuelvo a por los huesos que se me caen.|Un día vamos juntos. Yo llevo las manzanas.
+=
+Hello, {n}! May I greet you with my antlers?|Very well, thanks. I'm missing a rib, but it'll turn up.|So glad to hear it! Sorry, the antlers get caught.
+{n}, have you eaten? Were there apples?|A red apple. It fell straight through my ribs.|Wonderful. I'd add an apple.
+{n}, worried about the next battle?|Not at all. The worst already happened, and look: here I am chatting.|With that attitude, not even death can beat you.
+What a lovely plaza, isn't it, {n}?|Beautiful. It just needs a forest and some stars.|It's nice to chat. It took me long enough to learn.
+{n}, what do you do when nobody's watching?|Run. Very fast. Then I go back for the bones I dropped.|Let's go together one day. I'll bring apples.
+@jess
+¡Ah del barco, {n}! ¿Cómo va la cosa?|Muerta de aburrimiento. Y de lo otro, también.|Bah. He visto cosas peores. Las he causado yo.
+{n}, ¿has comido algo decente?|Galletas de barco. Con ellas se clavan clavos.|En mi barco te habría tocado fregar los platos.
+{n}, ¿preparas el próximo combate?|Yo no preparo. Yo apunto.|Más te vale. Yo no fallo nunca.
+Mucha agua en esa fuente y ni un barco. ¿No, {n}?|He mirado si había tesoro en el fondo. Tres monedas. Ya no hay.|Con dos cañones, este sitio ganaría mucho.
+¿Y tú qué haces en puerto, {n}?|Saco brillo a las pistolas y cuento los días. Llevo muchos.|Suena bien. Pero con el sombrero no te metas.
+=
+Ahoy, {n}! How are things?|Bored to death. And the other kind of dead, too.|Bah. I've seen worse. I've caused worse.
+{n}, had anything decent to eat?|Ship biscuits. You can hammer nails with them.|On my ship you'd be washing the dishes.
+{n}, getting ready for the next battle?|I don't get ready. I take aim.|You'd better. I never miss.
+All that water in the fountain and no ship, eh, {n}?|I checked the bottom for treasure. Three coins. Not anymore.|Two cannons would do wonders for this place.
+What do you do in port, {n}?|Polish my pistols and count the days. I've got plenty.|Sounds good. Just don't touch the hat.
+@artur
+¡Saludos, {n}! ¿Cómo te encuentras?|Transparente. Pero de buen humor.|Me alegro de corazón. O de lo que tenga ahí.
+{n}, ¿has cenado? En palacio se cena a las ocho.|He pasado a través de un pastel. Olía de maravilla.|Digno de un banquete real.
+{n}, ¿entrenas para el próximo combate?|Tiro el hacha y voy a buscarla. Así entreno el doble.|Que tengas suerte. Y si no, grita mi nombre.
+{n}, ¿esta fuente no te parece muy de palacio?|La de mi castillo era más grande. Pero en esta hay más risas.|Hablas como alguien de la corte. Es un cumplido.
+{n}, ¿a qué dedicas las tardes?|A pasear por el bosque. De príncipe me obligaban a clase de saludar.|Eso sí que es vivir. Bueno, ya me entiendes.
+=
+Greetings, {n}! How are you feeling?|See-through. But in a good mood.|I'm glad, from the heart. Or whatever I have there.
+{n}, have you dined? At the palace we dine at eight.|I walked through a cake. It smelled wonderful.|Worthy of a royal banquet.
+{n}, are you training for the next battle?|I throw the axe, then go and get it. That's double training.|Good luck. And if not, shout my name.
+{n}, doesn't this fountain feel rather palatial?|My castle's was bigger. But there's more laughter here.|You speak like someone from court. That's a compliment.
+{n}, how do you spend your afternoons?|Walking in the woods. As a prince I had waving lessons.|Now that's living. Well, you know what I mean.
+@kairo
+Paz, {n}. ¿Cómo está tu espíritu?|En calma. Lo del pie dormido es aparte.|Respira. Todo pasa. Yo también.
+{n}, ¿qué ha alimentado tu cuerpo hoy?|Un grano de arroz. Lo mastiqué una hora.|El hambre es solo una idea. Una idea muy fuerte.
+{n}, ¿tu mente está lista para el combate?|El puño que espera golpea mejor. Y además descansa.|Sabias palabras. Las meditaré con los ojos cerrados.
+Escucha el agua, {n}. ¿Qué te dice?|Dice «chof». Llevo tres días pensando en ello.|Hay mucha verdad en eso.
+{n}, ¿qué haces cuando no haces nada?|Nada. Es más difícil de lo que parece.|Un buen camino. Yo iría flotando.
+=
+Peace, {n}. How is your spirit?|Calm. My leg fell asleep, but that's separate.|Breathe. Everything passes. So do I.
+{n}, what has fed your body today?|One grain of rice. I chewed it for an hour.|Hunger is just an idea. A very strong idea.
+{n}, is your mind ready for battle?|The fist that waits hits better. And gets some rest.|Wise words. I'll meditate on them with my eyes closed.
+Listen to the water, {n}. What does it tell you?|It says "plop". I've been thinking about it for three days.|There is much truth in that.
+{n}, what do you do when you do nothing?|Nothing. It's harder than it looks.|A good path. I would float along it.
+@bushi
+Honor y bigote, {n}. ¿Qué tal el día?|Bien. El bigote amaneció torcido, pero lo he vencido.|Que tu jornada sea digna, {n}.
+{n}, ¿has comido con honor?|Fideos. Sin mancharme el bigote. Mi mayor batalla.|Un guerrero con hambre es medio guerrero.
+{n}, ¿tu acero está listo para el combate?|Mi katana corta el aire. El aire no se ha quejado.|Entonces nos veremos en el campo. Con respeto.
+¿Qué opinas de esta fuente, {n}?|Bella. En mi aldea había una igual, con carpas maleducadas.|Tus palabras son como el jade: verdes y valiosas.
+{n}, ¿qué haces cuando envainas la espada?|Podo un bonsái. Quedó pequeño. Creo que esa era la idea.|Noble costumbre. La respeto.
+=
+Honor and mustache, {n}. How's your day?|Good. The mustache woke up crooked, but I defeated it.|May your day be worthy, {n}.
+{n}, have you eaten with honor?|Noodles. Without staining my mustache. My greatest battle.|A hungry warrior is half a warrior.
+{n}, is your steel ready for battle?|My katana cuts the air. The air has not complained.|Then we shall meet on the field. With respect.
+What do you think of this fountain, {n}?|Beautiful. My village had one just like it, with rude carp.|Your words are like jade: green and precious.
+{n}, what do you do once your sword is sheathed?|I trim a bonsai. It ended up small. I think that was the idea.|A noble habit. I respect it.
+@nelu
+Buen día, {n}. ¿Floreces o te marchitas?|Florezco, gracias. Los pétalos, en su sitio.|Qué bien. Ten, un pétalo. Se me caen solos.
+{n}, ¿has tomado algo rico?|Té de loto. Hecho con agua del estanque, no preguntes.|Delicioso. Lo acompañaría con un té.
+{n}, ¿te da nervios el próximo combate?|Un dragón no tiene nervios. Tiene escamas y buena puntería.|Que crezcan flores a tu paso. Sobre el rival.
+{n}, a esta fuente le faltan lotos, ¿no crees?|He plantado uno a escondidas. Tú no has visto nada.|Me quedo con esa idea. Y con el estanque.
+{n}, ¿qué haces en los ratos tranquilos?|Hablo con mis plantas. Contestan poco, pero bien.|Eso relaja mucho. Casi tanto como regar.
+=
+Good day, {n}. Blooming or wilting?|Blooming, thank you. Petals all in place.|Lovely. Here, have a petal. They fall off on their own.
+{n}, have you had anything nice?|Lotus tea. Made with pond water, don't ask.|Delicious. I'd have it with tea.
+{n}, nervous about the next battle?|A dragon has no nerves. It has scales and good aim.|May flowers grow in your path. On top of your rival.
+{n}, this fountain needs lotuses, don't you think?|I secretly planted one. You saw nothing.|I'll keep that idea. And the pond.
+{n}, what do you do in quiet moments?|I talk to my plants. They say little, but they say it well.|So relaxing. Almost as much as watering.
+@paira
+¡Ey, {n}! ¿Qué tal te va?|Genial. Nadie me ha hablado de tronos en todo el día.|¡Bien! Venga, choca. Sin fuego, prometido.
+{n}, ¿has comido? Yo invito.|Alitas picantes. Para mí no picaban, claro.|¡Eso hay que repetirlo! Pero más picante.
+{n}, ¿cómo ves el próximo combate?|Bate al hombro y a correr. Y sé cuándo parar.|Así se habla. ¡A por todas!
+¿Te gusta la plaza, {n}?|Mucho. En mi casa las fuentes son de lava.|Pues quedamos aquí otro día. Yo traigo pelotas.
+{n}, ¿qué haces cuando no luchas?|Batear. Ya he perdido cuarenta pelotas y una ventana.|¡Suena divertido! Un día me enseñas.
+=
+Hey, {n}! How's it going?|Great. Nobody has mentioned thrones all day.|Nice! Come on, high five. No fire, I promise.
+{n}, have you eaten? My treat.|Spicy wings. Not spicy for me, of course.|We have to do that again! But spicier.
+{n}, how do you see the next battle?|Bat on my shoulder and off I go. And I know when to stop.|Well said. Let's go all out!
+Do you like the plaza, {n}?|A lot. Back home the fountains are lava.|Let's meet here again. I'll bring balls.
+{n}, what do you do when you're not fighting?|Batting. So far I've lost forty balls and one window.|Sounds fun! You'll have to show me one day.
+@ayew
+¡Hola, {n}! ¿Cómo estás?|Bien. Hoy he rematado flojito y ha salido perfecto.|Me alegro mucho. De verdad.
+{n}, ¿has comido? El calentamiento da hambre.|Plátano, arroz y otro plátano. De deportista.|Con eso aguantas cinco sets.
+{n}, ¿nervios por el próximo combate?|Un poco. Pero respiro, salto y se me pasan.|Tranqui. Somos un equipo hasta en la plaza.
+{n}, ¿jugamos un punto al lado de la fuente?|Ayer el balón cayó al agua. Quedó mejor que en la pista.|Cuando quieras traigo la red.
+{n}, ¿qué te gusta hacer en tu tiempo libre?|Saltar. Suena raro, pero cada día llego un poco más alto.|Qué guay. Hay que hacer lo que a uno le gusta.
+=
+Hi, {n}! How are you?|Good. Today I spiked it softly and it came out perfect.|I'm really glad. I mean it.
+{n}, have you eaten? Warm-ups make you hungry.|A banana, rice and another banana. Athlete stuff.|That'll last you five sets.
+{n}, nervous about the next battle?|A bit. But I breathe, I jump and it goes away.|Easy. We're a team even in the plaza.
+{n}, shall we play a point by the fountain?|Yesterday the ball fell in. It looked better than on court.|I'll bring the net whenever you like.
+{n}, what do you like doing in your free time?|Jumping. Sounds odd, but every day I get a bit higher.|Cool. You have to do what you love.
+@istian
+Saludo iniciado. Hola, {n}. ¿Estado?|Batería: 94 %. Ánimo: 100 %. Rodilla derecha: hace ruido.|Datos recibidos. Conclusión: me caes bien.
+{n}, ¿qué combustible has consumido hoy?|Aceite. Con hielo. Me lo he ganado.|Añadido a mi lista de cosas que no puedo probar.
+{n}, ¿probabilidad de ganar el próximo combate?|Calculando… Alta. Con triple en el último segundo, altísima.|Resultado aceptado. Suerte, aunque no existe.
+{n}, ¿función de esta fuente? No la encuentro.|Es decorativa. Antes no entendía esa palabra. Ahora me gusta.|Actualizo el mapa: «sitio agradable».
+{n}, ¿qué haces en modo reposo?|Encestar. Llevo 4.812 seguidas. Fallé la 4.813 por un pájaro.|Actividad guardada en «diversión».
+=
+Greeting started. Hello, {n}. Status?|Battery: 94%. Mood: 100%. Right knee: noisy.|Data received. Conclusion: I like you.
+{n}, what fuel have you consumed today?|Oil. On the rocks. I earned it.|Added to my list of things I cannot taste.
+{n}, probability of winning the next battle?|Calculating… High. With a buzzer-beater, very high.|Result accepted. Good luck, although it does not exist.
+{n}, what does this fountain do? I cannot find it.|It is decorative. I used to not get that word. Now I like it.|Updating map: "nice place".
+{n}, what do you do in standby mode?|Shoot hoops. 4,812 in a row. I missed 4,813 because of a bird.|Activity saved under "fun".
+@rogue
+Hola, {n}. ¿Todo firme?|Firme como una piedra. Con alguna grieta, pero firme.|Bien. Si alguien te molesta, me avisas.
+{n}, ¿has comido? Sin comer no se aguanta un golpe.|Pan duro. A mí me parece blando.|Come más. Es una orden de defensor.
+{n}, ¿listos los puños para el próximo combate?|Los míos, siempre. El derecho hasta madruga.|Tú pega. De aguantar me encargo yo.
+{n}, ¿esta fuente aguantaría un puñetazo?|No la he tocado. Solo le he hecho un arañacito.|Buena piedra. Lo digo yo, que entiendo.
+{n}, ¿qué haces para descansar?|Pesas. Con estatuas. Las estatuas no se quejan.|Suena bien. Avísame si hace falta fuerza.
+=
+Hi, {n}. Standing firm?|Firm as a rock. A few cracks, but firm.|Good. If anyone bothers you, tell me.
+{n}, have you eaten? You can't take a hit on an empty stomach.|Stale bread. Feels soft to me.|Eat more. Defender's orders.
+{n}, are your fists ready for the next battle?|Mine always are. The right one even wakes up early.|You hit. I'll handle taking the blows.
+{n}, would this fountain survive a punch?|I haven't touched it. Just one tiny scratch.|Good stone. I'd know.
+{n}, what do you do to rest?|Weights. With statues. Statues don't complain.|Sounds good. Call me if you need muscle.
+@pomona
+Buenos días, {n}. ¿Cómo has dormido?|De pie, como las estatuas. Se me ha posado una paloma.|Cuídate mucho, que solo hay uno de cada.
+{n}, ¿te apetece una manzana? ¿Qué has comido?|Fruta del jardín. Fresca, dulce y un pelín de piedra.|Muy bien. La fruta, siempre a mano. Para lanzarla.
+{n}, ¿tienes miedo al próximo combate?|Ninguno. Mi escudo es de mármol y mi paciencia también.|Quédate cerca y no te pasará nada.
+{n}, ¿a que esta plaza parece un jardín?|Le hacen falta manzanos. Ya he tirado unas semillas.|Qué bien hablas de las cosas bonitas.
+{n}, ¿a qué dedicas la calma?|A quitarme el musgo. Vuelve siempre, así que ya somos amigos.|Un pasatiempo precioso. Te haré una estatua.
+=
+Good morning, {n}. How did you sleep?|Standing, like statues do. A pigeon landed on me.|Take care, there's only one of you.
+{n}, fancy an apple? What have you eaten?|Fruit from the garden. Fresh, sweet and slightly stony.|Very good. Always keep fruit handy. For throwing.
+{n}, afraid of the next battle?|Not at all. My shield is marble, and so is my patience.|Stay close and nothing will happen to you.
+{n}, doesn't this plaza look like a garden?|It needs apple trees. I've already dropped some seeds.|You speak so well of beautiful things.
+{n}, how do you spend quiet time?|Removing my moss. It always comes back, so we're friends now.|A lovely hobby. I'll make you a statue.
+@cromwan
+¡{n}! Te habla el Rey de Piedra. ¿Cómo estás?|Regio. Algo tieso. Son mil años sin sentarme.|Tienes mi permiso para seguir paseando.
+{n}, ¿qué se come en tu reino?|Sopa de guijarros. Al dente. Muy al dente.|Que lo sirvan en mi mesa. Con corona.
+{n}, ¿estás a la altura del próximo combate?|Mi espada pesa más que tres caballos. Y yo, más que la espada.|Lucha así y te nombraré caballero. O estatua.
+{n}, ¿no falta una estatua mía en esta fuente?|La corona dorada me la han copiado. No me enfado: me halaga.|Lo mandaré grabar en piedra. O sea, en mí.
+{n}, ¿qué hace un súbdito en su tiempo libre?|Reinar cansa. Me siento en el jardín y dejo que crezca la hiedra.|Aprobado por decreto real.
+=
+{n}! The Stone King addresses you. How are you?|Regal. A bit stiff. A thousand years without sitting down.|You have my permission to keep strolling.
+{n}, what do they eat in your kingdom?|Pebble soup. Al dente. Very al dente.|Have it served at my table. With a crown.
+{n}, are you up to the next battle?|My sword weighs more than three horses. I weigh more than the sword.|Fight like that and I'll make you a knight. Or a statue.
+{n}, isn't this fountain missing a statue of me?|They copied my golden crown. I'm not angry: I'm flattered.|I'll have that carved in stone. That is, on me.
+{n}, what does a subject do in their free time?|Ruling is tiring. I sit in the garden and let the ivy grow.|Approved by royal decree.
+@gloop
+Terrícola {n}. Informe de estado.|Funcionando. He aprendido a decir «hola». Hola.|Correcto. No te abduciré hoy.
+{n}, ¿qué energía ingieren aquí?|Uranio con leche. Lo recomienda mi médico, que también soy yo.|Muestra registrada. Olor: sospechoso.
+{n}, ¿preparación para el próximo combate?|Marco al rival, aparezco y pego. Me sobra tiempo.|Eficaz. Para ser de este planeta.
+{n}, ¿por qué el agua sube y luego baja?|En mi planeta el agua se queda arriba. Es más ordenado.|Lo pondré en mi informe: «les gusta mojarse».
+{n}, ¿qué haces en los ciclos libres?|Abduzco vacas. Las devuelvo peinadas.|Costumbre extraña. La copiaré.
+=
+Earthling {n}. Status report.|Operational. I have learned to say "hello". Hello.|Correct. I will not abduct you today.
+{n}, what energy do you ingest here?|Uranium with milk. Recommended by my doctor, who is also me.|Sample logged. Smell: suspicious.
+{n}, readiness for the next battle?|I mark the rival, appear and punch. Time to spare.|Efficient. For this planet.
+{n}, why does the water go up and then down?|On my planet water stays up. It is tidier.|I will put it in my report: "they enjoy getting wet".
+{n}, what do you do in free cycles?|I abduct cows. I return them with nice hair.|Strange custom. I will copy it.
+@sise
+Hola, {n}. ¿Cómo te va?|Mitad de mí está bien. La otra mitad está mudando la piel.|Me alegro por partida doble.
+{n}, ¿tú qué has comido? A mí me cuesta elegir.|La serpiente quería huevo. El pájaro se ofendió mucho.|Uf, a mis dos mitades les ha gustado la idea.
+{n}, ¿qué tal pinta el próximo combate?|Veneno, plumas y un giro bonito. Si me pillan, era mi piel.|Ten cuidado. Y si algo falla, vuela.
+{n}, ¿sueles venir a esta fuente?|A veces. La serpiente se baña y el pájaro mira con envidia.|Yo me quedo un rato. O dos, uno por mitad.
+{n}, ¿qué haces cuando estás a tu aire?|Canto por la mañana y tomo el sol por la tarde. Hay turnos.|Mola. A la mitad pájaro le ha encantado.
+=
+Hi, {n}. How's it going?|Half of me is fine. The other half is shedding its skin.|I'm glad twice over.
+{n}, what did you eat? I find it hard to choose.|The snake wanted an egg. The bird was very offended.|Oof, both my halves like the idea.
+{n}, how's the next battle looking?|Venom, feathers and a pretty spin. If they catch me, it was my skin.|Be careful. And if things go wrong, fly.
+{n}, do you come to this fountain often?|Sometimes. The snake bathes and the bird watches with envy.|I'll stay a while. Or two, one per half.
+{n}, what do you do on your own time?|I sing in the morning and sunbathe in the afternoon. We take turns.|Cool. My bird half loved that.
+@eiv
+Saludos, {n}. Aún no te hemos invadido. ¿Qué tal?|El comandante está bien. La nave necesita aparcamiento.|Quedas en la lista de los que se salvan.
+{n}, ¿qué raciones reparten aquí?|Puré espacial. Sabe a victoria. Y a cartón.|Confiscaremos la receta después de la invasión.
+{n}, ¿tu estrategia para el próximo combate?|Formación de ataque. Si falla, formación de retirada estratégica.|Interesante. Lo usaré contra ti algún día.
+{n}, ¿esta fuente es un arma?|La he medido: mejor pista de aterrizaje que fuente.|Aquí pondré mi bandera. Con tu permiso.
+{n}, ¿qué hace tu tropa en los permisos?|Aparco el ovni a la primera. Público no falta.|Buena moral. Descansa, soldado.
+=
+Greetings, {n}. We haven't invaded you yet. How are you?|The commander is fine. The ship needs a parking spot.|You're on the list of those to be spared.
+{n}, what rations do they hand out here?|Space purée. Tastes like victory. And cardboard.|We'll confiscate the recipe after the invasion.
+{n}, your strategy for the next battle?|Attack formation. If it fails, strategic retreat formation.|Interesting. I'll use it against you someday.
+{n}, is this fountain a weapon?|I measured it: better landing pad than fountain.|I'll plant my flag here. With your permission.
+{n}, what do your troops do on leave?|I park the UFO first try. There's always an audience.|Good morale. At ease, soldier.
+@sevora
+Hola, {n}. Hueles… bien. ¿Qué tal?|Con hambre. Pero hoy no muerdo. Creo.|Me alegro. Da un pasito atrás, por si acaso.
+{n}, ¿qué has comido? No me des detalles. Sí, dámelos.|Una mosca, un sándwich y el señor del… no, solo eso.|Se me ha hecho la boca clorofila.
+{n}, ¿qué súper vas a usar en el próximo combate?|El que tenga el rival. Lo muerdo y ya es mío.|Me gusta tu truco. Lo copio.
+{n}, ¿aquí se puede beber de la fuente?|Con las raíces, sí. Nadie se da cuenta.|Sol, agua y compañía. Podría echar raíces.
+{n}, ¿qué haces cuando no muerdes?|Tomar el sol con la boca abierta. Entra comida sola.|Muy imitable. Mañana lo hago yo.
+=
+Hi, {n}. You smell… good. How are you?|Hungry. But I'm not biting today. I think.|Glad to hear it. Take a step back, just in case.
+{n}, what did you eat? No details. Yes, details.|A fly, a sandwich and the gentleman from… no, just that.|My mouth is watering chlorophyll.
+{n}, which super will you use in the next battle?|Whichever my rival has. I bite it and it's mine.|I like your trick. I'm copying it.
+{n}, can you drink from the fountain here?|With your roots, yes. Nobody notices.|Sun, water and company. I could put down roots.
+{n}, what do you do when you're not biting?|Sunbathe with my mouth open. Food just walks in.|Very copyable. I'll do it tomorrow.
+@bolab
+¡Bolab ver {n}! ¿Tú bien?|Bolab contento. Bolab calentito por dentro.|¡Bolab querer abrazo! …Bolab quemar. Mejor no.
+{n}, ¿tú tener merienda?|Bolab lamer piedra. Piedra rica. Piedra caliente ahora.|¡Ñam! Bolab querer lamer eso.
+{n}, ¿tú correr en próxima pelea?|Bolab bajar cabeza y ¡PUM! Plan acabado.|¡Placaje, placaje!
+{n}, ¿agua por qué hacer fsss con Bolab?|Bolab meter pie en fuente. Fuente hacer sopa.|Bolab gustar plaza. Plaza no gustar tanto Bolab.
+{n}, ¿tú a qué jugar?|Bolab rodar cuesta abajo. Luego subir. Luego rodar.|¡Bolab jugar también! ¡Mañana! ¡Ahora!
+=
+Bolab see {n}! You good?|Bolab happy. Bolab warm inside.|Bolab want hug! …Bolab burn. Better not.
+{n}, you have snack?|Bolab lick rock. Rock tasty. Rock hot now.|Yum! Bolab want lick that.
+{n}, you run in next fight?|Bolab lower head and BAM! End of plan.|Tackle, tackle!
+{n}, why water go fsss with Bolab?|Bolab put foot in fountain. Fountain become soup.|Bolab like plaza. Plaza not like Bolab so much.
+{n}, what you play?|Bolab roll downhill. Then climb. Then roll.|Bolab play too! Tomorrow! Now!
+@mauna
+¡Aloha, {n}! ¿Cómo va eso?|Tranquilo, tranquilo. Solo echo humo por costumbre.|Aloha, aloha. Todo fluye, como la lava.
+{n}, ¿has picado algo?|Piña asada. Me la asé en la cabeza.|¡Ooooh! Trae y lo calentamos.
+{n}, ¿te preocupa el próximo combate?|Yo no me enfado. Pero si me enfado, llueven piedras.|Calma y meteoritos. En ese orden.
+{n}, qué frescor da la fuente, ¿eh?|Me acerqué a oler el agua y se hizo una nube.|Aquí se está de vacaciones sin irse.
+{n}, ¿tú cómo te relajas?|Hamaca, camisa de flores y siesta de cien años.|Eso es saber vivir, colega.
+=
+Aloha, {n}! How's it going?|Easy, easy. I only smoke out of habit.|Aloha, aloha. Everything flows, like lava.
+{n}, had a snack?|Grilled pineapple. I grilled it on my head.|Ooooh! Bring it and we'll warm it up.
+{n}, worried about the next battle?|I don't get angry. But if I do, it rains rocks.|Calm and meteors. In that order.
+{n}, the fountain is so fresh, eh?|I leaned in to smell the water and it became a cloud.|It's like a holiday without leaving home.
+{n}, how do you relax?|Hammock, flowery shirt and a hundred-year nap.|Now that's living, pal.

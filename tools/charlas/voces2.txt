@@ -1,0 +1,384 @@
+@clomny
+¡HOLAAA, {n}! ¡¿QUÉ TAL?!|¡De arcoíris! ¡Hoy solo se me han caído dos hachas!|¡BIEEEN! ¡Aplausos para {n}!
+{n}, ¿has comido tarta hoy? ¿Y ayer?|Tarta. La lancé, la cogí con la boca y seguí andando.|¡Eso, con nata por encima, un numerazo!
+{n}, ¿a que el próximo combate va a ser una fiesta?|¡Seis martillos a la vez! ¡Uno lleva lacito!|¡Que empiece la función!
+{n}, ¿hacemos malabares en la fuente?|¡Con peces no, que ya probé y se quejaron!|¡Me encanta! ¡Y ahora, con los ojos cerrados!
+{n}, ¿tú qué haces cuando te aburres?|¡No me aburro! ¡Si me aburro, tiro algo más al aire!|¡Pues yo te aplaudo desde la primera fila!
+=
+HIIII, {n}! HOW ARE YOU?!|Rainbow-tastic! I only dropped two axes today!|YAAAY! A round of applause for {n}!
+{n}, did you eat cake today? And yesterday?|Cake. I threw it, caught it in my mouth and kept walking.|With cream on top, that's a showstopper!
+{n}, the next battle will be a party, right?|Six hammers at once! One has a little bow!|Let the show begin!
+{n}, shall we juggle in the fountain?|Not with fish, I tried and they complained!|I love it! And now, with our eyes closed!
+{n}, what do you do when you're bored?|I don't get bored! If I do, I throw something else in the air!|I'll be clapping from the front row!
+@barwinn
+¡Pasen y vean, es {n}! ¿Qué tal vamos?|De maravilla. El tigre también. No miren las rayas de cerca.|¡Un aplauso! Y ahora, sentado. Perdón, costumbre.
+{n}, ¿qué tal se come por aquí?|Las croquetas de mi abuela. Doce. Me obligó.|Mi abuela diría que te has quedado con hambre.
+{n}, ¿ensayas para el próximo combate?|Látigo al aire, tigre al aro y sombrero a su sitio.|¡Con ese número llenamos la carpa!
+{n}, ¿no crees que aquí cabría una carpa?|He medido: carpa, gradas y puesto de algodón de azúcar.|Buena vista para el negocio. Te reservo entrada.
+{n}, ¿qué haces cuando baja el telón?|Leo cuentos al tigre. Los de gatos se los salto.|Eso merece un premio. O una galletita.
+=
+Ladies and gentlemen, it's {n}! How are we doing?|Marvelous. The tiger too. Don't look at the stripes up close.|Applause! And now, sit. Sorry, habit.
+{n}, how's the food around here?|My grandma's croquettes. Twelve. She made me.|My grandma would say you're still hungry.
+{n}, rehearsing for the next battle?|Whip in the air, tiger through the hoop, hat in place.|With that act we'll fill the big top!
+{n}, don't you think a big top would fit here?|I measured it: tent, stands and a cotton candy stall.|Good eye for business. I'll save you a ticket.
+{n}, what do you do when the curtain falls?|I read stories to the tiger. I skip the ones about cats.|That deserves a prize. Or a biscuit.
+@dirk
+Ah, hola, {n}. ¿Qué tal?|Bien, creo. No se me ha clavado nada importante.|Me alegro. En serio, aunque ponga esta cara.
+{n}, ¿tú has comido?|Un sándwich. Lo corté desde cinco metros.|Suena mejor que lo mío.
+{n}, ¿qué tal la puntería para el próximo combate?|La puntería, bien. Los nervios, regular.|Seguro que ganas. Y sin enfadar a nadie.
+{n}, ¿se piden deseos en esta fuente?|Tiré una moneda y cayó justo en el centro. Ni lo intentaba.|Es un sitio tranquilo. Sin taburetes volando.
+{n}, ¿a qué juegas en tus ratos libres?|A nada con dardos. Es una historia larga.|Suena bien. Si hace falta puntería, avisa.
+=
+Oh, hi, {n}. How are you?|Good, I think. Nothing important got stabbed.|Glad to hear it. Really, despite this face.
+{n}, have you eaten?|A sandwich. I sliced it from five meters away.|Sounds better than mine.
+{n}, how's your aim for the next battle?|The aim is good. The nerves, so-so.|I'm sure you'll win. Without upsetting anyone.
+{n}, do people make wishes in this fountain?|I tossed a coin and it landed dead center. Wasn't even trying.|It's a calm place. No flying stools.
+{n}, what do you play in your spare time?|Nothing with darts. It's a long story.|Sounds good. If you need good aim, call me.
+@jaspe
+¡Hola, {n}! ¿Tú ser amigo?|Jaspe bien. Jaspe brillar hoy un poquito.|¡Jaspe contento! ¡Suelo temblar poquito!
+{n}, ¿tú comer rico hoy?|Jaspe comer piedra. Piedra normal, no familia.|Jaspe guardar un poco para amigos.
+{n}, ¿tú tener miedo de pelea?|Jaspe golpear suelo. Todos caerse. Jaspe pedir perdón.|Jaspe ponerse delante de ti. Jaspe grande.
+{n}, ¿tú gustar agua que saltar?|Jaspe gustar. Agua hacer cosquillas en cristales.|Aquí haber sol. En cueva no haber sol. Las dos cosas bien.
+{n}, ¿qué hacer tú en rato libre?|Contar gotas de cueva. Jaspe llegar a siete. Luego empezar.|Jaspe hacer eso contigo. Juntos mejor.
+=
+Hello, {n}! You be friend?|Jaspe good. Jaspe shine a little today.|Jaspe happy! Ground shake little bit!
+{n}, you eat yummy today?|Jaspe eat rock. Normal rock, not family.|Jaspe save some for friends.
+{n}, you scared of fight?|Jaspe hit ground. Everyone fall. Jaspe say sorry.|Jaspe stand in front of you. Jaspe big.
+{n}, you like jumping water?|Jaspe like. Water tickle crystals.|Here is sun. In cave no sun. Both good.
+{n}, what you do when alone?|Count cave drops. Jaspe reach seven. Then start again.|Jaspe do that with you. Together better.
+@barny
+¡Hola, {n}! Eco dice que hola. ¿Qué tal?|Muy bien. Eco también, aunque ha dormido boca abajo.|Eco dice que le caes bien. Y no se equivoca.
+{n}, ¿qué has comido? Eco ya lo ha olido.|Sopa. Eco, fruta. Bueno, mi fruta.|Eco pregunta si sobra. Es un poco gorrón.
+{n}, ¿cómo afrontas el próximo combate?|Grito fuerte y el eco hace el resto.|Tranquilidad, que al rival se le oye venir.
+{n}, ¿oyes cómo suena la plaza? ¡Hola… hola… hola!|Aquí el eco es malísimo. En la cueva suena el doble.|Me gusta. Hay luz, y nadie se ríe de mis orejas.
+{n}, ¿qué te gusta investigar?|Animales raros. Cuanto más raros, mejor me caen.|¡Lo apunto en mi cuaderno de campo!
+=
+Hi, {n}! Echo says hi. How are you?|Very well. Echo too, though he slept upside down.|Echo says he likes you. And he's never wrong.
+{n}, what did you eat? Echo already smelled it.|Soup. Echo had fruit. Well, my fruit.|Echo asks if there's any left. He's a bit of a moocher.
+{n}, how do you face the next battle?|I shout loudly and the echo does the rest.|Relax: you can hear the rival coming.
+{n}, hear how the plaza sounds? Hello… hello… hello!|The echo here is terrible. In the cave it's twice as good.|I like it. There's light, and nobody laughs at my ears.
+{n}, what do you like to explore?|Weird animals. The weirder, the more I like them.|I'm writing that in my field notebook!
+@batisko
+¡Una persona! ¡Hola, {n}! ¿Qué tal ahí fuera?|Bien. Ya no hablo con las piedras. Bueno, solo con dos.|¡Qué alegría! ¡Una conversación con verbos!
+{n}, ¿qué has comido? ¿Llevaba setas?|Sopa de setas. Las azules las dejé para mañana.|Fascinante. Yo lo mojaría en sopa.
+{n}, ¿tienes un plan para el próximo combate?|Inundo una fila y observo. Es ciencia.|Una hipótesis excelente. ¡A comprobarla!
+{n}, ¿te has fijado en la piedra de esta fuente?|Es arenisca. Preciosa. He traído una lupa.|Esto lo tengo que dibujar. Del derecho, esta vez.
+{n}, ¿tú también coleccionas algo?|Piedras. Tengo cuatrocientas. Todas tienen nombre.|¡Me encanta la gente con aficiones raras!
+=
+A person! Hello, {n}! How is it out there?|Good. I don't talk to rocks anymore. Well, only two.|What joy! A conversation with verbs!
+{n}, what did you eat? Did it have mushrooms?|Mushroom soup. I left the blue ones for tomorrow.|Fascinating. I'd dip it in soup.
+{n}, do you have a plan for the next battle?|I flood a row and observe. It's science.|An excellent hypothesis. Let's test it!
+{n}, have you noticed the stone in this fountain?|It's sandstone. Gorgeous. I brought a magnifying glass.|I have to draw this. The right way up, this time.
+{n}, do you collect anything too?|Rocks. I've got four hundred. They all have names.|I love people with odd hobbies!
+@orion
+{n}. Te he soñado. ¿Qué tal?|Despierto. Creo. ¿Tú también me ves?|Bien. Nos veremos esta noche. Con los ojos cerrados.
+{n}, ¿a qué saben tus sueños?|A nube. Con un poco de meteorito.|Suena a sueño bueno. De los que no me como.
+{n}, ¿has soñado ya con el próximo combate?|Tres veces. En dos ganábamos. En la otra yo era una silla.|Descansa. El rival no podrá.
+¿Esta plaza es real, {n}, o sigo dormido?|He mirado el agua y había estrellas. Era de día.|Entonces no despertemos todavía.
+{n}, ¿qué haces cuando duermes?|Lanzo piedras a las pesadillas. Se me da bien.|Lo guardaré en un sueño bonito. Para ti.
+=
+{n}. I dreamed of you. How are you?|Awake. I think. Can you see me too?|Good. See you tonight. With your eyes closed.
+{n}, what do your dreams taste like?|Like clouds. With a hint of meteorite.|Sounds like a good dream. The kind I don't eat.
+{n}, have you dreamed of the next battle yet?|Three times. We won two. In the other I was a chair.|Get some rest. The rival won't.
+Is this plaza real, {n}, or am I still asleep?|I looked at the water and saw stars. It was daytime.|Then let's not wake up just yet.
+{n}, what do you do when you sleep?|I throw rocks at nightmares. I'm good at it.|I'll keep that in a nice dream. For you.
+@umbra
+…Hola, {n}. ¿Te he asustado?|Bien. A la sombra, que es donde se está bien.|…Vale. Ya puedes hacer como que no me has visto.
+{n}, ¿tú comes? Yo solo miro.|El bocado que falta en tu bocadillo. No diré más.|Lo probaré cuando no mires.
+{n}, ¿miedo al próximo combate?|El miedo lo llevo yo. Lo reparto.|Si ves una sombra a tu lado, no te asustes: soy yo.
+{n}, aquí hay demasiadas farolas, ¿no?|A mediodía soy bajita. Al atardecer, enorme.|Volveré de noche. Está más guapa.
+{n}, ¿qué haces cuando se apaga la luz?|Trabajar. De día es cuando descanso.|Interesante. Te seguiré. Es lo que hago.
+=
+…Hi, {n}. Did I scare you?|Fine. In the shade, where it's nice.|…Okay. You can pretend you didn't see me.
+{n}, do you eat? I just watch.|That bite missing from your sandwich. I'll say no more.|I'll try it when you're not looking.
+{n}, scared of the next battle?|I carry the fear myself. I hand it out.|If you see a shadow beside you, relax: it's me.
+{n}, too many lampposts here, no?|At noon I'm short. At sunset, enormous.|I'll come back at night. It looks better.
+{n}, what do you do when the lights go out?|Work. Daytime is when I rest.|Interesting. I'll follow you. It's what I do.
+@glop
+{n}. ¿Eso que llevas se come?|Vacío. Siempre vacío. Pero de buen humor.|Bien. Te dejo para el postre. Es broma. Creo.
+¡{n}! ¡Cuéntame qué has comido! ¡Despacito!|Todo. ¿Tú sabes lo que es todo? Pues eso, y pan.|Para. Para. Que me como la mesa.
+{n}, ¿cuchillo o tenedor para el próximo combate?|Primero pincho. Luego pregunto a qué sabe.|Buen provecho. Digo, buena suerte.
+{n}, ¿sabes a qué sabe la corona de la fuente?|A metal. Le falta sal. Ya lo he mirado.|Bonito. Con patatas, precioso.
+{n}, ¿qué haces entre comidas?|No conozco «entre comidas». ¿Qué es?|Eso da hambre. Todo da hambre.
+=
+{n}. Is that thing you're carrying edible?|Empty. Always empty. But in a good mood.|Good. I'll save you for dessert. Kidding. I think.
+{n}! Tell me what you ate! Slowly!|Everything. Know what everything is? That, plus bread.|Stop. Stop. I'll eat the table.
+{n}, knife or fork for the next battle?|First I stab. Then I ask what it tastes like.|Bon appétit. I mean, good luck.
+{n}, know what the fountain's crown tastes like?|Metal. Needs salt. I checked.|Pretty. With fries, gorgeous.
+{n}, what do you do between meals?|I don't know "between meals". What is it?|That makes me hungry. Everything does.
+@peipo
+¡{n}! ¡Estás ante el gran Peipo! ¿Cómo te va?|Estupendamente. El gorro, impecable. Es lo importante.|¡Naturalmente! ¡Has hablado con un chef!
+{n}, ¿comiste algo digno de mi crítica?|Un flan mío. Explotó, pero con mucha elegancia.|Le doy un cuatro. Sobre cinco. No, un tres.
+{n}, ¿qué menú preparas para el próximo combate?|Cuchilladas de entrante y postre estrella. Con «bum».|¡Que lo sirvan bien frío!
+{n}, ¿a que aquí quedaría bien una estatua mía?|Yo la haría de merengue. Más alta. Y con mi nariz.|Tienes gusto. No tanto como yo, pero tienes.
+{n}, ¿qué haces cuando nadie te aplaude?|Practico postres en secreto. El techo ya no es el mismo.|¡Bravo! Te firmo el gorro.
+=
+{n}! You stand before the great Peipo! How are you?|Splendid. The hat is spotless. That's what matters.|Naturally! You've spoken with a chef!
+{n}, did you eat anything worthy of my review?|A flan of mine. It exploded, but very elegantly.|I give it a four. Out of five. No, a three.
+{n}, what menu are you preparing for the next battle?|Slashes for starters and a star dessert. With a "boom".|Serve it nice and cold!
+{n}, wouldn't a statue of me look great here?|I'd make it of meringue. Taller. With my nose.|You have taste. Not as much as me, but some.
+{n}, what do you do when nobody applauds you?|I practice desserts in secret. The ceiling isn't what it was.|Bravo! I'll sign your hat.
+@feiron
+¡Hola, {n}! ¿Cómo va todo?|Con las ocho patas ocupadas, como siempre.|Me alegro. Venga, un abrazo. O cuatro.
+{n}, ¿has comido? Que te hago algo en un momento.|Guiso de la casa. Lo mejor es el fondo de la olla. Vivo ahí.|Eso lleva pimentón, seguro. Todo lleva pimentón.
+{n}, ¿a fuego lento o a fuego fuerte el próximo combate?|Primero tinta, luego olla. Es una receta.|Con cariño y a fuego medio, sale siempre.
+{n}, ¿ponemos una mesita al lado de la fuente?|Cuatro mesas, mantel de cuadros y pulpo del día. Yo no.|Aquí se está de lujo. Huele a pan.
+{n}, ¿qué te gusta hacer cuando cierras la cocina?|Fregar. Con ocho patas acabo en dos minutos.|Eso alimenta más que un guiso.
+=
+Hi, {n}! How's everything?|All eight legs busy, as usual.|Glad to hear it. Come on, a hug. Or four.
+{n}, have you eaten? I'll whip something up.|House stew. The best part is the bottom of the pot. I live there.|That has paprika, surely. Everything has paprika.
+{n}, next battle: low heat or high heat?|First ink, then the pot. It's a recipe.|With love and medium heat, it always turns out.
+{n}, shall we put a little table by the fountain?|Four tables, checkered cloth and octopus of the day. Not me.|It's lovely here. Smells like bread.
+{n}, what do you do once the kitchen closes?|Washing up. With eight legs it takes two minutes.|That's more nourishing than a stew.
+@willson
+Ay, hola, {n}. ¿Está todo a su gusto?|Bien, bien. Solo se me han caído tres platos.|Ay, qué bien. Si necesita algo, estoy temblando por aquí.
+{n}, ¿ha comido ya? ¿Le traigo la carta?|Un café. Mojarme en él ya es más delicado.|Marchando. Digo, qué bueno.
+{n}, ¿le da nervios el próximo combate? A mí, muchísimo.|Llevo la bandeja. Si hay que lanzarla, se lanza.|Ay, ay. Todo saldrá bien. ¿Verdad?
+{n}, ¿ha visto si alguien limpia esta fuente?|Le he pasado un paño. Y luego otro. No me podía ir.|Qué sitio tan tranquilo. Me pone nervioso.
+{n}, ¿usted qué hace cuando libra?|¿Librar? Una vez tuve una tarde. Doblé servilletas.|Suena a vacaciones. No sabría ni empezar.
+=
+Oh, hello, {n}. Is everything to your liking?|Fine, fine. I've only dropped three plates.|Oh, good. If you need anything, I'll be trembling nearby.
+{n}, have you eaten? Shall I bring the menu?|A coffee. Dunking me in it is another matter.|Coming right up. I mean, how nice.
+{n}, does the next battle make you nervous? It does me.|I carry the tray. If it must be thrown, it's thrown.|Oh dear. It'll all be fine. Right?
+{n}, have you seen anyone clean this fountain?|I wiped it. Then again. I couldn't leave.|Such a quiet place. It makes me nervous.
+{n}, what do you do on your day off?|Day off? I had an afternoon once. I folded napkins.|Sounds like a holiday. I wouldn't know where to start.
+@fix
+¡{n}! ¿Eso ha explotado o eres tú? ¿Qué tal?|¡Bum! Digo, bien. Todavía me pitan los oídos.|¡Me alegro! Apártate un poco, que lo pruebo.
+{n}, ¿qué has comido? ¿Chisporroteaba?|Palomitas. Hechas con un cohete. Media, encontré media.|¡Con una mecha, eso mejora seguro!
+{n}, ¿con qué vas al próximo combate?|Cohetes. Y si no funcionan, más cohetes.|¡Que se vea desde lejos!
+{n}, ¿y si ponemos fuegos artificiales en la fuente?|Ya lo tengo dibujado. Solo falta que miren para otro lado.|¡Lo apunto en el plano! ¿Dónde está el plano? ¿Se ha quemado?
+{n}, ¿qué inventas en tus ratos libres?|Una tostadora que vuela. La tostada llega a su casa sola.|¡Genial! ¿Le ponemos un motor?
+=
+{n}! Did that explode or is it you? How are you?|Boom! I mean, fine. My ears are still ringing.|Great! Step back a bit, I'm testing this.
+{n}, what did you eat? Did it sizzle?|Popcorn. Made with a rocket. Half a piece, that's all I found.|With a fuse, that would surely improve!
+{n}, what are you bringing to the next battle?|Rockets. And if they don't work, more rockets.|Make it visible from far away!
+{n}, what about fireworks in the fountain?|I've drawn the plans. I just need them to look away.|I'll add it to the blueprint! Where is it? Did it burn?
+{n}, what do you invent in your spare time?|A flying toaster. The toast gets home by itself.|Brilliant! Shall we add an engine?
+@duno
+Hola, {n}. No toques a Zip. ¿Qué tal?|Con chispa. Zip también, demasiada.|Bien. Zip dice adiós. Creo que era adiós.
+{n}, ¿has comido? Zip se ha comido un enchufe.|Una sopa. La calentó Zip. Dos segundos.|A Zip se le han puesto los ojos como bombillas.
+{n}, ¿qué tal el próximo combate?|Zip pega cinco veces y se hace la magia. Yo solo apunto.|Pues que salten chispas.
+{n}, ¿sabes que agua y electricidad se llevan mal?|Zip no se acerca a la fuente. Le tiene manía desde el martes.|Yo miro la plaza desde aquí, por seguridad.
+{n}, ¿a qué te dedicas cuando descansas?|A cambiar bombillas. Zip las rompe para que no me aburra.|Suena con mucha energía. Me gusta.
+=
+Hi, {n}. Don't touch Zip. How are you?|Sparky. Zip too, too much.|Good. Zip says bye. I think that was bye.
+{n}, have you eaten? Zip ate a socket.|Soup. Zip heated it. Two seconds.|Zip's eyes just lit up like light bulbs.
+{n}, how's the next battle looking?|Zip hits five times and the magic happens. I just aim.|Then let the sparks fly.
+{n}, did you know water and electricity don't get along?|Zip won't go near the fountain. Grudge since Tuesday.|I'll enjoy the plaza from here, for safety.
+{n}, what do you do when you rest?|Change light bulbs. Zip breaks them so I don't get bored.|Sounds very energetic. I like it.
+@kogi
+¡Hola, {n}! ¿Funcionas bien?|Bien, aunque me sobra un tornillo. Literal, no sé de dónde es.|Perfecto. Si te cruje algo, tengo aceite.
+{n}, ¿qué has comido? ¿Y a cuántos grados?|Un bocadillo cortado con láser. Tostado y peligroso.|Tomo medidas. Lo puedo mejorar un doce por ciento.
+{n}, ¿tienes planos para el próximo combate?|Tres rayos y las casillas doradas. Está todo calculado.|Buen diseño. Si se rompe, me lo traes.
+{n}, ¿tú sabes qué bomba mueve esta fuente?|La he desmontado y montado. Han sobrado dos piezas. Funciona.|Qué bien pensado está este sitio. Casi todo.
+{n}, ¿qué montas cuando tienes un rato?|Un brazo más. Ya van cuatro. Al final sujeto yo la escalera.|¡Me gusta! ¿Tienes los planos?
+=
+Hi, {n}! Working properly?|Fine, though I have a spare screw. Literally, no idea where it's from.|Perfect. If anything creaks, I've got oil.
+{n}, what did you eat? And at how many degrees?|A laser-cut sandwich. Toasted and dangerous.|Taking measurements. I can improve it by twelve percent.
+{n}, got blueprints for the next battle?|Three rays and the golden tiles. All calculated.|Good design. If it breaks, bring it to me.
+{n}, do you know what pump runs this fountain?|I took it apart and rebuilt it. Two parts left over. It works.|This place is so well designed. Almost all of it.
+{n}, what do you build when you have a moment?|One more arm. That makes four. At last I can hold my own ladder.|I like it! Have you got the plans?
+@ogul
+Mi ojo te vio venir, {n}. ¿Qué tal?|Parpadeé una vez en marzo. Por lo demás, bien.|Ya sabía que dirías eso.
+{n}, ¿qué has comido? Lo sé, pero dímelo.|Estofado de caldero. Llevaba un hechizo caducado.|Mmm. El futuro dice que repetirás.
+{n}, ¿quieres saber cómo acaba el próximo combate?|Con un rayo rojo. Siempre acaba con un rayo rojo.|Está escrito. Con mala letra, pero escrito.
+{n}, ¿qué ves en el agua de la fuente?|Tu futuro. Y una moneda. Me quedé con la moneda.|Curioso. Mi ojo vio otra cosa.
+{n}, ¿qué haces en las noches sin luna?|Abro un ojo. Solo tengo uno, así que acabo pronto.|Lo tendré en cuenta para mis conjuros.
+=
+My eye saw you coming, {n}. How are you?|I blinked once in March. Otherwise fine.|I knew you'd say that.
+{n}, what did you eat? I know, but tell me.|Cauldron stew. It had an expired spell in it.|Mmm. The future says you'll have seconds.
+{n}, want to know how the next battle ends?|With a red ray. It always ends with a red ray.|It is written. In bad handwriting, but written.
+{n}, what do you see in the fountain's water?|Your future. And a coin. I kept the coin.|Curious. My eye saw something else.
+{n}, what do you do on moonless nights?|I open one eye. I only have one, so it's quick.|I'll bear it in mind for my spells.
+@maxer
+¡Brrrum! ¡{n}! ¿Motor a punto?|A doscientos por hora y sin despeinarme.|¡Bien! ¡Yo ya me he ido! …Vale, he vuelto.
+{n}, ¿parada en boxes? ¿Qué has comido?|Gasolina sin plomo. Con limón.|¡Recarga en 2,3 segundos! ¡Récord!
+{n}, ¿sales primero en el próximo combate?|Salida lanzada, línea recta y perdón a los atropellados.|¡Luz verde! ¡Dale gas!
+{n}, ¿cuántas vueltas a la fuente harías?|Ayer hice trescientas. Creo que el suelo está más bajo.|Buen circuito. Curvas cerradas. Palomas en pista.
+{n}, ¿tú frenas alguna vez?|Cambio de ruedas. Me gusta el olor a rueda nueva.|¡Me apunto! ¡Tercera marcha!
+=
+Vroom! {n}! Engine tuned?|Two hundred an hour and not a hair out of place.|Great! I'm already gone! …Okay, I'm back.
+{n}, pit stop? What did you eat?|Unleaded petrol. With lemon.|Refuel in 2.3 seconds! A record!
+{n}, first off the line in the next battle?|Flying start, straight line, and sorry to those I run over.|Green light! Step on it!
+{n}, how many laps of the fountain would you do?|I did three hundred yesterday. I think the floor is lower now.|Good circuit. Tight corners. Pigeons on track.
+{n}, do you ever brake?|I change tires. I love the smell of new tires.|Count me in! Third gear!
+@dollix
+Ho-la, {n}. ¿Ju-ga-mos?|Muy bien. Solo se me ha caído un brazo. Es de muelle.|Qué bien. Ya somos ami-gos. Para siempre.
+{n}, ¿tomamos el té? ¿Qué has comido?|Té de mentira en taza de mentira. Estaba de verdad.|De-li-cio-so. Ponle un lacito.
+{n}, ¿jugamos a pelear?|Yo muevo los hilos. Tú bailas. Ese es el juego.|Je, je. Qué di-ver-ti-do.
+{n}, ¿te gusta mi plaza de muñecas?|Es como una caja de música, pero sin tapa.|No te vayas nunca. Bueno, vete. Pero vuelve.
+{n}, ¿con qué juegas tú?|Con marionetas. Algunas todavía no saben que lo son.|Yo también quiero. Te coso un botón.
+=
+Hel-lo, {n}. Shall we play?|Very well. Only one arm fell off. It's on a spring.|How nice. Now we're friends. For-ever.
+{n}, tea time? What did you eat?|Pretend tea in a pretend cup. It was for real.|De-li-cious. Put a little bow on it.
+{n}, shall we play fighting?|I pull the strings. You dance. That's the game.|Hee hee. What fun.
+{n}, do you like my dollhouse plaza?|It's like a music box, but without a lid.|Never leave. Well, go. But come back.
+{n}, what do you play with?|Puppets. Some still don't know they are.|I want to play too. I'll sew you a button.
+@caros
+{n}. ¿Vas a cruzar?|Como el río. Siempre igual. Húmedo.|Bien. No hay prisa. Nunca la hay.
+{n}, ¿tú aún comes?|Nada. Desde hace mil años. Ayuda a mantener la figura.|Me dan dos monedas y no me da para tanto.
+{n}, ¿te preparas para el próximo combate?|No. Los que pierden vienen a mí solos.|Buen viaje. Digo, buena suerte.
+{n}, ¿cuánto cobran por cruzar esta fuente?|Demasiado pequeña para mi barca. Lo he medido.|Un sitio con mucha vida. Se me hace raro.
+{n}, ¿qué haces cuando nadie llama a la barca?|Remo. Solo. En silencio. Es lo que más me gusta.|Tienes tiempo. Todos tienen tiempo. Hasta que no.
+=
+{n}. Are you crossing?|Like the river. Always the same. Damp.|Good. No rush. There never is.
+{n}, do you still eat?|Nothing. For a thousand years. Good for the figure.|I get two coins. I can't afford that.
+{n}, preparing for the next battle?|No. Those who lose come to me on their own.|Safe travels. I mean, good luck.
+{n}, how much do they charge to cross this fountain?|Too small for my boat. I measured it.|A place so full of life. It feels odd.
+{n}, what do you do when nobody calls the boat?|I row. Alone. In silence. It's my favorite thing.|You have time. Everyone has time. Until they don't.
+@baltor
+¡{n}! ¡Inclínate! …Vale, no hace falta. ¿Qué tal?|Mis porteadores están cansados. Yo no, claro.|El rey ha disfrutado. Que conste en acta.
+{n}, ¿qué se sirve en tu mesa?|Costillas. A mis esqueletos no les hizo gracia.|Que lo traigan al trono. Con brasas.
+{n}, ¿temes al próximo combate?|Abro la puerta del infierno y me siento a mirar.|Larga vida a ti. Al rey, más.
+{n}, ¿a que falta lava en esta fuente?|Un poco luminosa. Mucho pájaro. Pero la corona, bien.|La conquistaré otro día. Hoy hace bueno.
+{n}, ¿cómo pasas las horas muertas?|Todas mis horas son muertas. Es mi reino.|Tiene su gracia. No se lo digas a nadie.
+=
+{n}! Bow! …Fine, no need. How are you?|My bearers are tired. Not me, of course.|The king has enjoyed this. Let it be recorded.
+{n}, what is served at your table?|Ribs. My skeletons weren't amused.|Bring it to the throne. With embers.
+{n}, do you fear the next battle?|I open the gate of hell and sit back to watch.|Long live you. Longer live the king.
+{n}, this fountain lacks lava, doesn't it?|A bit bright. Too many birds. But the crown is good.|I'll conquer it another day. The weather's nice.
+{n}, how do you spend the dead hours?|All my hours are dead. It's my kingdom.|Amusing. Tell no one.
+@cerbi
+¡Guau! ¡{n}! ¡Guau! ¡Guau!|¡Bien! ¡Muy bien! ¡Con sueño! Somos tres.|¡{n} buena gente! ¡Sí! ¡Sí! ¡Zzz!
+{n}, ¿tienes galletita? ¿Dos? ¿Tres?|¡Un hueso! ¡El mío! ¡No, el mío!|¡Yo quiero! ¡Yo más! ¡Yo primero!
+{n}, ¿mordemos en el próximo combate?|¡Uno muerde! ¡Otro ladra! ¡Otro mira una mariposa!|¡A morder! ¡Guau! ¿A quién?
+{n}, ¿bebemos agua de la fuente?|¡Tres lenguas! ¡Se acaba rápido!|¡Una paloma! ¡Dónde! ¡Ahí!
+{n}, ¿nos tiras la pelota?|¡Perseguir la cola! ¡Tenemos dos!|¡Otra vez! ¡Otra vez! ¡Otra vez!
+=
+Woof! {n}! Woof! Woof!|Good! Very good! Sleepy! There's three of us.|{n} is nice! Yes! Yes! Zzz!
+{n}, got a treat? Two? Three?|A bone! Mine! No, mine!|I want some! Me more! Me first!
+{n}, are we biting in the next battle?|One bites! One barks! One watches a butterfly!|Time to bite! Woof! Who?
+{n}, shall we drink from the fountain?|Three tongues! It runs out fast!|A pigeon! Where! There!
+{n}, will you throw us the ball?|Chasing our tail! We have two!|Again! Again! Again!
+@yuki
+Psst, {n}. Llevo un rato aquí. ¿Qué tal?|Bien. Mi pie izquierdo dice que también.|Perfecto. Ahora desaparezco. …No mires.
+{n}, ¿has comido algo calentito?|Sopa. De pescado. Llevo así todo el invierno.|Qué rico. Yo le quitaría el pescado.
+{n}, ¿qué plan hay para el próximo combate?|Llego en silencio, lanzo todo y me tropiezo con elegancia.|Sigilo y suerte. Más suerte.
+{n}, ¿tú crees que me puedo esconder en la fuente?|Aguanté dos minutos. Salí con un pez en la capucha.|Buen sitio. Muchas sombras. Ocho. Las he contado.
+{n}, ¿qué practicas en tus ratos libres?|Andar sin ruido sobre nieve. Hace «crac». Siempre hace «crac».|Suena a entrenamiento ninja. Me vale.
+=
+Psst, {n}. I've been here a while. How are you?|Good. My left foot says so too.|Perfect. Now I vanish. …Don't look.
+{n}, have you had anything warm?|Soup. Fish. It's been like this all winter.|Yum. I'd take out the fish.
+{n}, what's the plan for the next battle?|I arrive silently, throw everything and trip elegantly.|Stealth and luck. Mostly luck.
+{n}, do you think I could hide in the fountain?|I lasted two minutes. Came out with a fish in my hood.|Good spot. Lots of shadows. Eight. I counted.
+{n}, what do you practice in your free time?|Walking silently on snow. It goes "crunch". It always does.|Sounds like ninja training. Works for me.
+@cryo
+{n}.|Bien.|…Me ha gustado hablar.
+{n}. ¿Has comido?|Sopa. Caliente. Dos platos.|Suena… bien.
+{n}. ¿Posición para el próximo combate?|Última línea. Cubro a todos.|Te cubro. No hace falta que me lo ordenes.
+{n}. Zona despejada. ¿Te gusta?|Tres salidas, dos tejados y una paloma. Es bonita.|Me quedo un rato. Porque quiero.
+{n}. ¿Qué haces cuando no hay órdenes?|Estoy aprendiendo. Ayer hice un muñeco de nieve.|Lo probaré. Gracias.
+=
+{n}.|Good.|…I liked talking.
+{n}. Have you eaten?|Soup. Hot. Two bowls.|Sounds… good.
+{n}. Position for the next battle?|Last line. I cover everyone.|I've got your back. No orders needed.
+{n}. Area clear. Do you like it?|Three exits, two rooftops and a pigeon. It's nice.|I'll stay a while. Because I want to.
+{n}. What do you do when there are no orders?|I'm learning. Yesterday I built a snowman.|I'll try it. Thank you.
+@glacius
+¡Buenos días, {n}! ¿Tienes frío?|Fresquito, que es como mejor se está.|Me alegro. En mi fortaleza hay catorce habitaciones, ya sabes.
+{n}, ¿has comido? En mi mesa hay sitio.|Sopa de pescado. Con pescado. Y pescado.|¿Y no llevaba pescado? Qué curioso.
+{n}, ¿te sientes con fuerzas para el próximo combate?|Un buen comandante va el primero. Aunque tarde en llegar.|Lucha con cabeza. Y pregunta antes de pegar.
+{n}, ¿verdad que esta fuente ganaría congelada?|Muy bonita. Le pondría un tobogán para las crías.|Un sitio sin miedo. Así tienen que ser todos.
+{n}, ¿qué haces cuando no mandas nada?|Duermo la siesta en la despensa. Es mi segunda orden favorita.|Bien hecho. El descanso también es una orden.
+=
+Good morning, {n}! Are you cold?|Nice and chilly, the best way to be.|Glad to hear it. My fortress has fourteen rooms, you know.
+{n}, have you eaten? There's room at my table.|Fish soup. With fish. And fish.|And no fish in it? How curious.
+{n}, feeling strong for the next battle?|A good commander goes first. Even if it takes a while.|Fight smart. And ask before you hit.
+{n}, this fountain would look better frozen, right?|Very pretty. I'd add a slide for the chicks.|A place without fear. That's how they should all be.
+{n}, what do you do when you're not giving orders?|Nap in the pantry. My second favorite order.|Well done. Rest is an order too.
+@egis
+La luz te guarde, {n}. ¿Cómo estás?|En pie y brillante. He limpiado la armadura dos veces.|Me quedo más tranquilo. Sigue con cuidado.
+{n}, ¿has comido? Un escudo vacío no aguanta.|Pan de nube. No llena, pero ilumina.|Que te aproveche. Yo vigilo el plato.
+{n}, ¿necesitas protección en el próximo combate?|Levanto la muralla y nadie pasa. Ni las palomas.|Ponte detrás de mí. Siempre cabe alguien más.
+{n}, ¿ves algún peligro en esta plaza?|El borde de la fuente resbala. Lo he avisado tres veces.|Bien. Haré una ronda más. O cinco.
+{n}, ¿qué haces cuando nadie necesita ayuda?|Ayudar a cruzar a las tortugas. Son lentas y yo paciente.|Noble tarea. Cuenta con mi escudo.
+=
+May the light keep you, {n}. How are you?|Standing and shining. I polished my armor twice.|That puts my mind at ease. Go carefully.
+{n}, have you eaten? An empty shield won't hold.|Cloud bread. Not filling, but it glows.|Enjoy it. I'll guard the plate.
+{n}, need protection in the next battle?|I raise the wall and nobody passes. Not even pigeons.|Stand behind me. There's always room for one more.
+{n}, do you see any danger in this plaza?|The fountain's edge is slippery. I've warned them three times.|Good. I'll do one more round. Or five.
+{n}, what do you do when nobody needs help?|I help turtles cross. They're slow and I'm patient.|A noble task. Count on my shield.
+@serafo
+¡{n}, la, la, laaa! ¿Cómo suenas hoy?|En do mayor. Alegre y un poco agudo.|¡Precioso! Te compondré una canción. Corta.
+{n}, ¿qué has comido? Todo suena mejor con el estómago lleno.|Miel. Para la voz. Y para mí.|Eso rima con «armonía». Más o menos.
+{n}, ¿afinas para el próximo combate?|Una nota al empezar y todos arrancan con ganas.|¡Tres, cuatro… y a por ellos!
+{n}, ¿oyes el ritmo del agua?|Chof, chof, chof-chof. Es un vals mojado.|Un gran escenario. Solo faltan sillas.
+{n}, ¿qué te inspira en tus ratos libres?|Las nubes. Y una cuerda que se me rompe siempre.|¡Eso da para una sinfonía!
+=
+{n}, la, la, laaa! How do you sound today?|In C major. Cheerful and slightly high.|Beautiful! I'll write you a song. A short one.
+{n}, what did you eat? Everything sounds better on a full stomach.|Honey. For my voice. And for me.|That rhymes with "harmony". More or less.
+{n}, tuning up for the next battle?|One note at the start and everyone sets off fired up.|Three, four… and get them!
+{n}, can you hear the water's rhythm?|Plop, plop, plop-plop. It's a wet waltz.|A great stage. It only needs chairs.
+{n}, what inspires you in your free time?|Clouds. And a string that always snaps.|That's worth a symphony!
+@nimbo
+¡Fuuu! ¡Hola, {n}! ¿Volamos?|¡Esponjoso! ¡Hoy no me he chocado con ningún pájaro!|¡Yupi! ¡Un panzazo de alegría!
+{n}, ¿a que las nubes saben a algodón?|Tres nubes y media. La media era niebla.|¡Mi barriga ha hecho «grrr»! ¡No era un trueno!
+{n}, ¿qué harás en el próximo combate?|Subo, subo, subo… ¡y caigo de barriga!|¡Bien! ¡Yo te hago una nubecita!
+{n}, ¿me ayudas a bajar? Es que aquí hay fuente.|He llovido un poquito dentro. Ahora hay más.|¡Qué bonito todo desde arriba! ¡Y desde abajo!
+{n}, ¿a qué juegas tú?|A hacer nubes con forma de cosas. Todas salen de patata.|¡Yo también quiero! ¡Espera, que bajo!
+=
+Fwooo! Hi, {n}! Shall we fly?|Fluffy! I haven't bumped into any birds today!|Yippee! A happy belly flop!
+{n}, clouds taste like candy floss, right?|Three and a half clouds. The half was fog.|My tummy went "grrr"! It wasn't thunder!
+{n}, what will you do in the next battle?|I go up, up, up… and land on my belly!|Great! I'll make you a little cloud!
+{n}, will you help me down? There's a fountain here.|I rained a little into it. Now there's more.|Everything's so pretty from above! And from below!
+{n}, what do you play?|Making clouds shaped like things. They all come out as potatoes.|I want to play too! Wait, I'm coming down!
+@syle
+{n}. Había un 73 % de posibilidades de cruzarnos. ¿Qué tal?|Bien. Hoy he perdido una partida. ¡Qué emoción!|Lo que esperaba. Y aun así, me alegra.
+{n}, ¿qué ha comido usted hoy? Tengo una teoría.|Un sándwich cortado en sesenta y cuatro cuadraditos.|Correcto. Lo había calculado en la jugada tres.
+{n}, ¿cuál es su apertura para el próximo combate?|Primero el peón. Y dentro de nueve jugadas, jaque mate.|Interesante. Hay un fallo, pero no se lo diré.
+{n}, ¿ha contado las baldosas de la plaza?|Seiscientas doce. Una está al revés. No duermo.|Buena casilla esta. Me quedaré un turno.
+{n}, ¿a qué juega cuando no juega?|Al parchís. No hay forma humana de controlarlo. Me encanta.|Muy buena jugada.
+=
+{n}. There was a 73% chance we'd meet. How are you?|Well. I lost a game today. How thrilling!|As expected. And still, I'm glad.
+{n}, what have you eaten today? I have a theory.|A sandwich cut into sixty-four little squares.|Correct. I had worked that out by move three.
+{n}, what's your opening for the next battle?|First the pawn. And in nine moves, checkmate.|Interesting. There's a flaw, but I won't tell you.
+{n}, have you counted the plaza's tiles?|Six hundred and twelve. One is upside down. I can't sleep.|A fine square, this one. I'll stay for a turn.
+{n}, what do you play when you're not playing?|Ludo. There's no way to control it. I love it.|A very good move.
+@treason
+¿Esta moneda es tuya, {n}? Estaba detrás de tu oreja.|Con cinco ases en la manga, siempre bien. Digo, cuatro.|Encantado. Comprueba los bolsillos. Es broma. O no.
+{n}, elige una carta. Bueno, ¿qué has comido?|Un conejo de chocolate. Del sombrero no salen de otra cosa.|¡Tachán! Y ahora ya no queda.
+{n}, ¿apostamos algo al próximo combate?|Todas mis cartas son buenas. Me he encargado yo.|Que gane el mejor. O el que reparta.
+{n}, ¿quieres ver desaparecer esta fuente?|Bonita. Las monedas del fondo también lo eran.|Nada por aquí, nada por allá… y me voy.
+{n}, ¿cuál es tu mejor truco?|Irme antes de que pregunten. Lo practico a diario.|Un artista nunca revela eso. Gracias por revelarlo.
+=
+Is this your coin, {n}? It was behind your ear.|With five aces up my sleeve, always good. I mean, four.|A pleasure. Check your pockets. Kidding. Or not.
+{n}, pick a card. So, what did you eat?|A chocolate rabbit. That's all my hat gives me.|Ta-da! And now there's none left.
+{n}, shall we bet on the next battle?|All my cards are good. I made sure of it.|May the best one win. Or whoever deals.
+{n}, want to see this fountain disappear?|Pretty. So were the coins at the bottom.|Nothing here, nothing there… and I'm off.
+{n}, what's your best trick?|Leaving before they ask. I practice daily.|An artist never reveals that. Thanks for revealing it.
+@carl
+Buenas, {n}. ¿Carné, por favor? …Es broma. ¿Qué tal?|Hoy me he levantado con el cuatro. Un día normal tirando a bueno.|Puede pasar. Que tenga buen día.
+{n}, ¿ha comido? No se permite comer en la entrada.|Dos huevos y un café. Lo decidí a los dados.|Todo en regla. Circule. Con la boca cerrada.
+{n}, ¿cómo ve el próximo combate?|Sale lo que sale. Pero suele salir bien.|Suerte. Yo sé de lo que hablo.
+{n}, ¿ha visto algo sospechoso en la plaza?|Una paloma. Tres veces. Sin carné.|Zona segura. Me quedo cinco minutos más.
+{n}, ¿qué hace usted fuera del turno?|Ruedo un poco. Por la mañana, sobre todo.|Me parece bien. Lo apunto en el registro.
+=
+Evening, {n}. ID, please? …Just kidding. How are you?|I woke up on a four today. Normal day, leaning good.|You may pass. Have a good day.
+{n}, have you eaten? No food allowed at the entrance.|Two eggs and a coffee. I rolled for it.|All in order. Move along. Mouth closed.
+{n}, how do you see the next battle?|You get what you roll. But it usually goes well.|Good luck. I know what I'm talking about.
+{n}, seen anything suspicious in the plaza?|A pigeon. Three times. No ID.|Area secure. I'll stay five more minutes.
+{n}, what do you do off duty?|I roll around a bit. Mostly in the morning.|Fine by me. I'll put it in the log.
+@joki
+¡BUUU! ¡{n}! ¡Ja, ja! ¿Qué tal?|¡Boing! ¡De muelle en muelle!|¡Ji, ji! ¡Sorpresa! …No, no había sorpresa.
+{n}, ¿quieres un caramelo? ¿O ya has comido?|Me trago una pelota y luego la escupo. ¡Boing!|¡Qué risa! ¡Mételo en la caja!
+{n}, ¿quieres jugar en el próximo combate?|Tres Jokis pequeñitos. ¡Pum, pum, pum! ¿Quieres jugar?|¡Ji, ji, ji! ¡Dale a la manivela!
+{n}, ¿y si salgo de la fuente cuando pase alguien?|Lo hice ayer. La paloma aún no ha vuelto.|¡Me quedo aquí, quietecito, esperando!
+{n}, ¿a qué te gusta jugar?|A esconderme. Dentro de mí. ¡Soy buenísimo!|¡Jugamos! ¡Pero las normas, luego! ¡Ja!
+=
+BOO! {n}! Ha ha! How are you?|Boing! From spring to spring!|Hee hee! Surprise! …No, there was no surprise.
+{n}, want a sweet? Or have you eaten?|I swallow a ball and spit it out. Boing!|How funny! Put it in the box!
+{n}, want to play in the next battle?|Three tiny Jokis. Bam, bam, bam! Want to play?|Hee hee hee! Turn the crank!
+{n}, what if I pop out of the fountain when someone passes?|I did it yesterday. The pigeon still hasn't come back.|I'll stay here, very still, waiting!
+{n}, what do you like to play?|Hide and seek. Inside myself. I'm brilliant at it!|Let's play! Rules come later! Ha!
+@gabriel
+Hola, {n}. ¿Un abrazo? ¿Cómo estás?|Blandito. Se me ha soltado un hilo, pero no duele.|Ven, que te abrazo otra vez. Por si acaso.
+{n}, ¿has merendado?|Galletas con leche. La leche se me queda en el relleno.|Qué bien. Dame un trocito y un abrazo.
+{n}, ¿te asusta el próximo combate?|Yo solo quiero abrazar. A veces aprieto de más.|No pasa nada. Yo voy contigo.
+{n}, ¿nos sentamos juntos en la fuente?|Una vez me caí dentro. Tardé tres días en secarme.|Aquí se está bien. Contigo, mejor.
+{n}, ¿qué haces cuando no hay nadie?|Me coso. Tengo dieciséis puntadas. Cada una es un recuerdo.|Qué bonito. Me lo guardo en el corazón. En el de la flecha.
+=
+Hi, {n}. A hug? How are you?|Soft. A thread came loose, but it doesn't hurt.|Come here, I'll hug you again. Just in case.
+{n}, have you had a snack?|Cookies and milk. The milk stays in my stuffing.|How nice. Give me a little piece and a hug.
+{n}, does the next battle scare you?|I only want to hug. Sometimes I squeeze too hard.|It's okay. I'm coming with you.
+{n}, shall we sit by the fountain together?|I fell in once. It took me three days to dry.|It's nice here. With you, nicer.
+{n}, what do you do when you're alone?|I sew myself up. Sixteen stitches. Each one is a memory.|How lovely. I'll keep it in my heart. The one with the arrow.
