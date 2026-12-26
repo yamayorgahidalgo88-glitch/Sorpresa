@@ -1,4 +1,5 @@
-# Modo cavernícola (temporada futura, SOLO desarrollador; como el modo dulce) — HECHO 26-12, sin activar
+# Modo prehistoria (antes «modo cavernícola»; temporada futura, SOLO desarrollador, como el modo dulce) — HECHO 26-12, sin activar
+- 26-12: el usuario confirma que la Colección Cavernícola NO se abre a todos: se guarda para el modo prehistoria. De momento hay 2 modos guardados: dulce y prehistoria.
 - Los «modos» son temporadas que se meterán con el tiempo; todo lo que el usuario diga con «modo cavernícola» se junta aquí. Se activa cuando él lo pida.
 - Colección `LLAVES.cueva` (dev: true): llave cavernícola, marco `k-cueva`, emoji `trofeo` (piedra tallada a golpes hasta ser trofeo) y 4 skins (completa, como las demás). Para hacerla pública: quitar `dev`.
 - Mory Cavernícola (`tanko:cueva`, sk_mory_cueva.glb): `mory_cueva_rig/anim.py`. Las ruedas vienen pegadas al carro: no giran, traquetea; el cañón retrocede. Efectos: bala de roca y bloque de hielo con raspa.

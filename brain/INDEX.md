@@ -19,8 +19,9 @@
 - `proyectos/ideas_50.md` — 50 ideas nuevas dadas el 25-12, a la espera de que el usuario elija
 - `proyectos/ideas_150.md` — 150 ideas más (personajes, social con Guerra de territorios, colección)
 - `proyectos/plaza_y_guerra.md` — plaza, clan, guerra, maestrías x2, biblioteca, circo y charlas de la plaza
-- `proyectos/modo_cavernicola.md` — temporada cavernícola (solo dev): skins Mory y Willson, llave, marco y emoji; hecha, sin activar
+- `proyectos/modo_cavernicola.md` — «modo prehistoria» (solo dev, guardado): 4 skins, llave, marco y emoji; hecha, sin activar
 - `proyectos/carl_y_supers.md` — Carl en cruz y súpers inmediatos, por rehacer
+- `proyectos/lanzamiento.md` — salida en Play Store en enero: prioridades, servidor, pagos, fechas
 - `proyectos/modo_dulce.md` — temporada «modo dulce» (sin activar): skins, pase 35, maestría
 - `proyectos/reinicio.md` — reinicio total de cuentas: PREPARADO, se hace solo cuando el usuario lo diga (`tools/reinicio.sh`)
 - `../tools/limpiar_figuras.py` — limpia la pintura de los personajes de la historia (ver modo_historia.md)
