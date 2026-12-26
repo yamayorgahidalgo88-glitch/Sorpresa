@@ -7,8 +7,9 @@ const S = () => window.__sapi, R = (a, b) => a + Math.random() * (b - a), pick =
 /* ---------- lugares: nodos por los que se anda, uniones, sitios para charlar y cosas que mirar ---------- */
 export const LUGAR = {
   plaza: { img: 'assets/social/plaza.webp', W: 941, H: 1672, foco: .5, alto: 112, max: 7, an: [54, 36], no: [[490, 862, 214, 134]],
-    nodos: { ne: [660, 722], tf: [490, 692], e: [745, 822], se: [668, 978], s: [548, 1040], so: [330, 1022], o: [232, 880], no: [312, 722], arr: [628, 655], s2: [425, 1125], s3: [446, 1232], esc: [458, 1330], baj: [388, 1425], pu: [290, 1525], fin: [185, 1610], c2: [785, 985], c3: [805, 890], f1: [505, 1300], f2: [600, 1362], f3: [705, 1382], f4: [790, 1362] },
-    unir: 'no-tf tf-ne tf-arr ne-e e-se se-s s-so so-o o-no arr-ne so-s2 s-s2 s2-s3 s3-esc esc-baj baj-pu pu-fin se-c2 c2-c3 c3-e s3-f1 f1-f2 f2-f3 f3-f4', mirar: [],
+    nodos: { ne: [660, 722], tf: [490, 692], e: [745, 822], se: [668, 978], s: [548, 1040], so: [330, 1022], o: [232, 880], no: [312, 722], arr: [628, 655], s2: [425, 1125], s3: [446, 1232], esc: [458, 1330], baj: [388, 1425], pu: [290, 1525], fin: [185, 1610], c2: [785, 985], c3: [805, 890], f1: [505, 1300], f2: [600, 1362], f3: [705, 1382], f4: [790, 1362], t1: [276, 772], t2: [192, 846], t3: [262, 962], b1: [702, 592], b2: [730, 646] },
+    unir: 'no-tf tf-ne tf-arr ne-e e-se se-s s-so so-o o-no arr-ne so-s2 s-s2 s2-s3 s3-esc esc-baj baj-pu pu-fin se-c2 c2-c3 c3-e s3-f1 f1-f2 f2-f3 f3-f4 no-t1 t1-o t2-o o-t3 t3-so arr-b2 ne-b2 b2-b1',
+    mirar: [['t1', -1, -.35, 'tienda'], ['t2', -1, -.6, 'tienda'], ['t3', -1, .1, 'tienda'], ['b1', .45, -1, 'tablon'], ['arr', .7, -1, 'tablon'], ['tf', -.1, 1], ['tf', -.2, -1], ['so', .6, -1], ['e', -1, .1], ['s', -.3, -1], ['f1', .9, -.7], ['pu', 1, .7]],
     capas: [{ k: 0, y: 861, b: [350, 730, 630, 905], a: [[426, 848], [527, 865], [566, 813], [427, 783]] }, { k: 0, b: [0, 1425, 135, 1672] }, { k: 0, b: [330, 1545, 580, 1672] }, { k: 0, b: [845, 120, 941, 215] }, { k: 1, b: [343, 72, 432, 152] }, { k: 1, y: 1191, b: [764, 868, 840, 934] }, { k: 2, b: [254, 398, 328, 482] }, { k: 2, b: [492, 350, 548, 420] }, { k: 2, b: [636, 486, 684, 530] }],
     tapa: [   // [y del suelo, silueta]
       [860, '444,706 455,700 462,713 471,690 485,687 498,692 503,709 515,697 528,697 534,711 531,742 545,741 556,743 561,733 577,728 600,737 601,757 630,778 637,795 645,790 663,789 684,806 686,830 693,850 692,880 680,905 655,928 621,947 620,960 560,983 520,985 512,975 510,987 450,988 390,977 340,957 305,920 288,880 288,855 300,850 293,830 293,818 320,815 337,805 345,790 362,780 360,765 370,752 400,745 440,745'],   // fuente
@@ -45,6 +46,14 @@ void main(){ vec2 q=p, e=min(q-B.xy,B.zw-q); float bo=smoothstep(0.,9.,min(e.x,e
  else { float y=1.-(q.y-B.y)/(B.w-B.y); vec2 d=vec2((n(vec2(q.x*.05,q.y*.05+T*3.4))-.5)*20.*y,(n(vec2(q.x*.07+9.,q.y*.04+T*4.))-.5)*16.*y)*bo; vec3 f=L(q+d); c=mix(c,f,.95)*(1.+.12*sin(T*13.+q.y*.1)); }
  gl_FragColor=vec4(c,a); }`;
 function bola() { const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.4)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(k); }
+// las cosas que venden los puestos: manzana, poción, gema, saquito y pan
+function genero(mats) {
+  const m = (c, e = 0) => { const q = new THREE.MeshStandardMaterial({ color: c, roughness: .45, emissive: c, emissiveIntensity: .18 + e }); mats.push(q); return q; }, me = (g, q, x = 0, y = 0, z = 0) => { mats.push(g); const o = new THREE.Mesh(g, q); o.position.set(x, y, z); return o; }, G = (...h) => { const g = new THREE.Group(); g.add(...h); return g; };
+  const pan = me(new THREE.CapsuleGeometry(6, 13, 4, 10), m(0xd99a45)); pan.rotation.z = 1.2;
+  return [G(me(new THREE.SphereGeometry(9, 14, 10), m(0xe23b32)), me(new THREE.CylinderGeometry(1, 1.3, 6, 6), m(0x6b4020), 0, 10), me(new THREE.SphereGeometry(3.4, 8, 6), m(0x5fb83a), 4, 11)),
+    G(me(new THREE.SphereGeometry(8.5, 14, 10), m(0x9b4dff, .3)), me(new THREE.CylinderGeometry(3, 3.6, 8, 10), m(0xc9a4ff), 0, 10), me(new THREE.CylinderGeometry(3.6, 3.6, 4, 10), m(0x8a5a2c), 0, 15)),
+    G(me(new THREE.OctahedronGeometry(10), m(0x35d0f0, .35))), G(me(new THREE.SphereGeometry(9, 12, 9), m(0xb98246)), me(new THREE.ConeGeometry(5, 9, 10), m(0xb98246), 0, 10), me(new THREE.TorusGeometry(3.6, 1.4, 6, 12), m(0xffc93d), 0, 7.5)), G(pan)];
+}
 let REN = null, ACT = null, BOLA = null;   // un solo lienzo 3D para los dos lugares
 export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = nombre que se ve encima)
   quita(); const D = LUGAR[sitio], bajo = !!window.__lowGfx;
@@ -98,23 +107,34 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   let CH = null, prox = 5; const vistos = new Set(), dichas = {};
   const visible = P => { const x = (P.x - E.ox) * E.esc, y = (P.y - E.oy) * E.esc; return x > 34 && x < E.w - 34 && y > 90 && y < E.h - 120 && !tapado(P); };
   const libre = P => P.listo && P.frio <= 0 && (P.est === 'anda' || P.est === 'para');
-  const habla = (P, Q) => { const L = window.__charlas; if (CH || !L || P.t === Q.t) return false; const k = [P.t, Q.t].sort().join(), ya = dichas[k] || (dichas[k] = []); if (ya.length >= 20) ya.length = 0; let i; do i = Math.floor(Math.random() * 20); while (ya.includes(i)); const T = L.saca(P.t, Q.t, i); if (!T) return false; ya.push(i);
+  const habla = (P, Q) => { const L = window.__charlas; if (CH || !L || P.t === Q.t) return false; const k = [P.t, Q.t].sort().join(), ya = dichas[k] || (dichas[k] = []); if (ya.length >= 20) ya.length = 0; let i = 0; if (ya.length || Math.random() < .25) do i = Math.floor(Math.random() * 20); while (ya.includes(i)); const T = L.saca(P.t, Q.t, i); if (!T) return false; ya.push(i);
     CH = { p: [P, Q], T, n: -1, t: .5 }; for (const [a, b] of [[P, Q], [Q, P]]) { a.est = 'habla'; mira(a, b.x - a.x, Math.max(b.y - a.y, -12) + 16); } return true; };
   const calla = () => { boc.classList.remove('on'); for (const P of CH.p) { P.est = 'para'; P.espera = R(.2, .7); P.frio = R(7, 13); } CH = null; prox = R(4, 8); };
   const hablando = dt => { if ((CH.t -= dt) > 0) return; const l = CH.T[++CH.n]; if (!l) return calla(); const P = CH.p[l[0]]; CH.t = 1.5 + l[1].length * .055; CH.q = P; boc.firstChild.textContent = l[1]; boc.classList.add('on'); CH.w = 0; if (/[!¡]/.test(l[1]) || Math.random() < .3) P.salto = .9; };
   const cruces = dt => {   // ¿alguien se acaba de cruzar con alguien?
     for (let i = 0; i < E.P.length; i++) for (let j = i + 1; j < E.P.length; j++) { const P = E.P[i], Q = E.P[j], k = i + '-' + j; if (!P.listo || !Q.listo) continue; const d = cerca(P, Q); if (d > 1.9) { vistos.delete(k); continue; } if (d > 1.35 || vistos.has(k)) continue; if (CH || !libre(P) || !libre(Q) || !visible(P) || !visible(Q)) continue; vistos.add(k); if (Math.random() < .75) habla(P, Q); }
-    if (!CH && (prox -= dt) <= 0) { prox = R(5, 9); const L = E.P.filter(libre); if (L.length > 1) { const a = pick(L), b = L.filter(x => x !== a).sort((p, q) => cerca(p, a) - cerca(q, a))[0]; vistos.clear(); ve(a, b.nd); b.est = 'para'; b.espera = Math.max(b.espera, 5); } } };   // si hace rato que nadie habla, uno va a buscar a otro
-  const llega = P => { P.est = 'para'; const M = D.mirar.find(m => m[0] === P.nd); if (M && Math.random() < .8) { P.est = 'mira'; P.espera = R(3.5, 7); return mira(P, M[1], M[2]); } P.espera = R(.2, 2.2); if (Math.random() < .5) mira(P, R(-1, 1), 1); };
+    if (!CH && (prox -= dt) <= 0) { prox = R(5, 9); const L = E.P.filter(libre); if (L.length > 1) { const a = pick(L), b = L.filter(x => x !== a).sort((p, q) => cerca(p, a) - cerca(q, a))[0]; vistos.clear(); suelta(a); suelta(b); ve(a, b.nd); b.est = 'para'; b.espera = Math.max(b.espera, 5); } } };   // si hace rato que nadie habla, uno va a buscar a otro
+  /* puestos de la tienda: coge una cosa del mostrador, la mira por los dos lados y la deja (o se la queda) · tablón: se queda leyendo */
+  const GEN = sitio === 'plaza' ? genero(mats) : [], POBL = D.mirar.filter(m => m[3]).map(m => m[0]);
+  const suelta = P => { if (P.cosa) { P.base.remove(P.cosa); P.cosa = null; } P.tc = 0; P.lee = null; P.adj.rotation.x = 0; };
+  const curiosea = (P, dt) => {
+    P.tl -= dt; const [dx, dy] = P.mi;
+    if (P.lee === 'tablon') { if (P.tl <= 0) { P.tl = R(1, 2); const g = R(-.35, .35); mira(P, dx + g, dy); } P.adj.rotation.x = .05 * Math.sin(T.value * 1.7); return; }
+    if (!P.cosa) { P.adj.rotation.x *= Math.max(0, 1 - dt * 6); if (P.tl > 0 || P.espera < 2.6) return; P.cosa = pick(GEN).clone(); P.cosa.scale.setScalar(0); P.base.add(P.cosa); P.tc = 0; P.gua = Math.random() < .35; mira(P, dx + R(-.3, .3), dy); return; }
+    P.tc += dt; const t = P.tc, sube = Math.min(1, t / .7), vuelve = Math.max(0, Math.min(1, (t - 2.1) / .6)), l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, k = sube * (1 - vuelve), f = P.rx * (P.gua ? 1.6 - vuelve - .15 * sube : 1.6 - .15 * k), al = P.h * (P.gua ? .28 + .36 * sube - .2 * vuelve : .28 + .36 * k);
+    P.adj.rotation.x = .24 * Math.sin(Math.min(1, t / .9) * Math.PI) + (P.gua ? 0 : .2 * Math.sin(vuelve * Math.PI)); P.cosa.position.set(ux * f, al - uy * f * .45, (uy >= 0 ? 60 : -60) + 40); P.cosa.rotation.y = t * 2.4; P.cosa.scale.setScalar(Math.min(1, t * 5) * (P.gua ? 1 - vuelve : 1 - Math.max(0, (t - 2.55) / .2)) * 1.4);
+    if (t > 2.75) { if (P.gua) P.salto = .8; P.base.remove(P.cosa); P.cosa = null; P.tl = R(.4, 1.2); }
+  };
+  const llega = P => { P.est = 'para'; const M = pick(D.mirar.filter(m => m[0] === P.nd)); if (M && (M[3] || Math.random() < .8)) { P.est = 'mira'; P.espera = M[3] === 'tienda' ? R(8, 14) : M[3] ? R(6, 10) : R(3.5, 7); if (M[3]) { P.lee = M[3]; P.mi = [M[1], M[2]]; P.tl = R(.5, 1); } return mira(P, M[1], M[2]); } P.espera = R(.2, 2.2); if (Math.random() < .5) mira(P, R(-1, 1), 1); };
   const paso = (P, dt) => {
     P.frio -= dt;
     if (P.est === 'anda') { const [nx, ny] = D.nodos[P.ruta[0]], [px, py] = D.nodos[P.nd]; let ux = nx - px, uy = ny - py; const ul = Math.hypot(ux, uy); if (ul > 1) { ux /= ul; uy /= ul; } else ux = uy = 0;   // cada uno va por su derecha
-      const tx = nx - uy * P.rx * .85, ty = ny + ux * P.ry * .8; let dx = tx - P.x, dy = ty - P.y; const d = Math.hypot(dx, dy); if (d < 9 || (ul > 1 && (P.x - nx) * ux + (P.y - ny) * uy > -4 && d < 60)) { P.nd = P.ruta.shift(); P.atas = 0; if (!P.ruta.length) llega(P); return; }
+      const fijo = P.ruta.length === 1 && POBL.includes(P.ruta[0]) ? 0 : 1, tx = nx - uy * P.rx * .85 * fijo, ty = ny + ux * P.ry * .8 * fijo; let dx = tx - P.x, dy = ty - P.y; const d = Math.hypot(dx, dy); if (d < 9 || (ul > 1 && (P.x - nx) * ux + (P.y - ny) * uy > -4 && d < 60)) { P.nd = P.ruta.shift(); P.atas = 0; if (!P.ruta.length) llega(P); return; }
       dx /= d; dy /= d; const v = P.vel * dt * (D.alto / 125) * (.72 + .28 * Math.abs(dx)); let gx = dx, gy = dy;
       for (const Q of E.P) { if (Q === P || !Q.listo) continue; const c = cerca(P, Q), qx = Q.x - P.x, qy = Q.y - P.y; if (c < 1.8 && qx * dx + qy * dy > 0) { const l = (dx * qy - dy * qx) > 0 ? -1 : 1, f = (1.8 - c) * 1.1; gx += -dy * l * f; gy += dx * l * f; } }   // se aparta un poco para no chocar
       const g = Math.hypot(gx, gy) || 1, x0 = P.x, y0 = P.y; P.x += gx / g * v; P.y += gy / g * v; P.qx = x0; P.qy = y0; P.qv = v; P.qd = [dx, dy]; mira(P, gx / g, gy / g); }
-    else if (P.est !== 'habla') { P.espera -= dt; if (P.est === 'para' && P.espera > .5 && Math.random() < dt * .12) P.salto = 1;
-      if (P.espera <= 0) { const o = nodos.filter(n => n !== P.nd && !E.P.some(q => q !== P && (q.ruta[q.ruta.length - 1] || q.nd) === n)); ve(P, pick(o.length ? o : nodos)); } }
+    else if (P.est !== 'habla') { P.espera -= dt; if (P.est === 'para' && P.espera > .5 && Math.random() < dt * .12) P.salto = 1; if (P.lee) curiosea(P, dt);
+      if (P.espera <= 0 && !P.cosa) { if (P.lee) suelta(P); const o = nodos.filter(n => n !== P.nd && !E.P.some(q => q !== P && (q.ruta[q.ruta.length - 1] || q.nd) === n)), g = o.filter(n => POBL.includes(n)), y = POBL.includes(P.nd); ve(P, pick(g.length && !y && Math.random() < .4 ? g : o.length ? o : nodos)); } }
     P.salto = Math.max(0, P.salto - dt); let da = P.dir - P.an; da = Math.atan2(Math.sin(da), Math.cos(da)); P.an += da * Math.min(1, dt * 7);
   };
   const choques = dt => {

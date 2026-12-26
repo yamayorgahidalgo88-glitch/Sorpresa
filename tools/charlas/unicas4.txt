@@ -1,0 +1,201 @@
+@ayew
+rogue|Rogue, ¿haces de poste para la red?|¿Y tengo que moverme?|Ni un poco. Naciste para esto.||Rogue, could you be the net post?|Do I have to move?|Not at all. You were born for this.
+pomona|Pomona, tienes un saque tremendo.|Eran manzanas.|¡Pues imagínate con un balón!||Pomona, what a serve!|Those were apples.|Imagine it with a ball!
+cromwan|Majestad, el balón le ha dado en la nariz.|¿Qué balón?|…Nada, nada. Buen bloqueo.||Your Majesty, the ball hit your nose.|What ball?|…Never mind. Nice block.
+gloop|Aly, teletransportarse en la red es falta.|Solo quería ver el otro lado.|Es igual que este, pero perdiendo.||Aly, teleporting over the net is a foul.|I just wanted to see the other side.|Same as this one, but losing.
+sise|¿Para qué equipo juega el pájaro?|Para el contrario. Siempre.|Entonces empatáis mucho.||Which team does the bird play for?|The other one. Always.|You must tie a lot.
+eiv|¿Tu nave puede hacer de foco?|¿Y si se enciende el rayo?|Entonces se acabó el partido.||Could your ship be our floodlight?|And if the ray goes off?|Then the match is over.
+sevora|Sevora, el balón se bota, no se mastica.|Es que bota dentro de la boca.|…Punto para ti.||Sevora, you bounce the ball, not chew it.|It bounces inside my mouth.|…Point to you.
+bolab|¡Pásala, Bolab!|¡Bolab pasar! …Balón ser charco.|Es el tercero hoy. No pasa nada.||Pass it, Bolab!|Bolab pass! …Ball is puddle.|Third one today. It's fine.
+mauna|¿Vóley playa en tu isla?|Con siesta entre set y set, colega.|Así llegamos al quinto.||Beach volleyball on your island?|With a nap between sets, buddy.|Then we'd make it to the fifth.
+clomny|¡Es un solo balón, Clomny!|¡ME SOBRAN MANOS!|Anda, saca los otros cinco.||It's just one ball, Clomny!|I HAVE HANDS TO SPARE!|Fine, bring out the other five.
+barwinn|¿Tu tigre quiere jugar?|Solo si nadie le toca la cabeza.|¿La tiene delicada?|…Se le gira.||Does your tiger want to play?|Only if nobody touches his head.|Is it sensitive?|…It spins.
+dirk|Dirk, has pinchado el balón.|Venía hacia mí.|Eso es lo que hacen los balones.||Dirk, you popped the ball.|It was coming at me.|That's what balls do.
+jaspe|Salta conmigo, Jaspe. Flojito.|Jaspe saltar flojito. ¡BRUM!|He botado yo más que el balón.||Jump with me, Jaspe. Softly.|Jaspe jump soft. BOOM!|I bounced higher than the ball.
+barny|¿Eco sabe contar los puntos?|Hasta que se duerme.|O sea, dos.||Can Echo keep score?|Until he falls asleep.|So, two points.
+batisko|¿Jugabas a algo en la cueva?|A la pelota contra la pared.|¿Y quién ganaba?|La pared.||Did you play anything in the cave?|Ball against the wall.|Who won?|The wall.
+orion|¡Orión, tuya!|Zzz.|¡Ha botado en su barriga! ¡Punto!||Orion, yours!|Zzz.|It bounced off his belly! Point!
+umbra|¿Mi sombra salta más que yo?|Un poquito. Le pongo ganas.|Pues mañana entrenamos en serio.||Does my shadow jump higher than me?|A little. I try hard.|Then tomorrow we train for real.
+glop|Blob, ¿y el balón?|¿El redondo? Muy bueno.|Voy a comprar otro. Uno que sepa mal.||Blob, where's the ball?|The round thing? Very good.|I'll buy another. One that tastes bad.
+peipo|¿Qué comen los campeones, Peipo?|¡Lo que yo cocino!|¿Y lo que no explota?|…Plátanos.||What do champions eat, Peipo?|Whatever I cook!|And that doesn't explode?|…Bananas.
+feiron|Contigo no hace falta equipo, Feirón.|Seis jugadores y me sobran dos brazos.|Para animar.||You don't need a team, Feirón.|Six players and two arms left over.|For cheering.
+willson|¡Willson, un vaso de agua, por favor!|¡Aquí tiene! Bueno… medio.|Medio está perfecto. Gracias.||Willson, a glass of water, please!|Here you are! Well… half.|Half is perfect. Thank you.
+fix|¿Por qué el balón hace tic, tac?|¡Es para meterle emoción!|¡Fuera! ¡FUERA DE LA PISTA!||Why is the ball ticking?|To add excitement!|Out! OUT OF THE COURT!
+duno|¿Zip quiere hacer de balón?|Se lo pensará. Dice que le da corte.|A mí me daría la corriente.||Does Zip want to be the ball?|He's shy about it.|And I'd be shocked.
+kogi|Tus zapatillas con muelles son trampa.|Son «ayuda técnica».|¿Las tienes en mi número?||Your spring sneakers are cheating.|They're "technical assistance".|Do you have my size?
+ogul|¿Dónde va a caer el balón?|En tu cara.|¿En mi…? ¡Ay!||Where will the ball land?|On your face.|On my…? Ouch!
+maxer|¡Corres muchísimo, pero no saltas!|¡Con una rampa, sí!|Traigo una tabla.||You're super fast, but you can't jump!|I can with a ramp!|I'll get a plank.
+dollix|¿Quieres sacar, Dollix?|Se me ha i-do el brazo con el balón.|¡Pero ha entrado!||Want to serve, Dollix?|My arm flew off with the ball.|But it went in!
+caros|¿Se puede jugar en tu barca?|Se vuelca.|Entonces jugamos sentados.||Can we play on your boat?|It tips over.|Then we'll play sitting down.
+baltor|¿Es usted el señor del trono de la grada?|Vengo de incógnito.|No se preocupe. Nadie ha visto los esqueletos.||Are you the man with the throne in the stands?|I'm undercover.|Don't worry. Nobody saw the skeletons.
+cerbi|¡Tres recogepelotas en uno!|¡La tengo! ¡La tengo! ¡Se la comió él!|Contábamos con eso.||Three ball boys in one!|Got it! Got it! He ate it!|We expected that.
+yuki|¿Estabas en la red todo el partido?|Me enredé al esconderme.|Pues has bloqueado cuatro.||Were you in the net all match?|I got tangled hiding.|You blocked four shots.
+cryo|¿Te apuntas? Falta gente.|¿Es una orden?|No. Es una invitación.|Entonces sí.||Want to join? We need players.|Is that an order?|No. An invitation.|Then yes.
+glacius|Comandante, ¿jugamos en el hielo?|¿Con patines o con barriga?|Con barriga. Usted va en mi equipo.||Commander, shall we play on ice?|On skates or bellies?|Bellies. You're on my team.
+egis|Con tu escudo no pasa ni un balón.|¿Es legal?|Hasta que alguien pregunte.||No ball gets past your shield.|Is it legal?|Until someone asks.
+serafo|¿Nos haces un himno para el equipo?|Ya lo tengo. Rima «remate» con «aguacate».|Es perfecto.||Will you write our team anthem?|Done. It rhymes "spike" with "bike".|It's perfect.
+nimbo|¡Nimbo, no soples el balón!|¡Quería ayudar! ¿Adónde ha ido?|Creo que a otro país.||Nimbo, don't blow on the ball!|I wanted to help! Where did it go?|Another country, I think.
+syle|¿A que el deporte no se calcula?|Rematas a la derecha un 81 %.|…Hoy remataré a la izquierda.|Lo sabía.||You can't calculate sports, right?|You spike right 81% of the time.|…Today I'll go left.|I knew it.
+treason|¿Cuántos balones hay en juego?|El que ves y el de verdad.|¡Con razón fallo tanto!||How many balls are in play?|The one you see and the real one.|No wonder I keep missing!
+carl|Echemos a suertes el saque, Carl.|Ruedo… ¡Cinco!|¿Eso es que saco yo?|Suena a que sí.||Let's draw for serve, Carl.|Rolling… Five!|Does that mean I serve?|Sounds like it.
+joki|¡El balón tiene muelle!|¡BUU! ¡Soy yo!|Botas de maravilla, Joki. Otra vez.||This ball has a spring!|BOO! It's me!|You bounce wonderfully, Joki. Again.
+gabriel|¿Vienes a animarnos, Gabriel?|He traído abrazos para los dos equipos.|Eso es trampa. Pero me gusta.||Coming to cheer for us, Gabriel?|I brought hugs for both teams.|That's cheating. But I like it.
+@istian
+rogue|Rogue, tu golpe mide 9 sobre 10.|¿Y el punto que falta?|Lo guardas para no hacer daño. Me gusta.||Rogue, your punch scores 9 out of 10.|What about the missing point?|You hold it back to avoid hurting people. I like that.
+pomona|Consulta: ¿una estatua se aburre?|Miro nubes. Van despacio, como yo.|Activando modo mirar nubes.||Query: do statues get bored?|I watch clouds. They're slow, like me.|Activating cloud-watching mode.
+cromwan|Tu pulso es cero, majestad.|Es que soy de piedra.|El mío también es cero. Nos llevaremos bien.||Your pulse is zero, Your Majesty.|I'm made of stone.|Mine is zero as well. We'll get along.
+gloop|¿Tú también eres un robot?|Afirmativo. De más lejos.|Solicito un apretón de tornillos.||Are you a robot too?|Affirmative. From farther away.|Requesting a handshake of bolts.
+sise|Detecto dos señales en un cuerpo.|Y ninguna obedece.|Como mis dos piernas cuando bailo.||I detect two signals in one body.|And neither obeys.|Like my legs when I dance.
+eiv|Tu nave pierde aceite.|Es camuflaje.|Tengo una venda. Digo, una junta.||Your ship is leaking oil.|It's camouflage.|I have a bandage. I mean, a gasket.
+sevora|Advertencia: estás mordiendo mi brazo.|Está muy hecho.|Es titanio. Cuida esos dientes.||Warning: you're biting my arm.|It's overcooked.|It's titanium. Mind your teeth.
+bolab|Bolab, a 1.200 grados me derrito.|¡Bolab no abrazar! ¡Bolab saludar!|Gracias. Saludo recibido desde lejos.||Bolab, I melt at 1,200 degrees.|Bolab no hug! Bolab wave!|Thanks. Wave received from afar.
+mauna|¿Cómo se entra en modo tranquilo?|Apaga cosas, colega.|He apagado el oído. ¿Qué has dicho?||How do you enter calm mode?|Switch things off, buddy.|I switched off my hearing. What did you say?
+clomny|Tu grito ha alcanzado 104 decibelios.|¡¿Y ESO ES MUCHO?!|105. Nuevo récord.||Your shout reached 104 decibels.|IS THAT A LOT?!|105. New record.
+barwinn|Mi sensor dice que el tigre es un gato.|¡Chsss! Apaga el sensor.|Sensor apagado. Qué gran tigre.||My sensor says the tiger is a cat.|Shhh! Turn it off.|Sensor off. What a great tiger.
+dirk|Desviación de tus cuchillos: 0,1 cm.|Hoy hacía viento.|Yo fallé una canasta por un pájaro. Te entiendo.||Your knives are off by 0.1 cm.|It was windy today.|A bird made me miss a basket. I understand.
+jaspe|Tus cristales emiten una señal.|¿Señal decir qué?|Dice «hola» muy despacio.||Your crystals emit a signal.|What signal say?|It says "hello" very slowly.
+barny|El oído de Eco supera a mi antena.|Se lo diré. Se pondrá insoportable.|Ya lo ha oído.||Echo's hearing beats my antenna.|I'll tell him. He'll be unbearable.|He already heard.
+batisko|Yo estuve apagado cuatro años.|Y yo nueve en la cueva.|Sumados, trece. Hay que celebrar mucho.||I was switched off for four years.|And I spent nine in a cave.|Thirteen in total. We must celebrate a lot.
+orion|¿Qué es un sueño, Orión?|Ver cosas con los ojos cerrados.|Yo los cierro y veo «batería baja».||What is a dream, Orion?|Seeing things with your eyes closed.|I close mine and see "low battery".
+umbra|No te detecta ningún sensor.|Qué halago.|Pero sé que estás. Se oye la risita.||No sensor can detect you.|How flattering.|But I know you're there. I can hear giggling.
+glop|Has comido 11 kilos en 4 minutos.|¿Y eso está bien?|Es estadísticamente precioso.||You ate 25 pounds in 4 minutes.|Is that good?|It's statistically beautiful.
+peipo|Tu flan tiene un 60 % de explosivo.|¡Un 60 % de emoción!|Actualizando diccionario.||Your flan is 60% explosive.|60% emotion!|Updating dictionary.
+feiron|¿Cómo coordinas ocho brazos?|Cantando.|A mí me cuesta con dos. ¿Qué canción es?||How do you coordinate eight arms?|By singing.|I struggle with two. Which song?
+willson|Tu temblor es de 7 veces por segundo.|¿Es… grave?|Es un ritmo muy bueno. Sirve para bailar.||You tremble 7 times per second.|Is it… serious?|It's a great rhythm. Good for dancing.
+fix|Peligro. Peligro. Peligro.|¡Si solo es una maqueta!|La maqueta también echa humo.||Danger. Danger. Danger.|It's only a model!|The model is smoking too.
+duno|¿Me prestas a Zip? Batería al 4 %.|Te va a dejar al 400.|¡HE CONTADO TODOS LOS ÁRBOLES!||Can I borrow Zip? Battery at 4%.|He'll take you to 400.|I'VE COUNTED EVERY TREE!
+kogi|Me sobra un tornillo desde tu revisión.|Era decorativo.|Lo llevaré en el bolsillo. Por cariño.||I have a spare screw since your checkup.|It was decorative.|I'll keep it in my pocket. Out of affection.
+ogul|Tu ojo adivina. Yo calculo.|¿Y quién acierta más?|Hoy, tú. Había sardina.||Your eye guesses. I calculate.|Who's right more often?|You, today. There was a sardine.
+maxer|Tu motor necesita una revisión.|¡Luego! ¡Ahora corro!|Se te ha caído una rueda. Es ahora.||Your engine needs a checkup.|Later! I'm racing!|You lost a wheel. It's now.
+dollix|¿Tú también funcionas con cuerda?|Con tres vuel-tas.|Yo con enchufe. Es menos elegante.||Do you also run on winding?|Three turns.|I use a plug. It's less elegant.
+caros|¿Los robots suben a tu barca?|Nunca ha venido ninguno.|Entonces paso solo a saludar.||Do robots board your boat?|None has ever come.|Then I'll just stop by to say hi.
+baltor|Temperatura de tu reino: excesiva.|Gracias.|No era un… De nada.||Your realm's temperature: excessive.|Thank you.|That wasn't a… You're welcome.
+cerbi|¿Quién manda de los tres?|¡Yo! ¡Yo! ¡La barriga!|Respuesta coherente.||Which of you three is in charge?|Me! Me! The belly!|Consistent answer.
+yuki|Te detecto por calor, Yuki.|¡Pero si voy de blanco!|Llevas una sopa en la mano.||I can see your heat, Yuki.|But I'm dressed in white!|You're carrying soup.
+cryo|¿Te programaron para obedecer?|Me entrenaron.|A mí me cambiaron el programa unos amigos.|A mí también.||Were you programmed to obey?|Trained.|Some friends changed my program.|Mine too.
+glacius|¿Me resfriaré en tu casa?|Te pondré una manta en la batería.|Nadie había pensado en mi batería.||Will I freeze at your place?|I'll put a blanket on your battery.|Nobody ever thought of my battery.
+egis|Tu escudo refleja el 100 % de la luz.|Es la costumbre.|Me veo la cara. Tengo buena cara.||Your shield reflects 100% of light.|Force of habit.|I can see my face. It's a good face.
+serafo|Tu canción me produce una fuga de aceite.|¿Por el ojo?|Sí. ¿Es normal?|Es lo más normal del mundo.||Your song causes me an oil leak.|From the eye?|Yes. Is it normal?|The most normal thing in the world.
+nimbo|Nimbo, el agua me oxida.|¡Lluevo alrededor! ¡Como un anillo!|Ingenioso. Estoy seco y rodeado.||Nimbo, water rusts me.|I'll rain around you! Like a ring!|Clever. I'm dry and surrounded.
+syle|¿Partida de cálculo mental?|Empiezo: 73.|74. Creo que esto puede durar.||A mental math match?|I'll start: 73.|74. This could take a while.
+treason|He analizado tu truco. La carta está en la otra mano.|¿Seguro?|…No está en ninguna mano. ¡Fascinante!||I analyzed your trick. The card's in the other hand.|Sure?|…It's in neither hand. Fascinating!
+carl|Un dado justo saca seis 1 de cada 6.|Yo, los sábados, más.|Pediré que me lo expliques un sábado.||A fair die rolls six 1 time in 6.|On Saturdays I roll it more.|Explain it to me on a Saturday.
+joki|Susto previsto en tres, dos…|¡BUU!|…Uno. Te has adelantado. Bien jugado.||Scare expected in three, two…|BOO!|…One. You were early. Well played.
+gabriel|Eres blando al 100 %.|¿Y tú cómo eres?|Duro por fuera. En revisión por dentro.||You are 100% soft.|And what are you?|Hard outside. Under review inside.
+@rogue
+gloop|¡Eh! ¡Que me elevas!|Probaba la grúa.|Pues bájame suave, que soy frágil. Es broma.||Hey! You're lifting me!|Testing the crane.|Put me down gently, I'm fragile. Just kidding.
+sise|¿Te molesta si te agarro la cola?|Es una serpiente entera, ten cuidado.|Encantado, serpiente.||Mind if I hold your tail?|It's a whole snake, careful.|Pleased to meet you, snake.
+eiv|Si invades, tendrás que pasar por mí.|¿Y si traigo merienda?|Entonces pasa, pasa.||If you invade, you'll have to get past me.|What if I bring snacks?|Come in, come in.
+sevora|¿Ya has probado a morderme?|Se me movió un diente.|Lo siento. Bebe leche.||Tried biting me yet?|I loosened a tooth.|Sorry. Drink some milk.
+bolab|¡Chocamos cabezas, Bolab!|¡PUM! ¡Otra vez!|¡PUM! …¿Quién eres tú?||Let's bump heads, Bolab!|BAM! Again!|BAM! …Who are you?
+mauna|Los volcanes hacéis piedras, ¿no?|Y con cariño, colega.|Entonces eres un poco mi abuelo.||Volcanoes make rocks, right?|With love, buddy.|So you're a bit like my grandpa.
+clomny|Me ha caído un martillo en la cabeza.|¡PERDÓN! ¿TE HAS HECHO DAÑO?|¿Yo? Mira cómo está el martillo.||A hammer fell on my head.|SORRY! ARE YOU HURT?|Me? Look at the hammer.
+barwinn|¿Necesitas a alguien que levante la carpa?|¿Entre cuántos?|Entre yo.||Need someone to raise the big top?|How many of you?|Just me.
+dirk|Tus cuchillos rebotan en mí.|Se me desafilan.|Puedes afilarlos aquí mismo, en el codo.||Your knives bounce off me.|It's blunting them.|You can sharpen them right here, on my elbow.
+jaspe|¡Tú y yo somos del mismo barro!|Jaspe no ser barro. Jaspe ser cristal.|Perdona. Yo sí soy barro, un poco.||You and I are cut from the same rock!|Jaspe no rock. Jaspe crystal.|Sorry. I'm the plain kind.
+barny|Eco se ha colgado de mi brazo.|Dice que eres muy firme.|No lo voy a bajar en todo el día.||Echo is hanging from my arm.|He says you're very steady.|I won't lower it all day.
+batisko|¿Yo entraría en tu colección de piedras?|¡Serías la joya!|Vale, pero vengo solo los jueves.||Would I fit in your rock collection?|You'd be the crown jewel!|Okay, but only on Thursdays.
+orion|Eres la única persona que ronca más que yo.|¿Tú roncas?|Suena a desprendimiento.||You're the only one who snores louder than me.|You snore?|It sounds like a landslide.
+umbra|Mi sombra pesa menos que yo, ¿no?|Muchísimo menos.|Pues te invito a subirte a caballito.||My shadow weighs less than me, right?|Far less.|Then hop on, piggyback ride.
+glop|¿Una piedra? ¿Seguro que la quieres?|Crujiente.|Come despacio, que era de adorno.||A rock? Sure you want it?|Crunchy.|Chew slowly, it was decoration.
+peipo|Tu pan de ayer me ha encantado.|¡Era un ladrillo!|Con razón repetí.||I loved your bread yesterday.|That was a brick!|No wonder I had seconds.
+feiron|Yo te levanto la olla grande.|¡Está llena para cien!|Con una mano. ¿Dónde la pongo?||I'll lift the big pot for you.|It's full, for a hundred!|One hand. Where do you want it?
+willson|Te acompaño, Willson. Conmigo no te empuja nadie.|Es usted un muro muy amable.|El mejor cumplido de mi vida.||I'll walk with you, Willson. Nobody will push you.|You're a very kind wall.|Best compliment of my life.
+fix|¿Ha explotado algo? Noté una brisa.|¡Eran cuarenta cohetes!|Refrescante.||Did something explode? I felt a breeze.|That was forty rockets!|Refreshing.
+duno|Zip me hace cosquillas.|A los demás los deja tiesos.|Yo ya venía tieso.||Zip tickles me.|He leaves everyone else stiff.|I came stiff.
+kogi|He roto tu martillo. Otra vez.|Era el irrompible.|Pues tenía una opinión muy alta de sí mismo.||I broke your hammer. Again.|That was the unbreakable one.|It had a very high opinion of itself.
+ogul|¿Tu láser quema la piedra?|¿Quieres probar?|Escríbeme «Rogue» en la espalda.||Can your laser burn stone?|Want to try?|Write "Rogue" on my back.
+maxer|Maxer, te has chocado conmigo.|¡No vi el muro!|Te he guardado el parachoques.||Maxer, you crashed into me.|I didn't see the wall!|I saved your bumper for you.
+dollix|¿Jugamos, Dollix? Con cuidado, que aprieto.|Me rom-po y me monto. No hay prisa.|Eres más dura que yo.||Shall we play, Dollix? I grip too hard.|I break and re-build. No hur-ry.|You're tougher than me.
+caros|Si subo a tu barca, se hunde.|Llevaré la grande.|¿Hay una grande?|La uso con tus parientes.||If I board your boat, it sinks.|I'll bring the big one.|There's a big one?|For your relatives.
+baltor|Tus esqueletos me pegan y se rompen.|Me estás dejando sin tropa.|Ayudo a montarlos, si quieres.||Your skeletons hit me and fall apart.|You're costing me my army.|I can help rebuild them.
+cerbi|¿Os lanzo un tronco?|¡Sí! ¡Sí! ¡Eso es un árbol!|Buscad, buscad.||Shall I throw you a log?|Yes! Yes! That's a tree!|Fetch, fetch.
+yuki|Puedes esconderte detrás de mí.|¡Eres el mejor escondite de la plaza!|No respiro, si quieres.||You can hide behind me.|You're the best hiding spot in the plaza!|I can hold my breath too.
+cryo|Descansa, Cryo. Hoy vigilo yo.|¿Hasta cuándo?|Hasta que quieras. No me canso.|…Gracias.||Rest, Cryo. I'll keep watch today.|Until when?|As long as you like. I don't tire.|…Thanks.
+glacius|Comandante, ¿echamos un pulso?|Con el ala.|Ha roto usted la mesa. Empate.||Arm wrestle, Commander?|Wing wrestle.|You broke the table. Draw.
+egis|Tú escudo, yo puños. Imparables.|Y nadie se queda atrás.|Eso, lo primero.||You shield, me fists. Unstoppable.|And nobody left behind.|That comes first.
+serafo|¿Me enseñas a tocar el arpa?|Con dos dedos y mucha suavidad.|…¿Se puede tocar con cero cuerdas?||Teach me to play the harp?|Two fingers, very gently.|…Can you play it with no strings?
+nimbo|¡Nimbo, salta sobre mí!|¡Boing! ¡Ay! ¡Estás duro!|Le pondré musgo para la próxima.||Nimbo, jump on me!|Boing! Ouch! You're hard!|I'll add some moss next time.
+syle|¿Qué pieza sería yo?|La torre. Sin duda.|¡Sabía que me ibas a decir la torre!||Which piece would I be?|The rook. Without a doubt.|I knew you'd say the rook!
+treason|¿Has escondido una carta debajo de mí?|Es el sitio más seguro del mundo.|Pues ahí se queda. No me levanto.||Did you hide a card under me?|Safest place in the world.|Then it stays. I'm not getting up.
+carl|Portero, ¿yo quepo por la puerta?|La puerta, no lo sé. La pared, seguro que no.|Hago yo otra puerta.||Doorman, will I fit through the door?|The door, maybe not. The wall, no.|I'll make another door.
+joki|Joki, te has quedado atascado en mi mano.|¡BUU! ¡Suéltame y verás!|Suelto… ¡Vaya vuelo!||Joki, you're stuck in my hand.|BOO! Let go and watch!|Letting go… What a flight!
+gabriel|Me da miedo apretarte, Gabriel.|Soy de algodón. Aprieta.|…Oye. Qué gusto.||I'm scared of squeezing you, Gabriel.|I'm cotton. Squeeze.|…Wow. That's nice.
+@pomona
+gloop|¿Has abducido mi manzano?|Venía pegado a la vaca.|Devuélveme los dos. La vaca me cae bien.||Did you abduct my apple tree?|It came attached to the cow.|Return both. I like the cow.
+sise|Tu pájaro ha hecho un nido en mi brazo.|Dice que es temporal.|Ya hay huevos, Sise.||Your bird built a nest on my arm.|He says it's temporary.|There are eggs, Sise.
+eiv|Comandante, manzana para la tripulación.|¿Es un soborno?|Es merienda.|Aceptamos la merienda.||Commander, apples for the crew.|Is it a bribe?|It's a snack.|Snack accepted.
+sevora|En mi jardín no se muerde.|¿Ni las moscas?|Las moscas, sí. Gracias.||No biting in my garden.|Not even flies?|Flies are fine. Thank you.
+bolab|¿Una manzana, Bolab?|Bolab coger… Ser compota.|Pues a cucharadas.||An apple, Bolab?|Bolab take… Now applesauce.|Then grab a spoon.
+mauna|Mauna, la ceniza me ensucia el mármol.|Te da color, colega.|…Es verdad que estoy muy pálida.||Mauna, your ash dirties my marble.|It gives you color, buddy.|…I am rather pale.
+clomny|¡Las manzanas no, Clomny!|¡TRES, CUATRO, CINCO!|Bueno, pero la que caiga, te la comes.||Not the apples, Clomny!|THREE, FOUR, FIVE!|Fine, but you eat the ones you drop.
+barwinn|¿Una estatua en el circo?|¡El número de la mujer inmóvil!|Lo ensayo desde hace dos mil años.||A statue in the circus?|The Motionless Lady act!|I've rehearsed for two thousand years.
+dirk|¿Quieres que sujete la manzana en la cabeza?|No te muevas.|Eso se me da de maravilla.||Shall I hold the apple on my head?|Don't move.|I'm wonderful at that.
+jaspe|Jaspe, eres la piedra más bonita que he visto.|Jaspe ponerse morado.|Ya estabas morado, cielo.||Jaspe, you're the prettiest stone I've seen.|Jaspe turn purple.|You were already purple, dear.
+barny|¿Eco quiere fruta?|Ya lleva tres manzanas en la capucha.|Con razón anda tan torcido.||Does Echo want fruit?|He has three apples in the hood already.|No wonder he flies crooked.
+batisko|¿Me estás mirando con lupa?|¡Mármol del bueno!|A mi edad se agradece.||Are you looking at me with a magnifier?|Top-quality marble!|At my age, that's nice to hear.
+orion|Orión, te ha crecido hierba en el pie.|¿Cuánto he dormido?|Un poquito más de la cuenta.||Orion, grass has grown on your foot.|How long did I sleep?|A little too long.
+umbra|A las cinco, mi sombra es preciosa.|Gracias, me esmero.|Se nota. Hasta el pelo sale bien.||My shadow is gorgeous at five o'clock.|Thanks, I put in the work.|It shows. Even the hair looks right.
+glop|Blob, el manzano entero no.|Solo la parte de fuera.|Toma, una cesta. Y deja el tronco.||Blob, not the whole apple tree.|Just the outside.|Here's a basket. Leave the trunk.
+peipo|Mis manzanas, para tu tarta.|¿Son dignas de mí?|Una te ha caído en el gorro. Ella ha elegido.||My apples, for your pie.|Are they worthy of me?|One landed on your hat. It chose you.
+feiron|¿Compota para cuántos, Feirón?|Para todos. Siempre para todos.|Traigo la cesta grande.||Applesauce for how many, Feirón?|For everyone. Always everyone.|I'll bring the big basket.
+willson|Willson, descansa junto a mí.|Usted es una estatua… ¿No se nota si me siento?|Nadie sospechará. Quieto.||Willson, rest beside me.|You're a statue… Will anyone notice me?|Nobody will suspect. Keep still.
+fix|Mi escudo tiene un agujero, Fix.|¡Ventilación!|Dame el cohete y aléjate.||There's a hole in my shield, Fix.|Ventilation!|Hand me the rocket and walk away.
+duno|Zip ha encendido mi manzano.|Parece Navidad.|Pues déjalo así hasta enero.||Zip lit up my apple tree.|It looks like Christmas.|Leave it until January, then.
+kogi|¿Un lanzamanzanas?|Siete por segundo.|Adiós, brazo. Has servido bien.||An apple launcher?|Seven per second.|Farewell, throwing arm. You served me well.
+ogul|¿Habrá buena cosecha?|Veo una manzana enorme.|Es mi reflejo en tu ojo, con la manzana delante.||Will the harvest be good?|I see an enormous apple.|I'm holding it in front of your eye.
+maxer|Me has dado siete vueltas, Maxer.|¡Eres la mejor rotonda!|Al menos salúdame al pasar.||You've circled me seven times, Maxer.|You're the best roundabout!|At least say hi as you pass.
+dollix|¿Tú también te quedas quieta mirando?|De no-che, sobre to-do.|Yo lo hago de día. Da menos susto.||Do you also stand still and stare?|At night, main-ly.|I do it by day. Less scary.
+caros|Conocí a un barquero en Grecia.|Era yo. Estás igual.|Tú también. Más húmedo.||I knew a ferryman in Greece.|That was me. You haven't changed.|Neither have you. Damper, though.
+baltor|No pruebes mis manzanas, Báltor.|¿Por qué?|Porque en tu reino la fruta trae líos.||Don't try my apples, Báltor.|Why not?|Fruit and your kingdom never end well.
+cerbi|Una manzana para cada boca.|¡Rica! ¡Rica! ¡Yo quería carne!|Siempre hay uno.||One apple for each mouth.|Yum! Yum! I wanted meat!|There's always one.
+yuki|Yuki, sé que estás detrás de mi escudo.|¿Molesto?|Quédate. Por ahí no te da el viento.||Yuki, I know you're behind my shield.|Am I in the way?|Stay. There's no wind back there.
+cryo|Toma, Cryo. La más roja.|¿A cambio de qué?|De nada. Es un regalo.|…Está dulce.||Here, Cryo. The reddest one.|In exchange for what?|Nothing. It's a gift.|…It's sweet.
+glacius|Comandante, ¿sorbete de manzana?|Tú pones la manzana.|Y usted el sorbete, supongo.||Apple sorbet, Commander?|You bring the apple.|And you the sorbet, I suppose.
+egis|Dos escudos, Egis. ¿Hacemos una casa?|Yo pongo el tejado.|Y yo el huerto.||Two shields, Egis. Shall we build a house?|I'll be the roof.|And I'll be the orchard.
+serafo|Tócame la canción de las estatuas.|Es una sola nota muy larga.|Mi favorita.||Play me the statue song.|It's one very long note.|My favorite.
+nimbo|Nimbo, riega el huerto, cielo.|¡Fuuuu! ¿Así?|Era regar, no despeinarme el laurel.||Water the orchard, dear Nimbo.|Whoosh! Like this?|Water it, not blow off my laurels.
+syle|En tu tablero soy la reina, espero.|Usted no se mueve. Sería la casilla.|…Tiene razón, pero qué poco galante.||On your board I'm the queen, I hope.|You don't move. You'd be the square.|…True, but how ungallant.
+treason|¿Qué hace esa paloma en tu sombrero?|Trabaja conmigo.|Ayer dormía en mi cabeza. Cobra de los dos.||What's that pigeon doing in your hat?|She works with me.|She slept on my head yesterday. She's on two payrolls.
+carl|Carl, ¿jugamos? Si sale par, manzana.|Tres.|Impar… Manzana igual.||A game, Carl? Even number, you get an apple.|Three.|Odd… Have an apple anyway.
+joki|Joki, a las estatuas no se las asusta.|¡BUU!|He tardado, pero ha llegado. Uf.||Joki, statues don't get scared.|BOO!|It took a while to reach me. Oof.
+gabriel|¿No está fría una estatua para abrazar?|En verano eres la mejor.|Pues reserva desde junio.||Isn't a statue too cold to hug?|In summer you're the best.|Book from June, then.
+@cromwan
+gloop|¿Me has medido con un láser?|Pesas igual que doce vacas.|Doce vacas reales.||Did you scan me with a laser?|You weigh the same as twelve cows.|Twelve royal cows.
+sise|¿Ante quién se inclina la serpiente?|Ante nadie. Repta.|Lo daré por inclinación.||To whom does the snake bow?|Nobody. It slithers.|I shall take that as a bow.
+eiv|¿Vienes a por mi reino?|¿Cuánto pide?|No está en venta. Se puede visitar los domingos.||Are you after my kingdom?|What's the price?|Not for sale. Visits on Sundays.
+sevora|No muerdas el pie del rey.|Creí que era el pedestal.|Es la misma piedra. Te perdono.||Do not bite the king's foot.|I thought it was the pedestal.|Same stone. You are forgiven.
+bolab|Bolab, arrodíllate.|¿Bolab buscar moneda?|No, es… Sí. Busca, busca.||Kneel, Bolab.|Bolab look for coin?|No, it's… Yes. Keep looking.
+mauna|Tú me viste nacer, volcán.|Eras una piedrecita, colega.|Que eso no salga de aquí.||You saw me being born, volcano.|You were a pebble, buddy.|Let that not leave this plaza.
+clomny|¿Haces malabares con mi corona?|¡PESA MUCHÍSIMO! ¡YUJU!|Como caiga, haces tú de rey.||Are you juggling my crown?|IT WEIGHS A TON! YAHOO!|Drop it and you're king.
+barwinn|Exijo palco real en tu circo.|¿Aguantarán las tablas?|Pues palco real en el suelo.||I demand a royal box at your circus.|Will the boards hold?|A royal box on the ground, then.
+dirk|¿Lanzas cuchillos junto a mi retrato?|Al marco. Nunca al rey.|Muy considerado.||You throw knives near my portrait?|At the frame. Never the king.|Most considerate.
+jaspe|Te nombro duque de Amatista.|¿Duque comerse?|Es un título.|Jaspe preferir que comerse.||I name you Duke of Amethyst.|Duke is food?|It's a title.|Jaspe prefer food.
+barny|Tu murciélago duerme en mi corona.|Dice que es la suite.|Que cuelgue el cartel de no molestar.||Your bat sleeps in my crown.|He calls it the suite.|Then hang the "do not disturb" sign.
+batisko|¿Es cierto que hablas con las piedras?|Con las buenas.|Habla, pues. Te escucho.||Is it true you talk to rocks?|The good ones.|Speak, then. I am listening.
+orion|¿Bostezas ante tu rey?|Es que da usted mucha paz.|Bien. Duerme. Es una orden.||You yawn before your king?|You're just so peaceful.|Good. Sleep. That's an order.
+umbra|Eres la única que se tumba ante mí.|Es que da sombra de la buena.|Sombra real. Con impuestos.||You alone lie down before me.|You cast excellent shade.|Royal shade. Taxes apply.
+glop|Ese era el banquete de mil invitados.|No vi a los mil.|Venían mañana, Blob.||That was a banquet for a thousand guests.|I didn't see any.|They were coming tomorrow, Blob.
+peipo|Te nombro cocinero real.|¡Ya era hora de que alguien lo viera!|Hazme sopa. De guijarro redondo.||I name you royal chef.|About time somebody noticed!|Make me soup. Round pebbles.
+feiron|¿Hay mesa para un rey?|Hay banco, como para todos.|…Me gusta el banco.||Is there a table for a king?|There's a bench, same as everyone.|…I like the bench.
+willson|Mayordomo, mi abrigo.|Señor, es de granito. No puedo levantarlo.|Déjalo. Me lo traerá Rogue.||Butler, my coat.|Sir, it's granite. I can't lift it.|Leave it. Rogue will bring it.
+fix|¿Fuegos artificiales en mi honor?|¡Y uno con tu cara!|Le faltaba la nariz.|¡Era realista!||Fireworks in my honor?|One with your face!|It had no nose.|It was realistic!
+duno|Ese rayo no se ha inclinado.|Zip saluda chisporroteando.|Entonces es el saludo más brillante de mi corte.||That spark did not bow.|Zip greets by crackling.|Then it's the brightest greeting in my court.
+kogi|¿Has puesto ruedas a mi pedestal?|Y freno. Creo.|¿CREES? ¡Nos movemos!||You put wheels on my pedestal?|And brakes. I think.|YOU THINK? We're moving!
+ogul|Vidente, ¿durará mi reinado?|Eres de piedra. Va para largo.|Me gusta cómo trabajas.||Seer, will my reign last?|You're made of stone. It'll be a while.|I like your work.
+maxer|Nadie corre en presencia del rey.|¿Ni despacito?|Eso ha sido un derrape.||No one runs before the king.|Not even slowly?|That was a drift.
+dollix|Muñeca, ¿tienes trono en tu casita?|De car-tón.|Resérvamelo. Me sentaré con cuidado.||Doll, is there a throne in your dollhouse?|Made of card-board.|Reserve it. I'll sit carefully.
+caros|Barquero, un rey no paga.|Todos pagan.|¿Aceptas moneda con mi cara?|Peor. Pero sí.||Ferryman, a king does not pay.|Everyone pays.|Do you take coins with my face?|Reluctantly. Yes.
+baltor|De rey a rey: ¿tu trono es cómodo?|En absoluto.|El mío tampoco. Nadie lo dice.||King to king: is your throne comfy?|Not at all.|Neither is mine. Nobody ever says it.
+cerbi|Perro, mi estatua no es una farola.|¡Uy! ¡Uy! ¡Yo no he sido!|Los tres tenéis la misma pata levantada.||Dog, my statue is not a lamppost.|Oops! Oops! Wasn't me!|You all share the raised leg.
+yuki|¡Un espía en palacio!|Solo venía a por sopa.|La cocina es a la izquierda. Pisa flojo.||A spy in the palace!|I just came for soup.|Kitchen's on the left. Tread softly.
+cryo|¿Me jurarías lealtad, soldado?|No. Pero te guardo la espalda.|Vale más que un juramento.||Would you swear loyalty, soldier?|No. But I've got your back.|Worth more than an oath.
+glacius|Tú sí sabes mandar, Glacius.|Yo solo pregunto si han cenado.|…¿Eso es todo? Llevo siglos haciéndolo mal.||You know how to lead, Glacius.|I just ask if they've had dinner.|…That's it? I've been wrong for centuries.
+egis|Podrías ser mi guardia real.|Guardo a todos, majestad.|Entonces ya lo eres.||You could be my royal guard.|I guard everyone, Your Majesty.|Then you already are.
+serafo|Compón mi himno.|Lento, solemne y con eco.|Y que se pueda tararear sin mover la boca.||Compose my anthem.|Slow, solemn, with an echo.|And hummable without moving my mouth.
+nimbo|¡Nube, estás sobre el rey!|¡Te hago de sombrero!|…Me favorece. Quédate.||Cloud, you are above the king!|I'm your hat!|…It suits me. Stay.
+syle|En ajedrez, el rey es lo principal.|Y el que menos se mueve.|Entonces soy un rey perfecto.||In chess, the king matters most.|And moves the least.|Then I'm the perfect king.
+treason|Has cambiado mi corona por un flan.|¡Y no se ha dado cuenta en una hora!|Era un flan muy digno.||You swapped my crown for a flan.|And it took you an hour to notice!|It was a dignified flan.
+carl|¿También el rey enseña carné?|Todos, caballero.|Mira cualquier moneda. Ahí salgo.||Must the king show ID as well?|Everyone, sir.|Look at any coin. That's me.
+joki|Bufón, hazme reír.|¡BUU!|¡Se me ha caído una grieta! ¡Ja, ja!||Jester, make me laugh.|BOO!|I've cracked! Literally! Ha, ha!
+gabriel|Un oso no abraza al rey.|¿Y el rey al oso?|…Nada en la ley lo impide.||A bear does not hug the king.|Can the king hug the bear?|…Nothing in the law forbids it.

@@ -1,0 +1,139 @@
+@batisko
+peipo|¿Quieres setas de mi cueva para tu guiso?|¿Son seguras?|Las que no brillan. Apaga la luz… Esas no.||Want mushrooms from my cave for your stew?|Are they safe?|The ones that don't glow. Switch off the light… Not those.
+@orion
+umbra|Umbra, ¿tú duermes cuando yo duermo?|Me toca turno doble: también salgo en tus sueños.|Con razón me sonaba tu cara.||Umbra, do you sleep when I sleep?|I work double shifts: I'm in your dreams too.|I thought you looked familiar.
+glop|Blob, ¿has mordido mi almohada?|Parecía merengue.|Media siesta, entonces.||Blob, did you bite my pillow?|It looked like meringue.|Half a nap, then.
+peipo|Tu suflé me ha despertado.|¡Subía con un rugido!|Ponle silenciador, por favor.||Your soufflé woke me up.|It rises with a roar!|Fit it with a silencer, please.
+feiron|¿Qué cenas para dormir bien?|Leche tibia y pan.|No hacía falta la leche. Ya me… zzz.||What's good for sleeping well?|Warm milk and bread.|No need for the milk. I'm alr… zzz.
+willson|Un café, por favor. Sin café.|Eso es… leche caliente.|Y sin taza. Directamente la cama.||A coffee, please. Without coffee.|That's… warm milk.|And no cup. Just the bed.
+fix|¿Has sido tú, o lo he soñado?|¿El PUM grande o el pequeño?|Vuelvo a soñar. Allí es más tranquilo.||Was that you, or did I dream it?|The big BOOM or the small one?|I'm going back to dreaming. It's quieter.
+duno|¿Zip nunca duerme?|Parpadea un poco los domingos.|Pobre. Le presto un sueño.||Does Zip never sleep?|He dims a little on Sundays.|Poor thing. I'll lend him a dream.
+kogi|¿Un despertador que no suena?|Te da una palmadita.|Me la dio. Le devolví la palmadita. Se rompió.||An alarm clock that doesn't ring?|It pats you.|It did. I patted it back. It broke.
+ogul|¿Lo que sueño es el futuro?|¿Había un caballo con corbata?|Sí.|Entonces, no. Eso es la cena.||Are my dreams the future?|Was there a horse in a tie?|Yes.|Then no. That was dinner.
+maxer|Soñé que ganaba una carrera.|¿Contra mí?|Contra una tortuga. Y fue por poco.||I dreamed I won a race.|Against me?|Against a turtle. It was close.
+dollix|¿Me miras mientras duermo?|Te cu-en-to las re-ti-ra-das de manta.|…¿Y cuántas van?||Do you watch me sleep?|I count how of-ten you drop the blan-ket.|…How many so far?
+caros|¿En tu barca se duerme bien?|Se balancea. Todos se duermen.|Dos monedas por eso es barato.||Is your boat good for sleeping?|It rocks. Everyone nods off.|Two coins is a bargain for that.
+baltor|Me dormí en tu trono, perdona.|¡Es de piedra y tiene pinchos!|Solo pinchaba al despertar.||I fell asleep on your throne, sorry.|It's stone and it has spikes!|It only hurt when I woke up.
+cerbi|¿Echamos una siesta los cuatro?|¡Sí! ¡Sí! ¡Ya estoy!|El tercero sabe de lo que habla.||A nap, all four of us?|Yes! Yes! Already asleep!|The third one's a pro.
+yuki|Te vi escondiéndote en mi sueño.|¿Allí también me ves?|Tropezaste con la luna.||I saw you hiding in my dream.|You see me there too?|You tripped over the moon.
+cryo|¿Duermes bien ahora, Cryo?|Mejor. Sin alarma.|Entonces somos del mismo equipo.||Do you sleep well now, Cryo?|Better. No alarm.|Then we're on the same team.
+glacius|¿Cómo hacéis los pingüinos para dormir de pie?|Apoyados unos en otros.|¿Hay sitio para uno más?||How do penguins sleep standing up?|Leaning on each other.|Room for one more?
+egis|¿Un guardián puede echarse la siesta?|No.|Pues duermo yo por los dos.||Can a guardian take a nap?|No.|Then I'll sleep for both of us.
+serafo|Toca, toca. No me molesta.|Es la tercera nana y ya roncabas.|Roncaba a ritmo.||Go on, play. I don't mind.|This is the third lullaby and you were snoring.|Snoring to the beat.
+nimbo|Nimbo, ¿estás ocupado? Busco colchón.|¡Boing! ¡Súbete!|Mmm. Se nota que eres de primera calidad.||Nimbo, are you busy? I need a mattress.|Boing! Hop on!|Mmm. Top quality.
+syle|¿Cuántas ovejas cuentas para dormirte?|2.048. Luego las ordeno.|Yo llego a dos. Una y media.||How many sheep do you count to fall asleep?|2,048. Then I sort them.|I get to two. One and a half.
+treason|Hazme un truco que dure ocho horas.|Mira este péndulo…|Zzz.|Mi mejor público.||Do me a trick that lasts eight hours.|Watch this pendulum…|Zzz.|My best audience.
+carl|Vengo a dormir, no a jugar.|El casino no tiene camas.|Tienes mesas verdes. Parecen césped.||I'm here to sleep, not to play.|The casino has no beds.|You have green tables. They look like grass.
+joki|Si me despiertas, no me entero.|¡BUU! …¡BUU! …¿Orión?|Zzz.|¡Es invencible!||If you wake me, I won't notice.|BOO! …BOO! …Orion?|Zzz.|He's invincible!
+gabriel|Eres la mejor almohada del mundo, Gabriel.|Y tú el que más me babea.|Es cariño.||You're the best pillow in the world, Gabriel.|And you drool on me the most.|It's affection.
+@umbra
+glop|No puedes comerte tu propia sombra, Blob.|¿Ni una esquina?|Bueno, una esquina. Me vuelve a salir.||You can't eat your own shadow, Blob.|Not even a corner?|Fine, a corner. It grows back.
+peipo|Sin mí, tus postres salen planos en las fotos.|¿Tú das el volumen?|Y pido una porción por ello.||Without me, your desserts look flat in photos.|You're the depth?|And I charge one slice for it.
+feiron|Con ocho brazos me das mucho trabajo.|¿Descansas un poco? Apago la vela.|Eres el primero que me lo ofrece.||Eight arms make a lot of work for me.|Want a rest? I'll blow out the candle.|You're the first to ever offer.
+willson|No mires atrás. Soy yo.|¡Ay! ¿Desde cuándo está ahí?|Desde siempre, Willson. Soy tu sombra.||Don't look back. It's me.|Oh! How long have you been there?|Always, Willson. I'm your shadow.
+fix|Cuando explotas algo, tengo sombra por todas partes.|¡De nada!|Tardé una hora en recogerme.||When you blow things up, I end up everywhere.|You're welcome!|It took an hour to gather myself.
+duno|Zip no me deja estar quieta. Salta y yo salto.|Está jugando contigo.|…Ah. Vale. Pues otra vez.||Zip won't let me rest. He jumps and I jump.|He's playing with you.|…Oh. Okay. Again, then.
+kogi|¿Me has fabricado una sombrilla?|¡Para que lleves sombra encima!|Es como llevar una prima en brazos.||You built me a parasol?|So you can carry shade!|It's like carrying my cousin.
+ogul|Tu ojo no parpadea. No puedo colarme.|Te vi antes de que te decidieras.|Eres malísimo para mi negocio.||Your eye never blinks. I can't sneak past.|I saw you before you even decided.|You're terrible for business.
+maxer|Corres tanto que a veces te pierdo.|¿Me quedé sin sombra?|Dos calles. Espérame en los semáforos.||You run so fast I lose you sometimes.|I had no shadow?|For two streets. Wait for me at the lights.
+dollix|Dos calladitas en un rincón. Qué bien.|¿Asus-ta-mos a al-guien?|Tú sonríe. Yo crezco.||Two quiet ones in a corner. Nice.|Shall we scare some-one?|You smile. I'll grow.
+caros|En tu orilla estoy de vacaciones.|No hay sol.|Por eso.||Your shore is my vacation spot.|There's no sun.|Exactly.
+baltor|Con tanto fuego, en tu casa bailo sin parar.|Mis sombras son las mejores.|Son primas mías. Trátalas bien.||With all that fire, I never stop dancing at your place.|My shadows are the finest.|They're my cousins. Treat them well.
+cerbi|¡Dejad de morderme la cola!|¡Se mueve! ¡Se mueve! ¡Es plana!|Es vuestra cola. La de verdad está detrás.||Stop biting my tail!|It moves! It moves! It's flat!|It's yours. The real one is behind you.
+yuki|Ninja, así se hace: quieta y pegada al suelo.|¿Así? ¡Ay, un charco!|Eso me pasa a mí a diario.||Ninja, like this: still, flat on the ground.|Like this? Ugh, a puddle!|That's my daily life.
+cryo|Hablas poco. Yo, casi nada.|Se está bien.|Mm.||You speak little. I, hardly at all.|It's nice.|Mm.
+glacius|Tu sombra tiene forma de pera, Glacius.|De comandante.|De pera al mando.||Your shadow is pear-shaped, Glacius.|Commander-shaped.|A pear in command.
+egis|Con tanta luz no sé dónde ponerme.|¿Detrás del escudo?|…Es el sitio más tranquilo de la plaza.||With all your light, I don't know where to stand.|Behind the shield?|…It's the calmest spot in the plaza.
+serafo|¿Hay música para sombras?|Las teclas negras.|Qué detalle. Son mis favoritas.||Is there music for shadows?|The black keys.|How thoughtful. My favorites.
+nimbo|Cuando pasas por el sol, me das el día libre.|¡No lo sabía! ¿Paso más?|Los lunes, por favor.||When you cover the sun, I get the day off.|I didn't know! Shall I do it more?|Mondays, please.
+syle|¿Cuánto mido hoy, Syle?|A esta hora, dos metros doce.|A las siete seré gigante. Apunta eso.||How tall am I today, Syle?|At this hour, seven feet.|By seven I'll be a giant. Write that down.
+treason|Tus trucos los veo desde abajo.|¿Y no dices nada?|Guardo secretos. Soy muy oscura.||I see your tricks from below.|And you say nothing?|I keep secrets. I'm very dark.
+carl|Las sombras no enseñan carné.|¿Con quién viene usted?|Con cualquiera. Con el que entre.||Shadows don't show ID.|Who are you with?|Anyone. Whoever goes in.
+joki|En tu caja se está de maravilla.|¡BUU! …¿Desde cuándo hay alguien dentro?|Desde que cierras la tapa.||Your box is lovely inside.|BOO! …Since when is someone in here?|Since you close the lid.
+gabriel|A mí no se me puede abrazar.|Abrazo la pared donde estás.|…Pues he sentido algo. No se lo digas a nadie.||You can't hug me.|I'll hug the wall you're on.|…I felt something. Don't tell anyone.
+@glop
+peipo|¿Qué hay de menú?|Degustación de doce platos.|Traigo los doce estómagos.||What's on the menu?|A twelve-course tasting.|I'll bring all twelve stomachs.
+feiron|Feirón, ¿queda guiso?|Hay una olla solo para ti.|…Creo que voy a llorar. Con hambre.||Feirón, any stew left?|There's a pot just for you.|…I think I'm going to cry. Hungrily.
+willson|¡Galleta!|Willson. Soy Willson. Por favor.|Perdona, Willson. ¿Tienes galletas?||Cookie!|Willson. I'm Willson. Please.|Sorry, Willson. Got any cookies?
+fix|Tus palomitas saben a pólvora.|¿Te gustan?|Me han hecho eructar chispas. Ponme otra.||Your popcorn tastes of gunpowder.|Do you like it?|I burped sparks. Another, please.
+duno|Me comí a Zip. Un segundo.|¡Lo sé! ¡Se te ve por la barriga!|Hago de farol. Cenamos aquí.||I ate Zip. Just for a second.|I know! I can see him in your belly!|I'm a lantern. Dinner's here.
+kogi|¿Una cuchara más grande que un plato?|Con motor.|Kogi, por esto te perdono las tuercas de la sopa.||A spoon bigger than a plate?|Motorized.|Kogi, for this I forgive the bolts in the soup.
+ogul|¿Qué comeré mañana?|No me queda bola de cristal. Te la comiste.|Ah, eso. Sabía a futuro.||What will I eat tomorrow?|I've no crystal ball left. You ate it.|Oh, that. It tasted of the future.
+maxer|¿Reparto a domicilio?|¡En dos minutos!|Han sido tres. Me he comido el felpudo.||Do you do deliveries?|In two minutes!|It took three. I ate the doormat.
+dollix|¿Es de verdad la tarta de tu casita?|Es de plás-ti-co.|Ya. Un poco seca, sí.||Is the cake in your dollhouse real?|It's plas-tic.|Yes. A bit dry, I noticed.
+caros|¿Hay restaurante en tu barca?|Hay remo.|¿Y se come?|…Tiene mordiscos. Eras tú.||Is there a restaurant on your boat?|There's an oar.|Is it edible?|…It has bite marks. It was you.
+baltor|Tu reino huele a barbacoa.|Nadie había sonreído al decirlo.|¿A qué hora se come?||Your kingdom smells like barbecue.|Nobody ever smiled saying that.|What time do we eat?
+cerbi|Tres cabezas. Tres cenas. Qué envidia.|¡Pero una barriga! ¡Una! ¡Llena!|Yo soy todo barriga. Gano.||Three heads. Three dinners. I'm jealous.|But one belly! One! Full!|I'm all belly. I win.
+yuki|Encontré tu escondite por el olor a sopa.|¿Y mi sopa?|También la encontré.||I found your hiding place by the smell of soup.|And my soup?|I found that too.
+cryo|¿Te vas a acabar eso?|Sí.|…Me gusta la gente con las ideas claras.||Are you going to finish that?|Yes.|…I like people who know what they want.
+glacius|Sopa de pescado otra vez, ¿verdad?|Otra vez.|¡Qué suerte tenéis!||Fish soup again, right?|Again.|You're all so lucky!
+egis|¿De qué está hecho tu escudo?|De luz.|He probado la luz. No llena.||What's your shield made of?|Light.|I've tried light. Not filling.
+serafo|Mi barriga suena en re.|¡En re menor! Es una barriga triste.|Es que son las once y no he comido.||My belly rumbles in D.|D minor! A sad belly.|It's eleven and I haven't eaten.
+nimbo|Te probé, Nimbo. Aire frío.|¡Eras tú el de las cosquillas!|Con sirope mejorarías mucho.||I tasted you, Nimbo. Cold air.|So you were the tickle!|Syrup would help a lot.
+syle|Me he comido el tablero.|Lo preveía. Es de galleta.|…Me conoces muy bien.||I ate the chessboard.|I expected that. It's made of cookie.|…You know me so well.
+treason|¿Qué hay en el sombrero hoy?|Un conejo de chocolate.|Ya no hay nada en el sombrero.||What's in the hat today?|A chocolate rabbit.|Now there's nothing in the hat.
+carl|¿Hay bufé en el casino?|Lo hubo, caballero. Vino usted el lunes.|Buen lunes.||Is there a buffet at the casino?|There was, sir. You came on Monday.|Good Monday.
+joki|¿Caja? ¿Bombones?|¡BUU!|Tenías mejor pinta cerrado.||A box? Chocolates?|BOO!|You looked better closed.
+gabriel|Eres de algodón, ¿no? ¿Dulce?|Del otro.|Entonces solo un abrazo. …Mmm. No, no.||You're cotton, right? Candy?|The other kind.|Just a hug, then. …Mmm. No, no.
+@peipo
+fix|¡Tú y yo hemos inventado el postre volador!|¿Dónde ha aterrizado?|En la fuente. ¡Con aplausos!||You and I have invented the flying dessert!|Where did it land?|In the fountain. To applause!
+duno|¿Me carameliza Zip una crema?|En medio segundo.|¡Una obra maestra! Y el cuenco también.||Can Zip caramelize my custard?|In half a second.|A masterpiece! And the bowl too.
+kogi|¿Una batidora que bate sola?|No sabe parar.|¡Merengue! ¡Merengue por todas partes!||A mixer that mixes by itself?|It can't stop.|Meringue! Meringue everywhere!
+ogul|¿Me darán la estrella, vidente?|Veo una estrella. En el techo. Es un agujero.|¡Es estrella igual!||Will I get my star, seer?|I see a star. In the ceiling. It's a hole.|It's still a star!
+maxer|¡Mi soufflé baja en un minuto! ¡Corre!|¡Entregado!|¿A quién? ¡Si no te di la dirección!||My soufflé drops in one minute! Run!|Delivered!|To whom? I never gave you the address!
+dollix|¿Qué opina de mi tarta, crítica de porcelana?|Es-tá bo-ni-ta por den-tro.|¿Cómo sabes cómo es por dentro?||What do you think of my cake, tiny critic?|It's pret-ty in-side.|How do you know what it's like inside?
+caros|En tu última cena, Caros, ¿qué pedirías?|Fue hace mil años. Lentejas.|¡Yo te haré unas que recordarás otros mil!||Your last dinner, Caros: what was it?|A thousand years ago. Lentils.|I'll make some you'll remember for another thousand!
+baltor|Majestad, ¿su infierno necesita chef?|Necesita algo que no se queme.|Ah. Entonces no soy yo.||Your Majesty, does your underworld need a chef?|It needs food that isn't burnt.|Ah. Then not me.
+cerbi|¡Tres críticos a la vez! Decid algo.|¡Rico! ¡Rico! ¡Más!|¡Unanimidad! ¡Lo enmarco!||Three critics at once! Say something.|Yum! Yum! More!|Unanimous! I'm framing it!
+yuki|¿Quién se esconde en mi despensa?|Un saco de harina.|Los sacos no estornudan. ¡Ni tienen ojos!||Who's hiding in my pantry?|A sack of flour.|Sacks don't sneeze. Or have eyes!
+cryo|¡Mi helado! ¿Te emociona?|Está frío.|¡Lo ha dicho con lágrimas! ¡Casi!||My ice cream! Does it move you?|It's cold.|Said with tears! Nearly!
+glacius|Comandante, he reinventado su sopa de pescado.|¿Lleva pescado?|Lleva el recuerdo de un pescado.|…Tráigame la otra.||Commander, I've reinvented your fish soup.|Is there fish in it?|There's the memory of a fish.|…Bring me the old one.
+egis|Tú que proteges: sujeta el horno.|¿Va a explotar?|Va a emocionarse.||You're a protector: hold the oven.|Is it going to explode?|It's going to express itself.
+serafo|Un genio de la música y uno de los fogones.|¿Quién es el de los fogones?|¡Yo! …Era broma, ¿no?||A genius of music and one of the kitchen.|Who's the one in the kitchen?|Me! …You were joking, right?
+nimbo|¿Me prestas un poco de ti para el merengue?|¡Tengo de sobra por aquí!|¡Nube al punto de nieve!||Lend me a bit of yourself for the meringue?|I've got plenty over here!|Whipped cloud!
+syle|¿Qué nota le pone a mi menú?|Un 8,3.|¿Y el 1,7 que falta?|Están en el techo, señor.||What score do you give my menu?|8.3.|And the missing 1.7?|On the ceiling, sir.
+treason|Mi tarta ha desaparecido. Muy gracioso.|Yo no he sido. Esta vez.|…¿BLOB?||My cake vanished. Very funny.|It wasn't me. This time.|…BLOB?
+carl|¿El casino serviría mis postres?|Tenemos seguro, pero no tanto.|¡Un artista incomprendido hasta por los dados!||Would the casino serve my desserts?|We have insurance, but not that much.|Misunderstood even by dice!
+joki|¡Una tarta con sorpresa dentro! ¿Te metes?|¡BUU! ¡Con nata!|¡Será mi mejor postre!||A cake with a surprise inside! Will you hide in it?|BOO! With cream!|My greatest dessert!
+gabriel|¿Un abrazo al chef?|Llevas harina.|¡Ahora la llevas tú! Estás rebozado.||A hug for the chef?|You're covered in flour.|Now so are you! Breaded, even.
+@feiron
+fix|Aquí los petardos, no, Fix.|¡Es para abrir los mejillones!|…¿Todos a la vez? Bueno. Uno.||No firecrackers in here, Fix.|It's to open the mussels!|…All at once? Fine. One.
+duno|¿Zip calienta ocho ollas?|Y la novena de propina.|Le guardo una bombilla de postre.||Can Zip heat eight pots?|And a ninth as a bonus.|I'm saving him a light bulb for dessert.
+kogi|El lavavajillas que hiciste lava muy bien.|¡Gracias!|También ha lavado a Willson. Sécalo tú.||The dishwasher you built works very well.|Thanks!|It also washed Willson. You dry him.
+ogul|¿Cuántos vendrán a cenar?|Todos.|Justo lo que he cocinado.||How many are coming for dinner?|Everyone.|That's exactly what I cooked for.
+maxer|Come sentado, Maxer.|¡Ya he terminado!|Eso era la servilleta. Siéntate.||Eat sitting down, Maxer.|I'm done!|That was the napkin. Sit.
+dollix|¿Qué cena una muñeca?|Té de men-ti-ra.|Te pongo pan de verdad al lado. Por si acaso.||What does a doll have for dinner?|Pre-tend tea.|I'll put real bread beside it. Just in case.
+caros|Mil años sin cenar no puede ser, Caros.|No tengo hambre.|Pues siéntate y hueles. …Ya has cogido la cuchara.||A thousand years without dinner won't do, Caros.|I'm not hungry.|Then sit and smell. …You've picked up the spoon.
+baltor|Los reyes también friegan aquí, Báltor.|¿Con mis manos?|Yo con ocho, tú con dos. Es justo.||Kings wash dishes here too, Báltor.|With my own hands?|Me with eight, you with two. It's fair.
+cerbi|Tres platos para el perrito.|¡Gracias! ¡Gracias! ¡El suyo es más grande!|Son iguales. Los he pesado.||Three bowls for the doggie.|Thanks! Thanks! His is bigger!|They're the same. I weighed them.
+yuki|Sal de la olla, Yuki.|¿Cómo sabías…?|La sopa llevaba bufanda.||Get out of the pot, Yuki.|How did you…?|The soup was wearing a scarf.
+cryo|Aquí nadie cuenta los platos, Cryo.|¿Puedo repetir?|Eso sí que es una pregunta bonita.||Nobody counts bowls here, Cryo.|Can I have seconds?|What a lovely question.
+glacius|Comandante, ¿intercambiamos recetas?|Tengo una. De pescado.|¿Y la otra?|También.||Shall we swap recipes, Commander?|I have one. Fish.|And the other?|Also fish.
+egis|Deja el escudo en la puerta, hombre. Aquí no ataca nadie.|¿Y si alguien se quema?|Entonces me lo dejas de tapadera.||Leave the shield at the door. Nobody attacks here.|What if someone gets burned?|Then I'll use it as a lid.
+serafo|Toca mientras remuevo.|¿Rápido o lento?|Lentejas. Lento.||Play while I stir.|Fast or slow?|Lentils. Slow.
+nimbo|Nimbo, el vapor de la olla no es tu primo.|¡Pero me ha saludado!|Bueno. Ponle un plato a él también.||Nimbo, the steam isn't your cousin.|But it waved at me!|Fine. Set a place for it too.
+treason|Las cucharas, encima de la mesa.|¿Qué cucharas?|Las que suenan cuando andas.||Spoons on the table, please.|What spoons?|The ones that clink when you walk.
+carl|¿Cenas de pie, portero?|Costumbre.|Mira, una silla. Y no pide carné.||Eating standing up, doorman?|Habit.|Look, a chair. It doesn't ask for ID.
+joki|¡Joki! ¡Dentro de la panera, no!|¡BUU! ¡Ja, ja!|Toma pan, anda. Y ayuda a poner la mesa.||Joki! Not in the bread bin!|BOO! Ha, ha!|Have some bread. And help set the table.
+gabriel|Con ocho brazos doy buenos abrazos.|¡Ocho a la vez!|Uno se queda removiendo.|Siete. Me vale.||Eight arms make for good hugs.|All eight at once!|One has to keep stirring.|Seven. I'll take it.
+@willson
+fix|¿U… usted no traerá nada encendido?|¡Solo la tarta!|Las velas no hacen fiuuu, señor Fix.||You… you haven't brought anything lit?|Just the cake!|Candles don't go wheee, sir.
+duno|¿Podría pedirle a Zip que no me tueste?|Es que hueles muy bien.|Eso dicen todos. Y luego me huelen más de cerca.||Could Zip please not toast me?|You just smell so good.|That's what they all say. And then they lean in.
+kogi|¿Una bandeja que no se cae?|Lleva imanes.|Se han pegado las cucharas. Y el reloj del señor. ¡Ay!||A tray that never falls?|It has magnets.|The spoons stuck. And that gentleman's watch. Oh dear!
+ogul|¿Se me va a caer la bandeja hoy?|Hoy no.|¡Qué alegría! ¿Y mañana?|Mañana, siete veces.||Will I drop the tray today?|Not today.|How wonderful! And tomorrow?|Seven times.
+maxer|Su batido, señor Maxer.|¡Me lo tomo en marcha!|Se ha llevado también el mantel.||Your milkshake, sir.|I'll have it on the go!|You took the tablecloth too.
+dollix|¿Té, señorita Dollix?|De men-ti-ra, por fa-vor.|¡Con mucho gusto! Ese nunca se derrama.||Tea, Miss Dollix?|Pre-tend tea, please.|With pleasure! That kind never spills.
+caros|¿Dos monedas de propina? Es usted muy amable.|Me sobraban.|…No será una reserva, ¿verdad?||Two coins as a tip? How kind.|I had spare ones.|…It's not a reservation, is it?
+baltor|Su… su mesa, majestad.|Traigo mi silla.|Es un trono. Quito la mesa. Y la pared.||Your… your table, Your Majesty.|I brought my chair.|It's a throne. I'll move the table. And the wall.
+cerbi|Por favor, no me huelan.|¡Galleta! ¡Galleta! ¡Vainilla!|Soy el camarero. El de vainilla. ¡Socorro!||Please don't sniff me.|Cookie! Cookie! Vanilla!|I'm the waiter. The vanilla one. Help!
+yuki|¿Mesa para uno, escondido?|¡Me ha visto!|No, yo limpiaba debajo del mantel.||Table for one, hidden?|You saw me!|No, I was cleaning under the tablecloth.
+cryo|¿Más sopa, señor?|Sí. Gracias.|Ha dicho usted dos palabras. ¡Me emociono!||More soup, sir?|Yes. Thanks.|You said two words. I'm moved!
+glacius|Usted nunca grita al pedir.|¿Para qué? Ya bastante corres.|…¿Le importa si me quedo en su mesa un rato?||You never shout when ordering.|Why would I? You work hard enough.|…May I stay at your table for a while?
+egis|¿Podría acompañarme hasta la mesa siete?|¿Es peligrosa?|Hay una paloma.|Voy delante.||Could you escort me to table seven?|Is it dangerous?|There's a pigeon.|I'll go first.
+serafo|Con su música tiemblo a compás.|¡Eres unas maracas perfectas!|Nadie me lo había dicho con cariño.||I tremble in time with your music.|You'd make perfect maracas!|Nobody ever said it so kindly.
+nimbo|Señor Nimbo, no llueva, por favor. Soy de galleta.|¡Me aguanto la risa! ¡Mmf!|Ahora soy galleta mojada. Pero muy contenta.||Please don't rain, Nimbo. I'm a cookie.|I'm holding in my laugh! Mmf!|Now I'm a soggy cookie. But a happy one.
+syle|Su café, a 61 grados.|A 61,4.|¡Lo siento muchísimo! ¿Lo soplo?||Your coffee, at 142 degrees.|142.7.|I'm so sorry! Shall I blow on it?
+treason|Señor, la cuenta.|¿Qué cuenta?|La tenía en la… ¿Y mi mano? ¡Ah, está aquí!||Sir, the bill.|What bill?|It was in my… Where's my hand? Oh, here!
+carl|Usted también trabaja de pie todo el día.|Y con ocho esquinas.|¿Y si nos sentamos? Los dos. A la de tres.||You also stand all day at work.|With eight corners.|Shall we sit down? Both of us. On three.
+joki|¿Qué hay en la bandeja que pesa tanto?|¡BUU!|¡AAAY! …No la he soltado. ¡No la he soltado!||Why is this tray so heavy?|BOO!|AAAH! …I didn't drop it. I didn't drop it!
+gabriel|¿Un abrazo? Es que suelto migas.|Yo suelto pelusa.|Entonces estamos en paz.||A hug? I shed crumbs.|I shed fluff.|Then we're even.

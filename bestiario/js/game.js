@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226h';
-import { DIA } from './diamante.js?v=20261226h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226h';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226i';
+import { DIA } from './diamante.js?v=20261226i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226i';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4027,11 +4027,11 @@ function socVe(v) {
     gente(); SOC.t = setInterval(() => { if (!document.hidden && !$('#friends').classList.contains('hide')) gente(); }, 30000); clubBossPrize();
   }
 }
-// logo del clan en el escudo grande del castillo (clan_muro.webp tapa la corona dibujada) y en los 4 estandartes morados (sin clan se queda el dibujo). [x, y, tamaño, giro, inclinación]
-const BANDERAS = [[156, 446, 45, -3, -14], [286, 336, 42, 4, -11], [489, 280, 38, 0, -11], [604, 353, 37, 2, -10]];
+// logo del clan SOLO en los 2 estandartes del césped, a los lados del castillo; lo demás del castillo se queda como está dibujado. [x, y, tamaño, giro, inclinación]
+const BANDERAS = [[156, 446, 45, -3, -14], [604, 353, 37, 2, -10]];
 function socBand() {
   const V = $('#socV'); if (SOC.v !== 'plaza') return; V.querySelectorAll('.socban').forEach(e => e.remove()); if (!PROG.clubName || !PROG.clubShield) return;
-  V.insertAdjacentHTML('afterbegin', `<span class="socban" data-b="310,215,470,380"><img src="assets/social/clan_muro.webp" alt=""></span><span class="socban gran" data-b="308,212,470,384"><i style="transform:rotate(-3deg)">${shieldSvg(PROG.clubShield, 160)}</i></span>` + BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
+  V.insertAdjacentHTML('afterbegin', BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
 }
 function socClan(c) { const e = $('#socEsc'); if (e) e.innerHTML = c ? shieldSvg(c.shield, 100) : '<i class="socp o">Crear o unirse</i>'; }
 function socAvisos() { const b = $('#socAmi'); if (b) { b.classList.toggle('badge', FR.requests.length > 0); b.dataset.n = FR.requests.length; } const c = $('#socClan'), n = (FR.clubInv || []).length; if (c) { c.classList.toggle('badge', !PROG.clubName && n > 0); c.dataset.n = n; } }

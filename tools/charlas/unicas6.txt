@@ -1,0 +1,170 @@
+@clomny
+jaspe|¡JASPE! ¡LÁNZAME UN CRISTAL!|Crecer en espalda. No salir.|¡PUES TE LANZO A TI! …¡NO PUEDO!||JASPE! THROW ME A CRYSTAL!|Grow on back. No come off.|THEN I'LL THROW YOU! …I CAN'T!
+barny|¡ECO! ¡VUELA ENTRE LOS MARTILLOS!|Se ha metido en mi capucha.|¡ES EL MÁS LISTO DEL CIRCO!||ECHO! FLY BETWEEN THE HAMMERS!|He's hiding in my hood.|SMARTEST ONE IN THE CIRCUS!
+batisko|¡TUS PIEDRAS SON PERFECTAS PARA LANZAR!|¡Esa es Josefina! ¡Bájala!|¡JOSEFINA VUELA GENIAL!||YOUR ROCKS ARE PERFECT TO THROW!|That's Josephine! Put her down!|JOSEPHINE FLIES GREAT!
+orion|¡DESPIERTA, ORIÓN! ¡HAY FUNCIÓN!|¿Ya?|¡HACE TRES HORAS! ¡HAS SIDO EL MEJOR PÚBLICO!||WAKE UP, ORION! SHOWTIME!|Already?|THREE HOURS AGO! YOU WERE THE BEST AUDIENCE!
+umbra|¡MI SOMBRA LANZA MÁS HACHAS QUE YO!|Una más. Por presumir.|¡AHORA SACO SIETE!||MY SHADOW JUGGLES MORE AXES THAN ME!|One more. To show off.|THEN I'M DOING SEVEN!
+glop|¡HAS ABIERTO LA BOCA Y HA ENTRADO EL MARTILLO!|Lleva hierro. Es sano.|¡DEVUÉLVEMELO PARA EL FINAL!||YOU OPENED YOUR MOUTH AND THE HAMMER WENT IN!|It has iron. Healthy.|I NEED IT FOR THE FINALE!
+peipo|¡TARTAS! ¡PÁSAME SEIS!|¡Mis obras no se lanzan!|¡DEMASIADO TARDE! ¡PREPARA LA CARA!||CAKES! HAND ME SIX!|My works are not for throwing!|TOO LATE! GET YOUR FACE READY!
+feiron|¡CON OCHO BRAZOS SERÍAS EL REY DEL MALABAR!|Ya lo hago con platos calientes.|¡ENSÉÑAME! ¡POR FAVOR!||WITH EIGHT ARMS YOU'D BE THE JUGGLING KING!|I already do it with hot plates.|TEACH ME! PLEASE!
+willson|¡WILLSON! ¡COGE!|¡Ay, ay, ay! …¡Lo tengo!|¡TIENES TALENTO! ¡AHORA OCHO!||WILLSON! CATCH!|Oh, oh, oh! …Got it!|YOU HAVE TALENT! NOW EIGHT!
+fix|¡MALABARES CON COHETES!|¡Encendidos!|¡¡¡SIII!!! ¡¿QUIÉN HA APAGADO LA LUZ?!||ROCKET JUGGLING!|Lit ones!|YESSS!!! WHO TURNED OFF THE LIGHTS?!
+duno|¡PRÉSTAME A ZIP PARA EL NÚMERO!|Da calambre.|¡LO HE NOTADO! ¡BZZZ! ¡OTRA VEZ!||LEND ME ZIP FOR THE ACT!|He gives shocks.|I NOTICED! BZZZ! AGAIN!
+kogi|¿ME HACES UN TERCER BRAZO?|Se enciende aquí.|¡SE HA PUESTO A LANZARME A MÍ!||CAN YOU MAKE ME A THIRD ARM?|The switch is here.|IT'S THROWING ME!
+ogul|¿SE ME VA A CAER ALGO HOY?|Todo.|¡PUES SERÁ UN FINAL ESPECTACULAR!||WILL I DROP ANYTHING TODAY?|Everything.|THEN IT'LL BE A SPECTACULAR FINALE!
+maxer|¡MALABARES ENCIMA DE UN COCHE!|¡Agárrate!|¡NO PUEDO, TENGO LAS MANOS OCUPADAAAS!||JUGGLING ON TOP OF A CAR!|Hold on!|I CAN'T, MY HANDS ARE FUUULL!
+dollix|¿TÚ TAMBIÉN TIENES PIEZAS PARA LANZAR?|Un bra-zo y dos bo-to-nes.|¡DEVUELTO TODO! ¡CREO!||GOT ANY PARTS I CAN JUGGLE?|One arm and two but-tons.|ALL RETURNED! I THINK!
+caros|¡CAROS! ¡UN CIRCO EN TU BARCA!|Se prohíbe estar de pie.|¡MALABARES SENTADO! ¡QUÉ IDEA!||CAROS! A CIRCUS ON YOUR BOAT!|Standing is forbidden.|SEATED JUGGLING! WHAT AN IDEA!
+baltor|¿ME PRESTAS UN ESQUELETO?|Vuelve montado, espero.|¡MÁS O MENOS! ¡EL PIE VA EN LA CABEZA, ¿NO?!||CAN I BORROW A SKELETON?|Return it assembled, I hope.|MORE OR LESS! THE FOOT GOES ON THE HEAD, RIGHT?!
+cerbi|¡TRES PELOTAS PARA TRES CABEZAS!|¡Mía! ¡Mía! ¡Mía!|¡POR FIN UN PÚBLICO QUE PARTICIPA!||THREE BALLS FOR THREE HEADS!|Mine! Mine! Mine!|FINALLY AN AUDIENCE THAT JOINS IN!
+yuki|¡TE VEO! ¡DETRÁS DE LA CARPA!|¡Chsss! ¡Que era sigilo!|perdón. ¡¡¡PERDÓN!!!||I SEE YOU! BEHIND THE TENT!|Shhh! I was being stealthy!|sorry. SORRY!!!
+cryo|¡RÍETE UN POCO, CRYO!|Me estoy riendo.|¿ESO ES REÍRSE? ¡ENSÉÑAME LOS DIENTES!||LAUGH A BIT, CRYO!|I am laughing.|THAT'S LAUGHING? SHOW ME TEETH!
+glacius|¡GLACIUS! ¡MALABARES CON PECES!|A mí me llega la cena volando. Perfecto.|¡ABRE EL PICO, QUE VA!||GLACIUS! FISH JUGGLING!|Dinner flies right to me. Perfect.|OPEN YOUR BEAK!
+egis|¡PONTE DEBAJO CON EL ESCUDO!|¿Por si se cae algo?|¡CUANDO SE CAIGA ALGO!||STAND UNDERNEATH WITH YOUR SHIELD!|In case something falls?|FOR WHEN SOMETHING FALLS!
+serafo|¡NECESITO UN REDOBLE!|Tengo arpa.|¡UN REDOBLE FINITO! ¡VALE!||I NEED A DRUMROLL!|I have a harp.|A TINY DRUMROLL! FINE!
+nimbo|¡NIMBO! ¡TÍRAME UN RAYITO DE SOL!|¡Solo tengo gotas!|¡MALABARES CON GOTAS! ¡ME HE MOJADO!||NIMBO! THROW ME A SUNBEAM!|I only have raindrops!|RAINDROP JUGGLING! I'M SOAKED!
+syle|¡CUENTA CUÁNTAS HACHAS HAY!|Seis. No, cinco. …Agáchese.|¡BUENA CUENTA!||COUNT THE AXES!|Six. No, five. …Duck.|GOOD COUNTING!
+treason|¡HAS SACADO MI MARTILLO DEL SOMBRERO!|Y tu hacha. Y un pato.|¡QUIERO TRABAJAR CONTIGO!||YOU PULLED MY HAMMER OUT OF YOUR HAT!|And your axe. And a duck.|I WANT TO WORK WITH YOU!
+carl|¡CARL! ¡TE LANZO A TI!|Caballero, estoy de serv… ¡Seis!|¡HA SALIDO UN SEIS! ¡OTRA!||CARL! I'M THROWING YOU!|Sir, I'm on du… Six!|IT'S A SIX! AGAIN!
+joki|¡UN PAYASO CON MUELLE!|¡BUU! ¡JA, JA!|¡JA, JA, JA! ¿QUIÉN PARA PRIMERO?||A CLOWN ON A SPRING!|BOO! HA, HA!|HA, HA, HA! WHO STOPS FIRST?
+gabriel|¿UN ABRAZO? ¡ESPERA, QUE SUELTO LAS HACHAS!|¡Hacia arriba no!|¡CORRE, GABRIEL, CORRE!||A HUG? WAIT, LET ME DROP THE AXES!|Not upwards!|RUN, GABRIEL, RUN!
+@barwinn
+jaspe|¡Señoras y señores, el gigante de cristal!|¿Jaspe hacer qué?|Nada, amigo. Ya aplauden.||Ladies and gentlemen, the crystal giant!|Jaspe do what?|Nothing, friend. They're already clapping.
+barny|¿Un murciélago trapecista?|Eco es vago, pero cuelga bien.|¡Medio número hecho!||A trapeze bat?|Echo's lazy, but he hangs well.|That's half the act!
+batisko|Usted, sabio, ¿vería mi función?|¿Habrá más de tres personas?|Trescientas.|Miraré desde debajo de la grada.||Would you come to my show, sage?|Will there be more than three people?|Three hundred.|I'll watch from under the stands.
+orion|El hombre que duerme sobre clavos. ¿Te interesa?|¿Hay almohada?|También de clavos.|Zzz.||The Man Who Sleeps on Nails. Interested?|Is there a pillow?|Also nails.|Zzz.
+umbra|¡Un teatro de sombras con Umbra!|¿Cobro?|La mitad de la entrada. Como es sombra, la mitad oscura.||A shadow theater starring Umbra!|Do I get paid?|Half the tickets. The dark half.
+glop|Amigo, el algodón de azúcar era del público.|¿Y las palomitas?|También. ¿Y dónde está el carrito?||Friend, that cotton candy was for the audience.|And the popcorn?|That too. And where's the cart?
+peipo|¿Me harías una tarta de tres pisos para la función?|¿Con explosión?|¡Con explosión al final, maestro!||Would you make a three-tier cake for the show?|With an explosion?|At the finale, maestro!
+feiron|Mi abuela dice que tus croquetas son buenas.|¿Tu abuela? ¡Es un honor!|Buenas. No mejores. No la provoques.||My grandma says your croquettes are good.|Your grandma? What an honor!|Good. Not better. Don't provoke her.
+willson|¡El asombroso camarero equilibrista!|Yo… solo llevo sopa, señor.|¡Y qué suspense! ¡Mire al público!||The Amazing Balancing Waiter!|I'm… just carrying soup, sir.|And what suspense! Look at the crowd!
+fix|¿Te encargas de los efectos especiales?|¿Con carpa o sin carpa?|Con carpa, si puede seguir habiendo carpa.||Will you handle special effects?|With the tent or without?|With, if the tent can survive.
+duno|Zip iluminaría la pista central.|Cobra en bombillas.|¡Contratado! Que no se coma los focos.||Zip could light up the center ring.|He gets paid in light bulbs.|Hired! Just don't eat the spotlights.
+kogi|El tigre necesita… un ajuste en la cabeza.|¿Bisagra o cremallera?|¡Baja la voz! …Cremallera.||The tiger needs… a head adjustment.|Hinge or zipper?|Keep it down! …Zipper.
+ogul|¿Se llenará la carpa esta noche?|Veo a tu abuela en primera fila.|¡Llena o vacía, ya estoy nervioso!||Will the tent be full tonight?|I see your grandma in the front row.|Full or empty, now I'm nervous!
+maxer|¡El coche que salta por el aro!|¡Más alto! ¡Más rápido!|Por el aro, Maxer. No por la taquilla.||The car that jumps through the hoop!|Higher! Faster!|Through the hoop, Maxer. Not the ticket booth.
+dollix|Muñeca, ¿sabes actuar?|Sé que-dar-me quieta y dar mie-do.|El pase de medianoche es tuyo.||Doll, can you act?|I can stay still and be scar-y.|The midnight show is yours.
+caros|Barquero, ¿grupos con descuento? Somos un circo.|Dos monedas cada uno. El tigre también.|El tigre es… uno. Sí. Uno.||Ferryman, group discount? We're a circus.|Two coins each. The tiger too.|The tiger is… one. Yes. Just one.
+baltor|¡Majestad! ¿Palco o arena?|Trono.|Traerá el suyo, veo.||Your Majesty! Box or ringside?|Throne.|I see you've brought your own.
+cerbi|¡El perro de tres cabezas!|¿Hay premio? ¿Hay premio? ¿Hay gato?|¡No! Ningún gato. ¿Quién ha dicho gato?||The three-headed dog!|A treat? A treat? A cat?|No! No cat. Who said cat?
+yuki|¡El ninja invisible! ¿Dónde está?|¡Aquí, en el foso! Me he caído.|¡Un aplauso para el foso!||The Invisible Ninja! Where are you?|Here, in the pit! I fell.|A round of applause for the pit!
+cryo|Sonríe al público, amigo.|Eso hago.|Pondremos un cartel que lo explique.||Smile at the audience, friend.|I am.|We'll put up a sign explaining it.
+glacius|¿Pingüinos patinadores? ¡Dígame que sí!|Patinan. Lo de parar es otra cosa.|¡Tanto mejor! ¡Red al final de la pista!||Skating penguins? Tell me yes!|They skate. Stopping is another matter.|Even better! A net at the end of the rink!
+egis|Un ángel en la entrada da buena imagen.|¿Y qué hago?|Brillar y repartir programas.||An angel at the entrance looks great.|What would I do?|Glow and hand out programs.
+serafo|¿Trompetas de verdad en mi circo?|Celestiales.|¡Con fanfarria! Y que tapen los maullidos.||Real trumpets in my circus?|Heavenly ones.|With fanfare! To cover the meowing.
+nimbo|¡Una nube bajo la carpa!|¿Lluevo?|¡Solo sobre los que no aplaudan!||A cloud under the big top!|Shall I rain?|Only on those who don't clap!
+syle|¿Cuántas entradas venderé, Syle?|Doscientas doce.|¿Y si baja el precio?|Doscientas trece. Su abuela irá dos veces.||How many tickets will I sell, Syle?|Two hundred and twelve.|And if I lower the price?|Two hundred and thirteen. Your grandma will go twice.
+treason|¡Colega de espectáculo! ¿Tu conejo es de verdad?|¿Y tu tigre?|Hablemos del tiempo.||Fellow showman! Is your rabbit real?|Is your tiger?|Let's talk about the weather.
+carl|¿Trabajarías en mi puerta?|¿Hay que saludar?|Con reverencia y redoble.|Yo ya ruedo. Trato.||Would you work my door?|Do I have to greet people?|With a bow and a drumroll.|I already roll. Deal.
+joki|¡Un artista nato! ¿Cobras mucho?|¡Un susto por función! ¡BUU!|¡Pagado por adelantado!||A born artist! Are you expensive?|One scare per show! BOO!|Paid in advance!
+gabriel|Oso, ¿has montado en monociclo?|Me caigo, pero reboto.|¡Se llama «número cómico»! ¡Firma aquí!||Bear, ever ridden a unicycle?|I fall, but I bounce.|That's called a comedy act! Sign here!
+@dirk
+jaspe|Buena diana, tu espalda.|Cuchillo rebotar.|Ya. Me agacho siempre después.||Your back's a good target.|Knife bounce.|Yeah. I always duck afterwards.
+barny|Dile a Eco que no pase cuando lanzo.|Dice que los oye venir.|A ver si me enseña él a mí.||Tell Echo not to fly by when I throw.|He hears them coming.|Maybe he should teach me.
+batisko|Nueve años sin gente. ¿Cómo lo hiciste?|Entré y no salí.|Pásame la dirección.||Nine years without people. How?|I went in and didn't come out.|Send me the address.
+orion|Duermes más que hablas. Te respeto.|Gracias. Zzz.|La conversación perfecta.||You sleep more than you talk. I respect that.|Thanks. Zzz.|The perfect conversation.
+umbra|Lanzo y mi sombra lanza antes.|Yo no necesito apuntar.|Presumida.||I throw, and my shadow throws first.|I don't need to aim.|Show-off.
+glop|Ese cuchillo era para cortar el pan.|Estaba con el pan.|Mastica con cuidado.||That knife was for the bread.|It was with the bread.|Chew carefully.
+peipo|Tu tarta tiene pinta de diana.|¡No te atrevas!|Ya está cortada. Doce trozos.||Your cake looks like a target.|Don't you dare!|Already sliced. Twelve pieces.
+feiron|¿Te pico la cebolla?|¿Sin llorar?|Desde aquí no llega el olor.||Want me to chop the onions?|Without crying?|The smell doesn't reach me over here.
+willson|Un café. Solo.|¿Solo, sin leche, o solo, sin nadie?|Las dos cosas. Buen camarero.||A coffee. Alone.|Black, or by yourself?|Both. Good waiter.
+fix|¿Mis cuchillos llevan mecha?|¡Para que avisen!|¿De qué? ¡PUM!|De eso.||My knives have fuses?|As a warning!|Of what? BOOM!|Of that.
+duno|Zip sigue mis cuchillos.|Le gusta el metal.|Que me los traiga de vuelta y somos socios.||Zip follows my knives.|He likes metal.|If he fetches them, we're partners.
+kogi|¿Un cinturón que me da el cuchillo solo?|Y un caramelo de menta.|Un día lancé el caramelo. También se clavó.||A belt that hands me the knife?|And a mint.|I threw the mint once. It stuck too.
+ogul|¿Fallaré hoy?|Una vez.|…¿Cuál? Odio esto.||Will I miss today?|Once.|…Which one? I hate this.
+maxer|Te he lanzado un cuchillo y lo has adelantado.|¿Qué cuchillo?|Nada. Impresionante.||I threw a knife and you overtook it.|What knife?|Nothing. Impressive.
+dollix|No parpadeas. Buena ayudante de diana.|Ni res-pi-ro.|Contratada.||You don't blink. You'd be a good target assistant.|I don't e-ven breathe.|Hired.
+caros|Dos monedas, ¿no? Las lanzo desde aquí.|Han caído en la barca.|En el cenicero de la barca.||Two coins, right? I'll toss them from here.|They landed in the boat.|In the boat's ashtray.
+baltor|Tu trono tiene un mosquito. Tenía.|¡Me has rozado la corona!|El mosquito no se queja.||There was a mosquito on your throne.|You grazed my crown!|The mosquito isn't complaining.
+cerbi|No traigas el cuchillo, chucho.|¡Lo tengo! ¡Au! ¡Pincha!|Suelta. …Toma, un palo.||Don't fetch the knife, mutt.|Got it! Ow! It's sharp!|Drop it. …Here, a stick.
+yuki|He clavado un cuchillo en tu bufanda.|¡No me había visto nadie!|Yo tampoco. Ha sido suerte.||I pinned your scarf with a knife.|Nobody had seen me!|I hadn't either. Lucky shot.
+cryo|…|…|Da gusto hablar contigo.||…|…|Always nice talking to you.
+glacius|¿Los pingüinos no juegan a los dardos?|Con carámbanos.|Me apunto. Si no gritan.||Do penguins play darts?|With icicles.|I'm in. If nobody shouts.
+egis|Tu escudo es la única diana que me gana.|¿Quieres que lo baje?|Ni se te ocurra. Así entreno.||Your shield is the only target that beats me.|Should I lower it?|Don't you dare. It's good practice.
+serafo|Cada cuchillo suena distinto al clavarse.|¡Tienes una escala entera!|…No se lo cuentes a nadie.||Each knife sounds different when it lands.|You've got a whole scale!|…Don't tell anyone.
+nimbo|Nimbo, me desvías los cuchillos.|¡Perdón! ¡Soplo cuando me río!|Pues cuéntame algo triste.||Nimbo, you're blowing my knives off course.|Sorry! I puff when I laugh!|Then I'll say something sad.
+syle|Tres centímetros a la derecha, dirás.|Dos y medio.|…Eran dos y medio. Me fastidias.||You'll say an inch to the right.|0.9 inches.|…It was 0.9. You annoy me.
+treason|Tenía doce cuchillos. Hay once.|Mira en tu bota.|Ya. Y ahora, ¿mi bota?||I had twelve knives. Now eleven.|Check your boot.|Fine. Now where's my boot?
+carl|¿Se puede entrar con cuchillos?|¿Cuántos?|Sí.|…Pase, pero siéntese al fondo.||Can I come in with knives?|How many?|Yes.|…Go on in, but sit at the back.
+joki|Avisa antes de salir.|¡BUU!|Tienes un cuchillo en el gorro. Ahí te lo dejo.||Warn me before you pop out.|BOO!|There's a knife in your hat. Keep it.
+gabriel|No me va lo de abrazar.|Me siento al lado, entonces.|…Bueno. Un poco más cerca. Hace aire.||I'm not a hugger.|Then I'll just sit next to you.|…Fine. A bit closer. It's windy.
+@jaspe
+orion|Tú dormir como piedra.|Gracias.|Jaspe ser piedra. Jaspe saber.||You sleep like rock.|Thanks.|Jaspe is rock. Jaspe know.
+umbra|Cristal de Jaspe hacer sombras de colores.|¡Soy morada! ¡Me veo guapísima!|Jaspe girar. Tú bailar.||Jaspe crystal make color shadows.|I'm purple! I look gorgeous!|Jaspe turn. You dance.
+glop|No morder cristal. Cristal crecer lento.|Lo siento. Parecía caramelo.|¿Qué ser caramelo? …Mmm. Jaspe entender.||No bite crystal. Crystal grow slow.|Sorry. It looked like candy.|What is candy? …Mmm. Jaspe understand.
+peipo|¿Tú hacer comida para piedra?|¡Mi turrón de ayer!|Bueno. Duro. Jaspe repetir.||You make food for rock?|Yesterday's nougat!|Good. Hard. Jaspe want more.
+feiron|Jaspe querer ayudar en cocina.|Machaca estos ajos.|Ajo plano. Mesa plana también. Perdón.||Jaspe want help in kitchen.|Crush this garlic.|Garlic flat. Table flat too. Sorry.
+willson|Galleta temblar. ¿Jaspe pisar fuerte?|Un… un poquito, señor.|Jaspe andar de puntillas. ¡BRUM!||Cookie shake. Jaspe step hard?|A… a little, sir.|Jaspe go tiptoe. BOOM!
+fix|Cosa hacer PUM como Jaspe.|¡Mejor aún, brilla!|Jaspe brillar también. Jaspe ser cohete.||Thing go BOOM like Jaspe.|Better, it glows!|Jaspe glow too. Jaspe is rocket.
+duno|Luz pequeña entrar en cristal de Jaspe.|¡Zip, sal de ahí!|No. Jaspe ser lámpara. Jaspe contento.||Small light go in Jaspe crystal.|Zip, get out of there!|No. Jaspe is lamp. Jaspe happy.
+kogi|Silla romperse. Otra silla romperse.|Te he hecho una de acero.|Silla aguantar… aguantar… Amigo silla.||Chair break. Other chair break.|I made you a steel one.|Chair hold… hold… Friend chair.
+ogul|¿Ojo ver si Jaspe crecer más?|Más grande y más torpe.|¡Más! ¡Jaspe avisar a casas!||Eye see if Jaspe grow more?|Bigger and clumsier.|More! Jaspe warn houses!
+maxer|Coche chocar con Jaspe.|¡Ay, mi morro!|Jaspe enderezar. …Ahora morro ser largo.||Car crash into Jaspe.|Ouch, my nose!|Jaspe straighten. …Now nose is long.
+dollix|Muñeca pequeña. Mano grande. Miedo de romper.|Abre la ma-no. Me sien-to.|Jaspe no moverse en todo el día.||Small doll. Big hand. Scared of break.|O-pen your hand. I'll sit.|Jaspe no move all day.
+caros|¿Haber cuevas en tu orilla?|Muchas. Vacías.|Triste. Jaspe mandar una piedra amiga.||There be caves on your shore?|Many. Empty.|Sad. Jaspe send friend rock.
+baltor|Suelo de tu casa ser bonito. Negro.|¡No golpees el…!|…Ahora haber sótano.||Your house floor is pretty. Black.|Don't hit the…!|…Now there is basement.
+cerbi|¿Perro de Jaspe? ¿Tres?|¡Guau! ¡Hueles a cueva! ¡Me gusta!|Jaspe rascar con un dedo. Suave.||Dog for Jaspe? Three?|Woof! You smell like cave! I like it!|Jaspe scratch with one finger. Soft.
+yuki|Pequeño esconderse detrás de Jaspe. Jaspe callar.|¡Gracias!|¡DE NADA! …Uy.||Small one hide behind Jaspe. Jaspe quiet.|Thank you!|YOU WELCOME! …Oops.
+cryo|Tú hablar como Jaspe.|Corto.|Corto bueno.||You talk like Jaspe.|Short.|Short good.
+glacius|¿Tú papá de todos?|De quien haga falta.|Jaspe hacer falta. Un poquito.||You papa of everyone?|Of whoever needs one.|Jaspe need one. A little.
+egis|Tú parar golpes. Jaspe dar golpes.|Hacemos buen equipo.|Jaspe no golpearte. Nunca.||You stop hits. Jaspe give hits.|We make a good team.|Jaspe no hit you. Never.
+serafo|Cuando tú tocar, cristales cantar.|Es resonancia. ¡Eres un instrumento!|¡Jaspe ser música!||When you play, crystals sing.|It's resonance. You're an instrument!|Jaspe is music!
+nimbo|Nube fría en cabeza de Jaspe.|¡Es que eres muy cómodo!|Jaspe andar despacio. Nube no caer.||Cold cloud on Jaspe head.|You're so comfy!|Jaspe walk slow. Cloud no fall.
+syle|Tablero pequeño. Dedo grande. Mover todo.|Ha movido usted las treinta y dos piezas.|¿Jaspe hacer récord?||Small board. Big finger. Move everything.|You moved all thirty-two pieces.|Jaspe make record?
+treason|¿Dónde estar moneda?|Detrás de tu… cristal.|¡Jaspe dar moneda sin saber!||Where is coin?|Behind your… crystal.|Jaspe make coin and not know!
+carl|Puerta pequeña. ¿Jaspe empujar?|¡No! No empuje, por favor.|Tarde. Ahora puerta grande. Mejor.||Small door. Jaspe push?|No! Please don't push.|Late. Now door big. Better.
+joki|Caja en suelo. Jaspe abrir.|¡BUU!|¡AAAH! …¡BRUM! …Perdón, plaza.||Box on floor. Jaspe open.|BOO!|AAAH! …BOOM! …Sorry, plaza.
+gabriel|Oso blando. Jaspe duro.|Los abrazos valen igual.|Jaspe abrazar aire al lado de oso. Por si acaso.||Bear soft. Jaspe hard.|Hugs count the same.|Jaspe hug air next to bear. Just in case.
+@barny
+orion|Eco ronca más fuerte que tú, Orión.|Imposible.|Os voy a grabar a los dos.||Echo snores louder than you, Orion.|Impossible.|I'm going to record you both.
+umbra|¿Las sombras hacen eco?|Solo si están vacías.|Eco dice que tú no lo estás.||Do shadows echo?|Only empty ones.|Echo says you aren't.
+glop|Blob, la fruta era para Eco.|¿Y Eco para quién?|¡Para nadie! ¡Eco, a la capucha!||Blob, that fruit was for Echo.|And who's Echo for?|Nobody! Echo, into the hood!
+peipo|¿Hiciste tarta de mosquitos para Eco?|¡Alta cocina en miniatura!|Ha pedido el libro de visitas.||You made mosquito cake for Echo?|Haute cuisine in miniature!|He asked for the guest book.
+feiron|¿Me guardas un hueco en la mesa? Y otro colgado del techo.|Ya he puesto un gancho.|Eres un sol, Feirón.||Save me a seat? And one hanging from the ceiling.|I've already put up a hook.|You're the best, Feirón.
+willson|Eco oye tu corazón, Willson. Va muy rápido.|Es que… me ha hablado un cliente.|¡Soy yo! Tranquilo, solo vengo a por agua.||Echo hears your heart, Willson. It's racing.|A… a customer spoke to me.|That's me! Relax, I just want water.
+fix|¡Avisa antes de explotar algo! ¡Mis orejas!|¡Aviso!|¡AHORA NO, CON TIEMPO!||Warn me before you blow something up! My ears!|Warning!|NOT NOW, EARLIER!
+duno|Eco cree que Zip es una luciérnaga enorme.|Que no intente comérselo.|Lo intentó. Mira qué peinado.||Echo thinks Zip is a huge firefly.|Tell him not to eat him.|He tried. Look at his hair.
+kogi|¿Un paraguas para murciélagos?|Se cuelga del revés.|¡Es que has pensado en todo!||An umbrella for bats?|It hangs upside down.|You thought of everything!
+ogul|Tú tienes un ojo enorme y yo orejas enormes.|Entre los dos, un vigía perfecto.|Nos falta una nariz enorme.||You have a huge eye and I have huge ears.|Together, the perfect lookout.|We just need a huge nose.
+maxer|Te oigo venir desde el pueblo de al lado.|¿Tan rápido llego?|Tan ruidoso.||I can hear you from the next town.|Because I'm so fast?|Because you're so loud.
+dollix|¿Te dan miedo los bichos, Dollix?|Yo soy el bi-cho.|¡Pues me caes genial!||Are you scared of critters, Dollix?|I am the crit-ter.|Then I like you a lot!
+caros|En tu río no hay eco. Lo he probado.|El río se lo guarda.|Pues tiene guardado mi «hola».||There's no echo on your river. I tried.|The river keeps it.|Then it's keeping my "hello".
+baltor|¿Hay murciélagos en tu castillo?|Miles. Desobedientes.|¡Qué maravilla! ¿Cuándo abre?||Are there bats in your castle?|Thousands. Disobedient.|How wonderful! When does it open?
+cerbi|¿Quién tiene las orejas más grandes?|¡Yo! ¡Yo! ¡Ella!|Gracias, el tercero es un caballero.||Who has the biggest ears?|Me! Me! Her!|Thanks, number three's a gentleman.
+yuki|Te hemos oído, Yuki.|¿Qué ha sido esta vez?|Has dicho «qué sigilo llevo» en voz baja.||We heard you, Yuki.|What was it this time?|You whispered "I'm so stealthy".
+cryo|A mí también me miraban raro, Cryo.|¿Y qué hiciste?|Buscar a otros raros. Bienvenido.||People used to stare at me too, Cryo.|What did you do?|Found other weird ones. Welcome.
+glacius|¿Los pingüinos crían en la oscuridad?|Meses enteros. Contamos cuentos.|¡Me quiero criar otra vez!||Do penguins raise chicks in the dark?|For months. We tell stories.|I want to be raised again!
+egis|Tu luz despierta a Eco.|Perdón. La bajo.|Ha abierto un ojo y te ha llamado «farola».||Your light woke Echo.|Sorry. I'll dim it.|He opened one eye and called you "lamppost".
+serafo|Eco canta, pero solo lo oyen los murciélagos.|Yo lo oigo. Desafina poquito.|¡Se va a poner contentísimo!||Echo sings, but only bats can hear it.|I hear it. Barely off-key.|He'll be so happy!
+nimbo|Eco se ha perdido dentro de ti, Nimbo.|¡Me hace cosquillas! ¡Ji, ji!|Eco, a la izquierda. A tu otra izquierda.||Echo got lost inside you, Nimbo.|It tickles! Hee, hee!|Left, Echo. Your other left.
+syle|¿Cuántas especies raras quedan por encontrar?|Unas ocho millones.|¡Pues ya puedo ir desayunando!||How many weird species are left to find?|About eight million.|Then I'd better eat breakfast!
+treason|Oigo una carta en tu manga izquierda.|¡Las cartas no suenan!|Todas las tuyas, sí.||I hear a card up your left sleeve.|Cards don't make noise!|All of yours do.
+carl|Eco no tiene carné.|¿Edad?|Dos años. Pero de murciélago son muchos.||Echo has no ID.|Age?|Two. But that's a lot in bat years.
+joki|Te oigo aguantar la risa, Joki.|…|Y ahora coges aire.|¡BU…! ¡Jo!||I can hear you holding back a laugh, Joki.|…|And now you're breathing in.|BO…! Aw!
+gabriel|¿Me dejas un hueco en tu abrazo para Eco?|En la tripa hay sitio.|Se ha dormido. Ya no podemos movernos.||Got room in your hug for Echo?|There's space on my belly.|He's asleep. Now we can't move.
+@batisko
+orion|¿Piedras de sueño? ¡Necesito verlas!|Al despertar, desaparecen.|¡Pues dibújamelas dormido!||Dream rocks? I must see them!|They vanish when I wake.|Then draw them in your sleep!
+umbra|En la cueva hablaba contigo, creo.|Era mi prima. La oscuridad.|Salúdala. Escuchaba muy bien.||I think I used to talk to you in the cave.|That was my cousin, Darkness.|Say hi. She was a great listener.
+glop|¡Blob, esa es Margarita!|Sabía a caliza.|…¿Tú también lo notas? ¡Siéntate, cuéntame!||Blob, that's Margaret!|Tasted like limestone.|…You noticed too? Sit down, tell me more!
+feiron|Es mi primera cena con gente en años.|Pues te he puesto en la esquina. Tranquila.|Eres muy amable. …¿Puedo traer una piedra?||It's my first dinner with people in years.|I gave you the quiet corner.|So kind. …May I bring a rock?
+willson|¿Usted también se pone nervioso con la gente?|Mucho.|Podemos ponernos nerviosos juntos.||Do people make you nervous too?|Very.|We could be nervous together.
+fix|Tu explosión ha abierto una galería nueva.|¡Perdón!|¡No, no! ¡Hay cuarzo! ¡Otra, otra!||Your explosion opened a new tunnel.|Sorry!|No, no! There's quartz! Again, again!
+duno|Con Zip vi mi cueva entera por primera vez.|¿Y qué tal?|Había una nevera. Nueve años y había una nevera.||Zip let me see my whole cave at last.|And?|There was a fridge. Nine years and there was a fridge.
+kogi|¿Una linterna para el casco?|Con radio.|¿La gente habla ahí dentro? …Mejor solo la luz.||A helmet lamp?|With a radio.|There are people talking in there? …Just the lamp, please.
+ogul|¿Qué piedra encontraré mañana?|Una que lleva años en tu zapato.|¡Se llama Ramón!||What rock will I find tomorrow?|One that's been in your shoe for years.|His name is Raymond!
+maxer|Me has levantado una piedra preciosa con la rueda.|¿Preciosa de valor?|Preciosa de bonita.||Your wheel kicked up a precious stone.|Precious as in valuable?|Precious as in pretty.
+dollix|No me hables, pero siéntate, si quieres.|Va-le.|Es la mejor visita que he tenido.||You don't have to talk, but do sit down.|O-kay.|Best visit I've ever had.
+caros|¿Qué piedras hay en el fondo de tu río?|Lisas. Muy viejas.|¿Me traes una? Pago con dos setas.||What rocks lie at the bottom of your river?|Smooth ones. Very old.|Would you bring me one? I'll pay two mushrooms.
+baltor|¿Obsidiana en las paredes? ¡Qué salón!|No la arranques.|Solo la acaricio. …Se ha soltado sola.||Obsidian walls? What a hall!|Don't pull it off.|I'm just stroking it. …It came off by itself.
+cerbi|¡Hola a ti, a ti y a ti!|¡Hola! ¡Hola! ¡Hola!|Uf. Mucha vida social por hoy.||Hello to you, you and you!|Hi! Hi! Hi!|Phew. Enough socializing for today.
+yuki|Nueve años escondido. ¿Consejos, ninja?|¡Eso te lo pregunto yo a ti!|Olvídate de dónde está la salida.||Nine years hidden. Any tips, ninja?|I should be asking you!|Forget where the exit is.
+cryo|Tú tampoco hablas mucho. Qué descanso.|Mm.|Exacto. Mm.||You don't talk much either. How restful.|Mm.|Exactly. Mm.
+glacius|¿El hielo cuenta como piedra?|Si lo cuidas, sí.|¡Cuatrocientas una! …Cuatrocientas. Se ha derretido.||Does ice count as a rock?|If you look after it.|Four hundred and one! …Four hundred. It melted.
+egis|¿Podrías iluminar una estalactita?|¿Esta?|…La veía mejor cuando la imaginaba.||Could you light up a stalactite?|This one?|…I'd imagined it bigger.
+serafo|En mi cueva, una nota dura un minuto.|¡Llévame ahora mismo!|Uno solo. No traigas al coro.||In my cave one note lasts a minute.|Take me there right now!|Just you. No choir.
+nimbo|En nueve años no vi una nube.|¡Mírame, mírame!|Eres más redonda de lo que recordaba.||I didn't see a cloud for nine years.|Look at me, look at me!|You're rounder than I remembered.
+syle|¿Me ayuda a ordenar cuatrocientas piedras?|¿Por peso o por tamaño?|Por carácter.|…Voy a necesitar una silla.||Will you help me sort four hundred rocks?|By weight or size?|By personality.|…I'm going to need a chair.
+treason|Has convertido mi piedra en paloma.|¡Magia!|Se llamaba Luisa. …Bueno. Se sigue llamando Luisa.||You turned my rock into a pigeon.|Magic!|Her name was Louise. …Well. It still is.
+carl|¿Hay mucha gente dentro?|Sesenta personas.|Vuelvo en nueve años.||Is it crowded inside?|Sixty people.|I'll come back in nine years.
+joki|Una caja. ¿Habrá minerales?|¡BUU!|Nueve años de calma, a la basura.||A box. Minerals, perhaps?|BOO!|Nine years of calm, down the drain.
+gabriel|No me abrazaban desde hace nueve años.|¿Quieres nueve?|Empecemos por medio.||I hadn't been hugged in nine years.|Want nine of them?|Let's start with half of one.

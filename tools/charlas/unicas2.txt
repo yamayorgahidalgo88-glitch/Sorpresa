@@ -1,0 +1,190 @@
+@osko
+kairo|Kairo, ¿usted también pasó un tiempo sin hablar?|Siete años. Por gusto.|¡Por gusto! Yo casi reviento.||Kairo, did you also go without speaking?|Seven years. By choice.|By choice! I nearly burst.
+bushi|Bushi, qué bigote tan elegante.|¿Y usted? ¿Nunca ha llevado?|No tengo dónde pegarlo.||Bushi, what an elegant mustache.|Never tried one yourself?|I've nowhere to stick it.
+nelu|Nelu, me ha crecido una flor en la costilla.|Pensé que le quedaría bien.|Me queda precioso. Gracias.||Nelu, a flower has grown on my rib.|I thought it would suit you.|It's lovely. Thank you.
+paira|Paira, ¿puedo sentarme cerca de su fuego?|Claro. ¿Tienes frío?|No. Pero queda muy acogedor.||Paira, may I sit by your fire?|Sure. Are you cold?|No. It's just very cozy.
+ayew|Ayew, ¿me enseña a jugar?|Pon los brazos juntos… ¡ay, se te ha ido uno!|No se preocupe. Ahora vuelve.||Ayew, would you teach me to play?|Arms together… oh, one flew off!|Don't worry. It'll come back.
+istian|Intian, ¿a usted también le costó aprender a hablar?|Descargué el idioma en cuatro segundos.|Yo tardé un año. Pero lo disfruté más.||Intian, was learning to speak hard for you too?|I downloaded the language in four seconds.|It took me a year. But I enjoyed it more.
+rogue|Rogue, me ha saludado usted muy fuerte.|¡Perdona! ¿Te he roto algo?|Solo me ha descolocado. Ya encajo.||Rogue, that was a strong handshake.|Sorry! Did I break something?|Just rearranged me. There, all back.
+pomona|Pomona, ¿me vendería una manzana?|Te la regalo. Tú sí sabes comerlas.|Despacito y dos veces.||Pomona, would you sell me an apple?|It's a gift. You know how to enjoy them.|Slowly, and twice.
+cromwan|Majestad, ¿los reyes de piedra saludan?|Con la ceja. Mire.|¡Qué honor! Se ha movido casi un milímetro.||Your Majesty, do stone kings wave?|With an eyebrow. Watch.|What an honor! It moved almost a millimeter.
+gloop|Aly, ¿por qué me mira tanto?|Llevas el esqueleto por fuera. Es práctico.|Se limpia muy bien, la verdad.||Aly, why are you staring?|You wear your skeleton on the outside. Practical.|It's very easy to clean, honestly.
+sise|Sise, ¿cómo se ponen de acuerdo las dos mitades?|Mal. Pero nos queremos.|Eso ya es mucho.||Sise, how do your two halves agree?|Badly. But we love each other.|That's plenty.
+eiv|Comandante, ¿en su planeta hay ciervos?|Negativo. ¿Son peligrosos?|Solo si hay manzanas en juego.||Commander, are there deer on your planet?|Negative. Are they dangerous?|Only when apples are involved.
+sevora|Sevora, eso que mastica es mi mano.|Perdona. No sabía a nada.|Lo tomaré como algo bueno.||Sevora, that's my hand you're chewing.|Sorry. It tasted of nothing.|I'll take that as good news.
+bolab|Bolab, ¿me asaría usted una manzana?|¡Bolab asar! …Manzana ser carbón.|Está crujiente. Gracias.||Bolab, would you roast me an apple?|Bolab roast! …Apple is charcoal.|It's crunchy. Thank you.
+mauna|Mauna, ¿qué se siente con flores al cuello?|Pruébalo, colega. Toma un collar.|Se me ha caído hasta la cadera. Me gusta.||Mauna, how does a flower necklace feel?|Try it, buddy. Here's one.|It fell to my hips. I like it.
+clomny|Clomny, ¿ha visto mi fémur?|¡ES EL QUINTO POR LA IZQUIERDA!|Cuando acabe el número, si no le importa.||Clomny, have you seen my femur?|IT'S THE FIFTH FROM THE LEFT!|When you finish the act, if you don't mind.
+barwinn|Barwinn, ¿habría un trabajo para mí?|¡El hombre que se desmonta!|Eso ya lo hago gratis al tropezar.||Barwinn, would you have a job for me?|The Amazing Man Who Comes Apart!|I already do that for free when I trip.
+dirk|Dirk, me ha pasado un cuchillo entre las costillas.|Apuntaba ahí.|Pues enhorabuena. Ni un roce.||Dirk, a knife just went between my ribs.|That's where I aimed.|Congratulations, then. Not a scratch.
+jaspe|Jaspe, a mí también me costaba hablar.|¿Tú hablar mal antes?|Peor. Solo sabía decir «clac».||Jaspe, speaking was hard for me too.|You talk bad before?|Worse. I could only say "clack".
+barny|Barny, Eco se ha dormido en mi calavera.|¿Molesta?|En absoluto. Me da compañía por dentro.||Barny, Echo fell asleep in my skull.|Is he bothering you?|Not at all. He's good company in there.
+batisko|Batisko, ¿nueve años sin hablar con nadie?|Con piedras. Muy educadas.|Yo hablaba con un manzano. Le entiendo.||Batisko, nine years without talking to anyone?|To rocks. Very polite ones.|I used to talk to an apple tree. I understand.
+orion|Orión, ¿usted sueña con comida?|Anoche, con tarta de manzana.|La próxima vez guárdeme un trozo.||Orion, do you dream about food?|Apple pie, last night.|Save me a slice next time.
+umbra|Umbra, mi sombra tiene rayas.|Son tus costillas.|¡Ah! Creí que era una moda.||Umbra, my shadow has stripes.|Those are your ribs.|Oh! I thought it was fashion.
+glop|Blob, por favor, ¿me devuelve la rodilla?|Estaba en el plato.|Estaba apoyada en el plato.||Blob, may I have my knee back?|It was on the plate.|It was resting on the plate.
+peipo|Peipo, su tarta de manzana es arte.|¡Por fin alguien con gusto!|Gusto no tengo, pero qué crujiente.||Peipo, your apple pie is art.|Finally, someone with taste!|No tongue, actually, but so crunchy.
+feiron|Feirón, ¿qué lleva el caldo?|Hueso de… de verdura.|Muy delicado por su parte.||Feirón, what's in the broth?|Bone… I mean, vegetable.|Very considerate of you.
+willson|Willson, siéntese usted conmigo.|No podría, señor. Estoy de servicio.|Entonces me levanto yo y estamos iguales.||Willson, do sit with me.|I couldn't, sir. I'm on duty.|Then I'll stand up and we'll be even.
+fix|Fix, ¿su cohete es seguro?|¡Claro! ¿Tienes todos los huesos numerados?|Voy a hacerlo ahora mismo.||Fix, is your rocket safe?|Of course! Are all your bones numbered?|I'll do that right now.
+duno|Duno, Zip me ha hecho cosquillas en las costillas.|Suena como un xilófono.|¡Qué bonito! Que repita.||Duno, Zip tickled my ribs.|It sounds like a xylophone.|How lovely! Again, please.
+kogi|Kogi, ¿podría arreglarme el codo?|Le he puesto bisagra y luz.|¿Luz en el codo? …Es muy útil, sí.||Kogi, could you fix my elbow?|I added a hinge and a light.|A light on my elbow? …Quite useful, yes.
+maxer|Maxer, ¿me lleva al bosque?|¡Sube! ¡Agárrate a algo!|He dejado un brazo en la curva.||Maxer, would you take me to the forest?|Hop in! Hold on to something!|I left an arm on that bend.
+dollix|Dollix, ¿a usted también se le caen las piezas?|To-dos los días.|Podemos buscarlas en pareja.||Dollix, do your pieces fall off too?|Ev-ery day.|We could look for them together.
+caros|Caros, ya le pagué una vez, ¿recuerda?|Recuerdo. Bajaste en marcha.|Es que olía a manzanas en la orilla.||Caros, I paid you once, remember?|I remember. You jumped off midway.|I could smell apples on the shore.
+baltor|Báltor, no soy uno de sus esqueletos.|¿Seguro? Llevas media hora en la fila.|Creí que era la cola del pan.||Báltor, I'm not one of your skeletons.|Sure? You've been in line for half an hour.|I thought it was the bread queue.
+cerbi|Cerbi, por favor, las piernas no.|¡Hueso! ¡Amigo! ¡Hueso amigo!|Me quedo con lo de amigo. Desde aquí.||Cerbi, please, not the legs.|Bone! Friend! Bone friend!|I like the friend part. From over here.
+yuki|Yuki, le oigo respirar detrás de mí.|¿Y eso que no llevas orejas?|Las perdí. Pero tropezó usted dos veces.||Yuki, I can hear you behind me.|But you don't even have ears!|No. But you tripped twice.
+cryo|Cryo, ¿le molesta que hable tanto?|No.|¡Qué bien! Pues le cuento lo del manzano. Empezó en primavera…||Cryo, do you mind that I talk so much?|No.|Wonderful! So, about the apple tree. It began in spring…
+glacius|Glacius, qué abrigo tan bonito.|Toma, póntelo. Estás en los huesos.|Me lo dicen mucho.||Glacius, what a nice coat.|Here, wear it. You're all bones.|I hear that a lot.
+egis|Egis, ¿me protegería usted de los perros?|De todos.|El mío tiene tres cabezas. ¿Cuenta triple?||Egis, would you protect me from dogs?|From all of them.|This one has three heads. Does it count triple?
+serafo|Serafo, ¿le acompaño con las costillas?|¡Una percusión maravillosa!|La tercera desafina un poco.||Serafo, may I join in on ribs?|What marvelous percussion!|The third one's a bit out of tune.
+nimbo|Nimbo, me ha llenado usted la calavera de agua.|¡Ahora eres un florero!|…Nelu estará contenta.||Nimbo, you've filled my skull with water.|Now you're a vase!|…Nelu will be pleased.
+syle|Syle, ¿jugamos una partida?|Le aviso: gano siempre.|No importa. Yo vengo a charlar.||Syle, shall we play a game?|I warn you, I always win.|No matter. I came to chat.
+treason|Treason, ¿ha sido usted quien me ha quitado un dedo?|¿Este? Estaba detrás de tu oreja.|¡Pero si no tengo orejas!||Treason, did you take my finger?|This one? It was behind your ear.|But I have no ears!
+carl|Buenas noches, Carl. ¿Puedo pasar?|En la foto del carné sale con piel.|Es una foto antigua.||Good evening, Carl. May I come in?|You have skin in this ID photo.|It's an old photo.
+joki|Joki, casi se me sale el corazón.|¡Si no tienes!|Por eso digo «casi».||Joki, my heart nearly jumped out.|You don't have one!|That's why I said "nearly".
+gabriel|Gabriel, ¿abrazarme no le resulta incómodo?|Un poco. Pinchas.|Me pondré un jersey para la próxima.||Gabriel, isn't it uncomfortable to hug me?|A bit. You're pointy.|I'll wear a sweater next time.
+@jess
+kairo|Eh, monje, bájate de la nube.|No hay nube.|Peor me lo pones.||Hey, monk, get off your cloud.|There is no cloud.|That's even worse.
+bushi|¿Duelo al amanecer, samurái?|Yo madrugo.|Yo no. Dejémoslo para el almuerzo.||Duel at dawn, samurai?|I'm an early riser.|I'm not. Let's make it lunch.
+nelu|¿Eso que huele tan bien eres tú?|Son mis pétalos.|Mi barco necesita diez de esos. Y mi tripulación, veinte.||Is that nice smell you?|My petals.|My ship needs ten. My crew needs twenty.
+paira|Dicen que huiste de un palacio.|Por la ventana.|Yo hui de tres barcos. Por la borda. Bienvenido.||I hear you ran away from a palace.|Through the window.|I escaped three ships. Overboard. Welcome.
+ayew|Chico, ese balón parece una bala de cañón.|Pero bota.|Las mías también, si apuntas mal.||Kid, that ball looks like a cannonball.|But it bounces.|So do mine, if you aim badly.
+istian|Robot, ¿sabes leer mapas?|Sé dibujarlos con error de un centímetro.|Estás contratado. ¿Te oxidas?|Mucho.||Robot, can you read maps?|I can draw them to the centimeter.|You're hired. Do you rust?|A lot.
+rogue|Necesito un ancla nueva, grandullón.|Peso bastante.|Precisamente.||I need a new anchor, big guy.|I'm pretty heavy.|Exactly.
+pomona|Te pondría de mascarón en mi proa.|Me mareo en los barcos.|Las del mármol, siempre tan finas.||You'd look great on my ship's bow.|I get seasick.|Marble ladies, always so delicate.
+cromwan|¿Tesoros en tu castillo, piedra coronada?|Incalculables.|Pregunto por preguntar. ¿A qué hora duermes?||Any treasure in your castle, stone crown?|Priceless.|Just asking. What time do you sleep?
+gloop|Marciano, ¿te llevas barcos o solo vacas?|Una vez subí un barco. Goteaba.|¡Era mío, bribón!||Martian, do you take ships or just cows?|I took a ship once. It dripped.|That was mine, you rascal!
+sise|Todo pirata quiere un loro.|Soy medio serpiente.|Medio loro me vale.||Every pirate wants a parrot.|I'm half snake.|Half a parrot will do.
+eiv|Comandante, bonito barco volador.|Es una nave invasora.|¿Y cuántos cañones?|Uno, pero con música.||Nice flying ship, Commander.|It's an invasion craft.|How many cannons?|One, but with music.
+sevora|Esa planta me ha robado el sombrero.|Está rico. Digo… te queda bien.|Escúpelo.||That plant stole my hat.|Delicious. I mean… it suits you.|Spit it out.
+bolab|Tú no subes a mi barco, tizón.|¿Barco ser de madera?|Por eso mismo.||You're not boarding my ship, hot stuff.|Ship be wood?|Exactly.
+mauna|Conozco tu isla. Tiene buen ron.|Es zumo de coco, colega.|…Con razón no me hacía nada.||I know your island. Good rum.|That's coconut juice, buddy.|…No wonder it did nothing.
+clomny|¿Quién hace malabares con mi pólvora?|¡YO! ¡MIRA, CON ANTORCHAS!|Todo el mundo al agua.||Who's juggling my gunpowder?|ME! LOOK, WITH TORCHES!|Everybody into the water.
+barwinn|Tu tigre me ha dicho «hola».|¡Es que está muy bien amaestrado!|Ya. Y lleva reloj.||Your tiger just said "hi" to me.|He's very well trained!|Right. And he wears a watch.
+dirk|Pistola contra cuchillo. ¿Quién gana?|El que no avisa.|Buena respuesta. Me caes bien.||Pistol versus knife. Who wins?|Whoever doesn't announce it.|Good answer. I like you.
+jaspe|Piedra brillante, vales una fortuna.|¿Fortuna comerse?|No. Y tú tampoco te vendas nunca.||You're worth a fortune, shiny.|Fortune is food?|No. And never let anyone sell you.
+barny|¿Tu murciélago hace de vigía?|Ve en la oscuridad total.|Le pago en fruta. ¿Cuándo empieza?||Does your bat do lookout duty?|He sees in total darkness.|I pay in fruit. When can he start?
+batisko|Ermitaño, ¿hay tesoro en tu cueva?|¡Cuatrocientas piedras!|¿Preciosas?|Para mí, todas.||Hermit, any treasure in your cave?|Four hundred stones!|Precious ones?|To me, all of them.
+orion|Orión, te toca guardia esta noche.|Zzz.|El barco va a acabar en una montaña.||Orion, you've got night watch.|Zzz.|We'll end up on a mountain.
+umbra|¿Quién anda ahí, en mi sombra?|Yo. Estaba muy cómoda.|Paga alquiler, como todos.||Who's there in my shadow?|Me. It was very comfy.|Pay rent like everyone else.
+glop|Se han acabado las provisiones de un año.|Eran para un año…|Eran, Blob. Eran.||A year's supplies are gone.|They were for a year…|Were, Blob. Were.
+peipo|Cocinero, ¿sabes hacer algo que dure en el mar?|Mi arte es efímero.|Haz galletas y no me llores.||Cook, can you make something that lasts at sea?|My art is fleeting.|Make biscuits and don't cry.
+feiron|Pulpo, a ti te conozco del fondo del mar.|¡Me debes tres guisos!|Baja la voz, que me hundes la fama.||Octopus, I know you from the seabed.|You owe me three stews!|Keep it down, I have a reputation.
+willson|Tú, galleta. Trae ron.|Tengo… manzanilla.|Con sombrillita y nadie se entera.||You, cookie. Bring rum.|I have… chamomile tea.|Add a tiny umbrella and nobody will know.
+fix|Tus cohetes hacen agujeros en el barco.|¡Pero qué agujeros tan redondos!|Achica agua, artista.||Your rockets put holes in my ship.|But such round holes!|Start bailing, artist.
+duno|¿Ese bicho atrae tormentas?|Zip las llama por su nombre.|A mi barco, ni acercarse. …Bueno, un día aburrido, sí.||Does that critter attract storms?|Zip knows them by name.|Keep him off my ship. …Maybe on a dull day.
+kogi|¿Me haces un garfio con sacacorchos?|Y con linterna.|Me sobran las dos manos, pero lo quiero.||Can you make me a hook with a corkscrew?|And a flashlight.|I have both hands, but I want it.
+ogul|Brujo, con un ojo serías buen pirata.|Me sobra el parche.|Póntelo y verás qué siesta.||Wizard, one eye? You'd make a good pirate.|I couldn't wear the patch.|You could. Great for naps.
+maxer|Eres rápido, chatarra. ¿Flotas?|Una vez. Cuatro segundos.|Suficiente para un abordaje.||You're fast, tin can. Do you float?|Once. For four seconds.|Enough to board a ship.
+dollix|Muñeca, deja de mirarme así.|Es que no sé pes-ta-ñear.|Pues mira a Artur, que se le pasa por dentro.||Doll, stop staring at me.|I can't blink. Tru-ly.|Then stare at Artur. It goes right through.
+caros|Barquero, tu barca hace agua.|Es su encanto.|Mi barco tiene más encanto, entonces. Mucho más.||Ferryman, your boat leaks.|It's part of its charm.|Then my ship has far more charm.
+baltor|Me esperabas abajo hace un siglo.|Reservé mesa. No viniste.|Me surgió un tesoro.||You expected me below a century ago.|I booked a table. You never came.|A treasure came up.
+cerbi|Quieto, perro. Quietos.|¡Pirata! ¡Loro! ¿Dónde está el loro?|Se lo comió el gato. No le digas a nadie que tengo gato.||Easy, dog. Dogs.|Pirate! Parrot! Where's the parrot?|The cat got it. Don't tell anyone I have a cat.
+yuki|Llevas dos días de polizón en mi barco.|¿Cómo lo has sabido?|Friegas la cubierta cada vez que resbalas.||You've been a stowaway on my ship for two days.|How did you know?|You mop the deck every time you slip.
+cryo|Soldado, ¿has desertado alguna vez?|Una. Lo mejor que he hecho.|Brindo por eso.||Ever deserted, soldier?|Once. Best thing I ever did.|I'll drink to that.
+glacius|Almirante, tu barco era un trozo de hielo.|Flotaba muy bien.|Hasta que llegó el verano.||Admiral, your ship was a block of ice.|It floated very well.|Until summer came.
+egis|Santurrón, ¿me vas a dar un sermón?|Solo iba a taparte del sol.|…Pues un poco a la izquierda.||Going to preach at me, goody two-shoes?|I was just going to shade you from the sun.|…A bit to the left, then.
+serafo|Arpista, ¿sabes canciones de piratas?|Una, pero la suavicé.|¿Cómo se suaviza a un kraken?|Con flauta.||Harpist, know any pirate songs?|One, but I softened it.|How do you soften a kraken?|With a flute.
+nimbo|Nubecita, sóplame las velas.|¡Fuuuu! ¡Uy! ¡La bandera!|Devuélveme la calavera, anda.||Little cloud, blow on my sails.|Whoooosh! Oops! The flag!|Give me my skull back, please.
+syle|¿Apostamos, ajedrecista?|Mi casino, mis reglas.|Mi barco está en la puerta y tiene cañones.||Shall we bet, chess player?|My casino, my rules.|My ship's outside, and it has cannons.
+treason|Me has birlado la cartera, mago.|¿Yo? Mira en tu bolsillo.|…Aquí hay dos carteras. Me quedo las dos.||You swiped my wallet, magician.|Me? Check your pocket.|…There are two wallets here. I'll keep both.
+carl|Déjame entrar, cubo.|Las pistolas y el loro, fuera.|No tengo loro.|Entonces solo las pistolas.||Let me in, cube.|Pistols and parrot stay outside.|I have no parrot.|Just the pistols, then.
+joki|¿Un cofre? ¡Por fin un tesoro!|¡BUUU!|…Hoy no es mi día.||A chest? Treasure at last!|BOOO!|…Not my day.
+gabriel|Oso, los piratas no se abrazan.|¿Y si no lo cuento?|…Rápido. Y con el sombrero puesto.||Bear, pirates don't hug.|What if I don't tell?|…Quick. And the hat stays on.
+@artur
+kairo|Yo floto sin querer. ¿Y tú?|Queriendo.|Entonces lo tuyo tiene mérito.||I float by accident. You?|On purpose.|Then yours takes talent.
+bushi|¿También a ti te hacían reverencias?|Las hago yo. Son más divertidas.|Enséñame. Yo solo sé recibirlas.||Did people bow to you as well?|I'm the one bowing. It's more fun.|Teach me. I only know how to receive.
+nelu|He intentado oler tu flor.|¿Y qué tal?|He acabado con la cabeza dentro.||I tried to smell your flower.|And?|I ended up with my head inside it.
+paira|¿Tú también dejaste un trono?|Y sin nota de despedida.|Yo dejé una. Me la corrigieron.||You left a throne too?|Without a goodbye note.|I left one. They corrected my spelling.
+ayew|¡Pásame el balón, Ayew!|¡Va! …Te ha atravesado.|Siempre me pasa. Juego de público.||Pass me the ball, Ayew!|Here! …It went through you.|Always does. I'll be the audience.
+istian|¿Me detecta tu radar, Intian?|Detecto un frío de aspecto simpático.|Me lo pondré en la tarjeta.||Does your radar see me, Intian?|I detect a friendly-looking chill.|I'll put that on my card.
+rogue|Choca esos cinco, Rogue.|…Ha sido como chocar con niebla.|Para mí ha sido emocionante.||High five, Rogue.|…Like high-fiving fog.|I found it thrilling.
+pomona|En mi castillo había una estatua como tú.|Mi prima, seguro.|Tenía peor puntería.||My castle had a statue like you.|My cousin, surely.|Her aim was worse.
+cromwan|De príncipe a rey: ¿echas de menos la corte?|El banquete, un poco.|Yo ni eso. Todo sabía a protocolo.||Prince to king: do you miss the court?|The banquets, a little.|Not me. Everything tasted of protocol.
+gloop|Tu rayo no me sube.|Lo he intentado seis veces.|Lo noté. Hacía cosquillas.||Your beam can't lift me.|I tried six times.|I noticed. It tickled.
+sise|Sise, ¿duelen las discusiones contigo?|Solo cuando gana la otra.|En mi corte éramos cuarenta. Peor.||Sise, does arguing with yourself hurt?|Only when the other one wins.|My court had forty. Worse.
+eiv|¿Vienes a invadir mi reino?|¿Está libre?|Vacío y con humedad. Todo tuyo.||Are you here to invade my kingdom?|Is it available?|Empty and damp. All yours.
+sevora|Muerde, muerde. No pasa nada.|Es como masticar aire.|En palacio también servían eso.||Go on, bite. It's fine.|It's like chewing air.|They served that at the palace too.
+bolab|¡Bolab, qué calorcito das!|¿Fantasma tener frío?|Desde hace años. No te muevas.||Bolab, you're so warm!|Ghost be cold?|For years. Don't move.
+mauna|¿Los fantasmas pueden surfear?|Si no pesas, no te hundes, colega.|Pues seré el mejor de la isla.||Can ghosts surf?|If you weigh nothing, you can't sink, buddy.|Then I'll be the island's best.
+clomny|Lánzame uno, que lo cojo.|¡AHÍ VA! …¡TE HA ATRAVESADO!|El público ha gritado. Repetimos.||Throw me one, I'll catch it.|HERE! …IT WENT THROUGH YOU!|The crowd screamed. Again!
+barwinn|¿Te sirve un fantasma de verdad?|¡Llenaría la carpa! ¿Cobras mucho?|Ni siquiera tengo bolsillos.||Could you use a real ghost?|I'd fill the tent! Are you expensive?|I don't even have pockets.
+dirk|Puedes usarme de diana. No me duele.|Así no tiene gracia.|Al menos lo intentas de pie.||Use me as a target. It doesn't hurt.|Then there's no fun in it.|At least I'm always free.
+jaspe|¿Te asusto, Jaspe?|No. Tú parecer luz de cueva.|Es lo más bonito que me han dicho muerto.||Do I scare you, Jaspe?|No. You look like cave light.|Nicest thing anyone's said since I died.
+barny|Eco es el único que me ve en la oscuridad.|Dice que haces «uuuh» flojito.|Estoy practicando.||Echo's the only one who sees me in the dark.|He says you go "ooh" very softly.|I'm practicing.
+batisko|¿Hay sitio en tu cueva para un fantasma?|¿Haces ruido de cadenas?|Solo los domingos.||Room in your cave for a ghost?|Do you rattle chains?|Only on Sundays.
+orion|Anoche entré en tu sueño sin querer.|¡El del caballo eras tú!|El caballo era mío. Perdona el barro.||I wandered into your dream last night.|You were the one with the horse!|Sorry about the mud.
+umbra|Umbra, tú y yo casi no existimos.|Habla por ti. Yo tengo contorno.|Es verdad. Qué envidia de contorno.||Umbra, you and I barely exist.|Speak for yourself. I have an outline.|True. I envy that outline.
+glop|No puedes comerme, Blob.|Lo sé. Estoy muy enfadado.|Te traigo un pastel y hacemos las paces.||You can't eat me, Blob.|I know. I'm furious.|I'll bring cake and we'll make peace.
+peipo|Peipo, he atravesado tu merengue.|¡Tiene la forma de tu cara!|Véndelo. «Retrato de príncipe».||Peipo, I walked through your meringue.|It has the shape of your face!|Sell it. "Portrait of a Prince".
+feiron|Feirón, solo vengo a oler.|Oler es gratis. Siéntate.|Me he sentado. Dentro de la silla.||Feirón, I'm only here to smell.|Smelling's free. Sit down.|I have. Inside the chair.
+willson|Willson, no tiembles. Soy un fantasma bueno.|U… una mesa para… nadie, entendido.|Con vistas, si puede ser.||Don't tremble, Willson. I'm a nice ghost.|A… a table for… nobody, got it.|With a view, if possible.
+fix|A mí tus explosiones no me hacen nada.|¡El ayudante perfecto! ¡Sujeta esto!|Se me cae. No puedo sujetar nada.||Your explosions don't affect me.|The perfect assistant! Hold this!|It falls. I can't hold anything.
+duno|Zip me ha cruzado y ahora brillo.|Te durará una hora.|¡Una hora! Voy a lucirme por el bosque.||Zip went through me and now I glow.|It'll last an hour.|An hour! I'm off to show off in the forest.
+kogi|¿Inventas algo para tocar las cosas?|Unos guantes de niebla. Dame un día.|Con uno me basta. Quiero coger mi hacha con dos dedos.||Could you invent a way for me to touch things?|Fog gloves. Give me a day.|Just wait till I pick a flower.
+ogul|Ogul, ¿tu ojo ve a los fantasmas?|A todos. El de detrás te saluda.|…¿Qué de detrás?||Ogul, can your eye see ghosts?|All of them. The one behind you says hi.|…What one behind me?
+maxer|Me has atropellado, Maxer.|¡Ni un rasguño! ¡Eres mi favorito!|Repítelo, que me ha peinado.||You ran me over, Maxer.|Not a scratch! You're my favorite!|Do it again, it fixed my hair.
+dollix|Dollix, tu casita tiene un fantasma.|¡Por fin! Lle-va-ba años pidiéndolo.|Entonces me quedo a tomar el té.||Dollix, your dollhouse has a ghost.|At last! I've asked for one for years.|Then I'll stay for tea.
+caros|Aún no he usado mi billete, Caros.|No caduca.|Perfecto. Hay mucho bosque todavía.||I haven't used my ticket yet, Caros.|It doesn't expire.|Perfect. Still so much forest to see.
+baltor|Báltor, ¿tengo que ir a tu reino?|Tienes la plaza pagada.|Guárdamela mil años.||Báltor, do I have to go to your realm?|Your spot is reserved.|Keep it for a thousand years.
+cerbi|¿Quién es un buen perro? ¿Quiénes?|¡Yo! ¡Yo! ¿Dónde está tu mano?|Aquí. Os acaricio, pero de frío.||Who's a good dog? Who are?|Me! Me! Where's your hand?|Here. It's a pat, just a cold one.
+yuki|Yuki, yo sí que paso desapercibido.|Eso es hacer trampa.|Hoy me he estrellado contra una vaca. Y nada.||Yuki, I'm the truly unnoticed one.|That's cheating.|I walked through a cow today. Nothing.
+cryo|¿Te doy frío, Cryo?|No. Me recuerdas a casa.|Lo tomo como un cumplido.||Do I make you cold, Cryo?|No. You remind me of home.|I'll take that as a compliment.
+glacius|Glacius, tu armadura me gusta más que la mía.|La mía no la atraviesan las hachas.|A mí tampoco. Bueno, sí, pero no molesta.||Glacius, I like your armor more than mine.|Axes don't go through it.|They do go through me. I just don't mind.
+egis|¿Un ángel protege también a los muertos?|A los muertos simpáticos, sí.|Entonces quédate cerca.||Does an angel protect the dead too?|The nice ones, yes.|Then stay close.
+serafo|Serafo, canto como un fantasma: «Uuuh».|¡Es un sol perfecto!|En palacio me echaron del coro.||Serafo, I sing like a ghost: "Oooh".|That's a perfect G!|They kicked me out of the palace choir.
+nimbo|Nimbo, llueve a través de mí. ¡Mira!|¡Oooh! ¡Eres una ducha!|Una ducha con hacha. Muy original.||Nimbo, rain through me. Look!|Oooh! You're a shower!|A shower with an axe. Very original.
+syle|Syle, ¿qué probabilidad hay de volver a ser visible?|Un 3 %. Los martes, un 4.|Entonces madrugaré el martes.||Syle, what are the odds of me being solid again?|3%. On Tuesdays, 4.|Then I'll get up early on Tuesday.
+treason|Hazme desaparecer, mago.|Ya estás medio hecho.|Falta el otro medio. Sin prisa.||Make me disappear, magician.|You're already half done.|Take your time with the other half.
+carl|He entrado por la pared, Carl. Perdona.|¿Y el carné?|Lo dejé en el otro lado de la pared.||I came in through the wall, Carl. Sorry.|And your ID?|I left it on the other side of the wall.
+joki|Joki, a los fantasmas no se les asusta.|¡BUU!|…Vale. Un poco.||Joki, you can't scare a ghost.|BOO!|…Okay. A little.
+gabriel|Gabriel, no podrás abrazarme.|Abrazo el aire donde estés.|Pues… se nota. Gracias.||Gabriel, you can't hug me.|I'll hug the air where you are.|I… felt that. Thank you.
+@kairo
+bushi|¿Buscas la paz con una espada?|La paz hay que afilarla.|Curioso. Yo solo la espero.||Seeking peace with a sword?|Peace needs sharpening.|Curious. I just wait for it.
+nelu|Tu loto se ha abierto hoy.|A las seis y cuarto. ¿Lo viste?|Estaba encima. Creí que era un cojín.||Your lotus opened today.|At six fifteen. Did you see it?|I was sitting on it. I thought it was a cushion.
+paira|Tu fuego se mueve mucho, Paira.|¿Y cómo se calma?|Igual que tú: con un paseo.||Your fire moves a lot, Paira.|How do I calm it?|Same as you: with a walk.
+ayew|Saltas alto, Ayew.|Tú ni saltas y estás más arriba.|Sí, pero yo no bajo nunca a merendar.||You jump high, Ayew.|You don't jump and you're still higher.|Yes, but I never come down for snacks.
+istian|¿En qué piensas cuando no piensas?|Error. Pregunta sin respuesta.|Perfecto. Vas por buen camino.||What do you think about when you don't think?|Error. Question has no answer.|Perfect. You're on the right path.
+rogue|Pega al aire, Rogue.|¿Así? ¡Fiuuu!|El aire te da las gracias. No le has dado.||Punch the air, Rogue.|Like this? Whoosh!|The air thanks you. You missed.
+pomona|Tú sabes estar quieta, Pomona.|Llevo siglos practicando.|Dame clases. Yo siempre acabo subiendo.||You know how to be still, Pomona.|Centuries of practice.|Teach me. I always drift upward.
+cromwan|¿Pesa la corona?|Mucho.|¿Y si la dejas un rato?|Se me caería la cabeza detrás.||Is the crown heavy?|Very.|Why not set it down?|My head would go with it.
+gloop|He visto tu nave desde allí arriba.|¿Y no te asustaste?|Le hice sitio. El cielo es ancho.||I saw your ship from up there.|Weren't you scared?|I made room. The sky is wide.
+sise|Dos voces dentro y ninguna en paz.|El pájaro empezó.|Respirad las dos. A la vez, si puede ser.||Two voices inside, neither at peace.|The bird started it.|Breathe, both of you. Together, if possible.
+eiv|¿Por qué invadir, comandante?|Es lo que hacen los comandantes.|Podrías pedir permiso.|…Nadie me lo había dicho.||Why invade, Commander?|It's what commanders do.|You could ask permission.|…Nobody ever told me that.
+sevora|Sevora, el hambre va y viene.|La mía solo viene.|Entonces mejor medito más lejos.||Sevora, hunger comes and goes.|Mine only comes.|Then I'd better meditate farther away.
+bolab|Bolab, imagina un lago tranquilo.|Bolab imaginar. …Lago hervir.|Está bien. Imagina un lago de sopa.||Bolab, picture a calm lake.|Bolab picture. …Lake boiling.|That's fine. Picture a lake of soup.
+mauna|Cien años de siesta. Te admiro.|El secreto es no poner alarma, colega.|Lo apunto. Digo, lo olvido.||A hundred-year nap. I admire you.|The secret is no alarm, buddy.|I'll note that. I mean, forget it.
+clomny|Clomny, ¿qué oyes si te callas?|…|¿Y bien?|¡QUE ME ABURROOO!||Clomny, what do you hear when you're quiet?|…|Well?|THAT I'M BOOORED!
+barwinn|El público aplaude y luego se va.|¡Pero vuelve el sábado!|Eso es fe, Barwinn.||The audience claps and then leaves.|But they're back on Saturday!|Now that is faith, Barwinn.
+dirk|Tu mano no tiembla, Dirk.|Dejé el café.|La sabiduría a veces es eso.||Your hand never shakes, Dirk.|I gave up coffee.|Sometimes wisdom is just that.
+jaspe|Siete gotas contaste ayer.|¡Sí! ¿Cuántas haber después de siete?|Todas las que quieras.||You counted seven drops yesterday.|Yes! How many be after seven?|As many as you like.
+barny|Eco cuelga del revés y está en paz.|Es que así le llega la sangre a las ideas.|Lo probaré. …Se me ha caído el gorro.||Echo hangs upside down, at peace.|The blood goes to his ideas.|I'll try it. …Something fell from my pocket.
+batisko|Nueve años en una cueva. ¿Qué aprendiste?|Que las setas azules, no.|Gran enseñanza.||Nine years in a cave. What did you learn?|Not the blue mushrooms.|A great teaching.
+orion|¿Tú meditas o duermes?|Zzz.|Qué profundidad.||Do you meditate or sleep?|Zzz.|Such depth.
+umbra|Umbra, sin luz no hay sombra.|Sin luz descanso.|También eso es sabio.||Umbra, without light there's no shadow.|Without light I get to rest.|That's wise too.
+glop|¿Y si comieras un solo grano de arroz?|¿Un grano o un camión?|Volveremos a hablar en unos años.||What if you ate a single grain of rice?|A grain or a truck?|We'll talk again in a few years.
+peipo|Peipo, el aplauso es viento.|¡Pues que sople, que sople!|…Está bien. Muy rico el flan.||Peipo, applause is wind.|Then let it blow!|…All right. The flan was very good.
+feiron|Ocho brazos y ninguna prisa. ¿Cómo lo haces?|Cada uno con su cuchara.|Eso no lo enseñan en el monasterio.||Eight arms and no hurry. How?|One spoon each.|They don't teach that at the monastery.
+willson|Willson, suelta el miedo.|¡Ay! ¡He soltado la bandeja!|Por algo se empieza.||Willson, let go of your fear.|Oh no! I let go of the tray!|It's a start.
+fix|¿Has probado el silencio, Fix?|Una vez. Se me había mojado la pólvora.|¿Y qué sentiste?|Hambre de ruido.||Ever tried silence, Fix?|Once. My powder was wet.|How did it feel?|Loud. Inside.
+duno|Zip nunca está quieto.|Es un rayo.|Hasta el rayo descansa dentro de la nube.||Zip is never still.|He's lightning.|Even lightning rests inside its cloud.
+kogi|¿Por qué arreglas lo que funciona?|Para que funcione con luces.|No tengo respuesta para eso.||Why fix what already works?|So it works with lights.|I have no answer to that.
+ogul|Tú ves el futuro. Yo, el ahora.|¿Y qué se ve en el ahora?|A ti, con sopa en la túnica.||You see the future. I see the present.|What's in the present?|You, with soup on your robe.
+maxer|¿Adónde vas tan rápido?|¡A la meta!|Está detrás de ti. Has dado la vuelta.||Where are you going so fast?|To the finish line!|It's behind you. You've lapped it.
+dollix|¿Quién mueve tus hilos, Dollix?|Yo mis-ma.|Entonces eres libre.||Who pulls your strings, Dollix?|I do my-self.|Then you are free.
+caros|Tu río y mi silencio se parecen.|El mío moja.|Y cobra.||Your river and my silence are alike.|Mine is wet.|And charges a fare.
+baltor|¿Es feliz un rey con tanto fuego?|En invierno, muchísimo.|No esperaba una respuesta tan buena.||Is a king happy with so much fire?|In winter, extremely.|I didn't expect such a good answer.
+cerbi|Tres cabezas, tres pensamientos.|¡Pelota! ¡Pelota! ¿Qué es un pensamiento?|La tercera está despertando.||Three heads, three thoughts.|Ball! Ball! What's a thought?|The third one is awakening.
+yuki|Te oí llegar, Yuki.|¿Pisé una rama?|Pisaste un gato.||I heard you coming, Yuki.|Did I step on a twig?|You stepped on a cat.
+cryo|Podríamos hablar del silencio.|…|Bien dicho.||We could talk about silence.|…|Well said.
+glacius|Glacius, cargas con mucho.|Son bocadillos para la manada.|Entonces es una carga bonita.||Glacius, you carry a heavy load.|Sandwiches for the flock.|A lovely burden, then.
+egis|¿Quién protege al protector?|Tú podrías sostenerme el escudo un momento.|…Pesa. Ahora te admiro más.||Who protects the protector?|You could hold my shield for a moment.|…Heavy. I admire you more now.
+serafo|La mejor nota es la que no suena.|Entonces mi primer concierto fue perfecto.|Me habría encantado oírlo.||The best note is the unplayed one.|Then my first concert was perfect.|I'd love to have heard it.
+nimbo|Nimbo, compartimos cielo.|¡Sí! ¡Ayer me senté encima de ti!|Pensé que era un mal día. Eras tú.||Nimbo, we share the sky.|Yes! I sat on you yesterday!|I thought it was a cloudy day. It was you.
+syle|¿Qué haces cuando no calculas?|Calculo cuánto llevo sin calcular.|Un paso cada vez.||What do you do when you don't calculate?|Calculate how long it's been.|One step at a time.
+treason|El truco es que no hay truco.|¿Quién te lo ha contado?|Nadie. Pero te asoma el conejo.||The trick is that there is no trick.|Who told you?|Nobody. But your rabbit is showing.
+carl|El azar no existe, Carl.|Dígaselo a mi cuarta cara.|Le hablaré. ¿Cuál es?||Chance does not exist, Carl.|Tell that to my fourth face.|I will. Which one is it?
+joki|Todo susto pasa.|¡BUU!|…Este está tardando.||Every fright passes.|BOO!|…This one's taking a while.
+gabriel|Un abrazo es una meditación corta.|¿Hacemos una larga?|Respira. Ya estamos en ello.||A hug is a short meditation.|Shall we do a long one?|Breathe. We've already begun.

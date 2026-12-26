@@ -31,14 +31,14 @@
 0Dime la verdad: ¿bateo mejor o peor que ayer?|1Mejor. Hoy solo has roto una nube.|0¡Récord!
 0Honestly: am I batting better than yesterday?|1Better. You only broke one cloud today.|0A record!
 @paira istian
-1Informe: esta mañana he sonreído sin motivo.|0Eso es felicidad, Istian.|1Buscando «felicidad»… Coincide.
-1Report: this morning I smiled for no reason.|0That's happiness, Istian.|1Searching "happiness"… It matches.
+1Informe: esta mañana he sonreído sin motivo.|0Eso es felicidad, Intian.|1Buscando «felicidad»… Coincide.
+1Report: this morning I smiled for no reason.|0That's happiness, Intian.|1Searching "happiness"… It matches.
 0¿Te acuerdas de cuando nos llamaste amos?|1Error antiguo. Ya está corregido.|0Menos mal. Bastante tengo con lo de «alteza».
 0Remember when you called us masters?|1Old error. Already fixed.|0Good. I get enough of "your highness".
 1He calculado tu bateo: 214 km/h.|0¿Eso es mucho?|1El balón ha presentado una queja.
 1I calculated your swing: 214 km/h.|0Is that a lot?|1The ball has filed a complaint.
-0¿No te da calor estar a mi lado?|1Mi ventilador se enciende solo. Es de cariño.|0Es del fuego, Istian.|1De las dos cosas.
-0Don't you overheat next to me?|1My fan starts by itself. It is affection.|0It's the fire, Istian.|1It is both.
+0¿No te da calor estar a mi lado?|1Mi ventilador se enciende solo. Es de cariño.|0Es del fuego, Intian.|1De las dos cosas.
+0Don't you overheat next to me?|1My fan starts by itself. It is affection.|0It's the fire, Intian.|1It is both.
 1Consulta: ¿qué es un «príncipe»?|0Alguien a quien nadie le dice que no.|1Yo te digo que no con frecuencia.|0Por eso eres mi amigo.
 1Query: what is a "prince"?|0Someone nobody says no to.|1I say no to you often.|0That's why you're my friend.
 0He pasado por la fábrica. Sigue en pie.|1¿Y el aro?|0Lo que quedaba de él, sí.|1Le tengo aprecio. Fue mi primer aro.

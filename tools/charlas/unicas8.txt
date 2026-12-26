@@ -1,0 +1,203 @@
+@fix
+duno|¡Tu chispa y mi mecha!|¡Zip, no! ¡Zip, no! …Zip, sí.|¡¡PUUUM!! ¡Los tres somos un equipo!||Your spark and my fuse!|Zip, no! Zip, no! …Zip, yes.|BOOOM! What a team, the three of us!
+kogi|¿Le ponemos mecha a tu tostadora?|Ya la tiene. Yo creía que era el cable.|¡Tostadas para todo el barrio!||Shall we put a fuse on your toaster?|It has one. I thought it was the cord.|Toast for the whole neighborhood!
+ogul|¿Cuánto falta para que explote?|Nada.|¿Nada de falta poco o nada de…? ¡PUM!||How long until it explodes?|Nothing.|Nothing as in soon, or nothing as in…? BOOM!
+maxer|¡Un cohete en el maletero!|¿Y para frenar?|¡Otro cohete, pero al revés!||A rocket in your trunk!|And to brake?|Another rocket, backwards!
+dollix|¿Quieres un petardito que hace «pif»?|¿So-lo pif?|Solo pif. …PIF. ¿Ves? A veces sé controlarme.||Want a tiny firecracker that goes "pff"?|On-ly pff?|Only pff. …PFF. See? I can control myself.
+caros|¡Una barca con motor a reacción!|No tengo prisa.|¡Ya está encendido, Caros! ¡Agárrate el remo!||A jet-powered boat!|I'm in no hurry.|It's already lit, Caros! Hold on to your oar!
+baltor|¿Te apetece un volcán de confeti, majestad?|Mi reino es de terror.|¡Confeti negro, entonces!||Fancy a confetti volcano, Your Majesty?|Mine is a realm of terror.|Black confetti, then!
+cerbi|¡No vayáis a por ese palo! ¡Es un cohete!|¡Lo traigo! ¡Lo traigo! ¡Pesa!|¡Soltad, soltad, solt…! ¡PUM! …Buenos chicos.||Don't fetch that stick! It's a rocket!|Got it! Got it! It's heavy!|Drop it, drop it, dr…! BOOM! …Good boys.
+yuki|¡Bomba de humo gratis para el ninja!|¡Ahora nadie me ve!|¡Ni tú a nadie! ¡Cuidado con la fuente!||Free smoke bomb for the ninja!|Now nobody can see me!|And you can't see anyone! Mind the fountain!
+cryo|Contigo cerca no se me enciende nada.|Lo sé.|¿Lo haces aposta?|Los martes duermo la siesta.||Nothing lights when you're around.|I know.|Is it on purpose?|I nap on Tuesdays.
+glacius|¿Fuegos artificiales en el polo?|Los pequeños se asustan.|¡Los haré que susurren! «Pum».||Fireworks at the pole?|The little ones get scared.|I'll make whispering ones! "Boom".
+egis|¡Tu escudo aguanta mi mejor bomba!|Aguanta. Yo me quedo un poco sordo.|¡¿QUÉ?!|¡QUE SÍ!||Your shield survives my best bomb!|It does. I go a bit deaf.|WHAT?!|I SAID YES!
+serafo|Tu música necesita un final con ¡PUM!|¿Un acorde fuerte?|¡Sí! ¡Con pólvora!||Your music needs a BOOM ending!|A loud chord?|Yes! With gunpowder!
+nimbo|¡Nimbo, me has mojado la mecha!|¡Perdón! ¡Lluevo cuando me emociono!|¿Te emocionan mis cohetes? ¡Yo también voy a llover!||Nimbo, you got my fuse wet!|Sorry! I rain when I'm excited!|My rockets excite you? Now I'm going to rain too!
+syle|¿Probabilidad de que esto salga bien?|Un 4 %.|¡No es cero!||Chances of this going well?|4%.|That's not zero!
+treason|¡Hagamos desaparecer algo!|Con humo, elegancia y misterio.|Yo tenía pensado con dinamita.||Let's make something disappear!|With smoke, elegance and mystery.|I was thinking dynamite.
+carl|¿Puedo pasar con esta mochila?|¿Qué lleva dentro?|Entusiasmo.|Déjelo en el guardarropa.||Can I come in with this backpack?|What's inside?|Enthusiasm.|Leave it in the cloakroom.
+joki|¡Tu BUU y mi PUM, a la vez!|¡Tres, dos, uno…!|¡PUUUM! …¿Dónde está Joki? ¡Ah, bajando!||Your BOO and my BOOM, together!|Three, two, one…!|BOOOM! …Where's Joki? Oh, coming down!
+gabriel|Tienes un poquito de hollín, Gabriel.|Es de tu abrazo de ayer.|¡Pues hoy vienes ya manchado! ¡Ven aquí!||You've got a little soot on you, Gabriel.|From yesterday's hug.|Then you're already dirty! Come here!
+@duno
+kogi|Zip se ha metido en tu reloj.|¡Por eso marca las ocho y media con un guiño!|Déjalo. Se ha puesto contento.||Zip got into your watch.|That's why it's winking!|Leave him. He looks happy.
+ogul|¿Tu rayo y Zip son familia?|El mío es rojo y muy serio.|Zip lo llama «tito».||Are your beam and Zip related?|Mine is red and very serious.|Zip calls it "uncle".
+maxer|¡Zip te reta a una carrera!|¡Tres, dos…! ¿Dónde está?|En la meta. Lleva un rato.||Zip challenges you to a race!|Three, two…! Where is he?|At the finish. He's been there a while.
+dollix|Zip te ha puesto el pelo de punta. Perdona.|Me gus-ta.|¡Zip, tienes una admiradora!||Zip made your hair stand up. Sorry.|I like it.|Zip, you have a fan!
+caros|¿Te molesta Zip? Es que el río está oscuro.|Hacía siglos que no veía el fondo.|¿Y qué hay?|Monedas.||Does Zip bother you? The river's so dark.|I hadn't seen the bottom in centuries.|What's there?|Coins.
+baltor|Tu infierno funciona con velas. ¡Hay que modernizar!|Zip puede poner una lámpara. Una.|¡Ya ha puesto cuatrocientas!||Your underworld runs on candles. Time to modernize!|Zip may install one lamp. One.|He's already done four hundred!
+cerbi|¡Zip, no juegues con el perro!|¡Chispa! ¡Chispa! ¡Ay, el morro!|Tres morros. Han hecho falta tres veces.||Zip, don't play with the dog!|Spark! Spark! Ow, my nose!|Three noses. It took three tries.
+yuki|Zip ilumina tu escondite. Lo siento.|¡Llevo una hora aquí!|Dice que te hace compañía.||Zip lights up your hiding place. Sorry.|I've been here an hour!|He says he's keeping you company.
+cryo|¿Zip te da calor o te da calambre?|Cosquillas.|¡Has dicho «cosquillas»! ¡Zip, apúntalo!||Does Zip warm you or shock you?|He tickles.|You said "tickles"! Zip, write that down!
+glacius|En el polo hay luces de colores, ¿no?|Auroras. Bailan toda la noche.|Zip quiere ir. Cree que son sus primas.||You have colored lights at the pole, right?|Auroras. They dance all night.|Zip wants to go. He thinks they're his cousins.
+egis|Zip rebota en tu escudo. Le encanta.|Lleva doscientas veces.|Perdona, es que ha encontrado su parque.||Zip loves bouncing off your shield.|That's two hundred times.|Sorry, he's found his playground.
+serafo|Zip suena si tocas su cuerda.|¡Un arpa eléctrica!|Baja el volumen, que se crece.||Zip hums if you pluck him.|An electric harp!|Turn it down, he gets carried away.
+nimbo|Nube más rayo… ¿sabes lo que sale?|¡Una tormenta! ¡Yupi!|¡Zip, aquí no, que está tendida la ropa!||Cloud plus lightning… know what you get?|A storm! Yippee!|Not here, Zip, the laundry's out!
+syle|¿A cuántos voltios va Zip?|Mil doscientos. Mil trescientos si sonríe.|¡Zip, te ha notado la sonrisa!||How many volts is Zip?|1,200. 1,300 if he's smiling.|Zip, he noticed your smile!
+treason|Zip ha encendido tu varita.|Las varitas no se encienden.|Esta hace señales. Pide ayuda.||Zip lit up your wand.|Wands don't light up.|This one's flashing. It's asking for help.
+carl|¿Zip necesita carné?|Edad y foto.|En la foto sale movido. Siempre.||Does Zip need an ID?|Age and photo.|He's blurry in every photo.
+joki|Zip se ha colado por la ranura de tu caja.|¡BUUzzzz!|¡Zip, sal! …No quiere. Se ríe.||Zip slipped into your box.|BOOzzzz!|Zip, come out! …He won't. He's laughing.
+gabriel|Si abrazas a Zip, se te eriza el algodón.|¡Así abrazo más grande!|Pareces un erizo contentísimo.||If you hug Zip, your fluff stands up.|That makes me a bigger hug!|You look like a very happy hedgehog.
+@kogi
+ogul|Te he hecho un parpadeador automático.|Yo parpadeo solo.|Este guiña a la vecina. Ha gustado mucho.||I made you an automatic blinker.|I can blink by myself.|This one winks at the neighbor. She loves it.
+maxer|Me ha sobrado un tornillo tuyo.|¿De dónde?|Del volante. ¿Giras mucho?||I had one of your screws left over.|From where?|The steering wheel. Do you turn a lot?
+dollix|Tu llave chirría. ¿Le echo aceite?|Me gus-ta que chi-rríe. Avisa.|¿A quién avisa? …Ah. A todos.||Your key squeaks. Shall I oil it?|I like the squeak. It warns peo-ple.|Warns who? …Oh. Everyone.
+caros|¿Un remo que rema solo?|¿Y yo qué haría?|Saludar. Le he puesto también una mano para eso.||An oar that rows itself?|What would I do?|Wave. I added a hand for that too.
+baltor|He arreglado la puerta del infierno. Ya no chirría.|¡El chirrido era a propósito!|Te lo grabo y se lo pongo.||I fixed the gates of the underworld. No more creak.|The creak was on purpose!|I'll record it and play it back.
+cerbi|¡Una máquina de lanzar tres pelotas!|¡Otra! ¡Otra! ¡Otra!|Lleva así desde ayer. No encuentro el botón.||A machine that throws three balls!|Again! Again! Again!|It's been going since yesterday. I can't find the button.
+yuki|Zapatos silenciosos para ti.|¡Por fin! …Ñic, ñic.|Son silenciosos por la izquierda.||Silent shoes for you.|At last! …Squeak, squeak.|The left one is silent.
+cryo|¿Te hago una estufa de bolsillo?|No.|Lo suponía. Es una nevera de bolsillo.|…Gracias.||Shall I make you a pocket heater?|No.|I guessed. It's a pocket fridge.|…Thanks.
+glacius|Un trineo con doce asientos.|Somos trece.|El trece lleva sombrero y va delante. Eres tú.||A twelve-seat sleigh.|There are thirteen of us.|Number thirteen rides up front in the hat. You.
+egis|Le he puesto un timbre a tu escudo.|¿Para qué?|Para que llamen antes de pegarte.||I put a doorbell on your shield.|What for?|So they ring before hitting you.
+serafo|¿Un arpa que se afina sola?|Está tocando otra canción, Kogi.|Tiene sus gustos.||A self-tuning harp?|It's playing a different song, Kogi.|It has its own taste.
+nimbo|Te he hecho un paraguas para ti.|¡Pero si la lluvia sale de mí!|Va por debajo.||I made you an umbrella.|But the rain comes out of me!|It goes underneath.
+syle|Mi robot de ajedrez se come las piezas.|Técnicamente es legal.|Se las come de verdad.||My chess robot takes every piece.|Technically legal.|It takes them… and swallows.
+treason|Tu sombrero tenía un doble fondo roto.|¡No lo digas en alto!|Lo he arreglado. Y he sacado un conejo muy enfadado.||Your hat's false bottom was broken.|Not so loud!|I fixed it. And released a very angry rabbit.
+carl|Un detector de carnés falsos para ti.|Pita con todos.|También con el tuyo. Voy a mirarlo.||A fake ID detector for you.|It beeps at everyone.|At you, too. I'll take a look.
+joki|Le he cambiado el muelle a tu caja.|¡BUUUUU…!|Quizá era de colchón. ¿Me oyes ahí arriba?||I replaced your spring.|BOOOOOO…!|Maybe too strong. Can you hear me up there?
+gabriel|¿Te coso ese punto con hilo de cobre?|¿Duele?|No. Y ahora coges la radio.||Shall I sew that stitch with copper thread?|Does it hurt?|No. And now you pick up the radio.
+@ogul
+maxer|Te veo parando.|¡Yo no paro nunca!|Sin gasolina. Dentro de tres… dos…||I see you stopping.|I never stop!|Out of gas. In three… two…
+dollix|No consigo ver tu futuro, muñeca.|Lo es-con-dí.|…Prefiero no preguntar dónde.||I can't see your future, doll.|I hid it.|…I'd rather not ask where.
+caros|Nos veremos en tu barca. Falta mucho.|No tengo prisa.|Lo sé. También lo vi.||We'll meet on your boat. Not for a long time.|I'm in no hurry.|I know. I saw that too.
+baltor|He visto tu reino en llamas.|Siempre está en llamas.|Entonces he visto un martes.||I saw your kingdom in flames.|It's always in flames.|Then I saw a Tuesday.
+cerbi|Veo un hueso enterrado bajo la fuente.|¡Cavar! ¡Cavar! ¡Cavar!|También veo una multa.||I see a bone buried under the fountain.|Dig! Dig! Dig!|I also see a fine.
+yuki|Vas a estornudar.|No voy a est… ¡ACHÍS!|Eso no fue magia. Se te veía en la bufanda.||You're going to sneeze.|I'm not going to sn… ACHOO!|That wasn't magic. I could see it in your scarf.
+cryo|He visto tu futuro, Cryo.|¿Frío?|Con amigos y manta. Al final te quitas la manta.||I've seen your future, Cryo.|Cold?|Friends and a blanket. You take off the blanket.
+glacius|Veo peces en tu porvenir.|Veo peces todos los días.|Mi visión y tu nevera coinciden.||I see fish in your future.|I see fish every day.|My vision and your fridge agree.
+egis|Mi rayo contra tu escudo. ¿Probamos?|Ya sabes el resultado.|Rebota y me quema la ceja. La única que tengo.||My beam against your shield. Shall we?|You know the outcome.|It bounces and burns my eyebrow. My only one.
+serafo|Te equivocarás en la nota siete.|¡Estás bromeando! …¿La siete?|Era broma. Pero ya estabas nervioso.||You'll miss the seventh note.|You're joking! …The seventh?|I was. But now you're nervous.
+nimbo|Te vi antes de que nacieras.|¿Y cómo era?|Un huevo. Muy redondo.||I saw you before you were born.|What was I like?|An egg. Very round.
+syle|Tú calculas el futuro. Yo lo miro.|¿Y coincidimos?|Hoy sí: los dos perdemos el autobús.||You calculate the future. I look at it.|Do we agree?|Today, yes: we both miss the bus.
+treason|Es el siete de tréboles.|¡Aún no la has sacado!|Ni la voy a sacar. Está en tu calcetín.||It's the seven of clubs.|You haven't drawn it yet!|I won't. It's in your sock.
+carl|Saldrá un tres.|¡Yo decido lo que sale!|…|Tres. Qué rabia.||You'll roll a three.|I decide what I roll!|…|Three. How annoying.
+joki|Vas a salir en cuatro, tres, dos…|…|No quiere salir. Eso no lo vi venir.|¡BUU!||You'll pop out in four, three, two…|…|He won't come out. I didn't see that coming.|BOO!
+gabriel|Vi que me abrazarías a las cinco.|Son las cinco.|Llevo aquí desde las cuatro y media.||I foresaw you'd hug me at five.|It's five.|I've been here since four thirty.
+@maxer
+dollix|¡Sube, Dollix! ¡Vuelta a la plaza!|Des-pa-cio, por fa-vor.|…¿Des… pa… qué?||Hop in, Dollix! A lap of the plaza!|Slow-ly, please.|…Slow… what?
+caros|¡Te adelanto por la orilla!|Llegarás antes que yo.|¡Ja! …Espera, ¿adónde?||I'll overtake you on the shore!|You'll get there before me.|Ha! …Wait, get where?
+baltor|¡Tu infierno tiene unas curvas buenísimas!|Son nueve círculos.|¡Un circuito de nueve vueltas!||Your underworld has great curves!|Nine circles.|A nine-lap circuit!
+cerbi|¡Dejad de perseguirme!|¡Rueda! ¡Rueda! ¡Ruedaaa!|¡Es la mejor carrera de mi vida!||Stop chasing me!|Wheel! Wheel! Wheeeel!|This is the best race of my life!
+yuki|¡Casi te atropello! ¡No te había visto!|¡¿De verdad no me has visto?!|¿Por qué me das las gracias?||I nearly hit you! I didn't see you!|You really didn't see me?!|Why are you thanking me?
+cryo|¡El suelo resbala! ¡Es por ti!|Hielo.|¡Derrapes gratis! ¡Hazme más!||The floor's slippery! It's you!|Ice.|Free drifting! Make more!
+glacius|¿Una carrera, comandante?|Me tiro de barriga.|¡En hielo eso es trampa! …¿Me enseñas?||A race, Commander?|I'll slide on my belly.|On ice that's cheating! …Will you teach me?
+egis|¿Vas siempre a esa velocidad?|Camino.|Yo creía que eras una estatua. ¡Perdona!||Is that your top speed?|I'm walking.|I thought you were a statue. Sorry!
+serafo|¡Ponme música de carrera!|Te he hecho una de tres minutos.|¡Necesito una de cuatro segundos!||Play me racing music!|I wrote you a three-minute one.|I need four seconds!
+nimbo|¡Llueve, pon neumáticos de agua! ¡Ah, eres tú!|¡Hola! ¡Paso por debajo de mí!|¡Autolavado gratis!||It's raining! Oh, it's you!|Hi! Drive under me!|Free car wash!
+syle|¿Cuánto tardo en dar la vuelta?|9,4 segundos.|¡9,3! ¡Ja!|Con la papelera arrastrando, sí.||How long is my lap?|9.4 seconds.|9.3! Ha!|Yes, dragging the bin.
+treason|¿Dónde están mis llaves?|¿Has mirado en el contacto?|…Eso no ha sido magia, ¿no?||Where are my keys?|Have you checked the ignition?|…That wasn't magic, was it?
+carl|¡Aparcamiento en la puerta, por favor!|Esto es la recepción, señor.|¡Con razón había alfombra!||Parking by the door, please!|This is the reception, sir.|That explains the carpet!
+joki|¡Una caja en la carretera!|¡BUU!|¡He frenado! ¡Has conseguido que frene! ¡El primero!||A box on the road!|BOO!|I braked! You made me brake! You're the first!
+gabriel|¡Abrazo exprés! ¡Un segundo!|Los míos duran más.|…|Vale. Un poco más. Que se enfríe el motor.||Express hug! One second!|Mine last longer.|…|Fine. A bit more. Let the engine cool.
+@dollix
+caros|¿Me lle-vas de pa-se-o?|Solo es de ida.|En-ton-ces, no. Ten-go el té pues-to.||Will you take me for a ride?|It's one way only.|Then no. My tea is wait-ing.
+baltor|Los es-que-le-tos ti-e-nen mi-e-do.|¿De qué?|De mí. Les pei-né.||The skel-e-tons are scared.|Of what?|Of me. I brushed their hair. They have none.
+cerbi|¿Ju-gáis a las ca-si-tas?|¡Sí! ¡Sí! ¡Yo soy el bebé!|Tres be-bés. Sen-ta-dos.||Shall we play house?|Yes! Yes! I'm the baby!|Three ba-bies. Sit.
+yuki|Te lle-vo mi-ran-do un ra-to.|¿Desde dónde? ¡No te he visto!|Tú e-res el nin-ja. Qué cu-rio-so.||I've been watch-ing you a while.|From where? I didn't see you!|And you're the nin-ja. How cu-ri-ous.
+cryo|Tú tam-po-co par-pa-de-as.|Se me congelan.|Ga-no yo. A mí me los pin-ta-ron.||You don't blink ei-ther.|My eyelids freeze.|I win. Mine are paint-ed.
+glacius|¿Los pin-güi-nos se dan cu-er-da?|No, desayunan.|Yo lo pro-bé. Pre-fie-ro la lla-ve.||Do pen-guins have a wind-up key?|No, we have breakfast.|I tried that. I pre-fer the key.
+egis|¿Pro-te-ges mu-ñe-cas?|También.|Pues guar-da es-ta ta-ci-ta. Es mi fa-vo-ri-ta.||Do you pro-tect dolls?|Dolls too.|Then guard this tea-cup. It's my fa-vor-ite.
+serafo|Yo ten-go u-na can-ción. Es siem-pre la mis-ma.|Es muy bonita. Y un poco inquietante.|Gra-cias. Es por la se-gun-da par-te.||I have one song. Al-ways the same.|It's lovely. And a bit unsettling.|Thank you. That's the sec-ond part.
+nimbo|Si llu-e-ves, se me co-rre la ca-ra.|¡Me aparto, me aparto!|Es-pe-ra. Así doy más mie-do. Llu-e-ve.||If you rain, my face runs.|I'm moving, I'm moving!|Wait. That's scar-i-er. Rain.
+syle|¿Cu-án-tas vuel-tas me que-dan?|De la llave, once y media.|Gra-cias. Na-die las cuen-ta con-mi-go.||How man-y turns have I left?|Of the key, eleven and a half.|Thanks. No-bod-y counts them with me.
+treason|Yo tam-bién de-sa-pa-rez-co.|¿Con qué truco?|A-pa-gan la luz. Y ya no es-toy en la si-lla.||I dis-ap-pear too.|What's the trick?|Lights go off. I'm not on the chair.
+carl|Mi car-né lo di-bu-jé yo.|Pone que tiene ciento doce años.|Me con-ser-vo muy bien.||I drew my own I-D.|It says you're a hundred and twelve.|I've aged well.
+joki|Los dos te-ne-mos cu-er-da.|¡BUU! ¡Hermana de muelle!|No me has a-sus-ta-do. Pe-ro me ha gus-ta-do.||We both wind up.|BOO! Spring sister!|I wasn't scared. But I liked it.
+gabriel|¿Ju-ga-mos al té?|Yo llevo las galletas.|Es-tas son de ver-dad. Shhh. No se lo di-gas a Blob.||Shall we play tea?|I'll bring the cookies.|These are real. Shhh. Don't tell Blob.
+@caros
+baltor|Otra vez me has cambiado el embarcadero, Báltor.|Quedaba mejor en negro.|Era negro. Ahora no lo encuentro.||You've changed my dock again, Báltor.|It looks better in black.|It was black. Now I can't find it.
+cerbi|Tres cabezas, un billete.|¡Remo! ¡Remo! ¡Yo muerdo el remo!|Es el cuarto remo de este mes.||Three heads, one ticket.|Oar! Oar! I'll bite the oar!|That's the fourth oar this month.
+yuki|¿Qué haces debajo de mi banco?|Practicar.|Vamos por la mitad del río, Yuki.||What are you doing under my bench?|Practicing.|We're halfway across the river, Yuki.
+cryo|Has congelado el río.|Perdón.|No importa. Iré andando. Hacía siglos.||You froze the river.|Sorry.|It's fine. I'll walk. It's been centuries.
+glacius|¿Trece pasajeros?|Doce y yo. De ida y vuelta.|Eres el único que me pide la vuelta.||Thirteen passengers?|Twelve and me. Round trip.|You're the only one who asks for the return.
+egis|Llevo a los que tú no pudiste guardar.|Entonces cuídalos.|Siempre. Les pongo manta.||I carry those you couldn't guard.|Then take care of them.|Always. I give them a blanket.
+serafo|En mi barca solo se oye el agua.|El agua también es música.|Entonces llevo mil años en un concierto.||On my boat you only hear water.|Water is music too.|Then I've been at a concert for a thousand years.
+nimbo|Me estás llenando la barca.|¡Uy! ¡Yo achico!|Has soplado. Ahora estamos en otro río.||You're filling up my boat.|Oops! I'll bail it out!|You blew. Now we're on another river.
+syle|Todos cruzan. No hay cálculo.|¿Y el promedio?|Uno por persona.||Everyone crosses. There's nothing to calculate.|And the average?|One per person.
+treason|Estas monedas son de chocolate.|¡Descubierto!|…Está bueno. Sube.||These coins are chocolate.|Caught!|…It's good. Get in.
+carl|Tú preguntas la edad. Yo no.|¿Entra cualquiera?|Tarde o temprano.||You ask for their age. I don't.|So anyone gets in?|Sooner or later.
+joki|¿Equipaje?|¡BUU!|Una caja ruidosa. Siéntese.||Luggage?|BOO!|One noisy box, then. Take a seat.
+gabriel|Hace tiempo que nadie se sienta a mi lado.|Aquí estoy.|Hoy no remo. Vamos a dejarnos llevar.||It's been long since anyone sat beside me.|Here I am.|I won't row today. We'll just drift.
+@baltor
+cerbi|Cerbi, ¿quién se ha comido mi trono?|¡Él! ¡Él! ¡Yo no!|Los tres tenéis terciopelo en los dientes.||Cerbi, who ate my throne?|Him! Him! Not me!|All three of you have velvet in your teeth.
+yuki|¿Un ninja en mi castillo? ¡Guardias!|¡Me he perdido buscando el baño!|…Al fondo a la derecha. No pises la lava.||A ninja in my castle? Guards!|I got lost looking for the bathroom!|…Down the hall, right. Mind the lava.
+cryo|En mi reino no hay sitio para el frío.|Hay treinta grados en agosto.|…¿Cuánto cobras por estar en una esquina?||There's no place for cold in my realm.|It gets hot in August.|…How much to just stand in a corner?
+glacius|Entre padres: ¿a ti te obedecen?|Si hay sopa, sí.|En casa hay lava. Tendré que cambiar el menú.||Father to father: do yours obey you?|When there is soup.|We have lava. I should change the menu.
+egis|Ángel. La puerta de arriba. Hace siglos te la rompí.|La arreglé.|¿Quedó bien?|Mejor que antes.||Angel. That gate upstairs. I once broke it.|I fixed it.|Did it turn out well?|Better than before.
+serafo|En mi palacio solo suenan lamentos.|Van a destiempo. ¿Los dirijo?|…Ahora hacen coros. Es humillante. Y pegadizo.||In my palace only wailing is heard.|It's off-beat. Shall I conduct?|…Now they harmonize. Humiliating. And catchy.
+nimbo|¡Has apagado la hoguera eterna!|¡Uy! ¿Era muy eterna?|Dos mil años. ¿Tienes cerillas?||You put out the eternal flame!|Oops! Was it very eternal?|Two thousand years. Got any matches?
+syle|¿Me ganarías al ajedrez, mortal?|En doce jugadas.|Mis esqueletos dicen que gano yo.|Se lo dicen por miedo, señor.||Could you beat me at chess, mortal?|In twelve moves.|My skeletons say I'd win.|They say that out of fear, sir.
+treason|Un trato: tu alma por la fama.|Mire otra vez el contrato.|…¿Por qué he firmado yo?||A deal: your soul for fame.|Check the contract again.|…Why did I sign it?
+carl|¡Soy el rey del infierno! ¡Abre!|Carné, por favor.|…Lo tengo en la otra capa.||I am the king of the underworld! Open up!|ID, please.|…It's in my other cape.
+joki|¿Un regalo para el rey?|¡BUU!|…No he gritado. Lo ha hecho un esqueleto.||A gift for the king?|BOO!|…I didn't scream. That was a skeleton.
+gabriel|Un rey del infierno no se deja abrazar.|No hay nadie mirando.|…Cinco segundos. Y cierra la puerta.||A king of the underworld doesn't do hugs.|Nobody's looking.|…Five seconds. And close the door.
+@cerbi
+yuki|¡Hueles a sopa! ¡Está ahí! ¡Hola!|¡Chsss! ¡Que me descubrís!|¡Perdón! ¡Perdón! ¡YUKI ESTÁ AQUÍ!||You smell like soup! There! Hello!|Shhh! You'll give me away!|Sorry! Sorry! YUKI IS HERE!
+cryo|¡Está frío! ¡Lamer! ¡Se me ha pegao la lengua!|No te muevas. Ya.|¡Gracias! ¡Bueno! ¡Otra vez!||Cold! Lick! My tongue ith thtuck!|Don't move. There.|Thanks! Nice one! Again!
+glacius|¿Pez? ¿Pez? ¿Hay pez?|Tres peces. Uno para cada uno.|¡Papá! ¡Papá! ¡Pingüino papá!||Fish? Fish? Any fish?|Three fish. One each.|Papa! Papa! Penguin papa!
+egis|¡Brilla! ¡Plato! ¡Plato gigante!|Es un escudo, pequeño.|¡Lánzalo! ¡Lánzalo! ¡Yo lo traigo!||Shiny! Plate! Giant plate!|It's a shield, little one.|Throw it! Throw it! I'll fetch!
+serafo|¡Auuu! ¡Auuu! ¡Cof!|¡Un coro a tres voces!|¡Artistas! ¡Artistas! ¡Tengo pelo en la garganta!||Awooo! Awooo! Cough!|A three-part choir!|Artists! Artists! I have a hairball!
+nimbo|¡Nube! ¡Volador! ¡Baja a jugar!|¡Boing! ¡Voy! ¡Fuuu!|¡Me ha volado! ¡A mí! ¡Yo sigo aquí!||Cloud! Flyer! Come play!|Boing! Coming! Whoosh!|I flew! Me too! I'm still here!
+syle|¡Pieza! ¡Hueso! ¡Es un caballo!|Suelte el caballo, por favor.|¡No! ¡No! ¡…Vale!||Piece! Bone! It's a horse!|Drop the knight, please.|No! No! …Okay!
+treason|¡Conejo! ¡Conejo! ¡En el gorro!|No hay ningún cone… ¡Suelten!|¡Tengo gorro! ¡Tengo guante! ¡Tengo hambre!||Rabbit! Rabbit! In the hat!|There's no rab… Let go!|Got hat! Got glove! Got hungry!
+carl|¡Rueda! ¡Dado! ¡A por él!|¡Soy personal del casino!|¡Sabe a seis! ¡A dos! ¡A portero!||Rolls! Dice! Get him!|I'm casino staff!|Tastes like six! Two! Doorman!
+joki|¡Caja! ¡Huele a risa! ¡Abre!|¡BUU!|¡Guau! ¡GUAU! ¡Yo me escondo detrás de él!||Box! Smells funny! Open it!|BOO!|Woof! WOOF! I'm hiding behind him!
+gabriel|¡Peluche! ¡Mío! ¡Compartir!|¿Me vais a morder o a abrazar?|¡Abrazar! ¡Abrazar! ¡Babear!||Plushie! Mine! Share!|Are you going to bite or hug?|Hug! Hug! Drool!
+@yuki
+egis|Me escondo detrás de tu escudo, ¿vale?|Es transparente, Yuki.|…¿Y no me lo podías decir ayer?||I'm hiding behind your shield, okay?|It's see-through, Yuki.|…You couldn't tell me yesterday?
+serafo|¿Me tocas música de sigilo?|Chan… chan… chan…|¡La he seguido con los pies y me han oído!||Will you play me sneaky music?|Dun… dun… dun…|I tapped along and they heard me!
+nimbo|Nimbo, tápame. Que soy un ninja.|¡Te tapo entero! ¡Achís!|Ahora soy un ninja mojado a la vista de todos.||Cover me, Nimbo. I'm a ninja.|All covered! Achoo!|Now I'm a wet ninja in plain sight.
+syle|¿Cuántas veces me han visto hoy?|Diecinueve. Veinte conmigo.|¡Ayer fueron treinta! ¡Mejoro!||How often was I seen today?|Nineteen. Twenty with me.|It was thirty yesterday! I'm improving!
+treason|Enséñame a desaparecer.|Mira la mano… la otra mano…|¿Treason? …¡Qué bueno es!||Teach me to vanish.|Watch this hand… the other hand…|Treason? …He's so good!
+carl|Me cuelo en el casino y no te enteras.|Buenas noches, Yuki.|Buenas noches, Carl.||I'll sneak into the casino unnoticed.|Good evening, Yuki.|Good evening, Carl.
+joki|Ese es mi escondite.|¡BUU! ¡Era el mío!|¿Cabemos los dos? …Te clavas en mi espalda.||That's my hiding place.|BOO! It was mine first!|Do we both fit? …Your spring's poking me.
+gabriel|¿Me puedo esconder detrás de ti?|Mejor delante. Te abrazo y no se te ve.|¡Es el mejor escondite del mundo!||Can I hide behind you?|In front is better. I hug you and you disappear.|Best hiding place in the world!
+@cryo
+egis|¿No tienes frío a mi lado?|Mi capa abriga.|…Hazme sitio.||Aren't you cold next to me?|My cape is warm.|…Make room.
+serafo|Se te han helado las cuerdas.|Suenan a cristal. ¡Escucha!|…Bonito.||Your strings froze.|They sound like glass. Listen!|…Pretty.
+nimbo|Nimbo. Estás nevando.|¡Hala! ¡Nieve! ¿Eres tú?|Los dos.||Nimbo. You're snowing.|Whoa! Snow! Is it you?|Both of us.
+syle|Hablas mucho.|Doscientas palabras por minuto.|Te presto silencio.||You talk a lot.|Two hundred words a minute.|I'll lend you some silence.
+treason|¿Dónde está mi bufanda?|En mi manga… y sigue… y sigue…|Era de un metro.||Where's my scarf?|Up my sleeve… it keeps coming… and coming…|It was three feet long.
+carl|¿Hay aire acondicionado?|Desde que ha entrado usted, sí.|De nada.||Do you have air conditioning?|Since you walked in, yes.|You're welcome.
+joki|Sal ya.|¡BUU!|Bien. Hoy un ocho.||Come out already.|BOO!|Good. Eight out of ten.
+gabriel|Estoy frío.|Yo caliento.|…Vale. Pero avisa antes.||I'm cold.|I'm warm.|…Okay. But warn me first.
+@glacius
+egis|Tú también cuidas de todos. ¿Quién te cuida a ti?|Mi hermano. A su manera.|Eso es lo importante. ¿Sopa?||You look after everyone too. Who looks after you?|My brother. In his own way.|That's what counts. Soup?
+serafo|Los pequeños no se duermen sin tu canción.|¿La de las olas?|Esa. Yo aguanto hasta la mitad.||The little ones can't sleep without your song.|The one about waves?|That one. I last until halfway.
+nimbo|Pequeño, ¿has merendado?|¡Una nube y un pez!|Bien. El pez era lo importante.||Have you had your snack, little one?|A cloud and a fish!|Good. The fish was the important part.
+syle|Calculas mucho y comes poco, hijo.|Como 1.900 calorías.|Hoy, sopa. Sin contar.||You calculate a lot and eat little, son.|1,900 calories.|Today, soup. No counting.
+treason|Has sacado un pez del sombrero.|¿Le ha gustado el truco?|El truco, no sé. El pez, mucho.||You pulled a fish from your hat.|Did you like the trick?|The trick, not sure. The fish, yes.
+carl|¿Pasas la noche de pie en la puerta?|Es mi trabajo.|Nosotros hacemos turnos y nos damos calor. Pruébalo.||You stand at that door all night?|It's my job.|We take turns and share warmth. Try it.
+joki|¿Hay un niño en esa caja?|¡BUU!|Sal, que te vas a resfriar.|…Nadie me lo había dicho nunca.||Is there a child in that box?|BOO!|Come out, you'll catch a cold.|…Nobody's ever said that to me.
+gabriel|Un buen abrazo dura todo el invierno.|¡El mío, dos inviernos!|Entonces ven, que nieva.||A good hug lasts all winter.|Mine lasts two!|Come here, then. It's snowing.
+@egis
+serafo|Hermano, has llegado tarde a la guardia.|Estaba afinando.|Te he guardado el sitio. Y la cena.||Brother, you're late for guard duty.|I was tuning.|I saved you your place. And dinner.
+nimbo|Nimbo, baja de mi casco.|¡Es que se ve todo!|…Cinco minutos. Y no estornudes.||Nimbo, get off my helmet.|But I can see everything!|…Five minutes. And no sneezing.
+syle|¿Qué pieza sería yo en tu tablero?|La torre. Firme en su esquina.|Prefiero estar delante del peón.||Which piece would I be on your board?|The rook. Firm in its corner.|I'd rather stand in front of the pawn.
+treason|¿Has escondido mi escudo?|¿Cómo se esconde eso?|Eso me pregunto yo. Mide dos metros.||Did you hide my shield?|How would one hide that?|That's what I wonder. It's seven feet tall.
+carl|Los dos guardamos una puerta.|¿A la suya le discuten el carné?|Una vez trajeron un ariete.|Los míos traen a su primo.||We both guard a door.|Do people argue at yours?|They once brought a battering ram.|Mine bring their cousin.
+joki|He oído un ruido en esa caja. ¡Atrás todos!|¡BUU!|…Falsa alarma. Que nadie diga que he saltado.||I heard a noise in that box. Everyone back!|BOO!|…False alarm. Nobody saw me jump.
+gabriel|La armadura pincha, Gabriel.|Quítate un guante.|…Una mano. Sí. Así está bien.||My armor is pointy, Gabriel.|Take off one glove.|…Just a hand. Yes. This is nice.
+@serafo
+nimbo|Nimbo, tú marcas el ritmo.|¡Boing! ¡Boing! ¡Boing!|Es un vals muy blandito. Seguimos.||Nimbo, you keep the beat.|Boing! Boing! Boing!|A very squishy waltz. Go on.
+syle|La música también son números.|Por eso me gusta.|Y yo que pensaba que era por mí.|También.||Music is numbers too.|That's why I like it.|I thought it was because of me.|That too.
+treason|¿Has sacado palomas en mitad de mi solo?|Quedaba precioso.|Han cantado mejor que yo. Repetimos.||You released doves in my solo?|It looked beautiful.|They sang better than me. Let's do it again.
+carl|¿Hay música en el casino?|Las monedas al caer.|Desafinan. Te traigo el arpa.||Is there music at the casino?|Falling coins.|They're out of tune. I'll bring my harp.
+joki|Tu cajita toca una melodía muy buena.|¡Y luego, BUU!|Es el mejor final sorpresa que conozco.||Your little box plays a great tune.|And then, BOO!|Best surprise ending I know.
+gabriel|¿Qué música suena cuando abrazas?|Pum… pum… pum…|Es el corazón. No le cambies nada.||What music plays when you hug?|Thump… thump… thump…|That's your heart. Don't change a note.
+@nimbo
+syle|¿Cuántas gotas tengo dentro?|Dos millones. Una menos.|¡Uy! ¡Esa te ha caído en la nariz!||How many raindrops do I have?|Two million. Minus one.|Oops! That one landed on your nose!
+treason|¿Me sacas de tu gorro?|Usted no cabe en el gorro.|¡Fuuu! ¡Ya estoy dentro! ¡Está oscurito!||Will you pull me out of your hat?|You don't fit in the hat.|Whoosh! I'm inside! It's dark!
+carl|¿Puedo entrar flotando?|Si no llueve en las mesas.|¡Prometido! …¿Y en las plantas?||Can I float in?|If you don't rain on the tables.|Promise! …How about the plants?
+joki|¿Tú también haces boing?|¡BUU y boing!|¡Boing! ¡Boing! ¡A ver quién llega al tejado!||You go boing too?|BOO and boing!|Boing! Boing! Race you to the roof!
+gabriel|¡Blandito con blandito!|¡El abrazo más blando del mundo!|¡Si apretamos más, lluevo!||Soft plus soft!|The softest hug in the world!|If we squeeze harder, I'll rain!
+@syle
+joki|Sales cada 47 segundos, Joki.|…|Cuarenta y ocho. Qué raro. Cuarenta y…|¡BUU!||You pop out every 47 seconds, Joki.|…|Forty-eight. Strange. Forty…|BOO!
+gabriel|Un abrazo reduce el estrés un 32 %.|¿Y dos?|Habría que medirlo. Por la ciencia.||A hug reduces stress by 32%.|And two?|We'd have to measure it. For science.
+@treason
+joki|Usted sale de una caja. Yo meto gente en ellas.|¡BUU! ¡Y yo no necesito serrucho!|Tenemos que montar un número.||You come out of a box. I put people in them.|BOO! And I don't need a saw!|We must do an act together.
+gabriel|Elija una carta, Gabriel.|La que esté más sola.|…Llevo años en esto y nunca me habían ganado así.||Pick a card, Gabriel.|The loneliest one.|…Years in this business, and nobody's beaten me like that.
+@carl
+joki|Caja sospechosa en la entrada.|¡BUU!|¡Un seis! …Me has hecho rodar. Pasa, anda.||Suspicious box at the entrance.|BOO!|A six! …You made me roll. Go on in.
+gabriel|Carné, por favor.|Solo tengo una etiqueta. «Lavar a mano».|…Pase usted. Y cuídese.||ID, please.|I only have a tag. "Hand wash".|…Go right in. And take care.
+@joki
+gabriel|¡BUU!|¡Hola! ¡Ven aquí!|Yo te asusto y tú me abrazas. No lo entiendo. Otra vez.||BOO!|Hi! Come here!|I scare you and you hug me. I don't get it. Again.
