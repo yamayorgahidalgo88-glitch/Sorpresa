@@ -85,13 +85,13 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     if (g.n) { P.el = document.createElement('b'); P.el.className = 'plzn o'; P.el.textContent = g.n; P.el.style.visibility = 'hidden'; nom.appendChild(P.el); }
     E.P.push(P); }, i * 130));   // de uno en uno: así no se atasca al entrar
   const boc = document.createElement('div'); boc.className = 'plzt'; boc.innerHTML = '<span></span><i></i>'; nom.appendChild(boc);   // el bocadillo (uno solo: habla una pareja cada vez)
-  const mide = P => {   // tamaño: todos con una altura parecida, sin que salga ninguno enorme
+  const mide = P => {   // tamaño: todos con la misma altura de cuerpo (solo baja si es larguísimo o lleva algo enorme en la cabeza)
     let hay = !!P.rig.mainSc; if (!hay) P.rig.root.traverse(o => { if (o.isMesh) hay = true; }); if (!hay || ++P.fr < 4) return; P.adj.scale.setScalar(1); P.adj.position.set(0, 0, 0);
     const an = P.inc.rotation.x, ay = P.gira.rotation.y, v = new THREE.Vector3(), b = new THREE.Box3(), cu = new THREE.Box3(); P.inc.rotation.x = 0; P.gira.rotation.y = 0; P.base.position.set(0, 0, 0); P.base.updateMatrixWorld(true);
     P.rig.root.traverseVisible(o => { if (!o.isMesh || !o.geometry.attributes.position) return; if (o.isSkinnedMesh) o.skeleton.update(); const A = o.geometry.attributes, f = o.isSkinnedMesh && A.skinIndex ? o.skeleton.bones.map(q => /hand|arm|fore|claw|mech|club|shard|spark|^pet|flecha/i.test(q.name)) : null, N = A.position.count, pa = Math.max(1, Math.floor(N / 1500));
       for (let i = 0; i < N; i += pa) { o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); b.expandByPoint(v); let q = 0; if (f) for (let j = 0; j < 4; j++) if (f[A.skinIndex.getComponent(i, j)]) q += A.skinWeight.getComponent(i, j); if (q < .5) cu.expandByPoint(v); } });
     P.inc.rotation.x = an; P.gira.rotation.y = ay; if (b.isEmpty()) { P.fr = 0; return; } if (cu.isEmpty()) cu.copy(b); if (!isFinite(cu.max.y - cu.min.y + b.max.y + b.max.x)) { P.fr = 0; return; }   // el modelo aún no está colocado
-    const al = cu.max.y - cu.min.y, an2 = Math.max(cu.max.x - cu.min.x, .01), s = Math.min(1 / al, 1.05 / an2, 1.35 / Math.max(b.max.y - b.min.y, .01)) * D.alto * (.92 + .16 * (P.t.charCodeAt(0) % 5) / 4), c = cu.getCenter(new THREE.Vector3());
+    const al = cu.max.y - cu.min.y, an2 = Math.max(cu.max.x - cu.min.x, .01), s = Math.min(1 / al, 1.5 / an2, 1.45 / Math.max(b.max.y - b.min.y, .01)) * D.alto, c = cu.getCenter(new THREE.Vector3());
     P.adj.scale.setScalar(s); P.adj.position.set(-c.x * s, -Math.min(0, b.min.y) * s, -c.z * s); P.h = al * s; P.an2 = an2 * s; P.rx = Math.max(25, Math.min(50, Math.max(an2, (cu.max.z - cu.min.z) * .8) * s * .5 + 4)); P.ry = P.rx * .72; P.listo = true; P.inc.visible = P.som.visible = true; P.pop = 0; };
   const mira = (P, dx, dy) => { P.dir = Math.atan2(dx, dy / Math.sin(INCL + .35)); };
   const ve = (P, nd) => { P.ruta = camino(P.nd, nd); if (!P.ruta.length) P.ruta = [nd]; P.est = 'anda'; P.atas = 0; };

@@ -25,11 +25,11 @@ addEventListener('error', function (e) { window.__log.push('ERR ' + (e.message |
 addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' + (e.reason && e.reason.message || e.reason)); });
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261226l"><\/script>')}catch(e){}</script>
-<script src="js/i18n.js?v=20261226l"></script>
+<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261227a"><\/script>')}catch(e){}</script>
+<script src="js/i18n.js?v=20261227a"></script>
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261226l">
+<link rel="stylesheet" href="css/style.css?v=20261227a">
 </head>
 <body>
 <div id="loading">
@@ -194,6 +194,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
     <div class="pflbl l1 o">Copas</div><div class="pflbl l2 o">Racha actual</div><div class="pflbl l3 o">Clan</div><div class="pflbl l4 o">Mejor racha</div>
     <div class="pfav" id="pfFav"></div>
     <button class="btn purple pfcustom" id="pfCustom">🎨 Personalizar</button>
+    <button class="btn green pfcustom hide" id="pfAdd"></button>
     <button class="btn blue pfstats" id="pfStats">📊 Estadísticas</button>
   </div>
 </div>
@@ -336,16 +337,16 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261226l"></script>
-<script type="module" src="js/plaza.js?v=20261226l"></script>
-<script type="module" src="js/guerra.js?v=20261226l"></script>
-<script defer src="js/historia_prof.js?v=20261226l"></script>
-<script defer src="js/historia_nieves.js?v=20261226l"></script>
-<script defer src="js/historia_casino.js?v=20261226l"></script>
-<script defer src="js/historia_fogon.js?v=20261226l"></script>
-<script defer src="js/historia_descanso.js?v=20261226l"></script>
-<script defer src="js/historia_circo.js?v=20261226l"></script>
-<script defer src="js/historia_celestiales.js?v=20261226l"></script>
-<script defer src="js/historia.js?v=20261226l"></script>
+<script type="module" src="js/game.js?v=20261227a"></script>
+<script type="module" src="js/plaza.js?v=20261227a"></script>
+<script type="module" src="js/guerra.js?v=20261227a"></script>
+<script defer src="js/historia_prof.js?v=20261227a"></script>
+<script defer src="js/historia_nieves.js?v=20261227a"></script>
+<script defer src="js/historia_casino.js?v=20261227a"></script>
+<script defer src="js/historia_fogon.js?v=20261227a"></script>
+<script defer src="js/historia_descanso.js?v=20261227a"></script>
+<script defer src="js/historia_circo.js?v=20261227a"></script>
+<script defer src="js/historia_celestiales.js?v=20261227a"></script>
+<script defer src="js/historia.js?v=20261227a"></script>
 </body>
 </html>

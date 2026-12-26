@@ -1,0 +1,13 @@
+# Lote del 27-12 (segundo) — marcar [x] al terminar
+- [x] 1 Carl: diagonal solo a ★3 y, si los dos dados dan al mismo rival, el segundo hace la mitad (ideas 1 y 3). La 3 se aplica al súper, porque los dados del básico nunca coinciden; ★2 pasa a «no puede salir el 1». Torneo a ★2: 52,0→43,7 % equipos, 56,7→43,3 % duelos
+- [x] 2 Cuatro estadios nuevos (imágenes del usuario): circo = El Gran Circo, cementerio = Los Sin Descanso, sakura = Clan del Loto, espacio = Visitantes. Ampliados, como los otros, cada uno con su música
+- [x] 3 Celestiales, juego del dragón que protege los huevos: dragón MORADO, no amarillo
+- [x] 4 Salón del clan: tocar a un paseante de otra persona abre su perfil (añadir amigo…)
+- [x] 5 Plaza: todos más o menos de la misma altura
+- [x] 6 Plaza: el tablón de anuncios abre las últimas novedades
+- [x] 7 Minijuego de Ayew: el rival devuelve 2 de cada 3
+- [x] 8 Colecciones: además del emoji, una FRASE (para usarla como emoji) con sentido; menos probabilidad de monedas
+- SOLO OPINAR: ¿IA que haga imágenes conectada?; estadio favorito de cada jugador y partida mitad y mitad; tablero del trío como premio de acabar su historia; tableros en las colecciones
+- ESPERAR (no hacer aún): inicio diario = idea 4, calendario del mes de 28 casillas; pasará una imagen
+- Opinión dada: mitad y mitad SÍ (cada jugador su mitad; música del rival o la tuya a turnos), tablero del trío como premio de historia y de colecciones. Esperando su «sí» para hacerlo
+- 8 hecho: `frase` en `LLAVES`, premio 15 %; monedas base 30→15 %; se guarda en `PROG.frases` y es el emoji `frase:<llave>`

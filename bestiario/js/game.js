@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226l';
-import { DIA } from './diamante.js?v=20261226l';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226l';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226l';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261227a';
+import { DIA } from './diamante.js?v=20261227a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261227a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261227a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -212,9 +212,9 @@ const CHARS = {
     lv: ['Desbloquea el súper: Mano ganadora (8 cartas doradas con alcance infinito).', 'Mano ganadora se carga con 5 ataques.', 'Lanza una segunda mano de 8 cartas doradas.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   carl: { name: 'Carl', cost: 4, role: 'Guardia de seguridad', color: '#e88fb4', hp: 800, atk: 40, range: 3, vdice: true, as: 1, ms: 0.7, abil: 'super', charge: 5,
-    atkName: 'Tirada en cruz', atkDesc: 'lanza 2 dados a la vez, uno en vertical y otro en horizontal, que llegan hasta 3 casillas. Cada dado se para en el primer rival que pilla y le hace 40 de daño. A ★2 lanza un tercer dado en diagonal. Recarga 1 s.',
-    abilName: 'La suerte está echada', desc: 'Súper (se carga con 5 ataques): tira un dado gigante y encima de él sale un número del 1 al 6. Lanza ese número de dados, cada uno a un rival distinto, estén donde estén (si sobran dados, se repiten rivales). Cada dado hace 60 de daño y tiene un 50 % de probabilidad de quemar (8 de daño durante 1 s) o aturdir (0,2 s). A ★3 solo pueden salir el 4, el 5 y el 6.',
-    lv: ['Desbloquea el súper: La suerte está echada (de 1 a 6 dados de 60 de daño).', 'Su básico lanza 3 dados: uno en vertical, otro en horizontal y otro en diagonal.', 'En el súper solo pueden salir el 4, el 5 y el 6.'],
+    atkName: 'Tirada en cruz', atkDesc: 'lanza 2 dados a la vez, uno en vertical y otro en horizontal, que llegan hasta 3 casillas. Cada dado se para en el primer rival que pilla y le hace 40 de daño. A ★3 lanza un tercer dado en diagonal. Recarga 1 s.',
+    abilName: 'La suerte está echada', desc: 'Súper (se carga con 5 ataques): tira un dado gigante y encima de él sale un número del 1 al 6. Lanza ese número de dados, cada uno a un rival distinto, estén donde estén (si sobran dados, se repiten rivales, y a partir del segundo dado al mismo rival hace la mitad). Cada dado hace 60 de daño y tiene un 50 % de probabilidad de quemar (8 de daño durante 1 s) o aturdir (0,2 s). A ★2 ya no puede salir el 1, y a ★3 solo pueden salir el 4, el 5 y el 6.',
+    lv: ['Desbloquea el súper: La suerte está echada (de 1 a 6 dados de 60 de daño).', 'En el súper ya no puede salir el 1: lanza de 2 a 6 dados.', 'Su básico lanza un tercer dado en diagonal, y en el súper solo pueden salir el 4, el 5 y el 6.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   syle: { name: 'Syle', cost: 3, role: 'Maestro de ajedrez', color: '#a78bfa', hp: 620, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.7, abil: 'super', charge: 6,
     atkName: 'Jugada', atkDesc: 'mueve una ficha distinta en cada ataque, siempre en este orden. Peón: 46 de daño al rival. Alfil: 37 al rival y a los que estén en sus diagonales. Torre: 41 a todos los de la línea recta. Caballo: 46 al rival y salta en L a otro. Recarga 1,1 s.',
@@ -554,6 +554,10 @@ const THEMES = {
   est_desierto: { bpm: 112, root: 57, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 6, 5, 4], voz: 'silbido', bajo: 'galope', arp: 'guitarra', bat: { b: 'x.......x.......', h: 'x.xxx.xxx.xxx.xx' }, hv: .03, mel: '0 4 4 - 3 4 - - | 6 8 8 - 6 5 - - | 5 7 7 - 8 7 5 - | 4 - 5 4 3 2 1 -' },
   est_infierno: { bpm: 146, root: 50, scale: [0, 1, 3, 5, 7, 8, 10], prog: [0, 1, 0, 6], voz: 'square', bajo: 'metal', bv: .2, arp: '', bat: { b: 'x.xxx.x.x.xxx.x.', c: '....x.......x...', h: 'x...x...x...x...' }, mel: '0 - 2 0 4 - 3 2 | 1 - 3 1 5 - 4 3 | 7 - 4 2 3 - 2 1 | 6 - 5 4 3 2 1 -' },
   est_cielo:    { bpm: 78, root: 65, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 2, 3, 4], voz: 'campana', bajo: 'largo', colchon: .035, arp: 'arpa', bat: {}, mel: '4 - - - 7 - - - | 6 - - - 4 - 2 - | 5 - - - 7 - 9 - | 8 - - - - - 4 -' },
+  est_circo:    { bpm: 132, root: 60, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 4, 4, 0], voz: 'square', bajo: 'marcha', arp: 'organillo', bat: { b: 'x.......x.......', p: '....x.......x...', h: '..x...x...x...x.' }, hv: .03, mel: '7 6 7 6 5 - 4 - | 4 3 4 3 2 - 1 - | 1 2 3 4 5 6 8 - | 7 - 4 - 7 - - -' },
+  est_cementerio: { bpm: 96, root: 55, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 3, 5, 4], voz: 'theremin', bajo: 'paseo', colchon: .02, arp: 'huesos', bat: { b: 'x.........x.....', h: '....x.......x...' }, hv: .025, mel: '0 - - 2 4 - 3 2 | 3 - - 5 7 - - - | 5 - 4 5 7 - 5 - | 4 - 6 - 8 - 7 -' },
+  est_loto:     { bpm: 92, root: 62, scale: [0, 2, 4, 7, 9, 12, 14], prog: [0, 4, 1, 3], voz: 'koto', bajo: 'largo', colchon: .018, arp: 'koto', bat: { b: 'x.....x...x.....', p: '............x...' }, bv: .24, mel: '4 - 3 4 5 - - - | 4 3 2 - 1 - 2 - | 3 - 4 - 5 - 4 3 | 2 - 1 - 0 - - -' },
+  est_espacio:  { bpm: 118, root: 53, scale: [0, 2, 4, 6, 7, 9, 11], prog: [0, 1, 5, 4], voz: 'triangle', eco: 2, bajo: 'galope', colchon: .022, arp: 'laser', bat: { b: 'x...x...x...x...', c: '....x.......x...', h: '..x...x...x...x.' }, hv: .035, mel: '0 - 4 - 3 - 7 - | 6 - 5 3 4 - - - | 2 - 5 - 7 - 9 - | 8 - 7 6 4 - 2 -' },
   boss:   { bpm: 136, root: 48, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 5, 6, 4], lead: 'sawtooth', bass: 'sawtooth', drums: 3, mel: [0, 3, 7, 3, 8, 7, 3, 0, 6, 4, 2, 4, 7, -1, 7, -1] },
 };
 const MUS = { want: null, cur: null, timer: null, gain: null, step: 0, next: 0 };
@@ -580,12 +584,18 @@ function musEstadio(T, st, t, s16, out) {
   else if (T.arp === 'gotas') { if ([3, 7, 10, 14].includes(pos)) { const f = hz(deg + [4, 2, 7, 9][(pos + bar) % 4], 2); n(f, s16 * 1.2, 'sine', .022); n(f, s16 * 1.2, 'sine', .009, s16 * 3); } }
   else if (T.arp === 'guitarra') { if (pos % 2 === 0) n(hz(deg + [0, 4, 7, 4, 9, 7, 4, 2][pos / 2]), s16 * 1.7, 'triangle', .04); }
   else if (T.arp === 'arpa') n(hz(deg + [0, 2, 4, 7, 9, 11, 14, 11, 9, 7, 4, 2, 4, 7, 4, 2][pos]), s16 * 4, 'triangle', .026);
+  else if (T.arp === 'organillo') { if (pos % 4 === 2) for (const d of [2, 4, 7]) n(hz(deg + d), s16 * 1.3, 'square', .009); }   // circo: el «chin» del pasacalles
+  else if (T.arp === 'huesos') { if ('..x..xx...x..x.x'[pos] === 'x') n(hz(deg + [4, 7, 2, 9][(pos + bar) % 4], 1), .09, 'triangle', .06); }   // cementerio: xilófono de huesos
+  else if (T.arp === 'koto') { if ([0, 3, 6, 8, 11].includes(pos)) n(hz(deg + [0, 2, 4, 6, 3][[0, 3, 6, 8, 11].indexOf(pos)]), s16 * 5, 'triangle', .03); }
+  else if (T.arp === 'laser') n(hz(deg + [0, 4, 7, 4, 9, 7, 11, 7][pos % 8], 1), s16 * 1.1, 'square', .008);
   // melodía: descansa en una de cada cuatro vueltas para que no canse
   if (pos % 2 === 0 && vuelta !== 3) {
     const i = bar * 8 + pos / 2, m = M[i];
     if (m !== null) {
       let l = 1; while (i + l < 32 && M[i + l] === null && l < 8) l++; const f = hz(m, 1), d = s16 * 2 * l;
       if (T.voz === 'campana') camp(f, Math.max(d, s16 * 5), .055);
+      else if (T.voz === 'theremin') { n(f, d * 1.15, 'sine', .055); n(f * 1.012, d * 1.15, 'sine', .035); n(f * .5, d, 'triangle', .02); }
+      else if (T.voz === 'koto') { n(f, Math.max(d, s16 * 6), 'triangle', .06); n(f * 2, s16 * 2, 'triangle', .022); n(f * 3, s16, 'sine', .012); }
       else if (T.voz === 'silbido') { n(f, d * 1.1, 'sine', .06); n(f * 1.006, d * 1.1, 'sine', .03); }
       else if (T.voz === 'sawtooth') { n(f, d * .95, 'sawtooth', .022); n(f / 2, d * .95, 'sawtooth', .02); n(hz(m + 2, 1), d * .95, 'triangle', .03); }
       else n(f, d * .95, T.voz, T.voz === 'square' ? .024 : .06);
@@ -941,24 +951,24 @@ const PACK_TIERS = [
   { id: 'arcoiris', p: 0.1, cards: 30, coins: [100, 150] },   // personaje nuevo seguro + 30 cartas repartidas entre 1 o 2 que tengas (si los tienes todos, solo las cartas)
 ];
 const NEW_EXTRA_CARDS = 5;
-// LLAVES Y LABORATORIO (para todos desde el 23-12-2026): cada llave abre una colección (4 skins + 1 emoji + 1 marco + monedas).
+// LLAVES Y LABORATORIO (para todos desde el 23-12-2026): cada llave abre una colección (4 skins + 1 emoji + 1 frase + 1 marco + monedas).
 // Una colección es pública sola cuando tiene sus 4 skins hechas (ver keyPub); las demás solo las ven las cuentas de desarrollo
 const LLAVES = {
-  vaquero: { name: 'Llave vaquera', col: 'Colección Salvaje Oeste', color: '#ffb02a', emo: ['estrella', 'Emoji Estrella de sheriff'], marco: ['k-vaquero', 'Marco vaquero'], skins: ['pomona:justiciera', 'ayew:remate', 'dirk:bandido', 'jess:serif'] },
-  historia: { name: 'Llave histórica', col: 'Colección Histórica', color: '#c9b8ff', emo: ['luna', 'Emoji Luna'], marco: ['k-historia', 'Marco histórico'], skins: ['kogi:lunar', 'feiron:kraken', 'rix:faraon', 'umbra:caballero'] },
-  olimpo: { name: 'Llave del Olimpo', col: 'Colección del Olimpo', color: '#3aa0ff', emo: ['rayo', 'Emoji Rayo'], marco: ['k-olimpo', 'Marco del Olimpo'], skins: ['cromwan:trueno', 'barny:grifo', 'denton:mitico', 'barwinn:herculeo'] },
-  dulce: { name: 'Llave de chuches', col: 'Colección de Chuches', color: '#ff5fb8', emo: ['galleta', 'Emoji Galleta'], marco: ['k-dulce', 'Marco de chuches'], skins: ['gloop:dulce', 'bolab:chocolate', 'dollix:helado', 'glop:dulce'] },
-  navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', emo: ['regalo', 'Emoji Regalo'], marco: ['k-navidad', 'Marco navideño'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
-  lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
-  musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
-  heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
-  cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
+  vaquero: { name: 'Llave vaquera', col: 'Colección Salvaje Oeste', color: '#ffb02a', frase: '¡Arriba las manos!', emo: ['estrella', 'Emoji Estrella de sheriff'], marco: ['k-vaquero', 'Marco vaquero'], skins: ['pomona:justiciera', 'ayew:remate', 'dirk:bandido', 'jess:serif'] },
+  historia: { name: 'Llave histórica', col: 'Colección Histórica', color: '#c9b8ff', frase: '¡Esto hará historia!', emo: ['luna', 'Emoji Luna'], marco: ['k-historia', 'Marco histórico'], skins: ['kogi:lunar', 'feiron:kraken', 'rix:faraon', 'umbra:caballero'] },
+  olimpo: { name: 'Llave del Olimpo', col: 'Colección del Olimpo', color: '#3aa0ff', frase: '¡Rayos y truenos!', emo: ['rayo', 'Emoji Rayo'], marco: ['k-olimpo', 'Marco del Olimpo'], skins: ['cromwan:trueno', 'barny:grifo', 'denton:mitico', 'barwinn:herculeo'] },
+  dulce: { name: 'Llave de chuches', col: 'Colección de Chuches', color: '#ff5fb8', frase: '¡Qué dulce victoria!', emo: ['galleta', 'Emoji Galleta'], marco: ['k-dulce', 'Marco de chuches'], skins: ['gloop:dulce', 'bolab:chocolate', 'dollix:helado', 'glop:dulce'] },
+  navidad: { name: 'Llave navideña', col: 'Colección Navideña', color: '#ff4a55', hasta: '2026-12-31', frase: '¡Jo, jo, jo!', emo: ['regalo', 'Emoji Regalo'], marco: ['k-navidad', 'Marco navideño'], skins: ['baltor:nieve', 'istian:elfo', 'batisko:nieve', 'jaspe:navidad'] },
+  lava: { name: 'Llave de lava', col: 'Colección de Lava', color: '#ff3a0a', frase: '¡Estoy que ardo!', emo: ['volcan', 'Emoji Volcán'], marco: ['k-lava', 'Marco volcánico'], skins: ['orion:lava', 'osko:fatuo', 'nelu:ardiente', 'rogue:lava'] },
+  musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', frase: '¡Que no pare la música!', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
+  heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', frase: '¡Al rescate!', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
+  cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, frase: '¡Uga, uga!', emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
 };
 const SKIN_PRONTO = {};   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
 const keyLive = k => { const h = LLAVES[k].hasta; return !h || Date.now() < new Date(h + 'T23:59:59.999').getTime(); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
 const keyPub = k => !LLAVES[k].dev && (k !== 'dulce' || MODO_DULCE) && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // la de chuches espera al modo dulce
-const LAB_P = { skin: 10, emo: 15, marco: 15 }, LAB_COINS = [150, 250];   // % de cada skin, del emoji y del marco; el resto, monedas (más que en los sobres: 40-150)
+const LAB_P = { skin: 10, emo: 15, frase: 15, marco: 15 }, LAB_COINS = [150, 250];   // % de cada skin, del emoji, de la frase (se usa como un emoji) y del marco; el resto, monedas (más que en los sobres: 40-150)
 const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de esos 3 puntos se quitan a los personajes nuevos y 1 a las cartas
 // SKINS (aspectos): todas iguales, sin categorías. No cambian nada de la partida.
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
@@ -1201,6 +1211,8 @@ function showReward(res, tier = 'normal') {
       const L = LLAVES[res.k]; art = `<div class="rw-key"><img src="assets/lab/llave_${res.k}.webp" alt=""></div>`; title = `¡${L.name}!`; sub = 'Úsala en el laboratorio de la tienda';
     } else if (res.kind === 'marco') {
       art = `<div class="rw-key rw-marco">${avatarHtml(myProfile().avatar || 'bushi', 'sp:' + res.k)}</div>`; title = `¡${res.name}!`; sub = 'Póntelo en Personalizar → Marco';
+    } else if (res.kind === 'frase') {
+      art = `<div class="rw-key"><b class="rw-frase o">${res.name}</b></div>`; title = '¡Frase nueva!'; sub = 'Ya puedes usarla como emoji en las partidas';
     } else if (res.kind === 'emoji') {
       art = `<div class="rw-key"><img src="assets/emo/${res.e}_anim.webp" alt=""></div>`; title = '¡Emoji nuevo!'; sub = `${res.name}: ya puedes usarlo en las partidas`;
     } else if (res.kind === 'semo') {
@@ -1586,7 +1598,13 @@ function openRename() {
   setTimeout(() => inp.focus(), 50);
 }
 $('#pfName').onclick = $('#pfRename').onclick = () => { if (!PFVIEW && PROG.account) openRename(); };
-function openProfile(view = null) { PFVIEW = view; renderProfile(); show('user'); }
+let PFDE = '';   // de dónde se abrió el perfil: al volver se regresa ahí
+function openProfile(view = null) { PFVIEW = view; PFDE = view && G.screen === 'friends' && SOC.v !== 'plaza' ? SOC.v : ''; renderProfile(); show('user'); }
+function pintaPfAdd(n) {   // perfil de otra persona: añadirla como amiga si aún no lo es
+  const b = $('#pfAdd'), ya = n && FR.friends.some(f => same2(f, n)), env = n && FR.sent.some(f => same2(f, n)); b.classList.toggle('hide', !n || ya || same2(n, PROG.name)); if (b.classList.contains('hide')) return;
+  b.disabled = !!env; b.textContent = env ? 'Solicitud enviada' : '➕ Amigo';
+  b.onclick = async () => { if (b.disabled) return; b.disabled = true; sfx.click(); try { const j = await api('invite', { to: n }); FR = { ...FR, ...j.me }; if (!FR.friends.some(f => same2(f, n)) && !FR.sent.some(f => same2(f, n))) FR.sent = [...FR.sent, n]; sfx.merge(); } catch (e) { sfx.no(); lobbyWarn(e.message); } if (PFVIEW && PFVIEW.name === n) pintaPfAdd(n); };
+}
 function renderProfile() {
   const mineV = !PFVIEW, pr = mineV ? myProfile() : PFVIEW.profile || {}, name = mineV ? PROG.name : PFVIEW.name;
   $('#pfName').textContent = name || '—';
@@ -1599,7 +1617,7 @@ function renderProfile() {
   $('#pfStreak').textContent = pr.bestStreak || 0;
   $('#pfClan').textContent = pr.clan || 'Sin clan';
   { const sh = mineV ? PROG.clubName && PROG.clubShield : PFVIEW.shield; $('#pfShield').innerHTML = sh ? shieldHtml(sh, 48) : ''; $('#pfClan').classList.toggle('withsh', !!sh); }   // escudo del club
-  $('#pfCustom').classList.toggle('hide', !mineV);
+  $('#pfCustom').classList.toggle('hide', !mineV); pintaPfAdd(mineV ? '' : name);
   $('#user').classList.toggle('readonly', !mineV);
   // favorito: el elegido; si no hay, el que más batallas has jugado (solo en el mío)
   const fav = $('#pfFav');
@@ -1613,7 +1631,7 @@ function renderProfile() {
   fav.innerHTML = `<div class="pf3d ${mk}" id="pf3d"></div><div class="pfn o">${CHARS[t].name}</div><div class="pfs o mrank ${rank ? 'r-' + rank.id : ''}">${rank ? 'Maestría: ' + rank.name : 'Sin maestría'}</div>`;
   VW = { t, yaw: 0, pitch: 8, auto: false, vel: 0, goal: null, dragging: false, anim: 'idle', loop: 0, skin: mineV ? undefined : null };   // de cara; solo gira si lo arrastras y se queda donde lo sueltes
 }
-$('#pfBack').onclick = () => { sfx.click(); const back = PFVIEW ? 'friends' : 'home'; PFVIEW = null; show(back); if (back === 'friends') renderFriends(); };
+$('#pfBack').onclick = () => { sfx.click(); const back = PFVIEW ? 'friends' : 'home'; PFVIEW = null; show(back); if (back === 'friends') { if (PFDE) socVe(PFDE); renderFriends(); } PFDE = ''; };
 $('#homeAva').onclick = () => { initAudio(); sfx.click(); openProfile(null); };
 // personalizar: foto, marco, maestría y fondo (de momento solo hay uno de cada salvo la foto)
 function openCustomize(tab = 'foto') {
@@ -2096,33 +2114,34 @@ function renderShopPage() {
 /* ---------- LABORATORIO: metes una llave en la máquina y te da una recompensa al azar de su colección ---------- */
 const keyN = k => (PROG.keys || {})[k] || 0;
 // colección completa (sus 4 skins, su emoji y su marco): deja de dar llaves; las que sobren se cambian 2 por 1 (así no se sacan monedas sin parar)
-const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && !labStage(id); }) && (!L.emo || labHas('emo:' + L.emo[0])) && (!L.marco || labHas('marco:' + L.marco[0])); };
+const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && !labStage(id); }) && (!L.emo || labHas('emo:' + L.emo[0])) && (!L.frase || labHas('frase:' + k)) && (!L.marco || labHas('marco:' + L.marco[0])); };
 const keysDrop = () => keysLive().filter(k => !keyDone(k));
 const keySwap = k => keyDone(k) && keysDrop().length > 0;   // ya no se usa en la máquina: se cambia (si lo tienes todo de todo, sí se puede usar)
 function addKey(k, n = 1) { PROG.keys = { ...(PROG.keys || {}), [k]: Math.max(0, keyN(k) + n) }; }
 // las cuentas de desarrollo ya tienen todas las skins: para probar, el laboratorio lleva su propia lista de lo que ya ha tocado
-const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('marco:') ? (PROG.sframes || []).includes(id.slice(6)) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : /^s(emo|ava):/.test(id) ? skxHas(id.slice(0, 4), id.slice(5)) : PROG.skins.includes(id);
+const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('marco:') ? (PROG.sframes || []).includes(id.slice(6)) : id.startsWith('frase:') ? (PROG.frases || []).includes(id.slice(6)) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : /^s(emo|ava):/.test(id) ? skxHas(id.slice(0, 4), id.slice(5)) : PROG.skins.includes(id);
 const labStage = id => !labHas(id) ? 'skin' : !labHas('semo:' + id) ? 'semo' : !labHas('sava:' + id) ? 'sava' : '';   // qué puede tocar de cada skin: la skin → su emoji → su foto → nada (ya lo tienes todo)
 function labOdds(k, sure = PROG.labSure === k) {   // % ahora mismo: cada skin da por tandas skin → emoji → foto con el mismo %; la parte de las que ya tienes completas, y la del emoji y el marco, pasa a las monedas; la de personajes que no tienes se reparte entre las otras
   const L = LLAVES[k], sk = L.skins.map(id => { const [t, v] = id.split(':'); return { id, t, sk: skinOf(t, v), st: labStage(id), has: !labStage(id), own: owns(t), name: SKIN_PRONTO[id] }; }), can = sk.filter(s => s.sk && !s.has && s.own), nue = can.filter(s => s.st === 'skin');
   if (sure && nue.length) {   // llave de regalo: skin segura
     for (const s of sk) s.p = nue.includes(s) ? 100 / nue.length : 0;
-    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, coins: 0 };
+    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, frase: L.frase ? { id: 'frase:' + k, name: L.frase, has: labHas('frase:' + k), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, coins: 0 };
   }
   const total = can.length ? LAB_P.skin * sk.filter(x => x.sk && !x.has).length : 0;   // las conseguidas ya no cuentan: su parte son monedas
   for (const s of sk) s.p = can.includes(s) ? total / can.length : 0;
   const ex = (pre, d, p) => { if (!d) return null; const id = pre + ':' + d[0], has = labHas(id); return { id, name: d[1], has, p: has ? 0 : p }; };
-  const emo = ex('emo', L.emo, LAB_P.emo), marco = ex('marco', L.marco, LAB_P.marco); if (emo) emo.e = L.emo[0]; if (marco) marco.k = L.marco[0];
-  return { sk, emo, marco, coins: 100 - (emo ? emo.p : 0) - (marco ? marco.p : 0) - total };
+  const emo = ex('emo', L.emo, LAB_P.emo), marco = ex('marco', L.marco, LAB_P.marco), frase = ex('frase', L.frase && [k, L.frase], LAB_P.frase); if (emo) emo.e = L.emo[0]; if (marco) marco.k = L.marco[0];
+  return { sk, emo, frase, marco, coins: 100 - (emo ? emo.p : 0) - (frase ? frase.p : 0) - (marco ? marco.p : 0) - total };
 }
 function labRoll(k) {   // gasta la llave y guarda el premio ya (la animación va después: si se cierra el juego no se pierde nada)
   const O = labOdds(k); let q = Math.random() * 100, res = null;
   for (const s of O.sk) if (!res && s.p && (q -= s.p) < 0) res = { kind: s.st, id: s.st === 'skin' ? s.id : s.st + ':' + s.id, t: s.t, sk: s.sk };
   if (!res && O.sure) { const s = O.sk.filter(x => x.p).pop(); res = { kind: 'skin', id: s.id, t: s.t, sk: s.sk }; }   // (redondeos)
   if (!res && O.emo && O.emo.p && (q -= O.emo.p) < 0) res = { kind: 'emoji', id: O.emo.id, e: O.emo.e, name: O.emo.name };
+  if (!res && O.frase && O.frase.p && (q -= O.frase.p) < 0) res = { kind: 'frase', id: O.frase.id, k, name: O.frase.name };
   if (!res && O.marco && O.marco.p && (q -= O.marco.p) < 0) res = { kind: 'marco', id: O.marco.id, k: O.marco.k, name: O.marco.name };
   if (!res) { res = { kind: 'monedas', n: randInt(...LAB_COINS) }; PROG.coins += res.n; }
-  else { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else if (res.kind === 'semo' || res.kind === 'sava') PROG.skx = [...new Set([...PROG.skx, res.id])]; else if (res.kind === 'marco') giveSF(res.k); else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
+  else { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else if (res.kind === 'semo' || res.kind === 'sava') PROG.skx = [...new Set([...PROG.skx, res.id])]; else if (res.kind === 'marco') giveSF(res.k); else if (res.kind === 'frase') PROG.frases = [...new Set([...(PROG.frases || []), k])]; else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
   if (PROG.labSure === k) { delete PROG.labSure; PROG.labGift = 'ok'; }
   addKey(k, -1); saveProg(); return res;
 }
@@ -2133,9 +2152,10 @@ function keyInfo(k, sure) {
   el.innerHTML = `<div class="mdbox" style="--kc:${L.color}"><button class="mdx" aria-label="Cerrar">✕</button><div class="lihead"><img src="assets/lab/llave_${k}.webp" alt=""><h2 class="o">${L.col}${L.hasta ? `<small>${keyLive(k) ? 'Llaves disponibles hasta el 31 de diciembre' : 'Ya no salen más llaves'}</small>` : ''}</h2></div>
     ${O.sk.map(s => !s.sk ? row(src(s.t, 'pose'), s.name, '🔒', 'Próximamente', 'no') : row(s.has || s.st === 'skin' ? s.sk.pose : `assets/${s.st === 'semo' ? 'emo' : 'ava'}/skin/${s.t}_${s.sk.id}.webp`, s.sk.name, s.has ? '✓' : s.own ? pctTx(s.p) : '🔒', s.has ? 'La tienes con su emoji y su foto' : s.st === 'semo' ? 'Emoji de esta skin' : s.st === 'sava' ? 'Foto de esta skin' : s.own ? 'Skin de ' + CHARS[s.t].name : 'Te falta el personaje', s.has ? 'has' : s.own ? '' : 'no')).join('')}
     ${!O.emo ? '' : row(`assets/emo/${O.emo.e}${O.emo.e === 'regalo' ? '' : '_emo'}.webp`, O.emo.name, O.emo.has ? '✓' : pctTx(O.emo.p), O.emo.has ? 'Ya lo tienes' : 'Emoji animado', O.emo.has ? 'has' : '')}
+    ${!O.frase ? '' : row('', O.frase.name, O.frase.has ? '✓' : pctTx(O.frase.p), O.frase.has ? 'Ya la tienes' : 'Frase para usar como emoji', O.frase.has ? 'has' : '').replace('<img src="" alt="">', '<i class="lifr o">💬</i>')}
     ${!O.marco ? '' : row(`assets/marcos2/${O.marco.k}.webp`, O.marco.name, O.marco.has ? '✓' : pctTx(O.marco.p), O.marco.has ? 'Ya lo tienes' : 'Marco para cualquier foto', O.marco.has ? 'has' : '')}
     ${row('assets/moneda.webp', `${LAB_COINS[0]} a ${LAB_COINS[1]} monedas`, pctTx(O.coins), '')}
-    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Al conseguir una skin, su porcentaje pasa a ser el de su emoji, y después el de su foto. Cuando ya lo tienes todo (o el emoji o el marco de la colección), pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
+    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Al conseguir una skin, su porcentaje pasa a ser el de su emoji, y después el de su foto. Cuando ya lo tienes todo (o el emoji, la frase o el marco de la colección), pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
 }
 // elegir una llave (pase, niveles 1 y 30)
@@ -2226,7 +2246,7 @@ function renderLab() {
 }
 function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arranca la máquina
   labBusy = true; labLoose = null; const res = labRoll(k); renderLab(); $('#labCoins').textContent = PROG.coins - (res.kind === 'monedas' ? res.n : 0); $('#lab').classList.add('busy');
-  const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : ['emoji', 'marco', 'semo', 'sava'].includes(res.kind) ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
+  const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : ['emoji', 'frase', 'marco', 'semo', 'sava'].includes(res.kind) ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
   if (!LAB) return fin();
   LAB.run(LLAVES[k].color, (e, n) => { if (e === 'mete') sfx.place(); else if (e === 'barra') sfx.super(); else { sfx.boom(); fin(); } });
 }
@@ -4030,8 +4050,8 @@ function socVe(v) {
   clearInterval(SOC.t); SOC.v = v; const p = $('#friends'); p.dataset.v = v; $('#nav').classList.toggle('hide', v !== 'plaza' || sinClan); $('#clPanel').classList.add('hide'); $('#frAdd').classList.add('hide'); if (window.__plaza) window.__plaza.quita();
   const V = $('#socV'); V.style.backgroundImage = v === 'amigos' ? '' : `url(assets/social/${v}.webp)`; V.style.backgroundPosition = v === 'clan' ? '84% 50%' : '50% 50%';
   if (v === 'plaza') {
-    V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
-    $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
+    V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
+    $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
@@ -4054,6 +4074,7 @@ function socBand() {
   const V = $('#socV'); if (SOC.v !== 'plaza') return; V.querySelectorAll('.socban').forEach(e => e.remove()); if (!PROG.clubName || !PROG.clubShield) return;
   V.insertAdjacentHTML('afterbegin', BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
 }
+let viendo = false; async function verPerfil(n) { if (viendo) return; viendo = true; try { const j = await api('profile', { of: n }); if (SOC.v === 'clan') openProfile(j.user); } catch (e) { sfx.no(); lobbyWarn(e.message); } viendo = false; }   // salón del clan: tocar a un compañero abre su perfil
 function socClan(c) { const e = $('#socEsc'); if (e) e.innerHTML = c ? shieldSvg(c.shield, 100) : '<i class="socp o">Crear o unirse</i>'; }
 const avisosOn = () => SET.avisos !== false, avClan = () => PROG.clubName ? (FR.clubReq || 0) : (FR.clubInv || []).length;   // clan: invitaciones que te han llegado o, si lo diriges, gente que pide entrar
 function navAvisos() {   // círculo rojo en Social (amigos + clan) y verde en la Tienda si hay algo gratis sin recoger. Se quitan en Ajustes
@@ -4074,7 +4095,7 @@ $('#frAddBtn').onclick = () => { sfx.click(); $('#frAdd').classList.remove('hide
   V.addEventListener('pointerdown', e => { const A = act(); if (!A || M || e.button > 0) return; const P = A.coge(...xy(e)); if (P) M = { P, id: e.pointerId, x: e.clientX, y: e.clientY, A, on: false }; }, true);
   addEventListener('pointermove', e => { if (!M || e.pointerId !== M.id) return; if (!M.on) { if (Math.hypot(e.clientX - M.x, e.clientY - M.y) < 9) return; M.on = true; sfx.click(); } if (act() === M.A) M.A.lleva(M.P, ...xy(e)); });
   const fin = e => { if (!M || e.pointerId !== M.id) return; if (M.on) { corta = performance.now(); if (act() === M.A) M.A.deja(); sfx.place(); } M = null; }; addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
-  V.addEventListener('click', e => { if (performance.now() - corta < 350) { e.stopPropagation(); e.preventDefault(); return; } const A = act(); if (!A || e.target.closest('button')) return; if (A.toca(...xy(e))) sfx.click(); }, true);
+  V.addEventListener('click', e => { if (performance.now() - corta < 350) { e.stopPropagation(); e.preventDefault(); return; } const A = act(); if (!A || e.target.closest('button')) return; const P = A.toca(...xy(e)); if (!P) return; sfx.click(); if (SOC.v === 'clan' && P.n && !same2(P.n, PROG.name)) verPerfil(P.n); }, true);
 }
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
 const escH = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
@@ -4212,13 +4233,13 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n11', title: '¡Novedades en GREVOS!', items: [
-  ['⛲', 'Mueve a los personajes en la plaza', 'Arrastra a uno hasta otro y se pondrán a hablar entre ellos'],
-  ['😄', 'Elige tus 9 emojis', 'En Personajes, encima de tus mazos: los que quieras llevar a la partida, frases incluidas'],
-  ['👑', 'Historia más difícil', 'Jefes con mecánicas nuevas y un último nivel que cuesta de verdad'],
-  ['🎨', 'Personajes de la historia repintados', 'Y ahora los del inframundo son esqueletos y fantasmas'],
-  ['⚔️', 'Guerra de clanes más justa', 'Para atacar una casilla tienes el mismo elixir que gastó el rival en su mazo, contando las estrellas'],
-] };
+const NEWS = { v: 'n12', title: '¡Novedades en GREVOS!', items: [
+  ['🏟️', '4 escenarios nuevos', 'El circo, el cementerio, el templo del loto y el espacio, cada uno con su música'],
+  ['💬', 'Frases en las colecciones', 'Cada llave puede darte una frase para usarla como emoji. Ahora salen menos monedas'],
+  ['🎲', 'Cambios en Carl', 'El dado en diagonal llega a ★3 y, en el súper, repetir rival hace la mitad'],
+  ['👋', 'Salón del clan', 'Toca a un compañero para ver su perfil y añadirlo de amigo'],
+  ['📌', 'Tablón de la plaza', 'Tócalo para ver las últimas novedades'],
+  ['🏐', 'El partido de Ayew', 'El rival te devuelve 2 de cada 3 remates']] };
 function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v)) return; PROG.news = NEWS.v; saveProg();
   const el = document.createElement('div'); el.className = 'overlay newsbox';
@@ -4244,11 +4265,12 @@ const EMOJIS = ['¡Hola!', '¡Buena!', '¡Uf!', '¡GG!', '¡Revancha!', '¡Suert
 function showEmoji(side, e) {
   const host = $(side === 'p' ? '#avaP' : '#avaE'); if (!host) return;
   host.querySelectorAll('.emob').forEach(x => x.remove());
-  const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:58px;height:58px;display:block">`; else b.textContent = e; host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
+  const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:58px;height:58px;display:block">`; else b.textContent = fraseTx(e); host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
 const DEV_EMOS = ['trofeo', 'antifaz', 'nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
 const skinEmo = e => { const [p, t, id] = String(e).split(':'); return p === 'skin' && skinOf(t, id) ? t + '_' + id : null; };   // emoji de skin «skin:tipo:id»
-const isEmo = e => EMOJIS.includes(e) || DEV_EMOS.some(n => e === 'gift:' + n) || !!skinEmo(e);
+const fraseTx = e => { const k = String(e).startsWith('frase:') && e.slice(6); return k && LLAVES[k] ? LLAVES[k].frase : e; };   // frases de las colecciones «frase:llave»
+const isEmo = e => EMOJIS.includes(e) || Object.keys(LLAVES).some(k => e === 'frase:' + k) || DEV_EMOS.some(n => e === 'gift:' + n) || !!skinEmo(e);
 function sendEmoji(e) {
   if (!isEmo(e)) return; $('#emoBar').classList.add('hide'); sfx.click(); showEmoji('p', e);
   if (NET.on) netSend({ t: 'emo', e });
@@ -4256,9 +4278,9 @@ function sendEmoji(e) {
 }
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
 const EMO_MAX = 9, emoImg = e => e.startsWith('gift:') ? `assets/emo/${e === 'gift:regalo' ? 'regalo' : e.slice(5) + '_emo'}.webp` : e.startsWith('skin:') ? `assets/emo/skin/${skinEmo(e)}.webp` : null;
-const emoMios = () => [...EMOJIS, ...(isDevAcc() ? DEV_EMOS : PROG.emos || []).map(n => 'gift:' + n), ...mySkins('semo').map(k => `skin:${k.t}:${k.id}`)].filter(isEmo);   // todos los que tienes: frases, emojis y los de tus skins
+const emoMios = () => [...EMOJIS, ...(isDevAcc() ? Object.keys(LLAVES) : PROG.frases || []).map(k => 'frase:' + k), ...(isDevAcc() ? DEV_EMOS : PROG.emos || []).map(n => 'gift:' + n), ...mySkins('semo').map(k => `skin:${k.t}:${k.id}`)].filter(isEmo);   // todos los que tienes: frases, emojis y los de tus skins
 const emoSel = () => { const M = emoMios(); return (Array.isArray(PROG.emoSel) ? PROG.emoSel : M).filter(e => M.includes(e)).slice(0, EMO_MAX); };   // los 9 que llevas a la partida
-const emoBtn = (e, x = '') => { const im = emoImg(e); return `<button data-e="${e}" class="${im ? 'face' : 'frase o'} ${x}">${im ? `<img src="${im}" alt="">` : e}</button>`; };
+const emoBtn = (e, x = '') => { const im = emoImg(e); return `<button data-e="${e}" class="${im ? 'face' : 'frase o'} ${x}">${im ? `<img src="${im}" alt="">` : fraseTx(e)}</button>`; };
 function buildEmoBar() {   // en la partida salen los que has elegido en Personajes
   $('#emoBar').innerHTML = emoSel().map(e => emoBtn(e)).join('');
   $('#emoBar').querySelectorAll('button').forEach(b => b.onclick = ev => { ev.stopPropagation(); sendEmoji(b.dataset.e); });
@@ -4631,7 +4653,7 @@ const inRange = (u, v, c = u.c, r = u.r) => {
     return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);
   }
   if (u.def.aura) return Math.max(dc, dr) === 1;   // Barny: las 8 casillas de alrededor (también en diagonal)
-  if (u.def.vdice) return dc === 0 || dr === 0 ? dc + dr <= u.range && dc + dr > 0 : u.level >= 2 && dc === dr && dc <= u.range;   // Carl: en vertical y horizontal; a ★2 también en diagonal
+  if (u.def.vdice) return dc === 0 || dr === 0 ? dc + dr <= u.range && dc + dr > 0 : u.level >= 3 && dc === dr && dc <= u.range;   // Carl: en vertical y horizontal; a ★3 también en diagonal
   if (u.def.tri) return kogiDirOf(u, p.c - c, p.r - r) >= 0;   // Kogi: 2 diagonales y 2 casillas rectas hacia delante… o hacia un lado o hacia atrás si ahí no hay nadie
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
@@ -7834,8 +7856,8 @@ function treasonGold(u, L, A) {
   });
   hand(0); if (L >= 3) hand(1);
 }
-/* CARL (el hombre dado, guardia del casino). Básico «Tirada en V»: 2 dados en diagonal (3 a ★2, el del centro recto), cada uno se para en el primer rival de su línea.
-   Súper «La suerte está echada»: sale un número del 1 al 6 (★3: 4-6) y lanza esos dados, cada uno a un rival; 50 % de quemar o aturdir. Dado: tools/blender/carl_dado.py */
+/* CARL (el hombre dado, guardia del casino). Básico «Tirada en V»: 2 dados en diagonal (3 a ★3), cada uno se para en el primer rival de su línea.
+   Súper «La suerte está echada»: sale un número del 1 al 6 (★2: 2-6, ★3: 4-6) y lanza esos dados, cada uno a un rival; 50 % de quemar o aturdir. Dado: tools/blender/carl_dado.py */
 const CARL_CARA = { 1: [0, 0], 6: [0, Math.PI], 2: [0, -Math.PI / 2], 5: [0, Math.PI / 2], 3: [Math.PI / 2, 0], 4: [-Math.PI / 2, 0] };   // giro para que cada cara mire hacia +Z
 function carlDie(A, B, dur, size, arc, done, col = '#ffc4dc') {   // dado que vuela de A a B dando vueltas y rebota al llegar
   const mesh = createProp('carl_dado', size), ax = vrand(0, 6.28); B3.scene.add(mesh); let tr = 0;
@@ -7851,8 +7873,8 @@ function carlDice(u, t) {
   schedule(.22, () => {
     if (!u.alive) return; const s = cellOf(u), q = cellOf(t), dc = q.c - s.c, dr = q.r - s.r, A0 = [s.c + .5, s.r + .5]; sfx.whoosh ? sfx.whoosh() : sfx.shoot();
     const foes = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), dmg = basicDmg(u), f = fwd(u);
-    // uno en vertical y otro en horizontal (y a ★2 otro en diagonal), siempre hacia el lado del objetivo; si está justo en línea, el otro sale hacia delante o hacia el centro del campo
-    const x0 = Math.sign(dc) || (s.c < COLS / 2 - .5 ? 1 : -1), y0 = Math.sign(dr) || f, dirs = [[0, y0], [x0, 0]]; if (u.level >= 2) dirs.push([x0, y0]);
+    // uno en vertical y otro en horizontal (y a ★3 otro en diagonal), siempre hacia el lado del objetivo; si está justo en línea, el otro sale hacia delante o hacia el centro del campo
+    const x0 = Math.sign(dc) || (s.c < COLS / 2 - .5 ? 1 : -1), y0 = Math.sign(dr) || f, dirs = [[0, y0], [x0, 0]]; if (u.level >= 3) dirs.push([x0, y0]);
     for (const [x, y] of dirs) {
       let hit = null, step = 3; for (let i = 1; i <= 3 && !hit; i++) { hit = foes.find(v => { const p = cellOf(v); return p.c === s.c + x * i && p.r === s.r + y * i; }) || null; if (hit) step = i; }
       const B = hit ? [hit.gx, hit.gy] : [clamp(A0[0] + x * 3, .2, COLS - .2), clamp(A0[1] + y * 3, .2, ROWS - .2)], fly = .1 + step * .06;
@@ -7862,7 +7884,7 @@ function carlDice(u, t) {
   });
 }
 function carlRoll(u, L, A) {
-  const n = (L >= 3 ? 4 : 1) + Math.floor(RND() * (L >= 3 ? 3 : 6)), mesh = createProp('carl_dado', .62), T0 = .5, FIN = 1.5, [rx, ry] = CARL_CARA[n]; B3.scene.add(mesh);
+  const n = (L >= 3 ? 4 : L === 2 ? 2 : 1) + Math.floor(RND() * (L >= 3 ? 3 : L === 2 ? 5 : 6)), mesh = createProp('carl_dado', .62), T0 = .5, FIN = 1.5, [rx, ry] = CARL_CARA[n]; B3.scene.add(mesh);
   const G1 = new THREE.Group(); mesh.add(G1); const mete = () => { for (const c of mesh.children.slice()) if (c !== G1) G1.add(c); };   // el dado carga aparte: se mete en el grupo que gira
   sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {   // sube dando vueltas, y se para enseñando el número a la cámara
     p.t += dt; mete(); const k = Math.min(1, Math.max(0, (p.t - .3) / T0)), e = 1 - (1 - k) ** 3, h = (u.rig && u.rig.height || 1.4) + .15;
@@ -7871,12 +7893,12 @@ function carlRoll(u, L, A) {
   } });
   schedule(.8, () => {
     if (!u.alive) return; floatText(u, '¡' + n + '!', 'big'); sfx.place(); burstAt(u.gx, u.gy, 2, '#ffd86b', 10 + n * 4, { glow: true, spd: 1.6, up: 1.2 }); if (n === 6) dia(u, 'carl');
-    const T = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)).sort((a, b) => manh(u, a) - manh(u, b) || a.seq - b.seq); if (!T.length) return;
+    const T = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)).sort((a, b) => manh(u, a) - manh(u, b) || a.seq - b.seq), ya = new Set(); if (!T.length) return;   // ya: el segundo dado al mismo rival (y los siguientes) hace la mitad
     for (let i = 0; i < n; i++) schedule(.12 + i * .09, () => {
-      let v = T[i % T.length]; if (!v.alive) v = T.find(w => w.alive); if (!u.alive || !v) return; const d = Math.hypot(v.gx - u.gx, v.gy - u.gy), fx = RND() < .5 ? (RND() < .5 ? 'fuego' : 'golpe') : null, dur = .22 + d * .045;
+      let v = T[i % T.length]; if (!v.alive) v = T.find(w => w.alive); if (!u.alive || !v) return; const med = ya.has(v) ? .5 : 1, d = Math.hypot(v.gx - u.gx, v.gy - u.gy), fx = RND() < .5 ? (RND() < .5 ? 'fuego' : 'golpe') : null, dur = .22 + d * .045; ya.add(v);
       sfx.whoosh ? sfx.whoosh() : sfx.shoot();
       carlDie([u.gx, u.gy], [v.gx, v.gy], dur, .4, .9, () => {
-        if (!v.alive) return; damage(v, A * 1.5, u, 'big'); sfx.hit(); shake = Math.max(shake, 3); burstAt(v.gx, v.gy, .5, fx === 'fuego' ? '#ff8a2a' : fx ? '#ffe14a' : '#ffffff', 14, { glow: true, spd: 2, up: 1.2 }); if (!v.alive) return;
+        if (!v.alive) return; damage(v, A * 1.5 * med, u, 'big'); sfx.hit(); shake = Math.max(shake, 3); burstAt(v.gx, v.gy, .5, fx === 'fuego' ? '#ff8a2a' : fx ? '#ffe14a' : '#ffffff', 14, { glow: true, spd: 2, up: 1.2 }); if (!v.alive) return;
         if (fx === 'fuego') fixBurn(u, v, A * .1, 0, 1.01); else if (fx) { v.stun = Math.max(v.stun || 0, .2); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); }
       }, fx === 'fuego' ? '#ff8a2a' : fx ? '#ffe14a' : '#ffc4dc');
     });
@@ -8843,7 +8865,8 @@ function drawGoo() {
 const EST_BOX = [63, -170, 840, 1260];   // trozo que ocupa la imagen, en las medidas del tablero (962 × 1024)
 const NOCHE = ['#201e5f', '#26236b'];
 const ESTADIOS = { est_nieve: { trio: 'Soldados de las Nieves', bg: ['#9cc0fb', '#7f9fea'] }, est_casino: { trio: 'Los Reyes del Casino', bg: ['#5a2a2c', '#3a2130'] }, est_cuevas: { trio: 'Los de las Profundidades', bg: NOCHE, mov: ['#2a2168', '#231d59'] },
-  est_minuto: { trio: 'Los del Último Minuto', bg: NOCHE, mov: ['#20402c', '#1f2f3a'] }, est_desierto: { trio: '', bg: NOCHE, mov: ['#5e2a34', '#502231'] }, est_infierno: { trio: 'Los Condenados', bg: NOCHE, mov: ['#8a2a20', '#5a1c1c'] }, est_cielo: { trio: 'Los celestiales', bg: NOCHE, mov: ['#8d93cf', '#5560a6'] } };
+  est_minuto: { trio: 'Los del Último Minuto', bg: NOCHE, mov: ['#20402c', '#1f2f3a'] }, est_desierto: { trio: '', bg: NOCHE, mov: ['#5e2a34', '#502231'] }, est_infierno: { trio: 'Los Condenados', bg: NOCHE, mov: ['#8a2a20', '#5a1c1c'] }, est_cielo: { trio: 'Los celestiales', bg: NOCHE, mov: ['#8d93cf', '#5560a6'] },
+  est_circo: { trio: 'El Gran Circo', bg: NOCHE, mov: ['#4a1030', '#5a1838'] }, est_cementerio: { trio: 'Los Sin Descanso', bg: NOCHE, mov: ['#16264a', '#1d3a3c'] }, est_loto: { trio: 'Clan del Loto', bg: NOCHE, mov: ['#2c1f58', '#7a3040'] }, est_espacio: { trio: 'Visitantes', bg: NOCHE, mov: ['#120a38', '#3a22a8'] } };
 const estadioDe = n => n && Object.keys(ESTADIOS).find(k => ESTADIOS[k].trio === n);
 const cargaEstadio = k => IMG[k] ? Promise.resolve() : load(`assets/estadios/${k.slice(4)}${ESTADIOS[k].bg === NOCHE && innerWidth / innerHeight <= .75 ? '_m' : ''}.webp`)   /* _m = móvil: sin borde transparente (tools/estadios_movil.py) */.then(i => { IMG[k] = i; }).catch(() => { });
 function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISITOR el rival; suma 1 por ronda ganada

@@ -352,10 +352,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Torneo: 52,7 % equipos, 30,9 % duelos. Maestría «Carta marcada»; diamante «La banca siempre gana». Código: `treasonFan`, `treasonGold`. Cartas: `treason_fx.py`.
 
 ## Carl (Los Reyes del Casino, 3.º de 3)
-- Hombre dado, guardia del casino. Coste 4, vida 800, atk 40, alcance 3 en vertical y horizontal (★2 también diagonal), recarga 1 s, súper con 5 ataques. Sin pasiva. Diseño del usuario.
-- Básico «Tirada en cruz»: 1 dado vertical y 1 horizontal, cada uno se para en el primer rival. ★2: un tercero en diagonal.
-- Súper «La suerte está echada»: número del 1 al 6 = dados de 60, cada uno a un rival; 50 % de quemar (8 en 1 s) o aturdir 0,2 s. ★3: solo 4-6.
-- Torneo: 52,0 % equipos (300), 56,7 % duelos (25-12). Maestría «Hoy es mi día de suerte»; diamante provisional «Seis de seis» (sacar un 6, 200 veces). Código: `carlDice`, `carlRoll`. Dado: `carl_dado.py`.
+- Hombre dado, guardia del casino. Coste 4, vida 800, atk 40, alcance 3 en vertical y horizontal (★3 también diagonal), recarga 1 s, súper con 5 ataques. Sin pasiva. Diseño del usuario.
+- Básico «Tirada en cruz»: 1 dado vertical y 1 horizontal, cada uno se para en el primer rival. ★3: un tercero en diagonal.
+- Súper «La suerte está echada»: número del 1 al 6 = dados de 60, cada uno a un rival; 50 % de quemar (8 en 1 s) o aturdir 0,2 s; al mismo rival, del 2.º en adelante la mitad (27-12). ★2: 2-6. ★3: 4-6.
+- Torneo: 43,7 % equipos, 43,3 % duelos (27-12, tras bajarlo; antes 52,0 y 56,7). Maestría «Hoy es mi día de suerte»; diamante provisional «Seis de seis» (sacar un 6, 200 veces). Código: `carlDice`, `carlRoll`. Dado: `carl_dado.py`.
 
 ## Joki (Juguetes rotos, 1.º de 3)
 - Caja sorpresa diabólica: caja roja, cuello de muelle, rastas, piel gris roto y dientes blancos. Coste 4, vida 860, atk 68, alcance 3, recarga 1,2 s, súper con 4 ataques. Sin pasiva (el usuario no la pidió). Modelo Drive 1h2p5_Dvs_Nb0WybGT64BGUOJ89JukVdG.
