@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226e';
-import { DIA } from './diamante.js?v=20261226e';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261226f';
+import { DIA } from './diamante.js?v=20261226f';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261226f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261226f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4167,7 +4167,7 @@ const NEWS = { v: 'n9', title: '¡Novedades en GREVOS!', items: [
   ['🎪', 'Historia de El Gran Circo', 'Descubre cómo se conocieron Barwinn, Clomny y Dirk.'],
   ['⛲', 'La plaza', 'El botón de amigos ahora abre una plaza por la que pasean los 6 personajes de tu mazo y tu favorito. Desde ahí entras en Amigos y en Clan.'],
   ['🛡️', 'El salón del clan', 'El estandarte (escudo, copas y ajustes), el tablón (miembros y mensajes) y la mesa de guerra. Verás pasear a los favoritos de quien esté conectado.'],
-  ['⚔️', 'Guerra de clanes', 'Cada semana, 4 clanes luchan por conquistar un mapa. Tienes 3 intentos al día.'],
+  ['⚔️', 'Guerra de clanes', 'Cada 2 semanas, 4 clanes luchan por conquistar un mapa. Tienes 5 intentos al día.'],
   ['💎', 'Maestrías de diamante', 'Ahora también cuentan en el torneo diario.'],
   ['🎲', 'Carl y los súpers', 'Carl ataca en vertical y horizontal, y a ★2 también en diagonal. Los súpers que no necesitan objetivo salen nada más llenarse la barra.'],
 ] };
@@ -9064,7 +9064,7 @@ const TUT_EN = {
   "El <b>tablón</b>: los miembros del clan y los mensajes.": "The <b>board</b>: clan members and messages.",
   "Esta es la <b>plaza</b>. Por aquí pasean los personajes de tu mazo y tu favorito.": "This is the <b>plaza</b>. The characters in your deck and your favorite stroll around here.",
   "Vuelve a la plaza.": "Go back to the plaza.",
-  "Y la <b>mesa</b>: la <b>guerra de clanes</b>. Cada semana, 4 clanes luchan por un mapa. Tienes 3 intentos al día.": "And the <b>table</b>: the <b>clan war</b>. Every week, 4 clans fight over a map. You have 3 attempts a day.",
+  "Y la <b>mesa</b>: la <b>guerra de clanes</b>. Cada 2 semanas, 4 clanes luchan por un mapa. Tienes 5 intentos al día.": "And the <b>table</b>: the <b>clan war</b>. Every 2 weeks, 4 clans fight over a map. You have 5 attempts a day.",
   "Y por último, el <b>apartado social</b>. Tócalo.": "And lastly, the <b>social area</b>. Tap it.",
   "Ahora luchan <b>solos</b>. Gana la ronda quien deje al otro sin personajes. ¡Mira!": "Now they fight <b>on their own</b>. You win the round by knocking out the whole other team. Watch!",
   "¡A por ellos!": "Go get them!",
@@ -9243,7 +9243,7 @@ const TUT_D = () => [
   { sel: '#socClan', click: true, text: 'Ahora toca <b>Clan</b>.' },
   { sel: '#socEst', delay: 700, text: 'El <b>estandarte</b>: aquí creas un clan o te unes a uno. Después verás su escudo, sus copas y sus ajustes.' },
   { sel: '#socTab', text: 'El <b>tablón</b>: los miembros del clan y los mensajes.' },
-  { sel: '#socMesa', text: 'Y la <b>mesa</b>: la <b>guerra de clanes</b>. Cada semana, 4 clanes luchan por un mapa. Tienes 3 intentos al día.' },
+  { sel: '#socMesa', text: 'Y la <b>mesa</b>: la <b>guerra de clanes</b>. Cada 2 semanas, 4 clanes luchan por un mapa. Tienes 5 intentos al día.' },
   { sel: '#socBack', click: true, text: 'Vuelve a la plaza.' },
   { sel: '#nav [data-tab=battle]', click: true, text: 'Vuelve al <b>inicio</b>.' },
   { text: '¡Enhorabuena! 🎉 Ya sabes jugar a <b>GREVOS</b>. ¡Mucha suerte!' },

@@ -15,7 +15,7 @@ async function clubPending(path) {
     const name = decodeURIComponent(path.replace(/^push\//, '').replace(/\.json$/, ''));
     const u = await store.read('users/' + enc(name) + '.json'); if (!u || !u.club) return null;
     const g = await store.read('gu/' + (u.code || keyOf(u.name)) + '.json'), hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()), n = g && g.d === hoy ? g.n : 0;
-    if (n >= 3) return null; return { title: '⚔️ Guerra de clanes', body: n ? 'Aún te quedan ' + (3 - n) + ' intentos hoy.' : 'Hoy no has conquistado nada para tu clan. ¡Tienes 3 intentos!', tag: 'guerra' };
+    if (n >= 5) return null; return { title: '⚔️ Guerra de clanes', body: n ? 'Aún te quedan ' + (5 - n) + ' intentos hoy.' : 'Hoy no has conquistado nada para tu clan. ¡Tienes 5 intentos!', tag: 'guerra' };
   } catch (e) { return null; }
 }
 
