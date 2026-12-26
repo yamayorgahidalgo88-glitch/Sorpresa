@@ -471,9 +471,11 @@ async function sendMail(to, subject, html) {   // Resend o Brevo, el que tenga c
 
 const GUERRA = require('./_guerra')({ Err, keyOf, cleanShield, DEV_CLUB, myClub, auth, guardaClub: c => store.write(clubPath(c.name), c) }), { victorias } = GUERRA; delete GUERRA.victorias; Object.assign(OPS, GUERRA);   // guerra de clanes
 
+const PAUSA = true;   // mudanza de la base de datos
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.statusCode = 405; return res.end(JSON.stringify({ ok: false, msg: 'Usa POST' })); }
+  if (PAUSA) { res.statusCode = 503; res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ ok: false, msg: 'Estamos mejorando el servidor. Vuelve en 5 minutos' })); }
   let body = req.body;
   if (!body || typeof body === 'string') { try { body = JSON.parse(body || await new Promise(r => { let d = ''; req.on('data', c => d += c); req.on('end', () => r(d)); })); } catch (e) { body = {}; } }
   const fn = OPS[body && body.op];
