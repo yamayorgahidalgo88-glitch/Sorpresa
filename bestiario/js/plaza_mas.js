@@ -22,7 +22,7 @@ export function mas(X) {
   const obj = new THREE.Object3D(), NADA = new THREE.Matrix4().makeScale(0, 0, 0), copias = (g, m, n, orden) => { const q = new THREE.InstancedMesh(g, m, n); q.frustumCulled = false; if (orden != null) q.renderOrder = orden; for (let i = 0; i < n; i++) q.setMatrixAt(i, NADA); sc.add(q); mats.push(g, m, q); return q; };
   const pon = (q, i, x, y, z, s, rx = 0, ry = 0, rz = 0, sy = s, sz = s) => { if (s <= 0) { q.setMatrixAt(i, NADA); return; } obj.position.set(x, y, z); obj.rotation.set(rx, ry, rz); obj.scale.set(s, sy, sz); obj.updateMatrix(); q.setMatrixAt(i, obj.matrix); };
   const visto = P => P && P.listo && P.est !== 'mano' && P.est !== 'cae';
-  if (!plaza) return { paso() { }, dt() { }, idea: () => false, fiesta: () => false, migas() { }, toca: () => false, fin() { }, puede: () => ({}), comenta() { }, clima: () => '', get act() { return null; } };
+  if (!plaza) return { V2: { DEF: {} }, paso() { }, dt() { }, idea: () => false, fiesta: () => false, migas() { }, toca: () => false, fin() { }, puede: () => ({}), comenta() { }, clima: () => '', get act() { return null; } };
 
   /* ===== 1 · noche y lluvia ===== */
   const velo = document.createElement('div'); velo.className = 'plzvelo'; X.caja.insertBefore(velo, X.lienzo); const nv = [1, 2].map(i => { const e = document.createElement('div'); e.className = 'plznieve'; X.caja.insertBefore(e, velo); return e; });

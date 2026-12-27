@@ -5,9 +5,9 @@ from PIL import Image, ImageDraw, ImageFilter
 A = 'bestiario/assets/'; W = 512; Q = 128; L = Image.LANCZOS   # Q: tamaño al que se comprueban los choques
 # clave: (fondo, [izquierda, centro (detrás), derecha])
 T = {'circuito': ('circuito', 'maxer ogul dollix'), 'manada': ('manada', 'denton tanko rix'), 'loto': ('loto', 'kairo nelu bushi'), 'piedra': ('piedra', 'rogue cromwan pomona'), 'selva': ('selva', 'sevora mauna bolab'), 'visitantes': ('visitantes', 'gloop sise eiv'),
-     'celestiales': ('celestiales', 'serafo egis nimbo'), 'juguetes': ('juguetes', 'joki gabriel'), 'juegos': ('juegos', 'treason syle carl'), 'sindescanso': ('sindescanso', 'osko artur jess'), 'circo': ('circo', 'clomny barwinn dirk'), 'condenados': ('condenados', 'caros baltor cerbi'),
+     'celestiales': ('celestiales', 'serafo egis nimbo'), 'juguetes': ('juguetes', 'joki plumbo gabriel'), 'juegos': ('juegos', 'treason syle carl'), 'sindescanso': ('sindescanso', 'osko artur jess'), 'circo': ('circo', 'clomny barwinn dirk'), 'condenados': ('condenados', 'caros baltor cerbi'),
      'ecos': ('ecos', 'orion umbra glop'), 'engranajes': ('engranajes', 'fix duno kogi'), 'fogon': ('fogon', 'peipo feiron willson'), 'minuto': ('estadio', 'paira istian ayew'), 'nieves': ('nieves', 'yuki glacius cryo'), 'profundidades': ('profundidades', 'jaspe barny batisko')}
-CHICO = {'nimbo': .8, 'gabriel': .72, 'cerbi': .72, 'glop': .85, 'fix': .9, 'tanko': 1.05, 'glacius': 1.08}   # alto de cada uno respecto a los demás (los pequeños, un poco más pequeños)
+CHICO = {'nimbo': .8, 'gabriel': .72, 'plumbo': .5, 'cerbi': .72, 'glop': .85, 'fix': .9, 'tanko': 1.05, 'glacius': 1.08}   # alto de cada uno respecto a los demás (los pequeños, un poco más pequeños)
 def fondo(n):
     im = Image.open(A + ('historia/fondos/copasnieve.webp' if n == 'nieves' else f'fondos/{n}.webp')).convert('RGBA'); q = min(im.size); x = (im.width - q) // 2
     return im.crop((x, im.height - q, x + q, im.height)).resize((W, W), L).filter(ImageFilter.GaussianBlur(1.5))

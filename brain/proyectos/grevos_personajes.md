@@ -368,3 +368,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Básico «Abrazo de oso» (diseño del usuario): lados 30 → esquinas de delante 30 → delante 60; cura 20 a los aliados que pilla.
 - Súper «Flechazo»: 120 en línea recta, atraviesa y atrae a la casilla libre más cercana a él (al jefe no lo mueve). ★2 aturde 1 s. ★3 tres flechas. Pasiva «Remiendos»: bajo el 50 % recupera un 20 %, una vez por ronda.
 - Torneo: 52,1 % equipos, 68,4 % duelos. Maestría «Dame un abrazo»; diamante «Abrazos gratis» (150, confirmado). Código: `gabrielHug`, `gabrielArrow`, `gabrielSew`. Modelo: gabriel_rig/anim/flecha.py + piezas.py; efectos: gabriel_fx.py.
+## Plumbo (Juguetes rotos, 3.º de 3)
+- Soldado de plomo francotirador, tumbado en su peana. Coste 4, vida 560, atk 110, alcance 5 en línea recta, recarga 2,2 s, súper con 4 disparos. Modelo Drive 1v1JfXGlnyjLfRRpe-sqtTUJVsyAog7Dt.
+- Se mueve a saltitos con la peana entera, como una ficha; siempre tumbado. Botas pegadas (al moverlas se estiraban).
+- Básico «En el punto de mira»: apunta 0,5 s con láser y dispara al MÁS LEJANO que tenga a tiro; a los pegados, la mitad. Súper «Tiro de gracia»: 220 al rival con menos vida de todo el campo; si cae, repite. ★2 atraviesa. ★3 dos disparos.
+- Pasiva «Paciencia» (elegida por el usuario): +5 % de daño por segundo sin moverse, máximo +50 %; al moverse vuelve a cero.
+- Torneo: 50,7 % equipos, 34,9 % duelos. Maestría «Un disparo, una kill» (del usuario); diamante «Entre ceja y ceja» (300 bajas con el súper). Código: `plumboPaz`, `plumboLejos`, `plumboShot`, `plumboGrace`. Modelo: plumbo_rig/anim.py + animar.py (30000 1024); efectos: plumbo_fx.py.
+- Trío completo: maestría de trío «Se acabó el recreo» (TRIO_MASTERY 17), con foto, marco y fondo. Sin historia todavía.
+

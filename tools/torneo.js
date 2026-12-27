@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 const [mode,N,out,ST]=process.argv.slice(2);const STARS=+(ST||2);
 const SRC=fs.readFileSync(__dirname+'/../bestiario/js/game.js','utf8'),COSTS={};for(const m of SRC.matchAll(/^  (\w+): \{ name: '[^']*', cost: (\d+)/gm))if(+m[2]>0)COSTS[m[1]]=+m[2];const CH=Object.keys(COSTS);
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
-const p=await (await b.newContext({viewport:{width:120,height:200}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+const p=await (await b.newContext({viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
 await p.addInitScript(()=>localStorage.setItem('bdb_progreso_v1',JSON.stringify({name:'Tester'})));
 await p.goto('http://localhost:8124/index.html');await p.addStyleTag({content:'#nameGate,.overlay{display:none!important}'});await p.waitForTimeout(3000);
 await p.evaluate(()=>window.__game.setSpeed(0));

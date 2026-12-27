@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230m';
-import { DIA } from './diamante.js?v=20261230m';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230m';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230m';
-import * as NRM from './normas.js?v=20261230m';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230m';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230n';
+import { DIA } from './diamante.js?v=20261230n';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230n';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230n';
+import * as NRM from './normas.js?v=20261230n';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230n';
 
 /* =========================================================
    DATOS
@@ -207,6 +207,11 @@ const CHARS = {
     abilName: 'Mini Jokis', desc: 'Súper (se carga con 4 ataques): salen 3 mini Jokis saltando hacia delante, uno por su columna y otro por cada lado, hasta el final del campo. El del centro cae en la primera casilla, deja una libre, cae en la siguiente, y así; los de los lados van al revés. Al caer aplastan: 136 de daño al rival de esa casilla. A ★2 además lo aturden 1,5 s. A ★3 salen 5, uno por cada columna del campo.',
     lv: ['Desbloquea el súper: Mini Jokis (3 mini Jokis, 136 de daño).', 'Los mini Jokis aturden 1,5 s.', 'Salen 5 mini Jokis, uno por columna.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  plumbo: { name: 'Plumbo', cost: 4, role: 'Soldado de plomo', color: '#7d8a4a', hp: 560, atk: 110, range: 5, ortho: true, as: 2.2, ms: 0.75, abil: 'super', charge: 4,
+    atkName: 'En el punto de mira', atkDesc: 'apunta medio segundo con su láser y dispara al rival más lejano que tenga en línea recta, hasta a 5 casillas: 110 de daño. A los rivales que tiene pegados les hace la mitad. Recarga 2,2 s.',
+    abilName: 'Tiro de gracia', desc: 'Súper (se carga con 4 disparos): aparece una mira sobre el rival con menos vida, esté donde esté, y le pega un disparo enorme: 220 de daño. Si lo elimina, vuelve a disparar. A ★2 la bala atraviesa a todos los que haya en medio. A ★3 dispara dos veces seguidas. Habilidad «Paciencia»: por cada segundo que pasa sin moverse hace un 5 % más de daño (hasta un 50 %). Si se mueve, vuelve a empezar.',
+    lv: ['Desbloquea el súper: Tiro de gracia (220 de daño al rival con menos vida; si cae, repite).', 'La bala atraviesa a los que haya en medio.', 'Dispara dos veces seguidas.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   treason: { name: 'Treason', cost: 4, role: 'Mago tramposo', color: '#c9a227', hp: 680, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 6, charge2: 5,
     atkName: 'Baraja', atkDesc: 'lanza 3 cartas en abanico (al frente y a los dos lados), alternando rojas y negras. Las negras hacen 55 de daño. Las rojas hacen 37 y, si dan, curan 25 de vida al aliado con menos vida. Recarga 1,1 s.',
     abilName: 'Mano ganadora', desc: 'Súper (se carga con 6 ataques): lanza cartas doradas en las 8 direcciones (arriba, abajo, a los lados y en las 4 diagonales), con alcance infinito. Cada carta se para en el primero que toca: a un rival le hace el doble de daño (110) y a un aliado le cura el doble (50). A ★2 se carga con 5 ataques. A ★3 lanza una segunda mano de 8 cartas.',
@@ -386,7 +391,7 @@ const TRIOS = [
   ['Soldados de las Nieves', '#7fd8ff', ['yuki', 'cryo', 'glacius']],
   ['Los celestiales', '#ffd86b', ['egis', 'serafo', 'nimbo']],
   ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
-  ['Juguetes rotos', '#c23a3a', ['joki', 'gabriel']],
+  ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -427,6 +432,7 @@ const TRIO_MASTERY = {
   13: { key: 'condenados', name: 'Viaja al más allá', plate: 'CONDENADOS', bg: 't_condenados', lv: TRIO_LADDER() },
   15: { key: 'celestiales', name: 'Que baje Dios y lo vea', plate: 'CELESTIALES', bg: 't_celestiales', lv: TRIO_LADDER() },
   16: { key: 'juegos', name: 'Todo al rojo', plate: 'CASINO', bg: 't_juegos', lv: TRIO_LADDER() },
+  17: { key: 'juguetes', name: 'Se acabó el recreo', plate: 'JUGUETES', bg: 't_juguetes', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
 if (CHARS.carl.wip) delete TRIO_MASTERY[16];
@@ -1536,7 +1542,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -3225,7 +3231,7 @@ function aiNeed(t) {
 }
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1, nimbo: 1 };          // solo atacan en línea recta (sin diagonal)
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1, nimbo: 1, plumbo: 1 };          // solo atacan en línea recta (sin diagonal)
 const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0, mauna: 1, nelu: 1, duno: 1, feiron: 1, batisko: 1, dollix: 1, fix: 1, kairo: 1 };   // castigan ir amontonados
 const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1, serafo: 1, nimbo: 1 };   // curan o protegen a los aliados de alrededor
 function aiArrange(P) {
@@ -4993,6 +4999,7 @@ function anyInRange(u) {   // el rival a tiro más cercano (y con menos vida)
 }
 function targetInRange(u) { const n = nearestEnemy(u); return n && inRange(u, n) ? n : null; }
 function updateUnit(u, dt) {
+  if (u.type === 'plumbo') plumboPaz(u, dt);
   if (u.domeT > 0) { u.domeT -= dt; if (u.domeT <= 0) { u.shield = Math.max(0, u.shield - u.domeAmt); u.domeAmt = 0; } }
   if (u.inv > 0) u.inv -= dt;
   if (u.type === 'jaspe' && u.level >= 2) {
@@ -5048,6 +5055,7 @@ function updateUnit(u, dt) {
     const near = nearestEnemy(u);
     if (near && inRange(u, near)) t = near;
     if (!t) t = anyInRange(u);   // con alcance: dispara al más cercano que tenga a tiro (y cambia si se le acerca otro)
+    if (t && u.type === 'plumbo') t = plumboLejos(u) || t;   // Plumbo: al más lejano que tenga a tiro
     if (!t && !still) s = (u.type === 'maxer' && u.energy >= 99.9 && maxerAlign(u)) || (near && nextStep(u, near)) || nextStep(u);
   }
   if (t && u.type === 'maxer' && u.energy >= 99.9 && !still) { const a = maxerAlign(u); if (a) { t = null; s = a; u.mxAlign = 1; } }   // súper cargado: primero se pone en la línea del rival más cercano
@@ -6011,6 +6019,7 @@ function attack(u, t) {
   if (u.type === 'glacius') return glaciusShell(u, t);
   if (u.type === 'gabriel') return gabrielHug(u, t);
   if (u.type === 'joki') return jokiBall(u, t);
+  if (u.type === 'plumbo') return plumboShot(u, t);
   if (u.type === 'treason') return treasonFan(u, t);
   if (u.type === 'syle') return syleMove(u, t);
   if (u.type === 'carl') return carlDice(u, t);
@@ -6099,7 +6108,7 @@ function aoe(source, c, r, rad, dmg) {
   for (const v of units) if (v.alive && v.team !== source.team && Math.max(Math.abs(v.c - c), Math.abs(v.r - r)) <= rad) damage(v, dmg, source, 'big');
 }
 // cp = súper copiado por Sevora: { type, level, atk, pow }
-const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius']);
+const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo']);
 // súpers que salen alrededor o en línea: no esperan al ataque, pero sí a que vayan a dar a alguien
 const superVe = (u, f) => { const s = cellOf(u); return enemiesOf(u).some(v => { if (v.ingr || v.diveT > 0 || v.moltT > 0) return false; const q = cellOf(v); return f(q.c - s.c, q.r - s.r); }); };
 const SUPER_SI = {
@@ -6132,6 +6141,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'glacius') return glaciusDecree(u, L, A);
   if (T === 'gabriel') return gabrielArrow(u, t, L, A);
   if (T === 'joki') return jokiMinis(u, L, A);
+  if (T === 'plumbo') return plumboGrace(u, L, A);
   if (T === 'treason') return treasonGold(u, L, A);
   if (T === 'syle') return syleMate(u, L, A);
   if (T === 'carl') return carlRoll(u, L, A);
@@ -8052,6 +8062,68 @@ function gabrielArrow(u, t, L, A) {
     }
   });
 }
+/* PLUMBO (soldado de plomo francotirador, «Juguetes rotos»). Básico «En el punto de mira»: apunta medio segundo con un láser y dispara al rival MÁS LEJANO en línea recta (mitad de daño a los pegados).
+   Súper «Tiro de gracia»: mira sobre el rival con menos vida de todo el campo, ×2; si cae, repite (★2 atraviesa; ★3 dos disparos seguidos). Pasiva «Paciencia»: +5 % de daño por segundo sin moverse, hasta +50 %. */
+const PB_GRACIA = 2, PB_CERCA = .5, PB_PASO = .05, PB_MAX = 10, PB_APUNTA = .5, PB_MIRA = .9;
+const pbVale = v => v.alive && !v.ingr && !(v.diveT > 0 || v.moltT > 0), pbPaz = u => u.type === 'plumbo' ? 1 + PB_PASO * Math.min(PB_MAX, Math.floor(u.paz || 0)) : 1;
+function plumboPaz(u, dt) {   // cuenta los segundos que lleva quieto
+  if (G.state !== 'fight') return; const k = u.c + ',' + u.r;
+  if (u.move || (u.pazC != null && u.pazC !== k)) { u.paz = 0; u.pazC = u.move ? null : k; return; }
+  u.pazC = k; const a = Math.floor(u.paz || 0); u.paz = Math.min(PB_MAX, (u.paz || 0) + dt); const b = Math.floor(u.paz);
+  if (b > a && (b === 5 || b === PB_MAX)) { floatText(u, b === 5 ? 'Paciencia +25 %' : '¡Paciencia +50 %!', 'sup'); burstAt(u.gx, u.gy, .35, '#ffd86b', b === 5 ? 6 : 12, { glow: true, spd: .9, up: 1 }); }
+}
+function plumboLejos(u) {
+  let best = null, bd = -1e18; for (const v of enemiesOf(u)) { if (!pbVale(v) || !inRange(u, v)) continue; const d = manh(u, v) * 1e6 - v.hp * 10 - v.seq * 1e-3; if (d > bd) { bd = d; best = v; } }
+  return best;
+}
+const pbCara = m => { m.quaternion.copy(B3.camera.quaternion); return deCara(m); };
+function plumboLaser(u, de, dur) {   // hilo rojo desde el cañón hasta el objetivo; de(): a quién apunta ahora
+  fx3('fx_plumbo_laser', { dur, tick(p, m, k) {
+    const v = de(); if (!u.alive || !v || !v.alive) { m.visible = false; return; } m.visible = true; const A = muzzleOf(u, v, .3), B = chestOf(v, .4), g = Math.min(1, p.t / .1);
+    m.position.copy(A); m.scale.set(.028, .028, Math.max(.05, A.distanceTo(B) * g)); m.lookAt(B); m.material.opacity = (.55 + .45 * k) * (.85 + .15 * Math.sin(p.t * 40)); } });
+}
+function plumboBala(u, v, size, vuelo) {   // la bala, el fogonazo y su estela
+  const A = muzzleOf(u, v, .3), B = chestOf(v, .4); sfx.shoot(); let tr = 0; const tx = A.x + 2.5, ty = 4 - A.z;
+  burstAt(tx, ty, .35, '#ffd27a', size > .3 ? 14 : 8, { glow: true, spd: 1.6, up: .5, size: .08, life: .22 }); burstAt(tx, ty, .35, '#c9c4b8', size > .3 ? 8 : 4, { spd: .6, up: .7, size: .1, life: .5 });
+  fx3('fx_plumbo_bala', { solid: true, dur: vuelo + .02, tick(p, m, k, dt) {
+    const q = Math.min(1, p.t / vuelo); m.position.lerpVectors(A, B, q); m.scale.setScalar(size); m.lookAt(B); m.visible = q < 1;
+    for (tr += dt; tr > .012; tr -= .012) burstAt(tx + (v.gx - tx) * q, ty + (v.gy - ty) * q, .35, '#ffe6b0', 1, { glow: true, spd: .08, up: .05, life: .28, size: size * .22, g: 0 }); } });
+}
+function plumboDa(u, v, dmg, kind) {
+  const v0 = v.alive; damage(v, dmg, u, kind); sfx.hit(); burstAt(v.gx, v.gy, .45, '#ffd27a', kind ? 16 : 9, { glow: true, spd: kind ? 2.4 : 1.7, up: 1 }); burstAt(v.gx, v.gy, .45, '#8b8f98', kind ? 8 : 4, { spd: 1.6, up: .9, size: .07 });
+  return v0 && !v.alive;
+}
+function plumboShot(u, t) {
+  u.hold = Math.max(u.hold || 0, PB_APUNTA + .05); u.cd = Math.max(0, u.cd - PB_APUNTA - .05);   // mientras apunta no se mueve (ese rato ya cuenta en la recarga)
+  let v = t; plumboLaser(u, () => v, PB_APUNTA);
+  for (let i = 1; i < 5; i++) schedule(i * .1, () => { if (u.alive && !pbVale(v)) { const n = plumboLejos(u); if (n) { v = n; u.faceT = n; } } });   // si el suyo cae mientras apunta, busca a otro
+  schedule(PB_APUNTA, () => {
+    if (!u.alive || !pbVale(v)) return; const n = Math.max(1, manh(u, v)), fly = .03 + n * .018, cerca = n <= 1; plumboBala(u, v, .24, fly); shake = Math.max(shake, 2);
+    schedule(fly, () => { if (!u.alive) return; charge(u); if (v.alive) plumboDa(u, v, basicDmg(u) * pbPaz(u) * (cerca ? PB_CERCA : 1), ''); });
+  });
+}
+function plumboGrace(u, L, A) {
+  const debil = () => enemiesOf(u).filter(pbVale).sort((a, b) => (a.summon ? 1 : 0) - (b.summon ? 1 : 0) || a.hp - b.hp || a.seq - b.seq)[0] || null;
+  const tiro = (quedan, apunta, anim) => {
+    let v = debil(); if (!u.alive || !v) return; u.hold = Math.max(u.hold || 0, apunta + .15); u.faceT = v; if (anim) u.rig.play('attack');
+    const X = [v.gx, v.gy]; plumboLaser(u, () => v, apunta);
+    fx3('fx_plumbo_mira', { dur: apunta + .18, tick(p, m) {
+      X[0] += (v.gx - X[0]) * .35; X[1] += (v.gy - X[1]) * .35; const q = Math.min(1, p.t / apunta), fin = p.t > apunta ? (p.t - apunta) / .18 : 0;
+      m.position.copy(W3(X[0], X[1], .42)); pbCara(m); m.rotateZ((1 - q) * 2.2); m.scale.setScalar(.8 + (1 - q) * (1 - q) * .7 + fin * .35); m.material.depthTest = false; m.renderOrder = 6; m.material.opacity = Math.min(1, p.t / .1) * (1 - fin); } });
+    for (let i = 1; i * .1 < apunta; i++) schedule(i * .1, () => { if (u.alive && !pbVale(v)) { const n = debil(); if (n) { v = n; u.faceT = n; } } });
+    schedule(apunta, () => {
+      if (!u.alive) return; if (!pbVale(v)) { v = debil(); if (!v) return; }
+      const s = cellOf(u), q = cellOf(v), fly = .04 + Math.hypot(q.c - s.c, q.r - s.r) * .016, dmg = A * PB_GRACIA * pbPaz(u); plumboBala(u, v, .42, fly); sfx.boom(); shake = Math.max(shake, 5);
+      const medio = L >= 2 ? enemiesOf(u).filter(w => { if (w === v || !pbVale(w)) return false; const p = cellOf(w); return segDist(p.c, p.r, s.c, s.r, q.c, q.r) < .5; }) : [];
+      schedule(fly, () => {
+        if (!u.alive) return; for (const w of medio) if (w.alive && plumboDa(u, w, dmg, 'big')) dia(u, 'plumbo');
+        const cae = v.alive && plumboDa(u, v, dmg, 'big'); if (cae) { dia(u, 'plumbo'); if (debil()) floatText(u, '¡Otro!', 'sup'); }
+        const n = quedan - 1 + (cae ? 1 : 0); if (n > 0 && debil()) { u.hold = Math.max(u.hold || 0, .3 + PB_APUNTA); schedule(.3, () => tiro(n, PB_APUNTA, true)); }
+      });
+    });
+  };
+  tiro(L >= 3 ? 2 : 1, PB_MIRA, false);
+}
 /* JOKI (caja sorpresa, «Juguetes rotos»). Básico «Bola loca»: la boca de la caja escupe una bola que bota una vez y pega. Súper «Mini Jokis»: 3 mini Jokis (★3: 5, uno por columna)
    saltan hacia delante de dos en dos casillas; los de columnas vecinas caen alternados. Al caer hacen ×2 y a ★2 aturden 1,5 s. Sin pasiva. */
 const JK_MINI = 2, JK_SALTO = .34;
@@ -8934,7 +9006,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
@@ -9304,7 +9376,7 @@ function drawBoard2() {   // lo que va encima del tablero
 }
 // ENCAJE: los que son más anchos o largos que su casilla se ven algo más pequeños (solo en el campo), y todos pisan un poco por delante del centro y, en las
 // columnas de los lados, un poco hacia dentro: así nadie parece estar fuera del estadio. Frente = cuánto sobresale por delante a nivel 1 (tools/prueba_casillas.js). Solo visual.
-const ENCAJE = { gloop: .82, baltor: .86, eiv: .8, rix: .76, mauna: .9, joki: .9, caros: .92, batisko: .86, feiron: .88, ogul: .92, orion: .92, yuki: .94, carl: .94, umbra: .94, cerbi: .94 };
+const ENCAJE = { plumbo: .8, gloop: .82, baltor: .86, eiv: .8, rix: .76, mauna: .9, joki: .9, caros: .92, batisko: .86, feiron: .88, ogul: .92, orion: .92, yuki: .94, carl: .94, umbra: .94, cerbi: .94 };
 const FRENTE = { rix: .69, eiv: .57, jess: .44, cerbi: .37, tanko: .36, bolab: .35, baltor: .35, denton: .33, feiron: .32, jaspe: .3 };
 const encaje = u => u.boss ? 1 : ENCAJE[u.type] || 1, adelanto = u => u.boss ? 0 : clamp(.48 - (FRENTE[u.type] || .28) * 1.17 * encaje(u), 0, .17);
 function updateUnitVisual(u, dt) {

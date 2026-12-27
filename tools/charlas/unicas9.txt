@@ -1,0 +1,55 @@
+# Plumbo (soldado de plomo): su charla propia con cada personaje. Mismo formato que las demás
+@plumbo
+tanko|Sargento, solicito permiso para disparar.|¿A quién?|A la paloma. Lleva tres días vigilándome.|Permiso denegado. Es de los nuestros.||Sergeant, permission to fire.|At whom?|The pigeon. It's been watching me for three days.|Denied. It's one of ours.
+denton|Quieto. Tienes un punto rojo en la aleta.|¿Es una pulga?|Es mi láser. Perdón. Es la costumbre.||Don't move. There's a red dot on your fin.|Is it a flea?|It's my laser. Sorry. Force of habit.
+rix|Tu dinosaurio me ha enterrado en el jardín.|Rexy creer que tú ser hueso.|Tres horas. Buen camuflaje, eso sí.||Your dinosaur buried me in the garden.|Rexy think you bone.|Three hours. Good camouflage, though.
+osko|Eres fácil de apuntar: se te ven todos los huesos.|Y no tengo nada donde darme.|…Problema táctico.||You're easy to aim at: every bone shows.|And nothing in between to hit.|…Tactical problem.
+jess|Capitana, tu arma da a todo lo que hay delante.|A eso se le llama puntería generosa.|A eso se le llama romper la vajilla.||Captain, your gun hits everything in front.|That's called generous aim.|That's called breaking the china.
+artur|Disparé y te atravesó.|Me pasa mucho.|Le dio al reloj de la plaza. Ahora siempre son las tres.||I fired and it went right through you.|Happens a lot.|It hit the square's clock. Now it's always three.
+kairo|¿Cuánto aguantas sin moverte?|Una vez, un invierno.|Yo, un verano. Se me olvidó debajo del sofá.|Entonces has visto más que yo.||How long can you stay still?|Once, a whole winter.|Me, a summer. I was left under a sofa.|Then you have seen more than I.
+bushi|Tu espada llega a un metro. Mi bala, a cinco casillas.|Y la mía no se acaba.|Anotado. Pediré una espada.||Your sword reaches one metre. My bullet, five tiles.|And mine never runs out.|Noted. I'll request a sword.
+nelu|Una flor tuya me ha crecido en el cañón.|Te queda muy bien.|Se queda. Es camuflaje.||One of your flowers grew in my barrel.|It suits you.|It stays. It's camouflage.
+paira|Te he perdido de vista en la mira. Tres veces.|Es que patino.|Mañana lo intento con dos miras.||I lost you in my scope. Three times.|I skate, that's why.|Tomorrow I'll try two scopes.
+ayew|Tu balón me ha dado en el casco.|¿Fue punto?|Fue campana. Sonó toda la plaza.||Your ball hit my helmet.|Did it score?|It rang. The whole square heard it.
+istian|Cinco casillas y sin fallar. ¿Y tú?|De punta a punta del campo.|…¿Buscas compañero de equipo?||Five tiles and I never miss. You?|End to end of the court.|…Need a teammate?
+rogue|Estuve dos horas apoyado en ti. Creía que eras un muro.|Lo noté a la hora.|¿Y por qué no dijiste nada?|Se estaba bien.||I leaned on you for two hours. Thought you were a wall.|I noticed after one.|Why didn't you say so?|It was nice.
+pomona|Señora, su manzana tapa mi línea de tiro.|Pues cómasela, joven.|Objetivo eliminado. Estaba rica.||Ma'am, your apple is in my line of fire.|Then eat it, young man.|Target eliminated. It was tasty.
+cromwan|Majestad, los dos somos estatuas con peana.|La mía es de mármol.|La mía pone «Hecho en fábrica». Con orgullo.||Majesty, we're both statues on a stand.|Mine is marble.|Mine says "Factory made". With pride.
+gloop|Tu baba ha dejado mi peana pegada al suelo.|¡Perdón! ¿Te despego?|No hace falta. Así apunto mejor.||Your slime glued my base to the ground.|Sorry! Shall I unstick you?|No need. I aim better this way.
+sise|¿A cuál de las dos apunto: a la serpiente o al pájaro?|Al pájaro. Digo, a la serpiente. ¡Callaos!|Espero órdenes.||Which one do I aim at: the snake or the bird?|The bird. I mean, the snake. Quiet, you two!|Awaiting orders.
+eiv|Comandante, he visto su nave por la mira.|¡Era una misión secreta!|Tenía las luces puestas.|…Se apunta para la próxima invasión.||Commander, I saw your ship through my scope.|It was a secret mission!|Your lights were on.|…Noted for the next invasion.
+sevora|¿Puedes esperar una hora quieta?|Hasta que pase una mosca.|Eres la mejor recluta que he visto.||Can you wait an hour without moving?|Until a fly goes by.|You're the finest recruit I've ever seen.
+bolab|No te acerques más. Soy de plomo.|¿Plomo gustar calor?|Plomo hacerse charco.|Bolab ir más lejos. Bolab cuidar.||Don't come closer. I'm made of lead.|Lead like heat?|Lead become puddle.|Bolab go farther. Bolab careful.
+mauna|¿Ese humo es una señal?|No, es que he comido picante.|Entonces cancelo la evacuación.||Is that smoke a signal?|No, I just ate something spicy.|Then I'll cancel the evacuation.
+clomny|¿Puedes lanzar los martillos más despacio?|¡NO! ¿POR QUÉ?|Llevo siete puntos rojos siguiéndolos. Me mareo.||Could you throw the hammers slower?|NO! WHY?|I've been tracking seven of them. I'm dizzy.
+barwinn|Tu tigre me ha usado de almohada.|¿Y qué hiciste?|Nada. No me muevo por menos de una guerra.||Your tiger used me as a pillow.|What did you do?|Nothing. I don't move for less than a war.
+dirk|Tu globo ha entrado en mi zona.|¡Es un regalo!|¿Reventarlo es de mala educación?|Un poco. Espera, que me tapo los oídos.||Your balloon entered my zone.|It's a gift!|Is popping it bad manners?|A little. Wait, let me cover my ears.
+jaspe|¿De qué eres tú?|Jaspe ser amatista. ¿Y tú?|Plomo.|¡Primo pesado de Jaspe!||What are you made of?|Jaspe is amethyst. You?|Lead.|Heavy cousin of Jaspe!
+barny|Tu murciélago duerme en mi casco.|¿Eco? ¡Ahí estabas!|Que se quede. Hace guardia de noche.||Your bat sleeps in my helmet.|Echo? There you are!|Let him stay. He takes the night watch.
+batisko|¿El agua oxida el plomo?|Muy poco. Pero te hundes.|Eso ya lo comprobé en la bañera.||Does water rust lead?|Barely. But you'd sink.|I found that out in the bathtub.
+orion|Orión, te toca guardia.|Vale… zzz…|Llevo seis turnos seguidos por tu culpa.||Orion, it's your watch.|Okay… zzz…|That's six shifts in a row because of you.
+umbra|Te veo por la mira.|Nadie me ve.|Detrás del farol. Saluda.|…Voy a cambiar de farol.||I can see you through my scope.|Nobody sees me.|Behind the lamppost. Wave.|…I'm changing lampposts.
+glop|Has mordido mi peana.|Parecía una galleta grande.|Falta un trozo. Ahora cojeo.|Sabía a lápiz.||You bit my base.|It looked like a big cookie.|There's a piece missing. Now I wobble.|It tasted like pencil.
+peipo|Chef, ¿qué lleva la tarta explosiva?|Azúcar, harina y un secreto.|El secreto hace tictac.||Chef, what's in the exploding cake?|Sugar, flour and a secret.|The secret is ticking.
+feiron|Ocho brazos. ¿Has pensado en ocho rifles?|He pensado en ocho cucharas.|Qué desperdicio de regimiento.||Eight arms. Ever thought about eight rifles?|I thought about eight spoons.|What a waste of a regiment.
+willson|Dos cafés. Uno para mí y otro para el rifle.|¿El rifle lo quiere con azúcar?|Solo. Es muy serio.||Two coffees. One for me, one for the rifle.|Does the rifle take sugar?|Black. It's very serious.
+fix|Tus cohetes van a cualquier sitio.|¡Eso es lo divertido!|Me tiembla el casco de pensarlo.||Your rockets go anywhere.|That's the fun part!|My helmet shakes just thinking about it.
+duno|Tu Zip ha intentado comerse mi mira.|¡Zip! ¿Qué te tengo dicho de las cosas brillantes?|Ahora veo el mundo con marcas de dientes.||Your Zip tried to eat my scope.|Zip! What did I say about shiny things?|Now I see the world with bite marks.
+kogi|¿Puedes ponerme ruedas en la peana?|¡Claro! ¿Con motor?|Sin. Quiero huir con dignidad.||Can you put wheels on my base?|Sure! With an engine?|No engine. I want to retreat with dignity.
+ogul|Tú con un ojo y yo con uno cerrado.|Entre los dos, dos ojos.|El francotirador perfecto.||You with one eye, me with one closed.|Two eyes between us.|The perfect sniper.
+maxer|Vas demasiado rápido para mi mira.|¡Es que no freno!|Tranquilo. Te espero en la próxima vuelta.||You're too fast for my scope.|I never brake!|Fine. I'll wait for you next lap.
+dollix|¿Tú también vienes de una juguetería?|De la es-tan-te-rí-a de arriba.|Yo, de la caja de ofertas. No hablemos de ello.||Are you from a toy shop too?|From the top shelf, yes.|Me, the bargain bin. Let's not talk about it.
+caros|Barquero, ¿cuánto por cruzar?|Una moneda.|¿Descuento por no ocupar asiento?|…Vas tumbado. Ocupas tres.||Ferryman, how much to cross?|One coin.|A discount for not using a seat?|…You're lying down. You take three.
+baltor|Majestad, su trono es un blanco muy fácil.|¡Es para que me vean!|Le veo. Desde muy, muy lejos.||Majesty, your throne is a very easy target.|It's so people can see me!|I see you. From very, very far away.
+cerbi|Alto. ¿Quién va? Diga la contraseña.|¡Hueso! ¡Hueso! ¡Hueso!|Correcta. Tres veces correcta.||Halt. Who goes there? Password.|Bone! Bone! Bone!|Correct. Three times correct.
+yuki|Nunca te oigo llegar.|Shhh. Es que no hago ruido.|Yo tampoco. Podemos no hacerlo juntos.||I never hear you coming.|Shhh. I make no noise.|Me neither. We could make none together.
+cryo|Yo antes también esperaba órdenes.|¿Y ahora?|Ahora elijo dónde tumbarme.|…Bien elegido.||I used to wait for orders too.|And now?|Now I choose where to lie down.|…Well chosen.
+glacius|General, ¿hay sitio para uno de plomo en su ejército?|¿Aguantas el frío?|No lo noto. No noto casi nada.|Contratado.||General, room in your army for a lead one?|Can you stand the cold?|I don't feel it. I barely feel anything.|Hired.
+egis|Me pondría detrás de tu escudo a disparar.|Y yo delante a cuidarte.|Es el mejor plan que he oído en años.||I'd shoot from behind your shield.|And I'd stand in front to guard you.|Best plan I've heard in years.
+serafo|¿Sabes tocar una marcha?|¡Pom, pom, porropom!|Descansen. Digo… otra vez, por favor.||Can you play a march?|Rum, pum, pa-rum-pum!|At ease. I mean… again, please.
+nimbo|Baja de ahí, que me tapas el sol.|¡Fuuu! ¡Es para darte sombra!|Ah. Pues un poco a la izquierda. Gracias.||Come down, you're blocking my sun.|Whoosh! I'm giving you shade!|Oh. A bit to the left, then. Thanks.
+syle|¿Qué ficha sería yo?|Un peón que nunca avanza.|Defiendo la casilla. Muy bien defendida.||Which chess piece would I be?|A pawn that never advances.|I hold my square. Very well held.
+treason|Enséñame las manos. Despacio.|Nada por aquí, nada por allá…|Mi mira no está.|¿Has mirado en tu bolsillo? ¡Tachán!||Show me your hands. Slowly.|Nothing here, nothing there…|My scope is gone.|Checked your pocket? Ta-da!
+carl|¿Vigilamos juntos la puerta?|Si sale par, sí.|¿Y si sale impar?|También, pero con peor cara.||Shall we guard the door together?|If it's even, yes.|And if it's odd?|Still yes, just grumpier.
+joki|Joki, he oído tu manivela a cinco casillas.|¡Pero igual te vas a asustar!|Imposible. Soy de plo…|¡¡BUUU!!||Joki, I heard your crank from five tiles away.|You'll still get scared!|Impossible. I'm made of le…|BOOO!!
+gabriel|Gabriel, ¿recuerdas la caja de los juguetes?|Tú siempre dormías abajo del todo.|Por el peso.|Y yo encima, por si tenías frío.||Gabriel, remember the toy box?|You always slept at the very bottom.|Because of the weight.|And I slept on top, in case you were cold.

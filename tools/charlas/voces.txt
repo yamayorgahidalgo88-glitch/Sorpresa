@@ -584,6 +584,17 @@ Hola, {n}. ¿Un abrazo? ¿Cómo estás?|Blandito. Se me ha soltado un hilo, pero
 {n}, ¿qué te da miedo?|Que me olviden en una estantería. Pero hoy no.|Hoy no. Y mañana tampoco.||{n}, what scares you?|Being forgotten on a shelf. But not today.|Not today. Not tomorrow either.
 {n}, ¿qué quieres por tu cumpleaños?|Un abrazo largo. De los que nadie suelta primero.|De esos hay que reservar la tarde.||{n}, what do you want for your birthday?|A long hug. The kind where nobody lets go first.|For those you need to clear the afternoon.
 {n}, ¿adónde irías de viaje?|A donde sea, pero en brazos. En la maleta está oscuro.|En brazos y con ventanilla.||{n}, where would you go on a trip?|Anywhere, but in someone's arms. It's dark in a suitcase.|In someone's arms, by the window.
+@plumbo
+{n}. Todo despejado por aquí. ¿Qué tal?|Firme. Bueno, tumbado. Pero por dentro, firme.|Tumbado y firme. Eso tiene su mérito.||{n}. All clear around here. How are you?|Standing tall. Well, lying down. But tall inside.|Lying down and standing tall. Impressive.
+{n}, informe: ¿qué has comido hoy?|Rancho de lata. La lata también era de juguete.|Entonces llenaría más bien poco.||{n}, report: what did you eat today?|Canned rations. The can was a toy too.|So not very filling, then.
+{n}, ¿cuál es tu plan para el próximo combate?|Esperar. Y cuando ya nadie se acuerde de mí… pum.|Lo peor de ese plan es la espera.||{n}, what's your plan for the next battle?|Wait. And when everyone's forgotten about me… bang.|The worst part of that plan is the waiting.
+{n}, ¿te gusta la fuente?|Mucho. El sonido tapa mis disparos.|¡¿Qué disparos?!||{n}, do you like the fountain?|Very much. The sound covers my shots.|What shots?!
+{n}, ¿qué haces cuando no estás de servicio?|Me quedo quieto. Es igual que el servicio, pero sin casco.|Eso sí que es saber descansar.||{n}, what do you do off duty?|I stay still. It's just like duty, without the helmet.|Now that's knowing how to rest.
+{n}, ¿sol o lluvia?|Nublado. El sol brilla en la mira y me delata.|Pues hoy, a pedir nubes.||{n}, sun or rain?|Cloudy. The sun glints off my scope and gives me away.|Let's order some clouds, then.
+{n}, ¿tú bailas?|Una vez me dieron un golpe y giré once vueltas. ¿Cuenta?|Once vueltas seguidas cuentan de sobra.||{n}, do you dance?|Someone bumped me once and I spun eleven times. Does that count?|Eleven spins in a row definitely count.
+{n}, ¿qué te da miedo?|La chimenea. No quiero hablar de la chimenea.|De acuerdo. Ni una palabra de la chimenea.||{n}, what scares you?|The fireplace. I don't want to talk about the fireplace.|All right. Not a word about the fireplace.
+{n}, ¿qué quieres por tu cumpleaños?|Piernas que se doblen. O un cojín.|Lo del cojín parece más fácil.||{n}, what do you want for your birthday?|Legs that bend. Or a cushion.|The cushion sounds easier.
+{n}, ¿adónde irías de viaje?|A una colina con vistas. A cualquiera que esté lejos.|Que no falten los prismáticos.||{n}, where would you go on a trip?|A hill with a view. Any hill that's far away.|Binoculars are a must, then.
 # Los que hablan a su manera (Rix, Bolab, Jaspe, Cerbi, Cryo, Dollix) no pueden decir una reacción normal: usan estas suyas, que valen para cualquier respuesta (5, por turnos)
 @@rix
 ¡Uga! Rexy querer saber más.|¡Uga! Rix contar luego en cueva.|Rexy mover cola. Eso gustar a Rexy.|Rix entender casi todo.|¡Ja! Rix pintar eso en pared.||Uga! Rexy want know more.|Uga! Rix tell this in cave later.|Rexy wag tail. Rexy like that.|Rix understand almost all.|Ha! Rix paint that on wall.
