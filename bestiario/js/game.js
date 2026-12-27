@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261228b';
-import { DIA } from './diamante.js?v=20261228b';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261228b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261228b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261229a';
+import { DIA } from './diamante.js?v=20261229a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261229a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261229a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -568,6 +568,7 @@ const THEMES = {
   est_musica:   { bpm: 126, root: 57, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 2, 6], voz: 'sawtooth', eco: 1, bajo: 'galope', colchon: .02, arp: 'laser', bat: { b: 'x...x...x...x...', p: '....x.......x...', h: '..x...x...x...x.' }, hv: .05, mel: '7 - 7 4 - 4 7 - | 9 - 7 5 - 5 7 - | 6 - 4 2 - 4 6 - | 8 - 6 4 - 6 8 -' },
   est_dulce:    { bpm: 128, root: 67, scale: [0, 2, 4, 7, 9, 12, 14], prog: [0, 3, 1, 4], voz: 'square', bajo: 'marcha', arp: 'organillo', bat: { b: 'x.......x.......', p: '....x..x....x...', h: '..x...x...x...x.' }, hv: .03, mel: '2 3 4 - 2 - 0 - | 3 4 5 - 3 - 1 - | 4 - 3 2 3 - 1 - | 2 - 0 - 0 - - -' },
   est_historia: { bpm: 98, root: 59, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 4, 5, 3], voz: 'triangle', eco: 1, bajo: 'paseo', colchon: .026, arp: 'arpa', bat: { b: 'x.......x.x.....', h: '....x.......x...' }, hv: .03, mel: '0 - 2 4 7 - - 6 | 4 - 6 8 - - 7 - | 5 - 7 9 - 8 7 5 | 7 - 5 4 3 - 4 -' },
+  est_zombi:    { bpm: 100, root: 45, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 4, 3, 5], voz: 'sine', eco: 2, bajo: 'marcha', colchon: .03, arp: 'gotas', bat: { b: 'x.....x.x.......', c: '........x.......' }, bv: .35, mel: '0 - - 1 - - 0 - | 2 - 1 - 0 - - 6 | 4 - - 3 - - 2 - | 1 - - 0 - - - -' },
   boss:   { bpm: 136, root: 48, scale: [0, 2, 3, 5, 7, 8, 11], prog: [0, 5, 6, 4], lead: 'sawtooth', bass: 'sawtooth', drums: 3, mel: [0, 3, 7, 3, 8, 7, 3, 0, 6, 4, 2, 4, 7, -1, 7, -1] },
 };
 const MUS = { want: null, cur: null, timer: null, gain: null, step: 0, next: 0 };
@@ -974,9 +975,9 @@ const LLAVES = {
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', frase: '¡Que no pare la música!', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', frase: '¡Al rescate!', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
   cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, frase: '¡Uga, uga!', emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
-  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi'] },   // temporada futura, solo desarrollo: faltan 3 de sus 4 skins y poner su estadio (brain/archivos/estadio_zombi.webp). tools/blender/zombi_fx.py y tools/zombi_img.js
+  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi'] },   // temporada futura, solo desarrollo: faltan 3 de sus 4 skins. tools/blender/zombi_fx.py y tools/zombi_img.js
 };
-for (const k in LLAVES) if (k !== 'zombi') LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
+for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
 // TEMPORADAS de 2 meses: su llave solo sale mientras dura; al acabar desaparece 6 meses y después vuelve a salir como las demás.
 // Con TEMP_ON en false no empieza ninguna (solo se ven en cuentas de desarrollo): el usuario dice cuándo se encienden
 const TEMP_ON = false, TEMPORADAS = { dulce: ['2027-01-18', '2027-03-18'], cueva: ['2027-03-18', '2027-05-18'], zombi: ['2027-05-18', '2027-07-18'] };
@@ -2188,7 +2189,7 @@ function keyInfo(k, sure) {
     ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Al conseguir una skin, su porcentaje pasa a ser el de su emoji, y después el de su foto. Cuando ya lo tienes todo (o el emoji, la frase, el marco o el estadio de la colección), pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
 }
-// elegir una llave (pase, niveles 25, 50, 75 y 100)
+// elegir una llave (pase, niveles 1, 25, 50, 75 y 100)
 function pickKey(done, from) {   // from: cambiar 2 llaves de una colección completa
   const ks = keysDrop().length ? keysDrop() : keysLive(), el = document.createElement('div'); el.className = 'overlay labinfo';
   el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Elige una llave</h2>${from ? `<p class="note">Cambias <b>2</b> de <b>${LLAVES[from].name}</b> por <b>1</b> de estas:</p>` : ''}<div class="kpick">${ks.map(k => [k, LLAVES[k]]).map(([k, L]) => `<div class="kpit" style="--kc:${L.color}"><button class="kinf o" data-i="${k}" aria-label="Información">i</button><img src="assets/lab/llave_${k}.webp" alt=""><b class="o">${L.name}</b><small class="o">Tienes ${keyN(k)}</small><button class="btn green" data-k="${k}">Elegir</button></div>`).join('')}</div></div>`;
@@ -3720,29 +3721,36 @@ function openLeagues() {
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
   document.body.appendChild(el);
 }
-// PASE DE TEMPORADA: 100 niveles de 150 XP en 2 meses (empieza el 18 de enero, marzo, mayo…, como las temporadas de colección). 4 llaves en todo el pase
+// PASE DE TEMPORADA: 100 niveles de 150 XP en 2 meses (empieza el 18 de enero, marzo, mayo…, como las temporadas de colección). 5 llaves gratis en todo el pase
 const PASS_LV = 100, PASS_STEP = 150, PASS_PRICE = 1000, PASS_XP = { win: 30, loss: 10, mis: 50, wmis: 100 };
-// llave en el 25, 50, 75 y 100; en el 8, 18, 28… un cofre (alterna «al azar» y «mínimo azul»; el 98, «mínimo rojo»); el resto, 10 monedas
-const passFree = L => L % 25 === 0 ? { key: 1 } : L === 98 ? { box: 'min:roja' } : L % 10 === 8 ? { box: (L - 8) / 10 % 2 === 0 ? 'rand' : 'min:azul' } : { c: 10 };
-// élite: cada 5 niveles alterna «mínimo azul» y «mínimo rojo»; el 30, mínimo dorado (90 % dorado, 10 % arcoíris) + marco Élite
-const passElite = L => L === 30 ? { c: 60, box: 'min:dorada', sf: 'p-elite' } : L % 5 === 0 ? { c: 60, box: L % 10 === 5 ? 'min:azul' : 'min:roja', ...(L === 15 ? { sf: 'p-temp' } : {}) } : { c: 60 };
+// llave en el 1, 25, 50, 75 y 100; en el 8, 18, 28… un cofre (alterna «al azar» y «mínimo azul»; el 98, «mínimo rojo»); el resto, 10 monedas
+const passFree = L => L === 1 || L % 25 === 0 ? { key: 1 } : L === 98 ? { box: 'min:roja' } : L % 10 === 8 ? { box: (L - 8) / 10 % 2 === 0 ? 'rand' : 'min:azul' } : { c: 10 };
+// PASE PLUS (de pago; servidor: api/_pagos.js). Apagado para los jugadores hasta el lanzamiento: con PLUS_ON = false solo lo ven las cuentas de desarrollo
+const PLUS_ON = false, PLUS_PRECIO = '4,99 €', plusVis = () => PLUS_ON || isDevAcc();
+// llave en el 1, 50 y 75; marcos exclusivos en el 25 y el 100; en el 5, 15, 35… un cofre (alterna «mínimo azul» y «mínimo rojo»); el resto, 20 monedas
+const passPlus = L => L === 1 || L === 50 || L === 75 ? { key: 1 } : L === 25 ? { sf: 'p-temp' } : L === 100 ? { sf: 'p-elite' } : L % 10 === 5 ? { box: (L - 5) / 10 % 2 === 0 ? 'min:azul' : 'min:roja' } : { c: 20 };
 const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).reduce((a, b) => a + b, 0), passBoxes = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).box ? 1 : 0).reduce((a, b) => a + b, 0);
 const passIni = (d = new Date()) => { const m = d.getMonth() - (d.getDate() < 18 ? 1 : 0); return new Date(d.getFullYear(), m - Math.abs(m % 2), 18); };   // día 18 de enero, marzo, mayo, julio, septiembre o noviembre
 const passFin = () => { const a = passIni(); return new Date(a.getFullYear(), a.getMonth() + 2, 18); }, passLeft = () => Math.max(1, Math.ceil((passFin() - new Date()) / 864e5));
 const passKey = () => { const a = passIni(); return 'p' + a.getFullYear() + '-' + (a.getMonth() + 1); };
 function passGet() {
-  const k = passKey(), P = PROG.pass; if (P && P.k === k) return P;
-  PROG.pass = { k, xp: 0, elite: false, f: [], e: [] };
-  // quien venía del pase mensual de 35 niveles conserva su nivel y lo ya cobrado; si tenía llaves sin cobrar (niveles 1 y 30) se le guardan en «deb»
-  if (P && k === 'p2026-11' && ['2026-12', '2027-1'].includes(P.k)) { const L = Math.min(35, Math.floor(P.xp / 100)), f = P.f || []; Object.assign(PROG.pass, { xp: Math.min(5250, Math.round(P.xp * 1.5)), f, deb: [1, 30].filter(n => n <= L && !f.includes(n)).length }); }
+  const k = passKey(), P = PROG.pass; if (P && P.k === k) {
+    if (!P.v) {   // 27-12: el nivel 1 pasa a dar llave. Quien ya lo había cobrado como monedas la recibe; quien trajo su llave del pase viejo no la repite
+      P.v = 2; if (P.deb == null) { if (P.f.includes(1)) P.deb = 1; } else if (!P.f.includes(1)) P.f.push(1);
+    }
+    return P;
+  }
+  PROG.pass = { k, v: 2, xp: 0, elite: false, f: [], e: [] };
+  // quien venía del pase mensual de 35 niveles conserva su nivel y lo ya cobrado; si tenía llaves sin cobrar (nivel 30) se le guardan en «deb»; la del 1 la cobra en el 1
+  if (P && k === 'p2026-11' && ['2026-12', '2027-1'].includes(P.k)) { const L = Math.min(35, Math.floor(P.xp / 100)), f = P.f || []; Object.assign(PROG.pass, { xp: Math.min(5250, Math.round(P.xp * 1.5)), f, deb: L >= 30 && !f.includes(30) ? 1 : 0 }); }
   return PROG.pass;
 }
 const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
 function passXp(n) { const P = passGet(), b = passLv(); if (P.seenXp == null) P.seenXp = P.xp; P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
-function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = P.deb > 0; for (let i = 1; i <= L; i++) if (!P.f.includes(i)) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
+function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = P.deb > 0; for (let i = 1; i <= L; i++) if (!P.f.includes(i) || (P.plus && plusVis() && !P.e.includes(i))) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
 // imagen de cada premio: el cofre y las monedas de siempre del juego (el tipo de cofre va escrito debajo: «mín. azul»…)
-const passIcon = r => r.key ? 'assets/lab/llave_negra.webp' : r.box ? 'assets/sobre.png' : 'assets/moneda.webp';
-const passCap = r => r.key ? 'Llave' : r.box ? DRAFT_PNAME[r.box].replace('Cofre ', '').replace('mín. ', 'mín. ') : '+' + r.c;
+const passIcon = r => r.sf ? 'assets/pase/' + r.sf + '.webp' : r.key ? 'assets/lab/llave_negra.webp' : r.box ? 'assets/sobre.png' : 'assets/moneda.webp';
+const passCap = r => r.sf ? 'Marco' : r.key ? 'Llave' : r.box ? DRAFT_PNAME[r.box].replace('Cofre ', '').replace('mín. ', 'mín. ') : '+' + r.c;
 function passFly(from, src, toCoins) {   // el premio sale volando (a las monedas, o hacia arriba si es un cofre) con chispas
   const a = from.getBoundingClientRect(), w = $('#coinNum'), b = toCoins && w && w.offsetParent ? w.getBoundingClientRect() : { left: innerWidth / 2, top: -40, width: 0, height: 0 };
   const im = document.createElement('img'); im.src = src; im.className = 'psfly'; im.style.left = a.left + 'px'; im.style.top = a.top + 'px'; im.style.width = a.width + 'px'; document.body.appendChild(im);
@@ -3768,10 +3776,12 @@ function openPass() {
   const draw = (keepScroll) => {
     const L = passLv(), old = el.querySelector('.pstrack'), sl = old ? old.scrollLeft : null;
     const st = n => P.f.includes(n) ? 'got' : n <= L ? 'can' : 'lock';
+    const PV = plusVis(), nodeP = n => { const r = passPlus(n), s = P.e.includes(n) ? 'got' : P.plus && n <= L ? 'can' : 'lock';   // fila de abajo: premios del Pase Plus
+      return `<div class="psplus ${s}"><button class="psmed" data-p="${n}"${s === 'got' ? ' disabled' : ''} aria-label="Plus, nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button><span class="pscap o">${passCap(r)}</span></div>`; };
     const node = n => { const r = passFree(n), s = st(n), hito = n % 10 === 0 || r.key;
       return `<div class="psnode ${s}${hito ? ' hito' : ''}${n <= L ? ' on' : ''}" data-n="${n}">${n > 1 ? `<i class="psroad${n <= L ? ' on' : ''}"></i>` : ''}
         <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button>
-        <span class="pscap o">${passCap(r)}</span><b class="psn">${n}</b></div>`; };
+        <span class="pscap o">${passCap(r)}</span><b class="psn">${n}</b>${PV ? nodeP(n) : ''}</div>`; };
     const nCan = Array.from({ length: L }, (_, i) => i + 1).filter(n => !P.f.includes(n)).length, fin = passFree(PASS_LV), sFin = st(PASS_LV);
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button>
       <div class="psban">${PS_CROWN}<h2 class="o">Pase de temporada</h2><button class="psinfo o" aria-label="Cómo funciona">i</button></div>
@@ -3782,10 +3792,12 @@ function openPass() {
         <div class="pstrack">${Array.from({ length: PASS_LV }, (_, i) => node(i + 1)).join('')}</div>
         <button class="psarr r" aria-label="Siguientes">${PS_CHEV}<small class="o"></small></button>
         <div class="psfin ${sFin}" title="Premio final"><small class="o">Premio final</small><div class="psped"><i class="psrays"></i><img class="psico" src="${passIcon(fin)}" alt=""></div><b class="o">Nv. ${PASS_LV}</b></div></div>
+      ${PV ? (P.plus ? '<p class="pspl o">Pase Plus activado</p>' : `<button class="btn psbuy"><b class="o">Pase Plus</b><small>${PLUS_PRECIO}</small></button>`) : ''}
       ${nCan >= 2 ? `<button class="btn gold psall">Cobrar todo (${nCan})</button>` : ''}
       <i class="psbot">${PS_CROWN}</i></div>`;
-    const inf = el.querySelector('.psinfo'); inf.onclick = e => { e.stopPropagation(); sfx.click(); openTip(inf, `Gana XP jugando: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis} y semanal +${PASS_XP.wmis}. Cada ${PASS_STEP} XP subes un nivel y desbloqueas su premio (monedas, un cofre o una llave). Toca un premio brillante para cobrarlo. Si lo completas: ${passSum(passFree)} monedas + ${passBoxes(passFree)} cofres + 4 llaves. Cada pase dura 2 meses.`); };
+    const inf = el.querySelector('.psinfo'); inf.onclick = e => { e.stopPropagation(); sfx.click(); openTip(inf, `Gana XP jugando: victoria +${PASS_XP.win}, derrota +${PASS_XP.loss}, misión diaria +${PASS_XP.mis} y semanal +${PASS_XP.wmis}. Cada ${PASS_STEP} XP subes un nivel y desbloqueas su premio (monedas, un cofre o una llave). Toca un premio brillante para cobrarlo. Si lo completas: ${passSum(passFree)} monedas + ${passBoxes(passFree)} cofres + 5 llaves. Cada pase dura 2 meses.`); };
     el.querySelector('.mdx').onclick = () => el.remove();
+    const bu = el.querySelector('.psbuy'); if (bu) bu.onclick = () => plusBuy();
     const tr = el.querySelector('.pstrack'), arrL = el.querySelector('.psarr.l'), arrR = el.querySelector('.psarr.r');
     const goN = (n, smooth) => { const d = tr.querySelector(`.psnode[data-n="${n}"]`); if (d) tr.scrollTo({ left: d.offsetLeft - tr.firstElementChild.offsetLeft - tr.clientWidth / 2 + d.offsetWidth / 2, behavior: smooth ? 'smooth' : 'auto' }); };   // offsetLeft cuenta desde .pswrap (incluye la flecha): se resta el inicio de la pista
     const midN = () => { const c = tr.scrollLeft + tr.clientWidth / 2, w = tr.querySelector('.psnode').offsetWidth; return Math.max(1, Math.min(PASS_LV, Math.round((c - w / 2) / w) + 1)); };
@@ -3803,11 +3815,15 @@ function openPass() {
       let v = d.v * 16; const glide = () => { if (Math.abs(v) < .5) { tr.style.scrollSnapType = ''; return; } tr.scrollLeft -= v; v *= .92; requestAnimationFrame(glide); }; glide(); };
     tr.onpointerup = dgEnd; tr.onpointercancel = dgEnd; tr.addEventListener('click', ev => { if (tr._noClick) { ev.stopPropagation(); ev.preventDefault(); } }, true);
     tr.onscroll = arrows; el.querySelector('.psfin').onclick = () => { sfx.click(); goN(PASS_LV, true); };
-    // llave a elegir (niveles 25, 50, 75 y 100): primero eliges cuál y entonces se cobra
+    // llave a elegir (niveles 1, 25, 50, 75 y 100): primero eliges cuál y entonces se cobra
     const claimKey = (n, next) => pickKey(k => { if (P.f.includes(n)) return; P.f.push(n); addKey(k); saveProg(); sfx.merge(); renderPassBadge(); draw(true); lobbyWarn(`¡${LLAVES[k].name}!<small>Úsala en el laboratorio de la tienda</small>`); if (next) next(); });
     const claim = (n, quiet) => { if (P.f.includes(n) || n > passLv()) return ''; const d = tr.querySelector(`.psnode[data-n="${n}"] .psmed`), r = passFree(n);
       passFly(d, passIcon(r), !r.box); P.f.push(n); const t = giveReward(r); saveProg(); renderWallet(); sfx.merge(); return t; };
     tr.querySelectorAll('.psnode.can .psmed').forEach(b => b.onclick = () => { const n = +b.closest('.psnode').dataset.n, r = passFree(n); if (r.key) { sfx.click(); return claimKey(n); } claim(n); renderPassBadge(); setTimeout(() => draw(true), 380); if (r.box) setTimeout(() => lobbyWarn('¡Premio!<small>' + DRAFT_PNAME[r.box] + '. El cofre se abre en el inicio</small>'), 500); });
+    tr.querySelectorAll('.psplus .psmed').forEach(b => b.onclick = () => { const n = +b.dataset.p, r = passPlus(n); if (P.e.includes(n)) return; if (!P.plus) { sfx.click(); return plusBuy(); } if (n > passLv()) return sfx.no();
+      const ya = t => { P.e.push(n); saveProg(); sfx.merge(); renderPassBadge(); if (t) lobbyWarn(t); };
+      if (r.key) { sfx.click(); return pickKey(k => { if (P.e.includes(n)) return; addKey(k); ya(`¡${LLAVES[k].name}!<small>Úsala en el laboratorio de la tienda</small>`); draw(true); }); }
+      passFly(b, passIcon(r), !!r.c); const t = giveReward(r); ya(r.c ? '' : `¡Premio!<small>${t}</small>`); renderWallet(); setTimeout(() => draw(true), 380); });
     const all = el.querySelector('.psall'); if (all) all.onclick = () => { all.disabled = true; const pend = Array.from({ length: passLv() }, (_, i) => i + 1).filter(n => !P.f.includes(n)), list = pend.filter(n => !passFree(n).key), kn = pend.filter(n => passFree(n).key), keys = () => { if (kn.length) claimKey(kn.shift(), keys); }; let box = 0; if (!list.length) { all.disabled = false; return keys(); }
       list.forEach((n, k) => setTimeout(() => { goN(n, true); setTimeout(() => { if (passFree(n).box) box++; claim(n); if (k === list.length - 1) { renderPassBadge(); setTimeout(() => { draw(true); keys(); if (box) lobbyWarn('¡Premios cobrados!<small>' + box + ' cofre' + (box > 1 ? 's' : '') + '. Se abren en el inicio</small>'); }, 500); } }, 120); }, k * 260)); };
     if (keepScroll && sl != null) tr.scrollLeft = sl; else { const f = tr.querySelector('.psnode.can') || tr.querySelector(`.psnode[data-n="${Math.max(1, Math.min(PASS_LV, L + 1))}"]`); requestAnimationFrame(() => { goN(+f.dataset.n); arrows(); }); }
@@ -3816,9 +3832,34 @@ function openPass() {
   const setXp = x => { const lv = Math.min(PASS_LV, Math.floor(x / PASS_STEP)), r = x - lv * PASS_STEP; const f = el.querySelector('#psFill'); if (!f) return;
     f.style.width = (lv >= PASS_LV ? 100 : r / PASS_STEP * 100) + '%'; el.querySelector('#psLv').textContent = lv; el.querySelector('#psTxt').textContent = lv >= PASS_LV ? '¡Completo!' : `${r}/${PASS_STEP} XP`; };
   draw(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
+  if (plusVis() && !P.plus) plusMira().then(ok => { if (ok && el.isConnected) draw(true); });
   const debe = () => { if (P.deb > 0) pickKey(k => { if (!(P.deb > 0)) return; P.deb--; addKey(k); saveProg(); sfx.merge(); renderPassBadge(); lobbyWarn(`¡${LLAVES[k].name}!<small>Úsala en el laboratorio de la tienda</small>`); debe(); }); }; debe();   // llaves que quedaron sin cobrar del pase anterior
   if (gain > 0) { const a = shown, t0 = performance.now(), D = 900 + Math.min(1200, gain * 4); const step = t => { const k = Math.min(1, (t - t0 - 350) / D); if (k > 0) { shown = Math.round(a + gain * (1 - Math.pow(1 - k, 3))); setXp(shown); } if (k < 1 && el.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 }
+// COMPRA DEL PASE PLUS: el servidor crea el pago en Stripe, el jugador paga en su página y al volver el servidor confirma con Stripe que está pagado (el juego nunca ve la tarjeta)
+async function plusMira() {   // ¿está pagado el pase de ahora?
+  if (!PROG.account) return false; const r = await api('pagos').catch(() => null), P = passGet(); if (!r || !(r.plus || []).includes(P.k)) return false;
+  if (!P.plus) { P.plus = true; saveProg(); renderPassBadge(); } return true;
+}
+function plusBuy() {
+  sfx.click(); if (!PROG.account) { sfx.no(); return lobbyWarn('Primero crea tu cuenta<small>Así tu compra queda guardada</small>'); }
+  const n = f => Array.from({ length: PASS_LV }, (_, i) => passPlus(i + 1)).filter(f).length, el = document.createElement('div'); el.className = 'overlay labinfo plusbox';
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button>${PS_CROWN}<h2 class="o">Pase Plus</h2><p class="note">Más premios en los mismos 100 niveles, además de los gratis:</p>
+    <ul class="pluli"><li><b>${n(r => r.key)}</b> llaves</li><li><b>${n(r => r.box)}</b> cofres</li><li><b>${passSum(passPlus)}</b> monedas</li><li><b>${n(r => r.sf)}</b> marcos exclusivos</li></ul>
+    <p class="note">Vale para este pase: quedan ${passLeft()} días. Al comprarlo cobras también los niveles que ya tienes.</p>
+    <label class="pluok"><input type="checkbox"> <span>Quiero recibirlo ya y sé que, al activarse, pierdo el derecho a desistir de la compra. Si soy menor, tengo permiso de mis padres.</span></label>
+    <button class="btn green plugo" disabled>Comprar por ${PLUS_PRECIO}</button></div>`;
+  const go = el.querySelector('.plugo'), ck = el.querySelector('input'); ck.onchange = () => { go.disabled = !ck.checked; };
+  el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
+  go.onclick = async () => { go.disabled = true; try { const r = await api('comprar', { pase: passKey(), web: location.origin }); location.href = r.url; } catch (e) { sfx.no(); lobbyWarn(e.message || 'No se pudo conectar'); go.disabled = !ck.checked; } };
+  document.body.appendChild(el);
+}
+setTimeout(async () => {   // vuelta de la página de pago
+  const v = new URLSearchParams(location.search).get('pago'); if (!v) return; history.replaceState(null, '', location.pathname);
+  if (v !== 'ok') return lobbyWarn('Compra cancelada<small>No se ha cobrado nada</small>');
+  for (let i = 0; i < 5; i++) { if (await plusMira()) { sfx.merge(); lobbyWarn('¡Pase Plus activado!<small>Gracias por tu compra. Abre el pase y cobra tus premios</small>'); return; } await new Promise(z => setTimeout(z, 2500)); }
+  lobbyWarn('Estamos confirmando el pago<small>Abre el pase dentro de unos minutos</small>');
+}, 1500);
 $('#homePass').onclick = () => { initAudio(); openPass(); };
 $('#homeLeague').onclick = () => { initAudio(); openLeagues(); };
 setTimeout(() => { seasonCheck(); renderLeagueBtn(); renderPassBadge(); }, 0);
@@ -4306,8 +4347,8 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n14', title: '¡Novedades en GREVOS!', items: [
-  ['👑', 'Pase de 100 niveles', 'Ahora dura 2 meses y tiene 4 llaves. Conservas el nivel que llevabas.'],
+const NEWS = { v: 'n15', title: '¡Novedades en GREVOS!', items: [
+  ['👑', 'Pase de 100 niveles', 'Dura 2 meses y tiene 5 llaves: la primera, en el nivel 1. Conservas el nivel que llevabas.'],
   ['🪙', 'Subir de nivel cuesta más', 'Mejorar tus cartas pide ahora más monedas. El número de cartas no cambia.'],
 ] };
 function openNews(force) {
@@ -8937,10 +8978,10 @@ const ESTADIOS = { est_nieve: { trio: 'Soldados de las Nieves', bg: ['#9cc0fb', 
   est_circo: { trio: 'El Gran Circo', bg: NOCHE, mov: ['#4a1030', '#5a1838'] }, est_cementerio: { trio: 'Los Sin Descanso', bg: NOCHE, mov: ['#16264a', '#1d3a3c'] }, est_loto: { trio: 'Clan del Loto', bg: NOCHE, mov: ['#2c1f58', '#7a3040'] }, est_espacio: { trio: 'Los Visitantes', bg: NOCHE, mov: ['#120a38', '#3a22a8'] },
   est_ecos: { trio: 'Los Ecos', bg: NOCHE, mov: ['#250c44', '#2b0f55'] }, est_juguetes: { trio: 'Juguetes rotos', bg: NOCHE, mov: ['#5a2f34', '#8a4a34'] },
   // de las colecciones del laboratorio (LLAVES[k].est)
-  est_navidad: { bg: NOCHE, mov: ['#161a60', '#9f8fd0'] }, est_olimpo: { bg: NOCHE, mov: ['#4a99fe', '#f0dcc0'] }, est_cueva: { bg: NOCHE, mov: ['#3d8afd', '#8f9a30'] }, est_heroes: { bg: NOCHE, mov: ['#3a86f0', '#3a3a7c'] }, est_lava: { bg: NOCHE, mov: ['#7a5a90', '#d0541c'] }, est_musica: { bg: NOCHE, mov: ['#1c1a7a', '#2a1670'] }, est_dulce: { bg: NOCHE, mov: ['#4a9af0', '#8a4a3c'] }, est_historia: { bg: NOCHE, mov: ['#0c1c70', '#b7a9d8'] } };
+  est_navidad: { bg: NOCHE, mov: ['#161a60', '#9f8fd0'] }, est_olimpo: { bg: NOCHE, mov: ['#4a99fe', '#f0dcc0'] }, est_cueva: { bg: NOCHE, mov: ['#3d8afd', '#8f9a30'] }, est_heroes: { bg: NOCHE, mov: ['#3a86f0', '#3a3a7c'] }, est_lava: { bg: NOCHE, mov: ['#7a5a90', '#d0541c'] }, est_musica: { bg: NOCHE, mov: ['#1c1a7a', '#2a1670'] }, est_dulce: { bg: NOCHE, mov: ['#4a9af0', '#8a4a3c'] }, est_historia: { bg: NOCHE, mov: ['#0c1c70', '#b7a9d8'] }, est_zombi: { bg: NOCHE, mov: ['#3a63c8', '#4a4a44'] } };
 // NOMBRES (Personalizar → Estadio). Los 4 tableros de siempre son de todos; los de trío se ganan al terminar su historia y los de colección, en el laboratorio
 const TABLEROS = { board: 'Bosque', board2: 'Templo de la jungla', board3: 'Ciudad', board4: 'Playa' };
-const EST_N = { est_nieve: 'Fortaleza nevada', est_casino: 'Gran Casino', est_cuevas: 'Cuevas de amatista', est_minuto: 'Último Minuto', est_desierto: 'Salvaje Oeste', est_infierno: 'Inframundo', est_cielo: 'Reino celestial', est_circo: 'Gran Circo', est_cementerio: 'Cementerio', est_loto: 'Templo del Loto', est_espacio: 'Base espacial', est_ecos: 'Guarida de los Ecos', est_juguetes: 'Cuarto de juguetes', est_navidad: 'Aldea navideña', est_olimpo: 'Monte Olimpo', est_cueva: 'Valle de los huesos', est_heroes: 'Ciudad heroica', est_lava: 'Volcán', est_musica: 'Gran Concierto', est_dulce: 'Reino de las chuches', est_historia: 'Viaje en el tiempo' };
+const EST_N = { est_nieve: 'Fortaleza nevada', est_casino: 'Gran Casino', est_cuevas: 'Cuevas de amatista', est_minuto: 'Último Minuto', est_desierto: 'Salvaje Oeste', est_infierno: 'Inframundo', est_cielo: 'Reino celestial', est_circo: 'Gran Circo', est_cementerio: 'Cementerio', est_loto: 'Templo del Loto', est_espacio: 'Base espacial', est_ecos: 'Guarida de los Ecos', est_juguetes: 'Cuarto de juguetes', est_navidad: 'Aldea navideña', est_olimpo: 'Monte Olimpo', est_cueva: 'Valle de los huesos', est_heroes: 'Ciudad heroica', est_lava: 'Volcán', est_musica: 'Gran Concierto', est_dulce: 'Reino de las chuches', est_historia: 'Viaje en el tiempo', est_zombi: 'Ciudad zombi' };
 const estN = k => TABLEROS[k] || EST_N[k] || '', estMini = k => `assets/estadios/mini/${k}.webp`, estEs = k => !!(Object.hasOwn(TABLEROS, k) || Object.hasOwn(ESTADIOS, k));
 const estHist = k => { const n = (ESTADIOS[k] || {}).trio; return n ? TRIOS.findIndex(x => x[0] === n) : -1; };   // trío cuya historia lo da
 const estOk = k => !!TABLEROS[k] || estEs(k) && ((isDevAcc() && !PROG.devNormal) || (PROG.ests || []).includes(k) || (estHist(k) >= 0 && ((PROG.story || {})[estHist(k)] || 0) >= 10));

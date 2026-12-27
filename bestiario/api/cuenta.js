@@ -473,6 +473,8 @@ async function sendMail(to, subject, html) {   // Resend o Brevo, el que tenga c
 
 const GUERRA = require('./_guerra')({ Err, keyOf, cleanShield, DEV_CLUB, myClub, auth, guardaClub: c => store.write(clubPath(c.name), c) }), { victorias } = GUERRA; delete GUERRA.victorias; Object.assign(OPS, GUERRA);   // guerra de clanes
 
+Object.assign(OPS, require('./_pagos')({ Err, auth, isDev, guarda: u => store.write(pathOf(u.name), u) }));   // Pase Plus (Stripe)
+
 const PAUSA = false;   // true: cierra las cuentas unos minutos (mudanzas de la base de datos)
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');

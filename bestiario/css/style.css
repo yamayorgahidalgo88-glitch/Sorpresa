@@ -1191,6 +1191,17 @@ body.watching #panel{display:none}
 @keyframes psgain{0%{transform:translateY(8px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 @keyframes psbob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.06)}}
 @keyframes psfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.psplus{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:5px;padding:6px 0 4px;background:linear-gradient(rgba(255,178,26,.28),rgba(255,90,200,.16));border-top:2px solid #ffb21a}
+.psnode .psplus .psmed{width:46px;height:52px;margin:0;animation:none;filter:none;cursor:pointer}
+.psnode .psplus .pshex{background:#ffb21a}.psnode .psplus .pshex::before{background:linear-gradient(160deg,#ff8ad8,#c03aa8 55%,#8a1f86)}
+.psnode .psplus .psico{opacity:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+.psnode .psplus.lock .pshex{background:#8a5a1a}.psnode .psplus.lock .pshex::before{background:linear-gradient(160deg,#7a3a76,#4a1c50)}
+.psnode .psplus.lock .psico{filter:brightness(.8)}.psnode .psplus.got .psico{opacity:.35;filter:grayscale(.5)}
+.psnode .psplus.can .psmed{animation:psbob 1s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd84a)}
+.psbuy{align-self:center;display:flex;align-items:center;gap:10px;background:linear-gradient(#ff7ad0,#b32f9c);border-color:#ffcf4a}.psbuy b{font-weight:400}.psbuy small{font-size:15px;background:#ffcf4a;color:#3a1d00;border-radius:9px;padding:2px 9px;-webkit-text-stroke:0;text-shadow:none}
+.pspl{margin:0;text-align:center;color:#ffd84a;font-size:15px}
+.plusbox .pscrown{width:78px;margin:0 auto}.pluli{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pluli li{background:#21094a;border:2px solid #ffb21a;border-radius:12px;padding:8px;text-align:center;font-size:15px}.pluli b{color:#ffd84a;font-size:19px}
+.pluok{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.35;text-align:left}.pluok input{width:22px;height:22px;flex:none}.plugo:disabled{filter:grayscale(.8);opacity:.6}
 .psall{align-self:center;animation:pulse 1.3s ease-in-out infinite}
 .psfly{position:fixed;z-index:9999;pointer-events:none;filter:drop-shadow(0 0 12px #c8ff5a)}
 .psspark{position:fixed;z-index:9998;width:9px;height:9px;border-radius:50%;background:#e9ff8a;box-shadow:0 0 8px #c8ff5a;pointer-events:none}
