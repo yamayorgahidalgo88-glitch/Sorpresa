@@ -16,7 +16,7 @@ Todo lo ajeno está citado en Ajustes › Licencias, como piden sus licencias.
 - Quitados del código los nombres de otros juegos y marcas (el código es público).
 
 ## Depende de ti
-1. **Modelos de Meshy.** Hechos con plan de pago: son tuyos. Con plan gratis: se pueden usar, incluso para vender, pero hay que citar a Meshy (ya está citado) y cualquiera puede usar esos modelos. Guarda las facturas o capturas del plan.
+1. **Modelos de Meshy.** Todos hechos con plan de pago (confirmado el 27-12): son tuyos. Guarda las facturas o capturas del plan.
 2. **Imágenes que subiste a Meshy o a ChatGPT.** Si son tuyas o las inventaste, bien. Si alguna salió de internet, de otro juego o de una serie, hay que cambiar ese personaje. Dime cuáles.
 3. **Kling gratis:** sus vídeos no se pueden usar para promocionar el juego.
 4. **El nombre GREVOS.** Búscalo en la [OEPM](https://www.oepm.es) y en [TMview](https://www.tmdn.org/tmview/) antes de publicar. Registrarlo es opcional pero protege.
@@ -24,7 +24,7 @@ Todo lo ajeno está citado en Ajustes › Licencias, como piden sus licencias.
 ## Se parecen a algo conocido (de más a menos riesgo)
 | Personaje | A qué recuerda | Consejo |
 |---|---|---|
-| Clomny | Payaso de una cadena de hamburguesas (pelo rojo, amarillo y rayas) | Cambiar un color; nunca sacarlo con hamburguesas en la publicidad |
+| Clomny | Payaso de una cadena de hamburguesas (pelo rojo, amarillo y rayas) | Se queda como está (decidido el 27-12); no sacarlo con hamburguesas en la publicidad |
 | El inventor (enemigo de la historia) | Científico loco de dibujos | Bajo; no imitar sus frases |
 | Skins ciber | Película de motos de luz | Bajo; el estilo no es de nadie |
 | Wyrex | Una empresa que se escribe con «i» | Bajo; escribirlo siempre con «y» |

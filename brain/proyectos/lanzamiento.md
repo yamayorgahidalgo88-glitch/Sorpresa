@@ -23,4 +23,4 @@
 - Copias: cada noche a las 2:37 UTC, 14 días, en Cloudflare KV «grevos-copias» (`cloudflare/copia.js`). `tools/copia.sh ver|ahora|restaurar` (restaurar SOLO si lo pide el usuario). Nunca copias en el repo: es público.
 - Cloudflare de pago: NO hace falta aún (~600 peticiones al día de 100.000 gratis). Pasar a 5 $ al llegar a ~50.000 al día o si fallan contraseñas.
 - PEGI desde junio de 2026: premios al azar de pago = 16; casino social = 18. El Pase Plus da cofres y llaves: cambiarlos por premios fijos antes de venderlo (propuesto, sin decidir).
-- Falta del usuario: nombre y correo públicos del desarrollador, plan de Meshy de cada modelo, de dónde salió cada imagen. Parecidos: Clomny (payaso de hamburguesas), inventor de la historia.
+- Meshy: TODOS los modelos con plan de pago (usuario, 27-12). Clomny se queda como está. Falta del usuario: nombre real y correo públicos (los pasará cuando los cree), de dónde salió cada imagen, decidir premios del Pase Plus.
