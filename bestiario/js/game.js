@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230e';
-import { DIA } from './diamante.js?v=20261230e';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230f';
+import { DIA } from './diamante.js?v=20261230f';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230f';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4186,7 +4186,8 @@ function openMissions() {
 const shieldHtml = (sh, px = 48) => shieldSvg(sh, px);
 /* ---------- APARTADO SOCIAL: plaza (con la fuente) → amigos o clan. El dibujo en movimiento y los personajes que pasean están en js/plaza.js ---------- */
 const SOC = { v: '', t: 0 };
-const paseantes = () => { const D = PROG.decks[PROG.deck] || [], f = autoFav(), L = [...new Set(D)].filter(t => CHARS[t]).slice(0, 6); if (f && !L.includes(f)) L.push(f); return L.length ? L : TYPES.filter(owns).slice(0, 6); };   // los 6 de tu mazo y, si no está en él, tu favorito (7 como mucho)
+const paseantes = () => { const D = PROG.decks[PROG.deck] || [], f = autoFav(), L = [...new Set(D)].filter(t => CHARS[t]).slice(0, 6); if (f && !L.includes(f)) L.push(f); return L.length ? L : TYPES.filter(owns).slice(0, 6); };
+const CIRCO = ['barwinn', 'clomny', 'dirk'], conCirco = L => { if (CIRCO.every(t => L.includes(t)) || TUT.on || Math.random() > .3) return L; return [...CIRCO, ...L.filter(t => !CIRCO.includes(t)).slice(0, 4)]; };   // una de cada tres visitas, la troupe pasa por la plaza a dar su espectáculo (siguen siendo 7 como mucho)   // los 6 de tu mazo y, si no está en él, tu favorito (7 como mucho)
 const socPon = (sitio, gente) => { const F = () => { if (G.screen !== 'friends' || SOC.v !== sitio) return; const A = window.__plaza.monta($('#socV'), sitio, gente); A.talla = socSitios; A.dibuja(0); if (A.w) socSitios(A); }; if (window.__plaza) F(); else addEventListener('plaza-lista', F, { once: true }); };
 function socSitios(A) { $('#socV').querySelectorAll('[data-b]').forEach(b => { const [x0, y0, x1, y1] = b.dataset.b.split(',').map(Number); b.style.cssText = `left:${(x0 - A.ox) * A.esc}px;top:${(y0 - A.oy) * A.esc}px;width:${(x1 - x0) * A.esc}px;height:${(y1 - y0) * A.esc}px;font-size:${A.esc * 34}px`; }); }
 function socFin() { if (!SOC.v) return; if (window.__guerra && window.__guerra.cierra) window.__guerra.cierra(); SOC.v = ''; clearInterval(SOC.t); if (window.__plaza) window.__plaza.quita(); $('#clPanel').classList.add('hide'); }
@@ -4200,7 +4201,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
+    socPon('plaza', conCirco(paseantes()).map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
     V.innerHTML = `<button data-b="315,245,550,525" class="soczona" id="socEst" aria-label="Estandarte del clan"><span id="socEsc"></span></button><button data-b="640,405,908,670" class="soczona" id="socTab" aria-label="Tablón del clan"><i class="socp o">Miembros</i></button><button data-b="440,690,900,1010" class="soczona" id="socMesa" aria-label="Guerra de clanes"><i class="socp o">Guerra de clanes</i></button>`;
@@ -4251,7 +4252,7 @@ $('#frAddBtn').onclick = () => { sfx.click(); $('#frAdd').classList.remove('hide
   V.addEventListener('pointerdown', e => { const A = act(); if (!A || M || e.button > 0) return; const P = A.coge(...xy(e)); if (P) M = { P, id: e.pointerId, x: e.clientX, y: e.clientY, A, on: false }; }, true);
   addEventListener('pointermove', e => { if (!M || e.pointerId !== M.id) return; if (!M.on) { if (Math.hypot(e.clientX - M.x, e.clientY - M.y) < 9) return; M.on = true; sfx.click(); } if (act() === M.A) M.A.lleva(M.P, ...xy(e)); });
   const fin = e => { if (!M || e.pointerId !== M.id) return; if (M.on) { corta = performance.now(); if (act() === M.A) M.A.deja(); sfx.place(); } M = null; }; addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
-  V.addEventListener('click', e => { if (performance.now() - corta < 350) { e.stopPropagation(); e.preventDefault(); return; } const A = act(); if (!A || e.target.closest('button')) return; const P = A.toca(...xy(e)); if (!P) return cierraSoc(); sfx.click(); if (SOC.v === 'clan' && P.n && !same2(P.n, PROG.name)) abreSoc(P); else cierraSoc(); }, true);
+  V.addEventListener('click', e => { if (performance.now() - corta < 350) { e.stopPropagation(); e.preventDefault(); return; } const A = act(); if (!A || e.target.closest('button')) return; const P = A.toca(...xy(e)); if (!P) { if (A.suelo(...xy(e))) sfx.place(); return cierraSoc(); } sfx.click(); if (SOC.v === 'clan' && P.n && !same2(P.n, PROG.name)) abreSoc(P); else cierraSoc(); }, true);
 }
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
 const escH = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));

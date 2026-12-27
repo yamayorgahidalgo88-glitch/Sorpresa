@@ -1681,3 +1681,5 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 @keyframes colF{0%{opacity:0}7%,80%{opacity:1}100%{opacity:0}}
 @keyframes colB{0%{transform:translateY(-50%) scaleY(0)}14%,82%{transform:translateY(-50%) scaleY(1)}100%{transform:translateY(-50%) scaleY(0)}}
 @keyframes colT{0%{transform:scale(2.3)}14%{transform:scale(.92)}22%{transform:scale(1.06)}30%,82%{transform:scale(1)}100%{transform:scale(1.25)}}
+/* la plaza de noche: un velo entre el dibujo y los personajes (las farolas se encienden encima) */
+.plzvelo{position:absolute;inset:0;background:#101040;opacity:0;display:none;pointer-events:none}

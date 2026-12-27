@@ -23,3 +23,4 @@
 - Trabajo largo: subir un commit de «En curso» a la rama ccr cada poco (el 25-12 un reinicio borró horas de trabajo sin subir).
 - Modo historia: todos los puzles y jefes se tienen que poder ganar sin encontrar la jugada perfecta (26-12).
 - (27-12) Nada de emojis en la interfaz salvo en los modos de juego: iconos dibujados (`ic()`). Se escribe «Intian». Dirk y Clomny son pareja: frases cariñosas. Las frases, siempre al azar y sin repetir hasta que salgan todas.
+- Su móvil no aguanta animaciones pesadas a pantalla completa: todo lo nuevo, ligero.
