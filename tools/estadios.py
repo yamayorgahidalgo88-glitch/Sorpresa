@@ -25,6 +25,8 @@ HV = [(0, 1018), (85, 1018), (105, 1022), (145, 1020), (340, 1020), (360, 1015),
 m_ = lambda l, d: [(y, x - d) for y, x in l]
 D7 = (1.5, 1.64, 1.55, 1.64, 2.2); D9 = (1.5, 1.64, 1.8, 1.64, 2.2); D8 = (1.5, 1.64, 1.45, 1.64, 1.35)
 A.update({n: ('d', 5, None, l, r, cx, *e, 10) for n, l, r, cx, e in (('ecos', c_(0), c_(513), 258, D8), ('juguetes', c_(1), c_(509), 256, D8), ('navidad', c_(1), c_(511), 257, D8), ('olimpo', c_(0), m_(CV, 0), 262, D9), ('cueva', m_(CV, 503), m_(HV, 506), 266, D9), ('heroes', m_(HV, 1006), c_(527), 276, D9), ('lava', c_(0), c_(512), 262, D7), ('musica', c_(1), c_(510), 256, D7), ('dulce', c_(1), c_(511), 257, D7), ('historia', c_(1), c_(766), 367, (1.3, 1.3, 1.6, 1.3, 1.87)), ('zombi', c_(0), c_(768), 410, (1.3, 1.3, 1.6, 1.3, 1.87)))})
+# lote de los guardianes (27-12): una imagen con tres (512 de ancho cada uno) y el taller, que ya venía en grande
+A.update({n: ('d', 5, None, c_(0), c_(w), cx, *e, 10) for n, w, cx, e in (('piedra', 511, 255, D8), ('fogon', 510, 255, D8), ('robots', 511, 256, D8), ('taller', 683, 342, (1.65, 1.3, 1.5, 1.3, 1.7)))})
 def lineas(g, C, q):   # cada línea interior se ajusta por separado a la junta oscura entre casillas; devuelve los cruces
     H = cv2.getPerspectiveTransform(U, np.float32(q)); P = lambda u, v: cv2.perspectiveTransform(np.float32([[[u, v]]]), H)[0, 0].astype(float); t = np.linspace(.06, .94, 200)
     def aj(a, b, n, w):

@@ -19,7 +19,7 @@ def hueco(im, al, auto=0):   # lote del 27-12: a los lados que faltan se les con
     A, B = a[:, None], b[:, None]; f = np.maximum(0, np.maximum(A - X, X - B)); t = f % (2 * d); t = np.where(t > d, 2 * d - t, t); q = np.where(X < A, A + t, np.where(X > B, B - t, X)); yy = y[:, None] + 0 * X
     r = np.stack([nd.map_coordinates(im[..., i], [yy, np.clip(q, 0, W - 1)], order=1, mode='nearest') for i in range(3)], 2); s1, s2 = [np.stack([nd.gaussian_filter(r[..., i], z) for i in range(3)], 2) for z in (4, 13)]
     k1, k2 = np.clip(f / 8, 0, 1)[..., None], np.clip((f - 6) / 30, 0, 1)[..., None]; r = r * (1 - k1) + s1 * k1; r = r * (1 - k2) + s2 * k2; return r * (1 - .18 * np.clip(f / 110, 0, 1)[..., None])
-import sys; NUEVOS = 'circo cementerio loto espacio ecos juguetes navidad olimpo cueva heroes lava musica dulce historia zombi'.split()   # lote del 27-12: se parte del PNG de estadios.py (carpeta = 1.er argumento) y la versión de PC también va rellena, solo se funde el borde de fuera
+import sys; NUEVOS = 'circo cementerio loto espacio ecos juguetes navidad olimpo cueva heroes lava musica dulce historia zombi piedra fogon robots taller'.split()   # lote del 27-12: se parte del PNG de estadios.py (carpeta = 1.er argumento) y la versión de PC también va rellena, solo se funde el borde de fuera
 for n in (sys.argv[2:] or NUEVOS) if len(sys.argv) > 1 else 'cuevas minuto desierto infierno cielo'.split():
     q = np.asarray(Image.open(f'{sys.argv[1]}/{n}.png' if n in NUEVOS else D + n + '.webp').convert('RGBA')).astype(float) / 255; r, h = (hueco(q[..., :3], q[..., 3], 66 if NUEVOS.index(n) > 3 else 0), np.ones(1)) if n in NUEVOS else relleno(q[..., :3], q[..., 3], 0)
     if h.min() < 1: r, _ = relleno(r, h, 1)
