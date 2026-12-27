@@ -30,7 +30,7 @@ export function mas(X) {
   const cielo = dt => {
     if ((revisa -= dt) <= 0) { revisa = 5; O.no = NOf ?? noche(); O.ll = LLf ?? (llueve() ? 1 : 0); if (O.pri == null) { NO = O.no; LL = O.ll; O.pri = 1; } }
     NO += (O.no - NO) * Math.min(1, dt * .8); LL += (O.ll - LL) * Math.min(1, dt * .8); if (NO < .004) NO = 0; if (LL < .004) LL = 0;
-    const a = Math.min(.66, NO * .56 + LL * .16), k = Math.round(a * 200) / 200; if (k !== O.k) { O.k = k; velo.style.opacity = k; velo.style.display = k ? 'block' : 'none'; } U.value = k; X.focos.forEach((l, i) => { l.intensity = luces0[i] * (1 - NO * .42 - LL * .12); }); E.noche = NO;
+    const a = Math.min(.66, NO * .56 + LL * .16), k = Math.round(a * 200) / 200; if (k !== O.k) { O.k = k; velo.style.opacity = k; velo.style.display = k ? 'block' : 'none'; } U.value = k; X.focos.forEach((l, i) => { l.intensity = luces0[i] * (1 - NO * .42 - LL * .12); }); E.noche = NO; E.nom.classList.toggle('noche', NO > .35);
     lluvia.visible = LL > .02; aros.visible = lluvia.visible; if (!lluvia.visible) return;
     gm.opacity = .5 * LL; const w = cam.right - cam.left, h = cam.top - cam.bottom; gd.forEach((g, i) => { g.y += g.v * dt / h; if (g.y > 1) { g.y -= 1.05; g.x = R(0, 1.1); } const x = cam.left + (g.x - g.y * .1) * w, y = cam.top - g.y * h; gp[i * 6] = x; gp[i * 6 + 1] = y; gp[i * 6 + 3] = x + g.l * .12; gp[i * 6 + 4] = y + g.l; }); gg.attributes.position.needsUpdate = true;
     ad.forEach((q, i) => { q.t += dt; if (q.t > q.d) { q.t = 0; q.d = R(.35, .7); const [ex, ey] = X.ejes(); q.x = ex; q.y = ey; } const f = q.t / q.d, s = (4 + 13 * f) * LL * (f < .9 ? 1 : (1 - f) * 10); pon(aros, i, q.x, -q.y, -2800, s, 0, 0, 0, s * .55); }); aros.instanceMatrix.needsUpdate = true;

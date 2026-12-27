@@ -1683,3 +1683,5 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 @keyframes colT{0%{transform:scale(2.3)}14%{transform:scale(.92)}22%{transform:scale(1.06)}30%,82%{transform:scale(1)}100%{transform:scale(1.25)}}
 /* la plaza de noche: un velo entre el dibujo y los personajes (las farolas se encienden encima) */
 .plzvelo{position:absolute;inset:0;background:#101040;opacity:0;display:none;pointer-events:none}
+/* de noche, el bocadillo da luz propia para leerse bien */
+.plznom.noche .plzt{background:#fffdf2;box-shadow:0 3px 0 rgba(28,23,64,.45),0 0 7px rgba(255,238,185,.95),0 0 26px rgba(255,214,120,.75)}.plznom.noche .plzt i{background:#fffdf2}
