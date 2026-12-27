@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230p';
-import { DIA } from './diamante.js?v=20261230p';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230p';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230p';
-import * as NRM from './normas.js?v=20261230p';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230p';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230q';
+import { DIA } from './diamante.js?v=20261230q';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230q';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230q';
+import * as NRM from './normas.js?v=20261230q';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230q';
 
 /* =========================================================
    DATOS
