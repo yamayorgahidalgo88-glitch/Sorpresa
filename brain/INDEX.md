@@ -83,5 +83,5 @@
 - `../entregables/originales_marcos/` — láminas originales de marcos y fondos (llaves, tríos, música); se recortan con `tools/marcos_nuevos.py`
 - `../entregables/carl/` — modelo reducido (60.000 caras) y vistas de Carl, 3.º de Los juegos (sin montar aún)
 - `../entregables/musica_estadios.mp3` — muestra de las 7 músicas de los estadios (14 s cada una)
-- `proyectos/lote_29dic.md` — lote del 27-12 noche: iconos y marcos de temporada, MVP, 100 %, botón de pruebas de la plaza, Gabriel Infectado (hecho; falta el modelo de Cryo zombi)
+- `proyectos/lote_29dic.md` — lote del 27-12 noche: iconos y marcos de temporada, MVP, 100 %, botón de pruebas de la plaza, Gabriel Infectado (hecho; falta el modelo de Cryo Superviviente)
 - `../entregables/imagenes/` — árbol de relaciones y mapa del mundo de GREVOS (solo para el usuario)

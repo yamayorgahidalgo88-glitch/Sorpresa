@@ -14,5 +14,5 @@
 - Marcos con estrellas: `sp:mvp.3` = 3 estrellas (`frConN`, `frSinN`); se cuentan en `PROG.mvpN` y `PROG.calN`. Imágenes: `tools/lote_zombi_img.py`; la carga zombi la alarga `tools/carga_zombi.py`.
 - Plaza de desarrollo: `js/plaza_dev.js` (menú), `E.para`/`E.pide` en plaza.js, `mas.tiempo`/`mas.animar` en plaza_mas.js. Evento de trío nuevo: ponerle nombre en `EVENTO`.
 - Gabriel Infectado: `tools/blender/gabriel_zombi_*.py`; abrazo con corazón podrido y jeringuillas.
-- FALTA: modelo de Cryo zombi (lo pasa el usuario). Sus efectos ya están: basta con meter la skin en `SKINS.cryo` con `zombi: true`.
+- FALTA: modelo de **Cryo Superviviente** (no es zombi: superviviente, dicho el 27-12). Efectos hechos: `tools/blender/cryo_superviviente_fx.py` (escopeta con fogonazo y cartuchos; súper = ráfaga de fuego, estacas y alambre de espino que atrapa). Al llegar: skin en `SKINS.cryo` con `id: 'superviviente', superv: true, dulce: true`, quitarla de `SKIN_PRONTO`. En rama ccr, sin publicar hasta que esté la skin.
 - Imágenes para el usuario: `entregables/imagenes/` (`tools/imagenes/arbol.js`, `mapa.py`, `mapa.js`). NO van en el juego.

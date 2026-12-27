@@ -827,6 +827,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
   { const k = unitSkin(u); if (k && (k.cristal || k.choco || k.guitarra || k.musica)) for (const n of k.cristal ? ['fx_cristal_morado'] : k.choco ? ['fx_choco_charco', 'fx_choco_gota'] : ['fx_nota']) createFx(n); if (k && k.choco) createProp('choco_onza', 1); if (k && k.guitarra) createProp('mauna_guitarra', 1); if (k && k.musica) createProp('kairo_altavoz', 1); }
   if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : type === 'duno' ? ['sk_duno_bola', 'cav_llama', 'cav_hoguera'] : type === 'sise' ? ['cav_serpiente', 'cav_pluma_blanca', 'cav_pluma_negra'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
+  if (esSuperv(u)) { createProp('sup_bala', 1); for (const n of ['cartucho', 'fogonazo', 'estaca', 'alambre']) createFx('fx_sup_' + n); }
   if (esZombi(u)) type === 'syle' ? ['peon', 'alfil', 'torre', 'caballo', 'corona', 'rey', 'charco'].forEach(n => createFx('fx_syzo_' + n)) : type === 'gabriel' ? ['fx_gabz_jeringa', 'fx_gabz_corazon', 'fx_syzo_charco'].forEach(n => createFx(n)) : type === 'clomny' && ['', '_oro', '_diamante'].forEach(n => createProp('zombi_brazo' + n, 1));
   if (type === 'rix') { createProp('rix_colmillo', 1); if (String(tex).includes('faraon')) { createProp('rix_piramide', 1); createProp('rix_ankh', 1); } }   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
@@ -1027,7 +1028,7 @@ const LLAVES = {
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', frase: '¡Que no pare la música!', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', frase: '¡Al rescate!', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
   cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, frase: '¡Uga, uga!', emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
-  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi', 'syle:zombi', 'gabriel:zombi', 'cryo:zombi'] },   // temporada futura, solo desarrollo: falta 1 de sus 4 skins (Cryo). tools/blender/zombi_fx.py y tools/zombi_img.js
+  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi', 'syle:zombi', 'gabriel:zombi', 'cryo:superviviente'] },   // temporada futura, solo desarrollo: falta 1 de sus 4 skins (Cryo). tools/blender/zombi_fx.py y tools/zombi_img.js
 };
 for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
 // TEMPORADAS de 2 meses: su llave solo sale mientras dura; al acabar desaparece 6 meses y después vuelve a salir como las demás.
@@ -1035,7 +1036,7 @@ for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_
 const { on: TEMP_ON = false, ...TEMPORADAS } = window.__TEMP || {};   // interruptor y fechas: en index.html (allí cambia también el icono de la aplicación)
 const tempFase = (k, hoy = new Date()) => { const T = TEMPORADAS[k]; if (!T) return 'libre'; const [a, b] = T.map(x => new Date(x + 'T00:00:00')), v = new Date(b); v.setMonth(v.getMonth() + 6); return hoy < a ? 'antes' : hoy < b ? 'dentro' : hoy < v ? 'pausa' : 'libre'; };
 const tempVis = k => TEMP_ON && tempFase(k) !== 'antes';
-const SKIN_PRONTO = { 'cryo:zombi': 'Cryo Zombi' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
+const SKIN_PRONTO = { 'cryo:superviviente': 'Cryo Superviviente' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
 const keyLive = k => { const h = LLAVES[k].hasta; return (!h || Date.now() < new Date(h + 'T23:59:59.999').getTime()) && (!TEMP_ON || tempFase(k) !== 'pausa'); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
 const keyPub = k => (TEMPORADAS[k] ? tempVis(k) : !LLAVES[k].dev) && LLAVES[k].skins.length > 3 && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // las de temporada esperan a la suya
@@ -5407,9 +5408,9 @@ function drawStatus(time) {
       if (RND() < .35) burstAt(u.gx + rand(-.3, .3), u.gy + rand(-.2, .2), rand(.1, .6), u.glow ? pick(['#b6ff2e', '#eaff7a']) : pick(ks === 'serif' ? ['#ff9a2a', '#ffd08a'] : ks === 'navidad' ? ['#5fd8ff', '#e6fbff'] : ['#b06bff', '#e0a8ff']), 1, { spd: .2, up: 1.4, g: -1.5, life: .55, size: .07, glow: true });
     }
     if (u.slow > 0 && !(u.stun > 0)) {
-      fx.save(); fx.globalCompositeOperation = 'lighter'; fx.strokeStyle = 'rgba(150,215,255,.8)'; fx.lineWidth = 2.5;
-      fx.beginPath(); fx.ellipse(cx, u.sy, u.dw * .5, u.dw * .33, 0, 0, Math.PI * 2); fx.stroke(); fx.fillStyle = 'rgba(150,215,255,.16)'; fx.fill();
-      fx.fillStyle = 'rgba(225,245,255,.95)'; for (let i = 0; i < 5; i++) { const an = time * 1.5 + i * 1.256; fx.beginPath(); fx.arc(cx + Math.cos(an) * u.dw * .45, cy + Math.sin(an * 1.3 + i) * h * .35, 2.2, 0, Math.PI * 2); fx.fill(); }
+      fx.save(); fx.globalCompositeOperation = 'lighter'; fx.strokeStyle = u.alam > time ? 'rgba(255,170,80,.6)' : 'rgba(150,215,255,.8)'; fx.lineWidth = 2.5;
+      fx.beginPath(); fx.ellipse(cx, u.sy, u.dw * .5, u.dw * .33, 0, 0, Math.PI * 2); fx.stroke(); fx.fillStyle = u.alam > time ? 'rgba(255,150,60,.12)' : 'rgba(150,215,255,.16)'; fx.fill();
+      fx.fillStyle = 'rgba(225,245,255,.95)'; if (!(u.alam > time)) for (let i = 0; i < 5; i++) { const an = time * 1.5 + i * 1.256; fx.beginPath(); fx.arc(cx + Math.cos(an) * u.dw * .45, cy + Math.sin(an * 1.3 + i) * h * .35, 2.2, 0, Math.PI * 2); fx.fill(); }
       fx.restore();
     }
     if (u.stun > 0 && u.stunKind === 'daze') {
@@ -5427,7 +5428,7 @@ function drawStatus(time) {
 }
 function drawFrozen() {
   for (const u of units) {
-    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'zap' || u.stunKind === 'daze' || u.stunKind === 'air') continue;
+    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'zap' || u.stunKind === 'daze' || u.stunKind === 'air' || u.alam > time) continue;
     const h = u.sy - u.top, w = u.dw * .95;
     fx.save(); fx.globalAlpha = .55; fx.fillStyle = '#a8dcff'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
@@ -5595,7 +5596,7 @@ function placaje(u, o = { A: u.atk }) {
   });
 }
 // skins cavernícolas: objetos de piedra y lascas al chocar (solo dibujo)
-const esCueva = u => !!(unitSkin(u) || {}).cueva, esZombi = u => !!(unitSkin(u) || {}).zombi;
+const esSuperv = u => !!(unitSkin(u) || {}).superv, esCueva = u => !!(unitSkin(u) || {}).cueva, esZombi = u => !!(unitSkin(u) || {}).zombi;
 const lascas = (gx, gy, h, n = 8) => { burstAt(gx, gy, h, '#8f8296', n, { spd: 1.9, up: 1.7, size: .09 }); burstAt(gx, gy, h, '#c9bccf', Math.ceil(n / 2), { spd: 1.4, up: 1.3, size: .06 }); };
 // Duno, inventor del fuego: llamas y hoguera de Blender (cueva_fx.py). Solo dibujo: usan vrand, no el azar del combate
 const FUEGO = ['#ffd23a', '#ff8a1e', '#ff3d1a'];
@@ -7796,9 +7797,13 @@ function baltorBearers(u) {   // ★2: los 4 porteadores sueltan el trono y sale
 /* SOLDADOS DE LAS NIEVES (Yuki y Cryo). Sin pasivas: solo básico y súper.
    YUKI (ninja): básico = 2 shurikens seguidos (el 2.º rebota a un rival pegado al objetivo si hay). Súper = ventisca de cuchillas alrededor de ella (ralentiza; ★3 congela 1 s).
    CRYO (soldado): básico = ráfaga de 3 balas heladas (ralentizan 1 s). Súper = tormenta de hielo en línea (fila/columna hacia el rival, 5 casillas; ralentiza; ★3 congela 1 s). */
-function snowFreeze(v, L) {
-  if (!v.alive || v.summon) return; v.slow = Math.max(v.slow || 0, 2);
-  if (L >= 3) { v.stun = Math.max(v.stun || 0, .7); v.stunKind = 'ice'; v.move = null; floatText(v, '¡Congelado!', 'sup'); burstAt(v.gx, v.gy, .5, '#dff6ff', 16, { glow: true, spd: 1.8, up: 1.6 }); }
+// Cryo Superviviente (solo dibujo): alambre de espino a los pies del que va lento y por el cuerpo del que no se puede mover
+function alambra(v, dur, h, s, giro = 1) {
+  fx3('fx_sup_alambre', { dur, solid: true, tick(p, m, k) { if (!v.alive) p.kill = true; const g = Math.min(1, p.t / .14), e = 1 - Math.pow(1 - g, 3); m.position.copy(W3(v.gx, v.gy, h)); m.rotation.set(h > .1 ? .16 * giro : 0, giro * (p.t < .3 ? p.t * 7 : 2.1 + Math.sin(p.t * 22) * .05), 0); m.scale.setScalar(s * (2 - e)); m.material.opacity = k < .8 ? g : (1 - k) / .2; } });
+}
+function snowFreeze(v, L, sup = false) {
+  if (!v.alive || v.summon) return; v.slow = Math.max(v.slow || 0, 2); v.alam = sup ? time + 2.3 : 0; if (sup) alambra(v, L >= 3 ? .8 : 1.6, .06, .4);
+  if (L >= 3) { v.stun = Math.max(v.stun || 0, .7); v.stunKind = 'ice'; v.move = null; floatText(v, sup ? '¡Atrapado!' : '¡Congelado!', 'sup'); if (sup) { alambra(v, .8, .36, .34, -1); alambra(v, .8, .66, .3); } else burstAt(v.gx, v.gy, .5, '#dff6ff', 16, { glow: true, spd: 1.8, up: 1.6 }); }
 }
 // shuriken 3D (yuki_shuriken.glb, hecho en Blender): vuela girando, inclinado hacia la cámara, con estela de escarcha
 function shuriMesh(size) {
@@ -7829,10 +7834,10 @@ function yukiStars(u, t) {
     if (next) yukiShuriken(u, next, false);
   });
 }
-function iceSpike(gx, gy, h, dur, delay = 0, z = false) {   // pincho de hielo (fx_pua.glb) que sale del suelo y se deshace
+function iceSpike(gx, gy, h, dur, delay = 0, sup = false) {   // (sup: estaca con alambre de Cryo Superviviente) pincho de hielo (fx_pua.glb) que sale del suelo y se deshace
   const rot = Math.random() * 6.28, lean = (Math.random() - .5) * .35;
-  schedule(delay, () => fx3('fx_pua', { dur, tick(p, m, k) {
-    if (z) m.material.color.set('#7fe03a'); const up = Math.min(1, p.t / .12), e = 1 - Math.pow(1 - up, 3); m.position.copy(W3(gx, gy, 0)); m.rotation.set(lean, rot, lean * .6);
+  schedule(delay, () => fx3(sup ? 'fx_sup_estaca' : 'fx_pua', { dur, solid: sup, tick(p, m, k) {
+    const up = Math.min(1, p.t / .12), e = 1 - Math.pow(1 - up, 3); m.position.copy(W3(gx, gy, 0)); m.rotation.set(lean, rot, lean * .6);
     m.scale.set(.55 * (1 - Math.max(0, k - .7) * 1.4), h * e * (1 - Math.max(0, k - .75) * 3), .55 * (1 - Math.max(0, k - .7) * 1.4)); m.material.opacity = k < .6 ? 1 : 1 - (k - .6) / .4;
   } }));
 }
@@ -7856,16 +7861,18 @@ function yukiBlizzard(u, L, A) {
     }
   });
 }
-// Cryo zombi (la skin aún no tiene modelo; en cuanto entre en SKINS con zombi: true sale sola): el hielo va infectado, balas y tormenta de baba verde y charcos; solo dibujo
+// Cryo Superviviente (la skin aún no tiene modelo; en cuanto entre en SKINS.cryo con superv: true sale sola): escopeta con fogonazo y cartuchos, y de súper una ráfaga de fuego que levanta estacas con alambre de espino. Solo dibujo: usa vrand y gasta el mismo azar que el normal
+function fogonazo(x, y, dx, dy, s) { fx3('fx_sup_fogonazo', { dur: .16, add: true, tick(p, m, k) { m.position.copy(W3(x + dx * .3, y + dy * .3, .6)); m.lookAt(W3(x + dx * 3, y + dy * 3, .6)); m.scale.setScalar(s * (.7 + .5 * Math.min(1, k * 3))); m.material.opacity = 1 - k * k; } }); }
+function cartucho(x, y, dx, dy) { const l = vrand(1.1, 1.7); fxDrop('fx_sup_cartucho', W3(x, y, .65), new THREE.Vector3(-dy * l - dx * .4, vrand(2.2, 3), dx * l - dy * .4), .2, null, 0); }
 function cryoBullet(u, t, chg = true) {
-  const z = esZombi(u); sfx.shoot(); const [x0, y0] = sPos(u), dur = Math.max(.12, Math.hypot(t.gx - x0, t.gy - y0) / 15), mesh = createProp('cryo_bala', .32); B3.scene.add(mesh); if (z) mesh.userData.mat.color.set('#a8ff3a');
-  const hb = .62; burstAt(x0, y0, hb, z ? '#7fdc3a' : '#d8f6ff', 4, { glow: !z, spd: .9, up: .2 });
+  const z = esSuperv(u); sfx.shoot(); const [x0, y0] = sPos(u), ds = Math.hypot(t.gx - x0, t.gy - y0), dur = Math.max(.12, ds / 15), mesh = createProp(z ? 'sup_bala' : 'cryo_bala', z ? .28 : .32); B3.scene.add(mesh);
+  const hb = .62; if (z) { const dx = (t.gx - x0) / (ds || 1), dy = (t.gy - y0) / (ds || 1); fogonazo(x0, y0, dx, dy, .55); cartucho(x0, y0, dx, dy); } else burstAt(x0, y0, hb, '#d8f6ff', 4, { glow: true, spd: .9, up: .2 });
   const p = { free: true, quiet: true, mesh, t: 0, upd(p, dt) {
     p.t += dt; const k = Math.min(1, p.t / dur), x = x0 + (t.gx - x0) * k, y = y0 + (t.gy - y0) * k; mesh.position.copy(W3(x, y, hb)); mesh.lookAt(W3(t.gx, t.gy, hb));
-    if (RND() < .9) burstAt(x, y, hb, z ? '#6fd22e' : '#bdf1ff', 1, { glow: !z, spd: .1, up: .05, life: .25, size: .05, g: 0 });
+    if (RND() < .9) burstAt(x, y, hb, z ? '#ffb347' : '#bdf1ff', 1, { glow: true, spd: .1, up: .05, life: z ? .16 : .25, size: .05, g: 0 });
     if (k >= 1) { p.done = true; dropMesh(p);
-      if (!t.alive) return; damage(t, basicDmg(u), u); t.slow = Math.max(t.slow || 0, 1); if (chg) charge(u);
-      burstAt(t.gx, t.gy, .55, z ? '#6fd22e' : '#d8f6ff', 7, { glow: !z, spd: 1.5, up: 1.1 }); if (z && chg) charcoZ(t.gx, t.gy, .5, 1); sfx.hit(); }
+      if (!t.alive) return; damage(t, basicDmg(u), u); t.slow = Math.max(t.slow || 0, 1); t.alam = z ? time + 1.2 : 0; if (chg) charge(u);
+      if (z) { burstAt(t.gx, t.gy, .55, '#ffcf5a', 7, { glow: true, spd: 2.4, up: 1.2, size: .05, life: .3 }); burstAt(t.gx, t.gy, .5, '#6b5a50', 3, { spd: .6, up: .8, g: -1, size: .1 }); } else burstAt(t.gx, t.gy, .55, '#d8f6ff', 7, { glow: true, spd: 1.5, up: 1.1 }); sfx.hit(); }
   } };
   sim.proj.push(p); p.upd(p, 0);
 }
@@ -7873,7 +7880,7 @@ function cryoBurst(u, t) {
   for (let i = 0; i < 3; i++) schedule(.1 + i * .1, () => { if (u.alive && t.alive) cryoBullet(u, t, i === 0); });
 }
 function cryoStorm(u, t, L, A) {
-  const tg = t && t.alive ? t : nearestEnemy(u), z = esZombi(u); if (!tg) return;
+  const tg = t && t.alive ? t : nearestEnemy(u), z = esSuperv(u); if (!tg) return;
   const horiz = Math.abs(tg.c - u.c) >= Math.abs(tg.r - u.r), sg = horiz ? (Math.sign(tg.c - u.c) || fwd(u)) : (Math.sign(tg.r - u.r) || fwd(u));
   const mult = L >= 2 ? 3.75 : 3, dc = horiz ? sg : 0, dr = horiz ? 0 : sg;
   u.hold = Math.max(u.hold || 0, .95); u.fija = { dc, dr, t: .95 };   // mientras lanza la tormenta no anda ni se gira: antes se volvía hacia otro rival y la escarcha salía por un lado que no miraba
@@ -7882,19 +7889,20 @@ function cryoStorm(u, t, L, A) {
     const [x0, y0] = sPos(u), len = 5.4;
     // ráfaga de escarcha en cono (fx_tormenta.glb) por toda la línea, doble capa girando en sentido contrario
     for (const [sc, rz] of [[.8, 6], [1.15, -4]]) fx3('fx_tormenta', { dur: .75, tick(p, m, k) {
-      if (z) m.material.color.set('#8df04a'); const head = Math.min(1, p.t / .14), fade = k < .5 ? 1 : 1 - (k - .5) / .5; m.position.copy(W3(x0, y0, .5)); m.lookAt(W3(x0 + dc * 3, y0 + dr * 3, .5)); m.scale.set(sc * (1 + k * .25), sc * (1 + k * .25), len * head); m.rotateZ(p.t * rz); m.material.opacity = fade; } });
-    burstAt(x0 + dc * .6, y0 + dr * .6, .55, z ? '#9af05a' : '#ffffff', 14, { glow: !z, spd: 2.2, up: .6 });
+      if (z) m.material.color.set(rz > 0 ? '#ff8a1e' : '#ffc46a'); const head = Math.min(1, p.t / .14), fade = k < .5 ? 1 : 1 - (k - .5) / .5; m.position.copy(W3(x0, y0, .5)); m.lookAt(W3(x0 + dc * 3, y0 + dr * 3, .5)); m.scale.set(sc * (1 + k * .25), sc * (1 + k * .25), len * head); m.rotateZ(p.t * rz); m.material.opacity = fade; } });
+    if (z) { fogonazo(x0, y0, dc, dr, 1.25); for (let i = 0; i < 3; i++) cartucho(x0, y0, dc, dr); }
+    burstAt(x0 + dc * .6, y0 + dr * .6, .55, z ? '#ffd27a' : '#ffffff', 14, { glow: true, spd: 2.2, up: .6 });
     for (let k = 1; k <= 5; k++) {
       const c = u.c + dc * k, r = u.r + dr * k; if (c < 0 || c >= COLS || r < 0 || r >= ROWS) break;
       iceSpike(c + .5 + (RND() - .5) * .3, r + .5 + (RND() - .5) * .3, .85, .8, k * .06, z);
-      schedule(k * .05, () => burstAt(c + .5, r + .5, .5, z ? (k % 2 ? '#6fd22e' : '#8a4fc0') : k % 2 ? '#bdf1ff' : '#ffffff', 10, { glow: !z, spd: 2.2, up: 1.4 })); if (z) schedule(k * .06, () => charcoZ(c + .5, r + .5, .8, 1.6));
+      schedule(k * .05, () => burstAt(c + .5, r + .5, z ? .15 : .5, z ? (k % 2 ? '#a87a4a' : '#7d5a3a') : k % 2 ? '#bdf1ff' : '#ffffff', 10, { glow: !z, spd: 2.2, up: 1.4 }));
     }
     let tocados = 0;
     for (const v of enemiesOf(u)) {
       if (!v.alive || v.summon) continue; const q = cellOf(v), d = horiz ? (q.c - u.c) * sg : (q.r - u.r) * sg, off = horiz ? q.r - u.r : q.c - u.c;
       if (off !== 0 || d < 1 || d > 5) continue;
       if (++tocados === 3) dia(u, 'cryo');
-      schedule(d * .06, () => { if (!v.alive) return; damage(v, A * mult, u, 'big'); snowFreeze(v, L); burstAt(v.gx, v.gy, .5, z ? '#6fd22e' : '#dff6ff', 16, { glow: !z, spd: 2, up: 2 }); });
+      schedule(d * .06, () => { if (!v.alive) return; damage(v, A * mult, u, 'big'); snowFreeze(v, L, z); burstAt(v.gx, v.gy, .5, z ? '#ffb03a' : '#dff6ff', 16, { glow: true, spd: 2, up: 2 }); });
     }
   });
 }
