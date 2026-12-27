@@ -344,6 +344,10 @@ const SUMMONS = {
   motinR: { name: 'Rey destronado', cost: 0, role: 'Rival', color: '#4a9ad8', hp: 290, fixedHp: true, atk: 49, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   motinF: { name: 'Preso amotinado', cost: 0, role: 'Rival', color: '#7ae0d0', hp: 185, fixedHp: true, atk: 41, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   motinB: { name: 'Fantasma amotinado', info: 'Lanza fuego fatuo desde 3 casillas', cost: 0, role: 'Rival', color: '#ff4a5a', hp: 145, fixedHp: true, atk: 36, range: 3, as: 1.3, ms: 0.75, abil: 'none', proj: '#ff6a2a' },
+  // historia de Guardianes de Piedra: la banda de Don Ruleta (oleadas)
+  bandaL: { name: 'Ladrón de la banda', cost: 0, role: 'Rival', color: '#5a6ab8', hp: 185, fixedHp: true, atk: 41, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  bandaG: { name: 'Forzudo de la banda', cost: 0, role: 'Rival', color: '#d8485a', hp: 290, fixedHp: true, atk: 49, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  bandaT: { name: 'Tirador de la banda', info: 'Dispara desde 3 casillas', cost: 0, role: 'Rival', color: '#4a8a3a', hp: 145, fixedHp: true, atk: 36, range: 3, as: 1.3, ms: 0.75, abil: 'none', proj: '#f4e2b0' },
   cobrador: { name: 'El Cobrador', cost: 0, role: 'Rival', color: '#2f7a5a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   donRuleta: { name: 'Don Ruleta', cost: 0, role: 'Rival', color: '#d8283a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
     lanzabolas: { name: 'Lanzabolas de nieve', info: 'No se mueve. Su bola también hace la mitad de daño alrededor', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 170, fixedHp: true, atk: 80, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },

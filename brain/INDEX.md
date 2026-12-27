@@ -24,6 +24,7 @@
 - `proyectos/pagos.md` — Pase Plus de pago con Stripe: hecho y apagado; qué falta para abrirlo
 - `proyectos/historia_celestiales.md` — historia de Egis, Serafo y Nimbo contada por el usuario y cómo quedó (HECHA)
 - `proyectos/historia_condenados.md` — historia de Caros, Báltor y Cerbi (HECHA), retratos cortados, vida de la plaza (pareja, cumpleaños, fuente) y Syle Infectado
+- `proyectos/historia_guardianes.md` — historia de Crowan, Rogue y Pomona (HECHA) y los 4 estadios nuevos (guardianes, Fogón, robots, taller)
 - `proyectos/ideas_50.md` — 50 ideas nuevas dadas el 25-12, a la espera de que el usuario elija
 - `proyectos/ideas_150.md` — 150 ideas más (personajes, social con Guerra de territorios, colección)
 - `proyectos/plaza_y_guerra.md` — plaza (eventos, nieve, ánimo), clan, guerra, maestrías x2, biblioteca, circo y charlas
