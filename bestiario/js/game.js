@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261229a';
-import { DIA } from './diamante.js?v=20261229a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261229a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261229a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261229b';
+import { DIA } from './diamante.js?v=20261229b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261229b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261229b';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3727,8 +3727,8 @@ const PASS_LV = 100, PASS_STEP = 150, PASS_PRICE = 1000, PASS_XP = { win: 30, lo
 const passFree = L => L === 1 || L % 25 === 0 ? { key: 1 } : L === 98 ? { box: 'min:roja' } : L % 10 === 8 ? { box: (L - 8) / 10 % 2 === 0 ? 'rand' : 'min:azul' } : { c: 10 };
 // PASE PLUS (de pago; servidor: api/_pagos.js). Apagado para los jugadores hasta el lanzamiento: con PLUS_ON = false solo lo ven las cuentas de desarrollo
 const PLUS_ON = false, PLUS_PRECIO = '4,99 €', plusVis = () => PLUS_ON || isDevAcc();
-// llave en el 1, 50 y 75; marcos exclusivos en el 25 y el 100; en el 5, 15, 35… un cofre (alterna «mínimo azul» y «mínimo rojo»); el resto, 20 monedas
-const passPlus = L => L === 1 || L === 50 || L === 75 ? { key: 1 } : L === 25 ? { sf: 'p-temp' } : L === 100 ? { sf: 'p-elite' } : L % 10 === 5 ? { box: (L - 5) / 10 % 2 === 0 ? 'min:azul' : 'min:roja' } : { c: 20 };
+// cofre arcoíris en el 1 (personaje nuevo seguro); llave en el 10, 50 y 75; marcos exclusivos en el 25 y el 100; en el 5, 15, 35… un cofre (alterna «mínimo azul» y «mínimo rojo»); el resto, 20 monedas
+const passPlus = L => L === 1 ? { box: 'arcoiris' } : L === 10 || L === 50 || L === 75 ? { key: 1 } : L === 25 ? { sf: 'p-temp' } : L === 100 ? { sf: 'p-elite' } : L % 10 === 5 ? { box: (L - 5) / 10 % 2 === 0 ? 'min:azul' : 'min:roja' } : { c: 20 };
 const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).reduce((a, b) => a + b, 0), passBoxes = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).box ? 1 : 0).reduce((a, b) => a + b, 0);
 const passIni = (d = new Date()) => { const m = d.getMonth() - (d.getDate() < 18 ? 1 : 0); return new Date(d.getFullYear(), m - Math.abs(m % 2), 18); };   // día 18 de enero, marzo, mayo, julio, septiembre o noviembre
 const passFin = () => { const a = passIni(); return new Date(a.getFullYear(), a.getMonth() + 2, 18); }, passLeft = () => Math.max(1, Math.ceil((passFin() - new Date()) / 864e5));
@@ -3777,10 +3777,10 @@ function openPass() {
     const L = passLv(), old = el.querySelector('.pstrack'), sl = old ? old.scrollLeft : null;
     const st = n => P.f.includes(n) ? 'got' : n <= L ? 'can' : 'lock';
     const PV = plusVis(), nodeP = n => { const r = passPlus(n), s = P.e.includes(n) ? 'got' : P.plus && n <= L ? 'can' : 'lock';   // fila de abajo: premios del Pase Plus
-      return `<div class="psplus ${s}"><button class="psmed" data-p="${n}"${s === 'got' ? ' disabled' : ''} aria-label="Plus, nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button><span class="pscap o">${passCap(r)}</span></div>`; };
+      return `<div class="psplus ${s}"><button class="psmed" data-p="${n}"${s === 'got' ? ' disabled' : ''} aria-label="Plus, nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}${r.box === 'arcoiris' ? ' psarc' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button><span class="pscap o">${passCap(r)}</span></div>`; };
     const node = n => { const r = passFree(n), s = st(n), hito = n % 10 === 0 || r.key;
       return `<div class="psnode ${s}${hito ? ' hito' : ''}${n <= L ? ' on' : ''}" data-n="${n}">${n > 1 ? `<i class="psroad${n <= L ? ' on' : ''}"></i>` : ''}
-        <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button>
+        <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}${r.box === 'arcoiris' ? ' psarc' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button>
         <span class="pscap o">${passCap(r)}</span><b class="psn">${n}</b>${PV ? nodeP(n) : ''}</div>`; };
     const nCan = Array.from({ length: L }, (_, i) => i + 1).filter(n => !P.f.includes(n)).length, fin = passFree(PASS_LV), sFin = st(PASS_LV);
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button>
@@ -3845,7 +3845,8 @@ function plusBuy() {
   sfx.click(); if (!PROG.account) { sfx.no(); return lobbyWarn('Primero crea tu cuenta<small>Así tu compra queda guardada</small>'); }
   const n = f => Array.from({ length: PASS_LV }, (_, i) => passPlus(i + 1)).filter(f).length, el = document.createElement('div'); el.className = 'overlay labinfo plusbox';
   el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button>${PS_CROWN}<h2 class="o">Pase Plus</h2><p class="note">Más premios en los mismos 100 niveles, además de los gratis:</p>
-    <ul class="pluli"><li><b>${n(r => r.key)}</b> llaves</li><li><b>${n(r => r.box)}</b> cofres</li><li><b>${passSum(passPlus)}</b> monedas</li><li><b>${n(r => r.sf)}</b> marcos exclusivos</li></ul>
+    <div class="pluarc"><img src="assets/sobre.png" alt=""><div><b class="o">Cofre arcoíris</b><small>${TYPES.some(t => !owns(t)) ? 'Personaje nuevo garantizado, en el nivel 1' : 'Ya tienes todos los personajes: te dará 30 cartas y monedas'}</small></div></div>
+    <ul class="pluli"><li><b>${n(r => r.key)}</b> llaves</li><li><b>${n(r => r.box && r.box !== 'arcoiris')}</b> cofres más</li><li><b>${passSum(passPlus)}</b> monedas</li><li><b>${n(r => r.sf)}</b> marcos exclusivos</li></ul>
     <p class="note">Vale para este pase: quedan ${passLeft()} días. Al comprarlo cobras también los niveles que ya tienes.</p>
     <label class="pluok"><input type="checkbox"> <span>Quiero recibirlo ya y sé que, al activarse, pierdo el derecho a desistir de la compra. Si soy menor, tengo permiso de mis padres.</span></label>
     <button class="btn green plugo" disabled>Comprar por ${PLUS_PRECIO}</button></div>`;

@@ -1200,7 +1200,9 @@ body.watching #panel{display:none}
 .psnode .psplus.can .psmed{animation:psbob 1s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd84a)}
 .psbuy{align-self:center;display:flex;align-items:center;gap:10px;background:linear-gradient(#ff7ad0,#b32f9c);border-color:#ffcf4a}.psbuy b{font-weight:400}.psbuy small{font-size:15px;background:#ffcf4a;color:#3a1d00;border-radius:9px;padding:2px 9px;-webkit-text-stroke:0;text-shadow:none}
 .pspl{margin:0;text-align:center;color:#ffd84a;font-size:15px}
-.plusbox .pscrown{width:78px;margin:0 auto}.pluli{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pluli li{background:#21094a;border:2px solid #ffb21a;border-radius:12px;padding:8px;text-align:center;font-size:15px}.pluli b{color:#ffd84a;font-size:19px}
+.plusbox .pscrown{width:78px;margin:0 auto}.psnode .psplus .psico.psarc,.pluarc img{animation:psarc 3s linear infinite}@keyframes psarc{from{filter:hue-rotate(0) saturate(1.8) drop-shadow(0 0 5px #fff)}to{filter:hue-rotate(360deg) saturate(1.8) drop-shadow(0 0 5px #fff)}}
+.pluarc{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:3px solid transparent;background:linear-gradient(#2c0f5e,#2c0f5e) padding-box,linear-gradient(90deg,#ff4a6a,#ffb21a,#6adf4a,#3ab8ff,#b04aff) border-box;text-align:left}.pluarc img{width:58px;height:64px;object-fit:contain;flex:none}.pluarc b{display:block;font-size:20px;font-weight:400}.pluarc small{font-size:14px;line-height:1.3}
+.pluli{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pluli li{background:#21094a;border:2px solid #ffb21a;border-radius:12px;padding:8px;text-align:center;font-size:15px}.pluli b{color:#ffd84a;font-size:19px}
 .pluok{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.35;text-align:left}.pluok input{width:22px;height:22px;flex:none}.plugo:disabled{filter:grayscale(.8);opacity:.6}
 .psall{align-self:center;animation:pulse 1.3s ease-in-out infinite}
 .psfly{position:fixed;z-index:9999;pointer-events:none;filter:drop-shadow(0 0 12px #c8ff5a)}
