@@ -1543,5 +1543,14 @@
 "Desbloquea el súper Tiro de gracia (se carga con 4 disparos): 220 de daño al rival con menos vida; si cae, repite.": "Unlocks the Coup de grâce super (charges with 4 shots): 220 damage to the rival with the least health; if they fall, he repeats.",
 "La bala atraviesa a todos los rivales que haya en medio.": "The bullet goes through every rival in between.",
 "{0} (pegado: {1})": "{0} (adjacent: {1})",
-"{0} (2 disparos)": "{0} (2 shots)"
+"{0} (2 disparos)": "{0} (2 shots)",
+"Syle Infectado": "Infected Syle",
+"Preso fugado": "Escaped prisoner",
+"Corre muchísimo y no para de pegar": "Runs really fast and never stops hitting",
+"Rey destronado": "Dethroned king",
+"Preso amotinado": "Rioting prisoner",
+"Fantasma amotinado": "Rioting ghost",
+"Mi cumpleaños": "My birthday",
+"Ese día hay fiesta en la plaza": "There's a party in the plaza that day",
+"Poner": "Set"
 }

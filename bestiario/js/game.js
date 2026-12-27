@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230o';
-import { DIA } from './diamante.js?v=20261230o';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230o';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230o';
-import * as NRM from './normas.js?v=20261230o';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230o';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230p';
+import { DIA } from './diamante.js?v=20261230p';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230p';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230p';
+import * as NRM from './normas.js?v=20261230p';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230p';
 
 /* =========================================================
    DATOS
@@ -338,6 +338,12 @@ const SUMMONS = {
   turbaD: { name: 'Dama de la ciudad', info: 'Lanza estrellas desde 3 casillas', cost: 0, role: 'Rival', color: '#ffc83a', hp: 145, fixedHp: true, atk: 36, range: 3, as: 1.3, ms: 0.75, abil: 'none', proj: '#ffe08a' },
   turbaC: { name: 'Vecino de la ciudad', cost: 0, role: 'Rival', color: '#8a9a5a', hp: 185, fixedHp: true, atk: 41, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   turbaG: { name: 'Guardia de la ciudad', cost: 0, role: 'Rival', color: '#e8a02a', hp: 290, fixedHp: true, atk: 49, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  // historia de Los Condenados: los que se escapan (nivel 6) y los reyes destronados con todos los presos (10)
+  condeF: { name: 'Preso fugado', info: 'Corre muchísimo y no para de pegar', cost: 0, role: 'Rival', color: '#7ae0d0', hp: 230, fixedHp: true, atk: 48, range: 1, as: 0.75, ms: 0.5, abil: 'none' },
+  condeR: { name: 'Rey destronado', info: 'Lento, pero con mucha vida y mucha fuerza', cost: 0, role: 'Rival', color: '#4a9ad8', hp: 430, fixedHp: true, atk: 105, range: 1, as: 1.4, ms: 0.9, abil: 'none' },
+  motinR: { name: 'Rey destronado', cost: 0, role: 'Rival', color: '#4a9ad8', hp: 290, fixedHp: true, atk: 49, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  motinF: { name: 'Preso amotinado', cost: 0, role: 'Rival', color: '#7ae0d0', hp: 185, fixedHp: true, atk: 41, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  motinB: { name: 'Fantasma amotinado', info: 'Lanza fuego fatuo desde 3 casillas', cost: 0, role: 'Rival', color: '#ff4a5a', hp: 145, fixedHp: true, atk: 36, range: 3, as: 1.3, ms: 0.75, abil: 'none', proj: '#ff6a2a' },
   cobrador: { name: 'El Cobrador', cost: 0, role: 'Rival', color: '#2f7a5a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   donRuleta: { name: 'Don Ruleta', cost: 0, role: 'Rival', color: '#d8283a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
     lanzabolas: { name: 'Lanzabolas de nieve', info: 'No se mueve. Su bola también hace la mitad de daño alrededor', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 170, fixedHp: true, atk: 80, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },
@@ -821,7 +827,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   if (type === 'umbra' || type === 'sombraT') createOrb(1);
   { const k = unitSkin(u); if (k && (k.cristal || k.choco || k.guitarra || k.musica)) for (const n of k.cristal ? ['fx_cristal_morado'] : k.choco ? ['fx_choco_charco', 'fx_choco_gota'] : ['fx_nota']) createFx(n); if (k && k.choco) createProp('choco_onza', 1); if (k && k.guitarra) createProp('mauna_guitarra', 1); if (k && k.musica) createProp('kairo_altavoz', 1); }
   if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : type === 'duno' ? ['sk_duno_bola', 'cav_llama', 'cav_hoguera'] : type === 'sise' ? ['cav_serpiente', 'cav_pluma_blanca', 'cav_pluma_negra'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
-  if (esZombi(u)) for (const n of ['', '_oro', '_diamante']) createProp('zombi_brazo' + n, 1);
+  if (esZombi(u)) type === 'syle' ? ['peon', 'alfil', 'torre', 'caballo', 'corona', 'rey', 'charco'].forEach(n => createFx('fx_syzo_' + n)) : ['', '_oro', '_diamante'].forEach(n => createProp('zombi_brazo' + n, 1));
   if (type === 'rix') { createProp('rix_colmillo', 1); if (String(tex).includes('faraon')) { createProp('rix_piramide', 1); createProp('rix_ankh', 1); } }   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
   u.lbl = makeLabel(u); units.push(u); stats(u);
@@ -1021,7 +1027,7 @@ const LLAVES = {
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', frase: '¡Que no pare la música!', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', frase: '¡Al rescate!', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
   cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, frase: '¡Uga, uga!', emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
-  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi'] },   // temporada futura, solo desarrollo: faltan 3 de sus 4 skins. tools/blender/zombi_fx.py y tools/zombi_img.js
+  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi', 'syle:zombi'] },   // temporada futura, solo desarrollo: faltan 2 de sus 4 skins. tools/blender/zombi_fx.py y tools/zombi_img.js
 };
 for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
 // TEMPORADAS de 2 meses: su llave solo sale mientras dura; al acabar desaparece 6 meses y después vuelve a salir como las demás.
@@ -1040,6 +1046,7 @@ const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de es
 const SKINS = {
   // modo zombi (solo desarrollo): zombi: true → malabares con brazos arrancados (tools/blender/clomny_zombi_*.py)
   clomny: [{ id: 'zombi', name: 'Clomny Zombi', tex: 'glb:sk_clomny_zombi', zombi: true, fxc: '#7fd13b', pose: 'assets/skins/clomny_zombi_pose.webp', dulce: true }],
+  syle: [{ id: 'zombi', name: 'Syle Infectado', tex: 'glb:sk_syle_zombi', zombi: true, fxc: '#7fd13b', pose: 'assets/skins/syle_zombi_pose.webp', dulce: true }],
   // modo cavernícola (solo desarrollo): cueva: true → proyectiles de piedra, hielo y carne (cavProp)
   tanko: [{ id: 'cueva', name: 'Mory Cavernícola', tex: 'glb:sk_mory_cueva', cueva: true, fxc: '#c9a184', pose: 'assets/skins/mory_cueva_pose.webp', dulce: true }],
   willson: [{ id: 'neolitico', name: 'Willson, mayordomo del Neolítico', tex: 'glb:sk_willson_neolitico', cueva: true, fxc: '#c9a184', pose: 'assets/skins/willson_neolitico_pose.webp', dulce: true }],
@@ -2562,6 +2569,7 @@ function renderSettings() {
   lb.onclick = () => { SET.lang = window.LANG === 'en' ? 'es' : 'en'; saveSet(); sfx.click(); location.reload(); };
   const lw = $('#lowSw'); lw.classList.toggle('on', !!SET.low); lw.setAttribute('aria-checked', !!SET.low);
   lw.onclick = () => { SET.low = !SET.low; saveSet(); sfx.click(); location.reload(); };
+  { const c = PROG.cumple, V = () => window.__cumple; $('#cumTx').textContent = c && V() ? V().fechaTxt(c) : window.LANG === 'en' ? 'There is a party in the plaza that day' : 'Ese día hay fiesta en la plaza'; $('#cumBtn').textContent = window.LANG === 'en' ? c ? 'Change' : 'Set' : c ? 'Cambiar' : 'Poner'; $('#cumBtn').onclick = () => { sfx.click(); if (V()) V().pideCumple({ actual: PROG.cumple, si: x => { PROG.cumple = x; saveProg(); sfx.merge(); renderSettings(); } }); }; }
   const av = $('#avSw'); av.classList.toggle('on', avisosOn()); av.setAttribute('aria-checked', avisosOn()); av.onclick = () => { SET.avisos = !avisosOn(); saveSet(); sfx.click(); renderSettings(); navAvisos(); };
   $('#bugBtn').onclick = openBugReport;
   const ds = $('#dmgSw'); ds.classList.toggle('on', SET.dmgNums !== false); ds.setAttribute('aria-checked', SET.dmgNums !== false);
@@ -8276,56 +8284,60 @@ function carlRoll(u, L, A) {
     });
   });
 }
+// Syle infectado: mismas jugadas con fichas podridas que chorrean baba (fx_syzo_*, tools/blender/syle_zombi_fx.py); solo dibujo
+const charcoZ = (x, y, s = .9, d = 1.5) => fxDecal('fx_syzo_charco', x, y, s, d, { hold: .55, y: .03 });
 /* SYLE (maestro de ajedrez, «Los juegos»). Básico «Jugada»: peón, alfil, torre y caballo por turnos. Súper «Jaque mate»: corona al rival con más vida y a los 2 s le cae un rey gigante.
    Pasiva «Enroque» (★2): una vez por ronda, bajo el 30 % de vida, cambia de sitio con el aliado con más vida y gana un escudo. */
 function sylePiece(n, a, b, dur, o = {}) {   // ficha que va de a a b [x, y]; hop = altura del salto; al llegar se queda un momento y desaparece
-  const ry = Math.atan2(b[0] - a[0], a[1] - b[1]) + Math.PI, sz = o.size || .5, h0 = o.h0 || 0, stay = o.stay ?? .22; let tr = 0;
-  fx3('fx_syle_' + n, { solid: true, dur: dur + stay, tick(p, m, k, dt) {
+  const Z = o.z, ry = Math.atan2(b[0] - a[0], a[1] - b[1]) + Math.PI, sz = o.size || .5, h0 = o.h0 || 0, stay = o.stay ?? .22; let tr = 0, ch = !Z;
+  fx3((Z ? 'fx_syzo_' : 'fx_syle_') + n, { solid: true, dur: dur + stay, tick(p, m, k, dt) {
     const q = Math.min(1, p.t / dur), e = o.slide ? 1 - Math.pow(1 - q, 2) : q, x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e, out = clamp((dur + stay - p.t) / .14, 0, 1), land = q >= 1 ? Math.max(0, 1 - (p.t - dur) / .12) : 0;
+    if (q >= 1 && !ch) { ch = true; charcoZ(b[0], b[1], o.slide ? .6 : .85); }
     m.position.copy(W3(x, y, .02 + h0 * (1 - q) + Math.sin(q * Math.PI) * (o.hop || 0))); m.rotation.set(o.slide ? 0 : (1 - q) * -.5, ry, 0); const g = Math.min(1, .5 + p.t * 5); m.scale.set(sz * g * (1 + land * .22), sz * g * (1 - land * .22), sz * g * (1 + land * .22)); m.material.opacity = out;
-    if (q < 1) for (tr += dt; tr > .03; tr -= .03) burstAt(x, y, .12 + h0 * (1 - q) + Math.sin(q * Math.PI) * (o.hop || 0), '#9fd8ff', 1, { glow: true, spd: .15, up: .2, life: .3, size: .06, g: 0 });
+    if (q < 1) for (tr += dt; tr > .03; tr -= .03) burstAt(x, y, .12 + h0 * (1 - q) + Math.sin(q * Math.PI) * (o.hop || 0), Z ? '#7fe03a' : '#9fd8ff', 1, Z ? { spd: .3, up: .1, life: .45, size: .075, g: 3 } : { glow: true, spd: .15, up: .2, life: .3, size: .06, g: 0 });
   } });
 }
-function syleHit(u, v, k) { if (!v.alive) return; damage(v, basicDmg(u) * k, u); burstAt(v.gx, v.gy, .45, '#bfe4ff', 9, { glow: true, spd: 1.6, up: .9 }); }
+function syleHit(u, v, k) { if (!v.alive) return; damage(v, basicDmg(u) * k, u); const z = esZombi(u); burstAt(v.gx, v.gy, .45, z ? '#6fd22e' : '#bfe4ff', 9, z ? { spd: 1.6, up: 1.4, size: .08 } : { glow: true, spd: 1.6, up: .9 }); }
 function syleMove(u, t) {
-  const n = (u.sylN || 0) % 4; u.sylN = n + 1; const name = ['peon', 'alfil', 'torre', 'caballo'][n], fly = .2 + manh(u, t) * .045;
+  const n = (u.sylN || 0) % 4, z = esZombi(u); u.sylN = n + 1; const name = ['peon', 'alfil', 'torre', 'caballo'][n], fly = .2 + manh(u, t) * .045;
   schedule(.2, () => {
     if (!u.alive || !t.alive) return; const s = cellOf(u), q = cellOf(t), A0 = [s.c + .5, s.r + .5], T0 = [q.c + .5, q.r + .5];
     const foes = () => enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), inB = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS;
     if (name === 'torre') {   // se desliza en línea recta y arrolla a todos
       const dc = Math.sign(q.c - s.c), dr = dc ? 0 : Math.sign(q.r - s.r) || fwd(u); let m = 0; while (m < 5 && inB(s.c + dc * (m + 1), s.r + dr * (m + 1))) m++;
-      sylePiece('torre', A0, [A0[0] + dc * m, A0[1] + dr * m], .08 * m + .1, { slide: true, size: .62 }); sfx.whoosh && sfx.whoosh();
+      sylePiece('torre', A0, [A0[0] + dc * m, A0[1] + dr * m], .08 * m + .1, { slide: true, size: .62, z }); sfx.whoosh && sfx.whoosh();
       for (let i = 1; i <= m; i++) schedule(.05 + i * .06, () => { for (const v of foes()) { const p = cellOf(v); if (p.c === s.c + dc * i && p.r === s.r + dr * i) { syleHit(u, v, .9); sfx.hit(); shake = Math.max(shake, 2); } } });
       schedule(.1, () => charge(u)); return;
     }
-    sylePiece(name, A0, T0, fly, { hop: name === 'caballo' ? .9 : .45, h0: .5, size: .55 });
+    sylePiece(name, A0, T0, fly, { hop: name === 'caballo' ? .9 : .45, h0: .5, size: .55, z });
     schedule(fly, () => {
-      if (!u.alive) return; const c = t.alive ? cellOf(t) : q, C = [c.c + .5, c.r + .5]; sfx.hit(); shake = Math.max(shake, 2); vfx({ kind: 'flash', gx: C[0], gy: C[1], r: .8, color: '150,205,255', dur: .3 });
+      if (!u.alive) return; const c = t.alive ? cellOf(t) : q, C = [c.c + .5, c.r + .5]; sfx.hit(); shake = Math.max(shake, 2); vfx({ kind: 'flash', gx: C[0], gy: C[1], r: .8, color: z ? '127,224,58' : '150,205,255', dur: .3 });
       if (t.alive) syleHit(u, t, name === 'alfil' ? .8 : 1); charge(u);
       if (name === 'alfil') for (const [x, y] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {   // sale por las cuatro diagonales
         let m = 0; while (m < 2 && inB(c.c + x * (m + 1), c.r + y * (m + 1))) m++; if (!m) continue;
-        sylePiece('alfil', C, [C[0] + x * m, C[1] + y * m], .1 * m + .06, { slide: true, size: .42, stay: .12 });
+        sylePiece('alfil', C, [C[0] + x * m, C[1] + y * m], .1 * m + .06, { slide: true, size: .42, stay: .12, z });
         for (let i = 1; i <= m; i++) schedule(i * .09, () => { for (const v of foes()) { const p = cellOf(v); if (v !== t && p.c === c.c + x * i && p.r === c.r + y * i) syleHit(u, v, .8); } });
       }
       if (name === 'caballo') {   // salta en L a otro rival; si no hay ninguno en L, se queda ahí
         const v = foes().filter(v => { if (v === t) return false; const p = cellOf(v), a = Math.abs(p.c - c.c), b = Math.abs(p.r - c.r); return a + b === 3 && a && b; }).sort((a, b) => a.hp - b.hp)[0]; if (!v) return;
-        const p = cellOf(v); sylePiece('caballo', C, [p.c + .5, p.r + .5], .32, { hop: 1, size: .55 }); schedule(.32, () => { syleHit(u, v, 1); sfx.hit(); });
+        const p = cellOf(v); sylePiece('caballo', C, [p.c + .5, p.r + .5], .32, { hop: 1, size: .55, z }); schedule(.32, () => { syleHit(u, v, 1); sfx.hit(); });
       }
     });
   });
 }
 function syleMate(u, L, A) {
   const foes = () => enemiesOf(u).filter(v => v.alive && !v.summon && !(v.diveT > 0 || v.moltT > 0)), top = () => foes().sort((a, b) => b.hp - a.hp || manh(u, a) - manh(u, b))[0];
-  let v = null;
+  const zo = esZombi(u), or = zo ? '#a8ff3a' : '#ffd86b'; let v = null;
   schedule(.35, () => {
-    v = top(); if (!v) return; floatText(v, '¡Jaque!', 'sup'); burstAt(v.gx, v.gy, 1.2, '#ffd86b', 14, { glow: true, spd: 1.2, up: 1 });
-    fx3('fx_syle_corona', { solid: true, dur: 2, tick(p, m, k) { if (!v.alive && p.t < 1.6) { const w = top(); if (w) v = w; } const g = Math.min(1, p.t / .2), s = .62 * g * (1 + .1 * Math.sin(p.t * 9)); m.position.copy(W3(v.gx, v.gy, 1.55 + .06 * Math.sin(p.t * 5) + (1 - g) * .8)); m.rotation.set(0, p.t * 2.4, 0); m.scale.setScalar(s); m.material.opacity = k > .93 ? (1 - k) / .07 : 1; } });
+    v = top(); if (!v) return; floatText(v, '¡Jaque!', 'sup'); burstAt(v.gx, v.gy, 1.2, or, 14, { glow: true, spd: 1.2, up: 1 });
+    fx3(zo ? 'fx_syzo_corona' : 'fx_syle_corona', { solid: true, dur: 2, tick(p, m, k) { if (!v.alive && p.t < 1.6) { const w = top(); if (w) v = w; } const g = Math.min(1, p.t / .2), s = .62 * g * (1 + .1 * Math.sin(p.t * 9)); m.position.copy(W3(v.gx, v.gy, 1.55 + .06 * Math.sin(p.t * 5) + (1 - g) * .8)); m.rotation.set(0, p.t * 2.4, 0); m.scale.setScalar(s); m.material.opacity = k > .93 ? (1 - k) / .07 : 1; } });
     schedule(1.72, () => {
       const z = v.alive ? v : top(); if (!z) return; v = z; const q = cellOf(v), x = q.c + .5, y = q.r + .5, on = w => { const p = cellOf(w); return Math.max(Math.abs(p.c - q.c), Math.abs(p.r - q.r)); };
-      fx3('fx_syle_rey', { solid: true, dur: 1.35, tick(p, m, k) { const f = Math.min(1, p.t / .28), h = Math.max(0, p.t - .28), sq = h < .18 ? Math.sin(h / .18 * Math.PI) * .16 : 0, out = clamp((1.35 - p.t) / .3, 0, 1); m.position.copy(W3(x, y, 4.2 * (1 - f * f))); m.rotation.set(0, .4, 0); m.scale.set(1.75 * (1 + sq), 2 * (1 - sq), 1.75 * (1 + sq)); m.material.opacity = out; } });
+      fx3(zo ? 'fx_syzo_rey' : 'fx_syle_rey', { solid: true, dur: 1.35, tick(p, m, k) { const f = Math.min(1, p.t / .28), h = Math.max(0, p.t - .28), sq = h < .18 ? Math.sin(h / .18 * Math.PI) * .16 : 0, out = clamp((1.35 - p.t) / .3, 0, 1); m.position.copy(W3(x, y, 4.2 * (1 - f * f))); m.rotation.set(0, .4, 0); m.scale.set(1.75 * (1 + sq), 2 * (1 - sq), 1.75 * (1 + sq)); m.material.opacity = out; } });
       schedule(.28, () => {
-        sfx.boom(); shake = Math.max(shake, 9); vfx({ kind: 'flash', gx: x, gy: y, r: 1.9, color: '255,216,107', dur: .5 });
-        for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; burstAt(x + Math.cos(a) * .6, y + Math.sin(a) * .6, .15, i % 2 ? '#ffd86b' : '#9fc4ff', 4, { glow: true, spd: 2.4, up: 1.1 }); }
+        sfx.boom(); shake = Math.max(shake, 9); vfx({ kind: 'flash', gx: x, gy: y, r: 1.9, color: zo ? '140,240,60' : '255,216,107', dur: .5 });
+        if (zo) { charcoZ(x, y, 1.9, 2.2); burstAt(x, y, .4, '#5fc22a', 18, { spd: 2.2, up: 3, size: .11 }); }
+        for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; burstAt(x + Math.cos(a) * .6, y + Math.sin(a) * .6, .15, i % 2 ? or : zo ? '#3f9a2a' : '#9fc4ff', 4, { glow: true, spd: 2.4, up: 1.1 }); }
         for (const w of foes()) { const d = on(w); if (d > 1) continue;
           if (d === 0) { damage(w, A * (L >= 3 ? 5 : 4), u, 'big', true); if (!w.alive && u.alive && u.type === 'syle') { u.energy = Math.min(100, u.energy + 50); floatText(u, '¡Jaque mate!', 'sup'); } }
           else { if (L >= 3) damage(w, A * 1.5, u, 'big', true); if (w.alive) { w.stun = Math.max(w.stun || 0, L >= 3 ? 1.5 : 1); w.stunKind = 'daze'; w.move = null; floatText(w, '¡Aturdido!', 'sup'); } } }
@@ -8334,10 +8346,10 @@ function syleMate(u, L, A) {
   });
 }
 function syleCastle(u) {
-  u.enroc = 1; const n = Math.round(u.maxHp * .25), a = cellOf(u); u.shield += n; floatText(u, '¡Enroque! +' + n, 'sup'); sfx.super(); burstAt(u.gx, u.gy, .6, '#c9b6ff', 18, { glow: true, spd: 1.6, up: 2 });
+  u.enroc = 1; const n = Math.round(u.maxHp * .25), a = cellOf(u); u.shield += n; floatText(u, '¡Enroque! +' + n, 'sup'); sfx.super(); const z = esZombi(u); burstAt(u.gx, u.gy, .6, z ? '#8fe03a' : '#c9b6ff', 18, { glow: true, spd: 1.6, up: 2 });
   const m = units.filter(v => v !== u && v.alive && v.team === u.team && !v.summon && !v.ingr && !v.throned && !v.bearers && !(v.diveT > 0 || v.moltT > 0 || v.potT > 0 || v.dashT > 0)).sort((x, y) => y.hp - x.hp || manh(u, x) - manh(u, y))[0]; if (!m) return;
   const b = cellOf(m); for (const [v, f, q] of [[u, a, b], [m, b, a]]) { v.lock = null; v.prevStep = null; setOcc(v, q.c, q.r); v.move = { fc: f.c, fr: f.r, c: q.c, r: q.r, t: 0, dur: .32 }; }
-  sylePiece('torre', [a.c + .5, a.r + .5], [b.c + .5, b.r + .5], .32, { slide: true, size: .5 }); burstAt(m.gx, m.gy, .6, '#9fc4ff', 14, { glow: true, spd: 1.4, up: 1.8 });
+  sylePiece('torre', [a.c + .5, a.r + .5], [b.c + .5, b.r + .5], .32, { slide: true, size: .5, z }); burstAt(m.gx, m.gy, .6, z ? '#8fe03a' : '#9fc4ff', 14, { glow: true, spd: 1.4, up: 1.8 });
 }
 /* GLACIUS (rey pingüino, padre de Mory). Básico = obús al rival más lejano a tiro (la mitad a las casillas de al lado).
    Súper = iceberg en la zona 2×2 con más rivales (★3: congela 1 s y suelo helado 3 s). Pasiva «Golpe de gracia»: +30 % a ralentizados o congelados. */
@@ -9564,7 +9576,7 @@ load(BOARD.src).then(i => {
 
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
-window.__arena = () => IMG.arenaKey; window.__sapi = { suelta3D, premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
+window.__arena = () => IMG.arenaKey; window.__sapi = { suelta3D, get TUT() { return TUT; }, premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
 window.__game = { openDecks, openCustomize, premioEst: k => showReward({ kind: 'est', k }, 'dorada'), ponArena, mixEst, openCal, calPremio, calGet, tempFase, estMios, estOk, miEst, IMG, ESTADIOS, helloMsg, netMsg, puzTry, jefeTry, oleadasTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================

@@ -25,11 +25,11 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 </script>
 <!-- three.js y la letra van en nuestra web: si otra web no respondía, el juego se quedaba en blanco -->
 <script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js","three/addons/":"./js/lib/addons/"}}</script>
-<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261230o"><\/script>')}catch(e){}</script>
-<script src="js/i18n.js?v=20261230o"></script>
+<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261230p"><\/script>')}catch(e){}</script>
+<script src="js/i18n.js?v=20261230p"></script>
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261230o">
+<link rel="stylesheet" href="css/style.css?v=20261230p">
 </head>
 <body>
 <div id="loading">
@@ -250,6 +250,7 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
       <div class="setrow"><div class="stxt"><b>Gráficos bajos</b><small>Sin sombras y menos resolución, para móviles que van justos (recarga el juego)</small></div><button class="switch" id="lowSw" role="switch"><i></i></button></div>
       <div class="setrow"><div class="stxt"><b>Reportar un bug</b><small>Envía lo que ha pasado junto con tu última partida</small></div><button class="btn blue sbtn" id="bugBtn">Reportar</button></div>
       <div class="setrow"><div class="stxt"><b>Círculos de aviso</b><small>El rojo avisa de solicitudes de amistad y del clan; el verde, de que hay algo gratis en la tienda</small></div><button class="switch" id="avSw" role="switch"><i></i></button></div>
+      <div class="setrow"><div class="stxt"><b>Mi cumpleaños</b><small id="cumTx">Ese día hay fiesta en la plaza</small></div><button class="btn blue sbtn" id="cumBtn">Poner</button></div>
       <div class="setrow"><div class="stxt"><b>Números de daño</b><small>Muestra el daño que hace cada golpe en la batalla</small></div><button class="switch" id="dmgSw" role="switch"><i></i></button></div>
     </div>
     <details class="setbox diagbox"><summary class="o">Diagnóstico</summary><pre class="diag" id="diag"></pre><button class="btn blue" id="diagTest" style="margin:4px 0 8px">Hacer prueba</button><canvas id="diagCv" width="160" height="160" style="display:none;width:160px;height:160px;border:2px solid #000;border-radius:10px;background:#fff"></canvas><pre class="diag" id="diag2"></pre></details>
@@ -343,16 +344,17 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261230o"></script>
-<script type="module" src="js/plaza.js?v=20261230o"></script>
-<script type="module" src="js/guerra.js?v=20261230o"></script>
-<script defer src="js/historia_prof.js?v=20261230o"></script>
-<script defer src="js/historia_nieves.js?v=20261230o"></script>
-<script defer src="js/historia_casino.js?v=20261230o"></script>
-<script defer src="js/historia_fogon.js?v=20261230o"></script>
-<script defer src="js/historia_descanso.js?v=20261230o"></script>
-<script defer src="js/historia_circo.js?v=20261230o"></script>
-<script defer src="js/historia_celestiales.js?v=20261230o"></script>
-<script defer src="js/historia.js?v=20261230o"></script>
+<script type="module" src="js/game.js?v=20261230p"></script>
+<script type="module" src="js/plaza.js?v=20261230p"></script>
+<script type="module" src="js/guerra.js?v=20261230p"></script>
+<script defer src="js/historia_prof.js?v=20261230p"></script>
+<script defer src="js/historia_nieves.js?v=20261230p"></script>
+<script defer src="js/historia_casino.js?v=20261230p"></script>
+<script defer src="js/historia_fogon.js?v=20261230p"></script>
+<script defer src="js/historia_descanso.js?v=20261230p"></script>
+<script defer src="js/historia_circo.js?v=20261230p"></script>
+<script defer src="js/historia_celestiales.js?v=20261230p"></script>
+<script defer src="js/historia_condenados.js?v=20261230p"></script>
+<script defer src="js/historia.js?v=20261230p"></script>
 </body>
 </html>

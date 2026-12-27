@@ -1732,3 +1732,13 @@ canvas.rw-rays{background:none;-webkit-mask:none;mask:none}   /* los rayos del p
 .nrkeys{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.nrkeys button{width:23%;background:rgba(22,20,46,.45);border:0;border-radius:12px;cursor:pointer;padding:4px}.nrkeys img{width:100%;display:block}
 .nrodds h3,.nrmod h3{margin:6px 0 0;font-weight:400}.nrden{background:rgba(22,20,46,.55);border-radius:14px;padding:10px;margin-top:8px;color:#fff}.nrden small{display:block;font:600 12px system-ui;color:#d8ceff}.nrden b+small{display:inline}.nrden p{margin:6px 0;font:600 14px system-ui;overflow-wrap:anywhere}.nrden div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.nrden .btn{font-size:13px;padding:7px 9px}
 .endden{margin-top:14px;background:none;border:0;color:#ffd0d0;text-decoration:underline;font:600 14px system-ui;cursor:pointer;padding:6px}
+
+/* ---------- plaza: beso, cumpleaños ---------- */
+.plzmua{position:absolute;left:0;top:0;z-index:9998;font:400 17px 'Lilita One',system-ui;font-style:normal;color:#ff4a7d;-webkit-text-stroke:3.5px #fff;paint-order:stroke fill;animation:plzmua 1.5s ease-out forwards;pointer-events:none}
+@keyframes plzmua{0%{opacity:0;margin-top:14px}18%{opacity:1;margin-top:0}70%{opacity:1}100%{opacity:0;margin-top:-22px}}
+.plzcum{position:absolute;left:50%;z-index:9997;transform:translateX(-50%);text-align:center;pointer-events:none;font-family:'Lilita One',system-ui;color:#fff}
+.plzcum.pis{bottom:128px;background:#1c1740e6;border:2.5px solid #ffc93d;border-radius:99px;padding:8px 18px;font-size:17px;white-space:nowrap;animation:plzpis 1s ease-in-out infinite alternate}
+@keyframes plzpis{to{transform:translateX(-50%) scale(1.06)}}
+.plzcum.gran{top:16%;width:94%;animation:plzgran .55s cubic-bezier(.2,1.6,.4,1) both}.plzcum.gran b,.plzcum.gran span{display:block;font-weight:400;-webkit-text-stroke:7px #1c1740;paint-order:stroke fill;line-height:1.1}.plzcum.gran b{font-size:min(38px,9.6vw);color:#ffd23a}.plzcum.gran span{font-size:min(46px,12vw);color:#fff}
+@keyframes plzgran{from{transform:translateX(-50%) scale(.3);opacity:0}}
+.cumbox .cumca{width:92px;height:92px;margin:0 auto -4px}.cumbox .cumca>*{width:92px!important;height:92px!important}.cumse{display:flex;gap:10px}.cumse select{flex:1;min-width:0;font:400 21px 'Lilita One',system-ui;text-align:center;text-align-last:center;border:3px solid var(--ink);border-radius:14px;padding:9px 6px;background:#fff;color:var(--ink)}.cumse .cd{flex:.55}.cumbox small{opacity:.75;font-size:12.5px;line-height:1.3}

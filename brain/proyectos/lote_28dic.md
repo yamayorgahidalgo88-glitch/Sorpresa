@@ -17,7 +17,7 @@
 - Los 4 tableros de siempre son de todos; los de trío se ganan al acabar su historia (nivel 10); los de colección, 5 % en su llave (de las monedas). `PROG.est` = elegido, `PROG.ests` = ganados en el laboratorio
 - Calendario: `openCal`/`calPremio`; casillas EN ORDEN (una por día que entras). Monedas 10→30, sobres el 7/14/21, llave el 28, marco el último día (si ya lo tiene, otra llave)
 - Temporadas: tabla `TEMPORADAS` y `TEMP_ON = false` (sustituye a MODO_DULCE). Para encenderlas: `TEMP_ON = true` (cada una empieza y acaba sola por fecha)
-- Zombi: `LLAVES.zombi` solo cuentas de desarrollo; tiene `clomny:zombi`; estadio puesto (`est_zombi`, 27-12); faltan 3 skins. Arte: `tools/zombi_img.js`+`.py`, `tools/blender/zombi_fx.py`
+- Zombi: `LLAVES.zombi` solo cuentas de desarrollo; tiene `clomny:zombi` y `syle:zombi`; estadio puesto (`est_zombi`, 27-12); faltan 2 skins. Arte: `tools/zombi_img.js`+`.py`, `tools/blender/zombi_fx.py`
 - Fotos de trío: `tools/fotos_trio.py` (busca el tamaño mayor sin que se tapen)
 
 ## 20261228b

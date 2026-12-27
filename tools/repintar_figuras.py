@@ -28,6 +28,7 @@ RET.update({
  'galan': [(lambda P, C, N: (P[:, 0] > .36) & ((P[:, 2] > .08) & (P[:, 2] < .29) | (P[:, 2] > .4) & (P[:, 2] < .6)) & (C.max(1) < .62), BLANCO)],
  'astronauta': [(lambda P, C, N: (P[:, 2] > .93) & (C[:, 0] > C[:, 2] + .04), BLANCO)],
  'minero': [(lambda P, C, N: (P[:, 2] > .9) & (N[:, 2] > .25) & (C.max(1) - C.min(1) < .33) & (np.abs(P[:, 0] - .3) > .0) & (P[:, 1] > .12), (.93, .58, .16))],
+ 'maestro': [(lambda P, C, N: (P[:, 0] < .055) & (P[:, 2] > .348) & (P[:, 2] < .46), (.70, .05, .14)), (lambda P, C, N: (P[:, 0] < .055) & (P[:, 2] > .305) & (P[:, 2] <= .348), (.93, .60, .20))],
  'voley': [(lambda P, C, N: (P[:, 0] > P[:, 0].max() - .1) & (P[:, 2] < .62) & ((C[:, 0] < .75) | rojo(C)) & (C[:, 0] > C[:, 2] + .02), PIEL)],
  'fantasma': [ESPEJO(.4235, .46, .72, .58, .80)], 'reyfantasma': [ESPEJO(.306, .32, .47, .55, .70), (lambda P, C, N: (P[:, 2] > .38) & (P[:, 2] < .56) & (C.max(1) < .5) & (P[:, 1] < np.median(P[:, 1])) & ((P[:, 0] < .2) | (P[:, 0] > .4)), (.93, .68, .25)), (lambda P, C, N: (P[:, 2] < .14) & ((C.max(1) < .8) | (C[:, 2] < C[:, 0] + .08)), (.62, .85, .97))],   # el ojo derecho estaba a medio pintar: copia del izquierdo
 })

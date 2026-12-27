@@ -22,7 +22,7 @@ export function mas(X) {
   const obj = new THREE.Object3D(), NADA = new THREE.Matrix4().makeScale(0, 0, 0), copias = (g, m, n, orden) => { const q = new THREE.InstancedMesh(g, m, n); q.frustumCulled = false; if (orden != null) q.renderOrder = orden; for (let i = 0; i < n; i++) q.setMatrixAt(i, NADA); sc.add(q); mats.push(g, m, q); return q; };
   const pon = (q, i, x, y, z, s, rx = 0, ry = 0, rz = 0, sy = s, sz = s) => { if (s <= 0) { q.setMatrixAt(i, NADA); return; } obj.position.set(x, y, z); obj.rotation.set(rx, ry, rz); obj.scale.set(s, sy, sz); obj.updateMatrix(); q.setMatrixAt(i, obj.matrix); };
   const visto = P => P && P.listo && P.est !== 'mano' && P.est !== 'cae';
-  if (!plaza) return { V2: { DEF: {} }, paso() { }, dt() { }, idea: () => false, fiesta: () => false, migas() { }, toca: () => false, fin() { }, puede: () => ({}), comenta() { }, clima: () => '', get act() { return null; } };
+  if (!plaza) return { VD: { libera: () => false, par: () => null }, V2: { DEF: {} }, paso() { }, dt() { }, idea: () => false, fiesta: () => false, migas() { }, toca: () => false, fin() { }, puede: () => ({}), comenta() { }, clima: () => '', get act() { return null; } };
 
   /* ===== 1 · noche y lluvia ===== */
   const velo = document.createElement('div'); velo.className = 'plzvelo'; X.caja.insertBefore(velo, X.lienzo); const nv = [1, 2].map(i => { const e = document.createElement('div'); e.className = 'plznieve'; X.caja.insertBefore(e, velo); return e; });
@@ -139,18 +139,20 @@ export function mas(X) {
   const comenta = P => { const h = ganada(); if (!h || !X.prog().name) return false; mira(P, 0, 1); return X.dice(P, frase('victoria').replace('{s}', h.score.join('-')).replace('{r}', (h.opp || {}).name || 'Rival')); };
 
   const V2 = X.EV.eventos(X, { pon, copias, junta, M4, porRuta, a_, suelto, cercano });
+  const VD = X.VI.vida(X, { pon, copias, junta, M4, porRuta, a_, suelto, cercano });   // novios, sentarse y cumpleaños
   const trio = k => { const A = V2.empieza(k); if (!A) return false; if (A.def.nieve) { if (CU < .5) dice(A.C[2], frase('nvTrae')); if (CU < .9 || NV < .5) locT = 75; } O.act = A; return true; };
   const HAZ = { conga, escondite, circo, trio: k => trio(k), posa: () => { BAN = null; posa(); return true; }, espanta, echa: () => { echa(470, 876, 420, 1000); return true; }, victoria: L => comenta(L[0]) };
   return {
+    VD, fiesta() { const A = VD.fiesta(); if (A) { O.act = A; VD.hecha(); } return !!A; },
     get act() { return O.act; }, get animo() { return O.animo; }, V2, haz: (k, L) => (V2.DEF[k] ? trio(k) : HAZ[k](L || E.P.filter(ocioso))), cielo: (n, l, nv, cu) => { NOf = n; LLf = l; NVf = nv ?? 0; CUf = cu ?? nv ?? 0; O.pri2 = 0; revisa = 0; }, circoYa: () => CIRCO.every(t => E.P.some(P => P.t === t)),
     paso(P, dt) { if (P.est === '_ir') { const m = P.meta; if (anda(P, m.x, m.y, m.v, dt)) m.fin(); } P.salto = Math.max(0, P.salto - dt); P.an += Math.atan2(Math.sin(P.dir - P.an), Math.cos(P.dir - P.an)) * Math.min(1, dt * 8); },
-    dt(dt) { cielo(dt); palomas(dt); nada(dt); if (!O.visto && E.P.length && E.P.every(P => P.listo) && window.__sueltas) { O.visto = 1; const u = V2.ult(); if (u && E.P.length > 1) O.animo = V2.animo(u); } if (O.animo && V2.animoDt(O.animo, dt)) O.animo = null; V2.cae(dt); for (const P of E.P) if (P.meneo && !(O.act && O.act.G && O.act.G.includes(P))) P.meneo = 0; const A = O.act; if (A) { A.t += dt; if ({ conga: congaDt, escondite: esconditeDt, circo: circoDt, trio: V2.sigue }[A.k](A, dt)) { for (const P of E.P) P.meneo = 0; O.act = null; } } },
+    dt(dt) { cielo(dt); palomas(dt); nada(dt); if (!O.visto && E.P.length && E.P.every(P => P.listo) && window.__sueltas) { O.visto = 1; const u = V2.ult(); if (VD.deberia()) O.fies = 2.5; else if (u && E.P.length > 1) O.animo = V2.animo(u); } if (O.fies > 0 && !O.act && !X.hablando() && (O.fies -= dt) <= 0) { VD.libera(); if (!this.fiesta()) O.fies = 1; } VD.dt(dt, O.act || O.animo); if (O.animo && V2.animoDt(O.animo, dt)) O.animo = null; V2.cae(dt); for (const P of E.P) if (P.meneo && !(O.act && O.act.G && O.act.G.includes(P))) P.meneo = 0; const A = O.act; if (A) { A.t += dt; if ({ conga: congaDt, escondite: esconditeDt, circo: circoDt, trio: V2.sigue, cumple: VD.fiestaDt }[A.k](A, dt)) { for (const P of E.P) P.meneo = 0; O.act = null; } } },
     clima: () => LL > .6 ? 'lluvia' : NV > .6 || CU > .6 ? 'nieve' : '',
     // lo que podría pasar ahora mismo (js/plaza.js elige al azar): conga, escondite y el evento de cada trío que esté al completo
     puede() { const L = () => E.P.filter(ocioso), o = { conga: () => conga(L()), escondite: () => escondite(L()) }; if (CIRCO.every(t => E.P.some(P => P.t === t))) o.circo = circo; for (const k of V2.claves) if (V2.cabe(k)) o[k] = () => trio(k); return o; },
     // de vez en cuando uno suelta algo sobre el tiempo, la noche o tu última victoria (cuenta como conversación)
     comenta(dt, L) { if ((tiempo -= dt) > 0) return; tiempo = R(22, 40); const l = L(); if (!l.length) return; const P = pick(l), k = LL > .6 ? 'lluvia' : NV > .6 ? 'nieve' : CU > .6 ? 'nevado' : NO > .8 && Math.random() < .6 ? 'noche' : '', de = window.__sueltas.deClima[k === 'nevado' ? 'nieve' : k]; if (!k) return void comenta(P); mira(P, 0, 1); X.dice(P, de && de[P.t] && Math.random() < .5 ? de[P.t][window.LANG === 'en' ? 1 : 0] : frase(k)); },
-    migas(P, x, y) { echa(x, y, P.x, P.y - P.h * .55); }, toca: (x, y) => { if (BAN && BAN.fase === 'suelo' && Math.hypot((x - BAN.x) / 80, (y - BAN.y) / 50) < 1) { espanta(); return true; } if (enAgua(x, y) && !MIG && !E.hielo) { echa(x, y, x + R(-30, 30), y + 70); return true; } return false; },
+    migas(P, x, y) { echa(x, y, P.x, P.y - P.h * .55); }, toca: (x, y) => { if (VD.toca(x, y, O.act)) return true; if (BAN && BAN.fase === 'suelo' && Math.hypot((x - BAN.x) / 80, (y - BAN.y) / 50) < 1) { espanta(); return true; } if (enAgua(x, y) && !MIG && !E.hielo) { echa(x, y, x + R(-30, 30), y + 70); return true; } return false; },
     fin() { velo.remove(); nv.forEach(e => e.remove()); }
   };
 }

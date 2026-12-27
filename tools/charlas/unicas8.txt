@@ -104,7 +104,6 @@ carl|Mi car-né lo di-bu-jé yo.|Pone que tiene ciento doce años.|Me con-ser-vo
 joki|Los dos te-ne-mos cu-er-da.|¡BUU! ¡Hermana de muelle!|No me has a-sus-ta-do. Pe-ro me ha gus-ta-do.||We both wind up.|BOO! Spring sister!|I wasn't scared. But I liked it.
 gabriel|¿Ju-ga-mos al té?|Yo llevo las galletas.|Es-tas son de ver-dad. Shhh. No se lo di-gas a Blob.||Shall we play tea?|I'll bring the cookies.|These are real. Shhh. Don't tell Blob.
 @caros
-baltor|Otra vez me has cambiado el embarcadero, Báltor.|Quedaba mejor en negro.|Era negro. Ahora no lo encuentro.||You've changed my dock again, Báltor.|It looks better in black.|It was black. Now I can't find it.
 cerbi|Tres cabezas, un billete.|¡Remo! ¡Remo! ¡Yo muerdo el remo!|Es el cuarto remo de este mes.||Three heads, one ticket.|Oar! Oar! I'll bite the oar!|That's the fourth oar this month.
 yuki|¿Qué haces debajo de mi banco?|Practicar.|Vamos por la mitad del río, Yuki.||What are you doing under my bench?|Practicing.|We're halfway across the river, Yuki.
 cryo|Has congelado el río.|Perdón.|No importa. Iré andando. Hacía siglos.||You froze the river.|Sorry.|It's fine. I'll walk. It's been centuries.

@@ -133,7 +133,7 @@ export async function ruleta(ctx) {
 
 /* ---------- EL CONTROL DE LA PUERTA ---------- */
 // la gente son los modelos del usuario (tools/blender/historia_usuario.py): imagen, género, ojos [x izq, x der, y] y si tiene otro color de pelo (tools/pelo_historia.py). Nadie lleva nada añadido
-const PERS = [['g_mochila', 0, 147, 216, 185, 1], ['g_rojo', 0, 127, 201, 211, 1], ['g_voley', 0, 118, 195, 201, 1], ['g_cascos', 0, 141, 221, 185], ['g_futbol', 0, 112, 188, 195], ['g_monos', 1, 126, 206, 187, 1], ['g_coleta', 1, 76, 149, 221, 1], ['g_bruja', 1, 118, 191, 229, 1], ['g_reina', 1, 86, 158, 201, 1], ['g_animadora', 1, 112, 192, 201, 1], ['g_tenis', 1, 88, 169, 178, 1], ['g_gorrolana', 1, 126, 197, 180],
+const PERS = [['g_mochila', 0, 147, 216, 185, 1], ['g_rojo', 0, 127, 201, 211, 1], ['g_voley', 0, 127, 204, 201, 1], ['g_cascos', 0, 141, 221, 185], ['g_futbol', 0, 112, 188, 195], ['g_monos', 1, 126, 206, 187, 1], ['g_coleta', 1, 76, 149, 221, 1], ['g_bruja', 1, 140, 213, 229, 1], ['g_reina', 1, 98, 170, 201, 1], ['g_animadora', 1, 124, 204, 201, 1], ['g_tenis', 1, 88, 169, 178, 1], ['g_gorrolana', 1, 126, 197, 180],
   ['g_reportera', 1, 161, 249, 218], ['g_princesa', 1, 117, 197, 229], ['g_camarera', 1, 163, 247, 222], ['g_aviador', 0, 129, 221, 194], ['g_minero', 0, 146, 235, 203], ['g_inventor', 0, 133, 214, 238], ['g_lenador', 0, 156, 235, 179], ['g_soldado', 0, 124, 214, 186]];
 const NOMBRES = [['Paco', 'Rufino', 'Tomás', 'Olaf', 'Hugo', 'Ramiro', 'Igor', 'Matías', 'Bruno', 'Eladio'], ['Lola', 'Berta', 'Carmina', 'Greta', 'Nuria', 'Pepa', 'Celia', 'Vega', 'Maruja', 'Ágata'], ['Ficha', 'Comodín', 'Del Tapete', 'Barajas', 'Dos Reyes', 'Trébol', 'Picas', 'Escalera', 'Póquer', 'Bolera', 'De la Suerte', 'Monedero']];
 let ultima = '';

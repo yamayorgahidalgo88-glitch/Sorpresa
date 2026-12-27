@@ -10,19 +10,33 @@ FILAS = {   # lote: [(z mín, z máx, nombres de izquierda a derecha)]
  'l1': [(.0, .9, 'rojo ninjaverde voley maestro ajedrez cascos sheriff ciber cientifico futbol'), (-.9, .0, 'monos kimono coleta bruja reina animadora ninjablanca verde tenis pirata')],
  'l2': [(.21, .9, 'mochila gorra viajera gorrolana crema croupier damaroja galan damanegra'), (-.068, .21, 'muneco ballesta canon bola fuerte diana criap reyp'), (-.403, -.068, 'caco capo forzudo encapuchado hawaiano portero agente calavera rosa villano'), (-.9, -.403, 'pedestal pino farol cartel estandarte cajan rocas cristales tocon barril')],
  'l3': [(.19, .9, 'caballero soldado cocinero bucanero piratesa hechicero fantasma reyfantasma'), (-.19, .19, 'robot minero reportera camarera forajido lenador princesa embozado aviador'), (-.9, -.19, 'samurai momia vampiro inventor bufon astronauta obrero vaquero india')]}   # lote del 25-12 («modelos para el modo historia»)
-CORTE = {'l1': {0: (-.76, -.56, -.349, -.18, 0, .195, .38, .57, .755), 1: (-.747, -.572, -.385, -.164, 0, .20, .38, .574, .754)}}
+# l1: las figuras están pegadas unas a otras, así que el corte no es una recta: cada uno es una línea quebrada [(altura, x)…] de arriba abajo, medida en la vista de frente (1051 px por unidad), que rodea sombreros, coletas, capas y manos
+CORTE = {'l1': {0: [[(0, 199)], [(0, 402), (122, 402), (128, 425), (232, 425), (238, 412)], [(0, 625), (236, 627), (246, 632), (256, 639), (274, 639), (284, 637), (287, 616), (292, 611), (300, 609), (310, 611), (320, 600)], [(0, 811), (322, 811), (326, 800)], [(0, 999), (288, 999), (290, 1009), (330, 1021), (350, 1030), (386, 1038), (392, 1020)], [(0, 1182), (140, 1182), (146, 1203)], [(0, 1396)], [(0, 1597)], [(0, 1791)]],
+ 1: [[(0, 218), (604, 218), (612, 210)], [(0, 397)], [(0, 609), (598, 609), (604, 596), (700, 596), (712, 594)], [(0, 832), (670, 832), (680, 814), (770, 814), (780, 826)], [(0, 1010), (742, 1010), (748, 995)], [(0, 1211)], [(0, 1397)], [(0, 1601)], [(0, 1791)]]}}
+# y donde dos piezas se cruzan (el ala del sombrero de la bruja con la oreja de al lado…) decide el color: (fila, x0, x1, y0, y1, «morado» o «rosa», de quién es, y de quién si no)
+CRUCE = [(1, 566, 612, 598, 708, 'morado', 3, 2), (1, 806, 842, 596, 700, 'morado', 3, 4), (1, 984, 1012, 742, 848, 'rosa', 5, 4)]
+COLOR = {'morado': lambda c: (c[:, 2] > c[:, 1] * 1.35) & (c[:, 2] > c[:, 0] * 1.12), 'rosa': lambda c: (c[:, 0] > c[:, 1] * 1.7) & (c[:, 2] > c[:, 1] * 1.25)}
 def separa(l):
     d = np.load(f'{LOTE}/{l}_malla.npz'); P, F, uv, fl = d['P'], d['F'], d['uv'], d['fl']; T = P[F]; c = T.mean(1); k = fl.max() + 1; cn = np.bincount(fl, minlength=k); cen = np.stack([np.bincount(fl, c[:, i], k) / np.maximum(cn, 1) for i in range(3)], 1)
     lo = np.full((k, 3), 9.); hi = np.full((k, 3), -9.); np.minimum.at(lo, fl, T.min(1)); np.maximum.at(hi, fl, T.max(1)); mid = (lo + hi) / 2
     for f, (z0, z1, N) in enumerate(FILAS[l]):
         N = N.split(); q = (mid[:, 2] > z0) & (mid[:, 2] <= z1)
-        if l in CORTE: cual = np.searchsorted(CORTE[l][f], c[:, 0]); dentro = q[fl]
+        if l in CORTE:
+            X, Y = (c[:, 0] - P[:, 0].min()) * 1050.9, (P[:, 2].max() - c[:, 2]) * 1050.9; cual = sum((X > np.interp(Y, *zip(*K))).astype(int) for K in CORTE[l][f]); dentro = q[fl]
+            from PIL import Image; tx = np.asarray(Image.open(f'{LOTE}/{l}_tex.png').convert('RGB')).astype(float); u = uv.mean(1); co = tx[np.clip(((1 - u[:, 1]) * tx.shape[0]).astype(int), 0, tx.shape[0] - 1), np.clip((u[:, 0] * tx.shape[1]).astype(int), 0, tx.shape[1] - 1)]
+            for ff, x0, x1, y0, y1, k, si, no in CRUCE:
+                if ff == f:
+                    z = (X > x0) & (X < x1) & (Y > y0) & (Y < y1); s = COLOR[k](co)
+                    if k == 'morado': from scipy.spatial import cKDTree; i = np.nonzero(z)[0]; s[i] = s[i][cKDTree(c[i]).query(c[i], k=min(150, len(i)))[1]].mean(1) > .5
+                    cual[z & s] = si; cual[z & ~s] = no
+            if f == 0: cual[(cual == 3) & (X < 645) & ((Y > 280) & (Y < 293) & (X < 631) | (Y >= 293) & (Y < 330) & (np.hypot(X - 645, (Y - 304) * .95) > 21))] = -1   # mano del maestro, redondeada: la malla la fundió con la del balón
         else:
             gr = [i for i in np.nonzero(q)[0]]; gr = sorted(sorted(gr, key=lambda i: -cn[i])[:len(N)], key=lambda i: mid[i, 0]); a = np.zeros(k, int)
             for i in np.nonzero(q)[0]: a[i] = gr.index(i) if i in gr else min(range(len(gr)), key=lambda j: max(lo[gr[j], 0] - mid[i, 0], mid[i, 0] - hi[gr[j], 0], 0) * 9 + abs(mid[i, 0] - mid[gr[j], 0]))
             cual = a[fl]; dentro = q[fl]
         for j, n in enumerate(N):
             m = dentro & (cual == j)
+            if n == 'maestro': m |= q[fl] & (Y > 236) & (Y < 290) & (X > 627 + (Y - 236) * .1) & (X < 645)   # el trozo de manga que comparte con el brazo de al lado (repintar_figuras.py lo pinta de rojo)
             if l in CORTE:   # al cortar por el hueco quedan trocitos del vecino: solo se guarda la pieza grande
                 from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
                 G = F[m]; _, w = np.unique(np.round(P[G.ravel()] * 20000).astype(np.int64), axis=0, return_inverse=True); G = w.reshape(-1, 3); lab = connected_components(coo_matrix((np.ones(len(G) * 2), (np.r_[G[:, 0], G[:, 1]], np.r_[G[:, 1], G[:, 2]])), shape=(w.max() + 1,) * 2), directed=False)[1][G[:, 0]]; m[np.nonzero(m)[0][lab != np.bincount(lab).argmax()]] = False

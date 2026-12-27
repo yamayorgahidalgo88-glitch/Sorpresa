@@ -774,3 +774,45 @@
 0I could have rented those premises a hundred times.|1Why didn't you?|0I liked watching you come in to dream.
 1Hoy invito yo.|0Eso baja sus beneficios un 0,4 %.|1¿Y qué?|0Que sean dos postres.
 1It's on me today.|0That lowers your profit by 0.4%.|1So what?|0So make it two desserts.
+
+@caros baltor
+0Majestad, ¿necesita algo?|1Eso lo pregunto yo.|0Ya. Quería saber qué se siente.
+0Your Majesty, do you need anything?|1I'm the one who asks that.|0I know. I wanted to see how it feels.
+1Caros. ¿Todo bien en la puerta?|0Es la segunda vez que me lo pregunta. En la vida.|1…Voy a apuntarlo en la agenda.
+1Caros. All well at the gate?|0That's the second time you've asked. Ever.|1…I'll put it in the calendar.
+0Hoy he contado las almas.|1¿Y salen las cuentas?|0Faltan tres.|1Ya. Siempre faltan las mismas tres.
+0I counted the souls today.|1And do the numbers add up?|0Three missing.|1Right. Always the same three.
+1¿Has visto a un ciervo por aquí?|0No.|1¿Con guadaña?|0Hay muchos ciervos, majestad.
+1Have you seen a deer around here?|0No.|1With a scythe?|0There are many deer, Majesty.
+1He tenido que perdonarte, que conste.|0Lo pidió Paira.|1Lo pidió Paira. Yo solo firmé.
+1I had to forgive you, for the record.|0Paira asked you to.|1Paira asked. I just signed.
+0El trono cojea de una pata.|1Lo sé. El rey anterior me lo dijo al irse.|0Le puse yo la piedrecita debajo.|1¿Eras tú?
+0Your throne wobbles.|1I know. The last king told me as he left.|0I'm the one who put the pebble under it.|1That was you?
+0Una vez soñé que era rey.|1¿Y qué tal?|0Había cola.|1Siempre hay cola.
+0I once dreamed I was king.|1How was it?|0There was a queue.|1There's always a queue.
+1¿Quieres probar el trono?|0…¿Ahora?|1Un minuto.|0He esperado más por menos.
+1Want to try the throne?|0…Now?|1One minute.|0I've waited longer for less.
+0Ha venido usted sin corona.|1Estoy de paseo.|0Le queda mejor así. No se lo diga a nadie.
+0You came without your crown.|1I'm on a stroll.|0Suits you better. Don't tell anyone.
+1Aquí arriba nadie se inclina al verme.|0A mí me han pedido una foto.|1¿Y qué has hecho?|0He cobrado dos monedas.
+1Up here nobody bows to me.|0They asked me for a photo.|1What did you do?|0Charged two coins.
+0¿Los reyes tienen vacaciones?|1Los reyes no se cansan.|0Lleva usted una hora dando de comer a las palomas.|1Es una inspección.
+0Do kings get holidays?|1Kings do not get tired.|0You have been feeding the pigeons for an hour.|1It was an inspection.
+1Cerbi me hace más caso a mí.|0Le da usted postre.|1¿Quién te ha dicho eso?|0Tres testigos. El mismo perro.
+1Cerbi listens to me more.|0You give him dessert.|1Who told you that?|0Three witnesses. Same dog.
+0Cuatrocientos doce reyes, majestad. Usted es el que más ha durado.|1¿Y el mejor?|0He dicho el que más ha durado.
+0Four hundred and twelve kings, Majesty. You've lasted the longest.|1And the best?|0I said the longest.
+1Podría ponerte un motor en la barca.|0¿Y qué haría yo con los brazos?|1Descansar.|0No conozco esa palabra.
+1I could put an engine on your boat.|0And what would I do with my arms?|1Rest.|0I don't know that word.
+0Este sol molesta.|1Es calor de aficionados.|0Echo de menos la niebla.|1Yo también. Un ratito más y bajamos.
+0This sun is a nuisance.|1Amateur heat.|0I miss the fog.|1Me too. A little longer, then we go down.
+1Paira me ha llamado «pesado».|0Es su hijo. Es buena señal.|1¿Tú crees?|0A mí me llama «tío Caros».|1…¿Cómo?
+1Paira called me "annoying".|0He's your son. That's a good sign.|1You think so?|0He calls me "Uncle Caros".|1…What?
+1¿De qué hablas con mi hijo cuando baja?|0De pelotas.|1¿Y de mí?|0También. Bien, casi siempre.
+1What do you and my son talk about down there?|0Balls.|1And me?|0You too. Nicely, mostly.
+0Le he guardado un sitio en la barca.|1¿A mí? ¿Sin pagar?|0Dos monedas, majestad. No abuse.
+0I saved you a seat on the boat.|1Me? For free?|0Two coins, Majesty. Don't push it.
+1Aquella revuelta… ¿de verdad la paraste tú solo?|0Con el remo.|1¿A trescientos?|0Fueron pasando de uno en uno. Muy educados.
+1That revolt… did you really stop it alone?|0With the oar.|1Three hundred of them?|0They came one at a time. Very polite.
+1Nunca te di las gracias, Caros.|0No.|1Pues eso.|0…De nada, majestad.
+1I never thanked you, Caros.|0No.|1Well, there you go.|0…You're welcome, Majesty.
