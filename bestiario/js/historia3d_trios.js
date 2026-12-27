@@ -1,6 +1,6 @@
 /* Minijuegos nuevos: rompecabezas y acción para las tres primeras historias. Piezas de tools/blender/trios_props.py (hist_trios.glb).
    luz: Batisko gira cristales para llevar la luz a las geodas · vuelos: Barny une cada murciélago con su nido sin cruzar vuelos · hielo: Glacius resbala y recoge a las crías
-   canones: Cryo contra las defensas de la fortaleza · voley: Ayew juega el partido · cables: conectar la corriente de la fábrica de Istian */
+   canones: Cryo contra las defensas de la fortaleza · voley: Ayew juega el partido · cables: conectar la corriente de la fábrica de Intian */
 import * as THREE from 'three';
 import { piezas, nevado, R, clamp, brillo } from './historia3d.js';
 import { arranca, luz as luces, fondoCss, polvo } from './historia3d_nieves.js';

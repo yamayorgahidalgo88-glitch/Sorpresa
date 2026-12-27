@@ -4,6 +4,13 @@
    CHOQUES: cada personaje ocupa un óvalo en el suelo; nadie se pone encima de otro, se cruzan por la derecha y, si no caben, dan la vuelta. Las charlas están en js/charlas.js. */
 import * as THREE from 'three';
 const S = () => window.__sapi, R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)], INCL = .6;
+/* ---------- frases al azar: ninguna se repite hasta que han salido todas; se guarda en el dispositivo, así que sigue igual aunque se cierre el juego ---------- */
+const MEM = (() => { try { return JSON.parse(localStorage.getItem('grevos_dichas')) || {}; } catch (e) { return {}; } })();   // clave → bits de las ya dichas
+const guarda = () => { try { localStorage.setItem('grevos_dichas', JSON.stringify(MEM)); } catch (e) { } };
+const dicha = (k, i) => ((MEM[k] || 0) >> i & 1) === 1;
+function saco(k, n) { let L = []; for (let i = 0; i < n; i++) if (!dicha(k, i)) L.push(i); if (!L.length) { const u = MEM['u' + k]; MEM[k] = 0; for (let i = 0; i < n; i++) if (i !== u || n < 2) L.push(i); } const i = pick(L); MEM[k] = (MEM[k] || 0) | 1 << i; MEM['u' + k] = i; guarda(); return i; }
+const suelta1 = (k, L) => L[saco(k, L.length)][window.LANG === 'en' ? 1 : 0];
+const NOVIOS = ['clomny,dirk'];   // parejas de novios: se buscan, pasean juntos y les salen corazones
 /* ---------- lugares: nodos por los que se anda, uniones, sitios para charlar y cosas que mirar ---------- */
 export const LUGAR = {
   plaza: { img: 'assets/social/plaza.webp', W: 941, H: 1672, foco: .5, alto: 112, max: 7, an: [54, 36], no: [[490, 862, 214, 134]],
@@ -46,13 +53,14 @@ void main(){ vec2 q=p, e=min(q-B.xy,B.zw-q); float bo=smoothstep(0.,9.,min(e.x,e
  else { float y=1.-(q.y-B.y)/(B.w-B.y); vec2 d=vec2((n(vec2(q.x*.05,q.y*.05+T*3.4))-.5)*20.*y,(n(vec2(q.x*.07+9.,q.y*.04+T*4.))-.5)*16.*y)*bo; vec3 f=L(q+d); c=mix(c,f,.95)*(1.+.12*sin(T*13.+q.y*.1)); }
  gl_FragColor=vec4(c,a); }`;
 function bola() { const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.4)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(k); }
-// las cosas que venden los puestos: manzana, poción, gema, saquito y pan
+// las cosas que venden los puestos: manzana, poción, gema, saquito, pan y patata
 function genero(mats) {
   const m = (c, e = 0) => { const q = new THREE.MeshStandardMaterial({ color: c, roughness: .45, emissive: c, emissiveIntensity: .18 + e }); mats.push(q); return q; }, me = (g, q, x = 0, y = 0, z = 0) => { mats.push(g); const o = new THREE.Mesh(g, q); o.position.set(x, y, z); return o; }, G = (...h) => { const g = new THREE.Group(); g.add(...h); return g; };
+  const papa = me(new THREE.SphereGeometry(9, 14, 10), m(0xc79a5b)); papa.scale.set(1.25, .85, .9); papa.rotation.z = .35; papa.add(...[[-5, 3, 7], [3, 5, 6], [4, -3, 7.5]].map(([x, y, z]) => me(new THREE.SphereGeometry(1.1, 6, 5), m(0x7a5528), x, y, z)));
   const pan = me(new THREE.CapsuleGeometry(6, 13, 4, 10), m(0xd99a45)); pan.rotation.z = 1.2;
   return [G(me(new THREE.SphereGeometry(9, 14, 10), m(0xe23b32)), me(new THREE.CylinderGeometry(1, 1.3, 6, 6), m(0x6b4020), 0, 10), me(new THREE.SphereGeometry(3.4, 8, 6), m(0x5fb83a), 4, 11)),
     G(me(new THREE.SphereGeometry(8.5, 14, 10), m(0x9b4dff, .3)), me(new THREE.CylinderGeometry(3, 3.6, 8, 10), m(0xc9a4ff), 0, 10), me(new THREE.CylinderGeometry(3.6, 3.6, 4, 10), m(0x8a5a2c), 0, 15)),
-    G(me(new THREE.OctahedronGeometry(10), m(0x35d0f0, .35))), G(me(new THREE.SphereGeometry(9, 12, 9), m(0xb98246)), me(new THREE.ConeGeometry(5, 9, 10), m(0xb98246), 0, 10), me(new THREE.TorusGeometry(3.6, 1.4, 6, 12), m(0xffc93d), 0, 7.5)), G(pan)];
+    G(me(new THREE.OctahedronGeometry(10), m(0x35d0f0, .35))), G(me(new THREE.SphereGeometry(9, 12, 9), m(0xb98246)), me(new THREE.ConeGeometry(5, 9, 10), m(0xb98246), 0, 10), me(new THREE.TorusGeometry(3.6, 1.4, 6, 12), m(0xffc93d), 0, 7.5)), G(pan), G(papa)];
 }
 let REN = null, ACT = null, BOLA = null;   // un solo lienzo 3D para los dos lugares
 export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = nombre que se ve encima)
@@ -105,48 +113,90 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   };
   const PAUSA = 5;   // segundos de silencio entre una conversación y la siguiente
   /* charlas: cuando dos se cruzan, a veces se paran y sueltan una de las suyas (js/charlas.js) */
-  let CH = null, prox = 5, pausa = 1.5, MANO = null; const vistos = new Set(), dichas = {};
+  let CH = null, prox = 5, pausa = 1.5, MANO = null; const vistos = new Set();
   const visible = P => { const x = (P.x - E.ox) * E.esc, y = (P.y - E.oy) * E.esc; return x > 34 && x < E.w - 34 && y > 90 && y < E.h - 120 && !tapado(P); };
-  const libre = P => P.listo && P.frio <= 0 && (P.est === 'anda' || P.est === 'para');
-  const habla = (P, Q) => { const L = window.__charlas; if (CH || !L || P.t === Q.t) return false; const k = [P.t, Q.t].sort().join(), ya = dichas[k] || (dichas[k] = []); if (ya.length >= 20) ya.length = 0; let i = 0; if (ya.length || Math.random() < .25) do i = Math.floor(Math.random() * 20); while (ya.includes(i)); const T = L.saca(P.t, Q.t, i); if (!T) return false; ya.push(i);
+  const ocioso = P => P.listo && !P.jue && P !== E.quieto && (P.est === 'anda' || P.est === 'para'), libre = P => ocioso(P) && P.frio <= 0;
+  const cual = (a, b) => {   // al azar entre las 20 de esa pareja que no han salido; y sin repetir preguntas ni respuestas que ese personaje ya haya usado con otros
+    const L = window.__charlas, k = [a, b].sort(), kk = k.join(), F = L.P[k.join(' ')] || L.P[k[1] + ' ' + k[0]], U = L.U[k.join(' ')] || L.U[k[1] + ' ' + k[0]], n = 20; if (F) return saco(kk, n);
+    let O = [...Array(n).keys()].filter(i => !dicha(kk, i)); if (!O.length) { MEM[kk] = 0; O = [...Array(n).keys()]; }
+    const voz = i => !i && U ? [] : [['q' + k[i < 10 ? 0 : 1], i % 10], ['r' + k[i < 10 ? 1 : 0], i % 10]], nueva = i => voz(i).every(([v, x]) => !dicha(v, x)); let N = O.filter(nueva); if (!N.length) { for (const t of k) MEM['q' + t] = MEM['r' + t] = 0; N = O.filter(nueva); if (!N.length) N = O; }
+    const i = pick(N); MEM[kk] = (MEM[kk] || 0) | 1 << i; for (const [v, x] of voz(i)) MEM[v] = (MEM[v] || 0) | 1 << x; guarda(); return i; };
+  const novios = (P, Q) => NOVIOS.includes([P.t, Q.t].sort().join());
+  const habla = (P, Q) => { const L = window.__charlas; if (CH || !L || P.t === Q.t) return false; const T = L.saca(P.t, Q.t, cual(P.t, Q.t)); if (!T) return false;
     CH = { p: [P, Q], T, n: -1, t: .5 }; for (const [a, b] of [[P, Q], [Q, P]]) { a.est = 'habla'; mira(a, b.x - a.x, Math.max(b.y - a.y, -12) + 16); } return true; };
-  const calla = () => { boc.classList.remove('on'); for (const P of CH.p) { P.est = 'para'; P.espera = R(.2, .7); P.frio = R(7, 13); } CH = null; pausa = prox = PAUSA; };
+  const dice = (P, t) => { if (CH || !t || !P.listo || !visible(P)) return false; CH = { p: [P], T: [[0, t]], n: -1, t: 0, solo: true }; return true; };   // uno solo suelta una frase
+  const SU = () => window.__sueltas, frase = k => SU() ? suelta1('s:' + k, SU()[k]).replace('{n}', (S().PROG || {}).name || '') : '';
+  const calla = () => { boc.classList.remove('on'); if (CH.solo) { CH = null; pausa = Math.max(pausa, 1.5); return; } const am = novios(...CH.p) && CH.p; for (const P of CH.p) { P.est = 'para'; P.espera = R(.2, .7); P.frio = R(7, 13); } CH = null; pausa = prox = PAUSA; if (am && !am.some(P => P.est === 'mano')) pasea(...am); };
+  const pasea = (P, Q) => { const nd = pick(nodos.filter(n => n !== P.nd)); Q.nd = P.nd; ve(P, nd); ve(Q, nd); Q.ruta = P.ruta.slice(); P.vel = Q.vel = 44; P.amor = Q.amor = R(9, 14); P.frio = Q.frio = 14; };
+  const corazon = P => { const x = document.createElement('i'), X = (P.x - E.ox) * E.esc + R(-14, 14), Y = (P.y - E.oy - P.h * .9) * E.esc; x.className = 'plzh'; x.style.transform = `translate(${(X - 9).toFixed(0)}px,${(Y - 20).toFixed(0)}px)`; nom.appendChild(x); setTimeout(() => x.remove(), 1700); };
   const hablando = dt => { if ((CH.t -= dt) > 0) return; const l = CH.T[++CH.n]; if (!l) return calla(); const P = CH.p[l[0]]; CH.t = 1.5 + l[1].length * .055; CH.q = P; boc.firstChild.textContent = l[1]; boc.classList.add('on'); CH.w = 0; if (/[!¡]/.test(l[1]) || Math.random() < .3) P.salto = .9; };
   const cruces = dt => {   // ¿alguien se acaba de cruzar con alguien?
     if (!CH) pausa -= dt;
     for (let i = 0; i < E.P.length; i++) for (let j = i + 1; j < E.P.length; j++) { const P = E.P[i], Q = E.P[j], k = i + '-' + j; if (!P.listo || !Q.listo) continue; const d = cerca(P, Q); if (d > 1.9) { vistos.delete(k); continue; } if (d > 1.35 || vistos.has(k)) continue; if (CH || pausa > 0 || !libre(P) || !libre(Q) || !visible(P) || !visible(Q)) continue; vistos.add(k); if (Math.random() < .75) habla(P, Q); }
-    if (!CH && (prox -= dt) <= 0) { prox = R(5, 9); const L = E.P.filter(libre); if (L.length > 1) { const a = pick(L), b = L.filter(x => x !== a).sort((p, q) => cerca(p, a) - cerca(q, a))[0]; vistos.clear(); suelta(a); suelta(b); ve(a, b.nd); b.est = 'para'; b.espera = Math.max(b.espera, 5); } } };   // si hace rato que nadie habla, uno va a buscar a otro
+    if (!CH && (prox -= dt) <= 0) { prox = R(5, 9); const L = E.P.filter(libre); if (L.length > 1) { const nv = L.find(x => L.some(y => y !== x && novios(x, y))), a = nv && Math.random() < .4 ? nv : pick(L), b = a === nv && L.find(y => y !== a && novios(a, y)) || L.filter(x => x !== a).sort((p, q) => cerca(p, a) - cerca(q, a))[0]; vistos.clear(); suelta(a); suelta(b); ve(a, b.nd); b.est = 'para'; b.espera = Math.max(b.espera, 5); } } };   // si hace rato que nadie habla, uno va a buscar a otro
   /* puestos de la tienda: coge una cosa del mostrador, la mira por los dos lados y la deja (o se la queda) · tablón: se queda leyendo */
   const GEN = sitio === 'plaza' ? genero(mats) : [], POBL = D.mirar.filter(m => m[3]).map(m => m[0]);
-  const suelta = P => { if (P.cosa) { P.base.remove(P.cosa); P.cosa = null; } P.tc = 0; P.lee = null; P.adj.rotation.x = 0; };
+  const suelta = P => { if (P.cosa) { P.base.remove(P.cosa); P.cosa = null; } P.tc = 0; P.lee = null; P.dicho = false; P.adj.rotation.x = 0; };
   const curiosea = (P, dt) => {
     P.tl -= dt; const [dx, dy] = P.mi;
-    if (P.lee === 'tablon') { if (P.tl <= 0) { P.tl = R(1, 2); const g = R(-.35, .35); mira(P, dx + g, dy); } P.adj.rotation.x = .05 * Math.sin(T.value * 1.7); return; }
-    if (!P.cosa) { P.adj.rotation.x *= Math.max(0, 1 - dt * 6); if (P.tl > 0 || P.espera < 2.6) return; P.cosa = pick(GEN).clone(); P.cosa.scale.setScalar(0); P.base.add(P.cosa); P.tc = 0; P.gua = Math.random() < .35; mira(P, dx + R(-.3, .3), dy); return; }
-    P.tc += dt; const t = P.tc, sube = Math.min(1, t / .7), vuelve = Math.max(0, Math.min(1, (t - 2.1) / .6)), l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, k = sube * (1 - vuelve), f = P.rx * (P.gua ? 1.6 - vuelve - .15 * sube : 1.6 - .15 * k), al = P.h * (P.gua ? .28 + .36 * sube - .2 * vuelve : .28 + .36 * k);
+    if (P.lee === 'tablon') { if (P.tl <= 0) { P.tl = R(1, 2); const g = R(-.35, .35); mira(P, dx + g, dy); if (!P.dicho && P.espera < 6 && SU() && dice(P, frase('tablon'))) { P.dicho = true; P.espera = Math.max(P.espera, 4); } } P.adj.rotation.x = .05 * Math.sin(T.value * 1.7); return; }
+    if (!P.cosa) { P.adj.rotation.x *= Math.max(0, 1 - dt * 6); if (P.tl > 0 || P.espera < 2.6) return; const gi = Math.floor(Math.random() * GEN.length); P.cosa = GEN[gi].clone(); P.dicho = false; P.cs = gi; P.cosa.scale.setScalar(0); P.base.add(P.cosa); P.tc = 0; P.gua = Math.random() < .35; mira(P, dx + R(-.3, .3), dy); return; }
+    if (!P.dicho && P.tc > .5 && SU()) { P.dicho = true; const de = SU().de[P.t], q = Math.random(); if (Math.random() < .8 && !CH) dice(P, P.gua && q < .4 ? frase('compra') : !P.gua && q < .4 ? frase('precio') : de && saco('m' + P.t, 6) === 0 ? de[window.LANG === 'en' ? 1 : 0] : suelta1('s:c' + P.cs, SU().cosa[P.cs])); }
+    P.tc += dt * (CH && CH.solo && CH.p[0] === P && P.tc > 1 && P.tc < 2 ? .35 : 1); const t = P.tc, sube = Math.min(1, t / .7), vuelve = Math.max(0, Math.min(1, (t - 2.1) / .6)), l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, k = sube * (1 - vuelve), f = P.rx * (P.gua ? 1.6 - vuelve - .15 * sube : 1.6 - .15 * k), al = P.h * (P.gua ? .28 + .36 * sube - .2 * vuelve : .28 + .36 * k);
     P.adj.rotation.x = .24 * Math.sin(Math.min(1, t / .9) * Math.PI) + (P.gua ? 0 : .2 * Math.sin(vuelve * Math.PI)); P.cosa.position.set(ux * f, al - uy * f * .45, (uy >= 0 ? 60 : -60) + 40); P.cosa.rotation.y = t * 2.4; P.cosa.scale.setScalar(Math.min(1, t * 5) * (P.gua ? 1 - vuelve : 1 - Math.max(0, (t - 2.55) / .2)) * 1.4);
     if (t > 2.75) { if (P.gua) P.salto = .8; P.base.remove(P.cosa); P.cosa = null; P.tl = R(.4, 1.2); }
   };
-  const llega = P => { P.est = 'para'; const M = pick(D.mirar.filter(m => m[0] === P.nd)); if (M && (M[3] || Math.random() < .8)) { P.est = 'mira'; P.espera = M[3] === 'tienda' ? R(8, 14) : M[3] ? R(6, 10) : R(3.5, 7); if (M[3]) { P.lee = M[3]; P.mi = [M[1], M[2]]; P.tl = R(.5, 1); } return mira(P, M[1], M[2]); } P.espera = R(.2, 2.2); if (Math.random() < .5) mira(P, R(-1, 1), 1); };
+  /* más vida: tirar una moneda a la fuente, bailar en corro, pillar y saludar al que entra */
+  const FU = sitio === 'plaza' ? [490, 846] : null, JUNTO = ['tf', 'so', 's', 'se', 'no', 'ne'], mon = FU ? new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 2, 18), new THREE.MeshStandardMaterial({ color: 0xffc93d, emissive: 0xffa800, emissiveIntensity: .5, roughness: .4 })) : null; if (mon) { mon.visible = false; sc.add(mon); mats.push(mon.geometry, mon.material); }
+  let TIRO = null, JUE = null, CORRO = null, fiesta = R(9, 14), hola = 2.5;
+  const tira = P => { P.est = 'tira'; P.espera = 3.4; mira(P, FU[0] - P.x, FU[1] - P.y); TIRO = { P, t: -.7, x: FU[0] + R(-45, 45), y: FU[1] + R(-12, 16) }; };
+  const vuela = dt => {
+    const T1 = TIRO; T1.t += dt; if (T1.P.est !== 'tira') { mon.visible = false; TIRO = null; return; } if (T1.t < 0) return; const k = Math.min(1, T1.t / .9), P = T1.P; if (!mon.visible) { mon.visible = true; P.salto = .5; }
+    mon.position.set(P.x + (T1.x - P.x) * k, -(P.y - P.h * .55) * (1 - k) - T1.y * k + Math.sin(k * Math.PI) * 95, D.H * FZ); mon.rotation.set(T1.t * 11, 0, T1.t * 5);
+    if (k >= 1) { mon.visible = false; TIRO = null; got.slice(0, 12).forEach(q => { Object.assign(q.userData, { x: T1.x, y: T1.y, vx: R(-55, 55), vy: R(-110, -50), t: 0, d: R(.4, .7) }); q.scale.setScalar(R(.8, 1.7)); }); P.salto = .6; dice(P, frase('fuente')); } };
+  const suelto = P => { P.jue = null; P.corre = 1; P.frio = R(3, 6); };
+  const pilla = L => { const a = pick(L), b = L.filter(x => x !== a).sort((p, q) => cerca(p, a) - cerca(q, a))[0]; JUE = { a, b, t: 0, n: 0, fin: R(16, 24) }; for (const P of [a, b]) { suelta(P); P.est = 'para'; P.espera = 0; P.jue = P === a ? 'huye' : 'busca'; P.corre = P === a ? 2 : 2.25; } dice(a, frase('pilla')); };
+  const juega = dt => {   // «a» huye y «b» persigue; al tocarse cambian los papeles
+    const J = JUE; J.t += dt; J.fin -= dt; if ([J.a, J.b].some(P => P.est === 'mano' || P.est === 'cae' || P.est === 'habla') || J.fin < 0 || J.n > 2) { suelto(J.a); suelto(J.b); JUE = null; return; }
+    if (J.t > 2 && cerca(J.a, J.b) < 1.3) { J.t = 0; J.n++; const b = J.b; [J.a, J.b] = [J.b, J.a]; for (const P of [J.a, J.b]) { P.est = 'para'; P.espera = P === J.a ? .5 : 1.3; P.jue = P === J.a ? 'huye' : 'busca'; P.corre = P === J.a ? 2 : 2.25; } b.salto = 1; dice(b, frase('pillado')); } };
+  const sigue = P => {   // siguiente nodo del que juega: el que huye, lejos del otro; el que busca, hacia él
+    const O = P.jue === 'corro' ? CORRO.a : JUE.a === P ? JUE.b : JUE.a; let nd; if (P.jue === 'huye') nd = V[P.nd].slice().sort((x, y) => Math.hypot(D.nodos[y][0] - O.x, D.nodos[y][1] - O.y) - Math.hypot(D.nodos[x][0] - O.x, D.nodos[x][1] - O.y) + R(-90, 90))[0]; else { const q = O.ruta[0] || O.nd; nd = q === P.nd ? O.nd : camino(P.nd, q)[0]; } if (P.jue === 'corro' && P.nd === O.nd) { P.espera = .4; if (cerca(P, O) < 4.5) entra(P); else { P.ruta = [O.nd]; P.est = 'anda'; } return; } P.ruta = [nd && nd !== P.nd ? nd : pick(V[P.nd])]; P.est = 'anda'; P.atas = 0; };
+  const entra = P => { P.jue = null; P.corre = 1; P.est = 'baila'; P.ruta = []; };
+  const baila = L => {   // uno se pone a bailar y los tres más cercanos van corriendo a bailar con él
+    const a = pick(L), G2 = L.filter(x => x !== a).sort((p, q) => cerca(p, a) - cerca(q, a)).slice(0, 3); if (!G2.length || cerca(G2[0], a) > 9) return; CORRO = { a, G: [a, ...G2], t: 0, fin: R(10, 13) };
+    for (const P of G2) { suelta(P); P.est = 'para'; P.espera = R(.3, .8); P.jue = 'corro'; P.corre = 1.9; } suelta(a); entra(a); dice(a, frase('baila')); };
+  const corro = dt => { const C = CORRO; C.t += dt; const fuera = P => P.est === 'mano' || P.est === 'cae' || P.est === 'habla'; if (fuera(C.a)) C.t = C.fin; for (const P of C.G) { if (C.t >= C.fin) { if (P.jue === 'corro') { suelto(P); if (!fuera(P)) { P.est = 'para'; P.espera = .5; } } if (P.est === 'baila') { P.est = 'para'; P.espera = R(.4, 1.2); P.dir = 0; P.salto = 0; } } else if (P.jue === 'corro') { if (fuera(P)) suelto(P); else if (cerca(P, C.a) < 2.1) entra(P); } } if (C.t >= C.fin) CORRO = null; };
+  const saludo = P => { suelta(P); P.est = 'saluda'; P.ruta = []; P.espera = 2.6; mira(P, 0, 1); P.salto = 1.6; dice(P, frase('saluda')); };
+  const vida = dt => {
+    if (TIRO) vuela(dt); if (JUE) juega(dt); if (CORRO) corro(dt); if (MANO) return;
+    for (const P of E.P) if (P.amor > 0) { const a = P.amor; P.amor -= dt; if (Math.floor(a / 1.6) !== Math.floor(P.amor / 1.6) && visible(P) && E.w) corazon(P); }
+    if (CH && !CH.solo && novios(...CH.p) && CH.q && (CH.cz = (CH.cz || 0) - dt) <= 0) { CH.cz = .8; if (E.w) corazon(CH.p.find(P => P !== CH.q)); }
+    const L = () => E.P.filter(P => ocioso(P) && visible(P));
+    if (hola > 0 && !CH && (hola -= dt) <= 0) { const l = L(); if (l.length && SU() && (S().PROG || {}).name) saludo(pick(l)); else hola = l.length ? 0 : 1; }
+    if (!CH && (fiesta -= dt) <= 0) { const l = L(); fiesta = R(3, 5); if (!SU() || l.length < 2) return; fiesta = R(16, 26); const q = Math.random(); if (q < .45 && !JUE) pilla(l); else if (q < .85 && !CORRO) baila(l); else saludo(pick(l)); } };
+  const llega = P => { P.est = 'para'; if (P.jue) { P.espera = 0; return; } if (FU && !TIRO && !P.amor && JUNTO.includes(P.nd) && Math.random() < .3) return tira(P); const M = pick(D.mirar.filter(m => m[0] === P.nd)); if (M && (M[3] || Math.random() < .8)) { P.est = 'mira'; P.espera = M[3] === 'tienda' ? R(8, 14) : M[3] ? R(6, 10) : R(3.5, 7); if (M[3]) { P.lee = M[3]; P.mi = [M[1], M[2]]; P.tl = R(.5, 1); } return mira(P, M[1], M[2]); } P.espera = R(.2, 2.2); if (Math.random() < .5) mira(P, R(-1, 1), 1); };
   const paso = (P, dt) => {
     P.frio -= dt;
+    if (P === E.quieto && P.est !== 'mano' && P.est !== 'cae') { if (CH && !CH.solo && CH.p.includes(P)) calla(); mira(P, 0, 1); P.salto = Math.max(0, P.salto - dt); P.an += Math.atan2(Math.sin(P.dir - P.an), Math.cos(P.dir - P.an)) * Math.min(1, dt * 7); return; }
+    if (P.est === 'baila') { const c = (CORRO ? CORRO.t : 0) % 2.4; if (c < .9) P.an += dt * 7; else P.an += Math.atan2(Math.sin(-P.an), Math.cos(-P.an)) * Math.min(1, dt * 8); P.salto = c % .8 < .55 ? .3 : 0; return; }   // todos a la vez: vuelta y palmadas
     if (P.est === 'mano') { P.an += Math.atan2(Math.sin(P.dir - P.an), Math.cos(P.dir - P.an)) * Math.min(1, dt * 9); return; }
     if (P.est === 'cae') { const c = P.cae; c.t = Math.min(1, c.t + dt * 4); const k = c.t * (2 - c.t); P.x = c.x0 + (c.x - c.x0) * k; P.y = c.y0 + (c.y - c.y0) * k; if (c.t >= 1) { P.est = 'para'; P.espera = R(.8, 1.6); P.frio = 0; if (c.q) { if (CH) calla(); habla(P, c.q); } } return; }
     if (P.est === 'anda') { const [nx, ny] = D.nodos[P.ruta[0]], [px, py] = D.nodos[P.nd]; let ux = nx - px, uy = ny - py; const ul = Math.hypot(ux, uy); if (ul > 1) { ux /= ul; uy /= ul; } else ux = uy = 0;   // cada uno va por su derecha
       const fijo = P.ruta.length === 1 && POBL.includes(P.ruta[0]) ? 0 : 1, tx = nx - uy * P.rx * .85 * fijo, ty = ny + ux * P.ry * .8 * fijo; let dx = tx - P.x, dy = ty - P.y; const d = Math.hypot(dx, dy); if (d < 9 || (ul > 1 && (P.x - nx) * ux + (P.y - ny) * uy > -4 && d < 60)) { P.nd = P.ruta.shift(); P.atas = 0; if (!P.ruta.length) llega(P); return; }
-      dx /= d; dy /= d; const v = P.vel * dt * (D.alto / 125) * (.72 + .28 * Math.abs(dx)); let gx = dx, gy = dy;
+      dx /= d; dy /= d; const v = P.vel * (P.corre || 1) * dt * (D.alto / 125) * (.72 + .28 * Math.abs(dx)); let gx = dx, gy = dy;
       for (const Q of E.P) { if (Q === P || !Q.listo) continue; const c = cerca(P, Q), qx = Q.x - P.x, qy = Q.y - P.y; if (c < 1.8 && qx * dx + qy * dy > 0) { const l = (dx * qy - dy * qx) > 0 ? -1 : 1, f = (1.8 - c) * 1.1; gx += -dy * l * f; gy += dx * l * f; } }   // se aparta un poco para no chocar
       const g = Math.hypot(gx, gy) || 1, x0 = P.x, y0 = P.y; P.x += gx / g * v; P.y += gy / g * v; P.qx = x0; P.qy = y0; P.qv = v; P.qd = [dx, dy]; mira(P, gx / g, gy / g); }
+    else if (P.jue && P.est === 'para') { if ((P.espera -= dt) <= 0) sigue(P); }
     else if (P.est !== 'habla') { P.espera -= dt; if (P.est === 'para' && P.espera > .5 && Math.random() < dt * .12) P.salto = 1; if (P.lee) curiosea(P, dt);
       if (P.espera <= 0 && !P.cosa) { if (P.lee) suelta(P); const o = nodos.filter(n => n !== P.nd && !E.P.some(q => q !== P && (q.ruta[q.ruta.length - 1] || q.nd) === n)), g = o.filter(n => POBL.includes(n)), y = POBL.includes(P.nd); ve(P, pick(g.length && !y && Math.random() < .4 ? g : o.length ? o : nodos)); } }
     P.salto = Math.max(0, P.salto - dt); let da = P.dir - P.an; da = Math.atan2(Math.sin(da), Math.cos(da)); P.an += da * Math.min(1, dt * 7);
   };
   const choques = dt => {
-    const L = E.P.filter(P => P.listo && P.est !== 'mano' && P.est !== 'cae'), W = { anda: 1, para: .45, mira: .3, habla: .04 };
+    const L = E.P.filter(P => P.listo && P.est !== 'mano' && P.est !== 'cae'), W = { anda: 1, para: .45, mira: .3, habla: .04, baila: .1, saluda: .1, tira: .1 };
     for (let n = 0; n < 5; n++) { for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const P = L[i], Q = L[j], c = cerca(P, Q); if (c >= 1) continue; let ux = (P.x - Q.x) / (P.rx + Q.rx), uy = (P.y - Q.y) / (P.ry + Q.ry); if (c < .02) { ux = i % 2 ? .02 : -.02; uy = .01; } const l = Math.hypot(ux, uy), f = 1 - c, a = W[P.est], b = W[Q.est], X = ux / l * f * (P.rx + Q.rx), Y = uy / l * f * (P.ry + Q.ry); P.x += X * a / (a + b); P.y += Y * a / (a + b); Q.x -= X * b / (a + b); Q.y -= Y * b / (a + b); } for (const P of L) acera(P); }
     for (const P of L) if (P.est === 'anda' && P.qd) { const av = (P.x - P.qx) * P.qd[0] + (P.y - P.qy) * P.qd[1]; P.atas = av < P.qv * .35 ? P.atas + dt : Math.max(0, P.atas - dt * 2); if (P.atas > 1.1) { const v = V[P.nd].filter(n => n !== P.ruta[0]), at = P.ruta[0]; P.atas = 0; if (Math.random() < .6 && v.length) { P.ruta = [P.nd, pick(v)]; P.nd = at; } else { P.est = 'para'; P.espera = R(.5, 1.2); } } }   // no cabe: da media vuelta o espera
   };
-  E.cerca = cerca; E.mueve = dt => { for (const P of E.P) if (P.listo) paso(P, dt); choques(dt); if (E.P.length > 1 && !MANO) cruces(dt); if (CH) hablando(dt); };
+  E.cerca = cerca; E.mueve = dt => { for (const P of E.P) if (P.listo) paso(P, dt); choques(dt); vida(dt); if (E.P.length > 1 && !MANO) cruces(dt); if (CH) hablando(dt); };
   /* COGER A UNO CON EL DEDO y llevarlo hasta otro para que hablen: se callan todos y se pone dorado aquel con el que hablaría si lo sueltas */
   const ORO = new THREE.Color(1, .72, .12), aro = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: BOLA, color: 0xffc928, transparent: true, opacity: .95, depthWrite: false, blending: THREE.AdditiveBlending })); aro.visible = false; aro.renderOrder = -1; sc.add(aro); mats.push(aro.material);
   const dora = (P, on) => P.rig.root.traverse(o => {
@@ -173,16 +223,19 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     for (const q of got) { const u = q.userData; u.t += dt; if (u.t > u.d || !u.d) { const c = pick([[426, 846], [527, 862], [566, 811]]); u.x = c[0]; u.y = c[1]; u.vx = R(-26, 26); u.vy = R(-62, -30); u.t = 0; u.d = R(.35, .6); q.scale.setScalar(R(.5, 1.2)); } q.position.x = u.x + u.vx * u.t; q.position.y = -(u.y + u.vy * u.t + 150 * u.t * u.t); }
     E.mueve(dt);
     for (const P of E.P) {
-      P.rig.update(dt, { moving: P.est === 'anda', cheer: P.salto > 0 }); if (!P.listo) { mide(P); if (!P.listo) continue; } P.pop = Math.min(1, P.pop + dt * 3); const k = P.pop * (2 - P.pop);
+      P.rig.update(dt, { moving: P.est === 'anda' && P !== E.quieto, cheer: P.salto > 0 }); if (!P.listo) { mide(P); if (!P.listo) continue; } P.pop = Math.min(1, P.pop + dt * 3); const k = P.pop * (2 - P.pop);
       const al = P.est === 'mano' ? 16 : 0, zz = P.est === 'mano' || P.est === 'cae' ? D.H * FZ : P.y * FZ; P.base.position.set(P.x, -P.y + al, zz); P.base.scale.setScalar(k * (al ? 1.08 : 1)); P.gira.rotation.y = P.an; P.som.position.set(P.x, -P.y, zz - 110); if (MANO && MANO.q === P) { const f = 1 + .08 * Math.sin(T.value * 7); aro.position.set(P.x, -P.y, P.y * FZ - 105); aro.scale.set(P.an2 * 2.3 * f, P.an2 * 1.25 * f, 1); } P.som.scale.set(P.an2 * 1.25, P.an2 * .62, 1);
       const px = (P.x - E.ox) * E.esc, py = (P.y - al - E.oy - P.h * .9 - 8) * E.esc; if (P.el) { P.el.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`; P.el.style.zIndex = Math.round(P.y); P.el.style.visibility = ''; } if (CH && CH.q === P) { const w2 = CH.w || (CH.w = boc.offsetWidth), h2 = boc.offsetHeight, x = Math.max(6, Math.min(w - w2 - 6, px - w2 / 2)), y = Math.max(8, py - h2 - (P.el ? 26 : 8)); boc.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; boc.lastChild.style.left = Math.max(14, Math.min(w2 - 14, px - x)) + 'px'; }
     }
     REN.render(sc, cam);
   };
+  E.haz = k => { const l = E.P.filter(ocioso); suelta(l[0]); if (k === 'tira') { l[0].x = 420; l[0].y = 1032; tira(l[0]); } else ({ pilla, baila }[k] || (() => saludo(l[0])))(l); };   // para probar
+  E.sitioDe = P => [(P.x - E.ox) * E.esc, (P.y - E.oy - P.h * .9 - 8) * E.esc - 20];   // encima de su nombre
   E.toca = (x, y) => { const u = E.ox + x / E.esc, v = E.oy + y / E.esc, L = E.P.filter(P => P.listo && Math.abs(P.x - u) < D.alto * .36 && v < P.y + 12 && v > P.y - P.h * 1.05).sort((a, b) => b.y - a.y); if (!L.length) return null; L[0].salto = 1.4; return L[0]; };
   E.fin = () => { E.vivo = false; for (const m of mats) m.dispose && m.dispose(); sombra.dispose(); nom.remove(); if (REN.domElement.parentNode === caja) REN.domElement.remove(); sc.clear(); REN.renderLists.dispose(); };
   E.dibuja = dibuja; requestAnimationFrame(reloj); return E;
 }
 export function quita() { if (ACT) { ACT.fin(); ACT = null; } }
 const chj = document.createElement('script'); chj.src = new URL('charlas.js' + new URL(import.meta.url).search, import.meta.url); document.head.appendChild(chj);
+const suj = document.createElement('script'); suj.src = new URL('sueltas.js' + new URL(import.meta.url).search, import.meta.url); document.head.appendChild(suj);
 window.__plaza = { monta, quita, LUGAR, get act() { return ACT; } }; dispatchEvent(new Event('plaza-lista'));

@@ -154,7 +154,7 @@
 174|Basketball shot
 175|throws the ball at the farthest rival, wherever it is (infinite range). The ball takes 1.5 s to arrive and deals 76 damage. Keeps shooting the same rival until it dies, it dies, or it gets stunned. Cooldown 0.75 s.
 176|Fire three-pointer
-177|Super (charges with 4 balls that hit): a basket appears above the farthest rival and follows it wherever it goes, and Istian throws a fireball through the basket that deals triple damage (228).
+177|Super (charges with 4 balls that hit): a basket appears above the farthest rival and follows it wherever it goes, and Intian throws a fireball through the basket that deals triple damage (228).
 178|Unlocks the super: Fire three-pointer (basket over the farthest rival, fireball x3: 228).
 179|Cooldown 0.5 s (up to 3 balls in the air), but each ball deals 44. The super charges with 6 balls (triple: 132).
 180|The super's fireball deals 264.

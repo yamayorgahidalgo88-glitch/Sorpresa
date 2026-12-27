@@ -21,6 +21,6 @@
 ## Plan de niveles (Claude)
 - Profundidades: N3 jefe Batisko → puzle de luz con cristales (`luz`); N7 puzles de Barny → puzle de vuelos sin cruzarse (`vuelos`).
 - Nieves: N3 jefe Glacius → puzle de deslizarse por el hielo (`hielo`); N7 puzles de Cryo → artillería contra las defensas (`canones`).
-- Último Minuto: N3 jefe Ayew → partido de voleibol (`voley`); N7 puzles de Istian → circuito de cables (`cables`).
+- Último Minuto: N3 jefe Ayew → partido de voleibol (`voley`); N7 puzles de Intian → circuito de cables (`cables`).
 - Fogón: 1 `cocina` (pedidos), 2 puzles Feirón (verduras fugadas), 3 `cortar`, 4 `facturas` (pagar justo), 5 `camarero` (Willson), 6 puzles Willson (cucarachas), 7 `olla` (cocinar escondido), 8 jefe Willson, 9 jefe Peipo, 10 oleadas de facturas con El Cobrador.
 - Cocina (nivel 1): 8 cuencos con pan de arriba (hay que ponerlo para servir), separados y con hueco muerto entre ellos; botón «Basura» (v 20261224r).

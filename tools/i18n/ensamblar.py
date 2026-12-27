@@ -28,6 +28,12 @@ for k in list(out):   # los clubs ahora se llaman clanes: cada texto con «club�
     if re.search('club',k,re.I):
         c=lambda x:x.replace('Clubes','Clanes').replace('clubes','clanes').replace('Clubs','Clanes').replace('clubs','clanes').replace('Club','Clan').replace('club','clan')
         out.setdefault(c(k),out[k].replace('Club','Clan').replace('club','clan'))
+SINEMO=re.compile('[\U0001F000-\U0001FAFF\u2600-\u2604\u2607-\u262F\u2631-\u26FF\u2702-\u2712\u2716-\u27BF\u2B50\u2B55\u23E9-\u23FA\u2B06]\ufe0f?')   # los emojis se quitaron de la interfaz el 27-12: cada texto vale también sin el suyo
+def sinemo(x): x=re.sub(' '+SINEMO.pattern+'(?=[.,!)»])','',x); x=re.sub(SINEMO.pattern+' ','',x); return SINEMO.sub('',re.sub(' '+SINEMO.pattern,'',x))
+for k in list(out):
+    if SINEMO.search(k):
+        k2=sinemo(k)
+        if len(re.findall(r'[A-Za-zÀ-ÿ]',re.sub(r'\{\d+\}','',k2)))>2: out.setdefault(k2,sinemo(out[k]))
 bad=[b for b in bad if b[0] not in (599,600)]
 print(len(en),len(out),'sin traducir:',len(ks)-len(en))
 for b in bad: print('PH',b)

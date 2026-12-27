@@ -1,5 +1,5 @@
 # Cerebro — Índice (leer primero)
-Última actualización: 2026-12-26
+Última actualización: 2026-12-27
 
 ## Archivos
 - `TRASPASO.md` — ESTADO ACTUAL y cómo trabajar (se carga solo al iniciar)
@@ -17,6 +17,7 @@
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/lote_27dic.md` — lote de 21 puntos del 26-12 (hecho; ya eligió las ideas)
 - `proyectos/lote_27dic_b.md` — lote del 27-12 (hecho; esperan: calendario del mes, estadio mitad y mitad)
+- `proyectos/lote_28dic_b.md` — lote de 12 puntos del 27-12 (hecho): estadios cortados, colecciones sin monedas, plaza viva, sin emojis
 - `proyectos/lote_28dic.md` — lote del 28-12 (hecho; incluye 20261228b: Clomny Zombi, pase de 100, coste de nivel)
 - `proyectos/pagos.md` — Pase Plus de pago con Stripe: hecho y apagado; qué falta para abrirlo
 - `proyectos/historia_celestiales.md` — historia de Egis, Serafo y Nimbo contada por el usuario y cómo quedó (HECHA)

@@ -1,4 +1,4 @@
-/* MODO HISTORIA. «Los del Último Minuto» (Paira, Ayew e Istian) está aquí; las demás historias, en su archivo (js/historia_prof.js, js/historia_nieves.js…), que se añade a window.__historias.
+/* MODO HISTORIA. «Los del Último Minuto» (Paira, Ayew e Intian) está aquí; las demás historias, en su archivo (js/historia_prof.js, js/historia_nieves.js…), que se añade a window.__historias.
    Diálogos con retratos y fondos hechos en Blender (tools/blender/historia_fondos.py), combates especiales y minijuegos (los 3D, en js/historia3d.js).
    Se engancha a game.js mediante window.__sapi (datos y motor de combate) y le da window.__story.
    Textos: T(es, en) elige el idioma. */
@@ -70,7 +70,7 @@
   const SPK = {
     ayew: { name: 'Ayew', c: '#2f7de1', img: () => P().src('ayew', 'pose') },
     paira: { name: 'Paira', c: '#d9552b', img: () => P().src('paira', 'pose') },
-    istian: { name: 'Istian', c: '#2fb3d8', img: () => P().src('istian', 'pose') },
+    istian: { name: 'Intian', c: '#2fb3d8', img: () => P().src('istian', 'pose') },
     baltor: { name: 'Báltor', c: '#b8323a', img: () => P().src('baltor', 'pose') },
     cerbi: { name: 'Cerbi', c: '#e0301e', img: () => P().src('cerbi', 'pose') },
     nino: { name: () => T('Matón', 'Bully'), c: '#5a5f78', img: () => IMG('maton') },
@@ -433,7 +433,7 @@
         ['istian', 'Sistema defectuoso… falta un disco… ¿Amenaza? No. Dos… niños.', 'System faulty… a disc is missing… Threat? No. Two… kids.'],
         ['paira', 'Oye, que yo soy príncipe.', 'Hey, I\'m a prince.'],
         ['istian', 'Memoria incompleta. No recuerdo mi nombre. No recuerdo… para qué fui creado.', 'Memory incomplete. I don\'t remember my name. I don\'t remember… what I was made for.'],
-        ['ayew', 'En la caja pone «Istian». Ese puede ser tu nombre.', 'The crate says “Istian”. That can be your name.'],
+        ['ayew', 'En la caja pone «Intian». Ese puede ser tu nombre.', 'The crate says “Intian”. That can be your name.'],
         ['ayew', 'Y lo que te falta es un disco. ¡Busquemos uno de repuesto por toda la fábrica!', 'And what you\'re missing is a disc. Let\'s search the whole factory for a spare!']] },
     { ic: '🏀', t: ['El disco de repuesto', 'The spare disc'], s: ['Minijuego: baloncesto', 'Minigame: basketball'],
       pre: [['voz', 'Tras revolver almacenes y taquillas, encontraron un disco de repuesto. Pero era un disco de deporte… para jugar al baloncesto.', 'After searching storerooms and lockers, they found a spare disc. But it was a sports disc… for playing basketball.'],
@@ -447,10 +447,10 @@
         ['ayew', '¿Amos? Nosotros no somos tus amos.', 'Masters? We\'re not your masters.'],
         ['istian', 'Error. Todo robot tiene amos.', 'Error. Every robot has masters.'],
         ['paira', 'Este no. Somos tus amigos.', 'Not this one. We\'re your friends.']] },
-    { ic: '👑', t: ['Amigos, no amos', 'Friends, not masters'], s: ['Jefe: Istian', 'Boss: Istian'],
-      pre: [['voz', 'Istian pasó la noche entera mirando el aro, sin moverse.', 'Istian spent the whole night staring at the hoop, motionless.'],
+    { ic: '👑', t: ['Amigos, no amos', 'Friends, not masters'], s: ['Jefe: Intian', 'Boss: Intian'],
+      pre: [['voz', 'Intian pasó la noche entera mirando el aro, sin moverse.', 'Intian spent the whole night staring at the hoop, motionless.'],
         ['istian', 'Error de protocolo. Un robot sin dueño es un robot sin propósito. Necesito un propósito.', 'Protocol error. A robot without an owner is a robot without a purpose. I need a purpose.'],
-        ['ayew', 'Tu propósito es el que tú elijas, Istian.', 'Your purpose is whatever you choose, Istian.'],
+        ['ayew', 'Tu propósito es el que tú elijas, Intian.', 'Your purpose is whatever you choose, Intian.'],
         ['paira', 'A mí quisieron elegírmelo. Créeme, es mucho mejor así.', 'Someone tried to choose mine for me. Trust me, it\'s much better this way.'],
         ['istian', '«Elegir» no figura en mi manual. Conflicto de datos… Sobrecarga…', '“Choose” is not in my manual. Data conflict… Overload…'],
         ['istian', 'Activando «Proyecto Fireball». ¡Prueben que no me equivoco!', 'Activating “Project Fireball”. Prove to me I\'m not wrong!']],
@@ -458,9 +458,9 @@
       post: [['istian', 'Datos actualizados: amigos ≠ amos. Me gusta el nuevo concepto.', 'Data updated: friends ≠ masters. I like the new concept.'],
         ['istian', 'Elijo propósito: encestar. Y cuidar de vosotros.', 'Purpose chosen: scoring hoops. And looking after you.'],
         ['ayew', 'Trato hecho. Pero en mi equipo se reparten los remates.', 'Deal. But on my team we share the spikes.'],
-        ['paira', '¡Bienvenido al equipo, Istian!', 'Welcome to the team, Istian!']] },
+        ['paira', '¡Bienvenido al equipo, Intian!', 'Welcome to the team, Intian!']] },
     { ic: '💀', t: ['El ejército del rey', 'The king\'s army'], s: ['Oleadas de esqueletos', 'Waves of skeletons'],
-      pre: [['voz', 'Una tarde, Istian, Ayew y Paira jugaban al baloncesto en el patio de la fábrica.', 'One afternoon, Istian, Ayew and Paira were playing basketball in the factory yard.'],
+      pre: [['voz', 'Una tarde, Intian, Ayew y Paira jugaban al baloncesto en el patio de la fábrica.', 'One afternoon, Intian, Ayew and Paira were playing basketball in the factory yard.'],
         ['voz', 'De pronto el suelo tembló y el cielo se tiñó de rojo.', 'Suddenly the ground shook and the sky turned red.'],
         ['istian', 'Alerta. Se detecta un gran número de siluetas esqueléticas aproximándose.', 'Alert. A large number of skeletal silhouettes detected approaching.'],
         ['paira', '…Mi padre. Báltor ha enviado a su ejército para llevarme de vuelta.', '…My father. Báltor sent his army to bring me back.'],
@@ -603,8 +603,8 @@
     const el = listEl = document.createElement('div'); el.className = 'overlay storybox stlist';
     el.innerHTML = `<div class="mdbox" style="--trio:${c}"><button class="stback" aria-label="${T('Volver a las historias', 'Back to the stories')}"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">${n}</h2>
       <div class="stchars">${l.map(t => `<img src="${S().src(t, 'pose')}" alt="">`).join('')}</div>
-      ${open ? `<p class="cuhint">${T(`Capítulo completado: ${d}/10`, `Chapter progress: ${d}/10`)}</p>` : `<div class="stmaint lock o">🔒 ${T('Bloqueado', 'Locked')} ${window.iTip(T('Se desbloquea al tener a los 3 personajes del trío a nivel 8.', 'Unlocked when all 3 characters of the trio are at level 8.'))}</div>`}
-      ${ST.levels.map((L, k) => { const lock = !open || (k > d && !isDev()), dn = k < d; return `<button class="stlvrow${lock ? ' lock' : ''}${dn ? ' done' : ''}" data-k="${k}" ${lock ? 'disabled' : ''}><span class="n">${dn ? '✓' : k + 1}</span><span>${T(...L.t)}<small>${T(...L.s)}</small></span><span class="ic">${lock ? '🔒' : L.ic}</span></button>`; }).join('')}</div>`;
+      ${open ? `<p class="cuhint">${T(`Capítulo completado: ${d}/10`, `Chapter progress: ${d}/10`)}</p>` : `<div class="stmaint lock o">${T('Bloqueado', 'Locked')} ${window.iTip(T('Se desbloquea al tener a los 3 personajes del trío a nivel 8.', 'Unlocked when all 3 characters of the trio are at level 8.'))}</div>`}
+      ${ST.levels.map((L, k) => { const lock = !open || (k > d && !isDev()), dn = k < d; return `<button class="stlvrow${lock ? ' lock' : ''}${dn ? ' done' : ''}" data-k="${k}" ${lock ? 'disabled' : ''}><span class="n">${dn ? '✓' : k + 1}</span><span>${T(...L.t)}<small>${T(...L.s)}</small></span><span class="ic">${lock ? window.__ic('candado') : ''}</span></button>`; }).join('')}</div>`;
     document.body.appendChild(el);
     el.querySelector('.mdx').onclick = closeList; el.querySelector('.stback').onclick = () => { S().sfx.click(); closeList(); S().openStoryList(); }; el.onclick = e => { if (e.target === el) closeList(); };
     el.querySelectorAll('.stlvrow:not(.lock)').forEach(b => b.onclick = () => { S().sfx.click(); playLevel(+b.dataset.k); });

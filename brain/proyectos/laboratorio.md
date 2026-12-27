@@ -7,9 +7,9 @@
   - historia (llave histórica): Kogi Lunar, Feirón Kraken, Rix Faraón, Umbra Caballero (cristales morados; sus sombras llevan la armadura) + emoji luna.
   - olimpo: Crowan del Trueno, Barny Guardagrifos, Lodon mítico, Barwinn Hercúleo. Emoji Rayo (`assets/emo/rayo_*`).
   - dulce (llave de chuches): Aly, Bolab Chocolate (rastro y salpicaduras de chocolate), Dollix Helado, Blob Dulce + emoji galleta.
-  - navidad: Báltor de las nieves, Istian Elfo, Batisko de nieve, Jaspe navideño + emoji regalo. `hasta: '2026-12-31'` (incluido): después no salen llaves en sobres ni en el pase; las que tengas se pueden usar.
+  - navidad: Báltor de las nieves, Intian Elfo, Batisko de nieve, Jaspe navideño + emoji regalo. `hasta: '2026-12-31'` (incluido): después no salen llaves en sobres ni en el pase; las que tengas se pueden usar.
   - lava: Orión, Wirex, Nelu, Rogue + emoji volcán (el emoji lo elegí yo).
-- Premios: 10 % cada skin, 15 % emoji, resto monedas (150-250, pedido por el usuario). Skin conseguida o de personaje que no tienes: lo conseguido (skin, emoji o marco) pasa a MONEDAS (24-12, pedido por el usuario); solo lo de personajes que no tienes se reparte entre las otras.
+- Premios (27-12): SIN monedas. 10 % cada skin, 15 % emoji, frase, marco y estadio; lo que ya tienes reparte su % entre todo lo que falta. Lo de personajes que no tienes se reparte entre las otras skins.
 - Dónde salen llaves: pase niveles 1 y 30 (eliges cuál; en lugar de 10 monedas y del sobre dorado) y 3 % en sobres (2 puntos quitados a personajes nuevos, 1 a cartas).
 - Las cuentas de desarrollo ya tienen todas las skins: usan `PROG.labGot` para probar (botones «+1 llave» y «Reiniciar»). Las skins del laboratorio conservan `dulce: true` (no salen en la tienda ni a la IA); su marca `llave` es lo que deja usarlas a todos.
 - Llave guardada sin usar: entregables/llaves/llave_maestra.glb (no hacer nada con ella).

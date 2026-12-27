@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261229b';
-import { DIA } from './diamante.js?v=20261229b';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261229b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261229b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230a';
+import { DIA } from './diamante.js?v=20261230a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230a';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -111,11 +111,11 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   istian: { name: 'Intian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 76, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
     atkName: 'Tiro de baloncesto', atkDesc: 'lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 76 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.',
-    abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Istian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (228).',
+    abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Intian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (228).',
     lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 228).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 44. El súper se carga con 6 balones (triple: 132).', 'El balón de fuego del súper hace x4 el daño del básico de nivel 1 (304).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 800, atk: 80, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
-    atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo 🐾 (el de inicio): vida 800, zarpazo de 80 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 570, disparo de sombra de 70 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
+    atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo (el de inicio): vida 800, zarpazo de 80 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 570, disparo de sombra de 70 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
     abilName: 'Sombras', desc: 'No tiene súper. Por cada ronda que ya ha luchado acumula una sombra (la ronda en que lo colocas no cuenta: si está desde la ronda 1, en la 2 sale 1 sombra y en la 4 salen 3). Al empezar la ronda salen todas sus sombras, grises y de tipo al azar: cuerpo a cuerpo (vida 150, daño 50, 1 casilla, cada 1,2 s) en las 2 filas de delante de tu campo, o francotirador (vida 100, daño 30, 4 casillas, cada 1,2 s) en las 2 de atrás. Las sombras mejoran con el nivel de carta de Umbra (no con sus estrellas).',
     lv: ['Con al menos una sombra en el campo, Umbra se mueve el doble de rápido.', 'Velocidad según sombras vivas: 1 = x2, 2 = x3, 3 = x4, 4 = x5 (baja si mueren).', 'Cada vez que muere una de sus sombras, su siguiente ataque hace +30 de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -493,6 +493,35 @@ function invert3(m) {
 const Hm = solveHomography(BOARD.corners), Hinv = invert3(Hm);
 const apply = (m, x, y) => { const w = m[6] * x + m[7] * y + m[8]; return [(m[0] * x + m[1] * y + m[2]) / w, (m[3] * x + m[4] * y + m[5]) / w]; };
 const IMG = {};
+// iconos dibujados (en vez de emojis): ic('candado'), ic('medalla', '#cd7f32')…
+const ICOS = {
+  candado: '<path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#1c1740" stroke-width="5.5"/><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#dfe4f5" stroke-width="2.6"/><rect x="4" y="10" width="16" height="11.5" rx="3" C="#ffc93d"/><path d="M12 14v3.5" stroke="#1c1740" stroke-width="2.6"/>',
+  medalla: '<path d="M6 2h4.500l3 8h-5zM18 2h-4.500l-3 8h5z" C="#4a8dff"/><circle cx="12" cy="15" r="7" C="#ffc93d"/><path d="m12 11 1.2 2.6 2.8.3-2.1 1.9.6 2.800L12 17.200l-2.5 1.4.6-2.800L8 13.900l2.8-.3z" fill="#fff"/>',
+  gema: '<path d="M7 4h10l5 6-10 11L2 10z" C="#4fd8ff"/><path d="M2.5 10h19M9 10l3 10 3-10-3-5.500z" fill="none" stroke="#1c1740" stroke-width="1.2"/>',
+  corona: '<path d="M3 19 2 7l5.5 4L12 4l4.5 7L22 7l-1 12z" C="#ffc93d"/>',
+  estrella: '<path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.100l1.4-7L2 9.300l7-.8z" C="#ffc93d"/>',
+  foto: '<rect x="2.5" y="4" width="19" height="16" rx="3" C="#7fd0ff"/><path d="m4 18 5-7 4 5 2.5-3 4.5 5z" fill="#2fae5c"/><circle cx="16.5" cy="8.5" r="2" fill="#ffd84a"/>',
+  dado: '<rect x="3" y="3" width="18" height="18" rx="4.5" C="#fff"/><g fill="#1c1740"><circle cx="8" cy="8" r="1.7"/><circle cx="16" cy="8" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="8" cy="16" r="1.7"/><circle cx="16" cy="16" r="1.7"/></g>',
+  frase: '<path d="M4 3h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5.5 5V16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" C="#fff"/><path d="M6.5 7.500h11M6.5 11.500h7" stroke="#6a4bd8" stroke-width="2"/>',
+  volumen: '<path d="M2.5 9H7l6-5.500v17L7 15H2.500z" C="#fff"/><path d="M16 8.500c2 2 2 5 0 7M18.8 5.500c3.6 3.7 3.6 9.3 0 13" fill="none" stroke="#ffc93d" stroke-width="2.2"/>',
+  musica: '<path d="M9 5.5 20 3v13.500a3.3 3.3 0 1 1-2.6-3.200V7.700L11.6 9v9.500A3.3 3.3 0 1 1 9 15.300z" C="#ff9ad8"/>',
+  espada: '<path d="M21.5 2.5 20 8l-9.5 9.5-4-4L16 4z" C="#e8eefc"/><path d="m4.5 12.5 7 7M7 17l-4 4" stroke="#1c1740" stroke-width="5"/><path d="m4.5 12.5 7 7M7 17l-4 4" stroke="#ffc93d" stroke-width="2.6"/>',
+  huella: '<g C="#ffb36b"><ellipse cx="5" cy="11" rx="2.4" ry="3"/><ellipse cx="9.5" cy="6" rx="2.4" ry="3.2"/><ellipse cx="14.5" cy="6" rx="2.4" ry="3.2"/><ellipse cx="19" cy="11" rx="2.4" ry="3"/><path d="M12 11c3.5 0 6 4 6 6.5 0 4-3.5 3-6 3s-6 1-6-3C6 15 8.5 11 12 11z"/></g>',
+  boton: '<rect x="2" y="5" width="20" height="13" rx="4" C="#4fd06a"/><path d="m12 9.5 8 7-3.7.4 1.9 3.6-2.4 1.1-1.7-3.700L12 20z" C="#fff"/>',
+  reloj: '<circle cx="12" cy="12" r="9.5" C="#fff"/><path d="M12 6.500V12l4 2.5" fill="none" stroke="#6a4bd8" stroke-width="2.4"/>',
+  calendario: '<rect x="2.5" y="4" width="19" height="17.5" rx="3" C="#fff"/><path d="M2.5 7a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v3h-19z" C="#ff5a5a"/><path d="M7 2v4M17 2v4" stroke="#1c1740" stroke-width="2.4"/><path d="M6.5 13.500h3M14.5 13.500h3M6.5 17.500h3M14.5 17.500h3" stroke="#6a4bd8" stroke-width="2.4"/>',
+  lista: '<rect x="4" y="2.5" width="16" height="19" rx="2.5" C="#ffe9b8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#8a5a2c" stroke-width="2"/>',
+  ver: '<circle cx="12" cy="12" r="10" C="#fff"/><path d="M9.5 7v10l8-5z" fill="#2fae5c"/>',
+  enviar: '<path d="M2.5 11.5 21.5 3l-5 18-5-6.500z" C="#fff"/><path d="m11.5 14.5 10-11.5" stroke="#1c1740" stroke-width="1.4"/>',
+  cartas: '<rect x="3" y="5" width="11" height="15.5" rx="2.2" transform="rotate(-10 8 13)" C="#ff7a7a"/><rect x="10" y="4" width="11" height="15.5" rx="2.2" transform="rotate(8 15 12)" C="#fff"/>',
+  cambio: '<path d="M19.5 8A8.5 8.5 0 0 0 4 9.500M4.5 16A8.5 8.5 0 0 0 20 14.5" fill="none" stroke="#fff" stroke-width="2.8"/><path d="M20.5 3v6h-6zM3.5 21v-6h6z" fill="#fff"/>',
+  papelera: '<path d="M5 8h14l-1.2 13.500H6.200z" C="#ff7a7a"/><path d="M3 6.500h18M9 6V3h6v3" fill="none" stroke="#fff" stroke-width="2.2"/>',
+  escudo: '<path d="M12 2 21 5v7c0 5-4 8.5-9 10-5-1.5-9-5-9-10V5z" C="#4a8dff"/>',
+  diana: '<circle cx="12" cy="12" r="10" C="#ff4a4a"/><circle cx="12" cy="12" r="6.5" fill="#fff"/><circle cx="12" cy="12" r="3" fill="#ff4a4a"/>',
+  calavera: '<path d="M12 2c5.5 0 9 3.8 9 8.5 0 3-1.5 5-3.5 6.200V21h-11v-4.300C4.5 15.5 3 13.5 3 10.5 3 5.8 6.5 2 12 2z" C="#fff"/><g fill="#1c1740"><circle cx="8.3" cy="11" r="2.3"/><circle cx="15.7" cy="11" r="2.3"/><path d="m12 13.5 1.3 2.500h-2.600z"/></g>',
+  llave: '<circle cx="7.5" cy="8" r="5.5" C="#ffc93d"/><circle cx="7.5" cy="8" r="2" fill="#1c1740"/><path d="m11 11.5 10 9.500M16.5 16.500l3-3" stroke="#1c1740" stroke-width="5"/><path d="m11 11.5 10 9.500M16.5 16.500l3-3" stroke="#ffc93d" stroke-width="2.6"/>',
+};
+const ic = (k, c = '') => `<svg class="ici" viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">${(ICOS[k] || '').replace(/ C="([^"]+)"/g, (m, d) => ` fill="${c && k === 'medalla' && d === '#ffc93d' ? c : d}" stroke="#1c1740" stroke-width="1.8"`)}</svg>`; window.__ic = ic;
 const load = url => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(url); i.src = url; });
 
 /* =========================================================
@@ -798,12 +827,12 @@ function stats(u) {
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);
   if (u.xs) { const x = Math.pow(1.2, u.xs); u.maxHp = Math.round(u.maxHp * x); u.atk = Math.round(u.atk * x); }   // estrellas extra (historia, un solo personaje)
   if (u.waveK != null) { const f = [3, 5, 6.5][Math.min(2, u.waveK)] * (G.story && G.story.wk || 1); u.maxHp = Math.round(u.def.hp * f); u.atk = Math.round(u.def.atk * f); }   // modo historia (oleadas): cada ronda el esqueleto sube de ★ (vida y daño)   // los renos de Wyrex: vida fija (150)
-  if (u.type === 'istian') u.atk = Math.round([76, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Istian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
+  if (u.type === 'istian') u.atk = Math.round([76, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Intian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
   if (u.boss) u.maxHp = Math.round(u.maxHp * BOSS_HP_X);   // el jefe: nivel de carta 100 y el triple de vida
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
-  if (u.team === 'e' && u.type === 'istian' && G.story && G.story.botGray && !NET.on) u.gray = true;   // robots de la fábrica: Istian gris, alcance 2 y la mitad de daño
+  if (u.team === 'e' && u.type === 'istian' && G.story && G.story.botGray && !NET.on) u.gray = true;   // robots de la fábrica: Intian gris, alcance 2 y la mitad de daño
   if (u.gray) u.atk = Math.round(u.atk / 2);
   u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .4 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (u.type === 'umbra' && u.um) { u.maxHp = Math.round(u.maxHp * 570 / 800); u.atk = Math.round(u.atk * 70 / 80); u.range = G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0); u.as = u.baseAs = 1.4 * PACE; }   // Umbra francotirador
@@ -963,7 +992,7 @@ const PACK_TIERS = [
   { id: 'arcoiris', p: 0.1, cards: 30, coins: [100, 150] },   // personaje nuevo seguro + 30 cartas repartidas entre 1 o 2 que tengas (si los tienes todos, solo las cartas)
 ];
 const NEW_EXTRA_CARDS = 5;
-// LLAVES Y LABORATORIO (para todos desde el 23-12-2026): cada llave abre una colección (4 skins + 1 emoji + 1 frase + 1 marco + monedas).
+// LLAVES Y LABORATORIO (para todos desde el 23-12-2026): cada llave abre una colección (4 skins + 1 emoji + 1 frase + 1 marco + 1 estadio).
 // Una colección es pública sola cuando tiene sus 4 skins hechas (ver keyPub); las demás solo las ven las cuentas de desarrollo
 const LLAVES = {
   vaquero: { name: 'Llave vaquera', col: 'Colección Salvaje Oeste', color: '#ffb02a', frase: '¡Arriba las manos!', emo: ['estrella', 'Emoji Estrella de sheriff'], marco: ['k-vaquero', 'Marco vaquero'], skins: ['pomona:justiciera', 'ayew:remate', 'dirk:bandido', 'jess:serif'] },
@@ -987,7 +1016,7 @@ const SKIN_PRONTO = {};   // en su colección pero sin modelo aún: salen como �
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
 const keyLive = k => { const h = LLAVES[k].hasta; return (!h || Date.now() < new Date(h + 'T23:59:59.999').getTime()) && (!TEMP_ON || tempFase(k) !== 'pausa'); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
 const keyPub = k => (TEMPORADAS[k] ? tempVis(k) : !LLAVES[k].dev) && LLAVES[k].skins.length > 3 && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // las de temporada esperan a la suya
-const LAB_P = { skin: 10, emo: 15, frase: 15, marco: 15, est: 5 }, LAB_COINS = [150, 250];   // % de cada skin, del emoji, de la frase (se usa como un emoji), del marco y del estadio; el resto, monedas (más que en los sobres: 40-150)
+const LAB_P = { skin: 10, emo: 15, frase: 15, marco: 15, est: 15 };   // % de cada skin, del emoji, de la frase (se usa como un emoji), del marco y del estadio (desde el 27-12 no tocan monedas: su parte es del estadio). Lo que ya tienes reparte su % entre todo lo que falta
 const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de esos 3 puntos se quitan a los personajes nuevos y 1 a las cartas
 // SKINS (aspectos): todas iguales, sin categorías. No cambian nada de la partida.
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
@@ -1028,7 +1057,7 @@ const SKINS = {
   nelu: [{ id: 'ardiente', name: 'Nelu flor ardiente', tex: 'glb:sk_nelu', fxc: '#ff4a1c', pose: 'assets/skins/nelu_pose.webp', dulce: true }],
   osko: [{ id: 'fatuo', name: 'Wyrex fuego fatuo', tex: 'glb:sk_wirex', fxc: '#ff6a1a', pose: 'assets/skins/wirex_pose.webp', dulce: true }],
   jaspe: [{ id: 'navidad', name: 'Jaspe navideño', tex: 'glb:sk_jaspe', fxc: '#5fd8ff', pose: 'assets/skins/jaspe_pose.webp', dulce: true }],
-  istian: [{ id: 'elfo', name: 'Istian Elfo', tex: 'glb:sk_istian_elfo', fxc: '#2fbf55', pose: 'assets/skins/istian_elfo_pose.webp', dulce: true }],
+  istian: [{ id: 'elfo', name: 'Intian Elfo', tex: 'glb:sk_istian_elfo', fxc: '#2fbf55', pose: 'assets/skins/istian_elfo_pose.webp', dulce: true }],
   batisko: [{ id: 'nieve', name: 'Batisko de nieve', tex: 'glb:sk_batisko', fxc: '#9fdcff', pose: 'assets/skins/batisko_pose.webp', dulce: true }],
   baltor: [{ id: 'nieve', name: 'Báltor de las nieves', tex: 'glb:sk_baltor_nieve', fxc: '#2f8fff', pose: 'assets/skins/baltor_nieve_pose.webp', dulce: true }],
   pomona: [{ id: 'justiciera', name: 'Pomona Justiciera', tex: 'glb:sk_pomona', fxc: '#c8743a', pose: 'assets/skins/pomona_pose.webp', dulce: true }],
@@ -1246,9 +1275,9 @@ function showReward(res, tier = 'normal') {
       extra = `${inLab(res.id) && !skxHas('semo', res.id) ? '<p class="rw-next">Con más llaves puedes conseguir su emoji y después su foto</p>' : ''}<button class="btn green rw-use">Activar skin</button>`;
     } else {
       const ch = CHARS[res.t];
-      art = `<div class="bcard rw-card" style="--fam:${ch.color};--trio:${trioC(res.t)}"><img src="${src(res.t, 'pose')}" alt=""><div class="band"><div class="nm">${ch.name}</div></div>${res.kind === 'cartas' ? (res.max ? `<div class="rw-x rw-frag o">💎 +${res.n}</div>` : `<div class="rw-x o">x${res.n}</div>`) : ''}${res.kind === 'cartas' && res.max ? '<div class="rw-cross">✕</div>' : ''}</div>`;
+      art = `<div class="bcard rw-card" style="--fam:${ch.color};--trio:${trioC(res.t)}"><img src="${src(res.t, 'pose')}" alt=""><div class="band"><div class="nm">${ch.name}</div></div>${res.kind === 'cartas' ? (res.max ? `<div class="rw-x rw-frag o">+${res.n}</div>` : `<div class="rw-x o">x${res.n}</div>`) : ''}${res.kind === 'cartas' && res.max ? '<div class="rw-cross">✕</div>' : ''}</div>`;
       if (res.kind === 'nuevo') { title = '¡Nuevo personaje!'; sub = `${ch.name} se une a tu bestiario`; }
-      else if (res.max) { title = `+${res.n} 💎 fragmentos`; sub = `${ch.name} ya está al máximo: sus cartas se convierten en fragmentos`; }
+      else if (res.max) { title = `+${res.n} fragmentos`; sub = `${ch.name} ya está al máximo: sus cartas se convierten en fragmentos`; }
       else { title = `+${res.n} cartas`; sub = `de ${ch.name}`; extra = cardBar(res.t); }
     }
     el.className = 'tier-' + tier;
@@ -1296,7 +1325,7 @@ function miniCard(t, extra = '') {
   const ch = CHARS[t], c = COLLECTION[t];
   const nx = c && LEVEL_COST[c.level + 1], canUp = nx && c.cards >= nx.cards && PROG.coins >= nx.coins;   // borde verde: se puede subir de nivel
   const k = c ? activeSkin(t) : null;
-  return `<div class="dcard${c ? '' : ' locked'}${canUp ? ' canup' : ''}${k ? ' skinned' : ''}" data-t="${t}" style="--fam:${ch.color};--trio:${trioC(t)}"><img src="${skinImg(t, 'pose', k)}" alt=""${cardZ(t, k)}><div class="dcost">${ch.cost}</div>${c ? `<div class="dlv">Nv.${c.level}</div>` : '<div class="dlock">🔒</div>'}<div class="band"><div class="nm">${ch.name}</div></div>${extra}</div>`;
+  return `<div class="dcard${c ? '' : ' locked'}${canUp ? ' canup' : ''}${k ? ' skinned' : ''}" data-t="${t}" style="--fam:${ch.color};--trio:${trioC(t)}"><img src="${skinImg(t, 'pose', k)}" alt=""${cardZ(t, k)}><div class="dcost">${ch.cost}</div>${c ? `<div class="dlv">Nv.${c.level}</div>` : `<div class="dlock">${ic('candado')}</div>`}<div class="band"><div class="nm">${ch.name}</div></div>${extra}</div>`;
 }
 function slotsHtml(deck) {
   return Array.from({ length: DECK_MAX }, (_, i) => deck[i] ? miniCard(deck[i]) : '<div class="dslot"><span>+</span></div>').join('');
@@ -1320,7 +1349,7 @@ function renderDecks() {
   const sb = $('#dkSelect'), isSel = editDeck === PROG.deck;
   sb.disabled = !isSel && !deckFull(deck); sb.classList.toggle('on', isSel); sb.title = isSel ? 'Mazo en uso' : 'Usar este mazo';
   const SORTS = { coste: (a, b) => CHARS[a].cost - CHARS[b].cost, nivel: (a, b) => cardLv(a) - cardLv(b), nombre: (a, b) => CHARS[a].name.localeCompare(CHARS[b].name, 'es'), mejora: (a, b) => CHARS[a].cost - CHARS[b].cost, trio: () => 0 };
-  const SORT_LBL = { coste: '💧 Coste', nivel: '⭐ Nivel', nombre: 'A-Z', mejora: '⬆ Mejora', trio: '👥 Tríos' }, SORT_DIR = { coste: 1, nivel: -1, nombre: 1, mejora: 1, trio: 1 };
+  const SORT_LBL = { coste: 'Coste', nivel: 'Nivel', nombre: 'A-Z', mejora: 'Mejora', trio: 'Tríos' }, SORT_DIR = { coste: 1, nivel: -1, nombre: 1, mejora: 1, trio: 1 };
   const srt = 'trio', dir = PROG.dkDir === 1 || PROG.dkDir === -1 ? PROG.dkDir : SORT_DIR[srt];
   const canUpCards = t => { const c = COLLECTION[t], nx = c && LEVEL_COST[c.level + 1]; return nx && c.cards >= nx.cards ? 1 : 0; };   // tienes cartas para subirlo
   document.querySelectorAll('#dksort button').forEach(b => {
@@ -1334,7 +1363,7 @@ function renderDecks() {
   const mc = t => miniCard(t, deck.includes(t) ? '<div class="inDeck o">✓</div>' : '');
   $('#dcoll').classList.toggle('trios', srt === 'trio');
   $('#dcoll').innerHTML = srt === 'trio'   // filas de 3 por trío, con su nombre encima; los que faltan, huecos negros
-    ? TRIOS.map(([n, c, l], i) => `<div class="trioH" style="--trio:${c}"><span>${n}</span>${TRIO_MASTERY[i] ? `<button class="trioM" data-i="${i}">🏅 Maestría de trío</button>` : ''}</div>` + [0, 1, 2].map(k => l[k] && CHARS[l[k]] ? mc(l[k]) : '<div class="dhole"></div>').join('')).join('')
+    ? TRIOS.map(([n, c, l], i) => `<div class="trioH" style="--trio:${c}"><span>${n}</span>${TRIO_MASTERY[i] ? `<button class="trioM" data-i="${i}">Maestría de trío</button>` : ''}</div>` + [0, 1, 2].map(k => l[k] && CHARS[l[k]] ? mc(l[k]) : '<div class="dhole"></div>').join('')).join('')
     : order.map(mc).join('');
   document.querySelectorAll('#dcoll .trioM').forEach(b => b.onclick = () => { sfx.click(); openTrioMastery(+b.dataset.i); });
   document.querySelectorAll('#dcoll .dcard').forEach(el => { if (deck.includes(el.dataset.t)) el.classList.add('used'); });
@@ -1363,10 +1392,10 @@ function openStory(i) {
   const [n, c, l] = TRIOS[i], ok = storyOpen(i);
   document.querySelectorAll('.overlay.storybox').forEach(x => x.remove());
   const el = document.createElement('div'); el.className = 'overlay storybox';
-  el.innerHTML = `<div class="mdbox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">📖 Historia · ${n}</h2>
+  el.innerHTML = `<div class="mdbox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Historia · ${n}</h2>
     <div class="stchars">${l.map(t => `<img src="${src(t, 'pose')}" alt="">`).join('')}</div>
-    ${ok ? `<div class="stmaint o">🚧 En mantenimiento 🚧</div>`
-      : `<div class="stmaint lock o">🔒 Bloqueado ${l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length}/3 ${iTip('Se desbloquea al tener a <b>los 3 personajes</b> del trío a <b>nivel 8</b>.')}</div>`}
+    ${ok ? `<div class="stmaint o">En mantenimiento</div>`
+      : `<div class="stmaint lock o">Bloqueado ${l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length}/3 ${iTip('Se desbloquea al tener a <b>los 3 personajes</b> del trío a <b>nivel 8</b>.')}</div>`}
     <div class="stlevels">${Array.from({ length: 10 }, (_, k) => `<div class="stlv">${k + 1}</div>`).join('')}</div></div>`;
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
   document.body.appendChild(el);
@@ -1377,7 +1406,7 @@ let bibScroll = 0;
 function openStoryList() {
   document.querySelectorAll('.overlay.storybox').forEach(x => x.remove());
   const el = document.createElement('div'), en = window.LANG === 'en' ? 'en' : 'es', im = f => `assets/historia/biblio/b${f}.webp`; el.className = 'overlay storybox bibbox';
-  const estado = i => { const l = TRIOS[i][2], n = l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length; return !storyOpen(i) ? ['lock', `🔒 ${n}/3`] : window.__story && window.__story.has(i) ? ['', ''] : ['lock', '🚧']; };
+  const estado = i => { const l = TRIOS[i][2], n = l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length; return !storyOpen(i) ? ['lock', `${n}/3`] : window.__story && window.__story.has(i) ? ['', ''] : ['lock', 'Pronto']; };
   const libro = (i, [[cx, cy], ...P]) => { const [c, t] = estado(+i);
     return `<button class="biblib ${c}" data-i="${i}" aria-label="${TRIOS[i][0]}" style="clip-path:polygon(${P.map(p => p[0] + '% ' + p[1] + '%').join(',')})"></button>${t ? `<span class="biblk o" style="left:${cx}%;top:${cy}%">${t}</span>` : ''}`; };
   const puestos = new Set(BIBLIO.flatMap(b => Object.keys(b))), sueltos = Object.keys(TRIO_MASTERY).filter(i => !puestos.has(i));   // un trío nuevo sin libro todavía sale como botón
@@ -1392,14 +1421,14 @@ function openStoryList() {
 // MAESTRÍA DE TRÍO: llega a nivel 10 (maestría) con los tres del trío y te llevas una maestría especial. De momento solo el trío 1
 function openTrioMastery(i) {   // como la maestría de un personaje, pero cada nivel hay que tenerlo con LOS TRES
   const [n, c, l] = TRIOS[i], M = TRIO_MASTERY[i], lv = t => owns(t) ? cardLv(t) : 0, minL = Math.min(...l.map(lv));
-  const ICON = { foto: '🖼️', marco: '🔲', fondo: '🌋', maestria: '🏅', historia: '📖' }, id = 'trio:' + M.key;
+  const ICON = { foto: ic('foto'), marco: ic('foto'), fondo: ic('foto'), maestria: ic('medalla'), historia: ic('lista') }, id = 'trio:' + M.key;
   const used = k => { if (k === 'historia') return false; const me = myProfile(); return k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id : k === 'fondo' ? me.bg === M.bg : me.mastery === id; };
   const el = document.createElement('div'); el.className = 'overlay favpick';
   const draw = () => {
   el.innerHTML = `<div class="mdbox trioBox" style="--trio:${c}"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Maestría de trío · ${n} ${iTip('Cada recompensa se consigue al llegar a ese nivel <b>con los tres</b> personajes del trío.')}</h2>
-    <div class="trioProg">${l.map(t => `<div class="${lv(t) >= 10 ? 'ok' : ''}"><img src="${src(t, 'pose')}" alt=""><b>${CHARS[t].name}</b><i style="width:${lv(t) * 10}%"></i><small>${owns(t) ? 'Nv. ' + lv(t) : '🔒 No lo tienes'}</small></div>`).join('')}</div>
+    <div class="trioProg">${l.map(t => `<div class="${lv(t) >= 10 ? 'ok' : ''}"><img src="${src(t, 'pose')}" alt=""><b>${CHARS[t].name}</b><i style="width:${lv(t) * 10}%"></i><small>${owns(t) ? 'Nv. ' + lv(t) : 'No lo tienes'}</small></div>`).join('')}</div>
     <div class="mastlist">${M.lv.map(m => { const ok = minL >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}<small>con los 3</small></div><div class="mastitems">${m.items.map(([k, nm]) =>
-      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${k === 'foto' ? trioPhoto(M, c) : k === 'marco' ? trioFrame(M, c) : k === 'fondo' ? trioLobby(M) : `<div class="ava empty">${ICON[k]}</div>`}</div><div class="mastname"><b>${k === 'maestria' ? 'Maestría «' + M.name + '»' : nm}</b>${!ok ? '' : k === 'historia' ? `<button class="btn purple mastuse" data-k="historia">📖 Abrir</button>` : used(k) ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}">Usar</button>`}<small>${ok ? '' : `🔒 ${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
+      `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${k === 'foto' ? trioPhoto(M, c) : k === 'marco' ? trioFrame(M, c) : k === 'fondo' ? trioLobby(M) : `<div class="ava empty">${ICON[k]}</div>`}</div><div class="mastname"><b>${k === 'maestria' ? 'Maestría «' + M.name + '»' : nm}</b>${!ok ? '' : k === 'historia' ? `<button class="btn purple mastuse" data-k="historia">Abrir</button>` : used(k) ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}">Usar</button>`}<small>${ok ? '' : `${l.filter(t => lv(t) >= m.lv).length}/3 a nivel ${m.lv}`}</small></div></div>`).join('')}</div></div>`; }).join('')}</div></div>`;
   el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
   el.querySelectorAll('.mastuse').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'historia') { sfx.click(); return openStory(i); } sfx.merge();
     if (k === 'foto') { PROG.avatar = id; if (!frameFits(PROG.frame, id)) PROG.frame = ''; }
@@ -1533,7 +1562,7 @@ function showDiaReward() {   // al acabar la partida: las que hayas conseguido
   const t = (G.diaNew || []).shift(); if (!t) return;
   const el = document.createElement('div'); el.id = 'mreward';
   el.innerHTML = `<div class="mrrays"></div><div class="mrin"><div class="mrtop o">¡Maestría de diamante!</div><div class="mrrank o r-diamante">${CHARS[t].name}</div>
-    <div class="mritems"><div class="mritem"><div class="mrart"><div class="ava empty mrbig-medal">💎</div></div><div class="mrname o">«${DIA[t][0]}»</div></div></div>
+    <div class="mritems"><div class="mritem"><div class="mrart"><div class="ava empty mrbig-medal">${ic('gema')}</div></div><div class="mrname o">«${DIA[t][0]}»</div></div></div>
     <p class="mrnote">Úsalo desde el personaje o en Perfil → Personalizar</p><button class="btn green" id="mrOk">¡Genial!</button></div>`;
   document.body.appendChild(el); sfx.win();
   el.querySelector('#mrOk').onclick = () => { sfx.click(); el.classList.add('out'); setTimeout(() => { el.remove(); showDiaReward(); }, 350); };
@@ -1595,8 +1624,8 @@ function openRename() {
   const el = document.createElement('div'); el.className = 'overlay rename';
   el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Cambiar nombre</h2>
     <input class="rnin" maxlength="14" placeholder="Nuevo nombre" autocomplete="off" spellcheck="false" value="${(PROG.name || '').replace(/"/g, '&quot;')}">
-    <p class="ngmsg rnmsg">${cost ? `Cuesta <b>${cost}</b> 🪙 (cada cambio cuesta 500 más)` : 'Este cambio es <b>gratis</b>' + (isDevAcc() && !PROG.devNormal ? ' (cuenta de desarrollo)' : '. El siguiente costará 500 🪙')}</p>
-    <button class="btn green rnok">${cost ? 'Cambiar · ' + cost + ' 🪙' : 'Cambiar gratis'}</button></div>`;
+    <p class="ngmsg rnmsg">${cost ? `Cuesta <b>${cost}</b> monedas (cada cambio cuesta 500 más)` : 'Este cambio es <b>gratis</b>' + (isDevAcc() && !PROG.devNormal ? ' (cuenta de desarrollo)' : '. El siguiente costará 500 monedas')}</p>
+    <button class="btn green rnok">${cost ? 'Cambiar · ' + cost + ' monedas' : 'Cambiar gratis'}</button></div>`;
   document.body.appendChild(el);
   const inp = el.querySelector('.rnin'), msg = el.querySelector('.rnmsg'), ok = el.querySelector('.rnok');
   const close = () => el.remove();
@@ -1606,7 +1635,7 @@ function openRename() {
     const n = inp.value.replace(/\s+/g, ' ').trim();
     if (!/^[\p{L}\p{N} _.-]{3,14}$/u.test(n)) { msg.className = 'ngmsg rnmsg warn'; msg.textContent = 'Entre 3 y 14 letras o números'; return sfx.no(); }
     if (n === PROG.name) { msg.className = 'ngmsg rnmsg warn'; msg.textContent = 'Ese ya es tu nombre'; return sfx.no(); }
-    if (PROG.coins < cost) { msg.className = 'ngmsg rnmsg warn'; msg.textContent = `Te faltan ${cost - PROG.coins} 🪙`; return sfx.no(); }
+    if (PROG.coins < cost) { msg.className = 'ngmsg rnmsg warn'; msg.textContent = `Te faltan ${cost - PROG.coins} monedas`; return sfx.no(); }
     if (busy) return; busy = true; ok.disabled = true; msg.className = 'ngmsg rnmsg'; msg.textContent = 'Comprobando…';
     try {
       const j = await api('rename', { newName: n });
@@ -1624,7 +1653,7 @@ let PFDE = '';   // de dónde se abrió el perfil: al volver se regresa ahí
 function openProfile(view = null) { PFVIEW = view; PFDE = view && G.screen === 'friends' && SOC.v !== 'plaza' ? SOC.v : ''; renderProfile(); show('user'); }
 function pintaPfAdd(n) {   // perfil de otra persona: añadirla como amiga si aún no lo es
   const b = $('#pfAdd'), ya = n && FR.friends.some(f => same2(f, n)), env = n && FR.sent.some(f => same2(f, n)); b.classList.toggle('hide', !n || ya || same2(n, PROG.name)); if (b.classList.contains('hide')) return;
-  b.disabled = !!env; b.textContent = env ? 'Solicitud enviada' : '➕ Amigo';
+  b.disabled = !!env; b.textContent = env ? 'Solicitud enviada' : 'Amigo';
   b.onclick = async () => { if (b.disabled) return; b.disabled = true; sfx.click(); try { const j = await api('invite', { to: n }); FR = { ...FR, ...j.me }; if (!FR.friends.some(f => same2(f, n)) && !FR.sent.some(f => same2(f, n))) FR.sent = [...FR.sent, n]; sfx.merge(); } catch (e) { sfx.no(); lobbyWarn(e.message); } if (PFVIEW && PFVIEW.name === n) pintaPfAdd(n); };
 }
 function renderProfile() {
@@ -1664,7 +1693,7 @@ function openCustomize(tab = 'foto') {
     const me = myProfile();
     if (tab === 'foto') {
       const ids = [...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(avatarOk), ...mySkins('sava').map(k => k.t + ':sk-' + k.id), ...TYPES.flatMap(t => [t, ...['bronce', 'plata', 'oro', 'diamante'].map(v => t + ':' + v).filter(avatarOk)])];
-      return `<p class="cuhint">${iTip('Fotos de tus personajes. Las de bronce, plata y oro se ganan en su Maestría.')}</p><div class="dcoll fpgrid">${ids.map(id => { const ok = avatarOk(id); return `<div class="cuava${ok ? '' : ' locked'}${me.avatar === id ? ' on' : ''}" data-id="${id}">${avatarHtml(id, '')}${ok ? '' : '<b class="o">🔒</b>'}</div>`; }).join('')}</div>`;
+      return `<p class="cuhint">${iTip('Fotos de tus personajes. Las de bronce, plata y oro se ganan en su Maestría.')}</p><div class="dcoll fpgrid">${ids.map(id => { const ok = avatarOk(id); return `<div class="cuava${ok ? '' : ' locked'}${me.avatar === id ? ' on' : ''}" data-id="${id}">${avatarHtml(id, '')}${ok ? '' : `<b class="o">${ic('candado')}</b>`}</div>`; }).join('')}</div>`;
     }
     if (tab === 'marco') {
       const ft = String(me.avatar || '').split(':')[0], ids = ['', ...(CHARS[ft] ? ['bronce', 'plata', 'oro', 'diamante', 'nombre'].map(v => ft + ':' + v) : []), ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key), ...Object.keys(SFRAMES).map(k => 'sp:' + k)].filter(id => !id || frameOk(id) && frameFits(id, me.avatar));   // solo los marcos del personaje de tu foto (los que has subido con él)
@@ -1672,13 +1701,13 @@ function openCustomize(tab = 'foto') {
     }
     if (tab === 'estadio') {
       const cur = PROG.est && estOk(PROG.est) ? PROG.est : '', L = [...estMios(), ...Object.keys(ESTADIOS).filter(k => !estOk(k) && (estHist(k) >= 0 || Object.keys(LLAVES).some(l => LLAVES[l].est === k && keysLive().includes(l))))];
-      return `<p class="cuhint">${iTip('Online, abajo se ve tu estadio y arriba el de tu rival. Contra bots y jefes sale solo el tuyo. Los de los tríos se ganan al terminar su historia y los de las colecciones, en el laboratorio.')}</p><button class="mdopt cuest${cur ? '' : ' on'}" data-e=""><span class="mdic">🎲</span><b class="o">Automático</b><small>Uno de los tuyos al azar</small></button><div class="cuests">${L.map(k => { const ok = estOk(k); return `<button class="cuest cuestc${ok ? '' : ' locked'}${k === cur ? ' on' : ''}" data-e="${k}"><img src="${estMini(k)}" alt="" loading="lazy"><b class="o">${estN(k)}</b><small>${k === cur ? 'En uso' : ok ? '' : '🔒 ' + estComo(k)}</small></button>`; }).join('')}</div>`;
+      return `<p class="cuhint">${iTip('Online, abajo se ve tu estadio y arriba el de tu rival. Contra bots y jefes sale solo el tuyo. Los de los tríos se ganan al terminar su historia y los de las colecciones, en el laboratorio.')}</p><button class="mdopt cuest${cur ? '' : ' on'}" data-e=""><span class="mdic">${ic('dado')}</span><b class="o">Automático</b><small>Uno de los tuyos al azar</small></button><div class="cuests">${L.map(k => { const ok = estOk(k); return `<button class="cuest cuestc${ok ? '' : ' locked'}${k === cur ? ' on' : ''}" data-e="${k}"><img src="${estMini(k)}" alt="" loading="lazy"><b class="o">${estN(k)}</b><small>${k === cur ? 'En uso' : ok ? '' : estComo(k)}</small></button>`; }).join('')}</div>`;
     }
-    if (tab === 'fav') return `${autoFav() ? '<div class="pf3d cu3d" id="cu3d"></div>' : ''}<button class="mdopt fpauto${PROG.favPick ? '' : ' on'}"><span class="mdic">🎲</span><b class="o">Automático</b><small>El que más batallas has jugado</small></button>
+    if (tab === 'fav') return `${autoFav() ? '<div class="pf3d cu3d" id="cu3d"></div>' : ''}<button class="mdopt fpauto${PROG.favPick ? '' : ' on'}"><span class="mdic">${ic('dado')}</span><b class="o">Automático</b><small>El que más batallas has jugado</small></button>
       <div class="dcoll fpgrid">${TYPES.filter(owns).map(t => miniCard(t, PROG.favPick === t ? '<div class="inDeck o">★</div>' : '')).join('')}</div>`;
-    const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(masteryOk).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(diaOk).map(t => ['dia:' + t, '💎 «' + DIA[t][0] + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
+    const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(masteryOk).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(diaOk).map(t => ['dia:' + t, '«' + DIA[t][0] + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
     const cur = tab === 'maestria' ? me.mastery : me.bg;
-    return `<p class="cuhint">${iTip(tab === 'fondo' ? 'El fondo de tu pantalla de inicio. Más adelante habrá más para elegir' : 'Las maestrías se ganan con un personaje a nivel 10. Las de diamante 💎, con su misión en Clasificatoria o en el torneo diario')}</p><div class="culist">${Object.entries(list).map(([k, n]) => `<button class="mdopt cuopt noic${tab === 'maestria' && k ? ' cumast' : ''}${k === cur ? ' on' : ''}" data-k="${k}"><b class="o">${n}</b><small>${k === cur ? 'En uso' : ''}</small></button>`).join('')}</div>`;
+    return `<p class="cuhint">${iTip(tab === 'fondo' ? 'El fondo de tu pantalla de inicio. Más adelante habrá más para elegir' : 'Las maestrías se ganan con un personaje a nivel 10. Las de diamante, con su misión en Clasificatoria o en el torneo diario')}</p><div class="culist">${Object.entries(list).map(([k, n]) => `<button class="mdopt cuopt noic${tab === 'maestria' && k ? ' cumast' : ''}${k === cur ? ' on' : ''}" data-k="${k}"><b class="o">${n}</b><small>${k === cur ? 'En uso' : ''}</small></button>`).join('')}</div>`;
   };
   const draw = () => {
     const me = myProfile(), mt = me.mastery && masteryName(me.mastery);
@@ -1841,7 +1870,7 @@ function renderFriends() {
   const row = (n, btns, dot) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${dot ? `<i class="dot${ON[n] ? ' on' : ''}" ></i>` : ''}<em>${n}</em>${dot ? `<small class="${ON[n] ? 'on' : ''}">${ON[n] ? 'Conectado' : 'Desconectado'}</small>` : ''}</b><span>${btns}</span></div>`;
   $('#frReqBox').classList.toggle('hide', !FR.requests.length);
   $('#frReq').innerHTML = FR.requests.map(n => row(n, '<button class="btn green frok">Aceptar</button><button class="btn red frno">✕</button>')).join('');
-  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, (ROOM[n] ? `<button class="btn purple frwatch" data-room="${ROOM[n]}">👁 Ver partida</button>` : `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>Invitar</button>`) + `<button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
+  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, (ROOM[n] ? `<button class="btn purple frwatch" data-room="${ROOM[n]}">Ver partida</button>` : `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>Invitar</button>`) + `<button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
   $('#frSentBox').classList.toggle('hide', !FR.sent.length);
   $('#frSent').innerHTML = FR.sent.map(n => row(n, '<small>Pendiente</small>')).join('');
   socAvisos(); const nameOf = b => b.closest('.frrow').dataset.n;
@@ -1869,8 +1898,8 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
     if (G.screen === 'user') renderProfile();
     const n = FR.requests.length; navAvisos();
     const fresh = FR.requests.filter(x => !(_seenReq || []).includes(x));
-    if (_seenReq && fresh.length) notify(fresh.length > 1 ? `🤝 ${fresh[0]} y ${fresh.length - 1} más quieren ser tu amigo` : `🤝 ${fresh[0]} quiere ser tu amigo`, () => { show('friends'); socVe('amigos'); });
-    else if (!_seenReq && n) notify(n > 1 ? `🤝 Tienes ${n} solicitudes de amistad` : '🤝 Tienes 1 solicitud de amistad', () => { show('friends'); socVe('amigos'); });
+    if (_seenReq && fresh.length) notify(fresh.length > 1 ? `${fresh[0]} y ${fresh.length - 1} más quieren ser tu amigo` : `${fresh[0]} quiere ser tu amigo`, () => { show('friends'); socVe('amigos'); });
+    else if (!_seenReq && n) notify(n > 1 ? `Tienes ${n} solicitudes de amistad` : 'Tienes 1 solicitud de amistad', () => { show('friends'); socVe('amigos'); });
     _seenReq = FR.requests.slice();
     if (G.screen === 'friends') renderFriends();
     presenceStart();
@@ -1929,7 +1958,7 @@ function presenceMsg(conn, m) {
 function showInvite(from, room) {
   document.querySelectorAll('.invite').forEach(x => x.remove());
   const el = document.createElement('div'); el.className = 'invite';
-  el.innerHTML = `<div class="o">⚔️ ${from.replace(/</g, '&lt;')} te invita a una batalla</div><div class="ibtns"><button class="btn green" data-a="y">Aceptar</button><button class="btn gray" data-a="n">Ahora no</button></div>`;
+  el.innerHTML = `<div class="o">${from.replace(/</g, '&lt;')} te invita a una batalla</div><div class="ibtns"><button class="btn green" data-a="y">Aceptar</button><button class="btn gray" data-a="n">Ahora no</button></div>`;
   document.body.appendChild(el); sfx.merge();
   const tm = setTimeout(() => el.remove(), 45000);
   el.querySelector('[data-a=n]').onclick = () => { sfx.click(); clearTimeout(tm); el.remove(); };
@@ -1951,7 +1980,7 @@ function renderModesOnline() {
   const box = $('#mdOnline'); if (!box) return;
   if (!PROG.account || !FR.friends.length) { box.innerHTML = ''; return; }
   const on = FR.friends.filter(n => ON[n]);
-  box.innerHTML = `<h3 class="o">Amigos conectados</h3>` + (on.length ? on.map(n => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o"><i class="dot on"></i>${n}</b><span><button class="btn green mdinv">⚔️ Invitar</button></span></div>`).join('')
+  box.innerHTML = `<h3 class="o">Amigos conectados</h3>` + (on.length ? on.map(n => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o"><i class="dot on"></i>${n}</b><span><button class="btn green mdinv">Invitar</button></span></div>`).join('')
     : `<p class="note snote">${_probed ? 'Ningún amigo conectado ahora mismo' : 'Buscando amigos conectados…'}</p>`);
   box.querySelectorAll('.mdinv').forEach(b => b.onclick = () => inviteFriend(b.closest('.frrow').dataset.n, true));
 }
@@ -1986,11 +2015,11 @@ $('#frName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#frInv
    AJUSTES
    ========================================================= */
 const SND_ROWS = [
-  ['master', '🔊', 'Volumen general', 'Todo el juego a la vez', 'click'],
-  ['music', '🎵', 'Música de fondo', 'Una canción distinta en el menú, en cada escenario y contra el jefe', 'click'],
-  ['battle', '⚔️', 'Sonidos de batalla', 'Golpes, explosiones, victoria y derrota', 'hit'],
-  ['chars', '🐾', 'Sonidos de personajes', 'Ataques, disparos y trucos', 'slash'],
-  ['ui', '👆', 'Botones y menús', 'Clics, colocar y subir de nivel', 'click'],
+  ['master', ic('volumen'), 'Volumen general', 'Todo el juego a la vez', 'click'],
+  ['music', ic('musica'), 'Música de fondo', 'Una canción distinta en el menú, en cada escenario y contra el jefe', 'click'],
+  ['battle', ic('espada'), 'Sonidos de batalla', 'Golpes, explosiones, victoria y derrota', 'hit'],
+  ['chars', ic('huella'), 'Sonidos de personajes', 'Ataques, disparos y trucos', 'slash'],
+  ['ui', ic('boton'), 'Botones y menús', 'Clics, colocar y subir de nivel', 'click'],
 ];
 function renderDiag() {
   const L = [];
@@ -2143,34 +2172,35 @@ function renderShopPage() {
 const keyN = k => (PROG.keys || {})[k] || 0;
 // colección completa (sus 4 skins, su emoji y su marco): deja de dar llaves; las que sobren se cambian 2 por 1 (así no se sacan monedas sin parar)
 const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && !labStage(id); }) && (!L.emo || labHas('emo:' + L.emo[0])) && (!L.frase || labHas('frase:' + k)) && (!L.marco || labHas('marco:' + L.marco[0])) && (!L.est || labHas('est:' + L.est)); };
-const keysDrop = () => keysLive().filter(k => !keyDone(k));
-const keySwap = k => keyDone(k) && keysDrop().length > 0;   // ya no se usa en la máquina: se cambia (si lo tienes todo de todo, sí se puede usar)
+const keyNada = k => labOdds(k, false).nada;   // ahora mismo no puede dar nada: lo tienes todo, o solo faltan skins de personajes que no tienes
+const keysDrop = () => keysLive().filter(k => !keyNada(k));
+const keySwap = k => keyNada(k) && keysDrop().length > 0;   // no se usa en la máquina: se puede cambiar
 function addKey(k, n = 1) { PROG.keys = { ...(PROG.keys || {}), [k]: Math.max(0, keyN(k) + n) }; }
 // las cuentas de desarrollo ya tienen todas las skins: para probar, el laboratorio lleva su propia lista de lo que ya ha tocado
 const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('marco:') ? (PROG.sframes || []).includes(id.slice(6)) : id.startsWith('frase:') ? (PROG.frases || []).includes(id.slice(6)) : id.startsWith('est:') ? (PROG.ests || []).includes(id.slice(4)) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : /^s(emo|ava):/.test(id) ? skxHas(id.slice(0, 4), id.slice(5)) : PROG.skins.includes(id);
 const labStage = id => !labHas(id) ? 'skin' : !labHas('semo:' + id) ? 'semo' : !labHas('sava:' + id) ? 'sava' : '';   // qué puede tocar de cada skin: la skin → su emoji → su foto → nada (ya lo tienes todo)
-function labOdds(k, sure = PROG.labSure === k) {   // % ahora mismo: cada skin da por tandas skin → emoji → foto con el mismo %; la parte de las que ya tienes completas, y la del emoji y el marco, pasa a las monedas; la de personajes que no tienes se reparte entre las otras
+function labOdds(k, sure = PROG.labSure === k) {   // % ahora mismo: cada skin da por tandas skin → emoji → foto con el mismo %; la parte de lo que ya tienes se reparte entre todo lo que falta
   const L = LLAVES[k], sk = L.skins.map(id => { const [t, v] = id.split(':'); return { id, t, sk: skinOf(t, v), st: labStage(id), has: !labStage(id), own: owns(t), name: SKIN_PRONTO[id] }; }), can = sk.filter(s => s.sk && !s.has && s.own), nue = can.filter(s => s.st === 'skin');
   if (sure && nue.length) {   // llave de regalo: skin segura
     for (const s of sk) s.p = nue.includes(s) ? 100 / nue.length : 0;
-    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, frase: L.frase ? { id: 'frase:' + k, name: L.frase, has: labHas('frase:' + k), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, est: L.est ? { id: 'est:' + L.est, k: L.est, name: estN(L.est), has: labHas('est:' + L.est), p: 0 } : null, coins: 0 };
+    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, frase: L.frase ? { id: 'frase:' + k, name: L.frase, has: labHas('frase:' + k), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, est: L.est ? { id: 'est:' + L.est, k: L.est, name: estN(L.est), has: labHas('est:' + L.est), p: 0 } : null };
   }
-  const total = can.length ? LAB_P.skin * sk.filter(x => x.sk && !x.has).length : 0;   // las conseguidas ya no cuentan: su parte son monedas
+  const total = can.length ? LAB_P.skin * sk.filter(x => x.sk && !x.has).length : 0;   // lo de personajes que no tienes se reparte entre las otras skins
   for (const s of sk) s.p = can.includes(s) ? total / can.length : 0;
   const ex = (pre, d, p) => { if (!d) return null; const id = pre + ':' + d[0], has = labHas(id); return { id, name: d[1], has, p: has ? 0 : p }; };
   const emo = ex('emo', L.emo, LAB_P.emo), marco = ex('marco', L.marco, LAB_P.marco), frase = ex('frase', L.frase && [k, L.frase], LAB_P.frase), est = ex('est', L.est && [L.est, estN(L.est)], LAB_P.est); if (est) est.k = L.est; if (emo) emo.e = L.emo[0]; if (marco) marco.k = L.marco[0];
-  return { sk, emo, frase, marco, est, coins: 100 - (est ? est.p : 0) - (emo ? emo.p : 0) - (frase ? frase.p : 0) - (marco ? marco.p : 0) - total };
+  const T = [...sk, emo, frase, marco, est].filter(Boolean), suma = T.reduce((a, x) => a + x.p, 0); if (suma) for (const x of T) x.p *= 100 / suma;   // lo conseguido reparte su % entre todo lo demás: siempre suma 100
+  return { sk, emo, frase, marco, est, nada: !suma };
 }
 function labRoll(k) {   // gasta la llave y guarda el premio ya (la animación va después: si se cierra el juego no se pierde nada)
-  const O = labOdds(k); let q = Math.random() * 100, res = null;
+  const O = labOdds(k); if (O.nada) return null; let q = Math.random() * 100, res = null; const uno = O.est && O.est.p ? O.est : O.marco && O.marco.p ? O.marco : O.frase && O.frase.p ? O.frase : O.emo && O.emo.p ? O.emo : null;
   for (const s of O.sk) if (!res && s.p && (q -= s.p) < 0) res = { kind: s.st, id: s.st === 'skin' ? s.id : s.st + ':' + s.id, t: s.t, sk: s.sk };
-  if (!res && O.sure) { const s = O.sk.filter(x => x.p).pop(); res = { kind: 'skin', id: s.id, t: s.t, sk: s.sk }; }   // (redondeos)
-  if (!res && O.emo && O.emo.p && (q -= O.emo.p) < 0) res = { kind: 'emoji', id: O.emo.id, e: O.emo.e, name: O.emo.name };
-  if (!res && O.frase && O.frase.p && (q -= O.frase.p) < 0) res = { kind: 'frase', id: O.frase.id, k, name: O.frase.name };
-  if (!res && O.marco && O.marco.p && (q -= O.marco.p) < 0) res = { kind: 'marco', id: O.marco.id, k: O.marco.k, name: O.marco.name };
-  if (!res && O.est && O.est.p && (q -= O.est.p) < 0) res = { kind: 'est', id: O.est.id, k: O.est.k, name: O.est.name };
-  if (!res) { res = { kind: 'monedas', n: randInt(...LAB_COINS) }; PROG.coins += res.n; }
-  else { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else if (res.kind === 'semo' || res.kind === 'sava') PROG.skx = [...new Set([...PROG.skx, res.id])]; else if (res.kind === 'marco') giveSF(res.k); else if (res.kind === 'est') PROG.ests = [...new Set([...(PROG.ests || []), res.k])]; else if (res.kind === 'frase') PROG.frases = [...new Set([...(PROG.frases || []), k])]; else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
+  if (!res && (O.sure || !uno)) { const s = O.sk.filter(x => x.p).pop(); res = { kind: s.st, id: s.st === 'skin' ? s.id : s.st + ':' + s.id, t: s.t, sk: s.sk }; }   // (redondeos)
+  if (!res && O.emo && O.emo.p && ((q -= O.emo.p) < 0 || uno === O.emo)) res = { kind: 'emoji', id: O.emo.id, e: O.emo.e, name: O.emo.name };
+  if (!res && O.frase && O.frase.p && ((q -= O.frase.p) < 0 || uno === O.frase)) res = { kind: 'frase', id: O.frase.id, k, name: O.frase.name };
+  if (!res && O.marco && O.marco.p && ((q -= O.marco.p) < 0 || uno === O.marco)) res = { kind: 'marco', id: O.marco.id, k: O.marco.k, name: O.marco.name };
+  if (!res && O.est && O.est.p && ((q -= O.est.p) < 0 || uno === O.est)) res = { kind: 'est', id: O.est.id, k: O.est.k, name: O.est.name };
+  { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else if (res.kind === 'semo' || res.kind === 'sava') PROG.skx = [...new Set([...PROG.skx, res.id])]; else if (res.kind === 'marco') giveSF(res.k); else if (res.kind === 'est') PROG.ests = [...new Set([...(PROG.ests || []), res.k])]; else if (res.kind === 'frase') PROG.frases = [...new Set([...(PROG.frases || []), k])]; else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
   if (PROG.labSure === k) { delete PROG.labSure; PROG.labGift = 'ok'; }
   addKey(k, -1); saveProg(); return res;
 }
@@ -2180,13 +2210,12 @@ function keyInfo(k, sure) {
   sfx.click(); const L = LLAVES[k], O = labOdds(k, sure), el = document.createElement('div'); el.className = 'overlay labinfo';
   const row = (img, n, p, st, cls = '') => `<div class="lirow ${cls}"><img src="${img}" alt=""><b class="o">${n}${st ? `<small>${st}</small>` : ''}</b><span class="o">${p}</span></div>`;
   el.innerHTML = `<div class="mdbox" style="--kc:${L.color}"><button class="mdx" aria-label="Cerrar">✕</button><div class="lihead"><img src="assets/lab/llave_${k}.webp" alt=""><h2 class="o">${L.col}${TEMP_ON && TEMPORADAS[k] ? `<small>${{ dentro: 'Llaves disponibles hasta el ' + tempDia(TEMPORADAS[k][1]), pausa: 'Temporada terminada: vuelve a los 6 meses', libre: '', antes: '' }[tempFase(k)]}</small>` : ''}${L.hasta ? `<small>${keyLive(k) ? 'Llaves disponibles hasta el 31 de diciembre' : 'Ya no salen más llaves'}</small>` : ''}</h2></div>
-    ${O.sk.map(s => !s.sk ? row(src(s.t, 'pose'), s.name, '🔒', 'Próximamente', 'no') : row(s.has || s.st === 'skin' ? s.sk.pose : `assets/${s.st === 'semo' ? 'emo' : 'ava'}/skin/${s.t}_${s.sk.id}.webp`, s.sk.name, s.has ? '✓' : s.own ? pctTx(s.p) : '🔒', s.has ? 'La tienes con su emoji y su foto' : s.st === 'semo' ? 'Emoji de esta skin' : s.st === 'sava' ? 'Foto de esta skin' : s.own ? 'Skin de ' + CHARS[s.t].name : 'Te falta el personaje', s.has ? 'has' : s.own ? '' : 'no')).join('')}
+    ${O.sk.map(s => !s.sk ? row(src(s.t, 'pose'), s.name, ic('candado'), 'Próximamente', 'no') : row(s.has || s.st === 'skin' ? s.sk.pose : `assets/${s.st === 'semo' ? 'emo' : 'ava'}/skin/${s.t}_${s.sk.id}.webp`, s.sk.name, s.has ? '✓' : s.own ? pctTx(s.p) : ic('candado'), s.has ? 'La tienes con su emoji y su foto' : s.st === 'semo' ? 'Emoji de esta skin' : s.st === 'sava' ? 'Foto de esta skin' : s.own ? 'Skin de ' + CHARS[s.t].name : 'Te falta el personaje', s.has ? 'has' : s.own ? '' : 'no')).join('')}
     ${!O.emo ? '' : row(`assets/emo/${O.emo.e}${O.emo.e === 'regalo' ? '' : '_emo'}.webp`, O.emo.name, O.emo.has ? '✓' : pctTx(O.emo.p), O.emo.has ? 'Ya lo tienes' : 'Emoji animado', O.emo.has ? 'has' : '')}
-    ${!O.frase ? '' : row('', O.frase.name, O.frase.has ? '✓' : pctTx(O.frase.p), O.frase.has ? 'Ya la tienes' : 'Frase para usar como emoji', O.frase.has ? 'has' : '').replace('<img src="" alt="">', '<i class="lifr o">💬</i>')}
+    ${!O.frase ? '' : row('', O.frase.name, O.frase.has ? '✓' : pctTx(O.frase.p), O.frase.has ? 'Ya la tienes' : 'Frase para usar como emoji', O.frase.has ? 'has' : '').replace('<img src="" alt="">', `<i class="lifr o">${ic('frase')}</i>`)}
     ${!O.marco ? '' : row(`assets/marcos2/${O.marco.k}.webp`, O.marco.name, O.marco.has ? '✓' : pctTx(O.marco.p), O.marco.has ? 'Ya lo tienes' : 'Marco para cualquier foto', O.marco.has ? 'has' : '')}
     ${!O.est ? '' : row(estMini(O.est.k), O.est.name, O.est.has ? '✓' : pctTx(O.est.p), O.est.has ? 'Ya lo tienes' : 'Estadio para tus partidas', 'liest' + (O.est.has ? ' has' : ''))}
-    ${row('assets/moneda.webp', `${LAB_COINS[0]} a ${LAB_COINS[1]} monedas`, pctTx(O.coins), '')}
-    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Al conseguir una skin, su porcentaje pasa a ser el de su emoji, y después el de su foto. Cuando ya lo tienes todo (o el emoji, la frase, el marco o el estadio de la colección), pasa a las monedas. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
+    ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Al conseguir una skin, su porcentaje pasa a ser el de su emoji, y después el de su foto. Lo que ya tienes deja de salir y su porcentaje se reparte entre todo lo que te falta. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
 }
 // elegir una llave (pase, niveles 1, 25, 50, 75 y 100)
@@ -2285,7 +2314,7 @@ function labGuide(k) {   // del inicio al laboratorio, y a meter la llave
       do: () => { mark = document.createElement('i'); mark.id = 'labSlot'; mark.style.cssText = 'position:fixed;width:40px;height:40px;pointer-events:none'; $('#lab').appendChild(mark); const put = () => { if (!mark) return; if (LAB) { const p = LAB.slot(); mark.style.left = p.x - 20 + 'px'; mark.style.top = p.y - 20 + 'px'; } setTimeout(put, 300); }; put(); }, after: () => { mark.remove(); mark = null; } },
     { free: true, wait: () => !labBusy && !$('#reward') },
     { sel: '#labKeys', hand: false, noScroll: true, box: 'top', text: '¡Skin conseguida! Póntela en el <b>Bestiario</b>, con las flechas de tu personaje.' },
-    { sel: '#labKeys .kinf', noScroll: true, box: 'top', text: 'Las próximas llaves pueden dar una <b>skin</b>, un <b>emoji</b> o <b>monedas</b>: mira tus posibilidades en la <b>i</b>.' },
+    { sel: '#labKeys .kinf', noScroll: true, box: 'top', text: 'Las próximas llaves pueden dar una <b>skin</b>, un <b>emoji</b> o un <b>estadio</b>: mira tus posibilidades en la <b>i</b>.' },
     { sel: '#labKeys', hand: false, noScroll: true, box: 'top', text: 'Consigues más llaves en los <b>sobres</b> y en los niveles <b>1 y 30</b> del pase.' },
   ]);
 }
@@ -2308,7 +2337,7 @@ function renderLab() {
   document.querySelectorAll('#labKeys [data-s]').forEach(b => b.onclick = () => { const a = b.dataset.s; sfx.click(); pickKey(k => { if (keyN(a) < 2) return; addKey(a, -2); addKey(k); saveProg(); sfx.merge(); renderLab(); lobbyWarn(`¡${LLAVES[k].name}!<small>Cambio hecho</small>`); }, a); });
 }
 function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arranca la máquina
-  labBusy = true; labLoose = null; const res = labRoll(k); renderLab(); $('#labCoins').textContent = PROG.coins - (res.kind === 'monedas' ? res.n : 0); $('#lab').classList.add('busy');
+  labLoose = null; const res = labRoll(k); if (!res) return renderLab(); labBusy = true; renderLab(); $('#lab').classList.add('busy');
   const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : res.kind === 'est' ? 'dorada' : ['emoji', 'frase', 'marco', 'semo', 'sava'].includes(res.kind) ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
   if (!LAB) return fin();
   LAB.run(LLAVES[k].color, (e, n) => { if (e === 'mete') sfx.place(); else if (e === 'barra') sfx.super(); else { sfx.boom(); fin(); } });
@@ -2322,7 +2351,8 @@ function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arr
     if (LAB && LAB.hit(e.clientX, e.clientY)) { e.preventDefault(); D = { id: e.pointerId, k: labLoose, on: true, over: false }; LAB.grab(e.clientX, e.clientY); sfx.click(); return; }
     const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; e.preventDefault();
     if (labLoose === k ? keyN(k) < 2 : !keyN(k)) { sfx.no(); if (!keyN(k)) lobbyWarn('No tienes esta llave<small>Salen en los sobres y en los niveles 1 y 30 del pase.</small>'); return; }
-    if (keySwap(k)) { sfx.no(); lobbyWarn('¡Colección completa!<small>Esta llave ya no se usa: cambia 2 por 1 de otra colección con el botón «2 → 1».</small>'); return; }
+    if (keySwap(k)) { sfx.no(); lobbyWarn(keyDone(k) ? '¡Colección completa!<small>Esta llave ya no se usa: cambia 2 por 1 de otra colección con el botón «2 → 1».</small>' : 'Te falta un personaje<small>Solo quedan skins de personajes que no tienes. Guarda la llave o cambia 2 por 1.</small>'); return; }
+    if (keyNada(k)) { sfx.no(); lobbyWarn(keyDone(k) ? '¡Lo tienes todo!<small>Guarda la llave: podrás cambiarla cuando salga otra colección.</small>' : 'Te falta un personaje<small>Solo quedan skins de personajes que no tienes. Guarda la llave.</small>'); return; }
     if (!LAB) return useKey(k);
     D = { id: e.pointerId, k, on: false, over: false, x: e.clientX, y: e.clientY, b }; b.classList.add('hold'); sfx.click();
   });
@@ -2348,7 +2378,7 @@ function renderFragShop() {
   for (const b of Object.keys(BACKS)) if (!backOk(b) && LOBBIES[b] && !TRIO_BACKS.includes(b)) items.push({ kind: 'lobby', b, name: 'Lobby ' + BACKS[b], img: LOBBIES[b].img, price: FRAG_PRICE.lobby });
   { const R = seeded('marcos' + dayKey()), pool = Object.entries(SFRAMES).filter(([k, [n, from]]) => from === 'frag' && !(PROG.sframes || []).includes(k)).sort((x, y) => x[0] < y[0] ? -1 : 1); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   for (const [k, [n]] of pool.slice(0, 5)) items.push({ kind: 'marco', k, name: n, html: avatarHtml(myProfile().avatar || 'bushi', 'sp:' + k), price: FRAG_PRICE.marco }); }
-  box.innerHTML = `<p class="note fragnote">${iTip('Cuando un personaje está a nivel 10, sus cartas nuevas se convierten en fragmentos. Cada día hay 5 marcos distintos a la venta.')}</p><div class="sgrid">` + items.map((o, i) => `<div class="sitem frag" data-i="${i}"><div class="sart${o.html ? ' sfart' : ''}">${o.html || `<img src="${o.img}" alt="">`}</div><div class="sname o">${o.name}</div><button class="btn ${f >= o.price ? 'purple' : 'gray'} fbuy">💎 ${o.price}</button></div>`).join('') + '</div>';
+  box.innerHTML = `<p class="note fragnote">${iTip('Cuando un personaje está a nivel 10, sus cartas nuevas se convierten en fragmentos. Cada día hay 5 marcos distintos a la venta.')}</p><div class="sgrid">` + items.map((o, i) => `<div class="sitem frag" data-i="${i}"><div class="sart${o.html ? ' sfart' : ''}">${o.html || `<img src="${o.img}" alt="">`}</div><div class="sname o">${o.name}</div><button class="btn ${f >= o.price ? 'purple' : 'gray'} fbuy">${o.price}</button></div>`).join('') + '</div>';
   box.querySelectorAll('.sitem').forEach(el => el.querySelector('.fbuy').onclick = () => {
     const o = items[+el.dataset.i]; if ((PROG.frag || 0) < o.price) { sfx.no(); return toastShop('Te faltan ' + (o.price - (PROG.frag || 0)) + ' fragmentos'); }
     PROG.frag -= o.price;
@@ -2719,12 +2749,12 @@ function renderHomeDeck() {
 }
 
 function levelPanel(t) {
-  if (!COLLECTION[t]) return `<div class="lvup"><div class="lvrow"><b>🔒 Aún no lo tienes</b></div><p class="idesc">Se desbloquea al conseguirlo en un sobre.</p></div>`;
+  if (!COLLECTION[t]) return `<div class="lvup"><div class="lvrow"><b>Aún no lo tienes</b></div><p class="idesc">Se desbloquea al conseguirlo en un sobre.</p></div>`;
   const c = COLLECTION[t], next = LEVEL_COST[c.level + 1];
   if (!next) return `<div class="lvup"><div class="lvrow"><b>Nivel máximo</b></div>${cardBar(t)}</div>`;
   const okC = c.cards >= next.cards, okM = PROG.coins >= next.coins;
   return `<div class="lvup"><div class="lvrow"><b>Subir a nivel ${c.level + 1}</b><span class="lvcoins${okM ? '' : ' no'}"><img src="assets/moneda.webp" alt="">${next.coins} <small>(tienes ${PROG.coins})</small></span></div>
-    ${cardBar(t)}<button class="btn gold" id="lvBtn"${okC && okM ? '' : ' disabled'}>${okC ? (okM ? '⬆ Subir de nivel' : 'Faltan monedas') : `Faltan ${next.cards - c.cards} cartas`}</button></div>`;
+    ${cardBar(t)}<button class="btn gold" id="lvBtn"${okC && okM ? '' : ' disabled'}>${okC ? (okM ? 'Subir de nivel' : 'Faltan monedas') : `Faltan ${next.cards - c.cards} cartas`}</button></div>`;
 }
 function levelUp(t) {
   const c = COLLECTION[t], next = LEVEL_COST[c.level + 1];
@@ -2769,7 +2799,7 @@ function levelUpFx(lv) {
 // pantalla de recompensa de maestría: fondo beis, objeto(s) en grande y el rango alcanzado
 function showTrioReward(i, m) {
   const M = TRIO_MASTERY[i], [n] = TRIOS[i], [k, nm] = m.items[0];
-  const art = k === 'foto' ? trioPhoto(M) : k === 'marco' ? trioFrame(M) : k === 'fondo' ? trioLobby(M) : '<div class="ava empty mrbig-medal">🏅</div>';
+  const art = k === 'foto' ? trioPhoto(M) : k === 'marco' ? trioFrame(M) : k === 'fondo' ? trioLobby(M) : `<div class="ava empty mrbig-medal">${ic('medalla')}</div>`;
   const el = document.createElement('div'); el.id = 'mreward';
   el.innerHTML = `<div class="mrrays"></div><div class="mrin"><div class="mrtop o">¡Maestría de trío!</div><div class="mrrank o">${n}</div>
     <div class="mritems"><div class="mritem"><div class="mrart">${art}</div><div class="mrname o">${k === 'maestria' ? '«' + M.name + '»' : nm}</div></div></div>
@@ -2780,7 +2810,7 @@ function showTrioReward(i, m) {
 function showMasteryReward(t, m) {
   const ch = CHARS[t], rank = masteryRank(m.lv);
   const big = ([k, v, n]) => {
-    const art = k === 'foto' ? avatarHtml(t + ':' + v, '') : k === 'marco' ? avatarHtml(t, t + ':' + v) : '<div class="ava empty mrbig-medal">🏅</div>';
+    const art = k === 'foto' ? avatarHtml(t + ':' + v, '') : k === 'marco' ? avatarHtml(t, t + ':' + v) : `<div class="ava empty mrbig-medal">${ic('medalla')}</div>`;
     const label = k === 'maestria' ? (masteryName(t) ? '«' + masteryName(t) + '»' : 'Maestría (por definir)') : n;
     return `<div class="mritem"><div class="mrart">${art}</div><div class="mrname o">${label}</div></div>`;
   };
@@ -2804,9 +2834,9 @@ function openMastery(t) {
     const me = myProfile();
     el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Maestría · ${ch.name}</h2><p class="cuhint">${L ? 'Nivel actual: ' + L + ' ' + iTip('Sube a ' + ch.name + ' de nivel para desbloquear recompensas.') : 'Aún no tienes a ' + ch.name + '.'}</p>
       <div class="mastlist">${MASTERY.map(m => { const ok = PROG.allPass || L >= m.lv; return `<div class="mastrow${ok ? ' ok' : ''}"><div class="mastlv o">Nv.${m.lv}</div><div class="mastitems">${m.items.map(([k, v, n]) => {
-        const prev = k === 'foto' ? avatarHtml(t + ':' + v, '') : k === 'marco' ? avatarHtml(t, t + ':' + v) : `<div class="ava empty">🏅</div>`;
+        const prev = k === 'foto' ? avatarHtml(t + ':' + v, '') : k === 'marco' ? avatarHtml(t, t + ':' + v) : `<div class="ava empty">${ic('medalla')}</div>`;
         const id = k === 'foto' ? t + ':' + v : k === 'marco' ? t + ':' + v : t, used = k === 'foto' ? me.avatar === id : k === 'marco' ? me.frame === id && frameFits(id, me.avatar) : me.mastery === id;
-        const btn = !ok ? '<small>🔒 Bloqueado</small>' : k === 'maestria' && !masteryName(t) ? '<small>Próximamente</small>' : used ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}" data-id="${id}">Usar</button>`;
+        const btn = !ok ? '<small>Bloqueado</small>' : k === 'maestria' && !masteryName(t) ? '<small>Próximamente</small>' : used ? '<small class="inuse">✓ En uso</small>' : `<button class="btn green mastuse" data-k="${k}" data-id="${id}">Usar</button>`;
         return `<div class="mastitem"><div class="mastprev${ok ? '' : ' locked'}">${prev}</div><div class="mastname"><b>${k === 'maestria' ? (masteryName(t) ? '«' + masteryName(t) + '»' : 'Maestría (por definir)') : n}</b>${btn}</div></div>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
     el.querySelectorAll('.mastuse').forEach(b => b.onclick = () => { sfx.merge(); if (b.dataset.k === 'foto') PROG.avatar = b.dataset.id; else if (b.dataset.k === 'maestria') PROG.mastery = b.dataset.id; else { PROG.frame = b.dataset.id; if (!sameChar(myProfile().avatar, b.dataset.id)) PROG.avatar = b.dataset.id.split(':')[0]; }   // el marco va con la foto de su personaje
@@ -2817,7 +2847,7 @@ function openMastery(t) {
 function diaPanel(t) {   // debajo de «Maestría»: misión de diamante con su barra
   const D = DIA[t]; if (!D) return '';
   const own = owns(t), g = diaGoal(t), n = diaNow(t), ok = diaOk(t), on = myProfile().mastery === 'dia:' + t, f = x => x.toLocaleString('es');
-  return `<div class="diabox${ok ? ' ok' : ''}${own ? '' : ' no'}"><div class="diah o">💎 Maestría de diamante ${iTip('Solo cuenta en Clasificatoria y en el torneo diario, y cuando ya tienes el personaje.')}${ok ? (on ? '<small>✓ En uso</small>' : '<button class="btn green" id="diaUse">Usar</button>') : own ? '' : '<small>🔒</small>'}</div>
+  return `<div class="diabox${ok ? ' ok' : ''}${own ? '' : ' no'}"><div class="diah o">Maestría de diamante ${iTip('Solo cuenta en Clasificatoria y en el torneo diario, y cuando ya tienes el personaje.')}${ok ? (on ? '<small>✓ En uso</small>' : '<button class="btn green" id="diaUse">Usar</button>') : own ? '' : `<small>${ic('candado')}</small>`}</div>
     <b class="dian o">«${D[0]}»</b><p>${D[1]}</p>${t === 'fix' ? '<div class="diabar3">' + [['azul', 'Azul'], ['rojo', 'Rojo'], ['morado', 'Morado']].map(([k, nm]) => { const v = ok ? DIA_FIX : Math.min(DIA_FIX, ((PROG.dia || {}).fix || {})[k] || 0); return `<div class="diabar ${k}"><i style="width:${100 * v / DIA_FIX}%"></i><b class="o">${f(v)} / ${f(DIA_FIX)}</b></div><small>${nm}</small>`; }).join('') + '</div>' : `<div class="diabar"><i style="width:${Math.min(100, 100 * n / g)}%"></i><b class="o">${f(n)} / ${f(g)}</b></div>`}</div>`;
 }
 function openDetail(t, fromDecks = false) {
@@ -2833,7 +2863,7 @@ function openDetail(t, fromDecks = false) {
   $('#dName').textContent = ch.name; $('#dLevel').textContent = COLLECTION[t] ? 'Nivel ' + lvl : 'Bloqueado';
   const anims = [['idle', 'Reposo'], ['walk', 'Andar'], ['attack', 'Atacar']]; if (ch.abil === 'super') anims.push(['super', 'Truco']);
   $('#anims').innerHTML = anims.map(([a, n]) => `<button class="btn blue" data-a="${a}">${n}</button>`).join('');
-  $('#dInfo').innerHTML = `<button class="btn gold mastbtn" id="mastBtn">🏅 Maestría <small>${COLLECTION[t] ? MASTERY.filter(m => cardLv(t) >= m.lv).length + '/' + MASTERY.length : '🔒'}</small></button>` + diaPanel(t) + levelPanel(t) + `
+  $('#dInfo').innerHTML = `<button class="btn gold mastbtn" id="mastBtn">Maestría <small>${COLLECTION[t] ? MASTERY.filter(m => cardLv(t) >= m.lv).length + '/' + MASTERY.length : ic('candado')}</small></button>` + diaPanel(t) + levelPanel(t) + `
     <div class="itags"><span style="background:${ch.color};color:#fff">${ch.role}</span><span>${ch.cost} de elíxir</span></div>` + `<div id="fichaBox"></div>`;
   { // Fix (según ★) y Umbra (según modo): selector para ver las estadísticas de cada versión
     const MODES = t === 'fix' ? [['★1 Azul', 1], ['★2 Rojo', 2], ['★3 Morado', 3]] : t === 'umbra' ? [['Cuerpo a cuerpo', 0], ['Francotiradora', 1]] : null;
@@ -2864,7 +2894,7 @@ function renderSkinBar() {
   $('#skLock').classList.toggle('hide', ownsSkin(t, VW.skin));
   if (ST.renderer) ST.renderer.domElement.style.filter = ownsSkin(t, VW.skin) ? '' : 'grayscale(1) brightness(.85)';
   $('#skBar').innerHTML = `<div class="skinfo"><b>${k ? k.name : 'Original'}</b><small>${list.indexOf(VW.skin || null) + 1}/${list.length}</small></div>` +
-    (!ownsSkin(t, VW.skin) ? '<button class="btn gray" disabled>🔒 Bloqueada</button>' : inUse ? '<button class="btn gold" disabled>✓ En uso</button>' : `<button class="btn green" id="skUse"${owned ? '' : ' disabled'}>Usar</button>`);
+    (!ownsSkin(t, VW.skin) ? '<button class="btn gray" disabled>Bloqueada</button>' : inUse ? '<button class="btn gold" disabled>✓ En uso</button>' : `<button class="btn green" id="skUse"${owned ? '' : ' disabled'}>Usar</button>`);
   const b = $('#skUse'); if (b) b.onclick = () => { sfx.merge(); if (VW.skin) PROG.skinOn[t] = VW.skin; else delete PROG.skinOn[t]; saveProg(); renderSkinBar(); };
 }
 function stepSkin(d) {
@@ -3505,7 +3535,7 @@ function watchStart(rep, live) {
   show('battle'); layout(); document.body.classList.add('watching'); $('#exit').classList.remove('hide');
   $('#battleHud .side.p .nm').textContent = rep.me.name; $('#battleHud .side.e .nm').textContent = rep.opp.name;
   $('#avaP').innerHTML = avatarHtml(rep.me.ava, rep.me.frame); $('#avaE').innerHTML = avatarHtml(rep.opp.ava, rep.opp.frame);
-  musicPlay(arenaMus(k)); renderHud(); $('#roundLbl').textContent = live ? '👁 En directo' : '🎬 Repetición';
+  musicPlay(arenaMus(k)); renderHud(); $('#roundLbl').textContent = live ? 'En directo' : 'Repetición';
   repBarInit();
   hint(live ? 'Viendo la partida en directo' : 'Repetición de la partida'); watchNext();
 }
@@ -3550,7 +3580,7 @@ function watchSeek(i, t) {
   W.i = i + 1; W.busy = true;
   const ended = watchFF(i, t);
   if (sim.frenzy) { G.speed = FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
-  G.acc = 0; renderHud(); $('#roundLbl').textContent = '🎬 Repetición';
+  G.acc = 0; renderHud(); $('#roundLbl').textContent = 'Repetición';
   if (ended) watchRoundEnd(W.ffEnd.cw);
 }
 function watchRoundEnd(cw) {
@@ -3562,7 +3592,7 @@ function watchRoundEnd(cw) {
   G.state = 'result'; closeInfo(); G.score[w]++; dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; sim.beams = []; sim.domes = [];
   banner(w === 'p' ? 'Ronda para ' + W.rep.me.name : 'Ronda para ' + W.rep.opp.name, w === 'p' ? 'win' : 'lose');
   for (const u of units) { u.move = null; if (u.alive && u.team === cw) u.cheer = 2; }
-  renderHud(); $('#roundLbl').textContent = W.live ? '👁 En directo' : '🎬 Repetición';
+  renderHud(); $('#roundLbl').textContent = W.live ? 'En directo' : 'Repetición';
   later(2300, () => { W.busy = false; simRng = null; watchNext(); });
 }
 function watchEnd() {
@@ -3606,7 +3636,7 @@ function openReplayMenu() {
   if (!rep) return lobbyWarn('Aún no tienes ninguna partida guardada<small>Juega una y vuelve aquí</small>');
   const el = document.createElement('div'); el.className = 'overlay repbox';
   const d = new Date(rep.when);
-  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Tu última partida</h2><p class="reptx">${rep.me.name} <b>${rep.score[0]} - ${rep.score[1]}</b> ${rep.opp.name}<br><small>${rep.win ? 'Victoria' : 'Derrota'} · ${rep.mode} · ${d.toLocaleDateString('es')} ${d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</small></p><button class="btn green" id="repPlay">🎬 Ver repetición</button><button class="btn blue" id="repShare">📤 Enviar a un amigo</button></div>`;
+  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Tu última partida</h2><p class="reptx">${rep.me.name} <b>${rep.score[0]} - ${rep.score[1]}</b> ${rep.opp.name}<br><small>${rep.win ? 'Victoria' : 'Derrota'} · ${rep.mode} · ${d.toLocaleDateString('es')} ${d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</small></p><button class="btn green" id="repPlay">Ver repetición</button><button class="btn blue" id="repShare">Enviar a un amigo</button></div>`;
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
   el.querySelector('#repPlay').onclick = () => { sfx.click(); el.remove(); watchStart(rep, false); };
   el.querySelector('#repShare').onclick = () => { sfx.click(); shareReplay(rep); };
@@ -3634,7 +3664,7 @@ async function specJoin(room, who) {
       const conn = peer.connect('grevos-' + room.toLowerCase(), { reliable: true, metadata: { spec: true } }); SPEC.conn = conn;
       conn.on('data', m => {
         if (!m || typeof m !== 'object') return;
-        if (m.t === 'specInit') { watchStart({ arena: m.arena, rule: m.rule, me: m.me, opp: m.opp, rounds: [] }, true); G.score.p = m.score[0]; G.score.e = m.score[1]; renderHud(); $('#roundLbl').textContent = '👁 En directo'; }
+        if (m.t === 'specInit') { watchStart({ arena: m.arena, rule: m.rule, me: m.me, opp: m.opp, rounds: [] }, true); G.score.p = m.score[0]; G.score.e = m.score[1]; renderHud(); $('#roundLbl').textContent = 'En directo'; }
         else if (m.t === 'specRound' && G.watch && G.watch.live) { G.watch.rep.rounds.push(m); watchNext(); }
         else if (m.t === 'specEnd' && G.watch && G.watch.live) { G.watch.done = true; if (!G.watch.busy) watchNext(); }
       });
@@ -3649,7 +3679,7 @@ function specLeave() { try { SPEC.conn && SPEC.conn.close(); } catch (e) { } try
 /* ---------- TEMPORADA (un mes): LIGAS por trofeos + PASE DE TEMPORADA ---------- */
 const seasonKey = (d = new Date()) => d.getFullYear() + '-' + (d.getMonth() + 1);
 const seasonLeft = () => { const d = new Date(), e = new Date(d.getFullYear(), d.getMonth() + 1, 1); return Math.max(1, Math.ceil((e - d) / 864e5)); };
-const LEAGUES = [{ n: 'Bronce', t: 0, ic: '🥉' }, { n: 'Plata', t: 300, ic: '🥈' }, { n: 'Oro', t: 800, ic: '🥇' }, { n: 'Diamante', t: 1500, ic: '💎' }, { n: 'Leyenda', t: 2500, ic: '👑' }];
+const LEAGUES = [{ n: 'Bronce', t: 0, ic: ic('medalla', '#cd7f32') }, { n: 'Plata', t: 300, ic: ic('medalla', '#cfd6e6') }, { n: 'Oro', t: 800, ic: ic('medalla', '#ffc93d') }, { n: 'Diamante', t: 1500, ic: ic('gema') }, { n: 'Leyenda', t: 2500, ic: ic('corona') }];
 // premio de fin de temporada según la liga más alta a la que llegaste (los marcos de liga se quedan para siempre)
 const LEAGUE_PRIZE = [{ c: 100 }, { box: 'azul' }, { box: 'roja', sf: 'l-oro' }, { box: 'dorada', sf: 'l-diamante' }, { box: 'arcoiris', sf: 'l-leyenda' }];
 // premio la primera vez que subes a cada liga en la temporada: rota cada mes
@@ -3706,7 +3736,7 @@ function ladderResult(won) {   // trofeos: SOLO en el modo Clasificatoria (parti
   seasonCheck();
   const d = won ? TROPHY.win : TROPHY.loss;
   const before = leagueOf(PROG.trophies || 0); PROG.trophies = Math.max(0, (PROG.trophies || 0) + d); PROG.season.best = Math.max(PROG.season.best || 0, PROG.trophies);
-  const after = leagueOf(PROG.trophies); let up = '', S = PROG.season; if (after > (S.rew || 0)) { for (let i = (S.rew || 0) + 1; i <= after; i++) up += ' · 🎁 ' + giveReward(upPrize(i)); S.rew = after; }
+  const after = leagueOf(PROG.trophies); let up = '', S = PROG.season; if (after > (S.rew || 0)) { for (let i = (S.rew || 0) + 1; i <= after; i++) up += ' · ' + giveReward(upPrize(i)); S.rew = after; }
   saveProg(); renderLeagueBtn();
   return `<img class="cupi" src="assets/copa.webp" alt="">${d > 0 ? '+' : ''}${d} trofeos (${PROG.trophies})${up}${after > before ? ` · ¡Subes a ${LEAGUES[after].ic} ${LEAGUES[after].n}!` : after < before ? ` · Bajas a ${LEAGUES[after].n}` : ''}`;
 }
@@ -3874,7 +3904,7 @@ function openMapEditor() {
   const num = (n, sel, pre) => Array.from({ length: n }, (_, i) => `<option value="${i + 1}"${i + 1 === sel ? ' selected' : ''}>${pre}${i + 1}</option>`).join('');
   const draw = () => {
     const side = (k, title) => `<h3 class="sub o">${title}</h3>` + S[k].map((o, i) => `<div class="maprow" data-k="${k}" data-i="${i}"><select data-f="t">${opts(o.t)}</select><select data-f="s">${num(3, o.s, '★')}</select><select data-f="l">${num(10, o.l, 'Nv ')}</select><button class="mapdel" aria-label="Quitar">✕</button></div>`).join('') + (S[k].length < 6 ? `<button class="btn blue mapadd" data-k="${k}">+ Añadir</button>` : '');
-    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Creación de mapas ${iTip('★ = estrellas · Nv = nivel de la carta. Hasta 6 por equipo. No da premios ni trofeos.')}</h2>${side('p', 'Tu equipo')}${side('e', 'Rival')}<button class="btn green" id="mapGo">⚔️ Luchar</button></div>`;
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Creación de mapas ${iTip('★ = estrellas · Nv = nivel de la carta. Hasta 6 por equipo. No da premios ni trofeos.')}</h2>${side('p', 'Tu equipo')}${side('e', 'Rival')}<button class="btn green" id="mapGo">Luchar</button></div>`;
     el.querySelector('.mdx').onclick = () => el.remove();
     el.querySelectorAll('.maprow select').forEach(se => se.onchange = () => { const r = se.closest('.maprow'), o = S[r.dataset.k][+r.dataset.i], f = se.dataset.f; o[f] = f === 't' ? se.value : +se.value; if (f === 't' && r.dataset.k === 'p') { o.l = cardLv(o.t) || 1; draw(); } });   // tu equipo: arranca con el nivel de carta que tienes en el bestiario
     el.querySelectorAll('.mapdel').forEach(b => b.onclick = () => { const r = b.closest('.maprow'), l = S[r.dataset.k]; if (l.length < 2) return sfx.no(); sfx.click(); l.splice(+r.dataset.i, 1); draw(); });
@@ -3905,8 +3935,8 @@ function openHistPanel(tab = 'hist') {
   const el = document.createElement('div'); el.className = 'overlay misbox menubox';
   const draw = () => {
     const H = (PROG.hist || []).slice(0, 10);
-    const hist = H.length ? H.map((r, i) => { const d = new Date(r.when); return `<div class="hrow ${r.win ? 'w' : 'l'}"><div><b class="o">${r.win ? 'Victoria' : 'Derrota'}${r.score ? ' ' + r.score[0] + '-' + r.score[1] : ''}</b><small>vs ${(r.opp && r.opp.name) || '?'} · ${MODE_LBL[r.mode] || r.mode || ''} · ${d.toLocaleDateString('es')} ${d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</small></div><button class="btn green hview" data-i="${i}">🎬</button><button class="btn blue hsend" data-i="${i}">📤</button>${r.oppDeck && r.oppDeck.length ? `<button class="btn gold hdeck" data-i="${i}" title="Mazo del rival">🃏</button>` : ''}</div>`; }).join('') : '<p class="mdtx small">Aún no hay partidas guardadas. Juega una y aparecerá aquí.</p>';
-    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Historial</h2><div class="rktabs" id="mnTabs"><button data-k="hist" class="${tab === 'hist' ? 'on' : ''}">🕘 Historial</button><button data-k="glob" class="${tab === 'glob' ? 'on' : ''}">🌍 Global</button></div><div id="mnBody">${tab === 'hist' ? hist : '<p class="mdtx small">Cargando…</p>'}</div></div>`;
+    const hist = H.length ? H.map((r, i) => { const d = new Date(r.when); return `<div class="hrow ${r.win ? 'w' : 'l'}"><div><b class="o">${r.win ? 'Victoria' : 'Derrota'}${r.score ? ' ' + r.score[0] + '-' + r.score[1] : ''}</b><small>vs ${(r.opp && r.opp.name) || '?'} · ${MODE_LBL[r.mode] || r.mode || ''} · ${d.toLocaleDateString('es')} ${d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</small></div><button class="btn green hview" data-i="${i}" title="Ver repetición">${ic('ver')}</button><button class="btn blue hsend" data-i="${i}" title="Enviar a un amigo">${ic('enviar')}</button>${r.oppDeck && r.oppDeck.length ? `<button class="btn gold hdeck" data-i="${i}" title="Mazo del rival">${ic('cartas')}</button>` : ''}</div>`; }).join('') : '<p class="mdtx small">Aún no hay partidas guardadas. Juega una y aparecerá aquí.</p>';
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Historial</h2><div class="rktabs" id="mnTabs"><button data-k="hist" class="${tab === 'hist' ? 'on' : ''}">Historial</button><button data-k="glob" class="${tab === 'glob' ? 'on' : ''}">Global</button></div><div id="mnBody">${tab === 'hist' ? hist : '<p class="mdtx small">Cargando…</p>'}</div></div>`;
     el.querySelector('.mdx').onclick = () => el.remove();
     el.querySelectorAll('#mnTabs button').forEach(b => b.onclick = () => { sfx.click(); tab = b.dataset.k; draw(); });
     el.querySelectorAll('.hview').forEach(b => b.onclick = () => { sfx.click(); el.remove(); watchStart(PROG.hist[+b.dataset.i], false); });
@@ -3933,10 +3963,10 @@ function openHomeMenu() {
   const bd = id => $(id).classList.contains('badge') ? '<i class="dot"></i>' : '';
   const r = $('#homeMenu').getBoundingClientRect();
   el.innerHTML = `<div class="dropmenu" style="top:${Math.round(r.bottom + 8)}px;right:${Math.max(10, Math.round(innerWidth - r.right))}px">
-    <button data-k="hist"><span>🕘</span><b class="o">Historial</b></button>
+    <button data-k="hist"><span>${ic('reloj')}</span><b class="o">Historial</b></button>
     <button data-k="league"><span>${LEAGUES[leagueOf(PROG.trophies || 0)].ic}</span><b class="o">Liga</b></button>
-    <button data-k="cal"><span>📅</span><b class="o">Calendario</b>${calPuede() ? '<i class="dot"></i>' : ''}</button>
-    <button data-k="mis"><span>📜</span><b class="o">Misiones</b>${bd('#homeMis')}</button></div>`;
+    <button data-k="cal"><span>${ic('calendario')}</span><b class="o">Calendario</b>${calPuede() ? '<i class="dot"></i>' : ''}</button>
+    <button data-k="mis"><span>${ic('lista')}</span><b class="o">Misiones</b>${bd('#homeMis')}</button></div>`;
   el.onclick = e => { if (e.target === el) el.remove(); };
   el.querySelectorAll('.dropmenu button').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else if (k === 'cal') openCal(); else openHistPanel(); });
   document.body.appendChild(el);
@@ -3960,7 +3990,7 @@ function sandboxBegin() {
   const PC = [[2, 2], [1, 3], [3, 3], [0, 3], [4, 3], [2, 1]];
   S.p.forEach((o, i) => createUnit(o.t, 'p', PC[i][0], PC[i][1], o.s, { cardLv: o.l }));
   S.e.forEach((o, i) => createUnit(o.t, 'e', PC[i][0], ROWS - 1 - PC[i][1], o.s, { cardLv: o.l }));
-  G.round = 1; $('#roundLbl').textContent = '🗺️ Mapa'; G.state = 'plan'; renderHud();
+  G.round = 1; $('#roundLbl').textContent = 'Mapa'; G.state = 'plan'; renderHud();
   hint('Arrastra los personajes (tuyos y del rival) a la casilla que quieras');
   let b = $('#sbStart'); if (b) b.remove();
   b = document.createElement('button'); b.id = 'sbStart'; b.className = 'btn green'; b.textContent = '▶ Empezar';
@@ -3969,14 +3999,14 @@ function sandboxBegin() {
 function sandboxEnd(cw) {
   G.state = 'result';
   setTimeout(() => {
-    G.state = 'end'; $('#endTitle').textContent = cw === 'p' ? '¡GANA TU EQUIPO!' : 'GANA EL RIVAL'; $('#endScore').textContent = '🗺️ Creación de mapas';
+    G.state = 'end'; $('#endTitle').textContent = cw === 'p' ? '¡GANA TU EQUIPO!' : 'GANA EL RIVAL'; $('#endScore').textContent = 'Creación de mapas';
     $('#endPack').classList.add('hide'); $('#endRep').classList.add('hide'); $('#again').classList.remove('hide'); $('#again').textContent = 'Repetir'; $('#end').classList.remove('hide');
   }, 1800);
 }
 
 /* ---------- DRAFT: pagas la entrada, eliges 6 veces 1 carta de 3 (de todos los personajes, a nivel 5) y juegas hasta 5 partidas.
    Pierdes una y se acaba. Cuantas más ganes, mejor sobre… y más fuerte el rival. ---------- */
-const DRAFT_COST = 200, DRAFT_MY_LV = 10, DRAFT_MAX = 10, DRAFT_LV = Array(DRAFT_MAX).fill(DRAFT_MY_LV);   // el rival tiene tu mismo nivel
+const DRAFT_COST = 100, DRAFT_MY_LV = 10, DRAFT_MAX = 10, DRAFT_LV = Array(DRAFT_MAX).fill(DRAFT_MY_LV);   // el rival tiene tu mismo nivel
 const DRAFT_PRIZE = [null, 'normal', 'azul', 'roja', 'dorada', 'arcoiris'];
 const DRAFT_W0 = [50, 30, 15, 4, 1], DRAFT_W10 = [0, 0, 62, 30, 8];   // % de normal/azul/roja/dorada/arcoíris con 0 y con 10 victorias (entre medias sube poco a poco)
 const draftOdds = w => { const k = Math.min(1, w / DRAFT_MAX); return DRAFT_W0.map((a, i) => a + (DRAFT_W10[i] - a) * k); };
@@ -4136,7 +4166,7 @@ const wDef = m => WEEK_POOL.find(x => x.id === m.id);
 function openMissions() {
   sfx.click(); document.querySelectorAll('.overlay.misbox').forEach(x => x.remove());
   const el = document.createElement('div'); el.className = 'overlay misbox';
-  const row = (x, i, def, txt, w) => { const g = def.goal, k = Math.min(1, x.n / g); return `<div class="misrow${x.got ? ' got' : ''}">${!w && !PROG.mis.swap && k < 1 ? `<button class="misswap" data-swap="${i}" title="Cambiar misión">🔄</button>` : ''}<div class="mistx"><b>${txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${Math.min(x.n, g).toLocaleString('es')} / ${g.toLocaleString('es')}</small></div>` +
+  const row = (x, i, def, txt, w) => { const g = def.goal, k = Math.min(1, x.n / g); return `<div class="misrow${x.got ? ' got' : ''}">${!w && !PROG.mis.swap && k < 1 ? `<button class="misswap" data-swap="${i}" title="Cambiar misión">${ic('cambio')}</button>` : ''}<div class="mistx"><b>${txt}</b><div class="misbar"><i style="width:${k * 100}%"></i></div><small>${Math.min(x.n, g).toLocaleString('es')} / ${g.toLocaleString('es')}</small></div>` +
     (x.got ? '<span class="misok o">✓</span>' : `<button class="btn ${k >= 1 ? 'green' : 'gray'}" data-${w ? 'w' : 'i'}="${i}"${k >= 1 ? '' : ' disabled'}>${w ? WEEK_COINS + ' <img src="assets/moneda.webp" alt="">' : MISSION_COINS + ' <img src="assets/moneda.webp" alt="">'}</button>`) + '</div>'; };
   const draw = () => {
     const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d, nx = new Date(d); nx.setHours(0, 0, 0, 0); nx.setDate(nx.getDate() + 7 - ((nx.getDay() + 6) % 7)); const wm = nx - d;
@@ -4189,7 +4219,16 @@ function socBand() {
   const V = $('#socV'); if (SOC.v !== 'plaza') return; V.querySelectorAll('.socban').forEach(e => e.remove()); if (!PROG.clubName || !PROG.clubShield) return;
   V.insertAdjacentHTML('afterbegin', BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
 }
-let viendo = false; async function verPerfil(n) { if (viendo) return; viendo = true; try { const j = await api('profile', { of: n }); if (SOC.v === 'clan') openProfile(j.user); } catch (e) { sfx.no(); lobbyWarn(e.message); } viendo = false; }   // salón del clan: tocar a un compañero abre su perfil
+let viendo = false; async function verPerfil(n) { if (viendo) return; viendo = true; try { const j = await api('profile', { of: n }); if (SOC.v === 'clan') openProfile(j.user); } catch (e) { sfx.no(); lobbyWarn(e.message); } viendo = false; }   // salón del clan: botón «Perfil» del bocadillo
+let SBOC = null;   // bocadillo del salón del clan: al tocar a alguien salen «Perfil» y «+ Añadir amigo» encima de su cabeza
+function cierraSoc() { if (SBOC) { const A = window.__plaza && window.__plaza.act; if (A) A.quieto = null; SBOC.el.remove(); SBOC = null; } }
+function abreSoc(P) {
+  if (SBOC && SBOC.P === P) return cierraSoc(); cierraSoc(); const n = P.n, el = document.createElement('div'); el.className = 'plzop'; SBOC = { P, el }; $('#socV').appendChild(el);
+  const pinta = () => { const ya = FR.friends.some(f => same2(f, n)), env = FR.sent.some(f => same2(f, n)); el.innerHTML = `<b class="o">${escH(n)}</b><button class="btn blue" data-k="ver">Perfil</button>${ya ? '<small>Ya sois amigos</small>' : `<button class="btn green" data-k="add"${env ? ' disabled' : ''}>${env ? 'Solicitud enviada' : '+ Añadir amigo'}</button>`}<i></i>`;
+    el.querySelector('[data-k=ver]').onclick = () => { sfx.click(); cierraSoc(); verPerfil(n); };
+    const b = el.querySelector('[data-k=add]'); if (b) b.onclick = async () => { b.disabled = true; sfx.click(); try { const j = await api('invite', { to: n }); FR = { ...FR, ...j.me }; if (!FR.friends.some(f => same2(f, n)) && !FR.sent.some(f => same2(f, n))) FR.sent = [...FR.sent, n]; sfx.merge(); } catch (e) { sfx.no(); lobbyWarn(e.message); } if (el.isConnected) pinta(); }; };
+  pinta(); const sigue = () => { if (!SBOC || SBOC.el !== el) return; const A = window.__plaza && window.__plaza.act; if (!A || SOC.v !== 'clan' || !A.P.includes(P)) return cierraSoc(); A.quieto = P; const [x, y] = A.sitioDe(P), w = el.offsetWidth, h = el.offsetHeight, X = Math.max(6, Math.min(A.w - w - 6, x - w / 2)), Y = Math.max(8, y - h - 12); el.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; el.lastChild.style.left = Math.max(16, Math.min(w - 16, x - X)) + 'px'; requestAnimationFrame(sigue); }; sigue();
+}
 function socClan(c) { const e = $('#socEsc'); if (e) e.innerHTML = c ? shieldSvg(c.shield, 100) : '<i class="socp o">Crear o unirse</i>'; }
 const avisosOn = () => SET.avisos !== false, avClan = () => PROG.clubName ? (FR.clubReq || 0) : (FR.clubInv || []).length;   // clan: invitaciones que te han llegado o, si lo diriges, gente que pide entrar
 function navAvisos() {   // círculo rojo en Social (amigos + clan) y verde en la Tienda si hay algo gratis sin recoger. Se quitan en Ajustes
@@ -4210,7 +4249,7 @@ $('#frAddBtn').onclick = () => { sfx.click(); $('#frAdd').classList.remove('hide
   V.addEventListener('pointerdown', e => { const A = act(); if (!A || M || e.button > 0) return; const P = A.coge(...xy(e)); if (P) M = { P, id: e.pointerId, x: e.clientX, y: e.clientY, A, on: false }; }, true);
   addEventListener('pointermove', e => { if (!M || e.pointerId !== M.id) return; if (!M.on) { if (Math.hypot(e.clientX - M.x, e.clientY - M.y) < 9) return; M.on = true; sfx.click(); } if (act() === M.A) M.A.lleva(M.P, ...xy(e)); });
   const fin = e => { if (!M || e.pointerId !== M.id) return; if (M.on) { corta = performance.now(); if (act() === M.A) M.A.deja(); sfx.place(); } M = null; }; addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
-  V.addEventListener('click', e => { if (performance.now() - corta < 350) { e.stopPropagation(); e.preventDefault(); return; } const A = act(); if (!A || e.target.closest('button')) return; const P = A.toca(...xy(e)); if (!P) return; sfx.click(); if (SOC.v === 'clan' && P.n && !same2(P.n, PROG.name)) verPerfil(P.n); }, true);
+  V.addEventListener('click', e => { if (performance.now() - corta < 350) { e.stopPropagation(); e.preventDefault(); return; } const A = act(); if (!A || e.target.closest('button')) return; const P = A.toca(...xy(e)); if (!P) return cierraSoc(); sfx.click(); if (SOC.v === 'clan' && P.n && !same2(P.n, PROG.name)) abreSoc(P); else cierraSoc(); }, true);
 }
 /* ---------- CLUBES: gratis; se crean, se une la gente o se invita a amigos; copas del club = suma de las de sus miembros ---------- */
 const escH = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
@@ -4239,7 +4278,7 @@ async function openClub(parte = 'info') {   // parte: 'info' = estandarte (escud
     const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); if (box.isConnected) box.innerHTML = j.list.length ? j.list.map(x => clubRow(x, false)).join('') : '<p class="note snote">No se ha encontrado ningún clan</p>'; } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clBack').onclick = () => { sfx.click(); draw(openClub.last); draw(); }; el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
-  const chatHtml = c => (c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">⚔️ Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">🗑️</button>` : ''}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>';
+  const chatHtml = c => (c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">${ic('papelera')}</button>` : ''}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>';
   const draw = async (cached) => {
     if (!cached && !el.querySelector('.clhead')) shell('<p class="note snote">Cargando…</p>');
     let me, info = cached;
@@ -4250,14 +4289,14 @@ async function openClub(parte = 'info') {   // parte: 'info' = estandarte (escud
       const mine = c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase();
       const isCo = m => !!c.co && m.name.toLowerCase() === c.co.toLowerCase();
       const inv = (FR.friends || []).filter(n => !c.members.some(m => m.name.toLowerCase() === n.toLowerCase()));
-      shell(info0 ? `<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? '🔓 Abierto' : '🔒 Por invitación'}</small>${mine ? '<button class="btn gold" id="clShBtn">🎨 Personalizar escudo</button><button class="btn gold" id="clNmBtn">✏️ Personalizar nombre</button>' : ''}</div>
+      shell(info0 ? `<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? 'Abierto' : 'Por invitación'}</small>${mine ? '<button class="btn gold" id="clShBtn">Personalizar escudo</button><button class="btn gold" id="clNmBtn">Personalizar nombre</button>' : ''}</div>
         ${mine ? `<div class="clnew hide" id="clNm"><input id="clNmIn" maxlength="10" value="${esc(c.name)}" autocomplete="off"><button class="btn green" id="clNmSave">Guardar</button></div><div class="clshield hide" id="clSh"></div>` : ''}`
-        + (mine ? `<div class="mishead"><h3 class="o">Entrada al clan ${iTip(c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.')}</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">🔓 Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">🔒 Por invitación</button></div>` : '')
-        + `<button class="btn blue" id="clMore" style="margin-top:12px">🔎 Mirar más clanes</button><button class="btn red" id="clLeave" style="margin-top:8px">Salir del clan</button>`
+        + (mine ? `<div class="mishead"><h3 class="o">Entrada al clan ${iTip(c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.')}</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">Por invitación</button></div>` : '')
+        + `<button class="btn blue" id="clMore" style="margin-top:12px">Mirar más clanes</button><button class="btn red" id="clLeave" style="margin-top:8px">Salir del clan</button>`
         : ((c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
-        + `<div class="clopts cltabs" id="clTabs"><button data-tab="mem" class="${clTab === 'mem' ? 'on' : ''}">👥 Miembros</button><button data-tab="chat" class="${clTab === 'chat' ? 'on' : ''}">💬 Mensajes</button></div>`
-        + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${chatHtml(c)}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">⚔️ Invitar a un amistoso</button></div>`
-        + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros${mine ? ' ' + iTip('Puedes elegir a <b>un</b> co-líder: puede aceptar solicitudes, pero no echar a nadie. Si te vas del clan, pasa a ser el líder. Si no hay co-líder, lo será quien más tiempo lleve en el clan.') : ''}</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? '👑 ' : isCo(m) ? '⭐ ' : ''}${esc(m.name)}${isCo(m) ? ' <small class="clco">Co-líder</small>' : ''}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">👤 Perfil</button>${isFr ? '' : (FR.sent || []).some(f => same2(f, m.name)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-add="${esc(m.name)}">➕ Amigo</button>`}</span>`}${mine && !isMe ? `<span class="clmact"><button class="btn ${isCo(m) ? 'gray' : 'gold'}" data-co="${esc(m.name)}" data-on="${isCo(m) ? '' : 1}">${isCo(m) ? 'Quitar co-líder' : '⭐ Hacer co-líder'}</button><button class="btn red" data-kick="${esc(m.name)}">Echar</button></span>` : ''}</div>`; }).join('') +
+        + `<div class="clopts cltabs" id="clTabs"><button data-tab="mem" class="${clTab === 'mem' ? 'on' : ''}">Miembros</button><button data-tab="chat" class="${clTab === 'chat' ? 'on' : ''}">Mensajes</button></div>`
+        + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${chatHtml(c)}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">Invitar a un amistoso</button></div>`
+        + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros${mine ? ' ' + iTip('Puedes elegir a <b>un</b> co-líder: puede aceptar solicitudes, pero no echar a nadie. Si te vas del clan, pasa a ser el líder. Si no hay co-líder, lo será quien más tiempo lleve en el clan.') : ''}</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? ic('corona') + ' ' : ''}${esc(m.name)}${isCo(m) ? ' <small class="clco">Co-líder</small>' : ''}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">Perfil</button>${isFr ? '' : (FR.sent || []).some(f => same2(f, m.name)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-add="${esc(m.name)}">Amigo</button>`}</span>`}${mine && !isMe ? `<span class="clmact"><button class="btn ${isCo(m) ? 'gray' : 'gold'}" data-co="${esc(m.name)}" data-on="${isCo(m) ? '' : 1}">${isCo(m) ? 'Quitar co-líder' : 'Hacer co-líder'}</button><button class="btn red" data-kick="${esc(m.name)}">Echar</button></span>` : ''}</div>`; }).join('') +
         `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span>${(FR.clubSent || []).some(f => same2(f, n)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-inv="${esc(n)}">Invitar</button>`}</span></div>`).join('') : '<p class="note snote">No tienes amigos sin clan para invitar.</p>') +
         '</div>');
       if (info0) el.querySelector('#clMore').onclick = () => { sfx.click(); moreClubs(); };
@@ -4276,7 +4315,7 @@ async function openClub(parte = 'info') {   // parte: 'info' = estandarte (escud
         el.querySelector('#clBattle').onclick = async () => {   // crea una sala de amistoso y manda el código al chat: el primero que pulse «Unirme» juega contra ti
           if (!deckFull(PROG.decks[PROG.deck])) { sfx.no(); return msg('Tu mazo tiene que tener 6 personajes', true); }
           sfx.click(); setMode('amistoso'); openModes('amistoso'); const code = await friendlyCreate(); if (!code) return;
-          CINV = code; try { await api('clubChat', { text: '⚔️ ¡Quién se atreve a un amistoso!', inv: code }); if (CINV !== code) { CINV = code; clubInvSet(-1); return; } } catch (e) { CINV = null; return modesMsg('No se pudo mandar al chat del clan: ' + escH(e.message), true); }   // si has cancelado mientras se mandaba, se borra
+          CINV = code; try { await api('clubChat', { text: '¡Quién se atreve a un amistoso!', inv: code }); if (CINV !== code) { CINV = code; clubInvSet(-1); return; } } catch (e) { CINV = null; return modesMsg('No se pudo mandar al chat del clan: ' + escH(e.message), true); }   // si has cancelado mientras se mandaba, se borra
           $('#mdRoom p').textContent = 'Invitación enviada al chat del clan. Esperando a que alguien se una… Si entras en otra partida o sales del juego, se quita.';
         };
         el.querySelectorAll('[data-see]').forEach(b => b.onclick = async () => { sfx.click(); try { const j = await api('profile', { of: b.dataset.see }); openProfile(j.user); } catch (e) { msg(e.message, true); sfx.no(); } });
@@ -4309,7 +4348,7 @@ async function openClub(parte = 'info') {   // parte: 'info' = estandarte (escud
       return;
     }
     const invs = FR.clubInv || [];
-    shell(`<div class="mishead"><h3 class="o">Crear un clan (gratis)</h3></div><div class="clnew"><input id="clName" maxlength="10" placeholder="Nombre (máx. 10 letras)" autocomplete="off"><button class="btn green" id="clMake">Crear</button></div><div class="clopts clopen" id="clOpenNew"><button data-o="1" class="on">🔓 Abierto</button><button data-o="0">🔒 Por invitación</button></div>` +
+    shell(`<div class="mishead"><h3 class="o">Crear un clan (gratis)</h3></div><div class="clnew"><input id="clName" maxlength="10" placeholder="Nombre (máx. 10 letras)" autocomplete="off"><button class="btn green" id="clMake">Crear</button></div><div class="clopts clopen" id="clOpenNew"><button data-o="1" class="on">Abierto</button><button data-o="0">Por invitación</button></div>` +
       (invs.length ? `<div class="mishead"><h3 class="o">Invitaciones</h3></div>` + invs.map(i => `<div class="frrow"><b class="o">${esc(i.club)} <small>de ${esc(i.from)}</small></b><span><button class="btn green" data-yes="${esc(i.club)}">Unirme</button><button class="btn red" data-no="${esc(i.club)}">✕</button></span></div>`).join('') : '') +
       `<div class="mishead"><h3 class="o">Clanes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar clan"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
     el.querySelectorAll('#clOpenNew button').forEach(b => b.onclick = () => { sfx.click(); el.querySelectorAll('#clOpenNew button').forEach(x => x.classList.toggle('on', x === b)); });
@@ -4348,9 +4387,11 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n15', title: '¡Novedades en GREVOS!', items: [
-  ['👑', 'Pase de 100 niveles', 'Dura 2 meses y tiene 5 llaves: la primera, en el nivel 1. Conservas el nivel que llevabas.'],
-  ['🪙', 'Subir de nivel cuesta más', 'Mejorar tus cartas pide ahora más monedas. El número de cartas no cambia.'],
+const NEWS = { v: 'n16', title: '¡Novedades en GREVOS!', items: [
+  [ic('llave'), 'Colecciones sin monedas', 'Las llaves ya no dan monedas: ahora es más fácil que te toque el estadio. Y lo que ya tienes deja de salir.'],
+  [ic('cartas'), 'Draft más barato', 'Entrar cuesta ahora 100 monedas.'],
+  [ic('frase'), 'Más emojis para todos', 'Ya puedes usar los de contento, triste y enfadado.'],
+  [ic('huella'), 'La plaza se mueve', 'Los personajes juegan, bailan, compran y comentan las novedades.'],
 ] };
 function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v)) return; PROG.news = NEWS.v; saveProg();
@@ -4390,7 +4431,8 @@ function sendEmoji(e) {
 }
 $('#emoBtn').onclick = e => { e.stopPropagation(); sfx.click(); buildEmoBar(); $('#emoBar').classList.toggle('hide'); };
 const EMO_MAX = 9, emoImg = e => e.startsWith('gift:') ? `assets/emo/${e === 'gift:regalo' ? 'regalo' : e.slice(5) + '_emo'}.webp` : e.startsWith('skin:') ? `assets/emo/skin/${skinEmo(e)}.webp` : null;
-const emoMios = () => [...EMOJIS, ...(isDevAcc() ? Object.keys(LLAVES) : PROG.frases || []).map(k => 'frase:' + k), ...(isDevAcc() ? DEV_EMOS : PROG.emos || []).map(n => 'gift:' + n), ...mySkins('semo').map(k => `skin:${k.t}:${k.id}`)].filter(isEmo);   // todos los que tienes: frases, emojis y los de tus skins
+const EMO_TODOS = ['contento', 'triste', 'enfadado'];   // los tienen todos desde el principio
+const emoMios = () => [...new Set([...EMO_TODOS.map(n => 'gift:' + n), ...EMOJIS, ...(isDevAcc() ? Object.keys(LLAVES) : PROG.frases || []).map(k => 'frase:' + k), ...(isDevAcc() ? DEV_EMOS : PROG.emos || []).map(n => 'gift:' + n), ...mySkins('semo').map(k => `skin:${k.t}:${k.id}`)])].filter(isEmo);   // todos los que tienes: frases, emojis y los de tus skins
 const emoSel = () => { const M = emoMios(); return (Array.isArray(PROG.emoSel) ? PROG.emoSel : M).filter(e => M.includes(e)).slice(0, EMO_MAX); };   // los 9 que llevas a la partida
 const emoBtn = (e, x = '') => { const im = emoImg(e); return `<button data-e="${e}" class="${im ? 'face' : 'frase o'} ${x}">${im ? `<img src="${im}" alt="">` : fraseTx(e)}</button>`; };
 function buildEmoBar() {   // en la partida salen los que has elegido en Personajes
@@ -4639,9 +4681,9 @@ function showModeGrid() { modeSubs(); $('#mdGrid').classList.remove('hide'); $('
 // línea de información de cada modo en la lista (filas rectangulares)
 function modeSub(m) {
   if (m === 'entreno') return 'Practica contra bots · sin premios';
-  if (m === 'torneo') { const f = torFase(), out = torOut(), won = Math.min(5, f - 1); return f > 5 ? '¡Completado! 5 de 5 fases' : `Fase ${Math.min(5, f)} de 5 · ${won} ganada${won === 1 ? '' : 's'} · ${out ? '💔 sin vidas' : '❤️ 1 vida'}`; }
+  if (m === 'torneo') { const f = torFase(), out = torOut(), won = Math.min(5, f - 1); return f > 5 ? '¡Completado! 5 de 5 fases' : `Fase ${Math.min(5, f)} de 5 · ${won} ganada${won === 1 ? '' : 's'} · ${out ? 'sin vidas' : '1 vida'}`; }
   if (m === 'jefe') { const B = bossWeek(); return `${CHARS[bossType()].name} · tu mejor de hoy: ${B.best} % · intentos ilimitados`; }
-  if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(DRAFT_MAX, d.w + 1)} de ${DRAFT_MAX} · ${d.w} victorias · ${d.out ? '💔 sin vida' : '❤️ 1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} <img class="pcoin" src="assets/moneda.webp" alt="">`; }
+  if (m === 'draft') { const d = PROG.draft; return d ? ((d.deck || []).length < 6 ? `En curso · eligiendo cartas ${(d.deck || []).length}/6` : `En curso · partida ${Math.min(DRAFT_MAX, d.w + 1)} de ${DRAFT_MAX} · ${d.w} victorias · ${d.out ? 'sin vida' : '1 vida'}`) : `Sin empezar · entrada ${DRAFT_COST} <img class="pcoin" src="assets/moneda.webp" alt="">`; }
   if (m === 'online') { const tr = PROG.trophies || 0, c = leagueOf(tr), L = LEAGUES[c], N = LEAGUES[c + 1]; return `${L.ic} ${L.n} · <img class="cupi" src="assets/copa.webp" alt="">${tr}${N ? ` · te faltan ${N.t - tr} para ${N.n}` : ' · liga máxima'}`; }
   if (m === 'amistoso') return 'Juega con un amigo por código';
   if (m === 'historia') return 'La historia de cada trío';
@@ -4820,7 +4862,7 @@ function updateUnit(u, dt) {
   if (u.markT > 0) u.markT -= dt;   // marca del hacha de Artur
   if (u.cwT > 0) u.cwT -= dt;
   if (u.lvB && (u.lvB.t -= dt) <= 0) lvRevert(u);
-  if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; return; }   // aturdido: Istian elige objetivo de nuevo
+  if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; return; }   // aturdido: Intian elige objetivo de nuevo
   if (u.puppetT > 0) { u.puppetT -= dt; return puppetAct(u, dt); }   // atado por los hilos de Dollix: pega a sus aliados
   if (u.goo > 0) { u.goo -= dt; return; }   // pegado en el charco de Peipo: ni se mueve ni ataca
   if (u.roared > 0) u.roared -= dt;
@@ -5864,7 +5906,7 @@ function attack(u, t) {
   } else schedule(.17, () => {
     if (!u.alive) return;
     if (u.type === 'sombraT') { return schedule(.15, () => { if (!u.alive) return; sfx.shoot(); umbraBolt(u, t, .18, () => { if (t.alive) damage(t, u.atk, u); burstAt(t.gx, t.gy, .5, '#6a5cff', 6, { glow: true, spd: 1.2 }); }); }); }   // sale con el empujón de la animación de lanzar
-    if (u.type === 'istian') return istBall(u, t, u.atk, false);   // el Istian gris lanza su balón a 2 casillas
+    if (u.type === 'istian') return istBall(u, t, u.atk, false);   // el Intian gris lanza su balón a 2 casillas
     let P = PROJ[u.type] || { color: u.def.proj, size: .09, arc: .3 }; if ((unitSkin(u) || {}).musica) P = { ...P, color: '#c04aff', du: u };
     if (P.kind === 'ball') { sfx.boom(); burstAt(u.gx, u.gy, .6, '#c8c8d8', 6, { spd: .8, up: .8, g: 0, life: .5 }); } else sfx.shoot();
     shoot(u, t, { ...P, onHit: () => { if (t.alive) charge(u); damage(t, u.atk, u); if (P.kind) burstAt(t.gx, t.gy, .5, P.color, 6, { glow: true, spd: 1.2 }); if (P.back && u.alive) shoot(t, u, { ...P, onHit() { } }); } });
@@ -8499,7 +8541,7 @@ function fixSuper(u, t, L, A) {
   if (L === 2) return fixBasic(u, t, 2, A, { boom: true, noCharge: true });
   fixBasic(u, t, 3, A, { stun: 2, noCharge: true });
 }
-// ISTIAN: tira el balón al rival MÁS ALEJADO (alcance infinito, 1,5 s de vuelo) y no cambia de objetivo hasta que
+// INTIAN: tira el balón al rival MÁS ALEJADO (alcance infinito, 1,5 s de vuelo) y no cambia de objetivo hasta que
 // el rival muere, muere él o le aturden. No se mueve. Súper: canasta sobre el rival más alejado (le sigue) + balón de fuego x3.
 const IST_FLIGHT = 1.5;
 const istFar = u => enemiesOf(u).filter(v => !v.summon || true).sort((a, b) => manh(u, b) - manh(u, a) || a.seq - b.seq)[0] || null;
@@ -8535,11 +8577,9 @@ function istBall(u, t, A, fire, hoop = null) {
       damage(t, A, u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, elf ? '#8fd8ff' : '#ff6a3a', 6, { glow: true, spd: 1.2 }); if (elf) burstAt(t.gx, t.gy, .5, '#ffffff', 6, { spd: 1.4, up: 1, size: .06 });
     } });
 }
-// Istian Elfo: tablero azul detrás del aro y luces de Navidad alrededor, parpadeando
+// Intian Elfo: luces de Navidad alrededor del aro, parpadeando (sin tablero)
 function xmasHoop(hoop) {
   const own = [], M = c => { const m = new THREE.MeshBasicMaterial({ color: c }); own.push(m); return m; }, add = (geo, c, x, y, z) => { own.push(geo); const o = new THREE.Mesh(geo, M(c)); o.position.set(x, y, z); hoop.add(o); return o; };
-  add(new THREE.BoxGeometry(.95, .62, .04), 0x1e63d8, 0, .46, -.4);
-  for (const [w, h, x, y] of [[.95, .04, 0, .77], [.95, .04, 0, .15], [.04, .62, -.455, .46], [.04, .62, .455, .46], [.36, .035, 0, .53], [.36, .035, 0, .29], [.035, .27, -.165, .41], [.035, .27, .165, .41]]) add(new THREE.BoxGeometry(w, h, .02), 0xe8f4ff, x, y, -.37);
   const cols = [0xff2a2a, 0xffd21e, 0x2fe060, 0x35b8ff], ball = new THREE.SphereGeometry(.038, 8, 6);
   for (let i = 0; i < 16; i++) {
     const a = i / 16 * Math.PI * 2, o = add(ball, cols[i % 4], Math.cos(a) * .36, .24, Math.sin(a) * .36), c = new THREE.Color(cols[i % 4]);
@@ -8789,7 +8829,7 @@ function endMatch(w) {
   if (G.tor) { const f = torFase(); $('#again').classList.toggle('hide', f > 5 || w !== 'p'); $('#again').textContent = 'Fase ' + f; if (w !== 'p') { $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = '<span>Eliminado del torneo<small>Solo hay una vida al día. ¡Vuelve mañana!</small></span>'; } }
   if (!G.tut && !G.watch && !amis) {   // trofeos/liga y experiencia del pase
     const lad = ladderResult(w === 'p'), xp = passXp(w === 'p' ? PASS_XP.win : PASS_XP.loss);
-    const html = (lad ? `<div class="ladrow">${lad}</div>` : '') + `<div class="ladrow">🎟️ Pase +${w === 'p' ? PASS_XP.win : PASS_XP.loss} XP${xp ? ' · ¡nivel ' + xp + '!' : ''}</div>`;
+    const html = (lad ? `<div class="ladrow">${lad}</div>` : '') + `<div class="ladrow">Pase +${w === 'p' ? PASS_XP.win : PASS_XP.loss} XP${xp ? ' · ¡nivel ' + xp + '!' : ''}</div>`;
     if ($('#endPack').classList.contains('hide')) { $('#endPack').innerHTML = ''; $('#endPack').classList.remove('hide'); }
     $('#endPack').insertAdjacentHTML('beforeend', html);
   }
@@ -8990,15 +9030,19 @@ const estMios = () => [...Object.keys(TABLEROS), ...Object.keys(ESTADIOS)].filte
 const miEst = () => { if (PROG.est && estOk(PROG.est)) return PROG.est; const L = estMios(), c = L.filter(k => IMG[k]); return (c.length ? c : L)[Math.floor(Math.random() * (c.length || L.length))]; };   // el que elegiste o, en automático, uno de los tuyos al azar (fuera del azar de la partida)
 // MITAD Y MITAD (online): «mix:rival|tuyo». Arriba el estadio del rival y abajo el tuyo; cada uno se ve abajo
 const mixEst = (riv, yo) => riv === yo ? yo : `mix:${riv}|${yo}`, estPartes = k => String(k || '').startsWith('mix:') ? k.slice(4).split('|') : [k, k], estVale = k => { const P = estPartes(k); return P.length === 2 && P.every(estEs); };
+const CORTES = 'est_cementerio est_cielo est_circo est_cuevas est_desierto est_dulce est_ecos est_espacio est_heroes est_loto est_musica est_olimpo est_zombi est_nieve board board2 board3 board4'.split(' ');   // tienen parche (tools/estadios_corte.py): tapa los objetos de los lados que la línea del centro cortaría
+const cargaCorte = k => !CORTES.includes(k) || IMG['corte:' + k] ? Promise.resolve() : load(`assets/estadios/corte/${k}.webp`).then(i => { IMG['corte:' + k] = i; }).catch(() => { });
 let MIXC = null;   // lienzo ya mezclado: se rehace al cambiar de tamaño o de estadio
 function ponArena(k) {
   const P = [...new Set(estPartes(k))], ya = () => { IMG.arena = IMG[P[P.length - 1]] || IMG.board; MIXC = null; if (G.screen === 'battle') layout(); }; IMG.arenaKey = k; ya();
+  if (P.length > 1) for (const e of P) cargaCorte(e).then(() => { if (IMG.arenaKey === k) MIXC = null; });
   for (const e of P) if (!IMG[e]) cargaEstadio(e).then(() => { if (IMG.arenaKey === k && IMG[e]) ya(); });   // aún no había cargado: se pone en cuanto llegue
 }
 const arenaMus = k => estPartes(k)[1];   // cada uno oye la música de su estadio
 function pintaMitad(c, k) {   // un estadio entero (fondo incluido) en un lienzo del tamaño de la pantalla
   const E = ESTADIOS[k], movil = innerWidth / innerHeight <= .75, F = E ? (E.mov && movil ? E.mov : E.bg) : movil ? ['#0b2350', '#393766'] : NOCHE, g = c.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, F[0]); g.addColorStop(1, F[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hs);
-  const I = (movil && IMG[k + 'm']) || IMG[k]; if (!I) return; c.imageSmoothingQuality = 'high';
+  let I = (movil && IMG[k + 'm']) || IMG[k]; if (!I) return; c.imageSmoothingQuality = 'high';
+  const P = IMG['corte:' + k]; if (P) { const v = document.createElement('canvas'); v.width = I.width; v.height = I.height; const d = v.getContext('2d'), e = I.width / P.width; d.drawImage(I, 0, 0); d.globalCompositeOperation = 'source-atop'; d.drawImage(P, 0, I.height * (E ? 831 / 1575 : 495 / 1024) - P.height * e / 2, I.width, P.height * e); I = v; }
   if (k === 'board' && !movil) {   // el bosque no trae bordes: se difuminan como los de los demás
     const v = document.createElement('canvas'); v.width = BOARD.w; v.height = BOARD.h; const d = v.getContext('2d'); d.drawImage(I, 0, 0, BOARD.w, BOARD.h); d.globalCompositeOperation = 'destination-in';
     for (const [x, y] of [[BOARD.w, 0], [0, BOARD.h]]) { const f = d.createLinearGradient(0, 0, x, y); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(.09, '#000'); f.addColorStop(.91, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); d.fillStyle = f; d.fillRect(0, 0, BOARD.w, BOARD.h); }
@@ -9006,11 +9050,27 @@ function pintaMitad(c, k) {   // un estadio entero (fondo incluido) en un lienzo
   }
   if (E) { const [x, y, w, h] = EST_BOX; c.drawImage(I, OX + x * S, OY + y * S, w * S, h * S); } else c.drawImage(I, OX, OY, BOARD.w * S, BOARD.h * S);
 }
+// línea de fuego que une los dos estadios, solo por fuera del tablero: lava fundida que tiembla, con llamitas y chispas (solo dibujo)
+function drawFuego() {
+  const y = gridToScreen(0, 4)[1], xs = [gridToScreen(0, 4)[0], gridToScreen(COLS, 4)[0]], t = performance.now() / 1000, u = S, bajo = SET.low;
+  const onda = (x, k) => Math.sin(x / (17 * u) + t * 2.1 + k) * 2.6 * u + Math.sin(x / (7 * u) - t * 3.3 + k * 2) * 1.4 * u;
+  ctx.save(); ctx.lineJoin = ctx.lineCap = 'round';
+  const an = Math.abs(xs[1] - xs[0]), izq = Math.min(xs[0], xs[1]), der = Math.max(xs[0], xs[1]), L = W > Hs ? an * .4 : W;   // en pantallas anchas solo llega hasta donde hay dibujo
+  for (const [a, b, k] of [[Math.max(-10, izq - L), izq - 3 * u, 0], [der + 3 * u, Math.min(W + 10, der + L), 3]]) {
+    if (b - a < 4) continue; const n = Math.max(6, Math.ceil((b - a) / (6 * u)));
+    const g = ctx.createLinearGradient(0, y - 34 * u, 0, y + 26 * u); g.addColorStop(0, 'rgba(255,40,0,0)'); g.addColorStop(.55, 'rgba(255,60,0,.55)'); g.addColorStop(1, 'rgba(255,40,0,0)'); ctx.fillStyle = g; ctx.fillRect(a, y - 34 * u, b - a, 60 * u);
+    const llama = (al, c, f) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(a, y + 5 * u); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, p = i % 2 ? 1 : .25, h = al * u * p * (.65 + .35 * Math.sin(t * (5 + i % 3) + i * f + k)); ctx.lineTo(x + Math.sin(t * 4 + i) * 1.5 * u * p, y + onda(x, k) - 4 * u - h); } ctx.lineTo(b, y + 5 * u); ctx.closePath(); ctx.fill(); };
+    llama(24, 'rgba(214,20,0,.9)', 1.7); llama(15, 'rgba(255,106,0,.95)', 2.3);
+    for (const [w, c] of [[15, '#7a0a00'], [11, '#e01c00'], [6.5, '#ff7a10'], [2.6, '#ffe27a']]) { ctx.strokeStyle = c; ctx.lineWidth = w * u; ctx.beginPath(); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; ctx[i ? 'lineTo' : 'moveTo'](x, y + onda(x, k)); } ctx.stroke(); }
+    if (!bajo) for (let i = 0; i < 7; i++) { const f = (t * (.35 + i * .05) + i * .37) % 1, x = a + (b - a) * ((i * .618 + k * .13) % 1) + Math.sin(t * 3 + i) * 5 * u; ctx.globalAlpha = 1 - f; ctx.fillStyle = i % 2 ? '#ffd23a' : '#ff6a10'; ctx.beginPath(); ctx.arc(x, y - 8 * u - f * 42 * u, (2.6 - f * 1.4) * u, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  }
+  ctx.restore();
+}
 function mezclaArena() {
   const [riv, yo] = estPartes(IMG.arenaKey), hoja = () => { const v = document.createElement('canvas'); v.width = canvas.width; v.height = canvas.height; const c = v.getContext('2d'); c.scale(dpr, dpr); return [v, c]; };
   const [A, a] = hoja(), [B, b] = hoja(), [M, m] = hoja(); pintaMitad(a, riv); pintaMitad(b, yo); m.drawImage(B, 0, 0, W, Hs);
-  const y = gridToScreen(0, 4)[1], q = 34 * S, g = m.createLinearGradient(0, y - q, 0, y + q); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); m.globalCompositeOperation = 'destination-in'; m.fillStyle = g; m.fillRect(0, 0, W, Hs);
-  a.drawImage(M, 0, 0, W, Hs);   // alrededor se funden; dentro, el corte va justo por la línea del centro
+  const y = gridToScreen(0, 4)[1], q = 3 * S, g = m.createLinearGradient(0, y - q, 0, y + q); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); m.globalCompositeOperation = 'destination-in'; m.fillStyle = g; m.fillRect(0, 0, W, Hs);
+  a.drawImage(M, 0, 0, W, Hs);   // el corte va justo por la línea del centro; por fuera del tablero lo tapa la línea de fuego (drawFuego)
   const [O, o] = hoja(); pintaMitad(o, riv); const trozo = (r0, r1, im) => { a.save(); a.beginPath(); [[0, r0], [COLS, r0], [COLS, r1], [0, r1]].forEach(([x, z], i) => a[i ? 'lineTo' : 'moveTo'](...gridToScreen(x, z))); a.closePath(); a.clip(); a.drawImage(im, 0, 0, W, Hs); a.restore(); };
   if (!MIRROR) { trozo(4, ROWS, O); trozo(0, 4, B); } else { trozo(0, 4, O); trozo(4, ROWS, B); }
   return A;
@@ -9026,7 +9086,7 @@ function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISIT
   ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
 }
 function drawBoard() {
-  if (String(IMG.arenaKey).startsWith('mix:')) { if (!MIXC) MIXC = mezclaArena(); ctx.drawImage(MIXC, 0, 0, W, Hs); if (estPartes(IMG.arenaKey)[0] === 'est_minuto') drawMarcador(); return drawBoard2(); }
+  if (String(IMG.arenaKey).startsWith('mix:')) { if (!MIXC) MIXC = mezclaArena(); ctx.drawImage(MIXC, 0, 0, W, Hs); drawFuego(); if (estPartes(IMG.arenaKey)[0] === 'est_minuto') drawMarcador(); return drawBoard2(); }
   const EST = ESTADIOS[IMG.arenaKey], FB = EST && (EST.mov && innerWidth / innerHeight <= .75 ? EST.mov : EST.bg);
   if (BG) ctx.drawImage(BG, 0, 0, W, Hs);
   else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, EST ? FB[0] : '#0b2350'); g.addColorStop(1, EST ? FB[1] : '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
@@ -9225,7 +9285,7 @@ function gfxFail() {
   if ($('#gfxFail')) return;
   const d = document.createElement('div'); d.id = 'gfxFail';
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,14,40,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#fff;font-size:19px;line-height:1.35';
-  d.innerHTML = '<div style="font-size:26px" class="o">⚠️ Los gráficos 3D no se han podido activar</div>'
+  d.innerHTML = '<div style="font-size:26px" class="o">Los gráficos 3D no se han podido activar</div>'
     + '<div>Tu navegador se ha quedado sin memoria para los gráficos.<br>Cierra otras apps o pestañas y pulsa <b>Reintentar</b>.<br>Si sigue igual, cierra el navegador del todo y vuelve a abrirlo.</div>'
     + '<button id="gfxRetry" class="o" style="font-size:22px;padding:14px 34px;border-radius:16px;border:3px solid #0b0a3a;background:linear-gradient(#4fd1ff,#2a7de1);color:#fff;cursor:pointer">Reintentar</button>';
   document.body.appendChild(d); $('#gfxRetry').onclick = () => location.reload();
@@ -9349,7 +9409,7 @@ const TUT_EN = {
   "¡A por ellos!": "Go get them!",
   "Este es tu <b>mazo</b>: los 6 personajes que te pueden salir en la batalla.": "This is your <b>deck</b>: the 6 characters you can get in battle.",
   "Toca <b>Confirmar</b> para empezar.": "Tap <b>Confirm</b> to start.",
-  "¡Bienvenido a <b>GREVOS</b>! 👋 Te enseño a jugar en un momento. Toca siempre lo que veas <b>iluminado</b>.": "Welcome to <b>GREVOS</b>! 👋 I'll teach you to play in a moment. Always tap whatever is <b>lit up</b>.",
+  "¡Bienvenido a <b>GREVOS</b>! Te enseño a jugar en un momento. Toca siempre lo que veas <b>iluminado</b>.": "Welcome to <b>GREVOS</b>! I'll teach you to play in a moment. Always tap whatever is <b>lit up</b>.",
   "Vamos a tu primera batalla. Toca <b>Luchar</b>.": "Let's go to your first battle. Tap <b>Fight</b>.",
   "Esta mitad del campo es la <b>tuya</b>. La de arriba es la del rival.": "This half of the field is <b>yours</b>. The top half is your rival's.",
   "Esto es tu <b>elíxir</b>. Sirve para colocar personajes. Cada ronda recibes más, y el que no gastes se guarda.": "This is your <b>elixir</b>. You use it to place characters. You get more every round, and whatever you don't spend is saved.",
@@ -9362,7 +9422,7 @@ const TUT_EN = {
   "Aquí ves qué gana con cada <b>estrella</b>. En la «i» están su vida, su daño y su alcance.": "Here you see what it gains with each <b>star</b>. The “i” shows its health, damage and range.",
   "Aquí ves las rondas ganadas. Gana la batalla quien llegue antes a <b>3 rondas</b>.": "Here you see the rounds won. The first to win <b>3 rounds</b> wins the battle.",
   "¡Todo listo! Toca <b>Luchar</b>.": "All set! Tap <b>Fight</b>.",
-  "¡Ronda ganada! 🎉 Tus personajes <b>siguen en el campo</b> para la siguiente ronda.": "Round won! 🎉 Your characters <b>stay on the field</b> for the next round.",
+  "¡Ronda ganada! Tus personajes <b>siguen en el campo</b> para la siguiente ronda.": "Round won! Your characters <b>stay on the field</b> for the next round.",
   "¡Te ha salido otra vez! Tócala: al repetir un personaje sube a <b>★2</b> y se hace más fuerte. Lo máximo es ★3.": "You got it again! Tap it: repeating a character raises it to <b>★2</b> and makes it stronger. The maximum is ★3.",
   "¿No te gustan las cartas? Este botón las <b>cambia</b>. La primera vez de cada ronda es gratis; después cuesta 1 de elíxir. ¡Tócalo!": "Don't like the cards? This button <b>swaps</b> them. The first time each round is free; after that it costs 1 elixir. Tap it!",
   "Coloca <b>este personaje</b> con el elíxir que te queda.": "Place <b>this character</b> with the elixir you have left.",
@@ -9392,14 +9452,14 @@ const TUT_EN = {
   "Toca la <b>tienda</b>.": "Tap the <b>shop</b>.",
   "Cada día hay ofertas nuevas y un <b>regalo gratis</b>. ¡No te olvides de recogerlo!": "Every day there are new offers and a <b>free gift</b>. Don't forget to collect it!",
   "Este es el <b>laboratorio</b>. Aquí se usan las <b>llaves</b>: metes una en la máquina y te da un premio.": "This is the <b>laboratory</b>. This is where you use <b>keys</b>: put one in the machine and it gives you a prize.",
-  "Hay una llave por cada <b>colección</b>. Puede tocarte una skin, después su emoji y su foto, un marco o monedas.": "There is one key for each <b>collection</b>. You can get a skin, then its emoji and photo, a frame or coins.",
+  "Hay una llave por cada <b>colección</b>. Puede tocarte una skin, después su emoji y su foto, un marco o un estadio.": "There is one key for each <b>collection</b>. You can get a skin, then its emoji and photo, a frame or a stadium.",
   "Las llaves salen en los <b>sobres</b> y en el <b>pase</b>, y a veces de regalo.": "Keys come from <b>packs</b> and the <b>pass</b>, and sometimes as a gift.",
   "Toca <b>Amigos</b>.": "Tap <b>Friends</b>.",
   "Escribe aquí el <b>código</b> de un amigo para añadirlo y jugar juntos. El tuyo está arriba.": "Enter a friend's <b>code</b> here to add them and play together. Yours is at the top.",
   "Y aquí puedes crear un <b>club</b> o unirte a uno.": "And here you can create a <b>club</b> or join one.",
   "En <b>Ajustes</b> cambias el sonido, el idioma y los avisos.": "In <b>Settings</b> you change the sound, the language and the notifications.",
   "Vuelve al <b>inicio</b>.": "Go back to the <b>home</b> screen.",
-  "¡Enhorabuena! 🎉 Ya sabes jugar a <b>GREVOS</b>. ¡Mucha suerte!": "Congratulations! 🎉 You know how to play <b>GREVOS</b>. Good luck!",
+  "¡Enhorabuena! Ya sabes jugar a <b>GREVOS</b>. ¡Mucha suerte!": "Congratulations! You know how to play <b>GREVOS</b>. Good luck!",
 };
 const tutTx = x => (typeof x === 'function' ? x = x() : x) && window.LANG === 'en' && TUT_EN[x] || x || '';
 const tutName = t => (CHARS[t] || {}).name || '';
@@ -9443,7 +9503,7 @@ const TUT_GO = txt => [
   { sel: '#pbGo', click: true, text: 'Toca <b>Confirmar</b> para empezar.' },
 ];
 const TUT_B = () => [
-  { text: '¡Bienvenido a <b>GREVOS</b>! 👋 Te enseño a jugar en un momento. Toca siempre lo que veas <b>iluminado</b>.', do: () => { TUT.a = TUT.b = null; TUT.r2 = TUT.sold = 0; if (G.screen !== 'home') show('home'); } },
+  { text: '¡Bienvenido a <b>GREVOS</b>! Te enseño a jugar en un momento. Toca siempre lo que veas <b>iluminado</b>.', do: () => { TUT.a = TUT.b = null; TUT.r2 = TUT.sold = 0; if (G.screen !== 'home') show('home'); } },
   ...TUT_GO('Vamos a tu primera batalla. Toca <b>Luchar</b>.'),
   { free: true, wait: () => G.state === 'plan' && G.round === 1 },
   // ronda 1: colocar
@@ -9460,7 +9520,7 @@ const TUT_B = () => [
   { sel: '#ready', click: true, text: '¡Todo listo! Toca <b>Luchar</b>.' },
   tutLucha(1),
   // ronda 2: estrellas y cambiar cartas
-  { rect: tutField(0, 4, 30), delay: 1200, text: '¡Ronda ganada! 🎉 Tus personajes <b>siguen en el campo</b> para la siguiente ronda.' },
+  { rect: tutField(0, 4, 30), delay: 1200, text: '¡Ronda ganada! Tus personajes <b>siguen en el campo</b> para la siguiente ronda.' },
   { si: () => tutPay(TUT.a), sel: () => tutCard(TUT.a), toca: true, drop: true, wait: () => { const u = tutMine(); return u && u.level >= 2; }, text: '¡Te ha salido otra vez! Tócala: al repetir un personaje sube a <b>★2</b> y se hace más fuerte. Lo máximo es ★3.' },
   { sel: '#reroll', click: true, text: '¿No te gustan las cartas? Este botón las <b>cambia</b>. La primera vez de cada ronda es gratis; después cuesta 1 de elíxir. ¡Tócalo!' },
   tutPut('Coloca <b>este personaje</b> con el elíxir que te queda.'),
@@ -9510,7 +9570,7 @@ const TUT_D = () => [
   { sel: '#nav [data-tab=shop]', click: true, text: 'Toca la <b>tienda</b>.' },
   { sel: '#shopDaily', text: 'Cada día hay ofertas nuevas y un <b>regalo gratis</b>. ¡No te olvides de recogerlo!' },
   { sel: '#shopLab', text: 'Este es el <b>laboratorio</b>. Aquí se usan las <b>llaves</b>: metes una en la máquina y te da un premio.' },
-  { sel: '#shopLab', text: 'Hay una llave por cada <b>colección</b>. Puede tocarte una skin, después su emoji y su foto, un marco o monedas.' },
+  { sel: '#shopLab', text: 'Hay una llave por cada <b>colección</b>. Puede tocarte una skin, después su emoji y su foto, un marco o un estadio.' },
   { sel: '#shopLab', text: 'Las llaves salen en los <b>sobres</b> y en el <b>pase</b>, y a veces de regalo.' },
   { sel: '#nav [data-tab=settings]', text: 'En <b>Ajustes</b> cambias el sonido, el idioma y los avisos.' },
   { sel: '#nav [data-tab=friends]', click: true, text: 'Y por último, el <b>apartado social</b>. Tócalo.' },
@@ -9525,7 +9585,7 @@ const TUT_D = () => [
   { sel: '#socMesa', text: 'Y la <b>mesa</b>: la <b>guerra de clanes</b>. Cada 2 semanas, 4 clanes luchan por un mapa. Tienes 5 intentos al día.' },
   { sel: '#socBack', click: true, text: 'Vuelve a la plaza.' },
   { sel: '#nav [data-tab=battle]', click: true, text: 'Vuelve al <b>inicio</b>.' },
-  { text: '¡Enhorabuena! 🎉 Ya sabes jugar a <b>GREVOS</b>. ¡Mucha suerte!' },
+  { text: '¡Enhorabuena! Ya sabes jugar a <b>GREVOS</b>. ¡Mucha suerte!' },
 ];
 let tutT = null;
 function tutStart() {

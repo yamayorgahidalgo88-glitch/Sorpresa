@@ -131,7 +131,7 @@ const OPS = {
     const nueva = !t.requests.some(f => same(f, u.name));
     t.requests = uniq([...t.requests.filter(f => !same(f, u.name)), u.name]); u.sent = uniq([...u.sent.filter(f => !same(f, t.name)), t.name]);
     await store.write(pathOf(t.name), t); await store.write(pathOf(u.name), u);
-    if (nueva) await push.send(t.name, { title: '🤝 Solicitud de amistad', body: u.name + ' quiere ser tu amigo.', tag: 'amigo-' + keyOf(u.name) });
+    if (nueva) await push.send(t.name, { title: 'Solicitud de amistad', body: u.name + ' quiere ser tu amigo.', tag: 'amigo-' + keyOf(u.name) });
     return { ok: true, msg: 'Invitación enviada a ' + t.name, me: meOf(u) };
   },
   async respond({ name, token, from, accept }) {
@@ -139,7 +139,7 @@ const OPS = {
     u.requests = u.requests.filter(x => !same(x, f.name)); f.sent = f.sent.filter(x => !same(x, u.name));
     if (accept) { u.friends = uniq([...u.friends, f.name]); f.friends = uniq([...f.friends.filter(x => !same(x, u.name)), u.name]); u.sent = u.sent.filter(x => !same(x, f.name)); f.requests = f.requests.filter(x => !same(x, u.name)); await ensureCode(u); await ensureCode(f); u.fc = { ...(u.fc || {}), [f.name]: f.code }; f.fc = { ...(f.fc || {}), [u.name]: u.code }; }
     await store.write(pathOf(f.name), f); await store.write(pathOf(u.name), u);
-    if (nuevo) await push.send(f.name, { title: '🤝 ¡Ya sois amigos!', body: u.name + ' ha aceptado tu solicitud de amistad.', tag: 'amigo-' + keyOf(u.name) });
+    if (nuevo) await push.send(f.name, { title: '¡Ya sois amigos!', body: u.name + ' ha aceptado tu solicitud de amistad.', tag: 'amigo-' + keyOf(u.name) });
     return { ok: true, me: meOf(u) };
   },
   async unfriend({ name, token, who }) {

@@ -77,16 +77,16 @@
 0¿Te acuerdas de mi entrevista de trabajo?|1Pusiste tu nombre en la puerta antes de que te contratara.|0¡Es que soy muy puntual!
 0Remember my job interview?|1You put your name on the door before I hired you.|0I'm very punctual!
 @clomny dirk
-0¿Qué tal la mano hoy?|1Quieta. Lleva quieta desde aquel calcetín.|0¡Todavía lo tengo! ¡Con su lacito!
-0How's the hand today?|1Still. It's been still since that sock.|0I still have it! With its little ribbon!
-1Clomny… hoy no he fallado ni un cuchillo.|0¡Porque tienes cara de no fallar nunca!|1Contigo en la diana me tiembla todo menos la mano.
-1Clomny… I didn't miss a single knife today.|0Because you've got the face of someone who never misses!|1With you on the target, everything shakes but my hand.
-0¿Sonríes? ¡Dirk está sonriendo! ¡Que lo vea todo el mundo!|1No. Es un tic.|0¡Qué tic más bonito!
-0Are you smiling? Dirk is smiling! Everybody look!|1No. It's a twitch.|0What a lovely twitch!
-1¿Tus martillos o mis cuchillos?|0¡Los dos a la vez y con una canción!|1Sabía que dirías eso. Ya he traído tiritas.
-1Your hammers or my knives?|0Both at once, with a song!|1I knew you'd say that. I brought plasters.
-1Anoche volví a soñar con el bar.|0¿Y qué pasaba?|1Entrabas tú gritando. Y ya no daba miedo.|0¡ESE ES MI TRABAJO!
-1I dreamed about the bar again last night.|0What happened?|1You came in shouting. And it wasn't scary anymore.|0THAT'S MY JOB!
+0¿Me das la mano un ratito?|1Toda la tarde, si quieres.|0¡Quiero!
+0Can I hold your hand for a bit?|1All afternoon, if you want.|0I want!
+1Buenos días, mi vida.|0¡Buenos días! ¡Dímelo otra vez!|1Buenos días, mi vida.
+1Good morning, my love.|0Good morning! Say it again!|1Good morning, my love.
+0¿Qué es lo que más te gusta de mí?|1Que cuando entras, se enciende la carpa.|0¡Ay, Dirk! ¡Que se me corre el maquillaje!
+0What do you like most about me?|1When you walk in, the whole tent lights up.|0Oh, Dirk! My make-up is going to run!
+1Te he traído una flor.|0¡Me la pongo en el sombrero y no me la quito nunca!|1Te traeré una cada día.
+1I brought you a flower.|0I'll put it on my hat and never take it off!|1I'll bring you one every day.
+0¿Cómo está hoy tu mano?|1Quieta. Siempre que está cerca de la tuya.|0¡Pues no la suelto!
+0How's your hand today?|1Steady. It always is near yours.|0Then I'm never letting go!
 @barwinn dirk
 0Dirk, gran función la de ayer.|1Gané y nadie se enfadó. Todavía no me acostumbro.|0En este circo, al que acierta se le aplaude.
 0Dirk, great show yesterday.|1I won and nobody got angry. I'm still not used to it.|0In this circus, we applaud those who hit the mark.
