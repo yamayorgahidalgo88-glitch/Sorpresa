@@ -38,7 +38,7 @@ for _ in range(3):   # islitas sueltas: se unen a la pieza de alrededor
                 if seen[k] < 0 and lab[k] == lab[i]: seen[k] = len(comps); st.append(k)
         comps.append(c)
     for c in comps:
-        if len(c) > 250: continue
+        if len(c) > getattr(R, 'ISLA', 250): continue
         o = [lab[k] for j in c for k in nb[j] if lab[k] != lab[c[0]]]
         if o: lab[c] = np.bincount(o).argmax()
 Q = np.array([P(v.co) for v in bm.verts]); dk = bm.verts[int(np.linalg.norm(Q - np.array(R.OSCURO), axis=1).argmin())].link_loops[0][uv].uv.copy()

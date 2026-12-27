@@ -1,0 +1,29 @@
+/* GREVOS · BOTÓN DE PRUEBAS DE LA PLAZA (solo cuentas de desarrollo; lo pone js/game.js al entrar): hace que pase lo que elijas. Las opciones dependen de quién está en la plaza. */
+const T = (a, b) => window.LANG === 'en' ? b : a, S = () => window.__sapi, A = () => window.__plaza && window.__plaza.act, nom = t => (S().CHARS[t] || {}).name || t;
+const EVENTO = {   // eventos de trío (js/plaza_eventos.js) y el circo
+  nieves: ['Guerra de bolas de nieve', 'Snowball fight'], minuto: ['Partido contrarreloj', 'Last-minute match'], prof: ['Amatistas y murciélagos', 'Amethysts and bats'], casino: ['¿Dónde está la corona?', 'Find the crown'], fogon: ['La olla gigante', 'The giant pot'],
+  cielo: ['Lira, escudo y arcoíris', 'Lyre, shield and rainbow'], condena: ['La barca de los condenados', 'The boat of the damned'], descanso: ['Atrapar almas', 'Catching souls'], circo: ['Espectáculo del circo', 'Circus show'] };
+const EQ = { circo: ['barwinn', 'clomny', 'dirk'] }, W = { n: null, c: null };
+let P = null;   // el panel abierto
+function hazlo(fn, novio) {   // corta lo que haya y lo intenta durante unos segundos, hasta que haya alguien libre
+  cierra(); const a = A(); if (!a || !a.mas) return; a.para(novio); let n = 0; const id = setInterval(() => { const b = A(); if (b !== a) return clearInterval(id); if (fn(a)) return clearInterval(id); if (++n > (novio ? 45 : 14)) { clearInterval(id); S().lobbyWarn(T('Ahora no pueden: están ocupados', 'They are busy right now')); } }, 350);
+}
+const cierra = () => { if (P) { P.remove(); P = null; } };
+function beso(a) { const V = a.mas.VD, p = V.par(); if (!p) { V.junta2(); return false; } if (p.f !== 'junto') return false; V.besa(); return true; }
+function abre(caja) {
+  const a = A(); if (!a || !a.mas) return; const hay = t => a.P.some(p => p.t === t), D = a.mas.V2.DEF, B = [], n = a.P.length;
+  const grupo = (t, L) => { L = L.filter(Boolean); if (L.length) B.push([t, L]); }, tiempo = (k, v) => () => { W[k] = v; a.mas.tiempo(W.n, W.c); abre(caja); };
+  grupo(T('Hora', 'Time'), [[T('De día', 'Day'), tiempo('n', 0), W.n === 0], [T('De noche', 'Night'), tiempo('n', 1), W.n === 1], [T('La de verdad', 'Real'), tiempo('n', null), W.n === null]]);
+  grupo(T('Tiempo', 'Weather'), [[T('Que haga sol', 'Clear'), tiempo('c', 'sol'), W.c === 'sol'], [T('Que llueva', 'Rain'), tiempo('c', 'lluvia'), W.c === 'lluvia'], [T('Que nieve', 'Snow'), tiempo('c', 'nieve'), W.c === 'nieve'], [T('El de verdad', 'Real'), tiempo('c', null), W.c === null]]);
+  grupo(T('Eventos de sus tríos', 'Trio events'), [...Object.keys(D), 'circo'].filter(k => (D[k] ? D[k].team : EQ[k]).every(hay)).map(k => [T(...(EVENTO[k] || [k, k])), () => hazlo(a => a.mas.haz(k))]));
+  grupo(T('Que se siente en la fuente…', 'Sit on the fountain…'), a.P.filter(p => a.mas.VD.puedeSentarse(p) || p.asi).map(p => [nom(p.t), () => hazlo(a => { const i = a.mas.VD.sitioLibre(); if (i < 0 || !a.mas.VD.puedeSentarse(p)) return false; a.mas.VD.sienta(p, i); return true; })]));
+  grupo(T('Entre ellos', 'Together'), [hay('dirk') && hay('clomny') && [T('Beso de Dirk y Clomny', 'Dirk and Clomny kiss'), () => hazlo(beso, true)], hay('dirk') && hay('clomny') && [T('De la mano', 'Hold hands'), () => hazlo(a => a.mas.VD.junta2())], n > 1 && [T('Que hablen dos', 'Two of them chat'), () => hazlo(a => a.pide('charla'))], n > 1 && [T('Pillapilla', 'Tag'), () => hazlo(a => a.pide('pilla'))], n > 1 && [T('Bailar en corro', 'Dance'), () => hazlo(a => a.pide('baila'))], n > 2 && [T('Conga', 'Conga'), () => hazlo(a => a.mas.haz('conga'))], n > 2 && [T('Escondite', 'Hide and seek'), () => hazlo(a => a.mas.haz('escondite'))]]);
+  grupo(T('Más cosas', 'More'), [[T('Que saluden', 'Say hi'), () => hazlo(a => a.pide('saludo'))], [T('Moneda a la fuente', 'Coin in the fountain'), () => hazlo(a => a.pide('moneda'))], [T('Dar de comer a los peces', 'Feed the fish'), () => hazlo(a => a.pide('migas'))], [T('Palomas', 'Pigeons'), () => hazlo(a => a.mas.haz('posa'))], [T('Fiesta de cumpleaños', 'Birthday party'), () => hazlo(a => { a.fiesDev = 1; return a.mas.fiesta(); })], [T('Celebrar victoria', 'Celebrate a win'), () => hazlo(a => a.mas.animar(true))], [T('Tristes por perder', 'Sad after losing'), () => hazlo(a => a.mas.animar(false))]]);
+  const y = P ? P.querySelector('.plzdl').scrollTop : 0; cierra(); P = document.createElement('div'); P.className = 'plzdev plzdp'; P.innerHTML = `<div class="plzdc"><h3 class="o">${T('Hacer que…', 'Make them…')}</h3><button class="mdx" aria-label="${T('Cerrar', 'Close')}">✕</button><div class="plzdl">${B.map(([t, L], i) => `<h4>${t}</h4><div class="plzdf">${L.map(([x, , on], j) => `<button data-i="${i},${j}" class="${on ? 'on' : ''}">${x}</button>`).join('')}</div>`).join('')}</div></div>`;
+  caja.appendChild(P); P.querySelector('.plzdl').scrollTop = y; P.onclick = e => { if (e.target === P) cierra(); }; P.querySelector('.mdx').onclick = () => { S().sfx.click(); cierra(); }; P.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const [i, j] = b.dataset.i.split(',').map(Number); S().sfx.click(); B[i][1][j][1](); });
+}
+export function boton(caja) {
+  caja.querySelectorAll('.plzdev').forEach(e => e.remove()); P = null; W.n = W.c = null; const b = document.createElement('button'); b.className = 'plzdev plzdb'; b.setAttribute('aria-label', T('Hacer que pase algo', 'Make something happen'));
+  b.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 1.8h3.4l.5 2.7 1.7.7 2.3-1.6 2.4 2.4-1.6 2.3.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.6 2.3-2.4 2.4-2.3-1.6-1.7.7-.5 2.7h-3.4l-.5-2.7-1.7-.7-2.3 1.6-2.4-2.4L5 16.1l-.7-1.7-2.7-.5v-3.4l2.7-.5L5 8.3 3.4 6l2.4-2.4 2.3 1.6 1.7-.7zM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2z"/></svg>';
+  b.onclick = () => { S().sfx.click(); P ? cierra() : abre(caja); }; caja.appendChild(b);
+}

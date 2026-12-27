@@ -1558,10 +1558,13 @@ body.watching #panel{display:none}
 .afr-tjuegos>.ava{inset:21.4% 19.8% 23.8% 17.8%;border-radius:8%}.afr-tjuegos .afr-im{background-image:url(../assets/marcos/trio_juegos.webp?v=2)}.afr-tjuegos .afr-eng{display:none}
 .afr-tjuguetes>.ava{inset:24.9% 21.0% 19.1% 19.8%;border-radius:8%}.afr-tjuguetes .afr-im{background-image:url(../assets/marcos/trio_juguetes.webp?v=2)}.afr-tjuguetes .afr-eng{display:none}
 .afr-m-k-musica>.ava{inset:22.5% 17.3% 16.2% 16.6%;border-radius:8%}.afr-m-k-musica .afr-im{background-image:url(../assets/marcos2/k-musica.webp?v=2)}
-.afr-m-k-heroes>.ava{inset:21% 17.6% 14.6% 17.6%;border-radius:8%}.afr-m-k-heroes .afr-im{background-image:url(../assets/marcos2/k-heroes.webp)}
-.afr-m-k-cueva>.ava{inset:22.6% 18.4% 17% 18.4%;border-radius:8%}.afr-m-k-cueva .afr-im{background-image:url(../assets/marcos2/k-cueva.webp)}
-.afr-m-k-zombi>.ava{inset:22.6% 18.4% 17% 18.4%;border-radius:8%}.afr-m-k-zombi .afr-im{background-image:url(../assets/marcos2/k-zombi.webp)}
-.afr-m-calendario>.ava{inset:22.6% 18.4% 17% 18.4%;border-radius:8%}.afr-m-calendario .afr-im{background-image:url(../assets/marcos2/calendario.webp)}
+.afr-m-k-heroes>.ava{inset:30.6% 18.5% 28.5% 30.6%;border-radius:8%}.afr-m-k-heroes .afr-im{background-image:url(../assets/marcos2/k-heroes.webp?v=3)}
+.afr-m-k-cueva>.ava{inset:24.1% 22% 21.8% 23.4%;border-radius:8%}.afr-m-k-cueva .afr-im{background-image:url(../assets/marcos2/k-cueva.webp?v=3)}
+.afr-m-k-zombi>.ava{inset:22.5% 18.7% 20.1% 25%;border-radius:8%}.afr-m-k-zombi .afr-im{background-image:url(../assets/marcos2/k-zombi.webp?v=3)}
+.afr-m-calendario>.ava{inset:29.1% 17% 28.8% 17%;border-radius:8%}.afr-m-calendario .afr-im{background-image:url(../assets/marcos2/calendario.webp?v=3)}
+.afr-m-mvp>.ava{inset:28.6% 17.5% 22.3% 17.6%;border-radius:8%}.afr-m-mvp .afr-im{background-image:url(../assets/marcos2/mvp.webp?v=3)}
+.afr-est{position:absolute;left:21%;right:21%;top:14.2%;height:13.8%;display:flex;align-items:center;justify-content:center;gap:.6cqw;pointer-events:none}.afr-est svg{height:11.2cqw;width:11.2cqw;flex:none;fill:#ffd23a;stroke:#3a1c06;stroke-width:2.2;stroke-linejoin:round;paint-order:stroke}.afr-est b{font-size:12.5cqw;line-height:1;color:#fff;-webkit-text-stroke:2.4cqw #1c1740;paint-order:stroke}
+.gwr .gwmvp{width:44px;height:44px;margin:-6px;vertical-align:middle}
 .rw-marco{width:min(58vw,240px);aspect-ratio:1}
 /* pase: pequeño, justo debajo del botón de menú (☰) y con su mismo ancho */
 .homemis.hpass{top:calc(env(safe-area-inset-top) + 160px);right:18px;width:52px}
@@ -1742,3 +1745,8 @@ canvas.rw-rays{background:none;-webkit-mask:none;mask:none}   /* los rayos del p
 .plzcum.gran{top:16%;width:94%;animation:plzgran .55s cubic-bezier(.2,1.6,.4,1) both}.plzcum.gran b,.plzcum.gran span{display:block;font-weight:400;-webkit-text-stroke:7px #1c1740;paint-order:stroke fill;line-height:1.1}.plzcum.gran b{font-size:min(38px,9.6vw);color:#ffd23a}.plzcum.gran span{font-size:min(46px,12vw);color:#fff}
 @keyframes plzgran{from{transform:translateX(-50%) scale(.3);opacity:0}}
 .cumbox .cumca{width:92px;height:92px;margin:0 auto -4px}.cumbox .cumca>*{width:92px!important;height:92px!important}.cumse{display:flex;gap:10px}.cumse select{flex:1;min-width:0;font:400 21px 'Lilita One',system-ui;text-align:center;text-align-last:center;border:3px solid var(--ink);border-radius:14px;padding:9px 6px;background:#fff;color:var(--ink)}.cumse .cd{flex:.55}.cumbox small{opacity:.75;font-size:12.5px;line-height:1.3}
+
+/* botón de pruebas de la plaza (js/plaza_dev.js): solo cuentas de desarrollo */
+.plzdb{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:7;width:36px;height:36px;padding:6px;border-radius:11px;border:2px solid #1c1740;background:rgba(40,32,90,.82);color:#ffd98a}.plzdb svg{display:block;width:100%;height:100%}
+.plzdp{position:absolute;inset:0;z-index:8;background:rgba(12,10,34,.35)}.plzdc{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 54px);width:min(300px,82%);max-height:min(66%,560px);display:flex;flex-direction:column;border-radius:16px;border:3px solid #1c1740;background:#2b2466;box-shadow:0 5px 0 #14102e;color:#fff}.plzdc h3{margin:9px 14px 4px;font-size:19px;font-weight:400}.plzdc .mdx{top:-12px;right:-10px}
+.plzdl{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 12px}.plzdl h4{margin:9px 2px 5px;font:700 12px system-ui;color:#cfc4ff}.plzdf{display:flex;flex-wrap:wrap;gap:6px}.plzdf button{padding:8px 11px;border-radius:10px;border:2px solid #1c1740;background:#5a49c8;color:#fff;font:700 13px system-ui}.plzdf button.on{background:#ffc93d;color:#3a1c06}

@@ -280,6 +280,9 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   };
   E.ponMas();
   E.haz = k => { const l = E.P.filter(ocioso); suelta(l[0]); if (k === 'tira') { l[0].x = 420; l[0].y = 1032; tira(l[0]); } else ({ pilla, baila }[k] || (() => saludo(l[0])))(l); };   // para probar
+  // botón de pruebas (js/plaza_dev.js, solo cuentas de desarrollo): cortar lo que esté pasando y pedir cosas concretas
+  E.para = novio => { if (CH) calla(); pausa = 3; azar = 30; hola = 0; for (const P of E.P) P.tirara = 0; if (JUE) JUE.fin = -1; if (CORRO) CORRO.t = CORRO.fin; if (TIRO) TIRO.P.est = 'para'; if (E.mas) { if (E.mas.act) E.mas.act.t = 1e3; if (E.mas.animo) { E.mas.animo.i = 1e3; E.mas.animo.h = 0; } if (!novio) E.mas.VD.libera(); } };
+  E.pide = k => { const l = E.P.filter(P => ocioso(P)); if (!l.length) return false; pausa = 0; if (k === 'charla') { if (l.length < 2) return false; const a = pick(l), b = l.filter(P => P !== a).sort((p, q) => cerca(p, a) - cerca(q, a))[0]; suelta(a); suelta(b); return habla(a, b, true); } if (k === 'moneda' || k === 'migas') return !!aFuente(l, k === 'moneda' ? 1 : 2); if (k === 'saludo') { saludo(pick(l)); return true; } if (l.length < 2) return false; if (k === 'pilla') pilla(l); else baila(l); return k === 'pilla' || !!CORRO; };
   E.sitioDe = P => [(P.x - E.ox) * E.esc, (P.y - E.oy - P.h * .9 - 8) * E.esc - 20];   // encima de su nombre
   E.suelo = (x, y) => !!(E.mas && E.mas.toca(...punto(x, y)));   // tocar el agua echa migas a los peces; tocar a las palomas las espanta
   E.toca = (x, y) => { const u = E.ox + x / E.esc, v = E.oy + y / E.esc, L = E.P.filter(P => P.listo && Math.abs(P.x - u) < D.alto * .36 && v < P.y + 12 && v > P.y - P.h * 1.05).sort((a, b) => b.y - a.y); if (!L.length) return null; L[0].salto = 1.4; return L[0]; };

@@ -14,6 +14,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>
+// TEMPORADAS (las usa también js/game.js). Con on:false no empieza ninguna: el usuario dice cuándo se encienden.
+window.__TEMP={on:false,dulce:['2027-01-18','2027-03-18'],cueva:['2027-03-18','2027-05-18'],zombi:['2027-05-18','2027-07-18']};
+// el icono de la aplicación cambia solo mientras dura la temporada prehistórica o la zombi (assets/temporada/<k>_*.png, manifest_<k>.webmanifest)
+(function(T,h){var k=T.on&&['cueva','zombi'].filter(function(k){return h>=new Date(T[k][0]+'T00:00:00')&&h<new Date(T[k][1]+'T00:00:00')})[0];if(!k)return;
+var q=function(s,u){var e=document.querySelector(s);if(e)e.href=u};q('link[rel=manifest]','manifest_'+k+'.webmanifest');q('link[sizes="32x32"]','assets/temporada/'+k+'_32.png');q('link[sizes="192x192"]','assets/temporada/'+k+'_192.png');q('link[rel=apple-touch-icon]','assets/temporada/'+k+'_180.png')})(window.__TEMP,new Date());
+</script>
 <style>html{background:#14173a}</style>
 <link rel="preload" as="font" type="font/woff2" href="assets/fuente/lilita.woff2" crossorigin>
 <script>
@@ -25,23 +32,23 @@ addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' 
 </script>
 <!-- three.js y la letra van en nuestra web: si otra web no respondía, el juego se quedaba en blanco -->
 <script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js","three/addons/":"./js/lib/addons/"}}</script>
-<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261230q"><\/script>')}catch(e){}</script>
-<script src="js/i18n.js?v=20261230q"></script>
+<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261230r"><\/script>')}catch(e){}</script>
+<script src="js/i18n.js?v=20261230r"></script>
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261230q">
+<link rel="stylesheet" href="css/style.css?v=20261230r">
 </head>
 <body>
 <div id="loading">
   <img id="limg" alt="" fetchpriority="high">
   <script>
-  // pantalla de carga al azar: todos ven carga/carga2; las cuentas de desarrollo también la del modo dulce
+  // pantalla de carga al azar: todos ven carga/carga2; las cuentas de desarrollo también la del modo dulce y la de la temporada zombi
   (function () {
     var L = ['assets/carga.webp', 'assets/carga2.webp', 'assets/carga3.webp', 'assets/carga4.webp', 'assets/carga5.webp'];
     try {
       var a = (JSON.parse(localStorage.getItem('bdb_progreso_v1')) || {}).account || {};
       var n = String(a.name || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-      if (['LUVP9LJJ', 'V9UCGRVJ', 'G9CYCJPL', '2VQ9YRL9'].indexOf(a.code) >= 0 || n === 'pro 777 grv') L.push('assets/dulce/carga_dulce.webp');
+      if (['LUVP9LJJ', 'V9UCGRVJ', 'G9CYCJPL', '2VQ9YRL9'].indexOf(a.code) >= 0 || n === 'pro 777 grv') L.push('assets/dulce/carga_dulce.webp', 'assets/temporada/carga_zombi.webp');
     } catch (e) {}
     var pick = L[Math.floor(Math.random() * L.length)];
     document.getElementById('limg').src = pick;
@@ -344,17 +351,17 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261230q"></script>
-<script type="module" src="js/plaza.js?v=20261230q"></script>
-<script type="module" src="js/guerra.js?v=20261230q"></script>
-<script defer src="js/historia_prof.js?v=20261230q"></script>
-<script defer src="js/historia_nieves.js?v=20261230q"></script>
-<script defer src="js/historia_casino.js?v=20261230q"></script>
-<script defer src="js/historia_fogon.js?v=20261230q"></script>
-<script defer src="js/historia_descanso.js?v=20261230q"></script>
-<script defer src="js/historia_circo.js?v=20261230q"></script>
-<script defer src="js/historia_celestiales.js?v=20261230q"></script>
-<script defer src="js/historia_condenados.js?v=20261230q"></script>
-<script defer src="js/historia.js?v=20261230q"></script>
+<script type="module" src="js/game.js?v=20261230r"></script>
+<script type="module" src="js/plaza.js?v=20261230r"></script>
+<script type="module" src="js/guerra.js?v=20261230r"></script>
+<script defer src="js/historia_prof.js?v=20261230r"></script>
+<script defer src="js/historia_nieves.js?v=20261230r"></script>
+<script defer src="js/historia_casino.js?v=20261230r"></script>
+<script defer src="js/historia_fogon.js?v=20261230r"></script>
+<script defer src="js/historia_descanso.js?v=20261230r"></script>
+<script defer src="js/historia_circo.js?v=20261230r"></script>
+<script defer src="js/historia_celestiales.js?v=20261230r"></script>
+<script defer src="js/historia_condenados.js?v=20261230r"></script>
+<script defer src="js/historia.js?v=20261230r"></script>
 </body>
 </html>

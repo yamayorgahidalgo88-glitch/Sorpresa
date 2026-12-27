@@ -72,7 +72,7 @@ export function vida(X, H) {
       if (t > P.sfin) baja(P); } };
 
   /* ===== 3 · el cumpleaños: lo preguntan una de las primeras veces que entras; ese día hay fiesta, con tarta, gorros y globos ===== */
-  let preg = 4, PQ = null, GOR = null, dec = null, gt = 0; const es = () => esHoy(PR().cumple) && !window.__sinFiesta;
+  let preg = 4, PQ = null, GOR = null, dec = null, gt = 0; const es = () => (E.fiesDev || esHoy(PR().cumple)) && !window.__sinFiesta;
   const NV = 'grevos_fiesta', vis = () => { if (!E.contada) { E.contada = 1; const P = PR(); if (!P.cumple && (P.plv || 0) < 9) { P.plv = (P.plv || 0) + 1; S().saveProg(); } } };
   const pregunta = dt => {   // un personaje se para, te mira y te lo pregunta
     const pr = PR(); if (PQ) { const P = PQ.P; if (fijo(P) || !E.P.includes(P)) { PQ = null; preg = 8; return; } P.est = 'para'; P.espera = 2; mira(P, 0, 1); if (!PQ.el && (PQ.t -= dt) <= 0) { const cara = S().avatarHtml(P.t, ''); PQ.el = pideCumple({ cara, frase: frase('cuPor'), si: c => { pr.cumple = c; S().saveProg(); S().sfx.merge(); PQ = null; P.salto = 1.2; X.callate(); X.dice(P, frase('cuSi').replace('{f}', fechaTxt(c)), true); }, no: () => { pr.cumN = (pr.cumN || 0) + 1; S().saveProg(); S().sfx.click(); PQ = null; X.callate(); X.dice(P, frase('cuNo'), true); } }); } return; }
@@ -123,6 +123,7 @@ export function vida(X, H) {
   return {
     vis, es, esHoy, fechaTxt, pideCumple, fiesta, fiestaDt, deberia, hecha: () => localStorage.setItem(NV, Date.now()),
     par: () => PAR, sepa, junta2: () => { tj = 0; return junta2(); }, besa: () => { if (PAR) { PAR.f = 'junto'; PAR.que = 0; PAR.n = 0; } }, sienta: (P, i) => sienta(P, i), pregunta: () => { preg = 0; },
+    puedeSentarse: P => X.ocioso(P) && !X.muda(P.t) && piernas(P), sitioLibre: () => AS.findIndex(s => !E.P.some(P => P.asi === s)),
     pasoDe: (P) => P.est === '_pareja' || P.est === '_beso' || P.est === '_sienta',
     // deja libres a los que estaban de la mano o sentados porque empieza un evento; true = había alguien
     libera() { let n = 0; if (PAR) { sepa(); n = 1; } for (const P of E.P) if (P.asi) { baja(P); n = 1; } return !!n; },
