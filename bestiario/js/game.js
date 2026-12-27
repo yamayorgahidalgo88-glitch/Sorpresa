@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230r';
-import { DIA } from './diamante.js?v=20261230r';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230r';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230r';
-import * as NRM from './normas.js?v=20261230r';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230r';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230s';
+import { DIA } from './diamante.js?v=20261230s';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230s';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230s';
+import * as NRM from './normas.js?v=20261230s';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230s';
 
 /* =========================================================
    DATOS
@@ -1443,7 +1443,7 @@ function openStory(i) {
   document.body.appendChild(el);
 }
 // BIBLIOTECA: cada estante es una imagen de Blender (tools/blender/biblioteca.py) con sus libros; aquí va el contorno de cada libro (en % de la imagen) para tocarlo
-const BIBLIO = [{"0":[[22.6,34.8],[3.7,11.8],[37.6,11.2],[38.3,11.2],[38.8,84.0],[4.9,84.5],[4.2,84.5]],"1":[[54.9,71.3],[45.1,8.6],[64.6,8.6],[64.6,90.5],[45.1,90.5]],"2":[[82.2,71.3],[72.8,13.8],[91.6,13.8],[91.6,90.5],[72.8,90.5]]},{"3":[[52.5,78.2],[5.6,58.0],[65.3,58.0],[65.3,90.5],[5.6,90.5]],"4":[[51.9,53.8],[9.0,34.0],[64.6,34.0],[64.6,65.7],[9.0,65.7]],"5":[[48.0,30.3],[7.6,10.9],[60.4,10.9],[60.4,41.8],[7.6,41.8]]},{"6":[[15.3,71.3],[5.6,12.8],[25.0,12.8],[25.0,90.5],[5.6,90.5]],"7":[[36.8,71.3],[27.1,8.6],[46.5,8.6],[46.5,90.5],[27.1,90.5]],"8":[[75.4,35.0],[56.0,84.1],[56.5,10.3],[57.2,10.3],[93.2,10.9],[92.7,84.7],[92.0,84.7]]},{"9":[[48.0,76.8],[12.8,56.6],[60.8,56.6],[60.8,89.9],[12.8,89.9]],"10":[[47.6,50.6],[11.8,30.3],[60.4,30.3],[60.4,63.6],[11.8,63.6]],"11":[[79.6,33.3],[63.2,84.5],[63.8,11.7],[64.4,11.7],[94.2,12.2],[93.7,85.0],[93.0,85.0]]},{"12":[[17.4,71.3],[7.6,12.8],[27.1,12.8],[27.1,90.5],[7.6,90.5]],"13":[[40.0,71.3],[30.3,8.6],[49.7,8.6],[49.7,90.5],[30.3,90.5]],"14":[[62.8,71.3],[52.7,10.7],[72.8,10.7],[72.8,90.5],[52.7,90.5]]},{"15":[[16.0,71.3],[6.2,11.8],[25.7,11.8],[25.7,90.5],[6.2,90.5]],"16":[[48.3,33.3],[29.9,9.5],[64.6,9.5],[64.6,9.5],[64.6,84.4],[29.9,84.4]],"17":[[75.7,71.3],[66.0,13.8],[85.4,13.8],[85.4,90.5],[66.0,90.5]]}];
+const BIBLIO = [{"0":[[22.6,34.8],[3.7,11.8],[37.6,11.2],[38.3,11.2],[38.8,84.0],[4.9,84.5],[4.2,84.5]],"1":[[54.9,71.3],[45.1,8.6],[64.6,8.6],[64.6,90.5],[45.1,90.5]],"2":[[82.2,71.3],[72.8,13.8],[91.6,13.8],[91.6,90.5],[72.8,90.5]]},{"3":[[52.5,78.2],[5.6,65.7],[65.3,65.7],[65.3,90.5],[5.6,90.5]],"4":[[51.9,53.8],[9.0,41.8],[64.6,41.8],[64.6,65.7],[9.0,65.7]],"5":[[48.0,30.3],[7.6,10.9],[60.4,10.9],[60.4,41.8],[7.6,41.8]]},{"6":[[15.3,71.3],[5.6,12.8],[25.0,12.8],[25.0,90.5],[5.6,90.5]],"7":[[36.8,71.3],[27.1,8.6],[46.5,8.6],[46.5,90.5],[27.1,90.5]],"8":[[75.4,35.0],[56.0,84.1],[56.5,10.3],[57.2,10.3],[93.2,10.9],[92.7,84.7],[92.0,84.7]]},{"9":[[48.0,76.8],[12.8,56.6],[60.8,56.6],[60.8,89.9],[12.8,89.9]],"10":[[47.6,50.6],[11.8,30.3],[60.4,30.3],[60.4,63.6],[11.8,63.6]],"11":[[79.6,33.3],[63.2,84.5],[63.8,11.7],[64.4,11.7],[94.2,12.2],[93.7,85.0],[93.0,85.0]]},{"12":[[17.4,71.3],[7.6,12.8],[27.1,12.8],[27.1,90.5],[7.6,90.5]],"13":[[40.0,71.3],[30.3,8.6],[49.7,8.6],[49.7,90.5],[30.3,90.5]],"14":[[62.8,71.3],[52.7,10.7],[72.8,10.7],[72.8,90.5],[52.7,90.5]]},{"15":[[16.0,71.3],[6.2,11.8],[25.7,11.8],[25.7,90.5],[6.2,90.5]],"16":[[48.3,33.3],[29.9,9.5],[64.6,9.5],[64.6,9.5],[64.6,84.4],[29.9,84.4]],"17":[[75.7,71.3],[66.0,13.8],[85.4,13.8],[85.4,90.5],[66.0,90.5]]}];
 let bibScroll = 0;
 function openStoryList() {
   document.querySelectorAll('.overlay.storybox').forEach(x => x.remove());
@@ -4370,7 +4370,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261230r').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261230s').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
