@@ -216,7 +216,7 @@
 "1 elíxir": "1 elixir",
 "+{0} cartas de {1}": "+{0} {1} cards",
 "En curso · partida {0} de {1} · {2} victorias · {3}": "In progress · match {0} of {1} · {2} wins · {3}",
-"Fase {0} de 5 · {1} ganada{2} · {3}": "Phase {0} of 5 · {1} won · {2}",
+"Fase {0} de 5 · {1} ganada{2} · {3}": "Phase {0} of 5 · {1} won · {3}",
 "Maestría «": "Mastery “",
 "Sube a": "Move up to",
 "Al subir (este mes): {0}{1}": "On promotion (this month): {0}{1}",

@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230g';
-import { DIA } from './diamante.js?v=20261230g';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230g';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230h';
+import { DIA } from './diamante.js?v=20261230h';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230h';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -4692,7 +4692,7 @@ function modeSub(m) {
   if (m === 'historia') return 'La historia de cada trío';
   return 'Monta tu propio combate de prueba';
 }
-function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="cupi" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
+function modeSubs() { { const jt = document.querySelector('#mdGrid .mdtile[data-m=jefe] span'); if (jt) jt.innerHTML = `<img class="mdjefe" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt="">`; const mp = $('#mdMapas'); if (mp) mp.classList.toggle('hide', !isDevAcc()); if (!isDevAcc() && G.mode === 'mapas') setMode('entreno'); } document.querySelectorAll('#mdGrid .mdtile').forEach(b => { const e = b.querySelector('.mdsub'); if (e) e.innerHTML = modeSub(b.dataset.m); }); }
 function showModeInfo(m) {   // solo el amistoso
   $('#mdGrid').classList.add('hide'); $('#mdInfo').classList.remove('hide'); $('#mdTitle').textContent = MODE_NAME[m];
   $('#mdInfoBody').innerHTML = '<p class="mdtx">Juega con un amigo. Crea una sala con las reglas que quieras y pásale el código, o únete con el suyo.</p>';
@@ -4703,7 +4703,7 @@ function closeModes() { $('#modes').classList.add('hide'); }
 function modesMsg(t, err) { const r = $('#mdRoom'); if (!r || MM.on) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
-  $('#goModes').innerHTML = m === 'amistoso' ? '<span>🤝</span>' : m === 'torneo' ? '<span>🏆</span>' : m === 'jefe' ? `<span><img class="cupi" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt=""></span>` : m === 'online' ? '<span><img class="cupi" src="assets/copa.webp" alt=""></span>' : m === 'draft' ? '<span>🃏</span>' : '<span>🤖</span>';
+  $('#goModes').innerHTML = `<span>${m === 'jefe' ? `<img class="mdjefe" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt="">` : m === 'online' ? '<img class="cupi" src="assets/copa.webp" alt="">' : `<img src="assets/ui/m_${['amistoso', 'torneo', 'draft'].includes(m) ? m : 'entreno'}.webp" alt="">`}</span>`;
   document.querySelectorAll('#modes .mdtile').forEach(b => b.classList.toggle('on', b.dataset.m === m));
 }
 $('#goModes').onclick = () => { initAudio(); sfx.click(); openModes(); };

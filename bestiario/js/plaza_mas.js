@@ -1,4 +1,4 @@
-/* GREVOS · MÁS VIDA EN LA PLAZA (la usa js/plaza.js): 1 noche y lluvia · 2 miniespectáculo del circo · 3 palomas · 4 peces en la fuente · 5 comentan tu última victoria · 6 conga · 7 escondite.
+/* GREVOS · MÁS VIDA EN LA PLAZA (la usa js/plaza.js): 1 noche y lluvia · 2 miniespectáculo del circo · 3 palomas · 4 burbujas en la fuente · 5 comentan tu última victoria · 6 conga · 7 escondite.
    Tiene que ir ligero en móviles: cada cosa repetida (gotas, palomas, peces, confeti) es UNA sola malla de copias, sin sombras ni texturas nuevas. Los personajes que participan llevan `est` con «_» delante y los mueve paso(). */
 import * as THREE from 'three';
 const lim = (v, a, b) => Math.max(a, Math.min(b, v)), suave = k => k * k * (3 - 2 * k);
@@ -56,18 +56,17 @@ export function mas(X) {
     }); aves.instanceMatrix.needsUpdate = alas.instanceMatrix.needsUpdate = true;
     if (B.fase === 'baja' && B.t > 1.9) { B.fase = 'suelo'; B.t = 0; } if (B.fase === 'suelo' && B.t > 40) espanta(); if (B.fase === 'sube' && (!vivas || B.t > 6)) { BAN = null; vuelta = R(7, 14); for (let i = 0; i < NP; i++) { pon(aves, i, 0, 0, 0, 0); pon(alas, i * 2, 0, 0, 0, 0); pon(alas, i * 2 + 1, 0, 0, 0, 0); } } };
 
-  /* ===== 4 · peces de la fuente: nadan en redondo y van a por las migas (las echa la gente o tú tocando el agua) ===== */
-  const NF = bajo ? 3 : 5, fm = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .92, depthWrite: false }), pg = junta([[new THREE.CircleGeometry(1, 14), 0xff7a1f, M4(0, 0, 0, 11, 4.8, 1)], [new THREE.CircleGeometry(1, 12), 0xffb45a, M4(2.5, .8, .1, 6.5, 2.4, 1)], [new THREE.CircleGeometry(1, 3), 0xff9a3a, M4(-13, 0, 0, 6.5, 5.5, 1)], [new THREE.CircleGeometry(1, 8), 0x1c1740, M4(7, 1.3, .2, 1, 1, 1)]]), peces = copias(pg, fm, NF, -3), PZ = 862 * FZ - 2;
-  const FI = [...Array(NF)].map((_, i) => ({ a: i * 6.283 / NF + R(-.3, .3), v: R(.42, .62) * (i % 2 ? 1 : -1), k: R(.86, 1.02), x: 0, y: 0, an: 0, s: R(.95, 1.25) }));
+  /* ===== 4 · la fuente: los peces no se ven, solo sus burbujas; suben muchas donde caen las migas (las echa la gente o tú tocando el agua) ===== */
+  const PZ = 862 * FZ - 2, NF = bajo ? 7 : 14, bm = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .8, depthWrite: false }), burb = copias(junta([[new THREE.CircleGeometry(1, 14), 0x8fe0ff, M4(0, 0, 0)], [new THREE.RingGeometry(.78, 1, 16), 0xe8fbff, M4(0, 0, .01)], [new THREE.CircleGeometry(.26, 8), 0xffffff, M4(-.36, .38, .02)]]), bm, NF, -3);
+  const BU = [...Array(NF)].map((_, i) => ({ t: -R(0, 4), d: 1, x: 489, y: 870, r: 3, g: i % 2 }));   // burbujas: los peces no se ven, solo se nota que andan por ahí
   const mm = new THREE.MeshBasicMaterial({ color: 0xffe0a0 }), migas = copias(new THREE.CircleGeometry(2.6, 7), mm, 6, -2); let MIG = null;
   const enAgua = (x, y) => Math.hypot((x - 489) / 122, (y - 846) / 50) < 1;
   const echa = (x, y, x0, y0) => { x = lim(x, 400, 580); y = lim(y, 868, 884); MIG = { x, y, x0, y0, t: 0, L: [...Array(6)].map(() => [R(-20, 20), R(-6, 6), R(0, .25)]) }; };
   const nada = dt => {
     const M = MIG; if (M) { M.t += dt; M.L.forEach((m, i) => { const k = lim((M.t - m[2]) / .7, 0, 1), fin = M.t > 2.2 + i * .45; pon(migas, i, M.x0 + (M.x + m[0] - M.x0) * k, -(M.y0 + (M.y + m[1] - M.y0) * k) + Math.sin(k * Math.PI) * 60, k < 1 ? D.H * FZ : PZ + 1, k <= 0 || fin ? 0 : 1); if (k >= 1 && !m[3]) { m[3] = 1; if (i % 3 === 0) salpica(M.x + m[0], M.y + m[1], 3); } if (fin && !m[4]) { m[4] = 1; salpica(M.x + m[0], M.y + m[1], 2); } }); migas.instanceMatrix.needsUpdate = true; if (M.t > 5.2) MIG = null; }
-    const come = M && M.t > .8; FI.forEach((f, i) => { f.a += f.v * dt; let tx = 489 + Math.cos(f.a) * 103 * f.k, ty = 851 + Math.sin(f.a) * 31 * f.k; if (come) { const q = i * 6.283 / NF + T.value * 1.2; tx = M.x + Math.cos(q) * 17; ty = M.y + Math.sin(q) * 5; }
-      if (!f.x) { f.x = tx; f.y = ty; } const dx = tx - f.x, dy = ty - f.y, d = Math.hypot(dx, dy), v = Math.min(d, (come ? 95 : 70) * dt); if (d > .01) { f.x += dx / d * v; f.y += dy / d * v; let q = Math.atan2(-dy * 1.6, dx) - f.an; q = Math.atan2(Math.sin(q), Math.cos(q)); f.an += q * Math.min(1, dt * 7); }
-      const tapa = f.y < 858 && Math.abs(f.x - 492) < 66 ? 0 : 1; f.o = (f.o ?? tapa) + (tapa - (f.o ?? tapa)) * Math.min(1, dt * 9); const giro = f.an + Math.sin(T.value * (come ? 17 : 9) + i) * .16, s = f.s * f.o; obj.position.set(f.x, -f.y, PZ); obj.rotation.set(0, 0, giro); obj.scale.set(s, s * (Math.cos(f.an) < 0 ? -1 : 1), s); obj.updateMatrix(); obj.matrix.premultiply(M4(0, -f.y * .28, 0, 1, .72, 1)); peces.setMatrixAt(i, s < .03 ? NADA : obj.matrix); }); peces.instanceMatrix.needsUpdate = true; };
-  fm.side = THREE.DoubleSide;
+    const come = M && M.t > .8; BU.forEach((q, i) => {
+      if ((q.t += dt) > q.d) { q.t = come ? -R(0, .25) : -R(.3, 3.2); q.d = R(.8, 1.4); q.r = R(2, 4.6); if (come) { q.x = M.x + R(-26, 26); q.y = M.y + R(-5, 7); } else { const a = R(.35, 2.8); q.x = 489 + Math.cos(a) * 104; q.y = 853 + Math.sin(a) * 31; } } else if (come && q.t < -.3) q.t = -R(0, .3);
+      const k = q.t / q.d; pon(burb, i, q.x + Math.sin(q.t * 7 + i) * 1.6, -q.y + Math.max(0, k) * 9, PZ, k <= 0 || k > 1 ? 0 : q.r * Math.min(1, k * 4) * (k > .9 ? 1.3 : 1)); }); burb.instanceMatrix.needsUpdate = true; };
 
   /* ===== movimientos comunes: _ir (andar en línea recta hasta un punto) ===== */
   const a_ = (P, x, y, v, fin) => { P.est = '_ir'; P.meta = { x, y, v, fin }; P.ruta = []; }, anda = (P, x, y, v, dt) => { const dx = x - P.x, dy = y - P.y, d = Math.hypot(dx, dy); if (d < 3) { P.anda = false; return true; } const q = Math.min(d, v * dt); P.x += dx / d * q; P.y += dy / d * q; mira(P, dx, dy); P.anda = true; return false; };

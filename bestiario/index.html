@@ -25,11 +25,11 @@ addEventListener('error', function (e) { window.__log.push('ERR ' + (e.message |
 addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' + (e.reason && e.reason.message || e.reason)); });
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261230g"><\/script>')}catch(e){}</script>
-<script src="js/i18n.js?v=20261230g"></script>
+<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261230h"><\/script>')}catch(e){}</script>
+<script src="js/i18n.js?v=20261230h"></script>
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261230g">
+<link rel="stylesheet" href="css/style.css?v=20261230h">
 </head>
 <body>
 <div id="loading">
@@ -113,8 +113,8 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   <button class="homeava" id="homeAva" aria-label="Tu perfil"></button>
   <button class="homemis o" id="homeMis" aria-label="Misiones"><small>Misiones</small></button>
   <button class="homemis hleague o" id="homeLeague" aria-label="Ligas"><small>Bronce</small></button>
-  <button class="homemis hmenu o" id="homeMenu" aria-label="Menú">☰</button>
-  <button class="homemis hpass o" id="homePass" aria-label="Pase de temporada"><svg class="ici" viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round"><path d="M3 19 2 7l5.5 4L12 4l4.5 7L22 7l-1 12z" fill="#fff3c4" stroke="#1c1740" stroke-width="1.8"/></svg><small>Pase</small></button>
+  <button class="homemis hmenu o" id="homeMenu" aria-label="Menú"><img src="assets/ui/b_menu.webp" alt=""></button>
+  <button class="homemis hpass o" id="homePass" aria-label="Pase de temporada"><img src="assets/ui/b_pase.webp" alt=""></button>
   <div class="wrap">
     <div class="htop"><h1 class="logo o logo-img"><img src="assets/logo_grevos.webp" alt="GREVOS"></h1></div>
     <div class="hspace"></div>
@@ -290,16 +290,17 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
 <!-- MODOS DE JUEGO -->
 <div id="modes" class="overlay hide">
   <div class="mdbox">
+    <div class="mdarco"></div>
     <button class="mdx" id="mdClose" aria-label="Cerrar">✕</button>
     <h2 class="o" id="mdTitle">Modos de juego</h2>
     <div id="mdGrid" class="mdgrid">
-      <button class="mdtile" data-m="entreno"><span>🤖</span><b class="o">Entreno</b><small class="mdsub"></small></button>
-      <button class="mdtile" data-m="torneo"><span>🏆</span><b class="o">Torneo diario</b><small class="mdsub"></small></button>
+      <button class="mdtile" data-m="entreno"><span><img src="assets/ui/m_entreno.webp" alt=""></span><b class="o">Entreno</b><small class="mdsub"></small></button>
+      <button class="mdtile" data-m="torneo"><span><img src="assets/ui/m_torneo.webp" alt=""></span><b class="o">Torneo diario</b><small class="mdsub"></small></button>
       <button class="mdtile" data-m="jefe"><span>👹</span><b class="o">Jefe del día</b><small class="mdsub"></small></button>
-      <button class="mdtile" data-m="draft"><span>🃏</span><b class="o">Draft</b><small class="mdsub"></small></button>
+      <button class="mdtile" data-m="draft"><span><img src="assets/ui/m_draft.webp" alt=""></span><b class="o">Draft</b><small class="mdsub"></small></button>
       <button class="mdtile" data-m="online"><span><img class="cupi" src="assets/copa.webp" alt=""></span><b class="o">Clasificatoria</b><small class="mdsub"></small></button>
-      <button class="mdtile" data-m="amistoso"><span>🤝</span><b class="o">Amistoso</b><small class="mdsub"></small></button>
-      <button class="mdtile" data-m="historia"><span>📖</span><b class="o">Historia</b><small class="mdsub"></small></button>
+      <button class="mdtile" data-m="amistoso"><span><img src="assets/ui/m_amistoso.webp" alt=""></span><b class="o">Amistoso</b><small class="mdsub"></small></button>
+      <button class="mdtile" data-m="historia"><span><img src="assets/ui/m_historia.webp" alt=""></span><b class="o">Historia</b><small class="mdsub"></small></button>
       <button class="mdtile" data-m="mapas" id="mdMapas"><span>🗺️</span><b class="o">Creación de mapas</b><small class="mdsub"></small></button>
     </div>
     <div id="mdInfo" class="mdinfo hide"><button class="btn gray mdback" id="mdBack">← Todos los modos</button><div id="mdInfoBody"></div></div>
@@ -337,16 +338,16 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261230g"></script>
-<script type="module" src="js/plaza.js?v=20261230g"></script>
-<script type="module" src="js/guerra.js?v=20261230g"></script>
-<script defer src="js/historia_prof.js?v=20261230g"></script>
-<script defer src="js/historia_nieves.js?v=20261230g"></script>
-<script defer src="js/historia_casino.js?v=20261230g"></script>
-<script defer src="js/historia_fogon.js?v=20261230g"></script>
-<script defer src="js/historia_descanso.js?v=20261230g"></script>
-<script defer src="js/historia_circo.js?v=20261230g"></script>
-<script defer src="js/historia_celestiales.js?v=20261230g"></script>
-<script defer src="js/historia.js?v=20261230g"></script>
+<script type="module" src="js/game.js?v=20261230h"></script>
+<script type="module" src="js/plaza.js?v=20261230h"></script>
+<script type="module" src="js/guerra.js?v=20261230h"></script>
+<script defer src="js/historia_prof.js?v=20261230h"></script>
+<script defer src="js/historia_nieves.js?v=20261230h"></script>
+<script defer src="js/historia_casino.js?v=20261230h"></script>
+<script defer src="js/historia_fogon.js?v=20261230h"></script>
+<script defer src="js/historia_descanso.js?v=20261230h"></script>
+<script defer src="js/historia_circo.js?v=20261230h"></script>
+<script defer src="js/historia_celestiales.js?v=20261230h"></script>
+<script defer src="js/historia.js?v=20261230h"></script>
 </body>
 </html>
