@@ -1,8 +1,5 @@
 @rogue
-pomona|Pomona, ¿un pulso entre piedras?|Si ganas, te doy una manzana.|¿Y si pierdo?|Dos. Tendrás hambre.||Pomona, stone arm wrestling?|If you win, you get an apple.|And if I lose?|Two. You'll be hungry.
-cromwan|Rey, ¿le llevo a cuestas a casa?|Un rey no va a cuestas.|Hay cuesta arriba, majestad.|…Agáchate.||King, shall I carry you home?|A king is not carried.|It's uphill, Your Majesty.|…Bend down.
 @pomona
-cromwan|Rey, ¿bailamos? Una pose por canción.|¿Y si me tambaleo?|Te sujeto. Somos de la misma cantera.||King, shall we dance? One pose per song.|What if I wobble?|I'll hold you. We're from the same quarry.
 @gloop
 sise|¿Tu mitad serpiente viaja mareada?|En tu nave, las dos mitades.|Pondré bolsas dobles.||Does your snake half get spacesick?|On your ship, both halves do.|I'll stock double bags.
 eiv|Comandante, otra vez has aparcado en mi círculo.|No había cartel.|Los dibujos del trigo eran el cartel.||Commander, you parked in my circle again.|There was no sign.|The crop drawings were the sign.

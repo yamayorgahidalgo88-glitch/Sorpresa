@@ -816,3 +816,126 @@
 1That revolt… did you really stop it alone?|0With the oar.|1Three hundred of them?|0They came one at a time. Very polite.
 1Nunca te di las gracias, Caros.|0No.|1Pues eso.|0…De nada, majestad.
 1I never thanked you, Caros.|0No.|1Well, there you go.|0…You're welcome, Majesty.
+@rogue pomona
+0Te he traído flores.|1Rogue, esto es un árbol.|0Es que tenía muchas flores.
+0I brought you flowers.|1Rogue, this is a tree.|0Well, it had lots of flowers.
+1¿Te acuerdas de lo primero que me dijiste?|0«Cuidado, que ahí voy yo».|1Y te caíste encima de mi cesta.|0Fue a propósito. Un poco.
+1Remember the first thing you said to me?|0"Watch out, here I come".|1And you fell on my basket.|0It was on purpose. A little.
+0Hoy he guardado la puerta pensando en ti.|1¿Y entró alguien?|0Tres. Pero salieron enseguida.
+0I guarded the door today thinking of you.|1Did anyone get in?|0Three. But they left quickly.
+1Dame la mano.|0¿Y si aprieto de más?|1Soy de mármol, cielo. Aprieta.
+1Give me your hand.|0What if I squeeze too hard?|1I'm marble, dear. Squeeze.
+0¿Tú crees que el maestro sabe lo nuestro?|1Nos ha regalado una maceta con dos asas.|0Entonces lo sabe.
+0Do you think the master knows about us?|1He gave us a flowerpot with two handles.|0Then he knows.
+1He plantado un manzano en el cuartel.|0¿Dentro?|1Era de noche y no veía. Ahora hay sombra en la cocina.
+1I planted an apple tree at the guardhouse.|0Inside?|1It was dark. Now there's shade in the kitchen.
+0He practicado un poema. «Pomona, eres dura».|1¿Y sigue?|0No. Pero lo digo con cariño.
+0I practiced a poem. "Pomona, you are hard".|1Does it go on?|0No. But I say it with love.
+1Tienes una grieta nueva en el hombro.|0Fue parando la carreta.|1Ven, que te la relleno. Y no hagas pucheros.
+1You've got a new crack in your shoulder.|0From stopping the cart.|1Come here, I'll fill it. And no pouting.
+0¿Bailamos?|1Esta vez avisa al vecino de abajo.|0Se mudó. Baila tranquila.
+0Shall we dance?|1Warn the downstairs neighbor this time.|0He moved out. Dance away.
+1¿Quién hace el primer turno esta noche?|0Yo. Y el segundo también.|1¿Y cuándo duermes?|0Cuando me miras tú.
+1Who takes the first watch tonight?|0Me. And the second too.|1And when do you sleep?|0When you're the one watching.
+0Una paloma se ha posado en tu cabeza.|1Déjala. Está calentita.|0Ahora quiero yo una paloma.
+0A pigeon landed on your head.|1Leave it. It's warm.|0Now I want a pigeon too.
+1Te he guardado la manzana más roja.|0¿Y para el maestro?|1La segunda más roja. No se lo digas.
+1I saved you the reddest apple.|0And for the master?|1The second reddest. Don't tell him.
+0Cuando llegaste, por fin entendí el trabajo.|1¿Guardar puertas?|0Guardar a alguien.
+0When you arrived, I finally understood the job.|1Guarding doors?|0Guarding someone.
+1Has vuelto a romper la silla.|0Era una silla para dos.|1Era un taburete, amor.
+1You broke the chair again.|0It was a chair for two.|1It was a stool, love.
+0¿Qué hacemos el domingo?|1Nada. Quietos y juntos.|0Es mi plan favorito del mundo.
+0What are we doing on Sunday?|1Nothing. Still and together.|0My favorite plan in the world.
+1Los del circo preguntan si nos casamos ya.|0¿Quién pregunta?|1El tigre. O eso dice el domador.
+1The circus people ask when we're getting married.|0Who's asking?|1The tiger. Or so the tamer says.
+0He grabado nuestros nombres en un árbol.|1¡Pobre árbol!|0No, no. En el codo. Mira.
+0I carved our names on a tree.|1Poor tree!|0No, no. On my elbow. Look.
+1¿Tuviste miedo el día del cargamento?|0Mucho. Y eso que aún no te conocía.|1¿Y ahora?|0Ahora tengo por qué tenerlo.
+1Were you scared the day of the cargo?|0Very. And I didn't even know you yet.|1And now?|0Now I have someone to be scared for.
+0Si un día te cansas de mí, avísame.|1Soy una estatua, Rogue. Tardo mil años en cambiar de postura.|0¡Mil años! ¡Genial!
+0If you ever get tired of me, tell me.|1I'm a statue, Rogue. It takes me a thousand years to change poses.|0A thousand years! Great!
+1¿Me abrazas o me levantas?|0¿No es lo mismo?|1Tengo los pies en el aire, cariño.
+1Are you hugging me or lifting me?|0Isn't it the same?|1My feet are off the ground, darling.
+@cromwan rogue
+0Aprendiz, ¿quién va allí?|1Una paloma, maestro.|0¿Tiene cita?|1Dice que no.|0Pues que espere.
+0Apprentice, who goes there?|1A pigeon, master.|0Does it have an appointment?|1It says no.|0Then it can wait.
+1Maestro, ¿por qué me contrató a mí?|0Estabas parado delante de una puerta.|1Era la de mi casa.|0Pero qué bien la guardabas.
+1Master, why did you hire me?|0You were standing in front of a door.|1It was my own house.|0But you guarded it so well.
+0Primera regla del guardián.|1No dormirse.|0Segunda.|1No despertar al que se ha dormido.|0…Esa te la has inventado. Me gusta.
+0First rule of a guardian.|1Don't fall asleep.|0Second.|1Don't wake the one who fell asleep.|0…You made that up. I like it.
+1¿De verdad guardó la puerta del inframundo?|0Un mes. Mientras el perro tenía moquillo.|1¿Y qué tal?|0Tres narices. Un drama.
+1Did you really guard the gate of the underworld?|0For a month. While the dog had a cold.|1How was it?|0Three noses. A tragedy.
+0Antes jugaba al veoveo yo solo.|1¿Y ganaba?|0Hice trampas. Lo vi todo.
+0I used to play I-spy on my own.|1Did you win?|0I cheated. I saw everything.
+1Maestro, han llamado a la puerta.|0¿Y has abierto?|1No. La puerta soy yo.|0Estoy muy orgulloso de ti.
+1Master, someone knocked on the door.|0Did you open it?|1No. I am the door.|0I'm very proud of you.
+0Llevas un minuto sin moverte. ¿Ejercicio?|1Se me ha dormido la pierna.|0Aprovecha. Guarda con la otra.
+0You haven't moved for a minute. Training?|1My leg fell asleep.|0Use it. Guard with the other one.
+1¿Cuánto cobramos esta semana?|0Tres monedas y un queso.|1¿Dónde está el queso?|0Eso mismo te pregunto yo.
+1How much did we make this week?|0Three coins and a cheese.|1Where's the cheese?|0That's what I'm asking you.
+0Con Glacius pasé un invierno entero.|1¿Le hizo guardia?|0A los huevos de pingüino. Uno me llama papá.
+0I spent a whole winter with Glacius.|1Guarding him?|0Guarding penguin eggs. One of them calls me dad.
+1Hoy he parado una carreta con el pecho.|0¿De quién era?|1…Nuestra.|0Por eso no tenía frenos.
+1I stopped a cart with my chest today.|0Whose was it?|1…Ours.|0That's why it had no brakes.
+0Si algún día falto, el trono es tuyo.|1¿El trono?|0La silla de la puerta, Rogue. Cojea un poco.
+0If I'm ever gone, the throne is yours.|1The throne?|0The chair by the door, Rogue. It wobbles a bit.
+1Maestro, ¿un guardián puede tener novia?|0Puede. Pero en su turno mira a la puerta.|1Es que ella está al lado de la puerta.|0Muy hábil.
+1Master, can a guardian have a girlfriend?|0He can. But on his shift he looks at the door.|1She stands next to the door.|0Very clever.
+0¿Recuerdas nuestro primer encargo juntos?|1Un huerto de lechugas.|0Nadie se llevó ni una.|1Me senté encima de tres.
+0Remember our first job together?|1A lettuce patch.|0Nobody took a single one.|1I sat on three.
+1He soñado que nos quedábamos sin puertas.|0Tranquilo. Alguien siempre deja algo sin cerrar.|1Eso me ayuda a dormir.
+1I dreamed we ran out of doors.|0Relax. Someone always leaves something open.|1That helps me sleep.
+0Ponte recto, que viene un cliente.|1Estoy recto. Es la plaza, que está torcida.|0Es verdad. Cóbrale el arreglo.
+0Stand up straight, a client's coming.|1I am straight. It's the plaza that's crooked.|0True. Charge them for the repair.
+1¿Se aburre todavía, maestro?|0Desde que ronca alguien a mi lado, no.|1Yo no ronco.|0El muro del casino tiene grietas, Rogue.
+1Do you still get bored, master?|0Not since someone snores beside me.|1I don't snore.|0The casino wall has cracks, Rogue.
+0El casino nos ha renovado el contrato.|1¿Hasta cuándo?|0«Hasta que la piedra se gaste». Lo firmó Syle.|1Pues hay para rato.
+0The casino renewed our contract.|1Until when?|0"Until the stone wears out." Signed by Syle.|1That'll be a while.
+1Un niño me ha preguntado si es usted un rey de verdad.|0¿Y qué le has dicho?|1Que de los que barren.|0…Alguien tiene que barrer.
+1A kid asked me if you're a real king.|0What did you say?|1That you're the kind who sweeps.|0…Someone has to sweep.
+0El día del cargamento lo hiciste bien.|1Lo hizo bien Carl, maestro.|0También. Pero tú no soltaste la carreta.
+0You did well the day of the cargo.|1Carl did well, master.|0Carl too. But you never let go of the cart.
+1Le he hecho una corona de repuesto.|0Es un molde de flan.|1Es que la otra también lo parece.
+1I made you a spare crown.|0It's a pudding mold.|1Well, the other one looks like it too.
+@cromwan pomona
+1Maestro, coma algo. Una manzana.|0Un guardián no come de servicio.|1Ya la ha mordido.|0Estaba comprobando que no fuera una trampa.
+1Eat something, master. An apple.|0A guardian doesn't eat on duty.|1You already bit it.|0I was checking it wasn't a trap.
+0¿Por qué aceptaste el trabajo, Pomona?|1Porque ustedes dos necesitaban un médico.|0Teníamos una tirita.|1Una. Para los dos.
+0Why did you take the job, Pomona?|1Because you two needed a doctor.|0We had a band-aid.|1One. For the two of you.
+1Le he quitado el musgo de la espalda.|0Era mi abrigo.|1Tenía setas, maestro.|0Era un abrigo con botones.
+1I scraped the moss off your back.|0That was my coat.|1It had mushrooms, master.|0It was a coat with buttons.
+0Tienes la mejor puntería de mi reino.|1Su reino somos Rogue y yo.|0Y aun así, el mérito es tuyo.
+0You have the best aim in my kingdom.|1Your kingdom is Rogue and me.|0Still, the credit is yours.
+1¿Cómo aguantaba usted solo tantas noches?|0Le ponía nombre a las estrellas.|1¿Y cómo se llaman?|0Casi todas, Paco.
+1How did you bear so many nights alone?|0I gave names to the stars.|1What are they called?|0Mostly Bob.
+0Ayer os vi de la mano, a Rogue y a ti.|1Era una formación defensiva.|0Muy buena. No pasaba ni el aire.
+0I saw you and Rogue holding hands yesterday.|1It was a defensive formation.|0A very good one. Not even air got through.
+1Los del Fogón mandan recuerdos.|0¿Y la receta? ¿Sigue secreta?|1Rogue ya se la sabe. Dice que lleva pan.|0Lleva pan. Nos han descubierto.
+1The kitchen folks send their regards.|0And the recipe? Still secret?|1Rogue knows it. He says it has bread.|0It has bread. We've been found out.
+0Regla de hoy: observar.|1He observado que lleva la corona al revés.|0Era un examen. Aprobada.
+0Today's rule: observe.|1I've observed your crown is on backwards.|0It was a test. You pass.
+1El tigre del circo se acuerda de mí.|0¿Cómo lo sabes?|1Me trae la manzana cuando se la tiro.
+1The circus tiger remembers me.|0How do you know?|1He fetches the apple when I throw it.
+0Cuida de Rogue cuando yo no esté.|1¿Adónde va, maestro?|0A por el pan. Pero cuídalo.
+0Look after Rogue while I'm gone.|1Where are you going, master?|0To buy bread. But look after him.
+1¿Los reyes de piedra lloran?|0Nunca.|1Le cae una gota.|0Es rocío. A las cuatro de la tarde.
+1Do stone kings cry?|0Never.|1There's a drop on your cheek.|0It's dew. At four in the afternoon.
+0Vigila tú el lado del huerto.|1Ese lado es el huerto entero.|0Por eso te lo doy a ti.
+0You watch the orchard side.|1That side is the whole orchard.|0That's why it's yours.
+1Batisko nos ha pagado con amatista.|0¿Y dónde está?|1Rogue la lleva de pendiente.|0Le favorece. No le digas nada.
+1Batisko paid us in amethyst.|0Where is it?|1Rogue's wearing it as an earring.|0It suits him. Don't tell him.
+0¿Qué ves en el horizonte?|1Un atardecer precioso.|0Sospechoso. No le quites ojo.
+0What do you see on the horizon?|1A beautiful sunset.|0Suspicious. Keep an eye on it.
+1Maestro, siéntese un rato. Ya vigilo yo.|0No sé sentarme.|1Doble las rodillas.|0…Ah. Mil años perdidos.
+1Sit down a while, master. I'll keep watch.|0I don't know how to sit.|1Bend your knees.|0…Oh. A thousand wasted years.
+0Llevar almas hasta Caros no es para cualquiera.|1Una me pidió una manzana para el viaje.|0¿Se la diste?|1Dos. El viaje es largo.
+0Taking souls to Caros isn't for everyone.|1One asked me for an apple for the trip.|0Did you give it?|1Two. It's a long trip.
+1¿Le puedo poner flores en la espada?|0Es un arma terrible.|1Son margaritas.|0…Que sean blancas.
+1May I put flowers on your sword?|0It is a fearsome weapon.|1They're daisies.|0…White ones, then.
+0Te contraté por tres monedas al día.|1Nunca me ha pagado, maestro.|0Las guardo. Es lo que mejor sé hacer.
+0I hired you for three coins a day.|1You've never paid me, master.|0I'm keeping them. Keeping things is what I do best.
+1Le he tejido una bufanda.|0Los reyes de piedra no tienen frío.|1Se la ha puesto ya.|0Para guardarla.
+1I knitted you a scarf.|0Stone kings don't get cold.|1You're already wearing it.|0To guard it.
+0Antes guardaba puertas. Ahora os guardo a vosotros.|1¿Y qué es más difícil?|0Las puertas no se tiran manzanas.
+0I used to guard doors. Now I guard you two.|1Which is harder?|0Doors don't throw apples at each other.

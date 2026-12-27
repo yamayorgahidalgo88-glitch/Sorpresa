@@ -116,9 +116,9 @@ glacius|Comandante, ¿echamos un pulso?|Con el ala.|Ha roto usted la mesa. Empat
 egis|Tú escudo, yo puños. Imparables.|Y nadie se queda atrás.|Eso, lo primero.||You shield, me fists. Unstoppable.|And nobody left behind.|That comes first.
 serafo|¿Me enseñas a tocar el arpa?|Con dos dedos y mucha suavidad.|…¿Se puede tocar con cero cuerdas?||Teach me to play the harp?|Two fingers, very gently.|…Can you play it with no strings?
 nimbo|¡Nimbo, salta sobre mí!|¡Boing! ¡Ay! ¡Estás duro!|Le pondré musgo para la próxima.||Nimbo, jump on me!|Boing! Ouch! You're hard!|I'll add some moss next time.
-syle|¿Qué pieza sería yo?|La torre. Sin duda.|¡Sabía que me ibas a decir la torre!||Which piece would I be?|The rook. Without a doubt.|I knew you'd say the rook!
+syle|Tu cargamento llegó entero. Bueno, casi.|Faltaban tres fichas.|Las usé de almohadilla para la rueda.||Your cargo arrived in one piece. Well, almost.|Three chips were missing.|I used them to steady the wheel.
 treason|¿Has escondido una carta debajo de mí?|Es el sitio más seguro del mundo.|Pues ahí se queda. No me levanto.||Did you hide a card under me?|Safest place in the world.|Then it stays. I'm not getting up.
-carl|Portero, ¿yo quepo por la puerta?|La puerta, no lo sé. La pared, seguro que no.|Hago yo otra puerta.||Doorman, will I fit through the door?|The door, maybe not. The wall, no.|I'll make another door.
+carl|Carl, ¿hacemos otro viaje con la carreta?|Tiro el dado: si sale uno, no.|…Ha salido uno.|Vuelvo a tirar.||Carl, shall we take the cart out again?|I'll roll: if it's a one, no.|…It's a one.|Rolling again.
 joki|Joki, te has quedado atascado en mi mano.|¡BUU! ¡Suéltame y verás!|Suelto… ¡Vaya vuelo!||Joki, you're stuck in my hand.|BOO! Let go and watch!|Letting go… What a flight!
 gabriel|Me da miedo apretarte, Gabriel.|Soy de algodón. Aprieta.|…Oye. Qué gusto.||I'm scared of squeezing you, Gabriel.|I'm cotton. Squeeze.|…Wow. That's nice.
 @pomona
@@ -168,7 +168,7 @@ sevora|No muerdas el pie del rey.|Creí que era el pedestal.|Es la misma piedra.
 bolab|Bolab, arrodíllate.|¿Bolab buscar moneda?|No, es… Sí. Busca, busca.||Kneel, Bolab.|Bolab look for coin?|No, it's… Yes. Keep looking.
 mauna|Tú me viste nacer, volcán.|Eras una piedrecita, colega.|Que eso no salga de aquí.||You saw me being born, volcano.|You were a pebble, buddy.|Let that not leave this plaza.
 clomny|¿Haces malabares con mi corona?|¡PESA MUCHÍSIMO! ¡YUJU!|Como caiga, haces tú de rey.||Are you juggling my crown?|IT WEIGHS A TON! YAHOO!|Drop it and you're king.
-barwinn|Exijo palco real en tu circo.|¿Aguantarán las tablas?|Pues palco real en el suelo.||I demand a royal box at your circus.|Will the boards hold?|A royal box on the ground, then.
+barwinn|Domador, tu tigre se durmió en mi carreta.|Es la primera vez que viaja sin marearse.|Normal. La empujaba un rey.||Tamer, your tiger fell asleep in my cart.|It was his first trip without getting sick.|Of course. A king was pushing.
 dirk|¿Lanzas cuchillos junto a mi retrato?|Al marco. Nunca al rey.|Muy considerado.||You throw knives near my portrait?|At the frame. Never the king.|Most considerate.
 jaspe|Te nombro duque de Amatista.|¿Duque comerse?|Es un título.|Jaspe preferir que comerse.||I name you Duke of Amethyst.|Duke is food?|It's a title.|Jaspe prefer food.
 barny|Tu murciélago duerme en mi corona.|Dice que es la suite.|Que cuelgue el cartel de no molestar.||Your bat sleeps in my crown.|He calls it the suite.|Then hang the "do not disturb" sign.
@@ -176,7 +176,7 @@ batisko|¿Es cierto que hablas con las piedras?|Con las buenas.|Habla, pues. Te 
 orion|¿Bostezas ante tu rey?|Es que da usted mucha paz.|Bien. Duerme. Es una orden.||You yawn before your king?|You're just so peaceful.|Good. Sleep. That's an order.
 umbra|Eres la única que se tumba ante mí.|Es que da sombra de la buena.|Sombra real. Con impuestos.||You alone lie down before me.|You cast excellent shade.|Royal shade. Taxes apply.
 glop|Ese era el banquete de mil invitados.|No vi a los mil.|Venían mañana, Blob.||That was a banquet for a thousand guests.|I didn't see any.|They were coming tomorrow, Blob.
-peipo|Te nombro cocinero real.|¡Ya era hora de que alguien lo viera!|Hazme sopa. De guijarro redondo.||I name you royal chef.|About time somebody noticed!|Make me soup. Round pebbles.
+peipo|Tu receta secreta llegó sin que nadie la leyera.|¿Ni usted?|Solo la mitad. La de abajo.|¡Esa es la buena!||Your secret recipe arrived without anyone reading it.|Not even you?|Only half. The bottom half.|That's the good half!
 feiron|¿Hay mesa para un rey?|Hay banco, como para todos.|…Me gusta el banco.||Is there a table for a king?|There's a bench, same as everyone.|…I like the bench.
 willson|Mayordomo, mi abrigo.|Señor, es de granito. No puedo levantarlo.|Déjalo. Me lo traerá Rogue.||Butler, my coat.|Sir, it's granite. I can't lift it.|Leave it. Rogue will bring it.
 fix|¿Fuegos artificiales en mi honor?|¡Y uno con tu cara!|Le faltaba la nariz.|¡Era realista!||Fireworks in my honor?|One with your face!|It had no nose.|It was realistic!
@@ -185,17 +185,17 @@ kogi|¿Has puesto ruedas a mi pedestal?|Y freno. Creo.|¿CREES? ¡Nos movemos!||
 ogul|Vidente, ¿durará mi reinado?|Eres de piedra. Va para largo.|Me gusta cómo trabajas.||Seer, will my reign last?|You're made of stone. It'll be a while.|I like your work.
 maxer|Nadie corre en presencia del rey.|¿Ni despacito?|Eso ha sido un derrape.||No one runs before the king.|Not even slowly?|That was a drift.
 dollix|Muñeca, ¿tienes trono en tu casita?|De car-tón.|Resérvamelo. Me sentaré con cuidado.||Doll, is there a throne in your dollhouse?|Made of card-board.|Reserve it. I'll sit carefully.
-caros|Barquero, un rey no paga.|Todos pagan.|¿Aceptas moneda con mi cara?|Peor. Pero sí.||Ferryman, a king does not pay.|Everyone pays.|Do you take coins with my face?|Reluctantly. Yes.
+caros|Barquero, aún me debes un mes de guardia.|Te pagué.|Con una moneda que se lee al revés.|Allí abajo se lee bien.||Boatman, you still owe me a month of guard duty.|I paid you.|With a coin that reads backwards.|Down there it reads fine.
 baltor|De rey a rey: ¿tu trono es cómodo?|En absoluto.|El mío tampoco. Nadie lo dice.||King to king: is your throne comfy?|Not at all.|Neither is mine. Nobody ever says it.
 cerbi|Perro, mi estatua no es una farola.|¡Uy! ¡Uy! ¡Yo no he sido!|Los tres tenéis la misma pata levantada.||Dog, my statue is not a lamppost.|Oops! Oops! Wasn't me!|You all share the raised leg.
 yuki|¡Un espía en palacio!|Solo venía a por sopa.|La cocina es a la izquierda. Pisa flojo.||A spy in the palace!|I just came for soup.|Kitchen's on the left. Tread softly.
 cryo|¿Me jurarías lealtad, soldado?|No. Pero te guardo la espalda.|Vale más que un juramento.||Would you swear loyalty, soldier?|No. But I've got your back.|Worth more than an oath.
-glacius|Tú sí sabes mandar, Glacius.|Yo solo pregunto si han cenado.|…¿Eso es todo? Llevo siglos haciéndolo mal.||You know how to lead, Glacius.|I just ask if they've had dinner.|…That's it? I've been wrong for centuries.
+glacius|Comandante, ¿cómo están los huevos que te guardé?|Ya andan. Uno te imita: no se mueve en todo el día.|…Ese llegará lejos. Despacio.||Commander, how are the eggs I guarded for you?|Walking already. One copies you: he stands still all day.|…That one will go far. Slowly.
 egis|Podrías ser mi guardia real.|Guardo a todos, majestad.|Entonces ya lo eres.||You could be my royal guard.|I guard everyone, Your Majesty.|Then you already are.
 serafo|Compón mi himno.|Lento, solemne y con eco.|Y que se pueda tararear sin mover la boca.||Compose my anthem.|Slow, solemn, with an echo.|And hummable without moving my mouth.
 nimbo|¡Nube, estás sobre el rey!|¡Te hago de sombrero!|…Me favorece. Quédate.||Cloud, you are above the king!|I'm your hat!|…It suits me. Stay.
-syle|En ajedrez, el rey es lo principal.|Y el que menos se mueve.|Entonces soy un rey perfecto.||In chess, the king matters most.|And moves the least.|Then I'm the perfect king.
+syle|Nadie ha tocado tu casino en toda la noche.|La probabilidad era del 98 %.|¿Y el otro dos?|Lo tiene Rogue agarrado por el pie.||Nobody touched your casino all night.|The probability was 98%.|And the other two?|Rogue is holding them by the foot.
 treason|Has cambiado mi corona por un flan.|¡Y no se ha dado cuenta en una hora!|Era un flan muy digno.||You swapped my crown for a flan.|And it took you an hour to notice!|It was a dignified flan.
-carl|¿También el rey enseña carné?|Todos, caballero.|Mira cualquier moneda. Ahí salgo.||Must the king show ID as well?|Everyone, sir.|Look at any coin. That's me.
+carl|Carl, si aquel dado no llega a salir seis…|Salió.|Por eso sigo teniendo carreta.||Carl, if that die hadn't landed on six…|It did.|That's why I still have a cart.
 joki|Bufón, hazme reír.|¡BUU!|¡Se me ha caído una grieta! ¡Ja, ja!||Jester, make me laugh.|BOO!|I've cracked! Literally! Ha, ha!
 gabriel|Un oso no abraza al rey.|¿Y el rey al oso?|…Nada en la ley lo impide.||A bear does not hug the king.|Can the king hug the bear?|…Nothing in the law forbids it.

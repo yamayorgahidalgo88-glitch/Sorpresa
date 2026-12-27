@@ -11,7 +11,7 @@ const dicha = (k, i) => ((MEM[k] || 0) >> i & 1) === 1;
 function saco(k, n) { let L = []; for (let i = 0; i < n; i++) if (!dicha(k, i)) L.push(i); if (!L.length) { const u = MEM['u' + k]; MEM[k] = 0; for (let i = 0; i < n; i++) if (i !== u || n < 2) L.push(i); } const i = pick(L); MEM[k] = (MEM[k] || 0) | 1 << i; MEM['u' + k] = i; guarda(); return i; }
 const suelta1 = (k, L) => L[saco(k, L.length)][window.LANG === 'en' ? 1 : 0];
 const MENUDO = { cerbi: .66, nimbo: .66, plumbo: .6 }, muda = t => t === 'cerbi' || t === 'nimbo';   // el perro y el dragoncito: más pequeños que los demás y no hablan, solo hacen sus ruidos (guau, prrr). Plumbo habla, pero va tumbado: a tamaño normal sería larguísimo
-const NOVIOS = ['clomny,dirk'];   // parejas de novios: se buscan, pasean juntos y les salen corazones
+const NOVIOS = ['clomny,dirk', 'pomona,rogue'];   // parejas de novios: se buscan, pasean juntos y les salen corazones
 /* ---------- lugares: nodos por los que se anda, uniones, sitios para charlar y cosas que mirar ---------- */
 export const LUGAR = {
   plaza: { img: 'assets/social/plaza.webp', W: 941, H: 1672, foco: .5, alto: 112, max: 7, an: [54, 36], no: [[490, 862, 214, 134]],

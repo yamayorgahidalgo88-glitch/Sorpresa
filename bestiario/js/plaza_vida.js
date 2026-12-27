@@ -20,11 +20,11 @@ export function vida(X, H) {
   const S = () => window.__sapi, PR = () => X.prog() || {}, fijo = P => P.est === 'mano' || P.est === 'cae';
 
   /* ===== 1 · los novios: casi siempre van juntos de la mano y de vez en cuando se dan un beso ===== */
-  let PAR = null, tj = R(2, 5);
+  let PAR = null, tj = R(2, 5); const ELLOS = ['dirk', 'rogue'];   // de cada pareja, a quién sigue el otro
   const lado = (P, Q) => (Q.x - P.x) * Math.cos(P.an) - (Q.y - P.y) * Math.sin(P.an) > 0 ? 1 : -1;   // por qué lado (el suyo) tiene al otro: 1 = su izquierda
   const sepa = () => { if (!PAR) return; const { a, b } = PAR; for (const P of [a, b]) { P.mano2 = 0; P.lean = 0; P.pose = P.pose === POSE_MANO ? null : P.pose; P.corre = P.jue ? P.corre : 1; } if (b.est === '_pareja') { b.est = 'para'; b.anda = false; b.ruta = []; b.nd = cercano(b.x, b.y); b.espera = R(.5, 2); } if (a.est === '_beso') { a.est = 'para'; a.anda = false; a.espera = .5; } PAR = null; tj = R(7, 14); };
   const POSE_MANO = (P, hs, gira3) => { for (const h of hs) if (h.k === 'arm' && h.iz === P.mano2) gira3(h, 0, 0, 1, h.iz * .62 * P.mk); };
-  const junta2 = () => { for (const a of E.P) for (const b of E.P) if (a !== b && a.t === 'dirk' && novios(a, b) && X.ocioso(a) && X.ocioso(b)) { X.suelta(a); X.suelta(b); PAR = { a, b, t: 0, fin: R(45, 80), que: R(6, 10), f: 'va', s: 1 }; b.est = '_pareja'; b.ruta = X.camino(b.nd, a.nd); a.mk = b.mk = 0; return true; } return false; };
+  const junta2 = q => { const L = [];  for (const a of E.P) for (const b of E.P) if (a !== b && ELLOS.includes(a.t) && novios(a, b) && (!q || a.t === q) && X.ocioso(a) && X.ocioso(b)) L.push([a, b]); if (L.length) { const [a, b] = pick(L); X.suelta(a); X.suelta(b); PAR = { a, b, t: 0, fin: R(45, 80), que: R(6, 10), f: 'va', s: 1 }; b.est = '_pareja'; b.ruta = X.camino(b.nd, a.nd); a.mk = b.mk = 0; return true; } return false; };
   const parejaDt = dt => {
     if (!PAR) { if (X.evento() || X.hablando() || (tj -= dt) > 0) return; if (!junta2()) tj = 3; return; }
     const p = PAR, { a, b } = p; p.t += dt; if (!E.P.includes(a) || !E.P.includes(b) || fijo(a) || fijo(b) || a.jue || b.jue || !/^(anda|para|mira|habla|saluda|_beso)$/.test(a.est) || !/^(_pareja|habla|saluda|para|anda)$/.test(b.est) || X.evento()) return sepa();
@@ -122,7 +122,7 @@ export function vida(X, H) {
 
   return {
     vis, es, esHoy, fechaTxt, pideCumple, fiesta, fiestaDt, deberia, hecha: () => localStorage.setItem(NV, Date.now()),
-    par: () => PAR, sepa, junta2: () => { tj = 0; return junta2(); }, besa: () => { if (PAR) { PAR.f = 'junto'; PAR.que = 0; PAR.n = 0; } }, sienta: (P, i) => sienta(P, i), pregunta: () => { preg = 0; },
+    par: () => PAR, sepa, junta2: q => { tj = 0; return junta2(q); }, besa: () => { if (PAR) { PAR.f = 'junto'; PAR.que = 0; PAR.n = 0; } }, sienta: (P, i) => sienta(P, i), pregunta: () => { preg = 0; },
     puedeSentarse: P => X.ocioso(P) && !X.muda(P.t) && piernas(P), sitioLibre: () => AS.findIndex(s => !E.P.some(P => P.asi === s)),
     pasoDe: (P) => P.est === '_pareja' || P.est === '_beso' || P.est === '_sienta',
     // deja libres a los que estaban de la mano o sentados porque empieza un evento; true = había alguien
