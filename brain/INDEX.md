@@ -24,7 +24,7 @@
 - `proyectos/historia_celestiales.md` — historia de Egis, Serafo y Nimbo contada por el usuario y cómo quedó (HECHA)
 - `proyectos/ideas_50.md` — 50 ideas nuevas dadas el 25-12, a la espera de que el usuario elija
 - `proyectos/ideas_150.md` — 150 ideas más (personajes, social con Guerra de territorios, colección)
-- `proyectos/plaza_y_guerra.md` — plaza, clan, guerra, maestrías x2, biblioteca, circo y charlas de la plaza
+- `proyectos/plaza_y_guerra.md` — plaza (eventos, nieve, ánimo), clan, guerra, maestrías x2, biblioteca, circo y charlas
 - `proyectos/modo_cavernicola.md` — «modo prehistoria» (solo dev, guardado): 4 skins, llave, marco y emoji; hecha, sin activar
 - `proyectos/carl_y_supers.md` — Carl en cruz y súpers inmediatos, por rehacer
 - `proyectos/lanzamiento.md` — salida en Play Store en enero: prioridades, servidor, pagos, fechas

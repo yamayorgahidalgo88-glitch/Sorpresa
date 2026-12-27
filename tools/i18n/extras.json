@@ -391,7 +391,7 @@
 "No pierdes copas": "You don't lose trophies",
 "Fallo de conexión": "Connection error",
 "Nadie gana ni pierde copas": "Nobody wins or loses trophies",
-"¡Tu rival ha abandonado!": "Your rival left!",
+"¡Tu rival ha abandonado!": "Your rival left the match!",
 "👹 Jefe del día": "👹 Daily boss",
 "Ya has jugado hoy": "You've already played today",
 "⚔️ Atacar": "⚔️ Attack",
@@ -1488,5 +1488,15 @@
 "Lanza un dado en línea recta (delante, detrás o a los lados), hasta a 3 casillas, que se para en el primer rival que pilla. Desde ★2 lanza además otros 2 en las dos diagonales de esa dirección, pero para atacar tiene que tener a un rival en línea recta.": "Throws a die in a straight line (ahead, behind or to the sides), up to 3 tiles, stopping at the first enemy it hits. From ★2 it also throws 2 more along the two diagonals on that side, but an enemy must be in a straight line for Carl to attack.",
 "Su básico lanza 2 dados más, en las dos diagonales de la dirección en la que ataca, y en el súper ya no puede salir el 1.": "The basic throws 2 more dice, along the two diagonals of the attack direction, and the super can no longer roll a 1.",
 "El básico lanza 2 dados más, en las dos diagonales de la dirección en la que ataca, y en el súper ya no puede salir el 1.": "The basic throws 2 more dice, along the two diagonals of the attack direction, and the super can no longer roll a 1.",
-"¡A COLOCAR!": "DEPLOY!"
+"¡A COLOCAR!": "DEPLOY!",
+"Has estado fuera demasiado tiempo": "You were away for too long",
+"Esperando a que vuelva la conexión…": "Waiting for the connection to come back…",
+"Sin conexión · tienes {0} s para volver": "No connection · you have {0} s to come back",
+"Sin conexión…": "No connection…",
+"Tu rival está volviendo…": "Your rival is coming back…",
+"Tu rival se ha ido · tiene {0} s para volver": "Your rival left · {0} s to come back",
+"¡Has vuelto a la partida!": "You're back in the match!",
+"Has perdido la partida": "You lost the match",
+"Has perdido el amistoso": "You lost the friendly match",
+"Has estado fuera más de 30 segundos": "You were away for more than 30 seconds"
 }

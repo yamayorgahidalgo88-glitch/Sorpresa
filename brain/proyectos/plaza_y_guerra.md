@@ -27,3 +27,11 @@ Imágenes (chatgpt.com/s/): 1 `m_6b2ee58a95fc819196ffeb6ee9ae3b28`, 2 `m_6b2ee5c
 - Charlas al cruzarse: `js/charlas.js`, generado con `python3 tools/charlas/montar.py`, 20 por pareja y TODAS a mano (26-12). `voces.txt`: 53 personajes × 10 temas «pregunta | respuesta | reacción a esa respuesta || inglés» (`@@` = reacciones propias de los que hablan raro). `unicas1-8.txt`: 1 charla propia por cada una de las 1.353 parejas (la primera que suele salir). `parejas.txt` + `parejas2.txt`: 25 parejas con historia común, 20 propias. No se repite ninguna hasta gastar las 20. Personaje nuevo: sus 10 temas y su charla con cada uno (montar.py dice cuáles faltan). Al salir la historia de un trío: escribir sus 3 parejas (20) y quitarlas de `unicas`.
 - Además de cruzarse, van a los puestos de la tienda (cogen un objeto, lo miran y lo dejan o se lo quedan) y leen el tablón: nodos `t1-3`, `b1` y `arr` en `plaza.js` (`curiosea`).
 - Prueba: `node tools/prueba_plaza.js <carpeta> [ancho alto es|en plaza|clan]` (tiene que dar «malos: 0»).
+
+## Eventos, tiempo y ánimo (27-12, v 20261230k)
+- Sorteo cada 30 s (70 %) en `vida` de `js/plaza.js`: pilla, baila, saludo, moneda, migas, conga, escondite, circo y los tríos (`js/plaza_eventos.js`, `DEF`). Durante un evento NO hay conversaciones. Palomas y charlas van aparte. Nunca personajes de fuera del mazo.
+- Tríos: nieves (bolas de nieve, traen la nieve si no nieva), minuto (pelota contrarreloj a la fuente), prof (amatistas y murciélagos), casino (¿dónde está la corona?), fogon (olla que explota), cielo (arpa, escudo, arcoíris), descanso (almas que se escapan y manzana).
+- Tiempo por tramos de 20 min: 17 % lluvia; nieve 20 % de diciembre a febrero y 4 % el resto; cubre en 5 min y se derrite en 4. Capas `assets/social/plaza_nieve1/2.webp` (`tools/plaza_nieve.py`); el usuario puede mandar su propia plaza nevada (mismo encuadre).
+- Tras una partida (`grevos_ult`, 20 min, una vez): confeti y frases con daño/bajas/marcador, o nubes y cabeza gacha.
+- Cerbi y Nimbo: más pequeños (`MENUDO`) y NO hablan, solo ruidos (`ruidos`, `mascota` en `sueltas.js`).
+- Pruebas: `A.mas.cielo(noche, lluvia, nieve, cubierto)` y `A.mas.haz(evento)`.

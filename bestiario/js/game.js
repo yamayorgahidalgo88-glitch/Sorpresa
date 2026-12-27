@@ -1,8 +1,8 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230j';
-import { DIA } from './diamante.js?v=20261230j';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230j';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230j';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230j';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230k';
+import { DIA } from './diamante.js?v=20261230k';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230k';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230k';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230k';
 
 /* =========================================================
    DATOS
@@ -3317,41 +3317,46 @@ function peerOpts() { const q = new URLSearchParams(location.search).get('peer')
 const netRaw = m => { try { if (NET.conn && NET.conn.open) { NET.conn.send(m); return true; } } catch (e) { } return false; };
 /* ENVÍO SEGURO: cada mensaje lleva número (_n) y se reenvía hasta que el otro confirma que lo tiene; se procesan en orden y sin repetir.
    Si la conexión directa se corta (o nunca llega a abrirse), los mensajes van por el servidor (api «rel») mientras se intenta reconectar: la partida sigue. */
-const NET0 = () => ({ rel: false, relay: false, solo: false, hi: false, seq: 0, out: [], inN: 0, buf: new Map(), seen: 0, seenR: 0, tx: 0, ping: 0, poll: 0, busy: false, re: 0, tick: 0, lastRR: null, rrq: 0 });
-const netSend = m => { if (!NET.rel) return netRaw(m); const q = { ...m, _n: ++NET.seq }; NET.out.push(q); NET.tx = performance.now(); netRaw(q); if (!netDirect()) NET.poll = 0; };
+const NET0 = () => ({ rel: false, relay: false, solo: false, hi: false, seq: 0, out: [], inN: 0, buf: new Map(), seen: 0, seenR: 0, tx: 0, ping: 0, poll: 0, busy: false, re: 0, tick: 0, lastRR: null, rrq: 0, okL: 0, okT: 0, sordo: 0, finN: 0, pend: null, oidT: performance.now(), duelo: null, lastRes: null, meta: null, volviendo: false, carga: 0 });
+const netSend = m => { if (!NET.rel) return netRaw(m); const q = { ...m, _n: ++NET.seq }; NET.out.push(q); NET.tx = performance.now(); netRaw(q); if (!netDirect()) NET.poll = 0; guardaVuelta(); };
 const netDirect = () => !!(NET.conn && NET.conn.open) && performance.now() - NET.seen < 8000;
-const NET_LOST = 35000;   // sin saber NADA del rival (ni directo ni por el servidor) durante este tiempo: conexión perdida
+const netOk = () => netDirect() || (NET.okL > 0 && performance.now() - NET.okL < 8000);   // ¿tengo yo conexión ahora mismo?
+function netCambia() { if (!NET.rel || !(NET.on || NET.relay)) return; NET.seen = -1e9; NET.poll = 0; NET.busy = false; }   // cambio de wifi a datos (o al revés): por el servidor desde ya, sin esperar a que caduque la conexión directa
+addEventListener('online', netCambia); addEventListener('offline', netCambia); try { navigator.connection && navigator.connection.addEventListener('change', netCambia); } catch (e) { }
 function netIn(m) {   // llega algo del rival, por cualquiera de los dos caminos
   if (!m || typeof m !== 'object') return;
-  if (m.t === '_a') { NET.out = NET.out.filter(q => q._n > +m.a); return; }
+  if (m.t === '_a') { NET.out = NET.out.filter(q => q._n > +m.a); if (m.s) NET.sordo = performance.now(); return; }   // s: el otro no me oye por la conexión directa → también por el servidor
   if (!m._n) return netMsg(m);
   NET.rel = true; if (m._n > NET.inN) NET.buf.set(m._n, m);
-  while (NET.buf.has(NET.inN + 1)) { const q = NET.buf.get(++NET.inN); NET.buf.delete(NET.inN); try { netMsg(q); } catch (e) { logErr(e); console.error(e); } }
+  const n0 = NET.inN; while (NET.buf.has(NET.inN + 1)) { const q = NET.buf.get(++NET.inN); NET.buf.delete(NET.inN); try { netMsg(q); } catch (e) { logErr(e); console.error(e); } }
+  if (NET.inN !== n0) guardaVuelta();
 }
 async function netRelay(last) {   // una vuelta por el servidor: dejo lo mío pendiente y recojo lo suyo
   if (!PROG.account || !NET.code || (NET.busy && !last)) return; NET.busy = true; const code = NET.code, side = NET.host ? 'h' : 'g', peer = NET.peer;
   try {
     const body = { code, side, msgs: NET.out.slice(0, 40), ack: NET.inN };
     if (last) { fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'rel', name: PROG.account.name, token: PROG.account.token, ...body }) }).catch(() => { }); return; }
-    const j = await api('rel', body); if (NET.code !== code || NET.peer !== peer || !NET.rel) return;
-    if (j.age != null && j.age < 6000) NET.seenR = performance.now();
+    const j = await Promise.race([api('rel', body), new Promise((_, no) => setTimeout(() => no(new Error('tarda')), 6000))]);   // al cambiar de wifi a datos una petición puede quedarse colgada: no se espera más de 6 s
+    if (NET.code !== code || NET.peer !== peer || !NET.rel) return; { const n = performance.now(); if (!NET.okL || n - NET.okL > 8000) NET.okT = n; NET.okL = n; }   // okT: desde cuándo tengo yo conexión con el servidor
+    if (j.age != null) { const n = performance.now(); if (j.age < 6000) NET.seenR = n; NET.oidT = Math.max(NET.oidT, n - j.age); }
     NET.out = NET.out.filter(q => q._n > (+j.ack || 0)); for (const m of j.msgs || []) netIn(m);
   } catch (e) { } finally { NET.busy = false; }
 }
 function netReconnect() {   // el invitado vuelve a llamar a la sala del anfitrión
   const p = NET.peer; if (!p || p.destroyed || NET.host) return;
-  try { if (p.disconnected) return p.reconnect(); const c = p.connect('grevos-' + NET.code.toLowerCase(), { reliable: true, metadata: { re: 1 } }); c.on('open', () => { if (NET.peer === p && NET.rel) { const old = NET.conn; netWire(c); NET.seen = performance.now(); if (old && old !== c) try { old.close(); } catch (e) { } } }); } catch (e) { }
+  try { if (p.disconnected) return p.reconnect(); const c = p.connect('grevos-' + NET.code.toLowerCase(), { reliable: true, metadata: { re: 1 } }); c.on('open', () => { if (NET.peer === p && NET.rel) { const old = NET.conn; netWire(c); NET.seen = NET.oidT = performance.now(); if (old && old !== c) try { old.close(); } catch (e) { } } }); } catch (e) { }
 }
 setInterval(() => {
   if (!NET.rel || !(NET.on || NET.relay)) return; const now = performance.now();
-  if (NET.tick && now - NET.tick > 5000) { NET.seen = NET.seenR = now; }   // vuelvo de segundo plano: el reloj se había parado, no es que el rival se haya ido
+  if (NET.tick && now - NET.tick > 5000) { NET.seen = NET.seenR = NET.okT = NET.oidT = now; }   // vuelvo de segundo plano: el reloj se había parado, no es que el rival se haya ido
   NET.tick = now; const dir = netDirect();
-  if (NET.conn && NET.conn.open && now - NET.ping > 2000) { NET.ping = now; netRaw({ t: '_a', a: NET.inN }); }
+  if (NET.conn && NET.conn.open && now - NET.ping > 2000) { NET.ping = now; netRaw({ t: '_a', a: NET.inN, s: dir ? 0 : 1 }); }
   if (NET.out.length && now - NET.tx > 1500) { NET.tx = now; NET.out.forEach(netRaw); }
+  if (dir && now - NET.sordo < 6000 && now - NET.poll > 1500) { NET.poll = now; netRelay(); }
   if (!dir) {
     if (now - NET.poll > 1500) { NET.poll = now; netRelay(); }
     if (!NET.host && now - NET.re > 6000) { NET.re = now; netReconnect(); }
-    if (NET.on && !NET.ending && !NET.oppAway && !document.hidden && now - Math.max(NET.seen, NET.seenR) > NET_LOST) friendlyLost('Se ha perdido la conexión con tu amigo');
+    // a los 30 s sin noticias del rival gana quien SÍ tiene conexión (ver «VOLVER A LA PARTIDA»)
   }
   if (NET.on && !NET.host && sim.waitHost && G.state === 'fight' && now - NET.rrq > 4000) { NET.rrq = now; netSend({ t: 'rrq', round: G.round }); }   // ya he acabado mi ronda y no llega el resultado: lo pido
 }, 500);
@@ -3360,15 +3365,15 @@ let CINV = null;   // código de la sala anunciada en el chat
 function clubInvSet(on) { if (!CINV || !PROG.account) return; const inv = CINV; if (on === -1) CINV = null; try { fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'clubInv', name: PROG.account.name, token: PROG.account.token, inv, on }) }).catch(() => { }); } catch (e) { } }
 document.addEventListener('visibilitychange', () => clubInvSet(document.hidden ? 0 : 1));
 addEventListener('pagehide', () => clubInvSet(0));
-function netClose(notify) { NET.hostRes = null; clubInvSet(-1);
-  if (notify) { netSend({ t: 'bye' }); if (NET.rel && !netDirect()) netRelay(true); }
+function netClose(notify) { NET.hostRes = null; clubInvSet(-1); if (NET.on) olvidaVuelta();
+  if (notify) netSend({ t: 'bye' }); if (NET.rel && NET.out.length) netRelay(true);   // lo que el otro aún no ha recibido (el resultado final, sobre todo) se queda en el servidor
   for (const c of NET.specs || []) { try { c.send({ t: 'specEnd' }); c.close(); } catch (e) { } }
   const c = NET.conn, p = NET.peer; Object.assign(NET, { on: false, ending: false, conn: null, peer: null, my: null, opp: null, specs: [], online: false }, NET0());
   setTimeout(() => { try { c && c.close(); } catch (e) { } try { p && p.destroy(); } catch (e) { } }, 300);
 }
 function netWire(conn) {
   NET.conn = conn; const mio = () => NET.conn === conn;
-  conn.on('data', m => { if (!mio()) return; NET.seen = performance.now(); netIn(m); });
+  conn.on('data', m => { if (!mio()) return; NET.seen = NET.oidT = performance.now(); netIn(m); });
   const cae = msg => { if (!mio()) return; if (NET.rel) { NET.seen = -1e9; NET.poll = 0; NET.re = performance.now() - 5000; return; } if (NET.on && !NET.ending) friendlyLost(msg); };   // con envío seguro no se acaba la partida: sigue por el servidor y se reconecta
   conn.on('close', () => cae('Se ha perdido la conexión con tu amigo'));
   conn.on('error', () => cae('Error de conexión'));
@@ -3382,31 +3387,37 @@ function netMsg(m) {
   else if (m.t === 'cancel') { if (NET.opp && NET.opp.round === m.round && !(NET.my && NET.my.round === m.round) && G.state === 'plan') { NET.opp = null; hint('Tu rival ha cancelado, espera a que vuelva a dar a Luchar'); netSend({ t: 'cancelok' }); } else if (!NET.my && !NET.opp && G.state === 'plan') netSend({ t: 'cancelok' }); else netSend({ t: 'cancelno' }); }
   else if (m.t === 'cancelok') { if (NET.cancelling && G.state === 'waiting') pvpUncancel(); NET.cancelling = false; }
   else if (m.t === 'cancelno') NET.cancelling = false;
-  else if (m.t === 'away') NET.oppAway = m.v ? Date.now() : 0;
+  else if (m.t === 'away') { NET.oppAway = m.v ? Date.now() : 0; NET.carga = 0; }
+  else if (m.t === 'cargando') { NET.oppAway = NET.oppAway || Date.now(); NET.carga = 1; }   // el rival ya está abriendo el juego otra vez
+  else if (m.t === 'vuelvo') { NET.oppAway = NET.carga = 0; NET.seenR = NET.oidT = performance.now(); netSend({ t: 'donde', r: G.round, st: G.state, s: sim ? sim.t : 0, p: G.planT }); }
+  else if (m.t === 'donde') netDonde(m);
   else if (m.t === 'quit') { NET.oppQuit = true; rkWinByQuit(); }
   else if (m.t === 'emo') { if (isEmo(m.e)) showEmoji('e', m.e); }
   else if (m.t === 'rr') {
-    const r = { round: +m.round, w: m.w === 'e' ? 'e' : 'p', t: +m.at || 0, sc: Array.isArray(m.sc) ? [+m.sc[0] || 0, +m.sc[1] || 0] : null };
+    const r = NET.lastRes = { round: +m.round, w: m.w === 'e' ? 'e' : 'p', t: +m.at || 0, sc: Array.isArray(m.sc) ? [+m.sc[0] || 0, +m.sc[1] || 0] : null };
     if (r.round < G.round || (r.round === G.round && G.state !== 'fight' && G.state !== 'prefight')) {   // llega tarde (esta ronda ya la cerré yo): solo corrige el marcador con el del anfitrión
       if (r.sc && G.state !== 'end') { G.score.p = r.sc[1]; G.score.e = r.sc[0]; renderHud(); if (G.state === 'plan' || G.state === 'waiting') { const top = G.score.p >= WIN_ROUNDS ? 'p' : G.score.e >= WIN_ROUNDS ? 'e' : null; if (top) endMatch(top); } }
     } else NET.hostRes = r;
   }
+  else if (m.t === 'fin' && m.q) { if (G.screen === 'battle' && G.state !== 'end' && NET.on) { timers.forEach(clearTimeout); timers = []; closeInfo(); G.score.p = Math.min(G.score.p, WIN_ROUNDS - 1); endMatch('e'); $('#endTitle').textContent = 'Has estado fuera demasiado tiempo'; } }   // el rival ganó porque me fui: los dos lo vemos igual
+  else if (m.t === 'corte') { if (NET.on && !NET.ending) friendlyLost('Se ha perdido la conexión con tu amigo', true); }   // el otro ya dio la partida por cortada: nadie gana, para los dos
   else if (m.t === 'fin') NET.ending = true;   // el amigo ya terminó: su desconexión no es abandono
   else if (m.t === 'bye') { if (!NET.ending) friendlyLost('Tu amigo ha salido de la partida'); }
 }
 function friendlyStart(arena, rule) {
-  NET.relay = false; NET.seen = Math.max(NET.seen, performance.now() - 8000); NET.seenR = performance.now();
+  NET.relay = false; NET.seen = Math.max(NET.seen, performance.now() - 8000); NET.seenR = NET.oidT = performance.now(); NET.oppAway = 0; NET.lastRR = NET.lastRes = NET.duelo = NET.meta = NET.pend = null; olvidaVuelta();
   clubInvSet(-1); NET.on = true; NET.arena = NET.oppEst && NET.miEst ? mixEst(NET.oppEst, NET.miEst) : arena; closeModes(); G.mode = MM.on ? 'online' : 'amistoso'; NET.online = MM.on; G.rule = MM.on || !RULES[rule] ? '' : rule; G.tut = null; G.tor = 0; G.boss = false; G.draft = 0;
   if (MM.on) { onlineFound(); rkStart(); }
   show('battle'); newMatch();
 }
-function friendlyLost(msg) {
+function friendlyLost(msg, avisado) {
   const inMatch = G.screen === 'battle' && G.state !== 'end';
+  if (inMatch && !avisado && NET.pend) { const w = NET.pend; NET.pend = null; return endMatch(w); }   // la partida ya había acabado y el resultado está en el servidor: vale
+  if (inMatch && !avisado && !(rkLive() && (NET.oppQuit || NET.oppAway))) netSend({ t: 'corte' });
   if (rkLive() && !inMatch) rkEnd();
   if (rkLive() && inMatch) {   // ¿quién se ha ido?
-    if (NET.oppQuit || NET.oppAway) return rkWinByQuit();
-    const mine = document.hidden || PROG.rk.away > 20000; rkEnd(); netClose(false); stopMatch(); show('home');
-    if (mine) return rkPenalty();
+    if (!avisado && (NET.oppQuit || NET.oppAway)) return rkWinByQuit();
+    rkEnd(); netClose(false); stopMatch(); show('home');
     return lobbyWarn('Fallo de conexión<small>Nadie gana ni pierde copas</small>');
   }
   netClose(false);
@@ -3424,7 +3435,7 @@ async function friendlyCreate() {   // crea la sala y devuelve su código (o nul
       Object.assign(NET, { host: true, code, peer });
       const tm = setTimeout(() => { if (!open) { try { peer.destroy(); } catch (e) { } res('timeout'); } }, 12000);
       peer.on('open', () => { open = true; clearTimeout(tm); res('ok'); });
-      peer.on('connection', conn => { if (conn.metadata && conn.metadata.spec) return specAdd(conn); if (conn.metadata && conn.metadata.re) { if (NET.on && NET.rel) conn.on('open', () => { if (NET.peer !== peer) return; netWire(conn); NET.seen = performance.now(); }); return; } if (NET.on || (NET.conn && NET.conn.open)) { conn.close(); return; } netWire(conn); });   // un intento anterior que no llegó a abrirse no bloquea la sala
+      peer.on('connection', conn => { if (conn.metadata && conn.metadata.spec) return specAdd(conn); if (conn.metadata && conn.metadata.re) { if (NET.on && NET.rel) conn.on('open', () => { if (NET.peer !== peer) return; netWire(conn); NET.seen = NET.oidT = performance.now(); }); return; } if (NET.on || (NET.conn && NET.conn.open)) { conn.close(); return; } netWire(conn); });   // un intento anterior que no llegó a abrirse no bloquea la sala
       peer.on('disconnected', () => { if (NET.peer === peer && !peer.destroyed) try { peer.reconnect(); } catch (e) { } });   // si se cae el servidor de salas, la sala sigue viva
       peer.on('error', e => { if (!open) { clearTimeout(tm); try { peer.destroy(); } catch (x) { } res(e.type === 'unavailable-id' ? 'dup' : (e.type || e.message || 'error')); } else if (NET.peer === peer && e.type !== 'peer-unavailable') modesMsg('Se ha perdido la sala (' + (e.type || e.message) + ')', true); });
     });
@@ -3467,7 +3478,7 @@ function pvpReady() {
 }
 function pvpTry() {
   if (!NET.my || !NET.opp || NET.my.round !== NET.opp.round) return;
-  const opp = NET.opp.list; NET.my = NET.opp = null;
+  const opp = NET.opp.list; NET.duelo = { round: NET.my.round, my: NET.my, opp: NET.opp }; NET.my = NET.opp = null;
   G.lastE = opp.map(o => ({ type: o.t, level: o.l, hc: COLS - 1 - o.c, hr: ROWS - 1 - o.r }));   // botón 👁: colocación del rival en esta ronda (vista desde tu lado)
   if (NET.host) for (const o of opp) createUnit(o.t, 'e', COLS - 1 - o.c, ROWS - 1 - o.r, o.l, { tex: o.tex || null, cardLv: o.lv, opp: true, um: o.um, uc: o.uc, mk: o.mk, sm: o.sm });
   else {
@@ -3717,30 +3728,126 @@ function seasonCheck() {   // cambio de mes: premio de la liga y se bajan los tr
   }
   saveProg();
 }
-/* Protección de copas en clasificatoria: quien CIERRA la app (o la deja en segundo plano) pierde; si se corta por un fallo del juego o de la conexión, nadie pierde */
-const AWAY_MAX = 60000;
+/* Protección de copas en clasificatoria: quien se va (cierra, la deja en segundo plano o se queda sin red) tiene 30 s para volver a la partida; si no, pierde (ver «VOLVER A LA PARTIDA») */
 function rkStart() { PROG.rk = { t: Date.now(), hidden: 0, quit: 0, err: 0, away: 0 }; saveProg(); NET.oppAway = 0; NET.oppQuit = false; }
 function rkEnd() { if (PROG.rk) { delete PROG.rk; saveProg(); } NET.oppAway = 0; NET.oppQuit = false; }
 const rkLive = () => NET.on && NET.online && !NET.ending && !!PROG.rk;
-document.addEventListener('visibilitychange', () => {
-  if (!rkLive()) return;
-  if (document.hidden) PROG.rk.hidden = Date.now(); else { PROG.rk.away = Math.max(PROG.rk.away, Date.now() - PROG.rk.hidden); PROG.rk.hidden = 0; }
-  saveProg(); netSend({ t: 'away', v: document.hidden ? 1 : 0 });
-});
-addEventListener('pagehide', () => { if (rkLive()) { PROG.rk.quit = 1; saveProg(); netSend({ t: 'quit' }); if (NET.rel) netRelay(true); } });
-function rkPenalty() {
+function rkPenalty(por = '') {
   seasonCheck(); PROG.trophies = Math.max(0, (PROG.trophies || 0) + TROPHY.loss); PROG.games = (PROG.games || 0) + 1; saveProg(); renderLeagueBtn(); syncProfile();
-  setTimeout(() => lobbyWarn(`Abandonaste una clasificatoria<small>${TROPHY.loss} copas (${PROG.trophies})</small>`), 1200);
+  setTimeout(() => lobbyWarn(`${por ? 'Has perdido la partida' : 'Abandonaste una clasificatoria'}<small>${por ? por + '<br>' : ''}${TROPHY.loss} copas (${PROG.trophies})</small>`), 1200);
 }
 function rkOnBoot() {   // la última clasificatoria no llegó a terminar
   const k = PROG.rk; if (!k) return; delete PROG.rk; saveProg();
   if (!k.err && (k.quit || k.hidden)) rkPenalty(); else setTimeout(() => lobbyWarn('La partida se cortó por un fallo<small>No pierdes copas</small>'), 1200);
 }
-function rkWinByQuit() {
-  if (!rkLive()) return; const inMatch = G.screen === 'battle' && G.state !== 'end'; if (!inMatch) return;
-  timers.forEach(clearTimeout); timers = []; closeInfo(); endMatch('p'); $('#endTitle').textContent = '¡Tu rival ha abandonado!';
+/* ---------- VOLVER A LA PARTIDA: si se cierra el juego o se va la red en una partida online, hay 30 s para volver. El que vuelve aparece en el mismo punto que el rival.
+   Cada medio segundo (y con cada mensaje) se guarda en el móvil: la foto de la colocación (planFoto), los mensajes pendientes y el duelo de esta ronda. Al abrir, se rehace la ronda con la misma semilla
+   y se adelanta hasta el segundo en el que va el rival («vuelvo» → «donde»). A los 30 s sin volver, gana el que sigue ahí y el otro pierde. ---------- */
+const VUELVE = 30000, VK = 'grevos_vuelta', CARGA_MAX = 25000;   // CARGA_MAX: margen extra mientras el juego del rival ya se está abriendo
+let planFoto = null;
+const leeVuelta = () => { try { const v = JSON.parse(localStorage.getItem(VK)); return v && v.net && PROG.account && v.acc === PROG.account.name ? v : null; } catch (e) { return null; } };
+const olvidaVuelta = () => { planFoto = null; try { localStorage.removeItem(VK); } catch (e) { } };
+const NET_FOTO = ['code', 'host', 'seq', 'out', 'inN', 'my', 'opp', 'duelo', 'hostRes', 'lastRes', 'lastRR', 'finN', 'pend', 'online', 'arena', 'oppName', 'oppAva', 'oppFrame', 'oppCups', 'oppMastery', 'oppClan', 'oppShield', 'oppDeck', 'oppEst', 'miEst'];
+function guardaVuelta() {
+  if (!NET.on || !NET.rel || NET.ending || NET.volviendo || G.screen !== 'battle' || G.state === 'end' || !PROG.account) return;
+  if (G.state === 'plan' || G.state === 'waiting') planFoto = { g: JSON.stringify({ round: G.round, score: G.score, elixir: G.elixir, shop: G.shop, freeRoll: G.freeRoll, planT: G.planT, planMax: G.planMax, lastLoser: G.lastLoser, lastE: G.lastE, seenP: G.seenP, used: [...(G.used || [])], st: G.st, rec: G.rec }), u: team('p').filter(u => !u.summon && !u.opp).map(u => ({ t: u.type, l: u.level, c: u.hc, r: u.hr, cl: u.cardLv, tex: u.tex || null, um: u.um || 0, uc: u.uc || 0, mk: u.mKills || 0, sm: u.samples || 0 })) };
+  const net = {}; for (const k of NET_FOTO) net[k] = NET[k];
+  try { localStorage.setItem(VK, JSON.stringify({ ts: Date.now(), acc: PROG.account.name, st: G.state, sim: G.state === 'fight' ? sim.t : 0, rule: G.rule || '', mode: G.mode, foto: G.round ? planFoto : null, net })); } catch (e) { }
 }
-setInterval(() => { if (rkLive() && NET.oppAway && !document.hidden && Date.now() - NET.oppAway > AWAY_MAX) rkWinByQuit(); }, 3000);
+setInterval(guardaVuelta, 500);
+const quienSoy = () => ({ code: VIEJA.net.code, side: VIEJA.net.host ? 'h' : 'g', msgs: VIEJA.net.out.slice(0, 40), ack: VIEJA.net.inN });
+let VIEJA = null;
+setTimeout(async () => {   // nada más abrir el juego: ¿había una partida a medias?
+  const V = leeVuelta(); if (!V) return; VIEJA = V; V.fuera = Date.now() - V.ts; if (V.fuera > 36e5) return;
+  await new Promise(r => setTimeout(r, 1300)); const o = leeVuelta(); if (!o || o.ts !== V.ts) { V.otra = true; return; }   // la partida sigue viva en otra pestaña
+  if (V.fuera <= VUELVE) { V.net.out.push({ t: 'cargando', _n: ++V.net.seq }); try { localStorage.setItem(VK, JSON.stringify({ ...V, fuera: undefined })); } catch (e) { } }
+  while (VIEJA === V && !V.fin) { try { const j = await api('rel', quienSoy()); V.j = j; V.net.out = V.net.out.filter(q => q._n > (+j.ack || 0)); } catch (e) { } await new Promise(r => setTimeout(r, 1500)); }   // aviso al rival de que ya estoy volviendo
+}, 0);
+async function volverAPartida() {   // true = ya estás dentro de la partida
+  const V = VIEJA; if (!V) return false;
+  for (let i = 0; i < 40 && !V.j && !V.otra; i++) await new Promise(r => setTimeout(r, 100));
+  V.fin = true; VIEJA = null; if (V.otra) { window.__rkb = 1; return false; }
+  const ms = (V.j && V.j.msgs) || [], fuera = ms.some(m => m.t === 'fin' && m.q), acabada = V.net.pend || ms.some(m => m.t === 'rr' && Array.isArray(m.sc) && Math.max(...m.sc) >= WIN_ROUNDS);
+  if (fuera || (!acabada && V.fuera > VUELVE)) {   // demasiado tarde: derrota
+    olvidaVuelta(); if (!fuera && V.fuera < 36e5) { VIEJA = V; const b = quienSoy(); VIEJA = null; b.msgs.push({ t: 'quit', _n: V.net.seq + 1 }); api('rel', b).catch(() => { }); }
+    if (V.net.online && PROG.rk) { delete PROG.rk; saveProg(); rkPenalty('Has estado fuera más de 30 segundos'); } else if (!V.net.online) setTimeout(() => lobbyWarn('Has perdido el amistoso<small>Has estado fuera más de 30 segundos</small>'), 1200);
+    return false;
+  }
+  try { retoma(V); return true; } catch (e) { logErr(e); console.error(e); NET.volviendo = false; olvidaVuelta(); netClose(false); stopMatch(); $('#versus') && $('#versus').remove(); return false; }
+}
+function retoma(V) {
+  const n = performance.now(); netClose(false); Object.assign(NET, NET0(), V.net, { on: true, rel: true, ending: false, conn: null, peer: null, specs: [], seen: -1e9, seenR: n, oidT: n, okT: n, okL: V.j ? n : 0, volviendo: V, oppAway: 0, oppQuit: false, carga: 0 });
+  if (NET.online) { PROG.rk = { t: Date.now(), hidden: 0, quit: 0, err: 0, away: 0 }; saveProg(); }
+  Object.assign(G, { mode: V.mode, rule: V.rule, tut: null, tor: 0, boss: false, draft: 0, story: null });
+  show('battle'); newMatch(); NET.volviendo = false; guardaVuelta(); pideDonde(); retomaSala();
+}
+function retomaRonda() {   // lo llama newMatch en vez de la pantalla VS
+  const V = NET.volviendo, F = V.foto, fuera = (Date.now() - V.ts) / 1000; if (!F) return startRound();
+  const g = JSON.parse(F.g); planFoto = F; Object.assign(G, g, { used: new Set(g.used), speed: 1, state: 'plan' });
+  for (const u of F.u) createUnit(u.t, 'p', u.c, u.r, u.l, { cardLv: u.cl, tex: u.tex, um: u.um, uc: u.uc, mk: u.mk, sm: u.sm });
+  if (G.planT != null) G.planT = Math.max(.05, G.planT - fuera);
+  renderShop(true); hint('¡Has vuelto a la partida!');
+  if (V.st === 'plan') return renderHud();
+  G.state = 'waiting'; renderHud(); const D = NET.duelo;
+  if (V.st === 'waiting' || !D || D.round !== G.round) return hint('Esperando a ' + (NET.oppName || 'tu amigo') + '…');
+  NET.my = D.my; NET.opp = D.opp; pvpTry(); timers.forEach(clearTimeout); timers = [];
+  if (!NET.host && NET.lastRes && NET.lastRes.round === G.round) NET.hostRes = NET.lastRes;
+  beginCombat(); alDia(V.st === 'result' ? 999 : V.sim + fuera - (V.st === 'prefight' ? 2.5 : 1.5));
+}
+function alDia(t) {   // adelanta el combate, sin pintarlo, hasta el segundo t
+  if (G.state !== 'fight') return; let n = 0; G.ff = true;
+  try { while (G.state === 'fight' && sim.t < t && !sim.waitHost && n++ < 9000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } } finally { G.ff = false; }
+  parts = []; fxs = []; shake = 0; G.acc = 0; $('#scene').style.transform = ''; if (G.state === 'fight' && sim.frenzy) { G.speed = FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
+}
+const pideDonde = () => { NET.vT = performance.now(); netSend({ t: 'vuelvo' }); };
+function netDonde(m) {   // por dónde va el rival: me pongo exactamente ahí
+  const r = +m.r || 0, viaje = Math.min(4, (performance.now() - (NET.vT || performance.now())) / 2000); if (m.p != null) m.p = Math.max(0, m.p - viaje); if (G.state === 'end' || G.screen !== 'battle') return;
+  if (r > G.round) { NET.meta = { r, p: m.p, st: m.st, t: performance.now() }; return alDia(999); }
+  if (r < G.round) return;
+  if (m.st === 'fight' && G.state === 'prefight') { timers.forEach(clearTimeout); timers = []; beginCombat(); }
+  if (m.st === 'fight') return alDia((+m.s || 0) + viaje);
+  if (m.st === 'result') return alDia(999);
+  if (m.p != null && (G.state === 'plan' || G.state === 'waiting') && G.planT != null) G.planT = Math.max(.05, Math.min(G.planT, +m.p));
+}
+async function retomaSala() {   // vuelve a abrir la conexión directa (mientras tanto, todo va por el servidor)
+  const code = NET.code; let Peer; try { Peer = await loadPeer(); } catch (e) { return; }
+  const abre = () => {
+    if (!NET.on || NET.ending || NET.code !== code) return; const id = 'grevos-' + code.toLowerCase(), peer = NET.host ? new Peer(id, peerOpts()) : new Peer(undefined, peerOpts()); NET.peer = peer; let ok = false;
+    peer.on('open', () => { ok = true; if (NET.peer === peer && !NET.host) { NET.re = performance.now(); netReconnect(); } });
+    peer.on('connection', c => { if (c.metadata && c.metadata.spec) return specAdd(c); c.on('open', () => { if (NET.peer !== peer || !NET.on) return; netWire(c); NET.seen = NET.oidT = performance.now(); }); });
+    peer.on('disconnected', () => { if (NET.peer === peer && !peer.destroyed && ok) try { peer.reconnect(); } catch (e) { } });
+    peer.on('error', () => { if (ok || NET.peer !== peer) return; try { peer.destroy(); } catch (e) { } setTimeout(abre, 5000); });   // la sala vieja aún figura ocupada: se reintenta
+  }; abre();
+}
+// cuánto lleva fuera el rival (o yo) y qué pasa a los 30 s
+const oido = () => { const n = performance.now(), callado = n - NET.oidT; return Math.max(callado > 6500 ? callado : 0, NET.oppAway ? Date.now() - NET.oppAway : 0); };
+setInterval(() => {
+  const el = $('#ausente'), vivo = NET.on && NET.rel && !NET.ending && !NET.volviendo && G.screen === 'battle' && G.state !== 'end'; let txt = '';
+  if (vivo && !document.hidden) {
+    const n = performance.now();
+    if (!netOk()) { const s = n - Math.max(NET.oidT, NET.okL, NET.okT); if (s > 8500) txt = s < VUELVE ? `Sin conexión · tienes ${Math.ceil((VUELVE - s) / 1000)} s para volver` : 'Sin conexión…'; if (s > 180000) fueraYo(); }
+    else { const f = oido(), tope = VUELVE + (NET.carga ? CARGA_MAX : 0);
+      if (f > 1500) txt = NET.carga ? 'Tu rival está volviendo…' : `Tu rival se ha ido · tiene ${Math.max(0, Math.ceil((VUELVE - f) / 1000))} s para volver`;
+      if (f > tope && (netDirect() || n - NET.okT > 4000)) { if (NET.pend) { const w = NET.pend; NET.pend = null; endMatch(w); } else ganaPorAbandono(); txt = ''; } }
+  }
+  if (el.dataset.t !== txt) { el.dataset.t = txt; el.textContent = txt; el.classList.toggle('hide', !txt); }
+}, 250);
+function ganaPorAbandono() {
+  if (!NET.on || NET.ending || G.screen !== 'battle' || G.state === 'end') return;
+  timers.forEach(clearTimeout); timers = []; closeInfo(); $('#versus') && $('#versus').remove(); netSend({ t: 'fin', q: 1 }); endMatch('p'); $('#endTitle').textContent = '¡Tu rival ha abandonado!';
+}
+function fueraYo() {
+  if (!NET.on || G.screen !== 'battle' || G.state === 'end') return;
+  timers.forEach(clearTimeout); timers = []; closeInfo(); $('#versus') && $('#versus').remove(); G.score.p = Math.min(G.score.p, WIN_ROUNDS - 1); endMatch('e'); $('#endTitle').textContent = 'Has estado fuera demasiado tiempo';
+}
+const rkWinByQuit = ganaPorAbandono;
+let ocultoT = 0;
+document.addEventListener('visibilitychange', () => {
+  if (!NET.on || NET.ending || NET.volviendo) return; if (document.hidden) ocultoT = Date.now();
+  if (rkLive()) { if (document.hidden) PROG.rk.hidden = Date.now(); else { PROG.rk.away = Math.max(PROG.rk.away, Date.now() - PROG.rk.hidden); PROG.rk.hidden = 0; } saveProg(); }
+  netSend({ t: 'away', v: document.hidden ? 1 : 0 }); if (!document.hidden && Date.now() - ocultoT > 1500) pideDonde();
+});
+addEventListener('pagehide', () => { if (!NET.on || NET.ending || NET.volviendo) return; if (rkLive()) { PROG.rk.quit = 1; saveProg(); } netSend({ t: 'away', v: 2 }); guardaVuelta(); if (NET.rel) netRelay(true); });
 for (const ev of ['error', 'unhandledrejection']) addEventListener(ev, e => { logErr(e.reason || e.error || e.message); if (PROG.rk) { PROG.rk.err = 1; saveProg(); } });
 function ladderResult(won) {   // trofeos: SOLO en el modo Clasificatoria (partidas en directo contra jugadores). Los bots no dan trofeos
   if (!(NET.on && NET.online)) return '';
@@ -4717,7 +4824,7 @@ function showModeInfo(m) {   // solo el amistoso
 }
 function closeModes() { $('#modes').classList.add('hide'); }
 // en la clasificatoria los avisos van en su propia ventana: no se abre la de amistoso
-function modesMsg(t, err) { const r = $('#mdRoom'); if (!r || MM.on) return; r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
+function modesMsg(t, err) { const r = $('#mdRoom'); if (!r || MM.on || NET.on) return;   /* en plena partida, los avisos de la sala no abren la pantalla de modos */ r.innerHTML = t ? `<p class="${err ? 'warn' : ''}">${t}</p>` : ''; if (err) { $('#modes').classList.remove('hide'); $('#mdFriend').classList.remove('hide'); } }
 function setMode(m) {
   G.mode = m; try { localStorage.setItem('grevos_modo', m); } catch (e) { }
   $('#goModes').innerHTML = `<span>${m === 'jefe' ? `<img class="mdjefe" src="assets/emo/${bossType()}.webp?v=${IMGV[bossType()] || 2}" alt="">` : m === 'online' ? '<img class="cupi" src="assets/copa.webp" alt="">' : `<img src="assets/ui/m_${['amistoso', 'torneo', 'draft'].includes(m) ? m : 'entreno'}.webp" alt="">`}</span>`;
@@ -8749,7 +8856,8 @@ function combatStep(dt) {
   const pA = units.some(u => u.team === 'p' && u.alive), eA = units.some(u => u.team === 'e' && u.alive);
   // invitado: espera SIEMPRE el resultado del anfitrión mientras la conexión siga abierta (antes, a los 12 s decidía él solo; si el móvil del
   // anfitrión iba más lento o estaba en segundo plano, la ronda podía salir distinta y el marcador quedaba 2-2 en uno y 3-1 en el otro)
-  if (NET.on && !NET.host && (!pA || !eA || sim.t > ROUND_CAP) && (sim.t < ROUND_CAP + 12 || (NET.conn && NET.conn.open))) {
+  if (NET.on && !NET.host && (!pA || !eA || sim.t > ROUND_CAP) && (NET.rel || sim.t < ROUND_CAP + 12 || (NET.conn && NET.conn.open))) {   // (con envío seguro el resultado llega SIEMPRE, aunque se corte la red: nunca se lo inventa)
+   
     if (!sim.waitHost) { sim.waitHost = 1; hint('Esperando el resultado de ' + (NET.oppName || 'tu rival') + '…'); }
     return;
   }
@@ -8768,14 +8876,15 @@ function endRound(cw) {
   if (NET.on && !NET.host && !(NET.hostRes && NET.hostRes.round === G.round) && !G._rrSkip) {
     if (G._rrWait) return;   // invitado: espera (hasta 3 s) el resultado del anfitrión antes de cerrar la ronda, para no inventarse un marcador distinto
     G._rrWait = true; const t0 = performance.now(), rd = G.round;
-    const tick = () => { if (!NET.on || G.round !== rd || G.state === 'end') { G._rrWait = false; return; } if ((NET.hostRes && NET.hostRes.round === rd) || performance.now() - t0 > 3000) { G._rrWait = false; G._rrSkip = true; endRound(cw); } else setTimeout(tick, 50); };
+    const tick = () => { if (!NET.on || G.round !== rd || G.state === 'end') { G._rrWait = false; return; } if ((NET.hostRes && NET.hostRes.round === rd) || (!NET.rel && performance.now() - t0 > 3000)) { G._rrWait = false; G._rrSkip = true; endRound(cw); } else setTimeout(tick, 50); };
     return tick();
   }
   G._rrSkip = false;
+  const hechaRR = NET.on && NET.host && NET.lastRR && NET.lastRR.round === G.round; if (hechaRR) cw = NET.lastRR.w;   // vuelvo a una ronda que ya había dado por cerrada: vale aquel resultado
   const w = NET.on && !NET.host ? (cw === 'p' ? 'e' : 'p') : cw;   // cw = ganador en la simulación; w = desde mi lado
   // online: solo vale el resultado del anfitrión de ESTA ronda (uno atrasado cambiaba el marcador: 2-0 → 3-0)
-  const hres = NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round ? NET.hostRes : null; if (NET.on) { if (NET.host) netSend(NET.lastRR = { t: 'rr', round: G.round, w: cw, at: sim.t, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] });   // «at»: el momento (OJO: nunca «t», que es el tipo de mensaje)
-    else NET.hostRes = null; }
+  const hres = NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round ? NET.hostRes : null; if (NET.on) { if (NET.host && !hechaRR) netSend(NET.lastRR = { t: 'rr', round: G.round, w: cw, at: sim.t, sc: [G.score.p + (cw === 'p' ? 1 : 0), G.score.e + (cw === 'e' ? 1 : 0)] });   // «at»: el momento (OJO: nunca «t», que es el tipo de mensaje)
+    else NET.hostRes = null; if (NET.host && !hechaRR) NET.finN = NET.seq; }
   if (hres) for (const v of units) if (v.alive && v.team !== cw) { v.alive = false; v.hp = 0; v.dying = .0001; v.stun = 0; if (occ.get(v.occKey) === v) occ.delete(v.occKey); burstAt(v.gx, v.gy, .5, '#ffffff', 10, { spd: 2, up: 2 }); }   // online: el invitado adopta el resultado del anfitrión, así que los del bando perdedor que aún le quedaban en pie caen (si no, se veía «ronda ganada» con el rival todavía con vida)
   if (w === 'p' && units.filter(u => u.team === myTm() && !u.summon).every(u => u.alive)) missionEvent('flaw', 1);
   if (w === 'p') for (const u of units) if (u.type === 'syle' && u.enroc) dia(u, 'syle');
@@ -8788,9 +8897,14 @@ function endRound(cw) {
   for (const u of units) { u.move = null; if (u.alive && u.team === cw) u.cheer = 2; }
   hint(pz ? (w === 'p' ? '¡Bien pensado!' : 'Prueba otro sitio: por cada intento fallido te haces un poco más fuerte') : w === 'p' ? '¡Bien hecho! El perdedor recibe más elíxir: ¡prepárate!' : 'Recibes 9 de elíxir para remontar');
   renderHud();
-  later(2300, () => {   // gana el que llegue a 3 según el marcador (que en online es el del anfitrión)
+  later(NET.on && NET.meta ? 200 : 2300, () => {   // gana el que llegue a 3 según el marcador (que en online es el del anfitrión)
     if (G.state === 'end') return;
-    const top = G.score.p >= (G.story && (G.story.puz ? G.story.puz.length : G.story.winRounds) || WIN_ROUNDS) ? 'p' : G.score.e >= (G.story && G.story.loseRounds || WIN_ROUNDS) ? 'e' : null; if (top) return endMatch(top);
+    const top = G.score.p >= (G.story && (G.story.puz ? G.story.puz.length : G.story.winRounds) || WIN_ROUNDS) ? 'p' : G.score.e >= (G.story && G.story.loseRounds || WIN_ROUNDS) ? 'e' : null; 
+    if (top && NET.on && NET.host && NET.rel) {   // el anfitrión no da la partida por acabada hasta que el otro tiene el resultado: así los dos ven lo mismo aunque a uno se le corte la red
+      const falta = () => NET.on && NET.out.some(q => q._n <= NET.finN), sigue = () => { if (G.state === 'end' || G.screen !== 'battle' || !NET.on) return; if (falta()) { hint('Esperando a que vuelva la conexión…'); return later(300, sigue); } NET.pend = null; endMatch(top); };
+      NET.pend = top; return sigue();
+    }
+    if (top) return endMatch(top);
     resetBoard(); startRound();
   });
 }
@@ -8813,13 +8927,18 @@ function startRound() {
   if (G.story && G.story.solo && G.round === 1) G.elixir.p = 10;   // niveles de un solo personaje: empiezas con 10 de elíxir
   if (G.boss) { G.elixir.p = bossE(); if (!team('e').length) { const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); b.hp = b.maxHp; jefeFlojo(b); mecPlace(b); } mecIntro(); }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
+  const alcanzo = NET.on && NET.meta && (NET.meta.r > G.round || (NET.meta.r === G.round && NET.meta.p != null)) ? NET.meta : null;
   Object.assign(G, { shop: PUZ() ? puzShop() : drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss || PUZ() || G.story && G.story.foes ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
+  if (alcanzo) { G.planT = alcanzo.r > G.round ? .05 : Math.max(.05, Math.min(G.planT, alcanzo.p - (performance.now() - alcanzo.t) / 1000)); }
+  if (NET.meta && NET.meta.r <= G.round) NET.meta = null;
   banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : G.story && G.story.guerra ? '¡A por la casilla!' : 'Ronda ' + G.round); sfx.round();
   if (G.boss) { hint(G.story ? `Tienes ${bossE()} de elíxir y sin límite de tiempo. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro` : `Tienes ${BOSS_ELIXIR} de elíxir, sin límite de tiempo, y una sola pelea (un intento al día). Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
   hint(G.story && G.story.foes ? `Tienes ${G.story.elixir} de elíxir, una sola ronda y sin límite de tiempo. Toca a un rival para ver qué hace` : PUZ() ? PUZ().es + puzF() ? 'Coloca a todos y reparte tus estrellas. Toca a un rival para ver qué hace' : 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }
 function endMatch(w) {
+  if (NET.on) olvidaVuelta();
+  if (!G.tut) try { const st = {}, me = myTm(); for (const x of Object.values(G.st || {})) if (x.team === me && CHARS[x.type]) { const o = st[x.type] = st[x.type] || [0, 0]; o[0] += Math.round(x.dmg); o[1] += x.kills; } localStorage.setItem('grevos_ult', JSON.stringify({ t: Date.now(), w: w === 'p', s: G.story ? null : [G.score.p, G.score.e], r: NET.on ? NET.oppName : G.aiName, st })); } catch (e) { }   // para la plaza: fiesta si ganaste, bajón si perdiste
   if (G.story) { G.state = 'end'; return storyEnd(w); }
   G.state = 'end';
   $('#endTitle').textContent = w === 'p' ? '¡VICTORIA!' : 'DERROTA'; $('#endTitle').style.color = w === 'p' ? '#ffd84a' : '#ff9a9a';
@@ -8888,6 +9007,7 @@ function newMatch() {
   setMirror(false); simRng = null;
   layout(); if (G.sandbox) return sandboxBegin();
   if (G.story) return startRound();   // modo historia: sin pantalla VS
+  if (NET.volviendo) return retomaRonda();   // vuelve a una partida a medias
   showVersus(() => { startRound(); if (!G.tut && !G.boss) { $('#banner').classList.remove('show'); letrero(); } });   // tutorial y jefe del día: como siempre
 }
 /* Pantalla VS antes de la partida: dividida en diagonal, azul (tú) y rojo (rival), con foto/marco, nombre, copas, maestría y clan. 3 s */
@@ -9053,7 +9173,6 @@ const cargaCorte = k => !CORTES.includes(k) || IMG['corte:' + k] ? Promise.resol
 let MIXC = null;   // lienzo ya mezclado: se rehace al cambiar de tamaño o de estadio
 function ponArena(k) {
   const P = [...new Set(estPartes(k))], ya = () => { IMG.arena = IMG[P[P.length - 1]] || IMG.board; MIXC = null; if (G.screen === 'battle') layout(); }; IMG.arenaKey = k; ya();
-  if (P.length > 1) cargaFundido();
   if (P.length > 1) for (const e of P) cargaCorte(e).then(() => { if (IMG.arenaKey === k) MIXC = null; });
   for (const e of P) if (!IMG[e]) cargaEstadio(e).then(() => { if (IMG.arenaKey === k && IMG[e]) ya(); });   // aún no había cargado: se pone en cuanto llegue
 }
@@ -9069,22 +9188,29 @@ function pintaMitad(c, k) {   // un estadio entero (fondo incluido) en un lienzo
   }
   if (E) { const [x, y, w, h] = EST_BOX; c.drawImage(I, OX + x * S, OY + y * S, w * S, h * S); } else c.drawImage(I, OX, OY, BOARD.w * S, BOARD.h * S);
 }
-/* LA UNIÓN de los dos estadios (solo dibujo): canal de lava entre rocas a medio derretir, por fuera del tablero (tools/blender/fundido.py). Va pintada UNA vez en el fondo (mezclaArena): en cada fotograma solo cuestan unas chispas.
-   Hubo una animación en la que los campos chocaban al entrar: quitada, los móviles no podían con ella (28-12) */
-const cargaFundido = () => IMG.fundR ? Promise.resolve() : Promise.all(['roca', 'lava'].map(n => load(`assets/estadios/fundido_${n}.webp`))).then(([r, l]) => { IMG.fundR = r; IMG.fundL = l; MIXC = null; }).catch(() => { });
+/* LA UNIÓN de los dos estadios (solo dibujo): un cordón de soldadura fino al rojo vivo, como si acabaran de fundir los dos campos, por fuera del tablero. Va pintado UNA vez en el fondo (mezclaArena): en cada fotograma solo cuestan unas chispas.
+   Hubo una animación en la que los campos chocaban al entrar: quitada, los móviles no podían con ella (28-12). Antes era un canal de lava con rocas: el usuario lo quiso fino y de metal (27-12) */
 function ladosFuego() { const p = gridToScreen(0, 4)[0], q = gridToScreen(COLS, 4)[0], izq = Math.min(p, q), der = Math.max(p, q), L = W > Hs ? (der - izq) * .4 : W; return [[Math.max(-10, izq - L), izq - 2 * S], [der + 2 * S, Math.min(W + 10, der + L)]]; }   // en pantallas anchas solo llega hasta donde hay dibujo
 function pintaFundido(c) {
-  if (!IMG.fundR) return; const y = gridToScreen(0, 4)[1], u = S;
+  const y = gridToScreen(0, 4)[1], u = S, az = i => { const v = Math.sin(i * 127.1 + 9.7) * 43758.5453; return v - Math.floor(v); };
   ladosFuego().forEach(([a, b], k) => {
-    if (b - a < 4) return; const alto = 46 * u, g = c.createLinearGradient(0, y - alto, 0, y + alto); g.addColorStop(0, 'rgba(255,70,0,0)'); g.addColorStop(.5, 'rgba(255,90,10,.36)'); g.addColorStop(1, 'rgba(255,70,0,0)');
-    c.save(); c.beginPath(); c.rect(a, y - alto, b - a, alto * 2); c.clip(); c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(a, y - alto, b - a, alto * 2);
-    const tira = (im, dx) => { const e = 260 * u / im.width, w = im.width * e, h = im.height * e; for (let x = a + ((dx % w) - w) % w; x < b; x += w - .5) c.drawImage(im, x, y - h / 2, w, h); };
-    c.globalCompositeOperation = 'source-over'; tira(IMG.fundL, 40 * u); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .2; tira(IMG.fundL, 110 * u); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; tira(IMG.fundR, k * 97 * u); c.restore();
+    if (b - a < 4) return; const banda = (h, col) => { const g = c.createLinearGradient(0, y - h, 0, y + h); g.addColorStop(0, col(0)); g.addColorStop(.5, col(1)); g.addColorStop(1, col(0)); c.fillStyle = g; c.fillRect(a, y - h, b - a, h * 2); };
+    c.save(); c.beginPath(); c.rect(a, y - 40 * u, b - a, 80 * u); c.clip();
+    banda(9 * u, q => `rgba(30,8,6,${q * .75})`);   // el suelo tostado a los lados
+    c.globalCompositeOperation = 'lighter'; banda(24 * u, q => `rgba(255,80,10,${q * .42})`); c.globalCompositeOperation = 'source-over';
+    const ond = x => y + (Math.sin(x / (23 * u) + k) * .8 + Math.sin(x / (9 * u)) * .4) * u, paso = 3.4 * u, calor = x => .62 + .38 * Math.sin(x / (61 * u) + k * 2) * Math.sin(x / (37 * u) + 1);
+    const linea = (w, col) => { c.lineWidth = w * u; c.strokeStyle = col; c.beginPath(); for (let x = a; x <= b + paso; x += paso) c[x === a ? 'moveTo' : 'lineTo'](x, ond(x)); c.stroke(); };
+    linea(9, '#4a0f08'); linea(7, '#c8300a'); linea(5, '#ff6a12');
+    for (let x = a, i = 0; x < b + paso; x += paso, i++) {   // las «escamas» del cordón, unas más calientes que otras
+      const q = Math.max(.15, Math.min(1, calor(x) + (az(i + k * 99) - .5) * .3)), r = (2.7 + az(i) * .7) * u, yy = ond(x); c.beginPath(); c.ellipse(x, yy, r * .8, r, 0, 0, 6.283); c.fillStyle = `rgb(255,${Math.round(95 + 140 * q)},${Math.round(20 + 150 * q * q)})`; c.fill();
+      c.lineWidth = .7 * u; c.strokeStyle = 'rgba(190,40,4,.6)'; c.beginPath(); c.arc(x - r * .2, yy, r, -1.15, 1.15); c.stroke();
+    }
+    linea(1.3, 'rgba(255,250,225,.85)'); c.restore();
   });
 }
 function drawChispas() {
-  if (SET.low || !IMG.fundR) return; const y = gridToScreen(0, 4)[1], t = performance.now() / 1000, u = S;
-  ladosFuego().forEach(([a, b], k) => { if (b - a < 4) return; for (let i = 0; i < 5; i++) { const f = (t * (.3 + i * .05) + i * .37) % 1, x = a + (b - a) * ((i * .618 + k * .13) % 1) + Math.sin(t * 2.4 + i) * 5 * u; ctx.globalAlpha = 1 - f; ctx.fillStyle = i % 2 ? '#ffd23a' : '#ff7a1a'; ctx.beginPath(); ctx.arc(x, y - 4 * u - f * 46 * u, (2.8 - f * 1.6) * u, 0, 6.283); ctx.fill(); } });
+  if (SET.low) return; const y = gridToScreen(0, 4)[1], t = performance.now() / 1000, u = S;
+  ladosFuego().forEach(([a, b], k) => { if (b - a < 4) return; for (let i = 0; i < 5; i++) { const f = (t * (.3 + i * .05) + i * .37) % 1, x = a + (b - a) * ((i * .618 + k * .13) % 1) + Math.sin(t * 2.4 + i) * 5 * u; ctx.globalAlpha = 1 - f; ctx.fillStyle = i % 2 ? '#ffe9a0' : '#ff9a3a'; ctx.beginPath(); ctx.arc(x, y - 3 * u - f * 34 * u, (1.9 - f * 1.1) * u, 0, 6.283); ctx.fill(); } });
   ctx.globalAlpha = 1;
 }
 // ENTRADA de la partida: sale «¡A COLOCAR!» y ahí empieza a correr el tiempo
@@ -9330,9 +9456,10 @@ for (const k of [2, 3, 4]) { load(`assets/tablero${k}.webp`).then(i => { IMG['bo
 (async () => { for (const k of [PROG.est, ...estMios()]) if (ESTADIOS[k] && estOk(k)) await cargaEstadio(k); })();   // solo los tuyos, de uno en uno; los demás se piden cuando salen
 load(BOARD.src).then(i => {
   IMG.board = i; initBattle3D(); initStage();
-  show('home'); requestAnimationFrame(loop);
-  const L = window.__load || {}; L.finish = () => { const el = $('#loading'); el.classList.add('fade'); setTimeout(() => el.classList.add('hide'), 500); nameGate(); }; L.done = true;
+  const listo = () => { requestAnimationFrame(loop); const L = window.__load || {}; L.finish = () => { const el = $('#loading'); el.classList.add('fade'); setTimeout(() => el.classList.add('hide'), 500); nameGate(); }; L.done = true;
   if (!window.__load) L.finish();
+  };
+  if (leeVuelta()) volverAPartida().catch(() => false).then(si => { if (!si) show('home'); listo(); }); else { show('home'); listo(); }
 }).catch(e => { $('#loading .ltxt').textContent = 'Error al cargar: ' + e; console.error(e); if (isGfxErr(e)) gfxFail(); });
 
 // gancho para pruebas automáticas

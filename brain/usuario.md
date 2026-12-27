@@ -25,3 +25,4 @@
 - (27-12) Nada de emojis en la interfaz salvo en los modos de juego: iconos dibujados (`ic()`). Se escribe «Intian». Dirk y Clomny son pareja: frases cariñosas. Las frases, siempre al azar y sin repetir hasta que salgan todas.
 - Su móvil no aguanta animaciones pesadas a pantalla completa: todo lo nuevo, ligero.
 - Plaza: solo salen los 6 del mazo en uso y su favorito, nadie más nunca (ni para el circo); 5 s de silencio entre todas las conversaciones.
+- Cerbi (perro) y Nimbo (dragón) nunca hablan con palabras: solo guau/gruñidos y prrr/achís; y se ven más pequeños que los demás en la plaza.

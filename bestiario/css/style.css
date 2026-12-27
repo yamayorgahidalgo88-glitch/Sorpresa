@@ -1370,7 +1370,7 @@ body.watching #panel{display:none}
 .clhead .btn{margin-top:6px;font-size:16px;padding:7px 12px}
 .pf-clan{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cupi{width:1.25em;height:1.25em;object-fit:contain;flex:none}
-#goModes .cupi{width:66px;height:66px;margin:0;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+#goModes .cupi{width:100%;height:100%;margin:0;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
 .mdtile .cupi{width:1.3em;height:1.3em}
 .ladrow .cupi{width:1.6em;height:1.6em}
 #emoBar button.face{padding:0;display:grid;place-items:center}#emoBar button.face img{width:28px;height:28px}
@@ -1684,6 +1684,7 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 @keyframes colB{0%{transform:translateY(-50%) scaleY(0)}14%,82%{transform:translateY(-50%) scaleY(1)}100%{transform:translateY(-50%) scaleY(0)}}
 @keyframes colT{0%{transform:scale(2.3)}14%{transform:scale(.92)}22%{transform:scale(1.06)}30%,82%{transform:scale(1)}100%{transform:scale(1.25)}}
 /* la plaza de noche: un velo entre el dibujo y los personajes (las farolas se encienden encima) */
+.plznieve{position:absolute;inset:0;background:50% 50%/cover no-repeat;display:none;pointer-events:none}
 .plzvelo{position:absolute;inset:0;background:#101040;opacity:0;display:none;pointer-events:none}
 /* de noche, el bocadillo da luz propia para leerse bien */
 .plznom.noche .plzt{background:#fffdf2;box-shadow:0 3px 0 rgba(28,23,64,.45),0 0 7px rgba(255,238,185,.95),0 0 26px rgba(255,214,120,.75)}.plznom.noche .plzt i{background:#fffdf2}
@@ -1712,3 +1713,6 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 #shop-page .sitem{border-color:#8a45f2;box-shadow:0 4px 0 #2a0c78,0 0 12px rgba(150,80,255,.35)}#shop-page .sitem.gift{border-color:#ffd863}
 
 canvas.rw-rays{background:none;-webkit-mask:none;mask:none}   /* los rayos del premio, en un lienzo pequeño estirado: en CSS ocupaban unos 70 MB en el móvil */
+
+#ausente{position:fixed;left:50%;top:27%;transform:translateX(-50%);z-index:9;pointer-events:none;max-width:88vw;padding:9px 16px;border-radius:14px;background:rgba(28,23,64,.9);border:2px solid #ffc93d;color:#fff;font:400 clamp(14px,4vw,18px)/1.2 'Lilita One',system-ui;text-align:center}
+#ausente.hide{display:none}
