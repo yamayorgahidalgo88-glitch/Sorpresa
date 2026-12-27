@@ -18,7 +18,7 @@
 - Laboratorio: que una colección completa no sirva para farmear monedas (ideas dadas el 2026-12-23, esperando que elija).
 - **Los celestiales:** trío completo (Egis, Serafo, Nimbo) y maestría de trío activa (25-12). Historia hecha (26-12). Falta que confirme el nombre «Que baje Dios y lo vea».
 - **Los Reyes del Casino (antes «Los juegos»):** trío, historia y maestrías HECHOS (24-12). Falta que el usuario confirme nombres: trío, maestría de trío «Todo al rojo» y diamante de Carl «Seis de seis».
-- **Juguetes rotos (trío nuevo):** Joki y Gabriel hechos (23-12). Falta el 3.º. Diamante de Gabriel: «Abrazos gratis» (confirmado). Maestría de trío elegida: «Se acabó el recreo»; se activa (TRIO_MASTERY 17) cuando estén los 3 personajes, con su foto, marco y fondo.
+- **Juguetes rotos (trío nuevo):** Joki y Gabriel hechos (23-12). 3.º = soldado de plomo FRANCOTIRADOR, tumbado sobre su peana ovalada (Drive 1v1JfXGlnyjLfRRpe-sqtTUJVsyAog7Dt, 834.705 vértices, vistas en `entregables/soldado_plomo/`). 27-12: propuestos nombre, básico, súper, pasiva y maestría; esperar a que el usuario elija. Diamante de Gabriel: «Abrazos gratis» (confirmado). Maestría de trío elegida: «Se acabó el recreo»; se activa (TRIO_MASTERY 17) cuando estén los 3 personajes, con su foto, marco y fondo.
 - **Marcos de trío ya recortados y con CSS** (`trio_celestiales`, `trio_juguetes`): al llegar el 3.º de cada trío, añadir su entrada en TRIO_MASTERY con esa `key` (Celestiales ya activo). Soldados de las Nieves sigue sin fondo de ficha.
 - 50 ideas nuevas para el juego dadas el 25-12 (`proyectos/ideas_50.md`); esperando que elija.
 - 150 ideas más dadas el 25-12 (`proyectos/ideas_150.md`): no hacer nada hasta que elija.
