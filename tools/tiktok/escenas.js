@@ -1,6 +1,6 @@
 // Escenas para el vídeo de TikTok. pon = preparar; cada = en cada fotograma; mide = datos que se guardan
 const LIMPIO = '#sbStart{opacity:0!important}.overlay:not([id]),.calv,#calV,#top,#bottom,#hint,.toast,#nav{visibility:hidden!important}';
-const OCULTO = '#gl,#fx{transform:translateX(200vw)}', saca = p => p.evaluate(() => ['gl', 'fx'].forEach(i => document.getElementById(i).style.setProperty('transform', 'none', 'important')));   // los personajes no se ven hasta que los campos se juntan
+const OCULTO = '#gl,#fx,#labels{transform:translateX(200vw)}', saca = p => p.evaluate(() => ['gl', 'fx', 'labels'].forEach(i => document.getElementById(i).style.setProperty('transform', 'none', 'important')));   // los personajes no se ven hasta que los campos se juntan
 const pelea = (P, E, est, L = 3) => async p => {
   await p.evaluate(([P, E, L]) => __game.sandboxPlay({ p: P.map(x => ({ t: x[0], s: L, l: 8 })), e: E.map(x => ({ t: x[0], s: L, l: 8 })) }), [P, E, L]); await p.waitForSelector('#sbStart', { state: 'attached', timeout: 20000 });
   await p.evaluate(([P, E, est]) => { const G = __game; if (est) G.ponArena(est); const U = G.getUnits(), pon = (us, X) => us.forEach((u, i) => Object.assign(u, { hc: X[i][1], hr: X[i][2], c: X[i][1], r: X[i][2], gx: X[i][1] + .5, gy: X[i][2] + .5 })); pon(U.filter(u => u.team === 'p'), P); pon(U.filter(u => u.team === 'e'), E); }, [P, E, est]); await p.waitForTimeout(6000);

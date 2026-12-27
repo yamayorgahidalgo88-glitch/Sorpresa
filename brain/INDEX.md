@@ -16,6 +16,7 @@
 - `../tools/dificultad_historia.js` — mide si los puzles y jefes de la historia se pueden ganar
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `proyectos/lote_27dic.md` — lote de 21 puntos del 26-12 (hecho; ya eligió las ideas)
+- `../entregables/tiktok_grevos_1.mp4` — vídeo promocional de TikTok (prueba 1, 23 s; se hace con `../tools/tiktok/`)
 - `proyectos/lote_27dic_b.md` — lote del 27-12 (hecho; esperan: calendario del mes, estadio mitad y mitad)
 - `proyectos/lote_28dic_b.md` — lote de 12 puntos del 27-12 (hecho): estadios cortados, colecciones sin monedas, plaza viva, sin emojis
 - `proyectos/lote_28dic.md` — lote del 28-12 (hecho; incluye 20261228b: Clomny Zombi, pase de 100, coste de nivel)

@@ -72,7 +72,7 @@ def hace(n):
         if t > T_FIN: z += .05 * (t - T_FIN)
         cx, cy = W / 2 + (fx - W / 2) * k, H / 2 + (fy + 40 - H / 2) * k if k else H / 2; F = camara(I, cx, cy, z, rn.uniform(-sh, sh), rn.uniform(-sh, sh), .5 * math.sin(t * 1.3) * k)
         if t < T_PEL + .1:
-            s = 1 if t < T_PEL - .12 else max(0, 1 - (t - T_PEL + .12) / .2); a = min(1, .4 + t * 4); d = 0 if t > T_IMP else (1 - t / T_IMP) * 60
+            s = 1 if t < T_PEL - .12 else max(0, 1 - (t - T_PEL + .12) / .2); a = 1; d = 0 if t > T_IMP else (1 - t / T_IMP) * 60
             pega(F, R['dem'], W / 2, 470 - d, s * (1 + .1 * im), a); pega(F, R['ang'], W / 2, 1300 + d, s * (1 + .1 * im), a)
             if t >= T_IMP and t < T_IMP + .62: pega(F, R['vs'], W / 2, 890, golpe(t - T_IMP), 1, -6)
             if t >= T_IMP + .62: pega(F, R['quien'], W / 2, 890, pop(t - T_IMP - .62) * s, 1, -3)
@@ -139,4 +139,4 @@ if __name__ == '__main__':
     audio(); K = 12; c = [round(i * N / K) for i in range(K + 1)]
     with Pool(4) as p: p.map(trozo, [(i, c[i], c[i + 1]) for i in range(K)], chunksize=1)
     open(D + '/lista.txt', 'w').write(''.join(f"file 't{i}.mp4'\n" for i in range(K)))
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-i', D + '/lista.txt', '-f', 's16le', '-ar', '44100', '-ac', '2', '-i', D + '/audio.raw', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', OUT], check=True); print('hecho', OUT)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-i', D + '/lista.txt', '-f', 's16le', '-ar', '44100', '-ac', '2', '-i', D + '/audio.raw', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', OUT], check=True); print('hecho', OUT)
