@@ -66,7 +66,7 @@ let REN = null, ACT = null, BOLA = null;   // un solo lienzo 3D para los dos lug
 export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = nombre que se ve encima)
   quita(); const D = LUGAR[sitio], bajo = !!window.__lowGfx;
   if (!REN) { REN = new THREE.WebGLRenderer({ alpha: true, antialias: !bajo }); REN.setClearColor(0, 0); REN.domElement.className = 'plz3d'; }
-  REN.setPixelRatio(Math.min(bajo ? 1 : 2, devicePixelRatio || 1)); caja.appendChild(REN.domElement); BOLA = BOLA || bola();
+  REN.setPixelRatio(Math.min(bajo ? 1 : 2, devicePixelRatio || 1)); REN.clear(); REN.domElement.style.visibility = 'hidden'; caja.appendChild(REN.domElement); BOLA = BOLA || bola();   // escondido hasta el primer dibujo de ESTE sitio: el lienzo es compartido y se veía un instante lo último del otro (el agua de la fuente en mitad del clan)
   const nom = document.createElement('div'); nom.className = 'plznom'; caja.appendChild(nom);
   const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, 1, 0, -1, -9000, 9000), E = ACT = { sitio, D, sc, cam, caja, nom, vivo: true, P: [], esc: 1, ox: 0, oy: 0 };
   sc.add(new THREE.HemisphereLight(0xfff3e6, 0x8a78c0, 2.1)); const sol = new THREE.DirectionalLight(0xfff0dc, 2.3); sol.position.set(-4, 9, 8); sc.add(sol);
@@ -87,11 +87,12 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   const camino = (a, b) => { const de = { [a]: null }, Q = [a]; while (Q.length) { const x = Q.shift(); if (x === b) break; for (const y of V[x].slice().sort(() => Math.random() - .5)) if (!(y in de)) { de[y] = x; Q.push(y); } } const o = []; for (let x = b; x && x !== a; x = de[x]) o.unshift(x); return o; };
   const sombra = new THREE.MeshBasicMaterial({ map: BOLA, color: 0x1a0f3a, transparent: true, opacity: .5, depthWrite: false }), sg = new THREE.PlaneGeometry(1, 1); mats.push(sombra, sg);
   const nodos = Object.keys(D.nodos), libres = nodos.slice().sort(() => Math.random() - .5);
-  gente.slice(0, bajo ? Math.min(7, D.max) : D.max).forEach((g, i) => setTimeout(() => { if (!E.vivo) return; let rig; try { rig = S().createCharacter(g.t, g.tex || null); } catch (e) { return; }
+  E.entra = gente => gente.slice(0, bajo ? Math.min(7, D.max) : D.max).forEach((g, i) => setTimeout(() => { if (!E.vivo) return; let rig; try { rig = S().createCharacter(g.t, g.tex || null); } catch (e) { return; }
     const nd = libres[i % libres.length], [x, y] = D.nodos[nd], base = new THREE.Group(), inc = new THREE.Group(), gira = new THREE.Group(), adj = new THREE.Group(), som = new THREE.Mesh(sg, sombra); inc.rotation.x = INCL; adj.add(rig.root); gira.add(adj); inc.add(gira); base.add(inc); sc.add(base); sc.add(som); inc.visible = som.visible = false;
     const P = { ...g, rig, base, inc, gira, adj, som, nd, x, y, ruta: [], est: 'para', espera: R(.2, 3), dir: R(-1, 1), an: R(-1, 1), fr: 0, listo: false, vel: R(46, 66), salto: 0, rx: 34, ry: 26, atas: 0, frio: R(1, 5) };
     if (g.n) { P.el = document.createElement('b'); P.el.className = 'plzn o'; P.el.textContent = g.n; P.el.style.visibility = 'hidden'; nom.appendChild(P.el); }
     E.P.push(P); }, i * 130));   // de uno en uno: así no se atasca al entrar
+  E.entra(gente); E.vacio = !gente.length;
   const boc = document.createElement('div'); boc.className = 'plzt'; boc.innerHTML = '<span></span><i></i>'; nom.appendChild(boc);   // el bocadillo (uno solo: habla una pareja cada vez)
   const mide = P => {   // tamaño: todos con la misma altura de cuerpo (solo baja si es larguísimo o lleva algo enorme en la cabeza)
     let hay = !!P.rig.mainSc; if (!hay) P.rig.root.traverse(o => { if (o.isMesh) hay = true; }); if (!hay || ++P.fr < 4) return; P.adj.scale.setScalar(1); P.adj.position.set(0, 0, 0);
@@ -224,11 +225,11 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     const en = P.est === 'mano'; P.ag = (P.ag || 0) + ((en ? 1 : 0) - (P.ag || 0)) * Math.min(1, dt * (en ? 9 : 14)); if (!en && P.ag < .02) { P.ag = 0; P.tz = P.ty = P.vm = 0; P.mx = null; return; }
     const a = P.ag, t = P.tm = (P.tm || 0) + dt, vx = P.mx == null ? 0 : (P.x - P.mx) / dt; P.mx = P.x; P.vm = (P.vm || 0) + ((en ? Math.max(-500, Math.min(500, vx)) : 0) - (P.vm || 0)) * Math.min(1, dt * 8);
     const br = .7 + .3 * Math.sin(t * 2.3);   // a ratos más, a ratos menos
-    P.tz = a * (Math.sin(t * 9) * .13 * br + Math.sin(t * 3.7) * .06 + P.vm * .0009); P.ty = a * (Math.sin(t * 7.3) * .38 * br);
+    P.tz = a * (Math.sin(t * 9) * .22 * br + Math.sin(t * 3.7) * .1 + P.vm * .0009); P.ty = a * (Math.sin(t * 7.3) * .55 * br);
     const H = huesos(P); if (!H) return; P.gira.updateWorldMatrix(true, true); P.gira.getWorldQuaternion(MO); for (const h of H) h.q.copy(h.o.quaternion); P.movido = true;
     for (const h of H) { const s = Math.sin(t * 15 + (h.iz > 0 ? 0 : Math.PI) + (h.k === 'ten' ? h.f : 0));
-      if (h.k === 'leg') gira3(h, 1, 0, 0, a * s * .5); else if (h.k === 'arm') { gira3(h, 0, 0, 1, a * h.iz * (.45 + .3 * s)); gira3(h, 1, 0, 0, a * -s * .45); } else if (h.k === 'wing') gira3(h, 0, 0, 1, a * h.iz * s * .4);
-      else if (h.k === 'head') gira3(h, 0, 1, 0, a * Math.sin(t * 11) * .3); else gira3(h, 0, 1, 0, a * s * .22);
+      if (h.k === 'leg') gira3(h, 1, 0, 0, a * s * .75); else if (h.k === 'arm') { gira3(h, 0, 0, 1, a * h.iz * (.6 + .5 * s)); gira3(h, 1, 0, 0, a * -s * .6); } else if (h.k === 'wing') gira3(h, 0, 0, 1, a * h.iz * s * .4);
+      else if (h.k === 'head') gira3(h, 0, 1, 0, a * Math.sin(t * 11) * .42); else gira3(h, 0, 1, 0, a * s * .22);
       h.o.updateWorldMatrix(false, true); } };
   const Q0 = (P, Q) => ({ x: Q.x, y: Q.y, rx: Q.rx, ry: Q.ry });
   let ult = performance.now(), acu = 0; const reloj = now => { if (!E.vivo) return; requestAnimationFrame(reloj); acu += Math.max(0, now - ult) / 1000; ult = now; if (document.hidden || !caja.offsetParent) { acu = 0; return; } if (acu < (bajo ? .045 : .022)) return; const dt = Math.min(.07, acu); acu = 0; T.value += dt; dibuja(dt); };
@@ -239,10 +240,10 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     E.mueve(dt);
     for (const P of E.P) {
       calma(P); P.rig.update(P.est === 'mano' ? dt * 2 : dt, { moving: P.est === 'mano' || P.est === 'anda' && P !== E.quieto, cheer: P.salto > 0 }); if (!P.listo) { mide(P); if (!P.listo) continue; } P.pop = Math.min(1, P.pop + dt * 3); const k = P.pop * (2 - P.pop);
-      const al = P.est === 'mano' ? 16 : 0, zz = P.est === 'mano' || P.est === 'cae' ? D.H * FZ : P.y * FZ; P.base.position.set(P.x, -P.y + al, zz); P.base.scale.setScalar(k * (al ? 1.08 : 1)); agobio(P, dt); P.gira.rotation.y = P.an + (P.ty || 0); { const g = P.tz || 0, m = P.h * .45; P.base.rotation.z = g; P.base.position.x += Math.sin(g) * m; P.base.position.y += (1 - Math.cos(g)) * m; } P.som.position.set(P.x, -P.y, zz - 110); if (MANO && MANO.q === P) { const f = 1 + .08 * Math.sin(T.value * 7); aro.position.set(P.x, -P.y, P.y * FZ - 105); aro.scale.set(P.an2 * 2.3 * f, P.an2 * 1.25 * f, 1); } P.som.scale.set(P.an2 * 1.25, P.an2 * .62, 1);
+      const al = P.est === 'mano' ? 16 : 0, zz = P.est === 'mano' || P.est === 'cae' ? D.H * FZ : P.y * FZ; P.base.position.set(P.x, -P.y + al, zz); P.base.scale.setScalar(k * (al ? 1.08 : 1)); agobio(P, dt); P.gira.rotation.y = P.an + (P.ty || 0); { const g = P.tz || 0, m = P.h * .45; P.base.rotation.z = g; P.base.position.x += Math.sin(g) * m; P.base.position.y += (1 - Math.cos(g)) * m + (P.ag || 0) * Math.abs(Math.sin((P.tm || 0) * 13)) * 5; } P.som.position.set(P.x, -P.y, zz - 110); if (MANO && MANO.q === P) { const f = 1 + .08 * Math.sin(T.value * 7); aro.position.set(P.x, -P.y, P.y * FZ - 105); aro.scale.set(P.an2 * 2.3 * f, P.an2 * 1.25 * f, 1); } P.som.scale.set(P.an2 * 1.25, P.an2 * .62, 1);
       const px = (P.x - E.ox) * E.esc, py = (P.y - al - E.oy - P.h * .9 - 8) * E.esc; if (P.el) { P.el.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`; P.el.style.zIndex = Math.round(P.y); P.el.style.visibility = ''; } if (CH && CH.q === P) { const w2 = CH.w || (CH.w = boc.offsetWidth), h2 = boc.offsetHeight, x = Math.max(6, Math.min(w - w2 - 6, px - w2 / 2)), y = Math.max(8, py - h2 - (P.el ? 26 : 8)); boc.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; boc.lastChild.style.left = Math.max(14, Math.min(w2 - 14, px - x)) + 'px'; }
     }
-    REN.render(sc, cam);
+    REN.render(sc, cam); if (!E.visto) { E.visto = true; REN.domElement.style.visibility = ''; }
   };
   E.haz = k => { const l = E.P.filter(ocioso); suelta(l[0]); if (k === 'tira') { l[0].x = 420; l[0].y = 1032; tira(l[0]); } else ({ pilla, baila }[k] || (() => saludo(l[0])))(l); };   // para probar
   E.sitioDe = P => [(P.x - E.ox) * E.esc, (P.y - E.oy - P.h * .9 - 8) * E.esc - 20];   // encima de su nombre

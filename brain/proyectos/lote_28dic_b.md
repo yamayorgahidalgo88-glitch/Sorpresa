@@ -12,3 +12,6 @@
 13. Al coger a alguien en la plaza se agobia (patalea, agita brazos, se balancea): `agobio()` en plaza.js, sirve para todos sin clips nuevos.
 14. Mamá dragona del nido: morada pintando la textura (`morada()` en historia3d_celestiales.js), igual que su dibujo.
 15. Carl: ver `grevos_personajes.md`. Remedida su historia: puzle 2 con 2 estrellas, jefe Syle k .82, oleadas wk 1.17.
+16. Unión de estadios: rocas fundidas con lava (`tools/blender/fundido.py` → `fundido_roca/lava.webp`, `drawFuego`). Al entrar, los campos chocan (`entrada()`/`drawChoque()`), sale «¡A COLOCAR!» (`#colocar`) y SOLO entonces corre la barra y se puede colocar (`G.espera`). Bots y online; no en historia, tutorial ni jefe del día.
+17. Clan: ya no parpadea al entrar (lienzo 3D oculto hasta el primer dibujo, salón montado al momento, fondos precargados). Agobio en la plaza más exagerado.
+18. Vídeo TikTok: `tools/tiktok/` (graba.js graba el juego real fotograma a fotograma, escenas.js, monta.py lo monta).
