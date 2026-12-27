@@ -1,8 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230l';
-import { DIA } from './diamante.js?v=20261230l';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230l';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230l';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230l';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230m';
+import { DIA } from './diamante.js?v=20261230m';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230m';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230m';
+import * as NRM from './normas.js?v=20261230m';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230m';
 
 /* =========================================================
    DATOS
@@ -1059,7 +1060,7 @@ const SKINS = {
   barwinn: [{ id: 'herculeo', name: 'Barwinn Hercúleo', tex: 'glb:sk_barwinn_herculeo', mazo: true, leon: 'sk_barwinn_leon', fxc: '#ffc93c', pose: 'assets/skins/barwinn_herculeo_pose.webp', dulce: true }],
   barny: [{ id: 'grifo', name: 'Barny Guardagrifos', tex: 'glb:sk_barny_grifo', vuela: 'sk_barny_grifo_vuela', onda: '255,200,50', fxc: '#ffc93c', pose: 'assets/skins/barny_grifo_pose.webp', dulce: true }],
   gloop: [{ id: 'dulce', name: 'Aly Monstruo de chuches', tex: 'glb:sk_aly_dulce', fxc: '#ff6fc0', portal: 'aly_portal_dulce', pose: 'assets/skins/aly_dulce_pose.webp', dulce: true }],
-  dollix: [{ id: 'helado', name: 'Dollix Helado', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, hilos: 'regaliz', muelle: 'assets/skins/dollix_helado_oreo.webp' }],
+  dollix: [{ id: 'helado', name: 'Dollix Helado', tex: 'glb:dollix_helado_anim', pose: 'assets/skins/dollix_helado_pose.webp', dulce: true, hilos: 'regaliz', muelle: 'assets/skins/dollix_helado_galleta.webp' }],
   glop: [{ id: 'dulce', name: 'Blob Dulce', tex: 'glb:glop_dulce_anim', pose: 'assets/skins/glop_dulce_pose.webp', dulce: true, proj: 'baston', sombra: 'rosa' }],
   rogue: [{ id: 'lava', name: 'Rogue de lava', tex: 'glb:sk_rogue_lava', fxc: '#ff4028', pose: 'assets/skins/rogue_lava_pose.webp', star: '255,64,40' }],
   jess: [{ id: 'serif', name: 'Jess Serif', tex: 'glb:sk_jess_serif', fxc: '#e8a040', pose: 'assets/skins/jess_serif_pose.webp', dulce: true }],
@@ -1142,7 +1143,8 @@ const skinImg = (t, v, k) => k && k.pose ? k.pose : src(t, v);
 
 const owns = t => !!COLLECTION[t];
 function toFrags() { for (const t in COLLECTION) { const c = COLLECTION[t]; if (c && c.level >= MAX_LEVEL && c.cards > 0) { PROG.frag = (PROG.frag || 0) + c.cards; c.cards = 0; } } }   // cartas de personajes a nivel 10 → fragmentos
-function saveProg() { toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); if (PROG.mail) cloudQueue(); }
+let NET_DEN = '', BORRADA = false;   // la cuenta se acaba de borrar: no se vuelve a guardar nada
+function saveProg() { if (BORRADA) return; toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); if (PROG.mail) cloudQueue(); }
 let cloudT = null;   // guardado en la nube (si la cuenta tiene correo): como mucho una vez cada 20 s
 function cloudQueue() { if (cloudT || !PROG.account || isDevAcc()) return; cloudT = setTimeout(() => { cloudT = null; api('cloudSave', { prog: PROG }).catch(() => { }); }, 20000); }
 const randInt = (a, b) => a + Math.floor(RND() * (b - a + 1));
@@ -1684,7 +1686,7 @@ function renderProfile() {
   $('#pfStreak').textContent = pr.bestStreak || 0;
   $('#pfClan').textContent = pr.clan || 'Sin clan';
   { const sh = mineV ? PROG.clubName && PROG.clubShield : PFVIEW.shield; $('#pfShield').innerHTML = sh ? shieldHtml(sh, 48) : ''; $('#pfClan').classList.toggle('withsh', !!sh); }   // escudo del club
-  $('#pfCustom').classList.toggle('hide', !mineV); pintaPfAdd(mineV ? '' : name);
+  $('#pfCustom').classList.toggle('hide', !mineV); pintaPfAdd(mineV ? '' : name); { const b = $('#pfRep'); b.classList.toggle('hide', mineV); b.onclick = () => NRM.opciones({ tipo: 'jugador', who: name }); }
   $('#user').classList.toggle('readonly', !mineV);
   // favorito: el elegido; si no hay, el que más batallas has jugado (solo en el mío)
   const fav = $('#pfFav');
@@ -1851,7 +1853,14 @@ function setDevNormal(on) {
   } catch (e) { return; }
   location.reload();
 }
+NRM.arranca({   // normas, denuncias, bloqueos, privacidad y borrar la cuenta (js/normas.js)
+  prog: () => PROG, save: () => saveProg(), api: (o, d) => api(o, d), sfx, warn: t => lobbyWarn(t), fr: () => FR, setFr: m => { FR = { ...FR, ...m }; if (G.screen === 'friends') renderFriends(); }, keyInfo: k => keyInfo(k),
+  cofres: () => ({ tiers: PACK_TIERS.map(t => ({ ...t, nuevo: t.nuevo == null ? null : t.nuevo - KEY_FROM_NEW })), llave: KEY_PACK, extra: NEW_EXTRA_CARDS, keys: keysLive() }),
+  refresca: () => { if (G.screen === 'friends') { renderFriends(); if (openClub.redraw && !$('#clPanel').classList.contains('hide')) openClub.redraw(); } },
+  olvida: () => { BORRADA = true; try { const d = PROG.devNormal && localStorage.getItem(DEV_SAVE_KEY); localStorage.removeItem(NORMAL_SAVE_KEY); if (d) localStorage.setItem(SAVE_KEY, d); else { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(DEV_SAVE_KEY); } } catch (e) { } },
+});
 function nameGate() {
+  if (!NRM.aceptado()) return NRM.puerta(nameGate);   // primero, condiciones y normas
   const pl = $('#ngPass'); if (pl) pl.onclick = () => openPass_('login');
   devBoost(); renderDevBox();
   if (PROG.account) { if (PROG.stage) setTimeout(showStage, 300); else if (PROG.tut) setTimeout(tutStart, 900); return; }
@@ -1865,7 +1874,7 @@ function nameGate() {
     const token = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
     try {
       const prev = PROG.account; PROG.account = null;
-      const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: n, token, profile: myProfile() }) }).then(r => r.json());
+      const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: n, token, profile: myProfile(), ...NRM.alta() }) }).then(r => r.json());
       if (!j.ok) { PROG.account = prev; throw new Error(j.msg || 'Error'); }
       PROG.account = { name: j.me.name, token, code: j.me.code }; PROG.name = j.me.name; if (!prev) PROG.labGift = 'ok'; saveProg(); sfx.merge(); devBoost();
       g.classList.add('hide'); renderHomeAvatar(); $('#battleHud .side.p .nm').textContent = PROG.name; if (PROG.stage) showStage(); setTimeout(() => pollFriends(), 500);
@@ -1885,8 +1894,8 @@ function renderFriends() {
   const fc = $('#frCode'); if (fc) fc.onclick = () => { sfx.click(); try { navigator.clipboard.writeText(code); } catch (e) { } frMsg('Tu código es #' + code + ' (copiado). Díselo a tus amigos.'); };
   const row = (n, btns, dot) => `<div class="frrow" data-n="${n.replace(/"/g, '&quot;')}"><b class="o">${dot ? `<i class="dot${ON[n] ? ' on' : ''}" ></i>` : ''}<em>${n}</em>${dot ? `<small class="${ON[n] ? 'on' : ''}">${ON[n] ? 'Conectado' : 'Desconectado'}</small>` : ''}</b><span>${btns}</span></div>`;
   $('#frReqBox').classList.toggle('hide', !FR.requests.length);
-  $('#frReq').innerHTML = FR.requests.map(n => row(n, '<button class="btn green frok">Aceptar</button><button class="btn red frno">✕</button>')).join('');
-  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, (ROOM[n] ? `<button class="btn purple frwatch" data-room="${ROOM[n]}">Ver partida</button>` : `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>Invitar</button>`) + `<button class="btn blue frsee">Ver perfil</button>`, 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
+  $('#frReq').innerHTML = FR.requests.map(n => row(n, '<button class="btn green frok">Aceptar</button><button class="btn red frno">✕</button>' + NRM.bandera('jugador', n))).join('');
+  $('#frList').innerHTML = FR.friends.length ? FR.friends.map(n => row(n, (ROOM[n] ? `<button class="btn purple frwatch" data-room="${ROOM[n]}">Ver partida</button>` : `<button class="btn green frfight"${ON[n] ? '' : ' disabled'}>Invitar</button>`) + `<button class="btn blue frsee">Ver perfil</button>` + NRM.bandera('jugador', n), 1)).join('') : '<p class="note snote">Aún no tienes amigos. ¡Busca a alguien por su código!</p>';
   $('#frSentBox').classList.toggle('hide', !FR.sent.length);
   $('#frSent').innerHTML = FR.sent.map(n => row(n, '<small>Pendiente</small>')).join('');
   socAvisos(); const nameOf = b => b.closest('.frrow').dataset.n;
@@ -1905,10 +1914,12 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
       // la cuenta no está en el servidor (cuenta muy antigua): se vuelve a registrar con el mismo nombre y el mismo token del dispositivo
       if (!/ningún jugador/i.test(e.message)) throw e;
       if (PROG.epoch !== RESET_ID) throw e;
-      const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: PROG.account.name, token: PROG.account.token, profile: myProfile() }) }).then(x => x.json());
+      const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: PROG.account.name, token: PROG.account.token, profile: myProfile(), ...NRM.alta() }) }).then(x => x.json());
       if (!j.ok) throw new Error(j.msg || 'No se pudo recuperar la cuenta'); r = { me: j.me };
     }
     FR = { ...r.me, requests: r.me && r.me.requests || [] }; _frErr = ''; if (r.me && r.me.renames != null && PROG.renames !== r.me.renames) { PROG.renames = r.me.renames; saveProg(); }
+    if (r.me && r.me.name && PROG.account && PROG.account.name !== r.me.name) { PROG.account.name = PROG.name = r.me.name; saveProg(); }   // moderación le ha cambiado el nombre
+    NRM.sincroniza(FR);
     if (FR.code && PROG.account && PROG.account.code !== FR.code) { PROG.account.code = FR.code; saveProg(); }   // cuentas antiguas: guarda su código nuevo
     claimGifts(); devBoost(); renderDevBox();
     if (G.screen === 'user') renderProfile();
@@ -2021,7 +2032,7 @@ $('#frInvite').onclick = async () => {
   try {
     const { user } = await api('find', { to: n }); frMsg('');
     const pr = user.profile || {}, already = FR.friends.includes(user.name), sent = FR.sent.some(f => same2(f, user.name));
-    $('#frFound').innerHTML = `<div class="frrow frfound"><span class="frfa">${avatarHtml(pr.avatar, pr.frame)}</span><b class="o">${user.name}<small>#${user.code || ''}</small></b><span>${already ? '<small>Ya sois amigos</small>' : sent ? '<small>Pendiente</small>' : '<button class="btn green" id="frSend">Invitar</button>'}</span></div>`;
+    $('#frFound').innerHTML = `<div class="frrow frfound"><span class="frfa">${avatarHtml(pr.avatar, pr.frame)}</span><b class="o">${user.name}<small>#${user.code || ''}</small></b><span>${already ? '<small>Ya sois amigos</small>' : sent ? '<small>Pendiente</small>' : '<button class="btn green" id="frSend">Invitar</button>'}${NRM.bandera('jugador', user.name)}</span></div>`;
     const b = $('#frSend'); if (b) b.onclick = () => frDo('invite', { to: user.code || user.name }).then(() => { $('#frName').value = ''; $('#frFound').innerHTML = ''; });
   } catch (e) { frMsg(e.message, true); }
 };
@@ -2478,7 +2489,7 @@ function openPass_(mode) {
     try {
       if (mode === 'set') { await api('passSet', { pass }); PROG.hasPass = true; saveProg(); await api('cloudSave', { prog: PROG }); el.remove(); sfx.merge(); renderMailBox(); return lobbyWarn('¡Contraseña guardada!<small>Tu partida ya se guarda en la nube</small>'); }
       const j = await api('passLogin', { name: el.querySelector('#pwName').value.trim(), pass, token: undefined });
-      const np = j.save || {}; np.account = { name: j.name, token: j.token, code: j.me.code }; np.name = j.name; np.hasPass = true; if (!j.save) np.tut = null;
+      const np = j.save || {}; np.account = { name: j.name, token: j.token, code: j.me.code }; np.name = j.name; np.hasPass = true; np.normas = np.normas || PROG.normas; if (!j.save) np.tut = null;
       localStorage.setItem(SAVE_KEY, JSON.stringify(np)); m.textContent = '¡Listo! Cargando tu partida…'; setTimeout(() => location.reload(), 600);
     } catch (e) { m.textContent = e.message; sfx.no(); }
   };
@@ -2511,7 +2522,7 @@ function openMail(mode) {
       try {
         if (mode === 'link') { await api('mailVerify', { email, code }); PROG.mail = email; saveProg(); api('cloudSave', { prog: PROG }).catch(() => { }); el.remove(); sfx.merge(); renderMailBox(); lobbyWarn('¡Correo vinculado!<small>Tu partida ya se guarda en la nube</small>'); return; }
         const j = await api('mailVerify', { email, code, name: undefined, token: undefined });
-        const np = j.save || {}; np.account = { name: j.name, token: j.token, code: j.me.code }; np.name = j.name; np.mail = email; if (!j.save) np.tut = null;
+        const np = j.save || {}; np.account = { name: j.name, token: j.token, code: j.me.code }; np.name = j.name; np.mail = email; np.normas = np.normas || PROG.normas; if (!j.save) np.tut = null;
         localStorage.setItem(SAVE_KEY, JSON.stringify(np)); m.textContent = '¡Listo! Cargando tu partida…'; setTimeout(() => location.reload(), 600);
       } catch (e) { m.textContent = e.message; sfx.no(); }
     };
@@ -2535,7 +2546,7 @@ function openBugReport() {
 }
 function renderSettings() {
   renderDiag(); renderDevBox(); renderMailBox();
-  renderInstall();
+  renderInstall(); NRM.ajustes($('#privBox'));
   const cb = $('#cbSw'); cb.classList.toggle('on', !!SET.cb); cb.setAttribute('aria-checked', !!SET.cb);
   cb.onclick = () => { SET.cb = !SET.cb; saveSet(); applyCb(); sfx.click(); renderSettings(); };
   const ps = $('#pushSw'); ps.classList.toggle('on', !!SET.push); ps.setAttribute('aria-checked', !!SET.push);
@@ -3317,7 +3328,7 @@ function loadPeer() {
 }
 let loadTurnP = null;
 function _peerLib0() {
-  return _peerLib || (_peerLib = new Promise((res, rej) => { if (window.Peer) return res(window.Peer); const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'; sc.onload = () => res(window.Peer); sc.onerror = () => { _peerLib = null; rej(new Error('No se pudo cargar la conexión')); }; document.head.appendChild(sc); }));
+  return _peerLib || (_peerLib = new Promise((res, rej) => { if (window.Peer) return res(window.Peer); const sc = document.createElement('script'); sc.src = 'js/lib/peerjs.min.js'; sc.onload = () => res(window.Peer); sc.onerror = () => { _peerLib = null; rej(new Error('No se pudo cargar la conexión')); }; document.head.appendChild(sc); }));
 }
 // STUN de Google + relé TURN (Cloudflare, vía /api/turn): sin relé, dos móviles con datos o redes distintas no llegan a conectarse entre sí
 const ICE_BASE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }], ICE = { iceServers: ICE_BASE.slice() };   // + relé TURN de Cloudflare (loadTurn)
@@ -3629,7 +3640,7 @@ function watchEnd() {
   const W = G.watch; G.state = 'end';
   $('#endTitle').textContent = W.live ? 'FIN DE LA PARTIDA' : 'FIN DE LA REPETICIÓN'; $('#endTitle').style.color = '#ffd84a';
   $('#endScore').textContent = `${W.rep.me.name} ${G.score.p} - ${G.score.e} ${W.rep.opp.name}`;
-  $('#endPack').classList.add('hide'); $('#endStats').classList.add('hide'); $('#again').classList.add('hide'); $('#endRep').classList.add('hide'); $('#end').classList.remove('hide');
+  $('#endPack').classList.add('hide'); $('#endStats').classList.add('hide'); $('#again').classList.add('hide'); $('#endRep').classList.add('hide'); $('#end').classList.remove('hide'); $('#endDen').classList.add('hide');
   if (SPEC.conn) specLeave();
 }
 /* barra de la repetición: abajo, una parte por ronda; arrastras y la partida salta a ese momento */
@@ -4004,8 +4015,9 @@ function plusBuy() {
     <div class="pluarc"><img src="assets/sobre.png" alt=""><div><b class="o">Cofre arcoíris</b><small>${TYPES.some(t => !owns(t)) ? 'Personaje nuevo garantizado, en el nivel 1' : 'Ya tienes todos los personajes: te dará 30 cartas y monedas'}</small></div></div>
     <ul class="pluli"><li><b>${n(r => r.key)}</b> llaves</li><li><b>${n(r => r.box && r.box !== 'arcoiris')}</b> cofres más</li><li><b>${passSum(passPlus)}</b> monedas</li><li><b>${n(r => r.sf)}</b> marcos exclusivos</li></ul>
     <p class="note">Vale para este pase: quedan ${passLeft()} días. Al comprarlo cobras también los niveles que ya tienes.</p>
-    <label class="pluok"><input type="checkbox"> <span>Quiero recibirlo ya y sé que, al activarse, pierdo el derecho a desistir de la compra. Si soy menor, tengo permiso de mis padres.</span></label>
+    <button class="btn blue" data-prob>Ver probabilidades</button><label class="pluok"><input type="checkbox"> <span>Quiero recibirlo ya y sé que, al activarse, pierdo el derecho a desistir de la compra. Si soy menor, tengo permiso de mis padres.</span></label>
     <button class="btn green plugo" disabled>Comprar por ${PLUS_PRECIO}</button></div>`;
+  el.querySelector('[data-prob]').onclick = () => NRM.probabilidades();
   const go = el.querySelector('.plugo'), ck = el.querySelector('input'); ck.onchange = () => { go.disabled = !ck.checked; };
   el.querySelector('.mdx').onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
   go.onclick = async () => { go.disabled = true; try { const r = await api('comprar', { pase: passKey(), web: location.origin }); location.href = r.url; } catch (e) { sfx.no(); lobbyWarn(e.message || 'No se pudo conectar'); go.disabled = !ck.checked; } };
@@ -4126,7 +4138,7 @@ function sandboxEnd(cw) {
   G.state = 'result';
   setTimeout(() => {
     G.state = 'end'; $('#endTitle').textContent = cw === 'p' ? '¡GANA TU EQUIPO!' : 'GANA EL RIVAL'; $('#endScore').textContent = 'Creación de mapas';
-    $('#endPack').classList.add('hide'); $('#endRep').classList.add('hide'); $('#again').classList.remove('hide'); $('#again').textContent = 'Repetir'; $('#end').classList.remove('hide');
+    $('#endPack').classList.add('hide'); $('#endRep').classList.add('hide'); $('#endDen').classList.add('hide'); $('#again').classList.remove('hide'); $('#again').textContent = 'Repetir'; $('#end').classList.remove('hide');
   }, 1800);
 }
 
@@ -4407,14 +4419,14 @@ async function openClub(parte = 'info') {   // parte: 'info' = estandarte (escud
   const shell = body => { el.innerHTML = `${body}<p class="note snote clmsg" id="clStatus"></p>`; };
   const msg = (t, bad) => { const m = el.querySelector('#clStatus'); if (m) { m.textContent = t; m.style.color = bad ? '#ff8a8a' : ''; } };
   const act = async (op, data, ok) => { try { const j = await api(op, data); if (ok) lobbyWarn(ok); await draw(); return j; } catch (e) { msg(e.message, true); sfx.no(); } };
-  const clubRow = (x, join) => `<div class="frrow clrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small><img class="cupi" src="assets/copa.webp" alt="">${x.total.toLocaleString('es')} · ${x.count} miembros</small></b>${join ? `<span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button></span>` : ''}</div>`;
+  const clubRow = (x, join) => `<div class="frrow clrow"><b class="o">${shieldHtml(x.shield, 30)} ${esc(x.name)} <small><img class="cupi" src="assets/copa.webp" alt="">${x.total.toLocaleString('es')} · ${x.count} miembros</small></b>${join ? `<span><button class="btn green" data-join="${esc(x.name)}">${x.open ? 'Unirme' : 'Solicitar'}</button>${NRM.bandera('clan', x.name)}</span>` : `<span>${NRM.bandera('clan', x.name)}</span>`}</div>`;
   const moreClubs = () => {   // estando en un club: ver los demás
     shell(`<button class="btn gray" id="clBack">⬅ Volver a mi clan</button><div class="mishead"><h3 class="o">Clanes</h3></div><div class="clnew"><input id="clQ" maxlength="16" placeholder="Buscar clan"><button class="btn blue" id="clFind">Buscar</button></div><div id="clList"><p class="note snote">Cargando…</p></div>`);
     const list = async () => { const box = el.querySelector('#clList'); try { const j = await api('clubList', { q: el.querySelector('#clQ').value }); if (box.isConnected) box.innerHTML = j.list.length ? j.list.map(x => clubRow(x, false)).join('') : '<p class="note snote">No se ha encontrado ningún clan</p>'; } catch (e) { box.innerHTML = `<p class="note snote">${esc(e.message)}</p>`; } };
     el.querySelector('#clBack').onclick = () => { sfx.click(); draw(openClub.last); draw(); }; el.querySelector('#clFind').onclick = () => { sfx.click(); list(); }; list();
   };
-  const chatHtml = c => (c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">${ic('papelera')}</button>` : ''}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>';
-  const draw = async (cached) => {
+  const chatHtml = c => (c.chat || []).length ? c.chat.map(x => `<p class="${x.inv ? 'clinv' : ''}"><b>${esc(x.n)}</b> ${esc(x.m)}${x.inv && x.n.toLowerCase() !== (PROG.account.name || '').toLowerCase() ? ` <button class="btn green" data-join="${esc(x.inv)}">Unirme</button>` : ''}${x.n.toLowerCase() === (PROG.account.name || '').toLowerCase() ? ` <button class="clx" data-del="${x.t}" aria-label="Borrar">${ic('papelera')}</button>` : NRM.bandera('mensaje', x.n, x.t).replace('<button', '<button' + (c.owner.toLowerCase() === (PROG.account.name || '').toLowerCase() || (c.co || '').toLowerCase() === (PROG.account.name || '').toLowerCase() ? ' data-manda="1"' : ''))}</p>`).join('') : '<p class="note snote">Aún no hay mensajes. ¡Escribe el primero!</p>';
+  const draw = openClub.redraw = async (cached) => {
     if (!cached && !el.querySelector('.clhead')) shell('<p class="note snote">Cargando…</p>');
     let me, info = cached;
     if (!cached) try { [me, info] = await Promise.all([api('me').then(j => j.me), api('clubInfo')]); FR = { ...FR, ...me, clubReq: ((info.club || {}).reqs || []).length }; openClub.last = info; navAvisos(); } catch (e) { shell(`<p class="note snote">${esc(e.message)}</p>`); return; }
@@ -4427,11 +4439,11 @@ async function openClub(parte = 'info') {   // parte: 'info' = estandarte (escud
       shell(info0 ? `<div class="clhead">${shieldHtml(c.shield, 56)}<b class="o">${esc(c.name)}</b><span class="o"><img class="cupi" src="assets/copa.webp" alt="">${c.total.toLocaleString('es')}</span><small>${c.members.length} / ${c.max} miembros · ${c.open ? 'Abierto' : 'Por invitación'}</small>${mine ? '<button class="btn gold" id="clShBtn">Personalizar escudo</button><button class="btn gold" id="clNmBtn">Personalizar nombre</button>' : ''}</div>
         ${mine ? `<div class="clnew hide" id="clNm"><input id="clNmIn" maxlength="10" value="${esc(c.name)}" autocomplete="off"><button class="btn green" id="clNmSave">Guardar</button></div><div class="clshield hide" id="clSh"></div>` : ''}`
         + (mine ? `<div class="mishead"><h3 class="o">Entrada al clan ${iTip(c.open ? 'Cualquiera puede entrar pulsando «Unirme».' : 'Quien quiera entrar te envía una solicitud y tú la aceptas.')}</h3></div><div class="clopts clopen"><button data-open="1" class="${c.open ? 'on' : ''}">Abierto</button><button data-open="0" class="${c.open ? '' : 'on'}">Por invitación</button></div>` : '')
-        + `<button class="btn blue" id="clMore" style="margin-top:12px">Mirar más clanes</button><button class="btn red" id="clLeave" style="margin-top:8px">Salir del clan</button>`
-        : ((c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button></span></div>`).join('') : '')
+        + `<button class="btn blue" id="clMore" style="margin-top:12px">Mirar más clanes</button><button class="btn red" id="clLeave" style="margin-top:8px">Salir del clan</button><p class="note snote">${NRM.bandera('clan', c.name)} Denunciar el nombre de este clan</p>`
+        : ((c.reqs || []).length ? `<div class="mishead"><h3 class="o">Solicitudes (${c.reqs.length})</h3></div>` + c.reqs.map(r => `<div class="frrow"><b class="o">${esc(r.name)}</b><span><button class="btn green" data-acc="${esc(r.name)}">Aceptar</button><button class="btn red" data-rej="${esc(r.name)}">✕</button>${NRM.bandera('jugador', r.name)}</span></div>`).join('') : '')
         + `<div class="clopts cltabs" id="clTabs"><button data-tab="mem" class="${clTab === 'mem' ? 'on' : ''}">Miembros</button><button data-tab="chat" class="${clTab === 'chat' ? 'on' : ''}">Mensajes</button></div>`
-        + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${chatHtml(c)}</div><div class="clnew"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">Invitar a un amistoso</button></div>`
-        + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros${mine ? ' ' + iTip('Puedes elegir a <b>un</b> co-líder: puede aceptar solicitudes, pero no echar a nadie. Si te vas del clan, pasa a ser el líder. Si no hay co-líder, lo será quien más tiempo lleve en el clan.') : ''}</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? ic('corona') + ' ' : ''}${esc(m.name)}${isCo(m) ? ' <small class="clco">Co-líder</small>' : ''}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">Perfil</button>${isFr ? '' : (FR.sent || []).some(f => same2(f, m.name)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-add="${esc(m.name)}">Amigo</button>`}</span>`}${mine && !isMe ? `<span class="clmact"><button class="btn ${isCo(m) ? 'gray' : 'gold'}" data-co="${esc(m.name)}" data-on="${isCo(m) ? '' : 1}">${isCo(m) ? 'Quitar co-líder' : 'Hacer co-líder'}</button><button class="btn red" data-kick="${esc(m.name)}">Echar</button></span>` : ''}</div>`; }).join('') +
+        + `<div id="clPaneChat" class="${clTab === 'chat' ? '' : 'hide'}"><div class="clchat" id="clChat">${chatHtml(c)}</div>${c.menor ? '<p class="note snote">El chat es a partir de 14 años. Aquí solo ves los amistosos.</p>' : ''}<div class="clnew${c.menor ? ' hide' : ''}"><input id="clMsg" maxlength="140" placeholder="Escribe un mensaje" autocomplete="off"><button class="btn green" id="clSend">Enviar</button></div><button class="btn gold" id="clBattle" style="margin-top:8px">Invitar a un amistoso</button></div>`
+        + `<div id="clPaneMem" class="${clTab === 'mem' ? '' : 'hide'}"><div class="mishead"><h3 class="o">Miembros${mine ? ' ' + iTip('Puedes elegir a <b>un</b> co-líder: puede aceptar solicitudes, pero no echar a nadie. Si te vas del clan, pasa a ser el líder. Si no hay co-líder, lo será quien más tiempo lleve en el clan.') : ''}</h3></div>` + c.members.map((m, i) => { const isMe = m.name.toLowerCase() === (PROG.account.name || '').toLowerCase(), isFr = (FR.friends || []).some(f => f.toLowerCase() === m.name.toLowerCase()); return `<div class="rkrow"><b class="rkpos o">${i + 1}</b><span class="rkava">${avatarHtml(m.avatar, m.frame)}</span><span class="rknm">${m.name.toLowerCase() === c.owner.toLowerCase() ? ic('corona') + ' ' : ''}${esc(m.name)}${isCo(m) ? ' <small class="clco">Co-líder</small>' : ''}</span><b class="rkval o"><img class="cupi" src="assets/copa.webp" alt="">${m.trophies}</b>${isMe ? '' : `<span class="clmact"><button class="btn blue" data-see="${esc(m.name)}">Perfil</button>${isFr ? '' : (FR.sent || []).some(f => same2(f, m.name)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-add="${esc(m.name)}">Amigo</button>`}${NRM.bandera('jugador', m.name)}</span>`}${mine && !isMe ? `<span class="clmact"><button class="btn ${isCo(m) ? 'gray' : 'gold'}" data-co="${esc(m.name)}" data-on="${isCo(m) ? '' : 1}">${isCo(m) ? 'Quitar co-líder' : 'Hacer co-líder'}</button><button class="btn red" data-kick="${esc(m.name)}">Echar</button></span>` : ''}</div>`; }).join('') +
         `<div class="mishead"><h3 class="o">Invitar amigos</h3></div>` + (inv.length ? inv.map(n => `<div class="frrow"><b class="o">${esc(n)}</b><span>${(FR.clubSent || []).some(f => same2(f, n)) ? '<button class="btn gray" disabled>✓ Enviada</button>' : `<button class="btn green" data-inv="${esc(n)}">Invitar</button>`}</span></div>`).join('') : '<p class="note snote">No tienes amigos sin clan para invitar.</p>') +
         '</div>');
       if (info0) el.querySelector('#clMore').onclick = () => { sfx.click(); moreClubs(); };
@@ -4636,7 +4648,7 @@ function storyEnd(w) {
   }
   $('#endTitle').textContent = sp.boss ? 'No ha sido suficiente' : 'DERROTA'; $('#endTitle').style.color = '#ff9a9a';
   $('#endScore').style.fontSize = sp.boss ? '18px' : ''; $('#endScore').textContent = sp.boss ? ((sp.fl || 0) < 5 ? 'En el próximo intento, el jefe tendrá un 10 % menos de vida y daño' : 'El jefe ya está a la mitad de fuerzas') : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
-  $('#again').classList.remove('hide'); $('#again').textContent = 'Reintentar'; $('#endRep').classList.add('hide');
+  $('#again').classList.remove('hide'); $('#again').textContent = 'Reintentar'; $('#endRep').classList.add('hide'); $('#endDen').classList.add('hide');
 }
 /* PUZLES de la historia (niveles de un solo personaje): el rival se ve desde el principio y tienes N copias que colocar, sin tienda, y unas estrellas para repartir entre ellas (Z.es). Cada vez que fallas ganas una estrella más y, cuando ya no caben, nivel: así siempre se acaba ganando.
    Mismo sitio = mismo resultado siempre (semilla fija y unidades creadas en orden). Las soluciones se cuentan con tools/puzles.js */
@@ -4793,7 +4805,7 @@ function bossEnd(boss) {
   else txt = `<span>Sin premio<small>Quítale al menos un 25% para ganar algo</small></span>`;
   missionEvent('boss', 1); saveProg(); syncProfile();
   G.state = 'end'; $('#endTitle').textContent = pct >= 100 ? '¡JEFE DERROTADO!' : `${pct}% DE DAÑO`; $('#endTitle').style.color = pct >= 100 ? '#ffd84a' : '#ffb86a';
-  $('#endScore').style.fontSize = ''; $('#endScore').textContent = `Tu mejor marca esta semana: ${B.best}%`; $('#end').classList.remove('hide');
+  $('#endScore').style.fontSize = ''; $('#endScore').textContent = `Tu mejor marca esta semana: ${B.best}%`; $('#end').classList.remove('hide'); $('#endDen').classList.add('hide');
   $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = txt;
   $('#again').classList.toggle('hide', bossUsedToday()); $('#again').textContent = 'Reintentar';   // un intento al día (dev: sin límite)
   showDevStats();
@@ -5013,7 +5025,7 @@ function updateUnit(u, dt) {
   // súpers que no necesitan tener al rival a tiro: salen en cuanto se llena la barra, haya o no un rival cerca
   if (u.energy >= 99.9 && superYa(u)) { const t = nearestEnemy(u) || enemiesOf(u)[0], F = u.type === 'gabriel' ? enemiesOf(u).filter(v => inRange(u, v) || cellOf(v).c === cellOf(u).c || cellOf(v).r === cellOf(u).r).sort((a, b) => manh(u, a) - manh(u, b) || a.seq - b.seq)[0] : null; u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, F || t); return; }
   if (u.type === 'maxer' && u.energy >= 99.9 && u.cd <= .3 && !(u.dashT > 0)) { const col = maxerColumn(u); if (col.length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, col[col.length - 1]); return; } }
-  const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // como en Clash Mini: paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
+  const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
   const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || u.throned || u.def.fixed || resting;
   const bal = dirkBalloonFor(u);   // globo de Dirk (★3): sus aliados van a por él
@@ -7195,7 +7207,7 @@ function drawDollix(time) {
       for (let i = 1; i <= n; i++) { const f = i / n, s = i === n ? 0 : (i % 2 ? 1 : -1); fx.lineTo(x0 + dx * f + px * s, y0 + dy * f + py * s); }
       fx.stroke();
       const mk = (unitSkin(u) || {}).muelle, im = mk && skinSprite(mk);
-      if (im && im.complete && im.naturalWidth) { fx.save(); fx.translate(X, Y); fx.rotate(Math.sin(time * 9) * .25); fx.drawImage(im, -12, -12, 24, 24); fx.restore(); }   // skin Dollix Helado: galleta tipo Oreo (Blender)
+      if (im && im.complete && im.naturalWidth) { fx.save(); fx.translate(X, Y); fx.rotate(Math.sin(time * 9) * .25); fx.drawImage(im, -12, -12, 24, 24); fx.restore(); }   // skin Dollix Helado: galleta de chocolate (Blender)
       else { fx.fillStyle = '#3a1630'; fx.beginPath(); fx.arc(X, Y, 7, 0, Math.PI * 2); fx.fill(); fx.strokeStyle = '#ff3fa4'; fx.lineWidth = 2; fx.stroke(); }
       u.spring.life -= 1 / 60;
     }
@@ -8979,6 +8991,7 @@ function endMatch(w) {
     $('#endPack').insertAdjacentHTML('beforeend', html);
   }
   if ((G.diaNew || []).length) setTimeout(showDiaReward, 900);
+  $('#endDen').classList.toggle('hide', !NET.on || !NET.oppName); $('#endDen').onclick = () => NRM.opciones({ tipo: 'jugador', who: NET_DEN || NET.oppName }); if (NET.on) NET_DEN = NET.oppName;
   showDevStats(); $('#endRep').classList.toggle('hide', !(PROG.hist || []).length || !!G.tut);
   if (friendly) { NET.ending = true; netSend({ t: 'fin' }); const pr = NET.peer; setTimeout(() => { if (NET.peer === pr) netClose(false); }, 8000); }   // se cierra unos segundos después: el amigo puede ir un pelín por detrás
 }

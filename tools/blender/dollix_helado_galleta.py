@@ -1,5 +1,6 @@
-# Galleta tipo Oreo para el puño de muelle de la skin Dollix Helado (se pinta en 2D al final del muelle).
-# blender -b -P tools/blender/dollix_helado_oreo.py -- salida.png
+# Galleta de chocolate para el puño de muelle de la skin Dollix Helado (se pinta en 2D al final del muelle).
+# blender -b -P tools/blender/dollix_helado_galleta.py -- salida.png
+# OJO (27-12-2026, derechos): el relieve de «flores» se parecía a una marca. La imagen final lleva fideos de colores pintados encima; si se rehace, no usar ese relieve.
 import bpy, bmesh, math, sys
 out = sys.argv[sys.argv.index('--') + 1]
 bpy.ops.wm.read_factory_settings(use_empty=True)

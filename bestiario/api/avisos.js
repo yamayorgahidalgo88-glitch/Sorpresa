@@ -21,6 +21,7 @@ async function clubPending(path) {
 
 module.exports = async (req, res) => {
   if (!process.env.CRON_SECRET || req.headers.authorization !== 'Bearer ' + process.env.CRON_SECRET) { res.statusCode = 401; return res.end('No autorizado'); }
+  let limpio = null; try { limpio = await require('./cuenta').diario(); } catch (e) { console.error('limpieza diaria', e); }   // borra las cuentas que lo pidieron hace 30 días y lo caducado
   if (!process.env.VAPID_PUBLIC_KEY || !process.env.VAPID_PRIVATE_KEY) { res.statusCode = 500; return res.end('Faltan las claves VAPID'); }
   const wp = await import('web-push'), webpush = wp.default || wp;
   webpush.setVapidDetails('https://batalla-de-bestias.vercel.app', process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
@@ -31,5 +32,5 @@ module.exports = async (req, res) => {
     try { const own = await clubPending(b.path); await webpush.sendNotification(b.data, own ? JSON.stringify(own) : msg, { TTL: 6 * 3600, timeout: 8000 }); sent++; }
     catch (e) { if (e.statusCode === 404 || e.statusCode === 410) { gone++; await store.remove(b.path).catch(() => { }); } else failed++; }
   }));
-  res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ok: true, sent, gone, failed }));
+  res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ok: true, sent, gone, failed, limpio }));
 };

@@ -846,7 +846,7 @@ body.nodrag{touch-action:none;user-select:none;-webkit-user-select:none}
 .mdonline h3{margin:8px 0 4px;font-size:18px;font-weight:400;color:#a8ffb0;text-align:left}
 .mdonline .frrow{margin-bottom:6px}
 .mdonline .snote{margin:2px 0;font:600 13px system-ui;color:#cfc8f5}
-/* ordenador: todas las pantallas en la misma columna que el inicio (como Clash Royale en PC); a los lados, negro */
+/* ordenador: todas las pantallas en la misma columna que el inicio; a los lados, negro */
 @media (min-aspect-ratio:3/4){
   :root{--col:min(100vw,calc(100dvh * 941 / 1672))}
   html,body{background:#06051a}
@@ -1716,3 +1716,19 @@ canvas.rw-rays{background:none;-webkit-mask:none;mask:none}   /* los rayos del p
 
 #ausente{position:fixed;left:50%;top:27%;transform:translateX(-50%);z-index:9;pointer-events:none;max-width:88vw;padding:9px 16px;border-radius:14px;background:rgba(28,23,64,.9);border:2px solid #ffc93d;color:#fff;font:400 clamp(14px,4vw,18px)/1.2 'Lilita One',system-ui;text-align:center}
 #ausente.hide{display:none}
+/* NORMAS (js/normas.js): puerta de entrada, denunciar, bloquear, probabilidades y documentos */
+.nrbox{z-index:130}.nrbox .mdbox{max-height:92dvh;overflow:auto;box-sizing:border-box}.nrgate{background:#000;backdrop-filter:none;z-index:140}.nrgate .mdbox{width:min(94vw,430px)}
+.nredad{display:flex;gap:10px}.nredad select{flex:1;min-width:0;padding:11px 8px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:#1c1740;font:600 16px system-ui}
+.nrlist{margin:0;padding:10px 12px 10px 30px;background:rgba(22,20,46,.55);border-radius:14px;font:600 14px/1.4 system-ui;color:#fff}.nrlist li+li{margin-top:6px}
+.nrlinks{display:flex;gap:8px}.nrlinks .btn{flex:1;font-size:14px;padding:9px 6px;line-height:1.15}
+.nrok{display:flex;gap:10px;align-items:flex-start;font:600 13px/1.35 system-ui;color:#fff;cursor:pointer}.nrok input{flex:none;width:26px;height:26px;margin:0;accent-color:#3ccf4e}
+.nrgate .btn:disabled,.nrbox .btn:disabled{filter:grayscale(1);opacity:.55}
+.nrflag{flex:none;background:none;border:0;padding:4px;margin-left:2px;cursor:pointer;vertical-align:middle;line-height:0}.nrflag .ici{width:20px;height:20px}
+.nrmot{display:grid;grid-template-columns:1fr 1fr;gap:7px}.nrmot .btn{font-size:14px;padding:9px 6px;line-height:1.15}.nrmot .on{background:#ffb21a;box-shadow:0 0 0 3px #fff}
+.nrbox textarea,.nrbox #nrW{padding:10px;border:3px solid var(--ink);border-radius:14px;font:600 16px system-ui;resize:none;box-sizing:border-box;width:100%}.nrbox #nrW{text-align:center;text-transform:uppercase}
+.nrdoc{z-index:150;padding:0}.nrdoc>div{position:relative;width:min(100vw,620px);height:min(100dvh,900px);background:#241a4d;border-radius:18px;overflow:hidden}.nrdoc iframe{width:100%;height:100%;border:0;display:block}.nrdoc .mdx{top:calc(env(safe-area-inset-top) + 10px);z-index:2}
+.nrtab{display:grid;grid-template-columns:1.1fr .8fr 1.1fr .8fr .9fr;gap:3px;font:600 13px system-ui;color:#fff;text-align:center}.nrtab>*{background:rgba(22,20,46,.55);padding:7px 2px;border-radius:7px;font-style:normal;display:grid;place-items:center}.nrtab b{font-size:11px;background:none;color:#d8ceff}
+.nr-azul{color:#7cc0ff}.nr-roja{color:#ff8d8d}.nr-dorada{color:#ffd84a}.nr-arcoiris{background:linear-gradient(90deg,#c0392b,#a87410,#2d8a3e,#2a62c4,#7a35b8)!important}
+.nrkeys{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.nrkeys button{width:23%;background:rgba(22,20,46,.45);border:0;border-radius:12px;cursor:pointer;padding:4px}.nrkeys img{width:100%;display:block}
+.nrodds h3,.nrmod h3{margin:6px 0 0;font-weight:400}.nrden{background:rgba(22,20,46,.55);border-radius:14px;padding:10px;margin-top:8px;color:#fff}.nrden small{display:block;font:600 12px system-ui;color:#d8ceff}.nrden b+small{display:inline}.nrden p{margin:6px 0;font:600 14px system-ui;overflow-wrap:anywhere}.nrden div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.nrden .btn{font-size:13px;padding:7px 9px}
+.endden{margin-top:14px;background:none;border:0;color:#ffd0d0;text-decoration:underline;font:600 14px system-ui;cursor:pointer;padding:6px}

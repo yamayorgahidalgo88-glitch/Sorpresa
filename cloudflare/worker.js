@@ -2,6 +2,7 @@
 // Mientras no esté la clave SUPABASE_KEY en Cloudflare, /api/* se pasa al servidor de Vercel (misma base de datos).
 import { createServer } from 'node:http';
 import { httpServerHandler } from 'cloudflare:node';
+import { noche } from './copia.js';
 
 const VERCEL = 'https://batalla-de-bestias.vercel.app';
 const server = createServer(async (req, res) => {
@@ -11,6 +12,7 @@ server.listen(8080);
 const propio = httpServerHandler({ port: 8080 });
 
 export default {
+  async scheduled(ev, env, ctx) { await noche(env); },   // copia de seguridad de cada noche
   async fetch(request, env, ctx) {
     const u = new URL(request.url);
     if (u.pathname !== '/api/cuenta' && u.pathname !== '/api/turn') return new Response('No existe', { status: 404 });   // los avisos diarios los sigue mandando Vercel

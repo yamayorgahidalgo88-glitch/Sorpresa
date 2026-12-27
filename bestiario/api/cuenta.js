@@ -4,7 +4,7 @@
 const crypto = require('crypto');
 
 /* ---------- almacenamiento: ver api/_store.js (Supabase, Vercel Blob o carpeta local) ---------- */
-const store = require('./_store'), push = require('./_push');
+const store = require('./_store'), push = require('./_push'), { nombreMalo, privado, tapa } = require('./_filtro');
 
 /* ---------- utilidades ---------- */
 const keyOf = n => String(n || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -26,15 +26,18 @@ const secreto = (club, u) => keyOf(club) === DEV_CLUB && !(u && keyOf(u.club) ==
 async function readUser(name) { const u = await store.read(pathOf(name)); return alive(u) ? u : null; }
 async function load(name) { const u = await readUser(name); if (!u) throw new Err(404, 'No hay ningún jugador con ese código'); return u; }
 const relCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-async function auth(name, token) {
+async function auth(name, token, libre) {   // libre: también vale para una cuenta suspendida (borrarla)
   let u = await readUser(name);
-  if (!u) {
-    throw new Err(404, 'No hay ningún jugador con ese código o nombre');
-  }
+  if (!u) { const a = await store.read(aliasOf(name)); if (a && a.name) u = await readUser(a.name); }   // le cambiaron el nombre desde moderación: su móvil aún manda el antiguo
+  if (!u) throw new Err(404, 'No hay ningún jugador con ese código o nombre');
   if (u.tokenHash !== hash(token) && !(u.tokenHashes || []).includes(hash(token))) throw new Err(403, 'Sesión no válida');   // tokenHashes: otros dispositivos que entraron con el correo
+  if (!libre && u.ban && (!u.ban.h || u.ban.h > Date.now())) throw new Err(403, 'Cuenta suspendida ' + (u.ban.h ? 'hasta el ' + new Date(u.ban.h).toLocaleDateString('es-ES') : 'para siempre') + ' por no cumplir las normas. Puedes reclamar desde la página de contacto');
   return u;
 }
-/* Código único de jugador (como las etiquetas de Brawl Stars): 8 caracteres del alfabeto 0289PYLQGRJCUV (sin letras que se confundan). Índice: tags/<código>.json */
+const aliasOf = n => 'alias/' + pathOf(n).slice(6);
+const mes = () => new Date().toISOString().slice(0, 7), menor = u => !!u.cat14 && u.cat14 >= mes();   // cat14: mes en el que cumple 14 años (solo se guarda si es menor). Hasta entonces, sin chat ni correo
+const NOMBRE_NO = 'Ese nombre no está permitido. Elige otro';
+/* Código único de jugador: 8 caracteres del alfabeto 0289PYLQGRJCUV (sin letras que se confundan). Índice: tags/<código>.json */
 const TAGCH = '0289PYLQGRJCUV';
 const tagPath = c => 'tags/' + c + '.json';
 const normTag = t => String(t || '').toUpperCase().replace(/[\s#._-]/g, '').replace(/O/g, '0').replace(/B/g, '8').replace(/Z/g, '2').replace(/D/g, '0');   // letras que se confunden
@@ -66,9 +69,9 @@ async function resolve(to) {   // acepta el código (con o sin #) o, si no, el n
   const u = await readUser(to); if (u) return u;
   throw new Err(404, isTag(c) ? `No hay ningún jugador con el código #${c}. Si tu amigo creó la cuenta antes del reinicio, tiene que abrir el juego otra vez para tener su código nuevo.` : 'No hay ningún jugador con ese código o nombre');
 }
-const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {}, renames: u.renames || 0, club: u.club || '', clubInv: u.clubInv || [], clubSent: (u.clubSent || []).filter(i => keyOf(i.club) === keyOf(u.club)).map(i => i.to) });   // codes: código de cada amigo (para ver si está conectado y invitarle)
+const meOf = u => ({ name: u.name, code: u.code, friends: u.friends, requests: u.requests, sent: u.sent, codes: u.fc || {}, renames: u.renames || 0, club: u.club || '', clubInv: u.clubInv || [], clubSent: (u.clubSent || []).filter(i => keyOf(i.club) === keyOf(u.club)).map(i => i.to), normas: u.normas ? u.normas.v : 0, cat14: u.cat14 || '', baja: u.baja || 0, blk: (u.blk || []).map(b => b.n), mod: isMod(u) || undefined });   // codes: código de cada amigo (para ver si está conectado y invitarle)
 async function fillCodes(u) {   // guarda el código de cada amigo en tu ficha (los amigos antiguos no lo tenían)
-  let ch = false; u.fc = u.fc || {};
+  let ch = false; u.fc = u.fc || {}; if (u.fcV === CODE_V && u.friends.every(n => u.fc[n])) return;
   for (const n of u.friends) if (!u.fc[n] || u.fcV !== CODE_V) { try { const f = await load(n); u.fc[n] = await ensureCode(f); ch = true; } catch (e) { } }
   if (ch || u.fcV !== CODE_V) { u.fcV = CODE_V; await store.write(pathOf(u.name), u); }
 }
@@ -81,6 +84,33 @@ async function sentOff(inv, who) {   // invitación al club aceptada o rechazada
   f.clubSent = f.clubSent.filter(i => !(same(i.to, who) && keyOf(i.club) === keyOf(inv.club))); await store.write(pathOf(f.name), f);
 }
 
+async function saleClan(u) {   // se va del clan; si era el último, el clan se borra; si era el líder, pasa a otro
+  if (!u.club) return; const c = await store.read(clubPath(u.club)); u.club = ''; await store.write(pathOf(u.name), u); if (!c) return;
+  c.members = c.members.filter(m => keyOf(m) !== keyOf(u.name));
+  if (!c.members.length) { await store.remove(clubPath(c.name)); return idxEdit(a => { const i = a.indexOf(c.name); if (i >= 0) a.splice(i, 1); }); }
+  if (keyOf(c.co) === keyOf(u.name)) c.co = ''; if (keyOf(c.owner) === keyOf(u.name)) { c.owner = await heredero(c, u.name); if (keyOf(c.co) === keyOf(c.owner)) c.co = ''; } await store.write(clubPath(c.name), c);
+}
+async function renombra(u, nn) {   // mueve la ficha al nombre nuevo, con su código y las listas de sus amigos
+  const old = u.name; u.name = nn; u.renames = (u.renames || 0) + 1;
+  if (!same(old, nn)) {
+    if (!(await store.create(pathOf(nn), u))) { const o = await store.read(pathOf(nn)); if (alive(o)) throw new Err(409, 'Ese nombre ya está en uso'); await store.write(pathOf(nn), u); }
+    await store.remove(pathOf(old));
+    try { const sb = await store.read(push.pathOf(old)); if (sb) { await store.write(push.pathOf(nn), sb); await store.remove(push.pathOf(old)); } } catch (e) { console.error('rename aviso', e); }   // los avisos siguen llegando con el nombre nuevo
+  } else await store.write(pathOf(nn), u);
+  if (u.code) await store.write(tagPath(u.code), { name: nn });
+  const c = u.club && await store.read(clubPath(u.club)); if (c) {   // en su clan también cambia: lista de miembros, líder y mensajes
+    const k = n => same(n || '', old) ? nn : n; c.members = c.members.map(k); c.owner = k(c.owner); if (c.co) c.co = k(c.co); for (const x of c.chat || []) x.n = k(x.n); if (c.prizes && c.prizes[keyOf(old)] && !same(old, nn)) { c.prizes[keyOf(nn)] = c.prizes[keyOf(old)]; delete c.prizes[keyOf(old)]; } await store.write(clubPath(c.name), c);
+  }
+  for (const n of uniq([...(u.friends || []), ...(u.requests || []), ...(u.sent || [])])) {
+    try {
+      const f = await readUser(n); if (!f) continue;
+      for (const k of ['friends', 'requests', 'sent']) f[k] = (f[k] || []).map(x => same(x, old) ? nn : x);
+      if (f.fc) for (const k of Object.keys(f.fc)) if (same(k, old)) { f.fc[nn] = f.fc[k]; delete f.fc[k]; }
+      await store.write(pathOf(f.name), f);
+    } catch (e) { console.error('rename amigo', e); }
+  }
+  return { ok: true, me: meOf(u) };
+}
 /* ---------- operaciones ---------- */
 const OPS = {
   // jefe del día: el primero que lo pide fija el personaje de ese día y todos los demás reciben el mismo (aunque salgan personajes nuevos)
@@ -92,12 +122,12 @@ const OPS = {
     if (await store.create(path, { type: t })) return { ok: true, type: t };
     const again = await store.read(path); return { ok: true, type: again && again.type || t };
   },
-  async check({ name }) { if (!validName(name)) return { ok: false, libre: false, msg: 'Nombre no válido' }; return { ok: true, libre: !(await readUser(name)) }; },
-  async register({ name, token, profile }) {
-    if (!validName(name)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números');
+  async check({ name }) { if (!validName(name)) return { ok: false, libre: false, msg: 'Nombre no válido' }; if (nombreMalo(name)) return { ok: false, libre: false, msg: NOMBRE_NO }; return { ok: true, libre: !(await readUser(name)) }; },
+  async register({ name, token, profile, normas, cat14 }) {
+    if (!validName(name)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números'); if (nombreMalo(name)) throw new Err(400, NOMBRE_NO);
     if (!token || String(token).length < 20) throw new Err(400, 'Falta el token');
     const code = await claimTag(name.trim());
-    const u = { name: name.trim(), code, codeV: CODE_V, tokenHash: hash(token), created: Date.now(), profile: cleanProfile(profile), friends: [], requests: [], sent: [] };
+    const u = { name: name.trim(), code, codeV: CODE_V, tokenHash: hash(token), created: Date.now(), profile: cleanProfile(profile), friends: [], requests: [], sent: [], ...NORMA.acepta(normas, cat14) };
     // 1) nombre nunca usado: se crea (atómico, nadie más puede quedárselo a la vez)
     if (!(await store.create(pathOf(name), u))) {
       // 2) ya hay un archivo con ese nombre: si es una cuenta actual, está en uso; si es de antes del reinicio o de una cuenta borrada, queda libre
@@ -112,8 +142,8 @@ const OPS = {
     const u = await auth(name, token);
     if (hb && u.club) try { await store.write(onPath(u.club) + (u.code || keyOf(u.name)) + '.json', { n: u.name, t: Date.now(), fav: /^[a-z0-9]{2,20}$/.test(String(hb.fav)) ? hb.fav : '', sk: /^[\w-]{1,24}$/.test(String(hb.sk || '')) ? hb.sk : '' }); } catch (e) { console.error('conectado', e); }   // «estoy conectado», para el salón del clan
     try {   // quita de sus listas a los jugadores que ya no existen (reinicio)
-      let ch = false;
-      for (const k of ['friends', 'requests', 'sent']) { const keep = []; for (const n of u[k] || []) { if (await readUser(n)) keep.push(n); else ch = true; } u[k] = keep; }
+      let ch = false; const L = uniq([...(u.friends || []), ...(u.requests || []), ...(u.sent || [])]), M = await store.muchos(L.map(pathOf));   // todas las fichas en una sola lectura
+      for (const k of ['friends', 'requests', 'sent']) { const keep = (u[k] || []).filter(n => alive(M[pathOf(n)])); if (keep.length !== (u[k] || []).length) ch = true; u[k] = keep; }
       if (ch) await store.write(pathOf(u.name), u);
     } catch (e) { console.error('limpieza', e); }
     try { await ensureCode(u); await fillCodes(u); } catch (e) { console.error('codigo', e); }
@@ -126,6 +156,7 @@ const OPS = {
     const u = await auth(name, token);
     const t = await resolve(to);
     if (same(name, t.name)) throw new Err(400, 'No puedes invitarte a ti mismo');
+    if (bloq(u, t)) throw new Err(400, 'Tienes bloqueado a este jugador. Desbloquéalo antes en Ajustes'); if (bloq(t, u)) throw new Err(403, 'No puedes enviarle solicitudes a este jugador');
     if (u.friends.some(f => same(f, t.name))) throw new Err(400, 'Ya sois amigos');
     if (u.requests.some(f => same(f, t.name))) return OPS.respond({ name, token, from: t.name, accept: true });   // ya te había invitado él: amigos directamente
     const nueva = !t.requests.some(f => same(f, u.name));
@@ -160,24 +191,9 @@ const OPS = {
   },
   async rename({ name, token, newName }) {   // cambiar de nombre: mueve la ficha, actualiza el código y las listas de los amigos
     const u = await auth(name, token), nn = String(newName || '').replace(/\s+/g, ' ').trim();
-    if (!validName(nn)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números');
+    if (!validName(nn)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números'); if (nombreMalo(nn)) throw new Err(400, NOMBRE_NO);
     if (nn === u.name) throw new Err(400, 'Ese ya es tu nombre');
-    const old = u.name; u.name = nn; u.renames = (u.renames || 0) + 1;
-    if (!same(old, nn)) {
-      if (!(await store.create(pathOf(nn), u))) { const o = await store.read(pathOf(nn)); if (alive(o)) throw new Err(409, 'Ese nombre ya está en uso'); await store.write(pathOf(nn), u); }
-      await store.remove(pathOf(old));
-      try { const sb = await store.read(push.pathOf(old)); if (sb) { await store.write(push.pathOf(nn), sb); await store.remove(push.pathOf(old)); } } catch (e) { console.error('rename aviso', e); }   // los avisos siguen llegando con el nombre nuevo
-    } else await store.write(pathOf(nn), u);
-    if (u.code) await store.write(tagPath(u.code), { name: nn });
-    for (const n of uniq([...(u.friends || []), ...(u.requests || []), ...(u.sent || [])])) {
-      try {
-        const f = await readUser(n); if (!f) continue;
-        for (const k of ['friends', 'requests', 'sent']) f[k] = (f[k] || []).map(x => same(x, old) ? nn : x);
-        if (f.fc) for (const k of Object.keys(f.fc)) if (same(k, old)) { f.fc[nn] = f.fc[k]; delete f.fc[k]; }
-        await store.write(pathOf(f.name), f);
-      } catch (e) { console.error('rename amigo', e); }
-    }
-    return { ok: true, me: meOf(u) };
+    return renombra(u, nn);
   },
   async ranking({ name, token }) {   // tú y tus amigos: torneo de hoy y jefe de la semana (cada uno guarda su marca en su perfil)
     const u = await auth(name, token), out = [];
@@ -185,11 +201,11 @@ const OPS = {
     return { ok: true, list: out };
   },
   async mm({ name, token, code }) {   // cola online: si alguien espera (hace <15 s), te emparejas con él; si no, esperas tú
-    await auth(name, token); code = String(code || '').slice(0, 12);
+    const u = await auth(name, token); code = String(code || '').slice(0, 12);
     const q = await store.read('mm/queue.json'), now = Date.now();
     const mine = code && await store.read('rel/m-' + relCode(code) + '.json'); if (mine) return { ok: true, match: null, wait: true };   // ya hay alguien viniendo a mi sala
-    if (q && q.code && q.name !== name && now - q.t < 15000) { await store.write('mm/queue.json', {}); await store.write('rel/m-' + relCode(q.code) + '.json', { t: now }); return { ok: true, match: q.code }; }
-    await store.write('mm/queue.json', { code, name, t: now }); return { ok: true, match: null };
+    if (q && q.code && q.name !== name && now - q.t < 15000 && !(q.b || []).includes(u.code) && !(u.blk || []).some(b => b.c === q.u)) { await store.write('mm/queue.json', {}); await store.write('rel/m-' + relCode(q.code) + '.json', { t: now }); return { ok: true, match: q.code }; }
+    await store.write('mm/queue.json', { code, name, t: now, u: u.code, b: (u.blk || []).map(b => b.c) }); return { ok: true, match: null };   // a quien tienes bloqueado no te lo encuentras
   },
   async rel({ name, token, code, side, msgs, ack }) {   // partida por el servidor cuando no hay conexión directa: cada lado escribe SU fila y lee la del otro
     await auth(name, token); code = relCode(code); side = side === 'h' ? 'h' : 'g'; if (code.length < 4) throw new Err(400, 'Sala no válida');
@@ -201,8 +217,9 @@ const OPS = {
   },
   async mmCancel({ name, token, code }) { await auth(name, token); const q = await store.read('mm/queue.json'); if (q && q.code === code) await store.write('mm/queue.json', {}); return { ok: true }; },
   async repSave({ name, token, rep }) {   // repetición compartida: se guarda con un id corto
-    await auth(name, token); const txt = JSON.stringify(rep || {}); if (txt.length > 200000) throw new Err(400, 'Repetición demasiado grande');
-    const id = require('crypto').randomBytes(6).toString('base64url'); await store.write('replays/' + id + '.json', rep); return { ok: true, id };
+    const u = await auth(name, token), txt = JSON.stringify(rep || {}); if (txt.length > 200000) throw new Err(400, 'Repetición demasiado grande');
+    const id = Date.now().toString(36).padStart(8, '0') + crypto.randomBytes(3).toString('base64url'); await store.write('replays/' + id + '.json', rep);   // 12 letras: las 8 primeras son la fecha (caducan a los 90 días, ver _normas.js)
+    const I = (await store.read(NORMA.repDe(u))) || { l: [] }; I.l = [...I.l, id].slice(-200); await store.write(NORMA.repDe(u), I); return { ok: true, id };
   },
   async repGet({ id }) { if (!/^[\w-]{6,12}$/.test(String(id || ''))) throw new Err(400, 'Enlace no válido'); const rep = await store.read('replays/' + id + '.json'); if (!rep) throw new Err(404, 'No existe'); return { ok: true, rep }; },
   async pushSub({ name, token, sub }) {   // guarda la suscripción a avisos del móvil/navegador
@@ -214,7 +231,7 @@ const OPS = {
   async mailSend({ email, name, token }) {
     email = normMail(email); if (!email) throw new Err(400, 'Ese correo no es válido');
     if (!mailReady()) throw new Err(503, 'El inicio de sesión con correo aún no está activado');
-    if (name) await auth(name, token);   // vincular: hay que tener la sesión abierta
+    if (name) { if (menor(await auth(name, token))) throw new Err(403, 'Para vincular un correo tienes que tener 14 años'); }   // vincular: hay que tener la sesión abierta
     else if (!(await store.read(mailIdx(email)))) throw new Err(404, 'Ese correo no está vinculado a ninguna cuenta');
     const old = await store.read(mailCodePath(email)); if (old && Date.now() - old.t < 45000) throw new Err(429, 'Espera un poco antes de pedir otro código');
     const code = String(require('crypto').randomInt(0, 1e6)).padStart(6, '0');
@@ -281,7 +298,7 @@ const OPS = {
   /* ---------- CLUBES: crear, unirse, invitar amigos; las copas del club = suma de las de sus miembros ---------- */
   async clubCreate({ name, token, club, shield, open }) {
     const u = await auth(name, token); if (u.club) throw new Err(400, 'Ya estás en un clan. Sal primero');
-    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del clan debe tener de 3 a 10 letras, números o espacios');
+    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del clan debe tener de 3 a 10 letras, números o espacios'); if (nombreMalo(club)) throw new Err(400, NOMBRE_NO);
     const c = { name: club, owner: u.name, members: [u.name], total: 0, created: Date.now(), shield: cleanShield({ ...(shield || {}), e: 0 }), open: open !== false, reqs: [], chat: [] };
     if (!(await store.create(clubPath(club), c))) throw new Err(409, 'Ya existe un clan con ese nombre');
     u.club = club; await store.write(pathOf(u.name), u); await idxEdit(a => { if (!a.includes(club)) a.push(club); });
@@ -291,7 +308,7 @@ const OPS = {
     const u = await auth(name, token); let c = secreto(club, u) && !(u.clubInv || []).some(i => keyOf(i.club) === DEV_CLUB) ? null : await store.read(clubPath(club || u.club || '')); if (c) c = await shrinkClub(c);
     if (!c) { if (u.club && !club) { u.club = ''; await store.write(pathOf(u.name), u); } return { ok: true, club: null }; }
     const mine = c.members.some(m => keyOf(m) === keyOf(u.name)); if (mine) await victorias(c); const v = await clubView(c); v.open = c.open !== false;
-    if (mine) { v.chat = (c.chat || []).filter(x => !x.inv || (!x.off && Date.now() - x.t < INV_MS)).slice(-40); if (manda(c, u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
+    if (mine) { v.menor = menor(u); v.chat = NORMA.chatPara(c, u).filter(x => !x.inv || (!x.off && Date.now() - x.t < INV_MS)).slice(-40).map(({ n, t, m, inv }) => ({ n, t, m, inv })); if (manda(c, u.name)) v.reqs = (c.reqs || []).slice(0, 30); }
     return { ok: true, club: v, mine };
   },
   async clubList({ q, name, token }) {
@@ -315,16 +332,7 @@ const OPS = {
     u.club = c.name; u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(c.name)); await store.write(pathOf(u.name), u); await sentOff(mia, u.name);
     return { ok: true, club: await clubView(c) };
   },
-  async clubLeave({ name, token }) {
-    const u = await auth(name, token); if (!u.club) return { ok: true };
-    const c = await store.read(clubPath(u.club)); u.club = ''; await store.write(pathOf(u.name), u);
-    if (c) {
-      c.members = c.members.filter(m => keyOf(m) !== keyOf(u.name));
-      if (!c.members.length) { await store.remove(clubPath(c.name)); await idxEdit(a => { const i = a.indexOf(c.name); if (i >= 0) a.splice(i, 1); }); }
-      else { if (keyOf(c.co) === keyOf(u.name)) c.co = ''; if (keyOf(c.owner) === keyOf(u.name)) { c.owner = await heredero(c, u.name); if (keyOf(c.co) === keyOf(c.owner)) c.co = ''; } await store.write(clubPath(c.name), c); }
-    }
-    return { ok: true };
-  },
+  async clubLeave({ name, token }) { const u = await auth(name, token); await saleClan(u); return { ok: true }; },
   async clubInvite({ name, token, friend }) {
     const u = await auth(name, token); if (!u.club) throw new Err(400, 'No estás en ningún clan');
     if (!(u.friends || []).some(f => keyOf(f) === keyOf(friend))) throw new Err(400, 'Solo puedes invitar a tus amigos');
@@ -348,7 +356,7 @@ const OPS = {
   async clubRename({ name, token, club }) {   // solo el líder: cambia el nombre del club
     const u = await auth(name, token); let c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan');
     if (keyOf(c.owner) !== keyOf(u.name)) throw new Err(403, 'Solo el líder del clan puede cambiar el nombre');
-    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del clan debe tener de 3 a 10 letras, números o espacios');
+    club = String(club || '').trim().replace(/\s+/g, ' '); if (!validClub(club)) throw new Err(400, 'El nombre del clan debe tener de 3 a 10 letras, números o espacios'); if (nombreMalo(club)) throw new Err(400, NOMBRE_NO);
     c = await renameClub(c, club); return { ok: true, name: c.name };
   },
   async clubCo({ name, token, who }) {   // solo el líder: nombra al co-líder (uno solo; who vacío = quitarlo). Si el líder se va, el co-líder pasa a líder
@@ -376,24 +384,25 @@ const OPS = {
     }
     await store.write(clubPath(c.name), c); return { ok: true };
   },
-  async clubChatDel({ name, token, t }) {   // borrar un mensaje propio del chat
+  async clubChatDel({ name, token, t, who }) {   // borrar un mensaje propio del chat; el líder y el co-líder, el de cualquiera
     const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan');
-    c.chat = (c.chat || []).filter(x => !(x.t === +t && keyOf(x.n) === keyOf(u.name))); await store.write(clubPath(c.name), c); return { ok: true };
+    const de = who && manda(c, u.name) ? who : u.name; c.chat = (c.chat || []).filter(x => !(x.t === +t && keyOf(x.n) === keyOf(de))); await store.write(clubPath(c.name), c); return { ok: true };
   },
   async clubChat({ name, token, text, inv }) {   // chat del club: solo miembros
     const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan');
-    text = String(text || '').trim().slice(0, 140); if (!text) throw new Err(400, 'Escribe algo');
-    c.chat = (c.chat || []).slice(-59); const msg = { n: u.name, t: Date.now(), m: text }; if (/^[A-Z0-9]{4,8}$/.test(String(inv || ''))) msg.inv = inv; c.chat.push(msg); await store.write(clubPath(c.name), c); return { ok: true };
+    const amis = /^[A-Z0-9]{4,8}$/.test(String(inv || '')); text = amis ? '¡Quién se atreve a un amistoso!' : String(text || '').trim().slice(0, 140); if (!text) throw new Err(400, 'Escribe algo');
+    if (!amis) { NORMA.puedeHablar(u); if (privado(text)) throw new Err(400, 'Por seguridad no se pueden mandar enlaces, correos ni teléfonos'); text = tapa(text); }
+    c.chat = (c.chat || []).slice(-59); const msg = { n: u.name, c: u.code, t: Date.now(), m: text }; if (amis) msg.inv = inv; c.chat.push(msg); await store.write(clubPath(c.name), c); return { ok: true };
   },
   async clubOn({ name, token }) {   // miembros conectados ahora mismo, con su personaje favorito y su skin
-    const { c } = await myClub(name, token), M = new Set(c.members.map(keyOf)), L = (await store.list(onPath(c.name))).map(x => x.data).filter(x => x && Date.now() - x.t < 150000 && M.has(keyOf(x.n)));
+    const { u, c } = await myClub(name, token), M = new Set(c.members.map(keyOf).filter(k => !(u.blk || []).some(b => keyOf(b.n) === k))), L = (await store.list(onPath(c.name))).map(x => x.data).filter(x => x && Date.now() - x.t < 150000 && M.has(keyOf(x.n)));
     return { ok: true, list: L.sort((a, b) => b.t - a.t).slice(0, 12).map(x => ({ n: x.n, fav: x.fav, sk: x.sk })) };
   },
   // SALÓN DEL CLAN casi en tiempo real: quién está dentro ahora mismo. El juego lo pide cada 1,5 s mientras miras el salón, así que va ligero:
   // la cuenta y el clan se recuerdan 45 s, «estoy dentro» se apunta cada 8 s y solo se lee la lista. fuera: acaba de salir (desaparece al momento)
   async clubAqui({ name, token, fav, sk, fuera }) {
     const k = keyOf(name) + '|' + hash(String(token)); let m = AQUI.get(k);
-    if (!m || Date.now() - m.t > 45000) { const { u, c } = await myClub(name, token); m = { t: Date.now(), w: m ? m.w : 0, f: m ? m.f : '', n: u.name, dir: aquiPath(c.name), id: u.code || keyOf(u.name), M: new Set(c.members.map(keyOf)) }; if (AQUI.size > 500) AQUI.clear(); AQUI.set(k, m); }
+    if (!m || Date.now() - m.t > 45000) { const { u, c } = await myClub(name, token); m = { t: Date.now(), w: m ? m.w : 0, f: m ? m.f : '', n: u.name, dir: aquiPath(c.name), id: u.code || keyOf(u.name), M: new Set(c.members.map(keyOf).filter(k => !(u.blk || []).some(b => keyOf(b.n) === k))) }; if (AQUI.size > 500) AQUI.clear(); AQUI.set(k, m); }
     const yo = m.dir + m.id + '.json'; if (fuera) { AQUI.delete(k); await store.remove(yo); return { ok: true, list: [] }; }
     fav = /^[a-z0-9]{2,20}$/.test(String(fav)) ? fav : ''; sk = /^[\w-]{1,24}$/.test(String(sk || '')) ? sk : ''; const f = fav + sk;
     if (Date.now() - m.w > 8000 || f !== m.f) { m.w = Date.now(); m.f = f; await store.write(yo, { n: m.n, t: Date.now(), fav, sk }); }
@@ -414,13 +423,12 @@ const OPS = {
     const mira = async (pre, ok) => { for (const x of await store.list(pre)) if (!ok(x)) fuera.push(x.path); };
     await mira('tags/', x => code.has(x.path.slice(5, -5)) || x.data && key.has(keyOf(x.data.name))); await mira('save/', x => code.has(x.path.slice(5, -5)));
     await mira('email/', x => x.data && (code.has(x.data.code) || vivos.some(u => isDev(u) && same(u.name, x.data.name)))); await mira('push/', x => vivos.some(u => push.pathOf(u.name) === x.path || x.path === 'push/' + encodeURIComponent(u.name.toLowerCase()) + '.json'));
-    await mira('clubs/', x => x.data && (keyOf(x.data.name) === DEV_CLUB || x.data.created >= REINICIO)); await mira('clubboss/', () => false); await mira('on/', () => false); await mira('guerra/', x => x.data && x.data.t0 >= REINICIO); await mira('gu/', x => code.has(x.path.slice(3, -5)));
+    await mira('clubs/', x => x.data && (keyOf(x.data.name) === DEV_CLUB || x.data.created >= REINICIO)); await mira('clubboss/', () => false); for (const p of ['on/', 'bugs/', 'replays/', 'repidx/', 'denuncias/', 'fama/', 'contacto/', 'bajas/', 'alias/']) await mira(p, () => false); await mira('guerra/', x => x.data && x.data.t0 >= REINICIO); await mira('gu/', x => code.has(x.path.slice(3, -5)));
     const c = await store.read(clubPath(DEV_CLUB)); if (c && c.members.some(m => !key.has(keyOf(m)))) { c.members = c.members.filter(m => key.has(keyOf(m))); c.reqs = []; await store.write(clubPath(DEV_CLUB), c); }
     let n = 0; while (n < fuera.length && Date.now() - t0 < 7000) { const L = fuera.slice(n, n + 20); await Promise.all(L.map(p => store.remove(p))); n += L.length; }
     const cl = await store.list('clubs/'); await store.write('clubidx.json', { names: cl.map(x => x.data).filter(x => x && (keyOf(x.name) === DEV_CLUB || x.created >= REINICIO)).map(x => x.name) });
     return { ok: true, borrados: n, quedan: fuera.length - n, cuentas: vivos.length };
   },
-  async borrar({ name, token }) { const u = await auth(name, token); if (u.code) await store.remove(tagPath(u.code)); await store.remove(pathOf(name)); return { ok: true }; },
 };
 
 // escudo del club: marco, dibujo y 3 colores (misma lista que js/escudos.js)
@@ -487,6 +495,9 @@ const GUERRA = require('./_guerra')({ Err, keyOf, cleanShield, DEV_CLUB, myClub,
 
 Object.assign(OPS, require('./_pagos')({ Err, auth, isDev, guarda: u => store.write(pathOf(u.name), u) }));   // Pase Plus (Stripe)
 
+const isMod = u => DEV_CODES.includes(u.code) || DEV_NAMES.includes(keyOf(u.name)), bloq = (u, x) => (u.blk || []).some(b => b.c === x.code);   // isMod: quién revisa las denuncias
+const NORMA = require('./_normas')({ Err, auth, isMod, menor, bloq, keyOf, same, uniq, pathOf, aliasOf, tagPath, savePath, mailIdx, mailCodePath, clubPath, onPath, aquiPath, readUser, resolve, normMail, normTag, hash, saleClan, renombra, renameClub, manda, meOf }); Object.assign(OPS, NORMA.OPS);   // normas, denuncias, bloqueos y borrado de la cuenta
+
 const PAUSA = false;   // true: cierra las cuentas unos minutos (mudanzas de la base de datos)
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -500,3 +511,4 @@ module.exports = async (req, res) => {
   try { res.statusCode = 200; res.end(JSON.stringify(await fn(body))); }
   catch (e) { res.statusCode = e.code || 500; res.end(JSON.stringify({ ok: false, msg: e.code ? e.message : 'Error del servidor' })); if (!e.code) console.error(e); }
 };
+module.exports.diario = NORMA.diario;   // limpieza de cada día (la llama api/avisos.js)

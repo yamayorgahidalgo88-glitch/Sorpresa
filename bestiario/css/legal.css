@@ -1,0 +1,16 @@
+/* páginas legales: privacidad, condiciones, borrar cuenta, contacto y licencias */
+@font-face{font-family:"Lilita One";src:url(../assets/fuente/lilita_ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Lilita One";src:url(../assets/fuente/lilita.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+*{box-sizing:border-box}html{background:#241a4d;color:#f4f0ff;font:400 16px/1.55 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:720px;padding:18px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}header img{height:64px;display:block}
+.dentro header img{height:44px}.dentro header{padding-right:44px}
+h1,h2,button,.b{font-family:"Lilita One",system-ui,sans-serif;font-weight:400}h1{font-size:30px;line-height:1.1;margin:10px 0 4px;color:#ffd84a}h2{font-size:21px;margin:26px 0 6px;color:#ffd84a}
+p,ul{margin:8px 0}ul{padding-left:22px}li+li{margin-top:5px}a{color:#8fd0ff}small,.f{color:#c9bdf0;font-size:14px}
+.res{background:#3a2a78;border:3px solid #16142e;border-radius:18px;padding:6px 16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}td,th{border-bottom:2px solid #4b3a8c;padding:8px 6px;text-align:left;vertical-align:top}th{color:#ffd84a}
+button,.b{display:inline-block;border:3px solid #16142e;border-radius:14px;padding:10px 16px;font-size:17px;color:#fff;background:#3d8bfd;box-shadow:0 4px 0 #16142e;cursor:pointer;text-decoration:none}button:disabled{opacity:.5}button.r{background:#e04a5a}button.g{background:#35b84a}
+#idi{font-size:14px;padding:6px 10px}input,textarea,select{width:100%;padding:12px;border:3px solid #16142e;border-radius:14px;font:600 16px system-ui;margin:4px 0 10px;background:#fff;color:#1c1740}
+.op{background:#33256b;border:3px solid #16142e;border-radius:18px;padding:4px 16px 14px;margin:14px 0}.msg{min-height:22px;font-weight:600}.msg.mal{color:#ffb0b0}.msg.bien{color:#9ff0a8}
+footer{margin-top:36px;padding-top:14px;border-top:2px solid #4b3a8c;font-size:14px}footer a{margin-right:12px;display:inline-block}
+html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none}

@@ -9,7 +9,7 @@ def mx(a, b, t): return [a[i] + (b[i] - a[i]) * t for i in range(3)]
 LUZ = Vector((-.4, .5, .77)).normalized()
 def lit(c, n, amb=.66, k=.5):
     s = amb + k * max(0, n.normalized().dot(LUZ)); return [min(1, x * s) for x in c] + [1]
-CREAM, RED, PINK, OREO, OREO2, BLUE = hx('#fff4e6'), hx('#f0203c'), hx('#ff6fc0'), hx('#2a1210'), hx('#4a2620'), hx('#35b8ff')
+CREAM, RED, PINK, CACAO, CACAO2, BLUE = hx('#fff4e6'), hx('#f0203c'), hx('#ff6fc0'), hx('#2a1210'), hx('#4a2620'), hx('#35b8ff')
 class M:
     def __init__(s): s.V, s.F, s.C = [], [], []
     def grid(s, fn, nu, nv, col):   # superficie u,v cerrada en u; fn -> (punto, normal)
@@ -51,7 +51,7 @@ for z0, sg in ((.075, 1), (-.075, -1)):
     prof = [(.001, sg * .1), (.12, sg * .1), (.3, sg * .1), (.36, sg * .085), (.4, sg * .05), (.39, 0), (.001, 0)]
     def fn(u, v, prof=prof, z0=z0, sg=sg):
         i = round(v * (len(prof) - 1)); r, z = prof[i]; a = math.tau * u; r *= dent(a) if r > .3 else 1; return Vector((r * math.cos(a), r * math.sin(a), z0 + z)), Vector((math.cos(a) * (r > .33), math.sin(a) * (r > .33), sg * (1 if r < .37 else .3)))
-    m.grid(fn, 72, 6, lambda u, v: OREO2 if (v < .4 and math.cos(12 * math.tau * u) > .2) or v < .2 else OREO)
+    m.grid(fn, 72, 6, lambda u, v: CACAO2 if (v < .4 and math.cos(12 * math.tau * u) > .2) or v < .2 else CACAO)
 m.lathe([(.001, .07), (.34, .07), (.37, .035), (.37, -.035), (.34, -.07), (.001, -.07)], lambda u, v: CREAM)
 m.save('aly_d_galleta')
 # piruleta de remolino con palo
