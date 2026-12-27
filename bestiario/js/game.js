@@ -1,8 +1,8 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230k';
-import { DIA } from './diamante.js?v=20261230k';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230k';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230k';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230k';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230l';
+import { DIA } from './diamante.js?v=20261230l';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230l';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230l';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230l';
 
 /* =========================================================
    DATOS
@@ -687,6 +687,14 @@ const gridToScreen = (gx, gy) => { if (MIRROR) { gx = COLS - gx; gy = ROWS - gy;
 const screenToGrid = (sx, sy) => { const [u, v] = apply(Hinv, (sx - OX) / S, (sy - OY) / S); return MIRROR ? [COLS - u * COLS, ROWS - (1 - v) * ROWS] : [u * COLS, (1 - v) * ROWS]; };
 function setMirror(on) { MIRROR = on; if (B3.scene) B3.scene.rotation.y = on ? Math.PI : 0; for (const u of units) if (u.lbl) u.lbl.el.className = 'lbl ' + (mine(u) ? 'p' : 'e'); }
 const mine = u => (u.team === 'p') !== MIRROR;
+/* TABLERO GIRADO (el invitado online): la escena entera está rotada 180°, pero los efectos calculan todo en casillas (W3). Lo que three.js mide «en el mundo» hay que pasarlo por aquí
+   o sale apuntando al revés (le pasaba a la escarcha de Cryo, 27-12). Solo dibujo: no toca la partida */
+const alTablero = v => MIRROR ? v.set(-v.x, v.y, -v.z) : v;   // del mundo a la escena girada (medio giro: vale también al revés)
+const GIRO = new THREE.Quaternion(0, 1, 0, 0), deCara = m => { if (MIRROR) m.quaternion.premultiply(GIRO); return m; };   // para lo que va inclinado hacia la cámara con una rotación fija
+{ const mira = THREE.Object3D.prototype.lookAt; THREE.Object3D.prototype.lookAt = function (x, y, z) {
+  if (!MIRROR || this.isCamera) return mira.call(this, x, y, z);
+  let o = this; while (o.parent) o = o.parent; if (o !== B3.scene) return mira.call(this, x, y, z);
+  return x.isVector3 ? mira.call(this, -x.x, x.y, -x.z) : mira.call(this, -x, y, -z); }; }
 const tileW = gy => { const a = gridToScreen(0, gy), b = gridToScreen(COLS, gy); return Math.hypot(b[0] - a[0], b[1] - a[1]) / COLS; };
 
 // escena 3D de la batalla, superpuesta a la imagen del tablero con su misma perspectiva
@@ -5420,7 +5428,7 @@ function laser(u, t) {
 // rayo rojo en 3D que sale del ojo de Ogul (se tapa con la capucha y con los personajes como un objeto más)
 // LÁSER 3D (piezas de tools/blender/fx_laser.py): haz con brillo + núcleo blanco + espiral de energía que gira,
 // destello en la salida, y en el impacto destello, onda que se abre y chispas. o: { col, core, w, dur }
-const _camQ = () => B3.camera.quaternion;
+const _cq = new THREE.Quaternion(), _camQ = () => MIRROR ? _cq.copy(B3.camera.quaternion).premultiply(GIRO) : B3.camera.quaternion;   // de cara a la cámara, también con el tablero girado
 const _tmpQ = new THREE.Quaternion();
 function fxm(name, col, add = true, op = 1) { const m = createFx(name, add); m.material.color.set(col); m.material.opacity = op; return m; }
 function laserBeam(A, B, o) {
@@ -5513,7 +5521,7 @@ function bone(u, t) {
     const mesh = createProp(fire ? 'sk_wirex_hueso' : 'wyrex_hueso', .5); B3.scene.add(mesh);
     sim.proj.push({ free: true, kind: 'bone', mesh, color: wc, size: .1, gx: ox, gy: oy, tgx: ox + dc * 2, tgy: oy + dr * 2, p: 0, x: ox, y: oy, h: .6,
       upd(p, dt) {
-        mesh.position.set(p.x - 2.5, .5, 4 - p.y); mesh.rotation.set(-1.0, 0, (p.spin = (p.spin || 0) + dt * 16));
+        mesh.position.set(p.x - 2.5, .5, 4 - p.y); mesh.rotation.set(-1.0, 0, (p.spin = (p.spin || 0) + dt * 16)); deCara(mesh);
         p.p += dt / 1.05; const leg = p.p < .5 ? 0 : 1, k = Math.max(0, leg ? 2 - p.p * 2 : p.p * 2); p.x = ox + dc * 2 * k; p.y = oy + dr * 2 * k;
         for (const v of units) if (v.alive && v.team !== u.team && !hit[leg].has(v) && Math.hypot(v.gx - p.x, v.gy - p.y) < .5) {
           hit[leg].add(v); damage(v, u.atk, u); charge(u); sfx.hit(); burstAt(v.gx, v.gy, .5, wc, 6, { glow: true, spd: 1.2 });
@@ -5710,7 +5718,7 @@ function ballProj(o) {   // balón 3D que vuela de (ox,oy) a (tx,ty) con una alt
       const tx = typeof o.tx === 'function' ? o.tx() : o.tx, ty = typeof o.ty === 'function' ? o.ty() : o.ty;   // destino fijo o que sigue al objetivo
       p.x = o.ox + (tx - o.ox) * k; p.y = o.oy + (ty - o.oy) * k; p.h = (o.h0 || .7) + Math.sin(Math.PI * k) * (o.arc || 0) - k * ((o.h0 || .7) - (o.h1 ?? .4));
       mesh.position.set(p.x - 2.5, p.h, 4 - p.y);
-      if (bush) { mesh.quaternion.copy(B3.camera.quaternion); if (vrand(0, 1) < .6) burstAt(p.x, p.y, p.h - .1, vrand(0, 1) < .5 ? '#d9b47c' : '#8a5a2c', 1, { spd: .4, up: .3, g: 1, life: .45, size: .07 }); }   // nunca gira: así no se nota que es plano
+      if (bush) { mesh.quaternion.copy(_camQ()); if (vrand(0, 1) < .6) burstAt(p.x, p.y, p.h - .1, vrand(0, 1) < .5 ? '#d9b47c' : '#8a5a2c', 1, { spd: .4, up: .3, g: 1, life: .45, size: .07 }); }   // nunca gira: así no se nota que es plano
       else mesh.rotation.set(p.p * 14, p.p * 9, 0);
       if (p.p >= 1) { p.done = true; dropMesh(p); o.hit && o.hit(); }
     } };
@@ -7066,7 +7074,7 @@ function eivSuper(u, t, L, A) {
       p.fired = true; let v = tg; if (eivHidden(v)) v = enemiesOf(u).filter(e => !eivHidden(e)).sort((a, b) => b.hp - a.hp)[0];
       if (v) {
         const B = chestOf(v, .4);
-        for (const o of ovs) { o.m.updateWorldMatrix(true, false); o.m.localToWorld(tip.set(0, -.06 * S, .62 * S)); eivBeam(tip.clone(), B, { w: .055, dur: .32, sparks: 5, mus }); }
+        for (const o of ovs) { o.m.updateWorldMatrix(true, false); o.m.localToWorld(tip.set(0, -.06 * S, .62 * S)); eivBeam(alTablero(tip.clone()), B, { w: .055, dur: .32, sparks: 5, mus }); }
         if (u.alive) eivBeam(muzzleOf(u, v, .4), B, { w: .085, dur: .38, sparks: 10, mus });
         const tot = (u.alive ? 1 : 0) + ovs.length * mul;
         schedule(.07, () => { if (!eivHidden(v)) { damage(v, A * tot, u, '', true); burstAt(v.gx, v.gy, .6, mus ? '#d04aff' : '#ff2a3a', 18, { glow: true, spd: 2.2, up: 1.6 }); shake = Math.max(shake, 6); sfx.boom(); } });
@@ -7460,7 +7468,7 @@ function fxDrop(name, from, vel, size, splat, splatSize) {
 // punto de salida del ataque (ojo de Ogul, boca de Feirón) en la escena; si el modelo aún no tiene, a media altura delante de él
 // ¡OJO! sale de un hueso del modelo: SOLO para dibujar (nunca para tiempos, daño ni azar del combate; en cada móvil da un valor distinto)
 function muzzleOf(u, t, h = .55) {
-  const v = new THREE.Vector3(); if (u.rig.muzzle) return u.rig.muzzle(v);
+  const v = new THREE.Vector3(); if (u.rig.muzzle) return alTablero(u.rig.muzzle(v));
   const d = t ? Math.atan2(t.gx - u.gx, t.gy - u.gy) : 0; return W3(u.gx + Math.sin(d) * .25, u.gy + Math.cos(d) * .25, h);
 }
 // pecho del objetivo (en la escena)
@@ -7757,7 +7765,7 @@ function snowFreeze(v, L) {
 }
 // shuriken 3D (yuki_shuriken.glb, hecho en Blender): vuela girando, inclinado hacia la cámara, con estela de escarcha
 function shuriMesh(size) {
-  const w = new THREE.Group(), s = createProp('yuki_shuriken', size); w.add(s); w.rotation.x = -.95; w.userData.dispose = () => s.userData.dispose(); w.userData.spin = s; return w;
+  const w = new THREE.Group(), s = createProp('yuki_shuriken', size); w.add(s); w.rotation.x = -.95; deCara(w); w.userData.dispose = () => s.userData.dispose(); w.userData.spin = s; return w;
 }
 function flyShuriken(u, x0, y0, tx, ty, dur, size, onHit, h0 = .75, h1 = .6) {
   const mesh = shuriMesh(size); B3.scene.add(mesh); mesh.position.copy(W3(x0, y0, h0));
@@ -7883,7 +7891,7 @@ function serafoNote(u, t) {
     if (!u.alive) return; const s = cellOf(u), d = egisDir(u, t && t.alive ? t : null), k = u.atk / CHARS.serafo.atk, dado = new Set(), paso = .11, N = 2, dur = (N + .5) * paso, x0 = s.c + .5, y0 = s.r + .5, i0 = u.sfN = (u.sfN || 0) + 1;
     sfx.shoot(); serafoRing(u, 1.3, .5);
     fx3('fx_serafo_nota', { solid: true, dur: dur + .1, tick(p, m, q0, dt) {
-      const q = Math.min(1, p.t / dur) * (N + .35), x = x0 + d[0] * (.25 + q), y = y0 + d[1] * (.25 + q); m.position.copy(W3(x, y, .55 + Math.sin(p.t * 22) * .03)); m.rotation.set(-.45, 0, Math.sin(p.t * 24) * .2); m.scale.setScalar(.42 * Math.min(1, .4 + p.t * 9)); m.material.opacity = p.t < dur ? 1 : 1 - (p.t - dur) / .1;
+      const q = Math.min(1, p.t / dur) * (N + .35), x = x0 + d[0] * (.25 + q), y = y0 + d[1] * (.25 + q); m.position.copy(W3(x, y, .55 + Math.sin(p.t * 22) * .03)); m.rotation.set(-.45, 0, Math.sin(p.t * 24) * .2); deCara(m); m.scale.setScalar(.42 * Math.min(1, .4 + p.t * 9)); m.material.opacity = p.t < dur ? 1 : 1 - (p.t - dur) / .1;
       for (p.tr = (p.tr || 0) + dt; p.tr > .025; p.tr -= .025) burstAt(x, y, .55, SF_COL[i0 % 2], 1, { glow: true, spd: .3, up: .2, life: .35, size: .07, g: 0 }); } });
     for (let i = 1; i <= N; i++) schedule(i * paso, () => {
       const c = s.c + d[0] * i, r = s.r + d[1] * i;
@@ -7916,7 +7924,7 @@ function nimboPuff(u, t) {
   const n = u.puffN = (u.puffN || 0) + 1, storm = n % 3 === 0;
   schedule(.22, () => {
     if (!u.alive) return; const d = egisDir(u, t), x0 = u.gx + d[0] * .4, y0 = u.gy + d[1] * .4, dur = .2; sfx.shoot(); burstAt(x0, y0, .55, '#efeaff', 6, { spd: .8, up: .4, g: 0, life: .35 });
-    fx3(storm ? 'fx_nimbo_trueno' : 'fx_nimbo_nube', { solid: true, dur: dur + .08, tick(p, m) { const q = Math.min(1, p.t / dur); m.position.copy(W3(x0 + (t.gx - x0) * q, y0 + (t.gy - y0) * q, .55 + Math.sin(q * Math.PI) * .12)); m.rotation.set(-.35, 0, Math.sin(p.t * 20) * .12); const k = (storm ? .5 : .4) * (.5 + .5 * q); m.scale.set(k, k * (1 - .15 * Math.sin(p.t * 26)), k); m.material.opacity = p.t < dur ? 1 : 1 - (p.t - dur) / .08; } });
+    fx3(storm ? 'fx_nimbo_trueno' : 'fx_nimbo_nube', { solid: true, dur: dur + .08, tick(p, m) { const q = Math.min(1, p.t / dur); m.position.copy(W3(x0 + (t.gx - x0) * q, y0 + (t.gy - y0) * q, .55 + Math.sin(q * Math.PI) * .12)); m.rotation.set(-.35, 0, Math.sin(p.t * 20) * .12); deCara(m); const k = (storm ? .5 : .4) * (.5 + .5 * q); m.scale.set(k, k * (1 - .15 * Math.sin(p.t * 26)), k); m.material.opacity = p.t < dur ? 1 : 1 - (p.t - dur) / .08; } });
     schedule(dur, () => {
       if (!u.alive || !t.alive) return; const q = cellOf(t); damage(t, basicDmg(u), u); charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#efeaff', 10, { spd: 1.3, up: .6, g: 0, life: .4 });
       if (!storm) return; nimboBolt(t.gx, t.gy, .9); shake = Math.max(shake, 2);
@@ -7925,7 +7933,7 @@ function nimboPuff(u, t) {
   });
 }
 function nimboBolt(x, y, s = 1) {   // rayo dorado que cae
-  fx3('fx_nimbo_rayo', { solid: true, dur: .28, tick(p, m, k) { m.position.copy(W3(x, y, .1)); m.rotation.set(-.2, 0, 0); m.scale.set(s * (k < .5 ? 1 : 2 - 2 * k), s * Math.min(1, p.t / .05), s); m.material.opacity = k < .5 ? 1 : 2 - 2 * k; } }); burstAt(x, y, .3, '#ffe05a', 8, { glow: true, spd: 1.6, up: 1 });
+  fx3('fx_nimbo_rayo', { solid: true, dur: .28, tick(p, m, k) { m.position.copy(W3(x, y, .1)); m.rotation.set(-.2, 0, 0); deCara(m); m.scale.set(s * (k < .5 ? 1 : 2 - 2 * k), s * Math.min(1, p.t / .05), s); m.material.opacity = k < .5 ? 1 : 2 - 2 * k; } }); burstAt(x, y, .3, '#ffe05a', 8, { glow: true, spd: 1.6, up: 1 });
 }
 function nimboFlop(u, t, L, A) {
   const k = A / CHARS.nimbo.atk, al = units.filter(v => v !== u && v.alive && v.team === u.team && !v.summon && !v.ingr && !v.balloon).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp || a.seq - b.seq)[0]; let dest = null;
@@ -8094,7 +8102,7 @@ function treasonVinyl(n, a, b, dur, size) {   // jeque: vinilos que vuelan plano
   const col = { roja: '#ff5a8a', negra: '#b48aff', oro: '#ffd86b' }[n]; let tr = 0;
   fx3('fx_vinilo_' + n, { solid: true, dur: dur + .1, tick(p, m, k, dt) {
     const q = Math.min(1, p.t / dur), x = a[0] + (b[0] - a[0]) * q, y = a[1] + (b[1] - a[1]) * q;
-    m.position.copy(W3(x, y, .5 + .1 * Math.sin(q * Math.PI))); m.rotation.set(-Math.PI / 2 + .5, 0, -p.t * 24, 'XYZ'); m.scale.setScalar(size * 1.05 * Math.min(1, .5 + p.t * 8)); m.material.opacity = clamp((dur + .1 - p.t) / .1, 0, 1);
+    m.position.copy(W3(x, y, .5 + .1 * Math.sin(q * Math.PI))); m.rotation.set(-Math.PI / 2 + .5, 0, -p.t * 24, 'XYZ'); deCara(m); m.scale.setScalar(size * 1.05 * Math.min(1, .5 + p.t * 8)); m.material.opacity = clamp((dur + .1 - p.t) / .1, 0, 1);
     if (q < 1) for (tr += dt; tr > .03; tr -= .03) burstAt(x, y, .5, col, 1, { glow: true, spd: .15, up: .15, life: .28, size: n === 'oro' ? .09 : .06, g: 0 });
   } });
   schedule(dur, () => { for (let i = 0; i < (n === 'oro' ? 2 : 1); i++) fxNota(b[0], b[1], .6, n === 'oro' ? '#ffc93c' : col, i + (b[0] * 3 | 0), { size: .17, dur: .7, up: .7, spd: .35 }); });
@@ -8166,7 +8174,7 @@ function carlRoll(u, L, A) {
   const G1 = new THREE.Group(); mesh.add(G1); const mete = () => { for (const c of mesh.children.slice()) if (c !== G1) G1.add(c); };   // el dado carga aparte: se mete en el grupo que gira
   sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {   // sube dando vueltas, y se para enseñando el número a la cámara
     p.t += dt; mete(); const k = Math.min(1, Math.max(0, (p.t - .3) / T0)), e = 1 - (1 - k) ** 3, h = (u.rig && u.rig.height || 1.4) + .15;
-    if (p.mesh) { p.mesh.position.copy(W3(u.gx, u.gy, h + .55 * Math.min(1, p.t / .35) + Math.sin(p.t * 5) * .03)); p.mesh.quaternion.copy(B3.camera.quaternion); G1.rotation.set(rx + (1 - e) * 13, ry + (1 - e) * 9, 0); p.mesh.scale.setScalar(Math.min(1, p.t * 5) * (k >= 1 ? 1 + .35 * Math.max(0, 1 - (p.t - .8) * 5) : 1) * (p.t > FIN ? Math.max(.01, 1 - (p.t - FIN) * 5) : 1)); }
+    if (p.mesh) { p.mesh.position.copy(W3(u.gx, u.gy, h + .55 * Math.min(1, p.t / .35) + Math.sin(p.t * 5) * .03)); p.mesh.quaternion.copy(_camQ()); G1.rotation.set(rx + (1 - e) * 13, ry + (1 - e) * 9, 0); p.mesh.scale.setScalar(Math.min(1, p.t * 5) * (k >= 1 ? 1 + .35 * Math.max(0, 1 - (p.t - .8) * 5) : 1) * (p.t > FIN ? Math.max(.01, 1 - (p.t - FIN) * 5) : 1)); }
     if (p.t > FIN + .2 || !u.alive) { p.done = true; dropMesh(p); }
   } });
   schedule(.8, () => {
@@ -8406,7 +8414,7 @@ function umbraBolt(u, t, size, onHit, tint = null) {
     upd(p, dt) {
       p.p += dt / dur; const k = Math.min(1, p.p); if (t.alive) { tx = t.gx; ty = t.gy; }
       p.x = ox + (tx - ox) * k; p.y = oy + (ty - oy) * k; p.h = .6 + .15 * k + Math.sin(Math.PI * k) * .1;
-      mesh.position.set(p.x - 2.5, p.h, 4 - p.y); if (cris) mesh.rotation.set(0, Math.atan2(tx - ox, -(ty - oy)), 0); else { mesh.quaternion.copy(B3.camera.quaternion); mesh.rotateX(Math.sin(sim.t * 5) * .25); } mesh.userData.tick(sim.t);
+      mesh.position.set(p.x - 2.5, p.h, 4 - p.y); if (cris) mesh.rotation.set(0, Math.atan2(tx - ox, -(ty - oy)), 0); else { mesh.quaternion.copy(_camQ()); mesh.rotateX(Math.sin(sim.t * 5) * .25); } mesh.userData.tick(sim.t);
       if (RND() < .5) burstAt(p.x, p.y, p.h, tint ? '#7fd8ff' : cris ? '#c9a0ff' : '#6a5cff', 1, { spd: .15, up: .1, life: .3, size: .05, g: 0, glow: true });
       if (p.p >= 1) { p.done = true; dropMesh(p); if (cris) cristalRoto(tx, ty, .55, 5, .16); onHit(); }
     } });
@@ -8442,7 +8450,7 @@ function rixFangs(u, R) {
 // nota musical que sube flotando (solo adorno: no usa el azar del combate)
 function fxNota(x, y, h, col, i = 0, o = {}) {
   const a = i * 2.4, dur = o.dur || .9, sp = o.spd ?? .55, sz = o.size || .2;
-  fx3('fx_nota', { solid: true, dur, tick(p, m, k) { m.position.copy(W3(x + Math.cos(a) * sp * k, y + Math.sin(a) * sp * k * .6, h + (o.up ?? .9) * k)); m.rotation.set(-.35, 0, Math.sin(p.t * 7 + i) * .3); m.scale.setScalar(sz * Math.min(1, k * 7)); m.material.color.set(col); m.material.opacity = Math.min(1, (1 - k) * 3); } });
+  fx3('fx_nota', { solid: true, dur, tick(p, m, k) { m.position.copy(W3(x + Math.cos(a) * sp * k, y + Math.sin(a) * sp * k * .6, h + (o.up ?? .9) * k)); m.rotation.set(-.35, 0, Math.sin(p.t * 7 + i) * .3); deCara(m); m.scale.setScalar(sz * Math.min(1, k * 7)); m.material.color.set(col); m.material.opacity = Math.min(1, (1 - k) * 3); } });
 }
 function kairoAura(u, dur) {
   if ((unitSkin(u) || {}).musica) { for (let i = 0; i < 6; i++) schedule(i * .16, () => u.alive && fxNota(u.gx, u.gy, .5, ['#c04aff', '#ff5cf0', '#ffe05a'][i % 3], i)); return musicAura(u, dur); }
@@ -8989,8 +8997,8 @@ const randArena = () => pick(Object.keys(TABLEROS).filter(k => IMG[k]));
 function newMatch() {
   if (CINV && !NET.on) netClose(false);   // tenías un amistoso puesto en el club y has entrado en otra partida: se retira
   stopMatch(); $('#colocar').classList.remove('va');
-  // ESTADIO: online, mitad y mitad (NET.arena); en la historia, el de su trío; contra bots, jefes y en la guerra, solo el tuyo
-  { const k = NET.on ? (estVale(NET.arena) ? NET.arena : miEst()) : G.tut ? 'board' : (G.story && estadioDe(G.story.st)) || miEst();
+  // ESTADIO: online, mitad y mitad (NET.arena); en la historia, el de su trío; contra bots (entreno, draft, jefes, torneo, guerra), el tuyo abajo y arriba uno al azar, que el bot no elige
+  { const k = NET.on ? (estVale(NET.arena) ? NET.arena : miEst()) : G.tut ? 'board' : (G.story && estadioDe(G.story.st)) || estBot();
     ponArena(k); musicPlay(G.boss ? 'boss' : arenaMus(k)); }
   $('#emoBar').classList.add('hide');
   Object.assign(G, { rec: [], st: {}, round: 0, score: { p: 0, e: 0 }, elixir: { p: 0, e: 0 }, lastLoser: null, speed: 1, seenP: null, lastE: null, peek: false, used: new Set(), aiSkin: {}, acc: 0,
@@ -9168,6 +9176,11 @@ const estMios = () => [...Object.keys(TABLEROS), ...Object.keys(ESTADIOS)].filte
 const miEst = () => { if (PROG.est && estOk(PROG.est)) return PROG.est; const L = estMios(), c = L.filter(k => IMG[k]); return (c.length ? c : L)[Math.floor(Math.random() * (c.length || L.length))]; };   // el que elegiste o, en automático, uno de los tuyos al azar (fuera del azar de la partida)
 // MITAD Y MITAD (online): «mix:rival|tuyo». Arriba el estadio del rival y abajo el tuyo; cada uno se ve abajo
 const mixEst = (riv, yo) => riv === yo ? yo : `mix:${riv}|${yo}`, estPartes = k => String(k || '').startsWith('mix:') ? k.slice(4).split('|') : [k, k], estVale = k => { const P = estPartes(k); return P.length === 2 && P.every(estEs); };
+// EL CAMPO DEL BOT: uno al azar (fuera del azar de la partida). Se elige y se descarga con antelación para que ya esté al entrar; si aún no ha llegado, uno de los que ya están cargados
+let botEst = null;
+const azarDe = L => L[Math.floor(Math.random() * L.length)], preparaBot = () => { botEst = azarDe([...Object.keys(TABLEROS), ...Object.keys(ESTADIOS)].filter(k => k !== botEst && k !== PROG.est)); if (!IMG[botEst] && ESTADIOS[botEst]) cargaEstadio(botEst); cargaCorte(botEst); };
+const estBot = () => { const yo = miEst(), L = Object.keys({ ...TABLEROS, ...ESTADIOS }).filter(k => k !== yo && IMG[k]), k = botEst && botEst !== yo && IMG[botEst] ? botEst : azarDe(L) || yo; setTimeout(preparaBot, 8000); return mixEst(k, yo); };
+setTimeout(preparaBot, 7000);
 const CORTES = 'est_cementerio est_cielo est_circo est_cuevas est_desierto est_dulce est_ecos est_espacio est_heroes est_loto est_musica est_olimpo est_zombi est_nieve board board2 board3 board4'.split(' ');   // tienen parche (tools/estadios_corte.py): tapa los objetos de los lados que la línea del centro cortaría
 const cargaCorte = k => !CORTES.includes(k) || IMG['corte:' + k] ? Promise.resolve() : load(`assets/estadios/corte/${k}.webp`).then(i => { IMG['corte:' + k] = i; }).catch(() => { });
 let MIXC = null;   // lienzo ya mezclado: se rehace al cambiar de tamaño o de estadio

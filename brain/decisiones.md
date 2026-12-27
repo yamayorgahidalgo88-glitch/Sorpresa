@@ -412,3 +412,4 @@ Quitada otra vez la lobby antigua del Estadio (Último Minuto sin lobby, sin ite
 - 2026-12-28: Pase de 100 niveles / 2 meses con 4 llaves y subir de nivel cuesta casi 4× más monedas (a petición del usuario). Detalle: proyectos/lote_28dic.md.
 - 2026-12-27: Las temporadas (TEMP_ON) NO empiezan por fecha: primero la prueba y se encienden con el lanzamiento global del juego, cuando lo diga el usuario. Al encenderlas, poner fechas nuevas en TEMPORADAS.
 - 2026-12-27: Online: quien se va (cierra, segundo plano o sin red) tiene 30 s para volver y reaparece donde va el rival; pasado eso pierde (y sus copas) y el rival gana al instante. Ya no existe «nadie gana». Código: «VOLVER A LA PARTIDA» en game.js; pruebas `prueba_online.js` casos recarga, recarga2, cierra, sinred.
+- 27-12 · Estadio contra bots: abajo el tuyo y arriba uno al azar de todos (el bot no elige). La historia de los tríos sigue en el suyo.
