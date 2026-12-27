@@ -1672,9 +1672,7 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 /* corazones de la pareja */
 .plzh{position:absolute;left:0;top:0;width:18px;height:17px;z-index:9998;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20.500 3 11.500A5.600 5.600 0 0 1 12 5a5.600 5.600 0 0 1 9 6.500z' fill='%23ff4a7d' stroke='%23fff' stroke-width='1.800' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:plzh 1.7s ease-out forwards;pointer-events:none}@keyframes plzh{0%{opacity:0;margin-top:0}20%{opacity:1}100%{opacity:0;margin-top:-46px}}
 
-/* Entrada de la partida: mientras chocan los campos no se puede tocar nada; después, el letrero «¡A COLOCAR!» */
-#choqTapa{position:fixed;inset:0;z-index:70;display:none}body.choq #choqTapa{display:block}
-#bottom{transition:filter .3s}body.choq #bottom{filter:brightness(.42) saturate(.7)}body.choq #hint{opacity:0!important}
+/* Entrada de la partida: letrero «¡A COLOCAR!» */
 #colocar{position:fixed;left:0;right:0;top:33%;z-index:8;pointer-events:none;text-align:center;opacity:0}
 #colocar::before{content:'';position:absolute;left:0;right:0;top:50%;height:clamp(84px,24vw,128px);transform:translateY(-50%);background:linear-gradient(90deg,transparent,rgba(58,24,120,.92) 22%,rgba(76,32,150,.96) 50%,rgba(58,24,120,.92) 78%,transparent);border-top:4px solid;border-bottom:4px solid;border-image:linear-gradient(90deg,transparent,#ffd23a 25%,#fff1a8 50%,#ffd23a 75%,transparent) 1}
 #colocar span{position:relative;display:inline-block;font-family:'Lilita One',system-ui;font-size:clamp(44px,13.4vw,76px);line-height:1.15;letter-spacing:.01em;white-space:nowrap;color:#2a0f55;-webkit-text-stroke:clamp(8px,2.4vw,13px) #2a0f55;paint-order:stroke;filter:drop-shadow(0 6px 0 #1a0838)}

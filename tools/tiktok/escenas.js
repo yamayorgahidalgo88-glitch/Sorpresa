@@ -1,3 +1,4 @@
+// OJO: la animación de choque de campos (__game.choque) se quitó del juego en 20261230e; para regrabar esas escenas hay que usar la versión 20261230d (commit 39968da)
 // Escenas para el vídeo de TikTok. pon = preparar; cada = en cada fotograma; mide = datos que se guardan
 const LIMPIO = '#sbStart{opacity:0!important}.overlay:not([id]),.calv,#calV,#top,#bottom,#hint,.toast,#nav{visibility:hidden!important}';
 const OCULTO = '#gl,#fx,#labels{transform:translateX(200vw)}', saca = p => p.evaluate(() => ['gl', 'fx', 'labels'].forEach(i => document.getElementById(i).style.setProperty('transform', 'none', 'important')));   // los personajes no se ven hasta que los campos se juntan

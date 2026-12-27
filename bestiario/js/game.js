@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230d';
-import { DIA } from './diamante.js?v=20261230d';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230d';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230d';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230e';
+import { DIA } from './diamante.js?v=20261230e';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230e';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230e';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -3106,14 +3106,14 @@ let drag = null, hl = null;
 const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (!PUZ() && team('p').some(u => u.type === type)) return true; const u = unitAtHome(c, r); return PUZ() && team('p').length >= PUZ().n ? !!u && u.level < 3 : !u; };
 cards.forEach((el, i) => el.addEventListener('pointerdown', e => {
   if (!G.shop[i]) return;
-  if (G.espera) return; if (G.state !== 'plan' || e.target.closest('.band') && !(TUT.on && TUT.s && !TUT.s.free && !TUT.s.info)) { shopInfo(i); return; }   // la franja de color con el nombre (o ya le diste a luchar): ficha
+  if (G.state !== 'plan' || e.target.closest('.band') && !(TUT.on && TUT.s && !TUT.s.free && !TUT.s.info)) { shopInfo(i); return; }   // la franja de color con el nombre (o ya le diste a luchar): ficha
   drag = { kind: 'card', i, sx: e.clientX, sy: e.clientY, moved: false };
 }));
 canvas.addEventListener('pointerdown', e => {
   if (G.screen !== 'battle') return;
   const u = unitAtScreen(e.clientX, e.clientY); if (!u) return;
   if (TUT.on && TUT.s && !TUT.s.free && u !== tutUnit()) return;   // tutorial: solo el personaje señalado
-  if (G.espera) return; if (G.state === 'plan' && (u.team === 'p' || G.sandbox)) drag = { kind: 'unit', u, sx: e.clientX, sy: e.clientY, moved: false };
+  if (G.state === 'plan' && (u.team === 'p' || G.sandbox)) drag = { kind: 'unit', u, sx: e.clientX, sy: e.clientY, moved: false };
   else if (!u.summon) openInfo(u.type, u);
 });
 addEventListener('pointermove', e => {
@@ -4725,7 +4725,6 @@ setMode((() => { try { const m = localStorage.getItem('grevos_modo'); return ['a
 // en la ronda 1, si no has colocado a nadie, se compra solo el personaje más caro que puedas pagar.
 const PLAN_TIME = 20;
 function planTick(dt) {
-  if (G.espera) { if (G.state === 'plan' && performance.now() < G.espera) { $('#planBar').classList.add('hide'); return; } finEntrada(); }
   if (NET.on && G.state === 'waiting' && G.planT != null) {   // la barra sigue bajando a la vista mientras esperas (con «Cancelar» disponible)
     G.planT = Math.max(0, G.planT - dt); const bar = $('#planBar'); bar.classList.remove('hide');
     bar.firstElementChild.style.transform = `scaleX(${G.planT / (G.planMax || PLAN_TIME)})`; bar.classList.toggle('low', G.planT <= 5); return;
@@ -8797,7 +8796,7 @@ function startRound() {
   if (G.boss) { G.elixir.p = bossE(); if (!team('e').length) { const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); b.hp = b.maxHp; jefeFlojo(b); mecPlace(b); } mecIntro(); }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
   Object.assign(G, { shop: PUZ() ? puzShop() : drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss || PUZ() || G.story && G.story.foes ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
-  if (!G.espera) banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : G.story && G.story.guerra ? '¡A por la casilla!' : 'Ronda ' + G.round); if (!G.espera) sfx.round();
+  banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : G.story && G.story.guerra ? '¡A por la casilla!' : 'Ronda ' + G.round); sfx.round();
   if (G.boss) { hint(G.story ? `Tienes ${bossE()} de elíxir y sin límite de tiempo. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro` : `Tienes ${BOSS_ELIXIR} de elíxir, sin límite de tiempo, y una sola pelea (un intento al día). Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
   hint(G.story && G.story.foes ? `Tienes ${G.story.elixir} de elíxir, una sola ronda y sin límite de tiempo. Toca a un rival para ver qué hace` : PUZ() ? PUZ().es + puzF() ? 'Coloca a todos y reparte tus estrellas. Toca a un rival para ver qué hace' : 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
@@ -8852,7 +8851,7 @@ const botName = () => { const a = pick(BOT_A), b = pick(BOT_B); return /^[0-9_]/
 const randArena = () => pick(Object.keys(TABLEROS).filter(k => IMG[k]));
 function newMatch() {
   if (CINV && !NET.on) netClose(false);   // tenías un amistoso puesto en el club y has entrado en otra partida: se retira
-  stopMatch(); G.espera = 0; document.body.classList.remove('choq'); $('#colocar').classList.remove('va');
+  stopMatch(); $('#colocar').classList.remove('va');
   // ESTADIO: online, mitad y mitad (NET.arena); en la historia, el de su trío; contra bots, jefes y en la guerra, solo el tuyo
   { const k = NET.on ? (estVale(NET.arena) ? NET.arena : miEst()) : G.tut ? 'board' : (G.story && estadioDe(G.story.st)) || miEst();
     ponArena(k); musicPlay(G.boss ? 'boss' : arenaMus(k)); }
@@ -8871,7 +8870,7 @@ function newMatch() {
   setMirror(false); simRng = null;
   layout(); if (G.sandbox) return sandboxBegin();
   if (G.story) return startRound();   // modo historia: sin pantalla VS
-  showVersus(() => G.tut || G.boss ? startRound() : entrada());   // tutorial y jefe del día: como siempre
+  showVersus(() => { startRound(); if (!G.tut && !G.boss) { $('#banner').classList.remove('show'); letrero(); } });   // tutorial y jefe del día: como siempre
 }
 /* Pantalla VS antes de la partida: dividida en diagonal, azul (tú) y rojo (rival), con foto/marco, nombre, copas, maestría y clan. 3 s */
 function showVersus(done) {
@@ -9036,7 +9035,7 @@ const cargaCorte = k => !CORTES.includes(k) || IMG['corte:' + k] ? Promise.resol
 let MIXC = null;   // lienzo ya mezclado: se rehace al cambiar de tamaño o de estadio
 function ponArena(k) {
   const P = [...new Set(estPartes(k))], ya = () => { IMG.arena = IMG[P[P.length - 1]] || IMG.board; MIXC = null; if (G.screen === 'battle') layout(); }; IMG.arenaKey = k; ya();
-  CHQ = null; cargaFundido();
+  if (P.length > 1) cargaFundido();
   if (P.length > 1) for (const e of P) cargaCorte(e).then(() => { if (IMG.arenaKey === k) MIXC = null; });
   for (const e of P) if (!IMG[e]) cargaEstadio(e).then(() => { if (IMG.arenaKey === k && IMG[e]) ya(); });   // aún no había cargado: se pone en cuanto llegue
 }
@@ -9052,65 +9051,34 @@ function pintaMitad(c, k) {   // un estadio entero (fondo incluido) en un lienzo
   }
   if (E) { const [x, y, w, h] = EST_BOX; c.drawImage(I, OX + x * S, OY + y * S, w * S, h * S); } else c.drawImage(I, OX, OY, BOARD.w * S, BOARD.h * S);
 }
-/* LA UNIÓN de los dos estadios (solo dibujo): canal de lava entre rocas a medio derretir, por fuera del tablero (tools/blender/fundido.py). Al entrar en la partida los dos campos CHOCAN y se funden (choque / drawChoque) */
-let CHQ = null; const CHT = .52, CHF = 2.1;   // segundos hasta el golpe y hasta que se enfría
-const cargaFundido = () => IMG.fundR ? Promise.resolve() : Promise.all(['roca', 'lava'].map(n => load(`assets/estadios/fundido_${n}.webp`))).then(([r, l]) => { IMG.fundR = r; IMG.fundL = l; }).catch(() => { });
-const choque = () => { if (G.ff) return; cargaFundido(); CHQ = { t0: performance.now(), pum: false, mix: String(IMG.arenaKey).startsWith('mix:'), im: null }; sfx.shoot(); };
-// ENTRADA de la partida: primero chocan los campos (sin barra de tiempo y sin poder tocar nada); al acabar sale «¡A COLOCAR!» y ahí empieza a correr el tiempo
-const ENTRA = 1.35;
-function entrada() { choque(); G.espera = performance.now() + ENTRA * 1000; document.body.classList.add('choq'); startRound(); }
-function finEntrada() { G.espera = 0; document.body.classList.remove('choq'); const e = $('#colocar'); e.classList.remove('va'); if (G.state !== 'plan') return; const t = e.firstElementChild; t.dataset.t = t.textContent; void e.offsetWidth; e.classList.add('va'); sfx.round(); }
-function tira(im, a, b, y, dx, sy = 0, sh = 1) {   // repite una tira en horizontal entre a y b (sy, sh = trozo de su alto, de 0 a 1)
-  const k = 260 * S / im.width, w = im.width * k, h = im.height * k; ctx.save(); ctx.beginPath(); ctx.rect(a, y - h, b - a, h * 2); ctx.clip(); for (let x = a + ((dx % w) - w) % w; x < b; x += w - .5) ctx.drawImage(im, 0, im.height * sy, im.width, im.height * sh, x, y - h / 2 + h * sy, w, h * sh); ctx.restore();
-}
+/* LA UNIÓN de los dos estadios (solo dibujo): canal de lava entre rocas a medio derretir, por fuera del tablero (tools/blender/fundido.py). Va pintada UNA vez en el fondo (mezclaArena): en cada fotograma solo cuestan unas chispas.
+   Hubo una animación en la que los campos chocaban al entrar: quitada, los móviles no podían con ella (28-12) */
+const cargaFundido = () => IMG.fundR ? Promise.resolve() : Promise.all(['roca', 'lava'].map(n => load(`assets/estadios/fundido_${n}.webp`))).then(([r, l]) => { IMG.fundR = r; IMG.fundL = l; MIXC = null; }).catch(() => { });
 function ladosFuego() { const p = gridToScreen(0, 4)[0], q = gridToScreen(COLS, 4)[0], izq = Math.min(p, q), der = Math.max(p, q), L = W > Hs ? (der - izq) * .4 : W; return [[Math.max(-10, izq - L), izq - 2 * S], [der + 2 * S, Math.min(W + 10, der + L)]]; }   // en pantallas anchas solo llega hasta donde hay dibujo
-function drawFuego(calor = 0, al = 1) {   // al = opacidad (un solo estadio: se enfría y desaparece); calor: 1 = recién fundido (al rojo blanco), 0 = normal
-  if (!IMG.fundR) return; const y = gridToScreen(0, 4)[1], t = performance.now() / 1000, u = S;
+function pintaFundido(c) {
+  if (!IMG.fundR) return; const y = gridToScreen(0, 4)[1], u = S;
   ladosFuego().forEach(([a, b], k) => {
-    if (b - a < 4) return; const lat = .85 + .15 * Math.sin(t * 2.6 + k), alto = (46 + 40 * calor) * u;
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(0, y - alto, 0, y + alto); g.addColorStop(0, 'rgba(255,70,0,0)'); g.addColorStop(.5, `rgba(255,90,10,${(.38 + .4 * calor) * lat})`); g.addColorStop(1, 'rgba(255,70,0,0)'); ctx.fillStyle = g; ctx.fillRect(a, y - alto, b - a, alto * 2); ctx.restore();
-    tira(IMG.fundL, a, b, y, (k ? 1 : -1) * t * 9 * u); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = al * (.16 + .12 * Math.sin(t * 3.1 + k * 2) + .7 * calor); tira(IMG.fundL, a, b, y, (k ? -1 : 1) * t * 14 * u + 60); ctx.restore();
-    tira(IMG.fundR, a, b, y, k * 97 * u);
-    if (calor > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = al * calor * .75; tira(IMG.fundR, a, b, y, k * 97 * u); ctx.restore(); }
-    if (!SET.low) for (let i = 0; i < 6; i++) { const f = (t * (.3 + i * .05) + i * .37) % 1, x = a + (b - a) * ((i * .618 + k * .13) % 1) + Math.sin(t * 2.4 + i) * 5 * u; ctx.globalAlpha = al * (1 - f); ctx.fillStyle = i % 2 ? '#ffd23a' : '#ff7a1a'; ctx.beginPath(); ctx.arc(x, y - 4 * u - f * 46 * u, (2.8 - f * 1.6) * u, 0, 6.283); ctx.fill(); ctx.globalAlpha = al; }   // chispas que suben
+    if (b - a < 4) return; const alto = 46 * u, g = c.createLinearGradient(0, y - alto, 0, y + alto); g.addColorStop(0, 'rgba(255,70,0,0)'); g.addColorStop(.5, 'rgba(255,90,10,.36)'); g.addColorStop(1, 'rgba(255,70,0,0)');
+    c.save(); c.beginPath(); c.rect(a, y - alto, b - a, alto * 2); c.clip(); c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(a, y - alto, b - a, alto * 2);
+    const tira = (im, dx) => { const e = 260 * u / im.width, w = im.width * e, h = im.height * e; for (let x = a + ((dx % w) - w) % w; x < b; x += w - .5) c.drawImage(im, x, y - h / 2, w, h); };
+    c.globalCompositeOperation = 'source-over'; tira(IMG.fundL, 40 * u); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .2; tira(IMG.fundL, 110 * u); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; tira(IMG.fundR, k * 97 * u); c.restore();
   });
 }
-function drawChoque() {   // devuelve true mientras los campos están separados o recién golpeados
-  const t = (performance.now() - CHQ.t0) / 1000, y = gridToScreen(0, 4)[1], u = S; const IM = CHQ.mix ? MIXC : CHQ.im; if (t > CHF) { const m = CHQ.mix; CHQ = null; ctx.drawImage(IM, 0, 0, W, Hs); if (m) drawFuego(); return false; }
-  let d = 0; if (t < CHT) { const q = t / CHT, atras = Math.sin(Math.min(1, q / .35) * Math.PI) * .035; d = Hs * (.2 * (1 - Math.pow(Math.max(0, (q - .12) / .88), 3)) + atras); } else { const z = t - CHT; d = z < .34 ? Math.abs(Math.sin(z / .17 * Math.PI)) * 13 * u * Math.exp(-z * 7) : 0; }
-  if (t >= CHT && !CHQ.pum) {   // ¡PUM!
-    CHQ.pum = true; shake = Math.max(shake, 13); sfx.boom(); sfx.hit(); tone(70, .5, 'sawtooth', .07, .4); tone(1200, .5, 'triangle', .025, .2, .04);
-    for (let i = 0; i < (SET.low ? 10 : 26); i++) burstAt(vrand(-1.6, COLS + 1.6), 4, 0, pick(['#fff3b0', '#ffd23a', '#ff8a1a', '#ff4a10']), SET.low ? 3 : 5, { glow: true, spd: 2.6, up: vrand(2.2, 4.6), life: .8, size: .085, g: 9 });
-    if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) { }
-  }
-  const calor = t < CHT ? 0 : Math.max(0, 1 - (t - CHT) / (CHF - CHT)), LF = ladosFuego(), [xa, xb] = [LF[0][0], LF[1][1]];
-  if (d > .3) {   // las dos mitades, cada una con su borde de roca; debajo, el abismo con el resplandor de la lava
-    const g = ctx.createLinearGradient(0, y - d, 0, y + d), z = Math.min(1, 1.15 - d / (Hs * .24)); g.addColorStop(0, '#1b0d33'); g.addColorStop(.5, `rgb(${Math.round(70 + 185 * z)},${Math.round(20 + 90 * z)},${Math.round(40 - 20 * z)})`); g.addColorStop(1, '#1b0d33'); ctx.fillStyle = g; ctx.fillRect(xa, y - d - 2, xb - xa, d * 2 + 4);
-    if (IMG.fundL) {   // el río de lava del fondo, que se pierde en la oscuridad por los dos lados
-      ctx.save(); ctx.beginPath(); ctx.rect(xa, y - d, xb - xa, d * 2); ctx.clip(); for (const k of [-3, 3, -2, 2, -1, 1, 0]) tira(IMG.fundL, xa, xb, y + k * 30 * u, t * (k % 2 ? -70 : 70) * u + k * 60);
-      const r = 115 * u, v = ctx.createLinearGradient(0, y - r, 0, y + r); v.addColorStop(0, '#1b0d33'); v.addColorStop(.32, 'rgba(90,16,30,.72)'); v.addColorStop(.5, 'rgba(255,90,0,0)'); v.addColorStop(.68, 'rgba(90,16,30,.72)'); v.addColorStop(1, '#1b0d33'); ctx.fillStyle = v; ctx.fillRect(xa, y - r, xb - xa, r * 2); ctx.restore();
-    }
-    for (const s of [-1, 1]) { ctx.save(); ctx.translate(0, s * d); ctx.beginPath(); if (s < 0) ctx.rect(0, -Hs, W, y + Hs); else ctx.rect(0, y, W, Hs * 2); ctx.clip(); ctx.drawImage(IM, 0, 0, W, Hs); ctx.restore(); }
-    if (IMG.fundR) { tira(IMG.fundR, xa, xb, y - d, 0, 0, .5); tira(IMG.fundR, xa, xb, y + d, 40 * u, .5, .5); }
-  } else ctx.drawImage(IM, 0, 0, W, Hs);
-  if (t >= CHT) {
-    const z = t - CHT, c1 = LF[0][1], c2 = LF[1][0]; if (d <= .3) { ctx.save(); if (!CHQ.mix) ctx.globalAlpha = Math.min(1, calor * 1.6); drawFuego(calor, CHQ.mix ? 1 : Math.min(1, calor * 1.6)); ctx.restore(); }
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';   // por dentro del tablero la grieta se cierra y se apaga; y un destello a lo ancho
-    const q = Math.max(0, 1 - z / .75), g = ctx.createLinearGradient(0, y - 30 * u * q, 0, y + 30 * u * q); g.addColorStop(0, 'rgba(255,80,0,0)'); g.addColorStop(.5, `rgba(255,190,70,${q})`); g.addColorStop(1, 'rgba(255,80,0,0)'); if (q > .02) { ctx.fillStyle = g; ctx.fillRect(c1, y - 30 * u * q, c2 - c1, 60 * u * q); }
-    const f = Math.max(0, 1 - z / .28); if (f > 0) { ctx.fillStyle = `rgba(255,236,190,${.4 * f * f})`; ctx.fillRect(0, 0, W, Hs); }
-    const o = z / .5; if (o < 1) { ctx.strokeStyle = `rgba(255,200,110,${.8 * (1 - o)})`; ctx.lineWidth = 16 * u * (1 - o) + 1; ctx.beginPath(); ctx.ellipse(W / 2, y, W * .75 * Math.pow(o, .6), W * .42 * Math.pow(o, .6), 0, 0, 6.283); ctx.stroke(); }
-    ctx.restore();
-  }
-  return t < CHT + .3;
+function drawChispas() {
+  if (SET.low || !IMG.fundR) return; const y = gridToScreen(0, 4)[1], t = performance.now() / 1000, u = S;
+  ladosFuego().forEach(([a, b], k) => { if (b - a < 4) return; for (let i = 0; i < 5; i++) { const f = (t * (.3 + i * .05) + i * .37) % 1, x = a + (b - a) * ((i * .618 + k * .13) % 1) + Math.sin(t * 2.4 + i) * 5 * u; ctx.globalAlpha = 1 - f; ctx.fillStyle = i % 2 ? '#ffd23a' : '#ff7a1a'; ctx.beginPath(); ctx.arc(x, y - 4 * u - f * 46 * u, (2.8 - f * 1.6) * u, 0, 6.283); ctx.fill(); } });
+  ctx.globalAlpha = 1;
 }
+// ENTRADA de la partida: sale «¡A COLOCAR!» y ahí empieza a correr el tiempo
+function letrero() { const e = $('#colocar'), t = e.firstElementChild; t.dataset.t = t.textContent; e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); }
 function mezclaArena() {
   const [riv, yo] = estPartes(IMG.arenaKey), hoja = () => { const v = document.createElement('canvas'); v.width = canvas.width; v.height = canvas.height; const c = v.getContext('2d'); c.scale(dpr, dpr); return [v, c]; };
   const [A, a] = hoja(), [B, b] = hoja(), [M, m] = hoja(); pintaMitad(a, riv); pintaMitad(b, yo); m.drawImage(B, 0, 0, W, Hs);
   const y = gridToScreen(0, 4)[1], q = 3 * S, g = m.createLinearGradient(0, y - q, 0, y + q); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); m.globalCompositeOperation = 'destination-in'; m.fillStyle = g; m.fillRect(0, 0, W, Hs);
-  a.drawImage(M, 0, 0, W, Hs);   // el corte va justo por la línea del centro; por fuera del tablero lo tapa la línea de fuego (drawFuego)
+  a.drawImage(M, 0, 0, W, Hs);   // el corte va justo por la línea del centro; por fuera del tablero lo tapa la unión fundida (pintaFundido)
   const [O, o] = hoja(); pintaMitad(o, riv); const trozo = (r0, r1, im) => { a.save(); a.beginPath(); [[0, r0], [COLS, r0], [COLS, r1], [0, r1]].forEach(([x, z], i) => a[i ? 'lineTo' : 'moveTo'](...gridToScreen(x, z))); a.closePath(); a.clip(); a.drawImage(im, 0, 0, W, Hs); a.restore(); };
   if (!MIRROR) { trozo(4, ROWS, O); trozo(0, 4, B); } else { trozo(0, 4, O); trozo(4, ROWS, B); }
-  return A;
+  pintaFundido(a); return A;
 }
 const estadioDe = n => n && Object.keys(ESTADIOS).find(k => ESTADIOS[k].trio === n);
 const cargaEstadio = k => IMG[k] ? Promise.resolve() : load(`assets/estadios/${k.slice(4)}${ESTADIOS[k].bg === NOCHE && innerWidth / innerHeight <= .75 ? '_m' : ''}.webp`)   /* _m = móvil: sin borde transparente (tools/estadios_movil.py) */.then(i => { IMG[k] = i; }).catch(() => { });
@@ -9123,7 +9091,7 @@ function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISIT
   ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
 }
 function drawBoard() {
-  if (String(IMG.arenaKey).startsWith('mix:')) { if (!MIXC) MIXC = mezclaArena(); if (CHQ) { if (drawChoque()) return; } else { ctx.drawImage(MIXC, 0, 0, W, Hs); drawFuego(); } if (estPartes(IMG.arenaKey)[0] === 'est_minuto') drawMarcador(); return drawBoard2(); }
+  if (String(IMG.arenaKey).startsWith('mix:')) { if (!MIXC) MIXC = mezclaArena(); ctx.drawImage(MIXC, 0, 0, W, Hs); drawChispas(); if (estPartes(IMG.arenaKey)[0] === 'est_minuto') drawMarcador(); return drawBoard2(); }
   const EST = ESTADIOS[IMG.arenaKey], FB = EST && (EST.mov && innerWidth / innerHeight <= .75 ? EST.mov : EST.bg);
   if (BG) ctx.drawImage(BG, 0, 0, W, Hs);
   else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, EST ? FB[0] : '#0b2350'); g.addColorStop(1, EST ? FB[1] : '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
@@ -9131,7 +9099,6 @@ function drawBoard() {
   const AR = (W / Hs <= 0.75 && IMG[IMG.arenaKey + 'm']) || IMG.arena || IMG.board;   // móvil: versión con bordes rellenos
   if (EST) { const [x, y, w, h] = EST_BOX; ctx.drawImage(AR, OX + x * S, OY + y * S, w * S, h * S); if (IMG.arenaKey === 'est_minuto') drawMarcador(); }
   else ctx.drawImage(AR, OX, OY, BOARD.w * S, BOARD.h * S);
-  if (CHQ) { if (!CHQ.im || CHQ.im.width !== canvas.width || CHQ.im.height !== canvas.height) { CHQ.im = document.createElement('canvas'); CHQ.im.width = canvas.width; CHQ.im.height = canvas.height; } const c = CHQ.im.getContext('2d'); c.clearRect(0, 0, canvas.width, canvas.height); c.drawImage(canvas, 0, 0); if (drawChoque()) return; }   // un solo estadio: también entra partido en dos y se funde
   drawBoard2();
 }
 function drawBoard2() {   // lo que va encima del tablero
@@ -9353,7 +9320,7 @@ load(BOARD.src).then(i => {
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
 window.__arena = () => IMG.arenaKey; window.__sapi = { premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
-window.__game = { openDecks, openCustomize, premioEst: k => showReward({ kind: 'est', k }, 'dorada'), ponArena, choque, mixEst, openCal, calPremio, calGet, tempFase, estMios, estOk, miEst, IMG, ESTADIOS, helloMsg, netMsg, puzTry, jefeTry, oleadasTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
+window.__game = { openDecks, openCustomize, premioEst: k => showReward({ kind: 'est', k }, 'dorada'), ponArena, mixEst, openCal, calPremio, calGet, tempFase, estMios, estOk, miEst, IMG, ESTADIOS, helloMsg, netMsg, puzTry, jefeTry, oleadasTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas), rehecho el 25-12-2026. Tras los focos (6 personajes al azar) enseña el juego paso a paso.
