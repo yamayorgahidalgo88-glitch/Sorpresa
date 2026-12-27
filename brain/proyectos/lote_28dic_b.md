@@ -1,4 +1,4 @@
-# Lote de 12 puntos (27-12-2026, v 20261230a, HECHO)
+# Lote de 12 puntos (27-12-2026, v 20261230b, HECHO)
 1. Intian Elfo: canasta sin tablero, solo aro con luces (`xmasHoop`). 2. Se escribe **Intian** en todo lo visible (id interno: `istian`).
 3. Colecciones sin monedas: base 10 % cada skin, 15 % emoji, frase, marco y estadio; `labOdds` reparte lo conseguido entre lo que falta (siempre 100 %). Si solo quedan skins de personajes que no tienes, la llave no se gasta (`keyNada`).
 4. Estadios mitad y mitad: `tools/estadios_corte.py` → `assets/estadios/corte/*.webp` (parches que quitan los objetos cortados por la línea; lista `CORTES` en game.js) y línea de fuego solo por fuera del tablero (`drawFuego`). **Estadio nuevo = mirar si algo cruza la línea y añadirlo a M y a CORTES.**
@@ -9,3 +9,4 @@
 9. Contento, triste y enfadado son de todos (`EMO_TODOS`).
 10-11. Plaza: pillar, corro de baile, moneda a la fuente, saludo al entrar; comentarios en puestos y tablón en `js/sueltas.js` (a mano, ES/EN). Con novedades nuevas, actualizar la lista `tablon`.
 12. Draft: 100 monedas.
+13. Al coger a alguien en la plaza se agobia (patalea, agita brazos, se balancea): `agobio()` en plaza.js, sirve para todos sin clips nuevos.

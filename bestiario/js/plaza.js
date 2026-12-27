@@ -215,6 +215,21 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     if (Q) { const l = P.x < Q.x ? -1 : 1, a = [l, -l].map(k => { const o = { x: Q.x + k * (P.rx + Q.rx) * 1.08, y: Q.y + 2, rx: P.rx }; acera(o); return o; }).sort((a, b) => cerca(b, Q0(P, Q)) - cerca(a, Q0(P, Q)))[0]; P.nd = Q.nd; x = a.x; y = a.y; }
     else { let m = 1e9; for (const n of nodos) { const d = Math.hypot(D.nodos[n][0] - P.x, D.nodos[n][1] - P.y); if (d < m) { m = d; P.nd = n; } } const o = { x, y, rx: P.rx }; acera(o); x = o.x; y = o.y; }
     P.est = 'cae'; P.cae = { x0: P.x, y0: P.y, x, y, t: 0, q: Q }; if (Q) { Q.est = 'para'; Q.espera = 3; } };
+  /* EN EL AIRE se agobia: patalea, agita los brazos, se retuerce y se balancea colgado del dedo. Es un movimiento encima del que ya lleva: antes de cada fotograma se devuelven los huesos a su sitio */
+  const EJE = new THREE.Vector3(), GI = new THREE.Quaternion(), PA = new THREE.Quaternion(), MO = new THREE.Quaternion();
+  const huesos = P => { if (P.hu || !P.rig.mainSc) return P.hu; P.hu = []; P.rig.mainSc.traverse(o => { if (!o.isBone) return; const m = /^(arm|leg|wing|ten|head|tail)/i.exec(o.name); if (!m) return; const k = m[1].toLowerCase(), iz = /L\d*$|l$/.test(o.name) ? 1 : -1; P.hu.push({ o, k, iz, f: P.hu.length * 1.7, q: new THREE.Quaternion() }); }); return P.hu; };
+  const gira3 = (h, x, y, z, a) => { EJE.set(x, y, z).applyQuaternion(MO); h.o.parent.getWorldQuaternion(PA); EJE.applyQuaternion(PA.invert()); h.o.quaternion.premultiply(GI.setFromAxisAngle(EJE, a)); };
+  const calma = P => { if (P.hu && P.movido) { for (const h of P.hu) h.o.quaternion.copy(h.q); P.movido = false; } };
+  const agobio = (P, dt) => {
+    const en = P.est === 'mano'; P.ag = (P.ag || 0) + ((en ? 1 : 0) - (P.ag || 0)) * Math.min(1, dt * (en ? 9 : 14)); if (!en && P.ag < .02) { P.ag = 0; P.tz = P.ty = P.vm = 0; P.mx = null; return; }
+    const a = P.ag, t = P.tm = (P.tm || 0) + dt, vx = P.mx == null ? 0 : (P.x - P.mx) / dt; P.mx = P.x; P.vm = (P.vm || 0) + ((en ? Math.max(-500, Math.min(500, vx)) : 0) - (P.vm || 0)) * Math.min(1, dt * 8);
+    const br = .7 + .3 * Math.sin(t * 2.3);   // a ratos más, a ratos menos
+    P.tz = a * (Math.sin(t * 9) * .13 * br + Math.sin(t * 3.7) * .06 + P.vm * .0009); P.ty = a * (Math.sin(t * 7.3) * .38 * br);
+    const H = huesos(P); if (!H) return; P.gira.updateWorldMatrix(true, true); P.gira.getWorldQuaternion(MO); for (const h of H) h.q.copy(h.o.quaternion); P.movido = true;
+    for (const h of H) { const s = Math.sin(t * 15 + (h.iz > 0 ? 0 : Math.PI) + (h.k === 'ten' ? h.f : 0));
+      if (h.k === 'leg') gira3(h, 1, 0, 0, a * s * .5); else if (h.k === 'arm') { gira3(h, 0, 0, 1, a * h.iz * (.45 + .3 * s)); gira3(h, 1, 0, 0, a * -s * .45); } else if (h.k === 'wing') gira3(h, 0, 0, 1, a * h.iz * s * .4);
+      else if (h.k === 'head') gira3(h, 0, 1, 0, a * Math.sin(t * 11) * .3); else gira3(h, 0, 1, 0, a * s * .22);
+      h.o.updateWorldMatrix(false, true); } };
   const Q0 = (P, Q) => ({ x: Q.x, y: Q.y, rx: Q.rx, ry: Q.ry });
   let ult = performance.now(), acu = 0; const reloj = now => { if (!E.vivo) return; requestAnimationFrame(reloj); acu += Math.max(0, now - ult) / 1000; ult = now; if (document.hidden || !caja.offsetParent) { acu = 0; return; } if (acu < (bajo ? .045 : .022)) return; const dt = Math.min(.07, acu); acu = 0; T.value += dt; dibuja(dt); };
   const dibuja = dt => {
@@ -223,8 +238,8 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     for (const q of got) { const u = q.userData; u.t += dt; if (u.t > u.d || !u.d) { const c = pick([[426, 846], [527, 862], [566, 811]]); u.x = c[0]; u.y = c[1]; u.vx = R(-26, 26); u.vy = R(-62, -30); u.t = 0; u.d = R(.35, .6); q.scale.setScalar(R(.5, 1.2)); } q.position.x = u.x + u.vx * u.t; q.position.y = -(u.y + u.vy * u.t + 150 * u.t * u.t); }
     E.mueve(dt);
     for (const P of E.P) {
-      P.rig.update(dt, { moving: P.est === 'anda' && P !== E.quieto, cheer: P.salto > 0 }); if (!P.listo) { mide(P); if (!P.listo) continue; } P.pop = Math.min(1, P.pop + dt * 3); const k = P.pop * (2 - P.pop);
-      const al = P.est === 'mano' ? 16 : 0, zz = P.est === 'mano' || P.est === 'cae' ? D.H * FZ : P.y * FZ; P.base.position.set(P.x, -P.y + al, zz); P.base.scale.setScalar(k * (al ? 1.08 : 1)); P.gira.rotation.y = P.an; P.som.position.set(P.x, -P.y, zz - 110); if (MANO && MANO.q === P) { const f = 1 + .08 * Math.sin(T.value * 7); aro.position.set(P.x, -P.y, P.y * FZ - 105); aro.scale.set(P.an2 * 2.3 * f, P.an2 * 1.25 * f, 1); } P.som.scale.set(P.an2 * 1.25, P.an2 * .62, 1);
+      calma(P); P.rig.update(P.est === 'mano' ? dt * 2 : dt, { moving: P.est === 'mano' || P.est === 'anda' && P !== E.quieto, cheer: P.salto > 0 }); if (!P.listo) { mide(P); if (!P.listo) continue; } P.pop = Math.min(1, P.pop + dt * 3); const k = P.pop * (2 - P.pop);
+      const al = P.est === 'mano' ? 16 : 0, zz = P.est === 'mano' || P.est === 'cae' ? D.H * FZ : P.y * FZ; P.base.position.set(P.x, -P.y + al, zz); P.base.scale.setScalar(k * (al ? 1.08 : 1)); agobio(P, dt); P.gira.rotation.y = P.an + (P.ty || 0); { const g = P.tz || 0, m = P.h * .45; P.base.rotation.z = g; P.base.position.x += Math.sin(g) * m; P.base.position.y += (1 - Math.cos(g)) * m; } P.som.position.set(P.x, -P.y, zz - 110); if (MANO && MANO.q === P) { const f = 1 + .08 * Math.sin(T.value * 7); aro.position.set(P.x, -P.y, P.y * FZ - 105); aro.scale.set(P.an2 * 2.3 * f, P.an2 * 1.25 * f, 1); } P.som.scale.set(P.an2 * 1.25, P.an2 * .62, 1);
       const px = (P.x - E.ox) * E.esc, py = (P.y - al - E.oy - P.h * .9 - 8) * E.esc; if (P.el) { P.el.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`; P.el.style.zIndex = Math.round(P.y); P.el.style.visibility = ''; } if (CH && CH.q === P) { const w2 = CH.w || (CH.w = boc.offsetWidth), h2 = boc.offsetHeight, x = Math.max(6, Math.min(w - w2 - 6, px - w2 / 2)), y = Math.max(8, py - h2 - (P.el ? 26 : 8)); boc.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; boc.lastChild.style.left = Math.max(14, Math.min(w2 - 14, px - x)) + 'px'; }
     }
     REN.render(sc, cam);
