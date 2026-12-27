@@ -10,3 +10,5 @@
 10-11. Plaza: pillar, corro de baile, moneda a la fuente, saludo al entrar; comentarios en puestos y tablón en `js/sueltas.js` (a mano, ES/EN). Con novedades nuevas, actualizar la lista `tablon`.
 12. Draft: 100 monedas.
 13. Al coger a alguien en la plaza se agobia (patalea, agita brazos, se balancea): `agobio()` en plaza.js, sirve para todos sin clips nuevos.
+14. Mamá dragona del nido: morada pintando la textura (`morada()` en historia3d_celestiales.js), igual que su dibujo.
+15. Carl: ver `grevos_personajes.md`. Remedida su historia: puzle 2 con 2 estrellas, jefe Syle k .82, oleadas wk 1.17.

@@ -1149,7 +1149,6 @@
 "Contramaestre": "Bosun",
 "Robot reparador": "Repair robot",
 "Dispara desde 3 casillas": "Shoots from 3 tiles away",
-"Tirada en cruz": "Cross roll",
 "3 casillas en cruz": "3 tiles in a cross",
 "Su básico lanza 3 dados: uno en vertical, otro en horizontal y otro en diagonal.": "The basic throws 3 dice: one vertically, one horizontally and one diagonally.",
 "El básico lanza 3 dados: uno en vertical, otro en horizontal y otro en diagonal.": "The basic throws 3 dice: one vertically, one horizontally and one diagonally.",
@@ -1335,11 +1334,7 @@
 "Para atacar una casilla tienes el mismo elixir que gastó el rival en su mazo, contando las estrellas": "To attack a tile you get the same elixir your rival spent on their deck, stars included",
 "Súper (se carga con 5 ataques): tira un dado gigante y encima de él sale un número del 1 al 6. Lanza ese número de dados, cada uno a un rival distinto, estén donde estén (si sobran dados, se repiten rivales, y a partir del segundo dado al mismo rival hace la mitad). Cada dado hace 60 de daño y tiene un 50 % de probabilidad de quemar (8 de daño durante 1 s) o aturdir (0,2 s). A ★2 ya no puede salir el 1, y a ★3 solo pueden salir el 4, el 5 y el 6.": "Super (charges with 5 attacks): rolls a giant die and a number from 1 to 6 appears overhead. That many dice are thrown, each at a different rival, wherever they are (if there are dice left over, rivals repeat, and from the second die on the same rival it deals half). Each die deals 60 damage and has a 50% chance to burn (8 damage over 1 s) or stun (0.2 s). At ★2 a 1 can no longer come up, and at ★3 only 4, 5 and 6 can come up.",
 "La suerte está echada: tira un dado gigante y lanza tantos dados como el número que salga, cada uno a un rival distinto. Si se repite rival, los dados siguientes le hacen la mitad. Cada dado puede quemar o aturdir.": "The Die Is Cast: rolls a giant die and throws as many dice as the number that comes up, each at a different rival. If a rival repeats, the following dice deal half to it. Each die can burn or stun.",
-"lanza 2 dados a la vez, uno en vertical y otro en horizontal, que llegan hasta 3 casillas. Cada dado se para en el primer rival que pilla y le hace 40 de daño. A ★3 lanza un tercer dado en diagonal. Recarga 1 s.": "throws 2 dice at once, one vertically and one horizontally, reaching up to 3 tiles. Each die stops at the first rival it hits and deals 40 damage. At ★3 a third die is thrown diagonally. Recharge 1 s.",
-"Lanza 2 dados a la vez, uno en vertical y otro en horizontal, que llegan a 3 casillas. Cada dado se para en el primer rival que pilla. A ★3 lanza además uno en diagonal.": "Throws 2 dice at once, one vertically and one horizontally, reaching 3 tiles. Each die stops at the first rival it hits. At ★3 also throws one diagonally.",
 "En el súper ya no puede salir el 1: lanza de 2 a 6 dados.": "In the super a 1 can no longer come up: 2 to 6 dice are thrown.",
-"Su básico lanza un tercer dado en diagonal, y en el súper solo pueden salir el 4, el 5 y el 6.": "The basic throws a third die diagonally, and in the super only 4, 5 and 6 can come up.",
-"El básico lanza un tercer dado en diagonal, y en el súper solo pueden salir el 4, el 5 y el 6.": "The basic throws a third die diagonally, and in the super only 4, 5 and 6 can come up.",
 "Carl ataca en vertical y horizontal, y a ★3 también en diagonal.": "Carl attacks vertically and horizontally, and at ★3 diagonally too.",
 "¡Arriba las manos!": "Hands up!",
 "¡Esto hará historia!": "This will make history!",
@@ -1487,5 +1482,10 @@
 "monedas (cada cambio cuesta 500 más)": "coins (each change costs 500 more)",
 ". El siguiente costará 500 monedas": ". The next one will cost 500 coins",
 "Cambiar · {0} monedas": "Change · {0} coins",
-"Te faltan {0} monedas": "You need {0} more coins"
+"Te faltan {0} monedas": "You need {0} more coins",
+"Tirada de dados": "Dice roll",
+"lanza un dado al rival que tenga en línea recta, hasta a 3 casillas: delante, detrás o a los lados. El dado se para en el primer rival que pilla y le hace 40 de daño. Desde ★2 lanza además otros 2 dados, en las dos diagonales de esa dirección. Recarga 1 s.": "throws a die at an enemy in a straight line, up to 3 tiles away: ahead, behind or to the sides. The die stops at the first enemy it hits and deals 40 damage. From ★2 it also throws 2 more dice, along the two diagonals on that side. Reload 1 s.",
+"Lanza un dado en línea recta (delante, detrás o a los lados), hasta a 3 casillas, que se para en el primer rival que pilla. Desde ★2 lanza además otros 2 en las dos diagonales de esa dirección, pero para atacar tiene que tener a un rival en línea recta.": "Throws a die in a straight line (ahead, behind or to the sides), up to 3 tiles, stopping at the first enemy it hits. From ★2 it also throws 2 more along the two diagonals on that side, but an enemy must be in a straight line for Carl to attack.",
+"Su básico lanza 2 dados más, en las dos diagonales de la dirección en la que ataca, y en el súper ya no puede salir el 1.": "The basic throws 2 more dice, along the two diagonals of the attack direction, and the super can no longer roll a 1.",
+"El básico lanza 2 dados más, en las dos diagonales de la dirección en la que ataca, y en el súper ya no puede salir el 1.": "The basic throws 2 more dice, along the two diagonals of the attack direction, and the super can no longer roll a 1."
 }

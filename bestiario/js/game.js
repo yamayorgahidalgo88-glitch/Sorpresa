@@ -1,7 +1,7 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230b';
-import { DIA } from './diamante.js?v=20261230b';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230c';
+import { DIA } from './diamante.js?v=20261230c';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230c';
 import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
 
 /* =========================================================
@@ -211,10 +211,10 @@ const CHARS = {
     abilName: 'Mano ganadora', desc: 'Súper (se carga con 6 ataques): lanza cartas doradas en las 8 direcciones (arriba, abajo, a los lados y en las 4 diagonales), con alcance infinito. Cada carta se para en el primero que toca: a un rival le hace el doble de daño (110) y a un aliado le cura el doble (50). A ★2 se carga con 5 ataques. A ★3 lanza una segunda mano de 8 cartas.',
     lv: ['Desbloquea el súper: Mano ganadora (8 cartas doradas con alcance infinito).', 'Mano ganadora se carga con 5 ataques.', 'Lanza una segunda mano de 8 cartas doradas.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  carl: { name: 'Carl', cost: 4, role: 'Guardia de seguridad', color: '#e88fb4', hp: 800, atk: 40, range: 3, vdice: true, as: 1, ms: 0.7, abil: 'super', charge: 5,
-    atkName: 'Tirada en cruz', atkDesc: 'lanza 2 dados a la vez, uno en vertical y otro en horizontal, que llegan hasta 3 casillas. Cada dado se para en el primer rival que pilla y le hace 40 de daño. A ★3 lanza un tercer dado en diagonal. Recarga 1 s.',
+  carl: { name: 'Carl', cost: 4, role: 'Guardia de seguridad', color: '#e88fb4', hp: 800, atk: 40, range: 3, as: 1, ms: 0.7, abil: 'super', charge: 5,
+    atkName: 'Tirada de dados', atkDesc: 'lanza un dado al rival que tenga en línea recta, hasta a 3 casillas: delante, detrás o a los lados. El dado se para en el primer rival que pilla y le hace 40 de daño. Desde ★2 lanza además otros 2 dados, en las dos diagonales de esa dirección. Recarga 1 s.',
     abilName: 'La suerte está echada', desc: 'Súper (se carga con 5 ataques): tira un dado gigante y encima de él sale un número del 1 al 6. Lanza ese número de dados, cada uno a un rival distinto, estén donde estén (si sobran dados, se repiten rivales, y a partir del segundo dado al mismo rival hace la mitad). Cada dado hace 60 de daño y tiene un 50 % de probabilidad de quemar (8 de daño durante 1 s) o aturdir (0,2 s). A ★2 ya no puede salir el 1, y a ★3 solo pueden salir el 4, el 5 y el 6.',
-    lv: ['Desbloquea el súper: La suerte está echada (de 1 a 6 dados de 60 de daño).', 'En el súper ya no puede salir el 1: lanza de 2 a 6 dados.', 'Su básico lanza un tercer dado en diagonal, y en el súper solo pueden salir el 4, el 5 y el 6.'],
+    lv: ['Desbloquea el súper: La suerte está echada (de 1 a 6 dados de 60 de daño).', 'Su básico lanza 2 dados más, en las dos diagonales de la dirección en la que ataca, y en el súper ya no puede salir el 1.', 'En el súper solo pueden salir el 4, el 5 y el 6.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   syle: { name: 'Syle', cost: 3, role: 'Maestro de ajedrez', color: '#a78bfa', hp: 620, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.7, abil: 'super', charge: 6,
     atkName: 'Jugada', atkDesc: 'mueve una ficha distinta en cada ataque, siempre en este orden. Peón: 46 de daño al rival. Alfil: 37 al rival y a los que estén en sus diagonales. Torre: 41 a todos los de la línea recta. Caballo: 46 al rival y salta en L a otro. Recarga 1,1 s.',
@@ -4806,7 +4806,6 @@ const inRange = (u, v, c = u.c, r = u.r) => {
     return (dc === 0 || dr === 0) && dc + dr <= Math.max(1, u.range);
   }
   if (u.def.aura) return Math.max(dc, dr) === 1;   // Barny: las 8 casillas de alrededor (también en diagonal)
-  if (u.def.vdice) return dc === 0 || dr === 0 ? dc + dr <= u.range && dc + dr > 0 : u.level >= 3 && dc === dr && dc <= u.range;   // Carl: en vertical y horizontal; a ★3 también en diagonal
   if (u.def.tri) return kogiDirOf(u, p.c - c, p.r - r) >= 0;   // Kogi: 2 diagonales y 2 casillas rectas hacia delante… o hacia un lado o hacia atrás si ahí no hay nadie
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
@@ -8009,7 +8008,7 @@ function treasonGold(u, L, A) {
   });
   hand(0); if (L >= 3) hand(1);
 }
-/* CARL (el hombre dado, guardia del casino). Básico «Tirada en V»: 2 dados en diagonal (3 a ★3), cada uno se para en el primer rival de su línea.
+/* CARL (el hombre dado, guardia del casino). Básico «Tirada de dados»: 1 dado en línea recta hacia el objetivo (solo ese decide el alcance) y, desde ★2, otros 2 en las dos diagonales de esa dirección.
    Súper «La suerte está echada»: sale un número del 1 al 6 (★2: 2-6, ★3: 4-6) y lanza esos dados, cada uno a un rival; 50 % de quemar o aturdir. Dado: tools/blender/carl_dado.py */
 const CARL_CARA = { 1: [0, 0], 6: [0, Math.PI], 2: [0, -Math.PI / 2], 5: [0, Math.PI / 2], 3: [Math.PI / 2, 0], 4: [-Math.PI / 2, 0] };   // giro para que cada cara mire hacia +Z
 function carlDie(A, B, dur, size, arc, done, col = '#ffc4dc') {   // dado que vuela de A a B dando vueltas y rebota al llegar
@@ -8026,8 +8025,7 @@ function carlDice(u, t) {
   schedule(.22, () => {
     if (!u.alive) return; const s = cellOf(u), q = cellOf(t), dc = q.c - s.c, dr = q.r - s.r, A0 = [s.c + .5, s.r + .5]; sfx.whoosh ? sfx.whoosh() : sfx.shoot();
     const foes = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), dmg = basicDmg(u), f = fwd(u);
-    // uno en vertical y otro en horizontal (y a ★3 otro en diagonal), siempre hacia el lado del objetivo; si está justo en línea, el otro sale hacia delante o hacia el centro del campo
-    const x0 = Math.sign(dc) || (s.c < COLS / 2 - .5 ? 1 : -1), y0 = Math.sign(dr) || f, dirs = [[0, y0], [x0, 0]]; if (u.level >= 3) dirs.push([x0, y0]);
+    const v0 = Math.abs(dr) >= Math.abs(dc), x0 = v0 ? 0 : Math.sign(dc), y0 = v0 ? Math.sign(dr) || f : 0, dirs = [[x0, y0]]; if (u.level >= 2) dirs.push(...(v0 ? [[-1, y0], [1, y0]] : [[x0, -1], [x0, 1]]));   // hacia el objetivo y, desde ★2, las dos diagonales de ese lado
     for (const [x, y] of dirs) {
       let hit = null, step = 3; for (let i = 1; i <= 3 && !hit; i++) { hit = foes.find(v => { const p = cellOf(v); return p.c === s.c + x * i && p.r === s.r + y * i; }) || null; if (hit) step = i; }
       const B = hit ? [hit.gx, hit.gy] : [clamp(A0[0] + x * 3, .2, COLS - .2), clamp(A0[1] + y * 3, .2, ROWS - .2)], fly = .1 + step * .06;
