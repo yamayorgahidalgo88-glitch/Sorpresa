@@ -42,6 +42,7 @@ const CSS = `
   font-family:'Lilita One',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:opacity .45s}
 .sb-root *{box-sizing:border-box}
 .sb-bgblur{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(22px) brightness(.6)}
+@media (max-aspect-ratio:941/1672){.sb-bgblur{display:none}}   /* en el móvil no se ve: el fondo ya lo tapa todo */
 /* el fondo ocupa toda la altura (en el móvil se recortan un poco los lados; en el ordenador va en columna) */
 .sb-scene{position:absolute;top:0;bottom:0;left:50%;height:100%;aspect-ratio:941/1672;transform:translateX(-50%);background:center/100% 100% no-repeat}
 .sb-tint{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none}
@@ -346,7 +347,7 @@ export async function abrirSobre(opts = {}) {
           halo.style.opacity = [0.25, 0.5, 0.9][i];
           if (i === 2 && luz) {   // se revela el tipo de cofre: halo, rayos y zarpazos del color de la luz
             halo.style.background = rainbow ? 'conic-gradient(from 0deg,#ff3a3a,#ffb21a,#f6ff3a,#3aff6a,#3ad8ff,#6a5cff,#d43aff,#ff3a3a)' : `radial-gradient(circle,${luz} 0%,${luz}88 35%,transparent 70%)`;
-            if (rainbow) { halo.style.borderRadius = '50%'; halo.style.filter = 'blur(30px)'; root.querySelectorAll('.sb-cuts').forEach(cv => cv.classList.add('sb-rainbow')); }
+            if (rainbow) { halo.style.borderRadius = '50%'; halo.style.webkitMaskImage = halo.style.maskImage = 'radial-gradient(circle,#000 25%,transparent 70%)'; root.querySelectorAll('.sb-cuts').forEach(cv => cv.classList.add('sb-rainbow')); }
             tint.style.background = rainbow ? 'radial-gradient(circle at 50% 57%,#ff6ad5 0%,#6a5cff88 40%,transparent 75%)' : `radial-gradient(circle at 50% 57%,${luz} 0%,${luz}66 35%,transparent 75%)`; tint.style.opacity = .6;
           }
         }, C.slashDuration * .6);
@@ -389,7 +390,7 @@ export async function abrirSobre(opts = {}) {
   whiteout.animate([{ opacity: 0 }, { opacity: 1 }], { duration: C.flashDuration, delay: C.flashDuration * .5, fill: 'forwards' });
   await wait(C.flashDuration * 1.6);
 
-  root.style.background = '#fff';
+  root.style.background = '#fff'; root.textContent = ''; cache.length = 0;   // detrás de los premios solo queda el blanco: el sobre, los rayos y sus lienzos se sueltan
   document.dispatchEvent(new CustomEvent('sobreAbierto'));
   if (typeof C.onOpened === 'function') C.onOpened();
 }

@@ -1,8 +1,8 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, THREE } from './models.js?v=20261230h';
-import { DIA } from './diamante.js?v=20261230h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230h';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261205r';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230i';
+import { DIA } from './diamante.js?v=20261230i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230i';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230i';
 
 /* =========================================================
    DATOS
@@ -929,7 +929,9 @@ function show(screen) {
   if (screen !== 'detail' && ST.renderer) ST.renderer.domElement.style.filter = '';
   if (screen === 'detail') stageMount(screen);
   if (screen === 'user' && VW && $('#pf3d')) stageMount('profile');
-  if (battle) layout();
+  if (battle) layout(); else if (B3.renderer && canvas.width > 2) { suelta3D(B3.renderer, B3.scene); for (const c of [canvas, fxc]) c.width = c.height = 2; }   // al salir de la partida se suelta su memoria (layout la recupera)
+  if (screen !== 'detail' && screen !== 'user' && ST.w && !STG.on) { ST.renderer.setSize(2, 2, false); ST.w = 0; }
+  if (screen === 'battle' || screen === 'friends') sueltaInicio(); podaModelos();
   if (screen === 'home') { if (!window.__rkb) { window.__rkb = 1; rkOnBoot(); } applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(calAuto, 1500); setTimeout(() => openNews(), 900); setTimeout(navGift, 1200); setTimeout(labWelcome, 1300); setTimeout(dosLlaves, 1450); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
 }
 let decksScroll = 0;
@@ -1137,7 +1139,7 @@ let cloudT = null;   // guardado en la nube (si la cuenta tiene correo): como mu
 function cloudQueue() { if (cloudT || !PROG.account || isDevAcc()) return; cloudT = setTimeout(() => { cloudT = null; api('cloudSave', { prog: PROG }).catch(() => { }); }, 20000); }
 const randInt = (a, b) => a + Math.floor(RND() * (b - a + 1));
 // monedas de los marcadores (inicio y tienda): la moneda 3D girando; si no hay WebGL se queda la imagen
-function coinIcons() { document.querySelectorAll('.wallet > img, .shopcoins > img').forEach(im => { const box = document.createElement('span'); box.className = 'coin3d'; im.after(box); if (mountCoin(box, { size: 96 })) im.remove(); else box.remove(); }); }
+function coinIcons() { const L = [...document.querySelectorAll('.wallet > img, .shopcoins > img')].map(im => { const box = document.createElement('span'); box.className = 'coin3d'; im.after(box); return { im, box }; }); if (!L.length) return; const ok = mountCoin(L[0].box, { size: 96, copias: L.slice(1).map(x => x.box) }); for (const x of L) (ok ? x.im : x.box).remove(); }
 coinIcons();
 // imágenes que no llegan a cargar (mala cobertura): se reintentan solas hasta 4 veces
 addEventListener('error', e => {
@@ -1211,14 +1213,14 @@ async function openPendingPacks() {
   packBusy = true;
   try {
     while (PROG.packs > 0 && G.screen === 'home') {
-      const res = rollPack();
+      const res = rollPack(); sueltaInicio();
       await abrirSobre({ luz: res.tier, ...(PROG.tut ? { textoToca: '¡Pasa el dedo por el sobre para abrirlo!' } : {}) });
-      for (const it of res.items) await showReward(it, res.tier);
+      for (const it of res.items) { try { await showReward(it, res.tier); } catch (e) { console.error('premio', e); document.querySelectorAll('#reward').forEach(x => x.remove()); } }   // si un premio falla se pasa al siguiente (ya está guardado): nunca se queda la pantalla en blanco
       await showSummary(res.items, res.tier);   // al final: recuento de todo lo que te ha tocado
       cerrarSobre();
       await new Promise(r => setTimeout(r, 500));
     }
-  } finally { packBusy = false; }
+  } catch (e) { console.error('sobre', e); } finally { cerrarSobre(); packBusy = false; }
 }
 // al cerrarse cualquier ventana (misiones, novedades, perfil…) estando en Inicio, se abren los sobres pendientes sin tener que cambiar de pestaña
 let packWatch = 0;
@@ -1234,7 +1236,7 @@ function showNewBox(res, tier) {
     el.id = 'reward'; el.className = 'tier-' + tier + ' rwbox';
     el.innerHTML = `<div class="rw-bg"></div><div class="rw-rays"></div><div class="rw-in"><div class="rw-box"></div>
       <h2 class="o">¡Nuevo personaje!</h2><p class="o">${ch.name} se une a tu bestiario</p></div><div class="rw-tap o">Toca la caja para darle la vuelta</div>`;
-    document.body.appendChild(el); sfx.merge();
+    document.body.appendChild(el); rayos(el); sfx.merge();
     let flipped = false, ready = false;
     const B = mountBlister(el.querySelector('.rw-box'), res.t, { onFlip: () => { ready = true; el.classList.add('open'); el.querySelector('.rw-tap').textContent = 'Toca para continuar'; sfx.merge(); } });
     if (!B) { el.remove(); return showReward({ ...res, nobox: true }, tier).then(done); }
@@ -1246,6 +1248,12 @@ function showNewBox(res, tier) {
       sfx.click(); el.classList.add('out'); setTimeout(() => { B.stop(); el.remove(); }, 350); done();
     });
   });
+}
+// rayos de luz del premio: un lienzo de 512 estirado (el navegador lo gira sin guardar una capa gigante)
+function rayos(el) {
+  const d = el.querySelector('.rw-rays'); if (!d) return; const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 512; c.className = 'rw-rays'; x.translate(256, 256); x.fillStyle = 'rgba(255,216,74,.28)';
+  for (let i = 0; i < 360; i += 20) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 256, i * Math.PI / 180, (i + 7) * Math.PI / 180); x.fill(); }
+  x.globalCompositeOperation = 'destination-in'; const g = x.createRadialGradient(0, 0, 0, 0, 0, 362); g.addColorStop(.1, '#000'); g.addColorStop(.5, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(-256, -256, 512, 512); d.replaceWith(c);
 }
 function showReward(res, tier = 'normal') {
   if (res.kind === 'nuevo' && !res.nobox) return showNewBox(res, tier);
@@ -1283,7 +1291,7 @@ function showReward(res, tier = 'normal') {
     el.className = 'tier-' + tier;
     el.innerHTML = `<div class="rw-bg"></div><div class="rw-rays"></div><div class="rw-in">${res.kind === 'nuevo' ? '<div class="rw-tag o">NUEVO</div>' : ''}${art}
       <h2 class="o">${title}</h2><p class="o">${sub}</p>${extra}</div><div class="rw-tap o">Toca para continuar</div>`;
-    document.body.appendChild(el);
+    document.body.appendChild(el); rayos(el);
     const ub = el.querySelector('.rw-use'); if (ub) {   // ponerse la skin sin salir del premio (tocar el botón no lo cierra)
       const sid = res.id.split(':')[1], on = () => { ub.disabled = true; ub.className = 'btn gold rw-use'; ub.textContent = '✓ Activada'; };
       if (PROG.skinOn[res.t] === sid) on();
@@ -2680,8 +2688,11 @@ function syncHomeDeck() {
   for (const k of Object.keys(HS.rigs)) if (!types.includes(HS.rigs[k].type) || types.indexOf(HS.rigs[k].type) !== +k) { HS.scene.remove(HS.rigs[k].rig.root); delete HS.rigs[k]; }
   types.forEach((t, i) => { if (!HS.rigs[i] || HS.rigs[i].tex !== activeSkinTex(t)) { if (HS.rigs[i]) HS.scene.remove(HS.rigs[i].rig.root); const rig = createCharacter(t, activeSkinTex(t)); HS.scene.add(rig.root); HS.rigs[i] = { type: t, tex: activeSkinTex(t), rig, yaw: (RND() - .5) * .5, next: 3 + RND() * 6, cheer: 0 }; } });
 }
+// el inicio suelta su memoria al entrar en una partida, en la plaza o al abrir un sobre; homeTick la recupera al volver a dibujar
+function sueltaInicio() { if (!HS.w) return; HS.w = HS.h = 0; suelta3D(HS.renderer, HS.scene); for (const c of [$('#hFxB'), $('#hFxF')]) c.width = c.height = 2; }
 function homeTick(dt) {
   if (!HS.ready) return;
+  { const sb = document.querySelector('.sb-root'); if (sb && sb.style.opacity !== '0') { sueltaInicio(); return; } }   // sobre abierto: el inicio no se ve
   if (document.getElementById('reward')) return;   // mientras se abre un sobre / caja, el inicio no dibuja (en el móvil no daba la memoria para todo a la vez)
   HS.t += dt; const T = HS.t, M = homeMap(), { s, ox, oy, W, H } = M, P = (x, y) => [ox + x * s, oy + y * s];
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -9320,7 +9331,7 @@ load(BOARD.src).then(i => {
 
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
-window.__arena = () => IMG.arenaKey; window.__sapi = { premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
+window.__arena = () => IMG.arenaKey; window.__sapi = { suelta3D, premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
 window.__game = { openDecks, openCustomize, premioEst: k => showReward({ kind: 'est', k }, 'dorada'), ponArena, mixEst, openCal, calPremio, calGet, tempFase, estMios, estOk, miEst, IMG, ESTADIOS, helloMsg, netMsg, puzTry, jefeTry, oleadasTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================

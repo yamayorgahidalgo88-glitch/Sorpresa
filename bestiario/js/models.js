@@ -947,7 +947,16 @@ async function fetchGLB(url) {
   }
   throw new Error(url.split('/').pop() + ': descarga incompleta (' + last + ')');
 }
-const _loader = { load(url, onLoad, _p, onError) { fetchGLB(url).then(buf => _gltf.parse(buf, url.replace(/[^/]*$/, ''), onLoad, onError)).catch(onError); } };
+// MEMORIA GRÁFICA: cada escena 3D (partida, inicio, plaza…) sube a la tarjeta su copia de los modelos. Al salir de una hay que soltarla con
+// suelta3D: si no, se iban sumando y al abrir un sobre el móvil cerraba la página. Lo que se siga viendo se vuelve a subir solo.
+const _gpu = new Map();   // archivo → texturas y mallas cargadas
+const _apunta = (url, g) => { const S = new Set(); g.scene.traverse(o => { if (!o.isMesh) return; S.add(o.geometry); for (const m of [].concat(o.material)) for (const k in m) if (m[k] && m[k].isTexture) S.add(m[k]); }); _gpu.set(url, S); return g; };
+export function suelta3D(r, sc) {
+  for (const S of _gpu.values()) for (const x of S) x.dispose();
+  if (sc) sc.traverse(o => { if (o.isLight && o.shadow && o.shadow.map) { o.shadow.map.dispose(); o.shadow.map = null; } if (o.material) for (const m of [].concat(o.material)) if (m.map && !m.map.isRenderTargetTexture) m.map.dispose(); });
+  r.renderLists.dispose(); r.setSize(2, 2, false);
+}
+const _loader = { load(url, onLoad, _p, onError) { fetchGLB(url).then(buf => _gltf.parse(buf, url.replace(/[^/]*$/, ''), g => onLoad(_apunta(url, g)), onError)).catch(onError); } };
 function loadGLB(type) {
   return _glb[type] || (_glb[type] = new Promise((res, rej) => _loader.load(`assets/models/${(GLB[type] && GLB[type].file) || type}.glb`, g => {
     let mesh = null; g.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
@@ -1006,9 +1015,11 @@ const SKIN = { infra: { file: 'nv_esqueleto', h: 1.02, double: true }, infraB: {
   lanzabolas: { file: 'nv_lanzabolas', h: .9 }, ballesta: { file: 'nv_ballesta', h: .75 }, muneco: { file: 'nv_muneco', h: 1.25 }, cristal: { file: 'nv_cristal', h: 1.2 }, totem: { file: 'nv_totem', h: 1.15 },   // historia de las Nieves (tools/blender/nieves_modelos.py)
   colado: { file: 'nv_colado', h: 1.12 }, ladron: { file: 'nv_ladron', h: 1.06 }, ganzua: { file: 'nv_ganzua', h: 1.22 }, donRuleta: { file: 'nv_donRuleta', h: 1.42 }, tomate: { file: 'nv_pinche', h: 1.2 }, zanahoria: { file: 'nv_pincheG', h: 1.3 }, cucaracha: { file: 'nv_gorron', h: 1.1 }, factura: { file: 'nv_agente', h: 1.12 }, cobrador: { file: 'nv_cobrador', h: 1.42 }, apeon: { file: 'nv_apeon', h: 1.12 }, aalfil: { file: 'nv_aalfil', h: 1.2 }, atorre: { file: 'nv_atorre', h: 1.3 }, acaballo: { file: 'nv_acaballo', h: 1.15 },   // historia del casino
   buscador: { file: 'nv_buscador', h: 1.12 }, maton: { file: 'nv_matonA', h: 1.1 }, matonJefe: { file: 'nv_maton', h: 1.4 }, cerbi: { file: 'cerbi_anim', h: .68 }, baltor: { file: 'baltor_anim', h: 1.5, bearers: { bones: ['skFL', 'skFR', 'skBL', 'skBR'], drop: .2 } }, esqueleto: { file: 'nv_esqueleto', h: .62, double: true }, caros: { file: 'caros_anim', h: 1.25 }, yuki: { file: 'yuki_anim', h: 1.15 }, cryo: { file: 'cryo_anim', h: 1.3 }, glacius: { file: 'glacius_anim', h: 1.4 }, egis: { file: 'egis_anim', h: 1.45 }, serafo: { file: 'serafo_anim', h: 1.35 }, nimbo: { file: 'nimbo_anim', h: .78 }, syle: { file: 'syle_anim', h: 1.25 }, gabriel: { file: 'gabriel_anim', h: 1.2 }, joki: { file: 'joki_anim', h: 1.15 }, treason: { file: 'treason_anim', h: 1.4 }, carl: { file: 'carl_anim', h: 1.4 }, eiv: { file: 'eiv_anim', h: 1.1, muzzle: { pos: [0, .27, .8], bone: 'cannon' } }, willson: { file: 'willson_anim', h: 1.25 }, dollix: { file: 'dollix_anim', h: 1.3 }, maxer: { file: 'maxer_anim', h: 1.25, car: { file: 'piloto_coche', scale: .38 } }, sise: { file: 'sise_anim', h: 1.3 }, batisko: { file: 'batisko_anim', h: 1.15, muzzle: { pos: [0, .28, .38], bone: 'body' } }, feiron: { file: 'feiron_anim', h: 1.3, pot: 'feiron_olla', muzzle: { pos: [0, .52, .3], bone: 'body' } }, gloop: { file: 'aly_anim', h: 1.3 }, nelu: { file: 'nelu_anim', h: 1.3 }, kogi: { file: 'kogi_anim', h: 1.2 }, mauna: { file: 'mauna_anim', h: 1.35 }, artur: { file: 'artur_anim', h: 1.6 }, glop: { file: 'glop_anim', h: 1.15 }, dirk: { file: 'dirk_anim', h: 1.25 }, cromwan: { file: 'cromwan_anim', h: 1.7 }, barwinn: { file: 'barwinn_anim', h: 1.25 }, duno: { file: 'duno_anim', h: 1.2, feet: { file: 'duno_zip', size: .38, pos: [.357, .74, .087], bone: 'handL' } }, barny: { file: 'barny_anim', h: 1.15 }, denton: { file: 'lodon_anim', h: 1.3 }, ogul: { file: 'ogul_anim', h: 1.3, muzzle: { pos: [0, .597, .2], bone: 'head' } }, rogue: { file: 'rogue_anim', h: 1.28 }, tanko: { file: 'mory_anim', h: 1.05 }, jess: { file: 'jess_anim', h: 1.26 }, bushi: { file: 'bushi_anim', h: 1.2 }, pomona: { file: 'pomona_anim', h: 1.25 }, osko: { file: 'wyrex_anim', h: 1.25 }, bolab: { file: 'bolab_anim', h: 1.15, tongue: { file: 'bolab_lengua', origin: [0, .3, .4], width: .8 }, alt: { file: 'bolab_boca_anim', scale: .88 } }, peipo: { file: 'peipo_anim', h: 1.25, prop: 'bomb' }, jaspe: { file: 'jaspe_anim', h: 1.3, eyes: true }, ayew: { file: 'ayew_anim', h: 1.25, feet: { file: 'ayew_pelota', size: .229, pos: [.261, .548, .007], bone: 'handL' } }, paira: { file: 'paira_anim', h: 1.2 }, orion: { file: 'orion_anim', h: 1.3 }, sevora: { file: 'sevora_anim', h: 1.25, plant: { bone: 'plant' } }, rix: { file: 'rix_anim', h: 1.7, prop: 'club', double: true }, kairo: { file: 'kairo_anim', h: 1.2, open: { file: 'kairo_ojos_anim' } }, clomny: { file: 'clomny_anim', h: 1.25, juggle: { file: 'clomny_martillo', size: .3 } }, istian: { file: 'istian_anim', h: 1.25, feet: { file: 'istian_balon', size: .2, pos: [-.24, .24, .09], bone: 'handR' } }, fix: { file: 'fix_anim', h: 1.2 }, umbra: { file: 'umbra_anim', h: 1.3 }, sombra: { file: 'umbra_anim', h: 1.0, gray: true }, sombraT: { file: 'umbra_anim', h: .95, gray: true } };
-const _skin = {};
-const loadSkin = (type, file = SKIN[type].file) => _skin[file] || (_skin[file] = new Promise((res, rej) => _loader.load(`assets/models/${file}.glb`, res, undefined, e => { delete _skin[file]; rej(e); })));   // si falla, la próxima vez se reintenta
-const _grayTex = new Map();
+const _skin = {}, _uso = {}; let _nuso = 0;
+// los personajes que hace más que no salen se olvidan (se vuelven a pedir si hacen falta): antes se quedaban todos en la memoria
+export function podaModelos(max = 14) { const L = Object.keys(_skin).sort((a, b) => _uso[a] - _uso[b]); while (L.length > max) { const f = L.shift(), u = `assets/models/${f}.glb`; if (!_gpu.has(u)) continue; delete _skin[f]; _gpu.delete(u); } }
+const loadSkin = (type, file = SKIN[type].file) => (_uso[file] = ++_nuso, 0) || _skin[file] || (_skin[file] = new Promise((res, rej) => _loader.load(`assets/models/${file}.glb`, res, undefined, e => { delete _skin[file]; rej(e); })));   // si falla, la próxima vez se reintenta
+const _grayTex = new WeakMap();
 function grayTexture(tex) {   // sombras de Umbra: el mismo modelo en gris claro (los ojos siguen blancos)
   if (_grayTex.has(tex)) return _grayTex.get(tex);
   const img = tex.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
@@ -1054,7 +1065,7 @@ function handKnives(sc) {
     g.updateMatrixWorld = function (f) { ti.copy(sc.matrixWorld).invert(); const e = g.matrix.elements; e.fill(0); for (const x of L) { tm.multiplyMatrices(ti, x.b.matrixWorld).multiply(x.i); for (let k = 0; k < 16; k++) e[k] += tm.elements[k] * x.w; } g.matrix.multiply(M0); base.call(this, true); };
   }
 }
-const _eyeTex = new Map();
+const _eyeTex = new WeakMap();
 function eyeTexture(tex, ice = false) {   // amarillo intenso → morado brillante (o azul hielo)
   if (_eyeTex.has(tex)) return _eyeTex.get(tex);
   const img = tex.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
@@ -1507,6 +1518,8 @@ export function mountCoin(el, o = {}) {
   el.appendChild(r.domElement);
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .1, 20); cam.position.set(0, 0, 2.55);
   sc.add(new THREE.AmbientLight(0xffffff, 1.3)); const k = new THREE.DirectionalLight(0xfff2d0, 2.2); k.position.set(2, 3, 4); sc.add(k); const f = new THREE.DirectionalLight(0x9ac8ff, .9); f.position.set(-3, -1, 2); sc.add(f);
+  // o.copias: otros sitios con la misma moneda; se copia la imagen en vez de abrir otro lienzo 3D (el móvil solo admite unos 8)
+  const cop = (o.copias || []).map(b => { const c = document.createElement('canvas'); c.width = c.height = Math.round(size * dpr); c.style.cssText = 'width:100%;height:100%;display:block'; b.appendChild(c); return c; });
   const pivot = new THREE.Group(); sc.add(pivot); let alive = true, raf = 0, t0 = performance.now();
   _loader.load('assets/models/moneda.glb', g => {
     let me = null; g.scene.traverse(x => { if (x.isMesh && !me) me = x; }); if (!me || !alive) return;
@@ -1515,7 +1528,7 @@ export function mountCoin(el, o = {}) {
     pivot.userData.mat = mat;
     if (o.onReady) requestAnimationFrame(() => requestAnimationFrame(o.onReady));   // avisa cuando ya se ve la moneda 3D
   }, undefined, e => console.error('moneda', e));
-  const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent) return; const t = (performance.now() - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); };
+  const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent && !cop.some(c => c.offsetParent)) return; const t = (performance.now() - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); for (const c of cop) if (c.offsetParent) { const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.drawImage(r.domElement, 0, 0); } };
   loop();
   return () => { alive = false; cancelAnimationFrame(raf); r.dispose(); try { r.forceContextLoss(); } catch (e) { } r.domElement.remove(); };   // libera el contexto WebGL (el móvil solo admite unos pocos)
 }

@@ -14,9 +14,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>html{background:#14173a}</style>
+<link rel="preload" as="font" type="font/woff2" href="assets/fuente/lilita.woff2" crossorigin>
 <script>
 // diagnóstico: guarda los errores para poder verlos en Ajustes
 window.__log = [];
@@ -24,12 +23,13 @@ window.__log = [];
 addEventListener('error', function (e) { window.__log.push('ERR ' + (e.message || (e.target && e.target.src) || '?')); }, true);
 addEventListener('unhandledrejection', function (e) { window.__log.push('PROM ' + (e.reason && e.reason.message || e.reason)); });
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261230h"><\/script>')}catch(e){}</script>
-<script src="js/i18n.js?v=20261230h"></script>
+<!-- three.js y la letra van en nuestra web: si otra web no respondía, el juego se quedaba en blanco -->
+<script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js","three/addons/":"./js/lib/addons/"}}</script>
+<script>try{if(JSON.parse(localStorage.getItem("bdb_ajustes_v1")).lang==="en")document.write('<script src="js/en.js?v=20261230i"><\/script>')}catch(e){}</script>
+<script src="js/i18n.js?v=20261230i"></script>
 <link rel="preload" as="image" href="assets/barra_vacia.webp">
 <link rel="preload" as="image" href="assets/barra_fill.webp">
-<link rel="stylesheet" href="css/style.css?v=20261230h">
+<link rel="stylesheet" href="css/style.css?v=20261230i">
 </head>
 <body>
 <div id="loading">
@@ -338,16 +338,16 @@ if (__li.complete) __lstart(); else { __li.onload = __li.onerror = __lstart; set
   </div>
 </div>
 
-<script type="module" src="js/game.js?v=20261230h"></script>
-<script type="module" src="js/plaza.js?v=20261230h"></script>
-<script type="module" src="js/guerra.js?v=20261230h"></script>
-<script defer src="js/historia_prof.js?v=20261230h"></script>
-<script defer src="js/historia_nieves.js?v=20261230h"></script>
-<script defer src="js/historia_casino.js?v=20261230h"></script>
-<script defer src="js/historia_fogon.js?v=20261230h"></script>
-<script defer src="js/historia_descanso.js?v=20261230h"></script>
-<script defer src="js/historia_circo.js?v=20261230h"></script>
-<script defer src="js/historia_celestiales.js?v=20261230h"></script>
-<script defer src="js/historia.js?v=20261230h"></script>
+<script type="module" src="js/game.js?v=20261230i"></script>
+<script type="module" src="js/plaza.js?v=20261230i"></script>
+<script type="module" src="js/guerra.js?v=20261230i"></script>
+<script defer src="js/historia_prof.js?v=20261230i"></script>
+<script defer src="js/historia_nieves.js?v=20261230i"></script>
+<script defer src="js/historia_casino.js?v=20261230i"></script>
+<script defer src="js/historia_fogon.js?v=20261230i"></script>
+<script defer src="js/historia_descanso.js?v=20261230i"></script>
+<script defer src="js/historia_circo.js?v=20261230i"></script>
+<script defer src="js/historia_celestiales.js?v=20261230i"></script>
+<script defer src="js/historia.js?v=20261230i"></script>
 </body>
 </html>

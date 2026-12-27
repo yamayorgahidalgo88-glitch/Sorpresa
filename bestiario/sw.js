@@ -5,7 +5,8 @@ const CACHE = 'grevos-v4';   // v4: se borra la copia vieja (se había llenado c
 const KEY = r => { const u = new URL(r.url); return u.origin + u.pathname; };
 const SAVE = (r, res) => caches.open(CACHE).then(c => c.put(KEY(r), res)).catch(() => { });   // si no cabe, no pasa nada: se sigue usando la red
 const GET = r => fetch(r).catch(() => new Promise(ok => setTimeout(ok, 400)).then(() => fetch(r)));   // un reintento si la red falla un instante
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest']).catch(() => { }))); });
+const PRISA = r => new Promise((ok, no) => { const t = setTimeout(() => caches.match(KEY(r)).then(m => m && ok(m)), 7000); GET(r).then(x => { clearTimeout(t); ok(x); }, e => { clearTimeout(t); no(e); }); });   // la página: si la red no contesta en 7 s, sale la copia guardada
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'manifest.webmanifest']).catch(() => { }))); });
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
@@ -15,8 +16,8 @@ self.addEventListener('fetch', e => {
   // los vídeos no se guardan (pesan mucho y se piden por trozos)
   if (/\/assets\/videos\//.test(u.pathname) || r.headers.has('range')) return;
   // siempre primero la red (así nunca se queda un archivo viejo); sin conexión, la copia guardada
-  e.respondWith(GET(r).then(res => { if (res.ok && res.status === 200) SAVE(r, res.clone()); return res; })
-    .catch(() => caches.match(KEY(r)).then(m => m || (r.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+  e.respondWith((r.mode === 'navigate' ? PRISA(r) : GET(r)).then(res => { if (res.ok && res.status === 200) SAVE(r, res.clone()); return res; })
+    .catch(() => caches.match(KEY(r)).then(m => m || (r.mode === 'navigate' ? caches.match('./') : Response.error()))));
 });
 // notificaciones: al tocar una, abre el juego
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : self.clients.openWindow('./'))); });

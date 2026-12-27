@@ -1,3 +1,5 @@
+@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fuente/lilita_ext.woff2) format('woff2');unicode-range:U+141-142,U+160-161,U+178,U+17D-17E,U+192,U+2C7,U+2020}
+@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fuente/lilita.woff2) format('woff2');unicode-range:U+20-7E,U+A1-AE,U+B0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212}
 :root{--ink:#16142e;--gold:#ffd84a;--p:#3d8bfd;--e:#ff4d5e;--panel1:#5b4a98;--panel2:#33285f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#14173a;font-family:'Lilita One',system-ui,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none}
@@ -1708,3 +1710,5 @@ body.puzz #elixir,body.puzz #reroll,body.puzz #peek,body.puzz #pipsE,body.puzz .
 #shop-page .bar{margin-bottom:min(104px,13dvh)}#shop-page .shopcoins{background:rgba(24,8,80,.72);border:2px solid #8a45f2;border-radius:14px;padding:3px 10px}#shop-page .bar h2{font-size:34px;text-shadow:0 3px 0 #1c0a5c}
 #shop-page .shead{align-items:center;margin:16px 0 12px;padding:6px 14px;border:1px solid transparent;border-image:url(../assets/ui/fila.webp) 62 fill/16px}#shop-page .shead .sub{margin:0;font-size:20px}#shop-page .stimer{color:#e2d8ff}
 #shop-page .sitem{border-color:#8a45f2;box-shadow:0 4px 0 #2a0c78,0 0 12px rgba(150,80,255,.35)}#shop-page .sitem.gift{border-color:#ffd863}
+
+canvas.rw-rays{background:none;-webkit-mask:none;mask:none}   /* los rayos del premio, en un lienzo pequeño estirado: en CSS ocupaban unos 70 MB en el móvil */

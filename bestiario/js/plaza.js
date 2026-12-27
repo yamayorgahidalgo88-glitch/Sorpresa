@@ -262,7 +262,7 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   E.sitioDe = P => [(P.x - E.ox) * E.esc, (P.y - E.oy - P.h * .9 - 8) * E.esc - 20];   // encima de su nombre
   E.suelo = (x, y) => !!(E.mas && E.mas.toca(...punto(x, y)));   // tocar el agua echa migas a los peces; tocar a las palomas las espanta
   E.toca = (x, y) => { const u = E.ox + x / E.esc, v = E.oy + y / E.esc, L = E.P.filter(P => P.listo && Math.abs(P.x - u) < D.alto * .36 && v < P.y + 12 && v > P.y - P.h * 1.05).sort((a, b) => b.y - a.y); if (!L.length) return null; L[0].salto = 1.4; return L[0]; };
-  E.fin = () => { E.vivo = false; for (const P of E.P) if (P.lz) { P.lz.uLz.value.set(1, 1, 1); P.lz.uFc.value.set(0, 0, 0); } if (E.mas) E.mas.fin(); for (const m of mats) m.dispose && m.dispose(); sombra.dispose(); nom.remove(); if (REN.domElement.parentNode === caja) REN.domElement.remove(); sc.clear(); REN.renderLists.dispose(); };
+  E.fin = () => { E.vivo = false; for (const P of E.P) if (P.lz) { P.lz.uLz.value.set(1, 1, 1); P.lz.uFc.value.set(0, 0, 0); } if (E.mas) E.mas.fin(); for (const m of mats) m.dispose && m.dispose(); sombra.dispose(); nom.remove(); if (REN.domElement.parentNode === caja) REN.domElement.remove(); sc.clear(); window.__sapi.suelta3D(REN); };
   E.dibuja = dibuja; requestAnimationFrame(reloj); return E;
 }
 export function quita() { if (ACT) { ACT.fin(); ACT = null; } }
