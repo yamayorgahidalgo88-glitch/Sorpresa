@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230n';
-import { DIA } from './diamante.js?v=20261230n';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230n';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230n';
-import * as NRM from './normas.js?v=20261230n';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230n';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230o';
+import { DIA } from './diamante.js?v=20261230o';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230o';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230o';
+import * as NRM from './normas.js?v=20261230o';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230o';
 
 /* =========================================================
    DATOS
@@ -1111,6 +1111,7 @@ const PROG = (() => {
   return freshProg();
 })();
 for (const k in PROG.chars) if (!CHARS[k]) delete PROG.chars[k];
+if (!PROG.pbDia) { PROG.pbDia = 1; if (PROG.dia) delete PROG.dia.plumbo; }   // 27-12: su maestría de diamante cambió de misión; lo contado con la vieja (bajas sueltas) no vale
 if (!TUT_ON && PROG.tut) delete PROG.tut; else if (PROG.tut && !['B', 'M', 'C', 'D'].includes(PROG.tut)) PROG.tut = 'B';
 // PRUEBAS (2-12-2026): todos los personajes desbloqueados en todas las cuentas (los 6 de los focos siguen siendo los iniciales)
 for (const t of ALWAYS_UNLOCKED) if (!PROG.chars[t]) PROG.chars[t] = { level: 1, cards: 0 };   // cuentas de antes: todos (pruebas); las nuevas solo sus 6
@@ -8104,6 +8105,7 @@ function plumboShot(u, t) {
 }
 function plumboGrace(u, L, A) {
   const debil = () => enemiesOf(u).filter(pbVale).sort((a, b) => (a.summon ? 1 : 0) - (b.summon ? 1 : 0) || a.hp - b.hp || a.seq - b.seq)[0] || null;
+  let bajas = 0; const baja = () => { if (++bajas === 3) dia(u, 'plumbo'); };   // maestría de diamante: 3 con el mismo súper
   const tiro = (quedan, apunta, anim) => {
     let v = debil(); if (!u.alive || !v) return; u.hold = Math.max(u.hold || 0, apunta + .15); u.faceT = v; if (anim) u.rig.play('attack');
     const X = [v.gx, v.gy]; plumboLaser(u, () => v, apunta);
@@ -8116,8 +8118,8 @@ function plumboGrace(u, L, A) {
       const s = cellOf(u), q = cellOf(v), fly = .04 + Math.hypot(q.c - s.c, q.r - s.r) * .016, dmg = A * PB_GRACIA * pbPaz(u); plumboBala(u, v, .42, fly); sfx.boom(); shake = Math.max(shake, 5);
       const medio = L >= 2 ? enemiesOf(u).filter(w => { if (w === v || !pbVale(w)) return false; const p = cellOf(w); return segDist(p.c, p.r, s.c, s.r, q.c, q.r) < .5; }) : [];
       schedule(fly, () => {
-        if (!u.alive) return; for (const w of medio) if (w.alive && plumboDa(u, w, dmg, 'big')) dia(u, 'plumbo');
-        const cae = v.alive && plumboDa(u, v, dmg, 'big'); if (cae) { dia(u, 'plumbo'); if (debil()) floatText(u, '¡Otro!', 'sup'); }
+        if (!u.alive) return; for (const w of medio) if (w.alive && plumboDa(u, w, dmg, 'big')) baja();
+        const cae = v.alive && plumboDa(u, v, dmg, 'big'); if (cae) { baja(); if (debil()) floatText(u, '¡Otro!', 'sup'); }
         const n = quedan - 1 + (cae ? 1 : 0); if (n > 0 && debil()) { u.hold = Math.max(u.hold || 0, .3 + PB_APUNTA); schedule(.3, () => tiro(n, PB_APUNTA, true)); }
       });
     });

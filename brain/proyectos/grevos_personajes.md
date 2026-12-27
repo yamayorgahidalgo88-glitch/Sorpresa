@@ -373,6 +373,6 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Se mueve a saltitos con la peana entera, como una ficha; siempre tumbado. Botas pegadas (al moverlas se estiraban).
 - Básico «En el punto de mira»: apunta 0,5 s con láser y dispara al MÁS LEJANO que tenga a tiro; a los pegados, la mitad. Súper «Tiro de gracia»: 220 al rival con menos vida de todo el campo; si cae, repite. ★2 atraviesa. ★3 dos disparos.
 - Pasiva «Paciencia» (elegida por el usuario): +5 % de daño por segundo sin moverse, máximo +50 %; al moverse vuelve a cero.
-- Torneo: 50,7 % equipos, 34,9 % duelos. Maestría «Un disparo, una kill» (del usuario); diamante «Entre ceja y ceja» (300 bajas con el súper). Código: `plumboPaz`, `plumboLejos`, `plumboShot`, `plumboGrace`. Modelo: plumbo_rig/anim.py + animar.py (30000 1024); efectos: plumbo_fx.py.
+- Torneo: 50,7 % equipos, 34,9 % duelos. Maestría «Un disparo, una kill» (del usuario); diamante «Entre ceja y ceja» (3 rivales o más con el mismo súper, 200 veces; antes 300 bajas: demasiado fácil, el usuario hacía 11 por partida). Código: `plumboPaz`, `plumboLejos`, `plumboShot`, `plumboGrace`. Modelo: plumbo_rig/anim.py + animar.py (30000 1024); efectos: plumbo_fx.py.
 - Trío completo: maestría de trío «Se acabó el recreo» (TRIO_MASTERY 17), con foto, marco y fondo. Sin historia todavía.
 
