@@ -1,0 +1,9 @@
+<resources>
+  <color name="fondo">#14173a</color>
+  <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://juega.grevos.workers.dev\"}}]</string>
+  <style name="Juego" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/fondo</item>
+    <item name="android:statusBarColor">@color/fondo</item>
+    <item name="android:navigationBarColor">@color/fondo</item>
+  </style>
+</resources>
