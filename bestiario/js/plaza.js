@@ -91,11 +91,14 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   const sombra = new THREE.MeshBasicMaterial({ map: BOLA, color: 0x1a0f3a, transparent: true, opacity: .5, depthWrite: false }), sg = new THREE.PlaneGeometry(1, 1); mats.push(sombra, sg);
   const nodos = Object.keys(D.nodos), libres = nodos.slice().sort(() => Math.random() - .5);
   E.entra = gente => gente.slice(0, bajo ? Math.min(7, D.max) : D.max).forEach((g, i) => setTimeout(() => { if (!E.vivo) return; let rig; try { rig = S().createCharacter(g.t, g.tex || null); } catch (e) { return; }
-    const nd = libres[i % libres.length], [x, y] = D.nodos[nd], base = new THREE.Group(), inc = new THREE.Group(), gira = new THREE.Group(), adj = new THREE.Group(), som = new THREE.Mesh(sg, sombra); inc.rotation.x = INCL; adj.add(rig.root); gira.add(adj); inc.add(gira); base.add(inc); sc.add(base); sc.add(som); inc.visible = som.visible = false;
+    const nd = g.puerta && D.nodos.ent ? 'ent' : libres[i % libres.length], [x, y] = D.nodos[nd], base = new THREE.Group(), inc = new THREE.Group(), gira = new THREE.Group(), adj = new THREE.Group(), som = new THREE.Mesh(sg, sombra); inc.rotation.x = INCL; adj.add(rig.root); gira.add(adj); inc.add(gira); base.add(inc); sc.add(base); sc.add(som); inc.visible = som.visible = false;
     const P = { ...g, rig, base, inc, gira, adj, som, nd, x, y, ruta: [], est: 'para', espera: R(.2, 3), dir: R(-1, 1), an: R(-1, 1), fr: 0, listo: false, vel: R(46, 66), salto: 0, rx: 34, ry: 26, atas: 0, frio: R(1, 5) };
     if (g.n) { P.el = document.createElement('b'); P.el.className = 'plzn o'; P.el.textContent = g.n; P.el.style.visibility = 'hidden'; nom.appendChild(P.el); }
     E.P.push(P); }, i * 130));   // de uno en uno: así no se atasca al entrar
   E.entra(gente); E.vacio = !gente.length;
+  E.saca = n => { for (const P of E.P.filter(P => P.n === n)) {   // alguien se va del salón
+    if (MANO && (MANO.p === P || MANO.q === P)) { apunta(null); if (MANO.p !== P) { MANO.p.est = 'para'; MANO.p.espera = 1; } MANO = null; } if (CH && CH.p.includes(P)) calla(); if (JUE && (JUE.a === P || JUE.b === P)) { suelto(JUE.a); suelto(JUE.b); JUE = null; } if (CORRO && CORRO.G.includes(P)) { CORRO.t = CORRO.fin; corro(0); }
+    suelta(P); if (E.quieto === P) E.quieto = null; if (P.el) P.el.remove(); sc.remove(P.base, P.som); E.P.splice(E.P.indexOf(P), 1); } };
   const boc = document.createElement('div'); boc.className = 'plzt'; boc.innerHTML = '<span></span><i></i>'; nom.appendChild(boc);   // el bocadillo (uno solo: habla una pareja cada vez)
   const mide = P => {   // tamaño: todos con la misma altura de cuerpo (solo baja si es larguísimo o lleva algo enorme en la cabeza)
     let hay = !!P.rig.mainSc; if (!hay) P.rig.root.traverse(o => { if (o.isMesh) hay = true; }); if (!hay || ++P.fr < 4) return; P.adj.scale.setScalar(1); P.adj.position.set(0, 0, 0);
@@ -115,7 +118,7 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     if (m > 1) { P.x = bx + (P.x - bx) / m; P.y = by + (P.y - by) / m; }
     for (const [x, y, a, b] of D.no) { const d = Math.hypot((P.x - x) / (a + P.rx * .5), (P.y - y) / b); if (d < 1 && d > 0) { P.x = x + (P.x - x) / d; P.y = y + (P.y - y) / d; } }
   };
-  const PAUSA = 5;   // segundos de silencio entre una conversación y la siguiente
+  const PAUSA = 5;   // segundos de silencio entre una conversación y la siguiente, sean de quien sean (charlas, puestos, fuente, juegos…)
   /* charlas: cuando dos se cruzan, a veces se paran y sueltan una de las suyas (js/charlas.js) */
   let CH = null, prox = 5, pausa = 1.5, MANO = null; const vistos = new Set();
   const visible = P => { const x = (P.x - E.ox) * E.esc, y = (P.y - E.oy) * E.esc; return x > 34 && x < E.w - 34 && y > 90 && y < E.h - 120 && !tapado(P); };
@@ -128,14 +131,13 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   const novios = (P, Q) => NOVIOS.includes([P.t, Q.t].sort().join());
   const habla = (P, Q) => { const L = window.__charlas; if (CH || !L || P.t === Q.t) return false; const T = L.saca(P.t, Q.t, cual(P.t, Q.t)); if (!T) return false;
     CH = { p: [P, Q], T, n: -1, t: .5 }; for (const [a, b] of [[P, Q], [Q, P]]) { a.est = 'habla'; mira(a, b.x - a.x, Math.max(b.y - a.y, -12) + 16); } return true; };
-  const dice = (P, t) => { if (CH || !t || !P.listo || !visible(P)) return false; CH = { p: [P], T: [[0, t]], n: -1, t: 0, solo: true }; return true; };   // uno solo suelta una frase
+  const dice = (P, t, seguido) => { if (CH || pausa > 0 && !seguido || !t || !P.listo || !visible(P)) return false; CH = { p: [P], T: [[0, t]], n: -1, t: 0, solo: true }; return true; };   // uno solo suelta una frase
   const SU = () => window.__sueltas, frase = k => SU() ? suelta1('s:' + k, SU()[k]).replace('{n}', (S().PROG || {}).name || '') : '';
-  const calla = () => { boc.classList.remove('on'); if (CH.solo) { CH = null; pausa = Math.max(pausa, 1.5); return; } const am = novios(...CH.p) && CH.p; for (const P of CH.p) { P.est = 'para'; P.espera = R(.2, .7); P.frio = R(7, 13); } CH = null; pausa = prox = PAUSA; if (am && !am.some(P => P.est === 'mano')) pasea(...am); };
+  const calla = () => { boc.classList.remove('on'); if (CH.solo) { CH = null; pausa = PAUSA; prox = Math.max(prox, PAUSA); return; } const am = novios(...CH.p) && CH.p; for (const P of CH.p) { P.est = 'para'; P.espera = R(.2, .7); P.frio = R(7, 13); } CH = null; pausa = prox = PAUSA; if (am && !am.some(P => P.est === 'mano')) pasea(...am); };
   const pasea = (P, Q) => { const nd = pick(nodos.filter(n => n !== P.nd)); Q.nd = P.nd; ve(P, nd); ve(Q, nd); Q.ruta = P.ruta.slice(); P.vel = Q.vel = 44; P.amor = Q.amor = R(9, 14); P.frio = Q.frio = 14; };
   const corazon = P => { const x = document.createElement('i'), X = (P.x - E.ox) * E.esc + R(-14, 14), Y = (P.y - E.oy - P.h * .9) * E.esc; x.className = 'plzh'; x.style.transform = `translate(${(X - 9).toFixed(0)}px,${(Y - 20).toFixed(0)}px)`; nom.appendChild(x); setTimeout(() => x.remove(), 1700); };
   const hablando = dt => { if ((CH.t -= dt) > 0) return; const l = CH.T[++CH.n]; if (!l) return calla(); const P = CH.p[l[0]]; CH.t = 1.5 + l[1].length * .055; CH.q = P; boc.firstChild.textContent = l[1]; boc.classList.add('on'); CH.w = 0; if (/[!¡]/.test(l[1]) || Math.random() < .3) P.salto = .9; };
   const cruces = dt => {   // ¿alguien se acaba de cruzar con alguien?
-    if (!CH) pausa -= dt;
     for (let i = 0; i < E.P.length; i++) for (let j = i + 1; j < E.P.length; j++) { const P = E.P[i], Q = E.P[j], k = i + '-' + j; if (!P.listo || !Q.listo) continue; const d = cerca(P, Q); if (d > 1.9) { vistos.delete(k); continue; } if (d > 1.35 || vistos.has(k)) continue; if (CH || pausa > 0 || !libre(P) || !libre(Q) || !visible(P) || !visible(Q)) continue; vistos.add(k); if (Math.random() < .75) habla(P, Q); }
     if (!CH && (prox -= dt) <= 0) { prox = R(5, 9); const L = E.P.filter(libre); if (L.length > 1) { const nv = L.find(x => L.some(y => y !== x && novios(x, y))), a = nv && Math.random() < .4 ? nv : pick(L), b = a === nv && L.find(y => y !== a && novios(a, y)) || L.filter(x => x !== a).sort((p, q) => cerca(p, a) - cerca(q, a))[0]; vistos.clear(); suelta(a); suelta(b); ve(a, b.nd); b.est = 'para'; b.espera = Math.max(b.espera, 5); } } };   // si hace rato que nadie habla, uno va a buscar a otro
   /* puestos de la tienda: coge una cosa del mostrador, la mira por los dos lados y la deja (o se la queda) · tablón: se queda leyendo */
@@ -203,7 +205,7 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     for (let n = 0; n < 5; n++) { for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const P = L[i], Q = L[j], c = cerca(P, Q); if (c >= 1) continue; let ux = (P.x - Q.x) / (P.rx + Q.rx), uy = (P.y - Q.y) / (P.ry + Q.ry); if (c < .02) { ux = i % 2 ? .02 : -.02; uy = .01; } const l = Math.hypot(ux, uy), f = 1 - c, a = W[P.est] || .03, b = W[Q.est] || .03, X = ux / l * f * (P.rx + Q.rx), Y = uy / l * f * (P.ry + Q.ry); P.x += X * a / (a + b); P.y += Y * a / (a + b); Q.x -= X * b / (a + b); Q.y -= Y * b / (a + b); } for (const P of L) acera(P); }
     for (const P of L) if (P.est === 'anda' && P.qd) { const av = (P.x - P.qx) * P.qd[0] + (P.y - P.qy) * P.qd[1]; P.atas = av < P.qv * .35 ? P.atas + dt : Math.max(0, P.atas - dt * 2); if (P.atas > 1.1) { const v = V[P.nd].filter(n => n !== P.ruta[0]), at = P.ruta[0]; P.atas = 0; if (Math.random() < .6 && v.length) { P.ruta = [P.nd, pick(v)]; P.nd = at; } else { P.est = 'para'; P.espera = R(.5, 1.2); } } }   // no cabe: da media vuelta o espera
   };
-  E.cerca = cerca; E.mueve = dt => { for (const P of E.P) if (P.listo) paso(P, dt); choques(dt); vida(dt); if (E.P.length > 1 && !MANO) cruces(dt); if (CH) hablando(dt); };
+  E.cerca = cerca; E.mueve = dt => { if (!CH) pausa -= dt; for (const P of E.P) if (P.listo) paso(P, dt); choques(dt); vida(dt); if (E.P.length > 1 && !MANO) cruces(dt); if (CH) hablando(dt); };
   /* COGER A UNO CON EL DEDO y llevarlo hasta otro para que hablen: se callan todos y se pone dorado aquel con el que hablaría si lo sueltas */
   const ORO = new THREE.Color(1, .72, .12), aro = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: BOLA, color: 0xffc928, transparent: true, opacity: .95, depthWrite: false, blending: THREE.AdditiveBlending })); aro.visible = false; aro.renderOrder = -1; sc.add(aro); mats.push(aro.material);
   const dora = (P, on) => P.rig.root.traverse(o => {
@@ -213,15 +215,17 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   const apunta = Q => { if (MANO.q === Q) return; if (MANO.q) { dora(MANO.q, false); MANO.q.est = 'para'; MANO.q.espera = R(.5, 1.5); } MANO.q = Q; aro.visible = !!Q; if (Q) { suelta(Q); Q.est = 'para'; Q.espera = 1e9; dora(Q, true); Q.salto = .5; } };
   const punto = (x, y) => [E.ox + x / E.esc, E.oy + y / E.esc];
   E.coge = (x, y) => { const [u, v] = punto(x, y), P = E.P.filter(P => P.listo && Math.abs(P.x - u) < D.alto * .36 && v < P.y + 12 && v > P.y - P.h * 1.05).sort((a, b) => b.y - a.y)[0]; return P || null; };
-  E.lleva = (P, x, y) => {
+  E.lleva = (P, x, y, dedo) => {
+    if (!E.P.includes(P)) return;
     if (!MANO) { MANO = { p: P, q: null }; if (CH) calla(); suelta(P); P.est = 'mano'; P.ruta = []; }
-    const [u, v] = punto(x, y); P.x = u; P.y = v + P.h * .45; mira(P, 0, 1);
+    const [u, v] = punto(x, y); P.x = u; P.y = v + P.h * (P.pesa = Math.min(1.12, (P.pesa || .5) + .09)) + 14 + (dedo ? 22 / E.esc : 0);   // cuelga por debajo del dedo, como cogido por encima de la cabeza: así el dedo no lo tapa y se ve cómo se agobia
+     mira(P, 0, 1);
     const Q = E.P.filter(q => q !== P && q.listo && q.t !== P.t).map(q => [q, Math.hypot(q.x - P.x, (q.y - P.y) * 1.15)]).sort((a, b) => a[1] - b[1])[0]; apunta(Q && Q[1] < D.alto * 1.5 ? Q[0] : null); };
   E.deja = () => {
     if (!MANO) return; const P = MANO.p, Q = MANO.q; apunta(null); MANO = null; let x = P.x, y = P.y;
     if (Q) { const l = P.x < Q.x ? -1 : 1, a = [l, -l].map(k => { const o = { x: Q.x + k * (P.rx + Q.rx) * 1.08, y: Q.y + 2, rx: P.rx }; acera(o); return o; }).sort((a, b) => cerca(b, Q0(P, Q)) - cerca(a, Q0(P, Q)))[0]; P.nd = Q.nd; x = a.x; y = a.y; }
     else { let m = 1e9; for (const n of nodos) { const d = Math.hypot(D.nodos[n][0] - P.x, D.nodos[n][1] - P.y); if (d < m) { m = d; P.nd = n; } } const o = { x, y, rx: P.rx }; acera(o); x = o.x; y = o.y; }
-    P.est = 'cae'; P.cae = { x0: P.x, y0: P.y, x, y, t: 0, q: Q }; if (Q) { Q.est = 'para'; Q.espera = 3; } };
+    P.pesa = 0; P.est = 'cae'; P.cae = { x0: P.x, y0: P.y, x, y, t: 0, q: Q }; if (Q) { Q.est = 'para'; Q.espera = 3; } };
   /* EN EL AIRE se agobia: patalea, agita los brazos, se retuerce y se balancea colgado del dedo. Es un movimiento encima del que ya lleva: antes de cada fotograma se devuelven los huesos a su sitio */
   const EJE = new THREE.Vector3(), GI = new THREE.Quaternion(), PA = new THREE.Quaternion(), MO = new THREE.Quaternion();
   const huesos = P => { if (P.hu || !P.rig.mainSc) return P.hu; P.hu = []; P.rig.mainSc.traverse(o => { if (!o.isBone) return; const m = /^(arm|leg|wing|ten|head|tail)/i.exec(o.name); if (!m) return; const k = m[1].toLowerCase(), iz = /L\d*$|l$/.test(o.name) ? 1 : -1; P.hu.push({ o, k, iz, f: P.hu.length * 1.7, q: new THREE.Quaternion() }); }); return P.hu; };
@@ -252,7 +256,7 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     E.mueve(dt);
     for (const P of E.P) {
       calma(P); alumbra(P, dt); P.rig.update(P.est === 'mano' ? dt * 2 : dt, { moving: P.est === 'mano' || P.est === 'anda' && P !== E.quieto || P.est[0] === '_' && !!P.anda, cheer: P.salto > 0 }); if (!P.listo) { mide(P); if (!P.listo) continue; } P.pop = Math.min(1, P.pop + dt * 3); const k = P.pop * (2 - P.pop);
-      const al = P.est === 'mano' ? 16 : 0, zz = P.est === 'mano' || P.est === 'cae' ? D.H * FZ : P.y * FZ; P.base.position.set(P.x, -P.y + al, zz); P.base.scale.setScalar(k * (al ? 1.08 : 1)); agobio(P, dt); P.gira.rotation.y = P.an + (P.ty || 0); { const g = (P.tz || 0) + (P.meneo || 0), m = P.h * .45; P.base.rotation.z = g; P.base.position.x += Math.sin(g) * m; P.base.position.y += (1 - Math.cos(g)) * m + (P.ag || 0) * Math.abs(Math.sin((P.tm || 0) * 13)) * 5; } P.som.position.set(P.x, -P.y, zz - 110); if (MANO && MANO.q === P) { const f = 1 + .08 * Math.sin(T.value * 7); aro.position.set(P.x, -P.y, P.y * FZ - 105); aro.scale.set(P.an2 * 2.3 * f, P.an2 * 1.25 * f, 1); } P.som.scale.set(P.an2 * 1.25, P.an2 * .62, 1);
+      const al = P.est === 'mano' ? 16 : 0, zz = P.est === 'mano' || P.est === 'cae' ? D.H * FZ : P.y * FZ; P.base.position.set(P.x, -P.y + al, zz); P.base.scale.setScalar(k * (al ? 1.08 : 1)); agobio(P, dt); P.gira.rotation.y = P.an + (P.ty || 0); { const g = (P.tz || 0) + (P.meneo || 0), m = P.h * (.45 + .55 * (P.ag || 0)); P.base.rotation.z = g; P.base.position.x += Math.sin(g) * m; P.base.position.y += (1 - Math.cos(g)) * m + (P.ag || 0) * Math.abs(Math.sin((P.tm || 0) * 13)) * 5; } P.som.position.set(P.x, -P.y, zz - 110); if (MANO && MANO.q === P) { const f = 1 + .08 * Math.sin(T.value * 7); aro.position.set(P.x, -P.y, P.y * FZ - 105); aro.scale.set(P.an2 * 2.3 * f, P.an2 * 1.25 * f, 1); } P.som.scale.set(P.an2 * 1.25, P.an2 * .62, 1);
       const px = (P.x - E.ox) * E.esc, py = (P.y - al - E.oy - P.h * .9 - 8) * E.esc; if (P.el) { P.el.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`; P.el.style.zIndex = Math.round(P.y); P.el.style.visibility = ''; } if (CH && CH.q === P) { const w2 = CH.w || (CH.w = boc.offsetWidth), h2 = boc.offsetHeight, x = Math.max(6, Math.min(w - w2 - 6, px - w2 / 2)), y = Math.max(8, py - h2 - (P.el ? 26 : 8)); boc.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; boc.lastChild.style.left = Math.max(14, Math.min(w2 - 14, px - x)) + 'px'; }
     }
     REN.render(sc, cam); if (!E.visto) { E.visto = true; REN.domElement.style.visibility = ''; }

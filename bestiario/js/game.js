@@ -1,8 +1,8 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230i';
-import { DIA } from './diamante.js?v=20261230i';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230i';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230i';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230i';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230j';
+import { DIA } from './diamante.js?v=20261230j';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230j';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230j';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230j';
 
 /* =========================================================
    DATOS
@@ -4198,21 +4198,23 @@ const shieldHtml = (sh, px = 48) => shieldSvg(sh, px);
 /* ---------- APARTADO SOCIAL: plaza (con la fuente) → amigos o clan. El dibujo en movimiento y los personajes que pasean están en js/plaza.js ---------- */
 const SOC = { v: '', t: 0 };
 const paseantes = () => { const D = PROG.decks[PROG.deck] || [], f = autoFav(), L = [...new Set(D)].filter(t => CHARS[t]).slice(0, 6); if (f && !L.includes(f)) L.push(f); return L.length ? L : TYPES.filter(owns).slice(0, 6); };
-const CIRCO = ['barwinn', 'clomny', 'dirk'], conCirco = L => { if (CIRCO.every(t => L.includes(t)) || TUT.on || Math.random() > .3) return L; return [...CIRCO, ...L.filter(t => !CIRCO.includes(t)).slice(0, 4)]; };   // una de cada tres visitas, la troupe pasa por la plaza a dar su espectáculo (siguen siendo 7 como mucho)   // los 6 de tu mazo y, si no está en él, tu favorito (7 como mucho)
+// en la plaza salen SOLO los 6 del mazo en uso y, si no está en él, tu favorito (nadie más, aunque sea para el espectáculo del circo)
+const socAdios = () => { if (SOC.v !== 'clan' || !PROG.clubName || !PROG.account) return; SOC.g = null; try { navigator.sendBeacon(API, new Blob([JSON.stringify({ op: 'clubAqui', name: PROG.account.name, token: PROG.account.token, fuera: 1 })], { type: 'application/json' })); } catch (e) { } };   // al salir del salón, los demás dejan de verte al momento
+addEventListener('pagehide', socAdios);
 const socPon = (sitio, gente) => { const F = () => { if (G.screen !== 'friends' || SOC.v !== sitio) return; const A = window.__plaza.monta($('#socV'), sitio, gente); A.talla = socSitios; A.dibuja(0); if (A.w) socSitios(A); }; if (window.__plaza) F(); else addEventListener('plaza-lista', F, { once: true }); };
 function socSitios(A) { $('#socV').querySelectorAll('[data-b]').forEach(b => { const [x0, y0, x1, y1] = b.dataset.b.split(',').map(Number); b.style.cssText = `left:${(x0 - A.ox) * A.esc}px;top:${(y0 - A.oy) * A.esc}px;width:${(x1 - x0) * A.esc}px;height:${(y1 - y0) * A.esc}px;font-size:${A.esc * 34}px`; }); }
-function socFin() { if (!SOC.v) return; if (window.__guerra && window.__guerra.cierra) window.__guerra.cierra(); SOC.v = ''; clearInterval(SOC.t); if (window.__plaza) window.__plaza.quita(); $('#clPanel').classList.add('hide'); }
+function socFin() { if (!SOC.v) return; socAdios(); if (window.__guerra && window.__guerra.cierra) window.__guerra.cierra(); SOC.v = ''; clearInterval(SOC.t); if (window.__plaza) window.__plaza.quita(); $('#clPanel').classList.add('hide'); }
 const socPre = ['plaza', 'clan'].map(n => { const i = new Image(); i.decoding = 'async'; return [i, n]; });   // los dos fondos, cargados de antemano
 function socVe(v) {
   for (const [i, n] of socPre) if (!i.src) i.src = `assets/social/${n}.webp`;
   const sinClan = v === 'clan' && !PROG.clubName && !TUT.on; if (sinClan) v = 'plaza';   // sin clan no se entra al salón: sale directamente crear o buscar clan (en el tutorial sí, para enseñarlo)
-  clearInterval(SOC.t); SOC.v = v; const p = $('#friends'); p.dataset.v = v; $('#nav').classList.toggle('hide', v !== 'plaza' || sinClan); $('#clPanel').classList.add('hide'); $('#frAdd').classList.add('hide'); if (window.__plaza) window.__plaza.quita();
+  if (v !== 'clan') socAdios(); clearInterval(SOC.t); SOC.v = v; const p = $('#friends'); p.dataset.v = v; $('#nav').classList.toggle('hide', v !== 'plaza' || sinClan); $('#clPanel').classList.add('hide'); $('#frAdd').classList.add('hide'); if (window.__plaza) window.__plaza.quita();
   const V = $('#socV'); V.style.backgroundImage = v === 'amigos' ? '' : `url(assets/social/${v}.webp)`; V.style.backgroundPosition = v === 'clan' ? '84% 50%' : '50% 50%';
   if (v === 'plaza') {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    socPon('plaza', conCirco(paseantes()).map(t => ({ t, tex: activeSkinTex(t) })));
+    socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
     V.innerHTML = `<button data-b="315,245,550,525" class="soczona" id="socEst" aria-label="Estandarte del clan"><span id="socEsc"></span></button><button data-b="640,405,908,670" class="soczona" id="socTab" aria-label="Tablón del clan"><i class="socp o">Miembros</i></button><button data-b="440,690,900,1010" class="soczona" id="socMesa" aria-label="Guerra de clanes"><i class="socp o">Guerra de clanes</i></button>`;
@@ -4221,10 +4223,16 @@ function socVe(v) {
     $('#socMesa').onclick = () => { if (!PROG.clubName) { sfx.no(); lobbyWarn('Primero necesitas un clan'); return panel('info')(); } sfx.click(); initAudio(); window.__guerra.abre(); };
     socClan(PROG.clubName ? { name: PROG.clubName, shield: PROG.clubShield } : null);
     if (!PROG.clubName) return socPon('clan', []);
-    socPon('clan', []); let firma = ''; const yo = () => ({ n: PROG.name, fav: autoFav() || TYPES.find(owns), sk: '' });
-    const gente = async () => { let L = []; try { L = (await api('clubOn')).list; } catch (e) { } if (SOC.v !== 'clan') return; L = [yo(), ...L.filter(x => !same2(x.n, PROG.name))].slice(0, 10); const f = L.map(x => x.n + x.fav + x.sk).sort().join(); if (f === firma) return; firma = f;
-      const G2 = L.map((x, i) => { const t = CHARS[x.fav] ? x.fav : TYPES[(x.n.length * 7 + i) % TYPES.length]; return { t, n: x.n, tex: i ? (skinOf(t, x.sk) || {}).tex || null : activeSkinTex(t) }; }), A = window.__plaza && window.__plaza.act; if (A && A.sitio === 'clan' && A.vacio) { A.vacio = false; A.entra(G2); } else socPon('clan', G2); };   // el salón sale entero al momento; la gente entra cuando contesta el servidor
-    gente(); SOC.t = setInterval(() => { if (!document.hidden && !$('#friends').classList.contains('hide')) gente(); }, 30000); clubBossPrize();
+    socPon('clan', []); let dentro = new Map(); const desde = Date.now();   // quien entra aparece y quien sale se va, sin volver a montar el salón
+    const yo = () => { const f = autoFav() || TYPES.find(owns); return { n: PROG.name, fav: f, sk: f && activeSkin(f) ? PROG.skinOn[f] : '' }; };
+    const pinta = L => { const A = window.__plaza && window.__plaza.act; if (!A || A.sitio !== 'clan') return; L = [yo(), ...L.filter(x => !same2(x.n, PROG.name))].slice(0, 10);
+      const N = new Map(L.map(x => [x.n, x.fav + ':' + x.sk])), nuevos = L.filter(x => dentro.get(x.n) !== N.get(x.n)), primera = !dentro.size;
+      for (const n of dentro.keys()) if (dentro.get(n) !== N.get(n)) A.saca(n); dentro = N;
+      if (nuevos.length) A.entra(nuevos.map(x => { const t = CHARS[x.fav] ? x.fav : TYPES[x.n.length * 7 % TYPES.length]; return { t, n: x.n, tex: same2(x.n, PROG.name) ? activeSkinTex(t) : (skinOf(t, x.sk) || {}).tex || null, puerta: !primera }; })); };
+    let fallos = 0; const gente = async () => { if (SOC.v !== 'clan' || SOC.g !== gente) return; const t0 = Date.now();
+      if (!document.hidden && G.screen === 'friends') try { const y = yo(), L = (await api('clubAqui', { fav: y.fav, sk: y.sk })).list; if (SOC.v !== 'clan' || SOC.g !== gente) return; fallos = 0; pinta(L); } catch (e) { fallos++; if (!dentro.size) pinta([]); }
+      if (SOC.v === 'clan' && SOC.g === gente) SOC.t = setTimeout(gente, Math.max(300, (fallos ? Math.min(20000, 2000 * fallos) : t0 - desde < 300000 ? 1500 : 4000) - (Date.now() - t0))); };   // cada segundo y medio; pasados 5 minutos, cada 4 s
+    SOC.g = gente; gente(); clubBossPrize();
   }
 }
 // logo del clan SOLO en los 2 estandartes del césped, a los lados del castillo; lo demás del castillo se queda como está dibujado. [x, y, tamaño, giro, inclinación]
@@ -4233,13 +4241,11 @@ function socBand() {
   const V = $('#socV'); if (SOC.v !== 'plaza') return; V.querySelectorAll('.socban').forEach(e => e.remove()); if (!PROG.clubName || !PROG.clubShield) return;
   V.insertAdjacentHTML('afterbegin', BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
 }
-let viendo = false; async function verPerfil(n) { if (viendo) return; viendo = true; try { const j = await api('profile', { of: n }); if (SOC.v === 'clan') openProfile(j.user); } catch (e) { sfx.no(); lobbyWarn(e.message); } viendo = false; }   // salón del clan: botón «Perfil» del bocadillo
-let SBOC = null;   // bocadillo del salón del clan: al tocar a alguien salen «Perfil» y «+ Añadir amigo» encima de su cabeza
+let SBOC = null;   // bocadillo del salón del clan: al tocar a alguien salen su nombre y «+ Añadir amigo» (el perfil se quitó el 27-12: petaba el juego) encima de su cabeza
 function cierraSoc() { if (SBOC) { const A = window.__plaza && window.__plaza.act; if (A) A.quieto = null; SBOC.el.remove(); SBOC = null; } }
 function abreSoc(P) {
   if (SBOC && SBOC.P === P) return cierraSoc(); cierraSoc(); const n = P.n, el = document.createElement('div'); el.className = 'plzop'; SBOC = { P, el }; $('#socV').appendChild(el);
-  const pinta = () => { const ya = FR.friends.some(f => same2(f, n)), env = FR.sent.some(f => same2(f, n)); el.innerHTML = `<b class="o">${escH(n)}</b><button class="btn blue" data-k="ver">Perfil</button>${ya ? '<small>Ya sois amigos</small>' : `<button class="btn green" data-k="add"${env ? ' disabled' : ''}>${env ? 'Solicitud enviada' : '+ Añadir amigo'}</button>`}<i></i>`;
-    el.querySelector('[data-k=ver]').onclick = () => { sfx.click(); cierraSoc(); verPerfil(n); };
+  const pinta = () => { const ya = FR.friends.some(f => same2(f, n)), env = FR.sent.some(f => same2(f, n)); el.innerHTML = `<b class="o">${escH(n)}</b>${ya ? '<small>Ya sois amigos</small>' : `<button class="btn green" data-k="add"${env ? ' disabled' : ''}>${env ? 'Solicitud enviada' : '+ Añadir amigo'}</button>`}<i></i>`;
     const b = el.querySelector('[data-k=add]'); if (b) b.onclick = async () => { b.disabled = true; sfx.click(); try { const j = await api('invite', { to: n }); FR = { ...FR, ...j.me }; if (!FR.friends.some(f => same2(f, n)) && !FR.sent.some(f => same2(f, n))) FR.sent = [...FR.sent, n]; sfx.merge(); } catch (e) { sfx.no(); lobbyWarn(e.message); } if (el.isConnected) pinta(); }; };
   pinta(); const sigue = () => { if (!SBOC || SBOC.el !== el) return; const A = window.__plaza && window.__plaza.act; if (!A || SOC.v !== 'clan' || !A.P.includes(P)) return cierraSoc(); A.quieto = P; const [x, y] = A.sitioDe(P), w = el.offsetWidth, h = el.offsetHeight, X = Math.max(6, Math.min(A.w - w - 6, x - w / 2)), Y = Math.max(8, y - h - 12); el.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; el.lastChild.style.left = Math.max(16, Math.min(w - 16, x - X)) + 'px'; requestAnimationFrame(sigue); }; sigue();
 }
@@ -4261,7 +4267,7 @@ $('#frAddBtn').onclick = () => { sfx.click(); $('#frAdd').classList.remove('hide
 { // coger a un personaje con el dedo y llevarlo hasta otro para que hablen (js/plaza.js); si solo se toca, salta
   const V = $('#socV'); let M = null, corta = 0; const xy = e => { const r = V.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, act = () => window.__plaza && window.__plaza.act;
   V.addEventListener('pointerdown', e => { const A = act(); if (!A || M || e.button > 0) return; const P = A.coge(...xy(e)); if (P) M = { P, id: e.pointerId, x: e.clientX, y: e.clientY, A, on: false }; }, true);
-  addEventListener('pointermove', e => { if (!M || e.pointerId !== M.id) return; if (!M.on) { if (Math.hypot(e.clientX - M.x, e.clientY - M.y) < 9) return; M.on = true; sfx.click(); } if (act() === M.A) M.A.lleva(M.P, ...xy(e)); });
+  addEventListener('pointermove', e => { if (!M || e.pointerId !== M.id) return; if (!M.on) { if (Math.hypot(e.clientX - M.x, e.clientY - M.y) < 9) return; M.on = true; sfx.click(); } if (act() === M.A) M.A.lleva(M.P, ...xy(e), e.pointerType !== 'mouse'); });
   const fin = e => { if (!M || e.pointerId !== M.id) return; if (M.on) { corta = performance.now(); if (act() === M.A) M.A.deja(); sfx.place(); } M = null; }; addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
   V.addEventListener('click', e => { if (performance.now() - corta < 350) { e.stopPropagation(); e.preventDefault(); return; } const A = act(); if (!A || e.target.closest('button')) return; const P = A.toca(...xy(e)); if (!P) { if (A.suelo(...xy(e))) sfx.place(); return cierraSoc(); } sfx.click(); if (SOC.v === 'clan' && P.n && !same2(P.n, PROG.name)) abreSoc(P); else cierraSoc(); }, true);
 }

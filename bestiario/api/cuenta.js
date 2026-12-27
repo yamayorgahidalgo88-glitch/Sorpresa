@@ -389,6 +389,17 @@ const OPS = {
     const { c } = await myClub(name, token), M = new Set(c.members.map(keyOf)), L = (await store.list(onPath(c.name))).map(x => x.data).filter(x => x && Date.now() - x.t < 150000 && M.has(keyOf(x.n)));
     return { ok: true, list: L.sort((a, b) => b.t - a.t).slice(0, 12).map(x => ({ n: x.n, fav: x.fav, sk: x.sk })) };
   },
+  // SALÓN DEL CLAN casi en tiempo real: quién está dentro ahora mismo. El juego lo pide cada 1,5 s mientras miras el salón, así que va ligero:
+  // la cuenta y el clan se recuerdan 45 s, «estoy dentro» se apunta cada 8 s y solo se lee la lista. fuera: acaba de salir (desaparece al momento)
+  async clubAqui({ name, token, fav, sk, fuera }) {
+    const k = keyOf(name) + '|' + hash(String(token)); let m = AQUI.get(k);
+    if (!m || Date.now() - m.t > 45000) { const { u, c } = await myClub(name, token); m = { t: Date.now(), w: m ? m.w : 0, f: m ? m.f : '', n: u.name, dir: aquiPath(c.name), id: u.code || keyOf(u.name), M: new Set(c.members.map(keyOf)) }; if (AQUI.size > 500) AQUI.clear(); AQUI.set(k, m); }
+    const yo = m.dir + m.id + '.json'; if (fuera) { AQUI.delete(k); await store.remove(yo); return { ok: true, list: [] }; }
+    fav = /^[a-z0-9]{2,20}$/.test(String(fav)) ? fav : ''; sk = /^[\w-]{1,24}$/.test(String(sk || '')) ? sk : ''; const f = fav + sk;
+    if (Date.now() - m.w > 8000 || f !== m.f) { m.w = Date.now(); m.f = f; await store.write(yo, { n: m.n, t: Date.now(), fav, sk }); }
+    const L = (await store.list(m.dir)).map(x => x.data).filter(x => x && Date.now() - x.t < 20000 && m.M.has(keyOf(x.n)));
+    return { ok: true, list: L.sort((a, b) => b.t - a.t).slice(0, 12).map(x => ({ n: x.n, fav: x.fav, sk: x.sk })) };
+  },
   async clubInvNo({ name, token, club }) { const u = await auth(name, token), mia = (u.clubInv || []).find(i => keyOf(i.club) === keyOf(club)); u.clubInv = (u.clubInv || []).filter(i => keyOf(i.club) !== keyOf(club)); await store.write(pathOf(u.name), u); await sentOff(mia, u.name); return { ok: true }; },
   // amistoso del chat: solo vale mientras quien lo mandó sigue esperando. on: 1 = visible, 0 = ha salido un momento del juego, -1 = se acabó (se borra)
   async clubInv({ name, token, inv, on }) {
@@ -439,6 +450,7 @@ async function shrinkClub(c) {
 async function myClub(name, token) { const u = await auth(name, token); const c = u.club && await store.read(clubPath(u.club)); if (!c) throw new Err(400, 'No estás en ningún clan'); return { u, c }; }
 const CLUB_MAX = 30, validClub = n => /^[\p{L}\p{N} _.-]{3,10}$/u.test(n);
 const clubPath = n => 'clubs/' + [...keyOf(n)].map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(16)).join('') + '.json';
+const AQUI = new Map(), aquiPath = n => 'aqui/' + clubPath(n).slice(6, -5) + '/';
 const onPath = n => 'on/' + clubPath(n).slice(6, -5) + '/';
 async function idxEdit(fn) { const idx = (await store.read('clubidx.json')) || { names: [] }; fn(idx.names); await store.write('clubidx.json', idx); }
 const manda = (c, n) => keyOf(c.owner) === keyOf(n) || !!c.co && keyOf(c.co) === keyOf(n);   // líder o co-líder
