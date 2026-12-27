@@ -17,7 +17,7 @@ Todo lo ajeno está citado en Ajustes › Licencias, como piden sus licencias.
 
 ## Depende de ti
 1. **Modelos de Meshy.** Todos hechos con plan de pago (confirmado el 27-12): son tuyos. Guarda las facturas o capturas del plan.
-2. **Imágenes que subiste a Meshy o a ChatGPT.** Si son tuyas o las inventaste, bien. Si alguna salió de internet, de otro juego o de una serie, hay que cambiar ese personaje. Dime cuáles.
+2. **Imágenes.** Todos los personajes son de creación propia y ninguna imagen salió de internet (confirmado el 27-12). Guarda los originales y las conversaciones donde los creaste: son tu prueba.
 3. **Kling gratis:** sus vídeos no se pueden usar para promocionar el juego.
 4. **El nombre GREVOS.** Búscalo en la [OEPM](https://www.oepm.es) y en [TMview](https://www.tmdn.org/tmview/) antes de publicar. Registrarlo es opcional pero protege.
 

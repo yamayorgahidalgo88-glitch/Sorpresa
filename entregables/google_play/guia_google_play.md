@@ -55,7 +55,7 @@ Contesta siempre la verdad; si se miente, Google puede retirar el juego.
 | ¿Objetos al azar comprados con dinero? | **Hoy no** |
 | ¿Compras digitales? | **Hoy no** |
 
-**Ojo con las compras.** Desde junio de 2026, en Europa un juego que venda premios al azar sale con **PEGI 16**, y uno de casino social con **PEGI 18**. España prepara además una ley para prohibirlos a menores. Consejo: cuando pongas compras, vende cosas que se vean antes de pagar (skins, monedas, pase) y que el dinero nunca compre cofres ni llaves. Ojo: el Pase Plus da cofres y llaves; habría que cambiarlos por premios fijos en la parte de pago.
+**Ojo con las compras.** Desde junio de 2026, en Europa un juego que venda premios al azar sale con **PEGI 16**, y uno de casino social con **PEGI 18**. España prepara además una ley para prohibirlos a menores. **Decidido el 27-12:** el Pase Plus sigue dando cofres y llaves, y se acepta el PEGI 16. Cuando se active, en este formulario hay que marcar **Sí** en «Objetos al azar comprados con dinero» y en «Compras digitales». Hay que vigilar la ley española: si se aprueba, habría que quitárselo a los menores.
 
 ## 5. Otras casillas
 - Anuncios: **No**. App de noticias, salud, finanzas, gobierno: **No**.
