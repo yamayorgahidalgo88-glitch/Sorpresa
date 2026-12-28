@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230s';
-import { DIA } from './diamante.js?v=20261230s';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230s';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230s';
-import * as NRM from './normas.js?v=20261230s';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230s';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230t';
+import { DIA } from './diamante.js?v=20261230t';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230t';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230t';
+import * as NRM from './normas.js?v=20261230t';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230t';
 
 /* =========================================================
    DATOS
@@ -207,10 +207,10 @@ const CHARS = {
     abilName: 'Mini Jokis', desc: 'Súper (se carga con 4 ataques): salen 3 mini Jokis saltando hacia delante, uno por su columna y otro por cada lado, hasta el final del campo. El del centro cae en la primera casilla, deja una libre, cae en la siguiente, y así; los de los lados van al revés. Al caer aplastan: 136 de daño al rival de esa casilla. A ★2 además lo aturden 1,5 s. A ★3 salen 5, uno por cada columna del campo.',
     lv: ['Desbloquea el súper: Mini Jokis (3 mini Jokis, 136 de daño).', 'Los mini Jokis aturden 1,5 s.', 'Salen 5 mini Jokis, uno por columna.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  plumbo: { name: 'Plumbo', cost: 4, role: 'Soldado de plomo', color: '#7d8a4a', hp: 560, atk: 110, range: 5, ortho: true, as: 2.2, ms: 0.75, abil: 'super', charge: 4,
-    atkName: 'En el punto de mira', atkDesc: 'apunta medio segundo con su láser y dispara al rival más lejano que tenga en línea recta, hasta a 5 casillas: 110 de daño. A los rivales que tiene pegados les hace la mitad. Recarga 2,2 s.',
-    abilName: 'Tiro de gracia', desc: 'Súper (se carga con 4 disparos): aparece una mira sobre el rival con menos vida, esté donde esté, y le pega un disparo enorme: 220 de daño. Si lo elimina, vuelve a disparar. A ★2 la bala atraviesa a todos los que haya en medio. A ★3 dispara dos veces seguidas. Habilidad «Paciencia»: por cada segundo que pasa sin moverse hace un 5 % más de daño (hasta un 50 %). Si se mueve, vuelve a empezar.',
-    lv: ['Desbloquea el súper: Tiro de gracia (220 de daño al rival con menos vida; si cae, repite).', 'La bala atraviesa a los que haya en medio.', 'Dispara dos veces seguidas.'],
+  plumbo: { name: 'Plumbo', cost: 4, role: 'Soldado de plomo', color: '#7d8a4a', hp: 620, atk: 110, range: 5, ortho: true, as: 2, ms: 0.75, abil: 'super', charge: 4,
+    atkName: 'En el punto de mira', atkDesc: 'apunta medio segundo con su láser y dispara al rival más lejano que tenga en línea recta, hasta a 5 casillas: 110 de daño. A los rivales que tiene pegados les hace la mitad. Recarga 2 s.',
+    abilName: 'Tiro de gracia', desc: 'Súper (se carga con 4 disparos): aparece una mira sobre el rival con menos vida, esté donde esté, y le pega un disparo enorme: 220 de daño. Si lo elimina, dispara una vez más. A ★2 la bala atraviesa a todos los que haya en medio. A ★3 siempre dispara dos veces. Habilidad «Paciencia»: por cada segundo que pasa sin moverse, sus disparos normales hacen un 5 % más de daño (hasta un 50 %). Si se mueve, vuelve a empezar.',
+    lv: ['Desbloquea el súper: Tiro de gracia (220 de daño al rival con menos vida; si cae, dispara una vez más).', 'La bala atraviesa a los que haya en medio.', 'Siempre dispara dos veces.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   treason: { name: 'Treason', cost: 4, role: 'Mago tramposo', color: '#c9a227', hp: 680, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 6, charge2: 5,
     atkName: 'Baraja', atkDesc: 'lanza 3 cartas en abanico (al frente y a los dos lados), alternando rojas y negras. Las negras hacen 55 de daño. Las rojas hacen 37 y, si dan, curan 25 de vida al aliado con menos vida. Recarga 1,1 s.',
@@ -1450,10 +1450,10 @@ function openStoryList() {
   const el = document.createElement('div'), en = window.LANG === 'en' ? 'en' : 'es', im = f => `assets/historia/biblio/b${f}.webp`; el.className = 'overlay storybox bibbox';
   const estado = i => { const l = TRIOS[i][2], n = l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length; return !storyOpen(i) ? ['lock', `${n}/3`] : window.__story && window.__story.has(i) ? ['', ''] : ['lock', 'Pronto']; };
   const libro = (i, [[cx, cy], ...P]) => { const [c, t] = estado(+i);
-    return `<button class="biblib ${c}" data-i="${i}" aria-label="${TRIOS[i][0]}" style="clip-path:polygon(${P.map(p => p[0] + '% ' + p[1] + '%').join(',')})"></button>${t ? `<span class="biblk o" style="left:${cx}%;top:${cy}%">${t}</span>` : ''}`; };
+    return `<button class="biblib ${c}" data-i="${i}" aria-label="${TRIOS[i][0]}" style="--m:url(${new URL(im('m' + i), location.href).href});clip-path:polygon(${P.map(p => p[0] + '% ' + p[1] + '%').join(',')})"></button>${t ? `<span class="biblk o" style="left:${cx}%;top:${cy}%">${t}</span>` : ''}`; };
   const puestos = new Set(BIBLIO.flatMap(b => Object.keys(b))), sueltos = Object.keys(TRIO_MASTERY).filter(i => !puestos.has(i));   // un trío nuevo sin libro todavía sale como botón
   el.innerHTML = `<div class="bib"><div class="bibtop"><img src="${im('remate')}" alt=""><h2 class="o">Modo historia ${iTip('Cada trío tiene su historia. Se desbloquea con sus 3 personajes a nivel 8.')}</h2><button class="mdx" aria-label="Cerrar">✕</button></div>
-    ${BIBLIO.map((b, k) => `<div class="bibfila"><img src="${im(k + '_' + en)}" alt=""><svg class="bibsom" viewBox="0 0 100 100" preserveAspectRatio="none">${Object.entries(b).filter(([i]) => estado(+i)[0]).map(([, P]) => `<polygon points="${P.slice(1).join(' ')}"/>`).join('')}</svg>${Object.entries(b).filter(([i]) => TRIOS[i]).map(([i, P]) => libro(i, P)).join('')}</div>`).join('')}
+    ${BIBLIO.map((b, k) => `<div class="bibfila"><img src="${im(k + '_' + en)}" alt="">${Object.entries(b).filter(([i]) => TRIOS[i]).map(([i, P]) => libro(i, P)).join('')}</div>`).join('')}
     ${sueltos.map(i => `<button class="mdopt sttrio" data-i="${i}" style="--trio:${TRIOS[i][1]}"><b class="o">${TRIOS[i][0]}</b><small>${estado(+i)[1]}</small></button>`).join('')}<img class="bibbase" src="${im('base')}" alt=""></div>`;
   const cerrar = () => { bibScroll = el.firstElementChild.scrollTop; el.remove(); };
   el.querySelector('.mdx').onclick = () => { sfx.click(); cerrar(); }; el.onclick = e => { if (e.target === el) cerrar(); };
@@ -4370,7 +4370,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261230s').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261230t').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -8097,7 +8097,7 @@ function gabrielArrow(u, t, L, A) {   // Gabriel Infectado (z): lanza la jeringu
   });
 }
 /* PLUMBO (soldado de plomo francotirador, «Juguetes rotos»). Básico «En el punto de mira»: apunta medio segundo con un láser y dispara al rival MÁS LEJANO en línea recta (mitad de daño a los pegados).
-   Súper «Tiro de gracia»: mira sobre el rival con menos vida de todo el campo, ×2; si cae, repite (★2 atraviesa; ★3 dos disparos seguidos). Pasiva «Paciencia»: +5 % de daño por segundo sin moverse, hasta +50 %. */
+   Súper «Tiro de gracia»: mira sobre el rival con menos vida de todo el campo, ×2; si cae, dispara UNA vez más y ya está (★2 atraviesa; ★3 siempre dos disparos, caiga o no). Pasiva «Paciencia»: el BÁSICO hace +5 % de daño por segundo sin moverse, hasta +50 %; el súper no (28-12, usuario). */
 const PB_GRACIA = 2, PB_CERCA = .5, PB_PASO = .05, PB_MAX = 10, PB_APUNTA = .5, PB_MIRA = .9;
 const pbVale = v => v.alive && !v.ingr && !(v.diveT > 0 || v.moltT > 0), pbPaz = u => u.type === 'plumbo' ? 1 + PB_PASO * Math.min(PB_MAX, Math.floor(u.paz || 0)) : 1;
 function plumboPaz(u, dt) {   // cuenta los segundos que lleva quieto
@@ -8138,7 +8138,8 @@ function plumboShot(u, t) {
 }
 function plumboGrace(u, L, A) {
   const debil = () => enemiesOf(u).filter(pbVale).sort((a, b) => (a.summon ? 1 : 0) - (b.summon ? 1 : 0) || a.hp - b.hp || a.seq - b.seq)[0] || null;
-  let bajas = 0; const baja = () => { if (++bajas === 3) dia(u, 'plumbo'); };   // maestría de diamante: 3 con el mismo súper
+  let bajas = 0; const baja = () => { if (++bajas === 2) dia(u, 'plumbo'); };   // maestría de diamante: 2 con el mismo súper (3 ya es casi imposible: como mucho son 2 disparos)
+  let extra = L >= 3 ? 0 : 1;   // si cae el primero, UN disparo más y ya está (a ★3 ya son dos fijos): nunca más de 2 por súper
   const tiro = (quedan, apunta, anim) => {
     let v = debil(); if (!u.alive || !v) return; u.hold = Math.max(u.hold || 0, apunta + .15); u.faceT = v; if (anim) u.rig.play('attack');
     const X = [v.gx, v.gy]; plumboLaser(u, () => v, apunta);
@@ -8148,12 +8149,12 @@ function plumboGrace(u, L, A) {
     for (let i = 1; i * .1 < apunta; i++) schedule(i * .1, () => { if (u.alive && !pbVale(v)) { const n = debil(); if (n) { v = n; u.faceT = n; } } });
     schedule(apunta, () => {
       if (!u.alive) return; if (!pbVale(v)) { v = debil(); if (!v) return; }
-      const s = cellOf(u), q = cellOf(v), fly = .04 + Math.hypot(q.c - s.c, q.r - s.r) * .016, dmg = A * PB_GRACIA * pbPaz(u); plumboBala(u, v, .42, fly); sfx.boom(); shake = Math.max(shake, 5);
+      const s = cellOf(u), q = cellOf(v), fly = .04 + Math.hypot(q.c - s.c, q.r - s.r) * .016, dmg = A * PB_GRACIA; plumboBala(u, v, .42, fly); sfx.boom(); shake = Math.max(shake, 5);
       const medio = L >= 2 ? enemiesOf(u).filter(w => { if (w === v || !pbVale(w)) return false; const p = cellOf(w); return segDist(p.c, p.r, s.c, s.r, q.c, q.r) < .5; }) : [];
       schedule(fly, () => {
         if (!u.alive) return; for (const w of medio) if (w.alive && plumboDa(u, w, dmg, 'big')) baja();
-        const cae = v.alive && plumboDa(u, v, dmg, 'big'); if (cae) { baja(); if (debil()) floatText(u, '¡Otro!', 'sup'); }
-        const n = quedan - 1 + (cae ? 1 : 0); if (n > 0 && debil()) { u.hold = Math.max(u.hold || 0, .3 + PB_APUNTA); schedule(.3, () => tiro(n, PB_APUNTA, true)); }
+        const cae = v.alive && plumboDa(u, v, dmg, 'big'), otro = cae && extra > 0; if (cae) baja(); if (otro) { extra--; if (debil()) floatText(u, '¡Otro!', 'sup'); }
+        const n = quedan - 1 + (otro ? 1 : 0); if (n > 0 && debil()) { u.hold = Math.max(u.hold || 0, .3 + PB_APUNTA); schedule(.3, () => tiro(n, PB_APUNTA, true)); }
       });
     });
   };
@@ -9418,7 +9419,8 @@ function drawBoard2() {   // lo que va encima del tablero
 // columnas de los lados, un poco hacia dentro: así nadie parece estar fuera del estadio. Frente = cuánto sobresale por delante a nivel 1 (tools/prueba_casillas.js). Solo visual.
 const ENCAJE = { plumbo: .8, gloop: .82, baltor: .86, eiv: .8, rix: .76, mauna: .9, joki: .9, caros: .92, batisko: .86, feiron: .88, ogul: .92, orion: .92, yuki: .94, carl: .94, umbra: .94, cerbi: .94 };
 const FRENTE = { rix: .69, eiv: .57, jess: .44, cerbi: .37, tanko: .36, bolab: .35, baltor: .35, denton: .33, feiron: .32, jaspe: .3 };
-const encaje = u => u.boss ? 1 : ENCAJE[u.type] || 1, adelanto = u => u.boss ? 0 : clamp(.48 - (FRENTE[u.type] || .28) * 1.17 * encaje(u), 0, .17);
+const DELANTE = { plumbo: .14 };   // los tumbados: se asoman hacia donde MIRAN (no hacia la cámara), para que no les sobre la peana por detrás
+const encaje = u => u.boss ? 1 : ENCAJE[u.type] || 1, adelanto = u => u.boss || DELANTE[u.type] ? 0 : clamp(.48 - (FRENTE[u.type] || .28) * 1.17 * encaje(u), 0, .17);
 function updateUnitVisual(u, dt) {
   if (u.rig.tumble && u.rig.feet) { const f = u.rig.feet; f.parent.getWorldQuaternion(_tmpQ); f.quaternion.copy(_tmpQ.invert()).multiply(B3.camera.quaternion); }
   if (u.ghost || u.gray) greyRig(u);   // sombra de Blob: gris (se repite: el modelo puede cargar después)
@@ -9460,12 +9462,12 @@ function updateUnitVisual(u, dt) {
   let spin = 0;
   if (u.dying > 0) { u.dying += dt * 2.6; sc *= Math.max(0.001, 1 - u.dying); spin = u.dying * 6; if (u.dying >= 1) u.rig.root.visible = false; }
   const root = u.rig.root;
-  { const ad = adelanto(u) * (MIRROR ? -1 : 1), lado = u.boss ? 0 : (2.5 - u.gx) * .025; root.position.set(u.gx + u.lx + lado - 2.5, lift, 4 - (u.gy + u.ly) + ad); }
+  { const ad = adelanto(u) * (MIRROR ? -1 : 1), lado = u.boss ? 0 : (2.5 - u.gx) * .025; root.position.set(u.gx + u.lx + lado - 2.5, lift, 4 - (u.gy + u.ly) + ad); const dl = !u.boss && DELANTE[u.type]; if (dl) { const g = u.face * Math.PI / 180; root.position.x += Math.sin(g) * dl; root.position.z += Math.cos(g) * dl; } }
   root.rotation.y = u.face * Math.PI / 180 + spin; root.scale.setScalar(sc);
   u.rig.flash(u.flash > 0 ? 1 : 0);
   u.rig.update(dt, { moving: !!u.move && !u.dragging, cheer: u.cheer > 0 && u.alive });
   const [sx, sy] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy);
-  u.sx = sx; u.sy = sy; u.dw = tw * .9; u.top = sy - (u.rig.height * LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : encaje(u)) * .74 + lift - adelanto(u) * .7) * tw;
+  u.sx = sx; u.sy = sy; u.dw = tw * .9; u.top = sy - (u.rig.height * LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : encaje(u)) * .74 + lift - (adelanto(u) || (DELANTE[u.type] || 0) * Math.max(0, Math.cos(u.face * Math.PI / 180))) * .7) * tw;
 }
 function drawDomes(time, dt) {
   for (const d of sim.domes) {

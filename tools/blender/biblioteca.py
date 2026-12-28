@@ -55,9 +55,9 @@ def libro(i, mat, t=1.2, d=2.4, a=3.5):   # t grosor, d fondo, a alto. Sin girar
         box(X, .08, (zb + zt) / 2, .05, d - .6, zt - zb, os_, bev=.02); o, k = letra(nom, cr, (d - .6) * .92, (zt - zb) * .8); pon(o, al(.08, (zb + zt) / 2, .03) @ k)
     bpy.context.view_layer.update(); dic = {o.name: m for o, m in L}; piezas = [o for o in set(bpy.data.objects) - ant]
     for o in piezas: o.matrix_world = mat @ (dic[o.name] if dic.get(o.name) is not None else o.matrix_world.copy())
-    MED[i] = mat @ (Vector((X, .08, zc)) if FRENTE else Vector((0, -d / 2, zf)))   # centro de la foto que se ve: ahí va el candado
+    DE.update({o.name: i for o in piezas}); MED[i] = mat @ (Vector((X, .08, zc)) if FRENTE else Vector((0, -d / 2, zf)))   # centro de la foto que se ve: ahí va el candado
     LIBROS[i] = [mat @ Vector((sx * t / 2, sy * d / 2, sz * a)) for sx in (-1, 1) for sy in (-1, 1) for sz in (0, 1)]
-GIRO, MED, FRENTE = {}, {}, False
+GIRO, MED, FRENTE, DE = {}, {}, False, {}
 def TR(x, y, z=0): return Matrix.Translation((x, y, z))
 def RO(e, g): return Matrix.Rotation(R(g), 4, e)
 def pie(i, x, y=0, incl=0, giro=0, **k):   # de pie enseñando el lomo; incl > 0 = se cae hacia la derecha
@@ -126,6 +126,15 @@ def main():
             return r
         px = lambda q: (lambda v: [round(v.x * 100, 1), round(100 - v.y * 100, 1)])(wcv(s, k, q))
         json.dump({i: [px(MED[i])] + [[round(a, 1), round(b, 1)] for a, b in casco([(v.x * 100, 100 - v.y * 100) for v in (wcv(s, k, q) for q in Q)])] for i, Q in LIBROS.items()}, open(f'{OUT}/b{FILA}.json', 'w'))
+    if os.environ.get('MASCARA'):   # MASCARA=1: silueta exacta de cada libro (bm<i>.webp, blanco con transparencia), lanzando un rayo por píxel; el juego oscurece o aclara con ella SOLO el libro
+        import numpy as np; from PIL import Image
+        dg = bpy.context.evaluated_depsgraph_get(); X2, Y2 = PX * 2, round(PX * al / W) * 2; rx = Vector((1, 0, 0)); V = np.zeros((Y2, X2), np.int16) - 1
+        for y in range(Y2):
+            for x in range(X2):
+                o = k.location + rx * (((x + .5) / X2 - .5) * W) + up * ((.5 - (y + .5) / Y2) * al); g = s.ray_cast(dg, o, fw)
+                if g[0]: V[y, x] = DE.get(g[4].name, -1)
+        for i in LIBROS: Image.merge('LA', [Image.new('L', (X2, Y2), 255), Image.fromarray(((V == i) * 255).astype('uint8'))]).convert('RGBA').resize((PX, Y2 // 2), Image.LANCZOS).save(f'{OUT}/bm{i}.webp', quality=80, alpha_quality=80, method=6)
+        return
     if os.environ.get('SOLO'): return   # SOLO=1: solo el contorno, sin dibujar
     bpy.ops.render.render(write_still=True)
     from PIL import Image

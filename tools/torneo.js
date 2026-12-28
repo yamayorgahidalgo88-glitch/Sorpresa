@@ -1,4 +1,5 @@
 // uso: node torneo.js modo(duel|team) N salida.json [estrellas]
+// CAMBIA='{"plumbo":{"hp":640}}' prueba otros números sin tocar el juego; PUERTO=8125 mide otra copia (p. ej. la versión anterior)
 // Servidor: cd bestiario && python3 -m http.server 8124. Ej.: node tools/torneo.js duel 0 duel.json 2 ; node tools/torneo.js team 700 team_a.json 2 ; python3 tools/torneo_resumen.py <carpeta>
 const {chromium}=require('playwright');const fs=require('fs');
 const [mode,N,out,ST]=process.argv.slice(2);const STARS=+(ST||2);
@@ -6,8 +7,8 @@ const SRC=fs.readFileSync(__dirname+'/../bestiario/js/game.js','utf8'),COSTS={};
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
 const p=await (await b.newContext({viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
 await p.addInitScript(()=>localStorage.setItem('bdb_progreso_v1',JSON.stringify({name:'Tester'})));
-await p.goto('http://localhost:8124/index.html');await p.addStyleTag({content:'#nameGate,.overlay{display:none!important}'});await p.waitForTimeout(3000);
-await p.evaluate(()=>window.__game.setSpeed(0));
+await p.goto('http://localhost:'+(process.env.PUERTO||8124)+'/index.html');await p.addStyleTag({content:'#nameGate,.overlay{display:none!important}'});await p.waitForTimeout(3000);
+await p.evaluate(()=>window.__game.setSpeed(0));if(process.env.CAMBIA)await p.evaluate(o=>{for(const t in o)Object.assign(window.__game.CHARS[t],o[t])},JSON.parse(process.env.CAMBIA));
 const cost=await p.evaluate(()=>{const o={};const T=window.__game.TYPES;return null});
 async function battle(P,E){ // P,E: [{t,c,r}]
   await p.evaluate(([P,E,S])=>window.__game.sandboxPlay({p:P.map(x=>({t:x.t,s:S,l:1})),e:E.map(x=>({t:x.t,s:S,l:1}))}),[P,E,STARS]);
