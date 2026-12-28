@@ -11,7 +11,7 @@ const dicha = (k, i) => ((MEM[k] || 0) >> i & 1) === 1;
 function saco(k, n) { let L = []; for (let i = 0; i < n; i++) if (!dicha(k, i)) L.push(i); if (!L.length) { const u = MEM['u' + k]; MEM[k] = 0; for (let i = 0; i < n; i++) if (i !== u || n < 2) L.push(i); } const i = pick(L); MEM[k] = (MEM[k] || 0) | 1 << i; MEM['u' + k] = i; guarda(); return i; }
 const suelta1 = (k, L) => L[saco(k, L.length)][window.LANG === 'en' ? 1 : 0];
 const MENUDO = { cerbi: .66, nimbo: .66, plumbo: .6 }, muda = t => t === 'cerbi' || t === 'nimbo';   // el perro y el dragoncito: más pequeños que los demás y no hablan, solo hacen sus ruidos (guau, prrr). Plumbo habla, pero va tumbado: a tamaño normal sería larguísimo
-const NOVIOS = ['clomny,dirk', 'pomona,rogue'];   // parejas de novios: se buscan, pasean juntos y les salen corazones
+const NOVIOS = ['clomny,dirk', 'pomona,rogue', 'dollix,maxer'];   // parejas de novios: se buscan, pasean juntos y les salen corazones
 /* ---------- lugares: nodos por los que se anda, uniones, sitios para charlar y cosas que mirar ---------- */
 export const LUGAR = {
   plaza: { img: 'assets/social/plaza.webp', W: 941, H: 1672, foco: .5, alto: 112, max: 7, an: [54, 36], no: [[490, 862, 214, 134]],
@@ -126,9 +126,10 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   const visible = P => { const x = (P.x - E.ox) * E.esc, y = (P.y - E.oy) * E.esc; return x > 34 && x < E.w - 34 && y > 90 && y < E.h - 120 && !tapado(P); };
   const ocioso = P => P.listo && !P.jue && P !== E.quieto && (P.est === 'anda' || P.est === 'para'), libre = P => ocioso(P) && P.frio <= 0;
   const cual = (a, b) => {   // al azar entre las 20 de esa pareja que no han salido; y sin repetir preguntas ni respuestas que ese personaje ya haya usado con otros
-    const L = window.__charlas, k = [a, b].sort(), kk = k.join(), F = L.P[k.join(' ')] || L.P[k[1] + ' ' + k[0]], U = L.U[k.join(' ')] || L.U[k[1] + ' ' + k[0]], n = 20; if (F) return saco(kk, n);
+    const L = window.__charlas, k = [a, b].sort(), kk = k.join(), F = L.P[k.join(' ')] || L.P[k[1] + ' ' + k[0]], U = L.U[k.join(' ')] || L.U[k[1] + ' ' + k[0]], n = 20; if (F) return saco(kk, n); const HI = L.H[k.join(' ')] || L.H[k[1] + ' ' + k[0]], nh = HI ? HI[0].length : 0;
     let O = [...Array(n).keys()].filter(i => !dicha(kk, i)); if (!O.length) { MEM[kk] = 0; O = [...Array(n).keys()]; }
-    const voz = i => !i && U ? [] : [['q' + k[i < 10 ? 0 : 1], i % 10], ['r' + k[i < 10 ? 1 : 0], i % 10]], nueva = i => voz(i).every(([v, x]) => !dicha(v, x)); let N = O.filter(nueva); if (!N.length) { for (const t of k) MEM['q' + t] = MEM['r' + t] = 0; N = O.filter(nueva); if (!N.length) N = O; }
+    const voz = i => i < nh || !i && U ? [] : [['q' + k[i < 10 ? 0 : 1], i % 10], ['r' + k[i < 10 ? 1 : 0], i % 10]], nueva = i => voz(i).every(([v, x]) => !dicha(v, x)); let N = O.filter(nueva); if (!N.length) { for (const t of k) MEM['q' + t] = MEM['r' + t] = 0; N = O.filter(nueva); if (!N.length) N = O; }
+    if (nh && Math.random() < .75) { const S = N.filter(i => i < nh); if (S.length) N = S; }   // si se cruzaron en el modo historia, casi siempre hablan de eso
     const i = pick(N); MEM[kk] = (MEM[kk] || 0) | 1 << i; for (const [v, x] of voz(i)) MEM[v] = (MEM[v] || 0) | 1 << x; guarda(); return i; };
   const novios = (P, Q) => NOVIOS.includes([P.t, Q.t].sort().join());
   let VA = null;   // el que va camino de la fuente a tirar algo

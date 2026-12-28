@@ -1,0 +1,195 @@
+# Charlas de quienes se cruzaron en el modo historia (de 3 a 5 por pareja; el resto, de su voz). Salen mucho más que las otras (plaza.js, «cual»). Mismo formato que parejas.txt
+@ogul caros
+1Trescientas almas. Trescientos papeles. A mano.|0Ya te pedí perdón.|1Me duele la muñeca.
+1Three hundred souls. Three hundred forms. By hand.|0I said I was sorry.|1My wrist hurts.
+0Buenas, Caros.|1Enséñame las mangas.|0No llevo nada.|1Eso dijiste la última vez.
+0Hello, Caros.|1Show me your sleeves.|0There's nothing in there.|1You said that last time.
+1Aléjate de mi puerta.|0Solo la abrí una vez.|1La puerta de los muertos. De par en par. Con corriente.
+1Stay away from my gate.|0I only opened it once.|1The gate of the dead. Wide open. With a draft.
+0¿Sigues enfadado conmigo?|1Llevo mil años sin enfadarme.|0¡Menos mal!|1Hasta que llegaste tú.
+0Still angry with me?|1I hadn't been angry in a thousand years.|0Phew!|1Until you showed up.
+1Hoy he contado las almas.|0¿Están todas?|1Están todas. Por eso sigues aquí de pie.
+1I counted the souls today.|0All there?|1All there. That's why you're still standing.
+@ogul jess
+1¡Tú! ¡El ojo del círculo!|0Baje la pistola, capitana.|1Bajarla, no. Ya no apunta. Es distinto.
+1You! The eye from the circle!|0Lower the pistol, captain.|1I won't lower it. It's just not aimed. Big difference.
+0Por su culpa casi tuve un alma.|1Por mi puntería casi no la tuviste.|0Casi. Qué palabra tan fea.
+0Because of you I almost had a soul.|1Because of my aim, you almost didn't.|0Almost. What an ugly word.
+1Acércate a Wyrex y te dejo sin sombrero.|0Ya me falta la punta.|1¿Quién ha sido? Quiero darle la mano.
+1Go near Wyrex and you'll lose that hat.|0The tip's already missing.|1Who did it? I want to shake their hand.
+0Ya no engaño a nadie, capitana.|1Eso mismo decía un loro que tuve.|0¿Y qué pasó?|1Me quitó el barco dos días.
+0I don't trick people anymore, captain.|1I had a parrot who said that.|0What happened?|1He stole my ship for two days.
+@ogul artur
+1No me fío de ti, mago.|0Hace bien, alteza.|1Le quitaste una letra a mi mejor amigo.|0Y le di una voz.|1…Eso es lo que me confunde.
+1I don't trust you, wizard.|0Quite right, Your Highness.|1You took a letter from my best friend.|0And gave him a voice.|1…That's the confusing part.
+0Príncipe, ¿miran las estrellas esta noche?|1Wyrex y yo, sí.|0Qué bien.|1…Hay sitio en la hierba. A tres metros.
+0Prince, are you watching the stars tonight?|1Wyrex and I are.|0How nice.|1…There's room on the grass. Three meters away.
+1Si dibujas un círculo, llamo a la guardia.|0Es una rayuela.|1…¿Se puede jugar?
+1If you draw a circle, I'm calling the guards.|0It's hopscotch.|1…Can I play?
+1¿Vienes a por otra alma?|0Vengo a por una manzana.|1Son dos monedas y ningún truco.
+1Here for another soul?|0Here for an apple.|1That's two coins and no tricks.
+@ogul jaspe
+1Hombre ojo. Jaspe no vender.|0Hoy no compro, grandullón.|1Bien. Entonces Jaspe saludar.
+1Eye man. Jaspe no sell.|0I'm not buying today, big guy.|1Good. Then Jaspe say hello.
+1¿Haber sombras hoy?|0¿Quieres otra vez el pájaro?|1¡Batisko! ¡Hacer Batisko!
+1Shadows today?|0The bird again?|1Batisko! Do Batisko!
+0Tenías razón, Jaspe. Yo también guardaba a alguien.|1Jaspe saber. Jaspe ver faro.|0Y yo que te creía sencillo.|1Jaspe ser sencillo. Ser distinto de tonto.
+0You were right, Jaspe. I was keeping someone too.|1Jaspe know. Jaspe see lamp.|0And I thought you were simple.|1Jaspe simple. That different from stupid.
+1Tú querer quitar cosa a Jaspe.|0Sí. Lo siento.|1Jaspe enfadado hasta merienda.|0¿Y después?|1Después, merienda.
+1You want take thing from Jaspe.|0I did. I'm sorry.|1Jaspe angry until snack time.|0And after?|1After, snack.
+@ogul rix
+1¡Hombre tetera! ¡Rexy, atenta!|0¡El sombrero no! ¡Que solo tengo uno!|1Rexy solo oler. Hoy.
+1Teapot man! Rexy, ready!|0Not the hat! It's my only one!|1Rexy only sniff. Today.
+1Tú querer quitar algo a Rix.|0Fue un error, pequeña.|1Rexy también cometer error. Con pierna.|0¡Con qué pierna!
+1You want take something from Rix.|0It was a mistake, little one.|1Rexy make mistakes too. With leg.|0With WHOSE leg?
+0Devuélveme la tetera.|1Rexy comer tetera.|0¿Entera?|1Ahora Rexy silbar cuando tener calor.
+0Give me my teapot back.|1Rexy eat teapot.|0All of it?|1Now Rexy whistle when hot.
+1¿Traer más papel? Papel estar rico.|0Eran contratos mágicos.|1Saber a pollo.
+1You bring more paper? Paper tasty.|0Those were magic contracts.|1Taste like chicken.
+@ogul tanko
+1Alto ahí. Las manos donde yo las vea.|0Vengo en son de paz, comandante.|1Lo mismo dijiste con el contrato en la mano.
+1Halt. Hands where I can see them.|0I come in peace, commander.|1You said that holding a contract, too.
+1Te acercaste a Rix. No lo olvido.|0Su dinosaurio tampoco. Me persigue a diario.|1Son órdenes mías.
+1You went near Rix. I haven't forgotten.|0Neither has her dinosaur. She chases me daily.|1My orders.
+0¿Puedo pasar?|1Ojo abierto, bolsillos fuera, sombrero en la mano.|0¿Algo más?|1Sí. Buenos días.
+0May I pass?|1Eye open, pockets out, hat in hand.|0Anything else?|1Yes. Good morning.
+0He oído que cuidáis de animales sin casa.|1De todo el que lo necesite.|0¿Y máquinas?|1…Trae al del coche. Habrá sopa.
+0I hear you take in animals with no home.|1Anyone who needs it.|0Machines too?|1…Bring the car fellow. There'll be soup.
+@ogul denton
+1¡Una gaviota me habló de ti!|0¿Bien?|1Fatal. Muy bien contado, pero fatal.
+1A seagull told me about you!|0Good things?|1Terrible things. Well told, but terrible.
+1¿A Rix le ibas a quitar qué?|0El alma. Ya no.|1Yo quito brazos. Pero solo si me enfadan.|0Entendido.
+1What were you going to take from Rix?|0Her soul. Not anymore.|1I take arms. Only when I'm angry.|0Understood.
+0¿Tú me perdonarías, tiburón?|1¿Tienes bocadillo?|0De sardina.|1¡Perdonadísimo!
+0Would you forgive me, shark?|1Got a sandwich?|0Sardine.|1Totally forgiven!
+@ogul feiron
+1Mesa cuatro. Aún hay tiza en el suelo.|0Era un círculo pequeñito.|1Con ocho clientes dentro.
+1Table four. There's still chalk on the floor.|0It was a tiny circle.|1With eight customers in it.
+0¿Me sirve algo, Feirón?|1Primero paga el filete.|0Era medio.|1Tengo ocho brazos y todos te señalan.
+0Would you serve me something, Feiron?|1Pay for the steak first.|0It was half a steak.|1I have eight arms and they're all pointing at you.
+1El alma no está en la carta.|0Ya lo sé.|1Pero hay estofado. Siéntate. En otra mesa.
+1Soul is not on the menu.|0I know that now.|1But there's stew. Sit down. At another table.
+@ogul peipo
+1¡El del filete!|0He traído el dinero.|1Falta la propina.|0¡Si me tiró una sartén!|1El vuelo va aparte.
+1The steak thief!|0I brought the money.|1The tip is missing.|0You threw a frying pan at me!|1Delivery costs extra.
+0Aquel día dijo que ponía el alma en cada plato.|1Es una forma de hablar.|0Lo sé. Pero algo le pone.|1…Mantequilla.
+0You said you put your soul into every dish.|1It's a figure of speech.|0I know. But you put something in.|1…Butter.
+1Tú por la puerta de atrás. Con la escoba.|0¿Cuántos días?|1Un filete son tres días. Medio… también.
+1You. Back door. With the broom.|0How many days?|1One steak is three days. Half a steak… also three.
+@ogul willson
+1Señor, tengo su cuenta. Medio filete y un susto.|0¿El susto se cobra?|1Fue mío. Se me cayeron nueve platos.
+1Sir, I have your bill. Half a steak and one fright.|0You charge for the fright?|1It was mine. I dropped nine plates.
+0Perdone lo del otro día, Willson.|1No se preocupe. Me han pasado cosas peores.|0¿Cuáles?|1Los martes.
+0Sorry about the other day, Willson.|1Don't worry. Worse has happened to me.|0Like what?|1Tuesdays.
+1¿Mesa para uno, señor?|0Para tres.|1¡Tres! Antes venía usted solo.|0Antes, sí.
+1Table for one, sir?|0For three.|1Three! You used to come alone.|0I used to.
+@ogul batisko
+1¡Tú querías timar a Jaspe!|0Me salió fatal. Me dio una lección y una piedra.|1¿Una piedra? ¿Cuál? ¡¿CUÁL?!
+1You tried to scam Jaspe!|0It went terribly. He gave me a lesson and a stone.|1A stone? Which one? WHICH ONE?!
+0Hice tu sombra en la pared de la cueva.|1¿Salía guapo?|0Salías con orejas.|1Entonces era yo.
+0I made your shadow on the cave wall.|1Did I look good?|0You had ears.|1Then it was me.
+1Con mis amigos no se juega.|0Aprendido.|1Bueno, a las cartas sí.
+1Nobody plays games with my friends.|0Lesson learned.|1Well, card games are fine.
+@ogul barny
+1Mis murciélagos te vieron en la cueva.|0Solo hice sombras.|1Les encantó. Pero no te fían.
+1My bats saw you in the cave.|0I only made shadows.|1They loved it. But they don't trust you.
+1Si vuelves a pedirle el alma a Jaspe, grito.|0¿Muy fuerte?|1Pregúntale a la última ventana.
+1Ask Jaspe for his soul again and I'll screech.|0How loud?|1Ask the last window.
+0¿Me enseñas a colgar boca abajo?|1¿Para qué?|0Para ver las cosas de otra manera. Estoy en ello.
+0Will you teach me to hang upside down?|1What for?|0To see things differently. I'm working on it.
+@maxer rix
+1¡Bestia roja proteger a hombre tetera!|0Es que es mi amigo.|1Rix entender. Rexy ser amiga de Rix.
+1Red beast protect teapot man!|0He's my friend.|1Rix understand. Rexy be Rix friend.
+0Rexy me mordió el alerón.|1Rexy creer que ser costilla.|0¡Es fibra de carbono!|1Costilla dura.
+0Rexy bit my spoiler.|1Rexy think it be rib.|0It's carbon fiber!|1Hard rib.
+1¿Echar carrera otra vez? Tú huir muy bien.|0¡Aquello era miedo!|1¡Miedo correr mucho!
+1Race again? You run away very good.|0That was fear!|1Fear run fast!
+@maxer jaspe
+1¿Tener piedra?|0En la guantera. Donde me la diste.|1Bien. Piedra viajar. Piedra contenta.
+1Still have stone?|0In the glovebox. Since you gave it to me.|1Good. Stone travel. Stone happy.
+0Jaspe, ¿cómo supiste que Ogul me cuidaba?|1Mirar.|0¿Solo eso?|1Mirar despacio.
+0Jaspe, how did you know Ogul was looking after me?|1Look.|0Just that?|1Look slow.
+1Coche poner faro. Jaspe hacer sombra.|0¿Qué es?|1Montaña.|0Es solo tu sombra.|1Montaña.
+1Car turn on light. Jaspe make shadow.|0What is it?|1Mountain.|0That's just your shadow.|1Mountain.
+@maxer caros
+1Tú llevabas el coche de la fuga.|0¡Yo solo tenía el motor en marcha!|1Es la definición.
+1You drove the getaway car.|0I just had the engine running!|1That is the definition.
+0Caros, ¿los robots cruzan el río?|1No llevo robots.|0¿Por qué?|1No se terminan. Solo se paran un rato.
+0Caros, do robots cross the river?|1I don't carry robots.|0Why not?|1They don't end. They just stop for a while.
+1Si tu amigo toca mi puerta otra vez…|0¡No la toca! ¡Le vigilo!|1Bien. Conduce con cuidado.
+1If your friend touches my gate again…|0He won't! I'm watching him!|1Good. Drive safely.
+@maxer feiron
+1Tú esperabas fuera con el motor en marcha.|0¡No sabía lo del filete!|1¿Y te lo comiste?|0Yo no como. Lo olí.
+1You were waiting outside with the engine on.|0I didn't know about the steak!|1Did you eat it?|0I don't eat. I smelled it.
+0¿Aún está enfadado, chef?|1Ya he quitado la tiza.|0¿Toda?|1Me he dejado un trocito. De recuerdo.
+0Still angry, chef?|1I scrubbed off the chalk.|0All of it?|1I left a little bit. As a souvenir.
+1Un consejo: la próxima vez, reservad.|0¿Para tres?|1Mesa cuatro. La del círculo.
+1Some advice: next time, book.|0For three?|1Table four. The one with the circle.
+@rix batisko
+1¡La niña del hielo!|0¡Ladrón de casa de Rix!|1¡Creía que eras una piedra preciosa!|0Rix ser preciosa. Piedra no.
+1The girl from the ice!|0Rix house robber!|1I thought you were a precious stone!|0Rix precious. Not stone.
+0Fuego tuyo derretir hielo de Rix.|1¿Perdón? ¿Gracias? ¿De nada?|0Gracias. Dentro hacer frío.
+0Your fire melt Rix ice.|1Sorry? Thank you? You're welcome?|0Thank you. Cold inside.
+1¿Quedaban más bloques como el tuyo?|0Sí. Uno.|1¿Qué había dentro?|0Mejor no hacer fuego.
+1Were there more blocks like yours?|0Yes. One.|1What was in it?|0Better no make fire.
+1Aún tengo la marca del hueso.|0¿Doler?|1Cuando llueve.|0Rix pedir perdón cuando llover.
+1I still have the bone mark.|0It hurt?|1When it rains.|0Rix say sorry when it rain.
+@rix jaspe
+1Niña de hielo pegar fuerte.|0Rix asustada. Tú grande.|1Jaspe asustado también. Tú tener dinosaurio.
+1Ice girl hit hard.|0Rix scared. You big.|1Jaspe scared too. You have dinosaur.
+0¡Uga! Jaspe hablar bien.|1Rix hablar bien.|0Los demás hablar raro.|1Muchas palabras. Cansar.
+0Uga! Jaspe talk good.|1Rix talk good.|0Others talk weird.|1Many words. Tiring.
+1¿Volver a cueva? Cueva ser casa también.|0¿Haber merienda?|1Haber charco y setas.|0¡Rexy querer setas!
+1Come back to cave? Cave be home too.|0There snack?|1There puddle and mushrooms.|0Rexy want mushrooms!
+@rix barny
+1Aún me pitan las orejas de cuando gritaste.|0Rix despertar de golpe. Rix gritar.|1Fue un grito buenísimo. De profesional a profesional.
+1My ears still ring from your scream.|0Rix wake up sudden. Rix scream.|1It was a great scream. From one professional to another.
+0Ratones voladores despertar a Rix.|1Lo siento. Te creían un techo.|0¿Rix techo?|1Un techo muy cómodo.
+0Flying mice wake Rix.|1Sorry. They thought you were a ceiling.|0Rix ceiling?|1A very comfy ceiling.
+1¿Rexy se come a mis murciélagos?|0No. Murciélagos dormir en Rexy.|1Con razón no los encontraba.
+1Does Rexy eat my bats?|0No. Bats sleep on Rexy.|1So that's where they were.
+@tanko yuki
+1Mory. Tus huellas se oyen.|0¡Las huellas no se oyen, tío Yuki!|1Las tuyas, sí. Van en tanque.
+1Mory. I can hear your footprints.|0You can't hear footprints, Uncle Yuki!|1I can hear yours. They're in a tank.
+0Tío, ¿jugamos al escondite?|1Llevo jugando desde ayer.|0…¿Y cuándo pensabas salir?
+0Uncle, want to play hide-and-seek?|1I've been playing since yesterday.|0…When were you planning to come out?
+1Cuando te fuiste, miré en todos los escondites.|0Lo siento, tío.|1Encontré tres guantes tuyos. Los guardo.
+1When you left, I checked every hiding place.|0I'm sorry, Uncle.|1I found three of your gloves. I kept them.
+@tanko cryo
+1Renacuajo. Has crecido.|0Es el tanque, tío Cryo.|1Por dentro, digo.
+1Kiddo. You've grown.|0It's the tank, Uncle Cryo.|1On the inside, I mean.
+0Cuando me fui, ¿lloraste?|1Era un copo.|0Estabas dentro de casa.|1Un copo muy perdido.
+0Did you cry when I left?|1It was a snowflake.|0You were indoors.|1A very lost snowflake.
+1¿Te acuerdas de cuando me cogiste el dedo?|0Yo era un huevo con pico.|1No me moví en seis horas.
+1Remember when you grabbed my finger?|0I was an egg with a beak.|1I didn't move for six hours.
+@tanko syle
+1Comandante. El casino sigue en pie gracias a usted.|0Solo pasaba por allí.|1La probabilidad de que alguien ayudara era del 3 %.|0Pues ya es del 4.
+1Commander. The casino still stands thanks to you.|0I was just passing by.|1The odds of anyone helping were 3%.|0Make it 4 now.
+0¿Han vuelto los bandidos?|1Uno. A devolver un cenicero.|0Eso es que aprenden.
+0Did the bandits come back?|1One did. To return an ashtray.|0So they do learn.
+@tanko carl
+1¡El pingüino que salvó el casino! ¡Invita la casa!|0Una sardina, gracias.|1Con sombrillita.|0Sin sombrillita. Vale, con.
+1The penguin who saved the casino! It's on the house!|0One sardine, please.|1With a tiny umbrella.|0No umbrella. Fine, with.
+0¿Todo tranquilo en la puerta?|1Desde aquel día, pregunto dos veces.|0¿Y qué preguntas?|1«¿Conoce usted a Mory?». Se van solos.
+0All quiet at the door?|1Since that day I ask twice.|0What do you ask?|1"Do you know Mory?" They leave on their own.
+@rix glacius
+0¡Tú ser papá de Mory!|1Lo soy, pequeña.|0Entonces tú ser abuelo de Rexy.|1…Es un honor. Creo.
+0You be Mory dad!|1I am, little one.|0Then you be Rexy grandpa.|1…I'm honored. I think.
+1¿Come bien mi hijo?|0Comer sardina. Esconder verdura.|1Lo sabía. Desde el huevo.
+1Is my son eating well?|0Eat sardine. Hide vegetable.|1I knew it. Ever since the egg.
+1Tú también saliste del hielo.|0Rix dormir mucho. Mil inviernos.|1Yo, con ocho horas, me arreglo.
+1You came out of the ice too.|0Rix sleep long. Thousand winters.|1Eight hours will do for me.
+@denton glacius
+0¡Señor Glacius! ¡El papá de Mory!|1Y tú, el tiburón que duerme en su cueva.|0¡Ronco poquito!|1Él escribió «como un barco».
+0Mr. Glacius! Mory's dad!|1And you're the shark who sleeps in his cave.|0I only snore a little!|1He wrote "like a ship".
+1Gracias por hacerle reír.|0¡Pero si es él el gracioso!|1¿Mory? …Cuéntame más.
+1Thank you for making him laugh.|0But he's the funny one!|1Mory? …Tell me more.
+0¿Fue usted quien dejó las mantas?|1No sé de qué me hablas.|0Tenían pingüinitos.|1Hay muchos pingüinos.
+0Did you leave those blankets?|1I don't know what you mean.|0They had little penguins on them.|1There are many penguins.
+@dollix caros
+1Muñeca. ¿También quieres un alma?|0Ya no. Tengo una bombilla y un no-vio.|1Pesa menos y dura más.
+1Doll. Do you want a soul as well?|0Not anymore. I have a light bulb and a boyfriend.|1Weighs less, lasts longer.
+0¿Puedo jugar con sus huesos?|1Los estoy usando.|0¿Y después?|1Hay lista de espera.
+0May I play with your bones?|1I'm using them.|0And after?|1There's a waiting list.
+1Deja de mover mi guadaña.|0Es que le da un aire más a-le-gre.|1No quiero un aire alegre.
+1Stop moving my scythe.|0It looks more cheer-ful this way.|1I don't want to look cheerful.

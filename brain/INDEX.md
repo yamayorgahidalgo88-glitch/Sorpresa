@@ -1,12 +1,12 @@
 # Cerebro — Índice (leer primero)
-Última actualización: 2026-12-27
+Última actualización: 2026-12-28
 
 ## Archivos
 - `TRASPASO.md` — ESTADO ACTUAL y cómo trabajar (se carga solo al iniciar)
 - `REGLAS.md` — cómo responder (cargado al inicio)
 - `usuario.md` — quién es el usuario y sus preferencias
 - `proyectos/grevos.md` — juego GREVOS: estado, archivos clave, despliegue
-- `proyectos/lote_28dic_c.md` — encargo grande en curso: cumpleaños, plaza, historia del Circuito Prime, conversaciones
+- `proyectos/lote_28dic_c.md` — encargo grande (HECHO): cumpleaños, plaza, historia del Circuito Prime, conversaciones
 - `proyectos/sorpresa.md` — el repo y su `main`
 - `archivos/Personajes_GREVOS.xlsx` — Excel de personajes del usuario (se actualiza aquí; hoja «Ranking» del mejor al peor, 25-12)
 - `proyectos/grevos_personajes.md` — la misma tabla en texto (leer esta para consultar personajes)
@@ -27,6 +27,7 @@
 - `proyectos/historia_condenados.md` — historia de Caros, Báltor y Cerbi (HECHA), retratos cortados, vida de la plaza (pareja, cumpleaños, fuente) y Syle Infectado
 - `proyectos/historia_guardianes.md` — historia de Crowan, Rogue y Pomona (HECHA) y los 4 estadios nuevos (guardianes, Fogón, robots, taller)
 - `proyectos/historia_manada.md` — historia de Mory, Rix y Lodon (HECHA): guion del usuario, niveles, minijuegos y dificultad
+- `proyectos/historia_circuito.md` — historia de Ogul, Maxer 2.0 y Dollix (HECHA): guion del usuario, niveles y dificultad
 - `proyectos/ideas_50.md` — 50 ideas nuevas dadas el 25-12, a la espera de que el usuario elija
 - `proyectos/ideas_150.md` — 150 ideas más (personajes, social con Guerra de territorios, colección)
 - `proyectos/plaza_y_guerra.md` — plaza (eventos, nieve, ánimo), clan, guerra, maestrías x2, biblioteca, circo y charlas

@@ -5,9 +5,9 @@ Estado: [ ] pendiente, [x] hecho.
 3. [x] Cumpleaños en la plaza: los que felicitan van alrededor de la fuente (abajo los tapan las farolas), con una tarta encima de la fuente; solo la PRIMERA vez que entras ese día. Regalo ese día (un sobre). La fecha de cumpleaños no se puede cambiar una vez puesta.
 4. [x] Espectáculo de la plaza: ahora queda abajo del todo y feo; que se vea mejor. En el del circo, que salga también el tigre saltando por el aro.
 5. [x] (1-5 publicados en 20261231d) Clomny sin hacer malabares con los martillos en la plaza ni en la historia (en la partida sí).
-6. [ ] Plaza: cosas para el trío de La Manada Salvaje y el de Circuito Prime.
-7. [ ] Conversaciones de la plaza según las historias: a Ogul le reaccionan mal (intentó robarles el alma), Mory reconoce a su padre, etc. Los tríos sin relación, como están.
-8. [ ] Historia del Circuito Prime (Ogul, Maxer 2.0, Dollix):
+6. [x] Plaza: cosas para el trío de La Manada Salvaje y el de Circuito Prime.
+7. [x] Conversaciones de la plaza según las historias: a Ogul le reaccionan mal (intentó robarles el alma), Mory reconoce a su padre, etc. Los tríos sin relación, como están.
+8. [x] Historia del Circuito Prime (Ogul, Maxer 2.0, Dollix):
    - Ogul fue creado y lo primero que hizo fue rebelarse contra sus creadores: no tenía alma y quería una para ser humano. Acabó con todos. Después descubrió que podría haber usado las almas de ellos, pero ya era tarde.
    - Empieza a buscar gente a la que engañar. Encuentra a Wyrex. La pelea con Caros, desde el punto de vista de Ogul. Se queda deprimido: no ha conseguido ni un alma.
    - Maxer 2.0: lo hicieron para correr carreras, su único propósito. Era el único piloto robot: los demás tenían su vida después, él no; se quedaba vacío. Un día conoce a Ogul, que intenta robarle el alma, ve que es un robot, se compadece y decide ayudarle a buscar una.

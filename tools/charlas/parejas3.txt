@@ -1,0 +1,247 @@
+# Parejas nuevas con historia (28-12): Circuito Prime y Manada Salvaje. 20 por pareja, mismo formato que parejas.txt
+@ogul maxer
+1Cuatro mil trece farolas, Ogul.|0Catorce. Han arreglado la fundida.|1¡Una nueva!
+1Four thousand and thirteen streetlights, Ogul.|0Fourteen. They fixed the broken one.|1A new one!
+0¿Tienes el motor en marcha?|1Siempre. ¿Huimos de algo?|0No. Era la costumbre.
+0Is your engine running?|1Always. Are we running from something?|0No. Force of habit.
+1¿Adónde vamos hoy?|0A otro sitio.|1¡Mi sitio favorito!
+1Where are we going today?|0Somewhere else.|1My favorite place!
+0¿Aún llevas la piedra fea en la guantera?|1Claro. Me la regalaron.|0A mí nunca me han regalado una piedra.|1Te la presto los martes.
+0Is the ugly stone still in your glovebox?|1Sure. It was a gift.|0No one ever gave me a stone.|1You can borrow it on Tuesdays.
+1Ogul, ¿cómo va la punta del sombrero?|0Mordida. Pero ventila.|1Dicen que está de moda.
+1Ogul, how's the tip of your hat?|0Bitten off. But airy.|1I hear that's in fashion.
+0El primer día casi me atropellas.|1Llevabas el sombrero en mitad de la carretera.|0Era una trampa mágica.|1Pues funcionó. Aquí sigo.
+0The first day, you nearly ran me over.|1Your hat was in the middle of the road.|0It was a magic trap.|1Well, it worked. I'm still here.
+1¿Echas de menos buscar almas?|0Echo de menos el viaje.|1El viaje podemos repetirlo cuando quieras.
+1Do you miss hunting for souls?|0I miss the road trip.|1We can do the trip again whenever you like.
+0Te he visto frenar para que cruzara un pato.|1Eran cinco. Iban en fila.|0Un corredor de carreras… esperando a unos patos.
+0I saw you brake for a duck.|1Five ducks. In a line.|0A race car… waiting for ducks.
+1¿Puedes enseñarme magia?|0Di «abracadabra» y suelta el volante.|1¡No voy a soltar el volante!|0Primera lección aprobada.
+1Can you teach me magic?|0Say "abracadabra" and let go of the wheel.|1I'm not letting go of the wheel!|0First lesson passed.
+0¿Tú sueñas cuando te apagas?|1Con una carretera y las luces encendidas.|0¿Y yo salgo?|1En el maletero.
+0Do you dream when you switch off?|1Of a road with all its lights on.|0Am I in it?|1In the trunk.
+1Hoy he ganado una carrera.|0¿Y después?|1Después había alguien esperando.
+1I won a race today.|0And afterwards?|1Afterwards, someone was waiting.
+0Que conste que en el maletero no duermo.|1Roncas con interferencias.|0Eso es… magia de fondo.
+0For the record, I don't sleep in the trunk.|1You snore in static.|0That's… background magic.
+1¿Qué hacemos con los contratos viejos?|0He hecho aviones de papel.|1¿Vuelan?|0Uno ha llegado a la fuente.
+1What do we do with the old contracts?|0I made paper planes.|1Do they fly?|0One made it to the fountain.
+0Gracias por frenar aquella noche.|1Es lo mejor que he hecho en mi vida.|0Y mira que te gusta acelerar.
+0Thanks for braking that night.|1Best thing I ever did.|0And you love to accelerate.
+1Tu ojo está más naranja que rojo.|0Es la luz del atardecer.|1Son las doce, Ogul.
+1Your eye looks more orange than red.|0It's the sunset.|1It's noon, Ogul.
+0¿Has cambiado el aceite?|1Sí, mamá.|0No me llames mamá delante de la gente.
+0Did you change your oil?|1Yes, Mom.|0Don't call me Mom in front of people.
+1Un niño me ha preguntado si eres malo.|0¿Y qué le has dicho?|1Que lo dejaste.
+1A kid asked me if you're bad.|0What did you tell him?|1That you quit.
+0Hoy he pedido perdón a dos más.|1¿Y qué tal?|0Uno me ha dado una galleta. El otro, con el bolso.
+0I apologized to two more today.|1How did it go?|0One gave me a cookie. The other gave me her handbag. In the face.
+1¿Quieres conducir tú?|0¿Con un ojo y sin carné?|1Una vuelta a la fuente. Despacito.|0…Me pido la bocina.
+1Want to drive?|0With one eye and no license?|1One lap round the fountain. Slowly.|0…I call dibs on the horn.
+0Si te pones una pegatina, que sea seria.|1Ya la he puesto. «Llevo un mago detrás».|0…Es bastante seria.
+0If you get a sticker, make it a serious one.|1Already did. "Wizard on board."|0…That's quite serious.
+@ogul dollix
+1Señor Ogul, baile.|0No me tires de los… ¡Ay, que bailo!|1Baila us-ted muy bien.
+1Mr. Ogul, dance.|0Don't pull my… Oh no, I'm dancing!|1You dance ve-ry well.
+0Dollix, lo de aquella noche…|1Ya pidió perdón. Doce veces.|0¿Y si pido trece?|1Entonces pierdo la cuenta.
+0Dollix, about that night…|1You said sorry. Twelve times.|0What if I say it a thirteenth?|1Then I lose count.
+1¿Me presta el sombrero para jugar a las casitas?|0¿De qué haría?|1De tejado.
+1May I borrow your hat to play house?|0What would it be?|1The roof.
+0¿Todavía tienes la primera bombilla?|1Sí. Da luz y no da la lata.|0Mejor que algunas almas que he conocido.
+0Do you still have the first light bulb?|1Yes. It gives light and no trouble.|0Better than some souls I've met.
+1En mi caja ponía «pilas no incluidas».|0En la mía ponía «no abrir».|1¿Y la abrieron?|0Mira qué resultado.
+1My box said "batteries not included".|0Mine said "do not open".|1And did they open it?|0Look how that went.
+0Deja de mover mi mano. Estoy saludando a todos.|1Es que usted no saluda nunca.|0…¿Me han devuelto el saludo?|1Cuatro.
+0Stop moving my hand. I'm waving at everyone.|1Because you never wave.|0…Did anyone wave back?|1Four people.
+1¿Me lee un cuento?|0Solo tengo un libro de hechizos.|1Sirve. Ponga voces.
+1Will you read me a story?|0All I have is a spell book.|1That works. Do the voices.
+0Si Maxer corre mucho, dímelo.|1Si corre mucho, le freno yo.|0Por eso me caes bien.
+0If Maxer drives too fast, tell me.|1If he drives too fast, I brake him myself.|0That's why I like you.
+1Le he cosido la punta del sombrero.|0¡Está como nueva!|1Es de cortina. Con flo-res.|0…Combina con el ojo.
+1I sewed the tip of your hat back on.|0It's as good as new!|1It's made of curtain. With flow-ers.|0…It matches my eye.
+0Tus creadores aún me dan miedo.|1Si eran tres señores con bata.|0Los míos también. Y mira.
+0Your creators still scare me.|1They were just three men in lab coats.|0So were mine. And look.
+1¿A usted quién le daba cuerda?|0Nadie. Me encendí enfadado.|1Yo le doy cuerda. ¿Ve? Ya está menos enfadado.
+1Who used to wind you up?|0Nobody. I switched on angry.|1I'll wind you. See? Less angry already.
+0¿A qué jugamos?|1A los contratos. Firme aquí.|0«Prometo merendar con Dollix»… ¿Dónde está la letra pequeña?|1Dice «siempre».
+0What shall we play?|1Contracts. Sign here.|0"I promise to have tea with Dollix"… Where's the small print?|1It says "always".
+1Usted ve el futuro. ¿Sale mer-me-la-da?|0De fresa. A las cinco.|1¡Entonces es un futuro bueno!
+1You see the future. Is there jam in it?|0Strawberry. At five.|1Then it's a good fu-ture!
+0Hoy no has controlado a nadie.|1A nadie. Bueno, a una paloma.|0¿Y qué hizo?|1Una reverencia.
+0You haven't controlled anyone today.|1No one. Well, one pigeon.|0What did it do?|1It curtsied.
+1¿Por qué no le gustan los espejos?|0Una vez me ayudaron a hacer algo malo.|1Pues hoy le van a ayudar a peinarse.
+1Why don't you like mirrors?|0They once helped me do something bad.|1Well, today they'll help you comb your hat.
+0He visto tu futuro.|1¿Y qué hacía yo?|0Reírte.|1Eso ya lo hago ahora. No vale.
+0I saw your future.|1What was I doing?|0Laughing.|1I'm already doing that. Doesn't count.
+1¿Usted es mi suegro o mi a-mi-go?|0¿Qué da menos trabajo?|1A-mi-go.|0Pues suegro. Ya que estamos.
+1Are you my father-in-law or my friend?|0Which one is less work?|1Friend.|0Then father-in-law. In for a penny.
+0Anoche oí una caja de música.|1Era yo. Canto cuando estoy contenta.|0Pues que no se te acabe la cuerda.
+0I heard a music box last night.|1It was me. I sing when I'm happy.|0Then never run out of spring.
+1Tengo un hilo que sobra. ¿Lo quiere?|0¿Para qué sirve?|1Para tirar cuando se sienta solo. Yo lo noto.|0…Me ha entrado algo en el ojo.
+1I have a spare string. Do you want it?|0What does it do?|1Pull it when you feel alone. I'll notice.|0…Something's in my eye.
+0Prométeme que no harás otra pelea de peluches.|1Fue un debate.|0¡Había relleno por todas partes!|1Un debate in-ten-so.
+0Promise me: no more teddy bear fights.|1It was a debate.|0There was stuffing everywhere!|1An in-tense debate.
+@maxer dollix
+0Dollix, ¿damos una vuelta?|1¿Grande o pequeña?|0De las que duran.
+0Dollix, want to go for a drive?|1A long one or a short one?|0One of the ones that last.
+1Maxer, vas muy despacio.|0Es que vas tú.|1…Pues más despacio.
+1Maxer, you're driving very slowly.|0Because you're in the car.|1…Then slower.
+0¿Aún tienes la piedra que te di?|1Duerme en mi casita. Tiene cama.|0Yo no tengo cama.|1Tú tienes garaje.
+0Do you still have the stone I gave you?|1It sleeps in my dollhouse. It has a bed.|0I don't have a bed.|1You have a garage.
+1Te he atado un hilo.|0¿Para controlarme?|1Para que no te pierdas.|0Aprieta un poco más.
+1I tied a string to you.|0To control me?|1So you don't get lost.|0Tie it a little tighter.
+0Antes, al llegar a la meta, no había nadie.|1¿Y ahora?|0Ahora freno antes. Para verte.
+0There used to be nobody at the finish line.|1And now?|0Now I brake early. To see you.
+1¿Esto cuenta como ser novios?|0Ya me lo preguntaste ayer.|1Me gusta la respuesta.|0Sí.
+1Does this count as going out?|0You asked me that yesterday.|1I like the answer.|0Yes.
+0Tu lazo se ha torcido.|1¿Me lo pones bien?|0Tengo manos de mecánico.|1Pues a-prie-ta como una tuerca.
+0Your bow is crooked.|1Will you fix it?|0I've got mechanic's hands.|1Then tighten it like a bolt.
+1Contamos estrellas hoy, ¿vale?|0¿No farolas?|1Las farolas son de Ogul. Las estrellas, nuestras.
+1Let's count stars tonight, okay?|0Not streetlights?|1Streetlights are Ogul's. Stars are ours.
+0Si te quedas sin cuerda, te llevo en brazos.|1¿Y si tú te quedas sin gasolina?|0Me empujas.|1Trato hecho.
+0If your spring runs down, I'll carry you.|1What if you run out of gas?|0You push me.|1Deal.
+1Me gusta el ruido de tu motor.|0¿Cuál? ¿El de correr?|1El de cuando me ves.|0¡Eso es un fallo! …Creo.
+1I like the sound of your engine.|0Which one? The racing one?|1The one it makes when you see me.|0That's a glitch! …I think.
+0He aprendido a hacer té de mentira.|1¿Está ca-lien-te?|0De mentira, sí.|1Entonces está perfecto.
+0I learned to make pretend tea.|1Is it hot?|0Pretend hot, yes.|1Then it's perfect.
+1Una señora ha dicho que hacemos buena pareja.|0¿La estabas moviendo tú?|1No. ¡Lo ha dicho sola!
+1A lady said we make a cute couple.|0Were you moving her?|1No. She said it all by herself!
+0Te he grabado el ruido de la lluvia en el parabrisas.|1¿Para qué?|0Para cuando tengas que quedarte dentro.
+0I recorded the rain on my windshield for you.|1What for?|0For when you have to stay inside.
+1¿Tú crees que nos falta algo?|0Hoy he mirado en la guantera. Está todo.|1¿Y qué hay?|0Una piedra y una foto tuya.
+1Do you think we're missing anything?|0I checked the glovebox today. It's all there.|1What's in it?|0A stone and a photo of you.
+0¿Bailas?|1Con tres vueltas de llave.|0¿Puedo dar yo la llave?|1Solo tú.
+0Shall we dance?|1With three turns of my key.|0May I turn it?|1Only you.
+1Ogul nos está mirando.|0Siempre nos mira. Tiene un ojo enorme.|1Salúdale. Le hace ilusión.
+1Ogul is watching us.|0He's always watching. His eye is huge.|1Wave at him. He loves it.
+0Mi manual dice «no detenerse nunca».|1El mío dice «obedecer siempre».|0Qué bien nos ha ido sin manual.
+0My manual says "never stop".|1Mine says "always obey".|0Good thing we threw them out.
+1Te he hecho un copiloto de trapo.|0¡Se parece a mí!|1Es para que no conduzcas solo cuando yo duermo.
+1I made you a rag-doll co-pilot.|0It looks like me!|1So you don't drive alone when I'm asleep.
+0He ganado una copa. Es para ti.|1¿Y qué hago con una copa?|0Un sombrero.|1¡Me queda ge-nial!
+0I won a trophy. It's for you.|1What do I do with a trophy?|0Wear it as a hat.|1It looks great on me!
+1Si te digo «frena», ¿frenas?|0Sin hilos y sin preguntar.|1Eso es lo que más me gusta de ti.
+1If I say "brake", will you?|0No strings, no questions.|1That's what I like most about you.
+@tanko rix
+0Rix, ¿quién ha pintado el tanque?|1Rix. Ser tanque cazando bisonte.|0…Que no lo borre nadie.
+0Rix, who painted the tank?|1Rix. It be tank hunting bison.|0…Nobody wipe that off.
+1Mory, Rexy tener frío.|0En mi tierra eso se llama buen tiempo.|1Rexy querer bufanda.|0Marchando una bufanda de seis metros.
+1Mory, Rexy be cold.|0Where I'm from, that's called nice weather.|1Rexy want scarf.|0One six-meter scarf coming up.
+0¿Has dormido bien en la cueva?|1Rix bien. Rexy roncar.|0Pensé que era el tanque.
+0Did you sleep well in the cave?|1Rix good. Rexy snore.|0I thought it was the tank.
+1Primera noche, Rix tener miedo de ti.|0Yo también de Rexy. Mucho.|1Ahora Rexy dormir encima de ti.|0Ahora tengo miedo de que se gire.
+1First night, Rix scared of you.|0I was scared of Rexy. Very.|1Now Rexy sleep on top of you.|0Now I'm scared she'll roll over.
+0Hoy toca entrenar puntería.|1Rix tirar hueso. Rexy traer hueso.|0Eso es jugar.|1Ser jugar con puntería.
+0Today we train our aim.|1Rix throw bone. Rexy bring bone.|0That's playing.|1It be playing with aim.
+1¿Qué ser eso de tu cabeza?|0Un casco. Protege la cabeza.|1Rix usar cráneo. Proteger y asustar.|0Me lo apunto.
+1What that on your head?|0A helmet. Protects my head.|1Rix wear skull. Protect and scare.|0Taking notes.
+0Mi padre quiere conocerte, Rix.|1¿Padre también pingüino?|0Muy pingüino.|1¡Rix llevar pescado!
+0My father wants to meet you, Rix.|1Father penguin too?|0Very penguin.|1Rix bring fish!
+1Rix hacer casa nueva.|0¿Y Rexy?|1Rexy entrar.|0Entonces ya no hay casa nueva.
+1Rix build new house.|0And Rexy?|1Rexy go in.|0So there's no new house anymore.
+0¿Echas de menos tu época?|1Allí no haber sardinas en lata.|0Es una respuesta muy sensata.
+0Do you miss your own time?|1No canned sardines there.|0A very sensible answer.
+1Mory, ¿tú qué ser de Rix?|0Tu comandante.|1Rix decir otra palabra.|0…¿Cuál?|1Familia.
+1Mory, what you be to Rix?|0Your commander.|1Rix say other word.|0…Which one?|1Family.
+0¡Informe, soldado!|1Tres mariposas. Un palo bueno.|0¿Enemigos?|1Una mariposa mirar mal.
+0Report, soldier!|1Three butterflies. One good stick.|0Enemies?|1One butterfly look mean.
+1¡Tanque hacer pum! ¡Otra vez!|0No es un juguete, Rix.|1¿Y por qué Mory reír?|0…Una vez más y ya.
+1Tank go boom! Again!|0It's not a toy, Rix.|1Then why Mory laugh?|0…One more and that's it.
+0Hemos recogido a otro animal en el refugio.|1¿Grande o pequeño?|0Una tortuga.|1¡Rexy no morder tortuga! Tortuga dura.
+0We took in another animal at the shelter.|1Big or small?|0A turtle.|1Rexy no bite turtle! Turtle hard.
+1Rix enseñar a hacer fuego.|0Yo soy de la nieve. El fuego y yo no…|1Primero, soplar.|0Me he derretido una ceja.
+1Rix teach how to make fire.|0I'm from the snow. Fire and I don't…|1First, blow.|0I melted an eyebrow.
+0¿Quién se ha comido el mapa?|1Rexy. Ahora Rexy saber camino.|0Pues que vaya delante.
+0Who ate the map?|1Rexy. Now Rexy know the way.|0Then she leads.
+1En cueva haber hombre de piedra con cristal.|0¿Jaspe? Ya es amigo.|1Rix darle golpe primer día.|0Él te guarda cariño. Y el chichón.
+1In cave there be rock man with crystal.|0Jaspe? He's a friend now.|1Rix bonk him first day.|0He's fond of you. And of the bump.
+0Rix, los dientes se lavan todos los días.|1¿Y los de Rexy?|0…Con una escoba. Los lunes.
+0Rix, you brush your teeth every day.|1And Rexy teeth?|0…With a broom. On Mondays.
+1Mago de un ojo querer dar tetera a Rix.|0¿Y qué hicisteis?|1Rexy comer contrato.|0Buena chica.
+1One-eye wizard want give teapot to Rix.|0What did you two do?|1Rexy eat contract.|0Good girl.
+0Hoy patrullas tú.|1¿Rix mandar?|0Tú mandas.|1¡Todos a merendar!|0Un mando excelente.
+0You lead the patrol today.|1Rix in charge?|0You're in charge.|1Everybody snack time!|0Excellent leadership.
+1Rix guardar una cosa para Mory.|0¿Un hueso?|1El mejor hueso.|0Va encima del cañón. Como una medalla.
+1Rix save something for Mory.|0A bone?|1The best bone.|0It goes on top of the cannon. Like a medal.
+@tanko denton
+0Lodon, ¿cabes en el tanque?|1La cola no.|0Pues irá de bandera.
+0Lodon, do you fit in the tank?|1Not the tail.|0Then it'll be our flag.
+1Mory, ¿te acuerdas del primer entrenamiento?|0Mordiste la diana.|1¡Y acerté!|0Era para disparar.
+1Mory, remember our first training?|0You bit the target.|1And I hit it!|0You were meant to shoot it.
+0¿Cómo está Mordisquín Tercero?|1Con cuerda para rato.|0Que haga la guardia de noche.
+0How is Chompy the Third?|1Wound up for hours.|0He can take the night watch.
+1En el zoo comía a las cinco. Siempre.|0¿Y aquí?|1A las cinco, a las seis y a las siete.|0Ya lo he notado en la despensa.
+1At the zoo I ate at five. Always.|0And here?|1At five, at six and at seven.|0The pantry has noticed.
+0Han llamado de un zoo.|1¿De cuál?|0Preguntaban si nos sobra sitio. Para sus animales.|1¡Que vengan todos!
+0A zoo called.|1Which one?|0They asked if we had room. For their animals.|1Bring them all!
+1¿Es verdad que creciste con ninjas?|0Con uno. Mi tío Yuki.|1¡Qué suerte!|0Nunca le gané al escondite.
+1Is it true you grew up with ninjas?|0One ninja. My uncle Yuki.|1Lucky you!|0I never beat him at hide-and-seek.
+0Te he hecho una piscina.|1¿Grande?|0Con el tanque, dando marcha atrás.|1¡Es la mejor del mundo!
+0I made you a pool.|1A big one?|0With the tank, in reverse.|1It's the best in the world!
+1¡Mira cómo salto!|0Ya no hace falta que saltes por nadie.|1Lo sé. Este es para ti.
+1Watch me jump!|0You don't have to jump for anyone now.|1I know. This one's for you.
+0Lodon, ¿dónde está mi casco?|1¿Tenía forma de plato?|0¿Qué has servido en él?|1Sopa. Muy buena.
+0Lodon, where's my helmet?|1Was it bowl-shaped?|0What did you serve in it?|1Soup. Very tasty.
+1Un niño me ha pedido una foto.|0¿Y la valla?|1Sin valla. ¡Me ha abrazado!|0Eso no pasaba en el zoo.
+1A kid asked me for a photo.|0With a fence?|1No fence. He hugged me!|0That never happened at the zoo.
+0Regla uno de la manada.|1Nadie se queda fuera.|0Regla dos.|1No morder al comandante.|0Bien. Apréndete la dos.
+0Pack rule number one.|1Nobody gets left out.|0Rule two.|1Don't bite the commander.|0Good. Practice rule two.
+1¿Tú también eras el raro?|0Un pingüino que quería irse de la nieve.|1Un tiburón que quería irse del agua.|0Un equipazo.
+1Were you the odd one out too?|0A penguin who wanted to leave the snow.|1A shark who wanted to leave the water.|0What a team.
+0Pesas media tonelada, Lodon.|1Es todo ternura.|0La báscula ha dicho otra cosa. Y luego, nada.
+0You weigh half a ton, Lodon.|1It's all tenderness.|0The scale said otherwise. Then it said nothing.
+1¿Puedo tocar la bocina del tanque?|0Una vez.|1¡MOOOC!|0Han salido tres vecinos.|1¡Hola, vecinos!
+1Can I honk the tank?|0Once.|1HOOONK!|0Three neighbors came out.|1Hi, neighbors!
+0¿Qué haces con un cubo en la cabeza?|1Me hidrato.|0Es el cubo de la ropa sucia.|1Pues sabe a limón.
+0Why is there a bucket on your head?|1I'm hydrating.|0That's the laundry bucket.|1It tastes like lemon.
+1Anoche oí a alguien fuera del refugio.|0Era Glacius, mi padre. Dejando mantas.|1¿Sin decir nada?|0Los de la nieve somos así.
+1I heard someone outside the shelter last night.|0My father, Glacius. Leaving blankets.|1Without a word?|0That's how snow folk are.
+0Hoy hacemos natación.|1¡Por fin!|0Tú enseñas. Yo floto.|1Flotas muy bien, comandante.
+0Swimming today.|1At last!|0You teach. I float.|1You float beautifully, commander.
+1Don Braulio me ha mandado una postal.|0¿Qué dice?|1«Vuelve». Le he contestado con un mordisco.|0Diplomacia.
+1Mr. Bruno sent me a postcard.|0What does it say?|1"Come back." I replied with a bite mark.|0Diplomacy.
+0Cuando llegaste solo llevabas un juguete.|1Era todo lo que tenía.|0¿Y ahora?|1Ahora no me cabe en una pecera.
+0When you arrived, all you had was a toy.|1It was everything I had.|0And now?|1Now it wouldn't fit in a tank.
+1¿Me rascas la aleta?|0Soy un comandante.|1Por favor.|0…A la derecha, ¿no?
+1Scratch my fin?|0I am a commander.|1Please.|0…On the right side, yes?
+@denton rix
+0Rix, Rexy me ha lamido.|1Ser beso.|0Ha sido entera la espalda.|1Ser beso grande.
+0Rix, Rexy licked me.|1It be kiss.|0It was my whole back.|1It be big kiss.
+1Tiburón tener muchos dientes.|0Trescientos. Se me cae uno y sale otro.|1¿Rix quedarse los que caer?|0¡Toma, un collar!
+1Shark have many teeth.|0Three hundred. One falls, another grows.|1Rix keep the fallen ones?|0Here, a necklace!
+0¿Hacemos una carrera?|1¡Rix montar en Rexy!|0¿Y yo?|1Lodon también montar. Rexy ser autobús.
+0Want to race?|1Rix ride Rexy!|0And me?|1Lodon ride too. Rexy be bus.
+1Primer día, tú gritar mucho.|0¡Vi una calavera con piernas!|1Rix ver pez con pantalones.|0Estamos en paz.
+1First day, you scream a lot.|0I saw a skull with legs!|1Rix see fish with pants.|0Fair enough.
+0¿Jugamos a tirar el hueso?|1Rexy traer.|0¡No, lo traigo yo!|1…Ahora Rix tener dos Rexys.
+0Shall we play fetch?|1Rexy fetch.|0No, I'll fetch!|1…Now Rix have two Rexys.
+1Mordisquín no comer nada.|0Es de juguete, Rix.|1Rix darle hierba.|0Pues hoy hace un ruidito muy raro.
+1Chompy no eat anything.|0He's a toy, Rix.|1Rix give him grass.|0That explains the funny noise today.
+0En tu época, ¿había tiburones?|1Muy grandes. Como montaña.|0¡Mis abuelos!|1Comer canoas.|0Sí, sí. ¡Mis abuelos!
+0Were there sharks in your time?|1Very big. Like mountain.|0My grandparents!|1They eat canoes.|0Yes, yes. My grandparents!
+1¿Qué ser zoo?|0Un sitio donde te miran y no te hablan.|1Rix hablar a Lodon todo el día.|0Lo sé. No pares.
+1What be zoo?|0A place where they look but don't talk to you.|1Rix talk to Lodon all day.|0I know. Don't stop.
+0He hecho la merienda.|1¿Dónde estar?|0…He hecho la merienda y me la he comido.
+0I made a snack.|1Where it be?|0…I made a snack and I ate it.
+1Lodon, ¿tú llorar?|0Es agua de mar.|1Mar estar lejos.|0Es que Mory me ha llamado «hermano».
+1Lodon, you cry?|0It's sea water.|1Sea be far.|0Mory called me "brother".
+0Rexy se ha sentado en mi cama.|1¿Y cama?|0Ahora es alfombra.|1¡Alfombra ser mejor!
+0Rexy sat on my bed.|1And bed?|0It's a rug now.|1Rug be better!
+1Rix pintar a Lodon en pared.|0¿Salgo guapo?|1Salir gordo y contento.|0¡Clavado!
+1Rix paint Lodon on wall.|0Do I look handsome?|1You look fat and happy.|0Spot on!
+0Te enseño a nadar.|1Rix nadar como piedra.|0Yo floto y tú te agarras.|1¡Uga! ¡Barco con dientes!
+0I'll teach you to swim.|1Rix swim like stone.|0I'll float and you hold on.|1Uga! Boat with teeth!
+1Hombre malo del zoo, ¿volver?|0Que vuelva. Rexy tiene hambre.|1Rexy no comer malos. Dar dolor de barriga.
+1Bad zoo man come back?|0Let him. Rexy is hungry.|1Rexy no eat bad men. Give tummy ache.
+0¿Qué hacemos hoy, Rix?|1Gritar en cueva. Cueva contestar.|0¡Me encanta ese vecino!
+0What shall we do today, Rix?|1Yell in cave. Cave answer.|0I love that neighbor!
+1Rexy tener diente suelto.|0¡Yo soy experto! Se muerde algo duro.|1Rexy morder tanque.|0Mory no puede enterarse.
+1Rexy have loose tooth.|0I'm an expert! Just bite something hard.|1Rexy bite tank.|0Mory must never know.
+0Echaba de menos los aplausos.|1¡Plas, plas, plas!|0¡Gracias! ¿Y Rexy?|1Rexy aplaudir con cola. Cuidado, árbol.
+0I missed the applause.|1Clap, clap, clap!|0Thank you! And Rexy?|1Rexy clap with tail. Careful, tree.
+1¿Mar ser bonito?|0Mucho. Un día os llevo a las dos.|1Rexy hacer castillo de arena.|0Rexy hará un cráter de arena.
+1Sea be pretty?|0Very. I'll take you both one day.|1Rexy make sand castle.|0Rexy will make a sand crater.
+0He dormido en la cueva de puntillas.|1¿Por qué?|0Rexy tenía la cola encima de mi cola.
+0I slept standing on tiptoe in the cave.|1Why?|0Rexy's tail was on top of my tail.
+1Rix, Lodon, Mory. Tres.|0¿Y Rexy?|1Rexy valer por diez.|0¡Entonces somos trece!
+1Rix, Lodon, Mory. Three.|0And Rexy?|1Rexy count as ten.|0Then we're thirteen!
