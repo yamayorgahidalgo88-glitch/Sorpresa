@@ -6,6 +6,7 @@
 - `REGLAS.md` — cómo responder (cargado al inicio)
 - `usuario.md` — quién es el usuario y sus preferencias
 - `proyectos/grevos.md` — juego GREVOS: estado, archivos clave, despliegue
+- `proyectos/lote_28dic_c.md` — encargo grande en curso: cumpleaños, plaza, historia del Circuito Prime, conversaciones
 - `proyectos/sorpresa.md` — el repo y su `main`
 - `archivos/Personajes_GREVOS.xlsx` — Excel de personajes del usuario (se actualiza aquí; hoja «Ranking» del mejor al peor, 25-12)
 - `proyectos/grevos_personajes.md` — la misma tabla en texto (leer esta para consultar personajes)

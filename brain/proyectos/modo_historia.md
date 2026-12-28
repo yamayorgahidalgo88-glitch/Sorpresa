@@ -49,3 +49,6 @@
 - **Dificultad (26-12, usuario: «muy fáciles»):** todos los jefes tienen piezas y mecánica (`MEC` en game.js); `k` = fuerza del jefe y `wk` = fuerza de las oleadas del nivel 10. Objetivo: un equipo al azar gana el 25-40 % a la primera; medir con `tools/dificultad_historia.js jefes|oleadas` (`KS=1,1.2` prueba varios).
 - Figuras de `l3` sin papel de personaje todavía: reportera, inventor, india. Minijuego `control`: gente real del usuario; falla un DETALLE (bigote, gafas, parche, cicatriz…), el pelo o la fecha; nunca otra persona.
 - **Libros de la estantería (28-12):** lo oscuro (bloqueado) y el toque siguen la silueta EXACTA del libro: `biblio/bm<i>.webp`, con `MASCARA=1 python3.11 tools/blender/biblioteca.py <fila> es carpeta 960`. Al usuario no le gusta ver un cuadrado alrededor.
+
+- **28-12 (láminas 1-10):** más fondos `d*` (dbar, dtorneo, dcirculo, dcementerio…). Los personajes hablan a la misma altura de OJOS (tabla `OJOS` y `talla` en historia.js), no de figura. Clomny solo hace malabares en la partida (`clomny_sin.webp`, `juggleSet`).
+- **Plaza:** la cámara se acerca a los espectáculos (`foco` en plaza_mas.js); fiesta de cumpleaños una vez al año, con sobre de regalo (`cumA`) y fecha que no se puede cambiar.

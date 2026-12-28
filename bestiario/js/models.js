@@ -1115,7 +1115,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
     // muestra / esconde el objeto de la mano (el hueso de Rix)
     propShow(on) { if (this.propBone) this.propBone.scale.setScalar(on ? 1 : 1e-3); },
     // malabares de Clomny: n = martillos totales, have = los que tiene en el aire, gold = cuántos son dorados, dia = uno de diamante
-    juggleSet(o) { if (this.jug) Object.assign(this.jug.st, o); },
+    juggleSet(o) { this.jugIni = o; if (this.jug) Object.assign(this.jug.st, o); },
     // modelo alternativo durante un rato (Kairo con los ojos abiertos en el súper)
     altFor(sec) { this.altT = sec; },
     // lengua de Bolab: sale de la boca hasta el objetivo (fn da su posición en el mundo; null = hacia delante)
@@ -1212,7 +1212,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
       const J = skinFile === 'sk_clomny_zombi' ? { ...cfg.juggle, file: 'zombi_brazo' } : cfg.juggle, mk = f => { const g = createProp(f, J.size); g.visible = false; all.add(g); return g; };
       const pool = { n: [], o: [], d: [] };
       for (let i = 0; i < 5; i++) { pool.n.push(mk(J.file)); pool.o.push(mk(J.file + '_oro')); pool.d.push(mk(J.file + '_diamante')); }
-      rig.jug = { pool, t: Math.random() * 3, h: cfg.h, st: { n: 3, have: 3, gold: 0, dia: false } };
+      rig.jug = { pool, t: Math.random() * 3, h: cfg.h, st: { n: 3, have: 3, gold: 0, dia: false, ...rig.jugIni } };
     }
     if (extra.elfo) elfHat(sc);
     if (skinFile === 'sk_dirk') handKnives(sc);

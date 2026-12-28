@@ -1,10 +1,10 @@
 # Lote 28-12 (tercero): pedido del usuario
 Estado: [ ] pendiente, [x] hecho.
-1. [ ] Fondos: láminas 1–10 del prompt (22–32.webp). Las repetidas (29: bosque y nido) sustituyen a las de la 28. Faltan las láminas 11–13 (campo de nieve, valle, campamento mercenario, taller, cueva de cristales ×2, zoo entrada, piscina, refugio).
-2. [ ] Crowan sale más pequeño en las conversaciones: la espada no debe contar como altura; igualar por la altura de los OJOS.
-3. [ ] Cumpleaños en la plaza: los que felicitan van alrededor de la fuente (abajo los tapan las farolas), con una tarta encima de la fuente; solo la PRIMERA vez que entras ese día. Regalo ese día (un sobre). La fecha de cumpleaños no se puede cambiar una vez puesta.
-4. [ ] Espectáculo de la plaza: ahora queda abajo del todo y feo; que se vea mejor. En el del circo, que salga también el tigre saltando por el aro.
-5. [ ] Clomny sin hacer malabares con los martillos en la plaza ni en la historia (en la partida sí).
+1. [x] Fondos: láminas 1–10 del prompt (22–32.webp). Las repetidas (29: bosque y nido) sustituyen a las de la 28. Faltan las láminas 11–13 (campo de nieve, valle, campamento mercenario, taller, cueva de cristales ×2, zoo entrada, piscina, refugio).
+2. [x] Crowan sale más pequeño en las conversaciones: la espada no debe contar como altura; igualar por la altura de los OJOS.
+3. [x] Cumpleaños en la plaza: los que felicitan van alrededor de la fuente (abajo los tapan las farolas), con una tarta encima de la fuente; solo la PRIMERA vez que entras ese día. Regalo ese día (un sobre). La fecha de cumpleaños no se puede cambiar una vez puesta.
+4. [x] Espectáculo de la plaza: ahora queda abajo del todo y feo; que se vea mejor. En el del circo, que salga también el tigre saltando por el aro.
+5. [x] (1-5 publicados en 20261231d) Clomny sin hacer malabares con los martillos en la plaza ni en la historia (en la partida sí).
 6. [ ] Plaza: cosas para el trío de La Manada Salvaje y el de Circuito Prime.
 7. [ ] Conversaciones de la plaza según las historias: a Ogul le reaccionan mal (intentó robarles el alma), Mory reconoce a su padre, etc. Los tríos sin relación, como están.
 8. [ ] Historia del Circuito Prime (Ogul, Maxer 2.0, Dollix):

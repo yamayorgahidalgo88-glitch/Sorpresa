@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231c';
-import { DIA } from './diamante.js?v=20261231c';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231c';
-import * as NRM from './normas.js?v=20261231c';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231d';
+import { DIA } from './diamante.js?v=20261231d';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231d';
+import * as NRM from './normas.js?v=20261231d';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231d';
 
 /* =========================================================
    DATOS
@@ -2589,7 +2589,7 @@ function renderSettings() {
   lb.onclick = () => { SET.lang = window.LANG === 'en' ? 'es' : 'en'; saveSet(); sfx.click(); location.reload(); };
   const lw = $('#lowSw'); lw.classList.toggle('on', !!SET.low); lw.setAttribute('aria-checked', !!SET.low);
   lw.onclick = () => { SET.low = !SET.low; saveSet(); sfx.click(); location.reload(); };
-  { const c = PROG.cumple, V = () => window.__cumple; $('#cumTx').textContent = c && V() ? V().fechaTxt(c) : window.LANG === 'en' ? 'There is a party in the plaza that day' : 'Ese día hay fiesta en la plaza'; $('#cumBtn').textContent = window.LANG === 'en' ? c ? 'Change' : 'Set' : c ? 'Cambiar' : 'Poner'; $('#cumBtn').onclick = () => { sfx.click(); if (V()) V().pideCumple({ actual: PROG.cumple, si: x => { PROG.cumple = x; saveProg(); sfx.merge(); renderSettings(); } }); }; }
+  { const c = PROG.cumple, V = () => window.__cumple; $('#cumTx').textContent = c && V() ? V().fechaTxt(c) : window.LANG === 'en' ? 'There is a party in the plaza that day' : 'Ese día hay fiesta en la plaza'; $('#cumBtn').style.display = c ? 'none' : ''; $('#cumBtn').textContent = window.LANG === 'en' ? 'Set' : 'Poner'; $('#cumBtn').onclick = () => { sfx.click(); if (V()) V().pideCumple({ si: x => { PROG.cumple = x; saveProg(); sfx.merge(); renderSettings(); } }); }; }
   const av = $('#avSw'); av.classList.toggle('on', avisosOn()); av.setAttribute('aria-checked', avisosOn()); av.onclick = () => { SET.avisos = !avisosOn(); saveSet(); sfx.click(); renderSettings(); navAvisos(); };
   $('#bugBtn').onclick = openBugReport;
   const ds = $('#dmgSw'); ds.classList.toggle('on', SET.dmgNums !== false); ds.setAttribute('aria-checked', SET.dmgNums !== false);
@@ -4376,7 +4376,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231c').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231d').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -9622,7 +9622,7 @@ load(BOARD.src).then(i => {
 
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
-window.__arena = () => IMG.arenaKey; window.__sapi = { suelta3D, dameMvp, get TUT() { return TUT; }, premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
+window.__arena = () => IMG.arenaKey; window.__sapi = { suelta3D, createProp, dameMvp, get TUT() { return TUT; }, premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
 window.__game = { openDecks, openCustomize, premioEst: k => showReward({ kind: 'est', k }, 'dorada'), ponArena, mixEst, openCal, calPremio, calGet, tempFase, estMios, estOk, miEst, IMG, ESTADIOS, helloMsg, netMsg, puzTry, jefeTry, oleadasTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
