@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230z';
-import { DIA } from './diamante.js?v=20261230z';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230z';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230z';
-import * as NRM from './normas.js?v=20261230z';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230z';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231a';
+import { DIA } from './diamante.js?v=20261231a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231a';
+import * as NRM from './normas.js?v=20261231a';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231a';
 
 /* =========================================================
    DATOS
@@ -350,6 +350,11 @@ const SUMMONS = {
   bandaT: { name: 'Tirador de la banda', info: 'Dispara desde 3 casillas', cost: 0, role: 'Rival', color: '#4a8a3a', hp: 145, fixedHp: true, atk: 36, range: 3, as: 1.3, ms: 0.75, abil: 'none', proj: '#f4e2b0' },
   cobrador: { name: 'El Cobrador', cost: 0, role: 'Rival', color: '#2f7a5a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   donRuleta: { name: 'Don Ruleta', cost: 0, role: 'Rival', color: '#d8283a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
+  // historia de La Manada Salvaje: la gente del zoo (oleadas)
+  zooE: { name: 'Cuidador del zoo', cost: 0, role: 'Rival', color: '#e0902a', hp: 185, fixedHp: true, atk: 41, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  zooG: { name: 'Seguridad del zoo', cost: 0, role: 'Rival', color: '#4a4468', hp: 290, fixedHp: true, atk: 49, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  zooT: { name: 'Cuidadora del zoo', info: 'Lanza sardinas desde 3 casillas', cost: 0, role: 'Rival', color: '#7a9a3a', hp: 145, fixedHp: true, atk: 36, range: 3, as: 1.3, ms: 0.75, abil: 'none', proj: '#a8d0e8' },
+  jefezoo: { name: 'Don Braulio', cost: 0, role: 'Rival', color: '#a85a32', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
     lanzabolas: { name: 'Lanzabolas de nieve', info: 'No se mueve. Su bola también hace la mitad de daño alrededor', cost: 0, role: 'Arma', color: '#8fd4f4', hp: 170, fixedHp: true, atk: 80, range: 5, as: 2, ms: 1, abil: 'none', fixed: true },
   ballesta: { name: 'Ballesta de carámbanos', info: 'No se mueve. Llega a casi todo el campo y pega muy fuerte', cost: 0, role: 'Arma', color: '#9af0ff', hp: 120, fixedHp: true, atk: 140, range: 8, as: 2.6, ms: 1, abil: 'none', fixed: true },
   muneco: { name: 'Muñeco de nieve guardián', info: 'Aguanta muchísimo, pero anda despacio', cost: 0, role: 'Arma', color: '#f4f9ff', hp: 340, fixedHp: true, atk: 95, range: 1, as: 1.4, ms: 1.1, abil: 'none' },
@@ -4371,7 +4376,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261230z').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231a').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
