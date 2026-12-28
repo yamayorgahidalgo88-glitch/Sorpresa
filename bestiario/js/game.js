@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230w';
-import { DIA } from './diamante.js?v=20261230w';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230w';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230w';
-import * as NRM from './normas.js?v=20261230w';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230w';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230x';
+import { DIA } from './diamante.js?v=20261230x';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230x';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230x';
+import * as NRM from './normas.js?v=20261230x';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230x';
 
 /* =========================================================
    DATOS
@@ -4371,7 +4371,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261230w').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261230x').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -7872,7 +7872,9 @@ function yukiBlizzard(u, L, A) {
 }
 // Cryo Superviviente (skin con superv: true): escopeta con fogonazo y cartuchos, y de súper una ráfaga de fuego que levanta estacas con alambre de espino. Solo dibujo: usa vrand y gasta el mismo azar que el normal
 function fogonazo(x, y, dx, dy, s) { fx3('fx_sup_fogonazo', { dur: .16, add: true, tick(p, m, k) { m.position.copy(W3(x + dx * .3, y + dy * .3, .6)); m.lookAt(W3(x + dx * 3, y + dy * 3, .6)); m.scale.setScalar(s * (.7 + .5 * Math.min(1, k * 3))); m.material.opacity = 1 - k * k; } }); }
-function cartucho(x, y, dx, dy) { const l = vrand(1.1, 1.7); fxDrop('fx_sup_cartucho', W3(x, y, .65), new THREE.Vector3(-dy * l - dx * .4, vrand(2.2, 3), dx * l - dy * .4), .2, null, 0); }
+function cartucho(x, y, dx, dy) {   // pequeño, sale un poco hacia el lado y se desvanece en el aire (no cae al suelo)
+  const l = vrand(.28, .4), g = vrand(0, 6.28); fx3('fx_sup_cartucho', { dur: .34, solid: true, tick(p, m, k) { const q = .16 + l * k; m.position.copy(W3(x - dy * q, y + dx * q, .62 + .32 * k * (1 - k))); m.rotation.set(g + p.t * 9, g, 0); m.scale.setScalar(.11); m.material.opacity = k < .45 ? 1 : (1 - k) / .55; } });
+}
 function cryoBullet(u, t, chg = true) {
   const z = esSuperv(u); sfx.shoot(); const [x0, y0] = sPos(u), ds = Math.hypot(t.gx - x0, t.gy - y0), dur = Math.max(.12, ds / 15), mesh = createProp(z ? 'sup_bala' : 'cryo_bala', z ? .28 : .32); B3.scene.add(mesh);
   const hb = .62; if (z) { const dx = (t.gx - x0) / (ds || 1), dy = (t.gy - y0) / (ds || 1); fogonazo(x0, y0, dx, dy, .55); cartucho(x0, y0, dx, dy); } else burstAt(x0, y0, hb, '#d8f6ff', 4, { glow: true, spd: .9, up: .2 });
@@ -7899,7 +7901,7 @@ function cryoStorm(u, t, L, A) {
     // ráfaga de escarcha en cono (fx_tormenta.glb) por toda la línea, doble capa girando en sentido contrario
     for (const [sc, rz] of [[.8, 6], [1.15, -4]]) fx3('fx_tormenta', { dur: .75, tick(p, m, k) {
       if (z) m.material.color.set(rz > 0 ? '#ff8a1e' : '#ffc46a'); const head = Math.min(1, p.t / .14), fade = k < .5 ? 1 : 1 - (k - .5) / .5; m.position.copy(W3(x0, y0, .5)); m.lookAt(W3(x0 + dc * 3, y0 + dr * 3, .5)); m.scale.set(sc * (1 + k * .25), sc * (1 + k * .25), len * head); m.rotateZ(p.t * rz); m.material.opacity = fade; } });
-    if (z) { fogonazo(x0, y0, dc, dr, 1.25); for (let i = 0; i < 3; i++) cartucho(x0, y0, dc, dr); }
+    if (z) { fogonazo(x0, y0, dc, dr, 1.25); cartucho(x0, y0, dc, dr); }
     burstAt(x0 + dc * .6, y0 + dr * .6, .55, z ? '#ffd27a' : '#ffffff', 14, { glow: true, spd: 2.2, up: .6 });
     for (let k = 1; k <= 5; k++) {
       const c = u.c + dc * k, r = u.r + dr * k; if (c < 0 || c >= COLS || r < 0 || r >= ROWS) break;
