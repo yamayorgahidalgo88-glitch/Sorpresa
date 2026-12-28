@@ -1,5 +1,5 @@
-// páginas legales. RESP y CORREO: quién responde del juego y su correo de contacto. Se rellenan aquí una sola vez cuando el usuario los dé (Google Play los pide)
-const RESP = '', CORREO = '';
+// páginas legales. RESP y CORREO: quién responde del juego y su correo de contacto. Dados por el usuario el 28-12-2026
+const RESP = 'Grevos game', CORREO = 'grevos.game@gmail.com';
 (function () {
   const Q = new URLSearchParams(location.search), H = document.documentElement; let l = Q.get('l') || (/^es/i.test(navigator.language || 'es') ? 'es' : 'en'); if (Q.get('dentro')) H.classList.add('dentro');
   const T = (a, b) => l === 'en' ? b : a, pon = () => {

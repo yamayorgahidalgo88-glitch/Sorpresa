@@ -62,7 +62,7 @@ Contesta siempre la verdad; si se miente, Google puede retirar el juego.
 - Acceso a la app: no hace falta usuario; se entra poniendo un nombre.
 - Eliminación de cuentas: sí, con el enlace de arriba.
 - Categoría: Juego › Estrategia.
-- Dato que Google publica: tu nombre y un correo de contacto. Hazte un correo solo para el juego. Si cobras dinero, también puede salir tu dirección.
+- Dato que Google publica: tu nombre y un correo de contacto. Correo del juego: **grevos.game@gmail.com**. Nombre de desarrollador: **Grevos game**. El nombre legal de la cuenta tiene que ser el del DNI del adulto que la abra. Si cobras dinero, también puede salir tu dirección.
 - Prueba cerrada: 12 personas apuntadas 14 días seguidos antes de publicar.
 
 ## 6. Tu parte cada día
