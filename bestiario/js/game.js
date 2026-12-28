@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230y';
-import { DIA } from './diamante.js?v=20261230y';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230y';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230y';
-import * as NRM from './normas.js?v=20261230y';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230y';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230z';
+import { DIA } from './diamante.js?v=20261230z';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230z';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230z';
+import * as NRM from './normas.js?v=20261230z';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230z';
 
 /* =========================================================
    DATOS
@@ -539,7 +539,7 @@ const ICOS = {
   llave: '<circle cx="7.5" cy="8" r="5.5" C="#ffc93d"/><circle cx="7.5" cy="8" r="2" fill="#1c1740"/><path d="m11 11.5 10 9.500M16.5 16.500l3-3" stroke="#1c1740" stroke-width="5"/><path d="m11 11.5 10 9.500M16.5 16.500l3-3" stroke="#ffc93d" stroke-width="2.6"/>',
 };
 const ic = (k, c = '') => `<svg class="ici" viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">${(ICOS[k] || '').replace(/ C="([^"]+)"/g, (m, d) => ` fill="${c && k === 'medalla' && d === '#ffc93d' ? c : d}" stroke="#1c1740" stroke-width="1.8"`)}</svg>`; window.__ic = ic;
-const load = url => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(url); i.src = url; });
+const load = url => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(url); i.src = /assets\/(estadios|tablero)/.test(url) ? url + '?c=2' : url; });   // c=2: tableros enderezados (28-12), para que nadie vea la copia vieja del navegador
 
 /* =========================================================
    SONIDO
@@ -4371,7 +4371,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261230y').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261230z').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -9319,14 +9319,13 @@ function ponArena(k) {
   for (const e of P) if (!IMG[e]) cargaEstadio(e).then(() => { if (IMG.arenaKey === k && IMG[e]) ya(); });   // aún no había cargado: se pone en cuanto llegue
 }
 const arenaMus = k => estPartes(k)[1];   // cada uno oye la música de su estadio
-// ENCAJE de las dos mitades: dónde está en cada dibujo la línea del centro [borde izq. de las casillas, borde dcho., altura], en medidas del tablero (tools/estadios_cuadricula.py). Todas se llevan a CASA: así las casillas de arriba y las de abajo casan
-const CASA = [255.5, 715.3, 495.1], CUAD = { board: [256.9, 712.9, 490.2], board2: [258, 712.3, 492.7], board3: [257.1, 712.6, 496.4], board4: [258.4, 711.9, 498.7], est_casino: [257.2, 717.4, 496.5], est_cementerio: [251.2, 714.8, 494.7], est_cielo: [257.9, 712.1, 496.9], est_circo: [255.8, 715.3, 494.2], est_cueva: [255.5, 714.7, 492.4], est_cuevas: [254, 714.3, 496.8], est_desierto: [255.6, 712.9, 496.5], est_dulce: [254.7, 714.9, 492.8], est_ecos: [255.2, 714.7, 494.4], est_espacio: [249.8, 714.3, 494.7], est_fogon: [258.6, 713.2, 493.5], est_heroes: [255.8, 714.4, 492.5], est_historia: [253.5, 716.8, 491.5], est_infierno: [257.2, 713, 496.6], est_juguetes: [255.4, 715.7, 493.8], est_lava: [251.1, 716.4, 492.2], est_loto: [249.4, 705.7, 494.7], est_minuto: [257, 708.1, 496.3], est_musica: [254.2, 718.5, 492.5], est_navidad: [255.7, 716, 493.9], est_nieve: [258.6, 711.3, 496.2], est_olimpo: [257, 719.1, 493], est_piedra: [256.6, 713.5, 493.3], est_robots: [256.2, 714.3, 493.5], est_taller: [251.3, 722.5, 492.2], est_zombi: [254, 716.3, 491.7] };
+// ENCAJE de las dos mitades: los dibujos ya vienen con las líneas de las casillas en la cuadrícula exacta del juego (tools/estadios_cuadricula.py; pasar por ahí todo estadio nuevo), así que las de arriba siguen en las de abajo
 function pintaMitad(c, k) {   // un estadio entero (fondo incluido) en un lienzo del tamaño de la pantalla
   const E = ESTADIOS[k], movil = innerWidth / innerHeight <= .75, F = E ? (E.mov && movil ? E.mov : E.bg) : movil ? ['#0b2350', '#393766'] : NOCHE, g = c.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, F[0]); g.addColorStop(1, F[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hs);
   let I = (movil && IMG[k + 'm']) || IMG[k]; if (!I) return; c.imageSmoothingQuality = 'high';
   const P = IMG['corte:' + k]; if (P) { const v = document.createElement('canvas'); v.width = I.width; v.height = I.height; const d = v.getContext('2d'), e = I.width / P.width; d.drawImage(I, 0, 0); d.globalCompositeOperation = 'source-atop'; d.drawImage(P, 0, I.height * (E ? 831 / 1575 : 495 / 1024) - P.height * e / 2, I.width, P.height * e); I = v; }
-  const U = CUAD[k] || CASA, z = (CASA[1] - CASA[0]) / (U[1] - U[0]), pon = (im, x, y, w, h) => {
-    const X = OX + (CASA[0] + (x - U[0]) * z) * S, Y = OY + (CASA[2] + (y - U[2]) * z) * S, A = w * z * S, B = h * z * S; c.drawImage(im, X, Y, A, B); if (!movil) return;
+  const pon = (im, x, y, w, h) => {
+    const X = OX + x * S, Y = OY + y * S, A = w * S, B = h * S; c.drawImage(im, X, Y, A, B); if (!movil) return;
     const esp = (sx, sy, tx, ty) => { c.save(); c.translate(tx, ty); c.scale(sx, sy); c.drawImage(im, X, Y, A, B); c.restore(); };   // móviles bajitos: si el dibujo no llega al borde, sigue en espejo
     if (X > 0) esp(-1, 1, 2 * X + .5, 0); if (X + A < W) esp(-1, 1, 2 * (X + A) - .5, 0); if (Y > 0) { esp(1, -1, 0, 2 * Y + .5); if (X > 0) esp(-1, -1, 2 * X + .5, 2 * Y + .5); if (X + A < W) esp(-1, -1, 2 * (X + A) - .5, 2 * Y + .5); }
   };
