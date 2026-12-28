@@ -10,6 +10,7 @@
 - Modelos de esa historia en Blender: `tools/blender/nieves_modelos.py` (nv_*.glb + retrato), `nieves_fondos.py`, `nieves_props.py`. Piezas rígidas por hueso: no necesitan despegar/gestos.
 - Minijuegos 3D: `js/historia3d.js` (tunel, campo) y `js/historia3d_nieves.js` (dianas, copas, trampas); se dan de alta en `M3` de historia.js. Mapa: `playMapa` en historia.js.
 - Fondos en Blender: `tools/blender/historia_fondos.py escena carpeta [escala] [muestras]` → `assets/historia/fondos/`. Objetos: `tools/blender/historia_props.py`.
+- Fondos DIBUJADOS del usuario (28-12), `fondos/d*.webp`, con `tools/fondos/dibujos.py` (recorte ampliado con Real-ESRGAN) y `acera.py`: `dfogon` (antes de Peipo), `dpeipo` (después, su retrato en el marco), `dfuera`, `dnieve`, `dcastillo` (casa de los Guardianes; las puertas ajenas siguen con `murallas`), `dalmacen`, `dciudad`. Son de noche: los textos de esas escenas no dicen «por la mañana».
 - Historia nueva: archivo `js/historia_xxx.js` que hace `window.__historias.push({name, team, spk, levels})` y se carga antes de historia.js; en los diálogos `['#', fondo]` cambia el fondo.
 - Regla del usuario: los fondos de conversaciones y minijuegos, siempre en Blender (salvo que él dé imágenes).
 
