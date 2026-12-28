@@ -49,7 +49,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 - Modelo (2026-12-15): robot alienígena 3D del usuario (aly_anim.glb; tools/blender/aly_rig.py + aly_anim.py, pesos suavizados). Clips: attack (derecha) / attack2 (izquierda), super con portal 3D aly_portal.glb (tools/blender/aly_portal.py, 9 capas). El modelo antiguo (buildGloop, gloop.glb) borrado.
 ## Mory — coste 4, vida 930, valoración: Normal
-- Básico: daño 85, alcance 4 casillas hacia delante en línea recta (sin diagonal), recarga 1.4 s
+- Básico: daño 85, alcance 4 casillas hacia delante y a los lados en línea recta (sin diagonal), recarga 1.4 s
 - Súper: daño —, alcance — (no tiene súper), recarga — golpes
 - Habilidad: Sí; alcance Cubo de hielo: hacia delante hasta dar a alguien o salir del tablero
 - Niveles: N1 Cubo de hielo al empezar la ronda: ralentiza 2 segundos al enemigo que golpee. | N2 El cubo congela 1 segundo y después ralentiza 2 segundos. | N3 El hielo también ralentiza 2 segundos a los enemigos cercanos (sin daño).

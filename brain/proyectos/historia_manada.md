@@ -16,4 +16,4 @@ Lo que contó el usuario (seguirlo tal cual y explayarlo). La dinosauria de Rix 
 - Niveles: 1 bolanieve · 2 hielofino (casino) · 3 puzles Mory (bandidos) · 4 puzles Rix (contra Batisko, Jaspe y Barny) · 5 saltos · 6 casita · 7 piruetas · 8 atasco · 9 equipo · 10 oleadas de la gente del zoo.
 - Tiburón de cuerda: «Mordisquín Tercero» («Chompy the Third»). Jefe del zoo: «Don Braulio» («Mr. Bruno»), figura `entrenador`; cuidadores `guia` y `capataz`; seguridad `agente`. Mory pequeño = figura `cria`; con tanque desde el nivel 3.
 - Enemigos nuevos: `zooE`, `zooG`, `zooT`, `jefezoo` (game.js y `SKIN` en models.js).
-- Dificultad medida: puzles 20-45 % al azar sin repartir estrellas, 60-100 % con ellas; oleadas `wk` .455 = 36 % a la primera (muy sensible: .44 = 84 %, .47 = 18 %). Los 7 minijuegos se probaron con un bot.
+- Dificultad medida: puzles 20-45 % al azar sin repartir estrellas, 60-100 % con ellas; oleadas `wk` .48 (con Mory disparando a los lados: .47 = 52 %, .485 = 28 % a la primera; muy sensible). Los 7 minijuegos se probaron con un bot.

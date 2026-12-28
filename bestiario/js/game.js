@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231a';
-import { DIA } from './diamante.js?v=20261231a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231a';
-import * as NRM from './normas.js?v=20261231a';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231b';
+import { DIA } from './diamante.js?v=20261231b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231b';
+import * as NRM from './normas.js?v=20261231b';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231b';
 
 /* =========================================================
    DATOS
@@ -41,7 +41,7 @@ const CHARS = {
     lv: ['Desbloquea el súper: Abducción, con halo de luz verde que hace daño en 1 casilla de radio.', 'Cada quinto puñetazo se carga (el puño se pone verde) y hace daño alto.', 'El súper además quema al rival con menos vida durante 4 segundos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   tanko: { name: 'Mory', cost: 4, role: 'Artillero', color: '#7d86c8', hp: 930, atk: 85, range: 4, fwd: true, as: 1.4, ms: 0.9, abil: 'clash', sheet: true,
-    atkName: 'Cañonazo', atkDesc: 'dispara una bala de cañón hacia delante en línea recta (nunca en diagonal), hasta 4 casillas. Daño alto. No atraviesa.',
+    atkName: 'Cañonazo', atkDesc: 'dispara una bala de cañón hacia delante o hacia los lados en línea recta (nunca en diagonal), hasta 4 casillas. Daño alto. No atraviesa.',
     abilName: 'Cubo de hielo', desc: 'No tiene súper. Al empezar cada ronda lanza un cubo de hielo hacia delante que avanza hasta dar a alguien o salir del tablero, y ralentiza 2 segundos al enemigo golpeado. Daño muy bajo.',
     lv: ['Cubo de hielo al empezar la ronda: ralentiza 2 segundos al enemigo que golpee.', 'El cubo congela 1 segundo y después ralentiza 2 segundos.', 'El hielo también ralentiza 2 segundos a los enemigos cercanos (sin daño).'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -4376,7 +4376,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231a').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231b').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4993,7 +4993,7 @@ const inRange = (u, v, c = u.c, r = u.r) => {
   if (dc && dr) return false;   // nunca en diagonal
   if (u.def.front3) return u.slid ? dc + dr === 1 : dc === 0 && (p.r - r) * fwd(u) === 1;   // la de enfrente; tras la deslizada, cualquiera pegado a su lado (no en diagonal)
   if (u.def.cone) return (dc === 0 && dr >= 1 && dr <= u.range) || (dr === 0 && dc >= 1 && dc <= u.range);   // los perdigones se abren 3 de ancho; también dispara hacia los lados
-  if (u.def.fwd) return dc === 0 && dr >= 1 && dr <= u.range && ((p.r - r) * fwd(u) > 0 || u.anyDir);   // hacia delante en línea recta
+  if (u.def.fwd) return (dr === 0 && dc >= 1 && dc <= u.range) || (dc === 0 && dr >= 1 && dr <= u.range && ((p.r - r) * fwd(u) > 0 || u.anyDir));   // Mory: hacia delante y hacia los lados en línea recta
   return dc + dr <= u.range && dc + dr > 0;
 };
 function nextStep(u, only = null) {

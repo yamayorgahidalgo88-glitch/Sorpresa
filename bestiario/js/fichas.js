@@ -12,6 +12,7 @@ const SISE_K = A => A / 40;
 const blank = n => Array.from({ length: n }, () => Array(n).fill('.'));
 const out = g => g.map(row => row.join(''));
 const cross = (n, ch = 'x') => { const N = 2 * n + 1, g = blank(N); for (let i = 1; i <= n; i++) { g[n - i][n] = g[n + i][n] = g[n][n - i] = g[n][n + i] = ch; } g[n][n] = 'o'; return out(g); };
+const fwdLados = n => { const N = 2 * n + 1, g = blank(N); for (let i = 1; i <= n; i++) g[n - i][n] = g[n][n - i] = g[n][n + i] = 'x'; g[n][n] = 'o'; return out(g); };
 const fwdLine = n => { const N = 2 * n + 1, g = blank(N); for (let i = 1; i <= n; i++) g[n - i][n] = 'x'; g[n][n] = 'o'; return out(g); };
 const ring = (n, ch = 'x') => { const N = 2 * n + 1, g = blank(N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) g[y][x] = ch; g[n][n] = 'o'; return out(g); };
 const zone = (w, h = w) => { const N = Math.max(w, h) + 2, g = blank(N), x0 = (N - w) >> 1, y0 = (N - h) >> 1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) g[y0 + y][x0 + x] = 'a'; g[y0 + ((h - 1) >> 1)][x0 + ((w - 1) >> 1)] = 't'; return out(g); };
@@ -40,7 +41,7 @@ export const FICHA = {
   gloop: { b: 'Da puñetazos radiactivos al rival que tiene pegado, alternando los dos guanteletes.', br: 'Pegado', ba: cross(1),
     s: 'Abducción: se mete en un portal y sale por otro al lado del rival con menos vida, esté donde esté. Medio segundo después, una onda verde daña a los rivales de las 8 casillas de alrededor.', sd: A => r(A * 60 / 75), sr: 'Cualquier casilla', sa: zone(3),
     st: ['Desbloquea el súper Abducción.', 'Cada quinto puñetazo va cargado y hace 90.', 'El súper además quema al rival con menos vida durante 4 s (30 por segundo).'] },
-  tanko: { b: 'Dispara un cañonazo recto hacia delante. Se para en el primer rival que toca.', br: '4 casillas hacia delante', ba: fwdLine(4),
+  tanko: { b: 'Dispara un cañonazo recto hacia delante o hacia los lados. Se para en el primer rival que toca.', br: '4 casillas hacia delante y a los lados', ba: fwdLados(4),
     h: ['Cubo de hielo', 'Al empezar la ronda lanza un cubo de hielo que ralentiza 2 s al primer rival que toca.'],
     st: ['Desbloquea el Cubo de hielo (ralentiza 2 s).', 'El cubo congela 1 s y después ralentiza.', 'El hielo también ralentiza a los rivales de alrededor.'] },
   denton: { b: 'Muerde al rival que tiene pegado.', br: 'Pegado', ba: cross(1),
