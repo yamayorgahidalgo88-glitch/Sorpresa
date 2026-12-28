@@ -12,7 +12,7 @@ img.p{position:absolute;filter:drop-shadow(0 8px 10px rgba(10,0,40,.55))}.l{posi
 <div class=f></div><div class=r></div><div class=y></div>${CAB.map(([n, x, y, h, v]) => `<img class=p src="${B}assets/${n}_pose.webp" style="left:${x}px;top:${y}px;height:${h}px${v ? ';transform:scaleX(-1)' : ''}">`).join('')}<img class=l src="${B}assets/logo_grevos.webp">`;
 const CAP = JSON.parse(fs.existsSync(path.join(__dirname, 'ficha_play.json')) ? fs.readFileSync(path.join(__dirname, 'ficha_play.json')) : '[]');   // [archivo, color 1, color 2, texto es, texto en]
 const captura = (u, c1, c2, t) => `<style>${FUENTE}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:linear-gradient(170deg,${c1},${c2});font-family:L,sans-serif}
-.y{position:absolute;left:-560px;top:-500px;width:2200px;height:2200px;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 7deg,transparent 7deg 15deg)}
+.y{position:absolute;left:-1460px;top:-1300px;width:4000px;height:4000px;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 7deg,transparent 7deg 15deg)}
 h1{position:absolute;left:40px;right:40px;top:0;height:300px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:84px;line-height:1.02;font-weight:400;color:#fff;-webkit-text-stroke:14px #1c1038;paint-order:stroke fill;text-wrap:balance}
 img{position:absolute;left:90px;top:300px;width:900px;border-radius:52px;border:10px solid #1c1038;box-shadow:0 24px 60px rgba(10,0,40,.55)}</style><div class=y></div><h1>${t}</h1><img src="${u}">`;
 (async () => {

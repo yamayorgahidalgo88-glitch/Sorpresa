@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230u';
-import { DIA } from './diamante.js?v=20261230u';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230u';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230u';
-import * as NRM from './normas.js?v=20261230u';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230u';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230v';
+import { DIA } from './diamante.js?v=20261230v';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230v';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230v';
+import * as NRM from './normas.js?v=20261230v';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230v';
 
 /* =========================================================
    DATOS
@@ -3118,7 +3118,7 @@ function fichaHtml(t, o) {   // o: { lvl (★), hp, atk, as, range, cl (nivel de
   const area = (pat, txt) => `<div class="farea">${areaSvg(pat, L)}<div><small>${FICON.alcance}Alcance</small><b>${txt}</b></div><button class="flegbtn" type="button" onclick="window.__fleg(this)">?</button></div>`;
   let h = `<div class="fwrap"><div class="fhp"><i>${FICON.vida}</i><b class="o">${o.hp}</b><small>Vida</small></div>
     <div class="fbox fbasic"><h4>${FICON.basico}Básico${d.atkName ? ' · ' + d.atkName : ''}</h4><p>${o.bt || f.b || d.atkDesc || ''}</p><div class="fchips">${chip(FICON.dano, bd, 'Daño')}${chip(FICON.recarga, o.as + ' s', 'Recarga')}</div>${area(o.ba || f.ba || (o.range >= 9 ? 'all' : null) || ((rr) => { const n = rr, N = 2 * n + 1, g = Array.from({ length: N }, () => Array(N).fill('.')); for (let i2 = 1; i2 <= n; i2++) { g[n - i2][n] = g[n + i2][n] = g[n][n - i2] = g[n][n + i2] = 'x'; } g[n][n] = 'o'; return g.map(x => x.join('')); })(Math.min(4, o.range || 1)), rng)}</div>`;
-  if (f.s) h += `<div class="fbox fsuper"><h4>${FICON.super}Súper${d.abilName ? ' · ' + d.abilName : ''}</h4><p>${(() => { const n = (d.abilName || '').toLowerCase(), x = f.s; const k = x.indexOf(': '); return k > 0 && x.slice(0, k).toLowerCase() === n ? x[k + 2].toUpperCase() + x.slice(k + 3) : x; })()}</p><div class="fchips">${chip(FICON.dano, f.sd ? f.sd(A, L) : '—', 'Daño')}${chip(FICON.carga, cd + ' golpes', 'Carga')}</div>${f.sa || f.sr ? area(f.sa, f.sr || '—') : ''}</div>`;
+  if (f.s) h += `<div class="fbox fsuper"><h4>${FICON.super}Súper${d.abilName ? ' · ' + d.abilName : ''}</h4><p>${(() => { const n = (d.abilName || '').toLowerCase(), x = f.s; const k = x.indexOf(': '); return k > 0 && x.slice(0, k).toLowerCase() === n ? (y => { const j = y.indexOf(': ') + 2; return y[j].toUpperCase() + y.slice(j + 1); })(window.tr(x)) : x; })()}</p><div class="fchips">${chip(FICON.dano, f.sd ? f.sd(A, L) : '—', 'Daño')}${chip(FICON.carga, cd + ' golpes', 'Carga')}</div>${f.sa || f.sr ? area(f.sa, f.sr || '—') : ''}</div>`;
   if (f.h) h += `<div class="fbox fabil"><h4>${FICON.habil}Habilidad · ${f.h[0]}</h4><p>${f.h[1]}</p></div>`;
   if (f.st) h += `<div class="fbox fstars"><h4>${FICON.estrella}Estrellas en partida</h4>${f.st.map((x, i) => `<div class="fst${!o.live || i < L ? ' on' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${x}</span></div>`).join('')}</div>`;
   return h + '</div>';
@@ -4370,7 +4370,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261230u').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261230v').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -9064,7 +9064,7 @@ function startRound() {
   if (alcanzo) { G.planT = alcanzo.r > G.round ? .05 : Math.max(.05, Math.min(G.planT, alcanzo.p - (performance.now() - alcanzo.t) / 1000)); }
   if (NET.meta && NET.meta.r <= G.round) NET.meta = null;
   banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : G.story && G.story.guerra ? '¡A por la casilla!' : 'Ronda ' + G.round); sfx.round();
-  if (G.boss) { hint(G.story ? `Tienes ${bossE()} de elíxir y sin límite de tiempo. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro` : `Tienes ${BOSS_ELIXIR} de elíxir, sin límite de tiempo, y una sola pelea (un intento al día). Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
+  if (G.boss) { hint(G.story ? `Tienes ${bossE()} de elíxir y sin límite de tiempo. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro` : `Tienes ${BOSS_ELIXIR} de elíxir, sin límite de tiempo y todos los intentos que quieras. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
   hint(G.story && G.story.foes ? `Tienes ${G.story.elixir} de elíxir, una sola ronda y sin límite de tiempo. Toca a un rival para ver qué hace` : PUZ() ? PUZ().es + puzF() ? 'Coloca a todos y reparte tus estrellas. Toca a un rival para ver qué hace' : 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }

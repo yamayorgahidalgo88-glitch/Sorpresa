@@ -1,0 +1,9 @@
+// arranque común: devuelve página lista con cuenta de prueba
+const { chromium } = require('playwright');
+module.exports = async (o = {}) => { const { W = 390, H = 844, L = 'es', prog = {}, api, low = true, dpr = 1, set = {} } = o;
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: dpr }); p.on('pageerror', e => console.log('ERR', e.message));
+  await p.route('**/api/**', async r => { let d = {}; try { d = r.request().postDataJSON(); } catch (e) { } const x = d && api && api(d); if (x) return r.fulfill({ json: x }); return r.abort(); });
+  if (o.inj) await p.route('**/js/game.js*', async r => { const q = await r.fetch(); r.fulfill({ response: q, body: await q.text() + '\n' + o.inj }); });
+  await p.addInitScript(([L, prog, low, set]) => { if (localStorage.bdb_progreso_v1) return; localStorage.bdb_ajustes_v1 = JSON.stringify({ low, sfx: 0, music: 0, lang: L, ...set }); const ch = {}, D = ['duno', 'ayew', 'paira', 'tanko', 'rix', 'willson']; for (const t of [...D, 'jess', 'nelu', 'clomny', 'dirk', 'barwinn']) ch[t] = { lv: 8, level: 8, n: 0 }; localStorage.bdb_progreso_v1 = JSON.stringify({ epoch: 'r3', news: 'n99', labGift: 'ok', navi26: 1, dosLl: 'x', plays: { jess: 9, rix: 5 }, chars: ch, decks: [D, [], []], deck: 0, name: 'Luna', account: { name: 'Luna', token: 'x'.repeat(30) }, ...prog }); }, [L, prog, low, set]);
+  await p.goto('http://127.0.0.1:8124/'); await p.waitForFunction(() => window.__plaza && window.__charlas && document.querySelector('#loading.hide'), null, { timeout: 40000 }); await p.waitForTimeout(800);
+  await p.evaluate(() => { const v = [...document.querySelectorAll('button')].find(b => /¡Vamos!|Let's go!/.test(b.textContent) && b.offsetParent); if (v) v.click(); }); return { b, p }; };
