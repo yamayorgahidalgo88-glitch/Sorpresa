@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230t';
-import { DIA } from './diamante.js?v=20261230t';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230t';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230t';
-import * as NRM from './normas.js?v=20261230t';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230t';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230u';
+import { DIA } from './diamante.js?v=20261230u';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230u';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230u';
+import * as NRM from './normas.js?v=20261230u';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230u';
 
 /* =========================================================
    DATOS
@@ -209,8 +209,8 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   plumbo: { name: 'Plumbo', cost: 4, role: 'Soldado de plomo', color: '#7d8a4a', hp: 620, atk: 110, range: 5, ortho: true, as: 2, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'En el punto de mira', atkDesc: 'apunta medio segundo con su láser y dispara al rival más lejano que tenga en línea recta, hasta a 5 casillas: 110 de daño. A los rivales que tiene pegados les hace la mitad. Recarga 2 s.',
-    abilName: 'Tiro de gracia', desc: 'Súper (se carga con 4 disparos): aparece una mira sobre el rival con menos vida, esté donde esté, y le pega un disparo enorme: 220 de daño. Si lo elimina, dispara una vez más. A ★2 la bala atraviesa a todos los que haya en medio. A ★3 siempre dispara dos veces. Habilidad «Paciencia»: por cada segundo que pasa sin moverse, sus disparos normales hacen un 5 % más de daño (hasta un 50 %). Si se mueve, vuelve a empezar.',
-    lv: ['Desbloquea el súper: Tiro de gracia (220 de daño al rival con menos vida; si cae, dispara una vez más).', 'La bala atraviesa a los que haya en medio.', 'Siempre dispara dos veces.'],
+    abilName: 'Tiro de gracia', desc: 'Súper (se carga con 4 disparos): aparece una mira sobre el rival con menos vida, esté donde esté, y le pega un disparo enorme: 220 de daño. Si lo elimina, dispara una vez más. A ★2 la bala atraviesa a los que haya en medio y les hace la mitad de daño. A ★3 siempre dispara dos veces y, si elimina a alguien, una más. Habilidad «Paciencia»: por cada segundo que pasa sin moverse, sus disparos normales hacen un 5 % más de daño (hasta un 50 %). Si se mueve, vuelve a empezar.',
+    lv: ['Desbloquea el súper: Tiro de gracia (220 de daño al rival con menos vida; si cae, dispara una vez más).', 'La bala atraviesa a los que haya en medio (mitad de daño).', 'Siempre dispara dos veces y, si elimina a alguien, una más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   treason: { name: 'Treason', cost: 4, role: 'Mago tramposo', color: '#c9a227', hp: 680, atk: 46, range: 3, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 6, charge2: 5,
     atkName: 'Baraja', atkDesc: 'lanza 3 cartas en abanico (al frente y a los dos lados), alternando rojas y negras. Las negras hacen 55 de daño. Las rojas hacen 37 y, si dan, curan 25 de vida al aliado con menos vida. Recarga 1,1 s.',
@@ -4370,7 +4370,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261230t').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261230u').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4946,7 +4946,7 @@ function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon && u.waveK == null)) removeUnit(u);   // (los esqueletos de las oleadas de la historia SÍ se quedan)
   showEnemies();
   seqN = 0; for (const u of units) u.seq = ++seqN;
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -5445,7 +5445,7 @@ function drawFrozen() {
 const basicDmg = u => u.atk * (u.type === 'maxer' && u.boostT > 0 ? 1 + .12 * u.boostN : 1) * (u.type === 'batisko' ? 1 + .05 * (u.samples || 0) : 1) * (u.type === 'baltor' ? 1 + .1 * (u.kingN || 0) : 1) * (u.type === 'bolab' && u.level >= 2 ? 1.36 : u.type === 'gloop' && u.charged ? 1.2 : 1);   // Aly: el quinto puñetazo (nivel 2) pega un 20 % más (75 → 90)
 // carga del súper por número de básicos / impactos
 function charge(u, n = 1) {
-  if (!u.def.charge || !u.alive || u.glow || u.cwT > 0) return;   // Crowan: durante su súper no carga más súper
+  if (!u.def.charge || !u.alive || u.glow || u.cwT > 0 || u.pbSup > sim.t) return;   // Crowan: durante su súper no carga más súper
   const d = u.def, need = (u.level >= 3 && d.charge3) || (u.level >= 2 && (d.charge3 ? 0 : d.charge2)) || (u.level >= 2 && d.charge2) || d.charge;
   if (sim.proj.some(p => p.gold && !p.done && p.lv >= 3 && p.team === u.team && p.tiles.some(q => q.c === u.c && q.r === u.r))) n *= 2;   // casilla dorada de Kogi ★3: carga el doble
   u.energy = Math.min(100, u.energy + 100 / need * n);
@@ -8097,8 +8097,8 @@ function gabrielArrow(u, t, L, A) {   // Gabriel Infectado (z): lanza la jeringu
   });
 }
 /* PLUMBO (soldado de plomo francotirador, «Juguetes rotos»). Básico «En el punto de mira»: apunta medio segundo con un láser y dispara al rival MÁS LEJANO en línea recta (mitad de daño a los pegados).
-   Súper «Tiro de gracia»: mira sobre el rival con menos vida de todo el campo, ×2; si cae, dispara UNA vez más y ya está (★2 atraviesa; ★3 siempre dos disparos, caiga o no). Pasiva «Paciencia»: el BÁSICO hace +5 % de daño por segundo sin moverse, hasta +50 %; el súper no (28-12, usuario). */
-const PB_GRACIA = 2, PB_CERCA = .5, PB_PASO = .05, PB_MAX = 10, PB_APUNTA = .5, PB_MIRA = .9;
+   Súper «Tiro de gracia»: mira sobre el rival con menos vida de todo el campo, ×2; si cae, dispara UNA vez más y ya está (★2 atraviesa, a mitad de daño; ★3 siempre dos disparos, y si con ellos cae alguien, UNO más: 3 como mucho). Mientras dura el súper no se carga con nada (Serafo se lo rellenaba y repetía sin dar ni un básico). Pasiva «Paciencia»: el BÁSICO hace +5 % de daño por segundo sin moverse, hasta +50 %; el súper no (28-12, usuario). */
+const PB_GRACIA = 2, PB_CRUZ = .5, PB_CERCA = .5, PB_PASO = .05, PB_MAX = 10, PB_APUNTA = .5, PB_MIRA = .9;
 const pbVale = v => v.alive && !v.ingr && !(v.diveT > 0 || v.moltT > 0), pbPaz = u => u.type === 'plumbo' ? 1 + PB_PASO * Math.min(PB_MAX, Math.floor(u.paz || 0)) : 1;
 function plumboPaz(u, dt) {   // cuenta los segundos que lleva quieto
   if (G.state !== 'fight') return; const k = u.c + ',' + u.r;
@@ -8138,10 +8138,10 @@ function plumboShot(u, t) {
 }
 function plumboGrace(u, L, A) {
   const debil = () => enemiesOf(u).filter(pbVale).sort((a, b) => (a.summon ? 1 : 0) - (b.summon ? 1 : 0) || a.hp - b.hp || a.seq - b.seq)[0] || null;
-  let bajas = 0; const baja = () => { if (++bajas === 2) dia(u, 'plumbo'); };   // maestría de diamante: 2 con el mismo súper (3 ya es casi imposible: como mucho son 2 disparos)
-  let extra = L >= 3 ? 0 : 1;   // si cae el primero, UN disparo más y ya está (a ★3 ya son dos fijos): nunca más de 2 por súper
+  let bajas = 0; const baja = () => { if (++bajas === 2) dia(u, 'plumbo'); };   // maestría de diamante: 2 con el mismo súper
+  let extra = 1;   // si cae alguien, UN disparo más y ya está: como mucho 2 por súper (3 a ★3)
   const tiro = (quedan, apunta, anim) => {
-    let v = debil(); if (!u.alive || !v) return; u.hold = Math.max(u.hold || 0, apunta + .15); u.faceT = v; if (anim) u.rig.play('attack');
+    let v = debil(); if (!u.alive || !v) return; u.hold = Math.max(u.hold || 0, apunta + .15); u.pbSup = sim.t + apunta + .6; u.faceT = v; if (anim) u.rig.play('attack');
     const X = [v.gx, v.gy]; plumboLaser(u, () => v, apunta);
     fx3('fx_plumbo_mira', { dur: apunta + .18, tick(p, m) {
       X[0] += (v.gx - X[0]) * .35; X[1] += (v.gy - X[1]) * .35; const q = Math.min(1, p.t / apunta), fin = p.t > apunta ? (p.t - apunta) / .18 : 0;
@@ -8152,7 +8152,7 @@ function plumboGrace(u, L, A) {
       const s = cellOf(u), q = cellOf(v), fly = .04 + Math.hypot(q.c - s.c, q.r - s.r) * .016, dmg = A * PB_GRACIA; plumboBala(u, v, .42, fly); sfx.boom(); shake = Math.max(shake, 5);
       const medio = L >= 2 ? enemiesOf(u).filter(w => { if (w === v || !pbVale(w)) return false; const p = cellOf(w); return segDist(p.c, p.r, s.c, s.r, q.c, q.r) < .5; }) : [];
       schedule(fly, () => {
-        if (!u.alive) return; for (const w of medio) if (w.alive && plumboDa(u, w, dmg, 'big')) baja();
+        if (!u.alive) return; for (const w of medio) if (w.alive && plumboDa(u, w, dmg * PB_CRUZ, 'big')) baja();
         const cae = v.alive && plumboDa(u, v, dmg, 'big'), otro = cae && extra > 0; if (cae) baja(); if (otro) { extra--; if (debil()) floatText(u, '¡Otro!', 'sup'); }
         const n = quedan - 1 + (otro ? 1 : 0); if (n > 0 && debil()) { u.hold = Math.max(u.hold || 0, .3 + PB_APUNTA); schedule(.3, () => tiro(n, PB_APUNTA, true)); }
       });
@@ -9046,7 +9046,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; u.pbSup = 0; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
