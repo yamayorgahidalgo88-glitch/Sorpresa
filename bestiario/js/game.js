@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230v';
-import { DIA } from './diamante.js?v=20261230v';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230v';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230v';
-import * as NRM from './normas.js?v=20261230v';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230v';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230w';
+import { DIA } from './diamante.js?v=20261230w';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230w';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230w';
+import * as NRM from './normas.js?v=20261230w';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230w';
 
 /* =========================================================
    DATOS
@@ -1036,7 +1036,7 @@ const LLAVES = {
   musica: { name: 'Llave musical', col: 'Colección Musical', color: '#b04aff', frase: '¡Que no pare la música!', emo: ['nota', 'Emoji Nota musical'], marco: ['k-musica', 'Marco musical'], skins: ['kairo:productor', 'treason:jeque', 'eiv:musical', 'mauna:musical'] },   // llave: tools/blender/musica_fx.py; pública desde el 25-12
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', frase: '¡Al rescate!', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
   cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, frase: '¡Uga, uga!', emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
-  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi', 'syle:zombi', 'gabriel:zombi', 'cryo:superviviente'] },   // temporada futura, solo desarrollo: falta 1 de sus 4 skins (Cryo). tools/blender/zombi_fx.py y tools/zombi_img.js
+  zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi', 'syle:zombi', 'gabriel:zombi', 'cryo:superviviente'] },   // temporada futura, solo desarrollo hasta que empiece. tools/blender/zombi_fx.py y tools/zombi_img.js
 };
 for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
 // TEMPORADAS de 2 meses: su llave solo sale mientras dura; al acabar desaparece 6 meses y después vuelve a salir como las demás.
@@ -1044,7 +1044,7 @@ for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_
 const { on: TEMP_ON = false, ...TEMPORADAS } = window.__TEMP || {};   // interruptor y fechas: en index.html (allí cambia también el icono de la aplicación)
 const tempFase = (k, hoy = new Date()) => { const T = TEMPORADAS[k]; if (!T) return 'libre'; const [a, b] = T.map(x => new Date(x + 'T00:00:00')), v = new Date(b); v.setMonth(v.getMonth() + 6); return hoy < a ? 'antes' : hoy < b ? 'dentro' : hoy < v ? 'pausa' : 'libre'; };
 const tempVis = k => TEMP_ON && tempFase(k) !== 'antes';
-const SKIN_PRONTO = { 'cryo:superviviente': 'Cryo Superviviente' };   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
+const SKIN_PRONTO = {};   // en su colección pero sin modelo aún: salen como «Próximamente» y no pueden tocar. Al meter la skin en SKINS con ese id funciona sola
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
 const keyLive = k => { const h = LLAVES[k].hasta; return (!h || Date.now() < new Date(h + 'T23:59:59.999').getTime()) && (!TEMP_ON || tempFase(k) !== 'pausa'); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
 const keyPub = k => (TEMPORADAS[k] ? tempVis(k) : !LLAVES[k].dev) && LLAVES[k].skins.length > 3 && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // las de temporada esperan a la suya
@@ -1057,6 +1057,7 @@ const SKINS = {
   clomny: [{ id: 'zombi', name: 'Clomny Zombi', tex: 'glb:sk_clomny_zombi', zombi: true, fxc: '#7fd13b', pose: 'assets/skins/clomny_zombi_pose.webp', dulce: true }],
   syle: [{ id: 'zombi', name: 'Syle Infectado', tex: 'glb:sk_syle_zombi', zombi: true, fxc: '#7fd13b', pose: 'assets/skins/syle_zombi_pose.webp', dulce: true }],
   gabriel: [{ id: 'zombi', name: 'Gabriel Infectado', tex: 'glb:sk_gabriel_zombi', zombi: true, fxc: '#7fd13b', pose: 'assets/skins/gabriel_zombi_pose.webp', dulce: true }],
+  cryo: [{ id: 'superviviente', name: 'Cryo Superviviente', tex: 'glb:sk_cryo_superviviente', superv: true, fxc: '#ffb347', pose: 'assets/skins/cryo_superviviente_pose.webp', dulce: true }],   // no es zombi: superviviente (escopetas, estacas y alambre de espino)
   // modo cavernícola (solo desarrollo): cueva: true → proyectiles de piedra, hielo y carne (cavProp)
   tanko: [{ id: 'cueva', name: 'Mory Cavernícola', tex: 'glb:sk_mory_cueva', cueva: true, fxc: '#c9a184', pose: 'assets/skins/mory_cueva_pose.webp', dulce: true }],
   willson: [{ id: 'neolitico', name: 'Willson, mayordomo del Neolítico', tex: 'glb:sk_willson_neolitico', cueva: true, fxc: '#c9a184', pose: 'assets/skins/willson_neolitico_pose.webp', dulce: true }],
@@ -1145,7 +1146,7 @@ for (const k of ['trophies', 'wins', 'streak', 'bestStreak']) if (!(PROG[k] >= 0
 if (!PROG.plays || typeof PROG.plays !== 'object') PROG.plays = {};
 if (!Array.isArray(PROG.skins)) PROG.skins = [];
 if (!PROG.skinOn || typeof PROG.skinOn !== 'object') PROG.skinOn = {};
-const skinVis = k => !k.dulce || tempVis(k.zombi ? 'zombi' : k.cueva ? 'cueva' : 'dulce');   // a la venta / la IA puede llevarla
+const skinVis = k => !k.dulce || tempVis(k.zombi || k.superv ? 'zombi' : k.cueva ? 'cueva' : 'dulce');   // a la venta / la IA puede llevarla
 const skinTry = k => skinVis(k) || !!k.llave || isDevAcc();   // se puede ver y usar en la ficha
 const skinOf = (t, id) => (SKINS[t] || []).find(k => k.id === id) || null;
 for (const k in LLAVES) if (keyPub(k)) for (const id of LLAVES[k].skins) { const [t, v] = id.split(':'); SKINS[t].find(x => x.id === v).llave = k; }   // skins que se consiguen en el laboratorio
@@ -4370,7 +4371,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261230v').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261230w').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -7810,7 +7811,7 @@ function alambra(v, dur, h, s, giro = 1) {
   fx3('fx_sup_alambre', { dur, solid: true, tick(p, m, k) { if (!v.alive) p.kill = true; const g = Math.min(1, p.t / .14), e = 1 - Math.pow(1 - g, 3); m.position.copy(W3(v.gx, v.gy, h)); m.rotation.set(h > .1 ? .16 * giro : 0, giro * (p.t < .3 ? p.t * 7 : 2.1 + Math.sin(p.t * 22) * .05), 0); m.scale.setScalar(s * (2 - e)); m.material.opacity = k < .8 ? g : (1 - k) / .2; } });
 }
 function snowFreeze(v, L, sup = false) {
-  if (!v.alive || v.summon) return; v.slow = Math.max(v.slow || 0, 2); v.alam = sup ? time + 2.3 : 0; if (sup) alambra(v, L >= 3 ? .8 : 1.6, .06, .4);
+  if (!v.alive || v.summon) return; v.slow = Math.max(v.slow || 0, 2); v.alam = sup ? time + (L >= 3 ? 3 : 2.3) : 0; if (sup) alambra(v, L >= 3 ? .8 : 1.6, .06, .4);
   if (L >= 3) { v.stun = Math.max(v.stun || 0, .7); v.stunKind = 'ice'; v.move = null; floatText(v, sup ? '¡Atrapado!' : '¡Congelado!', 'sup'); if (sup) { alambra(v, .8, .36, .34, -1); alambra(v, .8, .66, .3); } else burstAt(v.gx, v.gy, .5, '#dff6ff', 16, { glow: true, spd: 1.8, up: 1.6 }); }
 }
 // shuriken 3D (yuki_shuriken.glb, hecho en Blender): vuela girando, inclinado hacia la cámara, con estela de escarcha
@@ -7869,7 +7870,7 @@ function yukiBlizzard(u, L, A) {
     }
   });
 }
-// Cryo Superviviente (la skin aún no tiene modelo; en cuanto entre en SKINS.cryo con superv: true sale sola): escopeta con fogonazo y cartuchos, y de súper una ráfaga de fuego que levanta estacas con alambre de espino. Solo dibujo: usa vrand y gasta el mismo azar que el normal
+// Cryo Superviviente (skin con superv: true): escopeta con fogonazo y cartuchos, y de súper una ráfaga de fuego que levanta estacas con alambre de espino. Solo dibujo: usa vrand y gasta el mismo azar que el normal
 function fogonazo(x, y, dx, dy, s) { fx3('fx_sup_fogonazo', { dur: .16, add: true, tick(p, m, k) { m.position.copy(W3(x + dx * .3, y + dy * .3, .6)); m.lookAt(W3(x + dx * 3, y + dy * 3, .6)); m.scale.setScalar(s * (.7 + .5 * Math.min(1, k * 3))); m.material.opacity = 1 - k * k; } }); }
 function cartucho(x, y, dx, dy) { const l = vrand(1.1, 1.7); fxDrop('fx_sup_cartucho', W3(x, y, .65), new THREE.Vector3(-dy * l - dx * .4, vrand(2.2, 3), dx * l - dy * .4), .2, null, 0); }
 function cryoBullet(u, t, chg = true) {
@@ -7879,7 +7880,7 @@ function cryoBullet(u, t, chg = true) {
     p.t += dt; const k = Math.min(1, p.t / dur), x = x0 + (t.gx - x0) * k, y = y0 + (t.gy - y0) * k; mesh.position.copy(W3(x, y, hb)); mesh.lookAt(W3(t.gx, t.gy, hb));
     if (RND() < .9) burstAt(x, y, hb, z ? '#ffb347' : '#bdf1ff', 1, { glow: true, spd: .1, up: .05, life: z ? .16 : .25, size: .05, g: 0 });
     if (k >= 1) { p.done = true; dropMesh(p);
-      if (!t.alive) return; damage(t, basicDmg(u), u); t.slow = Math.max(t.slow || 0, 1); t.alam = z ? time + 1.2 : 0; if (chg) charge(u);
+      if (!t.alive) return; damage(t, basicDmg(u), u); t.slow = Math.max(t.slow || 0, 1); t.alam = z ? Math.max(t.alam || 0, time + 1.2) : 0; if (chg) charge(u);
       if (z) { burstAt(t.gx, t.gy, .55, '#ffcf5a', 7, { glow: true, spd: 2.4, up: 1.2, size: .05, life: .3 }); burstAt(t.gx, t.gy, .5, '#6b5a50', 3, { spd: .6, up: .8, g: -1, size: .1 }); } else burstAt(t.gx, t.gy, .55, '#d8f6ff', 7, { glow: true, spd: 1.5, up: 1.1 }); sfx.hit(); }
   } };
   sim.proj.push(p); p.upd(p, 0);
