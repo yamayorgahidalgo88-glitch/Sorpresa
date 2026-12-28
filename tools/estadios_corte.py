@@ -7,13 +7,13 @@ import os, sys, numpy as np, cv2
 from PIL import Image
 A = 'bestiario/assets/'
 M = {
- 'cementerio': 'e98,3,42,40 e942,33,38,40', 'cielo': 'b72,-36,222,72 b812,-62,1015,46', 'circo': 'b20,-34,146,30', 'cuevas': 'e145,3,30,38 e52,3,40,38 e860,-10,27,27 e928,-10,34,32',
+ 'cementerio': 'e98,3,42,40 e942,33,38,40', 'circo': 'b20,-34,146,30', 'cuevas': 'e145,3,30,38 e52,3,40,38 e860,-10,27,27 e928,-10,34,32',
  'desierto': 'e224,-8,24,32 e120,-8,26,38 b818,-100,960,20 b806,-14,818,20', 'dulce': 'b30,-8,206,56 b145,-40,206,0 b846,-40,1050,78', 'ecos': 'b105,-48,166,48', 'espacio': 'e942,14,58,46',
  'heroes': 'b40,-100,186,26 b850,-108,1050,122', 'loto': 'e98,-14,58,34 e922,8,56,42', 'musica': 'b40,-40,208,96 b838,-108,1050,34 x836,34,1050,130 x836,-262,1050,-112', 'olimpo': 'b0,-130,238,54 b826,-130,1050,48',
  'piedra': 'e128,8,48,54', 'fogon': 'b896,-38,968,64',
  'zombi': 'b0,-22,176,58', 'nieve': 'b84,-126,194,46',
  'board': 'b74,-14,204,84 x40,-160,216,-14 x20,95,212,400 b756,-66,930,108 x712,-215,870,-140 x712,150,962,262', 'board2': 'b0,-46,212,56 x0,-225,245,-120 x0,150,245,400 b760,-52,935,50 x712,-225,962,-128 x712,120,962,225', 'board3': '', 'board4': 'e40,-3,34,30 e184,-3,34,30'}
-ESPEJO = {'board': 'I', 'desierto': 'D', 'nieve': 'I', 'musica': 'I-66', 'cielo': 'D', 'dulce': 'I'}
+ESPEJO = {'board': 'I', 'desierto': 'D', 'nieve': 'I', 'musica': 'I-66', 'dulce': 'I'}
 FIC = {'board': 'tablero', 'board2': 'tablero2m', 'board3': 'tablero3m', 'board4': 'tablero4m'}
 def hazlo(n):
     tab = n in FIC; f = A + (FIC[n] + '.webp' if tab else f'estadios/{n}_m.webp'); f = f if os.path.exists(f) else A + f'estadios/{n}.webp'

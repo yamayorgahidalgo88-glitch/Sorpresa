@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230x';
-import { DIA } from './diamante.js?v=20261230x';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230x';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230x';
-import * as NRM from './normas.js?v=20261230x';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230x';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261230y';
+import { DIA } from './diamante.js?v=20261230y';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261230y';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261230y';
+import * as NRM from './normas.js?v=20261230y';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261230y';
 
 /* =========================================================
    DATOS
@@ -4371,7 +4371,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261230x').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261230y').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -9310,7 +9310,7 @@ let botEst = null;
 const azarDe = L => L[Math.floor(Math.random() * L.length)], preparaBot = () => { botEst = azarDe([...Object.keys(TABLEROS), ...Object.keys(ESTADIOS)].filter(k => k !== botEst && k !== PROG.est)); if (!IMG[botEst] && ESTADIOS[botEst]) cargaEstadio(botEst); cargaCorte(botEst); };
 const estBot = () => { const yo = miEst(), L = Object.keys({ ...TABLEROS, ...ESTADIOS }).filter(k => k !== yo && IMG[k]), k = botEst && botEst !== yo && IMG[botEst] ? botEst : azarDe(L) || yo; setTimeout(preparaBot, 8000); return mixEst(k, yo); };
 setTimeout(preparaBot, 7000);
-const CORTES = 'est_piedra est_fogon est_cementerio est_cielo est_circo est_cuevas est_desierto est_dulce est_ecos est_espacio est_heroes est_loto est_musica est_olimpo est_zombi est_nieve board board2 board3 board4'.split(' ');   // tienen parche (tools/estadios_corte.py): tapa los objetos de los lados que la línea del centro cortaría
+const CORTES = 'est_piedra est_fogon est_cementerio est_circo est_cuevas est_desierto est_dulce est_ecos est_espacio est_heroes est_loto est_musica est_olimpo est_zombi est_nieve board board2 board3 board4'.split(' ');   // tienen parche (tools/estadios_corte.py): tapa los objetos de los lados que la línea del centro cortaría
 const cargaCorte = k => !CORTES.includes(k) || IMG['corte:' + k] ? Promise.resolve() : load(`assets/estadios/corte/${k}.webp`).then(i => { IMG['corte:' + k] = i; }).catch(() => { });
 let MIXC = null;   // lienzo ya mezclado: se rehace al cambiar de tamaño o de estadio
 function ponArena(k) {
@@ -9319,52 +9319,62 @@ function ponArena(k) {
   for (const e of P) if (!IMG[e]) cargaEstadio(e).then(() => { if (IMG.arenaKey === k && IMG[e]) ya(); });   // aún no había cargado: se pone en cuanto llegue
 }
 const arenaMus = k => estPartes(k)[1];   // cada uno oye la música de su estadio
+// ENCAJE de las dos mitades: dónde está en cada dibujo la línea del centro [borde izq. de las casillas, borde dcho., altura], en medidas del tablero (tools/estadios_cuadricula.py). Todas se llevan a CASA: así las casillas de arriba y las de abajo casan
+const CASA = [255.5, 715.3, 495.1], CUAD = { board: [256.9, 712.9, 490.2], board2: [258, 712.3, 492.7], board3: [257.1, 712.6, 496.4], board4: [258.4, 711.9, 498.7], est_casino: [257.2, 717.4, 496.5], est_cementerio: [251.2, 714.8, 494.7], est_cielo: [257.9, 712.1, 496.9], est_circo: [255.8, 715.3, 494.2], est_cueva: [255.5, 714.7, 492.4], est_cuevas: [254, 714.3, 496.8], est_desierto: [255.6, 712.9, 496.5], est_dulce: [254.7, 714.9, 492.8], est_ecos: [255.2, 714.7, 494.4], est_espacio: [249.8, 714.3, 494.7], est_fogon: [258.6, 713.2, 493.5], est_heroes: [255.8, 714.4, 492.5], est_historia: [253.5, 716.8, 491.5], est_infierno: [257.2, 713, 496.6], est_juguetes: [255.4, 715.7, 493.8], est_lava: [251.1, 716.4, 492.2], est_loto: [249.4, 705.7, 494.7], est_minuto: [257, 708.1, 496.3], est_musica: [254.2, 718.5, 492.5], est_navidad: [255.7, 716, 493.9], est_nieve: [258.6, 711.3, 496.2], est_olimpo: [257, 719.1, 493], est_piedra: [256.6, 713.5, 493.3], est_robots: [256.2, 714.3, 493.5], est_taller: [251.3, 722.5, 492.2], est_zombi: [254, 716.3, 491.7] };
 function pintaMitad(c, k) {   // un estadio entero (fondo incluido) en un lienzo del tamaño de la pantalla
   const E = ESTADIOS[k], movil = innerWidth / innerHeight <= .75, F = E ? (E.mov && movil ? E.mov : E.bg) : movil ? ['#0b2350', '#393766'] : NOCHE, g = c.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, F[0]); g.addColorStop(1, F[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hs);
   let I = (movil && IMG[k + 'm']) || IMG[k]; if (!I) return; c.imageSmoothingQuality = 'high';
   const P = IMG['corte:' + k]; if (P) { const v = document.createElement('canvas'); v.width = I.width; v.height = I.height; const d = v.getContext('2d'), e = I.width / P.width; d.drawImage(I, 0, 0); d.globalCompositeOperation = 'source-atop'; d.drawImage(P, 0, I.height * (E ? 831 / 1575 : 495 / 1024) - P.height * e / 2, I.width, P.height * e); I = v; }
+  const U = CUAD[k] || CASA, z = (CASA[1] - CASA[0]) / (U[1] - U[0]), pon = (im, x, y, w, h) => {
+    const X = OX + (CASA[0] + (x - U[0]) * z) * S, Y = OY + (CASA[2] + (y - U[2]) * z) * S, A = w * z * S, B = h * z * S; c.drawImage(im, X, Y, A, B); if (!movil) return;
+    const esp = (sx, sy, tx, ty) => { c.save(); c.translate(tx, ty); c.scale(sx, sy); c.drawImage(im, X, Y, A, B); c.restore(); };   // móviles bajitos: si el dibujo no llega al borde, sigue en espejo
+    if (X > 0) esp(-1, 1, 2 * X + .5, 0); if (X + A < W) esp(-1, 1, 2 * (X + A) - .5, 0); if (Y > 0) { esp(1, -1, 0, 2 * Y + .5); if (X > 0) esp(-1, -1, 2 * X + .5, 2 * Y + .5); if (X + A < W) esp(-1, -1, 2 * (X + A) - .5, 2 * Y + .5); }
+  };
   if (k === 'board' && !movil) {   // el bosque no trae bordes: se difuminan como los de los demás
     const v = document.createElement('canvas'); v.width = BOARD.w; v.height = BOARD.h; const d = v.getContext('2d'); d.drawImage(I, 0, 0, BOARD.w, BOARD.h); d.globalCompositeOperation = 'destination-in';
     for (const [x, y] of [[BOARD.w, 0], [0, BOARD.h]]) { const f = d.createLinearGradient(0, 0, x, y); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(.09, '#000'); f.addColorStop(.91, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); d.fillStyle = f; d.fillRect(0, 0, BOARD.w, BOARD.h); }
-    return void c.drawImage(v, OX, OY, BOARD.w * S, BOARD.h * S);
+    return void pon(v, 0, 0, BOARD.w, BOARD.h);
   }
-  if (E) { const [x, y, w, h] = EST_BOX; c.drawImage(I, OX + x * S, OY + y * S, w * S, h * S); } else c.drawImage(I, OX, OY, BOARD.w * S, BOARD.h * S);
+  if (E) pon(I, ...EST_BOX); else pon(I, 0, 0, BOARD.w, BOARD.h);
 }
-/* LA UNIÓN de los dos estadios (solo dibujo): un cordón de soldadura fino al rojo vivo, como si acabaran de fundir los dos campos, por fuera del tablero. Va pintado UNA vez en el fondo (mezclaArena): en cada fotograma solo cuestan unas chispas.
-   Hubo una animación en la que los campos chocaban al entrar: quitada, los móviles no podían con ella (28-12). Antes era un canal de lava con rocas: el usuario lo quiso fino y de metal (27-12) */
-function ladosFuego() { const p = gridToScreen(0, 4)[0], q = gridToScreen(COLS, 4)[0], izq = Math.min(p, q), der = Math.max(p, q), L = W > Hs ? (der - izq) * .4 : W; return [[Math.max(-10, izq - L), izq - 2 * S], [der + 2 * S, Math.min(W + 10, der + L)]]; }   // en pantallas anchas solo llega hasta donde hay dibujo
-function pintaFundido(c) {
-  const y = gridToScreen(0, 4)[1], u = S, az = i => { const v = Math.sin(i * 127.1 + 9.7) * 43758.5453; return v - Math.floor(v); };
-  ladosFuego().forEach(([a, b], k) => {
-    if (b - a < 4) return; const banda = (h, col) => { const g = c.createLinearGradient(0, y - h, 0, y + h); g.addColorStop(0, col(0)); g.addColorStop(.5, col(1)); g.addColorStop(1, col(0)); c.fillStyle = g; c.fillRect(a, y - h, b - a, h * 2); };
-    c.save(); c.beginPath(); c.rect(a, y - 40 * u, b - a, 80 * u); c.clip();
-    banda(9 * u, q => `rgba(30,8,6,${q * .75})`);   // el suelo tostado a los lados
-    c.globalCompositeOperation = 'lighter'; banda(24 * u, q => `rgba(255,80,10,${q * .42})`); c.globalCompositeOperation = 'source-over';
-    const ond = x => y + (Math.sin(x / (23 * u) + k) * .8 + Math.sin(x / (9 * u)) * .4) * u, paso = 3.4 * u, calor = x => .62 + .38 * Math.sin(x / (61 * u) + k * 2) * Math.sin(x / (37 * u) + 1);
-    const linea = (w, col) => { c.lineWidth = w * u; c.strokeStyle = col; c.beginPath(); for (let x = a; x <= b + paso; x += paso) c[x === a ? 'moveTo' : 'lineTo'](x, ond(x)); c.stroke(); };
-    linea(9, '#4a0f08'); linea(7, '#c8300a'); linea(5, '#ff6a12');
-    for (let x = a, i = 0; x < b + paso; x += paso, i++) {   // las «escamas» del cordón, unas más calientes que otras
-      const q = Math.max(.15, Math.min(1, calor(x) + (az(i + k * 99) - .5) * .3)), r = (2.7 + az(i) * .7) * u, yy = ond(x); c.beginPath(); c.ellipse(x, yy, r * .8, r, 0, 0, 6.283); c.fillStyle = `rgb(255,${Math.round(95 + 140 * q)},${Math.round(20 + 150 * q * q)})`; c.fill();
-      c.lineWidth = .7 * u; c.strokeStyle = 'rgba(190,40,4,.6)'; c.beginPath(); c.arc(x - r * .2, yy, r, -1.15, 1.15); c.stroke();
-    }
-    linea(1.3, 'rgba(255,250,225,.85)'); c.restore();
+/* LA UNIÓN de los dos estadios (solo dibujo): una GRIETA, como si los dos campos hubieran chocado y se hubieran quedado encajados. Por los lados el corte va en zigzag (cada mitad con su borde roto), con ramitas y alguna esquirla; entre las casillas casi no se nota.
+   Se pinta UNA vez en el fondo (mezclaArena): no cuesta nada en cada fotograma. Antes: canal de lava, fuego y cordón de soldadura naranja (al usuario le quedaba «cutre», 28-12) */
+function grieta(sem) {   // puntos [x, y, medio grosor, 1 = fuera de las casillas] de izquierda a derecha
+  const p = gridToScreen(0, 4), q = gridToScreen(COLS, 4), izq = Math.min(p[0], q[0]), der = Math.max(p[0], q[0]), y = (p[1] + q[1]) / 2, u = S, L = W > Hs ? (der - izq) * .32 : W, a = Math.max(-12, izq - L), b = Math.min(W + 12, der + L);   // en pantallas anchas solo llega hasta donde hay dibujo
+  let n = sem; const az = () => { n = (n * 16807 + 11) % 2147483647; return n / 2147483647; }, P = []; let s = az() < .5 ? 1 : -1;
+  const lado = (x0, x1) => { for (let x = x0; x < x1 - 9 * u; x += (7 + az() * 13) * u) { P.push([x, y + s * (1.5 + az() * 7) * u, (.8 + az() * 1.7) * u, 1]); if (az() < .8) s = -s; } };
+  lado(a, izq); P.push([izq, y, .9 * u, 0]); for (let x = izq + 18 * u; x < der - 12 * u; x += (16 + az() * 26) * u) P.push([x, y + (az() - .5) * 2.2 * u, (.45 + az() * .6) * u, 0]); P.push([der, y, .9 * u, 0]); lado(der + (7 + az() * 8) * u, b + 9 * u);
+  if (W > Hs) { P[0][2] = P[P.length - 1][2] = 0; } return { P, az, u, y, izq, der };
+}
+function pintaGrieta(c, G) {
+  const { P, az, u, izq, der } = G, tinta = 'rgba(22,13,28,', traza = (pts, w, col) => { c.lineWidth = w * u; c.strokeStyle = col; c.beginPath(); pts.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0], q[1])); c.stroke(); };
+  const cu = (pts, col) => { c.fillStyle = col; c.beginPath(); pts.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0], q[1] - q[2])); for (let i = pts.length; i--;) c.lineTo(pts[i][0], pts[i][1] + pts[i][2] * .8); c.closePath(); c.fill(); };
+  const luz = (pts, al) => { c.strokeStyle = `rgba(255,250,240,${al})`; c.lineWidth = .9 * u; c.beginPath(); pts.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0], q[1] + q[2] * .8 + .6 * u)); c.stroke(); };
+  c.save(); c.lineJoin = c.lineCap = 'round';
+  const I = P.filter(q => q[0] <= izq), D = P.filter(q => q[0] >= der);
+  for (const X of [I, D]) if (X.length > 1) { traza(X, 15, tinta + '.07)'); traza(X, 9, tinta + '.10)'); traza(X, 5, tinta + '.16)'); }   // el suelo hundido alrededor
+  const rama = (x, y, dir, n, w, al, paso) => { const R = [[x, y, w * u]]; let an = (.35 + az() * .8) * (az() < .5 ? 1 : -1); for (let i = 1; i <= n; i++) { an += (az() - .5) * 1.3; const l = (paso + az() * paso) * u; x += Math.sin(an) * l; y += dir * Math.abs(Math.cos(an)) * l * .72; R.push([x, y, w * u * (1 - i / n)]); } cu(R, tinta + al + ')'); luz(R, al * .3); return R; };
+  P.forEach((q, i) => {   // ramitas: más y más largas por fuera, muy finas en las casillas
+    if (!i || i === P.length - 1) return; const f = q[3], v = az(); if (v > (f ? .62 : .34)) return; const dir = q[1] < G.y ? -1 : 1, R = rama(q[0], q[1], f ? dir : az() < .5 ? -1 : 1, f ? 3 + (az() * 2 | 0) : 2, f ? 1.5 : .7, f ? .8 : .42, f ? 6 : 4);
+    if (f && az() < .5) rama(R[1][0], R[1][1], dir, 2, .8, .7, 4);
   });
-}
-function drawChispas() {
-  if (SET.low) return; const y = gridToScreen(0, 4)[1], t = performance.now() / 1000, u = S;
-  ladosFuego().forEach(([a, b], k) => { if (b - a < 4) return; for (let i = 0; i < 5; i++) { const f = (t * (.3 + i * .05) + i * .37) % 1, x = a + (b - a) * ((i * .618 + k * .13) % 1) + Math.sin(t * 2.4 + i) * 5 * u; ctx.globalAlpha = 1 - f; ctx.fillStyle = i % 2 ? '#ffe9a0' : '#ff9a3a'; ctx.beginPath(); ctx.arc(x, y - 3 * u - f * 34 * u, (1.9 - f * 1.1) * u, 0, 6.283); ctx.fill(); } });
-  ctx.globalAlpha = 1;
+  cu(P.filter(q => q[0] >= izq && q[0] <= der), tinta + '.62)'); for (const X of [I, D]) if (X.length > 1) { cu(X, tinta + '.84)'); luz(X, .34); }
+  for (const X of [I, D]) for (const q of X) if (az() < .3 && q[0] > 4 && q[0] < W - 4) {   // esquirlas del color del suelo donde caen
+    const x = q[0] + (az() - .5) * 10 * u, y = q[1] + (az() < .5 ? -1 : 1) * (5 + az() * 6) * u, r = (1.6 + az() * 1.7) * u, g = c.getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data, H = d => { c.beginPath(); for (let k = 0; k < 5; k++) { const a = k * 1.257 + q[0]; c[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r * (.8 + (k % 2) * .35), y + d + Math.sin(a) * r * .7); } c.closePath(); c.fill(); };
+    if (!g[3]) continue; c.fillStyle = tinta + '.45)'; H(1.3 * u); c.fillStyle = `rgb(${g[0] * .72 | 0},${g[1] * .72 | 0},${g[2] * .74 | 0})`; H(.6 * u); c.fillStyle = `rgb(${[0, 1, 2].map(k => Math.min(255, g[k] * 1.08 + 14) | 0)})`; H(-.3 * u);
+  }
+  c.restore();
 }
 // ENTRADA de la partida: sale «¡A COLOCAR!» y ahí empieza a correr el tiempo
 function letrero() { const e = $('#colocar'), t = e.firstElementChild; t.dataset.t = t.textContent; e.classList.remove('va'); void e.offsetWidth; e.classList.add('va'); }
 function mezclaArena() {
   const [riv, yo] = estPartes(IMG.arenaKey), hoja = () => { const v = document.createElement('canvas'); v.width = canvas.width; v.height = canvas.height; const c = v.getContext('2d'); c.scale(dpr, dpr); return [v, c]; };
   const [A, a] = hoja(), [B, b] = hoja(), [M, m] = hoja(); pintaMitad(a, riv); pintaMitad(b, yo); m.drawImage(B, 0, 0, W, Hs);
-  const y = gridToScreen(0, 4)[1], q = 3 * S, g = m.createLinearGradient(0, y - q, 0, y + q); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); m.globalCompositeOperation = 'destination-in'; m.fillStyle = g; m.fillRect(0, 0, W, Hs);
-  a.drawImage(M, 0, 0, W, Hs);   // el corte va justo por la línea del centro; por fuera del tablero lo tapa la unión fundida (pintaFundido)
+  const GR = grieta(7 + [...riv + yo].reduce((a, x) => (a * 31 + x.charCodeAt(0)) % 99991, 0)), Q = GR.P; m.globalCompositeOperation = 'destination-in'; m.beginPath(); m.moveTo(-20, Hs + 20); m.lineTo(-20, Q[0][1]); for (const q of Q) m.lineTo(q[0], q[1]); m.lineTo(W + 20, Q[Q.length - 1][1]); m.lineTo(W + 20, Hs + 20); m.closePath(); m.fill();
+  a.drawImage(M, 0, 0, W, Hs);   // el corte sigue la grieta; dentro del tablero va justo por la línea del centro
   const [O, o] = hoja(); pintaMitad(o, riv); const trozo = (r0, r1, im) => { a.save(); a.beginPath(); [[0, r0], [COLS, r0], [COLS, r1], [0, r1]].forEach(([x, z], i) => a[i ? 'lineTo' : 'moveTo'](...gridToScreen(x, z))); a.closePath(); a.clip(); a.drawImage(im, 0, 0, W, Hs); a.restore(); };
   if (!MIRROR) { trozo(4, ROWS, O); trozo(0, 4, B); } else { trozo(0, 4, O); trozo(4, ROWS, B); }
-  pintaFundido(a); return A;
+  pintaGrieta(a, GR); return A;
 }
 const estadioDe = n => n && Object.keys(ESTADIOS).find(k => ESTADIOS[k].trio === n);
 const cargaEstadio = k => IMG[k] ? Promise.resolve() : load(`assets/estadios/${k.slice(4)}${ESTADIOS[k].bg === NOCHE && innerWidth / innerHeight <= .75 ? '_m' : ''}.webp`)   /* _m = móvil: sin borde transparente (tools/estadios_movil.py) */.then(i => { IMG[k] = i; }).catch(() => { });
@@ -9377,7 +9387,7 @@ function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISIT
   ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
 }
 function drawBoard() {
-  if (String(IMG.arenaKey).startsWith('mix:')) { if (!MIXC) MIXC = mezclaArena(); ctx.drawImage(MIXC, 0, 0, W, Hs); drawChispas(); if (estPartes(IMG.arenaKey)[0] === 'est_minuto') drawMarcador(); return drawBoard2(); }
+  if (String(IMG.arenaKey).startsWith('mix:')) { if (!MIXC) MIXC = mezclaArena(); ctx.drawImage(MIXC, 0, 0, W, Hs); if (estPartes(IMG.arenaKey)[0] === 'est_minuto') drawMarcador(); return drawBoard2(); }
   const EST = ESTADIOS[IMG.arenaKey], FB = EST && (EST.mov && innerWidth / innerHeight <= .75 ? EST.mov : EST.bg);
   if (BG) ctx.drawImage(BG, 0, 0, W, Hs);
   else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, EST ? FB[0] : '#0b2350'); g.addColorStop(1, EST ? FB[1] : '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
