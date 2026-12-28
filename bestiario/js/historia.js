@@ -80,13 +80,16 @@
     esq: { name: () => T('Esqueleto', 'Skeleton'), c: '#8a7f6a', img: () => IMG('esq') },
     voz: { name: '', c: '#555', narr: 1 },
   };
-  for (const h of window.__historias || []) for (const [k, d] of Object.entries(h.spk || {})) SPK[k] = { name: d.t ? () => T(...d.t) : d.name, c: d.c, sil: d.sil, img: d.pj ? () => P().src(d.pj, 'pose') : () => IMG(d.im) };
+  for (const h of window.__historias || []) for (const [k, d] of Object.entries(h.spk || {})) SPK[k] = { pj: d.pj, name: d.t ? () => T(...d.t) : d.name, c: d.c, sil: d.sil, img: d.pj && !d.im ? () => P().src(d.pj, 'pose') : () => IMG(d.im) };
   const spk = k => SPK[k] || { name: k, c: '#555' };
   const nmOf = s => (typeof s.name === 'function' ? s.name() : s.name);
 
   // hacia dónde mira cada dibujo: 1 = a la derecha, -1 = a la izquierda (los que no están miran de frente). Al hablar se miran: si hace falta se da la vuelta al dibujo
   const MIRA = { mory: 1, rix: 1, moryp: -1, cuida: -1, segur: -1, ganzua: -1, furtivo: -1, vecina: -1, nimbo: 1, nimbin: 1, dragona: 1, micho: -1, gato: -1, barwinin: 1, abuela: -1, profeC: -1, madre: -1, dardosG: 1, nino: -1, hombre: -1, mujer: -1, profe: -1, guia: -1, abuson: -1, feiron: 1, critica: -1, gorron: -1, agente: -1, cobrador: -1, paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, mjefe: -1, enroque: -1, clienta: -1, cliente: -1, amigo: -1, crupier: -1, ladron: -1, donRuleta: -1, ciervo: -1, filib: -1, pirata: -1, osko: 1 };
   const NOVOLTEAR = { paira: 1 };   // lleva letras en la chaqueta
+  // a qué altura del suelo tiene los ojos cada dibujo (parte de su alto): en los diálogos todos los tienen a la misma, sin contar espadas, sombreros ni cuernos. Quien no está (los pequeños y los vecinos) sale como venga
+  const OJOS = { artur: .58, ayew: .7, baltor: .67, barny: .57, barwinn: .6, batisko: .65, bushi: .57, carl: .72, caros: .55, clomny: .64, cromwan: .58, cryo: .72, denton: .72, dirk: .7, dollix: .66, duno: .72, egis: .71, eiv: .59, feiron: .6, fix: .59, gabriel: .71, glacius: .72, gloop: .72, glop: .58, istian: .66, jaspe: .65, jess: .63, joki: .65, kairo: .64, kogi: .72, mauna: .69, maxer: .71, nelu: .61, ogul: .58, orion: .72, osko: .71, paira: .6, peipo: .61, pomona: .72, rogue: .69, serafo: .69, sevora: .61, sise: .72, syle: .67, tanko: .72, treason: .62, willson: .69, yuki: .65 };
+  const talla = (im, e, col) => { if (e) { im.style.maxWidth = '126%'; im.style.maxHeight = 'none'; im.style.height = Math.min(innerHeight * .264, col.clientWidth * .475) / e + 'px'; } };
   function lados(lines, order) {   // reparte izquierda (0) y derecha (1): los que se contestan, enfrente; y con los menos dibujos girados posible
     const N = order.length, par = []; let prev = null; for (const l of lines) { if (l[0] === '#') { prev = null; continue; } if (spk(l[0]).narr) continue; if (prev && prev !== l[0]) par.push([order.indexOf(prev), order.indexOf(l[0])]); prev = l[0]; }
     let best = 0, bc = 1e9; for (let m = 0; m < 1 << N; m++) { let c = 0; for (const [a, b] of par) if ((m >> a & 1) === (m >> b & 1)) c += 10; order.forEach((k, i) => { const q = MIRA[k] || 0; if (q && q !== (m >> i & 1 ? -1 : 1)) c += NOVOLTEAR[k] ? 6 : 1; else if (!q && (m >> i & 1) !== i % 2) c += .1; }); if (c < bc) { bc = c; best = m; } }
@@ -124,7 +127,7 @@
         const s = spk(k), sd = lado.get(k), side = sd ? 'r' : 'l', gira = MIRA[k] && MIRA[k] !== (sd ? -1 : 1);
         const d = document.createElement('div'); d.className = 'stwho ' + side;
         d.innerHTML = s.emo ? `<div class="emo">${s.emo}</div>` : `<img src="${s.img()}" alt="" ${gira ? 'data-gira="1" ' : ''}${s.sil ? 'style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))"' : ''}>`;
-        const im = d.querySelector('img'); if (im && gira) im.style.transform = 'scaleX(-1)'; if (im) im.complete && im.naturalWidth ? pisa(im) : im.onload = () => pisa(im);
+        const im = d.querySelector('img'); if (im) talla(im, OJOS[s.pj || k], col); if (im && gira) im.style.transform = 'scaleX(-1)'; if (im) im.complete && im.naturalWidth ? pisa(im) : im.onload = () => pisa(im);
         col.insertBefore(d, box); who.set(k, d); return d;
       };
       let i = -1, typing = null, full = '', finished = true;

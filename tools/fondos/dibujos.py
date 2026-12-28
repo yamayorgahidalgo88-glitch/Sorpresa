@@ -6,9 +6,14 @@ D='bestiario/assets/'; C=sys.argv[1]; N=sys.argv[2:]
 # nombre: (salida, recorte por abajo, ancho máximo respecto al alto)
 F={'fogon1':('dfogon',0,1),'fogon2':('dpeipo',0,1),'nieve':('dnieve',.05,1),'fogonfuera':('dfuera',.05,1),'castillo_g':('dcastillo',.05,1),'almacen_g':('dalmacen',0,.8),'ciudad':('dciudad',0,.8),
  'amatista':('damatista',.13,1),'playa':('dplaya',.14,1),'puertainf':('dpuertainf',.1,1),'ciudadcart':('dciudadcart',.1,1),'campamento':('dcampamento',.1,1),'ciudadcel':('dciudadcel',.21,1),
- 'rio2':('drio',0,1),'bosque':('dbosque',0,1),'entrada':('dentrada',0,1),'casino':('dcasino',0,1),'aldea':('daldea',0,1),'guarida':('dguarida',0,1),'puertacart2':('dpuertacart',0,1),'puertacel':('dpuertacel',0,1)}
+ 'rio2':('drio',0,1),'bosque':('dbosque',0,1),'entrada':('dentrada',0,1),'casino':('dcasino',0,1),'aldea':('daldea',0,1),'guarida':('dguarida',0,1),'puertacart2':('dpuertacart',0,1),'puertacel':('dpuertacel',0,1),
+ # láminas 1-10 (28-12, tarde)
+ 'bar':('dbar',.17,1),'torneo':('dtorneo',.2,1),'fusion':('dfusion',.17,1),'despacho':('ddespacho',.17,1),'casa':('dcasa',.17,1),'callejon':('dcallejon',.17,1),'carpa':('dcarpa',.17,1),'circofuera':('dcircofuera',.17,1),'fabuloso':('dfabuloso',.17,1),
+ 'aula':('daula',.17,1),'patio':('dpatio',.2,1),'zoo':('dzoo',.17,1),'cueva':('dcueva',0,1),'derrumbe':('dderrumbe',0,1),'salida':('dsalida',0,1),'templocel':('dtemplo',.17,1),'bosquecel':('dbosquecel',0,1),'nidodr':('dnido',0,1),
+ 'tronosueno':('dtronosueno',.17,1),'castillo':('dsalon',.17,1),'barco':('dbarco',.17,1),'cementerio':('dcementerio',.17,1),'circulo':('dcirculo',.12,1),'galopa':('dprado',.17,1),'local':('dlocal',.12,1),'murallas':('dmurallas',.17,1),
+ 'pinguinera':('dpinguinera',.17,1),'clan':('dclan',.17,1),'cumbre':('dcumbre',.17,1),'refugio':('drefugio',.12,1)}
 # variantes con otra luz: nombre -> (salida, tipo)
-V={'bosque':('dbosquen','noche'),'playa':('dplayan','noche'),'ciudadcel':('dciudadceln','noche'),'puertacel':('dpuertaroja','roja')}
+V={'bosque':('dbosquen','noche'),'playa':('dplayan','noche'),'ciudadcel':('dciudadceln','noche'),'puertacel':('dpuertaroja','roja'),'barco':('dbarcon','noche')}
 def luz(i,t):
     a=np.asarray(i).astype(float)/255; g=(a*[.3,.59,.11]).sum(2,keepdims=True)
     if t=='noche': b=(a*.55+g*.45)**1.25*np.array([.36,.44,.86])+np.array([.015,.02,.075])

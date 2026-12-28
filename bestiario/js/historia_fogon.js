@@ -11,7 +11,7 @@
     },
     levels: [
       { ic: '🍔', t: ['Un sueño con ocho patas', 'An eight-legged dream'], s: ['Minijuego: la primera comanda', 'Minigame: the first order'],
-        pre: [['#', 'local'], ['voz', 'Todos los días, a la misma hora, un pulpo metido en una olla se colaba en el mismo local vacío. Solo para soñar un rato.', 'Every day, at the same time, an octopus in a pot sneaked into the same empty premises. Just to dream for a while.'],
+        pre: [['#', 'dlocal'], ['voz', 'Todos los días, a la misma hora, un pulpo metido en una olla se colaba en el mismo local vacío. Solo para soñar un rato.', 'Every day, at the same time, an octopus in a pot sneaked into the same empty premises. Just to dream for a while.'],
           ['feiron', 'Aquí pondría las mesas. Y ahí, la barra. Y en la puerta, un cartel enorme: «El Fogón».', 'I\'d put the tables here. And the bar there. And over the door, a huge sign: "The Hearth".'],
           ['syle', 'Y según mis cuentas, perderías dinero durante ocho meses.', 'And according to my maths, you\'d lose money for eight months.'],
           ['feiron', '¿Y tú quién eres?', 'And who are you?'],
