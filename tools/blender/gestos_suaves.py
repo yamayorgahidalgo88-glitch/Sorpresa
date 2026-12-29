@@ -3,7 +3,7 @@
 import sys, os, json, struct, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from malla import Modelo, acc, trs
-E3 = [(0, 1), (1, 2), (2, 0)]; LIM = .010; NF = 14
+E3 = [(0, 1), (1, 2), (2, 0)]; LIM = float(os.environ.get('LIM', .010)); NF = 14
 def qn(q): return q / np.linalg.norm(q)
 def slerp(a, b, k):
     d = a @ b

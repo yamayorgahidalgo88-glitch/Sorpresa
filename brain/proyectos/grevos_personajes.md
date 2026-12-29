@@ -377,8 +377,15 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Trío completo: maestría de trío «Se acabó el recreo» (TRIO_MASTERY 17), con foto, marco y fondo. Sin historia todavía.
 
 
-## Cali (Las Hijas del Rocío, 1.ª de 3; nombre del trío PROVISIONAL)
+## Cali (La Corte Silvestre, 1.ª de 3; OCULTA: solo desarrolladores)
 - Hada de las flores, apoyo. Coste 3, vida 760, atk 48, alcance 3 en línea recta, recarga 1 s, súper con 4 semillas. Kit A elegido por el usuario (28-12). Modelo Drive 1wYPN203puzzFRQumrVTM4SAX7EC98q50; siempre flota.
 - Súper «Segunda primavera»: brote de 4 s en el aliado con menos vida (%) que no haya renacido; si cae, renace con el 25 % (0,45 s sin recibir daño dentro del capullo). Cada aliado, una vez por ronda. ★2: si no se usa, cura un 15 %. ★3: renace con el 40 % y empuja 1 casilla a los de alrededor. Si ya han renacido todos, cura un 15 %.
 - Código: `caliSeed`, `caliSpring`, `caliRenace` (gancho en `damage`), `caliTick`; estado `brT/brL/brBy/renT/renacido`. Efectos: cali_fx.py (semilla, brote, petalo). Modelo: cali_rig/anim.py (20000 1024) + despegar + normales suavizadas.
 - Torneo (29-12): 53 % a ★2 y 49 % a ★3. Maestría «Nadie se queda en el suelo»; diamante «Aquí no se muere nadie» (200 renacidos). Sin maestría de trío ni historia hasta que estén las 3.
+
+## Terrer (Los Elementales, 1.º de 3; OCULTO: solo desarrolladores)
+- Elemental de tierra, cuerpo a cuerpo. Coste 4, vida 860, atk 60, alcance 1, recarga 1,1 s, súper con 4 puñetazos. Idea del usuario (29-12). Modelo Drive 1ZBZTqdWneilUyxJ9uTFKFhIlayMvcby3.
+- Súper «Enredadera»: atrapa a rivales al azar de todo el campo (ni andan ni atacan, `stunKind 'vid'`): ★1 1 rival 2 s · ★2 2 rivales 2 s · ★3 4 rivales 1,5 s.
+- Pasiva «Raíces profundas» (★1): +12,5 de daño por cada nivel de carta de ventaja (nivel 5 contra 1 = +50); ★3 el doble. A igual nivel, nada.
+- Código: `terrerPunch`, `terrerVines`, `terrerPlus`. Efecto terrer_fx.py. Modelo: terrer_rig/anim.py (20000 1024) → despegar → gestos_suaves con `LIM=.022` → soldar_glb. Fondo de ficha: fondos/elementos.webp.
+- Maestría «Echando raíces»; diamante «Nadie se mueve» (5.000 atrapados).

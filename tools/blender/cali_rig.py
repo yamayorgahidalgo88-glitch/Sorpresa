@@ -1,4 +1,4 @@
-# Esqueleto de Cali (hada support, «Las Hijas del Rocío»): flota, melena larga por detrás, flor enorme en la cabeza y falda de pétalos. Altura 1.
+# Esqueleto de Cali (hada support, «La Corte Silvestre»): flota, melena larga por detrás, flor enorme en la cabeza y falda de pétalos. Altura 1.
 # Brazos finos con brazalete: van de una pieza (arm.*) y la mano con el brazalete en hand.*. La melena de abajo (pelo) se balancea; nunca sigue a los brazos.
 import os, numpy as np
 ROOT = (0.0, 0.0, 0.0)

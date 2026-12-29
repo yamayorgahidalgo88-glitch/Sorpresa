@@ -53,7 +53,7 @@ treason|Enséñame las manos. Despacio.|Nada por aquí, nada por allá…|Mi mir
 carl|¿Vigilamos juntos la puerta?|Si sale par, sí.|¿Y si sale impar?|También, pero con peor cara.||Shall we guard the door together?|If it's even, yes.|And if it's odd?|Still yes, just grumpier.
 joki|Joki, he oído tu manivela a cinco casillas.|¡Pero igual te vas a asustar!|Imposible. Soy de plo…|¡¡BUUU!!||Joki, I heard your crank from five tiles away.|You'll still get scared!|Impossible. I'm made of le…|BOOO!!
 gabriel|Gabriel, ¿recuerdas la caja de los juguetes?|Tú siempre dormías abajo del todo.|Por el peso.|Y yo encima, por si tenías frío.||Gabriel, remember the toy box?|You always slept at the very bottom.|Because of the weight.|And I slept on top, in case you were cold.
-# Cali (Las Hijas del Rocío)
+# Cali (La Corte Silvestre)
 @cali
 tanko|Mory, he llenado tu cañón de semillas.|¿Y si disparo?|Primavera. Por todas partes.||Mory, I filled your cannon with seeds.|What if I fire it?|Spring. Everywhere.
 denton|Lodon, ¿quieres una flor de agua?|¿Se come?|No.|Pues la llevo en la aleta. Qué guapo estoy.||Lodon, want a water flower?|Can I eat it?|No.|Then I'll wear it on my fin. Look how handsome I am.
@@ -109,3 +109,60 @@ carl|Carl, ¿me dejas pasar con la carretilla?|Tira el dado. Si es par, pasas.|�
 joki|Joki, ¿qué hay hoy en tu caja?|¡Ábrela, ábrela!|He metido semillas. Mañana la sorpresa te la llevas tú.||Joki, what's in your box today?|Open it, open it!|I put seeds in it. Tomorrow you'll be the surprised one.
 plumbo|Plumbo, te ha salido un trébol en la peana.|¿Me delata?|Tiene cuatro hojas.|Entonces, que se quede.||Plumbo, a clover has grown on your base.|Does it give me away?|It has four leaves.|Then it stays.
 gabriel|Gabriel, se te sale un poco de relleno.|Es que hoy he abrazado mucho.|Te lo coso con un tallo. Y te dejo la flor.||Gabriel, your stuffing's coming out a bit.|I've hugged a lot today.|I'll sew it up with a stem. And leave the flower on.
+# Terrer (Los Elementales)
+@terrer
+cali|Cali, tengo una flor en el hombro. ¿Es tuya?|¡La puse ayer! ¿Te molesta?|No. Déjala. Me hace compañía.||Cali, there's a flower on my shoulder. Yours?|I planted it yesterday! Does it bother you?|No. Leave it. It keeps me company.
+tanko|Mory, me tienes el cañón apuntando a la corteza.|Es que ahí das sombra.|Entonces quédate. Pero mira para otro lado.||Mory, your cannon's pointing at my bark.|It's just that there's shade there.|Stay, then. But point it somewhere else.
+denton|Lodon, ¿me estás royendo un pie?|Creía que era un palito.|Es un palito. Y es mi pie.||Lodon, are you chewing my foot?|I thought it was a stick.|It is a stick. It's also my foot.
+rix|Rix, baja de mi cabeza.|¡Uga! ¡Desde aquí ver casa!|…Bueno. Avisa si ves llover.||Rix, get off my head.|Uga! From here see home!|…Fine. Tell me if you see rain.
+osko|Wyrex, te enterraron cerca de mis raíces.|¿Y qué tal se me veía?|Callado. Eras mejor vecino.||Wyrex, they buried you near my roots.|How did I look?|Quiet. You were a better neighbour.
+jess|Jess, tu barco era primo mío.|Glups. ¿Estás enfadado?|No. Siempre quiso ver el mar.||Jess, your ship was a cousin of mine.|Gulp. Are you angry?|No. It always wanted to see the sea.
+artur|Artur, te cruzas por en medio de mí.|Perdona, es la costumbre.|No pasa nada. Refresca.||Artur, you just walked right through me.|Sorry, force of habit.|It's fine. It's refreshing.
+kairo|Kairo, ¿cuánto aguantas quieto?|Un día entero.|No está mal para empezar.||Kairo, how long can you stay still?|A whole day.|Not bad for a beginner.
+bushi|Bushi, ¿esa funda es de madera?|De cerezo. La trato con respeto.|Se nota. Está contenta.||Bushi, is that scabbard made of wood?|Cherry. I treat it with respect.|It shows. It's happy.
+nelu|Nelu, el loto crece en el barro y sale limpio.|Ese es su secreto.|Yo salgo con barro. Y tan a gusto.||Nelu, the lotus grows in mud and comes out clean.|That's its secret.|I come out muddy. And quite happy.
+paira|Paira, ¿ese bate de qué árbol es?|De… eh… ¡de uno que se cayó solo!|Buena respuesta.||Paira, what tree is that bat from?|From… er… one that fell on its own!|Good answer.
+ayew|Ayew, tu balón lleva dos días en mis ramas.|¡Llevo dos días buscándolo!|Lo sé. Te oía. Era entretenido.||Ayew, your ball's been in my branches for two days.|I've been looking for it for two days!|I know. I could hear you. It was entertaining.
+istian|Intian, tú de portero y yo de poste.|Los postes no se mueven.|Por eso lo digo.||Intian, you be the keeper and I'll be the post.|Posts don't move.|Exactly my point.
+rogue|Rogue, tú de piedra y yo de madera.|Hacemos una casa.|Sin prisa. Yo pongo la puerta.||Rogue, you're stone and I'm wood.|Together we'd make a house.|No rush. I'll be the door.
+pomona|Pomona, tus manzanos hablan mucho.|Son jóvenes.|A los cien años se les pasa.||Pomona, your apple trees talk a lot.|They're young.|They grow out of it at a hundred.
+cromwan|Rey Crowan, he visto pasar muchos reinos.|¿Y el mío qué te parece?|Tiene buena tierra. Lo demás es adorno.||King Crowan, I've seen many kingdoms come and go.|And what do you think of mine?|Good soil. The rest is decoration.
+gloop|Aly, ¿en tu planeta hay árboles?|Sí, pero allí andan muy deprisa.|Qué falta de educación.||Aly, are there trees on your planet?|Yes, but there they walk really fast.|How rude.
+sise|Sise, tus templos están llenos de mis raíces.|Creía que era la decoración.|Los sujeto yo. De nada.||Sise, your temples are full of my roots.|I thought that was the decor.|I'm holding them up. You're welcome.
+eiv|Comandante, ¿por qué me mide?|Altura: excesiva. Velocidad: cero.|Correcto. Apúntelo.||Commander, why are you measuring me?|Height: excessive. Speed: zero.|Correct. Write that down.
+sevora|Sevora, tú y yo somos de la misma familia.|Yo como carne.|Todas las familias tienen a alguien así.||Sevora, you and I are family.|I eat meat.|Every family has one.
+bolab|Bolab, ni un paso más.|¡Bolab solo querer abrazo!|Desde ahí. Con la mano.||Bolab, not one step closer.|Bolab only want hug!|From over there. Just wave.
+mauna|Mauna, una vez me quemaste medio bosque.|Lo siento muchísimo.|Creció mejor. Pero no lo repitas.||Mauna, you once burned half my forest.|I'm so, so sorry.|It grew back better. But don't do it again.
+clomny|Clomny, ¿qué me has colgado en las ramas?|¡Globos! ¡Es tu cumpleaños!|Fue hace cuarenta años. …Déjalos.||Clomny, what did you hang on my branches?|Balloons! It's your birthday!|That was forty years ago. …Leave them.
+barwinn|Barwinn, tu tigre se rasca conmigo.|¡Eso es que le caes bien!|Dile que un poco más arriba.||Barwinn, your tiger's scratching on me.|That means he likes you!|Tell him a bit higher.
+dirk|Dirk, tengo tres cuchillos tuyos clavados.|¿Dolió?|No. Pero ya no los suelto. Están creciendo dentro.||Dirk, I've got three of your knives stuck in me.|Did it hurt?|No. But I'm keeping them. I've grown around them.
+jaspe|Jaspe, tu cueva está debajo de mí.|Jaspe ver raíces en techo.|Eran mis dedos. Saludaba.||Jaspe, your cave is right under me.|Jaspe see roots on ceiling.|Those were my toes. I was waving.
+barny|Barny, tus murciélagos duermen en mis ramas.|¿Hacen ruido?|Roncan. Pero bajito.||Barny, your bats sleep in my branches.|Are they noisy?|They snore. But softly.
+batisko|Doctor, guarde ese bote.|¡Solo es para crecer más deprisa!|Tengo tiempo. Guárdelo.||Doctor, put that jar away.|It's only to grow faster!|I've got time. Put it away.
+orion|Orión, ¿cuántas estrellas ves?|Todas.|Yo una rama me la tapa. Llevo un siglo con esa duda.||Orión, how many stars can you see?|All of them.|A branch blocks one of mine. It's bugged me for a century.
+umbra|Umbra, llevas toda la tarde en mi sombra.|Es la mejor de la plaza.|Lo sé. La trabajo desde joven.||Umbra, you've been in my shade all afternoon.|It's the best one in the square.|I know. I've worked on it since I was a sapling.
+glop|Blob, ¿te has tragado una bellota?|Estaba solita.|En veinte años tendremos que hablar.||Blob, did you swallow an acorn?|It was all alone.|In twenty years, we'll need to talk.
+peipo|Peipo, esa tabla de cortar era de roble.|¿Un amigo?|Un pesado. Corta tranquilo.||Peipo, that chopping board was oak.|A friend of yours?|A bore. Chop away.
+feiron|Feirón, tienes ocho brazos y te sobran.|¿Y tú cuántas raíces tienes?|Cuatrocientas. No presumo.||Feirón, eight arms is far too many.|And how many roots have you got?|Four hundred. I don't brag.
+willson|Willson, ¿me regala los posos del café?|Faltaría más. ¿Con leche?|Solos. Directos a la raíz.||Willson, may I have your coffee grounds?|Of course. With milk?|Black. Straight to the root.
+fix|Fix, aparta esa mecha de mi pierna.|¡Es que eres un sitio estupendo para lanzar!|Fui un bosque. Aparta.||Fix, get that fuse away from my leg.|But you're a great launch pad!|I used to be a forest. Move it.
+duno|Duno, tu Zip me levanta la pata.|¡Zip, eso no! Perdona, te confunde.|No me confunde. Ese es el problema.||Duno, your Zip lifts his leg at me.|Zip, no! Sorry, he's got you confused.|He hasn't. That's the problem.
+kogi|Kogi, te has dejado una llave inglesa en mi rama.|¡Hace un año que la busco!|Está más alta. He crecido.||Kogi, you left a wrench on my branch.|I've been looking for it for a year!|It's higher up now. I've grown.
+ogul|Ogul, esas setas te miran.|Yo también las miro. Con hambre.|Son mis vecinas. Come otra cosa.||Ogul, those mushrooms are watching you.|I'm watching them too. Hungrily.|They're my neighbours. Eat something else.
+maxer|Maxer, has dado cuarenta vueltas a mi alrededor.|Eres una rotonda perfecta.|Me han llamado cosas peores.||Maxer, you've circled me forty times.|You make a perfect roundabout.|I've been called worse.
+dollix|Dollix, ¿tú de qué madera eres?|De pi-no. Creo.|Tienes buen corazón. Digo, buena veta.||Dollix, what kind of wood are you?|Pi-ne. I think.|You've got a good heart. I mean, good grain.
+caros|Barquero, ese remo está astillado.|Lleva mil años conmigo.|Ya era hora de que alguien le preguntara qué tal.||Ferryman, that oar is splintered.|It's been with me a thousand years.|About time someone asked how it was doing.
+baltor|Rey Báltor, mis raíces llegan a tu reino.|Algo me hacía cosquillas en el trono.|Era yo. Buscaba agua.||King Báltor, my roots reach your kingdom.|Something was tickling my throne.|That was me. I was looking for water.
+cerbi|Cerbi. Ni se te ocurra.|¿Guau?|Soy un árbol, sí. Pero uno con puños.||Cerbi. Don't even think about it.|Woof?|I'm a tree, yes. But one with fists.
+yuki|Yuki, ¿me quitas la nieve de la cabeza?|¡Te queda como un gorro!|Bueno. Entonces hasta la primavera.||Yuki, could you get the snow off my head?|It looks like a hat on you!|All right, then. Until spring.
+cryo|Cryo, hablas poco.|…Tú también.|Qué buena conversación.||Cryo, you don't say much.|…Neither do you.|What a good conversation.
+glacius|Rey Glacius, este invierno se te fue la mano.|El invierno no se mide.|Yo lo mido en anillos. Este salió gordo.||King Glacius, you overdid it this winter.|Winter cannot be measured.|I measure it in rings. This one came out thick.
+egis|Egis, ¿tu escudo pesa mucho?|Pesa lo que pesan los que hay detrás.|Eso lo entiendo. Tengo tres nidos.||Egis, is your shield heavy?|As heavy as the people behind it.|I understand that. I've got three nests.
+serafo|Serafo, tu lira suena a bosque.|Es de madera de olivo.|Lo sé. Me ha saludado.||Serafo, your lyre sounds like a forest.|It's made of olive wood.|I know. It said hello.
+nimbo|Nimbo, llueve un poco por aquí.|¡Fuuu! ¡Plic, plic!|Eso es. Eres mi mejor amigo.||Nimbo, rain a little over here.|Whoosh! Plip, plip!|That's it. You're my best friend.
+syle|Syle, ¿cuánto dura una partida de ajedrez?|A veces, horas.|Una partida rápida, entonces.||Syle, how long does a chess game last?|Sometimes, hours.|A quick one, then.
+treason|Treason, tus cartas son de papel.|Sí, ¿por?|Por nada. Las barajas con mucho cariño, ¿verdad?||Treason, your cards are made of paper.|Yes, why?|No reason. You shuffle them gently, don't you?
+carl|Carl, me he sentado en tu tablero.|¡Has tapado veinte casillas!|Me toca tirar cuando me levante. En otoño.||Carl, I sat down on your board.|You've covered twenty squares!|I'll take my turn when I get up. In autumn.
+joki|Joki, tu caja es de abeto.|¡BUUU!|El abeto pide disculpas.||Joki, your box is made of fir.|BOOO!|The fir says sorry.
+plumbo|Plumbo, llevo una hora viéndote en mi rama.|¡Imposible! Estoy camuflado.|Pesas. Es plomo.||Plumbo, I've been watching you on my branch for an hour.|Impossible! I'm camouflaged.|You're heavy. You're made of lead.
+gabriel|Gabriel, cuidado, tengo pinchos.|A mí el relleno me protege.|Entonces, un abrazo. Pero corto.||Gabriel, careful, I've got spikes.|My stuffing protects me.|A hug, then. But a short one.

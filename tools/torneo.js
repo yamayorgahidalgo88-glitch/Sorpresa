@@ -26,10 +26,10 @@ async function battle(P,E){ // P,E: [{t,c,r}]
 }
 const res=[];const t0=Date.now();
 const costs=COSTS;
-const RANGED=t=>!['bushi','cromwan','jaspe','jess','denton','peipo','rogue','umbra','gloop','barny','rix','paira','bolab','barwinn'].includes(t);
+const RG={};for(const m of SRC.matchAll(/^  (\w+): \{ name: '[^']*', cost: \d+.*? range: (\d+)/gm))RG[m[1]]=+m[2];const RANGED=t=>RG[t]>1;   // los de alcance 1, delante
 if(mode==='duel'){
   const pairs=[];for(let i=0;i<CH.length;i++)for(let j=i+1;j<CH.length;j++)pairs.push([CH[i],CH[j]]);
-  const L0=process.env.ONLY?pairs.filter(q=>q.includes(process.env.ONLY)):pairs; const L=+N?L0.slice(0,+N):L0;
+  const L0=process.env.ONLY?pairs.filter(q=>q.includes(process.env.ONLY)):pairs; const [pk,pn]=(process.env.PARTE||'0/1').split('/').map(Number);const L1=L0.filter((q,i)=>i%pn===pk);const L=+N?L1.slice(0,+N):L1;   // PARTE=0/3, 1/3, 2/3: repartir los duelos en varios procesos
   for(const [a,c] of L){ for(const sw of [0,1]){ const A=sw?c:a,B=sw?a:c; const r=await battle([{t:A,c:2,r:2}],[{t:B,c:2,r:5}]); res.push({a:A,b:B,...r}); } }
 }else{
   const FR=[[1,3],[3,3],[2,3],[0,3],[4,3]],BK=[[2,1],[1,2],[3,2],[0,1],[4,1]];

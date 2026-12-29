@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231m';
-import { DIA } from './diamante.js?v=20261231m';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231m';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231m';
-import * as NRM from './normas.js?v=20261231m';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231m';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231n';
+import { DIA } from './diamante.js?v=20261231n';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231n';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231n';
+import * as NRM from './normas.js?v=20261231n';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231n';
 
 /* =========================================================
    DATOS
@@ -247,7 +247,12 @@ const CHARS = {
     abilName: 'Decreto helado', desc: 'Súper (se carga con 4 ataques): cae un iceberg en la zona de 2×2 con más rivales: daño ×2,5 y los ralentiza 2 s. A ★2 el daño es ×3,25. A ★3 además los congela 1 s y deja el suelo helado 3 s, que ralentiza a quien lo pise.',
     lv: ['Desbloquea el súper: Decreto helado (iceberg 2×2, daño ×2,5 y ralentiza 2 s).', 'El iceberg pega ×3,25.', 'El iceberg congela 1 s y deja el suelo helado 3 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  cali: { name: 'Cali', cost: 3, role: 'Hada de las flores', color: '#ff9d3a', hp: 760, atk: 48, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 4,
+  terrer: { name: 'Terrer', cost: 4, soon: true, role: 'Elemental de tierra', color: '#8a5a2c', hp: 860, atk: 60, range: 1, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 4,
+    atkName: 'Puñetazo de raíz', atkDesc: 'le da un puñetazo al rival que tiene pegado: 60 de daño. Recarga 1,1 s.',
+    abilName: 'Enredadera', desc: 'Súper (se carga con 4 puñetazos): golpea el suelo y de debajo de un rival al azar, esté donde esté, salen enredaderas que lo atrapan 2 s: ni se mueve ni ataca. A ★2 atrapa a 2 rivales y a ★3 a 4, pero durante 1,5 s. Raíces profundas (pasiva, desde ★1): sus puñetazos hacen 12,5 de daño más por cada nivel de carta que le saque al rival. A ★3, el doble.',
+    lv: ['Desbloquea el súper Enredadera (1 rival, 2 s) y su pasiva: 12,5 de daño más por cada nivel de ventaja.', 'La enredadera atrapa a 2 rivales.', 'Atrapa a 4 rivales durante 1,5 s y la pasiva hace el doble.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  cali: { name: 'Cali', cost: 3, soon: true, role: 'Hada de las flores', color: '#ff9d3a', hp: 760, atk: 48, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'Semilla', atkDesc: 'lanza una semilla a un rival hasta 3 casillas en vertical u horizontal: 48 de daño. Recarga 1 s.',
     abilName: 'Segunda primavera', desc: 'Súper (se carga con 4 semillas): planta un brote durante 4 s en el aliado con menos vida (en porcentaje) que aún no haya renacido. Si cae con el brote puesto, renace en el sitio con un 25 % de su vida (40 % a ★3). Cada aliado solo puede renacer una vez por ronda. Si ya han renacido todos, le cura un 15 % al que menos vida tenga. Desde ★2, si el brote no se usa, florece y le cura un 15 %. A ★3, el que renace empuja una casilla a los rivales de alrededor.',
     lv: ['Desbloquea el súper: Segunda primavera (renace con un 25 % de la vida).', 'Si el brote no se usa, florece y cura un 15 %.', 'Renace con un 40 % de la vida y empuja a los rivales de alrededor.'],
@@ -405,7 +410,8 @@ const PROJ = {
 const HIT_COLOR = { bolab: '#ff8a2a', rogue: '#45f5cf', gloop: '#b6ff2e', bushi: '#5dffb0' };
 const VIEW_NAMES = { pose: 'Pose', left: 'Lateral izquierda', right: 'Lateral derecha', iso: 'Isométrica', front: 'Frente', q: '3/4', bq: '3/4 espalda', side: 'Perfil', back: 'Espalda', top: 'Arriba', top2: 'Arriba 2', bottom: 'Abajo', fronttop: 'Abajo frente', frontbottom: 'Abajo frente' };
 const VIEW_ANGLES = { pose: [-25, 12], left: [-90, 6], right: [90, 6], iso: [-35, 30], front: [0, 6], q: [-45, 6], bq: [-135, 6], side: [-90, 6], back: [180, 6], top: [0, 70], top2: [180, 70], bottom: [0, -35], fronttop: [0, -30], frontbottom: [0, -30] };
-const TYPES = Object.keys(CHARS).filter(k => !CHARS[k].wip);   // wip: personaje en preparación (aún sin modelo/imágenes): no sale en el juego, solo en el torneo
+const SOON = Object.keys(CHARS).filter(k => CHARS[k].soon);   // soon: ya hecho pero aún no ha salido: solo lo ven y lo usan las cuentas de desarrollo (para sacarlo, quitar «soon»)
+const TYPES = Object.keys(CHARS).filter(k => !CHARS[k].wip && !CHARS[k].soon);   // wip: personaje en preparación (aún sin modelo/imágenes): no sale en el juego, solo en el torneo
 // TRÍOS: los personajes del mismo trío llevan la franja del nombre (abajo de la carta) del mismo color
 const TRIOS = [
   ['La Manada Salvaje', '#d07a2a', ['tanko', 'denton', 'rix']], ['Los Sin Descanso', '#4fae9b', ['osko', 'jess', 'artur']], ['Clan del Loto', '#e0507a', ['kairo', 'bushi', 'nelu']],
@@ -417,24 +423,25 @@ const TRIOS = [
   ['Los celestiales', '#ffd86b', ['egis', 'serafo', 'nimbo']],
   ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
   ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
-  ['Las Hijas del Rocío', '#ff8fb3', ['cali']],   // faltan 2: aún sin maestría de trío ni historia
+  ['La Corte Silvestre', '#ff8fb3', ['cali']],   // faltan 2: aún sin maestría de trío ni historia
+  ['Los Elementales', '#6fae3a', ['terrer']],   // faltan 2
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
 const TRIO_BG = { 'El Gran Circo': 'circo', 'Los del Último Minuto': 'estadio', 'Guardianes de Piedra': 'piedra', 'La Brigada del Fogón': 'fogon', 'Los Ecos': 'ecos', 'Los Engranajes': 'engranajes',
   'Los Sin Descanso': 'sindescanso', 'Hijos de la Selva': 'selva', 'Clan del Loto': 'loto', 'La Manada Salvaje': 'manada', 'Los de las Profundidades': 'profundidades', 'Los Visitantes': 'visitantes', 'Circuito Prime': 'circuito',
-  'Los celestiales': 'celestiales', 'Los Condenados': 'condenados', 'Juguetes rotos': 'juguetes', 'Los Reyes del Casino': 'juegos', 'Las Hijas del Rocío': 'rocio' };
+  'Los celestiales': 'celestiales', 'Los Condenados': 'condenados', 'Juguetes rotos': 'juguetes', 'Los Reyes del Casino': 'juegos', 'La Corte Silvestre': 'rocio', 'Los Elementales': 'elementos' };
 // dónde está el suelo en cada foto (f: 0 arriba, 1 abajo) y cuánto se amplía (z): así el personaje parece estar de pie en él
-const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25], celestiales: [.9, 1.3], condenados: [.88, 1.3], juguetes: [.78, 1.3], juegos: [.8, 1.3], rocio: [.86, 1.3] };
+const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25], celestiales: [.9, 1.3], condenados: [.88, 1.3], juguetes: [.78, 1.3], juegos: [.8, 1.3], rocio: [.86, 1.3], elementos: [.9, 1.3] };
 function placeBg(bg) {   // coloca la foto para que el suelo quede justo donde pisa el personaje (82 % del alto del visor)
   const v = $('#viewer'); if (!bg) { v.style.backgroundImage = v.style.backgroundColor = ''; return; }
   const h = v.clientHeight; if (!h) return requestAnimationFrame(() => placeBg(bg));
-  const [f, z0] = BG_POS[bg] || [.85, 1.25], z = bg === 'juguetes' || bg === 'juegos' || bg === 'rocio' ? Math.max(z0, v.clientWidth / h * 1.01) : z0, col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
+  const [f, z0] = BG_POS[bg] || [.85, 1.25], z = bg === 'juguetes' || bg === 'juegos' || bg === 'rocio' || bg === 'elementos' ? Math.max(z0, v.clientWidth / h * 1.01) : z0, col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
   v.style.backgroundColor = col; v.style.backgroundImage = `linear-gradient(to bottom, transparent 75%, ${col}), url(${u})`;
   v.style.backgroundSize = `100% 100%, auto ${Math.round(z * h)}px`; v.style.backgroundRepeat = 'no-repeat';
   v.style.backgroundPosition = `0 0, center ${Math.round(.82 * h - f * z * h)}px`;
 }
-const BG_COL = {"rocio": "#5fae2c", "celestiales": "#8f7fd8", "condenados": "#a03048", "juguetes": "#a05c40", "juegos": "#5f4a78", "circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
+const BG_COL = {"elementos": "#876555", "rocio": "#5fae2c", "celestiales": "#8f7fd8", "condenados": "#a03048", "juguetes": "#a05c40", "juegos": "#5f4a78", "circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
 const TRIO_LADDER = () => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
@@ -1182,7 +1189,14 @@ const unitSkin = u => u && u.tex ? (SKINS[u.type] || []).find(k => k.tex === u.t
 const skinId = u => (unitSkin(u) || {}).id || null;
 const skinImg = (t, v, k) => k && k.pose ? k.pose : src(t, v);
 
-const owns = t => !!COLLECTION[t];
+const owns = t => !!COLLECTION[t] && (!SOON.includes(t) || devAccOf(PROG.account));
+function ocultos() {   // los que aún no han salido: dentro del juego solo para desarrollo. Quien ya tuviera uno lo conserva guardado para cuando salga
+  const d = devAccOf(PROG.account);
+  for (const t of SOON) { const i = TYPES.indexOf(t); if (d && i < 0) TYPES.push(t); else if (!d && i >= 0) TYPES.splice(i, 1); }
+  if (d) return;
+  for (const D of PROG.decks) for (let i = 0; i < D.length; i++) if (SOON.includes(D[i])) { const o = TYPES.find(t => COLLECTION[t] && !D.includes(t)); if (o) D[i] = o; else D.splice(i--, 1); }
+}
+ocultos();
 function toFrags() { for (const t in COLLECTION) { const c = COLLECTION[t]; if (c && c.level >= MAX_LEVEL && c.cards > 0) { PROG.frag = (PROG.frag || 0) + c.cards; c.cards = 0; } } }   // cartas de personajes a nivel 10 → fragmentos
 let NET_DEN = '', BORRADA = false;   // la cuenta se acaba de borrar: no se vuelve a guardar nada
 function saveProg() { if (BORRADA) return; toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); if (PROG.mail) cloudQueue(); }
@@ -1422,7 +1436,7 @@ function renderDecks() {
   const mc = t => miniCard(t, deck.includes(t) ? '<div class="inDeck o">✓</div>' : '');
   $('#dcoll').classList.toggle('trios', srt === 'trio');
   $('#dcoll').innerHTML = srt === 'trio'   // filas de 3 por trío, con su nombre encima; los que faltan, huecos negros
-    ? TRIOS.map(([n, c, l], i) => `<div class="trioH" style="--trio:${c}"><span>${n}</span>${TRIO_MASTERY[i] ? `<button class="trioM" data-i="${i}">Maestría de trío</button>` : ''}</div>` + [0, 1, 2].map(k => l[k] && CHARS[l[k]] ? mc(l[k]) : '<div class="dhole"></div>').join('')).join('')
+    ? TRIOS.map(([n, c, l], i) => l.every(t => SOON.includes(t) && !TYPES.includes(t)) ? '' : `<div class="trioH" style="--trio:${c}"><span>${n}</span>${TRIO_MASTERY[i] ? `<button class="trioM" data-i="${i}">Maestría de trío</button>` : ''}</div>` + [0, 1, 2].map(k => l[k] && CHARS[l[k]] ? mc(l[k]) : '<div class="dhole"></div>').join('')).join('')
     : order.map(mc).join('');
   document.querySelectorAll('#dcoll .trioM').forEach(b => b.onclick = () => { sfx.click(); openTrioMastery(+b.dataset.i); });
   document.querySelectorAll('#dcoll .dcard').forEach(el => { if (deck.includes(el.dataset.t)) el.classList.add('used'); });
@@ -1577,7 +1591,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -1839,6 +1853,7 @@ function maxedBoost() {
   if (ch) { saveProg(); renderWallet && renderWallet(); }
 }
 function devBoost() {
+  ocultos();
   maxedBoost();
   if (!isDevAcc() || PROG.devNormal) return;
   PROG.allPass = true;
@@ -4387,7 +4402,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231m').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231n').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4659,7 +4674,7 @@ const BOSS_TIERS = [   // de mayor a menor: solo te llevas el más alto que alca
 ];
 // un jefe distinto cada día, al azar pero sin repetir hasta que hayan salido todos los personajes (mismo orden para todos los jugadores)
 const dayNum = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
-const bossOrder = c => { const a = TYPES.filter(k => CHARS[k].cost > 0).sort(), r = seeded('jefe' + c); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const bossOrder = c => { const a = TYPES.filter(k => CHARS[k].cost > 0 && !CHARS[k].soon).sort(), r = seeded('jefe' + c); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const bossPin = (() => { try { return JSON.parse(localStorage.getItem('grevos_jefe')) || {}; } catch (e) { return {}; } })();   // jefe del día fijado por el servidor (igual para todos)
 const bossLocal = () => { const d = dayNum(), n = bossOrder(0).length, c = Math.floor(d / n), a = bossOrder(c); if (c > 0 && a[0] === bossOrder(c - 1)[n - 1]) [a[0], a[1]] = [a[1], a[0]]; return a[d % n]; };   // el 1.º de la vuelta nueva nunca es el último de la anterior
 const bossType = () => { const d = dayNum(); return bossPin.d === d && CHARS[bossPin.t] && CHARS[bossPin.t].cost > 0 ? bossPin.t : bossLocal(); };
@@ -5453,7 +5468,7 @@ function drawStatus(time) {
 }
 function drawFrozen() {
   for (const u of units) {
-    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'zap' || u.stunKind === 'daze' || u.stunKind === 'air' || u.alam > time) continue;
+    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'zap' || u.stunKind === 'daze' || u.stunKind === 'air' || u.stunKind === 'vid' || u.alam > time) continue;
     const h = u.sy - u.top, w = u.dw * .95;
     fx.save(); fx.globalAlpha = .55; fx.fillStyle = '#a8dcff'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
@@ -6054,6 +6069,7 @@ function attack(u, t) {
   if (u.type === 'dollix') return dollixPunch(u, t);
   if (u.type === 'willson') return willsonPlate(u, t);
   if (u.type === 'cali') return caliSeed(u, t);
+  if (u.type === 'terrer') return terrerPunch(u, t);
   if (u.type === 'eiv') return eivBasic(u, t);
   if (u.type === 'caros') return carosSweep(u, t);
   if (u.type === 'yuki') return yukiStars(u, t);
@@ -6150,7 +6166,7 @@ function aoe(source, c, r, rad, dmg) {
   for (const v of units) if (v.alive && v.team !== source.team && Math.max(Math.abs(v.c - c), Math.abs(v.r - r)) <= rad) damage(v, dmg, source, 'big');
 }
 // cp = súper copiado por Sevora: { type, level, atk, pow }
-const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo', 'cali']);
+const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo', 'cali', 'terrer']);
 // súpers que salen alrededor o en línea: no esperan al ataque, pero sí a que vayan a dar a alguien
 const superVe = (u, f) => { const s = cellOf(u); return enemiesOf(u).some(v => { if (v.ingr || v.diveT > 0 || v.moltT > 0) return false; const q = cellOf(v); return f(q.c - s.c, q.r - s.r); }); };
 const SUPER_SI = {
@@ -6177,6 +6193,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'dollix') return dollixSuper(u, t, L);
   if (T === 'willson') return willsonCoffee(u, L);
   if (T === 'cali') return caliSpring(u, L);
+  if (T === 'terrer') return terrerVines(u, L);
   if (T === 'eiv') return eivSuper(u, t, L, A);
   if (T === 'caros') return carosSuper(u, t, L);
   if (T === 'yuki') return yukiBlizzard(u, L, A);
@@ -7212,7 +7229,36 @@ function willsonTick() {
     burstAt(p.gx, p.gy, .3, '#c8742a', 10, { spd: 1.2, up: 1.6 }); burstAt(w.gx, w.gy, .5, '#9dffb0', 8, { glow: true, spd: .8, up: 2, g: -2 });
   }
 }
-/* CALI (Las Hijas del Rocío, coste 3): hada de las flores, apoyo. Básico: semilla a 3 casillas. Súper «Segunda primavera»: brote de 4 s en el aliado con menos vida;
+/* TERRER (Los Elementales, coste 4): puñetazo a 1 casilla. Pasiva «Raíces profundas» (★1): 12,5 de daño más por nivel de carta de ventaja (★3: el doble).
+   Súper «Enredadera»: atrapa a 1/2/4 rivales al azar de todo el campo durante 2/2/1,5 s. */
+const TE_NIV = 12.5, TE_N = [1, 2, 4], TE_S = [2, 2, 1.5];
+const terrerPlus = (u, t) => u.level >= 1 && t.cardLv != null ? Math.max(0, cardLvOf(u) - t.cardLv) * TE_NIV * (u.level >= 3 ? 2 : 1) : 0;
+function terrerPunch(u, t) {
+  u.lunge = .42; u.lungeAmp = 0;
+  schedule(.26, () => {
+    if (!u.alive || !t.alive) return; const x = terrerPlus(u, t); damage(t, basicDmg(u) + x, u); charge(u); sfx.hit();
+    burstAt(t.gx, t.gy, .5, '#a8693a', 6, { spd: 1.5, up: 1.2 }); if (x > 0) burstAt(t.gx, t.gy, .5, '#8fd03c', 6, { glow: true, spd: 1.4, up: 1.5 });
+  });
+}
+function terrerVines(u, L) {
+  floatText(u, '¡Enredadera!', 'sup');
+  schedule(.5, () => {
+    if (!u.alive) return; sfx.boom(); shake = Math.max(shake, 3); burstAt(u.gx, u.gy, .1, '#8a5a2c', 10, { spd: 1.6, up: 1.4 });
+    const vale = enemiesOf(u).filter(v => !v.ingr && !v.throned && !(v.inv > 0 || v.diveT > 0 || v.moltT > 0 || v.renT > 0)), W = f => shuffle(vale.filter(f).sort((a, b) => a.seq - b.seq));
+    const T = [...W(v => !v.summon && !(v.stun > .5)), ...W(v => !v.summon && v.stun > .5), ...W(v => v.summon)].slice(0, TE_N[L - 1]), dur = TE_S[L - 1];   // primero los que no estén ya parados; lo invocado, solo si sobra
+    if (T.length) dia(u, 'terrer', T.length);
+    for (const v of T) {
+      v.stun = Math.max(v.stun || 0, dur); v.stunKind = 'vid'; v.move = null; floatText(v, '¡Atrapado!', 'sup'); burstAt(v.gx, v.gy, .1, '#6b4a26', 8, { spd: 1.3, up: 1.6 });
+      const id = v.vidId = (v.vidId || 0) + 1, g0 = v.gx * 2.1 + v.gy;
+      fx3('fx_terrer_enredadera', { solid: true, dur, tick(p, m) {
+        if (!v.alive || v.vidId !== id || !(v.stun > 0)) { p.kill = true; m.visible = false; return; }
+        const e = Math.min(1, p.t / .28), k = 1 - (1 - e) ** 3, out = clamp((dur - p.t) / .22, 0, 1), ap = 1 + Math.sin(p.t * 9) * .02;
+        m.position.copy(W3(v.gx, v.gy, .01)); m.rotation.set(0, g0 + (1 - k) * 1.6, 0); m.scale.set(.98 * ap * (.6 + .4 * k), (1.05 * k + .001) * out + .001, .98 * ap * (.6 + .4 * k));
+      } });
+    }
+  });
+}
+/* CALI (La Corte Silvestre, coste 3): hada de las flores, apoyo. Básico: semilla a 3 casillas. Súper «Segunda primavera»: brote de 4 s en el aliado con menos vida;
    si cae con él puesto renace con el 25 % (★3: 40 % y empuja a los de alrededor), una vez por ronda. ★2: si no se usa, florece y cura un 15 %. */
 const CA_DUR = 4, CA_VIDA = [.25, .25, .4], CA_FLOR = .15, CA_REN = .45;
 const caliVale = (u, v) => v.alive && v.team === u.team && !v.ingr && !v.summon && !v.balloon && v.maxHp > 0 && !(v.diveT > 0 || v.moltT > 0);

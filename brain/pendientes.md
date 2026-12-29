@@ -22,4 +22,4 @@
 - **Marcos de trío ya recortados y con CSS** (`trio_celestiales`, `trio_juguetes`): al llegar el 3.º de cada trío, añadir su entrada en TRIO_MASTERY con esa `key` (Celestiales ya activo). Soldados de las Nieves sigue sin fondo de ficha.
 - 50 ideas nuevas para el juego dadas el 25-12 (`proyectos/ideas_50.md`); esperando que elija.
 - 150 ideas más dadas el 25-12 (`proyectos/ideas_150.md`): no hacer nada hasta que elija.
-- **Trío de hadas «Las Hijas del Rocío»** (nombre provisional, falta que el usuario lo confirme): 1.ª Cali, HECHA (29-12). Faltan las otras 2 (el usuario pasa los modelos por Drive); al tener las 3: maestría de trío, foto, marco e historia.
+- **Personajes ocultos (solo cuentas de desarrollo) hasta que el usuario diga que salgan**: Cali («La Corte Silvestre», 1.ª de 3) y Terrer («Los Elementales», 1.º de 3). Faltan 2 de cada trío (el usuario pasa los modelos por Drive); con los 3: maestría de trío, foto, marco e historia. Para sacarlos: quitar `soon: true` en CHARS (game.js).

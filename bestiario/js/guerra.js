@@ -16,12 +16,12 @@ export const dureza = k => { const u = Math.max(0, Math.abs(k % W - 14.5) - 1.5)
 export function defensa(g, k) { const e = g.own && g.own[k] !== '.' && g.eq && g.def && g.eq[g.def[k]]; if (!e) return null; const [n, q] = e.split('|'), { CHARS } = S(), F = q.split(',').map(f => { const [t, s, l] = f.split('.'); return { t, s: +s, l: +l }; }).filter(f => CHARS[f.t]); return F.length ? { n, F } : null; }
 export function rivales(g, k) {
   const D = defensa(g, k); if (D) return D.F;
-  const { CHARS } = S(), TY = Object.keys(CHARS).filter(t => CHARS[t].cost > 0 && !CHARS[t].dev).sort(), n = (g.n || {})[k] || 0, R = azar(g.seed * 31 + k * 7919 + n * 104729); for (let i = 0; i < 4; i++) R();
+  const { CHARS } = S(), TY = Object.keys(CHARS).filter(t => CHARS[t].cost > 0 && !CHARS[t].dev && !CHARS[t].soon).sort(), n = (g.n || {})[k] || 0, R = azar(g.seed * 31 + k * 7919 + n * 104729); for (let i = 0; i < 4; i++) R();
   const d = dureza(k), L = TY.slice(); for (let i = L.length - 1; i > 0; i--) { const j = R() * (i + 1) | 0; [L[i], L[j]] = [L[j], L[i]]; }
   const frente = t => CHARS[t].range <= 1, a = L.slice(0, 6); if (!a.some(frente)) a[0] = L.slice(6).find(frente) || a[0];
   const oro = esOro(k); return a.map(t => { const s = oro ? (R() < .55 ? 3 : 2) : R() < (d - .2) * .7 ? 3 : R() < .05 + d * .8 ? 2 : 1; return { t, s, l: Math.max(1, Math.round((oro ? 11 : 1 + 9 * d) + (R() - .5) * 3) + Math.min(3, n)) }; });
 }
-export function jefeDe(g, k) { const { CHARS } = S(), TY = Object.keys(CHARS).filter(t => CHARS[t].cost > 0 && !CHARS[t].dev).sort(), R = azar(g.seed * 17 + k * 6151); R(); R(); return TY[R() * TY.length | 0]; }
+export function jefeDe(g, k) { const { CHARS } = S(), TY = Object.keys(CHARS).filter(t => CHARS[t].cost > 0 && !CHARS[t].dev && !CHARS[t].soon).sort(), R = azar(g.seed * 17 + k * 6151); R(); R(); return TY[R() * TY.length | 0]; }
 const elixir = f => { const { CHARS } = S(); return f.reduce((a, q) => a + CHARS[q.t].cost * q.s + (q.s > 2 ? 1 : 0), 0); };   // el mismo elíxir que ha costado el equipo rival: cada estrella cuesta lo que el personaje y la tercera, 1 más (priceFor)
 
 /* ---------- dibujo de las casillas (cada tipo se pinta una vez en grande y se reutiliza) ---------- */

@@ -619,3 +619,14 @@ Jaspe escuchar. Jaspe gustar.|¡Oh! Jaspe pensar en eso mucho rato.|Jaspe reír.
 …Entendido.|…Tiene gracia. Creo.|Bien. Lo recordaré.|…No me lo esperaba.|Me gusta que me lo cuentes.||…Understood.|…That's funny. I think.|Good. I'll remember.|…Didn't expect that.|I like that you told me.
 @@dollix
 Je, je. Qué di-ver-ti-do.|Lo guar-do en mi cajita.|Qué cosas di-ces. Me gusta.|Oh. ¿De ver-dad?|Se lo contaré a mis mu-ñe-cos.||Hee, hee. How fun-ny.|I'll keep it in my lit-tle box.|The things you say. I like it.|Oh. Real-ly?|I'll tell my dol-lies.
+@terrer
+¡Buenos días, {n}! ¿Has dormido bien?|Ochenta años del tirón. Una siesta corta.|Pues yo pongo el despertador y todo.||Good morning, {n}! Did you sleep well?|Eighty years straight. A short nap.|And here I am setting an alarm.
+{n}, ¿qué has desayunado?|Tierra. De la buena, con su lombriz.|Yo sigo con las tostadas, gracias.||{n}, what did you have for breakfast?|Soil. The good kind, worm included.|I'll stick to toast, thanks.
+{n}, ¿qué harás en el próximo combate?|Quedarme quieto. Y que no se mueva nadie más.|Suena a plan. A plan muy lento.||{n}, what will you do in the next battle?|Stand still. And make everyone else do the same.|Sounds like a plan. A very slow plan.
+{n}, ¿te gusta la fuente?|Tengo un pie metido debajo. No se lo digas a nadie.|¡Por eso baja el agua!||{n}, do you like the fountain?|I've got a foot in it, underground. Don't tell anyone.|So that's why the water's low!
+{n}, ¿qué haces en tu tiempo libre?|Crecer. Un dedo al año.|Hay que tener paciencia para mirarlo.||{n}, what do you do in your free time?|Grow. A finger's width a year.|That takes patience to watch.
+{n}, ¿sol o lluvia?|Lluvia fina, tres días seguidos.|Yo a la hora ya busco un paraguas.||{n}, sun or rain?|Light rain, three days in a row.|I'm looking for an umbrella after an hour.
+{n}, ¿tú bailas?|Bailé una vez. Hubo que cambiar el camino de sitio.|Mejor lo dejamos en palmas.||{n}, do you dance?|I danced once. They had to move the road.|Let's stick to clapping, then.
+{n}, ¿qué te da miedo?|Las hachas. Y las termitas. Más las termitas.|Miro yo por detrás, tranquilo.||{n}, what scares you?|Axes. And termites. Mostly termites.|I'll check your back, don't worry.
+{n}, ¿qué quieres por tu cumpleaños?|Que nadie cuente los anillos.|Trato hecho. Cumples los que tú digas.||{n}, what do you want for your birthday?|For nobody to count my rings.|Deal. You're as old as you say you are.
+{n}, ¿adónde irías de viaje?|Viajé a esa esquina hace un siglo. Mucho jaleo.|Entonces te mando una postal.||{n}, where would you go on a trip?|I travelled to that corner a century ago. Too busy.|I'll send you a postcard, then.
