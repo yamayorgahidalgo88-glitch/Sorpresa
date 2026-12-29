@@ -52,6 +52,7 @@ export const DIA = {
   gabriel: ['Abrazos gratis', 'Pilla a 3 rivales o más con el mismo abrazo 300 veces', 300],
   plumbo: ['Entre ceja y ceja', 'Elimina a 2 rivales o más con el mismo Tiro de gracia 200 veces', 200],
   joki: ['¿Quieres jugar?', 'Aplasta a 4.000 rivales con los mini Jokis', 4000],
+  pyro: ['Todo arde', 'Alcanza a 1.000 rivales con su súper', 1000],
   terrer: ['Nadie se mueve', 'Atrapa a 5.000 rivales con sus enredaderas', 5000],
   cali: ['Aquí no se muere nadie', 'Haz renacer a 1.000 aliados con su brote', 1000],
   carl: ['Seis de seis', 'Saca un 6 con su súper 400 veces', 400],

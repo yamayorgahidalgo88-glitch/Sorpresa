@@ -1,6 +1,7 @@
 // Torneo REALISTA (29-12). Uso: PARTE=k/n node tools/torneo_real.js duel|team N salida.json estrellas
 // Cada personaje empieza donde lo pondría el juego (autoTile): los de alcance 1 en primera fila y el resto en la fila desde la que su básico llega a la primera fila rival (2 → 2.ª, 3 → 3.ª, 4 o más e Intian → la del fondo).
 // team: 5 contra 5, mismo elixir (±1), de 2 a 3 que aguanten delante en cada equipo; todos juegan las mismas veces (se eligen siempre los que menos llevan).
+// FORCE=pyro: ese personaje juega todas las partidas (para afinar a uno rápido).
 // duel: todos contra todos, 4 veces cada pareja (cambiando de lado y con una columna de diferencia).
 const {chromium}=require('playwright');const fs=require('fs');
 const [mode,N,out,ST]=process.argv.slice(2);const STARS=+(ST||2);
@@ -40,7 +41,7 @@ if(mode==='duel'){
     const C=mix([1,2,3]);F.forEach((t,i)=>fc.push(pon(t,[C[i%3],...mix([0,1,2,3,4])])));B.forEach((t,i)=>pon(t,[fc[i%fc.length],...mix([0,1,2,3,4])]));return out};
   for(let g=0;g<+N;g++){
     let A,B;for(let tr=0;;tr++){
-      const o=mix(CH.slice()).sort((x,y)=>n[x]-n[y]+(Math.random()-.5)*(tr>40?6:1.5)),P=o.slice(0,10);let ok=0;
+      const o=mix(CH.slice()).sort((x,y)=>n[x]-n[y]+(Math.random()-.5)*(tr>40?6+tr/10:1.5)),Z=process.env.FORCE,P=Z?[Z,...o.filter(t=>t!==Z).slice(0,9)]:o.slice(0,10);let ok=0;
       for(let q=0;q<60&&!ok;q++){mix(P);A=P.slice(0,5);B=P.slice(5);const c=T=>T.reduce((s,t)=>s+INFO[t].cost,0),f=T=>T.filter(front).length;ok=Math.abs(c(A)-c(B))<=1&&f(A)>=2&&f(A)<=3&&f(B)>=2&&f(B)<=3}
       if(ok)break;}
     [...A,...B].forEach(t=>n[t]++);res.push({A,B,...await battle(coloca(A,0),coloca(B,1))});

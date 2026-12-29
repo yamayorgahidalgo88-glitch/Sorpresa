@@ -630,3 +630,14 @@ Je, je. Qué di-ver-ti-do.|Lo guar-do en mi cajita.|Qué cosas di-ces. Me gusta.
 {n}, ¿qué te da miedo?|Las hachas. Y las termitas. Más las termitas.|Miro yo por detrás, tranquilo.||{n}, what scares you?|Axes. And termites. Mostly termites.|I'll check your back, don't worry.
 {n}, ¿qué quieres por tu cumpleaños?|Que nadie cuente los anillos.|Trato hecho. Cumples los que tú digas.||{n}, what do you want for your birthday?|For nobody to count my rings.|Deal. You're as old as you say you are.
 {n}, ¿adónde irías de viaje?|Viajé a esa esquina hace un siglo. Mucho jaleo.|Entonces te mando una postal.||{n}, where would you go on a trip?|I travelled to that corner a century ago. Too busy.|I'll send you a postcard, then.
+@pyro
+¡Buenos días, {n}! ¿Has dormido bien?|Regular. Se me ha vuelto a quemar la almohada.|Prueba con una de piedra.||Good morning, {n}! Did you sleep well?|So-so. I burned my pillow again.|Try a stone one.
+{n}, ¿qué has desayunado?|Tostadas. Muy, muy tostadas.|Eso es carbón, {n}.||{n}, what did you have for breakfast?|Toast. Very, very toasted.|That's charcoal, {n}.
+{n}, ¿qué harás en el próximo combate?|Elegir a uno y no soltarlo.|Me alegro de ir contigo.||{n}, what will you do in the next battle?|Pick one and not let go.|Glad I'm on your side.
+{n}, ¿te gusta la fuente?|Me acerqué una vez. Salió vapor.|Creía que era niebla.||{n}, do you like the fountain?|I got close once. It turned to steam.|I thought that was fog.
+{n}, ¿qué haces en tu tiempo libre?|Planchar el traje. Con la mano.|Eso sí que es ir listo.||{n}, what do you do in your free time?|Iron my suit. With my hand.|Now that's handy.
+{n}, ¿sol o lluvia?|Sol. La lluvia me apaga el peinado.|Te presto un paraguas. De los que no arden.||{n}, sun or rain?|Sun. Rain puts out my hair.|I'll lend you an umbrella. A fireproof one.
+{n}, ¿tú bailas?|Sí, pero que alguien vigile las cortinas.|Bailamos en la calle, mejor.||{n}, do you dance?|Yes, but someone has to watch the curtains.|Let's dance outside, then.
+{n}, ¿qué te da miedo?|Los extintores. Esa mirada roja.|No te están mirando, {n}.||{n}, what scares you?|Fire extinguishers. That red stare.|They're not staring at you, {n}.
+{n}, ¿qué quieres por tu cumpleaños?|Una tarta. Las velas las pongo yo.|Y las enciendes tú, claro.||{n}, what do you want for your birthday?|A cake. I'll bring the candles.|And light them, of course.
+{n}, ¿adónde irías de viaje?|A un volcán con buenas vistas.|Yo te espero en la playa.||{n}, where would you go on a trip?|To a volcano with a nice view.|I'll wait for you at the beach.

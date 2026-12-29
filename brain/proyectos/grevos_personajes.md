@@ -389,3 +389,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Pasiva «Raíces profundas» (★1): +12,5 de daño por cada nivel de carta de ventaja (nivel 5 contra 1 = +50); ★3 el doble. A igual nivel, nada.
 - Código: `terrerPunch`, `terrerVines`, `terrerPlus`. Efecto terrer_fx.py. Modelo: terrer_rig/anim.py (20000 1024) → despegar → gestos_suaves con `LIM=.022` → soldar_glb. Fondo de ficha: fondos/elementos.webp.
 - Maestría «Echando raíces»; diamante «Nadie se mueve» (5.000 atrapados).
+
+## Pyro (Los Elementales, 2.º de 3; OCULTO: solo desarrolladores)
+- Elemental de fuego, destructor de poca vida. Coste 4, vida 500, alcance 2 (ortogonal), súper con 5 s de fuego. Idea del usuario (29-12).
+- Básico «Lanzallamas» (`pyroBeam`, se llama cada paso desde updateUnit): engancha a un rival y pega cada 0,1 s; cada golpe hace 1 más (1, 2, 3…; ★2 y ★3 empiezan en 10). Si suelta >0,3 s o cambia de rival, vuelve a empezar. Las estrellas no suben su atk (1), solo el nivel de carta. Daño de tipo 'haz' (número sumado cada 0,5 s; el muro de Egis lo para).
+- Súper «Dame tu calor» (`pyroSuper`): quita 12 % de vida máx. a cada aliado a 1 casilla (★3: 2), nunca los mata; llamarada en línea hacia el rival: 120 + 2 × vida robada (★3: 3 ×), y quema 3 s.
+- Efectos pyro_fx.py (chorro, núcleo, bola). Modelo: pyro_rig/anim.py (22000 1024), `LIM=.022`. Maestría «Cada vez más caliente»; diamante «Todo arde» (1.000 rivales con el súper).
+- Equilibrio (torneo realista, 160-186 partidas por estrella): ★1 54 %, ★2 53 %, ★3 44 %.

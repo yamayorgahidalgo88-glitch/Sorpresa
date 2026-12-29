@@ -166,3 +166,61 @@ carl|Carl, me he sentado en tu tablero.|¡Has tapado veinte casillas!|Me toca ti
 joki|Joki, tu caja es de abeto.|¡BUUU!|El abeto pide disculpas.||Joki, your box is made of fir.|BOOO!|The fir says sorry.
 plumbo|Plumbo, llevo una hora viéndote en mi rama.|¡Imposible! Estoy camuflado.|Pesas. Es plomo.||Plumbo, I've been watching you on my branch for an hour.|Impossible! I'm camouflaged.|You're heavy. You're made of lead.
 gabriel|Gabriel, cuidado, tengo pinchos.|A mí el relleno me protege.|Entonces, un abrazo. Pero corto.||Gabriel, careful, I've got spikes.|My stuffing protects me.|A hug, then. But a short one.
+# Pyro (Los Elementales)
+@pyro
+terrer|Terrer, tranquilo. Hoy vengo apagado.|Te humea el pelo.|Es la moda. No te muevas.||Terrer, relax. I'm switched off today.|Your hair's smoking.|It's fashion. Don't move.
+cali|Cali, ¿te aparto esa flor del sol?|¡Al revés, necesita calor!|Por fin alguien me entiende.||Cali, shall I keep that flower out of the sun?|No way, it needs warmth!|Finally, someone gets me.
+tanko|Mory, ¿un pingüino no pasa calor conmigo al lado?|El tanque lleva aire acondicionado.|Ah. Por eso me ignoras.||Mory, doesn't a penguin get hot next to me?|The tank has air conditioning.|Ah. That's why you ignore me.
+denton|Lodon, esa zanahoria asada está mejor.|¡Ni la toques!|Vale, vale. Solo la he mirado fuerte.||Lodon, that carrot would taste better roasted.|Don't you touch it!|Fine, fine. I only stared at it hard.
+rix|Rix, ¿qué miras?|¡Uga! ¡Tú ser hoguera con zapatos!|Zapatos caros, además.||Rix, what are you looking at?|Uga! You campfire with shoes!|Expensive shoes, too.
+osko|Wyrex, ¿tienes frío, así en los huesos?|Desde hace mil años.|Ven. Con cuidado, que crujes.||Wyrex, are you cold, being all bones?|For a thousand years.|Come here. Easy, you're creaking.
+jess|Jess, súbeme a tu barco.|¿Un barco de madera? ¿Tú?|Nado al lado, entonces. No, espera.||Jess, let me aboard your ship.|A wooden ship? You?|I'll swim alongside, then. No, wait.
+artur|Artur, ¿los fantasmas arden?|Se te ha ido la mano a través de mí.|Es que tenía que saberlo.||Artur, do ghosts burn?|Your hand just went right through me.|I had to know.
+kairo|Kairo, enséñame a estar en calma.|Primero, deja de echar chispas.|Esa es la parte difícil.||Kairo, teach me to be calm.|First, stop throwing sparks.|That's the hard part.
+bushi|Bushi, ¿te afilo la espada al rojo?|Una espada también necesita enfriarse.|Vaya. Eso iba por mí, ¿no?||Bushi, want me to heat your sword red-hot?|A sword needs to cool down too.|Oh. That was about me, wasn't it?
+nelu|Nelu, tu estanque está muy tranquilo.|Y quiero que siga lleno de agua.|Me siento aquí. Lejos.||Nelu, your pond is very peaceful.|And I'd like it to stay full of water.|I'll sit over here. Far away.
+paira|Paira, ¿bateas una bola de fuego?|¡Lánzala y lo vemos!|Tu bate es de madera, ¿lo sabías?||Paira, could you hit a fireball?|Throw it and we'll see!|You know your bat's made of wood, right?
+ayew|Ayew, te he chutado el balón.|¡Pero si solo ha llegado la válvula!|Ha sido un chute muy caliente.||Ayew, I kicked your ball back.|Only the valve got here!|It was a really hot shot.
+istian|Intian, para esta.|¿Eso es un balón o un meteorito?|Tú ponte los guantes gordos.||Intian, save this one.|Is that a ball or a meteor?|Just put on the thick gloves.
+rogue|Rogue, la piedra no se quema. Me caes bien.|Se calienta.|Pues ya tienes calefacción.||Rogue, stone doesn't burn. I like you.|It heats up.|Then you've got central heating.
+pomona|Pomona, ¿hacemos manzanas asadas?|¡Con canela! Pero el árbol no, ¿eh?|El árbol me mira mal ya de antes.||Pomona, shall we bake some apples?|With cinnamon! But not the tree, okay?|That tree already gives me dirty looks.
+cromwan|Rey Crowan, ¿necesita chimenea en el castillo?|Tengo doce.|Ninguna con corbata.||King Crowan, does your castle need a fireplace?|I have twelve.|None of them wear a tie.
+gloop|Aly, ¿en tu planeta hay fuego?|Sí, pero es verde y hace cosquillas.|Quiero vivir allí.||Aly, is there fire on your planet?|Yes, but it's green and it tickles.|I want to live there.
+sise|Sise, ¿a las serpientes les gusta el calor?|Nosss encanta.|Pues tengo una bufanda nueva, por lo visto.||Sise, do snakes like heat?|We love it.|Looks like I've got a new scarf, then.
+eiv|Comandante, ¿por qué me rocía?|Protocolo contra incendios.|¡Que es mi pelo!||Commander, why are you spraying me?|Fire protocol.|That's my hair!
+sevora|Sevora, te noto nerviosa.|Soy una planta y tú una llama.|Me sentaré en el otro banco.||Sevora, you seem nervous.|I'm a plant and you're a flame.|I'll take the other bench.
+bolab|Bolab, choca esa.|¡Bolab quemar! ¡Tú quemar! ¡Qué bien!|El primer apretón de manos de mi vida.||Bolab, high five.|Bolab burn! You burn! So nice!|First handshake of my life.
+mauna|Mauna, ¿lava o llama?|Lava. Dura más.|La llama llega antes. Empate.||Mauna, lava or flame?|Lava. It lasts longer.|Flame gets there first. Call it a draw.
+clomny|Clomny, ¿me haces un perro con un globo?|¡Claro! ¡Toma!|…Ha durado dos segundos. Era buen perro.||Clomny, make me a balloon dog?|Sure! Here!|…It lasted two seconds. He was a good dog.
+barwinn|Barwinn, tu aro de fuego soy yo.|¿Cobras por función?|En cerillas.||Barwinn, I'm your ring of fire.|Do you charge per show?|I take matches.
+dirk|Dirk, te lanzo una llama y tú un cuchillo.|¿Y quién recoge?|El que siga teniendo cejas.||Dirk, I throw a flame, you throw a knife.|And who cleans up?|Whoever still has eyebrows.
+jaspe|Jaspe, ¿te enciendo la cueva?|Jaspe ya ver bien. Pero Jaspe querer chuletas.|Eso también lo hago.||Jaspe, want me to light up your cave?|Jaspe see fine. But Jaspe want chops.|I do those too.
+barny|Barny, ¿te molesta la luz?|Un poco. Brillas demasiado.|Me lo dicen mucho. Me bajo a vela.||Barny, does the light bother you?|A little. You're too bright.|I get that a lot. I'll dim to candle.
+batisko|Doctor, ¿eso es inflamable?|Muchísimo.|Entonces le escucho desde la fuente.||Doctor, is that flammable?|Extremely.|Then I'll listen from the fountain.
+orion|Orión, ¿una estrella es fuego?|Es más complicado que eso.|Di que sí. Me hace ilusión.||Orión, is a star made of fire?|It's more complicated than that.|Just say yes. It'd make my day.
+umbra|Umbra, cuando me acerco te haces más grande.|Es tu luz la que me estira.|De nada. Te sienta bien.||Umbra, you get bigger when I come close.|It's your light that stretches me.|You're welcome. It suits you.
+glop|Blob, no me comas la mano.|Pica. Está rica.|Eres el primero que repite.||Blob, don't eat my hand.|It's spicy. Tasty.|You're the first to ask for seconds.
+peipo|Peipo, ¿te falta fuego en la cocina?|¡Bajo! ¡He dicho fuego BAJO!|Bajo es que me aburro.||Peipo, need more fire in the kitchen?|Low! I said LOW heat!|Low heat bores me.
+feiron|Feirón, ¿esa olla cuánto lleva?|Tres horas. No la mires.|La he mirado. Ya está.||Feirón, how long has that pot been on?|Three hours. Don't look at it.|I looked at it. It's done.
+willson|Willson, el café se me enfría.|Imposible, señor. Está hirviendo en su mano.|Así me gusta.||Willson, my coffee's getting cold.|Impossible, sir. It's boiling in your hand.|Just how I like it.
+fix|Fix, ¿me dejas ver tus cohetes?|¡NI UN PASO MÁS!|Qué recibimiento.||Fix, can I see your rockets?|NOT ONE MORE STEP!|What a welcome.
+duno|Duno, ¿tu Zip juega a traer la pelota?|Sí, pero que no esté ardiendo.|Entonces no tengo pelota.||Duno, does your Zip play fetch?|Yes, but not if it's on fire.|Then I don't have a ball.
+kogi|Kogi, ¿me sueldas la hebilla?|Suéldala tú, que eres el soplete.|Es que no veo mi propio cinturón.||Kogi, could you weld my buckle?|You do it, you're the blowtorch.|I can't see my own belt.
+ogul|Ogul, ¿me estás mirando o mirando la carne?|Tú, fuego. Yo, carne. Amigos.|Hoy cocino yo, ya veo.||Ogul, are you looking at me or at the meat?|You, fire. Me, meat. Friends.|So I'm cooking today.
+maxer|Maxer, tu coche echa humo.|Pues igual que tú.|En mí es de fábrica.||Maxer, your car is smoking.|So are you.|I came that way from the factory.
+dollix|Dollix, no te acerques mucho.|¿Por qué? Es-toy bien a-quí.|Eres de madera y yo soy un despiste andante.||Dollix, don't come too close.|Why? I'm fine right he-re.|You're made of wood and I'm a walking accident.
+caros|Barquero, ¿le enciendo el farol?|Lleva apagado un siglo.|Pues ahora verá usted lo sucio que está el barco.||Ferryman, shall I light your lantern?|It's been out for a century.|Well, now you'll see how dirty the boat is.
+baltor|Rey Báltor, ¿busca encargado para la caldera?|Tengo tres mil.|¿Y alguno con traje?||King Báltor, need someone to run the furnace?|I have three thousand.|Any of them in a suit?
+cerbi|Cerbi, a la chaqueta no se le ladra.|¡Guau, guau, guau!|Las llamas son un estampado. Más o menos.||Cerbi, we don't bark at jackets.|Woof, woof, woof!|The flames are a pattern. More or less.
+yuki|Yuki, no te vayas, si me pongo lejos.|¡Es que se me derrite el muñeco!|Le hago una sombra. Con la chaqueta.||Yuki, don't go, I'll stand far away.|My snowman's melting!|I'll shade him. With my jacket.
+cryo|Cryo, ¿a quién quemo yo y a quién congelas tú?|…Tú uno. Yo otro.|El mejor plan de mi vida.||Cryo, who do I burn and who do you freeze?|…You one. Me another.|Best plan I've ever heard.
+glacius|Rey Glacius, me han dicho que no me acerque.|Han dicho bien.|Pues saludo desde aquí. Bonita corona.||King Glacius, they told me to stay away.|They told you right.|Then I'll wave from here. Nice crown.
+egis|Egis, ¿tu escudo aguanta el fuego?|Aguanta lo que haga falta.|No voy a probarlo. Me caes bien.||Egis, can your shield stand fire?|It stands whatever it must.|I won't test it. I like you.
+serafo|Serafo, toca algo con ritmo.|Mi lira es de paz.|Pues una paz rapidita.||Serafo, play something lively.|My lyre is for peace.|A quick little peace, then.
+nimbo|Nimbo, ni se te ocurra llover.|¿Fuuu? ¡Plic!|Una gota. Te dejo una y ya.||Nimbo, don't you dare rain.|Whoosh? Plip!|One drop. You get one, that's all.
+syle|Syle, me he comido tu alfil.|Lo has quemado.|En mi pueblo es lo mismo.||Syle, I took your bishop.|You burned it.|Where I'm from, that's the same thing.
+treason|Treason, tengo una mano que quema.|Es un farol.|No, es que se me ha prendido el as.||Treason, I've got a hot hand.|You're bluffing.|No, my ace is actually on fire.
+carl|Carl, ¿puedo tirar los dados?|Si no los derrites…|Ha salido un seis. Y un charquito.||Carl, can I roll the dice?|If you don't melt them…|I got a six. And a small puddle.
+joki|Joki, tu caja está calentita.|¡Eres tú, que te has apoyado!|Pues sal ya, que se tuesta.||Joki, your box is nice and warm.|That's you, you're leaning on it!|Then come out, it's toasting.
+plumbo|Plumbo, el plomo se derrite pronto, ¿no?|¿Es una amenaza?|Es preocupación. Siéntate más allá.||Plumbo, lead melts pretty easily, right?|Is that a threat?|It's concern. Sit further away.
+gabriel|Gabriel, no puedo darte un abrazo.|¿Es por el relleno?|Es por el relleno. Te mando uno de lejos.||Gabriel, I can't hug you.|Is it because of my stuffing?|It's the stuffing. Here's one from a distance.

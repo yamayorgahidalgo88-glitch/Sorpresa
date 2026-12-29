@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231p';
-import { DIA } from './diamante.js?v=20261231p';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231p';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231p';
-import * as NRM from './normas.js?v=20261231p';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231p';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231q';
+import { DIA } from './diamante.js?v=20261231q';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231q';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231q';
+import * as NRM from './normas.js?v=20261231q';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231q';
 
 /* =========================================================
    DATOS
@@ -247,6 +247,11 @@ const CHARS = {
     abilName: 'Decreto helado', desc: 'Súper (se carga con 4 ataques): cae un iceberg en la zona de 2×2 con más rivales: daño ×2,5 y los ralentiza 2 s. A ★2 el daño es ×3,25. A ★3 además los congela 1 s y deja el suelo helado 3 s, que ralentiza a quien lo pise.',
     lv: ['Desbloquea el súper: Decreto helado (iceberg 2×2, daño ×2,5 y ralentiza 2 s).', 'El iceberg pega ×3,25.', 'El iceberg congela 1 s y deja el suelo helado 3 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  pyro: { name: 'Pyro', cost: 4, soon: true, role: 'Elemental de fuego', color: '#e2402a', hp: 500, atk: 1, range: 2, ortho: true, as: 0.1, ms: 0.7, abil: 'super', charge: 5,
+    atkName: 'Lanzallamas', atkDesc: 'engancha a un rival a 2 casillas con un chorro de fuego que pega cada 0,1 s, y cada golpe hace 1 más que el anterior: 1, 2, 3…',
+    abilName: 'Dame tu calor', desc: 'Súper (se carga con 5 segundos quemando): les quita un 12 % de vida a los aliados que tiene alrededor y lanza una llamarada en línea recta hacia el rival que está quemando. Hace 120 de daño más el doble de la vida que haya robado, a todos los de la línea, y los deja ardiendo 3 s. Nunca mata a un aliado. A ★2 su chorro empieza ya en 10 de daño y a ★3 roba a los aliados que estén hasta a 2 casillas y la llamarada hace el triple de lo robado.',
+    lv: ['Desbloquea el súper Dame tu calor.', 'Su chorro empieza ya haciendo 10 de daño.', 'El súper roba vida a los aliados que estén hasta a 2 casillas y hace el triple de lo robado.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   terrer: { name: 'Terrer', cost: 4, soon: true, role: 'Elemental de tierra', color: '#8a5a2c', hp: 860, atk: 60, range: 1, ortho: true, as: 1.1, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'Puñetazo de raíz', atkDesc: 'le da un puñetazo al rival que tiene pegado: 60 de daño. Recarga 1,1 s.',
     abilName: 'Enredadera', desc: 'Súper (se carga con 4 puñetazos): golpea el suelo y de debajo de un rival al azar, esté donde esté, salen enredaderas que lo atrapan 2 s: ni se mueve ni ataca. A ★2 atrapa a 2 rivales y a ★3 a 4, pero durante 1,5 s. Raíces profundas (pasiva, desde ★1): sus puñetazos hacen 12,5 de daño más por cada nivel de carta que le saque al rival. A ★3, el doble.',
@@ -424,7 +429,7 @@ const TRIOS = [
   ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
   ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
   ['La Corte Silvestre', '#ff8fb3', ['cali']],   // faltan 2: aún sin maestría de trío ni historia
-  ['Los Elementales', '#6fae3a', ['terrer']],   // faltan 2
+  ['Los Elementales', '#6fae3a', ['terrer', 'pyro']],   // falta 1
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -881,6 +886,7 @@ function stats(u) {
   if (u.xs) { const x = Math.pow(1.2, u.xs); u.maxHp = Math.round(u.maxHp * x); u.atk = Math.round(u.atk * x); }   // estrellas extra (historia, un solo personaje)
   if (u.waveK != null) { const f = [3, 5, 6.5][Math.min(2, u.waveK)] * (G.story && G.story.wk || 1); u.maxHp = Math.round(u.def.hp * f); u.atk = Math.round(u.def.atk * f); }   // modo historia (oleadas): cada ronda el esqueleto sube de ★ (vida y daño)   // los renos de Wyrex: vida fija (150)
   if (u.type === 'istian') u.atk = Math.round([76, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Intian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
+  if (u.type === 'pyro') u.atk = Math.round(cm * 100) / 100;   // Pyro: 1 de daño por golpe; las estrellas no se lo suben (★2 ya empieza en 10)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
   if (u.boss) u.maxHp = Math.round(u.maxHp * BOSS_HP_X);   // el jefe: nivel de carta 100 y el triple de vida
@@ -1591,7 +1597,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { pyro: 'Cada vez más caliente', terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -3135,7 +3141,7 @@ function sell(u) {
   removeUnit(u); sfx.click(); bumpElixir(); closeInfo(); renderHud();
 }
 /* ---------- FICHA visual (partida y bestiario): vida, básico, súper, habilidad y tabla de ★ ---------- */
-const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Math.round([76, 44, 44][L - 1] * cm); if (t === 'orion') return Math.round([5, 5.5, 6][L - 1] * cm * 10) / 10; return Math.round(d.atk * LVL_MULT[L] * cm); };
+const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Math.round([76, 44, 44][L - 1] * cm); if (t === 'orion') return Math.round([5, 5.5, 6][L - 1] * cm * 10) / 10; if (t === 'pyro') return Math.round(cm * 100) / 100; return Math.round(d.atk * LVL_MULT[L] * cm); };
 const fmtN = v => String(typeof v === 'number' ? +v.toFixed(1) : v).replace(/(\d)\.(\d)/g, '$1,$2');
 // leyenda del alcance: se abre justo debajo del «?» pulsado; otro «?» la mueve allí y el mismo «?» la cierra
 window.__fleg = btn => {
@@ -3150,7 +3156,7 @@ function fichaHtml(t, o) {   // o: { lvl (★), hp, atk, as, range, cl (nivel de
   const area = (pat, txt) => `<div class="farea">${areaSvg(pat, L)}<div><small>${FICON.alcance}Alcance</small><b>${txt}</b></div><button class="flegbtn" type="button" onclick="window.__fleg(this)">?</button></div>`;
   let h = `<div class="fwrap"><div class="fhp"><i>${FICON.vida}</i><b class="o">${o.hp}</b><small>Vida</small></div>
     <div class="fbox fbasic"><h4>${FICON.basico}Básico${d.atkName ? ' · ' + d.atkName : ''}</h4><p>${o.bt || f.b || d.atkDesc || ''}</p><div class="fchips">${chip(FICON.dano, bd, 'Daño')}${chip(FICON.recarga, o.as + ' s', 'Recarga')}</div>${area(o.ba || f.ba || (o.range >= 9 ? 'all' : null) || ((rr) => { const n = rr, N = 2 * n + 1, g = Array.from({ length: N }, () => Array(N).fill('.')); for (let i2 = 1; i2 <= n; i2++) { g[n - i2][n] = g[n + i2][n] = g[n][n - i2] = g[n][n + i2] = 'x'; } g[n][n] = 'o'; return g.map(x => x.join('')); })(Math.min(4, o.range || 1)), rng)}</div>`;
-  if (f.s) h += `<div class="fbox fsuper"><h4>${FICON.super}Súper${d.abilName ? ' · ' + d.abilName : ''}</h4><p>${(() => { const n = (d.abilName || '').toLowerCase(), x = f.s; const k = x.indexOf(': '); return k > 0 && x.slice(0, k).toLowerCase() === n ? (y => { const j = y.indexOf(': ') + 2; return y[j].toUpperCase() + y.slice(j + 1); })(window.tr(x)) : x; })()}</p><div class="fchips">${chip(FICON.dano, f.sd ? f.sd(A, L) : '—', 'Daño')}${chip(FICON.carga, cd + ' golpes', 'Carga')}</div>${f.sa || f.sr ? area(f.sa, f.sr || '—') : ''}</div>`;
+  if (f.s) h += `<div class="fbox fsuper"><h4>${FICON.super}Súper${d.abilName ? ' · ' + d.abilName : ''}</h4><p>${(() => { const n = (d.abilName || '').toLowerCase(), x = f.s; const k = x.indexOf(': '); return k > 0 && x.slice(0, k).toLowerCase() === n ? (y => { const j = y.indexOf(': ') + 2; return y[j].toUpperCase() + y.slice(j + 1); })(window.tr(x)) : x; })()}</p><div class="fchips">${chip(FICON.dano, f.sd ? f.sd(A, L) : '—', 'Daño')}${chip(FICON.carga, f.sg || cd + ' golpes', 'Carga')}</div>${f.sa || f.sr ? area(f.sa, f.sr || '—') : ''}</div>`;
   if (f.h) h += `<div class="fbox fabil"><h4>${FICON.habil}Habilidad · ${f.h[0]}</h4><p>${f.h[1]}</p></div>`;
   if (f.st) h += `<div class="fbox fstars"><h4>${FICON.estrella}Estrellas en partida</h4>${f.st.map((x, i) => `<div class="fst${!o.live || i < L ? ' on' : ''}"><b>${'★'.repeat(i + 1)}</b><span>${x}</span></div>`).join('')}</div>`;
   return h + '</div>';
@@ -4402,7 +4408,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231p').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231q').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -5111,6 +5117,7 @@ function updateUnit(u, dt) {
     const near = nearestEnemy(u);
     if (near && inRange(u, near)) t = near;
     if (!t) t = anyInRange(u);   // con alcance: dispara al más cercano que tenga a tiro (y cambia si se le acerca otro)
+    if (u.type === 'pyro' && u.pyV && u.pyV.alive && u.pyV.team !== u.team && sim.t >= u.pyAt && sim.t - u.pyAt < .3 && !(u.pyV.diveT > 0 || u.pyV.moltT > 0) && inRange(u, u.pyV)) t = u.pyV;   // Pyro: no suelta al que está quemando
     if (t && u.type === 'plumbo') t = plumboLejos(u) || t;   // Plumbo: al más lejano que tenga a tiro
     if (!t && !still) s = (u.type === 'maxer' && u.energy >= 99.9 && maxerAlign(u)) || (near && nextStep(u, near)) || nextStep(u);
   }
@@ -5118,6 +5125,7 @@ function updateUnit(u, dt) {
   if (t) {
     u.faceT = t; if (melee) u.lock = t; u.flip = 0;
     if (u.type === 'clomny') { if (u.cd <= 0) clomnyThrow(u, t); }
+    else if (u.type === 'pyro') pyroBeam(u, t, dt);
     else if (u.cd <= 0) { u.cd = u.as + (u.roared > 0 ? 1 : 0); if (u.def.abil === 'super' && u.energy >= 99.9 && u.type !== 'maxer') { u.energy = 0; doSuper(u, t); } else attack(u, t); if (window.__atkHook) window.__atkHook(u, t); }
   } else {
     if (!s && u.def.fwd && !(u.root > 0)) u.anyDir = true;   // nadie delante: puede disparar hacia atrás
@@ -6070,6 +6078,7 @@ function attack(u, t) {
   if (u.type === 'willson') return willsonPlate(u, t);
   if (u.type === 'cali') return caliSeed(u, t);
   if (u.type === 'terrer') return terrerPunch(u, t);
+  if (u.type === 'pyro') return pyroBeam(u, t, .1);
   if (u.type === 'eiv') return eivBasic(u, t);
   if (u.type === 'caros') return carosSweep(u, t);
   if (u.type === 'yuki') return yukiStars(u, t);
@@ -6194,6 +6203,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'willson') return willsonCoffee(u, L);
   if (T === 'cali') return caliSpring(u, L);
   if (T === 'terrer') return terrerVines(u, L);
+  if (T === 'pyro') return pyroSuper(u, t, L, A);
   if (T === 'eiv') return eivSuper(u, t, L, A);
   if (T === 'caros') return carosSuper(u, t, L);
   if (T === 'yuki') return yukiBlizzard(u, L, A);
@@ -7228,6 +7238,60 @@ function willsonTick() {
     const h = Math.min(w.maxHp - w.hp, Math.round(w.maxHp * .1)); if (h > 0) { w.hp += h; floatText(w, '+' + h, 'heal'); }
     burstAt(p.gx, p.gy, .3, '#c8742a', 10, { spd: 1.2, up: 1.6 }); burstAt(w.gx, w.gy, .5, '#9dffb0', 8, { glow: true, spd: .8, up: 2, g: -2 });
   }
+}
+/* PYRO (Los Elementales, coste 4): poca vida y mucho daño si le dejan. Básico «Lanzallamas»: engancha a un rival a 2 casillas y le pega cada 0,1 s; cada golpe hace 1 más que el anterior (★2: empieza en 10). Si suelta a ese rival, vuelve a empezar.
+   Súper «Dame tu calor»: quita vida a los aliados de alrededor (★3: hasta a 2 casillas) y lanza una llamarada en línea hacia el rival que quema. No tiene pasiva. */
+const PY_ROBA = .12, PY_BASE = 120, PY_X = 2, PY_ARDE = 12, PY_CARGA = 10;
+function pyroBeam(u, t, dt) {
+  if (u.cd > 0) return;
+  if (u.pyV !== t || !(sim.t - u.pyAt < .3) || sim.t < u.pyAt) {   // (sim.t < pyAt: ronda nueva)
+    u.pyV = t; u.pyN = 0; u.pyT = 0; u.pyS = 0; u.pyG = (u.pyG || 0) + 1; u.pyA = -9; pyroChorro(u, t); }
+  u.pyAt = sim.t; u.faceT = t;
+  if (sim.t - u.pyA > .82) { u.pyA = sim.t; u.rig.play('attack'); }
+  if (u.energy >= 99.9) { u.energy = 0; doSuper(u, t); return; }
+  const c = u.as * (u.roared > 0 ? 2 : 1);
+  for (u.pyT += dt; u.pyT >= c - 1e-6 && t.alive; ) {
+    u.pyT -= c; u.pyN++; if (u.pyN > 2) {   // los dos primeros golpes son lo que tarda en llegar el fuego
+      const n = u.pyN - 2 + (u.level >= 2 ? 9 : 0), x = n * u.atk + (u.pyF || 0), d = Math.floor(x + 1e-6); u.pyF = x - d; const h0 = t.hp + t.shield; damage(t, d, u, 'haz'); u.pyS += Math.max(0, Math.round(h0 - Math.max(0, t.hp) - t.shield));
+      if (u.pyN % 5 === 0 || !t.alive) { if (u.pyS > 0 && SET.dmgNums !== false) floatText(t, '-' + u.pyS, t.team === 'p' ? 'e' : ''); u.pyS = 0; sfx.hit(); }
+      burstAt(t.gx, t.gy, .45, u.pyN % 2 ? '#ffb23a' : '#ff5a1f', 1 + Math.min(2, n / 20 | 0), { glow: true, spd: 1.2, up: 1.5, life: .35 });
+    }
+    if (u.pyN % PY_CARGA === 0) charge(u);
+  }
+}
+function pyroChorro(u, t) {   // el chorro: dos capas de lenguas que giran y bolas de fuego que viajan hasta el rival. Engorda con cada golpe
+  const id = u.pyG, g = new THREE.Group(), a = createFx('fx_pyro_chorro'), b = createFx('fx_pyro_nucleo', true), B = [0, 1, 2, 3].map(() => createFx('fx_pyro_bola')); g.add(a, b, ...B); B3.scene.add(g); g.userData.dispose = () => { for (const m of [a, b, ...B]) m.userData.dispose(); };
+  let w = 0, off = 1; const p = { free: true, quiet: true, mesh: g, t: 0, upd(p, dt) {
+    p.t += dt; const on = u.alive && u.pyG === id && sim.t - u.pyAt < .12; if (!on) off -= dt / .14; if (off <= 0) { p.done = true; dropMesh(p); return; }
+    const P0 = pyroManos(u, t), P1 = chestOf(t, .42), L = Math.max(.1, P0.distanceTo(P1)) * Math.min(1, p.t / .16), k = Math.min(1, (u.pyN + (u.level >= 2 ? 9 : 0)) / 50); w += (.62 + .75 * k - w) * Math.min(1, dt * 8);
+    g.position.copy(P0); g.lookAt(P1); const f = 1 + Math.sin(p.t * 47) * .07 + Math.sin(p.t * 29) * .05;
+    a.scale.set(w * f * off, w * f * off, L * 1.12); a.rotation.z = p.t * 9; b.scale.set(w * 1.05 * off, w * 1.05 * off, L * 1.06); b.rotation.z = -p.t * 13; b.material.opacity = .55 + .4 * k;
+    B.forEach((m, i) => { const q = (p.t * 3.1 + i / 4) % 1; m.position.set(0, 0, L * q); m.scale.setScalar(w * (.12 + .34 * q) * off * (q > .92 ? (1 - q) / .08 : 1) + .001); m.rotation.z = p.t * 8 + i * 1.7; });
+  } };
+  sim.proj.push(p); p.upd(p, 0);
+}
+function pyroManos(u, t) { const d = Math.atan2(t.gx - u.gx, t.gy - u.gy); return W3(u.gx + Math.sin(d) * .3, u.gy + Math.cos(d) * .3, .5); }
+function pyroSuper(u, t, L, A) {
+  u.pyG = (u.pyG || 0) + 1; u.pyV = null; u.cd = 1.15; u.hold = Math.max(u.hold || 0, 1.05); u.faceT = t;
+  const s = cellOf(u), q = cellOf(t), dc0 = q.c - s.c, dr0 = q.r - s.r, vert = Math.abs(dr0) >= Math.abs(dc0), d = Math.sign(vert ? dr0 : dc0) || fwd(u), R = L >= 3 ? 2 : 1, k = A / CHARS.pyro.atk;
+  const am = units.filter(v => v !== u && v.alive && v.team === u.team && !v.summon && !v.ingr && !v.balloon && !v.throned && !(v.diveT > 0 || v.moltT > 0 || v.renT > 0) && cheb(u, v) <= R).sort((a, b) => a.seq - b.seq); let robo = 0;
+  for (const v of am) {
+    const x = Math.min(Math.round(v.maxHp * PY_ROBA), Math.max(0, Math.ceil(v.hp) - 1)); if (x <= 0) continue; robo += x; v.hp -= x; v.flash = .12; floatText(v, '-' + x, 'sup'); burstAt(v.gx, v.gy, .5, '#ff7a2a', 6, { glow: true, spd: .9, up: 1.4 });
+    for (let i = 0; i < 3; i++) fx3('fx_pyro_bola', { dur: .34 + i * .09, tick(p, m, e) { const a = chestOf(v, .5), b = chestOf(u, .55); m.position.lerpVectors(a, b, e * e); m.position.y += Math.sin(e * Math.PI) * (.25 + i * .12); m.lookAt(b); m.scale.setScalar(.2 * (1 - e * .4)); m.rotateZ(p.t * 9 + i); } });
+  }
+  schedule(.62, () => {
+    if (!u.alive) return; const fin = vert ? (d > 0 ? ROWS - .5 : .5) : (d > 0 ? COLS - .5 : .5), x0 = s.c + .5, y0 = s.r + .5, x1 = vert ? x0 : fin, y1 = vert ? fin : y0, dmg = Math.round(PY_BASE * k + robo * (L >= 3 ? 3 : PY_X)), W = 1 + Math.min(.5, am.length * .1);
+    sfx.boom(); shake = Math.max(shake, 5); vfx({ kind: 'flash', gx: x0 + (vert ? 0 : d * .5), gy: y0 + (vert ? d * .5 : 0), r: 1, color: '255,120,40', dur: .25 });
+    const P0 = W3(x0 + (vert ? 0 : d * .42), y0 + (vert ? d * .42 : 0), .5), P1 = W3(x1, y1, .42);
+    for (const [n, w, add, gi] of [['fx_pyro_chorro', 1.75, false, 8], ['fx_pyro_nucleo', 2.1, true, -12]]) fx3(n, { add, dur: .85, tick(p, m) { const e = Math.min(1, p.t / .2), o = Math.min(1, (.85 - p.t) / .25), f = 1 + Math.sin(p.t * 50) * .06; m.position.copy(P0); m.lookAt(P1); m.scale.set(w * W * f * o + .001, w * W * f * o + .001, Math.max(.05, P0.distanceTo(P1) * 1.05 * e)); m.rotateZ(p.t * gi); } });
+    for (let i = 0; i < 6; i++) fx3('fx_pyro_bola', { dur: .5 + i * .06, tick(p, m, e) { const q = clamp(e * 1.25 - i * .05, 0, 1); m.position.lerpVectors(P0, P1, q); m.lookAt(P1); m.rotateZ(p.t * 9 + i); m.scale.setScalar((.3 + .35 * q) * W * (q >= 1 || q <= 0 ? .001 : 1)); } });
+    let n = 0;
+    for (const v of enemiesOf(u)) {
+      if (v.ingr || v.diveT > 0 || v.moltT > 0) continue; const c = cellOf(v), a = vert ? (c.r - s.r) * d : (c.c - s.c) * d; if ((vert ? c.c !== s.c : c.r !== s.r) || a <= 0) continue; n++;
+      schedule(.02 + a * .025, () => { if (!v.alive || v.diveT > 0 || v.moltT > 0) return; damage(v, dmg, u, 'big'); sfx.hit(); burstAt(v.gx, v.gy, .5, '#ff8a2a', 14, { glow: true, spd: 2, up: 2 }); if (v.alive) fixBurn(u, v, Math.round(PY_ARDE * k), 0, 3); });
+    }
+    if (n) dia(u, 'pyro', n);
+  });
 }
 /* TERRER (Los Elementales, coste 4): puñetazo a 1 casilla. Pasiva «Raíces profundas» (★1): 12,5 de daño más por nivel de carta de ventaja (★3: el doble).
    Súper «Enredadera»: atrapa a 1/2/4 rivales al azar de todo el campo durante 2/2/1,5 s. */
@@ -9041,7 +9105,7 @@ function rixArrive(u) {
 }
 function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del cielo o ya está en el suelo (los escudos de Egis no lo paran)
   if (!t.alive) return;
-  if (!sky && (kind === '' || kind === 'bat') && source && source.team !== t.team && sim.walls && egisBlocks(t, source)) return;
+  if (!sky && (kind === '' || kind === 'bat' || kind === 'haz') && source && source.team !== t.team && sim.walls && egisBlocks(t, source)) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }
   if (t.renT > 0) return;   // renaciendo (Cali)
   if (t.diveT > 0 || t.moltT > 0) return;   // Sise mudando / Batisko sumergido en su lago: no le llega nada
@@ -9066,7 +9130,7 @@ function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del ciel
   if (t.type === 'sise' && !t.molted && t.hp > 0 && t.hp < t.maxHp * .3) siseMolt(t);
   if (t.type === 'baltor' && t.level >= 2 && !t.bearers && !t.summon && t.hp > 0 && t.hp < t.maxHp * .4 && G.state === 'fight') baltorBearers(t);
   if (source && source.id) { const so = statOf(source); so.dmg += amt; if (t.hp <= 0 && !t.summon) { so.kills++; if (source.team !== t.team) diaKill(source, t, sky); } if (source.team === myTm()) missionEvent('dmg', amt); }
-  t.flash = .12; if (SET.dmgNums !== false) floatText(t, '-' + amt, kind || (t.team === 'p' ? 'e' : ''));
+  t.flash = .12; if (SET.dmgNums !== false && kind !== 'haz') floatText(t, '-' + amt, kind || (t.team === 'p' ? 'e' : ''));
   if (t.hp <= 0) { if (source && source.team !== t.team && !t.summon) source.mKills = (source.mKills || 0) + 1; if (source && source.type === 'batisko' && source.team !== t.team && !t.summon) batiskoSample(source); die(t); }
 }
 function die(t) {
