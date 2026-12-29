@@ -595,6 +595,17 @@ Hola, {n}. ¿Un abrazo? ¿Cómo estás?|Blandito. Se me ha soltado un hilo, pero
 {n}, ¿qué te da miedo?|La chimenea. No quiero hablar de la chimenea.|De acuerdo. Ni una palabra de la chimenea.||{n}, what scares you?|The fireplace. I don't want to talk about the fireplace.|All right. Not a word about the fireplace.
 {n}, ¿qué quieres por tu cumpleaños?|Piernas que se doblen. O un cojín.|Lo del cojín parece más fácil.||{n}, what do you want for your birthday?|Legs that bend. Or a cushion.|The cushion sounds easier.
 {n}, ¿adónde irías de viaje?|A una colina con vistas. A cualquiera que esté lejos.|Que no falten los prismáticos.||{n}, where would you go on a trip?|A hill with a view. Any hill that's far away.|Binoculars are a must, then.
+@cali
+¡Buenos días, {n}! ¿Has dormido bien?|Como una semilla. Tapadita y a oscuras.|Entonces hoy toca brotar.||Good morning, {n}! Did you sleep well?|Like a seed. Tucked in and in the dark.|Then today's the day to sprout.
+{n}, ¿qué has desayunado?|Un rayito de sol y dos gotas de rocío.|Ligero, pero con mucha luz.||{n}, what did you have for breakfast?|A little ray of sun and two drops of dew.|Light. In every way.
+{n}, ¿qué harás en el próximo combate?|Que nadie se quede en el suelo. Del suelo solo salen flores.|Con ese plan se lucha más tranquilo.||{n}, what will you do in the next battle?|Make sure nobody stays on the ground. The ground is for flowers.|That plan makes fighting a lot less scary.
+{n}, ¿te gusta la fuente?|Me encanta. Es rocío, pero con prisa.|Nunca lo había visto así.||{n}, do you like the fountain?|I love it. It's dew, but in a hurry.|I'd never thought of it like that.
+{n}, ¿qué haces en tu tiempo libre?|Escondo semillas en los bolsillos de la gente.|Ahora entiendo lo de mi bolsillo.||{n}, what do you do in your free time?|I hide seeds in people's pockets.|That explains my pocket.
+{n}, ¿sol o lluvia?|Sol después de la lluvia. Es cuando todo huele a nuevo.|Y cuando salen los charcos buenos.||{n}, sun or rain?|Sun after rain. That's when everything smells new.|And when the good puddles show up.
+{n}, ¿tú bailas?|Solo cuando sopla el viento. Él lleva el ritmo.|Pues ojalá sople hoy.||{n}, do you dance?|Only when the wind blows. It keeps the beat.|I hope it blows today, then.
+{n}, ¿qué te da miedo?|El otoño. Se me cae el sombrero a trocitos.|Yo te ayudo a recogerlos.||{n}, what scares you?|Autumn. My hat falls off bit by bit.|I'll help you pick up the bits.
+{n}, ¿qué quieres por tu cumpleaños?|Una maceta grande. Pero grande de caberme yo.|Y un lazo para la maceta.||{n}, what do you want for your birthday?|A big flowerpot. Big enough to fit me.|And a ribbon for the pot.
+{n}, ¿adónde irías de viaje?|Al desierto. Alguien tendrá que darle una sorpresa.|Se va a poner contentísimo.||{n}, where would you go on a trip?|To the desert. Somebody has to surprise it.|It's going to be so happy.
 # Los que hablan a su manera (Rix, Bolab, Jaspe, Cerbi, Cryo, Dollix) no pueden decir una reacción normal: usan estas suyas, que valen para cualquier respuesta (5, por turnos)
 @@rix
 ¡Uga! Rexy querer saber más.|¡Uga! Rix contar luego en cueva.|Rexy mover cola. Eso gustar a Rexy.|Rix entender casi todo.|¡Ja! Rix pintar eso en pared.||Uga! Rexy want know more.|Uga! Rix tell this in cave later.|Rexy wag tail. Rexy like that.|Rix understand almost all.|Ha! Rix paint that on wall.

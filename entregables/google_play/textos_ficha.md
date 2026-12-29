@@ -1,6 +1,6 @@
 # Textos de la ficha de Google Play (copiar y pegar)
 
-Hechos el 28-12-2026. Cumplen las normas de Google: sin emojis, sin «gratis», «el mejor» o «nuevo», y sin «descarga ya». Repasar los números si cambia el juego (hoy: 54 personajes, 18 tríos, 10 historias de 10 capítulos).
+Hechos el 28-12-2026. Cumplen las normas de Google: sin emojis, sin «gratis», «el mejor» o «nuevo», y sin «descarga ya». Repasar los números si cambia el juego (hoy: 55 personajes, 18 tríos completos, 10 historias de 10 capítulos).
 
 ## ESPAÑOL
 

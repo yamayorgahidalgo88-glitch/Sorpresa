@@ -22,4 +22,4 @@
 - **Marcos de trío ya recortados y con CSS** (`trio_celestiales`, `trio_juguetes`): al llegar el 3.º de cada trío, añadir su entrada en TRIO_MASTERY con esa `key` (Celestiales ya activo). Soldados de las Nieves sigue sin fondo de ficha.
 - 50 ideas nuevas para el juego dadas el 25-12 (`proyectos/ideas_50.md`); esperando que elija.
 - 150 ideas más dadas el 25-12 (`proyectos/ideas_150.md`): no hacer nada hasta que elija.
-- **Trío nuevo de hadas** (28-12): el usuario pasa los modelos de uno en uno por Drive. 1.ª: hada naranja con flor en la cabeza, pelo rubio, sin alas, idea = support (Drive 1wYPN203puzzFRQumrVTM4SAX7EC98q50). Propuestos nombre de trío y 3 kits; falta que elija.
+- **Trío de hadas «Las Hijas del Rocío»** (nombre provisional, falta que el usuario lo confirme): 1.ª Cali, HECHA (29-12). Faltan las otras 2 (el usuario pasa los modelos por Drive); al tener las 3: maestría de trío, foto, marco e historia.

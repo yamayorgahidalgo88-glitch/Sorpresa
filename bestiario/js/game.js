@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231e';
-import { DIA } from './diamante.js?v=20261231e';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231e';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231e';
-import * as NRM from './normas.js?v=20261231e';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231e';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231f';
+import { DIA } from './diamante.js?v=20261231f';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231f';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231f';
+import * as NRM from './normas.js?v=20261231f';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231f';
 
 /* =========================================================
    DATOS
@@ -247,6 +247,11 @@ const CHARS = {
     abilName: 'Decreto helado', desc: 'Súper (se carga con 4 ataques): cae un iceberg en la zona de 2×2 con más rivales: daño ×2,5 y los ralentiza 2 s. A ★2 el daño es ×3,25. A ★3 además los congela 1 s y deja el suelo helado 3 s, que ralentiza a quien lo pise.',
     lv: ['Desbloquea el súper: Decreto helado (iceberg 2×2, daño ×2,5 y ralentiza 2 s).', 'El iceberg pega ×3,25.', 'El iceberg congela 1 s y deja el suelo helado 3 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  cali: { name: 'Cali', cost: 3, role: 'Hada de las flores', color: '#ff9d3a', hp: 760, atk: 48, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 4,
+    atkName: 'Semilla', atkDesc: 'lanza una semilla a un rival hasta 3 casillas en vertical u horizontal: 48 de daño. Recarga 1 s.',
+    abilName: 'Segunda primavera', desc: 'Súper (se carga con 4 semillas): planta un brote durante 4 s en el aliado con menos vida (en porcentaje) que aún no haya renacido. Si cae con el brote puesto, renace en el sitio con un 25 % de su vida (40 % a ★3). Cada aliado solo puede renacer una vez por ronda. Si ya han renacido todos, le cura un 15 % al que menos vida tenga. Desde ★2, si el brote no se usa, florece y le cura un 15 %. A ★3, el que renace empuja una casilla a los rivales de alrededor.',
+    lv: ['Desbloquea el súper: Segunda primavera (renace con un 25 % de la vida).', 'Si el brote no se usa, florece y cura un 15 %.', 'Renace con un 40 % de la vida y empuja a los rivales de alrededor.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   willson: { name: 'Willson', cost: 2, role: 'Camarero', color: '#d07a32', hp: 620, atk: 45, range: 2, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Plato volador', atkDesc: 'lanza un plato de su bandeja como un disco contra un rival hasta 2 casillas en vertical u horizontal: 45 de daño. Recarga 1 s.',
     abilName: '¡Marchando un café!', desc: 'Súper (se carga con 5 básicos): sirve un café al aliado con menos vida (en porcentaje), esté donde esté del campo: le cura un 25 % de su vida y le da +25 % de velocidad de ataque durante 3 s. A ★3 sirve a 2 aliados. Habilidad «Galleta rota» (desde ★2): al caer se desmigaja y deja 3 migas en casillas libres de alrededor; el aliado que pise una se cura un 10 %.',
@@ -412,23 +417,24 @@ const TRIOS = [
   ['Los celestiales', '#ffd86b', ['egis', 'serafo', 'nimbo']],
   ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
   ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
+  ['Las Hijas del Rocío', '#ff8fb3', ['cali']],   // faltan 2: aún sin maestría de trío ni historia
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
 const TRIO_BG = { 'El Gran Circo': 'circo', 'Los del Último Minuto': 'estadio', 'Guardianes de Piedra': 'piedra', 'La Brigada del Fogón': 'fogon', 'Los Ecos': 'ecos', 'Los Engranajes': 'engranajes',
   'Los Sin Descanso': 'sindescanso', 'Hijos de la Selva': 'selva', 'Clan del Loto': 'loto', 'La Manada Salvaje': 'manada', 'Los de las Profundidades': 'profundidades', 'Los Visitantes': 'visitantes', 'Circuito Prime': 'circuito',
-  'Los celestiales': 'celestiales', 'Los Condenados': 'condenados', 'Juguetes rotos': 'juguetes', 'Los Reyes del Casino': 'juegos' };
+  'Los celestiales': 'celestiales', 'Los Condenados': 'condenados', 'Juguetes rotos': 'juguetes', 'Los Reyes del Casino': 'juegos', 'Las Hijas del Rocío': 'rocio' };
 // dónde está el suelo en cada foto (f: 0 arriba, 1 abajo) y cuánto se amplía (z): así el personaje parece estar de pie en él
-const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25], celestiales: [.9, 1.3], condenados: [.88, 1.3], juguetes: [.78, 1.3], juegos: [.8, 1.3] };
+const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25], celestiales: [.9, 1.3], condenados: [.88, 1.3], juguetes: [.78, 1.3], juegos: [.8, 1.3], rocio: [.86, 1.3] };
 function placeBg(bg) {   // coloca la foto para que el suelo quede justo donde pisa el personaje (82 % del alto del visor)
   const v = $('#viewer'); if (!bg) { v.style.backgroundImage = v.style.backgroundColor = ''; return; }
   const h = v.clientHeight; if (!h) return requestAnimationFrame(() => placeBg(bg));
-  const [f, z0] = BG_POS[bg] || [.85, 1.25], z = bg === 'juguetes' || bg === 'juegos' ? Math.max(z0, v.clientWidth / h * 1.01) : z0, col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
+  const [f, z0] = BG_POS[bg] || [.85, 1.25], z = bg === 'juguetes' || bg === 'juegos' || bg === 'rocio' ? Math.max(z0, v.clientWidth / h * 1.01) : z0, col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
   v.style.backgroundColor = col; v.style.backgroundImage = `linear-gradient(to bottom, transparent 75%, ${col}), url(${u})`;
   v.style.backgroundSize = `100% 100%, auto ${Math.round(z * h)}px`; v.style.backgroundRepeat = 'no-repeat';
   v.style.backgroundPosition = `0 0, center ${Math.round(.82 * h - f * z * h)}px`;
 }
-const BG_COL = {"celestiales": "#8f7fd8", "condenados": "#a03048", "juguetes": "#a05c40", "juegos": "#5f4a78", "circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
+const BG_COL = {"rocio": "#5fae2c", "celestiales": "#8f7fd8", "condenados": "#a03048", "juguetes": "#a05c40", "juegos": "#5f4a78", "circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
 const TRIO_LADDER = () => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
@@ -1571,7 +1577,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -3265,9 +3271,9 @@ function aiNeed(t) {
 }
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1, nimbo: 1, plumbo: 1 };          // solo atacan en línea recta (sin diagonal)
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1, nimbo: 1, plumbo: 1, cali: 1 };          // solo atacan en línea recta (sin diagonal)
 const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0, mauna: 1, nelu: 1, duno: 1, feiron: 1, batisko: 1, dollix: 1, fix: 1, kairo: 1 };   // castigan ir amontonados
-const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1, serafo: 1, nimbo: 1 };   // curan o protegen a los aliados de alrededor
+const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1, serafo: 1, nimbo: 1, cali: 1 };   // curan o protegen a los aliados de alrededor
 function aiArrange(P) {
   const E = team('e'); if (E.length < 2 && !P.length) return;
   const D = u => CHARS[u.type] || SUMMONS[u.type];
@@ -4381,7 +4387,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231e').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231f').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4957,7 +4963,7 @@ function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon && u.waveK == null)) removeUnit(u);   // (los esqueletos de las oleadas de la historia SÍ se quedan)
   showEnemies();
   seqN = 0; for (const u of units) u.seq = ++seqN;
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -6047,6 +6053,7 @@ function attack(u, t) {
   if (u.type === 'maxer') return maxerDisc(u, t);
   if (u.type === 'dollix') return dollixPunch(u, t);
   if (u.type === 'willson') return willsonPlate(u, t);
+  if (u.type === 'cali') return caliSeed(u, t);
   if (u.type === 'eiv') return eivBasic(u, t);
   if (u.type === 'caros') return carosSweep(u, t);
   if (u.type === 'yuki') return yukiStars(u, t);
@@ -6143,7 +6150,7 @@ function aoe(source, c, r, rad, dmg) {
   for (const v of units) if (v.alive && v.team !== source.team && Math.max(Math.abs(v.c - c), Math.abs(v.r - r)) <= rad) damage(v, dmg, source, 'big');
 }
 // cp = súper copiado por Sevora: { type, level, atk, pow }
-const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo']);
+const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo', 'cali']);
 // súpers que salen alrededor o en línea: no esperan al ataque, pero sí a que vayan a dar a alguien
 const superVe = (u, f) => { const s = cellOf(u); return enemiesOf(u).some(v => { if (v.ingr || v.diveT > 0 || v.moltT > 0) return false; const q = cellOf(v); return f(q.c - s.c, q.r - s.r); }); };
 const SUPER_SI = {
@@ -6169,6 +6176,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'maxer') return maxerSuper(u, L, A);
   if (T === 'dollix') return dollixSuper(u, t, L);
   if (T === 'willson') return willsonCoffee(u, L);
+  if (T === 'cali') return caliSpring(u, L);
   if (T === 'eiv') return eivSuper(u, t, L, A);
   if (T === 'caros') return carosSuper(u, t, L);
   if (T === 'yuki') return yukiBlizzard(u, L, A);
@@ -6798,7 +6806,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.pink = (unitSkin(src) || {}).sombra === 'rosa'; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     dia(src, 'glop', 1, dead.type);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
@@ -7202,6 +7210,59 @@ function willsonTick() {
     p.done = true; dropMesh(p);
     const h = Math.min(w.maxHp - w.hp, Math.round(w.maxHp * .1)); if (h > 0) { w.hp += h; floatText(w, '+' + h, 'heal'); }
     burstAt(p.gx, p.gy, .3, '#c8742a', 10, { spd: 1.2, up: 1.6 }); burstAt(w.gx, w.gy, .5, '#9dffb0', 8, { glow: true, spd: .8, up: 2, g: -2 });
+  }
+}
+/* CALI (Las Hijas del Rocío, coste 3): hada de las flores, apoyo. Básico: semilla a 3 casillas. Súper «Segunda primavera»: brote de 4 s en el aliado con menos vida;
+   si cae con él puesto renace con el 25 % (★3: 40 % y empuja a los de alrededor), una vez por ronda. ★2: si no se usa, florece y cura un 15 %. */
+const CA_DUR = 4, CA_VIDA = [.25, .25, .4], CA_FLOR = .15, CA_REN = .45;
+const caliVale = (u, v) => v.alive && v.team === u.team && !v.ingr && !v.summon && !v.balloon && v.maxHp > 0 && !(v.diveT > 0 || v.moltT > 0);
+function caliCura(v, k) { const h = Math.min(v.maxHp - v.hp, Math.round(v.maxHp * k)); if (h > 0) { v.hp += h; floatText(v, '+' + h, 'heal'); } }
+function caliSeed(u, t) {
+  schedule(.24, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot(); const A = muzzleOf(u, t, .5), dur = Math.max(.2, manh(cellOf(u), cellOf(t)) / 8);
+    fx3('fx_cali_semilla', { solid: true, dur, tick(p, m, k) { const B = chestOf(t, .4); m.position.lerpVectors(A, B, k); m.position.y += Math.sin(k * Math.PI) * .16; m.rotation.set(0, Math.atan2(B.x - A.x, B.z - A.z), 0); m.rotateX((k - .5) * .7); m.rotateZ(p.t * 14); m.scale.setScalar(.24); } });
+    schedule(dur, () => {
+      if (!t.alive || t.diveT > 0 || t.moltT > 0) return; damage(t, basicDmg(u), u); if (u.alive) charge(u); sfx.hit();
+      burstAt(t.gx, t.gy, .45, '#ffb23a', 6, { spd: 1.4, up: 1.3 }); burstAt(t.gx, t.gy, .45, '#9cc23a', 4, { spd: 1.1, up: 1.5 });
+    });
+  });
+}
+function caliSpring(u, L) {
+  const al = units.filter(v => caliVale(u, v)).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp || a.seq - b.seq), v = al.find(v => v !== u && !v.renacido && !(v.brT > 0)) || al.find(v => !v.renacido && !(v.brT > 0));
+  floatText(u, '¡Segunda primavera!', 'sup');
+  if (!v) return schedule(.4, () => { if (al[0] && al[0].alive) { caliCura(al[0], CA_FLOR); caliFlor(al[0], .6); } });   // todos han renacido ya
+  schedule(.4, () => {
+    if (!caliVale(u, v) || v.renacido) return; const id = v.brId = (v.brId || 0) + 1; v.brT = CA_DUR; v.brL = L; v.brBy = u; sfx.merge();
+    burstAt(v.gx, v.gy, .15, '#9cc23a', 10, { spd: 1.1, up: 1.8 });
+    fx3('fx_cali_brote', { solid: true, dur: CA_DUR + .05, tick(p, m) {   // corona de brotes a sus pies mientras dura
+      if (!(v.brT > 0) || v.brId !== id || !v.alive) { p.kill = true; m.visible = false; return; }
+      const g = Math.min(1, p.t / .3), out = Math.min(1, v.brT / .25); m.position.copy(W3(v.gx, v.gy, .02)); m.rotation.set(0, p.t * .7, 0); m.scale.setScalar(.95 * g * (g < 1 ? 1.15 : 1 + Math.sin(p.t * 5) * .02) * out + .001);
+    } });
+  });
+}
+function caliRenace(t) {   // cae con el brote puesto: se cierra un capullo y vuelve a salir de él
+  const L = t.brL || 1, k = CA_VIDA[L - 1]; t.brT = 0; t.renacido = true; t.renT = CA_REN; t.hp = Math.max(1, Math.round(t.maxHp * k)); t.burn = null; t.stun = 0; t.hold = Math.max(t.hold || 0, CA_REN);
+  dia(t.brBy, 'cali'); floatText(t, '¡Renace!', 'sup'); floatText(t, '+' + t.hp, 'heal'); sfx.super(); caliFlor(t, CA_REN + .35);
+  if (L < 3) return;
+  const o = cellOf(t);
+  for (const v of enemiesOf(t).filter(v => !v.boss && !v.def.fixed && !v.throned && !v.bearers && !v.ingr && !(v.diveT > 0 || v.moltT > 0 || v.potT > 0 || v.dashT > 0)).sort((a, b) => a.seq - b.seq)) {
+    const q = cellOf(v), dc = q.c - o.c, dr = q.r - o.r; if (Math.max(Math.abs(dc), Math.abs(dr)) !== 1) continue;
+    const to = [[dc, dr], [dc, 0], [0, dr]].map(([a, b]) => ({ c: q.c + a, r: q.r + b })).find(x => (x.c !== q.c || x.r !== q.r) && x.c >= 0 && x.c < COLS && x.r >= 0 && x.r < ROWS && !occ.has(key(x.c, x.r)) && !sim.blocks.has(key(x.c, x.r)) && Math.max(Math.abs(x.c - o.c), Math.abs(x.r - o.r)) > 1);
+    if (!to) continue; v.lock = null; v.prevStep = null; v.chase = null; setOcc(v, to.c, to.r); v.move = { fc: q.c, fr: q.r, c: to.c, r: to.r, t: 0, dur: .22 }; floatText(v, '¡Empujado!', 'sup');
+  }
+}
+function caliFlor(v, dur) {   // seis pétalos cerrados a su alrededor que se abren y caen
+  for (let i = 0; i < 6; i++) { const g = i * Math.PI / 3; fx3('fx_cali_petalo', { solid: true, dur, tick(p, m, k) {
+    const e = Math.min(1, p.t / .1), a = clamp((k - .3) / .5, 0, 1), ab = -.32 + 1.55 * a * a * (3 - 2 * a), out = clamp((1 - k) / .2, 0, 1), rr = .3 + .06 * a; m.position.copy(W3(v.gx, v.gy, .03)); m.position.x += Math.sin(g) * rr; m.position.z += Math.cos(g) * rr;
+    m.rotation.set(0, g, 0); m.rotateX(ab); m.scale.set(.62 * e, .82 * e * (.4 + .6 * out), .62 * e); m.material.opacity = out; } }); }
+  burstAt(v.gx, v.gy, .5, '#ffd27a', 10, { glow: true, spd: 1.2, up: 1.8 });
+}
+function caliTick(dt) {
+  for (const v of units) {
+    if (v.renT > 0) v.renT -= dt;
+    if (!(v.brT > 0)) continue; if (!v.alive) { v.brT = 0; continue; }
+    v.brT -= dt; if (v.brT > 0) continue; v.brT = 0;
+    if (v.brL >= 2) { caliCura(v, CA_FLOR); caliFlor(v, .6); }
   }
 }
 /* DOLLIX (Circuito Prime, coste 2): muñeca robot. Básico: puño de muelle (2 casillas). Súper: hilos de marioneta (controla al rival).
@@ -8934,6 +8995,7 @@ function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del ciel
   if (!t.alive) return;
   if (!sky && (kind === '' || kind === 'bat') && source && source.team !== t.team && sim.walls && egisBlocks(t, source)) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }
+  if (t.renT > 0) return;   // renaciendo (Cali)
   if (t.diveT > 0 || t.moltT > 0) return;   // Sise mudando / Batisko sumergido en su lago: no le llega nada
   if (source && source.saltB > sim.t && kind !== 'big') amt *= 1.1;   // sal de Feirón: +10 % de daño de los básicos
   if (t.pendHit && t.pendHit.src === source) feironHitFx(t);
@@ -8948,7 +9010,8 @@ function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del ciel
   if (t.def.pza && sim.mec && sim.mec.lit && sim.mec.lit.alive && sim.mec.lit !== t) { t.flash = .06; return; }   // Syle: solo la ficha que brilla
   if (t.potT > 0) a = Math.round(a * .5);   // Feirón dentro de la olla: 50 % menos de daño
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
-  t.hp -= a; if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
+  t.hp -= a; if (t.hp <= 0 && t.brT > 0 && G.state === 'fight') caliRenace(t);
+  if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   if (t.boss) t.low = Math.min(t.low ?? t.maxHp, t.hp);   // lo más bajo que ha llegado el jefe (aunque luego se cure)
   if (t.type === 'syle' && t.level >= 2 && !t.enroc && !t.summon && t.hp > 0 && t.hp < t.maxHp * .3 && G.state === 'fight') syleCastle(t);
   if (t.type === 'gabriel' && !t.cosido && !t.summon && t.hp > 0 && t.hp < t.maxHp * .5 && G.state === 'fight') gabrielSew(t);
@@ -8985,7 +9048,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); if (!PUZ()) $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); willsonTick(dt); batiskoTick(dt); baltorTick(dt); siseTick(dt); maxerTick(dt); if (G.boss) mecTick(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); willsonTick(dt); batiskoTick(dt); baltorTick(dt); siseTick(dt); maxerTick(dt); caliTick(dt); if (G.boss) mecTick(dt);
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
@@ -9059,7 +9122,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; u.pbSup = 0; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, brT: 0, renT: 0, renacido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; u.pbSup = 0; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
@@ -9782,7 +9845,7 @@ const tutPay = t => !!t && (G.shop || []).includes(t) && priceFor(t, team('p').f
 const tutNew = () => (G.shop || []).filter(t => t && !tutHas(t) && tutPay(t)).sort((a, b) => CHARS[b].cost - CHARS[a].cost)[0];   // carta nueva que se puede pagar
 // cartas de la batalla guiada: siempre salen las que se están explicando
 function tutShop() {
-  const D = shuffle(deckTypes().slice()), good = D.filter(t => !SUPPORT_TYPES[t] && !['serafo', 'willson', 'nimbo', 'dollix'].includes(t)), S = good.length ? good : D;
+  const D = shuffle(deckTypes().slice()), good = D.filter(t => !SUPPORT_TYPES[t] && !['serafo', 'willson', 'nimbo', 'dollix', 'cali'].includes(t)), S = good.length ? good : D;
   if (G.round === 1 && !TUT.a) {
     let best = null; for (const a of S) for (const b of D) { const c = CHARS[a].cost + CHARS[b].cost; if (a !== b && c <= 6 && (!best || c > best[2])) best = [a, b, c]; }
     TUT.a = best ? best[0] : S.sort((x, y) => CHARS[x].cost - CHARS[y].cost)[0]; TUT.b = best ? best[1] : null;

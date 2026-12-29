@@ -376,3 +376,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Torneo (28-12, versión u): 48 % equipos a ★2 y 41 % a ★3 (150 cada uno). Maestría «Un disparo, una kill» (del usuario); diamante «Entre ceja y ceja» (2 rivales o más con el mismo súper, 200 veces; antes 3, imposible con el tope nuevo; al principio 300 bajas: demasiado fácil, el usuario hacía 11 por partida). Código: `plumboPaz`, `plumboLejos`, `plumboShot`, `plumboGrace`. Modelo: plumbo_rig/anim.py + animar.py (30000 1024); efectos: plumbo_fx.py.
 - Trío completo: maestría de trío «Se acabó el recreo» (TRIO_MASTERY 17), con foto, marco y fondo. Sin historia todavía.
 
+
+## Cali (Las Hijas del Rocío, 1.ª de 3; nombre del trío PROVISIONAL)
+- Hada de las flores, apoyo. Coste 3, vida 760, atk 48, alcance 3 en línea recta, recarga 1 s, súper con 4 semillas. Kit A elegido por el usuario (28-12). Modelo Drive 1wYPN203puzzFRQumrVTM4SAX7EC98q50; siempre flota.
+- Súper «Segunda primavera»: brote de 4 s en el aliado con menos vida (%) que no haya renacido; si cae, renace con el 25 % (0,45 s sin recibir daño dentro del capullo). Cada aliado, una vez por ronda. ★2: si no se usa, cura un 15 %. ★3: renace con el 40 % y empuja 1 casilla a los de alrededor. Si ya han renacido todos, cura un 15 %.
+- Código: `caliSeed`, `caliSpring`, `caliRenace` (gancho en `damage`), `caliTick`; estado `brT/brL/brBy/renT/renacido`. Efectos: cali_fx.py (semilla, brote, petalo). Modelo: cali_rig/anim.py (20000 1024) + despegar + normales suavizadas.
+- Torneo (29-12): 53 % a ★2 y 49 % a ★3. Maestría «Nadie se queda en el suelo»; diamante «Aquí no se muere nadie» (200 renacidos). Sin maestría de trío ni historia hasta que estén las 3.
