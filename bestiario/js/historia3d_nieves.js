@@ -20,7 +20,7 @@ export function polvo(sc) {   // nieve, hojas o astillas que saltan
 /* ---------- GLACIUS: LAS DIANAS DE MADERA ---------- */
 export async function dianas(ctx) {
   const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 73.74), { sc, cam } = E, META = 30, DUR = 45;
-  fondoCss(E, ctx.FONDO('dianas')); const NV = await nevado(); if (E.dead) return fin; const nm = NV.mat();
+  fondoCss(E, ctx.FONDO('ddianas')); const NV = await nevado(); if (E.dead) return fin; const nm = NV.mat();
   cam.position.set(0, 3.9, 6.4); cam.lookAt(0, 1.75, -6); luz(sc, 0xffffff, 0x8fa8e0, 2.5, 0xffe8c8, 1.5); const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), P = polvo(sc), asp = clamp(E.W / E.H, .4, .62) / .462;
   const sm = new THREE.MeshBasicMaterial({ color: 0x5a78b8, transparent: true, opacity: .28, depthWrite: false }), sombra = (x, z, a, b) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), sm); m.rotation.x = -PI / 2; m.position.set(x, .02, z); m.scale.set(a, b, 1); sc.add(m); };
   // puestos: cada silueta sale de detrás de un muro, un montículo o una caja
@@ -61,7 +61,7 @@ export async function dianas(ctx) {
 /* ---------- YUKI: LA HUIDA POR LAS COPAS ---------- */
 export async function copas(ctx) {
   const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 58), { sc, cam } = E, META = 430, NIEVE = 285, GR = 21, VY = 7.4;
-  const f1 = fondoCss(E, ctx.FONDO('copasnieve')), f2 = fondoCss(E, ctx.FONDO('copas'), 1); f2.style.transition = 'none'; const G = await piezas('hist_copas'); if (E.dead) return fin; f1.style.display = 'block';
+  const f1 = fondoCss(E, ctx.FONDO('dcopasnieve')), f2 = fondoCss(E, ctx.FONDO('copas'), 1); f2.style.transition = 'none'; const G = await piezas('hist_copas'); if (E.dead) return fin; f1.style.display = 'block';
   const asp = clamp(E.W / E.H, .42, .62) / .462; cam.position.set(0, 3.5, 6.6); cam.lookAt(0, .75, -4.5); luz(sc, 0xffffff, 0x7fb090, 2.4, 0xfff0c8, 1.7); const cB = new THREE.Color(0xb8e8a8), cN = new THREE.Color(0xdceaff); sc.fog = new THREE.Fog(0xb8e8a8, 17, 44);
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), P = polvo(sc), mk = (n, s) => { const m = new THREE.Mesh(G[n], mat); if (s) m.scale.setScalar(s); return m; }, mundo = new THREE.Group(); sc.add(mundo);
   const yu = S.createCharacter('yuki', null); yu.root.rotation.y = PI; sc.add(yu.root); const ni = [-1, 1].map(s => { const r = S.createCharacter('ninjaV', null); r.root.rotation.y = PI; sc.add(r.root); return { r, s, f: s > 0 ? 1.3 : 0 }; });

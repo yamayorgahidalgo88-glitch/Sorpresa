@@ -12,7 +12,7 @@ const DIA = sc => luz(sc, 0xffffff, 0xb8a8e8, 2.2, 0xfff0d0, 1.6), NOCHE = sc =>
 
 /* ---------- 1. EL ENTRENAMIENTO ---------- */
 export async function entreno(ctx) {
-  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 42), { sc, cam } = E, META = 20, CA = 1.47; fondoCss(E, ctx.FONDO('cieloc')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
+  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 42), { sc, cam } = E, META = 20, CA = 1.47; fondoCss(E, ctx.FONDO('dcieloc')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
   const asp = E.W / E.H, di = 2.9 / (Math.tan(21 * PI / 180) * Math.min(asp, .75)); cam.position.set(0, 2.0 + di * .36, di * .80); cam.lookAt(0, .7, -2.6); cam.setViewOffset(E.W, E.H, 0, -E.H * .11, E.W, E.H); DIA(sc); const mat = VC(), P = polvo(sc), eg = S.createCharacter('egis', null), e0 = eg.root.scale.x; sc.add(eg.root); const som = sombra(sc, .5);
   const lo = [...Array(26)].map((_, i) => { const m = new THREE.Mesh(G.losa_c, mat); m.position.z = 4 - i * 2; sc.add(m); return m; }), nu = [...Array(12)].map((_, i) => { const m = new THREE.Mesh(G.nube_a, mat); m.position.set((i % 2 ? 1 : -1) * R(3.6, 6.5), R(-1.6, -.5), 2 - i * 4.2); m.scale.setScalar(R(1, 1.7)); sc.add(m); return m; });
   let ob = [], c = 1, x = 0, y = 0, vy = 0, n = 0, vidas = 4, est = 'corre', sig = 6, fila = 0, res = 0, zoom = 0; const HUD = () => pinta(`<span>${vidasT(vidas, 4)}</span><span>🎯 ${n} / ${META}</span>`), VEL = () => 6.6 + Math.min(1, n / META) * 3.2;
@@ -39,7 +39,7 @@ export async function entreno(ctx) {
 
 /* ---------- 4. LA HUIDA ---------- */
 export async function huida(ctx) {
-  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 34), { sc, cam } = E, META = 22, ALT = 5.6, SX = -1.05; fondoCss(E, ctx.FONDO('cielonoche')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
+  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 34), { sc, cam } = E, META = 22, ALT = 5.6, SX = -1.05; fondoCss(E, ctx.FONDO('dcielonoche')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
   const asp = E.W / E.H, mh = Math.tan(17 * PI / 180), di = Math.max(ALT / 2 / mh * 1.32, 2.0 / (mh * asp)); cam.position.set(0, ALT / 2 + .1, di); cam.lookAt(0, ALT / 2 + .1, 0); NOCHE(sc); const mat = VC(), P = polvo(sc), W = mh * asp * di, se = S.createCharacter('serafo', null); se.root.scale.multiplyScalar(.80); const g = new THREE.Group(); se.root.position.y = -.5; g.add(se.root); sc.add(g); const luzS = brillo(0xffe08a, 2.2); luzS.material.opacity = .4; g.add(luzS);
   const nu = [...Array(10)].map((_, i) => { const m = new THREE.Mesh(G.nube_c, new THREE.MeshLambertMaterial({ vertexColors: true, color: 0xb8a8ff })); m.position.set(-W - 1 + i * 1.3, R(-.9, -.4), R(-.6, .7)); m.scale.setScalar(R(1.2, 1.9)); sc.add(m); return m; });
   let ob = [], re = [], y = 3, vy = 0, sube = false, n = 0, vidas = 4, est = 'listo', sig = 0, hechas = 0, res = 0, red = 6; const HUD = () => pinta(`<span>${vidasT(vidas, 4)}</span><span>🏰 ${n} / ${META}</span>`), VEL = () => 2.7 + Math.min(1, n / META) * 1.0;
@@ -69,7 +69,7 @@ const morada = tex => {
   x.putImageData(d, 0, 0); const t = tex.clone(); t.image = c; t.needsUpdate = true; return MORADA = t; };
 const deMorado = rig => rig.root.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { if (m.userData.morada || !m.map || !m.map.image || !m.map.image.width) return; m.map = morada(m.map); m.userData.morada = 1; m.needsUpdate = true; }); });
 export async function nido(ctx) {
-  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 32), { sc, cam } = E, DUR = 48; fondoCss(E, ctx.FONDO('nidojuego')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
+  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 32), { sc, cam } = E, DUR = 48; fondoCss(E, ctx.FONDO('dnidojuego')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
   const asp = E.W / E.H, di = 2.5 / (Math.tan(16 * PI / 180) * Math.min(asp, .62)); cam.position.set(0, 3.5, di); cam.lookAt(0, 2.6, 0); DIA(sc); const mat = VC(), P = polvo(sc), tw = Math.tan(16 * PI / 180) * di * asp;
   const ma = S.createCharacter('nimbo', null); ma.root.scale.multiplyScalar(2.35); ma.root.position.set(0, .75, -1.7); sc.add(ma.root); const ni = new THREE.Mesh(G.nido_c, mat); ni.scale.setScalar(1.45); ni.position.set(0, 0, .5); sc.add(ni); sombra(sc, 1.9).position.set(0, .01, .5);
   const PU = [[-.72, .62], [.02, .42], [.76, .62], [-.36, 1.02], [.42, 1.02]], hu = PU.map(([x, z]) => { const m = new THREE.Mesh(G.huevo_c, mat); m.scale.setScalar(.72); m.position.set(x, .36, z); m.casa = m.position.clone(); sc.add(m); return m; });
@@ -114,7 +114,7 @@ export async function nana(ctx) {
 
 /* ---------- 8. UN, DOS, TRES… ---------- */
 export async function escondite(ctx) {
-  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 42), { sc, cam } = E, SITIO = [4.6, 9.0, 13.8, 18.2, 23.0, 27.6], LARGO = 32.5, RAD = .78, TAPA = ['nube_a', 'columna_c', 'roca_c', 'nube_a', 'columna_r', 'nube_a'], LADO = [-.9, .8, -.5, .9, -.8, .5]; fondoCss(E, ctx.FONDO('cieloc')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
+  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 42), { sc, cam } = E, SITIO = [4.6, 9.0, 13.8, 18.2, 23.0, 27.6], LARGO = 32.5, RAD = .78, TAPA = ['nube_a', 'columna_c', 'roca_c', 'nube_a', 'columna_r', 'nube_a'], LADO = [-.9, .8, -.5, .9, -.8, .5]; fondoCss(E, ctx.FONDO('dcieloc')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
   const asp = E.W / E.H, k0 = Math.max(1, .56 / asp); DIA(sc); const mat = VC(), P = polvo(sc); for (let i = 0; i < 23; i++) { const m = new THREE.Mesh(G.losa_c, mat); m.position.z = 4 - i * 2; sc.add(m); } for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(G.nube_a, mat); m.position.set((i % 2 ? 1 : -1) * R(3.6, 6.4), R(-1.6, -.6), 4 - i * 1.6); m.scale.setScalar(R(1, 1.8)); sc.add(m); }
   const ZP = -LARGO - 1.2, pu = new THREE.Mesh(G.puerta_c, mat); pu.scale.setScalar(1.5); pu.position.z = ZP - .6; sc.add(pu); const ho = [-1, 1].map(s => { const p = new THREE.Group(), m = new THREE.Mesh(G.hoja_c, mat); m.scale.set(s * -1.5, 1.5, 1.5); p.position.set(s * 1.8, 0, ZP - .75); p.add(m); sc.add(p); p.s = s; return p; });
   const eg = S.createCharacter('egis', null); eg.root.scale.multiplyScalar(1.55); eg.root.position.set(0, 0, ZP + 1.3); sc.add(eg.root); sombra(sc, .8).position.set(0, .015, ZP + 1.3); const foco = new THREE.Mesh(new THREE.PlaneGeometry(4.4, LARGO + 3), new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: 0, depthWrite: false })); foco.rotation.x = -PI / 2; foco.position.set(0, .03, -LARGO / 2); sc.add(foco);
@@ -141,7 +141,7 @@ export async function escondite(ctx) {
 
 /* ---------- 9. LA MURALLA ---------- */
 export async function escudos(ctx) {
-  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 34), { sc, cam } = E, META = 40, RE = 1.35, RG = 3.75; fondoCss(E, ctx.FONDO('cieloc')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
+  const { T, S } = ctx, { E, fin, salir, on, luego, pinta } = arranca(ctx, 34), { sc, cam } = E, META = 40, RE = 1.35, RG = 3.75; fondoCss(E, ctx.FONDO('dcieloc')); const G = await piezas('hist_celeste'); if (E.dead) return fin;
   const asp = E.W / E.H, di = 3.75 / (Math.tan(17 * PI / 180) * Math.min(asp, .62)); cam.position.set(0, di * .70, di * .72 - .2); cam.lookAt(0, .2, -1.0); DIA(sc); const mat = VC(), P = polvo(sc), pl = new THREE.Mesh(G.plaza_c, mat); pl.scale.set(1.32, 1, 1.32); sc.add(pl);
   for (let i = 0; i < 18; i++) { const m = new THREE.Mesh(G.nube_a, mat), a = i / 18 * 2 * PI; m.position.set(Math.cos(a) * 6.1, -1.4, Math.sin(a) * 6.1); m.scale.setScalar(R(1.3, 2)); sc.add(m); } [-1, 1].forEach(s => { const m = new THREE.Mesh(G.columna_c, mat); m.position.set(s * 2.6, 0, -4.4); sc.add(m); });
   const ch = (n, k, x, z, r = 0) => { const q = S.createCharacter(n, null); q.root.scale.multiplyScalar(k); q.root.position.set(x, 0, z); q.root.rotation.y = r; sc.add(q.root); sombra(sc, .42 * k).position.set(x, .015, z); return q; }, se = ch('serafo', .98, -.18, -.05), ni = ch('nimbo', .62, .42, .22), eg = S.createCharacter('egis', null); eg.root.scale.multiplyScalar(1.12); sc.add(eg.root); const som = sombra(sc, .5);
