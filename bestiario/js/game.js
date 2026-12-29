@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231q';
-import { DIA } from './diamante.js?v=20261231q';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231q';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231q';
-import * as NRM from './normas.js?v=20261231q';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231q';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231r';
+import { DIA } from './diamante.js?v=20261231r';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231r';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231r';
+import * as NRM from './normas.js?v=20261231r';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231r';
 
 /* =========================================================
    DATOS
@@ -577,8 +577,11 @@ let ac = null;
 const SET_KEY = 'bdb_ajustes_v1';
 const SET = Object.assign({ dmgNums: true, mute: false, master: 100, music: 100, battle: 100, chars: 100, ui: 100 },
   (() => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })());
-const pxRatio = () => SET.low ? 1 : Math.min(devicePixelRatio || 1, 2);
-window.__lowGfx = !!SET.low;   // gráficos bajos: sin sombras y a menos resolución (models.js lo lee)
+// CALIDAD AUTOMÁTICA: si el móvil no llega, baja sola (0 = todo · 3 = lo mínimo) y se acuerda para la próxima vez; cada día prueba un escalón mejor. Solo cambia el dibujo, nunca el combate.
+const CAL_KEY = 'bdb_calidad', CAL = (() => { const hoy = Math.floor(Date.now() / 864e5); let c = null; try { c = JSON.parse(localStorage.getItem(CAL_KEY)); } catch (e) { } if (!c) c = { n: navigator.deviceMemory && navigator.deviceMemory <= 3 ? 1 : 0, d: hoy }; if (c.d !== hoy) c = { n: Math.max(0, c.n - 1), d: hoy }; c.n = SET.low ? 3 : Math.min(3, Math.max(0, c.n | 0)); return c; })();
+const pxRatio = () => Math.min(devicePixelRatio || 1, [2, 1.6, 1.25, 1][CAL.n]), pxLienzo = () => Math.min(devicePixelRatio || 1, [2, 1.6, 1.4, 1.25][CAL.n]);
+const calPon = () => { window.__lowGfx = CAL.n >= 2; document.documentElement.classList.toggle('flojo', CAL.n >= 1); };
+calPon();   // gráficos bajos: sin sombras y a menos resolución (models.js lo lee)
 const applyCb = () => document.body.classList.toggle('cb', !!SET.cb);   // modo daltónico: paleta azul/naranja (rival con rayas), curación en celeste, derrota en violeta y más saturación
 applyCb();
 const saveSet = () => { try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) { } };
@@ -728,7 +731,7 @@ document.addEventListener('visibilitychange', () => { if (!ac) return; if (docum
 /* =========================================================
    LIENZOS Y PROYECCIÓN DEL TABLERO
    ========================================================= */
-const canvas = $('#c'), ctx = canvas.getContext('2d'), fxc = $('#fx'), fx = fxc.getContext('2d');
+const canvas = $('#c'), fxc = $('#fx'), fx = fxc.getContext('2d'); let ctx = canvas.getContext('2d');
 let W = 0, Hs = 0, dpr = 1, S = 1, OX = 0, OY = 0;
 // MIRROR: en el amistoso, el invitado ve el combate (que se simula siempre desde el lado del anfitrión) girado 180°
 let MIRROR = false;
@@ -751,16 +754,27 @@ const B3 = {};
 function initBattle3D() {
   const renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true });
   renderer.setPixelRatio(pxRatio());
-  const scene = new THREE.Scene(); setupScene(renderer, scene);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(9, 12), new THREE.ShadowMaterial({ opacity: 0.34 }));
+  const scene = new THREE.Scene(), sun = setupScene(renderer, scene);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 9.8), new THREE.ShadowMaterial({ opacity: 0.34 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   const camera = new THREE.PerspectiveCamera(BOARD.cam.fov, BOARD.w / BOARD.h, 1, 100);
   camera.position.set(...BOARD.cam.pos); camera.rotation.set(...BOARD.cam.rot, 'YXZ');
-  Object.assign(B3, { renderer, scene, camera });
+  Object.assign(B3, { renderer, scene, camera, sun, ground }); calSombras();
+}
+// sombras: se recalculan un fotograma sí y otro no (no se nota) y en los móviles flojos se quitan
+function calSombras() { const { renderer, sun, ground } = B3; if (!renderer) return; const si = CAL.n < 2; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; if (sun.castShadow !== si) sun.castShadow = si; ground.visible = si; const t = CAL.n ? 512 : 1024; if (sun.shadow.mapSize.x !== t) { sun.shadow.mapSize.set(t, t); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } }
+function calBaja() { CAL.n++; calPon(); try { localStorage.setItem(CAL_KEY, JSON.stringify(CAL)); } catch (e) { } for (const R of [B3.renderer, HS.renderer, ST.renderer]) if (R) R.setPixelRatio(pxRatio()); HS.w = ST.w = 0; calSombras(); if (G.screen === 'battle') layout(); }
+// mide los fotogramas de verdad en ventanas de 2 s; con dos seguidas por debajo de 42 por segundo baja un escalón (los parones sueltos de cargar un modelo no cuentan)
+const CM = { t: 0, n: 0, mal: 0, esp: 3 };
+function calMide(ms) {
+  if (CAL.n >= 3 || document.hidden || ms > 250 || navigator.webdriver && !window.__calAuto || !(G.screen === 'home' || G.screen === 'battle' && (G.state === 'fight' || G.state === 'plan'))) return;
+  if (CM.esp > 0) { CM.esp -= ms / 1000; return; }
+  CM.t += ms; CM.n++; if (CM.t < 2000) return; const m = CM.t / CM.n; CM.t = CM.n = 0;
+  if (m > 24) { if (++CM.mal >= 2) { CM.mal = 0; CM.esp = 3; calBaja(); } } else CM.mal = 0;
 }
 let BG = null;
 function layout() {
-  W = innerWidth; Hs = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+  FONDO.k = null; W = innerWidth; Hs = innerHeight; dpr = pxLienzo();
   for (const c of [canvas, fxc]) { c.width = Math.round(W * dpr); c.height = Math.round(Hs * dpr); }
   const topH = $('#top').offsetHeight || 60, botH = $('#bottom').offsetHeight || 230, availH = Hs - topH - botH;
   const [x0, x1] = [225, 742], [y0, y1] = [267 - 95, 781];
@@ -988,7 +1002,7 @@ function show(screen) {
   if (screen !== 'detail' && ST.renderer) ST.renderer.domElement.style.filter = '';
   if (screen === 'detail') stageMount(screen);
   if (screen === 'user' && VW && $('#pf3d')) stageMount('profile');
-  if (battle) layout(); else if (B3.renderer && canvas.width > 2) { suelta3D(B3.renderer, B3.scene); for (const c of [canvas, fxc]) c.width = c.height = 2; }   // al salir de la partida se suelta su memoria (layout la recupera)
+  if (battle) layout(); else if (B3.renderer && canvas.width > 2) { suelta3D(B3.renderer, B3.scene); for (const c of [canvas, fxc]) c.width = c.height = 2; if (FONDO.cv) FONDO.cv.width = FONDO.cv.height = 2; FONDO.k = null; }   // al salir de la partida se suelta su memoria (layout la recupera)
   if (screen !== 'detail' && screen !== 'user' && ST.w && !STG.on) { ST.renderer.setSize(2, 2, false); ST.w = 0; }
   if (screen === 'battle' || screen === 'friends') sueltaInicio(); podaModelos();
   if (screen === 'home') { if (!window.__rkb) { window.__rkb = 1; rkOnBoot(); } applyLobby(myProfile().bg); renderHomeAvatar(); renderMisBadge(); renderWallet(); setTimeout(calAuto, 1500); setTimeout(() => openNews(), 900); setTimeout(navGift, 1200); setTimeout(labWelcome, 1300); setTimeout(dosLlaves, 1450); setTimeout(openSharedReplay, 400); renderHomeDeck(); syncHomeDeck(); setTimeout(openPendingPacks, 350); }
@@ -2776,12 +2790,21 @@ function syncHomeDeck() {
 }
 // el inicio suelta su memoria al entrar en una partida, en la plaza o al abrir un sobre; homeTick la recupera al volver a dibujar
 function sueltaInicio() { if (!HS.w) return; HS.w = HS.h = 0; suelta3D(HS.renderer, HS.scene); for (const c of [$('#hFxB'), $('#hFxF')]) c.width = c.height = 2; }
+// con otra pantalla encima (modos, tienda, clan, avisos…) el inicio no se redibuja: se queda quieto detrás
+const TP = { t: 0, si: false };
+function tapado() {
+  const t = performance.now(); if (t < TP.t) return TP.si && HS.w === innerWidth && HS.h === innerHeight; TP.t = t + 250; const h = $('#home'), W = innerWidth, H = innerHeight;
+  TP.si = ![[.5, .3], [.5, .55], [.12, .5], [.88, .5]].some(([x, y]) => { const e = document.elementFromPoint(W * x, H * y); return !e || h.contains(e) || e.closest('#tut,#loading') || e === document.body || e === document.documentElement; });
+  return TP.si && HS.w === W && HS.h === H;
+}
 function homeTick(dt) {
   if (!HS.ready) return;
   { const sb = document.querySelector('.sb-root'); if (sb && sb.style.opacity !== '0') { sueltaInicio(); return; } }   // sobre abierto: el inicio no se ve
   if (document.getElementById('reward')) return;   // mientras se abre un sobre / caja, el inicio no dibuja (en el móvil no daba la memoria para todo a la vez)
+  if (tapado()) return;
+  HS.ac = (HS.ac || 0) + dt; if (CAL.n && HS.ac < .03 && HS.w) return; dt = HS.ac; HS.ac = 0;   // móviles flojos: el inicio a 30 por segundo
   HS.t += dt; const T = HS.t, M = homeMap(), { s, ox, oy, W, H } = M, P = (x, y) => [ox + x * s, oy + y * s];
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const dpr = pxLienzo();
   if (W !== HS.w || H !== HS.h) {
     HS.w = W; HS.h = H; HS.renderer.setSize(W, H, false);
     for (const c of [$('#hFxB'), $('#hFxF')]) { c.width = W * dpr; c.height = H * dpr; }
@@ -3372,6 +3395,21 @@ const fwd = u => u.team === 'p' ? 1 : -1;
 const vfx = o => sim.vfx.push({ t: 0, dur: .6, ...o });
 let occ = new Map(), sim = newSim(), timers = [];
 const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+// UNA CASILLA, UN PERSONAJE. Al final de cada paso: si alguien quieto no es el dueño de su casilla, la recupera si está libre; si la tiene otro, pasa a la que tenía reservada o a la libre más cercana.
+// (pasaba al aturdir a alguien a mitad de un paso, al llegar Maxer a una casilla recién ocupada y cuando Rix no encontraba hueco para apartar al rival)
+function unaCasilla() {
+  for (const u of units) {
+    if (!u.alive || u.move || u.dying > 0 || u.ingr || u.balloon || !u.occKey) continue;
+    const o = occ.get(key(u.c, u.r)); if (o === u) continue;
+    if (!o || !o.alive) { setOcc(u, u.c, u.r); continue; }
+    let q = null; const libre = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS && !sim.blocks.has(key(c, r));
+    if (occ.get(u.occKey) === u) { const [c, r] = String(u.occKey).split(',').map(Number); if (libre(c, r)) q = [c, r]; }
+    if (!q) { let bd = 1e9; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { if (!libre(c, r) || occ.has(key(c, r))) continue; const d = Math.hypot(c - u.c, r - u.r); if (d < bd - 1e-9) { bd = d; q = [c, r]; } } }
+    if (q) { setOcc(u, q[0], q[1]); u.c = q[0]; u.r = q[1]; u.chase = null; u.lock = null; u.prevStep = null; }
+  }
+}
+// aturdido o pegado a mitad de un paso: acaba ese paso (no se queda entre dos casillas)
+function acabaPaso(u, dt) { if (!u.move) return; u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (u.type === 'rix' && u.rx && u.rx.st === 'charge') rixArrive(u); } }
 function setOcc(u, c, r) { if (u.occKey && occ.get(u.occKey) === u) occ.delete(u.occKey); u.occKey = key(c, r); occ.set(u.occKey, u); }
 const enemiesOf = u => units.filter(v => v.alive && v.team !== u.team);
 const schedule = (delay, fn) => sim.events.push({ at: sim.t + delay, fn });
@@ -4408,7 +4446,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231q').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231r').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -5077,9 +5115,9 @@ function updateUnit(u, dt) {
   if (u.markT > 0) u.markT -= dt;   // marca del hacha de Artur
   if (u.cwT > 0) u.cwT -= dt;
   if (u.lvB && (u.lvB.t -= dt) <= 0) lvRevert(u);
-  if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; return; }   // aturdido: Intian elige objetivo de nuevo
+  if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; acabaPaso(u, dt); return; }   // aturdido: Intian elige objetivo de nuevo
   if (u.puppetT > 0) { u.puppetT -= dt; return puppetAct(u, dt); }   // atado por los hilos de Dollix: pega a sus aliados
-  if (u.goo > 0) { u.goo -= dt; return; }   // pegado en el charco de Peipo: ni se mueve ni ataca
+  if (u.goo > 0) { u.goo -= dt; acabaPaso(u, dt); return; }   // pegado en el charco de Peipo: ni se mueve ni ataca
   if (u.roared > 0) u.roared -= dt;
   if (u.slow > 0) { u.slow -= dt; dt *= .5; }
   if (u.hold > 0) { u.hold -= dt; return; }
@@ -7514,9 +7552,10 @@ function maxerSuper(u, L, A) {
   const C = (a, b) => vert ? [u.c + b, a] : [a, u.r + b], la = vert ? lp.r : lp.c, ua = vert ? u.r : u.c, dir = Math.sign(la - ua);
   const free = ([cc, r]) => cc >= 0 && cc < COLS && r >= 0 && r < ROWS && !sim.blocks.has(key(cc, r)) && (!occ.has(key(cc, r)) || occ.get(key(cc, r)) === u);
   // termina detrás del último rival; si no cabe, a un lado; si tampoco, lo más lejos posible por delante de él
-  let end = [C(la + dir, 0), C(la, -1), C(la, 1), C(la + dir, -1), C(la + dir, 1)].find(free);
+  const llega = () => { let end = [C(la + dir, 0), C(la, -1), C(la, 1), C(la + dir, -1), C(la + dir, 1)].find(free);
   if (!end) for (let a = la - dir; a !== ua; a -= dir) if (free(C(a, 0))) { end = C(a, 0); break; }
-  if (!end) end = [u.c, u.r];
+  return end || [u.c, u.r]; };
+  let end = llega();
   const ea = vert ? end[1] : end[0], alongOf = v => vert ? cellOf(v).r : cellOf(v).c;
   const hits = col.filter(v => (alongOf(v) - ua) * dir <= (ea - ua) * dir || v === last);
   const dist = Math.abs(end[1] - u.r) + Math.abs(end[0] - u.c), dur = Math.max(.12, dist / MAXER_SPEED), wait = .3;
@@ -7526,6 +7565,7 @@ function maxerSuper(u, L, A) {
   burstAt(u.gx, u.gy, .5, '#5ff2ff', 18, { spd: 1.6, up: 1.8, glow: true });
   schedule(wait, () => {
     if (!u.alive) return;
+    if (!free(end)) end = llega();   // alguien se ha metido en esa casilla mientras se transformaba
     setOcc(u, end[0], end[1]); u.move = { fc: u.c, fr: u.r, c: end[0], r: end[1], t: 0, dur }; u.hold = 0; sfx.boom(); shake = Math.max(shake, 4);
     if (u.rig.carDrive) u.rig.carDrive();
     const [x0, y0] = sPos(u);
@@ -9039,6 +9079,7 @@ function istianSuper(u, A, L) {
 function rixUpdate(u, dt) {
   const R = u.rx || (u.rx = { st: 'ready', t: 0, bone: null });
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (R.st === 'charge') rixArrive(u); } return; }
+  if (R.st === 'charge') { if (R.bone) { R.bone.pr.gone = true; R.bone = null; if (u.rig.propShow) u.rig.propShow(true); } R.st = 'ready'; }   // le pararon la carrera
   if (R.st === 'wait') { R.t -= dt; if (R.t <= 0) rixCharge(u); return; }
   if (R.st !== 'ready') return;
   const P = u.level, A = u.atk;
@@ -9160,7 +9201,7 @@ function combatStep(dt) {
   if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); if (!PUZ()) $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
-  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); willsonTick(dt); batiskoTick(dt); baltorTick(dt); siseTick(dt); maxerTick(dt); caliTick(dt); if (G.boss) mecTick(dt);
+  updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); willsonTick(dt); batiskoTick(dt); baltorTick(dt); siseTick(dt); maxerTick(dt); caliTick(dt); if (G.boss) mecTick(dt); unaCasilla();
   for (const z of sim.zones) {
     if (z.kind === 'goo') {
       z.t += dt;
@@ -9584,16 +9625,27 @@ function drawMarcador() {   // estadio del último minuto: HOME eres tú y VISIT
   }
   ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
 }
+// el escenario se prepara una vez a su tamaño exacto y luego solo se copia (antes se reescalaba entero en cada fotograma)
+const FONDO = { k: null, cv: null };
 function drawBoard() {
   if (String(IMG.arenaKey).startsWith('mix:')) { if (!MIXC) MIXC = mezclaArena(); ctx.drawImage(MIXC, 0, 0, W, Hs); if (estPartes(IMG.arenaKey)[0] === 'est_minuto') drawMarcador(); return drawBoard2(); }
+  const AR = (W / Hs <= 0.75 && IMG[IMG.arenaKey + 'm']) || IMG.arena || IMG.board, k = FONDO.k;
+  if (!k || k[0] !== AR || k[1] !== IMG.arenaKey || k[2] !== BG || k[3] !== canvas.width || k[4] !== canvas.height) {
+    const cv = FONDO.cv || (FONDO.cv = document.createElement('canvas')), v = ctx; cv.width = canvas.width; cv.height = canvas.height; ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    try { pintaFondo(); } finally { ctx = v; } FONDO.k = [AR, IMG.arenaKey, BG, canvas.width, canvas.height]; FONDO.n = -1;
+  }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'copy'; ctx.drawImage(FONDO.cv, 0, 0); ctx.restore();
+  if (IMG.arenaKey === 'est_minuto') drawMarcador();
+  drawBoard2();
+}
+function pintaFondo() {
   const EST = ESTADIOS[IMG.arenaKey], FB = EST && (EST.mov && innerWidth / innerHeight <= .75 ? EST.mov : EST.bg);
   if (BG) ctx.drawImage(BG, 0, 0, W, Hs);
   else { const g = ctx.createLinearGradient(0, 0, 0, Hs); g.addColorStop(0, EST ? FB[0] : '#0b2350'); g.addColorStop(1, EST ? FB[1] : '#393766'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hs); }
   ctx.imageSmoothingQuality = 'high';
   const AR = (W / Hs <= 0.75 && IMG[IMG.arenaKey + 'm']) || IMG.arena || IMG.board;   // móvil: versión con bordes rellenos
-  if (EST) { const [x, y, w, h] = EST_BOX; ctx.drawImage(AR, OX + x * S, OY + y * S, w * S, h * S); if (IMG.arenaKey === 'est_minuto') drawMarcador(); }
+  if (EST) { const [x, y, w, h] = EST_BOX; ctx.drawImage(AR, OX + x * S, OY + y * S, w * S, h * S); }
   else ctx.drawImage(AR, OX, OY, BOARD.w * S, BOARD.h * S);
-  drawBoard2();
 }
 function drawBoard2() {   // lo que va encima del tablero
   if (G.state === 'plan') {
@@ -9623,7 +9675,9 @@ function drawBoard2() {   // lo que va encima del tablero
     if (u.dying > 0 || u.summon || u.hidPlan) continue;   // el rival oculto mientras colocas: sin círculo
     const [x, y] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy);
     ctx.save(); ctx.fillStyle = u.team === 'p' ? 'rgba(74,160,255,.22)' : 'rgba(255,77,94,.22)';
-    ctx.beginPath(); ctx.ellipse(x, y, tw * .3, tw * .2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(x, y, tw * .3, tw * .2, 0, 0, Math.PI * 2); ctx.fill();
+    if (CAL.n >= 2) { ctx.fillStyle = 'rgba(24,12,48,.26)'; ctx.beginPath(); ctx.ellipse(x, y, tw * .25, tw * .15, 0, 0, Math.PI * 2); ctx.fill(); }   // sin sombras 3D: una sencilla
+    ctx.restore();
   }
 }
 // ENCAJE: los que son más anchos o largos que su casilla se ven algo más pequeños (solo en el campo), y todos pisan un poco por delante del centro y, en las
@@ -9676,10 +9730,11 @@ function updateUnitVisual(u, dt) {
   { const ad = adelanto(u) * (MIRROR ? -1 : 1), lado = u.boss ? 0 : (2.5 - u.gx) * .025; root.position.set(u.gx + u.lx + lado - 2.5, lift, 4 - (u.gy + u.ly) + ad); const dl = !u.boss && DELANTE[u.type]; if (dl) { const g = u.face * Math.PI / 180; root.position.x += Math.sin(g) * dl; root.position.z += Math.cos(g) * dl; } }
   root.rotation.y = u.face * Math.PI / 180 + spin; root.scale.setScalar(sc);
   u.rig.flash(u.flash > 0 ? 1 : 0);
-  u.rig.update(dt, { moving: !!u.move && !u.dragging, cheer: u.cheer > 0 && u.alive });
+  u.rdt = (u.rdt || 0) + dt;   // los huesos se mueven una vez por fotograma (rigsTick), no en cada paso del combate
   const [sx, sy] = gridToScreen(u.gx, u.gy), tw = tileW(u.gy);
   u.sx = sx; u.sy = sy; u.dw = tw * .9; u.top = sy - (u.rig.height * LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : encaje(u)) * .74 + lift - (adelanto(u) || (DELANTE[u.type] || 0) * Math.max(0, Math.cos(u.face * Math.PI / 180))) * .7) * tw;
 }
+function rigsTick() { for (const u of units) { const d = Math.min(.3, u.rdt || 0); u.rdt = 0; if (!d || !u.alive && !u.rig.root.visible) continue; u.rig.update(d, { moving: !!u.move && !u.dragging, cheer: u.cheer > 0 && u.alive }); } }
 function drawDomes(time, dt) {
   for (const d of sim.domes) {
     d.t += dt; if (!d.u.alive) d.t = Math.max(d.t, d.dur - .3);
@@ -9735,12 +9790,12 @@ function updateLabels() {
     const L = u.lbl, vis = G.screen === 'battle' && u.dying <= 0 && !u.dragging && !u.hidPlan;
     if (!vis) { if (L.vis !== false) { L.el.style.display = 'none'; L.vis = false; } continue; }
     if (L.vis !== true) { L.el.style.display = ''; L.vis = true; }
-    L.el.style.transform = `translate(${u.sx}px,${u.top - 2}px) translate(-50%,-100%)`;
+    { const t = `translate(${u.sx.toFixed(1)}px,${(Math.min(u.top, u.sy - u.dw * .5) - 2).toFixed(1)}px) translate(-50%,-100%)`; if (L.tr !== t) L.el.style.transform = L.tr = t; }   // los bajitos (Plumbo, Cerbi) la llevan a la altura de los demás: si no, se juntaba con la del de debajo
     const ss = soloStars(u), stars = ss ? '★×' + ss : '★'.repeat(u.level); if (L.stars !== stars) { L.st.textContent = stars; L.stars = stars; L.st.classList.toggle('solo', !!ss); }
-    L.hp.style.width = Math.max(0, u.hp / u.maxHp * 100) + '%';
-    L.sh.style.width = Math.min(100, u.shield / u.maxHp * 100) + '%';
-    L.en.style.width = u.energy + '%';
-    L.el.classList.toggle('full', u.energy >= 100);
+    const h = Math.round(Math.max(0, u.hp / u.maxHp * 100) * 5) / 5, sh = Math.round(Math.min(100, u.shield / u.maxHp * 100)), en = Math.round(u.energy);   // solo se toca lo que ha cambiado
+    if (L.h0 !== h) L.hp.style.width = (L.h0 = h) + '%';
+    if (L.s0 !== sh) L.sh.style.width = (L.s0 = sh) + '%';
+    if (L.e0 !== en) { L.en.style.width = (L.e0 = en) + '%'; L.el.classList.toggle('full', u.energy >= 100); }
     let zn = 0; for (const d of units) if (d.type === 'duno' && d.alive && d.team !== u.team && d.zipN) zn = Math.max(zn, d.zipN[u.id] || 0);   // golpes de Zip que lleva (de 5)
     if (L.zn !== zn) { L.zn = zn; L.zp.style.display = zn ? 'block' : ''; L.zpi.style.width = zn / 5 * 100 + '%'; }
   }
@@ -9752,13 +9807,15 @@ function bossBarTick() {
   if (el.dataset.t !== bossT()) { el.dataset.t = bossT(); $('#bossAva').innerHTML = avatarHtml(bossT(), ''); $('#bossNm').textContent = CHARS[bossT()].name; }
   if (el.dataset.pc !== String(pc)) { el.dataset.pc = pc; $('#bossFill').style.width = pc + '%'; $('#bossPc').textContent = pc + '%'; }
 }
-let last = performance.now(), time = 0;
+let last = performance.now(), time = 0, calF = 0;
 const STEP = 1 / 60;
 let simRng = null;
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function withSimRng(fn) { if (!simRng) return fn(); const R = SIM; SIM = simRng; try { return fn(); } finally { SIM = R; } }
 function loop(now) {
   requestAnimationFrame(loop);   // lo primero: si un fotograma falla, la partida sigue (antes un solo error la congelaba para siempre)
+  if (now - last < 9.5) return;   // pantallas de 120 Hz: a 60 por segundo (gastaban el doble de batería y se calentaban)
+  calMide(now - last);
   const real = Math.max(1e-4, Math.min(.5, (now - last) / 1000)), rdt = Math.min(.05, real), net = NET.on ? real : rdt; last = now; time += rdt;   // online: el combate y el reloj van a tiempo real aunque el móvil dibuje a tirones
   if (G.screen === 'battle') {
     const late = NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round && sim.t < NET.hostRes.t;   // invitado con el móvil más lento: se pone al día
@@ -9767,10 +9824,11 @@ function loop(now) {
       G.acc = Math.min((G.acc || 0) + dt / rdt * net, late ? 2 : .5);
       while (G.acc >= STEP && G.state === 'fight') { G.acc -= STEP; withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }
     } else { G.acc = 0; for (const u of units) updateUnitVisual(u, dt); }
-    updateParts(dt); planTick(net);
+    rigsTick(); updateParts(dt); planTick(net);
     if (shake > .2) { $('#scene').style.transform = `translate(${rand(-1, 1) * shake}px,${rand(-1, 1) * shake}px)`; shake *= Math.pow(.02, rdt); }
     else if (shake) { shake = 0; $('#scene').style.transform = ''; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawBoard();
+    if (CAL.n < 2 && ++calF % (CAL.n ? 3 : 2) === 0) B3.renderer.shadowMap.needsUpdate = true;
     B3.renderer.render(B3.scene, B3.camera);
     fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, Hs);
     drawZones(time); drawDomes(time, dt); drawSummons(time); drawBeams(dt); drawBossAura(time); if (G.boss) drawMec(time); drawShields(time); drawStatus(time); drawVfx(dt, time); drawFrozen(); drawProjectiles(); drawOrbs(); drawDollix(time); drawParts();

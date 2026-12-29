@@ -1087,6 +1087,15 @@ const TALLA = {
   sk_cromwan_trueno: [.76, 1], sk_paira_heroe: [.92, 1.08], sk_umbra_caballero: [1.08, 1.25], sk_duno_fuego: [1.06, .94], sk_sise_chaman: [1, .93], sk_clomny_zombi: [1, 1.13], sk_syle_zombi: [1, 1], sk_gabriel_zombi: [1, 1], sk_eiv_musica: [.92, .92], sk_treason_jeque: [.94, .9], sk_barwinn_herculeo: [.95, 1],
   sk_jaspe: [.98, .88], sk_rix_faraon: [1, 1.18], sk_bushi_heroe: [1.03, 1.14], sk_coggy_lunar: [1, 1.1], sk_kairo_musica: [1, 1.1], sk_pomona: [1, 1.12], sk_nelu: [1, 1.12], sk_rogue_lava: [1, 1.1], sk_orion_lava: [1, 1.1], sk_batisko: [1, 1.1],
 };
+// En el campo y en la plaza se ven pequeños: se dibuja la misma malla con unos 7.000 triángulos (tools/aligerar.js lod). En la ficha y en el inicio, la completa.
+import { LOD } from './lod.js?v=20261231r';
+const _lod = new WeakMap(), _bin = {};
+function aligera(rig, file, sc) {
+  if (!(rig.inGame || rig.lejos) || !LOD.has(file)) return; let m = null; sc.traverse(o => { if (o.isMesh) m = m || o; }); if (!m) return; const g = m.geometry, pon = () => { m.geometry = _lod.get(g); }; if (_lod.has(g)) return pon();
+  (_bin[file] || (_bin[file] = fetch(`assets/models/lod/${file}.bin`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => { delete _bin[file]; return null; }))).then(b => {
+    if (!b) return; if (!_lod.has(g)) { const [n, k] = new Uint32Array(b, 0, 2); if (n !== g.attributes.position.count) return; const q = new THREE.BufferGeometry(); for (const a in g.attributes) q.setAttribute(a, g.attributes[a]); q.setIndex(new THREE.BufferAttribute(n > 65535 ? new Uint32Array(b, 8, k) : new Uint16Array(b, 8, k), 1)); _lod.set(g, q); for (const S of _gpu.values()) if (S.has(g)) S.add(q); }
+    pon(); });
+}
 function createSkinned(type, skinTex = null, extra = {}) {
   const skinFile = skinTex && skinTex.startsWith('glb:') ? skinTex.slice(4) : null; if (skinFile) skinTex = null;   // skin con modelo propio (mismo esqueleto y animaciones)
   const ICE_EYES = skinFile === 'sk_jaspe';   // Jaspe navideño: en furia los ojos brillan azul hielo, no morado
@@ -1162,20 +1171,20 @@ function createSkinned(type, skinTex = null, extra = {}) {
         if (this.feetT > 0) this.feetT -= dt; this.feet.visible = !(this.feetT > 0) && !(this.tumble && !this.inGame);
         if (this.feetBone) { this.feetBone.updateWorldMatrix(true, false); this.feet.position.copy(all.worldToLocal(this.feetBone.localToWorld(this.feetLocal.clone()))); this.feet.position.y += Math.sin(performance.now() / 260) * .012; if (!this.tumble) this.feet.rotation.y += dt * 1.2; }
       }
-      if (this.car && this.car.mixer) {
+      if (this.car && this.car.mixer && (this.car.on || this.car.sc.visible)) {
         const C = this.car; C.mixer.update(dt); C.t += dt;
         if (!C.on && C.back != null && C.t >= C.back) { C.sc.visible = false; this.mainSc.visible = true; C.back = null; if (C.one) C.one.stop(); }
       }
       if (alt && alt.mixer) {
-        for (const n of ['idle', 'walk', 'cheer']) if (alt.acts[n] && acts[n]) alt.acts[n].setEffectiveWeight(acts[n].getEffectiveWeight());
-        alt.mixer.update(dt);
         if (this.altT > 0) this.altT -= dt;
-        const open = (tongue && tongue.t >= 0) || this.altT > 0; alt.sc.visible = open; this.mainSc.visible = !open;   // boca abierta mientras saca la lengua / ojos abiertos
+        const open = (tongue && tongue.t >= 0) || this.altT > 0;   // solo se anima mientras se ve
+        if (open || alt.one && alt.one.isRunning()) { for (const n of ['idle', 'walk', 'cheer']) if (alt.acts[n] && acts[n]) { alt.acts[n].setEffectiveWeight(acts[n].getEffectiveWeight()); if (!alt.sc.visible) alt.acts[n].time = acts[n].time; } alt.mixer.update(dt); }
+        alt.sc.visible = open; this.mainSc.visible = !open;   // boca abierta mientras saca la lengua / ojos abiertos
       }
     },
   };
   const attach = g => {
-    const sc = cloneSkinned(g.scene);
+    const sc = cloneSkinned(g.scene); aligera(rig, skinFile || cfg.file, sc);
     sc.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map, side: cfg.double ? THREE.DoubleSide : THREE.FrontSide }); mats.push(ob.material); ob.castShadow = true; ob.frustumCulled = false;   // double: sin huecos si la malla tiene caras giradas
       if (cfg.gray && ob.material.map) ob.material.map = grayTexture(ob.material.map);
       if (cfg.eyes && ob.material.map) { const mt = ob.material; mt.userData.baseMap = mt.map; mt.userData.eyeMap = eyeTexture(mt.map, ICE_EYES); } } });
@@ -1185,14 +1194,14 @@ function createSkinned(type, skinTex = null, extra = {}) {
     if (skinTex && mats[0]) skinTexture(skinTex, mats[0].map).then(t => mats.forEach(mt => { mt.map = t; mt.needsUpdate = true; })).catch(e => console.error('skin', skinTex, e));
     // Bolab: modelo con la boca abierta (se ve mientras saca la lengua) y la lengua 3D (se borraron sin querer en un cambio de Paira)
     if (cfg.alt) _loader.load(`assets/models/${cfg.alt.file}.glb`, ga => {
-      const s2 = cloneSkinned(ga.scene); s2.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
+      const s2 = cloneSkinned(ga.scene); aligera(rig, cfg.alt.file, s2); s2.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
       s2.scale.set(ANCHO, 1, ANCHO).multiplyScalar(cfg.h * cfg.alt.scale); s2.visible = false; all.add(s2);
       const m2 = new THREE.AnimationMixer(s2), a2 = {}; for (const c of ga.animations) a2[c.name] = m2.clipAction(c);
       for (const n of ['idle', 'walk', 'cheer']) if (a2[n]) a2[n].play();
       alt = { sc: s2, mixer: m2, acts: a2, one: null }; rig.flashK = -1; rig.flash(0);
     });
     if (cfg.car) _loader.load(`assets/models/${cfg.car.file}.glb`, gc => {   // coche de Maxer 2.0 (solo se ve en el súper)
-      const s3 = cloneSkinned(gc.scene); s3.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
+      const s3 = cloneSkinned(gc.scene); aligera(rig, cfg.car.file, s3); s3.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
       s3.scale.setScalar(cfg.h * cfg.car.scale); s3.visible = false; all.add(s3);
       const m3 = new THREE.AnimationMixer(s3), a3 = {}; for (const c of gc.animations) a3[c.name] = m3.clipAction(c);
       rig.car = { sc: s3, mixer: m3, acts: a3, one: null, on: false, t: 0, back: null }; rig.flashK = -1; rig.flash(0);
@@ -1248,7 +1257,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
     acts.idle.time = Math.random() * acts.idle.getClip().duration;
     rig.flashK = -1; rig.flash(0);
     if (cfg.open) _loader.load(`assets/models/${cfg.open.file}.glb`, g2 => {   // mismo esqueleto y animaciones: se ve en su lugar cuando toca
-      const s2 = cloneSkinned(g2.scene);
+      const s2 = cloneSkinned(g2.scene); aligera(rig, cfg.open.file, s2);
       s2.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map }); mats.push(ob.material); ob.frustumCulled = false; } });
       s2.scale.set(cfg.h * ANCHO, cfg.h, cfg.h * ANCHO); s2.visible = false; all.add(s2);
       const m2 = new THREE.AnimationMixer(s2), a2 = {};
@@ -1528,7 +1537,7 @@ export function mountCoin(el, o = {}) {
     pivot.userData.mat = mat;
     if (o.onReady) requestAnimationFrame(() => requestAnimationFrame(o.onReady));   // avisa cuando ya se ve la moneda 3D
   }, undefined, e => console.error('moneda', e));
-  const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); if (!el.offsetParent && !cop.some(c => c.offsetParent)) return; const t = (performance.now() - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); for (const c of cop) if (c.offsetParent) { const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.drawImage(r.domElement, 0, 0); } };
+  let ultm = 0; const loop = () => { if (!alive) return; raf = requestAnimationFrame(loop); const ah = performance.now(); if (ah - ultm < (window.__lowGfx ? 60 : 30)) return; if (!el.offsetParent && !cop.some(c => c.offsetParent)) return; ultm = ah; const t = (ah - t0) / 1000; pivot.rotation.y = o.spin === false ? (o.rot || 0) : t * 2.4; pivot.rotation.x = o.spin === false ? (o.tilt || 0) : Math.sin(t * 1.3) * .12; r.render(sc, cam); for (const c of cop) if (c.offsetParent) { const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.drawImage(r.domElement, 0, 0); } };
   loop();
   return () => { alive = false; cancelAnimationFrame(raf); r.dispose(); try { r.forceContextLoss(); } catch (e) { } r.domElement.remove(); };   // libera el contexto WebGL (el móvil solo admite unos pocos)
 }

@@ -12,3 +12,9 @@
 Idea: maestría especial al tener maestría (nv10) con los 3. Propuesta trío 1: título «Rey de la Manada», marco del trío (pingüino/tiburón/T-rex) usable con la foto de cualquiera de los 3, lobby «Territorio Salvaje». Activa: Mazos → Tríos → Maestría de trío (Manada y Último Minuto), premios nv3/5/8/10 con los 3.
 - **Llaves guardadas (usuario: NO hacer nada aún con ellas):** `entregables/llaves/llave_navidad.glb`, `llave_olimpo.glb` (lira/templo), `llave_vaquero.glb` (estrella de sheriff).
 - **Memoria 3D (27-12):** toda escena 3D nueva debe llamar a `suelta3D(renderer, escena)` al salir (models.js) y no abrir más lienzos WebGL de los necesarios (tope ~8 en Android). Nada imprescindible para arrancar puede depender de webs de fuera.
+
+## Rendimiento (29-12)
+- Modelos ligeros: `assets/models/lod/<modelo>.bin` (unos 7.000 triángulos, mismos vértices); se usan en el campo y la plaza (`aligera()` en models.js); ficha e inicio, el completo. TODO modelo nuevo: `aligerar_tex.py` → `aligerar.js glb` → `aligerar.js lod` (escribe `js/lod.js`); se comparan con `tools/ver_ligeros.js`.
+- Calidad automática (`CAL` en game.js, 0–3): baja sola si no llega a 42 fotogramas/s (resolución, sombras, desenfoques) y se guarda en `bdb_calidad`. Solo dibujo: nunca toca el combate. Con navegador de pruebas no actúa salvo `window.__calAuto`.
+- El escenario se prepara una vez (`FONDO`), los huesos se mueven una vez por fotograma (`rigsTick`), el inicio se para si hay otra pantalla encima (`tapado()`), pantallas de 120 Hz a 60.
+- `tools/prueba_casilla_unica.js`: comprueba que nunca haya dos en una casilla (0 coincidencias).

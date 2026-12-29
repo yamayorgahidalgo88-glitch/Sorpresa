@@ -1772,3 +1772,5 @@ canvas.rw-rays{background:none;-webkit-mask:none;mask:none}   /* los rayos del p
 #home .modesbtn span{position:absolute;left:52.6%;top:49.3%;width:60%;height:62%;transform:translate(-50%,-50%)}
 #home .modesbtn span .mdjefe{width:100%!important;height:auto!important;aspect-ratio:1}
 @media (min-aspect-ratio:3/4){#home .modesbtn{width:min(24vw,100px,11.5vh)}}
+/* móviles flojos: sin desenfoques (los más caros de dibujar) */
+.flojo *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
