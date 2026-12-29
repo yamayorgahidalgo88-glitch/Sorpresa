@@ -360,7 +360,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 ## Joki (Juguetes rotos, 1.º de 3)
 - Caja sorpresa diabólica: caja roja, cuello de muelle, rastas, piel gris roto y dientes blancos. Coste 4, vida 860, atk 68, alcance 3, recarga 1,2 s, súper con 4 ataques. Sin pasiva (el usuario no la pidió). Modelo Drive 1h2p5_Dvs_Nb0WybGT64BGUOJ89JukVdG.
 - Se mueve SOLO con las manos: se apoya, balancea la caja y salta; el cuello se encoge (nada de ruedas ni arrastrarse).
-- Básico «Bola loca»: la boca negra de la caja escupe una bola que bota (68). Súper «Mini Jokis»: 3 minis (su columna y las de al lado) caen una casilla sí y otra no, alternados; 136 al aplastar. ★2 aturden 1,5 s. ★3 salen 5, uno por columna.
+- Básico «Bola loca»: la boca negra de la caja escupe una bola que bota (68). Súper «Mini Jokis»: 3 minis HACIA EL RIVAL que ataca, también de lado (su línea y las dos vecinas) caen una casilla sí y otra no, alternados; 136 al aplastar. ★2 aturden 1,5 s. ★3 salen 5, uno por línea.
 - Torneo: 51,2 % equipos, 66,7 % duelos. Maestría «Caja sorpresa»; diamante «¿Quieres jugar?» (2.000 aplastados). Código: `jokiBall`, `jokiMinis`, `jokiMini`; `puppetAct` (Dollix). Pasos del modelo: retexturar.py → joki_pintar.py → joki_separar.py → animar.py (30000 1024) con joki_rig/joki_anim; bola en joki_fx.py.
 
 ## Gabriel (Juguetes rotos, 2.º de 3)

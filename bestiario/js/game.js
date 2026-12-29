@@ -204,8 +204,8 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   joki: { name: 'Joki', cost: 4, role: 'Caja sorpresa', color: '#c23a3a', hp: 860, atk: 68, range: 3, ortho: true, as: 1.2, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'Bola loca', atkDesc: 'su caja se da cuerda, tiembla y escupe por la boca una bola de juguete que bota hasta el rival y le hace 68 de daño. Recarga 1,2 s.',
-    abilName: 'Mini Jokis', desc: 'Súper (se carga con 4 ataques): salen 3 mini Jokis saltando hacia delante, uno por su columna y otro por cada lado, hasta el final del campo. El del centro cae en la primera casilla, deja una libre, cae en la siguiente, y así; los de los lados van al revés. Al caer aplastan: 136 de daño al rival de esa casilla. A ★2 además lo aturden 1,5 s. A ★3 salen 5, uno por cada columna del campo.',
-    lv: ['Desbloquea el súper: Mini Jokis (3 mini Jokis, 136 de daño).', 'Los mini Jokis aturden 1,5 s.', 'Salen 5 mini Jokis, uno por columna.'],
+    abilName: 'Mini Jokis', desc: 'Súper (se carga con 4 ataques): salen 3 mini Jokis saltando hacia el rival al que ataca (arriba, abajo o de lado), uno en línea recta y otro por cada lado, hasta el final del campo. El del centro cae en la primera casilla, deja una libre, cae en la siguiente, y así; los de los lados van al revés. Al caer aplastan: 136 de daño al rival de esa casilla. A ★2 además lo aturden 1,5 s. A ★3 salen 5, uno por cada línea.',
+    lv: ['Desbloquea el súper: Mini Jokis (3 mini Jokis, 136 de daño).', 'Los mini Jokis aturden 1,5 s.', 'Salen 5 mini Jokis, uno por línea.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   plumbo: { name: 'Plumbo', cost: 4, role: 'Soldado de plomo', color: '#7d8a4a', hp: 620, atk: 110, range: 5, ortho: true, as: 2, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'En el punto de mira', atkDesc: 'apunta medio segundo con su láser y dispara al rival más lejano que tenga en línea recta, hasta a 5 casillas: 110 de daño. A los rivales que tiene pegados les hace la mitad. Recarga 2 s.',
@@ -6174,7 +6174,7 @@ const SUPER_SI = {
   yuki: u => superVe(u, (c, r) => Math.max(Math.abs(c), Math.abs(r)) <= (u.level >= 3 ? 3 : 2)),
   treason: u => superVe(u, (c, r) => !c || !r || Math.abs(c) === Math.abs(r)),
   gabriel: u => superVe(u, (c, r) => !c || !r),
-  joki: u => superVe(u, (c, r) => r && (u.level >= 3 || Math.abs(c) <= 1)),
+  joki: u => superVe(u, (c, r) => (r && (u.level >= 3 || Math.abs(c) <= 1)) || (c && (u.level >= 3 || Math.abs(r) <= 1))),
 };
 const superYa = u => INSTANT_SUPER.has(u.type) ? enemiesOf(u).length > 0 : !!SUPER_SI[u.type] && SUPER_SI[u.type](u);
 function doSuper(u, t, cp = null) {
@@ -6200,7 +6200,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'cryo') return cryoStorm(u, t, L, A);
   if (T === 'glacius') return glaciusDecree(u, L, A);
   if (T === 'gabriel') return gabrielArrow(u, t, L, A);
-  if (T === 'joki') return jokiMinis(u, L, A);
+  if (T === 'joki') return jokiMinis(u, t, L, A);
   if (T === 'plumbo') return plumboGrace(u, L, A);
   if (T === 'treason') return treasonGold(u, L, A);
   if (T === 'syle') return syleMate(u, L, A);
@@ -8281,7 +8281,7 @@ function plumboGrace(u, L, A) {
   tiro(L >= 3 ? 2 : 1, PB_MIRA, false);
 }
 /* JOKI (caja sorpresa, «Juguetes rotos»). Básico «Bola loca»: la boca de la caja escupe una bola que bota una vez y pega. Súper «Mini Jokis»: 3 mini Jokis (★3: 5, uno por columna)
-   saltan hacia delante de dos en dos casillas; los de columnas vecinas caen alternados. Al caer hacen ×2 y a ★2 aturden 1,5 s. Sin pasiva. */
+   saltan HACIA EL RIVAL al que ataca (arriba, abajo o de lado, usuario 29-12) de dos en dos casillas; los de al lado caen alternados. Al caer hacen ×2 y a ★2 aturden 1,5 s. Sin pasiva. */
 const JK_MINI = 2, JK_SALTO = .34;
 function jokiBall(u, t) {
   schedule(.3, () => {
@@ -8298,26 +8298,28 @@ function jokiBall(u, t) {
     schedule(dur, () => { if (!u.alive) return; charge(u); if (!t.alive) return; damage(t, basicDmg(u), u); sfx.hit(); burstAt(t.gx, t.gy, .45, '#e0453f', 9, { glow: true, spd: 1.6, up: .9 }); });
   });
 }
-function jokiMini(P, dir) {   // un mini Joki que recorre los puntos P = [[x, y], …] a saltos, aplastándose al caer
+function jokiMini(P, dir, vert = true) {   // un mini Joki que recorre los puntos P = [[x, y], …] a saltos, aplastándose al caer
   const mesh = createProp('joki_mini', 1, false); B3.scene.add(mesh); const N = P.length - 1, fin = N * JK_SALTO, D = fin + .22, ry = dir > 0 ? Math.PI : 0;
   const p = { free: true, quiet: true, mesh, t: 0, fx3: true, upd(p, dt) {
     p.t += dt; const m = p.mesh; if (!m) { p.done = true; return; } const i = Math.min(N - 1, Math.floor(p.t / JK_SALTO)), q = p.t >= fin ? 1 : (p.t - i * JK_SALTO) / JK_SALTO, A = P[i], B = P[i + 1];
     const w = clamp((q - .14) / .86, 0, 1), sq = q < .14 || q >= 1 ? 1 : 0, dq = q < .14 ? Math.sin(q / .14 * Math.PI) : q >= 1 ? Math.max(0, 1 - (p.t - fin) / .12) : 0, up = Math.sin(w * Math.PI);   // al tocar el suelo se encoge como un muelle
     m.position.copy(W3(A[0] + (B[0] - A[0]) * w, A[1] + (B[1] - A[1]) * w, .01 + up * (i ? .62 : .85))); const z = .62 * (i || w > .3 ? 1 : .35 + w * 2.1) * (p.t > fin + .1 ? Math.max(.01, 1 - (p.t - fin - .1) / .12) : 1), y = 1 + up * .16 - sq * dq * .42;
-    m.scale.set(z / Math.sqrt(y), z * y, z / Math.sqrt(y)); m.rotation.set((w - .5) * up * .5, Math.atan2((B[0] - A[0]) * .6, Math.abs(B[1] - A[1])) * (dir > 0 ? -1 : 1) + ry, 0, 'YXZ');
+    m.scale.set(z / Math.sqrt(y), z * y, z / Math.sqrt(y)); m.rotation.set((w - .5) * up * .5, vert ? Math.atan2((B[0] - A[0]) * .6, Math.abs(B[1] - A[1])) * (dir > 0 ? -1 : 1) + ry : dir * Math.PI / 2, 0, 'YXZ');
     if (p.t >= D) { p.done = true; dropMesh(p); burstAt(P[N][0], P[N][1], .3, '#c23a3a', 10, { spd: 1.6, up: 1.3 }); burstAt(P[N][0], P[N][1], .3, '#ffb83a', 6, { glow: true, spd: 1.4, up: 1.2 }); }
   } };
   sim.proj.push(p); p.upd(p, 0);
 }
-function jokiMinis(u, L, A) {
+function jokiMinis(u, t, L, A) {
   schedule(.55, () => {
-    if (!u.alive) return; const s = cellOf(u), cols = L >= 3 ? [0, 1, 2, 3, 4] : [s.c - 1, s.c, s.c + 1].filter(c => c >= 0 && c < COLS), foes = () => enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0));
-    const f = fwd(u), cuenta = d => foes().filter(v => { const q = cellOf(v); return cols.includes(q.c) && (q.r - s.r) * d > 0; }).length, dir = cuenta(f) >= cuenta(-f) ? f : -f;   // si los rivales se le han colado detrás, salen hacia atrás
+    if (!u.alive) return; const s = cellOf(u), foes = () => enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)), f = fwd(u);
+    // salen hacia el rival al que está atacando: arriba, abajo o a un lado (si va en diagonal, por el lado más largo)
+    const m = t && t.alive ? t : foes().sort((a, b) => manh(u, a) - manh(u, b) || a.seq - b.seq)[0], q0 = m ? cellOf(m) : { c: s.c, r: s.r + f }, dc = q0.c - s.c, dr = q0.r - s.r, vert = Math.abs(dr) >= Math.abs(dc), dir = Math.sign(vert ? dr : dc) || f;
+    const n = vert ? COLS : ROWS, o = vert ? s.c : s.r, a0 = vert ? s.r : s.c, fin = vert ? ROWS : COLS, vias = (L >= 3 ? [-2, -1, 0, 1, 2].map(k => k + clamp(o, 2, n - 3)) : [o - 1, o, o + 1]).filter(k => k >= 0 && k < n);
     sfx.super(); shake = Math.max(shake, 5); vfx({ kind: 'flash', gx: s.c + .5, gy: s.r + .5, r: 1.1, color: '226,80,70', dur: .3 }); burstAt(s.c + .5, s.r + .5, .5, '#ffb83a', 14, { glow: true, spd: 2, up: 2 });
-    for (const c of cols) {
-      const P = [[s.c + .5, s.r + .5]], T = []; for (let r = s.r + dir * (Math.abs(c - s.c) % 2 ? 2 : 1); r >= 0 && r < ROWS; r += dir * 2) { P.push([c + .5, r + .5]); T.push(r); }
-      if (!T.length) continue; jokiMini(P, dir);
-      T.forEach((r, i) => schedule((i + 1) * JK_SALTO, () => {
+    for (const k of vias) {
+      const P = [[s.c + .5, s.r + .5]], W = []; for (let i = a0 + dir * (Math.abs(k - o) % 2 ? 2 : 1); i >= 0 && i < fin; i += dir * 2) { const c = vert ? k : i, r = vert ? i : k; P.push([c + .5, r + .5]); W.push([c, r]); }
+      if (!W.length) continue; jokiMini(P, dir, vert);
+      W.forEach(([c, r], i) => schedule((i + 1) * JK_SALTO, () => {
         burstAt(c + .5, r + .5, .05, '#d8d2c4', 8, { spd: 1.7, up: .5, size: .07, life: .35 }); shake = Math.max(shake, 2);
         for (const v of foes()) { const q = cellOf(v); if (q.c !== c || q.r !== r) continue;
           damage(v, A * JK_MINI, u, 'big'); dia(u, 'joki'); sfx.hit(); shake = Math.max(shake, 4); burstAt(v.gx, v.gy, .4, '#e0453f', 12, { glow: true, spd: 2, up: 1.2 });
