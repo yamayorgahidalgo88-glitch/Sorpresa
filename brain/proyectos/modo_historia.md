@@ -1,5 +1,6 @@
 # Modo historia — 10 historias EN JUEGO (diciembre 2026)
 - **Los celestiales** (Egis, Serafo, Nimbo): ver `historia_celestiales.md`. Sin jefes: al usuario no le convencen (muy fáciles o imposibles); en historias nuevas, minijuegos en su lugar.
+- **29-12: ya NO hay jefes intermedios** (petición del usuario). Solo el nivel 10 es de jefes. Los 13 que quedaban son minijuegos, en `js/historia3d_jefes.js` (`frena` Paira, `datos` Intian, `sopa` Jaspe, `eco` Barny, `rebota` Yuki, `desobedece` Cryo, `parejas` Carl) y `js/historia3d_jefes2.js` (`cuatro` Syle, `platos` Willson, `fogones` Peipo, `desenfunda` Jess, `apagafuego` Artur, `equilibrio` Barwinn). Todos con API de prueba en `#stMini.juego`; duran 25-75 s. Lo que diga «jefe» más abajo para niveles 1-9 está obsoleto, y `dificultad_historia.js jefes` ya no aplica.
 - **Guardianes de Piedra** (Crowan, Rogue, Pomona): ver `historia_guardianes.md`.
 - **La Manada Salvaje** (Mory, Rix, Lodon): ver `historia_manada.md`.
 - **Circuito Prime** (Ogul, Maxer 2.0, Dollix): ver `historia_circuito.md`.
