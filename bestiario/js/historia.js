@@ -497,7 +497,7 @@
   function playMapa() {
     return new Promise(done => {
       const el = miniShell(T('🗺️ El mapa', '🗺️ The map'), ''), col = el.querySelector('.stcol'), hint = col.querySelector('.stmhint');
-      col.insertAdjacentHTML('afterbegin', `<div class="stbg" style="background-image:url(${FONDO('mapa')})"></div>`);
+      col.insertAdjacentHTML('afterbegin', `<div class="stbg" style="background-image:url(${FONDO('dmapa')})"></div>`);
       col.insertAdjacentHTML('beforeend', '<div class="mpbox"><b class="mpn"></b><div class="mpgrid"></div><div class="mpbar"><i></i></div><div class="mpopts"></div></div><div class="stmsg"></div>');
       const grid = (n, cells) => `<div class="mpg" style="--n:${n}">${Array.from({ length: n * n }, (_, i) => `<i>${cells.includes(i) ? `<img src="${IMG('gema')}" alt="">` : ''}</i>`).join('')}</div>`;
       const box = col.querySelector('.mpbox'), G1 = box.querySelector('.mpgrid'), bar = box.querySelector('.mpbar'), O = box.querySelector('.mpopts'), msg = col.querySelector('.stmsg'), say = t => { msg.textContent = t; };

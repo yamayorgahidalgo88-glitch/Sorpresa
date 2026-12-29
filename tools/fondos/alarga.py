@@ -18,6 +18,10 @@ F.update({'refugiobosque': dict(Y=(847, 927), cb=(-50, 328, 707, 1085), ct=(100,
           'valle': dict(Y=(880, 942), cb=(180, 383, 674, 878), ct=(266, 416, 636, 795), no=((0, 170), (890, 1020)), alto=1.54, aj=1, baja=(.94, .95, .98), nieve=(((0, 158), (60, 140), (140, 60), (210, -40)), ((0, 900), (60, 935), (120, 1050)))),
           'copasnieve': dict(Y=(876, 960), cb=(190, 462, 764, 995), ct=(257, 476, 711, 923), no=((880, 1020),), tex=(0, 1), alto=1.54, aj=1, baja=(.94, .95, .98), nieve=()),
           'circuito': dict(Y=(820, 913), cb=(40, 405, 612, 950), ct=(205, 437, 583, 815), no=((0, 195), (830, 1022)), tex=(0, 2), raya=1, alto=1.54, baja=(.95, .93, .95)),
+          'sala': dict(Y=(822, 903), cb=(28, 270, 670, 965), ct=(192, 368, 615, 822), alto=1.8, baja=(.85, .82, .86)),
+          'cripta': dict(Y=(825, 905), cb=(120, 415, 610, 835), ct=(261, 452, 573, 720), alto=1.54, baja=(.82, .85, .88)),
+          'inframundo': dict(Y=(858, 942), cb=(-58, 340, 738, 1136), ct=(112, 392, 674, 956), no=((0, 190), (840, 1022)), tex=(1,), alto=1.54, baja=(.88, .85, .9)),
+          'barpared': dict(Y=(835, 905), cb=(88, 370, 655, 920), ct=(223, 414, 614, 805), alto=1.8, baja=(.8, .78, .84)),
           'dianas': dict(Y=(823, 898), cb=(110, 415, 737, 1042), ct=(217, 456, 694, 926), alto=1.55, aj=1, baja=(.94, .95, .98))})
 def ajusta(im, d):
     H, W = im.shape[:2]; y0 = int(H*.62); g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY).astype(np.float32); valle = cv2.GaussianBlur(g, (0, 0), 9)-cv2.GaussianBlur(g, (0, 0), 1.6)
@@ -121,7 +125,9 @@ def suelo(im, p, d, k):
 P = {'taller': [((6, 1040, 156, 1150), 905, 1350, 1.55, 1), ((6, 1040, 156, 1150), 8, 1430, 1.9, 0)],
      'cavidad': [((62, 1024, 170, 1115), 912, 1400, 1.7, 1), ((62, 1024, 170, 1115), 14, 1430, 2, 0)],
      'cavidadsin': [((790, 984, 904, 1060), 915, 1320, 1.7, 0), ((790, 984, 904, 1060), 22, 1430, 2.1, 1)]}
-P.update({'copasnieve': [((0, 798, 170, 922), None, 1400, 1.5, 1), ((0, 798, 170, 922), 0, 1500, 1.8, 0)],
+TINTE = {'circuito': (1.22, 1.02, .86), 'inframundo': (.72, .5, .55)}
+P.update({'inframundo': [((0, 765, 118, 920), None, 1140, 1.75, 1, 'campmerc'), ((0, 765, 118, 920), 0, 1240, 1.6, 0, 'campmerc')],
+          'copasnieve': [((0, 798, 170, 922), None, 1400, 1.5, 1), ((0, 798, 170, 922), 0, 1500, 1.8, 0)],
           'circuito': [((0, 798, 170, 922), 0, 1140, 1.45, 0, 'copasnieve'), ((0, 798, 170, 922), None, 1150, 1.45, 1, 'copasnieve')],
           'refugiobosque': [((100, 906, 226, 988), 95, 1500, 1.9, 0), ((828, 806, 1022, 992), None, 1480, 1.45, 0)],
           'nievejuego': [((915, 850, 1020, 1000), None, 1450, 1.6, 0, 'valle'), ((915, 850, 1020, 1000), 0, 1560, 1.8, 1, 'valle')],
@@ -131,7 +137,7 @@ def adorna(r, im, k):
     r = r.astype(np.float32)
     for (x0, y0, x1, y1), cx, by, e, esp, *de in P.get(k, []):
         if de: im = cv2.imread(f'{sys.argv[1]}/{de[0]}.png')[..., ::-1]
-        z = im[y0:y1, x0:x1].copy(); z = np.clip(z*np.array([1.22, 1.02, .86]), 0, 255).astype(np.uint8) if k == 'circuito' else z; h, w = z.shape[:2]; m = np.full((h, w), cv2.GC_PR_FGD, np.uint8); m[:4] = m[-4:] = cv2.GC_BGD
+        z = im[y0:y1, x0:x1].copy(); z = np.clip(z*np.array(TINTE.get(k, (1, 1, 1))), 0, 255).astype(np.uint8); h, w = z.shape[:2]; m = np.full((h, w), cv2.GC_PR_FGD, np.uint8); m[:4] = m[-4:] = cv2.GC_BGD
         if x1 < im.shape[1]: m[:, -4:] = cv2.GC_BGD
         if x0 > 0: m[:, :4] = cv2.GC_BGD
         cv2.grabCut(z[..., ::-1].copy(), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 8, cv2.GC_INIT_WITH_MASK); al = np.isin(m, (1, 3)).astype(np.uint8)
@@ -144,6 +150,9 @@ def adorna(r, im, k):
         r *= 1-s*(np.array([.34, .27, .1]) if 'nieve' in F[k] else np.array([.42, .42, .26]))
         a0, a1, b0, b1 = max(0, X0), min(r.shape[1], X0+w), max(0, Y0), min(r.shape[0], Y0+h); A = al[b0-Y0:b1-Y0, a0-X0:a1-X0, None]/255.; r[b0:b1, a0:a1] = r[b0:b1, a0:a1]*(1-A)+z[b0-Y0:b1-Y0, a0-X0:a1-X0]*A
     return np.clip(r, 0, 255).astype(np.uint8)
+def mesa(C, O):
+    """el mapa venía apaisado: se alarga la mesa con el pergamino, que es liso, y se queda en vertical"""
+    a = cv2.imread(f'{C}/mapa.png'); W = a.shape[1]; cv2.imwrite(f'{O}/mapa_l.png', np.concatenate([a[150:490], cv2.resize(a[490:640], (W, 1400), interpolation=cv2.INTER_CUBIC), a[640:]]))
 def castillo(C, O, N=200):
     """la lámina 12 venía apaisada y con la punta de la torre cortada: más cielo por arriba y la punta acabada"""
     A = cv2.imread(f'{C}/fortaleza_ancha.png')[:, 213:1835].astype(np.float32); W = A.shape[1]; c = 1024.7-213; an = 22.; alt = 68
@@ -155,6 +164,7 @@ def castillo(C, O, N=200):
 if __name__ == '__main__':
     C, O, *N = sys.argv[1:]
     if 'fortaleza' in N: castillo(C, O)
+    if 'mapa' in N: mesa(C, O)
     for k, d in F.items():
         if N and k not in N: continue
         im = cv2.imread(f'{C}/{k}.png')[..., ::-1].copy()
@@ -168,3 +178,5 @@ if __name__ == '__main__':
         if k == 'zoopiscina':   # el minijuego necesita el agua más abajo: más cielo por arriba y menos suelo
             N_ = int(r.shape[0]*.21); f = cv2.GaussianBlur(r[:3].mean(0, keepdims=True).astype(np.float32), (0, 0), 60); t = np.linspace(1, 0, N_)[:, None, None]
             c = np.clip(f*(1-t*np.array([.35, .2, .04])), 0, 255); s = np.concatenate([c, r]).astype(np.float32)[:r.shape[0]]; cv2.imwrite(f'{O}/{k}j_l.png', s[..., ::-1])
+    if 'barpared' in N:   # más techo, para que el letrero no quede bajo el texto del minijuego
+        a = cv2.imread(f'{O}/barpared_l.png'); cv2.imwrite(f'{O}/barpared_l.png', np.concatenate([cv2.resize(a[:6], (a.shape[1], 150), interpolation=cv2.INTER_LINEAR), a[:-150]]))
