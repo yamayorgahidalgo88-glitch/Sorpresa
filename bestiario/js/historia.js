@@ -8,7 +8,7 @@
   const T = (es, en) => (EN() ? en : es);
   const S = () => window.__sapi;
   const IMG = n => `assets/historia/${n}.webp?28`;
-  const FONDO = n => `assets/historia/fondos/${n}.webp?28`, VER = (document.currentScript && document.currentScript.src.split('?')[1]) || '';
+  const FONDO = n => `assets/historia/fondos/${n}.webp?29`, VER = (document.currentScript && document.currentScript.src.split('?')[1]) || '';
   let ST = null;   // historia abierta: { name, team, levels }
   const idxOf = n => S().TRIOS.findIndex(t => t[0] === n), trioIdx = () => idxOf(ST.name);
 
