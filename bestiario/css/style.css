@@ -1275,10 +1275,6 @@ body.watching #panel{display:none}
 .dropscrim{position:fixed;inset:0;z-index:60}
 .dropmenu{position:absolute;right:max(10px,env(safe-area-inset-right));width:min(250px,72vw);display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;background:linear-gradient(#4a3f86,#2c2557);border:3px solid #1c1740;box-shadow:0 10px 26px rgba(0,0,0,.5);transform-origin:top right;animation:dropIn .18s ease-out}
 @keyframes dropIn{from{opacity:0;transform:translateY(-10px) scaleY(.85)}to{opacity:1;transform:none}}
-.dropmenu button{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:12px;border:2px solid #1c1740;background:linear-gradient(#6a5fc0,#4b4296);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 3px 0 #1c1740}
-.dropmenu button:active{transform:translateY(2px);box-shadow:0 1px 0 #1c1740}
-.dropmenu button span{font-size:24px;width:30px;text-align:center}
-.dropmenu button b{font-size:19px;flex:1}
 .dropmenu .dot{width:12px;height:12px;border-radius:50%;background:#ff3b4e;border:2px solid #fff}
 /* nivel de carta en la ficha de partida */
 .ihead{position:relative}
@@ -1751,3 +1747,28 @@ canvas.rw-rays{background:none;-webkit-mask:none;mask:none}   /* los rayos del p
 .plzdb{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:7;width:36px;height:36px;padding:6px;border-radius:11px;border:2px solid #1c1740;background:rgba(40,32,90,.82);color:#ffd98a}.plzdb svg{display:block;width:100%;height:100%}
 .plzdp{position:absolute;inset:0;z-index:8;background:rgba(12,10,34,.35)}.plzdc{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 54px);width:min(300px,82%);max-height:min(66%,560px);display:flex;flex-direction:column;border-radius:16px;border:3px solid #1c1740;background:#2b2466;box-shadow:0 5px 0 #14102e;color:#fff}.plzdc h3{margin:9px 14px 4px;font-size:19px;font-weight:400}.plzdc .mdx{top:-12px;right:-10px}
 .plzdl{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 12px}.plzdl h4{margin:9px 2px 5px;font:700 12px system-ui;color:#cfc4ff}.plzdf{display:flex;flex-wrap:wrap;gap:6px}.plzdf button{padding:8px 11px;border-radius:10px;border:2px solid #1c1740;background:#5a49c8;color:#fff;font:700 13px system-ui}.plzdf button.on{background:#ffc93d;color:#3a1c06}
+
+/* --- marcos del usuario: final de partida, menú de las tres rayas y botón del modo (tools/ui_marcos.py) --- */
+#end .box{--w:min(96vw,430px,74vh);position:relative;box-sizing:border-box;width:var(--w);padding:calc(var(--w)*.415) calc(var(--w)*.065) calc(var(--w)*.05);border:0;border-radius:0;box-shadow:none;background:none;border-image:url(../assets/ui/fin_v.webp?v=1) 330 0 184 0 fill/calc(var(--w)*.4342) 0 calc(var(--w)*.2421) 0 stretch;border-style:solid;border-width:0}
+#end.pierde .box{border-image-source:url(../assets/ui/fin_d.webp?v=1)}
+#end #endTitle{position:absolute;left:9%;right:9%;top:calc(var(--w)*.19);height:calc(var(--w)*.17);display:grid;place-items:center;line-height:1;color:#ffd60a;-webkit-text-stroke:calc(var(--w)*.02) #0c0522;paint-order:stroke fill;text-shadow:0 calc(var(--w)*.008) 0 #0c0522}
+#end.pierde #endTitle{color:#ff7a35}
+#end #endScore{margin:0 0 calc(var(--w)*.02);line-height:1.1;-webkit-text-stroke:calc(var(--w)*.018) #0c0522;paint-order:stroke fill}
+#end .endpack{margin:0 0 calc(var(--w)*.035)}#end .ladrow{font-size:calc(var(--w)*.045)}
+#end .btns{gap:calc(var(--w)*.025)}#end .btns::after{content:'';order:1;flex-basis:100%;height:0;margin-top:calc(var(--w)*-.025)}
+#end .btns .btn{flex:0 1 auto;min-width:27%;font-size:calc(var(--w)*.05);padding:calc(var(--w)*.032) calc(var(--w)*.02);border:3px solid #0c0522;border-radius:calc(var(--w)*.045);box-shadow:0 3px 0 #0c0522,inset 0 3px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.18)}
+#end .btns .btn.gray{background:#8583ae}#end .btns .btn.gold{background:#ffb300}#end .btns .btn.blue{background:#1e93ff}#end .btns .btn.green{background:#4ccb2c}
+#end #again{order:2;min-width:46%;font-size:calc(var(--w)*.06);padding:calc(var(--w)*.035) calc(var(--w)*.03)}
+#end .endden{width:56%;margin:calc(var(--w)*.03) auto 0;min-height:calc(var(--w)*.11);display:block;font-size:13px;color:#fff}
+#end .box:has(#again.hide):has(#endDen.hide):has(#endRep:not(.hide)) .btns{padding-bottom:calc(var(--w)*.13)}
+.dropmenu{display:block;box-sizing:border-box;width:min(270px,74vw);aspect-ratio:518/678;padding:0;border:0;border-radius:0;box-shadow:none;background:url(../assets/ui/menu_marco.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.dropmenu button{position:absolute;left:12%;width:76.8%;height:17%;padding:0 0 0 29%;border:0;border-radius:14px;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.dropmenu button:nth-child(1){top:13.7%}.dropmenu button:nth-child(2){top:34.4%}.dropmenu button:nth-child(3){top:54.1%}.dropmenu button:nth-child(4){top:73.6%}
+.dropmenu button b{font-size:min(23px,6.3vw);font-weight:400;-webkit-text-stroke:5px #0c0522;paint-order:stroke fill}
+.dropmenu button:active{background:rgba(255,255,255,.14)}
+.dropmenu .dot{position:absolute;right:4%;top:10%;margin:0}
+#home .modesbtn{position:relative;display:block;width:min(24vw,100px);aspect-ratio:416/404;border:0;border-radius:0;box-shadow:none;background:url(../assets/ui/modo_base.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
+#home .modesbtn:active{box-shadow:none}
+#home .modesbtn span{position:absolute;left:52.6%;top:49.3%;width:60%;height:62%;transform:translate(-50%,-50%)}
+#home .modesbtn span .mdjefe{width:100%!important;height:auto!important;aspect-ratio:1}
+@media (min-aspect-ratio:3/4){#home .modesbtn{width:min(24vw,100px,11.5vh)}}

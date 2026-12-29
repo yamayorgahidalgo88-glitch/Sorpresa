@@ -1633,5 +1633,6 @@
 "Segunda primavera: planta un brote durante 4 s en el aliado con menos vida (en porcentaje). Si cae con el brote puesto, renace en el sitio con un 25 % de su vida. Cada aliado solo puede renacer una vez por ronda. Si ya han renacido todos, cura un 15 % al que menos vida tenga.": "Second Spring: plants a sprout for 4 s on the ally with the least health (by percentage). If they fall with the sprout on, they are reborn on the spot with 25% of their health. Each ally can only be reborn once per round. If everyone has already been reborn, she heals the ally with the least health by 15%.",
 "Desbloquea el súper Segunda primavera: el aliado que cae con el brote renace con un 25 % de su vida.": "Unlocks the Second Spring super: an ally who falls with the sprout on is reborn with 25% of their health.",
 "Si el brote no se usa, a los 4 s florece y le cura un 15 % de su vida.": "If the sprout isn't used, after 4 s it blooms and heals them by 15% of their health.",
-"Renace con un 40 % de su vida y empuja una casilla a los rivales de alrededor.": "Reborn with 40% of their health and pushes the rivals around them back one tile."
+"Renace con un 40 % de su vida y empuja una casilla a los rivales de alrededor.": "Reborn with 40% of their health and pushes the rivals around them back one tile.",
+"¡DERROTA!": "DEFEAT!"
 }

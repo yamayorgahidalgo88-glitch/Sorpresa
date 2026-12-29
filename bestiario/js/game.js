@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231h';
-import { DIA } from './diamante.js?v=20261231h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231h';
-import * as NRM from './normas.js?v=20261231h';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231h';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231i';
+import { DIA } from './diamante.js?v=20261231i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231i';
+import * as NRM from './normas.js?v=20261231i';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231i';
 
 /* =========================================================
    DATOS
@@ -3684,7 +3684,7 @@ function watchRoundEnd(cw) {
 }
 function watchEnd() {
   const W = G.watch; G.state = 'end';
-  $('#endTitle').textContent = W.live ? 'FIN DE LA PARTIDA' : 'FIN DE LA REPETICIÓN'; $('#endTitle').style.color = '#ffd84a';
+  $('#endTitle').textContent = W.live ? 'FIN DE LA PARTIDA' : 'FIN DE LA REPETICIÓN'; finCara(true);
   $('#endScore').textContent = `${W.rep.me.name} ${G.score.p} - ${G.score.e} ${W.rep.opp.name}`;
   $('#endPack').classList.add('hide'); $('#endStats').classList.add('hide'); $('#again').classList.add('hide'); $('#endRep').classList.add('hide'); $('#end').classList.remove('hide'); $('#endDen').classList.add('hide');
   if (SPEC.conn) specLeave();
@@ -4147,10 +4147,10 @@ function openHomeMenu() {
   const bd = id => $(id).classList.contains('badge') ? '<i class="dot"></i>' : '';
   const r = $('#homeMenu').getBoundingClientRect();
   el.innerHTML = `<div class="dropmenu" style="top:${Math.round(r.bottom + 8)}px;right:${Math.max(10, Math.round(innerWidth - r.right))}px">
-    <button data-k="hist"><span>${ic('reloj')}</span><b class="o">Historial</b></button>
-    <button data-k="league"><span>${LEAGUES[leagueOf(PROG.trophies || 0)].ic}</span><b class="o">Liga</b></button>
-    <button data-k="cal"><span>${ic('calendario')}</span><b class="o">Calendario</b>${calPuede() ? '<i class="dot"></i>' : ''}</button>
-    <button data-k="mis"><span>${ic('lista')}</span><b class="o">Misiones</b>${bd('#homeMis')}</button></div>`;
+    <button data-k="hist"><b class="o">Historial</b></button>
+    <button data-k="league"><b class="o">Liga</b></button>
+    <button data-k="cal"><b class="o">Calendario</b>${calPuede() ? '<i class="dot"></i>' : ''}</button>
+    <button data-k="mis"><b class="o">Misiones</b>${bd('#homeMis')}</button></div>`;
   el.onclick = e => { if (e.target === el) el.remove(); };
   el.querySelectorAll('.dropmenu button').forEach(b => b.onclick = () => { const k = b.dataset.k; el.remove(); initAudio(); if (k === 'league') openLeagues(); else if (k === 'mis') openMissions(); else if (k === 'cal') openCal(); else openHistPanel(); });
   document.body.appendChild(el);
@@ -4183,7 +4183,7 @@ function sandboxBegin() {
 function sandboxEnd(cw) {
   G.state = 'result';
   setTimeout(() => {
-    G.state = 'end'; $('#endTitle').textContent = cw === 'p' ? '¡GANA TU EQUIPO!' : 'GANA EL RIVAL'; $('#endScore').textContent = 'Creación de mapas';
+    G.state = 'end'; $('#endTitle').textContent = cw === 'p' ? '¡GANA TU EQUIPO!' : 'GANA EL RIVAL'; finCara(cw === 'p'); $('#endScore').textContent = 'Creación de mapas';
     $('#endPack').classList.add('hide'); $('#endRep').classList.add('hide'); $('#endDen').classList.add('hide'); $('#again').classList.remove('hide'); $('#again').textContent = 'Repetir'; $('#end').classList.remove('hide');
   }, 1800);
 }
@@ -4387,7 +4387,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231h').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231i').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4693,8 +4693,8 @@ function storyEnd(w) {
   if (w === 'p') {
     stopMatch(); show('home'); if (window.__story) window.__story.won(sp); return;
   }
-  $('#endTitle').textContent = sp.boss ? 'No ha sido suficiente' : 'DERROTA'; $('#endTitle').style.color = '#ff9a9a';
-  $('#endScore').style.fontSize = sp.boss ? '18px' : ''; $('#endScore').textContent = sp.boss ? ((sp.fl || 0) < 5 ? 'En el próximo intento, el jefe tendrá un 10 % menos de vida y daño' : 'El jefe ya está a la mitad de fuerzas') : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
+  $('#endTitle').textContent = sp.boss ? 'No ha sido suficiente' : '¡DERROTA!'; finCara(false);
+  $('#endScore').textContent = sp.boss ? ((sp.fl || 0) < 5 ? 'En el próximo intento, el jefe tendrá un 10 % menos de vida y daño' : 'El jefe ya está a la mitad de fuerzas') : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
   $('#again').classList.remove('hide'); $('#again').textContent = 'Reintentar'; $('#endRep').classList.add('hide'); $('#endDen').classList.add('hide');
 }
 /* PUZLES de la historia (niveles de un solo personaje): el rival se ve desde el principio y tienes N copias que colocar, sin tienda, y unas estrellas para repartir entre ellas (Z.es). Cada vez que fallas ganas una estrella más y, cuando ya no caben, nivel: así siempre se acaba ganando.
@@ -4851,8 +4851,8 @@ function bossEnd(boss) {
   } else if (ti >= 0) txt = `<span>Ya cobraste estos premios hoy<small>Supera tu mejor tramo de hoy para llevarte el siguiente</small></span>`;
   else txt = `<span>Sin premio<small>Quítale al menos un 25% para ganar algo</small></span>`;
   missionEvent('boss', 1); saveProg(); syncProfile();
-  G.state = 'end'; $('#endTitle').textContent = pct >= 100 ? '¡JEFE DERROTADO!' : `${pct}% DE DAÑO`; $('#endTitle').style.color = pct >= 100 ? '#ffd84a' : '#ffb86a';
-  $('#endScore').style.fontSize = ''; $('#endScore').textContent = `Tu mejor marca esta semana: ${B.best}%`; $('#end').classList.remove('hide'); $('#endDen').classList.add('hide');
+  G.state = 'end'; $('#endTitle').textContent = pct >= 100 ? '¡JEFE DERROTADO!' : `${pct}% DE DAÑO`; finCara(pct >= 25);
+  $('#endScore').textContent = `Tu mejor marca esta semana: ${B.best}%`; $('#end').classList.remove('hide'); $('#endDen').classList.add('hide');
   $('#endPack').classList.remove('hide'); $('#endPack').innerHTML = txt;
   $('#again').classList.toggle('hide', bossUsedToday()); $('#again').textContent = 'Reintentar';   // un intento al día (dev: sin límite)
   showDevStats();
@@ -8222,7 +8222,7 @@ function plumboGrace(u, L, A) {
       m.position.copy(W3(X[0], X[1], .42)); pbCara(m); m.rotateZ((1 - q) * 2.2); m.scale.setScalar(.8 + (1 - q) * (1 - q) * .7 + fin * .35); m.material.depthTest = false; m.renderOrder = 6; m.material.opacity = Math.min(1, p.t / .1) * (1 - fin); } });
     for (let i = 1; i * .1 < apunta; i++) schedule(i * .1, () => { if (u.alive && !pbVale(v)) { const n = debil(); if (n) { v = n; u.faceT = n; } } });
     schedule(apunta, () => {
-      if (!u.alive) return; if (!pbVale(v)) { v = debil(); if (!v) return; }
+      if (!u.alive) return; if (!pbVale(v)) { const n = debil(); if (!n) return; v = n; }   // v no se vacía nunca: la mira lo sigue usando
       const s = cellOf(u), q = cellOf(v), fly = .04 + Math.hypot(q.c - s.c, q.r - s.r) * .016, dmg = A * PB_GRACIA; plumboBala(u, v, .42, fly); sfx.boom(); shake = Math.max(shake, 5);
       const medio = L >= 2 ? enemiesOf(u).filter(w => { if (w === v || !pbVale(w)) return false; const p = cellOf(w); return segDist(p.c, p.r, s.c, s.r, q.c, q.r) < .5; }) : [];
       schedule(fly, () => {
@@ -9144,12 +9144,26 @@ function startRound() {
   hint(G.story && G.story.foes ? `Tienes ${G.story.elixir} de elíxir, una sola ronda y sin límite de tiempo. Toca a un rival para ver qué hace` : PUZ() ? PUZ().es + puzF() ? 'Coloca a todos y reparte tus estrellas. Toca a un rival para ver qué hace' : 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }
+// cuadro del final: morado con corona si ganas, rojo con calavera si pierdes (assets/ui/fin_*.webp). El título y el marcador encogen hasta caber
+function finCara(gana) { $('#end').classList.toggle('pierde', !gana); }
+window.finCara = finCara;
+function finCabe() {
+  if ($('#end').classList.contains('hide')) return; const W = $('#end .box').clientWidth;
+  for (const [id, max, alto] of [['#endTitle', .135, .17], ['#endScore', .13, .16]]) {
+    const e = $(id); let z = W * (id === '#endScore' && e.textContent.length > 24 ? .05 : max); const ok = () => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= Math.max(W * alto, e.clientHeight * (id === '#endTitle')) + 1;
+    for (e.style.fontSize = z + 'px'; z > 13 && !ok(); ) e.style.fontSize = (z *= .94) + 'px';
+  }
+}
+new MutationObserver(finCabe).observe($('#end'), { attributes: true, attributeFilter: ['class'] });
+for (const id of ['#endTitle', '#endScore']) new MutationObserver(finCabe).observe($(id), { childList: true, characterData: true, subtree: true });
+addEventListener('resize', finCabe);
+setTimeout(() => ['fin_v', 'fin_d', 'menu_marco'].forEach(k => { new Image().src = `assets/ui/${k}.webp?v=1`; }), 4000);   // ya cargadas cuando hagan falta
 function endMatch(w) {
   if (NET.on) olvidaVuelta();
   if (!G.tut) try { const st = {}, me = myTm(); for (const x of Object.values(G.st || {})) if (x.team === me && CHARS[x.type]) { const o = st[x.type] = st[x.type] || [0, 0]; o[0] += Math.round(x.dmg); o[1] += x.kills; } localStorage.setItem('grevos_ult', JSON.stringify({ t: Date.now(), w: w === 'p', s: G.story ? null : [G.score.p, G.score.e], r: NET.on ? NET.oppName : G.aiName, st })); } catch (e) { }   // para la plaza: fiesta si ganaste, bajón si perdiste
   if (G.story) { G.state = 'end'; return storyEnd(w); }
   G.state = 'end';
-  $('#endTitle').textContent = w === 'p' ? '¡VICTORIA!' : 'DERROTA'; $('#endTitle').style.color = w === 'p' ? '#ffd84a' : '#ff9a9a';
+  $('#endTitle').textContent = w === 'p' ? '¡VICTORIA!' : '¡DERROTA!'; finCara(w === 'p');
   $('#endScore').textContent = `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide');
   if (!G.draft) for (const t of (G.used || [])) PROG.plays[t] = (PROG.plays[t] || 0) + 1;   // el draft no cuenta para las estadísticas. Personajes con los que has jugado esta batalla
   if (!G.tut && !G.draft) { PROG.games = (PROG.games || 0) + 1; if (w === 'p') PROG.gwins = (PROG.gwins || 0) + 1; if (PROG.account) api('statPush', { chars: [...(G.used || [])], won: w === 'p' }).catch(() => { }); }
