@@ -30,10 +30,10 @@ const CHARS = {
     abilName: 'Ráfaga de puños', desc: 'Súper (se carga con 6 golpes): lanza puñetazos a bocajarro sobre las 3 casillas en horizontal que tiene delante. Daño medio-alto.',
     lv: ['Desbloquea el súper: ráfaga de puñetazos sobre las 3 casillas de delante.', 'Al empezar cada ronda gana un escudo del 10% de su vida.', 'Cada súper le da un escudo del 25% de su vida actual, y se carga con 4 golpes.'],
     all: ['pose', 'front', 'side', 'bq', 'back', 'top', 'bottom'] },
-  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 700, atk: 50, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 5, charge2: 4, charge3: 4, sheet: true,
+  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 700, atk: 50, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 6, charge2: 5, charge3: 5, sheet: true,
     atkName: 'Bumerán óseo', atkDesc: 'lanza un hueso en línea recta (nunca en diagonal) que atraviesa a los rivales, llega a 2 casillas y vuelve; al que está en la casilla del final lo golpea dos veces (ida y vuelta). Daño bajo. No vuelve a lanzar hasta que el hueso regresa.',
-    abilName: 'Reno fantasma', desc: 'Súper (se carga con 5 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 250 de vida y hace 30 de daño cada 0,4 segundos.',
-    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 5 impactos.', 'El súper se carga con 4 impactos.', 'Invoca 2 renos.'],
+    abilName: 'Reno fantasma', desc: 'Súper (se carga con 6 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 250 de vida y hace 30 de daño cada 0,4 segundos.',
+    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos.', 'El súper se carga con 5 impactos.', 'Invoca 2 renos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   gloop: { name: 'Aly', cost: 4, role: 'Asesino', color: '#7fbf1f', hp: 800, atk: 75, range: 1, as: 1.0, ms: 0.65, abil: 'super', charge: 5, sheet: true,
     atkName: 'Puñetazo radiactivo', atkDesc: 'golpea con el puño al enemigo de la casilla de al lado (arriba, abajo, izquierda o derecha), alternando los dos puños. Daño medio-alto.',
@@ -110,10 +110,10 @@ const CHARS = {
     abilName: 'Traca final', desc: 'Súper (se carga con 7 básicos). Nivel 1: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.',
     lv: ['Cohete azul: alcance 3, 33 de daño cada 1 s y quema 2,5 s (15 cada 0,5 s, no se acumula). Súper: un cohete azul cuya quemadura acaba en una explosión de 20 al rival y a los de su izquierda y derecha.', 'Cohete rojo: alcance 5, 60 de daño cada 1 s, al rival más lejano a tiro. Súper: 3 cohetes rojos a la vez a rivales distintos.', 'Fuego artificial morado: alcance 3, 55 de daño cada 1,2 s, por arriba al rival más cercano; rebota en la cabeza a un rival a 1 casilla (hasta 3 rivales en total). Súper: el siguiente aturde 2 s a todos los que golpee.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  istian: { name: 'Intian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 76, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
-    atkName: 'Tiro de baloncesto', atkDesc: 'lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 76 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.',
-    abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Intian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (228).',
-    lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 228).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 44. El súper se carga con 6 balones (triple: 132).', 'El balón de fuego del súper hace x4 el daño del básico de nivel 1 (304).'],
+  istian: { name: 'Intian', cost: 4, role: 'Base', color: '#ff5a1f', hp: 720, atk: 60, range: 9, as: 0.75, ms: 0.75, abil: 'super', charge: 4, charge2: 6,
+    atkName: 'Tiro de baloncesto', atkDesc: 'lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 60 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.',
+    abilName: 'Triple de fuego', desc: 'Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Intian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (180).',
+    lv: ['Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 180).', 'Recarga 0,5 s (hasta 3 balones en el aire), pero cada balón hace 44. El súper se carga con 6 balones (triple: 132).', 'El balón de fuego del súper hace 304.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   umbra: { name: 'Umbra', cost: 3, role: 'Sombra', color: '#5b4f8a', hp: 800, atk: 80, range: 1, as: 1.2, ms: 0.7, abil: 'umbra',
     atkName: 'Zarpazo / Disparo de sombra', atkDesc: 'tiene dos modos. Cuerpo a cuerpo (el de inicio): vida 800, zarpazo de 80 a 1 casilla cada 1,2 s. Francotirador ⌖: vida 570, disparo de sombra de 70 a 4 casillas en línea recta (nunca en diagonal) cada 1,4 s. El modo se cambia en su ficha, solo mientras colocas.',
@@ -899,7 +899,7 @@ function stats(u) {
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);
   if (u.xs) { const x = Math.pow(1.2, u.xs); u.maxHp = Math.round(u.maxHp * x); u.atk = Math.round(u.atk * x); }   // estrellas extra (historia, un solo personaje)
   if (u.waveK != null) { const f = [3, 5, 6.5][Math.min(2, u.waveK)] * (G.story && G.story.wk || 1); u.maxHp = Math.round(u.def.hp * f); u.atk = Math.round(u.def.atk * f); }   // modo historia (oleadas): cada ronda el esqueleto sube de ★ (vida y daño)   // los renos de Wyrex: vida fija (150)
-  if (u.type === 'istian') u.atk = Math.round([76, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Intian: 70 a ★1, 40 a ★2 y ★3 (pero tira más rápido)
+  if (u.type === 'istian') u.atk = Math.round([60, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Intian: 60 a ★1, 44 a ★2 y ★3 (pero tira más rápido)
   if (u.type === 'pyro') u.atk = Math.round(cm * 100) / 100;   // Pyro: 1 de daño por golpe; las estrellas no se lo suben (★2 ya empieza en 10)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
@@ -3164,7 +3164,7 @@ function sell(u) {
   removeUnit(u); sfx.click(); bumpElixir(); closeInfo(); renderHud();
 }
 /* ---------- FICHA visual (partida y bestiario): vida, básico, súper, habilidad y tabla de ★ ---------- */
-const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Math.round([76, 44, 44][L - 1] * cm); if (t === 'orion') return Math.round([5, 5.5, 6][L - 1] * cm * 10) / 10; if (t === 'pyro') return Math.round(cm * 100) / 100; return Math.round(d.atk * LVL_MULT[L] * cm); };
+const atkAt = (t, L, cm) => { const d = CHARS[t]; if (t === 'istian') return Math.round([60, 44, 44][L - 1] * cm); if (t === 'orion') return Math.round([5, 5.5, 6][L - 1] * cm * 10) / 10; if (t === 'pyro') return Math.round(cm * 100) / 100; return Math.round(d.atk * LVL_MULT[L] * cm); };
 const fmtN = v => String(typeof v === 'number' ? +v.toFixed(1) : v).replace(/(\d)\.(\d)/g, '$1,$2');
 // leyenda del alcance: se abre justo debajo del «?» pulsado; otro «?» la mueve allí y el mismo «?» la cierra
 window.__fleg = btn => {
@@ -9072,7 +9072,7 @@ function xmasHoop(hoop) {
 }
 function istianSuper(u, A, L) {
   const t = istFar(u); if (!t) return;
-  const dmg = L >= 3 ? Math.round(A * 76 / 44 * 4) : A * 3;   // ★1: x3 del básico · ★2: x3 (44) · ★3: x4 del básico de ★1 (304)
+  const dmg = L >= 3 ? Math.round(A * 76 / 44 * 4) : A * 3;   // ★1: x3 del básico (180) · ★2: x3 (132) · ★3: 304
   u.rig.hideFeet && u.rig.hideFeet(.5);
   schedule(.3, () => { if (!u.alive || !t.alive) return; const hoop = createProp('istian_canasta', .55); if (skinId(u) === 'elfo') xmasHoop(hoop); hoop.position.set(t.gx - 2.5, 1.75, 4 - t.gy); B3.scene.add(hoop); istBall(u, t, dmg, true, hoop); });
 }

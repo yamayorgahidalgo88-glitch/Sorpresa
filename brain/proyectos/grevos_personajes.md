@@ -35,9 +35,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Wyrex — coste 3, vida 700, valoración: Débil
 - Básico: daño 50, alcance 2 casillas en línea recta (ida y vuelta), recarga 0.8 s
-- Súper: daño Invoca reno (30 por cabezazo, 250 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 5 golpes (★2 y ★3: 4)
+- Súper: daño Invoca reno (30 por cabezazo, 250 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 6 golpes (★2 y ★3: 5)
 - Habilidad: No; alcance — (no tiene)
-- Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos. | N2 Se carga con 5. | N3 Se carga con 4 e invoca 2 renos.
+- Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos. | N2 Se carga con 5. | N3 Se carga con 5 e invoca 2 renos.
 - Notas: No vuelve a atacar hasta que vuelve el hueso. Al que está en la casilla del final el hueso lo golpea dos veces (ida y vuelta).
 - Por qué la valoración: Poca vida (500) y daño bajo (unos 44 por segundo); el reno tarda en salir (6 impactos) y tiene 150 de vida.
 
@@ -157,10 +157,10 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Habilidad: No. Notas: pirotécnico; maestría «Traca final»; destello al golpear (assets/fx/destello.webp); cohetes fix_cohete_{rojo,azul,morado}.glb.
 
 ## Intian — coste 4, vida 720, valoración: Normal
-- Básico: balón de baloncesto 76 al rival MÁS ALEJADO (alcance infinito), recarga 0.75 s, el balón tarda 1,5 s en llegar (≈2 balones en el aire). Fija objetivo hasta que muere el rival, muere él o le aturden. No se mueve.
-- Súper: Triple de fuego (se carga con 4 balones que impactan): canasta encima del rival más alejado (le sigue) y balón de fuego x3 = 228.
+- Básico: balón de baloncesto 60 (44 a ★2 y ★3) al rival MÁS ALEJADO (alcance infinito), recarga 0.75 s, el balón tarda 1,5 s en llegar (≈2 balones en el aire). Fija objetivo hasta que muere el rival, muere él o le aturden. No se mueve.
+- Súper: Triple de fuego (se carga con 4 balones que impactan): canasta encima del rival más alejado (le sigue) y balón de fuego x3 = 180.
 - Habilidad: No
-- Niveles: N1 Desbloquea el súper. | N2 Recarga 0,5 s (hasta 3 balones), 44 por balón, súper con 6 balones (132). | N3 El balón de fuego hace 264.
+- Niveles: N1 Desbloquea el súper. | N2 Recarga 0,5 s (hasta 3 balones), 44 por balón, súper con 6 balones (132). | N3 El balón de fuego hace 304.
 - Notas: Trío Los del Último Minuto (con Paira y Ayew). Modelo de Drive: cuerpo + balón (istian_balon) + canasta (istian_canasta). Maestría «En tu cara».
 - Por qué la valoración: llega a cualquiera, pero el balón tarda y no elige al más débil.
 

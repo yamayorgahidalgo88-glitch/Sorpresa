@@ -1679,5 +1679,15 @@
 "Cada vez más caliente": "Getting Hotter",
 "5 s de fuego": "5 s of fire",
 "Todo arde": "Everything Burns",
-"Alcanza a 1.000 rivales con su súper": "Hit 1,000 rivals with his super"
+"Alcanza a 1.000 rivales con su súper": "Hit 1,000 rivals with his super",
+"Súper (se carga con 6 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 250 de vida y hace 30 de daño cada 0,4 segundos.": "Super (charges with 6 bone hits): summons a ghost reindeer that fights by headbutting. The reindeer has 250 health and deals 30 damage every 0.4 seconds.",
+"Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos.": "Unlocks the super: summons a ghost reindeer. Charges with 6 hits.",
+"El súper se carga con 5 impactos.": "The super charges with 5 hits.",
+"Desbloquea el súper Reno fantasma (se carga con 6 ataques).": "Unlocks the Ghost reindeer super (charges with 6 attacks).",
+"lanza el balón al rival más alejado, esté donde esté (alcance infinito). El balón tarda 1,5 s en llegar y hace 60 de daño. Sigue tirando al mismo rival hasta que muere, muere él o le aturden. Recarga 0,75 s.": "throws the ball at the farthest rival, wherever it is (infinite range). The ball takes 1.5 s to arrive and deals 60 damage. Keeps shooting the same rival until it dies, he dies, or he gets stunned. Cooldown 0.75 s.",
+"Súper (se carga con 4 balones que impactan): aparece una canasta encima del rival más alejado que le sigue a donde vaya, e Intian lanza un balón de fuego que pasa por la canasta y hace el triple de daño (180).": "Super (charges with 4 balls that hit): a basket appears above the farthest rival and follows it wherever it goes, and Intian throws a fireball through the basket that deals triple damage (180).",
+"Desbloquea el súper: Triple de fuego (canasta sobre el rival más alejado, balón de fuego x3: 180).": "Unlocks the super: Fire three-pointer (basket over the farthest rival, fireball x3: 180).",
+"Tira cada 0,5 s, pero cada balón hace 44. El súper se carga con 6 balones.": "Throws every 0.5 s, but each ball does 44. The super charges with 6 balls.",
+"El balón de fuego hace 304.": "The fireball deals 304.",
+"El balón de fuego del súper hace 304.": "The super's fireball deals 304."
 }
