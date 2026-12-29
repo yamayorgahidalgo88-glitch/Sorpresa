@@ -59,7 +59,7 @@
 - `../entregables/umbra_bola.png` — primer plano de la bola de sombra de Umbra
 - `../entregables/corto_kairo_paira/` — corto anime Kairo vs Paira para Kling: GUION (md y PDF), INSTRUCCIONES_KLING.txt y referencias
 - `../entregables/coche_montaje.png` y `coche_ruedas_antes_despues.png` — montaje del coche del piloto robot y ruedas arregladas
-- `../entregables/fondos_que_faltan.png` — los 24 fondos de historia que el usuario aún no ha dibujado, por tríos (29-12)
+- `../entregables/fondos_que_faltan.png` — lista numerada de los 24 fondos de historia que faltaban (29-12); del 1 al 6 ya están puestos
 - `../entregables/fondos_trios.png` — vista de los 13 fondos de trío en el bestiario
 - `../entregables/migrar_a_supabase.md` — pasos para pasar el almacén de Blob a Supabase
 - `proyectos/pulpo_pendiente.md` — Feirón (pulpo a la gallega): hecho el 2026-12-15; fuentes y pendiente (maestría)
