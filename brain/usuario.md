@@ -27,3 +27,4 @@
 - Plaza: solo salen los 6 del mazo en uso y su favorito, nadie más nunca (ni para el circo); 5 s de silencio entre todas las conversaciones.
 - Cerbi (perro) y Nimbo (dragón) nunca hablan con palabras: solo guau/gruñidos y prrr/achís; y se ven más pequeños que los demás en la plaza.
 - Efectos de combate: pequeños y cortos; nada de llenar el campo de animaciones innecesarias (28-12).
+- Rankings de torneos: ponerlos en el chat (no Excel) con ★1, ★2 y ★3 en 3 columnas una al lado de otra, marcando quién sube y quién baja.
