@@ -224,3 +224,62 @@ carl|Carl, ¿puedo tirar los dados?|Si no los derrites…|Ha salido un seis. Y u
 joki|Joki, tu caja está calentita.|¡Eres tú, que te has apoyado!|Pues sal ya, que se tuesta.||Joki, your box is nice and warm.|That's you, you're leaning on it!|Then come out, it's toasting.
 plumbo|Plumbo, el plomo se derrite pronto, ¿no?|¿Es una amenaza?|Es preocupación. Siéntate más allá.||Plumbo, lead melts pretty easily, right?|Is that a threat?|It's concern. Sit further away.
 gabriel|Gabriel, no puedo darte un abrazo.|¿Es por el relleno?|Es por el relleno. Te mando uno de lejos.||Gabriel, I can't hug you.|Is it because of my stuffing?|It's the stuffing. Here's one from a distance.
+# Dionea (La Corte Silvestre)
+@dionea
+cali|Cali, tus flores han vuelto a hacerse amigas de las mías.|¿Y siguen enteras?|Casi todas. Una perdió un pétalo jugando.||Cali, your flowers made friends with mine again.|Are they still in one piece?|Nearly all. One lost a petal playing.
+pyro|Pyro, tú te sientas en el banco de piedra.|¿Y si apago el pelo?|En el de piedra, Pyro.||Pyro, you're sitting on the stone bench.|What if I put my hair out?|The stone one, Pyro.
+terrer|Terrer, tienes una semilla mía en el hombro.|La noto. Hace cosquillas.|Avísame si empieza a morder.||Terrer, one of my seeds is on your shoulder.|I can feel it. It tickles.|Tell me if it starts to bite.
+sevora|Sevora, ¿qué come tu brazo?|Lo que se deje.|Tienes que venir un día a mi jardín.||Sevora, what does your arm eat?|Whatever lets it.|You must visit my garden one day.
+pomona|Pomona, ¿me das las manzanas pasadas?|¿Para hacer abono?|Para el aperitivo de Margarita. Tiene dientes.||Pomona, can I have your old apples?|For compost?|For Daisy's snack. She has teeth.
+nelu|Nelu, ¿cabe una planta más en tu estanque?|Si es tranquila, sí.|Entonces ninguna de las mías.||Nelu, is there room for one more plant in your pond?|If it's a calm one, yes.|None of mine, then.
+tanko|Mory, mi planta te ha olido a pescado.|¡Alerta! ¡Al tanque!|Solo quería saludar. Creo.||Mory, my plant says you smell of fish.|Alert! Back to the tank!|She only wanted to say hi. I think.
+denton|Lodon, ¿me das las hojas de la zanahoria?|Las hojas sí. La zanahoria ni mirarla.|Trato hecho.||Lodon, can I have your carrot's leaves?|The leaves, yes. Don't even look at the carrot.|Deal.
+rix|Rix, no tires del tallo.|¿Planta tener boca? ¡Uga, amiga!|Le gustas. Se le nota en los dientes.||Rix, don't pull the stem.|Plant have mouth? Uga, friend!|She likes you. It shows in her teeth.
+osko|Wyrex, te está creciendo musgo en el cuerno.|¿Y me queda bien?|Te quita cien años.||Wyrex, there's moss growing on your antler.|Does it suit me?|It takes a hundred years off you.
+jess|Capitana, ¿su barco es de roble?|Del mejor roble.|Entonces voy a pedirle perdón al barco.||Captain, is your ship made of oak?|The finest oak.|Then I'm going to apologise to the ship.
+artur|Artur, mi planta ha intentado morderte.|Lo he visto. Me ha atravesado.|Está muy confundida, la pobre.||Artur, my plant tried to bite you.|I saw. She went right through me.|She's very confused, poor thing.
+kairo|Kairo, meditas igual que mis plantas.|Ellas respiran despacio.|Hasta que pasa una mosca.||Kairo, you meditate just like my plants.|They breathe slowly.|Until a fly goes by.
+bushi|Bushi, ni una rama con esa espada.|Solo corto lo que ataca.|Ellas atacan un poquito. Pero ni una.||Bushi, not one branch with that sword.|I only cut what attacks.|They attack a little. Still, not one.
+paira|Paira, tu pelota ha caído en mi jardín.|¿Me la devuelves?|Media.||Paira, your ball landed in my garden.|Can I have it back?|Half of it.
+ayew|Ayew, ¿el césped del campo quién lo cuida?|El jardinero del estadio.|Dile que lo riega poco.||Ayew, who looks after the pitch?|The stadium gardener.|Tell him it needs more water.
+istian|Intian, mi planta quiere ser portera.|¿Y para bien?|Para todo. Lo que no hace es devolverlo.||Intian, my plant wants to be a goalkeeper.|Does she save well?|Everything. She just never gives it back.
+rogue|Rogue, ¿quién te ha puesto esa hiedra?|Creció sola.|Te ha elegido. Es un honor.||Rogue, who gave you that ivy?|It grew by itself.|It chose you. That's an honour.
+cromwan|Majestad, sus rosales están tristes.|¿Qué necesitan?|Que alguien les hable. Y menos tijera.||Your Majesty, your roses are sad.|What do they need?|Someone to talk to. And less pruning.
+gloop|Aly, ¿en tu planeta hay plantas?|Sí, pero allí nos riegan ellas a nosotros.|Quiero mudarme ya.||Aly, are there plants on your planet?|Yes, but there they water us.|I want to move there right now.
+sise|Sise, tu serpiente duerme en mi maceta.|Esss que essstá calentita.|Que se quede. Se llevan bien.||Sise, your snake is sleeping in my pot.|It'sss nice and warm.|She can stay. They get along.
+eiv|Comandante, no meta mi planta en una cápsula.|Es una muestra.|La muestra se ha comido la cápsula.||Commander, don't put my plant in a capsule.|It's a sample.|The sample ate the capsule.
+bolab|Bolab, ¿has pisado algo verde?|¡Bolab pisar con cariño!|Con cariño también se aplasta.||Bolab, did you step on something green?|Bolab step with love!|Love squashes things too.
+mauna|Mauna, la tierra de volcán es la mejor.|Te traigo un saco.|¡Que esté fría, por favor!||Mauna, volcanic soil is the best.|I'll bring you a sack.|A cold one, please!
+clomny|Clomny, esa flor que echa agua es de mentira.|¡Pero riega!|Vale. Es la mejor flor falsa que he visto.||Clomny, that squirting flower is a fake.|But it waters things!|Fine. It's the best fake flower I've seen.
+barwinn|Barwinn, ¿cómo consigues que te obedezcan?|Con paciencia y un aro.|Las mías se comieron el aro.||Barwinn, how do you get them to obey?|With patience and a hoop.|Mine ate the hoop.
+dirk|Dirk, en los árboles no se lanzan cuchillos.|Era una diana preciosa.|Era un abuelo de trescientos años.||Dirk, we don't throw knives at trees.|It was a lovely target.|It was a three-hundred-year-old grandpa.
+jaspe|Jaspe, ¿tú comes verdura?|Jaspe comer lo que da sombra.|Yo no doy sombra. Que conste.||Jaspe, do you eat vegetables?|Jaspe eat what give shade.|I don't give shade. Just so you know.
+barny|Barny, ¿me prestas unos murciélagos?|¿Para polinizar?|Sí. Prometo contarlos al salir.||Barny, can I borrow some bats?|For pollination?|Yes. I promise to count them on the way out.
+batisko|Doctor, ¿eso es abono?|Es un experimento.|Mi planta dice que repite.||Doctor, is that fertiliser?|It's an experiment.|My plant wants seconds.
+orion|Orión, ¿las plantas miran las estrellas?|De noche, todas.|Ya decía yo que estaban muy calladas.||Orión, do plants watch the stars?|At night, all of them.|I thought they were awfully quiet.
+umbra|Umbra, tú serías un sitio perfecto para los helechos.|Nunca me habían dicho algo así.|Fresquita y sin sol. Es un piropo.||Umbra, you'd be a perfect spot for ferns.|Nobody's ever told me that.|Cool and shady. It's a compliment.
+glop|Blob, eso era una maceta.|Estaba crujiente.|Mis plantas te admiran.||Blob, that was a flowerpot.|It was crunchy.|My plants admire you.
+peipo|Chef, ese perejil está vivo.|¡Es una guarnición!|Es Paco. Devuélvemelo.||Chef, that parsley is alive.|It's a garnish!|It's Paco. Give him back.
+feiron|Feirón, ¿qué lleva el caldo?|Verduras del bosque.|¿De qué bosque, Feirón?||Feirón, what's in the broth?|Vegetables from the forest.|Which forest, Feirón?
+willson|Willson, un agua, por favor.|¿Con gas o sin gas?|Con regadera.||Willson, a water, please.|Still or sparkling?|With a watering can.
+fix|Fix, tus cohetes asustan a las semillas.|¡Los tiro bajitos!|Bajito es donde están ellas.||Fix, your rockets scare the seeds.|I launch them low!|Low is where they live.
+duno|Duno, ¿Zip puede hacer de sol?|Un ratito, sí.|Mis brotes ya le siguen con la cabeza.||Duno, can Zip pretend to be the sun?|For a little while.|My sprouts are already turning to follow him.
+kogi|Kogi, ¿me arreglas la regadera?|¿Qué le ha pasado?|Dientes.||Kogi, can you fix my watering can?|What happened to it?|Teeth.
+ogul|Ogul, eso no es una lechuga.|Lechuga morder a Ogul.|Pues ya sabes por qué.||Ogul, that's not a lettuce.|Lettuce bite Ogul.|Now you know why.
+maxer|Maxer, ¿tu coche echa humo a mis flores?|Es eléctrico.|Entonces puedes aparcar. Pero no encima.||Maxer, does your car smoke at my flowers?|It's electric.|Then you may park. Just not on them.
+dollix|Dollix, ¿de qué árbol eres?|De u-no muy bue-no.|Ya decía yo que me sonaba tu cara.||Dollix, which tree are you from?|A ve-ry good one.|I knew your face was familiar.
+caros|Barquero, ¿crece algo en la otra orilla?|Nada, desde hace siglos.|Llévate estas semillas. Y a ver qué pasa.||Ferryman, does anything grow on the far shore?|Nothing, for centuries.|Take these seeds. Let's see what happens.
+baltor|Rey Báltor, su trono necesita una planta.|Las plantas se me mueren.|Esta no. Esta se defiende.||King Báltor, your throne needs a plant.|Plants die on me.|Not this one. This one fights back.
+cerbi|Cerbi, ese árbol no es para eso.|¡Guau!|El de al lado tampoco.||Cerbi, that's not what that tree is for.|Woof!|Neither is the next one.
+yuki|Yuki, debajo de tu nieve hay brotes durmiendo.|¡Les pongo una mantita más!|Con esa van sobrados. Gracias.||Yuki, there are sprouts asleep under your snow.|I'll give them another blanket!|That one's plenty. Thank you.
+cryo|Cryo, has congelado mi seta.|…Estaba quieta.|Es una seta, Cryo.||Cryo, you froze my mushroom.|…It wasn't moving.|It's a mushroom, Cryo.
+glacius|Rey Glacius, ¿conoce el liquen?|Crece en mi palacio.|Pues tiene usted un jardín y no lo sabía.||King Glacius, do you know lichen?|It grows in my palace.|Then you have a garden and never knew it.
+egis|Egis, mi planta te ha mordido el escudo.|No ha dejado marca.|Se ha dejado un diente. Está bien.||Egis, my plant bit your shield.|It didn't leave a mark.|It left a tooth. She's fine.
+serafo|Serafo, tócales algo para crecer.|¿Una nana?|Sí, por favor. Que hoy están muy despiertas.||Serafo, play them something to help them grow.|A lullaby?|Yes, please. They're wide awake today.
+nimbo|Nimbo, ¿me riegas ese rincón?|¿Fuuu? ¡Plic, plic, plic!|Eres el mejor de todo el cielo.||Nimbo, could you water that corner?|Whoosh? Plip, plip, plip!|You're the best in the whole sky.
+syle|Syle, mi planta se ha comido una torre.|Es una jugada ilegal.|Díselo tú, que a mí no me escucha.||Syle, my plant ate a rook.|That's an illegal move.|You tell her. She won't listen to me.
+treason|Treason, ¿qué escondes en la manga?|Nada, preciosa.|Pues se le mueven las hojas.||Treason, what's up your sleeve?|Nothing at all.|Then why is it rustling?
+carl|Carl, ¿un trébol de cuatro hojas?|¡Te doy lo que quieras por él!|No se vende. Pero te deja mirarlo.||Carl, a four-leaf clover?|I'll give you anything for it!|It's not for sale. But you may look at it.
+joki|Joki, tu caja tiene un muelle.|¡Y mucha sorpresa!|Mi planta también da sorpresas. Una por persona.||Joki, your box has a spring.|And a big surprise!|My plant gives surprises too. One per person.
+plumbo|Plumbo, baja, que ese árbol no aguanta.|Es un puesto de vigilancia.|Es un manzano joven. Abajo.||Plumbo, get down, that tree can't hold you.|It's a lookout post.|It's a young apple tree. Down.
+gabriel|Gabriel, se te ha metido una semilla en el relleno.|¿Y qué hago?|Nada. En primavera serás un oso precioso.||Gabriel, a seed got into your stuffing.|What do I do?|Nothing. You'll look lovely in spring.

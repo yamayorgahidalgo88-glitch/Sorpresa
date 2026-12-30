@@ -641,3 +641,14 @@ Je, je. Qué di-ver-ti-do.|Lo guar-do en mi cajita.|Qué cosas di-ces. Me gusta.
 {n}, ¿qué te da miedo?|Los extintores. Esa mirada roja.|No te están mirando, {n}.||{n}, what scares you?|Fire extinguishers. That red stare.|They're not staring at you, {n}.
 {n}, ¿qué quieres por tu cumpleaños?|Una tarta. Las velas las pongo yo.|Y las enciendes tú, claro.||{n}, what do you want for your birthday?|A cake. I'll bring the candles.|And light them, of course.
 {n}, ¿adónde irías de viaje?|A un volcán con buenas vistas.|Yo te espero en la playa.||{n}, where would you go on a trip?|To a volcano with a nice view.|I'll wait for you at the beach.
+@dionea
+¡Buenos días, {n}! ¿Has dormido bien?|Sí. Mis plantas roncan bajito.|¿Las plantas roncan?||Good morning, {n}! Did you sleep well?|Yes. My plants snore softly.|Plants snore?
+{n}, ¿qué has desayunado?|Yo, fruta. Ellas, no preguntes.|Pues no pregunto.||{n}, what did you have for breakfast?|Fruit for me. As for them, don't ask.|I won't, then.
+{n}, ¿qué harás en el próximo combate?|Servir la comida.|Me pido no ser el postre.||{n}, what will you do in the next battle?|Serve lunch.|I'd rather not be dessert.
+{n}, ¿te gusta la fuente?|Lleno ahí la regadera grande.|¿Hay una grande?||{n}, do you like the fountain?|I fill the big watering can there.|There's a big one?
+{n}, ¿qué haces en tu tiempo libre?|Les limpio los dientes. Uno a uno.|Qué valor tienes.||{n}, what do you do in your free time?|I brush their teeth. One by one.|You're very brave.
+{n}, ¿sol o lluvia?|Primero lluvia y luego sol. En ese orden.|Hablas como una jardinera.||{n}, sun or rain?|Rain first, then sun. In that order.|You sound like a gardener.
+{n}, ¿tú bailas?|Me balanceo con el viento. Cuenta, ¿no?|Cuenta. Y muy bien.||{n}, do you dance?|I sway in the wind. That counts, right?|It does. You're great at it.
+{n}, ¿qué te da miedo?|Las tijeras de podar.|Las guardo ahora mismo.||{n}, what scares you?|Pruning shears.|I'll put mine away right now.
+{n}, ¿qué quieres por tu cumpleaños?|Abono. Del bueno.|Eres la más fácil de todos.||{n}, what do you want for your birthday?|Fertiliser. The good kind.|You're the easiest one to shop for.
+{n}, ¿adónde irías de viaje?|A una selva donde nadie pise la hierba.|Iré de puntillas.||{n}, where would you go on a trip?|To a jungle where nobody steps on the grass.|I'll go on tiptoe.

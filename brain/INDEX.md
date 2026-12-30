@@ -1,5 +1,5 @@
 # Cerebro — Índice (leer primero)
-Última actualización: 2026-12-29
+Última actualización: 2026-12-30
 
 ## Archivos
 - `TRASPASO.md` — ESTADO ACTUAL y cómo trabajar (se carga solo al iniciar)
