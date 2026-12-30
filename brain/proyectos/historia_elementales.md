@@ -1,0 +1,6 @@
+# Historia de Los Elementales (Terrer, Pyro, Puff) — HECHA 30-12, SOLO cuentas de desarrollador
+Base: lo que contó el usuario (`lote_30dic.md`) + ideas mías que aprobó + peleas entre hermanos («eres un sentimental»), a petición suya. Caros es el cuarto hermano.
+1. Lo que Caros no cuenta — minijuego `pelea` (piedra, fuego, tornado) · 2. El fuego que no se apaga — puzles Pyro (fantasmas) · 3. El árbol que estaba ahí — puzles Terrer (furtivos) · 4. Un soplidito de nada — `soplo` (huevo de Nimbo) · 5. ¡Achís! — `cosquillas` (Nimbo y las cabañas de Serafo) · 6. Eres un sentimental — SOLO conversación · 7. La rama — `raiz` (Yuki) · 8. La hoguera de la cueva — `hoguera` (descongela a Rix) · 9. El viento tiene puntería — puzles Puff (los del bar de Dirk) · 10. La lista de Caros — defensa (`dk` 1,47: gana 43 %).
+- Puzles 82-98 % con la estrella. Archivos: `js/historia_elementales.js`, `js/historia3d_elementales.js`, `tools/blender/elementos_props.py` → `hist_elementos.glb`.
+- **Cómo sacarla para todos** (cuando salgan los tres personajes): en game.js vaciar `STORY_DEV`, pasar la fila de `BIBLIO_DEV` a `BIBLIO` y quitar `soon` a los tres.
+- Falta: nombre de la maestría de trío (lo dice el usuario).

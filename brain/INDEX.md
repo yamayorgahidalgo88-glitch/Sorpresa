@@ -52,6 +52,7 @@
 - `../entregables/dragon_nubes/` — imagen y modelo del usuario (150k caras) de Nimbo, ya montado
 - `../entregables/llaves/` — modelos de las 7 llaves; todas en el juego menos la maestra (guardada, no usar)
 - `proyectos/coleccion_galactica.md` — Colección Galáctica (solo dev): Sevora y Carl galácticos y su llave; faltan 2 skins y estadio
+- `proyectos/historia_elementales.md` — historia de Terrer, Pyro y Puff (HECHA, solo dev): niveles y cómo sacarla para todos
 - `proyectos/historia_juguetes.md` — historia de Joki, Plumbo y Gabriel (HECHA): guion del usuario, niveles, minijuegos y herramientas (`tools/juguetes_modelos.py`, `juguetes_retratos.js`, `blender/juguetes_*.py`)
 - `proyectos/lote_30dic.md` — encargo del 30-12 (HECHO): plazas por temática, Novedades/Meta e ideas para Los Elementales
 - `proyectos/laboratorio.md` — laboratorio, llaves, colecciones de skins, porcentajes y regalo de bienvenida (público)

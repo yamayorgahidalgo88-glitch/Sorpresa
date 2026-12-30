@@ -14,7 +14,7 @@ T = {0: ('manada', '#d07a2a', 'La Manada|Salvaje', 'The Wild|Pack'), 1: ('sindes
   3: ('minuto', '#2f7de1', 'Los del|Último Minuto', 'The Last|Minute Crew'), 4: ('piedra', '#8a8f99', 'Guardianes|de Piedra', 'Stone|Guardians'), 5: ('visitantes', '#7fd13b', 'Los|Visitantes', 'The|Visitors'),
   6: ('selva', '#2e8b3e', 'Hijos de|la Selva', 'Children of|the Jungle'), 7: ('circo', '#e8402e', 'El Gran|Circo', 'The Grand|Circus'), 8: ('profundidades', '#8e5cd9', 'Los de las|Profundidades', 'The Deep|Ones'),
   9: ('ecos', '#3b3f6e', 'Los|Ecos', 'The|Echoes'), 10: ('fogon', '#f0a020', 'La Brigada|del Fogón', 'The Stove|Brigade'), 11: ('engranajes', '#b5651d', 'Los|Engranajes', 'The|Gears'),
-  12: ('circuito', '#22b8d8', 'Circuito|Prime', 'Circuit|Prime'), 13: ('condenados', '#b8323a', 'Los|Condenados', 'The|Damned'), 14: ('nieves', '#7fd8ff', 'Soldados de|las Nieves', 'Snow|Soldiers'), 15: ('celestiales', '#e8b83a', 'Los|Celestiales', 'The|Celestials'), 17: ('juguetes', '#c23a3a', 'Juguetes|Rotos', 'Broken|Toys'), 16: ('juegos', '#a78bfa', 'Los Reyes|del Casino', 'The Casino|Kings')}
+  12: ('circuito', '#22b8d8', 'Circuito|Prime', 'Circuit|Prime'), 13: ('condenados', '#b8323a', 'Los|Condenados', 'The|Damned'), 14: ('nieves', '#7fd8ff', 'Soldados de|las Nieves', 'Snow|Soldiers'), 15: ('celestiales', '#e8b83a', 'Los|Celestiales', 'The|Celestials'), 17: ('juguetes', '#c23a3a', 'Juguetes|Rotos', 'Broken|Toys'), 16: ('juegos', '#a78bfa', 'Los Reyes|del Casino', 'The Casino|Kings'), 19: ('elementales', '#5f9e34', 'Los|Elementales', 'The|Elementals')}
 def tono(c, k): return '#' + ''.join('%02x' % min(255, int(int(c[i:i + 2], 16) * k)) for i in (1, 3, 5))
 _w = {}
 def madera(c, eje):   # vetas a lo largo del eje
@@ -92,6 +92,7 @@ def f2(): pie(6, -2.5, 0, t=1.4, a=3.35); pie(7, -.95, 0, t=1.4, a=3.55); frente
 def f3(): vela(-2.95, -.95, .85); tumbado(9, -.95, 0, .1, 0, t=1.25, a=3.45, d=2.2); tumbado(10, -1.0, 1.26, .1, 0, t=1.25, a=3.5, d=2.2); frente(11, 2.05, .2, -4, a=3.45, d=2.15)
 def f4(): pie(12, -2.35, 0, t=1.4, a=3.35); pie(13, -.72, 0, t=1.4, a=3.55); pie(14, .92, 0, t=1.45, a=3.45); planta(2.6, -.2, .85)
 def f5(): pie(15, -2.45, 0, t=1.4, a=3.4); frente(16, -.2, .3, 0, a=3.55, d=2.5); pie(17, 1.85, 0, t=1.4, a=3.3); reloj(2.98, -.6, .62)
+def f6(): planta(-2.55, -.2, .95); frente(19, .1, .3, 0, a=3.5, d=2.6); vela(2.45, -.5, 1.25)   # estante SOLO para cuentas de desarrollo (BIBLIO_DEV en game.js)
 CL, OSC = '#9a5a30', '#5a3120'
 def mueble(z0=0, n=1):   # fondo de tablas, baldas y laterales
     box(0, 1.75, P / 2, W + 2, .1, P * 4, M('#2a140c', .9, var=0), bev=0)

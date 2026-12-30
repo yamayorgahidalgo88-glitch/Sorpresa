@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231z';
-import { DIA } from './diamante.js?v=20261231z';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231z';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231z';
-import * as NRM from './normas.js?v=20261231z';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231z';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101a';
+import { DIA } from './diamante.js?v=20270101a';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101a';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101a';
+import * as NRM from './normas.js?v=20270101a';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101a';
 
 /* =========================================================
    DATOS
@@ -1516,7 +1516,8 @@ function renderDecks() {
 }
 /* ---------- MODO HISTORIA (idea 8): se desbloquea con los 3 personajes de un trío a nivel 8. Unos 10 niveles que cuentan la historia del trío,
    solo con sus 3 personajes y contra jefes y situaciones especiales. De momento, EN MANTENIMIENTO (el usuario irá diciendo los niveles) ---------- */
-const storyOpen = i => trioHas(i, 8);
+const STORY_DEV = ['Los Elementales'];   // historias que solo ven las cuentas de desarrollo (para sacarla: quitarla de aquí y pasar su estante de BIBLIO_DEV a BIBLIO)
+const storyOpen = i => STORY_DEV.includes((TRIOS[i] || [])[0]) ? isDevAcc() : trioHas(i, 8);
 function openStory(i) {
   if (window.__story && window.__story.has(i)) return window.__story.open(i);
   const [n, c, l] = TRIOS[i], ok = storyOpen(i);
@@ -1532,6 +1533,7 @@ function openStory(i) {
 }
 // BIBLIOTECA: cada estante es una imagen de Blender (tools/blender/biblioteca.py) con sus libros; aquí va el contorno de cada libro (en % de la imagen) para tocarlo
 const BIBLIO = [{"0":[[22.6,34.8],[3.7,11.8],[37.6,11.2],[38.3,11.2],[38.8,84.0],[4.9,84.5],[4.2,84.5]],"1":[[54.9,71.3],[45.1,8.6],[64.6,8.6],[64.6,90.5],[45.1,90.5]],"2":[[82.2,71.3],[72.8,13.8],[91.6,13.8],[91.6,90.5],[72.8,90.5]]},{"3":[[52.5,78.2],[5.6,65.7],[65.3,65.7],[65.3,90.5],[5.6,90.5]],"4":[[51.9,53.8],[9.0,41.8],[64.6,41.8],[64.6,65.7],[9.0,65.7]],"5":[[48.0,30.3],[7.6,10.9],[60.4,10.9],[60.4,41.8],[7.6,41.8]]},{"6":[[15.3,71.3],[5.6,12.8],[25.0,12.8],[25.0,90.5],[5.6,90.5]],"7":[[36.8,71.3],[27.1,8.6],[46.5,8.6],[46.5,90.5],[27.1,90.5]],"8":[[75.4,35.0],[56.0,84.1],[56.5,10.3],[57.2,10.3],[93.2,10.9],[92.7,84.7],[92.0,84.7]]},{"9":[[48.0,76.8],[12.8,56.6],[60.8,56.6],[60.8,89.9],[12.8,89.9]],"10":[[47.6,50.6],[11.8,30.3],[60.4,30.3],[60.4,63.6],[11.8,63.6]],"11":[[79.6,33.3],[63.2,84.5],[63.8,11.7],[64.4,11.7],[94.2,12.2],[93.7,85.0],[93.0,85.0]]},{"12":[[17.4,71.3],[7.6,12.8],[27.1,12.8],[27.1,90.5],[7.6,90.5]],"13":[[40.0,71.3],[30.3,8.6],[49.7,8.6],[49.7,90.5],[30.3,90.5]],"14":[[62.8,71.3],[52.7,10.7],[72.8,10.7],[72.8,90.5],[52.7,90.5]]},{"15":[[16.0,71.3],[6.2,11.8],[25.7,11.8],[25.7,90.5],[6.2,90.5]],"16":[[48.3,33.3],[29.9,9.5],[64.6,9.5],[64.6,9.5],[64.6,84.4],[29.9,84.4]],"17":[[75.7,71.3],[66.0,13.8],[85.4,13.8],[85.4,90.5],[66.0,90.5]]}];
+const BIBLIO_DEV = [{"19":[[52.5,35.0],[33.3,10.6],[69.4,10.6],[69.4,84.4],[33.3,84.4]]}];   // estantes que solo salen en cuentas de desarrollo
 let bibScroll = 0;
 function openStoryList() {
   document.querySelectorAll('.overlay.storybox').forEach(x => x.remove());
@@ -1539,9 +1541,9 @@ function openStoryList() {
   const estado = i => { const l = TRIOS[i][2], n = l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length; return !storyOpen(i) ? ['lock', `${n}/3`] : window.__story && window.__story.has(i) ? ['', ''] : ['lock', 'Pronto']; };
   const libro = (i, [[cx, cy], ...P]) => { const [c, t] = estado(+i);
     return `<button class="biblib ${c}" data-i="${i}" aria-label="${TRIOS[i][0]}" style="--m:url(${new URL(im('m' + i), location.href).href});clip-path:polygon(${P.map(p => p[0] + '% ' + p[1] + '%').join(',')})"></button>${t ? `<span class="biblk o" style="left:${cx}%;top:${cy}%">${t}</span>` : ''}`; };
-  const puestos = new Set(BIBLIO.flatMap(b => Object.keys(b))), sueltos = Object.keys(TRIO_MASTERY).filter(i => !puestos.has(i));   // un trío nuevo sin libro todavía sale como botón
+  const FILAS = isDevAcc() ? [...BIBLIO, ...BIBLIO_DEV] : BIBLIO, puestos = new Set(FILAS.flatMap(b => Object.keys(b))), sueltos = Object.keys(TRIO_MASTERY).filter(i => !puestos.has(i));   // un trío nuevo sin libro todavía sale como botón
   el.innerHTML = `<div class="bib"><div class="bibtop"><img src="${im('remate')}" alt=""><h2 class="o">Modo historia ${iTip('Cada trío tiene su historia. Se desbloquea con sus 3 personajes a nivel 8.')}</h2><button class="mdx" aria-label="Cerrar">✕</button></div>
-    ${BIBLIO.map((b, k) => `<div class="bibfila"><img src="${im(k + '_' + en)}" alt="">${Object.entries(b).filter(([i]) => TRIOS[i]).map(([i, P]) => libro(i, P)).join('')}</div>`).join('')}
+    ${FILAS.map((b, k) => `<div class="bibfila"><img src="${im(k + '_' + en)}" alt="">${Object.entries(b).filter(([i]) => TRIOS[i]).map(([i, P]) => libro(i, P)).join('')}</div>`).join('')}
     ${sueltos.map(i => `<button class="mdopt sttrio" data-i="${i}" style="--trio:${TRIOS[i][1]}"><b class="o">${TRIOS[i][0]}</b><small>${estado(+i)[1]}</small></button>`).join('')}<img class="bibbase" src="${im('base')}" alt=""></div>`;
   const cerrar = () => { bibScroll = el.firstElementChild.scrollTop; el.remove(); };
   el.querySelector('.mdx').onclick = () => { sfx.click(); cerrar(); }; el.onclick = e => { if (e.target === el) cerrar(); };
@@ -4499,7 +4501,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="${tm ? '335,450,550,585' : '340,470,545,580'}" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="${tm ? '545,1145,778,1315' : '560,1155,760,1300'}" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231z').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101a').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4697,7 +4699,7 @@ const NEWS = { v: 'n18' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20261231z'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101a'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
@@ -10144,7 +10146,7 @@ load(BOARD.src).then(i => {
 
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
-window.__arena = () => IMG.arenaKey; window.__sapi = { suelta3D, createProp, dameMvp, get TUT() { return TUT; }, premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
+window.__arena = () => IMG.arenaKey; window.__sapi = { suelta3D, createProp, dameMvp, get TUT() { return TUT; }, premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, storyOpen, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
 window.__game = { openDecks, openCustomize, premioEst: k => showReward({ kind: 'est', k }, 'dorada'), ponArena, mixEst, openCal, calPremio, calGet, tempFase, estMios, estOk, miEst, IMG, ESTADIOS, helloMsg, netMsg, puzTry, jefeTry, oleadasTry, defTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================

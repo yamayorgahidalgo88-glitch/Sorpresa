@@ -1,4 +1,5 @@
-# Modo historia — 13 historias EN JUEGO (diciembre 2026)
+# Modo historia — 13 historias EN JUEGO + 1 solo dev (diciembre 2026)
+- **Los Elementales**: ver `historia_elementales.md`. Historias ocultas: `STORY_DEV` y `BIBLIO_DEV` en game.js. Un nivel sin `fight`, `mini` ni `waves` es solo conversación y se completa al acabarla.
 - **30-12: el nivel 10 de TODAS es una DEFENSA por 5 rondas** (petición del usuario, estilo plantas contra zombis): funciones `def*` en game.js (antes de «JEFES DE LA HISTORIA»), se coloca durante el combate, cada baja da elíxir y si pisan tu última fila se repite. Fuerza = `dk` en el nivel (antes `wk`). Medir: `node tools/dificultad_historia.js defensa 0/3 24` (`KS=1.5,1.8` prueba valores, `SOLO="nombre"`); objetivo 40-65 % a la primera.
 - **Juguetes rotos** (Joki, Plumbo, Gabriel): ver `historia_juguetes.md`.
 - **Los celestiales** (Egis, Serafo, Nimbo): ver `historia_celestiales.md`. Sin jefes: al usuario no le convencen (muy fáciles o imposibles); en historias nuevas, minijuegos en su lugar.
