@@ -343,3 +343,64 @@ carl|Carl, sopla tus dados, que da suerte.|¿Los soplas tú?|…No los encuentro
 joki|Joki, he abierto tu caja sin querer.|¡Esa era MI sorpresa!|Yo me he asustado igual, si te sirve.||Joki, I opened your box by accident.|That was MY surprise!|I still got scared, if that helps.
 plumbo|Plumbo, dispárame.|¿Es una orden?|Es una broma. Tú eres quien saldría perdiendo.||Plumbo, shoot me.|Is that an order?|It's a joke. You'd be the one who loses.
 gabriel|Gabriel, ¿un abrazo?|¡Ven! …¿Dónde estás?|Te he abrazado ya. Soy aire.||Gabriel, a hug?|Come here! …Where are you?|I already hugged you. I'm air.
+# Ankor (trío submarino)
+@ankor
+puff|Puff, por tu culpa había olas.|¿Grandes?|Preciosas. No se lo digas a nadie.||Puff, those waves were your doing.|Big ones?|Beautiful ones. Don't tell anyone.
+pyro|Pyro, un paso atrás.|¿Tienes miedo, pececito?|Por ti. Estoy mojado.||Pyro, one step back.|Scared, little fish?|For you. I'm wet.
+terrer|Terrer, conozco el suelo del mar.|Es primo mío.|Se nota. Tampoco habla.||Terrer, I know the sea floor.|He's a cousin of mine.|I can tell. He doesn't talk either.
+cali|Cali, abajo también hay flores.|¿De verdad? ¿De qué color?|No se ve. Pero huelen a sal.||Cali, there are flowers down there too.|Really? What colour?|Can't see. But they smell of salt.
+dionea|Dionea, tu planta me mira.|Te ve cara de merluza.|Que lo intente.||Dionea, your plant is staring at me.|She thinks you look like a hake.|Let her try.
+nimbo|Nimbo, ¿llueves tú?|¡Plic, plic! ¡Fuuu!|Más fuerte. Aún estoy seco.||Nimbo, are you the one raining?|Plip, plip! Whoosh!|Harder. I'm still dry.
+tanko|Mory, sé dónde duermen las sardinas.|¡Coordenadas, soldado!|No soy soldado. Y no son para ti.||Mory, I know where the sardines sleep.|Coordinates, soldier!|I'm no soldier. And they're not for you.
+denton|Lodon, tú no cabes en mi cueva.|¿Y si meto solo la nariz?|Te la muerden.||Lodon, you won't fit in my cave.|What if I just stick my nose in?|Something will bite it.
+rix|Rix, no tires el hueso al agua.|¡Uga! Hueso flotar.|Y yo tener que ir a por él. Otra vez.||Rix, don't throw the bone in the water.|Uga! Bone float.|And me have to fetch it. Again.
+osko|Wyrex, he visto muchos como tú.|¿Esqueletos?|Barcos hundidos llenos.||Wyrex, I've seen many like you.|Skeletons?|Whole shipwrecks of them.
+jess|Capitana, encontré tu ancla.|¡La perdí hace tres años!|La uso de almohada.||Captain, I found your anchor.|I lost it three years ago!|I use it as a pillow.
+artur|Artur, esa hacha se oxidaría abajo.|Tu capa ya está rota.|Mareas. No excusas.||Artur, that axe would rust down there.|Your cape is already torn.|Tides. Not excuses.
+kairo|Kairo, ¿cuánto aguantas sin respirar?|Lo que haga falta.|Yo no aguanto. Yo vivo así.||Kairo, how long can you hold your breath?|As long as it takes.|I don't hold it. I live like that.
+bushi|Bushi, tu katana es ligera.|Tus garras son lentas.|Otra vez. Sin parpadear.||Bushi, your katana is light.|Your claws are slow.|Again. Without blinking.
+nelu|Nelu, tus lotos flotan.|Y tú te hundes.|Siempre que puedo.||Nelu, your lotuses float.|And you sink.|Whenever I can.
+paira|Paira, esa bola acabó en el mar.|¡Home run!|Me dio en la cabeza.||Paira, that ball landed in the sea.|Home run!|It hit me on the head.
+ayew|Ayew, abajo jugamos con erizos.|¿Y quién va de portero?|Nadie repite.||Ayew, down there we play with sea urchins.|And who's the goalkeeper?|Nobody does it twice.
+istian|Intian, tu aro sirve de trampa.|¿Para pescar?|Tres cangrejos. Un solo tiro.||Intian, your hoop makes a good trap.|For fishing?|Three crabs. One shot.
+rogue|Rogue, contigo haría un buen puerto.|Las olas no me mueven.|Lo sé. Lo han intentado.||Rogue, you'd make a good harbour.|Waves don't move me.|I know. They've tried.
+pomona|Pomona, ¿esto se come?|Es una manzana. Muerde.|No pincha. Qué raro.||Pomona, is this food?|It's an apple. Bite it.|No spikes. How strange.
+cromwan|Rey Crowan, abajo también hay corona.|¿Y quién la lleva?|El pez que sobreviva.||King Crowan, there's a crown below too.|And who wears it?|Whichever fish survives.
+gloop|Aly, tú vienes de arriba.|De muy arriba.|Yo de muy abajo. Saludos.||Aly, you come from above.|From way above.|I'm from way below. Greetings.
+sise|Sise, ¿tu serpiente nada?|Nada ssin mojarsse.|Entonces no nada.||Sise, does your snake swim?|She ssswims without getting wet.|Then she doesn't swim.
+eiv|Comandante, lo que cayó al mar era suyo.|¡Mi antena!|Ahora es de un pulpo.||Commander, that thing in the sea was yours.|My antenna!|It belongs to an octopus now.
+sevora|Sevora, brillas demasiado.|Gracias.|Abajo, lo que brilla te come.||Sevora, you glow too much.|Thank you.|Down there, glowing things eat you.
+bolab|Bolab, tú flotarías.|¿Bolab barco?|Bolab isla.||Bolab, you would float.|Bolab boat?|Bolab island.
+ogul|Ogul, un ojo basta.|Ogul ver todo.|En lo oscuro sobran los dos.||Ogul, one eye is enough.|Ogul see all.|In the dark, even two are useless.
+mauna|Mauna, tu lava cae en mi casa.|Hago islas nuevas.|Avisa antes. Estaba durmiendo.||Mauna, your lava falls into my house.|I'm making new islands.|Warn me first. I was asleep.
+clomny|Clomny, conozco a tus parientes.|¿Payasos?|Peces. Viven en una anémona.||Clomny, I know your relatives.|Clowns?|Fish. They live in an anemone.
+barwinn|Barwinn, en tu circo no actúo.|¡Garras de oro! ¡Imagínate el cartel!|Ya imagino la salida.||Barwinn, I won't perform in your circus.|Golden claws! Imagine the poster!|I'm imagining the exit.
+dirk|Dirk, tú lanzas y te quedas lejos.|Es lo prudente.|Yo voy a decírselo a la cara.||Dirk, you throw and stay far away.|It's the sensible thing.|I'd rather tell them face to face.
+jaspe|Jaspe, el agua gasta la piedra.|¿Mucho?|Mil años. Tienes tiempo.||Jaspe, water wears stone down.|Much?|A thousand years. You've got time.
+barny|Barny, tú también ves a oscuras.|Oigo. Es mejor.|Entonces nos entendemos.||Barny, you see in the dark too.|I hear. It's better.|Then we understand each other.
+batisko|Doctor, ese robot suyo me despertó.|¡Era una expedición científica!|Eran las cuatro de la mañana.||Doctor, that robot of yours woke me up.|It was a scientific expedition!|It was four in the morning.
+orion|Orión, abajo hay peces que parecen estrellas.|Me gustaría verlos.|Te llevo. Coge aire.||Orión, there are fish down there that look like stars.|I'd love to see them.|I'll take you. Breathe in.
+umbra|Umbra, aquí hay demasiada luz.|Por fin alguien lo dice.|En mi casa estarías a gusto.||Umbra, there's too much light here.|Finally, someone says it.|You'd like my place.
+glop|Blob, he visto medusas con más forma.|¿Eran simpáticas?|Más o menos como tú.||Blob, I've seen jellyfish with more shape.|Were they nice?|About as nice as you.
+peipo|Chef, ese pescado era vecino mío.|…¿Lo quiere con limón?|No. Me caía mal. Sirva.||Chef, that fish was my neighbour.|…Would you like it with lemon?|No. I never liked him. Serve it.
+feiron|Feirón, te conozco de algún sitio.|¡Todos los pulpos no somos iguales!|Me debes una antena.||Feirón, I know you from somewhere.|Not all octopuses are the same!|You owe me an antenna.
+willson|Willson, el suelo está mojado.|Es usted, señor.|Lo sé. Solo avisaba.||Willson, the floor is wet.|That's you, sir.|I know. Just letting you know.
+fix|Fix, ¿eso funciona bajo el agua?|¡No lo he probado!|Yo sí. No.||Fix, does that work underwater?|I haven't tried!|I have. It doesn't.
+duno|Duno, tu rueda llegó al fondo.|¡Era un prototipo!|Ahora es la casa de un cangrejo.||Duno, your wheel reached the sea floor.|It was a prototype!|It's a crab's house now.
+kogi|Kogi, ¿tus molinos mueven agua?|Si hay río, sí.|Yo te traigo el mar.||Kogi, do your windmills move water?|If there's a river, yes.|I'll bring you the sea.
+maxer|Maxer, voy, golpeo y vuelvo. Un segundo.|¡Eso no es una carrera!|Y aun así te gano.||Maxer, I go, hit and return. One second.|That's not a race!|And I still beat you.
+dollix|Dollix, esos hilos son de pescar.|Son de ac-tuar.|Pues he picado.||Dollix, those are fishing lines.|They are for per-form-ing.|Well, I'm hooked.
+caros|Barquero, tu barca pasa por encima de mi casa.|¿Te molesta?|Saluda, al menos.||Ferryman, your boat passes over my house.|Does it bother you?|You could at least wave.
+baltor|Báltor, abajo del todo, ¿qué hay?|Mi reino.|Ya decía yo que hacía calor.||Báltor, what's at the very bottom?|My kingdom.|I knew it was getting warm.
+cerbi|Cerbi, ¿sabes nadar?|¡Guau! ¡Chof! ¡Guau!|Una cabeza a cada lado. Muy estable.||Cerbi, can you swim?|Woof! Splash! Woof!|One head on each side. Very stable.
+yuki|Yuki, me has congelado el techo.|¿Vives debajo del hielo?|Desde esta mañana, sí.||Yuki, you froze my ceiling.|You live under the ice?|Since this morning, yes.
+cryo|Cryo, tú no hablas mucho.|No.|Bien.||Cryo, you don't talk much.|No.|Good.
+glacius|Rey Glacius, su reino se derrite en el mío.|Entonces me debe usted agua.|Venga a buscarla.||King Glacius, your kingdom melts into mine.|Then you owe me water.|Come and get it.
+egis|Egis, tu escudo contra mis garras.|Aguantará.|Entonces golpearé a otro.||Egis, your shield against my claws.|It will hold.|Then I'll hit someone else.
+serafo|Serafo, las ballenas cantan mejor.|¿Me las presentas?|Afina primero.||Serafo, whales sing better.|Will you introduce me?|Get in tune first.
+syle|Syle, mueves piezas. Yo me muevo solo.|Eso es un caballo sin tablero.|Y sin jinete.||Syle, you move pieces. I move myself.|That's a knight without a board.|And without a rider.
+treason|Treason, en el fondo hay mucho oro.|¿Cuánto es mucho?|El que no has sabido nadar para coger.||Treason, there's plenty of gold down there.|How much is plenty?|As much as you can't swim to.
+carl|Carl, abajo se juega con conchas.|¿Se gana algo?|Sigues respirando.||Carl, we gamble with seashells down there.|Do you win anything?|You keep breathing.
+joki|Joki, tu caja flotó hasta mí.|¿Y la abriste?|Tengo garras. No tengo paciencia.||Joki, your box floated over to me.|Did you open it?|I have claws. I don't have patience.
+plumbo|Plumbo, tú desde lejos y yo de cerca.|Yo apunto.|Yo llego.||Plumbo, you from afar, me up close.|I take aim.|I arrive.
+gabriel|Gabriel, no.|¡Si aún no he dicho nada!|Venías con los brazos abiertos.||Gabriel, no.|I haven't said anything yet!|You had your arms wide open.

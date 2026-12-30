@@ -18,15 +18,12 @@ def walk(n=8):
         t = i / n; a = S(t); R.append((.62 * t, k(y=.012 * abs(S(t + .25)), cad=5, pecho=4, tor=5 * a, cab=-6, cy=-4 * a, lado=1.5 * a, pL=20 * a, pR=-20 * a, aL=8 - 18 * a, aR=8 + 18 * a, codL=30, codR=30, ca=12 + 4 * S(2 * t), cl=3 * a, tb=4 + 3 * S(2 * t))))
     return R
 CLIPS = {'idle': idle(), 'walk': walk(),
- # básico: zarpazo en cruz con la garra derecha (corta a ~0,22 s)
- 'attack': [(0, k(**FIN)), (.12, k(z=-.012, pecho=-3, tor=-22, cab=2, cy=14, aR=38, sR=62, codR=36, aL=16, codL=30, ca=-1, pL=6, pR=-6)), (.22, k(z=.035, cad=4, pecho=8, tor=24, cab=-3, cy=-14, aR=62, sR=14, cR=26, codR=20, aL=-6, codL=26, ca=14, cl=-4, tb=5, pL=12, pR=-12)),
-            (.34, k(z=.028, cad=3, pecho=6, tor=18, cab=-2, cy=-10, aR=48, sR=4, cR=30, codR=26, aL=-2, codL=26, ca=8, cl=-2, tb=3, pL=9, pR=-9)), (.56, k(**FIN))],
- # segundo zarpazo, con la izquierda (para alternar)
- 'attack2': [(0, k(**FIN)), (.12, k(z=-.012, pecho=-3, tor=22, cab=2, cy=-14, aL=38, sL=62, codL=36, aR=16, codR=30, ca=-1, pR=6, pL=-6)), (.22, k(z=.035, cad=4, pecho=8, tor=-24, cab=-3, cy=14, aL=62, sL=14, cL=26, codL=20, aR=-6, codR=26, ca=14, cl=4, tb=5, pR=12, pL=-12)),
-            (.34, k(z=.028, cad=3, pecho=6, tor=-18, cab=-2, cy=10, aL=48, sL=4, cL=30, codL=26, aR=-2, codR=26, ca=8, cl=2, tb=3, pR=9, pL=-9)), (.56, k(**FIN))],
- # súper: alza las dos garras y las clava hacia delante (golpe a ~0,42 s)
- 'super': [(0, k(**FIN)), (.24, k(y=.035, pecho=-7, cab=-7, aL=36, aR=36, sL=88, sR=88, codL=18, codR=18, ca=-3, pL=5, pR=-5)), (.42, k(z=.03, cad=7, pecho=11, cab=2, aL=66, aR=66, sL=8, sR=8, cL=14, cR=14, codL=12, codR=12, ca=20, tb=6, pL=10, pR=-8)),
-           (.6, k(z=.025, cad=6, pecho=9, cab=0, aL=58, aR=58, sL=4, sR=4, cL=14, cR=14, codL=16, codR=16, ca=11, tb=4, pL=8, pR=-7)), (.9, k(**FIN))],
+ # básico: placaje: se encoge, sale con las dos garras por delante (golpea a ~0,24 s) y vuelve a su sitio
+ 'attack': [(0, k(**FIN)), (.09, k(y=-.012, z=-.02, cad=4, pecho=6, cab=-6, cL=30, cR=30, aL=-6, aR=-6, sL=14, sR=14, codL=34, codR=34, ca=-2, pL=8, pR=-8)), (.2, k(z=.03, cad=13, pecho=11, cab=-17, cL=80, cR=80, sL=36, sR=36, aL=62, aR=62, ca=30, tb=10, pL=22, pR=-26)),
+            (.36, k(z=.03, cad=11, pecho=9, cab=-14, cL=78, cR=78, sL=34, sR=34, aL=62, aR=62, ca=24, tb=8, pL=18, pR=-22)), (.5, k(cad=3, pecho=4, cab=-5, cL=36, cR=36, sL=16, sR=16, aL=26, aR=26, codL=14, codR=14, ca=8, tb=2, pL=-6, pR=6)), (.66, k(**FIN))],
+ # súper: el mismo placaje, con más carrerilla y más tumbado (golpea a ~0,42 s)
+ 'super': [(0, k(**FIN)), (.2, k(y=-.02, z=-.03, cad=6, pecho=9, cab=-8, tor=0, cL=20, cR=20, aL=-14, aR=-14, sL=10, sR=10, codL=40, codR=40, ca=-3, pL=12, pR=-10)), (.36, k(y=.03, z=.035, cad=19, pecho=14, cab=-26, cL=84, cR=84, sL=38, sR=38, aL=72, aR=72, ca=36, tb=14, pL=16, pR=-30)),
+           (.56, k(y=.01, z=.03, cad=15, pecho=12, cab=-21, cL=80, cR=80, sL=36, sR=36, aL=72, aR=72, ca=26, tb=10, pL=14, pR=-24)), (.72, k(cad=3, pecho=4, cab=-5, cL=36, cR=36, sL=16, sR=16, aL=28, aR=28, codL=14, codR=14, ca=8, tb=2, pL=-6, pR=6)), (.9, k(**FIN))],
  # celebración: brazo en alto, dos veces
  'cheer': [(0, k(**FIN)), (.22, k(y=.045, pecho=-4, cab=-8, cz=4, aR=14, sR=104, codR=10, aL=10, sL=6, codL=52, ca=10, pL=4, pR=-4)), (.42, k(pecho=-1, cab=-5, cz=2, aR=12, sR=90, codR=18, aL=10, codL=48, ca=2)),
            (.62, k(y=.045, pecho=-4, cab=-8, cz=4, aR=14, sR=104, codR=10, aL=10, sL=6, codL=52, ca=10, pL=4, pR=-4)), (.82, k(pecho=-1, cab=-5, cz=2, aR=12, sR=90, codR=18, aL=10, codL=48, ca=2)), (1.15, k(**FIN))],

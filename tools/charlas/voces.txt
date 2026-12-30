@@ -663,3 +663,14 @@ Je, je. Qué di-ver-ti-do.|Lo guar-do en mi cajita.|Qué cosas di-ces. Me gusta.
 {n}, ¿qué te da miedo?|Las ventanas cerradas.|Dejo abierta la mía, tranquilo.||{n}, what scares you?|Closed windows.|I'll leave mine open, don't worry.
 {n}, ¿qué quieres por tu cumpleaños?|Una cometa. Yo pongo el resto.|Hecho. Y nada de soplar las velas de lejos.||{n}, what do you want for your birthday?|A kite. I'll do the rest.|Deal. And no blowing out the candles from afar.
 {n}, ¿adónde irías de viaje?|Vengo de dar la vuelta al mundo. Esta mañana.|¿Y has traído algo?||{n}, where would you go on a trip?|I've just been around the world. This morning.|Did you bring anything back?
+@ankor
+¡Buenos días, {n}! ¿Has dormido bien?|En el fondo del mar no hay mañanas.|Aquí sí. Y con pájaros.||Good morning, {n}! Did you sleep well?|There are no mornings at the bottom of the sea.|There are here. With birds.
+{n}, ¿qué has desayunado?|Lo que se dejó pescar.|¿Y café?||{n}, what did you have for breakfast?|Whatever let itself be caught.|And coffee?
+{n}, ¿qué harás en el próximo combate?|Ir. Golpear. Volver.|Qué plan más corto. Me gusta.||{n}, what will you do in the next battle?|Go. Hit. Come back.|Shortest plan ever. I like it.
+{n}, ¿te gusta la fuente?|Es un mar para hormigas.|Pues las hormigas, encantadas.||{n}, do you like the fountain?|It's a sea for ants.|Well, the ants love it.
+{n}, ¿qué haces en tu tiempo libre?|Afilar las garras.|Yo hago puzles, pero cada uno…||{n}, what do you do in your free time?|I sharpen my claws.|I do jigsaws, but to each their own…
+{n}, ¿sol o lluvia?|Lluvia. Me recuerda a casa.|A mí me recuerda que no traje paraguas.||{n}, sun or rain?|Rain. It reminds me of home.|It reminds me I forgot my umbrella.
+{n}, ¿tú bailas?|Me muevo como la marea.|O sea: vas y vienes.||{n}, do you dance?|I move like the tide.|So, back and forth.
+{n}, ¿qué te da miedo?|Lo que hay más abajo.|¿Más abajo de qué? …No, no me lo digas.||{n}, what scares you?|What lies deeper down.|Deeper than what? …No, don't tell me.
+{n}, ¿qué quieres por tu cumpleaños?|Silencio.|Vale. Fiesta sorpresa, pero callados.||{n}, what do you want for your birthday?|Silence.|Okay. Surprise party, but a quiet one.
+{n}, ¿adónde irías de viaje?|A donde no llega la luz.|Yo decía la playa…||{n}, where would you go on a trip?|Where no light reaches.|I was thinking of the beach…
