@@ -1727,5 +1727,11 @@
 "El súper se carga con 5 impactos e invoca 2 renos.": "The super charges with 5 hits and summons 2 reindeer.",
 "Súper (se carga con 5 rayos): de debajo del rival con menos vida (en porcentaje), esté donde esté, sale una planta carnívora gigante que se lo traga 2 s. Dentro no puede moverse ni atacar y recibe 4 mordiscos. Mientras está dentro, solo la planta puede hacerle daño, pero sus aliados sí pueden curarlo. A ★2, si al acabar le queda menos del 10 % de la vida, la planta se lo come. A ★3, si le queda menos del 15 %.": "Super (charges with 5 rays): from under the rival with the least health (by percentage), wherever they are, a giant carnivorous plant bursts out and swallows them for 2 s. Inside, they cannot move or attack and take 4 bites. While inside, only the plant can damage them, but their allies can still heal them. At ★2, if they have less than 10% health left at the end, the plant eats them. At ★3, if they have less than 15%.",
 "Hora de comer: de debajo del rival con menos vida (en porcentaje) sale una planta carnívora gigante que se lo traga 2 s. Dentro no puede hacer nada y recibe 4 mordiscos: solo la planta le hace daño, pero sus aliados pueden curarlo.": "Feeding Time: from under the rival with the least health (by percentage) a giant carnivorous plant bursts out and swallows them for 2 s. Inside they can do nothing and take 4 bites: only the plant damages them, but their allies can heal them.",
-"Se lo come si le queda menos del 15 % de la vida.": "It eats them if they have less than 15% health left."
+"Se lo come si le queda menos del 15 % de la vida.": "It eats them if they have less than 15% health left.",
+"Llave galáctica": "Galactic Key",
+"Colección Galáctica": "Galactic Collection",
+"¡Esto es de otra galaxia!": "That's out of this galaxy!",
+"Emoji Planeta": "Planet Emoji",
+"Marco galáctico": "Galactic Frame",
+"Sevora Galáctica": "Galactic Sevora"
 }

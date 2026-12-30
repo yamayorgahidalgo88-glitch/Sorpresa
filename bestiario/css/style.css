@@ -1487,6 +1487,7 @@ body.watching #panel{display:none}
 .lkey .kinf{top:-5px;right:-5px;transform:scale(.82)}
 #labKeys.m7{grid-template-columns:repeat(4,minmax(0,1fr));gap:.7vh 8px}.m7 .lkey small{font-size:clamp(9px,1.25vh,12px)}
 #labKeys.m9{grid-template-columns:repeat(5,minmax(0,1fr));gap:.7vh 6px}.m9 .lkey small{font-size:clamp(8px,1.12vh,11px)}
+#labKeys.m11{align-items:start;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7vh 5px;padding:0 8px}.m11 .lkey small{font-size:clamp(7.5px,1vh,10px);white-space:normal}.m11 .lkbtn b{right:5px;font-size:clamp(15px,2.2vh,20px)}
 .kpick{gap:10px}.kpit{width:min(132px,42%)}
 .labinfo .mdbox{max-height:90vh;overflow-y:auto}
 
@@ -1557,6 +1558,7 @@ body.watching #panel{display:none}
 .afr-m-k-heroes>.ava{inset:30.6% 18.5% 28.5% 30.6%;border-radius:8%}.afr-m-k-heroes .afr-im{background-image:url(../assets/marcos2/k-heroes.webp?v=3)}
 .afr-m-k-cueva>.ava{inset:24.1% 22% 21.8% 23.4%;border-radius:8%}.afr-m-k-cueva .afr-im{background-image:url(../assets/marcos2/k-cueva.webp?v=3)}
 .afr-m-k-zombi>.ava{inset:22.5% 18.7% 20.1% 25%;border-radius:8%}.afr-m-k-zombi .afr-im{background-image:url(../assets/marcos2/k-zombi.webp?v=3)}
+.afr-m-k-galaxia>.ava{inset:21.6% 21.6% 21.6% 21.6%;border-radius:8%}.afr-m-k-galaxia .afr-im{background-image:url(../assets/marcos2/k-galaxia.webp?v=1)}
 .afr-m-calendario>.ava{inset:29.1% 17% 28.8% 17%;border-radius:8%}.afr-m-calendario .afr-im{background-image:url(../assets/marcos2/calendario.webp?v=3)}
 .afr-m-mvp>.ava{inset:28.6% 17.5% 22.3% 17.6%;border-radius:8%}.afr-m-mvp .afr-im{background-image:url(../assets/marcos2/mvp.webp?v=3)}
 .afr-est{position:absolute;left:21%;right:21%;top:14.2%;height:13.8%;display:flex;align-items:center;justify-content:center;gap:.6cqw;pointer-events:none}.afr-est svg{height:11.2cqw;width:11.2cqw;flex:none;fill:#ffd23a;stroke:#3a1c06;stroke-width:2.2;stroke-linejoin:round;paint-order:stroke}.afr-est b{font-size:12.5cqw;line-height:1;color:#fff;-webkit-text-stroke:2.4cqw #1c1740;paint-order:stroke}

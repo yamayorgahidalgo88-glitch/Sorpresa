@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231u';
-import { DIA } from './diamante.js?v=20261231u';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231u';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231u';
-import * as NRM from './normas.js?v=20261231u';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231u';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231v';
+import { DIA } from './diamante.js?v=20261231v';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231v';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231v';
+import * as NRM from './normas.js?v=20261231v';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231v';
 
 /* =========================================================
    DATOS
@@ -888,6 +888,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   { const k = unitSkin(u); if (k && (k.cristal || k.choco || k.guitarra || k.musica)) for (const n of k.cristal ? ['fx_cristal_morado'] : k.choco ? ['fx_choco_charco', 'fx_choco_gota'] : ['fx_nota']) createFx(n); if (k && k.choco) createProp('choco_onza', 1); if (k && k.guitarra) createProp('mauna_guitarra', 1); if (k && k.musica) createProp('kairo_altavoz', 1); }
   if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : type === 'duno' ? ['sk_duno_bola', 'cav_llama', 'cav_hoguera'] : type === 'sise' ? ['cav_serpiente', 'cav_pluma_blanca', 'cav_pluma_negra'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
   if (esSuperv(u)) { createProp('sup_bala', 1); for (const n of ['cartucho', 'fogonazo', 'estaca', 'alambre']) createFx('fx_sup_' + n); }
+  if (esGalax(u)) createFx('fx_sevg_orbita');
   if (esZombi(u)) type === 'syle' ? ['peon', 'alfil', 'torre', 'caballo', 'corona', 'rey', 'charco'].forEach(n => createFx('fx_syzo_' + n)) : type === 'gabriel' ? ['fx_gabz_jeringa', 'fx_gabz_corazon', 'fx_syzo_charco'].forEach(n => createFx(n)) : type === 'clomny' && ['', '_oro', '_diamante'].forEach(n => createProp('zombi_brazo' + n, 1));
   if (type === 'rix') { createProp('rix_colmillo', 1); if (String(tex).includes('faraon')) { createProp('rix_piramide', 1); createProp('rix_ankh', 1); } }   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
@@ -1090,8 +1091,9 @@ const LLAVES = {
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', frase: '¡Al rescate!', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
   cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, frase: '¡Uga, uga!', emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
   zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi', 'syle:zombi', 'gabriel:zombi', 'cryo:superviviente'] },   // temporada futura, solo desarrollo hasta que empiece. tools/blender/zombi_fx.py y tools/zombi_img.js
+  galaxia: { name: 'Llave galáctica', col: 'Colección Galáctica', color: '#8a4cff', dev: true, frase: '¡Esto es de otra galaxia!', emo: ['planeta', 'Emoji Planeta'], marco: ['k-galaxia', 'Marco galáctico'], skins: ['sevora:galactica'] },   // temporada futura, solo desarrollo; faltan 3 skins y el estadio. tools/blender/galaxia_fx.py y tools/galaxia_img.js
 };
-for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
+for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : k === 'galaxia' ? null : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
 // TEMPORADAS de 2 meses: su llave solo sale mientras dura; al acabar desaparece 6 meses y después vuelve a salir como las demás.
 // Con TEMP_ON en false no empieza ninguna (solo se ven en cuentas de desarrollo): el usuario dice cuándo se encienden
 const { on: TEMP_ON = false, ...TEMPORADAS } = window.__TEMP || {};   // interruptor y fechas: en index.html (allí cambia también el icono de la aplicación)
@@ -1106,6 +1108,8 @@ const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de es
 // SKINS (aspectos): todas iguales, sin categorías. No cambian nada de la partida.
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
 const SKINS = {
+  // colección galáctica (solo desarrollo): galax: true → planta espacial y planetas alrededor con el súper cargado
+  sevora: [{ id: 'galactica', name: 'Sevora Galáctica', tex: 'glb:sk_sevora_galaxia', galax: true, fxc: '#9a5cff', pose: 'assets/skins/sevora_galactica_pose.webp', dulce: true }],
   // modo zombi (solo desarrollo): zombi: true → malabares con brazos arrancados (tools/blender/clomny_zombi_*.py)
   clomny: [{ id: 'zombi', name: 'Clomny Zombi', tex: 'glb:sk_clomny_zombi', zombi: true, fxc: '#7fd13b', pose: 'assets/skins/clomny_zombi_pose.webp', dulce: true }],
   syle: [{ id: 'zombi', name: 'Syle Infectado', tex: 'glb:sk_syle_zombi', zombi: true, fxc: '#7fd13b', pose: 'assets/skins/syle_zombi_pose.webp', dulce: true }],
@@ -1199,7 +1203,7 @@ for (const k of ['trophies', 'wins', 'streak', 'bestStreak']) if (!(PROG[k] >= 0
 if (!PROG.plays || typeof PROG.plays !== 'object') PROG.plays = {};
 if (!Array.isArray(PROG.skins)) PROG.skins = [];
 if (!PROG.skinOn || typeof PROG.skinOn !== 'object') PROG.skinOn = {};
-const skinVis = k => !k.dulce || tempVis(k.zombi || k.superv ? 'zombi' : k.cueva ? 'cueva' : 'dulce');   // a la venta / la IA puede llevarla
+const skinVis = k => !k.dulce || !k.galax && tempVis(k.zombi || k.superv ? 'zombi' : k.cueva ? 'cueva' : 'dulce');   // a la venta / la IA puede llevarla
 const skinTry = k => skinVis(k) || !!k.llave || isDevAcc();   // se puede ver y usar en la ficha
 const skinOf = (t, id) => (SKINS[t] || []).find(k => k.id === id) || null;
 for (const k in LLAVES) if (keyPub(k)) for (const id of LLAVES[k].skins) { const [t, v] = id.split(':'); SKINS[t].find(x => x.id === v).llave = k; }   // skins que se consiguen en el laboratorio
@@ -1678,7 +1682,7 @@ const avatarOk = id => { if (trioOf(id) != null) return trioHas(trioOf(id), 3); 
 const SFRAMES = { neon: ['Marco neón', 'frag'], selva: ['Marco selva', 'frag'], deporte: ['Marco deportivo', 'frag'], tigre: ['Marco tigre', 'frag'], mago: ['Marco mago', 'frag'], espacio: ['Marco espacial', 'frag'], madera: ['Marco de madera', 'frag'], hielo: ['Marco de hielo', 'frag'], lava: ['Marco de lava', 'frag'], arcoiris: ['Marco arcoíris', 'frag'], realeza: ['Marco real', 'frag'], slime: ['Marco de slime', 'frag'], caballero: ['Marco de caballero', 'frag'], dulce: ['Marco de caramelo', 'frag'], cadenas: ['Marco de cadenas', 'frag'], tecno: ['Marco tecno', 'frag'], estandarte: ['Marco estandarte', 'frag'],
   ...Object.fromEntries(Object.values(LLAVES).map(L => [L.marco[0], [L.marco[1], 'llave']])),   // los de las colecciones del laboratorio (el de música, de momento, solo en cuentas de desarrollo)
   'l-oro': ['Marco Liga Oro', 'liga'], 'l-diamante': ['Marco Liga Diamante', 'liga'], 'l-leyenda': ['Marco Leyenda', 'liga'], 'p-temp': ['Marco de temporada', 'pase'], 'p-elite': ['Marco Élite', 'pase'], calendario: ['Marco 100 %', 'calendario'], mvp: ['Marco MVP', 'guerra'] };
-const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica", "k-heroes", "k-cueva", "k-zombi", "calendario", "mvp"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
+const MARCOS2 = ["neon", "selva", "deporte", "tigre", "mago", "espacio", "madera", "hielo", "lava", "arcoiris", "realeza", "slime", "caballero", "dulce", "cadenas", "tecno", "estandarte", "k-vaquero", "k-historia", "k-olimpo", "k-dulce", "k-navidad", "k-lava", "k-musica", "k-heroes", "k-cueva", "k-zombi", "k-galaxia", "calendario", "mvp"].reduce((o, k) => (o[k] = 1, o), {});   // marcos de imagen (assets/marcos2/<k>.webp)
 const isSF = id => String(id || '').startsWith('sp:');
 const sfOwned = k => !!SFRAMES[k] && ((PROG.sframes || []).includes(k) || (isDevAcc() && !PROG.devNormal));
 const dameMvp = () => { const n = (PROG.sframes || []).includes('mvp') ? sfN('mvp') + 1 : 1; giveSF('mvp'); PROG.mvpN = n; renderHomeAvatar(); return n; };   // js/guerra.js: el mejor jugador del clan que gana la guerra
@@ -2447,7 +2451,7 @@ function closeLab() { if (labBusy) return; sfx.click(); if (LAB) { LAB.stop(); L
 function renderLab() {
   $('#labCoins').textContent = PROG.coins;
   const left = k => keyN(k) - (labLoose === k ? 1 : 0);
-  $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keysLive().includes(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) && !keySwap(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small>${keySwap(k) && !labLoose ? `<button class="kswap o" data-s="${k}"${keyN(k) < 2 ? ' disabled' : ''}>2 → 1</button>` : ''}</div>`).join(''); $('#labKeys').classList.toggle('m7', $('#labKeys').children.length > 6); $('#labKeys').classList.toggle('m9', $('#labKeys').children.length > 8);
+  $('#labKeys').innerHTML = Object.entries(LLAVES).filter(([k]) => keysLive().includes(k) || keyN(k)).map(([k, L]) => `<div class="lkey${left(k) && !keySwap(k) ? '' : ' no'}" style="--kc:${L.color}"><button class="lkbtn" data-k="${k}"><img src="assets/lab/llave_${k}.webp" alt="${L.name}" draggable="false"><b class="o">x${left(k)}</b></button><button class="kinf o" data-i="${k}" aria-label="Información">i</button><small class="o">${L.name}</small>${keySwap(k) && !labLoose ? `<button class="kswap o" data-s="${k}"${keyN(k) < 2 ? ' disabled' : ''}>2 → 1</button>` : ''}</div>`).join(''); $('#labKeys').classList.toggle('m7', $('#labKeys').children.length > 6); $('#labKeys').classList.toggle('m9', $('#labKeys').children.length > 8); $('#labKeys').classList.toggle('m11', $('#labKeys').children.length > 10);
   $('#labDev').innerHTML = isDevAcc() ? '<button class="btn gray" id="ldAdd">+1 llave</button><button class="btn gray" id="ldRes">Reiniciar</button>' : '';
   if (isDevAcc()) { $('#ldAdd').onclick = () => { for (const k of keysLive()) addKey(k); saveProg(); sfx.place(); renderLab(); }; $('#ldRes').onclick = () => { PROG.labGot = []; delete PROG.labSure; saveProg(); sfx.place(); lobbyWarn('Laboratorio reiniciado<small>Vuelven a poder tocar todas las skins y emojis de las colecciones (solo para probar).</small>'); }; }
   document.querySelectorAll('#labKeys [data-i]').forEach(b => b.onclick = () => keyInfo(b.dataset.i));
@@ -4456,7 +4460,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231u').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231v').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4683,7 +4687,7 @@ function showEmoji(side, e) {
   host.querySelectorAll('.emob').forEach(x => x.remove());
   const sk = skinEmo(e), gift = !!sk || e.startsWith('gift:'), b = document.createElement('span'); b.className = 'emob ' + side + (gift ? ' gift' : ' txt o'); if (gift) b.innerHTML = `<img src="assets/emo/${sk ? 'skin/' + sk : e.slice(5)}_anim.webp?t=${Date.now()}" alt="" style="width:58px;height:58px;display:block">`; else b.textContent = fraseTx(e); host.appendChild(b); setTimeout(() => b.remove(), gift ? 4000 : 2400);
 }
-const DEV_EMOS = ['mano', 'trofeo', 'antifaz', 'nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
+const DEV_EMOS = ['planeta', 'mano', 'trofeo', 'antifaz', 'nota', 'regalo', 'luna', 'estrella', 'galleta', 'volcan', 'rayo', 'contento', 'enfadado', 'triste'];   // emojis animados, solo cuentas de desarrollo
 const skinEmo = e => { const [p, t, id] = String(e).split(':'); return p === 'skin' && skinOf(t, id) ? t + '_' + id : null; };   // emoji de skin «skin:tipo:id»
 const fraseTx = e => { const k = String(e).startsWith('frase:') && e.slice(6); return k && LLAVES[k] ? LLAVES[k].frase : e; };   // frases de las colecciones «frase:llave»
 const isEmo = e => EMOJIS.includes(e) || Object.keys(LLAVES).some(k => e === 'frase:' + k) || DEV_EMOS.some(n => e === 'gift:' + n) || !!skinEmo(e);
@@ -5496,12 +5500,12 @@ function drawStatus(time) {
       fx.restore(); fx.strokeStyle = 'rgba(255,240,190,.95)'; fx.lineWidth = 2.5; fx.beginPath(); fx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); fx.stroke(); fx.restore();
     }
     if (u.rage > 0 || u.glow || u.fury) {   // furia morada de Jess / raíces radiantes de Sevora / furia de amatista de Jaspe
-      const ks = skinId(u), c = u.glow ? '182,255,46' : ks === 'serif' ? '255,165,70' : ks === 'navidad' ? '110,220,255' : '190,110,255', pul = .75 + Math.sin(time * 8) * .2;
+      const ks = skinId(u), gx = ks === 'galactica', c = u.glow ? gx ? '150,100,255' : '182,255,46' : ks === 'serif' ? '255,165,70' : ks === 'navidad' ? '110,220,255' : '190,110,255', pul = .75 + Math.sin(time * 8) * .2;
       fx.save(); fx.globalCompositeOperation = 'lighter';
       const g = fx.createRadialGradient(cx, cy, 0, cx, cy, u.dw * .8); g.addColorStop(0, `rgba(${c},${.28 * pul})`); g.addColorStop(1, `rgba(${c},0)`);
       fx.fillStyle = g; fx.beginPath(); fx.ellipse(cx, cy, u.dw * .8, h * .75, 0, 0, Math.PI * 2); fx.fill();
       fx.strokeStyle = `rgba(${c},${.9 * pul})`; fx.lineWidth = 2.5; fx.beginPath(); fx.ellipse(cx, u.sy, u.dw * .48, u.dw * .32, 0, 0, Math.PI * 2); fx.stroke(); fx.restore();
-      if (RND() < .35) burstAt(u.gx + rand(-.3, .3), u.gy + rand(-.2, .2), rand(.1, .6), u.glow ? pick(['#b6ff2e', '#eaff7a']) : pick(ks === 'serif' ? ['#ff9a2a', '#ffd08a'] : ks === 'navidad' ? ['#5fd8ff', '#e6fbff'] : ['#b06bff', '#e0a8ff']), 1, { spd: .2, up: 1.4, g: -1.5, life: .55, size: .07, glow: true });
+      if (RND() < .35) burstAt(u.gx + rand(-.3, .3), u.gy + rand(-.2, .2), rand(.1, .6), u.glow ? pick(gx ? ['#9a5cff', '#5fd8ff'] : ['#b6ff2e', '#eaff7a']) : pick(ks === 'serif' ? ['#ff9a2a', '#ffd08a'] : ks === 'navidad' ? ['#5fd8ff', '#e6fbff'] : ['#b06bff', '#e0a8ff']), 1, { spd: .2, up: 1.4, g: -1.5, life: .55, size: .07, glow: true });
     }
     if (u.slow > 0 && !(u.stun > 0)) {
       fx.save(); fx.globalCompositeOperation = 'lighter'; fx.strokeStyle = u.alam > time ? 'rgba(255,170,80,.6)' : 'rgba(150,215,255,.8)'; fx.lineWidth = 2.5;
@@ -5692,7 +5696,7 @@ function placaje(u, o = { A: u.atk }) {
   });
 }
 // skins cavernícolas: objetos de piedra y lascas al chocar (solo dibujo)
-const esSuperv = u => !!(unitSkin(u) || {}).superv, esCueva = u => !!(unitSkin(u) || {}).cueva, esZombi = u => !!(unitSkin(u) || {}).zombi;
+const esSuperv = u => !!(unitSkin(u) || {}).superv, esCueva = u => !!(unitSkin(u) || {}).cueva, esZombi = u => !!(unitSkin(u) || {}).zombi, esGalax = u => !!(unitSkin(u) || {}).galax;
 const lascas = (gx, gy, h, n = 8) => { burstAt(gx, gy, h, '#8f8296', n, { spd: 1.9, up: 1.7, size: .09 }); burstAt(gx, gy, h, '#c9bccf', Math.ceil(n / 2), { spd: 1.4, up: 1.3, size: .06 }); };
 // Duno, inventor del fuego: llamas y hoguera de Blender (cueva_fx.py). Solo dibujo: usan vrand, no el azar del combate
 const FUEGO = ['#ffd23a', '#ff8a1e', '#ff3d1a'];
@@ -5795,17 +5799,23 @@ function pellets(u, t) {
 // Sevora: la planta del brazo se estira con su raíz y muerde
 const COPY_START = { bolab: 1, tanko: 1, denton: 1 };
 const copyable = v => !v.summon && v.type !== 'sevora' && (v.def.abil === 'super' || COPY_START[v.type]);
+function galaxOrbita(u) {   // Sevora Galáctica: planetas pequeños que giran a su alrededor mientras tiene el mordisco cargado (solo dibujo)
+  let out = 0; fx3('fx_sevg_orbita', { solid: true, dur: 60, tick(p, m, k, dt) {
+    if (!u.alive || !u.glow || G.state !== 'fight') out += dt * 4; if (out >= 1) { p.kill = true; m.visible = false; return; }
+    const g = Math.min(1, p.t / .25) * (1 - out); m.position.copy(W3(u.gx, u.gy, .05)); m.rotation.set(0, p.t * 2.6, 0); m.scale.setScalar(.95 * g + .001);
+  } });
+}
 function vineBite(u, t) {
-  const glow = u.glow;
+  const glow = u.glow, gx = esGalax(u);
   if (u.rig.vineTo) u.rig.vineTo(() => t.rig.root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .32, 0)));   // en el mundo: con el tablero girado (amistoso, invitado) también apunta bien
   else vfx({ kind: 'vine', u, tgt: t, glow, dur: .55 });
   schedule(.24, () => {
     if (!u.alive) return;
-    if (t.alive) { damage(t, u.atk, u, glow ? 'big' : ''); burstAt(t.gx, t.gy, .55, glow ? '#c8ff4a' : '#9ccf4a', glow ? 16 : 7, { glow: true, spd: 1.6 }); sfx.hit(); }
+    if (t.alive) { damage(t, u.atk, u, glow ? 'big' : ''); burstAt(t.gx, t.gy, .55, gx ? glow ? '#c9a6ff' : '#9a5cff' : glow ? '#c8ff4a' : '#9ccf4a', glow ? 16 : 7, { glow: true, spd: 1.6 }); if (gx) burstAt(t.gx, t.gy, .55, '#d8ff6a', 3, { glow: true, spd: 1.1, up: 1.6, size: .05 }); sfx.hit(); }
     if (!glow) return charge(u);
     if (!copyable(t)) return;   // a quien no tiene súper no se le copia nada: sigue brillando
     const cp = { type: t.type, level: t.level, atk: t.atk, pow: u.level >= 3 ? 1.25 : 1.15 };
-    vfx({ kind: 'link', ax: t.gx, ay: t.gy, bx: u.gx, by: u.gy, color: '182,255,46', dur: .35 });
+    vfx({ kind: 'link', ax: t.gx, ay: t.gy, bx: u.gx, by: u.gy, color: gx ? '150,100,255' : '182,255,46', dur: .35 });
     // en cuanto muerde y copia, lanza el súper copiado al instante (sin esperar)
     u.glow = false; u.rig.tint && u.rig.tint(1, 1, 1);
     const tg = t.alive ? t : enemiesOf(u).sort((a, b) => cheb(u, a) - cheb(u, b))[0];
@@ -6242,8 +6252,8 @@ function doSuper(u, t, cp = null) {
   floatText(u, (cp ? '¡Copia: ' : '¡') + D.abilName + '!', 'sup'); sfx.super(); shake = Math.max(shake, 4); u.rig.play('super');
   if (T !== 'pomona' && T !== 'cryo') vfx({ kind: 'pillar', u, color: hexRgb((unitSkin(u) || {}).fxc || D.color), dur: .7 });
   if (T === 'sevora') {   // Mordida radiante: brilla hasta el siguiente mordisco
-    u.glow = true; u.rig.tint && u.rig.tint(.75, 1.55, .6); u.cd = Math.min(u.cd, .6);
-    burstAt(u.gx, u.gy, .5, '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
+    const gx = esGalax(u); u.glow = true; u.rig.tint && (gx ? u.rig.tint(1.2, 1.15, 1.5) : u.rig.tint(.75, 1.55, .6)); u.cd = Math.min(u.cd, .6); if (gx) galaxOrbita(u);
+    burstAt(u.gx, u.gy, .5, gx ? '#9a5cff' : '#b6ff2e', 22, { spd: 2, up: 2, glow: true }); return;
   }
   if (T === 'feiron') return feironPot(u, L, A);
   if (T === 'batisko') return batiskoFlood(u, L, A);

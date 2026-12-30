@@ -1084,11 +1084,11 @@ function skinTexture(url, like) {
 }
 // TALLA de las skins: [alto, ancho] para que abulten como el personaje original (los modelos vienen a la misma altura total, contando cuernos, sombreros o espadas). Se mira con tools/comparar_skins.js
 const TALLA = {
-  sk_cromwan_trueno: [.76, 1], sk_paira_heroe: [.92, 1.08], sk_umbra_caballero: [1.08, 1.25], sk_duno_fuego: [1.06, .94], sk_sise_chaman: [1, .93], sk_clomny_zombi: [1, 1.13], sk_syle_zombi: [1, 1], sk_gabriel_zombi: [1, 1], sk_eiv_musica: [.92, .92], sk_treason_jeque: [.94, .9], sk_barwinn_herculeo: [.95, 1],
+  sk_cromwan_trueno: [.76, 1], sk_sevora_galaxia: [1.08, 1.08], sk_paira_heroe: [.92, 1.08], sk_umbra_caballero: [1.08, 1.25], sk_duno_fuego: [1.06, .94], sk_sise_chaman: [1, .93], sk_clomny_zombi: [1, 1.13], sk_syle_zombi: [1, 1], sk_gabriel_zombi: [1, 1], sk_eiv_musica: [.92, .92], sk_treason_jeque: [.94, .9], sk_barwinn_herculeo: [.95, 1],
   sk_jaspe: [.98, .88], sk_rix_faraon: [1, 1.18], sk_bushi_heroe: [1.03, 1.14], sk_coggy_lunar: [1, 1.1], sk_kairo_musica: [1, 1.1], sk_pomona: [1, 1.12], sk_nelu: [1, 1.12], sk_rogue_lava: [1, 1.1], sk_orion_lava: [1, 1.1], sk_batisko: [1, 1.1],
 };
 // En el campo y en la plaza se ven pequeños: se dibuja la misma malla con unos 7.000 triángulos (tools/aligerar.js lod). En la ficha y en el inicio, la completa.
-import { LOD } from './lod.js?v=20261231u';
+import { LOD } from './lod.js?v=20261231v';
 const _lod = new WeakMap(), _bin = {};
 function aligera(rig, file, sc) {
   if (!(rig.inGame || rig.lejos) || !LOD.has(file)) return; let m = null; sc.traverse(o => { if (o.isMesh) m = m || o; }); if (!m) return; const g = m.geometry, pon = () => { m.geometry = _lod.get(g); }; if (_lod.has(g)) return pon();
@@ -1245,7 +1245,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
       // la plantita de su diseño tiene su propio hueso: se estira hacia el enemigo con un tallo y muerde
       const bone = sc.getObjectByName(cfg.plant.bone);
       plant = bone && { bone, s0: bone.scale.clone(), t: -1, target: null, dur: .6, m: null };
-      if (plant) _loader.load('assets/models/sevora_planta.glb', gp => {   // planta con mandíbulas y raíz trenzada (tools/blender/sevora_planta.py)
+      if (plant) _loader.load(`assets/models/sevora_planta${skinFile === 'sk_sevora_galaxia' ? '_galaxia' : ''}.glb`, gp => {   // planta con mandíbulas y raíz trenzada (tools/blender/sevora_planta.py)
         const mt = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), head = new THREE.Group(), get = n => { let q = null; gp.scene.traverse(o => { if (o.isMesh && o.name === n) q = o; }); const k = new THREE.Mesh(q.geometry, mt); k.position.copy(q.position); k.frustumCulled = false; k.castShadow = true; return k; };
         const up = get('arriba'), lo = get('abajo'), src = get('raiz').geometry, geo = src.clone(), root = new THREE.Mesh(geo, mt); root.frustumCulled = false;
         head.add(up, lo); head.visible = root.visible = false; all.add(head, root); mats.push(mt); plant.m = { head, up, lo, root, geo, base: src.attributes.position.array }; rig.flashK = -1; rig.flash(0);
