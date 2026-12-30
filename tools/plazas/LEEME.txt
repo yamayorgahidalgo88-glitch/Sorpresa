@@ -1,2 +1,5 @@
-# Plazas por temática (30-12): encaja las 5 imágenes del usuario sobre plaza.webp (mismos caminos y eventos), saca siluetas y carteles.
-# Orden: encajar (reg3.py) → siluetas (sil.py) → carteles y .webp (cart.py). Las imágenes originales van en la carpeta D.
+# Plazas por temática: cada una con su propio modelo, medido sobre la imagen original del usuario SIN deformar (nada de encajarla en plaza.webp: quedaban onduladas).
+# datos.py = medidas a mano de cada plaza (caminos, fuente, agua, fuegos, luces, puestos, carteles, zonas, cosas especiales), en píxeles de su imagen (941 de ancho).
+# Orden, con python3.11: sil.py <originales> <salida> [plazas] (siluetas) → ver.py <originales> <salida> [plazas] (dibuja las medidas encima para revisar)
+#   → hace.py <originales> <salida> [solo-js] (imágenes, carteles rojos y en inglés con <salida>/lil.ttf, y js/plaza_temas.js entero).
+# Las frases de las cosas especiales están en js/plaza_cosas.js. Plaza nueva: entrada en datos.py + frases + PLAZAS (js/game.js) + COSA (js/plaza_dev.js).

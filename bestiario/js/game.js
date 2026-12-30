@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101a';
-import { DIA } from './diamante.js?v=20270101a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101a';
-import * as NRM from './normas.js?v=20270101a';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101b';
+import { DIA } from './diamante.js?v=20270101b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101b';
+import * as NRM from './normas.js?v=20270101b';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101b';
 
 /* =========================================================
    DATOS
@@ -1107,7 +1107,7 @@ const LLAVES = {
 };
 // PLAZAS por temática (una por colección; imágenes del usuario y js/plaza_temas.js). Con PLZ_ON en false solo las ven y las consiguen las cuentas de desarrollo.
 // Tocan en el laboratorio con un 1 % que NUNCA sube con el reparto (solo es 100 % si ya tienes todo lo demás) y son seguras en el nivel 30 del Pase Plus de su temporada
-const PLZ_ON = false, PLAZAS = { dulce: 'Plaza de chuches', cueva: 'Plaza prehistórica', zombi: 'Plaza zombi', galaxia: 'Plaza galáctica', navidad: 'Plaza navideña' }, plzVis = () => PLZ_ON || isDevAcc() && !PROG.devNormal;
+const PLZ_ON = false, PLAZAS = { dulce: 'Plaza de chuches', cueva: 'Plaza prehistórica', zombi: 'Plaza zombi', galaxia: 'Plaza galáctica', navidad: 'Plaza navideña', heroes: 'Plaza heroica', historia: 'Plaza histórica', olimpo: 'Plaza del Olimpo' }, plzVis = () => PLZ_ON || isDevAcc() && !PROG.devNormal;
 const plzOk = k => !k || !!PLAZAS[k] && plzVis() && (isDevAcc() || (PROG.plzs || []).includes(k)), miPlaza = () => PROG.plaza && plzOk(PROG.plaza) ? PROG.plaza : '', plzMini = k => `assets/social/${k ? `temas/mini_${k}` : 'mini_plaza'}.webp`, plzImg = () => miPlaza() ? `temas/plaza_${miPlaza()}` : 'plaza';
 const givePlz = k => { PROG.plzs = [...new Set([...(PROG.plzs || []), k])]; };
 for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : k === 'galaxia' ? null : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
@@ -4488,8 +4488,8 @@ const paseantes = () => { const D = PROG.decks[PROG.deck] || [], f = autoFav(), 
 // en la plaza salen SOLO los 6 del mazo en uso y, si no está en él, tu favorito (nadie más, aunque sea para el espectáculo del circo)
 const socAdios = () => { if (SOC.v !== 'clan' || !PROG.clubName || !PROG.account) return; SOC.g = null; try { navigator.sendBeacon(API, new Blob([JSON.stringify({ op: 'clubAqui', name: PROG.account.name, token: PROG.account.token, fuera: 1 })], { type: 'application/json' })); } catch (e) { } };   // al salir del salón, los demás dejan de verte al momento
 addEventListener('pagehide', socAdios);
-const socPon = (sitio, gente) => { const tm = sitio === 'plaza' ? miPlaza() : '', F = async () => { if (tm) try { await window.__plaza.traeTema(tm); } catch (e) { } if (G.screen !== 'friends' || SOC.v !== sitio) return; const A = window.__plaza.monta($('#socV'), sitio, gente, tm); A.talla = socSitios; A.dibuja(0); if (A.w) socSitios(A); }; if (window.__plaza) F(); else addEventListener('plaza-lista', F, { once: true }); };
-function socSitios(A) { $('#socV').querySelectorAll('[data-b]').forEach(b => { const [x0, y0, x1, y1] = b.dataset.b.split(',').map(Number); b.style.cssText = `left:${(x0 - A.ox) * A.esc}px;top:${(y0 - A.oy) * A.esc}px;width:${(x1 - x0) * A.esc}px;height:${(y1 - y0) * A.esc}px;font-size:${A.esc * 34}px`; }); }
+const socPon = (sitio, gente) => { const tm = sitio === 'plaza' ? miPlaza() : '', F = async () => { let TT = null; if (tm) try { TT = await window.__plaza.traeTema(tm); } catch (e) { } if (G.screen !== 'friends' || SOC.v !== sitio) return; if (TT) { const z = TT.zonas; for (const [q, b] of [['#socClan', z.clan], ['[data-a=clan]', z.cas], ['#socAmi', z.ami], ['#socNov', z.tab], ['[data-a=amigos]', z.casa]]) { const e = $('#socV ' + q); if (e) e.dataset.b = b; } BANDERAS_T = TT.banderas.map(([x, y], i) => i ? [x, y, 42, 2, -10] : [x, y, 45, -3, -14]); socBand(); } const A = window.__plaza.monta($('#socV'), sitio, gente, tm); A.talla = socSitios; A.dibuja(0); if (A.w) socSitios(A); }; if (window.__plaza) F(); else addEventListener('plaza-lista', F, { once: true }); };
+function socSitios(A) { $('#socV').querySelectorAll('[data-b]').forEach(b => { const [a0, b0, a1, b1] = b.dataset.b.split(',').map(Number), [x0, y0] = A.zona(a0, b0), [x1, y1] = A.zona(a1, b1); b.style.cssText = `left:${(x0 - A.ox) * A.esc}px;top:${(y0 - A.oy) * A.esc}px;width:${(x1 - x0) * A.esc}px;height:${(y1 - y0) * A.esc}px;font-size:${A.esc * 34}px`; }); }
 function socFin() { if (!SOC.v) return; socAdios(); if (window.__guerra && window.__guerra.cierra) window.__guerra.cierra(); SOC.v = ''; clearInterval(SOC.t); if (window.__plaza) window.__plaza.quita(); $('#clPanel').classList.add('hide'); }
 const socPre = ['plaza', 'clan'].map(n => { const i = new Image(); i.decoding = 'async'; return [i, n]; });   // los dos fondos, cargados de antemano
 function socVe(v) {
@@ -4498,10 +4498,10 @@ function socVe(v) {
   if (v !== 'clan') socAdios(); clearInterval(SOC.t); SOC.v = v; const p = $('#friends'); p.dataset.v = v; $('#nav').classList.toggle('hide', v !== 'plaza' || sinClan); $('#clPanel').classList.add('hide'); $('#frAdd').classList.add('hide'); p.querySelectorAll('.plzdev').forEach(e => e.remove()); if (window.__plaza) window.__plaza.quita();
   const V = $('#socV'); V.style.backgroundImage = v === 'amigos' ? '' : `url(assets/social/${v === 'plaza' ? plzImg() : v}.webp)`; const tm = v === 'plaza' ? miPlaza() : ''; V.classList.toggle('tema', !!tm); if (tm) for (const n of ['clan_rojo', 'amigos_rojo', 'amigos_en', 'amigos_en_rojo']) V.style.setProperty('--' + n, `url(${new URL(`assets/social/temas/${n}_${tm}.webp`, document.baseURI)})`); V.style.backgroundPosition = v === 'clan' ? '84% 50%' : '50% 50%';
   if (v === 'plaza') {
-    V.innerHTML = `<button data-b="${tm ? '335,450,550,585' : '340,470,545,580'}" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="${tm ? '545,1145,778,1315' : '560,1155,760,1300'}" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
+    V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101a').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101b').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4524,7 +4524,7 @@ function socVe(v) {
   }
 }
 // logo del clan SOLO en los 2 estandartes del césped, a los lados del castillo; lo demás del castillo se queda como está dibujado. [x, y, tamaño, giro, inclinación]
-const BANDERAS = [[156, 446, 45, -3, -14], [604, 353, 37, 2, -10]], BANDERAS_T = [[153, 456, 45, -3, -14], [601, 345, 40, 2, -10]];   // _T: en las plazas por temática
+const BANDERAS = [[156, 446, 45, -3, -14], [604, 353, 37, 2, -10]]; let BANDERAS_T = [];   // _T: las de la plaza por temática que esté puesta (js/plaza_temas.js)
 function socBand() {
   const V = $('#socV'); if (SOC.v !== 'plaza') return; V.querySelectorAll('.socban').forEach(e => e.remove()); if (!PROG.clubName || !PROG.clubShield) return;
   V.insertAdjacentHTML('afterbegin', (miPlaza() ? BANDERAS_T : BANDERAS).map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
@@ -4699,7 +4699,7 @@ const NEWS = { v: 'n18' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101a'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101b'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };

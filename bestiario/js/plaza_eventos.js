@@ -193,7 +193,7 @@ export function eventos(X, H) {
   const cabe = k => DEF[k].team.every(t => E.P.some(P => P.t === t && P.listo));
   const empieza = (k, lento) => {
     const def = DEF[k], C = def.team.map(t => E.P.find(P => P.t === t)); if (C.some(P => !P || !X.ocioso(P))) return null;
-    const PUB = [[448, 1270], [392, 1216], [518, 1212], [430, 1355]], pub = E.P.filter(P => !C.includes(P) && X.ocioso(P)).slice(0, PUB.length), va = (P, s, nd) => { X.suelta(P); P.est = '_corre'; P.ruta = X.camino(P.nd, nd); P.sit = s; };
+    const PUB = D.tema ? [['s2', 0, 40], ['so', -30, 45], ['s2', 58, 20], ['s3', 0, 45]].map(([n, x, y]) => [D.nodos[n][0] + x, D.nodos[n][1] + y]) : [[448, 1270], [392, 1216], [518, 1212], [430, 1355]], pub = E.P.filter(P => !C.includes(P) && X.ocioso(P)).slice(0, PUB.length), va = (P, s, nd) => { X.suelta(P); P.est = '_corre'; P.ruta = X.camino(P.nd, nd); P.sit = s; };
     C.forEach((P, i) => va(P, def.sit[i], def.sit[i][0] > 500 ? 's' : 'so')); pub.forEach((P, i) => va(P, PUB[i], i ? 's2' : 's3'));
     const A = { k: 'trio', def, C, pub, id: ++ID, G: [...C, ...pub], t: 0, f: -1, tf: 0, todos: () => [...C, ...A.pub] }; def.ini(A); return A; };
   const sigue = (A, dt) => {
