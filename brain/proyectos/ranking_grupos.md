@@ -60,3 +60,66 @@
 | 57 | Clomny 37 % | Rogue 37 % ▼28 | Rix 38 % ▲1 |
 | 58 | Orión 35 % | Rix 37 % ▲1 | Peipo 36 % ▼2 |
 | 59 | Rix 34 % | Yuki 36 % ▼3 | Feirón 33 % ▼7 |
+
+## Media de las 3 estrellas (30-12)
+| N.º | Personaje | Media |
+|---|---|---|
+| 1 | Wyrex | 69,6 % |
+| 2 | Serafo | 67,2 % |
+| 3 | Glacius | 66,9 % |
+| 4 | Gabriel | 63,3 % |
+| 5 | Jaspe | 60,8 % |
+| 6 | Sise | 60,7 % |
+| 7 | Blob | 59,4 % |
+| 8 | Plumbo | 56,6 % |
+| 9 | Joki | 56,3 % |
+| 10 | Treason | 55,6 % |
+| 11 | E.I.V. | 55,2 % |
+| 12 | Ogul | 54,8 % |
+| 13 | Nimbo | 54,7 % |
+| 14 | Intian | 54,4 % |
+| 15 | Barwinn | 54,3 % |
+| 16 | Báltor | 53,6 % |
+| 17 | Puff | 53,2 % |
+| 18 | Kairo | 53,1 % |
+| 19 | Willson | 52,5 % |
+| 20 | Barny | 52,2 % |
+| 21 | Cali | 52,2 % |
+| 22 | Caros | 51,9 % |
+| 23 | Maxer 2.0 | 51,6 % |
+| 24 | Mory | 51,6 % |
+| 25 | Cerbi | 51,3 % |
+| 26 | Paira | 51,1 % |
+| 27 | Bolab | 51,0 % |
+| 28 | Nelu | 50,5 % |
+| 29 | Egis | 50,4 % |
+| 30 | Duno | 48,8 % |
+| 31 | Pyro | 48,5 % |
+| 32 | Dionea | 47,9 % |
+| 33 | Jess | 47,7 % |
+| 34 | Cryo | 47,5 % |
+| 35 | Batisko | 47,5 % |
+| 36 | Syle | 47,4 % |
+| 37 | Ayew | 47,3 % |
+| 38 | Dollix | 47,2 % |
+| 39 | Mauna | 47,0 % |
+| 40 | Bushi | 46,8 % |
+| 41 | Artur | 46,6 % |
+| 42 | Crowan | 46,5 % |
+| 43 | Fix | 46,2 % |
+| 44 | Terrer | 45,9 % |
+| 45 | Lodon | 44,9 % |
+| 46 | Umbra | 44,6 % |
+| 47 | Rogue | 44,3 % |
+| 48 | Clomny | 43,9 % |
+| 49 | Dirk | 43,6 % |
+| 50 | Pomona | 43,5 % |
+| 51 | Kogi | 43,0 % |
+| 52 | Carl | 41,9 % |
+| 53 | Orión | 41,0 % |
+| 54 | Sevora | 41,0 % |
+| 55 | Aly | 40,4 % |
+| 56 | Yuki | 40,4 % |
+| 57 | Feirón | 39,2 % |
+| 58 | Peipo | 37,6 % |
+| 59 | Rix | 36,3 % |
