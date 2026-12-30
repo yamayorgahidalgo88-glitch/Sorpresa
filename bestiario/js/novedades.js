@@ -2,6 +2,10 @@
    Para una versión nueva: añadirla ARRIBA de V, y cambiar NEWS.v en game.js para que salga sola una vez. Nada de lo que aún es solo de desarrollo.
    V: [versión, nombre es, nombre en, [[icono, es, en, [caras]?], …]] */
 export const V = [
+  ['0.27', 'Juguetes rotos', 'Broken Toys', [
+    ['frase', 'Historia de Juguetes rotos: 10 niveles con Joki, Plumbo y Gabriel.', 'Broken Toys story: 10 levels with Joki, Plumbo and Gabriel.', ['joki', 'plumbo', 'gabriel']],
+    ['dado', '7 minijuegos nuevos: escapa de la casa, asusta a los gatos, apunta como un francotirador…', '7 new minigames: escape the house, scare the cats, aim like a sniper…'],
+    ['espada', 'El último nivel de todas las historias es ahora una defensa por rondas: coloca durante el combate y que nadie pise tu última fila.', 'The last level of every story is now a defense in rounds: place your team during battle and don’t let anyone step on your last row.']]],
   ['0.26', 'La gran puesta a punto', 'The big tune-up', [
     ['calendario', 'Calendario nuevo: cada premio se ve entero y, al recogerlo, sale su pantalla.', 'New calendar: every prize is easy to see and gets its own screen when you collect it.'],
     ['foto', 'Fotos de perfil más grandes en todos los marcos y nombres de neón que se leen bien.', 'Bigger profile photos in every frame, and neon names you can actually read.'],

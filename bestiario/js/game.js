@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231y';
-import { DIA } from './diamante.js?v=20261231y';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231y';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231y';
-import * as NRM from './normas.js?v=20261231y';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231y';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231z';
+import { DIA } from './diamante.js?v=20261231z';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231z';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231z';
+import * as NRM from './normas.js?v=20261231z';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231z';
 
 /* =========================================================
    DATOS
@@ -380,6 +380,16 @@ const SUMMONS = {
   zooG: { name: 'Seguridad del zoo', cost: 0, role: 'Rival', color: '#4a4468', hp: 290, fixedHp: true, atk: 49, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   zooT: { name: 'Cuidadora del zoo', info: 'Lanza sardinas desde 3 casillas', cost: 0, role: 'Rival', color: '#7a9a3a', hp: 145, fixedHp: true, atk: 36, range: 3, as: 1.3, ms: 0.75, abil: 'none', proj: '#a8d0e8' },
   jefezoo: { name: 'Don Braulio', cost: 0, role: 'Rival', color: '#a85a32', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
+  // historia de Juguetes rotos: pesadillas (nivel 1), robots del doctor (5) y el ejército de las pesadillas (10); figuras del usuario repintadas (tools/juguetes_modelos.py)
+  pesaF: { name: 'Pesadilla', info: 'Lanza sombras desde 3 casillas', cost: 0, role: 'Rival', color: '#6a4ac0', hp: 170, fixedHp: true, atk: 46, range: 3, as: 1.2, ms: 0.7, abil: 'none', proj: '#b08aff' },
+  pesaP: { name: 'El payaso del armario', info: 'Corre muchísimo y no para de pegar', cost: 0, role: 'Rival', color: '#7dff9a', hp: 260, fixedHp: true, atk: 50, range: 1, as: 0.8, ms: 0.55, abil: 'none' },
+  pesaG: { name: 'Pesadilla coronada', info: 'Lenta, pero con mucha vida y mucha fuerza', cost: 0, role: 'Rival', color: '#4a3a98', hp: 430, fixedHp: true, atk: 105, range: 1, as: 1.4, ms: 0.9, abil: 'none' },
+  robotA: { name: 'Robot fallido', cost: 0, role: 'Rival', color: '#7a9ae0', hp: 290, fixedHp: true, atk: 55, range: 1, as: 1.0, ms: 0.8, abil: 'none' },
+  robotB: { name: 'Robot con antena', info: 'Lanza chispas desde 3 casillas', cost: 0, role: 'Rival', color: '#5ae0ff', hp: 170, fixedHp: true, atk: 46, range: 3, as: 1.2, ms: 0.8, abil: 'none', proj: '#9af0ff' },
+  pesaS: { name: 'Payaso de pesadilla', cost: 0, role: 'Rival', color: '#7dff9a', hp: 185, fixedHp: true, atk: 41, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  pesaA: { name: 'Pesadilla coronada', cost: 0, role: 'Rival', color: '#4a3a98', hp: 290, fixedHp: true, atk: 49, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
+  pesaL: { name: 'Pesadilla', info: 'Lanza sombras desde 3 casillas', cost: 0, role: 'Rival', color: '#6a4ac0', hp: 145, fixedHp: true, atk: 36, range: 3, as: 1.3, ms: 0.75, abil: 'none', proj: '#b08aff' },
+  pesaJ: { name: 'La Pesadilla Grande', cost: 0, role: 'Rival', color: '#3a2a7a', hp: 700, fixedHp: true, atk: 60, range: 1, as: 1.1, ms: 0.85, abil: 'none' },
   // historia de Circuito Prime: los que engañó Ogul (oleadas)
   iraV: { name: 'Vecino engañado', cost: 0, role: 'Rival', color: '#8a9a5a', hp: 185, fixedHp: true, atk: 41, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
   iraG: { name: 'Portero engañado', cost: 0, role: 'Rival', color: '#a85a32', hp: 290, fixedHp: true, atk: 49, range: 1, as: 0.8, ms: 0.75, abil: 'none' },
@@ -910,6 +920,7 @@ function stats(u) {
   u.maxHp = u.def.fixedHp ? u.def.hp : Math.round(u.def.hp * m * cm); u.atk = Math.round(u.def.atk * m * cm);
   if (u.xs) { const x = Math.pow(1.2, u.xs); u.maxHp = Math.round(u.maxHp * x); u.atk = Math.round(u.atk * x); }   // estrellas extra (historia, un solo personaje)
   if (u.waveK != null) { const f = [3, 5, 6.5][Math.min(2, u.waveK)] * (G.story && G.story.wk || 1); u.maxHp = Math.round(u.def.hp * f); u.atk = Math.round(u.def.atk * f); }   // modo historia (oleadas): cada ronda el esqueleto sube de ★ (vida y daño)   // los renos de Wyrex: vida fija (150)
+  if (u.defV) { u.maxHp = Math.round(u.def.hp * u.defV); u.atk = Math.max(1, Math.round(u.def.atk * u.defA)); }   // historia (defensa)
   if (u.type === 'istian') u.atk = Math.round([60, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Intian: 60 a ★1, 44 a ★2 y ★3 (pero tira más rápido)
   if (u.type === 'feiron' && u.level >= 3) { u.maxHp = Math.round(u.maxHp * 1.12); u.atk = Math.round(u.atk * 1.12); }   // Feirón a ★3: un poco más de vida y daño (sus compañeros se desvían a por los ingredientes)
   if (u.type === 'pyro') u.atk = Math.round(cm * 100) / 100;   // Pyro: 1 de daño por golpe; las estrellas no se lo suben (★2 ya empieza en 10)
@@ -919,7 +930,7 @@ function stats(u) {
   if (u.team === 'e' && G.tut && !NET.on) { const k = tutWeak(); u.maxHp = Math.round(u.maxHp * k); u.atk = Math.max(1, Math.round(u.atk * k)); }
   if (u.team === 'e' && u.type === 'istian' && G.story && G.story.botGray && !NET.on) u.gray = true;   // robots de la fábrica: Intian gris, alcance 2 y la mitad de daño
   if (u.gray) u.atk = Math.round(u.atk / 2);
-  u.range = rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .4 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
+  u.range = u.defR || rangeOf(u.type, u.level); u.as = (u.type === 'peipo' && u.level >= 2 ? .4 : u.type === 'orion' && u.level >= 3 ? .4 : u.type === 'istian' && u.level >= 2 ? .5 : u.type === 'fix' ? [1, 1, 1.2][clamp(u.level || 1, 1, 3) - 1] : u.def.as) * PACE; u.baseAs = u.as; u.ms = u.def.ms * MOVE_PACE;
   if (u.type === 'umbra' && u.um) { u.maxHp = Math.round(u.maxHp * 570 / 800); u.atk = Math.round(u.atk * 70 / 80); u.range = G.rule === 'cuerpo' ? 1 : 4 + (G.rule === 'tirador' ? 2 : 0); u.as = u.baseAs = 1.4 * PACE; }   // Umbra francotirador
   if (u.gray) u.range = 2;
   if (G.state !== 'fight') u.hp = u.maxHp;
@@ -3101,8 +3112,9 @@ const bestUpgrade = (tm, type) => team(tm).filter(u => u.type === type && u.leve
 const priceFor = (type, target) => CHARS[type].cost + (target && target.level === 2 ? 1 : 0);
 // El jugador solo recibe en la tienda las bestias de su mazo seleccionado; la máquina puede usar todas.
 // cada jugador solo puede tener un personaje de cada tipo: la tienda no ofrece los que ya tiene al máximo (★3)
-const drawShop = (tm = 'p') => { if (G.story && G.story.noShop && tm === 'p') return [null, null, null]; if (G.tut === 'guided' && tm === 'p') return tutShop(); const base = tm === 'p' ? deckTypes() : G.story && G.story.bot ? G.story.bot : G.tor && G.torD ? G.torD.deck : G.draft && G.draftBot ? G.draftBot : TYPES, maxed = t => !(G.boss && tm === 'p') && !(G.story && G.story.solo && tm === 'p') && !(G.story && G.story.botDup && tm === 'e') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
+const drawShop = (tm = 'p') => { if (DEF() && tm === 'p') return G.story.deck.slice(0, 3); if (G.story && G.story.noShop && tm === 'p') return [null, null, null]; if (G.tut === 'guided' && tm === 'p') return tutShop(); const base = tm === 'p' ? deckTypes() : G.story && G.story.bot ? G.story.bot : G.tor && G.torD ? G.torD.deck : G.draft && G.draftBot ? G.draftBot : TYPES, maxed = t => !(G.boss && tm === 'p') && !(G.story && G.story.solo && tm === 'p') && !(G.story && G.story.botDup && tm === 'e') && team(tm).some(u => u.type === t && u.level >= 3); const pool = base.filter(t => !maxed(t)); return [0, 1, 2].map(() => pool.length ? pick(pool) : null); };
 function renderShop(fresh = false) {
+  if (DEF()) return defTienda(fresh);
   cards.forEach((el, i) => {
     const t = G.shop[i];
     if (!t) { el.className = 'card empty'; el.innerHTML = PUZ() ? (i < PUZ().n ? 'Colocado' : '') : 'Comprado'; el.style.visibility = PUZ() && i >= PUZ().n ? 'hidden' : ''; return; }
@@ -3117,7 +3129,7 @@ function renderShop(fresh = false) {
 }
 function renderHud() {
   $('#elixirNum').textContent = G.elixir.p;
-  $('#roundLbl').textContent = G.boss && G.story ? 'Jefe' : G.boss ? 'Jefe del día' : G.story && G.story.guerra ? 'Guerra de clanes' : PUZ() ? `Puzle ${Math.min(G.score.p + 1, G.story.puz.length)}/${G.story.puz.length}` : 'Ronda ' + Math.max(1, G.round) + (G.rule && RULES[G.rule] ? ' · ' + RULES[G.rule][0] : ''); $('#battleHud').classList.toggle('bossm', !!G.boss); document.body.classList.toggle('puzz', !!PUZ());
+  $('#roundLbl').textContent = G.boss && G.story ? 'Jefe' : G.boss ? 'Jefe del día' : G.story && G.story.guerra ? 'Guerra de clanes' : PUZ() ? `Puzle ${Math.min(G.score.p + 1, G.story.puz.length)}/${G.story.puz.length}` : DEF() ? `Ronda ${sim.def ? sim.def.k : 1}/${DEF_R.length}` : 'Ronda ' + Math.max(1, G.round) + (G.rule && RULES[G.rule] ? ' · ' + RULES[G.rule][0] : ''); $('#battleHud').classList.toggle('bossm', !!G.boss); document.body.classList.toggle('puzz', !!PUZ()); document.body.classList.toggle('defen', !!DEF());
   document.querySelectorAll('#pipsP i').forEach((p, i) => p.classList.toggle('on', i < G.score.p));
   document.querySelectorAll('#pipsE i').forEach((p, i) => p.classList.toggle('on', i < G.score.e));
   const plan = G.state === 'plan', rr = $('#reroll');
@@ -3147,6 +3159,7 @@ function upgrade(u) {
   floatText(u, soloStars(u) ? '★×' + soloStars(u) : '★'.repeat(u.level), 'big');
 }
 function buy(i, tile = null) {
+  if (DEF()) return defPon(i, tile);
   if (G.state !== 'plan') return false;
   const type = G.shop[i]; if (!type) return false;
   const d = CHARS[type], n = team('p').length;
@@ -3260,10 +3273,10 @@ function unitAtScreen(x, y) {
   const t = tileAt(x, y), h = t ? unitAtHome(t.c, t.r) : null; return h && !h.hidPlan ? h : null;
 }
 let drag = null, hl = null;
-const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (!PUZ() && team('p').some(u => u.type === type)) return true; const u = unitAtHome(c, r); return PUZ() && team('p').length >= PUZ().n ? !!u && u.level < 3 : !u; };
+const cardValid = type => (c, r) => { if (!isZone('p', r)) return false; if (DEF()) return defVale(type, c, r); if (!PUZ() && team('p').some(u => u.type === type)) return true; const u = unitAtHome(c, r); return PUZ() && team('p').length >= PUZ().n ? !!u && u.level < 3 : !u; };
 cards.forEach((el, i) => el.addEventListener('pointerdown', e => {
   if (!G.shop[i]) return;
-  if (G.state !== 'plan' || e.target.closest('.band') && !(TUT.on && TUT.s && !TUT.s.free && !TUT.s.info)) { shopInfo(i); return; }   // la franja de color con el nombre (o ya le diste a luchar): ficha
+  if (!(G.state === 'plan' || DEF() && G.state === 'fight') || e.target.closest('.band') && !(TUT.on && TUT.s && !TUT.s.free && !TUT.s.info)) { shopInfo(i); return; }   // la franja de color con el nombre (o ya le diste a luchar): ficha
   drag = { kind: 'card', i, sx: e.clientX, sy: e.clientY, moved: false };
 }));
 canvas.addEventListener('pointerdown', e => {
@@ -3283,7 +3296,7 @@ addEventListener('pointermove', e => {
   if (!drag.moved) return;
   if (drag.kind === 'card') {
     $('#ghost').style.transform = `translate(${e.clientX - 45}px,${e.clientY - 80}px)`;
-    const ty = G.shop[drag.i], ex = PUZ() ? null : team('p').find(u => u.type === ty && !u.summon);
+    const ty = G.shop[drag.i], ex = PUZ() || DEF() ? null : team('p').find(u => u.type === ty && !u.summon);
     hl = { fn: cardValid(ty), t: tileAt(e.clientX, e.clientY + 10), rt: ty, rl: ex ? Math.min(3, ex.level + 1) : 1, ro: ex ? { c: ex.hc, r: ex.hr } : null };   // si mejora a uno del tablero, su alcance desde donde está
   } else {
     const sel = !G.sandbox && overShop(e.clientY); showSell(sel ? drag.u : null);
@@ -4486,7 +4499,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="${tm ? '335,450,550,585' : '340,470,545,580'}" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="${tm ? '545,1145,778,1315' : '560,1155,760,1300'}" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231y').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231z').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4680,11 +4693,11 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n17' };   // al cambiar v, la ventana sale sola una vez. Los textos (historial por versiones y Meta) están en js/novedades.js
+const NEWS = { v: 'n18' };   // al cambiar v, la ventana sale sola una vez. Los textos (historial por versiones y Meta) están en js/novedades.js
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20261231y'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20261231z'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
@@ -4785,12 +4798,12 @@ const jefeK = () => 1 - .1 * Math.min(5, G.story.fl || 0);
 function jefeFlojo(b) { if (!G.story || G.story.club || !G.story.boss) return; const k = jefeK() * (G.story.k || 1); b.hp = b.maxHp = Math.round(b.maxHp * k); b.atk = Math.round(b.atk * k); }
 function storyEnd(w) {
   const sp = G.story; G.state = 'end'; closeInfo(); if (sp.guerra) return window.__guerra.fin(w, sp); sfx[w === 'p' ? 'win' : 'lose']();
-  if (sp.boss) histFmas(histK(), w === 'p' ? 0 : (sp.fl || 0) + 1);
+  if (sp.boss || sp.def) histFmas(histK(), w === 'p' ? 0 : (sp.fl || 0) + 1);
   if (w === 'p') {
     stopMatch(); show('home'); if (window.__story) window.__story.won(sp); return;
   }
   $('#endTitle').textContent = sp.boss ? 'No ha sido suficiente' : '¡DERROTA!'; finCara(false);
-  $('#endScore').textContent = sp.boss ? ((sp.fl || 0) < 5 ? 'En el próximo intento, el jefe tendrá un 10 % menos de vida y daño' : 'El jefe ya está a la mitad de fuerzas') : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
+  $('#endScore').textContent = sp.def ? `Han llegado a tu última fila en la ronda ${sp.defK || 1} de ${DEF_R.length}. ${(sp.fl || 0) < 5 ? 'La próxima vez vendrán un poco más flojos' : ''}` : sp.boss ? ((sp.fl || 0) < 5 ? 'En el próximo intento, el jefe tendrá un 10 % menos de vida y daño' : 'El jefe ya está a la mitad de fuerzas') : `${G.score.p} - ${G.score.e}`; $('#end').classList.remove('hide'); $('#endPack').classList.add('hide');
   $('#again').classList.remove('hide'); $('#again').textContent = 'Reintentar'; $('#endRep').classList.add('hide'); $('#endDen').classList.add('hide');
 }
 /* PUZLES de la historia (niveles de un solo personaje): el rival se ve desde el principio y tienes N copias que colocar, sin tienda, y unas estrellas para repartir entre ellas (Z.es). Cada vez que fallas ganas una estrella más y, cuando ya no caben, nivel: así siempre se acaba ganando.
@@ -4853,6 +4866,108 @@ function storyWave() {   // nivel de oleadas: tus 3 jefes (nivel 100, ★3) cont
   if (S.waveJ && k >= S.winRounds - 1) { const o = units.find(u => u.team === 'e' && u.hc === 2 && u.hr === 5); if (o) removeUnit(o); const j = createUnit(S.waveJ, 'e', 2, 5, 1, { cardLv: S.botLv }); j.summon = true; j.waveK = k; stats(j); j.hp = j.maxHp; }   // en la última oleada viene su jefe
   G.elixir.p = 0;
   hint(`Oleada ${G.round} de ${S.winRounds}: ¡aguanta! Coloca a tus jefes y pulsa Luchar. Tu vida no se recupera entre rondas`);
+}
+/* DEFENSA (último nivel de todas las historias, idea del usuario del 30-12): los rivales entran por arriba y bajan rectos por su columna hacia tu última fila; si uno la pisa, pierdes.
+   Tú vas poniendo personajes SOBRE LA MARCHA (se pueden repetir; soltar uno encima de otro igual le sube una estrella). Cada rival que cae da elíxir. Los tuyos guardan su casilla.
+   DEF_R: rondas [cuántos, segundos entre uno y otro, cuántos fuertes, cuántos rápidos, jefe]. `dk` = fuerza de los rivales en cada historia (tools/dificultad_historia.js defensa). */
+const DEF = () => G.story && G.story.def;
+const defE0 = () => Math.round(G.story.deck.reduce((a, t) => a + CHARS[t].cost, 0) / G.story.deck.length * 3.6), DEF_MAX = 12, DEF_CD = 2.5, DEF_TOP = 30, DEF_R = [[5, 3.4, 0, 0], [7, 2.9, 1, 2], [9, 2.5, 2, 3], [11, 2.2, 3, 4], [14, 1.9, 5, 5, 1]];
+const defTipos = () => [].concat(G.story.waveT || 'esqueleto');
+function defIni() { sim.def = { k: 0, q: [], t: 0, gap: 0, cd: [0, 0, 0] }; defRonda(); }
+function defRonda() {
+  const D = sim.def, [n, cada, fu, ra, jefe] = DEF_R[D.k++], T = defTipos(); D.t = 0; D.gap = 2.5; G.story.defK = D.k;
+  const L = Array.from({ length: n }, (_, i) => ({ cl: i >= n - fu ? 'fuerte' : i < ra ? 'rapido' : '' })); for (let i = n - 1; i > 0; i--) { const j = Math.floor(RND() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
+  let ant = -1; L.forEach((e, i) => { e.at = .6 + i * cada; e.type = T[Math.floor(RND() * T.length)]; do e.c = Math.floor(RND() * COLS); while (e.c === ant); ant = e.c; });
+  if (jefe) L.push({ cl: 'jefe', type: G.story.waveJ || T[0], c: 2, at: .6 + n * cada });
+  D.q = L; if (D.k > 1) { G.elixir.p = Math.min(DEF_TOP, G.elixir.p + 4); bumpElixir(); }
+  if (!G.ff) { banner(D.k === DEF_R.length ? '¡Última ronda!' : 'Ronda ' + D.k); sfx.round(); renderHud(); }
+}
+function defEntra(e) {
+  const c = [e.c, ...[0, 1, 2, 3, 4].filter(c => c !== e.c)].find(c => !occ.has(key(c, ROWS - 1))); if (c == null) return false;
+  const T = defTipos(), D = sim.def, md = T.reduce((a, t) => a + SUMMONS[t].hp, 0) / T.length, ma = T.reduce((a, t) => a + SUMMONS[t].atk, 0) / T.length, S = SUMMONS[e.type];
+  const k = (G.story.dk || 1) * (1 - .08 * Math.min(5, G.story.fl || 0)), v = (e.cl === 'jefe' ? 12 : e.cl === 'fuerte' ? 2.6 : e.cl === 'rapido' ? .6 : 1) * 260 * (1 + .28 * (D.k - 1)) * k, a = (e.cl === 'jefe' ? 2.6 : e.cl === 'fuerte' ? 1.6 : 1) * 42 * (1 + .14 * (D.k - 1)) * k;
+  const u = createUnit(e.type, 'e', c, ROWS - 1, 1, { cardLv: G.story.botLv }); u.summon = true; u.waveK = 0; u.cl = e.cl;
+  u.defV = v / (e.cl === 'jefe' ? S.hp : md); u.defA = a / (e.cl === 'jefe' ? S.atk : ma); u.defS = e.cl === 'jefe' ? 1.3 : e.cl === 'fuerte' ? 1.16 : e.cl === 'rapido' ? .88 : 1; stats(u); aCero(u);
+  u.ms *= e.cl === 'jefe' ? 3.4 : e.cl === 'rapido' ? 1.35 : e.cl === 'fuerte' ? 2.7 : 2.1; u.pre = e.cl === 'jefe' ? 6 : e.cl === 'fuerte' ? 3 : 2; return true;
+}
+function defRival(u) {   // baja recto por su columna: solo se para con quien tenga delante (o pegado a un lado)
+  const re = u.stepRest > 0; if (re) u.stepRest -= STEP;
+  const t = enemiesOf(u).filter(v => { const p = cellOf(v); return (p.c === u.c && p.r <= u.r && u.r - p.r <= Math.max(1, u.range) || p.r === u.r && Math.abs(p.c - u.c) === 1) && !(v.diveT > 0 || v.moltT > 0 || tragado(v)); }).sort((a, b) => cellOf(b).r - cellOf(a).r)[0];
+  if (t) { u.faceT = t; if (u.cd <= 0) { u.cd = u.as; attack(u, t); } return; }
+  u.faceT = { gx: u.gx, gy: -1, alive: false };
+  if (re || u.root > 0 || u.r <= 0) return; const r = u.r - 1;
+  if (occ.has(key(u.c, r)) || sim.blocks.has(key(u.c, r))) return;
+  setOcc(u, u.c, r); u.move = { fc: u.c, fr: u.r, c: u.c, r, t: 0 };
+}
+function defCasa(u) {   // el paso para volver a su casilla… o para salir (hasta 3 casillas, recto) a por el que se ha parado en su columna a dispararle
+  if (u.c === u.hc && !u.def.fixed) { const v = enemiesOf(u).filter(v => v.c === u.hc && Math.abs(v.r - u.hr) <= 3 && v.r !== u.r && !v.move).sort((a, b) => Math.abs(a.r - u.r) - Math.abs(b.r - u.r))[0], r = v && u.r + Math.sign(v.r - u.r); if (v && !occ.has(key(u.c, r)) && !sim.blocks.has(key(u.c, r))) return { c: u.c, r }; }
+  if (u.c === u.hc && u.r === u.hr) return null; let best = null, bd = Math.abs(u.c - u.hc) + Math.abs(u.r - u.hr);
+  for (const [dc, dr] of DIRS_P) { const c = u.c + dc, r = u.r + dr; if (c < 0 || c >= COLS || r < 0 || r >= ROWS || occ.has(key(c, r)) || sim.blocks.has(key(c, r))) continue; const d = Math.abs(c - u.hc) + Math.abs(r - u.hr); if (d < bd) { bd = d; best = { c, r }; } }
+  return best;
+}
+function defTick(dt) {
+  const D = sim.def; D.t += dt;
+  for (let i = 0; i < 3; i++) if (D.cd[i] > 0) { D.cd[i] -= dt; if (D.cd[i] <= 0 && !G.ff) renderShop(); }
+  if (D.q.length && D.t >= D.q[0].at && defEntra(D.q[0])) D.q.shift();
+  let quedan = false, gana = 0;
+  for (const u of units.slice()) {
+    if (u.team === 'e' && u.alive) { quedan = true; if (u.r <= 0 && !u.move) { if (!G.ff) { floatText(u, '¡Ha pasado!', 'sup'); } return defFin('e'); } }
+    if (u.team === 'e' && !u.alive && u.pre) { gana += u.pre; if (!G.ff) floatText(u, '+' + u.pre, 'eli'); u.pre = 0; }
+    if (!u.alive) { u.fuera = (u.fuera || 0) + dt; if (u.fuera > 1.2) removeUnit(u); }
+  }
+  if (gana) { G.elixir.p = Math.min(DEF_TOP, G.elixir.p + gana); if (!G.ff) { bumpElixir(); renderHud(); } }
+  if (!D.q.length && !quedan) { if (D.k >= DEF_R.length) return defFin('p'); if ((D.gap -= dt) <= 0) defRonda(); }
+}
+function defFin(w) {
+  if (G.story.probe) return G.story.probe(w);
+  G.state = 'result'; drag = null; hl = null; $('#ghost').style.display = 'none'; closeInfo(); dropAllMeshes(); sim.proj = []; sim.zones = []; sim.events = []; G.score[w]++;
+  banner(w === 'p' ? '¡No ha pasado nadie!' : '¡Han pasado!', w === 'p' ? 'win' : 'lose'); (w === 'p' ? sfx.win : sfx.lose)();
+  for (const u of units) { u.move = null; if (u.alive && u.team === w) u.cheer = 2; } later(2300, () => G.state !== 'end' && storyEnd(w));
+}
+const defEn = (c, r) => units.find(u => u.alive && (u.team === 'p' && !u.summon && u.hc === c && u.hr === r || (G.state === 'fight' ? u.occKey === key(c, r) : u.c === c && u.r === r)));
+const defVale = (type, c, r) => { const u = defEn(c, r); return !u ? !(sim.blocks && G.state === 'fight' && sim.blocks.has(key(c, r))) : u.team === 'p' && !u.summon && u.type === type && u.level < 3 && u.hc === c && u.hr === r; };
+function defAuto(type) {   // al tocar la carta sin arrastrarla: la columna más amenazada en la que no tengas a nadie
+  const lejos = rangeOf(type, 1) > 1, F = lejos ? [1, 2, 0, 3] : [3, 2, 1, 0]; let best = null, bs = 1e9;
+  for (let c = 0; c < COLS; c++) { const cerca = Math.min(9, ...units.filter(u => u.alive && u.team === 'e' && u.c === c).map(u => u.r)), mios = team('p').filter(u => u.alive && !u.summon && u.hc === c).length, r = F.find(r => !defEn(c, r)); if (r == null) continue; const s = cerca + mios * 6 + Math.abs(c - 2) * .1; if (s < bs) { bs = s; best = { c, r }; } }
+  return best;
+}
+function defPon(i, tile = null) {
+  const type = G.shop[i], fight = G.state === 'fight', D = fight ? sim.def : null; if (!type || !(G.state === 'plan' || D)) return false;
+  const d = CHARS[type], fail = m => { sfx.no(); hint(m); return false; }, t = tile || defAuto(type);
+  if (!t) return fail('No queda sitio');
+  if (!isZone('p', t.r)) return fail('Solo puedes colocar en tu mitad (abajo)');
+  if (!defVale(type, t.c, t.r)) return fail('Casilla ocupada: solo puedes soltarlo encima de uno igual, para subirle una estrella');
+  const o = defEn(t.c, t.r), pr = priceFor(type, o || null);
+  if (D && D.cd[i] > 0) return fail(d.name + ' se está preparando');
+  if (G.elixir.p < pr) { bumpElixir(false); return fail('No tienes suficiente elíxir: cada rival que cae te da más'); }
+  if (!o && team('p').filter(u => u.alive && !u.summon).length >= DEF_MAX) return fail('Campo lleno: suéltalo encima de uno igual para subirle una estrella');
+  if (o) { upgrade(o); o.hp = o.maxHp; sfx.merge(); }
+  else { const u = createUnit(type, 'p', t.c, t.r, 1, { cardLv: G.story.myLv }); if (D) { withSimRng(() => { aCero(u); arranca(u); }); (G.used = G.used || new Set()).add(type); } sfx.place(); }
+  G.elixir.p -= pr; if (D) D.cd[i] = DEF_CD; if (!G.ff) { bumpElixir(); renderHud(); } return true;
+}
+function defTienda(fresh) {
+  cards.forEach((el, i) => {
+    const t = G.shop[i]; if (!t) { el.className = 'card empty'; el.innerHTML = ''; return; } const d = CHARS[t], k = activeSkin(t), q = sim.def && G.state === 'fight' ? sim.def.cd[i] : 0; el.style.visibility = '';
+    el.className = 'card' + (G.elixir.p < d.cost ? ' poor' : '') + (fresh ? ' fresh' : '') + (k ? ' skinned' : ''); el.style.setProperty('--fam', d.color); el.style.setProperty('--trio', trioC(t));
+    el.innerHTML = `<img src="${skinImg(t, 'front', k)}" alt=""><div class="cost">${d.cost}</div>${q > 0 ? `<i class="defcd" style="animation-duration:${DEF_CD}s;animation-delay:${(q - DEF_CD).toFixed(2)}s"></i>` : ''}<div class="band"><div class="nm">${d.name}</div></div>`;
+  });
+}
+function defSuelo() {   // tu última fila: la que no pueden pisar
+  const n = units.some(u => u.alive && u.team === 'e' && u.r <= 2);
+  if (n) { ctx.fillStyle = 'rgba(255,30,45,.3)'; quad(0, 0, COLS, 1); ctx.fill(); }
+  const a = gridToScreen(0, 1), b = gridToScreen(COLS, 1), g = Math.max(5, tileW(1) * .1); ctx.lineCap = 'round';   // cinta de seguridad: roja y blanca
+  for (const [w, col, ds] of [[g + 5, '#2a0f2e', []], [g, '#fff', []], [g, n ? '#ff1f3a' : '#ff4a5e', [g * 1.6, g * 1.6]]]) { ctx.lineWidth = w; ctx.strokeStyle = col; ctx.setLineDash(ds); if (ds.length) ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); }
+  ctx.setLineDash([]); ctx.lineCap = 'butt';
+}
+function defTry(spec, buena = .6) {   // para tools/dificultad_historia.js: juega solo, sin dibujar. `buena` = lo atento que está (0-1); devuelve [gana, ronda, segundos]
+  parts = []; fxs = []; timers = []; G.ff = true; for (const u of units.slice()) removeUnit(u); let w = null, el = G.story;
+  G.story = spec; G.boss = false; G.score = { p: 0, e: 0 }; G.round = 1; G.state = 'plan'; spec.probe = x => { w = x; G.state = 'result'; }; G.elixir.p = defE0(); G.shop = spec.deck.slice(); simRng = null; sim.def = null;
+  const juega = () => { const i = Math.floor(Math.random() * 3), t = G.shop[i], c = CHARS[t].cost; if (G.elixir.p < c + (Math.random() < .3 ? 2 : 0) || sim.def && sim.def.cd[i] > 0) return;
+    const ig = team('p').filter(u => u.alive && u.type === t && !u.summon && u.level < 3); if (ig.length && Math.random() < .3) { const u = ig[Math.floor(Math.random() * ig.length)]; return defPon(i, { c: u.hc, r: u.hr }); }
+    if (Math.random() < buena) return defPon(i); defPon(i, { c: Math.floor(Math.random() * 5), r: Math.floor(Math.random() * 4) }); };
+  const hint0 = sfx.no; sfx.no = () => { }; for (let q = 0; q < 12; q++) juega(); if (!team('p').length) defPon(0);
+  for (const u of units) u.pop = 0; G.state = 'prefight'; beginCombat(); G.state = 'fight'; let k = 0, T = 0; while (!w && k++ < 36000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); if (k % 45 === 0 && G.state === 'fight') juega(); T = sim.t; }
+  sfx.no = hint0; G.ff = false; return [w === 'p' ? 1 : 0, spec.defK, Math.round(T)];
 }
 /* JEFES DE LA HISTORIA: cada uno tiene unas piezas (`p`) en las casillas `at` que le protegen. Mientras quede una en pie recibe solo el 20 % del daño;
    al romper la última queda aturdido 2,5 s y recibe un 25 % más. Además cada jefe hace una cosa distinta (`k`) cada `every` segundos. `hp`: vida de cada pieza (parte de la del jefe) */
@@ -5038,11 +5153,11 @@ function startFight() {
   if (G.state !== 'plan') return;
   if (G.round === 1 && !team('p').length) { sfx.no(); hint('Coloca al menos un personaje para poder luchar'); return; }
   if (PUZ() && team('p').length < PUZ().n) { sfx.no(); hint('Tienes que colocarlos a todos'); return; }
-  closeInfo(); G.state = 'prefight'; (G.used = G.used || new Set()); team('p').forEach(u => { if (!u.summon) G.used.add(u.type); }); umbraCount('p'); if (NET.on) return pvpReady(); if (!G.boss && !(G.story && (G.story.waves || G.story.fijo || G.story.puz))) { aiPlan(); aiArrange(G.seenP || []); } umbraCount('e'); if (PUZ()) puzReady(); showEnemies();
+  closeInfo(); G.state = 'prefight'; (G.used = G.used || new Set()); team('p').forEach(u => { if (!u.summon) G.used.add(u.type); }); umbraCount('p'); if (NET.on) return pvpReady(); if (!G.boss && !(G.story && (G.story.waves || G.story.def || G.story.fijo || G.story.puz))) { aiPlan(); aiArrange(G.seenP || []); } umbraCount('e'); if (PUZ()) puzReady(); showEnemies();
   G.seenP = team('p').map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // lo que verá el rival en la ronda siguiente
   G.lastE = team('e').filter(u => !u.summon).map(u => ({ type: u.type, level: u.level, hc: u.hc, hr: u.hr }));   // botón 👁: lo que hizo el rival
   renderHud();
-  banner('¡A luchar!'); sfx.round(); hint('Combate automático: ¡mira cómo luchan tus criaturas!');
+  banner('¡A luchar!'); sfx.round(); hint((DEF() ? 'Sigue colocando: cada rival que cae te da elíxir' : 'Combate automático: ¡mira cómo luchan tus criaturas!'));
   later(1000, beginCombat);
 }
 function beginCombat() {
@@ -5055,12 +5170,10 @@ function beginCombat() {
 }
 function umbraCount(tm) { for (const u of team(tm)) if (u.type === 'umbra' && !u.summon && !u.opp) u.uc = (u.uc || 0) + 1; }
 function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = false; u.rig.root.visible = true; } }
-function beginCombat0() {
-  occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon && u.waveK == null)) removeUnit(u);   // (los esqueletos de las oleadas de la historia SÍ se quedan)
-  showEnemies();
-  seqN = 0; for (const u of units) u.seq = ++seqN;
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, puN: 0, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
-  for (const u of units) {
+function aCero(u) {   // un personaje listo para empezar a luchar
+  if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, puN: 0, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r);
+}
+function arranca(u) {   // lo que hace cada uno nada más empezar la ronda (o al ponerlo, en la defensa)
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
     if (u.type === 'bolab') {
@@ -5076,9 +5189,16 @@ function beginCombat0() {
     else if (u.type === 'barny') { u.rig.play('super'); barnyBats(u, 0); if (L >= 2) schedule(5, () => u.alive && barnyBats(u, 1)); if (L >= 3) schedule(10, () => u.alive && barnyBats(u, 2)); }   // u.uc cuenta también la ronda actual: sombras = rondas ya luchadas
     else if (u.type === 'serafo') { u.hold = 1; u.rig.play('super'); schedule(.55, () => serafoOpen(u, L)); }
     else if (u.type === 'paira') { u.batAs = (L >= 3 ? PAIRA_MIN : u.def.as) * PACE; u.as = u.batAs; u.batSide = -1; u.hold = .3; schedule(.1, () => paireSlide(u)); }
-  }
+}
+function beginCombat0() {
+  occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon && u.waveK == null)) removeUnit(u);   // (los esqueletos de las oleadas de la historia SÍ se quedan)
+  showEnemies();
+  seqN = 0; for (const u of units) u.seq = ++seqN;
+  for (const u of units) aCero(u);
+  for (const u of units) arranca(u);
   if (G.rule === 'supercarga') for (const u of units) u.energy = 100;
   for (const u of units) if (u.type === 'umbra') u.ubonus = 0;
+  if (DEF()) defIni();
   G.state = 'fight'; closeInfo(); renderHud();   // empieza la ronda: fuera la ficha para ver la partida
 }
 // se mueven SOLO en vertical y horizontal, de casilla en casilla (nunca en diagonal)
@@ -5166,12 +5286,13 @@ function updateUnit(u, dt) {
   if (u.type === 'umbra') umbraSpeed(u);
   if (u.type === 'clomny') clomnyTick(u, dt);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
+  if (u.defV) return defRival(u);
   // súpers que no necesitan tener al rival a tiro: salen en cuanto se llena la barra, haya o no un rival cerca
   if (u.energy >= 99.9 && superYa(u)) { const t = nearestEnemy(u) || enemiesOf(u)[0], F = u.type === 'gabriel' ? enemiesOf(u).filter(v => inRange(u, v) || cellOf(v).c === cellOf(u).c || cellOf(v).r === cellOf(u).r).sort((a, b) => manh(u, a) - manh(u, b) || a.seq - b.seq)[0] : null; u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, F || t); return; }
   if (u.type === 'maxer' && u.energy >= 99.9 && u.cd <= .3 && !(u.dashT > 0)) { const col = maxerColumn(u); if (col.length) { u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, col[col.length - 1]); return; } }
   const resting = u.stepRest > 0; if (resting) u.stepRest -= dt;   // paso a paso, con una pausa breve en cada casilla (puede atacar mientras)
   if (u.camp > 0) u.camp -= dt;
-  const melee = u.range <= 1, still = u.root > 0 || u.camp > 0 || u.throned || u.def.fixed || resting;
+  const melee = u.range <= 1, casa = DEF() && u.team === 'p', still = u.root > 0 || u.camp > 0 || u.throned || u.def.fixed || resting || casa;
   const bal = dirkBalloonFor(u);   // globo de Dirk (★3): sus aliados van a por él
   if (bal) {
     if (inRange(u, bal)) { u.faceT = bal; if (u.cd <= 0) popBalloonBy(u, bal); return; }
@@ -5196,6 +5317,7 @@ function updateUnit(u, dt) {
     if (t && u.type === 'plumbo') t = plumboLejos(u) || t;   // Plumbo: al más lejano que tenga a tiro
     if (!t && !still) s = (u.type === 'maxer' && u.energy >= 99.9 && maxerAlign(u)) || (near && nextStep(u, near)) || nextStep(u);
   }
+  if (!t && casa && !resting && !(u.root > 0)) { s = defCasa(u); if (s) u.mxAlign = 1; }   // defensa: cada uno guarda su casilla; si un súper le saca de ella, vuelve
   if (t && u.type === 'maxer' && u.energy >= 99.9 && !still) { const a = maxerAlign(u); if (a) { t = null; s = a; u.mxAlign = 1; } }   // súper cargado: primero se pone en la línea del rival más cercano
   if (t) {
     u.faceT = t; if (melee) u.lock = t; u.flip = 0;
@@ -9228,6 +9350,7 @@ function rixUpdate(u, dt) {
   const adj = enemiesOf(u).filter(v => inRange(u, v)).sort((a, b) => a.hp - b.hp)[0];
   const near = nearestEnemy(u);
   if (adj) u.faceT = adj; else if (near) u.faceT = near;
+  if (!adj && DEF() && u.team === 'p') { const s = defCasa(u); if (s) { setOcc(u, s.c, s.r); u.move = { fc: u.c, fr: u.r, c: s.c, r: s.r, t: 0 }; return; } }
   if (u.cd > 0 || !near) return;
   u.cd = u.as + (u.roared > 0 ? 1 : 0);
   if (u.energy >= 99.9) { u.energy = 0; doSuper(u, adj || near); return; }
@@ -9341,7 +9464,7 @@ function die(t) {
 const FRENZY_AT = 20, FRENZY_SPEED = 2;   // a los 20 s de ronda: momento frenesí, todo va x2
 function combatStep(dt) {
   sim.t += dt;
-  if (!sim.frenzy && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); if (!PUZ()) $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
+  if (!sim.frenzy && !DEF() && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); if (!PUZ()) $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
   for (const u of units) if (u.alive) updateUnit(u, dt);
   updateProjectiles(dt); kairoOrbs(dt); fixBurns(dt); dirkTick(dt); kogiTick(dt); feironTick(dt); willsonTick(dt); batiskoTick(dt); baltorTick(dt); siseTick(dt); maxerTick(dt); caliTick(dt); if (G.boss) mecTick(dt); unaCasilla();
@@ -9356,6 +9479,7 @@ function combatStep(dt) {
     if (z.tick <= 0) { z.tick += z.every ?? .5; for (const v of units) if (v.alive && v.team !== z.team && !vuela(v) && Math.hypot(v.gx - z.gx, v.gy - z.gy) <= z.rad + .05) damage(v, z.dmg, z.src, '', true); }
   }
   sim.zones = sim.zones.filter(z => z.t < z.dur);
+  if (sim.def) return defTick(dt);
   if (NET.on && !NET.host && NET.hostRes && NET.hostRes.round === G.round && (sim.t >= (NET.hostRes.t || 0) || !units.some(u => u.team === 'p' && u.alive) || !units.some(u => u.team === 'e' && u.alive))) return endRound(NET.hostRes.w);   // online: manda el anfitrión; el invitado adopta SU resultado de la ronda (el combate puede diferir un pelín entre dispositivos)
   const pA = units.some(u => u.team === 'p' && u.alive), eA = units.some(u => u.team === 'e' && u.alive);
   // invitado: espera SIEMPRE el resultado del anfitrión mientras la conexión siga abierta (antes, a los 12 s decidía él solo; si el móvil del
@@ -9425,6 +9549,7 @@ function startRound() {
   if (!$('#info').classList.contains('hide')) closeInfo();   // empieza la colocación: se cierra la ficha abierta para no perder tiempo leyendo
   for (const s of ['p', 'e']) G.elixir[s] = Math.min(G.story && G.story.cap || ELIXIR_CAP, G.elixir[s] + (G.lastLoser === s ? 9 : 6));
   if (G.story && G.story.waves) storyWave();
+  if (DEF()) { G.elixir.p = defE0(); G.story.fl = histF(histK()); }
   if (PUZ()) puzRound();
   if (G.story && G.story.gang) storyGang();
   if (G.story && G.story.foes) { G.elixir.p = G.story.elixir; if (!team('e').length) { for (const f of G.story.foes) { const tl = autoTile('e', f.t); if (tl) createUnit(f.t, 'e', tl.c, tl.r, f.s, { cardLv: f.l, tex: null }); } aiArrange([]); for (const u of team('e')) { u.hidPlan = false; u.rig.root.visible = true; } } }   // guerra de clanes: los 6 rivales de la casilla, a la vista
@@ -9432,12 +9557,12 @@ function startRound() {
   if (G.boss) { G.elixir.p = bossE(); if (!team('e').length) { const b = createUnit(bossT(), 'e', 2, 6, 3, { cardLv: bossL() }); b.boss = true; stats(b); b.hp = b.maxHp; jefeFlojo(b); mecPlace(b); } mecIntro(); }
   G.planMax = G.boss ? BOSS_PLAN : PLAN_TIME;
   const alcanzo = NET.on && NET.meta && (NET.meta.r > G.round || (NET.meta.r === G.round && NET.meta.p != null)) ? NET.meta : null;
-  Object.assign(G, { shop: PUZ() ? puzShop() : drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss || PUZ() || G.story && G.story.foes ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
+  Object.assign(G, { shop: PUZ() ? puzShop() : drawShop(), freeRoll: 1, state: 'plan', speed: 1, planT: G.tut === 'guided' || G.boss || PUZ() || DEF() || G.story && G.story.foes ? null : G.planMax });   // contra el jefe no hay límite de tiempo para colocar $('#battleHud').classList.remove('frenzy');
   if (alcanzo) { G.planT = alcanzo.r > G.round ? .05 : Math.max(.05, Math.min(G.planT, alcanzo.p - (performance.now() - alcanzo.t) / 1000)); }
   if (NET.meta && NET.meta.r <= G.round) NET.meta = null;
-  banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : G.story && G.story.guerra ? '¡A por la casilla!' : 'Ronda ' + G.round); sfx.round();
+  banner(G.story && G.boss ? '¡' + CHARS[bossT()].name + '!' : G.boss ? '¡Jefe del día!' : PUZ() ? 'Puzle ' + (G.score.p + 1) : G.story && G.story.guerra ? '¡A por la casilla!' : DEF() ? '¡Que no pasen!' : 'Ronda ' + G.round); sfx.round();
   if (G.boss) { hint(G.story ? `Tienes ${bossE()} de elíxir y sin límite de tiempo. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro` : `Tienes ${BOSS_ELIXIR} de elíxir, sin límite de tiempo y todos los intentos que quieras. Puedes repetir personajes: arrastra la carta a una casilla vacía para poner otro`); renderHud(); renderShop(true); return; }
-  hint(G.story && G.story.foes ? `Tienes ${G.story.elixir} de elíxir, una sola ronda y sin límite de tiempo. Toca a un rival para ver qué hace` : PUZ() ? PUZ().es + puzF() ? 'Coloca a todos y reparte tus estrellas. Toca a un rival para ver qué hace' : 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
+  hint(DEF() ? 'Coloca a los primeros y pulsa Luchar. Después sigue colocando durante el combate: cada rival que cae te da elíxir. ¡Que ninguno pise tu última fila!' : G.story && G.story.foes ? `Tienes ${G.story.elixir} de elíxir, una sola ronda y sin límite de tiempo. Toca a un rival para ver qué hace` : PUZ() ? PUZ().es + puzF() ? 'Coloca a todos y reparte tus estrellas. Toca a un rival para ver qué hace' : 'Coloca a todos para ganar: el sitio lo es todo. Toca a un rival para ver qué hace' : G.round === 1 ? 'Toca una carta o arrástrala a tu mitad para colocarla · toca su nombre para ver su ficha' : 'Mejora, coloca o ahorra: el elíxir sobrante se guarda');
   renderHud(); renderShop(true);
 }
 // cuadro del final: morado con corona si ganas, rojo con calavera si pierdes (assets/ui/fin_*.webp). El título y el marcador encogen hasta caber
@@ -9796,6 +9921,7 @@ function drawBoard2() {   // lo que va encima del tablero
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
     ctx.beginPath(); ctx.moveTo(...gridToScreen(0, 4)); ctx.lineTo(...gridToScreen(COLS, 4)); ctx.stroke(); ctx.setLineDash([]);
   }
+  if (DEF()) defSuelo();
   if (G.peek && G.state === 'plan' && G.lastE) drawPeek();
   if (hl) for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
     const ok = hl.fn(c, r), hv = hl.t && hl.t.c === c && hl.t.r === r;
@@ -9864,7 +9990,7 @@ function updateUnitVisual(u, dt) {
   if (G.state === 'result' && u.cheer > 0) want = 0;
   u.face += angDiff(want, u.face) * Math.min(1, dt * 9);
   if (u.flash > 0) u.flash -= dt;
-  let sc = LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : encaje(u));
+  let sc = LVL_SCALE[u.level] * (u.boss ? BOSS_SCALE : encaje(u)) * (u.defS || 1);
   if (u.gs != null) { const g = u.lvB && fighting ? (u.cwT > 0 ? 1.35 : 1.1) : 1; u.gs += (g - u.gs) * Math.min(1, dt * 6); sc *= u.gs; }   // Crowan (y aliados) crecen con los niveles extra
   if (u.pop > 0) { u.pop += dt * 3; const p = Math.min(1, u.pop); sc *= 1 + Math.sin(p * Math.PI) * .3 - (p < .25 ? (1 - p * 4) * .5 : 0); if (u.pop >= 1) u.pop = 0; }
   let spin = 0;
@@ -10019,7 +10145,7 @@ load(BOARD.src).then(i => {
 // gancho para pruebas automáticas
 window.__mus = async (k, seg) => { const v = ac, T = THEMES[k], o = ac = new OfflineAudioContext(1, 44100 * seg, 44100), s16 = 60 / T.bpm / 4; try { for (let i = 0; i * s16 < seg; i++) musEstadio(T, i, i * s16, s16, o.destination); } finally { ac = v; } return (await o.startRendering()).getChannelData(0); };   // pruebas: pasa un tema a sonido
 window.__arena = () => IMG.arenaKey; window.__sapi = { suelta3D, createProp, dameMvp, get TUT() { return TUT; }, premioEst: n => { const k = estadioDe(n); return k ? showReward({ kind: 'est', k }, 'dorada') : null; }, buy, tone, openStoryList, startFight, PROG, CHARS, TRIOS, src, show, sfx, saveProg, storyFight, owns, cardLv, trioHas, isDevAcc: () => isDevAcc(), G, avatarHtml, trioC, $, lobbyWarn, createCharacter, createBat, THREE, api, shieldSvg, cleanSh, sfx, initAudio, deckFull, stopMatch, closeInfo, renderWallet, precargarSobre, missionEvent, unitsNow: () => units, clubName: () => PROG.clubName, iTip, avatar: () => myProfile(), vq };
-window.__game = { openDecks, openCustomize, premioEst: k => showReward({ kind: 'est', k }, 'dorada'), ponArena, mixEst, openCal, calPremio, calGet, tempFase, estMios, estOk, miEst, IMG, ESTADIOS, helloMsg, netMsg, puzTry, jefeTry, oleadasTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
+window.__game = { openDecks, openCustomize, premioEst: k => showReward({ kind: 'est', k }, 'dorada'), ponArena, mixEst, openCal, calPremio, calGet, tempFase, estMios, estOk, miEst, IMG, ESTADIOS, helloMsg, netMsg, puzTry, jefeTry, oleadasTry, defTry, labOdds, labRoll, keyInfo, showReward, openCustomize, buildEmoBar, avatarOk, watchSeek, watchFF, TYPES, aiPlan, aiArrange, openTrioMastery, openDraft, draftOdds, getUnits: () => units, VW: () => VW, backOk, applyLobby, syncHomeDeck, renderProfile, openInfo, openDetail, renderHud, avatarHtml, FIT, G, stats, autoTile, rollPack, saveReplay, watchStart, NET, MM, onlineSearch, TYPES, CHARS, simRun: () => { let n = 0; while (G.state === "fight" && n++ < 200000) { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); } return n; }, PROG: () => PROG, showDevStats, missions, openMissions, bossType, B3, ST, IMG, renderShop, createProp, showReward, templeFist, layout, units: () => units, createUnit, removeUnit, beginCombat, upgrade, sim: () => sim, buy, reroll, startFight, setSpeed: s => { G.speed = s; }, openDetail, openInfo, setAnim, step: () => { withSimRng(() => combatStep(STEP)); for (const u of units) updateUnitVisual(u, STEP); }, cellOf, sandboxPlay, inRange };
 
 /* =========================================================
    TUTORIAL (cuentas nuevas), rehecho el 25-12-2026. Tras los focos (6 personajes al azar) enseña el juego paso a paso.

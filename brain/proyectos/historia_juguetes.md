@@ -1,0 +1,23 @@
+# Historia de Juguetes rotos (guion del usuario, 30-12) — EN CURSO
+## Joki (3 capítulos)
+1. Era el juguete favorito de un niño (nombre a mi elección): su «protector»; dormía al lado de la cama para librarle de los males. **Aquí es un juguete normal**: sin pinta malvada, manos delgaditas. Una noche, el conjuro del mago con Wyrex sale mal (historia de Los Sin Descanso) y la onda expansiva llega justo a esa casa, la única junto al bosque: Joki pasa a ser como el modelo 3D actual. Descubre que habla y se mueve apoyándose en los brazos. El niño tiene pesadillas → **minijuego/pelea contra las pesadillas** (sombras con aspecto profesional, parecidas al resto de modelos).
+2. Se hace de día; el niño va a cogerlo y Joki le dice «hola, ¿qué tal has dormido?». El niño se asusta, lo tira y le lanza juguetes por miedo; Joki no lo entiende. **Minijuego: escapar de la casa** (bastante complicado, puzle por pasos, 3 fases): cajones, mirar debajo de cosas… con **cronómetro corto arriba (15-20 s): al acabar, el niño se asoma y TODO tiene que estar exactamente como al principio** o sospecha. Habitación → encontrar la llave de la habitación. Salón → mando a distancia del coche de juguete que está en la terraza (para escapar más rápido). Entrada → llave de la puerta de casa.
+3. Huye y acaba en un callejón con basura, contenedores, mojado y sucio. Una banda de gatos callejeros se enfada con él → minijuego (mejor que pelea).
+## Plumbo (3 capítulos)
+1. Era el soldado favorito de un niño, el francotirador; otros se pedían el tanque o el avión. Le encantaba reptar por el suelo con él buscando huecos → **minijuego de francotirador**.
+2. Un amigo que también lo adoraba se lo esconde en el pantalón y se lo lleva a su casa. Su padre es el científico que creó a Ogul (se ve una caja que pone OGUL, todavía sin crear) y prueba a dar vida a cosas. De noche le da vida a Plumbo; este le dispara una bala de plástico en la frente, el padre cae y Plumbo salta por la ventana abierta.
+3. Busca la casa de su niño y no se acuerda del camino → **minijuego de encontrar la casa**; no la encuentra. Llueve, se mete en una caja de cartón y dentro hay otra caja: de ahí sale Joki, asustado porque todos le rechazan. Plumbo le tranquiliza: hace poco que tiene vida, no le hará nada y le ayudará en lo que necesite.
+## Gabriel (3 capítulos) y final
+A mi elección, con sentido entre sí. El final también.
+## NUEVO FINAL para TODAS las historias (nivel 10)
+Los finales de ahora son «una tontería» (solo mover fichas). Modo estilo plantas contra zombis: por rondas, van apareciendo enemigos por el tablero y andan hacia ti; tienes algo de elixir y ganas más por cada uno que matas; colocas personajes sobre la marcha. **Si un enemigo pisa tu primera fila (la más lejana para él), pierdes** y repites.
+## Diseño decidido por Claude (30-12)
+- El niño de Joki se llama **Leo**. El de Plumbo, **Martín**; el amigo que se lo lleva, **Hugo**, hijo del doctor Tornillo (`cinv` de Circuito Prime, el que creó a Ogul).
+- Cronología: Plumbo despierta ANTES de Ogul y Joki DESPUÉS. Se arregla con el giro: Plumbo no sabe contar el tiempo («hace poco que tengo vida… o eso creo»), buscó durante AÑOS a un niño y Martín ya es un señor con barba: **es el padre de Leo**. En el nivel 6 pasa delante de él sin reconocerlo.
+- **Gabriel** (7-9): oso de un hospital infantil; cada niño que se cura le cose un trozo de su pijama (los remiendos). A los mil abrazos abre los ojos: Joki vive por accidente, Plumbo por la ciencia y Gabriel por los abrazos. El hospital se vacía, acaba de premio en una caseta de tiro de feria; se pone delante de una flecha por una niña y le echan. Va con un cartel de «Abrazos gratis», nadie quiere, y oye llorar dentro de una caja: Joki y Plumbo. Los cose.
+- **Final (10):** Leo no duerme desde que se fue Joki y ha puesto carteles de «se busca». Vuelven los tres a defender su cama de un ejército de pesadillas (que nadie pise la primera fila = la cama). Leo se despierta y esta vez le abraza; el padre ve a Plumbo y se tira al suelo a reptar con él.
+
+## Cómo quedó (HECHA, v 20261231z)
+- `js/historia_juguetes.js` (diálogos es/en) + `js/historia3d_juguetes.js` (7 minijuegos: `escapa, bu, mirilla, hogar, abrazo, caseta, costura`). Piezas `hist_juguetes.glb` (`tools/blender/juguetes_props.py`); fondos `cuarto, cuartod, hospital, hospitalv, caseta` (`tools/blender/juguetes_fondos.py`); figuras del usuario repintadas (`tools/juguetes_modelos.py`, retratos `juguetes_retratos.js`).
+- Rivales: `pesaF/P/G`, `robotA/B` (puzles 1 y 5) y `pesaS/A/L/J` (nivel 10, `dk` 1.85). Puzles: 85-98 % al azar con la estrella puesta, 25-47 % sin ella.
+- De noche en la ciudad: el fondo `dciudad` es nocturno, por eso Joki tarda «todo el día» en salir.

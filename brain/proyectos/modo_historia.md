@@ -1,4 +1,6 @@
-# Modo historia — 10 historias EN JUEGO (diciembre 2026)
+# Modo historia — 13 historias EN JUEGO (diciembre 2026)
+- **30-12: el nivel 10 de TODAS es una DEFENSA por 5 rondas** (petición del usuario, estilo plantas contra zombis): funciones `def*` en game.js (antes de «JEFES DE LA HISTORIA»), se coloca durante el combate, cada baja da elíxir y si pisan tu última fila se repite. Fuerza = `dk` en el nivel (antes `wk`). Medir: `node tools/dificultad_historia.js defensa 0/3 24` (`KS=1.5,1.8` prueba valores, `SOLO="nombre"`); objetivo 40-65 % a la primera.
+- **Juguetes rotos** (Joki, Plumbo, Gabriel): ver `historia_juguetes.md`.
 - **Los celestiales** (Egis, Serafo, Nimbo): ver `historia_celestiales.md`. Sin jefes: al usuario no le convencen (muy fáciles o imposibles); en historias nuevas, minijuegos en su lugar.
 - **29-12: ya NO hay jefes intermedios** (petición del usuario). Solo el nivel 10 es de jefes. Los 13 que quedaban son minijuegos, en `js/historia3d_jefes.js` (`frena` Paira, `datos` Intian, `sopa` Jaspe, `eco` Barny, `rebota` Yuki, `desobedece` Cryo, `parejas` Carl) y `js/historia3d_jefes2.js` (`cuatro` Syle, `platos` Willson, `fogones` Peipo, `desenfunda` Jess, `apagafuego` Artur, `equilibrio` Barwinn). Todos con API de prueba en `#stMini.juego`; duran 25-75 s. Lo que diga «jefe» más abajo para niveles 1-9 está obsoleto, y `dificultad_historia.js jefes` ya no aplica.
 - **Guardianes de Piedra** (Crowan, Rogue, Pomona): ver `historia_guardianes.md`.

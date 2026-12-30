@@ -85,8 +85,8 @@
   const nmOf = s => (typeof s.name === 'function' ? s.name() : s.name);
 
   // hacia dónde mira cada dibujo: 1 = a la derecha, -1 = a la izquierda (los que no están miran de frente). Al hablar se miran: si hace falta se da la vuelta al dibujo
-  const MIRA = { cprofe: -1, cbolso: -1, cturi: -1, cinv: -1, cpil2: -1, mory: 1, rix: 1, moryp: -1, cuida: -1, segur: -1, ganzua: -1, furtivo: -1, vecina: -1, nimbo: 1, nimbin: 1, dragona: 1, micho: -1, gato: -1, barwinin: 1, abuela: -1, profeC: -1, madre: -1, dardosG: 1, nino: -1, hombre: -1, mujer: -1, profe: -1, guia: -1, abuson: -1, feiron: 1, critica: -1, gorron: -1, agente: -1, cobrador: -1, paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, mjefe: -1, enroque: -1, clienta: -1, cliente: -1, amigo: -1, crupier: -1, ladron: -1, donRuleta: -1, ciervo: -1, filib: -1, pirata: -1, osko: 1 };
-  const NOVOLTEAR = { paira: 1 };   // lleva letras en la chaqueta
+  const MIRA = { leo: -1, martin: -1, hugo: -1, padre: -1, jdoc: -1, jciervo: -1, jgato: -1, jgato2: -1, jgato3: -1, nena: -1, nene: -1, senora: -1, cprofe: -1, cbolso: -1, cturi: -1, cinv: -1, cpil2: -1, mory: 1, rix: 1, moryp: -1, cuida: -1, segur: -1, ganzua: -1, furtivo: -1, vecina: -1, nimbo: 1, nimbin: 1, dragona: 1, micho: -1, gato: -1, barwinin: 1, abuela: -1, profeC: -1, madre: -1, dardosG: 1, nino: -1, hombre: -1, mujer: -1, profe: -1, guia: -1, abuson: -1, feiron: 1, critica: -1, gorron: -1, agente: -1, cobrador: -1, paira: 1, istian: 1, barny: 1, batisko: 1, glacius: 1, yuki: 1, baltor: 1, cerbi: 1, esq: 1, jaspe: -1, eco: -1, nina: -1, jefep: -1, soldp: -1, cria: -1, maestro: -1, ninjav: -1, bandido: -1, mjefe: -1, enroque: -1, clienta: -1, cliente: -1, amigo: -1, crupier: -1, ladron: -1, donRuleta: -1, ciervo: -1, filib: -1, pirata: -1, osko: 1 };
+  const NOVOLTEAR = { paira: 1, nene: 1 };   // llevan letras o números en la ropa
   // a qué altura del suelo tiene los ojos cada dibujo (parte de su alto): en los diálogos todos los tienen a la misma, sin contar espadas, sombreros ni cuernos. Quien no está (los pequeños y los vecinos) sale como venga
   const OJOS = { artur: .58, ayew: .7, baltor: .67, barny: .57, barwinn: .6, batisko: .65, bushi: .57, carl: .72, caros: .55, clomny: .64, cromwan: .58, cryo: .72, denton: .72, dirk: .7, dollix: .66, duno: .72, egis: .71, eiv: .59, feiron: .6, fix: .59, gabriel: .71, glacius: .72, gloop: .72, glop: .58, istian: .66, jaspe: .65, jess: .63, joki: .65, kairo: .64, kogi: .72, mauna: .69, maxer: .71, nelu: .61, ogul: .58, orion: .72, osko: .71, paira: .6, peipo: .61, pomona: .72, rogue: .69, serafo: .69, sevora: .61, sise: .72, syle: .67, tanko: .72, treason: .62, willson: .69, yuki: .65 };
   const talla = (im, e, col) => { if (e) { im.style.maxWidth = '126%'; im.style.maxHeight = 'none'; im.style.height = Math.min(innerHeight * .264, col.clientWidth * .475) / e + 'px'; } };
@@ -462,7 +462,7 @@
         ['istian', 'Elijo propósito: encestar. Y cuidar de vosotros.', 'Purpose chosen: scoring hoops. And looking after you.'],
         ['ayew', 'Trato hecho. Pero en mi equipo se reparten los remates.', 'Deal. But on my team we share the spikes.'],
         ['paira', '¡Bienvenido al equipo, Intian!', 'Welcome to the team, Intian!']] },
-    { ic: '💀', t: ['El ejército del rey', 'The king\'s army'], s: ['Oleadas de esqueletos', 'Waves of skeletons'],
+    { ic: '💀', t: ['El ejército del rey', 'The king\'s army'], s: ['Defensa · Los tres juntos', 'Defense · All three together'],
       pre: [['voz', 'Una tarde, Intian, Ayew y Paira jugaban al baloncesto en el patio de la fábrica.', 'One afternoon, Intian, Ayew and Paira were playing basketball in the factory yard.'],
         ['voz', 'De pronto el suelo tembló y el cielo se tiñó de rojo.', 'Suddenly the ground shook and the sky turned red.'],
         ['istian', 'Alerta. Se detecta un gran número de siluetas esqueléticas aproximándose.', 'Alert. A large number of skeletal silhouettes detected approaching.'],
@@ -471,7 +471,7 @@
         ['ayew', 'La última vez que tuve miedo, salí corriendo. Hoy no. Tendrán que pasar por nosotros.', 'Last time I was afraid, I ran. Not today. They\'ll have to go through us.'],
         ['istian', 'Probabilidad de victoria: baja. Probabilidad de abandonarte: cero.', 'Probability of victory: low. Probability of abandoning you: zero.'],
         ['esq', '¡Clac, clac, clac! ¡Por el rey!', 'Clack, clack, clack! For the king!']],
-      waves: 1, wk: 1.17,
+      waves: 1, dk: 2.05,
       post: [['voz', 'El último esqueleto cayó y, entre el humo, apareció el propio rey.', 'The last skeleton fell and, through the smoke, the king himself appeared.'],
         ['baltor', 'He visto cómo te defienden. A mí nadie me ha defendido así sin que yo se lo ordenara.', 'I saw how they defend you. No one has ever defended me like that without being ordered to.'],
         ['paira', 'No voy a volver para reinar, padre. Pero… puedes venir a vernos jugar.', 'I\'m not coming back to rule, Father. But… you can come and watch us play.'],
@@ -589,6 +589,13 @@
     fuga: ['historia3d_condenados', ['🤫 La salida a escondidas', '🤫 The secret way out'], ['Dibuja con el dedo el camino hasta la puerta. Que no te alumbren los guardias: las rocas te tapan. Toca para pararte', 'Draw the path to the door with your finger. Stay out of the guards\' light: rocks hide you. Tap to stop']],
     pulso: ['historia3d_condenados', ['🌋 Fuego contra fuego', '🌋 Fire against fire'], ['Toca muy rápido para empujar el fuego. Cuando venga la llamarada, mantén pulsado para aguantar', 'Tap fast to push the fire. When the big blast comes, hold to resist']],
     tresbocas: ['historia3d_condenados', ['🍖 Tres bocas y una barriga', '🍖 Three mouths, one belly'], ['Toca la cabeza que quiera lo que tienes en el plato. Si nadie lo quiere, toca el cuenco para guardarlo', 'Tap the head that wants what\'s on your plate. If nobody wants it, tap the bowl to save it']],
+    escapa: ['historia3d_juguetes', ['🔑 Escapar de la casa', '🔑 Escape the house'], ['Toca las cosas para buscar la llave. Cuando se acabe el tiempo, Leo se asoma: TODO tiene que estar como al principio', 'Tap things to look for the key. When time runs out, Leo peeks in: EVERYTHING must be just as it was']],
+    bu: ['historia3d_juguetes', ['🐈 ¡Bu!', '🐈 Boo!'], ['Toca a los gatos solo cuando se agachan con los ojos ROJOS. Si están amarillos, es un amago', 'Tap the cats only when they crouch with RED eyes. If they\'re yellow, it\'s a fake-out']],
+    mirilla: ['historia3d_juguetes', ['🎯 El francotirador', '🎯 The sniper'], ['Arrastra para apuntar y suelta para disparar. Dales antes de que se les ponga la luz roja del todo', 'Drag to aim and let go to fire. Get them before their red light fills up']],
+    hogar: ['historia3d_juguetes', ['🏠 ¿Dónde vive Martín?', '🏠 Where does Martín live?'], ['Lee los recuerdos y toca la única casa que los cumple todos. Si se te olvida uno, tócalo', 'Read the memories and tap the only house that fits them all. If you forget one, tap it']],
+    abrazo: ['historia3d_juguetes', ['🧸 Abrazos a medida', '🧸 Custom-fit hugs'], ['Mantén pulsado para abrazar y suelta en lo verde. Ni flojo ni fuerte: cada niño es distinto', 'Hold to hug and let go in the green. Not too soft, not too tight: every child is different']],
+    caseta: ['historia3d_juguetes', ['🎪 La caseta de tiro', '🎪 The shooting stall'], ['Arrastra a los lados para que no te den las flechas y coge los boletos', 'Drag sideways to dodge the arrows and grab the tickets']],
+    costura: ['historia3d_juguetes', ['🧵 Remiendos', '🧵 Patches'], ['Lleva la aguja por los puntitos, sin salirte. Espera a que se aparten los alfileres', 'Guide the needle along the dots without straying. Wait for the pins to move aside']],
     trespuertas: ['historia3d_guardianes', ['🚪 Tres puertas, un guardián', '🚪 Three doors, one guard'], ['Toca una puerta y Crowan irá corriendo a darles. Los del círculo verde tienen permiso: déjalos pasar. ¡Y si se duerme, toca para despertarle!', 'Tap a door and Crowan runs over to hit them. Green circles have permission: let them through. If he dozes off, tap to wake him!']],
     duelo: ['historia3d_guardianes', ['🛡️ La entrevista', '🛡️ The interview'], ['Amarillo: mantén pulsado para cubrirte. Rojo: desliza al lado contrario. Azul: es un amago, no hagas nada. Cuando se canse, ¡toca muy rápido!', 'Yellow: hold to block. Red: swipe to the other side. Blue: it\'s a feint, do nothing. When he gets tired, tap fast!']],
     cargamento: ['historia3d_guardianes', ['🎰 El cargamento', '🎰 The cargo'], ['Desliza para girar en las esquinas. Recoge todos los sacos y sube al almacén. El dado de Carl para los coches un rato', 'Swipe to turn at corners. Pick up every sack, then head up to the warehouse. Carl\'s dice freezes the cars for a while']],
@@ -614,7 +621,7 @@
     const base = { name: '', lvIdx: lv, st: ST.name }, team = ST.team.slice();
     if (L.fight) return Object.assign(base, { solo: L.fight.deck.length === 1 && !L.fight.puz, deck: L.fight.deck, bot: L.fight.bot, botLv: L.fight.botLv, botMax: L.fight.botMax, botDup: L.fight.botDup, botGray: L.fight.botGray, gang: L.fight.gang, gangT: L.fight.gangT, fijo: L.fight.fijo, puz: L.fight.puz, me: L.fight.deck[0], myLv: L.fight.puz ? L.fight.myLv || 8 : undefined, name: T(...(L.fight.nameT || [L.fight.name, L.fight.name])) });
     if (L.boss) return Object.assign(base, { boss: L.boss, k: L.k, lv: L.lv || 200, elixir: 100, deck: team, name: SPK[L.boss].name });
-    if (L.waves) return Object.assign(base, { deck: team, mine: team, waveT: L.waveT, waveJ: L.waveJ, wk: L.wk, noShop: true, bot: [], myLv: 100, botLv: 25, elixir: 0, cap: 120, waves: [1, 2, 3], winRounds: 3, loseRounds: 1, keepHp: true, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });
+    if (L.waves) return Object.assign(base, { deck: team, def: 1, waveT: L.waveT, waveJ: L.waveJ, dk: L.dk, bot: [], myLv: 10, botLv: 25, winRounds: 1, loseRounds: 1, name: T(...(L.wname || ['Ejército de Báltor', 'Báltor\'s army'])) });   // último nivel: defensa (los rivales no pueden pisar tu última fila)
     return base;
   }
   async function playLevel(lv) {

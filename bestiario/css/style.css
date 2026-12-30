@@ -1796,3 +1796,9 @@ canvas.rw-rays{background:none;-webkit-mask:none;mask:none}   /* los rayos del p
 .nvi{font-size:13px;color:#cfc8f5;margin:2px 4px 8px}.nvk{display:flex;gap:3px;justify-content:center;margin-bottom:6px}.nvk .ici{width:26px;height:26px}.nvk .no{opacity:.22;filter:grayscale(1)}
 .nvg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 5px}.nvp{text-align:center;min-width:0}.nvp img{width:100%;aspect-ratio:1;display:block}.nvp small{display:block;font:400 11.5px/1.2 'Lilita One',system-ui;color:#fff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nvm.m5{background:#e8a80040;box-shadow:inset 0 0 0 2px #ffd84a}.nvm.m4{background:#b45cff33}.nvm.m3{background:#3f8cff33}
+
+/* historia · defensa (último nivel): cartas siempre a mano, sin reroll ni ojo ni marcador de rondas */
+body.defen #reroll,body.defen #peek,body.defen #pipsE,body.defen #pipsP{display:none!important}
+.card .defcd{position:absolute;inset:0;border-radius:11px;background:rgba(14,12,52,.66);transform-origin:50% 0;animation:defcd linear forwards;z-index:3;pointer-events:none}
+@keyframes defcd{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.ft.eli{font-size:17px;color:#7fd0ff}

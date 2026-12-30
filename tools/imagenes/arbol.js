@@ -1,11 +1,11 @@
 // Árbol de relaciones de GREVOS (imagen SOLO para el usuario, no sale en el juego). Datos sacados de js/historia*.js.
 // uso (servidor 8124 en marcha): node tools/imagenes/arbol.js salida.png
-const { chromium } = require('playwright'), W = 1800, H = 4270;
+const { chromium } = require('playwright'), W = 1800, H = 4915;
 const T = {   // trío: [título, color, fondo, x, y]
   cel: ['Los celestiales', '#ffd86b', 'fondos/celestiales', 30, 190], cir: ['El Gran Circo', '#e8402e', 'fondos/circo', 620, 190], pro: ['Los de las Profundidades', '#8e5cd9', 'fondos/profundidades', 1210, 190],
   des: ['Los Sin Descanso', '#4fae9b', 'fondos/sindescanso', 30, 835], con: ['Los Condenados', '#b8323a', 'fondos/condenados', 620, 835], min: ['Los del Último Minuto', '#2f7de1', 'fondos/estadio', 1210, 835],
   cas: ['Los Reyes del Casino', '#a78bfa', 'fondos/juegos', 30, 1480], fog: ['La Brigada del Fogón', '#f0a020', 'fondos/fogon', 620, 1480], nie: ['Soldados de las Nieves', '#7fd8ff', 'estadios/nieve', 1210, 1480],
-  gua: ['Guardianes de Piedra', '#c9a23a', 'fondos/piedra', 30, 2125, 1740], man: ['La Manada Salvaje', '#d07a2a', 'fondos/manada', 30, 2770, 1740], cip: ['Circuito Prime', '#22b8d8', 'fondos/circuito', 30, 3415, 1740] };   // el sexto número es el ancho (si no, CW)
+  gua: ['Guardianes de Piedra', '#c9a23a', 'fondos/piedra', 30, 2125, 1740], man: ['La Manada Salvaje', '#d07a2a', 'fondos/manada', 30, 2770, 1740], cip: ['Circuito Prime', '#22b8d8', 'fondos/circuito', 30, 3415, 1740], jug: ['Juguetes rotos', '#ff6a6a', 'fondos/juguetes', 30, 4060, 1740] };   // el sexto número es el ancho (si no, CW)
 const CW = 560, CH = 605;
 // personaje: [nombre, trío, x, y dentro del cuadro, imagen]; r pequeño = secundario
 const P = {
@@ -27,10 +27,14 @@ const P = {
   mSyle: ['Syle', 'man', 1220, 100, 'ava:syle:cas'], mCarl: ['Carl', 'man', 1410, 150, 'ava:carl:cas'], mBanda: ['Bandidos', 'man', 1510, 275, 'ladron'], mJefe: ['Don Braulio, jefe del zoo', 'man', 1450, 430, 'entrenador'], mCuida: ['Cuidadores del zoo', 'man', 1310, 540, 'guia'],
   ogul: ['Ogul', 'cip', 870, 190], maxer: ['Maxer 2.0', 'cip', 700, 430], dollix: ['Dollix', 'cip', 1040, 430],
   cWyrex: ['Wyrex', 'cip', 540, 95, 'ava:osko:des'], cArtur: ['Artur', 'cip', 370, 95, 'ava:artur:des'], cCaros: ['Caros', 'cip', 240, 205, 'ava:caros:con'], cFeiron: ['Feirón', 'cip', 180, 355, 'ava:feiron:fog'], cPeipo: ['Peipo', 'cip', 330, 440, 'ava:peipo:fog'], cJefe: ['Jefe del circuito', 'cip', 450, 550, 'cobrador'],
-  cJaspe: ['Jaspe', 'cip', 1230, 80, 'ava:jaspe:pro'], cRix: ['Rix y Rexy', 'cip', 1430, 175, 'ava:rix:man'], cMory: ['Mory', 'cip', 1540, 260, 'ava:tanko:man'], cGente: ['Vecinos engañados', 'cip', 1480, 400, 'abuela'], cProfe: ['Sus creadores', 'cip', 1330, 540, 'profe'] };
+  cJaspe: ['Jaspe', 'cip', 1230, 80, 'ava:jaspe:pro'], cRix: ['Rix y Rexy', 'cip', 1430, 175, 'ava:rix:man'], cMory: ['Mory', 'cip', 1540, 260, 'ava:tanko:man'], cGente: ['Vecinos engañados', 'cip', 1480, 400, 'abuela'], cProfe: ['Sus creadores', 'cip', 1330, 540, 'profe'],
+  joki: ['Joki', 'jug', 870, 190], plumbo: ['Plumbo', 'jug', 700, 430], gabriel: ['Gabriel', 'jug', 1040, 430],
+  jLeo: ['Leo', 'jug', 560, 110, 'leo'], jPadre: ['Martín, el padre de Leo', 'jug', 330, 215, 'vecinoC'], jOgul: ['Ogul', 'jug', 1230, 100, 'ava:ogul:cip'], jPesa: ['La Pesadilla Grande', 'jug', 1470, 180, 'pesaG'], jGato: ['Los gatos del callejón', 'jug', 1470, 340, 'gato_gris'],
+  jHugo: ['Hugo', 'jug', 210, 390, 'g_mochila2'], jDoc: ['Doctor Tornillo, creador de Ogul', 'jug', 440, 530, 'fuego'], jAlba: ['Alba', 'jug', 1330, 525, 'nina'] };
 const C = { pareja: '#ff5fb0', familia: '#ff9a3c', amigos: '#ffd52e', jefe: '#4aa8ff', enemigos: '#ff3b3b', hablado: '#4fdc6a' };
 // [a, b, tipo(s), texto, curva, posición del texto]
 const R = [
+  ['joki', 'plumbo', 'amigos', 'en la caja', 0], ['joki', 'gabriel', 'amigos', 'lo cosió', 0], ['plumbo', 'gabriel', 'amigos', '', 0], ['joki', 'jLeo', 'amigos', 'su niño', 0], ['jPadre', 'jLeo', 'familia', 'padre e hijo', 0], ['plumbo', 'jPadre', 'amigos', 'era su niño', 0], ['jOgul', 'joki', 'hablado', 'le dio vida sin querer', 0], ['jPesa', 'joki', 'enemigos', '', 0], ['jGato', 'joki', 'enemigos', '', 0], ['jHugo', 'plumbo', 'enemigos', 'se lo llevó', 0], ['jDoc', 'jHugo', 'familia', '', 0], ['jDoc', 'plumbo', 'jefe', 'le dio vida', 0], ['jAlba', 'gabriel', 'amigos', 'su niña', 0],
   ['egis', 'serafo', 'familia', 'hermanos', 0], ['serafo', 'nimbo', 'amigos', 'lo crio', 0], ['egis', 'nimbo', 'amigos', '', 0], ['dragona', 'nimbo', 'familia', 'madre', 0], ['damaC', 'serafo', 'enemigos', 'le llamaban demonio', 0, .42], ['cazaG', 'nimbo', 'enemigos', '', 0],
   ['clomny', 'dirk', 'pareja', '¡novios!', 0], ['barwinn', 'clomny', 'jefe amigos', 'jefe', 0, .56], ['barwinn', 'dirk', 'jefe amigos', 'jefe', 0, .56], ['abuela', 'barwinn', 'familia', '', 0], ['micho', 'barwinn', 'amigos', 'su gato', 0, .24], ['fabuloso', 'barwinn', 'enemigos', '', 0],
   ['batisko', 'jaspe', 'amigos', 'viven juntos', 0, .58], ['batisko', 'barny', 'amigos', '', 0], ['jaspe', 'barny', 'amigos', 'son familia', 0], ['barny', 'eco', 'amigos', '', 0], ['maton', 'batisko', 'enemigos', '', 0],
@@ -52,7 +56,7 @@ const R = [
   ['cFeiron', 'ogul', 'enemigos', 'se fue sin pagar', 0, .34], ['cPeipo', 'ogul', 'enemigos', '', 0], ['cJefe', 'maxer', 'jefe', 'lo construyó', 0, .5], ['cJaspe', 'ogul', 'hablado', 'le dio una lección', 0, .45], ['cRix', 'ogul', 'enemigos', 'quiso su alma', 0, .33],
   ['cMory', 'ogul', 'enemigos', '', 0], ['cGente', 'ogul', 'enemigos', 'los timó', 0, .3], ['cProfe', 'dollix', 'jefe enemigos', 'la hicieron', 0, .45] ];
 const SIN = [['Clan del Loto', '#e0507a', 'loto', ['kairo:Kairo', 'bushi:Bushi', 'nelu:Nelu']], ['Los Visitantes', '#7fd13b', 'visitantes', ['gloop:Aly', 'sise:Sise', 'eiv:E.I.V.']], ['Hijos de la Selva', '#2e8b3e', 'selva', ['sevora:Sevora', 'bolab:Bolab', 'mauna:Mauna']],
-  ['Los Ecos', '#5a60a8', 'ecos', ['orion:Orión', 'umbra:Umbra', 'glop:Blob']], ['Los Engranajes', '#b5651d', 'engranajes', ['fix:Fix', 'duno:Duno', 'kogi:Kogi']], ['Juguetes rotos', '#c23a3a', 'juguetes', ['joki:Joki', 'plumbo:Plumbo', 'gabriel:Gabriel']]];
+  ['Los Ecos', '#5a60a8', 'ecos', ['orion:Orión', 'umbra:Umbra', 'glop:Blob']], ['Los Engranajes', '#b5651d', 'engranajes', ['fix:Fix', 'duno:Duno', 'kogi:Kogi']]];
 const A = 'http://127.0.0.1:8124/assets/', pos = k => { const [, t, x, y, im, g] = P[k]; return { x: T[t][3] + x, y: T[t][4] + y, r: im || g ? 41 : 62 }; };
 let lin = '', tx = '';
 for (const [a, b, t, txt, cu = 0, k = .5] of R) {
@@ -69,7 +73,7 @@ h1{position:absolute;left:0;right:0;top:20px;margin:0;text-align:center;font:400
 svg{position:absolute;inset:0}.p{position:absolute;transform:translate(-50%,-50%);width:calc(var(--r)*2);height:calc(var(--r)*2)}.p b{position:absolute;inset:0;border-radius:50%;border:6px solid var(--c);background:radial-gradient(circle at 50% 35%,#fff,#d9d0f4);overflow:hidden;box-shadow:0 0 0 4px #120e2a,0 7px 10px #0007}.p b img{width:100%;height:100%;object-fit:cover;object-position:50% 0}.p b img.h{object-fit:cover;object-position:50% 0;transform:scale(1.02);transform-origin:50% 0}.p.s b{border-width:4px}
 .p u{position:absolute;left:50%;top:calc(100% - 13px);transform:translateX(-50%);white-space:nowrap;text-decoration:none;color:#fff;font:400 27px 'Lilita One',system-ui;-webkit-text-stroke:7px #1a1238;paint-order:stroke fill}.p u{z-index:3}.p.s u{font-size:20px;-webkit-text-stroke-width:6px;top:calc(100% - 9px)}
 .t{position:absolute;transform:translate(-50%,-50%);background:#fffaf0;color:#2a1c52;border:4px solid;border-radius:14px;padding:3px 11px 4px;font:800 18px system-ui;white-space:nowrap;box-shadow:0 0 0 3px #120e2a}
-.sin{position:absolute;left:30px;right:30px;top:4065px}.sin h3{margin:0 0 14px;text-align:center;font:400 37px 'Lilita One'}.g{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 20px}.g>div{width:420px;box-sizing:border-box;position:relative;height:148px;border:4px solid;border-radius:24px;overflow:hidden;background:#241d58;box-shadow:0 5px 0 #0f0b2a}.g i{position:absolute;inset:0;background-size:cover;background-position:50% 65%;opacity:.4}.g h4{position:absolute;left:0;right:0;top:5px;margin:0;text-align:center;font:400 22px 'Lilita One',system-ui;color:#fff;-webkit-text-stroke:5px #1a1238;paint-order:stroke fill}
+.sin{position:absolute;left:30px;right:30px;top:4710px}.sin h3{margin:0 0 14px;text-align:center;font:400 37px 'Lilita One'}.g{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 20px}.g>div{width:420px;box-sizing:border-box;position:relative;height:148px;border:4px solid;border-radius:24px;overflow:hidden;background:#241d58;box-shadow:0 5px 0 #0f0b2a}.g i{position:absolute;inset:0;background-size:cover;background-position:50% 65%;opacity:.4}.g h4{position:absolute;left:0;right:0;top:5px;margin:0;text-align:center;font:400 22px 'Lilita One',system-ui;color:#fff;-webkit-text-stroke:5px #1a1238;paint-order:stroke fill}
 .g em{position:absolute;left:21%;right:21%;top:76px;height:8px;border-radius:9px;background:${C.amigos};box-shadow:0 0 0 3px #120e2a}.g .p{top:79px}</style>
 <h1 class="o">Quién es quién en GREVOS</h1><div class="ley">${[['pareja', 'Pareja'], ['familia', 'Familia'], ['amigos', 'Amigos'], ['jefe', 'Jefe'], ['hablado', 'Se conocen de algo'], ['enemigos', 'Enemigos']].map(([k, n]) => `<span><i style="background:${C[k]}"></i>${n}</span>`).join('')}</div>
 ${caja}<svg width="${W}" height="${H}" fill="none" stroke-linecap="round">${lin}</svg>${tx}${gente}
