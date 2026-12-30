@@ -62,7 +62,7 @@
 | 59 | Rix 34 % | Yuki 36 % ▼3 | Feirón 33 % ▼7 |
 
 ## Media de las 3 estrellas (30-12)
-Después se mejoró a Feirón (45,5 %), Peipo (43 %) y Rix (~43-44 %); la tabla es de antes.
+Después se mejoró a Rix (45 / 45 / 46 %), Feirón (50 / 42 / 43 %) y Peipo (43 / 44 / 44 %); la tabla es de antes.
 | N.º | Personaje | Media |
 |---|---|---|
 | 1 | Wyrex | 69,6 % |
