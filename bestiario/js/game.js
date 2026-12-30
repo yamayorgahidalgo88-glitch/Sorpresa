@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231v';
-import { DIA } from './diamante.js?v=20261231v';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231v';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231v';
-import * as NRM from './normas.js?v=20261231v';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231v';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231w';
+import { DIA } from './diamante.js?v=20261231w';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231w';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231w';
+import * as NRM from './normas.js?v=20261231w';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231w';
 
 /* =========================================================
    DATOS
@@ -30,10 +30,10 @@ const CHARS = {
     abilName: 'Ráfaga de puños', desc: 'Súper (se carga con 6 golpes): lanza puñetazos a bocajarro sobre las 3 casillas en horizontal que tiene delante. Daño medio-alto.',
     lv: ['Desbloquea el súper: ráfaga de puñetazos sobre las 3 casillas de delante.', 'Al empezar cada ronda gana un escudo del 10% de su vida.', 'Cada súper le da un escudo del 25% de su vida actual, y se carga con 4 golpes.'],
     all: ['pose', 'front', 'side', 'bq', 'back', 'top', 'bottom'] },
-  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 700, atk: 50, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 6, charge2: 6, charge3: 5, sheet: true,
+  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 700, atk: 50, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 6, charge2: 5, charge3: 5, sheet: true,
     atkName: 'Bumerán óseo', atkDesc: 'lanza un hueso en línea recta (nunca en diagonal) que atraviesa a los rivales, llega a 2 casillas y vuelve; al que está en la casilla del final lo golpea dos veces (ida y vuelta). Daño bajo. No vuelve a lanzar hasta que el hueso regresa.',
     abilName: 'Reno fantasma', desc: 'Súper (se carga con 6 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 250 de vida y hace 30 de daño cada 0,4 segundos.',
-    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos.', 'Wyrex y su reno aguantan y pegan más.', 'El súper se carga con 5 impactos e invoca 2 renos.'],
+    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos.', 'El súper se carga con 5 impactos.', 'Invoca 2 renos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   gloop: { name: 'Aly', cost: 4, role: 'Asesino', color: '#7fbf1f', hp: 800, atk: 75, range: 1, as: 1.0, ms: 0.65, abil: 'super', charge: 5, sheet: true,
     atkName: 'Puñetazo radiactivo', atkDesc: 'golpea con el puño al enemigo de la casilla de al lado (arriba, abajo, izquierda o derecha), alternando los dos puños. Daño medio-alto.',
@@ -4460,7 +4460,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231v').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231w').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4670,13 +4670,14 @@ function openNews(force) {
 const myTm = () => NET.on && !NET.host ? 'e' : 'p';   // en el amistoso, el invitado ve la simulación al revés
 
 /* ---------- ESTADÍSTICAS DE LA PARTIDA (solo cuentas de desarrollo): daño, curación recibida y bajas de cada personaje ---------- */
-function statOf(u) { G.st = G.st || {}; return G.st[u.id] || (G.st[u.id] = { type: u.type, team: u.team, lv: u.level, dmg: 0, heal: 0, kills: 0 }); }
+function statOf(u) { G.st = G.st || {}; return G.st[u.id] || (G.st[u.id] = { type: u.type, team: u.team, dmg: 0, heal: 0, kills: 0 }); }
 function showDevStats() {
   const box = $('#endStats'); if (!box) return; box.innerHTML = ''; box.classList.add('hide'); { const sb = $('#endStatBtn'); if (sb) sb.classList.add('hide'); }
   if (!G.st) return;
-  const me = myTm(), rows = Object.values(G.st).filter(x => CHARS[x.type]).sort((a, b) => (a.team !== b.team ? (a.team === me ? -1 : 1) : b.dmg - a.dmg));
+  const me = myTm(), T = {}; for (const x of Object.values(G.st)) if (CHARS[x.type]) { const o = T[x.team + x.type] = T[x.team + x.type] || { type: x.type, team: x.team, dmg: 0, heal: 0, kills: 0 }; o.dmg += x.dmg; o.heal += x.heal; o.kills += x.kills; }   // una sola fila por personaje: suma todas sus copias y estrellas
+  const rows = Object.values(T).sort((a, b) => (a.team !== b.team ? (a.team === me ? -1 : 1) : b.dmg - a.dmg));
   if (!rows.length) return;
-  box.innerHTML = '<table><tr><th></th><th>Daño</th><th>Curación</th><th>Bajas</th></tr>' + rows.map(x => `<tr class="${x.team === me ? 'p' : 'e'}"><td><img src="assets/ava/${x.type}.webp${vq(x.type)}" alt="">${CHARS[x.type].name} ${'★'.repeat(x.lv)}</td><td>${Math.round(x.dmg)}</td><td>${Math.round(x.heal)}</td><td>${x.kills}</td></tr>`).join('') + '</table><small>Solo lo ven las cuentas de desarrollo</small>';
+  box.innerHTML = '<table><tr><th></th><th>Daño</th><th>Curación</th><th>Bajas</th></tr>' + rows.map(x => `<tr class="${x.team === me ? 'p' : 'e'}"><td><img src="assets/ava/${x.type}.webp${vq(x.type)}" alt="">${CHARS[x.type].name}</td><td>${Math.round(x.dmg)}</td><td>${Math.round(x.heal)}</td><td>${x.kills}</td></tr>`).join('') + '</table><small>Solo lo ven las cuentas de desarrollo</small>';
   const sb = $('#endStatBtn'); if (sb) { sb.classList.remove('hide'); sb.onclick = () => { sfx.click(); box.classList.toggle('hide'); }; }   // la tabla solo se abre al pulsar «Stats»
 }
 

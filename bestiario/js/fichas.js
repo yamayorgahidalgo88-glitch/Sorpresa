@@ -37,7 +37,7 @@ export const FICHA = {
     st: ['Desbloquea el súper Ráfaga de puños.', 'Al empezar la ronda gana un escudo del 10 % de su vida.', 'Cada súper le da un escudo del 25 % de su vida y se carga con 4 golpes.'] },
   osko: { b: 'Lanza un bumerán de hueso en línea recta. Atraviesa a los rivales, llega a 2 casillas y vuelve, así que al de la última casilla le golpea dos veces.', br: '2 casillas', ba: cross(2),
     s: 'Reno fantasma: invoca a su lado un reno de 250 de vida que da cabezazos de 30 cada 0,4 s.', sd: () => '30 por cabezazo', sr: 'Casilla libre a su lado', sa: cross(1, 'h'), sc: [6, 6, 5],
-    st: ['Desbloquea el súper Reno fantasma (se carga con 6 ataques).', 'Wyrex y su reno aguantan y pegan más.', 'El súper se carga con 5 impactos e invoca 2 renos.'] },
+    st: ['Desbloquea el súper Reno fantasma (se carga con 6 ataques).', 'El súper se carga con 5 impactos.', 'Invoca 2 renos en vez de 1.'] },
   gloop: { b: 'Da puñetazos radiactivos al rival que tiene pegado, alternando los dos guanteletes.', br: 'Pegado', ba: cross(1),
     s: 'Abducción: se mete en un portal y sale por otro al lado del rival con menos vida, esté donde esté. Medio segundo después, una onda verde daña a los rivales de las 8 casillas de alrededor.', sd: A => r(A * 60 / 75), sr: 'Cualquier casilla', sa: zone(3),
     st: ['Desbloquea el súper Abducción.', 'Cada quinto puñetazo va cargado y hace 90.', 'El súper además quema al rival con menos vida durante 4 s (30 por segundo).'] },
