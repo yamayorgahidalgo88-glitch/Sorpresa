@@ -12,7 +12,7 @@
 - `proyectos/grevos_personajes.md` — la misma tabla en texto (leer esta para consultar personajes)
 - `decisiones.md` — qué se decidió y por qué (cerebro + juego)
 - `pendientes.md` — tareas abiertas
-- `proyectos/ranking_grupos.md` — ranking de grupos a ★1, ★2 y ★3 (29-12)
+- `proyectos/ranking_grupos.md` — ranking de grupos a ★1, ★2 y ★3 (30-12)
 - `../tools/torneo_real.js` — torneo REALISTA (cada uno en su fila natural, equipos equilibrados, ★1/2/3): usar este para los rankings
 - `../tools/torneo_auto.sh` — torneo automático de un personaje (ver TRASPASO)
 - `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
