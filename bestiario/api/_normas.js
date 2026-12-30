@@ -14,7 +14,7 @@ module.exports = K => {
 
   /* ---------- BORRAR LA CUENTA: no queda nada suyo ---------- */
   async function borraTodo(u) {
-    const k = keyOf(u.name), fuera = [pathOf(u.name), savePath(u.code), 'gu/' + (u.code || k) + '.json', 'fama/' + u.code + '.json', bajaDe(u), repDe(u), push.pathOf(u.name), 'push/' + encodeURIComponent(u.name.toLowerCase()) + '.json'];
+    const k = keyOf(u.name), fuera = [pathOf(u.name), savePath(u.code), 'ses/' + u.code + '.json', 'gu/' + (u.code || k) + '.json', 'fama/' + u.code + '.json', bajaDe(u), repDe(u), push.pathOf(u.name), 'push/' + encodeURIComponent(u.name.toLowerCase()) + '.json'];
     if (u.email) fuera.push(mailIdx(u.email), mailCodePath(u.email));
     if (u.club) { const cp = clubPath(u.club), c = await store.read(cp); fuera.push(onPath(u.club) + (u.code || k) + '.json', aquiPath(u.club) + (u.code || k) + '.json'); if (c) await store.write(cp, sinRastro(c, k)); await saleClan(u); }
     for (const x of await store.list('clubs/')) if (x.data && conRastro(x.data, k)) await store.write(x.path, sinRastro(x.data, k));   // mensajes en clanes donde estuvo antes

@@ -2,6 +2,10 @@
    Para una versión nueva: añadirla ARRIBA de V, y cambiar NEWS.v en game.js para que salga sola una vez. Nada de lo que aún es solo de desarrollo.
    V: [versión, nombre es, nombre en, [[icono, es, en, [caras]?], …]] */
 export const V = [
+  ['0.28', 'De plaza en plaza', 'From plaza to plaza', [
+    ['ver', '5 plazas nuevas para tu zona social: Superhéroes, Histórica, Olimpo, Salvaje Oeste y Musical. Salen en el laboratorio, con la llave de su colección.', '5 new plazas for your social area: Superheroes, Historic, Olympus, Wild West and Music. You get them in the lab, with their collection’s key.'],
+    ['reloj', 'Tu cuenta es la misma en todos tus móviles: calendario, skins, plaza y todo lo demás. Eso sí, solo se puede jugar en uno a la vez.', 'Your account is the same on all your phones: calendar, skins, plaza and everything else. You can only play on one at a time, though.'],
+    ['foto', 'Si ya tienes cuenta, entras directamente desde la primera pantalla.', 'If you already have an account, you can sign in right from the first screen.']]],
   ['0.27', 'Juguetes rotos', 'Broken Toys', [
     ['frase', 'Historia de Juguetes rotos: 10 niveles con Joki, Plumbo y Gabriel.', 'Broken Toys story: 10 levels with Joki, Plumbo and Gabriel.', ['joki', 'plumbo', 'gabriel']],
     ['dado', '7 minijuegos nuevos: escapa de la casa, asusta a los gatos, apunta como un francotirador…', '7 new minigames: escape the house, scare the cats, aim like a sniper…'],

@@ -28,7 +28,7 @@ async function load(name) { const u = await readUser(name); if (!u) throw new Er
 const relCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
 async function auth(name, token, libre) {   // libre: también vale para una cuenta suspendida (borrarla)
   let u = await readUser(name);
-  if (!u) { const a = await store.read(aliasOf(name)); if (a && a.name) u = await readUser(a.name); }   // le cambiaron el nombre desde moderación: su móvil aún manda el antiguo
+  if (!u) { const a = await store.read(aliasOf(name)); if (a && a.name) u = await readUser(a.name); }   // cambió de nombre (en otro móvil o desde moderación): este aún manda el antiguo
   if (!u) throw new Err(404, 'No hay ningún jugador con ese código o nombre');
   if (u.tokenHash !== hash(token) && !(u.tokenHashes || []).includes(hash(token))) throw new Err(403, 'Sesión no válida');   // tokenHashes: otros dispositivos que entraron con el correo
   if (!libre && u.ban && (!u.ban.h || u.ban.h > Date.now())) throw new Err(403, 'Cuenta suspendida ' + (u.ban.h ? 'hasta el ' + new Date(u.ban.h).toLocaleDateString('es-ES') : 'para siempre') + ' por no cumplir las normas. Puedes reclamar desde la página de contacto');
@@ -138,8 +138,9 @@ const OPS = {
     }
     return { ok: true, me: meOf(u) };
   },
-  async me({ name, token, hb }) {
+  async me({ name, token, hb, sid }) {
     const u = await auth(name, token);
+    if (sid && u.code) { const a = await store.read(sesPath(u.code)); if (a && a.s && a.s !== sid) return { ok: true, otro: true }; }   // la cuenta se ha abierto en otro sitio
     if (hb && u.club) try { await store.write(onPath(u.club) + (u.code || keyOf(u.name)) + '.json', { n: u.name, t: Date.now(), fav: /^[a-z0-9]{2,20}$/.test(String(hb.fav)) ? hb.fav : '', sk: /^[\w-]{1,24}$/.test(String(hb.sk || '')) ? hb.sk : '' }); } catch (e) { console.error('conectado', e); }   // «estoy conectado», para el salón del clan
     try {   // quita de sus listas a los jugadores que ya no existen (reinicio)
       let ch = false; const L = uniq([...(u.friends || []), ...(u.requests || []), ...(u.sent || [])]), M = await store.muchos(L.map(pathOf));   // todas las fichas en una sola lectura
@@ -193,7 +194,7 @@ const OPS = {
     const u = await auth(name, token), nn = String(newName || '').replace(/\s+/g, ' ').trim();
     if (!validName(nn)) throw new Err(400, 'El nombre debe tener entre 3 y 14 letras o números'); if (nombreMalo(nn)) throw new Err(400, NOMBRE_NO);
     if (nn === u.name) throw new Err(400, 'Ese ya es tu nombre');
-    return renombra(u, nn);
+    const old = u.name, r = await renombra(u, nn); if (!same(old, nn)) { for (const x of await store.list('alias/')) if (x.data && same(x.data.name, old)) await store.write(x.path, { name: nn }); await store.write(aliasOf(old), { name: nn }); await store.remove(aliasOf(nn)); } return r;   // sus otros móviles aún mandan el nombre antiguo
   },
   async ranking({ name, token }) {   // tú y tus amigos: torneo de hoy y jefe de la semana (cada uno guarda su marca en su perfil)
     const u = await auth(name, token), out = [];
@@ -257,12 +258,22 @@ const OPS = {
     const tok = require('crypto').randomBytes(24).toString('base64url');
     u.tokenHashes = [hash(tok), ...(u.tokenHashes || [])].slice(0, 6); await store.write(pathOf(u.name), u);
     const save = u.code ? await store.read(savePath(u.code)) : null;
-    return { ok: true, name: u.name, token: tok, me: meOf(u), save: save && save.prog || null };
+    return { ok: true, name: u.name, token: tok, me: meOf(u), save: save && save.prog || null, v: (u.code && await store.read(sesPath(u.code)) || {}).v || 0 };
   },
-  async cloudSave({ name, token, prog }) {
+  /* PARTIDA EN LA NUBE: la misma para todos los dispositivos de la cuenta, y solo juega uno a la vez (el último que entra).
+     ses/<código>.json = { s: sesión que juega ahora, v: versión de la partida guardada, t } */
+  async sesion({ name, token, sid, v, fuerza }) {   // al abrir el juego: esta sesión pasa a ser la que juega; si en la nube hay una partida más nueva, se devuelve
+    const u = await auth(name, token); if (!u.code || !sidOk(sid)) throw new Err(400, 'Sesión no válida');
+    const a = await store.read(sesPath(u.code)) || { v: 0 }; await store.write(sesPath(u.code), { ...a, s: sid, t: Date.now() });
+    const nube = !!(u.email || u.pass), g = nube && a.v > (+v || 0) && !fuerza ? await store.read(savePath(u.code)) : null;
+    return { ok: true, nube, v: a.v, save: g && g.prog || null };
+  },
+  async cloudSave({ name, token, prog, sid }) {
     const u = await auth(name, token); if (!(u.email || u.pass) || !u.code) return { ok: true, skipped: true };
     const txt = JSON.stringify(prog || {}); if (txt.length > 400000) throw new Err(400, 'Partida demasiado grande');
-    await store.write(savePath(u.code), { t: Date.now(), prog }); return { ok: true };
+    const a = await store.read(sesPath(u.code)) || { v: 0 }; if (a.s && a.s !== sid) return { ok: true, otro: true };   // está jugando otro dispositivo: esta partida ya no se guarda
+    if (prog && prog.account) delete prog.account.token;   // la llave de cada dispositivo no se guarda en la nube
+    await store.write(savePath(u.code), { t: Date.now(), prog }); await store.write(sesPath(u.code), { ...a, v: a.v + 1, t: Date.now() }); return { ok: true, v: a.v + 1 };
   },
   /* ---------- CONTRASEÑA: entrar desde otro móvil con nombre + contraseña (no hace falta correo) ---------- */
   async passSet({ name, token, pass }) {
@@ -275,7 +286,7 @@ const OPS = {
     if (!crypto.timingSafeEqual(crypto.scryptSync(String(pass || ''), u.pass.salt, 32), Buffer.from(u.pass.h, 'hex'))) { u.passFail = { n: (f && Date.now() - f.t < 15 * 60000 ? f.n : 0) + 1, t: Date.now() }; await store.write(pathOf(u.name), u); throw new Err(400, 'Nombre o contraseña incorrectos'); }
     const tok = crypto.randomBytes(24).toString('base64url'); u.passFail = null; u.tokenHashes = [hash(tok), ...(u.tokenHashes || [])].slice(0, 6); await store.write(pathOf(u.name), u);
     const save = u.code ? await store.read(savePath(u.code)) : null;
-    return { ok: true, name: u.name, token: tok, me: meOf(u), save: save && save.prog || null };
+    return { ok: true, name: u.name, token: tok, me: meOf(u), save: save && save.prog || null, v: (u.code && await store.read(sesPath(u.code)) || {}).v || 0 };
   },
   async bugReport({ name, token, data }) {   // «reportar un bug»: se guarda con la partida
     const u = await auth(name, token); const txt = JSON.stringify(data || {}); if (txt.length > 300000) throw new Err(400, 'Informe demasiado grande');
@@ -421,7 +432,7 @@ const OPS = {
     if (!REINICIO) return { ok: true, off: true };
     const t0 = Date.now(), us = await store.list('users/'), vivos = us.map(x => x.data).filter(alive), code = new Set(vivos.map(u => u.code)), key = new Set(vivos.map(u => keyOf(u.name))), fuera = us.filter(x => !alive(x.data)).map(x => x.path);
     const mira = async (pre, ok) => { for (const x of await store.list(pre)) if (!ok(x)) fuera.push(x.path); };
-    await mira('tags/', x => code.has(x.path.slice(5, -5)) || x.data && key.has(keyOf(x.data.name))); await mira('save/', x => code.has(x.path.slice(5, -5)));
+    await mira('tags/', x => code.has(x.path.slice(5, -5)) || x.data && key.has(keyOf(x.data.name))); await mira('save/', x => code.has(x.path.slice(5, -5))); await mira('ses/', x => code.has(x.path.slice(4, -5)));
     await mira('email/', x => x.data && (code.has(x.data.code) || vivos.some(u => isDev(u) && same(u.name, x.data.name)))); await mira('push/', x => vivos.some(u => push.pathOf(u.name) === x.path || x.path === 'push/' + encodeURIComponent(u.name.toLowerCase()) + '.json'));
     await mira('clubs/', x => x.data && (keyOf(x.data.name) === DEV_CLUB || x.data.created >= REINICIO)); await mira('clubboss/', () => false); for (const p of ['on/', 'bugs/', 'replays/', 'repidx/', 'denuncias/', 'fama/', 'contacto/', 'bajas/', 'alias/']) await mira(p, () => false); await mira('guerra/', x => x.data && x.data.t0 >= REINICIO); await mira('gu/', x => code.has(x.path.slice(3, -5)));
     const c = await store.read(clubPath(DEV_CLUB)); if (c && c.members.some(m => !key.has(keyOf(m)))) { c.members = c.members.filter(m => key.has(keyOf(m))); c.reqs = []; await store.write(clubPath(DEV_CLUB), c); }
@@ -480,7 +491,7 @@ async function clubView(c) {   // miembros con sus copas; la suma se guarda en e
 
 const weekId = () => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 const normMail = e => { e = String(e || '').trim().toLowerCase(); return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(e) ? e : ''; };
-const mailIdx = e => 'email/' + hash('idx:' + e) + '.json', mailCodePath = e => 'mailcode/' + hash('code:' + e) + '.json', savePath = c => 'save/' + c + '.json';
+const mailIdx = e => 'email/' + hash('idx:' + e) + '.json', mailCodePath = e => 'mailcode/' + hash('code:' + e) + '.json', savePath = c => 'save/' + c + '.json', sesPath = c => 'ses/' + c + '.json', sidOk = x => /^[\w-]{8,40}$/.test(String(x || ''));
 const mailReady = () => !!(process.env.RESEND_API_KEY || process.env.BREVO_API_KEY || (process.env.MAIL_TEST && !process.env.VERCEL));
 async function sendMail(to, subject, html) {   // Resend o Brevo, el que tenga clave en Vercel
   const from = process.env.MAIL_FROM || 'GREVOS <onboarding@resend.dev>';

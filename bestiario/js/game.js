@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101c';
-import { DIA } from './diamante.js?v=20270101c';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101c';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101c';
-import * as NRM from './normas.js?v=20270101c';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101c';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101d';
+import { DIA } from './diamante.js?v=20270101d';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101d';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101d';
+import * as NRM from './normas.js?v=20270101d';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101d';
 
 /* =========================================================
    DATOS
@@ -1107,9 +1107,9 @@ const LLAVES = {
   zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi', 'syle:zombi', 'gabriel:zombi', 'cryo:superviviente'] },   // temporada futura, solo desarrollo hasta que empiece. tools/blender/zombi_fx.py y tools/zombi_img.js
   galaxia: { name: 'Llave galáctica', col: 'Colección Galáctica', color: '#8a4cff', dev: true, frase: '¡Esto es de otra galaxia!', emo: ['planeta', 'Emoji Planeta'], marco: ['k-galaxia', 'Marco galáctico'], skins: ['sevora:galactica', 'carl:galactico'] },   // temporada futura, solo desarrollo; faltan 2 skins y el estadio. tools/blender/galaxia_fx.py y tools/galaxia_img.js
 };
-// PLAZAS por temática (una por colección; imágenes del usuario y js/plaza_temas.js). Con PLZ_ON en false solo las ven y las consiguen las cuentas de desarrollo.
+// PLAZAS por temática (una por colección; imágenes del usuario y js/plaza_temas.js). Para todos salen las de las colecciones que se ven y no son de temporada (plzPub); las demás, solo en cuentas de desarrollo o si ya la tienes.
 // Tocan en el laboratorio con un 1 % que NUNCA sube con el reparto (solo es 100 % si ya tienes todo lo demás) y son seguras en el nivel 30 del Pase Plus de su temporada
-const PLZ_ON = false, PLAZAS = { dulce: 'Plaza de chuches', cueva: 'Plaza prehistórica', zombi: 'Plaza zombi', galaxia: 'Plaza galáctica', navidad: 'Plaza navideña', heroes: 'Plaza heroica', historia: 'Plaza histórica', olimpo: 'Plaza del Olimpo', vaquero: 'Plaza del Salvaje Oeste', musica: 'Plaza musical' }, plzVis = () => PLZ_ON || isDevAcc() && !PROG.devNormal;
+const PLZ_ON = true, PLAZAS = { dulce: 'Plaza de chuches', cueva: 'Plaza prehistórica', zombi: 'Plaza zombi', galaxia: 'Plaza galáctica', navidad: 'Plaza navideña', heroes: 'Plaza heroica', historia: 'Plaza histórica', olimpo: 'Plaza del Olimpo', vaquero: 'Plaza del Salvaje Oeste', musica: 'Plaza musical' }, plzVis = () => PLZ_ON || isDevAcc() && !PROG.devNormal, plzPub = k => isDevAcc() && !PROG.devNormal || PLZ_ON && !LLAVES[k].hasta && keyPub(k);
 const plzOk = k => !k || !!PLAZAS[k] && plzVis() && (isDevAcc() || (PROG.plzs || []).includes(k)), miPlaza = () => PROG.plaza && plzOk(PROG.plaza) ? PROG.plaza : '', plzMini = k => `assets/social/${k ? `temas/mini_${k}` : 'mini_plaza'}.webp`, plzImg = () => miPlaza() ? `temas/plaza_${miPlaza()}` : 'plaza';
 const givePlz = k => { PROG.plzs = [...new Set([...(PROG.plzs || []), k])]; };
 for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : k === 'galaxia' ? null : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
@@ -1254,9 +1254,35 @@ function ocultos() {   // los que aún no han salido: dentro del juego solo para
 ocultos();
 function toFrags() { for (const t in COLLECTION) { const c = COLLECTION[t]; if (c && c.level >= MAX_LEVEL && c.cards > 0) { PROG.frag = (PROG.frag || 0) + c.cards; c.cards = 0; } } }   // cartas de personajes a nivel 10 → fragmentos
 let NET_DEN = '', BORRADA = false;   // la cuenta se acaba de borrar: no se vuelve a guardar nada
-function saveProg() { if (BORRADA) return; toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); if (PROG.mail) cloudQueue(); }
-let cloudT = null;   // guardado en la nube (si la cuenta tiene correo): como mucho una vez cada 20 s
-function cloudQueue() { if (cloudT || !PROG.account || isDevAcc()) return; cloudT = setTimeout(() => { cloudT = null; api('cloudSave', { prog: PROG }).catch(() => { }); }, 20000); }
+function saveProg() { if (BORRADA) return; toFrags(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch (e) { } renderWallet(); if (typeof syncProfile === 'function') syncProfile(); cloudQueue(); }
+/* PARTIDA EN LA NUBE (cuentas con contraseña o correo): la misma para todos los dispositivos, y solo se juega en uno a la vez (el último que entra).
+   Al abrir: api «sesion» (nubeEntra) → si en la nube hay una partida más nueva, se carga. Al cambiar algo: se sube a los 2,5 s (como mucho cada 12 s) y siempre al salir.
+   Si la cuenta se abre en otro sitio, el servidor contesta «otro» y este dispositivo se va a otro.html. bdb_nube = { código: { v: versión que tengo, d: hay algo sin subir } } */
+var SES = { id: Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join(''), ok: false, nube: false, t: null, u: 0, ult: '', va: null };
+function nubeM(c, x) { let o = {}; try { o = JSON.parse(localStorage.getItem('bdb_nube')) || {}; } catch (e) { } if (x) { o[c] = { ...o[c], ...x }; try { localStorage.setItem('bdb_nube', JSON.stringify(o)); } catch (e) { } } return o[c]; }
+function cloudQueue() {
+  const c = PROG.account && PROG.account.code; if (!c || typeof SES === 'undefined' || !SES || BORRADA) return; const m = nubeM(c); if (m && !m.d) nubeM(c, { d: 1 });
+  if (SES.t || !SES.ok || !SES.nube) return; SES.t = setTimeout(nubeSube, Math.max(2500, 12000 - (Date.now() - SES.u)));
+}
+async function nubeSube(ya) {
+  clearTimeout(SES.t); SES.t = null; if (!SES.ok || !SES.nube || BORRADA || !PROG.account) return; const c = PROG.account.code, prog = { ...PROG, account: { name: PROG.account.name, code: c } }, tx = JSON.stringify(prog);
+  if (tx === SES.ult) { nubeM(c, { d: 0 }); return; }
+  while (prog.hist && prog.hist.length && JSON.stringify(prog).length > 380000) prog.hist = prog.hist.slice(0, -1);   // las repeticiones más viejas no caben
+  SES.u = Date.now(); try { const j = await api('cloudSave', { prog, sid: SES.id }); if (j.otro) return fueraOtro(); SES.ult = tx; if (j.v) nubeM(c, { v: j.v, d: 0 }); } catch (e) { if (ya) throw e; }
+}
+function fueraOtro() { if (BORRADA) return; BORRADA = true; location.replace('otro.html?l=' + (window.LANG === 'en' ? 'en' : 'es')); }   // la cuenta se ha abierto en otro dispositivo
+const nubePeso = p => (p.games || 0) * 50 + Object.values(p.chars || {}).reduce((a, c) => a + 200 * (c.level || 1) + (c.cards || 0), 0) + (p.coins || 0) / 10;
+function nubeCarga(np, acc, v) {   // cambia la partida de este dispositivo por la de la nube (conserva la llave del dispositivo)
+  const o = { ...np, account: acc, name: acc.name }; delete o.devNormal; delete o.nr; if (PROG.devNormal && !devAccOf(acc)) { o.devNormal = PROG.devNormal; o.nr = PROG.nr; }
+  localStorage.setItem(SAVE_KEY, JSON.stringify(o)); nubeM(acc.code, { v, d: 0 }); BORRADA = true;
+}
+async function nubeEntra() {   // devuelve true si hay que volver a cargar la página con la partida de la nube
+  const A = PROG.account, c = A && A.code; if (!c || SES.ok || BORRADA) return false; const m = nubeM(c), j = await api('sesion', { sid: SES.id, v: m ? m.v || 0 : 0 }); if (!j.ok) return false;
+  const s = j.save, vale = s && s.chars && (s.epoch === RESET_ID || devAccOf(A));
+  if (vale && (m || nubePeso(s) >= nubePeso(PROG))) { while (G.screen === 'battle' || NET.on) await new Promise(r => setTimeout(r, 1500)); nubeCarga(s, A, j.v); return true; }
+  SES.ok = true; SES.nube = j.nube; if (!m) nubeM(c, { v: j.v, d: 1 }); else if (m.v !== j.v) nubeM(c, { v: j.v }); if (nubeM(c).d) cloudQueue(); return false;
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && SES.t) nubeSube(); });
 const randInt = (a, b) => a + Math.floor(RND() * (b - a + 1));
 // monedas de los marcadores (inicio y tienda): la moneda 3D girando; si no hay WebGL se queda la imagen
 function coinIcons() { const L = [...document.querySelectorAll('.wallet > img, .shopcoins > img')].map(im => { const box = document.createElement('span'); box.className = 'coin3d'; im.after(box); return { im, box }; }); if (!L.length) return; const ok = mountCoin(L[0].box, { size: 96, copias: L.slice(1).map(x => x.box) }); for (const x of L) (ok ? x.im : x.box).remove(); }
@@ -1842,7 +1868,7 @@ function openCustomize(tab = 'foto') {
       return `<p class="cuhint">${iTip('Online, abajo se ve tu estadio y arriba el de tu rival. Contra bots y jefes sale solo el tuyo. Los de los tríos se ganan al terminar su historia y los de las colecciones, en el laboratorio.')}</p><button class="mdopt cuest${cur ? '' : ' on'}" data-e=""><span class="mdic">${ic('dado')}</span><b class="o">Automático</b><small>Uno de los tuyos al azar</small></button><div class="cuests">${L.map(k => { const ok = estOk(k); return `<button class="cuest cuestc${ok ? '' : ' locked'}${k === cur ? ' on' : ''}" data-e="${k}"><img src="${estMini(k)}" alt="" loading="lazy"><b class="o">${estN(k)}</b><small>${k === cur ? 'En uso' : ok ? '' : estComo(k)}</small></button>`; }).join('')}</div>`;
     }
     if (tab === 'plaza') { const cur = miPlaza();
-      return `<p class="cuhint">${iTip('La plaza de tu zona social. Las de las colecciones salen en el laboratorio (1 %) y son seguras en el nivel 30 del Pase Plus de su temporada.')}</p><div class="cuests">${['', ...Object.keys(PLAZAS)].map(k => { const ok = plzOk(k); return `<button class="cuest cuestc cuplz${ok ? '' : ' locked'}${k === cur ? ' on' : ''}" data-z="${k}"><img src="${plzMini(k)}" alt="" loading="lazy"><b class="o">${k ? PLAZAS[k] : 'Plaza de siempre'}</b><small>${k === cur ? 'En uso' : ok ? '' : LLAVES[k].col}</small></button>`; }).join('')}</div>`;
+      return `<p class="cuhint">${iTip(TEMP_ON ? 'La plaza de tu zona social. Las de las colecciones salen en el laboratorio (1 %) y son seguras en el nivel 30 del Pase Plus de su temporada.' : 'La plaza de tu zona social. Las de las colecciones salen en el laboratorio, con un 1 % de probabilidad.')}</p><div class="cuests">${['', ...Object.keys(PLAZAS).filter(k => plzPub(k) || plzOk(k))].map(k => { const ok = plzOk(k); return `<button class="cuest cuestc cuplz${ok ? '' : ' locked'}${k === cur ? ' on' : ''}" data-z="${k}"><img src="${plzMini(k)}" alt="" loading="lazy"><b class="o">${k ? PLAZAS[k] : 'Plaza de siempre'}</b><small>${k === cur ? 'En uso' : ok ? '' : LLAVES[k].col}</small></button>`; }).join('')}</div>`;
     }
     if (tab === 'fav') return `${autoFav() ? '<div class="pf3d cu3d" id="cu3d"></div>' : ''}<button class="mdopt fpauto${PROG.favPick ? '' : ' on'}"><span class="mdic">${ic('dado')}</span><b class="o">Automático</b><small>El que más batallas has jugado</small></button>
       <div class="dcoll fpgrid">${TYPES.filter(owns).map(t => miniCard(t, PROG.favPick === t ? '<div class="inDeck o">★</div>' : '')).join('')}</div>`;
@@ -1873,6 +1899,7 @@ $('#pfCustom').onclick = () => { sfx.click(); openCustomize(); };
 const API = '/api/cuenta';
 let _hbT = 0;
 async function api(op, data = {}) {
+  if (op === 'me' && SES.ok) data = { ...data, sid: SES.id };
   if (op === 'me' && PROG.clubName && Date.now() - _hbT > 55000) { _hbT = Date.now(); const f = autoFav() || TYPES.find(owns) || ''; data = { ...data, hb: { fav: f, sk: f && activeSkin(f) ? PROG.skinOn[f] : '' } }; }   // «estoy conectado» (salón del clan)
   const acc = PROG.account || {};
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, name: acc.name, token: acc.token, ...data }) });
@@ -1982,6 +2009,7 @@ NRM.arranca({   // normas, denuncias, bloqueos, privacidad y borrar la cuenta (j
   prog: () => PROG, save: () => saveProg(), api: (o, d) => api(o, d), sfx, warn: t => lobbyWarn(t), fr: () => FR, setFr: m => { FR = { ...FR, ...m }; if (G.screen === 'friends') renderFriends(); }, keyInfo: k => keyInfo(k),
   cofres: () => ({ tiers: PACK_TIERS.map(t => ({ ...t, nuevo: t.nuevo == null ? null : t.nuevo - KEY_FROM_NEW })), llave: KEY_PACK, extra: NEW_EXTRA_CARDS, keys: keysLive() }),
   refresca: () => { if (G.screen === 'friends') { renderFriends(); if (openClub.redraw && !$('#clPanel').classList.contains('hide')) openClub.redraw(); } },
+  entrar: () => openPass_('login'),
   olvida: () => { BORRADA = true; try { const d = PROG.devNormal && localStorage.getItem(DEV_SAVE_KEY); localStorage.removeItem(NORMAL_SAVE_KEY); if (d) localStorage.setItem(SAVE_KEY, d); else { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(DEV_SAVE_KEY); } } catch (e) { } },
 });
 function nameGate() {
@@ -2035,6 +2063,7 @@ let _seenReq = null, _frErr = '';
 async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en Amigos + mensaje)
   if (!PROG.account || document.hidden) return;
   try {
+    if (!SES.ok && $('#loading').classList.contains('hide')) try { if (await nubeEntra()) return location.reload(); } catch (e) { }
     let r; try { r = await api('me'); } catch (e) {
       // la cuenta no está en el servidor (cuenta muy antigua): se vuelve a registrar con el mismo nombre y el mismo token del dispositivo
       if (!/ningún jugador/i.test(e.message)) throw e;
@@ -2042,6 +2071,7 @@ async function pollFriends() {   // aviso de solicitudes nuevas (punto rojo en A
       const j = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'register', name: PROG.account.name, token: PROG.account.token, profile: myProfile(), ...NRM.alta() }) }).then(x => x.json());
       if (!j.ok) throw new Error(j.msg || 'No se pudo recuperar la cuenta'); r = { me: j.me };
     }
+    if (r.otro) return fueraOtro();
     FR = { ...r.me, requests: r.me && r.me.requests || [] }; _frErr = ''; if (r.me && r.me.renames != null && PROG.renames !== r.me.renames) { PROG.renames = r.me.renames; saveProg(); }
     if (r.me && r.me.name && PROG.account && PROG.account.name !== r.me.name) { PROG.account.name = PROG.name = r.me.name; saveProg(); }   // moderación le ha cambiado el nombre
     NRM.sincroniza(FR);
@@ -2323,7 +2353,7 @@ function renderShopPage() {
 /* ---------- LABORATORIO: metes una llave en la máquina y te da una recompensa al azar de su colección ---------- */
 const keyN = k => (PROG.keys || {})[k] || 0;
 // colección completa (sus 4 skins, su emoji y su marco): deja de dar llaves; las que sobren se cambian 2 por 1 (así no se sacan monedas sin parar)
-const plzLab = k => !!PLAZAS[k] && plzVis();   // su colección tiene plaza y se puede conseguir
+const plzLab = k => !!PLAZAS[k] && plzPub(k);   // su colección tiene plaza y se puede conseguir
 const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && !labStage(id); }) && (!L.emo || labHas('emo:' + L.emo[0])) && (!L.frase || labHas('frase:' + k)) && (!L.marco || labHas('marco:' + L.marco[0])) && (!L.est || labHas('est:' + L.est)) && (!plzLab(k) || labHas('plz:' + k)); };
 const keyNada = k => labOdds(k, false).nada;   // ahora mismo no puede dar nada: lo tienes todo, o solo faltan skins de personajes que no tienes
 const keysDrop = () => keysLive().filter(k => !keyNada(k));
@@ -2610,6 +2640,10 @@ async function setPush(on) {
   saveSet(); renderSettings();
 }
 /* ---------- CORREO: vincular la cuenta y entrar con el correo en otro dispositivo ---------- */
+function entraCuenta(j, x) {   // entrar en una cuenta que ya existe: su partida, y si ya aceptó las condiciones no se le vuelven a pedir
+  const np = { ...(j.save && j.save.chars ? j.save : freshProg()), ...x }; if (!np.normas && j.me.normas) np.normas = { v: j.me.normas, t: Date.now(), cat14: j.me.cat14 || '' }; if (!np.normas) delete np.normas;
+  nubeCarga(np, { name: j.name, token: j.token, code: j.me.code }, j.v || 0);
+}
 function openPass_(mode) {
   sfx.click(); if (mode === 'set' && !PROG.account) return lobbyWarn('Primero elige tu nombre');
   const el = document.createElement('div'); el.className = 'overlay misbox passbox';
@@ -2619,10 +2653,9 @@ function openPass_(mode) {
     const pass = el.querySelector('#pwPass').value, m = el.querySelector('#pwMsg'); if (pass.length < 6) { m.textContent = 'Mínimo 6 caracteres'; return sfx.no(); }
     m.textContent = 'Un momento…';
     try {
-      if (mode === 'set') { await api('passSet', { pass }); PROG.hasPass = true; saveProg(); await api('cloudSave', { prog: PROG }); el.remove(); sfx.merge(); renderMailBox(); return lobbyWarn('¡Contraseña guardada!<small>Tu partida ya se guarda en la nube</small>'); }
+      if (mode === 'set') { await api('passSet', { pass }); PROG.hasPass = true; SES.nube = true; saveProg(); SES.ult = ''; await nubeSube(true); el.remove(); sfx.merge(); renderMailBox(); return lobbyWarn('¡Contraseña guardada!<small>Tu partida ya se guarda en la nube</small>'); }
       const j = await api('passLogin', { name: el.querySelector('#pwName').value.trim(), pass, token: undefined });
-      const np = j.save || {}; np.account = { name: j.name, token: j.token, code: j.me.code }; np.name = j.name; np.hasPass = true; np.normas = np.normas || PROG.normas; if (!j.save) np.tut = null;
-      localStorage.setItem(SAVE_KEY, JSON.stringify(np)); m.textContent = '¡Listo! Cargando tu partida…'; setTimeout(() => location.reload(), 600);
+      entraCuenta(j, { hasPass: true });  m.textContent = '¡Listo! Cargando tu partida…'; setTimeout(() => location.reload(), 600);
     } catch (e) { m.textContent = e.message; sfx.no(); }
   };
 }
@@ -2652,10 +2685,9 @@ function openMail(mode) {
     el.querySelector('#mlOk').onclick = async () => {
       const code = el.querySelector('#mlCode').value.trim(), m = el.querySelector('#mlMsg'); m.textContent = 'Comprobando…';
       try {
-        if (mode === 'link') { await api('mailVerify', { email, code }); PROG.mail = email; saveProg(); api('cloudSave', { prog: PROG }).catch(() => { }); el.remove(); sfx.merge(); renderMailBox(); lobbyWarn('¡Correo vinculado!<small>Tu partida ya se guarda en la nube</small>'); return; }
+        if (mode === 'link') { await api('mailVerify', { email, code }); PROG.mail = email; SES.nube = true; saveProg(); SES.ult = ''; nubeSube(); el.remove(); sfx.merge(); renderMailBox(); lobbyWarn('¡Correo vinculado!<small>Tu partida ya se guarda en la nube</small>'); return; }
         const j = await api('mailVerify', { email, code, name: undefined, token: undefined });
-        const np = j.save || {}; np.account = { name: j.name, token: j.token, code: j.me.code }; np.name = j.name; np.mail = email; np.normas = np.normas || PROG.normas; if (!j.save) np.tut = null;
-        localStorage.setItem(SAVE_KEY, JSON.stringify(np)); m.textContent = '¡Listo! Cargando tu partida…'; setTimeout(() => location.reload(), 600);
+        entraCuenta(j, { mail: email });  m.textContent = '¡Listo! Cargando tu partida…'; setTimeout(() => location.reload(), 600);
       } catch (e) { m.textContent = e.message; sfx.no(); }
     };
   };
@@ -4503,7 +4535,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101c').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101d').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4697,11 +4729,11 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n18' };   // al cambiar v, la ventana sale sola una vez. Los textos (historial por versiones y Meta) están en js/novedades.js
+const NEWS = { v: 'n19' };   // al cambiar v, la ventana sale sola una vez. Los textos (historial por versiones y Meta) están en js/novedades.js
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101c'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101d'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
@@ -10140,7 +10172,7 @@ for (const k of [2, 3, 4]) { load(`assets/tablero${k}.webp`).then(i => { IMG['bo
 (async () => { for (const k of [PROG.est, ...estMios()]) if (ESTADIOS[k] && estOk(k)) await cargaEstadio(k); })();   // solo los tuyos, de uno en uno; los demás se piden cuando salen
 load(BOARD.src).then(i => {
   IMG.board = i; initBattle3D(); initStage();
-  const listo = () => { requestAnimationFrame(loop); const L = window.__load || {}; L.finish = () => { const el = $('#loading'); el.classList.add('fade'); setTimeout(() => el.classList.add('hide'), 500); nameGate(); }; L.done = true;
+  const listo = () => { requestAnimationFrame(loop); const L = window.__load || {}; L.finish = async () => { const va = nubeEntra().then(si => { if (si) location.reload(); return si; }).catch(() => false); if (await Promise.race([va, new Promise(r => setTimeout(r, 4000))])) return; const el = $('#loading'); el.classList.add('fade'); setTimeout(() => el.classList.add('hide'), 500); nameGate(); }; L.done = true;
   if (!window.__load) L.finish();
   };
   if (leeVuelta()) volverAPartida().catch(() => false).then(si => { if (!si) show('home'); listo(); }); else { show('home'); listo(); }

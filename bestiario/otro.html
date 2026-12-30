@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#241a4d"><meta name="robots" content="noindex">
+<title>GREVOS</title><link rel="icon" href="assets/favicon-32.png">
+<style>
+@font-face{font-family:"Lilita One";src:url(assets/fuente/lilita.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 35%,#4b3aa0,#1b1440);color:#fff;font-family:"Lilita One",system-ui,sans-serif}
+main{min-height:100%;box-sizing:border-box;padding:24px;display:flex;align-items:center;justify-content:center}
+div{width:min(100%,380px);box-sizing:border-box;padding:26px 20px;text-align:center;background:#3a2a78;border:4px solid #16142e;border-radius:24px;box-shadow:0 6px 0 #16142e}
+h1{margin:0 0 10px;font-weight:400;font-size:26px;line-height:1.15;-webkit-text-stroke:5px #16142e;paint-order:stroke fill}
+p{margin:0 0 20px;font:600 16px/1.45 system-ui,sans-serif;color:#dcd3ff}
+a{display:block;padding:14px;border:4px solid #16142e;border-radius:16px;background:#35b84a;color:#fff;font-size:22px;text-decoration:none;-webkit-text-stroke:4px #16142e;paint-order:stroke fill;box-shadow:inset 0 -5px 0 #0003}
+</style>
+</head>
+<body><main><div><h1 id="h">Tu cuenta está abierta en otro sitio</h1><p id="p">Solo se puede jugar en un dispositivo a la vez. Tu partida está guardada: puedes seguir aquí cuando quieras.</p><a id="a" href="./">Jugar aquí</a></div></main>
+<script>if(/l=en/.test(location.search)){document.documentElement.lang='en';h.textContent='Your account is open somewhere else';p.textContent='You can only play on one device at a time. Your progress is saved: you can continue here whenever you want.';a.textContent='Play here'}a.onclick=function(e){e.preventDefault();location.replace('./')}</script>
+</body>
+</html>

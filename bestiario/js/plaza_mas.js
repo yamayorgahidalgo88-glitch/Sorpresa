@@ -26,6 +26,7 @@ export function mas(X) {
 
   /* ===== 1 · noche y lluvia ===== */
   const velo = document.createElement('div'); velo.className = 'plzvelo'; X.caja.insertBefore(velo, X.lienzo); const nv = [1, 2].map(i => { const e = document.createElement('div'); e.className = 'plznieve'; X.caja.insertBefore(e, velo); return e; });
+  const CI = D.tema && ['olimpo', 'heroes', 'historia', 'vaquero'].includes(D.tema) ? document.createElement('div') : null; if (CI) { CI.className = 'plznieve plzcielo'; X.caja.insertBefore(CI, velo); }   // plazas con cielo: de noche se pone negro (tools/plazas/cielo.py)
   let NO = O.n ?? noche(), LL = llueve() ? 1 : 0, revisa = 0, NOf = null, LLf = null;
   const NG = bajo ? 45 : 110, gp = new Float32Array(NG * 6), gd = [], gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(gp, 3).setUsage(THREE.DynamicDrawUsage)); const gm = new THREE.LineBasicMaterial({ color: 0xd6ecff, transparent: true, opacity: .55, depthTest: false, depthWrite: false }), lluvia = new THREE.LineSegments(gg, gm); lluvia.frustumCulled = false; lluvia.renderOrder = 50; lluvia.visible = false; sc.add(lluvia); mats.push(gg, gm); for (let i = 0; i < NG; i++) gd.push({ x: R(0, 1), y: R(0, 1), v: R(1150, 1500), l: R(26, 44) });
   const NC = bajo ? 8 : 18, am = new THREE.MeshBasicMaterial({ color: 0xe4f4ff, transparent: true, opacity: .55, depthWrite: false }), aros = copias(new THREE.RingGeometry(.78, 1, 14), am, NC, -2), ad = [...Array(NC)].map(() => ({ t: 9, d: 0 }));
@@ -39,7 +40,7 @@ export function mas(X) {
   const cielo = dt => {
     if ((revisa -= dt) <= 0) { revisa = 5; O.no = NOf ?? noche(); O.ll = LLf ?? (llueve() ? 1 : 0); O.nv = NVf ?? (nieva() ? 1 : 0); O.cu = CUf ?? cubre(); if (O.pri == null) { NO = O.no; LL = O.ll; O.pri = 1; } }
     NO += (O.no - NO) * Math.min(1, dt * .8); LL += (O.ll - LL) * Math.min(1, dt * .8); if (NO < .004) NO = 0; if (LL < .004) LL = 0;
-    const a = Math.min(.66, NO * .56 + LL * .16), k = Math.round(a * 200) / 200; if (k !== O.k) { O.k = k; velo.style.opacity = k; velo.style.display = k ? 'block' : 'none'; } U.value = k; X.focos.forEach((l, i) => { l.intensity = luces0[i] * (1 - NO * .42 - LL * .12); }); E.noche = NO; E.nom.classList.toggle('noche', NO > .35);
+    const a = Math.min(.66, NO * .56 + LL * .16), k = Math.round(a * 200) / 200; if (k !== O.k) { O.k = k; velo.style.opacity = k; velo.style.display = k ? 'block' : 'none'; } if (CI) { const c = Math.round(NO * 100) / 100; if (c !== CI.o) { CI.o = c; if (c && !CI.style.backgroundImage) CI.style.backgroundImage = `url(assets/social/temas/cielo_${D.tema}.webp)`; CI.style.opacity = c; CI.style.display = c ? 'block' : 'none'; } } U.value = k; X.focos.forEach((l, i) => { l.intensity = luces0[i] * (1 - NO * .42 - LL * .12); }); E.noche = NO; E.nom.classList.toggle('noche', NO > .35);
     nevar(dt); lluvia.visible = LL > .02; aros.visible = lluvia.visible; if (!lluvia.visible) return;
     gm.opacity = .5 * LL; const w = cam.right - cam.left, h = cam.top - cam.bottom; gd.forEach((g, i) => { g.y += g.v * dt / h; if (g.y > 1) { g.y -= 1.05; g.x = R(0, 1.1); } const x = cam.left + (g.x - g.y * .1) * w, y = cam.top - g.y * h; gp[i * 6] = x; gp[i * 6 + 1] = y; gp[i * 6 + 3] = x + g.l * .12; gp[i * 6 + 4] = y + g.l; }); gg.attributes.position.needsUpdate = true;
     ad.forEach((q, i) => { q.t += dt; if (q.t > q.d) { q.t = 0; q.d = R(.35, .7); const [ex, ey] = X.ejes(); q.x = ex; q.y = ey; } const f = q.t / q.d, s = (4 + 13 * f) * LL * (f < .9 ? 1 : (1 - f) * 10); pon(aros, i, q.x, -q.y, -2800, s, 0, 0, 0, s * .55); }); aros.instanceMatrix.needsUpdate = true;
@@ -166,6 +167,6 @@ export function mas(X) {
     // de vez en cuando uno suelta algo sobre el tiempo, la noche o tu última victoria (cuenta como conversación)
     comenta(dt, L) { if ((tiempo -= dt) > 0) return; tiempo = R(22, 40); const l = L(); if (!l.length) return; const P = pick(l), k = LL > .6 ? 'lluvia' : NV > .6 ? 'nieve' : CU > .6 ? 'nevado' : NO > .8 && Math.random() < .6 ? 'noche' : '', de = window.__sueltas.deClima[k === 'nevado' ? 'nieve' : k]; if (!k) return void comenta(P); mira(P, 0, 1); X.dice(P, de && de[P.t] && Math.random() < .5 ? de[P.t][window.LANG === 'en' ? 1 : 0] : frase(k)); },
     migas(P, x, y) { echa(x, y, P.x, P.y - P.h * .55); }, toca: (x, y) => { if (VD.toca(x, y, O.act)) return true; if (BAN && BAN.fase === 'suelo' && Math.hypot((x - BAN.x) / 80, (y - BAN.y) / 50) < 1) { espanta(); return true; } if (enAgua(x, y) && !MIG && !E.hielo) { echa(x, y, x + R(-30, 30), y + 70); return true; } return false; },
-    fin() { velo.remove(); nv.forEach(e => e.remove()); }
+    fin() { velo.remove(); if (CI) CI.remove(); nv.forEach(e => e.remove()); }
   };
 }
