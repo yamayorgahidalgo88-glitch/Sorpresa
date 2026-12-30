@@ -33,7 +33,7 @@
           ['feiron', '¿Y por eso me robáis los tomates?', 'And that\'s why you\'re stealing my tomatoes?'], ['pinchon', 'Y las zanahorias. Las zanahorias las llevo yo.', 'And the carrots. I\'m carrying the carrots.'],
           ['pinche', '¡Sin tomates no hay restaurante! ¡BANDEJAS EN ALTO!', 'No tomatoes, no restaurant! TRAYS UP!'],
           ['feiron', 'Vosotros tenéis un tenedor. Yo tengo ocho patas. Vamos a hacer cuentas.', 'You have a fork. I have eight legs. Let\'s do the maths.']],
-        fight: { deck: ['feiron'], nameT: ['Los de El Tenedor Triste', 'The Sad Fork crew'], puz: [
+        fight: { deck: ['feiron'], myLv: 6, nameT: ['Los de El Tenedor Triste', 'The Sad Fork crew'], puz: [
           { n: 2, es: 1, seed: 1605, foes: [['tomate', 0, 7], ['tomate', 1, 6], ['zanahoria', 2, 7], ['zanahoria', 1, 4], ['zanahoria', 4, 6], ['tomate', 2, 4]] },
           { n: 2, es: 1, seed: 268, foes: [['tomate', 2, 6], ['tomate', 3, 5], ['zanahoria', 2, 4], ['zanahoria', 4, 5], ['zanahoria', 4, 6], ['tomate', 0, 5]] },
           { n: 3, es: 1, seed: 6538, foes: [['tomate', 4, 6], ['tomate', 2, 5], ['zanahoria', 1, 7], ['zanahoria', 4, 5], ['tomate', 1, 4], ['tomate', 2, 6], ['tomate', 2, 4], ['zanahoria', 1, 6], ['tomate', 0, 7], ['zanahoria', 4, 4]] }] },

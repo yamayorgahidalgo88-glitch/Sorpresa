@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231w';
-import { DIA } from './diamante.js?v=20261231w';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231w';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231w';
-import * as NRM from './normas.js?v=20261231w';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231w';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231x';
+import { DIA } from './diamante.js?v=20261231x';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231x';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231x';
+import * as NRM from './normas.js?v=20261231x';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231x';
 
 /* =========================================================
    DATOS
@@ -75,7 +75,7 @@ const CHARS = {
     abilName: 'Gran terremoto', desc: 'Súper (se carga con 5 básicos): un golpe al suelo con salto que hace daño medio-alto a todos los rivales de alrededor y los deja aturdidos 1,5 segundos (sin moverse ni atacar).',
     lv: ['Desbloquea el súper: Gran terremoto, con aturdimiento de 1,5 segundos.', 'Furia de amatista: si su vida baja del 40%, golpea cada 0,7 segundos y sus ojos se vuelven morados.', 'El súper hace daño alto.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  peipo: { name: 'Peipo', cost: 3, role: 'Luchador', color: '#e8452e', hp: 650, atk: 30, range: 1, as: 0.5, ms: 0.7, abil: 'super', charge: 10,
+  peipo: { name: 'Peipo', cost: 3, role: 'Luchador', color: '#e8452e', hp: 700, atk: 31, range: 1, as: 0.5, ms: 0.7, abil: 'super', charge: 10,
     atkName: 'Cuchilladas cruzadas', atkDesc: 'golpea muy rápido con su cuchillo de carnicero en golpes cruzados al enemigo de al lado. Daño bajo-medio.',
     abilName: 'Postre estrella', desc: 'Súper (se carga con 10 básicos): lanza el postre explosivo de su otra mano. Explota en cruz (la casilla donde cae y las 4 de alrededor) con daño medio y deja un charco pringoso 1,5 segundos: los enemigos atrapados no pueden moverse ni atacar.',
     lv: ['Desbloquea el súper: Postre estrella, explosión en cruz y charco pringoso.', 'El básico se recarga en 0,4 segundos.', 'El charco pringoso hace daño bajo cada 0,75 segundos a quien esté dentro.'],
@@ -90,8 +90,8 @@ const CHARS = {
     abilName: 'Mordida radiante', desc: 'Súper (se carga con 8 básicos): sus raíces brillan en verde hasta su siguiente mordisco. Al rival que muerda le copia el súper, un 15% más fuerte, y lo lanza al instante.',
     lv: ['Desbloquea el súper: copia el súper del rival que muerda, un 15% más fuerte.', 'El básico y el súper llegan a 4 casillas.', 'El súper copiado es un 25% más fuerte.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  rix: { name: 'Rix', cost: 4, role: 'Jinete', color: '#8a6db0', hp: 750, atk: 50, range: 1, as: 0.8, ms: 0.6, abil: 'super', charge: 8,
-    atkName: 'Hueso y placaje', atkDesc: 'lanza su hueso al rival más cercano (25). El hueso se queda clavado y a los 0,5 s Rexy corre hacia él y hace un placaje (70) que aparta al rival una casilla. Si tiene a alguien al lado, Rexy le muerde (50) cada 0,8 s.',
+  rix: { name: 'Rix', cost: 4, role: 'Jinete', color: '#8a6db0', hp: 830, atk: 53, range: 1, as: 0.8, ms: 0.6, abil: 'super', charge: 8,
+    atkName: 'Hueso y placaje', atkDesc: 'lanza su hueso al rival más cercano (27). El hueso se queda clavado y a los 0,5 s Rexy corre hacia él y hace un placaje (74) que aparta al rival una casilla. Si tiene a alguien al lado, Rexy le muerde (53) cada 0,8 s.',
     abilName: 'Rugido de Rexy', desc: 'Súper (se carga con 8 básicos: hueso, placaje o mordisco): Rexy ruge y, durante 3 s, los rivales a 1 casilla de Rix tardan 1 s más en recargar sus básicos.',
     lv: ['Desbloquea el súper: Rugido de Rexy (+1 s de recarga a los rivales cercanos durante 3 s).', 'El placaje aturde 2 segundos.', 'El rugido llega a 2 casillas.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -152,8 +152,8 @@ const CHARS = {
     abilName: 'Jardín de loto', desc: 'Súper (se carga con 7 básicos): aparecen 2 flores de loto gigantes, cada una ocupando un cuadrado de 2×2 casillas: la primera, donde haya más rivales juntos; las demás, al azar. A los 0,2 s explotan: 100 de daño a los rivales que haya dentro y 80 de curación a tus personajes.',
     lv: ['Desbloquea el súper: Jardín de loto (2 flores gigantes).', 'El súper hace salir 3 flores en vez de 2.', 'Cuando un pétalo choca con alguien, de esa casilla salen otros 4 pétalos en vertical y horizontal (1 casilla), que también hacen daño y curan.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 680, atk: 80, range: 3, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
-    atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 80 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
+  feiron: { name: 'Feirón', cost: 4, role: 'Pulpo a la gallega', color: '#d8263a', hp: 745, atk: 86, range: 3, as: 1.2, ms: 0.7, abil: 'super', charge: 6,
+    atkName: 'Chorro de tinta', atkDesc: 'escupe un chorro de tinta a un rival hasta a 3 casillas: 86 de daño y lo frena un 30 % al moverse durante 2 s. Recarga 1,2 s.',
     abilName: 'A la olla', desc: 'Súper (se carga con 6 básicos): se esconde en su olla y la cierra durante 2 s (no se mueve ni ataca y recibe un 50 % menos de daño). Si sigue vivo, se cura 100, sale de golpe y salpica agua hirviendo hasta a 2 casillas a su alrededor: los rivales se queman 3 s (30 de daño por segundo).',
     lv: ['Desbloquea el súper: A la olla.', 'El súper le cura 150.', 'Al empezar la ronda y luego cada 7 s aparece un ingrediente en una casilla al azar de tu lado del campo (sal, patata o pimentón). Solo tus personajes lo recogen al pasar por encima (van a por él si no tienen un rival más cerca). Sal: +10 % de daño de sus básicos durante 3 s. Patata: su siguiente básico paraliza 2 s. Pimentón: su siguiente básico hace estornudar al rival, cuya siguiente recarga tarda 0,5 s más.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -4461,7 +4461,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231w').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231x').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {

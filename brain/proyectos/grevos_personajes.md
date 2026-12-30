@@ -104,8 +104,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Básico: 55 en las diagonales. Súper: aturde 1,5 s y hace 100 a nivel 3. Habilidad a nivel 2: furia de amatista.
 - Por qué la valoración: La que más vida tiene (900) pero hace poco daño; compensa con el terremoto en área y el aturdimiento.
 
-## Peipo — coste 3, vida 650, valoración: Normal
-- Básico: daño 30, alcance 1 casilla (cuerpo a cuerpo), recarga 0.5 s
+## Peipo — coste 3, vida 700, valoración: Normal
+- Básico: daño 31, alcance 1 casilla (cuerpo a cuerpo), recarga 0.5 s
 - Súper: daño 70, alcance Sobre el objetivo; explosión en cruz (su casilla + las 4 de alrededor), recarga 10 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: Postre estrella, explosión en cruz y charco pringoso. | N2 El básico se recarga en 0,4 segundos. | N3 El charco pringoso hace daño bajo cada 0,75 segundos a quien esté dentro.
@@ -135,8 +135,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Levita (sentado). En el súper abre los ojos (otro modelo) con aura amarilla; el puño sale a los 0,3 s y solo golpea a quien siga en el área.
 - Por qué la valoración: Mucha vida (750), unos 80 de daño por segundo a 2 casillas y súper de 150 en área a cualquier distancia, pero lo carga en 8 básicos.
 
-## Rix — coste 4, vida 750, valoración: Normal
-- Básico: hueso 25 al rival más cercano (cualquier distancia) + placaje 70 a los 0,5 s (le aparta 1 casilla); con rival al lado, mordisco 50 cada 0,8 s
+## Rix — coste 4, vida 830, valoración: Normal
+- Básico (ataque 53): hueso 27 al rival más cercano (cualquier distancia) + placaje 74 a los 0,5 s (le aparta 1 casilla); con rival al lado, mordisco 53 cada 0,8 s
 - Súper: Rugido de Rexy, +1 s de recarga a los rivales a 1 casilla durante 3 s, recarga 8 golpes (hueso, placaje o mordisco)
 - Habilidad: No
 - Niveles: N1 Desbloquea el súper. | N2 El placaje aturde 2 s. | N3 El rugido llega a 2 casillas.
@@ -233,8 +233,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Niveles: N1 desbloquea el súper; N2 3 flores; N3 explosiones de 2×3 (2 de ancho, 3 de largo).
 - Notas: clave 'nelu'. Dragón chino rosa. Trío Clan del Loto (Kairo, Bushi, Nelu: completo; maestría de trío provisional «Flor de un día»). Maestría provisional «Florecer». Modelo nelu_anim.glb (tools/blender/nelu_rig.py + nelu_anim.py; raw _ver/loto3_raw.glb, Drive 1eWU-m4QYhHo7v0UC74KD6yLqttT6wcks); flor nelu_loto.glb.
 
-## Feirón — coste 4, vida 680, valoración: Media-alta
-- Básico: chorro de tinta a un rival hasta a 3 casillas (80, recarga 1,2 s): lo frena un 30 % al moverse durante 2 s (campo inkT; no frena el ataque).
+## Feirón — coste 4, vida 745, valoración: Media-alta
+- Básico: chorro de tinta a un rival hasta a 3 casillas (86, recarga 1,2 s; a ★3, +12 % de vida y daño desde el 30-12): lo frena un 30 % al moverse durante 2 s (campo inkT; no frena el ataque).
 - Súper (6 básicos) «A la olla»: se esconde 2 s en la olla cerrada (no se mueve ni ataca; recibe un 50 % menos de daño; puede morir). Si sigue vivo, se cura 100 (★2: 150), sale con el clip emerge y salpica agua hirviendo hasta a 2 casillas (5×5): quemadura 30/s durante 3 s.
 - ★3: al empezar la ronda y luego cada 7 s un ingrediente (sal, patata o pimentón) en una casilla libre al azar de tu lado del campo, uno a la vez. Solo sus aliados lo recogen al pisarlo; van a por él si está más cerca que su rival más cercano. Sal: +10 % de daño de los básicos 3 s. Patata: el siguiente básico paraliza 2 s. Pimentón: el siguiente básico hace estornudar al rival (su siguiente recarga +0,5 s).
 - Notas: clave 'feiron'. Pulpo a la gallega monstruoso sobre un hornillo con ruedas (las ruedas giran al andar). Trío La Brigada del Fogón (Peipo, Feirón; maestría de trío «Menú del día: tú»). Maestría «Ocho brazos, cero piedad». Modelos feiron_anim.glb (tools/blender/feiron_rig.py + feiron_anim.py, fuente tools/fuentes/pulpo/pulpo.glb) y feiron_olla.glb (olla cerrada, misma escala del hornillo). Ingredientes hechos con primitivas de three.js.
