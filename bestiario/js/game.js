@@ -911,6 +911,7 @@ function stats(u) {
   if (u.xs) { const x = Math.pow(1.2, u.xs); u.maxHp = Math.round(u.maxHp * x); u.atk = Math.round(u.atk * x); }   // estrellas extra (historia, un solo personaje)
   if (u.waveK != null) { const f = [3, 5, 6.5][Math.min(2, u.waveK)] * (G.story && G.story.wk || 1); u.maxHp = Math.round(u.def.hp * f); u.atk = Math.round(u.def.atk * f); }   // modo historia (oleadas): cada ronda el esqueleto sube de ★ (vida y daño)   // los renos de Wyrex: vida fija (150)
   if (u.type === 'istian') u.atk = Math.round([60, 44, 44][clamp(u.level || 1, 1, 3) - 1] * cm);   // Intian: 60 a ★1, 44 a ★2 y ★3 (pero tira más rápido)
+  if (u.type === 'feiron' && u.level >= 3) { u.maxHp = Math.round(u.maxHp * 1.12); u.atk = Math.round(u.atk * 1.12); }   // Feirón a ★3: un poco más de vida y daño (sus compañeros se desvían a por los ingredientes)
   if (u.type === 'pyro') u.atk = Math.round(cm * 100) / 100;   // Pyro: 1 de daño por golpe; las estrellas no se lo suben (★2 ya empieza en 10)
   if (u.type === 'orion') u.atk = Math.round([5, 5.5, 6][clamp(u.level || 1, 1, 3) - 1] * cm * 10) / 10;   // Orión: las estrellas casi no le suben el daño por roca (5 / 5,5 / 6)
   if (G.rule === 'gigantes') u.maxHp = Math.round(u.maxHp * 2);
@@ -7883,7 +7884,7 @@ function feironInk(u, t) {
 // súper: se esconde en su olla 3 s (no se mueve ni ataca). Si sigue vivo: se cura 100 (★2: 150), sale y salpica agua hirviendo
 // hasta a 2 casillas alrededor (5×5): quemadura de 3 s a 25 por segundo.
 function feironPot(u, L, A) {
-  u.potT = 2.3; u.potK = A / 80; u.potL = L; u.move = null; u.lock = null;
+  u.potT = 2.3; u.potK = A / u.def.atk; u.potL = L; u.move = null; u.lock = null;
   schedule(.3, () => { if (u.alive && u.potT > 0) { u.rig.setPot && u.rig.setPot(true); sfx.hit(); burstAt(u.gx, u.gy, .6, '#e8e8f0', 12, { spd: 1, up: 1.4, g: -1 }); } });
 }
 function feironOut(u) {
