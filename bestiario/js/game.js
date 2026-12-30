@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231t';
-import { DIA } from './diamante.js?v=20261231t';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231t';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231t';
-import * as NRM from './normas.js?v=20261231t';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231t';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231u';
+import { DIA } from './diamante.js?v=20261231u';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231u';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231u';
+import * as NRM from './normas.js?v=20261231u';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231u';
 
 /* =========================================================
    DATOS
@@ -264,8 +264,8 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   dionea: { name: 'Dionea', cost: 5, soon: true, role: 'Hada de las carnívoras', color: '#3f9a3c', hp: 850, atk: 68, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Rayo de savia', atkDesc: 'dispara un rayo verde con la gema de su bastón a un rival hasta 3 casillas en vertical u horizontal: 68 de daño. Recarga 1 s.',
-    abilName: 'Hora de comer', desc: 'Súper (se carga con 5 rayos): de debajo del rival con menos vida (en porcentaje), esté donde esté, sale una planta carnívora gigante que se lo traga 2 s. Dentro no puede moverse ni atacar y recibe 4 mordiscos. A ★2, si al acabar le queda menos del 10 % de la vida, la planta se lo come. A ★3, cada vez que un rival cae dentro de la planta, vuelve a salir debajo de otro.',
-    lv: ['Desbloquea el súper Hora de comer: se traga 2 s al rival con menos vida.', 'Si al acabar le queda menos del 10 % de la vida, se lo come.', 'Si el rival cae dentro, la planta vuelve a salir debajo de otro.'],
+    abilName: 'Hora de comer', desc: 'Súper (se carga con 5 rayos): de debajo del rival con menos vida (en porcentaje), esté donde esté, sale una planta carnívora gigante que se lo traga 2 s. Dentro no puede moverse ni atacar y recibe 4 mordiscos. Mientras está dentro, solo la planta puede hacerle daño, pero sus aliados sí pueden curarlo. A ★2, si al acabar le queda menos del 10 % de la vida, la planta se lo come. A ★3, si le queda menos del 15 %.',
+    lv: ['Desbloquea el súper Hora de comer: se traga 2 s al rival con menos vida.', 'Si al acabar le queda menos del 10 % de la vida, se lo come.', 'Se lo come si le queda menos del 15 % de la vida.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   cali: { name: 'Cali', cost: 3, soon: true, role: 'Hada de las flores', color: '#ff9d3a', hp: 760, atk: 48, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'Semilla', atkDesc: 'lanza una semilla a un rival hasta 3 casillas en vertical u horizontal: 48 de daño. Recarga 1 s.',
@@ -4456,7 +4456,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231t').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231u').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -5095,16 +5095,16 @@ function nextStep(u, only = null) {
 // Cada personaje va a por el rival más cercano (en pasos: vertical + horizontal); si hay varios igual de cerca, al que tenga menos vida
 function nearestEnemy(u) {
   let best = null, bd = 1e18;
-  for (const v of enemiesOf(u)) { if (v.diveT > 0 || v.moltT > 0) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.seq * 1e-3; if (d < bd) { bd = d; best = v; } }
+  for (const v of enemiesOf(u)) { if (v.diveT > 0 || v.moltT > 0 || tragado(v)) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.seq * 1e-3; if (d < bd) { bd = d; best = v; } }
   // no cambiar de objetivo por un empate: se mantiene el que ya perseguía hasta que otro esté claramente más cerca o muera
   const cur = u.chase;
-  if (cur && cur.alive && !(cur.diveT > 0 || cur.moltT > 0) && cur.team !== u.team && best && best !== cur && manh(u, cur) <= manh(u, best) + 1) best = cur;   // solo cambia si otro está claramente más cerca
+  if (cur && cur.alive && !(cur.diveT > 0 || cur.moltT > 0 || tragado(cur)) && cur.team !== u.team && best && best !== cur && manh(u, cur) <= manh(u, best) + 1) best = cur;   // solo cambia si otro está claramente más cerca
   u.chase = best;
   return best;
 }
 function anyInRange(u) {   // el rival a tiro más cercano (y con menos vida)
   let best = null, bd = 1e18;
-  for (const v of enemiesOf(u)) { if (v.diveT > 0 || v.moltT > 0) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.seq * 1e-3; if (inRange(u, v) && d < bd) { bd = d; best = v; } }
+  for (const v of enemiesOf(u)) { if (v.diveT > 0 || v.moltT > 0 || tragado(v)) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.seq * 1e-3; if (inRange(u, v) && d < bd) { bd = d; best = v; } }
   return best;
 }
 function targetInRange(u) { const n = nearestEnemy(u); return n && inRange(u, n) ? n : null; }
@@ -5157,7 +5157,7 @@ function updateUnit(u, dt) {
   }
   let t = null, s = null;
   // cuerpo a cuerpo: si ya está golpeando a alguien, no cambia de objetivo hasta acabar con él (si se aleja, lo persigue)
-  if (melee && u.lock && u.lock.alive && !(u.lock.diveT > 0 || u.lock.moltT > 0) && u.lock.team !== u.team) {
+  if (melee && u.lock && u.lock.alive && !(u.lock.diveT > 0 || u.lock.moltT > 0 || tragado(u.lock)) && u.lock.team !== u.team) {
     if (inRange(u, u.lock)) t = u.lock;
     else if (!still) { s = nextStep(u, u.lock); if (!s) u.lock = null; }
   } else u.lock = null;
@@ -5165,7 +5165,7 @@ function updateUnit(u, dt) {
     const near = nearestEnemy(u);
     if (near && inRange(u, near)) t = near;
     if (!t) t = anyInRange(u);   // con alcance: dispara al más cercano que tenga a tiro (y cambia si se le acerca otro)
-    if (u.type === 'pyro' && u.pyV && u.pyV.alive && u.pyV.team !== u.team && sim.t >= u.pyAt && sim.t - u.pyAt < .3 && !(u.pyV.diveT > 0 || u.pyV.moltT > 0) && inRange(u, u.pyV)) t = u.pyV;   // Pyro: no suelta al que está quemando
+    if (u.type === 'pyro' && u.pyV && u.pyV.alive && u.pyV.team !== u.team && sim.t >= u.pyAt && sim.t - u.pyAt < .3 && !(u.pyV.diveT > 0 || u.pyV.moltT > 0 || tragado(u.pyV)) && inRange(u, u.pyV)) t = u.pyV;   // Pyro: no suelta al que está quemando
     if (t && u.type === 'plumbo') t = plumboLejos(u) || t;   // Plumbo: al más lejano que tenga a tiro
     if (!t && !still) s = (u.type === 'maxer' && u.energy >= 99.9 && maxerAlign(u)) || (near && nextStep(u, near)) || nextStep(u);
   }
@@ -6227,7 +6227,7 @@ function aoe(source, c, r, rad, dmg) {
 // cp = súper copiado por Sevora: { type, level, atk, pow }
 const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo', 'cali', 'dionea', 'terrer', 'puff']);
 // súpers que salen alrededor o en línea: no esperan al ataque, pero sí a que vayan a dar a alguien
-const superVe = (u, f) => { const s = cellOf(u); return enemiesOf(u).some(v => { if (v.ingr || v.diveT > 0 || v.moltT > 0) return false; const q = cellOf(v); return f(q.c - s.c, q.r - s.r); }); };
+const superVe = (u, f) => { const s = cellOf(u); return enemiesOf(u).some(v => { if (v.ingr || v.diveT > 0 || v.moltT > 0 || tragado(v)) return false; const q = cellOf(v); return f(q.c - s.c, q.r - s.r); }); };
 const SUPER_SI = {
   cerbi: u => enemiesOf(u).some(v => !v.summon && !v.ingr && manh(u, v) <= 4),
   yuki: u => superVe(u, (c, r) => Math.max(Math.abs(c), Math.abs(r)) <= (u.level >= 3 ? 3 : 2)),
@@ -6818,7 +6818,7 @@ function swordWhirl(u, cx, cy, dmg) {
     } });
 }
 function pushToBack(v) {
-  if (v.boss) return;
+  if (v.boss || tragado(v)) return;
   const rows = v.team === 'p' ? [0, 1, 2, 3] : [7, 6, 5, 4];
   for (const r of rows) {
     if ((v.team === 'p' && r >= v.r) || (v.team !== 'p' && r <= v.r)) break;   // ya está al fondo
@@ -7326,7 +7326,7 @@ function pyroManos(u, t) { const d = Math.atan2(t.gx - u.gx, t.gy - u.gy); retur
 function pyroSuper(u, t, L, A) {
   u.pyG = (u.pyG || 0) + 1; u.pyV = null; u.cd = 1.15; u.hold = Math.max(u.hold || 0, 1.05); u.faceT = t;
   const s = cellOf(u), q = cellOf(t), dc0 = q.c - s.c, dr0 = q.r - s.r, vert = Math.abs(dr0) >= Math.abs(dc0), d = Math.sign(vert ? dr0 : dc0) || fwd(u), R = L >= 3 ? 2 : 1, k = A / CHARS.pyro.atk;
-  const am = units.filter(v => v !== u && v.alive && v.team === u.team && !v.summon && !v.ingr && !v.balloon && !v.throned && !(v.diveT > 0 || v.moltT > 0 || v.renT > 0) && cheb(u, v) <= R).sort((a, b) => a.seq - b.seq); let robo = 0;
+  const am = units.filter(v => v !== u && v.alive && v.team === u.team && !v.summon && !v.ingr && !v.balloon && !v.throned && !(v.diveT > 0 || v.moltT > 0 || v.renT > 0 || tragado(v)) && cheb(u, v) <= R).sort((a, b) => a.seq - b.seq); let robo = 0;
   for (const v of am) {
     const x = Math.min(Math.round(v.maxHp * PY_ROBA), Math.max(0, Math.ceil(v.hp) - 1)); if (x <= 0) continue; robo += x; v.hp -= x; v.flash = .12; floatText(v, '-' + x, 'sup'); burstAt(v.gx, v.gy, .5, '#ff7a2a', 6, { glow: true, spd: .9, up: 1.4 });
     for (let i = 0; i < 3; i++) fx3('fx_pyro_bola', { dur: .34 + i * .09, tick(p, m, e) { const a = chestOf(v, .5), b = chestOf(u, .55); m.position.lerpVectors(a, b, e * e); m.position.y += Math.sin(e * Math.PI) * (.25 + i * .12); m.lookAt(b); m.scale.setScalar(.2 * (1 - e * .4)); m.rotateZ(p.t * 9 + i); } });
@@ -7420,8 +7420,8 @@ function puffRemolino(w, v) {   // el remolino que rodea a cada protegido; da un
   } });
 }
 /* DIONEA (La Corte Silvestre, coste 5): hada de las plantas carnívoras. Básico: rayo de su gema a 3 casillas. Súper «Hora de comer»: una planta sale debajo del rival con menos vida (en %) y se lo traga 2 s
-   (aturdido y 4 mordiscos). ★2: si acaba con menos del 10 % de la vida, se lo come. ★3: si cae dentro, la planta vuelve a salir debajo de otro. */
-const DI_SALE = .36, DI_DENTRO = 2, DI_MORD = .8, DI_COME = .1;
+   (aturdido y 4 mordiscos). ★2: si acaba con menos del 10 % de la vida, se lo come; ★3: 15 %. Dentro (digFin) solo le hace daño la planta y nadie le apunta; sus aliados sí pueden curarlo. */
+const DI_SALE = .36, DI_DENTRO = 2, DI_MORD = .8, DI_COME = [0, .1, .15], tragado = v => v.digFin > sim.t;
 function dioneaRayo(u, t) {
   schedule(.24, () => {
     if (!u.alive || !t.alive) return; sfx.shoot(); const A = muzzleOf(u, t, .72), dur = Math.max(.12, manh(cellOf(u), cellOf(t)) / 14);
@@ -7443,13 +7443,12 @@ function dioneaPlanta(u, L, A) {
   schedule(DI_SALE, () => { if (!vive()) { P.fin = P.fin || 1; return; } v.digFin = sim.t + DI_DENTRO; floatText(v, '¡Ñam!', 'sup'); sfx.hit(); });
   const comido = () => {   // ha caído dentro
     P.come = 1; P.fin = 1; v.digFin = 0; dia(u, 'dionea'); floatText(u, '¡Qué rico!', 'sup'); sfx.boom(); burstAt(v.gx, v.gy, .7, '#8dff5a', 14, { glow: true, spd: 1.6, up: 2 });
-    if (L >= 3) schedule(.35, () => { if (u.alive) dioneaPlanta(u, L, A); });
   };
   for (let i = 1; i <= 4; i++) schedule(DI_SALE + DI_DENTRO * i / 4, () => {
     if (P.fin) return; if (!vive()) { if (!v.alive && v.digId === id) comido(); else P.fin = 1; return; }
-    P.mord = 0; damage(v, Math.round(A * DI_MORD), u, 'big', true); sfx.hit(); burstAt(v.gx, v.gy, .5, '#c9ff7a', 4, { spd: 1.1, up: 1.2 });
-    if (i === 4 && L >= 2 && !v.boss && vive() && v.hp < v.maxHp * DI_COME) { v.shield = 0; v.hp = 1; damage(v, 9, u, 'haz', true); }
-    if (!v.alive) comido(); else if (i === 4) { P.fin = 1; v.digFin = 0; }
+    P.mord = 0; v.digOk = true; damage(v, Math.round(A * DI_MORD), u, 'big', true); sfx.hit(); burstAt(v.gx, v.gy, .5, '#c9ff7a', 4, { spd: 1.1, up: 1.2 });
+    if (i === 4 && L >= 2 && !v.boss && vive() && v.hp < v.maxHp * DI_COME[L - 1]) { v.shield = 0; v.hp = 1; damage(v, 9, u, 'haz', true); }
+    v.digOk = false; if (!v.alive) comido(); else if (i === 4) { P.fin = 1; v.digFin = 0; }
   });
 }
 function dioneaBoca(v, P) {   // la planta: dos medias bocas con la bisagra en el suelo que se cierran alrededor del rival, y una roseta de hojas
@@ -7498,7 +7497,7 @@ function caliRenace(t) {   // cae con el brote puesto: se cierra un capullo y vu
   dia(t.brBy, 'cali'); floatText(t, '¡Renace!', 'sup'); floatText(t, '+' + t.hp, 'heal'); sfx.super(); caliFlor(t, CA_REN + .35);
   if (L < 3) return;
   const o = cellOf(t);
-  for (const v of enemiesOf(t).filter(v => !v.boss && !v.def.fixed && !v.throned && !v.bearers && !v.ingr && !(v.diveT > 0 || v.moltT > 0 || v.potT > 0 || v.dashT > 0)).sort((a, b) => a.seq - b.seq)) {
+  for (const v of enemiesOf(t).filter(v => !v.boss && !v.def.fixed && !v.throned && !v.bearers && !v.ingr && !(v.diveT > 0 || v.moltT > 0 || v.potT > 0 || v.dashT > 0 || tragado(v))).sort((a, b) => a.seq - b.seq)) {
     const q = cellOf(v), dc = q.c - o.c, dr = q.r - o.r; if (Math.max(Math.abs(dc), Math.abs(dr)) !== 1) continue;
     const to = [[dc, dr], [dc, 0], [0, dr]].map(([a, b]) => ({ c: q.c + a, r: q.r + b })).find(x => (x.c !== q.c || x.r !== q.r) && x.c >= 0 && x.c < COLS && x.r >= 0 && x.r < ROWS && !occ.has(key(x.c, x.r)) && !sim.blocks.has(key(x.c, x.r)) && Math.max(Math.abs(x.c - o.c), Math.abs(x.r - o.r)) > 1);
     if (!to) continue; v.lock = null; v.prevStep = null; v.chase = null; setOcc(v, to.c, to.r); v.move = { fc: q.c, fr: q.r, c: to.c, r: to.r, t: 0, dur: .22 }; floatText(v, '¡Empujado!', 'sup');
@@ -8418,7 +8417,7 @@ function gabrielArrow(u, t, L, A) {   // Gabriel Infectado (z): lanza la jeringu
           if (!v.alive || dado.has(v) || v.diveT > 0 || v.moltT > 0) continue; const q = cellOf(v); if (q.c !== c || q.r !== r) continue; dado.add(v);
           damage(v, A * GB_FLECHA, u, 'big'); sfx.hit(); shake = Math.max(shake, 4); burstAt(v.gx, v.gy, .5, z ? '#6fd22e' : '#ff3a58', 14, z ? { spd: 2, up: 1.9, size: .09 } : { glow: true, spd: 2, up: 1.2 }); gabrielHeart(v.gx, v.gy, .6, .4, .8, z); if (z) charcoZ(v.gx, v.gy, .95, 1.6);
           if (!v.alive) continue; if (L >= 2) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); }
-          if (v.boss || v.big) continue;
+          if (v.boss || v.big || tragado(v)) continue;
           for (const [a, b] of T.slice(0, i)) if (!occ.has(key(a, b))) { setOcc(v, a, b); v.move = null; v.c = a; v.r = b; v.chase = null; v.lock = null; v.prevStep = null; v.air = Math.max(v.air || 0, .35); break; }   // a la casilla libre más cercana a él
         }
       }));
@@ -9250,7 +9249,7 @@ function rixArrive(u) {
   setOcc(u, u.c, u.r);
 }
 function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del cielo o ya está en el suelo (los escudos de Egis no lo paran)
-  if (!t.alive) return;
+  if (!t.alive || (tragado(t) && !t.digOk)) return;   // dentro de la planta de Dionea solo le hace daño la planta
   if (!sky && (kind === '' || kind === 'bat' || kind === 'haz') && source && source.team !== t.team && sim.walls && egisBlocks(t, source)) return;
   if (!sky && sim.vientos && (kind === '' || kind === 'bat' || kind === 'haz') && source && source.team !== t.team && puffDevuelve(t, amt, source, kind)) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }

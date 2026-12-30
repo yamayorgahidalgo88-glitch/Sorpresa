@@ -404,6 +404,6 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Dionea (La Corte Silvestre, 2.ª de 3; OCULTA: solo desarrolladores)
 - Cuida las plantas del bosque, sobre todo las carnívoras. Coste 5, vida 850, ataque 68, alcance 3 en línea recta, 1 rayo por segundo, súper con 5 rayos.
-- Básico «Rayo de savia» (`dioneaRayo`). Súper «Hora de comer» (`dioneaSuper`/`dioneaPlanta`): planta debajo del rival con menos % de vida; 2 s dentro (aturdido, `digFin`), 4 mordiscos de 0,8 × ataque. ★2: si acaba con menos del 10 % se lo come (`DI_COME`; jefes no). ★3: si alguien cae dentro, vuelve a salir debajo de otro.
-- El usuario dijo (30-12): si en el torneo sale muy baja, subir el «se lo come» al 20 %. No hizo falta: 58 / 52 / 65 % a ★1/2/3 (130 partidas por estrella).
+- Básico «Rayo de savia» (`dioneaRayo`). Súper «Hora de comer» (`dioneaSuper`/`dioneaPlanta`): planta debajo del rival con menos % de vida; 2 s dentro (aturdido, `digFin`), 4 mordiscos de 0,8 × ataque. ★2: si acaba con menos del 10 % se lo come (`DI_COME`; jefes no). ★3: menos del 15 % (el usuario quitó el 30-12 lo de volver a salir debajo de otro). Dentro (`tragado(v)`) solo le hace daño la planta, nadie le apunta ni lo mueve, y sus aliados sí pueden curarlo. Daño igual (al usuario le parece mucho, «déjalo igual de momento»).
+- El usuario dijo (30-12): si en el torneo sale muy baja, subir el «se lo come» al 20 %. No hizo falta (58 / 52 / 65 % antes del cambio de ★3).
 - Modelo dionea_rig/anim.py; efectos dionea_fx.py (rayo, mandíbula, hojas). Maestría «No le deis de comer»; diamante «No queda ni el postre» (500 rivales comidos).
