@@ -42,8 +42,8 @@ const FZ = 4;   // cuánto se separa en profundidad cada punto de «y»: así do
 const pts = t => t.split(' ').map(p => p.split(',').map(Number));
 const dentroDe = (L, x, y) => { let d = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) if ((L[i][1] > y) !== (L[j][1] > y) && x < (L[j][0] - L[i][0]) * (y - L[i][1]) / (L[j][1] - L[i][1]) + L[i][0]) d = !d; return d; };
 let MAS = null, EV = null, VI = null; const trae = f => import(new URL(f + new URL(import.meta.url).search, import.meta.url)); Promise.all([trae('plaza_mas.js'), trae('plaza_eventos.js'), trae('plaza_vida.js')]).then(([m, e, v]) => { MAS = m; EV = e; VI = v; window.__cumple = v; if (ACT && ACT.ponMas) ACT.ponMas(); }).catch(() => { });   // noche, lluvia, palomas, peces, conga, escondite y circo
-const GLSL = `uniform sampler2D t; uniform float T; uniform float K; uniform float N; uniform float HI; uniform vec4 B; uniform vec2 A[4]; varying vec2 u; varying vec2 p;
-float azul(vec3 c){ return smoothstep(.22,.42,c.b-c.r)*smoothstep(.02,.12,c.g-c.r); }
+const GLSL = `uniform sampler2D t; uniform float T; uniform float K; uniform float N; uniform float HI; uniform float V; uniform vec4 B; uniform vec2 A[4]; varying vec2 u; varying vec2 p;
+float azul(vec3 c){ if(V>.5) return smoothstep(.3,.55,c.g-c.b)*smoothstep(.06,.2,c.g-c.r); return smoothstep(.22,.42,c.b-c.r)*smoothstep(.02,.12,c.g-c.r); }
 float h(vec2 q){ return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5); }
 float n(vec2 q){ vec2 i=floor(q),f=fract(q); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 vec3 L(vec2 q){ return texture2D(t,vec2((q.x-B.x)/(B.z-B.x),1.-(q.y-B.y)/(B.w-B.y))).rgb; }
@@ -52,7 +52,7 @@ void main(){ vec2 q=p, e=min(q-B.xy,B.zw-q); float bo=smoothstep(0.,9.,min(e.x,e
   float raya=smoothstep(.55,.95,n(vec2(q.x*.42,q.y*.085-T*4.6))); c2+=claro*raya*vec3(.55,.32,.16); c2-=claro*(1.-raya)*vec3(.05,.07,.02);
   float bri=smoothstep(.76,.9,n(vec2(q.x*.045+T*.35,q.y*.13-T*.25)))*(1.-claro); c2+=bri*vec3(.18,.34,.3)*m;
   for(int i=0;i<4;i++){ if(A[i].x<1.) continue; float r=length((q-A[i])*vec2(1.,1.75)); float w=max(0.,sin(r*.34-T*7.))*exp(-r*.045)*smoothstep(5.,14.,r); c2+=w*m*(1.-claro)*vec3(.35,.5,.42); }
-  c=c2; a*=smoothstep(.05,.3,m)*(1.-HI); }
+  if(V>.5) c2=c+(c2-c).ggr*vec3(.7,1.,.35); c=c2; a*=smoothstep(.05,.3,m)*(1.-HI); }
  else if(K<1.5){ float x=(q.x-B.x)/(B.z-B.x); float w=sin(q.x*.13-T*6.)*5.*x*bo; c=L(q+vec2(0.,w)); c*=1.+.09*cos(q.x*.13-T*6.)*x; }
  else { float y=1.-(q.y-B.y)/(B.w-B.y); vec2 d=vec2((n(vec2(q.x*.05,q.y*.05+T*3.4))-.5)*20.*y,(n(vec2(q.x*.07+9.,q.y*.04+T*4.))-.5)*16.*y)*bo; vec3 f=L(q+d); c=mix(c,f,.95)*(1.+.12*sin(T*13.+q.y*.1)); }
  float fu=K>1.5?smoothstep(.2,.6,c.r-c.b)*smoothstep(2.,24.,min(e.x,e.y)):0.; c=mix(c,vec3(.063,.063,.25),N*(1.-fu)); gl_FragColor=vec4(c,a); }`;
@@ -66,9 +66,10 @@ function genero(mats) {
     G(me(new THREE.SphereGeometry(8.5, 14, 10), m(0x9b4dff, .3)), me(new THREE.CylinderGeometry(3, 3.6, 8, 10), m(0xc9a4ff), 0, 10), me(new THREE.CylinderGeometry(3.6, 3.6, 4, 10), m(0x8a5a2c), 0, 15)),
     G(me(new THREE.OctahedronGeometry(10), m(0x35d0f0, .35))), G(me(new THREE.SphereGeometry(9, 12, 9), m(0xb98246)), me(new THREE.ConeGeometry(5, 9, 10), m(0xb98246), 0, 10), me(new THREE.TorusGeometry(3.6, 1.4, 6, 12), m(0xffc93d), 0, 7.5)), G(pan), G(papa)];
 }
+let TEMAS = null; export const traeTema = async k => { if (k && !TEMAS) TEMAS = (await trae('plaza_temas.js')).TEMAS; };   // plazas por temática: solo se piden si se usa una
 let REN = null, ACT = null, BOLA = null;   // un solo lienzo 3D para los dos lugares
-export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = nombre que se ve encima)
-  quita(); const D = LUGAR[sitio], bajo = !!window.__lowGfx;
+export function monta(caja, sitio, gente, tema) {   // gente: [{ t, tex, n }]  (n = nombre que se ve encima)
+  quita(); const B0 = LUGAR[sitio], TM = sitio === 'plaza' && TEMAS && TEMAS[tema], D = TM ? { ...B0, ...TM, nodos: { ...B0.nodos, ...TM.nod }, tema } : B0, bajo = !!window.__lowGfx;
   if (!REN) { REN = new THREE.WebGLRenderer({ alpha: true, antialias: !bajo }); REN.setClearColor(0, 0); REN.domElement.className = 'plz3d'; }
   REN.setPixelRatio(Math.min(bajo ? 1 : 2, devicePixelRatio || 1)); REN.clear(); REN.domElement.style.visibility = 'hidden'; caja.appendChild(REN.domElement); BOLA = BOLA || bola();   // escondido hasta el primer dibujo de ESTE sitio: el lienzo es compartido y se veía un instante lo último del otro (el agua de la fuente en mitad del clan)
   const nom = document.createElement('div'); nom.className = 'plznom'; caja.appendChild(nom);
@@ -78,14 +79,14 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   const im = new Image(); im.onload = () => { if (!E.vivo) return;   // cada zona animada es un recorte de la imagen con su propio movimiento
     for (const C of D.capas) { const [x0, y0, x1, y1] = C.b, k = im.naturalWidth / D.W, cv = document.createElement('canvas'); cv.width = Math.round((x1 - x0) * k); cv.height = Math.round((y1 - y0) * k); cv.getContext('2d').drawImage(im, x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k, 0, 0, cv.width, cv.height);
       const t = new THREE.CanvasTexture(cv); t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; const A = [0, 1, 2, 3].map(i => new THREE.Vector2(...((C.a || [])[i] || [0, 0])));
-      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: t }, T, N: U, HI, K: { value: C.k }, B: { value: new THREE.Vector4(x0, y0, x1, y1) }, A: { value: A } }, vertexShader: 'varying vec2 u; varying vec2 p; void main(){ u=uv; p=vec2(position.x,-position.y); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: GLSL });
+      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: t }, T, N: U, HI, V: { value: D.verde ? 1 : 0 }, K: { value: C.k }, B: { value: new THREE.Vector4(x0, y0, x1, y1) }, A: { value: A } }, vertexShader: 'varying vec2 u; varying vec2 p; void main(){ u=uv; p=vec2(position.x,-position.y); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: GLSL });
       const g = new THREE.PlaneGeometry(x1 - x0, y1 - y0); g.translate((x0 + x1) / 2, -(y0 + y1) / 2, 0); const q = new THREE.Mesh(g, m); q.position.z = (C.y || 0) * FZ; q.renderOrder = -5; sc.add(q); mats.push(m, t, g); } }; im.src = D.img;
-  E.luces = [...D.luz, ...(D.farol || [])].map(([x, y, s, g]) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: BOLA, color: 0xffb040, transparent: true, opacity: .3, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false })); m.position.set(x, -y, -2900); m.scale.setScalar(s); m.renderOrder = -4; m.userData = { s, g, f: R(0, 9) }; sc.add(m); mats.push(m.material); return m; });
+  E.luces = [...D.luz, ...(D.farol || [])].map(([x, y, s, g, co]) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: BOLA, color: co || 0xffb040, transparent: true, opacity: .3, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false })); m.position.set(x, -y, -2900); m.scale.setScalar(s); m.renderOrder = -4; m.userData = { s, g, f: R(0, 9) }; sc.add(m); mats.push(m.material); return m; });
   // siluetas invisibles: solo escriben la profundidad, y así tapan a quien pase por detrás (se ve la imagen del fondo)
   const TAPA = D.tapa.map(([y, t]) => [y, pts(t)]), hueco = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }); mats.push(hueco);
   for (const [y, L] of TAPA) { const g = new THREE.ShapeGeometry(new THREE.Shape(L.map(p => new THREE.Vector2(p[0], -p[1])))), q = new THREE.Mesh(g, hueco); q.position.z = y * FZ; q.renderOrder = -10; sc.add(q); mats.push(g); }
   // gotas de la fuente
-  const got = []; if (sitio === 'plaza') { const g = new THREE.CircleGeometry(3.2, 8), m = new THREE.MeshBasicMaterial({ color: 0xc8f4ff, transparent: true, opacity: .9 }); mats.push(g, m); for (let i = 0; i < 26; i++) { const q = new THREE.Mesh(g, m); q.renderOrder = -3; q.position.z = 862 * FZ; q.userData = { t: 9 }; q.scale.setScalar(0); sc.add(q); got.push(q); } }
+  const got = []; if (sitio === 'plaza') { const g = new THREE.CircleGeometry(3.2, 8), m = new THREE.MeshBasicMaterial({ color: D.gota || 0xc8f4ff, transparent: true, opacity: .9 }); mats.push(g, m); for (let i = 0; i < 26; i++) { const q = new THREE.Mesh(g, m); q.renderOrder = -3; q.position.z = 862 * FZ; q.userData = { t: 9 }; q.scale.setScalar(0); sc.add(q); got.push(q); } }
   // caminos
   const V = {}; for (const u of D.unir.split(' ')) { const [a, b] = u.split('-'); (V[a] = V[a] || []).push(b); (V[b] = V[b] || []).push(a); }
   const camino = (a, b) => { const de = { [a]: null }, Q = [a]; while (Q.length) { const x = Q.shift(); if (x === b) break; for (const y of V[x].slice().sort(() => Math.random() - .5)) if (!(y in de)) { de[y] = x; Q.push(y); } } const o = []; for (let x = b; x && x !== a; x = de[x]) o.unshift(x); return o; };
@@ -121,7 +122,7 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
     for (const [x, y, a, b] of D.no) { const d = Math.hypot((P.x - x) / (a + P.rx * .5), (P.y - y) / b); if (d < 1 && d > 0) { P.x = x + (P.x - x) / d; P.y = y + (P.y - y) / d; } }
   };
   const PAUSA = 5;   // segundos de silencio entre una conversación y la siguiente, sean de quien sean (charlas, puestos, fuente, juegos…)
-  /* charlas: cuando dos se cruzan, a veces se paran y sueltan una de las suyas (js/charlas.js) */
+  /* en el salón del clan NADIE habla (habla y dice no hacen nada allí). charlas: cuando dos se cruzan, a veces se paran y sueltan una de las suyas (js/charlas.js) */
   let CH = null, prox = 5, pausa = 1.5, MANO = null; const vistos = new Set();
   const visible = P => { const x = (P.x - E.ox) * E.esc, y = (P.y - E.oy) * E.esc; return x > 34 && x < E.w - 34 && y > 90 && y < E.h - 120 && !tapado(P); };
   const ocioso = P => P.listo && !P.jue && P !== E.quieto && (P.est === 'anda' || P.est === 'para'), libre = P => ocioso(P) && P.frio <= 0;
@@ -137,9 +138,9 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   const ruido = (t, triste) => suelta1('s:ru' + t + (triste ? 'T' : ''), SU().ruidos[t][triste ? 1 : 0]);
   const conMascota = (P, Q) => { if (muda(P.t) && muda(Q.t)) return [[0, ruido(P.t)], [1, ruido(Q.t)], [0, ruido(P.t)]]; const m = muda(P.t) ? 0 : 1, M = m ? Q : P, de = (SU().mascotaDe || {})[(m ? P : Q).t + ' ' + M.t], ya = de && Math.random() < .85, L = ya ? de : SU().mascota[M.t], i = saco('ma' + (ya ? (m ? P : Q).t : '') + M.t, L.length), k = window.LANG === 'en' ? 1 : 0; return [[1 - m, L[i][0][k]], [m, ruido(M.t)], [1 - m, L[i][1][k]]]; };
   const delTiempo = () => { const c = E.mas && E.mas.clima && E.mas.clima(), L = c && Math.random() < .6 && SU() && SU().par[c]; return L ? L[saco('pt' + c, L.length)].map((l, i) => [i % 2, l[window.LANG === 'en' ? 1 : 0]]) : null; };   // si llueve o nieva, más de la mitad de las charlas son del tiempo
-  const habla = (P, Q, si) => { const L = window.__charlas; if (CH || !L || P.t === Q.t || evento() && !si) return false; const T = SU() && (muda(P.t) || muda(Q.t)) ? conMascota(P, Q) : delTiempo() || L.saca(P.t, Q.t, cual(P.t, Q.t)); if (!T) return false;
+  const habla = (P, Q, si) => { const L = window.__charlas; if (sitio === 'clan' || CH || !L || P.t === Q.t || evento() && !si) return false; const T = SU() && (muda(P.t) || muda(Q.t)) ? conMascota(P, Q) : delTiempo() || L.saca(P.t, Q.t, cual(P.t, Q.t)); if (!T) return false;
     CH = { p: [P, Q], T, n: -1, t: .5 }; for (const [a, b] of [[P, Q], [Q, P]]) { a.est = 'habla'; mira(a, b.x - a.x, Math.max(b.y - a.y, -12) + 16); } return true; };
-  const dice = (P, t, seguido, tal) => { if (CH || !seguido && (pausa > 0 || evento()) || !t || !P.listo || !visible(P)) return false; if (muda(P.t) && !tal && SU()) t = ruido(P.t); CH = { p: [P], T: [[0, t]], n: -1, t: 0, solo: true }; return true; };   // uno solo suelta una frase
+  const dice = (P, t, seguido, tal) => { if (sitio === 'clan' || CH || !seguido && (pausa > 0 || evento()) || !t || !P.listo || !visible(P)) return false; if (muda(P.t) && !tal && SU()) t = ruido(P.t); CH = { p: [P], T: [[0, t]], n: -1, t: 0, solo: true }; return true; };   // uno solo suelta una frase
   const SU = () => window.__sueltas, frase = k => SU() ? suelta1('s:' + k, SU()[k]).replace('{n}', (S().PROG || {}).name || '') : '';
   const calla = () => { boc.classList.remove('on'); if (CH.solo) { CH = null; pausa = PAUSA; prox = Math.max(prox, PAUSA); return; } const am = novios(...CH.p) && CH.p; for (const P of CH.p) { P.est = 'para'; P.espera = R(.2, .7); P.frio = R(7, 13); } CH = null; pausa = prox = PAUSA; if (am && !am.some(P => P.est === 'mano')) { if (!(E.mas && E.mas.VD && E.mas.VD.par())) pasea(...am); else for (const P of am) P.amor = R(5, 8); } };
   const pasea = (P, Q) => { const nd = pick(nodos.filter(n => n !== P.nd)); Q.nd = P.nd; ve(P, nd); ve(Q, nd); Q.ruta = P.ruta.slice(); P.vel = Q.vel = 44; P.amor = Q.amor = R(9, 14); P.frio = Q.frio = 14; };
@@ -275,7 +276,7 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
   const dibuja = dt => {
     const w = caja.clientWidth, h = caja.clientHeight; if (!w || !h) return; const cambia = w !== E.w || h !== E.h; if (acerca(dt) || cambia) { if (cambia) { E.w = w; E.h = h; REN.setSize(w, h, false); } encuadra(w, h); cam.left = E.ox; cam.right = E.ox + w / E.esc; cam.top = -E.oy; cam.bottom = -(E.oy + h / E.esc); cam.updateProjectionMatrix(); if (E.talla) E.talla(E); }
     for (const l of E.luces) { const k = .84 + .1 * Math.sin(T.value * 9 + l.userData.f) + .08 * Math.sin(T.value * 23 + l.userData.f * 3); const n = E.noche || 0; l.scale.setScalar(l.userData.s * k * (1 + n * (l.userData.g || .35))); l.material.opacity = l.userData.g ? n * .5 * k : .34 * k * (1 + n * 1.5); l.visible = l.material.opacity > .01; }
-    for (const q of got) { const u = q.userData; u.t += dt; if (u.t > u.d || !u.d) { const c = pick([[426, 846], [527, 862], [566, 811]]); u.x = c[0]; u.y = c[1]; u.vx = R(-26, 26); u.vy = R(-62, -30); u.t = 0; u.d = R(.35, .6); q.scale.setScalar(R(.5, 1.2)); } q.visible = HI.value < .5; q.position.x = u.x + u.vx * u.t; q.position.y = -(u.y + u.vy * u.t + 150 * u.t * u.t); }
+    for (const q of got) { const u = q.userData; u.t += dt; if (u.t > u.d || !u.d) { const c = pick(D.capas[0].a.slice(0, 3)); u.x = c[0]; u.y = c[1]; u.vx = R(-26, 26); u.vy = R(-62, -30); u.t = 0; u.d = R(.35, .6); q.scale.setScalar(R(.5, 1.2)); } q.visible = HI.value < .5; q.position.x = u.x + u.vx * u.t; q.position.y = -(u.y + u.vy * u.t + 150 * u.t * u.t); }
     E.mueve(dt);
     for (const P of E.P) {
       calma(P); alumbra(P, dt); P.rig.update(P.est === 'mano' ? dt * 2 : dt, { moving: P.est === 'mano' || P.est === 'anda' && P !== E.quieto || P.est[0] === '_' && !!P.anda, cheer: P.salto > 0 }); if (!P.listo) { mide(P); if (!P.listo) continue; } P.pop = Math.min(1, P.pop + dt * 3); const k = P.pop * (2 - P.pop);
@@ -298,4 +299,4 @@ export function monta(caja, sitio, gente) {   // gente: [{ t, tex, n }]  (n = no
 export function quita() { if (ACT) { ACT.fin(); ACT = null; } }
 const chj = document.createElement('script'); chj.src = new URL('charlas.js' + new URL(import.meta.url).search, import.meta.url); document.head.appendChild(chj);
 const suj = document.createElement('script'); suj.src = new URL('sueltas.js' + new URL(import.meta.url).search, import.meta.url); document.head.appendChild(suj);
-window.__plaza = { monta, quita, LUGAR, get act() { return ACT; } }; dispatchEvent(new Event('plaza-lista'));
+window.__plaza = { monta, traeTema, quita, LUGAR, get act() { return ACT; } }; dispatchEvent(new Event('plaza-lista'));

@@ -1,0 +1,2 @@
+# Plazas por temática (30-12): encaja las 5 imágenes del usuario sobre plaza.webp (mismos caminos y eventos), saca siluetas y carteles.
+# Orden: encajar (reg3.py) → siluetas (sil.py) → carteles y .webp (cart.py). Las imágenes originales van en la carpeta D.

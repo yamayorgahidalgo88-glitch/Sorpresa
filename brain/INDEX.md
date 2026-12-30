@@ -51,7 +51,8 @@
 - `../entregables/angel_lira/` y `../entregables/coleccion_musica/skins/mauna_dj.glb`, `eiv_dj.glb` — modelos del usuario (el ángel es Serafo; todos ya montados)
 - `../entregables/dragon_nubes/` — imagen y modelo del usuario (150k caras) de Nimbo, ya montado
 - `../entregables/llaves/` — modelos de las 7 llaves; todas en el juego menos la maestra (guardada, no usar)
-- `proyectos/coleccion_galactica.md` — Colección Galáctica (solo dev): Sevora Galáctica y su llave; faltan 3 skins y estadio
+- `proyectos/coleccion_galactica.md` — Colección Galáctica (solo dev): Sevora y Carl galácticos y su llave; faltan 2 skins y estadio
+- `proyectos/lote_30dic.md` — encargo del 30-12 (HECHO): plazas por temática, Novedades/Meta e ideas para Los Elementales
 - `proyectos/laboratorio.md` — laboratorio, llaves, colecciones de skins, porcentajes y regalo de bienvenida (público)
 - `../entregables/nieve/ninja_reducido.glb` — ninja de la nieve (trío Soldados de la Nieve), 40k caras, pierna repintada; sin usar aún
 - `../entregables/nieve/` — modelos de los Soldados de las Nieves (Yuki en juego; Cryo en `proyectos/grevos_personajes.md`)

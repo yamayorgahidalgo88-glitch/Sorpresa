@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231x';
-import { DIA } from './diamante.js?v=20261231x';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231x';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231x';
-import * as NRM from './normas.js?v=20261231x';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231x';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231y';
+import { DIA } from './diamante.js?v=20261231y';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231y';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231y';
+import * as NRM from './normas.js?v=20261231y';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231y';
 
 /* =========================================================
    DATOS
@@ -445,18 +445,18 @@ for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio 
 // fondo del visor 3D del bestiario según el trío
 const TRIO_BG = { 'El Gran Circo': 'circo', 'Los del Último Minuto': 'estadio', 'Guardianes de Piedra': 'piedra', 'La Brigada del Fogón': 'fogon', 'Los Ecos': 'ecos', 'Los Engranajes': 'engranajes',
   'Los Sin Descanso': 'sindescanso', 'Hijos de la Selva': 'selva', 'Clan del Loto': 'loto', 'La Manada Salvaje': 'manada', 'Los de las Profundidades': 'profundidades', 'Los Visitantes': 'visitantes', 'Circuito Prime': 'circuito',
-  'Los celestiales': 'celestiales', 'Los Condenados': 'condenados', 'Juguetes rotos': 'juguetes', 'Los Reyes del Casino': 'juegos', 'La Corte Silvestre': 'rocio', 'Los Elementales': 'elementos' };
+  'Los celestiales': 'celestiales', 'Los Condenados': 'condenados', 'Juguetes rotos': 'juguetes', 'Los Reyes del Casino': 'juegos', 'La Corte Silvestre': 'rocio', 'Los Elementales': 'elementos', 'Soldados de las Nieves': 'nieves' };
 // dónde está el suelo en cada foto (f: 0 arriba, 1 abajo) y cuánto se amplía (z): así el personaje parece estar de pie en él
-const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25], celestiales: [.9, 1.3], condenados: [.88, 1.3], juguetes: [.78, 1.3], juegos: [.8, 1.3], rocio: [.86, 1.3], elementos: [.9, 1.3] };
+const BG_POS = { circo: [.9, 1.35], estadio: [.88, 1.35], piedra: [.9, 1.3], fogon: [.92, 1.3], ecos: [.78, 1.3], engranajes: [.9, 1.3], sindescanso: [.86, 1.25], selva: [.86, 1.3], loto: [.88, 1.3], manada: [.8, 1.35], profundidades: [.88, 1.3], visitantes: [.86, 1.3], circuito: [.86, 1.25], celestiales: [.9, 1.3], condenados: [.88, 1.3], juguetes: [.78, 1.3], juegos: [.8, 1.3], rocio: [.86, 1.3], elementos: [.9, 1.3], nieves: [.86, 1.3] };
 function placeBg(bg) {   // coloca la foto para que el suelo quede justo donde pisa el personaje (82 % del alto del visor)
   const v = $('#viewer'); if (!bg) { v.style.backgroundImage = v.style.backgroundColor = ''; return; }
   const h = v.clientHeight; if (!h) return requestAnimationFrame(() => placeBg(bg));
-  const [f, z0] = BG_POS[bg] || [.85, 1.25], z = bg === 'juguetes' || bg === 'juegos' || bg === 'rocio' || bg === 'elementos' ? Math.max(z0, v.clientWidth / h * 1.01) : z0, col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
+  const [f, z0] = BG_POS[bg] || [.85, 1.25], z = bg === 'nieves' ? Math.max(z0, v.clientWidth / h * 1.47) : bg === 'juguetes' || bg === 'juegos' || bg === 'rocio' || bg === 'elementos' ? Math.max(z0, v.clientWidth / h * 1.01) : z0, col = BG_COL[bg], u = new URL('assets/fondos/' + bg + '.webp', location.href).href;
   v.style.backgroundColor = col; v.style.backgroundImage = `linear-gradient(to bottom, transparent 75%, ${col}), url(${u})`;
   v.style.backgroundSize = `100% 100%, auto ${Math.round(z * h)}px`; v.style.backgroundRepeat = 'no-repeat';
   v.style.backgroundPosition = `0 0, center ${Math.round(.82 * h - f * z * h)}px`;
 }
-const BG_COL = {"elementos": "#876555", "rocio": "#5fae2c", "celestiales": "#8f7fd8", "condenados": "#a03048", "juguetes": "#a05c40", "juegos": "#5f4a78", "circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
+const BG_COL = {"nieves": "#4a52cc", "elementos": "#876555", "rocio": "#5fae2c", "celestiales": "#8f7fd8", "condenados": "#a03048", "juguetes": "#a05c40", "juegos": "#5f4a78", "circuito": "#3d379b", "circo": "#9c5640", "ecos": "#4b2f6a", "engranajes": "#785343", "estadio": "#73a028", "fogon": "#94654d", "loto": "#a0466e", "manada": "#786a39", "piedra": "#605052", "profundidades": "#5b3a57", "selva": "#7b891f", "sindescanso": "#432f7a", "visitantes": "#6a6ac4"};   // color del borde de abajo de cada fondo: sigue por debajo del visor
 const TRIO_LADDER = () => [
   { lv: 3, items: [['foto', 'Foto especial del trío']] },
   { lv: 5, items: [['marco', 'Marco del trío']] },
@@ -490,7 +490,7 @@ const trioOf = id => { const [a, k] = String(id || '').split(':'); return a === 
 const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0));
 const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
-const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp?v=3" alt=""></div>`;
+const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava avatrio" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp?v=4" alt=""></div>`;
 const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : M.key === 'engranajes' ? 't_engranajes_2' : M.key === 'loto' ? 't_loto' : M.key === 'fogon' ? 't_fogon_2' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
 const trioFrame = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="afr afr-t${M.key}">${trioPhoto(M, c)}<i class="afr-im"></i><b class="afr-eng">${M.plate}</b></div>`;
 const trioC = t => (CHARS[t] && (CHARS[t].trioColor || CHARS[t].color)) || '#888';
@@ -888,7 +888,7 @@ function createUnit(type, tm, c, r, level = 1, o = {}) {
   { const k = unitSkin(u); if (k && (k.cristal || k.choco || k.guitarra || k.musica)) for (const n of k.cristal ? ['fx_cristal_morado'] : k.choco ? ['fx_choco_charco', 'fx_choco_gota'] : ['fx_nota']) createFx(n); if (k && k.choco) createProp('choco_onza', 1); if (k && k.guitarra) createProp('mauna_guitarra', 1); if (k && k.musica) createProp('kairo_altavoz', 1); }
   if (esCueva(u)) for (const n of type === 'tanko' ? ['cav_roca', 'cav_hielo'] : type === 'duno' ? ['sk_duno_bola', 'cav_llama', 'cav_hoguera'] : type === 'sise' ? ['cav_serpiente', 'cav_pluma_blanca', 'cav_pluma_negra'] : ['cav_plato', 'cav_cafe', 'cav_carne']) createProp(n, 1);
   if (esSuperv(u)) { createProp('sup_bala', 1); for (const n of ['cartucho', 'fogonazo', 'estaca', 'alambre']) createFx('fx_sup_' + n); }
-  if (esGalax(u)) createFx('fx_sevg_orbita');
+  if (esGalax(u)) for (const n of u.type === 'carl' ? ['fx_carlg_cometa', 'fx_carlg_nova', 'fx_carlg_anillo'] : ['fx_sevg_orbita']) createFx(n);
   if (esZombi(u)) type === 'syle' ? ['peon', 'alfil', 'torre', 'caballo', 'corona', 'rey', 'charco'].forEach(n => createFx('fx_syzo_' + n)) : type === 'gabriel' ? ['fx_gabz_jeringa', 'fx_gabz_corazon', 'fx_syzo_charco'].forEach(n => createFx(n)) : type === 'clomny' && ['', '_oro', '_diamante'].forEach(n => createProp('zombi_brazo' + n, 1));
   if (type === 'rix') { createProp('rix_colmillo', 1); if (String(tex).includes('faraon')) { createProp('rix_piramide', 1); createProp('rix_ankh', 1); } }   // precarga los colmillos de su súper
   if (type === 'barny') createBat(1);   // precarga sus murciélagos
@@ -965,7 +965,7 @@ function fitStage(r, type) {
     for (let i = 0, n = A.position.count; i < n; i++) { b.expandByPoint(o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld)); if (fuera) { let q = 0; for (let j = 0; j < 4; j++) if (fuera[si.getComponent(i, j)]) q += sw.getComponent(i, j); if (q < .5) bd.expandByPoint(v); } } });
   if (!isFinite(b.min.x) || b.isEmpty()) { r.fr = 0; return false; }
   const sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), alto = bd.isEmpty() ? sz.y : bd.max.y - bd.min.y, s = Math.min(1.32 / alto, 1.68 / (b.max.y - Math.min(0, b.min.y)), 2 / Math.max(sz.x, sz.z)); if (window.__fit) window.__fit[key] = [alto, sz.x, sz.y, sz.z, s].map(q => +q.toFixed(2));
-  FIT[key] = { p: [-c.x * s, -Math.min(0, b.min.y) * s, -c.z * s], s };
+  FIT[key] = { p: [-c.x * s, -Math.min(0, b.min.y) * s, -c.z * s], s, hx: Math.max(sz.x, sz.z * .85) / 2 * s, hz: sz.z / 2 * s, top: (b.max.y - Math.min(0, b.min.y)) * s };
   return false;
 }
 function stageRender(dt) {
@@ -986,7 +986,7 @@ function stageRender(dt) {
     }
   } else if (VW) {
     if (ST.mode === 'profile' && G.screen === 'user' && $('#pf3d') && !$('#pf3d').contains(renderer.domElement)) stageMount('profile');   // por si el lienzo se ha perdido
-    const r = rigs[VW.t]; if (!r) return; r.pv.visible = fitStage(r, VW.t);   /* oculto hasta medir el modelo: así no se ve un instante en grande */ const p = VW.pitch * Math.PI / 180, dist = ST.mode === 'profile' || ST.mode === 'fav' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect)) : 4.7;
+    const r = rigs[VW.t]; if (!r) return; r.pv.visible = fitStage(r, VW.t);   /* oculto hasta medir el modelo: así no se ve un instante en grande */ const p = VW.pitch * Math.PI / 180, ft = FIT[VW.t + '|' + (r.tex || '')] || { hx: 0, hz: 0, top: 0 }, dist = ST.mode === 'profile' || ST.mode === 'fav' ? Math.max(4.2, 0.6 / (0.2309 * camera.aspect), ft.hx * 1.04 / (0.2309 * camera.aspect) + ft.hz * .55, (ft.top - .68) * 1.06 / .2309 + ft.hz * .5) : 4.7;   // favorito: los anchos (Cerbi, Rix, Nimbo…) se ven de más lejos para que quepan enteros; solo aquí
     camera.position.set(0, 0.68 + Math.sin(p) * dist, Math.cos(p) * dist); camera.lookAt(0, 0.68, 0);
     r.pv.rotation.set(0, VW.yaw * Math.PI / 180, 0);
     if (VW.anim === 'attack' || VW.anim === 'super') { VW.loop -= dt; if (VW.loop <= 0) { r.rig.play(VW.anim); if (VW.anim === 'attack' && r.rig.tongueTo) setTimeout(() => r.rig.tongueTo(null), 60); VW.loop = 1.35; } }
@@ -1092,8 +1092,13 @@ const LLAVES = {
   heroes: { name: 'Llave heroica', col: 'Colección de Superhéroes', color: '#ffd60a', frase: '¡Al rescate!', emo: ['antifaz', 'Emoji Antifaz'], marco: ['k-heroes', 'Marco de superhéroes'], skins: ['paira:heroe', 'bushi:heroe', 'peipo:heroe', 'artur:heroe'] },   // Llave: tools/blender/heroes_fx.py; emoji y marco: tools/heroes_img.js
   cueva: { name: 'Llave cavernícola', col: 'Colección Cavernícola', color: '#e0893a', dev: true, frase: '¡Uga, uga!', emo: ['trofeo', 'Emoji Piedra tallada'], marco: ['k-cueva', 'Marco cavernícola'], skins: ['tanko:cueva', 'willson:neolitico', 'duno:fuego', 'sise:chaman'] },   // modo cavernícola: temporada futura, solo desarrollo (brain/proyectos/modo_cavernicola.md). tools/blender/cueva_fx.py y tools/cueva_img.js
   zombi: { name: 'Llave zombi', col: 'Colección Zombi', color: '#7fd13b', dev: true, frase: '¡Cerebrooos!', emo: ['mano', 'Emoji Mano zombi'], marco: ['k-zombi', 'Marco zombi'], skins: ['clomny:zombi', 'syle:zombi', 'gabriel:zombi', 'cryo:superviviente'] },   // temporada futura, solo desarrollo hasta que empiece. tools/blender/zombi_fx.py y tools/zombi_img.js
-  galaxia: { name: 'Llave galáctica', col: 'Colección Galáctica', color: '#8a4cff', dev: true, frase: '¡Esto es de otra galaxia!', emo: ['planeta', 'Emoji Planeta'], marco: ['k-galaxia', 'Marco galáctico'], skins: ['sevora:galactica'] },   // temporada futura, solo desarrollo; faltan 3 skins y el estadio. tools/blender/galaxia_fx.py y tools/galaxia_img.js
+  galaxia: { name: 'Llave galáctica', col: 'Colección Galáctica', color: '#8a4cff', dev: true, frase: '¡Esto es de otra galaxia!', emo: ['planeta', 'Emoji Planeta'], marco: ['k-galaxia', 'Marco galáctico'], skins: ['sevora:galactica', 'carl:galactico'] },   // temporada futura, solo desarrollo; faltan 2 skins y el estadio. tools/blender/galaxia_fx.py y tools/galaxia_img.js
 };
+// PLAZAS por temática (una por colección; imágenes del usuario y js/plaza_temas.js). Con PLZ_ON en false solo las ven y las consiguen las cuentas de desarrollo.
+// Tocan en el laboratorio con un 1 % que NUNCA sube con el reparto (solo es 100 % si ya tienes todo lo demás) y son seguras en el nivel 30 del Pase Plus de su temporada
+const PLZ_ON = false, PLAZAS = { dulce: 'Plaza de chuches', cueva: 'Plaza prehistórica', zombi: 'Plaza zombi', galaxia: 'Plaza galáctica', navidad: 'Plaza navideña' }, plzVis = () => PLZ_ON || isDevAcc() && !PROG.devNormal;
+const plzOk = k => !k || !!PLAZAS[k] && plzVis() && (isDevAcc() || (PROG.plzs || []).includes(k)), miPlaza = () => PROG.plaza && plzOk(PROG.plaza) ? PROG.plaza : '', plzMini = k => `assets/social/${k ? `temas/mini_${k}` : 'mini_plaza'}.webp`, plzImg = () => miPlaza() ? `temas/plaza_${miPlaza()}` : 'plaza';
+const givePlz = k => { PROG.plzs = [...new Set([...(PROG.plzs || []), k])]; };
 for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : k === 'galaxia' ? null : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
 // TEMPORADAS de 2 meses: su llave solo sale mientras dura; al acabar desaparece 6 meses y después vuelve a salir como las demás.
 // Con TEMP_ON en false no empieza ninguna (solo se ven en cuentas de desarrollo): el usuario dice cuándo se encienden
@@ -1104,12 +1109,14 @@ const SKIN_PRONTO = {};   // en su colección pero sin modelo aún: salen como �
 // una llave con «hasta» deja de poder tocar cuando pasa ese día (incluido); las que ya tienes se siguen pudiendo usar
 const keyLive = k => { const h = LLAVES[k].hasta; return (!h || Date.now() < new Date(h + 'T23:59:59.999').getTime()) && (!TEMP_ON || tempFase(k) !== 'pausa'); }, keysLive = () => Object.keys(LLAVES).filter(k => keyLive(k) && (keyPub(k) || isDevAcc()));
 const keyPub = k => (TEMPORADAS[k] ? tempVis(k) : !LLAVES[k].dev) && LLAVES[k].skins.length > 3 && LLAVES[k].skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v); });   // las de temporada esperan a la suya
-const LAB_P = { skin: 10, emo: 15, frase: 15, marco: 15, est: 15 };   // % de cada skin, del emoji, de la frase (se usa como un emoji), del marco y del estadio (desde el 27-12 no tocan monedas: su parte es del estadio). Lo que ya tienes reparte su % entre todo lo que falta
+const LAB_P = { skin: 10, emo: 15, frase: 15, marco: 15, est: 15, plz: 1 };   // con plaza, el estadio baja a 14
+// % de cada skin, del emoji, de la frase (se usa como un emoji), del marco y del estadio (desde el 27-12 no tocan monedas: su parte es del estadio). Lo que ya tienes reparte su % entre todo lo que falta
 const KEY_PACK = 3, KEY_FROM_NEW = 2;   // sobres: 3 % de llave al azar; 2 de esos 3 puntos se quitan a los personajes nuevos y 1 a las cartas
 // SKINS (aspectos): todas iguales, sin categorías. No cambian nada de la partida.
 // MODO DULCE (temporada de dulces, aún sin activar; ver brain/proyectos/modo_dulce.md): sus skins (dulce: true) solo se ven en cuentas de desarrollo
 const SKINS = {
   // colección galáctica (solo desarrollo): galax: true → planta espacial y planetas alrededor con el súper cargado
+  carl: [{ id: 'galactico', name: 'Carl Galáctico', tex: 'glb:sk_carl_galaxia', galax: true, fxc: '#7a5cff', pose: 'assets/skins/carl_galactico_pose.webp', dulce: true }],   // dado de nebulosa, estela de cometa, chispazo y anillo: tools/blender/sk_carl_galaxia_fx.py
   sevora: [{ id: 'galactica', name: 'Sevora Galáctica', tex: 'glb:sk_sevora_galaxia', galax: true, fxc: '#9a5cff', pose: 'assets/skins/sevora_galactica_pose.webp', dulce: true }],
   // modo zombi (solo desarrollo): zombi: true → malabares con brazos arrancados (tools/blender/clomny_zombi_*.py)
   clomny: [{ id: 'zombi', name: 'Clomny Zombi', tex: 'glb:sk_clomny_zombi', zombi: true, fxc: '#7fd13b', pose: 'assets/skins/clomny_zombi_pose.webp', dulce: true }],
@@ -1366,12 +1373,16 @@ function showReward(res, tier = 'normal') {
       title = `+${res.n} monedas`; sub = `Ahora tienes ${PROG.coins}`;
     } else if (res.kind === 'llave') {
       const L = LLAVES[res.k]; art = `<div class="rw-key"><img src="assets/lab/llave_${res.k}.webp" alt=""></div>`; title = `¡${L.name}!`; sub = 'Úsala en el laboratorio de la tienda';
+    } else if (res.kind === 'ver') {   // enseñar algo en grande (calendario): imagen o html propio
+      art = res.html || `<div class="rw-key"><img src="${res.img}" alt=""></div>`; title = res.title; sub = res.sub || '';
     } else if (res.kind === 'marco') {
       art = `<div class="rw-key rw-marco">${avatarHtml(myProfile().avatar || 'bushi', 'sp:' + res.k)}</div>`; title = `¡${res.name}!`; sub = 'Póntelo en Personalizar → Marco';
     } else if (res.kind === 'frase') {
       art = `<div class="rw-key"><b class="rw-frase o">${res.name}</b></div>`; title = '¡Frase nueva!'; sub = 'Ya puedes usarla como emoji en las partidas';
     } else if (res.kind === 'est') {
       art = `<div class="rw-key rw-est"><img src="${estMini(res.k)}" alt=""></div>`; title = '¡Estadio nuevo!'; sub = res.name || estN(res.k); extra = `<p class="rw-next">Póntelo en tu perfil: Personalizar → Estadio</p>`;
+    } else if (res.kind === 'plz') {
+      art = `<div class="rw-key rw-est"><img src="${plzMini(res.k)}" alt=""></div>`; title = '¡Plaza nueva!'; sub = PLAZAS[res.k]; extra = `<p class="rw-next">Póntela en tu perfil: Personalizar → Plaza</p>`;
     } else if (res.kind === 'emoji') {
       art = `<div class="rw-key"><img src="assets/emo/${res.e}_anim.webp" alt=""></div>`; title = '¡Emoji nuevo!'; sub = `${res.name}: ya puedes usarlo en las partidas`;
     } else if (res.kind === 'semo') {
@@ -1513,7 +1524,7 @@ const BIBLIO = [{"0":[[22.6,34.8],[3.7,11.8],[37.6,11.2],[38.3,11.2],[38.8,84.0]
 let bibScroll = 0;
 function openStoryList() {
   document.querySelectorAll('.overlay.storybox').forEach(x => x.remove());
-  const el = document.createElement('div'), en = window.LANG === 'en' ? 'en' : 'es', im = f => `assets/historia/biblio/b${f}.webp`; el.className = 'overlay storybox bibbox';
+  const el = document.createElement('div'), en = window.LANG === 'en' ? 'en' : 'es', im = f => `assets/historia/biblio/b${f}.webp?v=2`; el.className = 'overlay storybox bibbox';
   const estado = i => { const l = TRIOS[i][2], n = l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length; return !storyOpen(i) ? ['lock', `${n}/3`] : window.__story && window.__story.has(i) ? ['', ''] : ['lock', 'Pronto']; };
   const libro = (i, [[cx, cy], ...P]) => { const [c, t] = estado(+i);
     return `<button class="biblib ${c}" data-i="${i}" aria-label="${TRIOS[i][0]}" style="--m:url(${new URL(im('m' + i), location.href).href});clip-path:polygon(${P.map(p => p[0] + '% ' + p[1] + '%').join(',')})"></button>${t ? `<span class="biblk o" style="left:${cx}%;top:${cy}%">${t}</span>` : ''}`; };
@@ -1709,7 +1720,7 @@ function avatarHtml(av, frame) {
   const [ft, fv] = String(frame || '').split(':');
   if (!CHARS[ft]) return img;
   const nm = CHARS[ft].name.toUpperCase();   // en la placa va el personaje del marco (el que subiste)
-  return `<div class="afr afr-${fv}">${img}<i class="afr-im"></i><b class="afr-eng">${nm}</b></div>`;   // marco de imagen (assets/marcos) con el nombre en la placa
+  return `<div class="afr afr-${fv}">${img}<i class="afr-im"></i><b class="afr-eng"${fv === 'nombre' ? ` style="font-size:${Math.min(14.5, 104 / nm.length).toFixed(1)}cqw"` : ''}>${nm}</b></div>`;   // marco de imagen (assets/marcos) con el nombre en la placa
 }
 // rango de maestría según el nivel del personaje (lo que se ve bajo tu favorito)
 const RANKS = [{ lv: 10, id: 'as', name: 'As' }, { lv: 9, id: 'diamante', name: 'Diamante' }, { lv: 8, id: 'oro', name: 'Oro' }, { lv: 5, id: 'plata', name: 'Plata' }, { lv: 3, id: 'bronce', name: 'Bronce' }];   // los mismos niveles que las recompensas de MASTERY
@@ -1815,6 +1826,9 @@ function openCustomize(tab = 'foto') {
       const cur = PROG.est && estOk(PROG.est) ? PROG.est : '', L = [...estMios(), ...Object.keys(ESTADIOS).filter(k => !estOk(k) && (estHist(k) >= 0 || Object.keys(LLAVES).some(l => LLAVES[l].est === k && keysLive().includes(l))))];
       return `<p class="cuhint">${iTip('Online, abajo se ve tu estadio y arriba el de tu rival. Contra bots y jefes sale solo el tuyo. Los de los tríos se ganan al terminar su historia y los de las colecciones, en el laboratorio.')}</p><button class="mdopt cuest${cur ? '' : ' on'}" data-e=""><span class="mdic">${ic('dado')}</span><b class="o">Automático</b><small>Uno de los tuyos al azar</small></button><div class="cuests">${L.map(k => { const ok = estOk(k); return `<button class="cuest cuestc${ok ? '' : ' locked'}${k === cur ? ' on' : ''}" data-e="${k}"><img src="${estMini(k)}" alt="" loading="lazy"><b class="o">${estN(k)}</b><small>${k === cur ? 'En uso' : ok ? '' : estComo(k)}</small></button>`; }).join('')}</div>`;
     }
+    if (tab === 'plaza') { const cur = miPlaza();
+      return `<p class="cuhint">${iTip('La plaza de tu zona social. Las de las colecciones salen en el laboratorio (1 %) y son seguras en el nivel 30 del Pase Plus de su temporada.')}</p><div class="cuests">${['', ...Object.keys(PLAZAS)].map(k => { const ok = plzOk(k); return `<button class="cuest cuestc cuplz${ok ? '' : ' locked'}${k === cur ? ' on' : ''}" data-z="${k}"><img src="${plzMini(k)}" alt="" loading="lazy"><b class="o">${k ? PLAZAS[k] : 'Plaza de siempre'}</b><small>${k === cur ? 'En uso' : ok ? '' : LLAVES[k].col}</small></button>`; }).join('')}</div>`;
+    }
     if (tab === 'fav') return `${autoFav() ? '<div class="pf3d cu3d" id="cu3d"></div>' : ''}<button class="mdopt fpauto${PROG.favPick ? '' : ' on'}"><span class="mdic">${ic('dado')}</span><b class="o">Automático</b><small>El que más batallas has jugado</small></button>
       <div class="dcoll fpgrid">${TYPES.filter(owns).map(t => miniCard(t, PROG.favPick === t ? '<div class="inDeck o">★</div>' : '')).join('')}</div>`;
     const list = tab === 'maestria' ? Object.fromEntries([['', 'Sin maestría'], ...Object.values(TRIO_MASTERY).map(M => 'trio:' + M.key).filter(masteryOk).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(t => masteryOk(t) && masteryName(t)).map(t => [t, '«' + masteryName(t) + '»']), ...TYPES.filter(diaOk).map(t => ['dia:' + t, '«' + DIA[t][0] + '»'])]) : Object.fromEntries(Object.entries(BACKS).filter(([k]) => backOk(k)));
@@ -1825,9 +1839,10 @@ function openCustomize(tab = 'foto') {
     const me = myProfile(), mt = me.mastery && masteryName(me.mastery);
     // vista previa: cómo queda tu perfil ahora mismo (se actualiza con cada cambio)
     const prev = `<div class="cuprev"><div class="cuprev-ava">${avatarHtml(me.avatar, me.frame)}</div><div class="cuprev-txt"><b class="o">${PROG.name || ''}</b>${mt ? `<small class="o">«${mt}»</small>` : ''}<span>${BACKS[me.bg] ? 'Lobby: ' + BACKS[me.bg] : ''}</span></div></div>`;
-    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Personalizar</h2>${prev}<div class="cutabs">${tabs.map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}<button class="cuestb${tab === 'estadio' ? ' on' : ''}" data-tab="estadio">Estadio</button></div>${body()}</div>`;
+    el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">Personalizar</h2>${prev}<div class="cutabs">${tabs.map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}<button class="cuestb${plzVis() ? ' med' : ''}${tab === 'estadio' ? ' on' : ''}" data-tab="estadio">Estadio</button>${plzVis() ? `<button class="cuestb med${tab === 'plaza' ? ' on' : ''}" data-tab="plaza">Plaza</button>` : ''}</div>${body()}</div>`;
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); };
     el.querySelectorAll('.cuest[data-e]').forEach(c => c.onclick = () => { const k = c.dataset.e; if (k && !estOk(k)) { sfx.no(); return lobbyWarn(estN(k) + '<small>' + estComo(k) + '</small>'); } sfx.merge(); if (k) { PROG.est = k; if (ESTADIOS[k]) cargaEstadio(k); } else delete PROG.est; saveProg(); const y = el.querySelector('.mdbox').scrollTop; draw(); el.querySelector('.mdbox').scrollTop = y; });
+    el.querySelectorAll('.cuplz').forEach(c => c.onclick = () => { const k = c.dataset.z; if (!plzOk(k)) { sfx.no(); return lobbyWarn(PLAZAS[k] + '<small>' + LLAVES[k].col + '</small>'); } sfx.merge(); if (k) PROG.plaza = k; else delete PROG.plaza; saveProg(); const y = el.querySelector('.mdbox').scrollTop; draw(); el.querySelector('.mdbox').scrollTop = y; });
     el.querySelectorAll('.cutabs button').forEach(b => b.onclick = () => { sfx.click(); tab = b.dataset.tab; draw(); });
     const favOk = t => { sfx.merge(); if (t) PROG.favPick = t; else delete PROG.favPick; saveProg(); renderProfile(); const y = el.querySelector('.mdbox').scrollTop; draw(); el.querySelector('.mdbox').scrollTop = y; };
     if (tab === 'fav') { el.querySelector('.fpauto').onclick = () => favOk(null); el.querySelectorAll('.fpgrid .dcard').forEach(c => c.onclick = () => favOk(c.dataset.t)); }
@@ -2293,36 +2308,39 @@ function renderShopPage() {
 /* ---------- LABORATORIO: metes una llave en la máquina y te da una recompensa al azar de su colección ---------- */
 const keyN = k => (PROG.keys || {})[k] || 0;
 // colección completa (sus 4 skins, su emoji y su marco): deja de dar llaves; las que sobren se cambian 2 por 1 (así no se sacan monedas sin parar)
-const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && !labStage(id); }) && (!L.emo || labHas('emo:' + L.emo[0])) && (!L.frase || labHas('frase:' + k)) && (!L.marco || labHas('marco:' + L.marco[0])) && (!L.est || labHas('est:' + L.est)); };
+const plzLab = k => !!PLAZAS[k] && plzVis();   // su colección tiene plaza y se puede conseguir
+const keyDone = k => { const L = LLAVES[k]; return L.skins.every(id => { const [t, v] = id.split(':'); return !!skinOf(t, v) && !labStage(id); }) && (!L.emo || labHas('emo:' + L.emo[0])) && (!L.frase || labHas('frase:' + k)) && (!L.marco || labHas('marco:' + L.marco[0])) && (!L.est || labHas('est:' + L.est)) && (!plzLab(k) || labHas('plz:' + k)); };
 const keyNada = k => labOdds(k, false).nada;   // ahora mismo no puede dar nada: lo tienes todo, o solo faltan skins de personajes que no tienes
 const keysDrop = () => keysLive().filter(k => !keyNada(k));
 const keySwap = k => keyNada(k) && keysDrop().length > 0;   // no se usa en la máquina: se puede cambiar
 function addKey(k, n = 1) { PROG.keys = { ...(PROG.keys || {}), [k]: Math.max(0, keyN(k) + n) }; }
 // las cuentas de desarrollo ya tienen todas las skins: para probar, el laboratorio lleva su propia lista de lo que ya ha tocado
-const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('marco:') ? (PROG.sframes || []).includes(id.slice(6)) : id.startsWith('frase:') ? (PROG.frases || []).includes(id.slice(6)) : id.startsWith('est:') ? (PROG.ests || []).includes(id.slice(4)) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : /^s(emo|ava):/.test(id) ? skxHas(id.slice(0, 4), id.slice(5)) : PROG.skins.includes(id);
+const labHas = id => isDevAcc() ? (PROG.labGot || []).includes(id) : id.startsWith('marco:') ? (PROG.sframes || []).includes(id.slice(6)) : id.startsWith('frase:') ? (PROG.frases || []).includes(id.slice(6)) : id.startsWith('plz:') ? (PROG.plzs || []).includes(id.slice(4)) : id.startsWith('est:') ? (PROG.ests || []).includes(id.slice(4)) : id.startsWith('emo:') ? (PROG.emos || []).includes(id.slice(4)) : /^s(emo|ava):/.test(id) ? skxHas(id.slice(0, 4), id.slice(5)) : PROG.skins.includes(id);
 const labStage = id => !labHas(id) ? 'skin' : !labHas('semo:' + id) ? 'semo' : !labHas('sava:' + id) ? 'sava' : '';   // qué puede tocar de cada skin: la skin → su emoji → su foto → nada (ya lo tienes todo)
 function labOdds(k, sure = PROG.labSure === k) {   // % ahora mismo: cada skin da por tandas skin → emoji → foto con el mismo %; la parte de lo que ya tienes se reparte entre todo lo que falta
   const L = LLAVES[k], sk = L.skins.map(id => { const [t, v] = id.split(':'); return { id, t, sk: skinOf(t, v), st: labStage(id), has: !labStage(id), own: owns(t), name: SKIN_PRONTO[id] }; }), can = sk.filter(s => s.sk && !s.has && s.own), nue = can.filter(s => s.st === 'skin');
   if (sure && nue.length) {   // llave de regalo: skin segura
     for (const s of sk) s.p = nue.includes(s) ? 100 / nue.length : 0;
-    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, frase: L.frase ? { id: 'frase:' + k, name: L.frase, has: labHas('frase:' + k), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, est: L.est ? { id: 'est:' + L.est, k: L.est, name: estN(L.est), has: labHas('est:' + L.est), p: 0 } : null };
+    return { sk, sure: true, emo: L.emo ? { id: 'emo:' + L.emo[0], e: L.emo[0], name: L.emo[1], has: labHas('emo:' + L.emo[0]), p: 0 } : null, frase: L.frase ? { id: 'frase:' + k, name: L.frase, has: labHas('frase:' + k), p: 0 } : null, marco: L.marco ? { id: 'marco:' + L.marco[0], k: L.marco[0], name: L.marco[1], has: labHas('marco:' + L.marco[0]), p: 0 } : null, est: L.est ? { id: 'est:' + L.est, k: L.est, name: estN(L.est), has: labHas('est:' + L.est), p: 0 } : null, plz: plzLab(k) ? { id: 'plz:' + k, k, name: PLAZAS[k], has: labHas('plz:' + k), p: 0 } : null };
   }
   const total = can.length ? LAB_P.skin * sk.filter(x => x.sk && !x.has).length : 0;   // lo de personajes que no tienes se reparte entre las otras skins
   for (const s of sk) s.p = can.includes(s) ? total / can.length : 0;
   const ex = (pre, d, p) => { if (!d) return null; const id = pre + ':' + d[0], has = labHas(id); return { id, name: d[1], has, p: has ? 0 : p }; };
-  const emo = ex('emo', L.emo, LAB_P.emo), marco = ex('marco', L.marco, LAB_P.marco), frase = ex('frase', L.frase && [k, L.frase], LAB_P.frase), est = ex('est', L.est && [L.est, estN(L.est)], LAB_P.est); if (est) est.k = L.est; if (emo) emo.e = L.emo[0]; if (marco) marco.k = L.marco[0];
-  const T = [...sk, emo, frase, marco, est].filter(Boolean), suma = T.reduce((a, x) => a + x.p, 0); if (suma) for (const x of T) x.p *= 100 / suma;   // lo conseguido reparte su % entre todo lo demás: siempre suma 100
-  return { sk, emo, frase, marco, est, nada: !suma };
+  const emo = ex('emo', L.emo, LAB_P.emo), marco = ex('marco', L.marco, LAB_P.marco), frase = ex('frase', L.frase && [k, L.frase], LAB_P.frase), est = ex('est', L.est && [L.est, estN(L.est)], plzLab(k) ? LAB_P.est - LAB_P.plz : LAB_P.est); if (est) est.k = L.est; if (emo) emo.e = L.emo[0]; if (marco) marco.k = L.marco[0];
+  const T = [...sk, emo, frase, marco, est].filter(Boolean), suma = T.reduce((a, x) => a + x.p, 0); const plz = plzLab(k) ? { id: 'plz:' + k, k, name: PLAZAS[k], has: labHas('plz:' + k), p: 0 } : null, queda = T.some(x => !x.has);   // queda: falta algo más, aunque sea de un personaje que no tienes
+  if (plz && !plz.has) plz.p = suma ? LAB_P.plz : queda ? 0 : 100;   // la plaza: siempre 1 %, nunca se lleva parte de lo ya conseguido
+  if (suma) for (const x of T) x.p *= (100 - (plz ? plz.p : 0)) / suma;   // lo conseguido reparte su % entre todo lo demás: siempre suma 100
+  return { sk, emo, frase, marco, est, plz, nada: !suma && !(plz && plz.p) };
 }
 function labRoll(k) {   // gasta la llave y guarda el premio ya (la animación va después: si se cierra el juego no se pierde nada)
-  const O = labOdds(k); if (O.nada) return null; let q = Math.random() * 100, res = null; const uno = O.est && O.est.p ? O.est : O.marco && O.marco.p ? O.marco : O.frase && O.frase.p ? O.frase : O.emo && O.emo.p ? O.emo : null;
+  const O = labOdds(k); if (O.nada) return null; let q = Math.random() * 100, res = null; if (O.plz && O.plz.p && (q -= O.plz.p) < 0) res = { kind: 'plz', id: O.plz.id, k, name: O.plz.name }; const uno = O.est && O.est.p ? O.est : O.marco && O.marco.p ? O.marco : O.frase && O.frase.p ? O.frase : O.emo && O.emo.p ? O.emo : null;
   for (const s of O.sk) if (!res && s.p && (q -= s.p) < 0) res = { kind: s.st, id: s.st === 'skin' ? s.id : s.st + ':' + s.id, t: s.t, sk: s.sk };
   if (!res && (O.sure || !uno)) { const s = O.sk.filter(x => x.p).pop(); res = { kind: s.st, id: s.st === 'skin' ? s.id : s.st + ':' + s.id, t: s.t, sk: s.sk }; }   // (redondeos)
   if (!res && O.emo && O.emo.p && ((q -= O.emo.p) < 0 || uno === O.emo)) res = { kind: 'emoji', id: O.emo.id, e: O.emo.e, name: O.emo.name };
   if (!res && O.frase && O.frase.p && ((q -= O.frase.p) < 0 || uno === O.frase)) res = { kind: 'frase', id: O.frase.id, k, name: O.frase.name };
   if (!res && O.marco && O.marco.p && ((q -= O.marco.p) < 0 || uno === O.marco)) res = { kind: 'marco', id: O.marco.id, k: O.marco.k, name: O.marco.name };
   if (!res && O.est && O.est.p && ((q -= O.est.p) < 0 || uno === O.est)) res = { kind: 'est', id: O.est.id, k: O.est.k, name: O.est.name };
-  { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else if (res.kind === 'semo' || res.kind === 'sava') PROG.skx = [...new Set([...PROG.skx, res.id])]; else if (res.kind === 'marco') giveSF(res.k); else if (res.kind === 'est') PROG.ests = [...new Set([...(PROG.ests || []), res.k])]; else if (res.kind === 'frase') PROG.frases = [...new Set([...(PROG.frases || []), k])]; else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
+  { if (isDevAcc()) PROG.labGot = [...(PROG.labGot || []), res.id]; if (res.kind === 'skin') PROG.skins = [...new Set([...PROG.skins, res.id])]; else if (res.kind === 'semo' || res.kind === 'sava') PROG.skx = [...new Set([...PROG.skx, res.id])]; else if (res.kind === 'marco') giveSF(res.k); else if (res.kind === 'plz') givePlz(res.k); else if (res.kind === 'est') PROG.ests = [...new Set([...(PROG.ests || []), res.k])]; else if (res.kind === 'frase') PROG.frases = [...new Set([...(PROG.frases || []), k])]; else PROG.emos = [...new Set([...(PROG.emos || []), res.e])]; }
   if (PROG.labSure === k) { delete PROG.labSure; PROG.labGift = 'ok'; }
   addKey(k, -1); saveProg(); return res;
 }
@@ -2337,6 +2355,7 @@ function keyInfo(k, sure) {
     ${!O.frase ? '' : row('', O.frase.name, O.frase.has ? '✓' : pctTx(O.frase.p), O.frase.has ? 'Ya la tienes' : 'Frase para usar como emoji', O.frase.has ? 'has' : '').replace('<img src="" alt="">', `<i class="lifr o">${ic('frase')}</i>`)}
     ${!O.marco ? '' : row(`assets/marcos2/${O.marco.k}.webp?v=3`, O.marco.name, O.marco.has ? '✓' : pctTx(O.marco.p), O.marco.has ? 'Ya lo tienes' : 'Marco para cualquier foto', O.marco.has ? 'has' : '')}
     ${!O.est ? '' : row(estMini(O.est.k), O.est.name, O.est.has ? '✓' : pctTx(O.est.p), O.est.has ? 'Ya lo tienes' : 'Estadio para tus partidas', 'liest' + (O.est.has ? ' has' : ''))}
+    ${!O.plz ? '' : row(plzMini(k), O.plz.name, O.plz.has ? '✓' : pctTx(O.plz.p), O.plz.has ? 'Ya la tienes' : 'Plaza para tu zona social. Su 1 % no sube nunca', 'liest' + (O.plz.has ? ' has' : ''))}
     ${O.sure ? '<p class="note"><b>Llave de regalo: ¡skin segura!</b></p>' : ''}<p class="note">${iTip('Solo tocan skins de personajes que ya tienes. Al conseguir una skin, su porcentaje pasa a ser el de su emoji, y después el de su foto. Lo que ya tienes deja de salir y su porcentaje se reparte entre todo lo que te falta. Al completar la colección dejan de salir sus llaves y las que te sobren se cambian 2 por 1.')}</p></div>`;
   el.onclick = e => { if (e.target === el || e.target.closest('.mdx')) { sfx.click(); el.remove(); } }; document.body.appendChild(el);
 }
@@ -2370,7 +2389,10 @@ function calGet() { const H = calHoy(); if (!PROG.cal || PROG.cal.m !== H.m) PRO
 const calPuede = () => { const C = calGet(), H = calHoy(); return C.d !== H.d && C.n < H.dias; };
 // cada semana, mejor: monedas 10 → 15 → 20 → 25 → 30; sobre el 7, el 14 y el 21; llave el 28; y el último día, el marco 100 % (si ya lo tienes, otra llave y una estrella más en el marco)
 const calPremio = (n, dias) => n === dias ? ((PROG.sframes || []).includes('calendario') ? { key: 1 } : { sf: 'calendario' }) : n === 28 ? { key: 1 } : n % 7 === 0 ? { box: ['rand', 'min:azul', 'min:roja'][n / 7 - 1] } : { c: 10 + 5 * Math.floor((n - 1) / 7) };
-const calIco = r => r.key ? '<img src="assets/lab/llave_negra.webp" alt="">' : r.sf ? '<img src="assets/marcos2/calendario.webp?v=3" alt="">' : r.box ? '<img src="assets/sobre.png" alt="">' : `<img class="m" src="assets/moneda.webp" alt=""><b class="o">${r.c}</b>`;
+const calIco = r => r.key ? '<img src="assets/lab/llave_negra.webp" alt="">' : r.sf ? '<img src="assets/marcos2/calendario.webp?v=3" alt="">' : r.box ? '<img src="assets/sobre.png" alt="">' : `<img class="m" src="assets/moneda.webp" alt=""><b>${r.c}</b>`;
+// el premio de una casilla, en grande (al tocarla y al recogerla)
+const calVer = (r, mes, ya) => showReward(r.c ? (ya ? { kind: 'monedas', n: r.c } : { kind: 'ver', img: 'assets/moneda.webp', title: r.c + ' monedas' }) : r.box ? { kind: 'ver', img: 'assets/sobre.png', title: DRAFT_PNAME[r.box], sub: ya ? 'Se abre al cerrar el calendario' : '' }
+  : r.sf ? { kind: 'ver', html: `<div class="rw-key rw-marco">${avatarHtml(myProfile().avatar || 'bushi', 'sp:calendario.1')}</div>`, title: SFRAMES[r.sf][0], sub: ya ? 'Póntelo en Personalizar → Marco' : 'Entra todos los días del mes para conseguirlo' } : { kind: 'ver', img: 'assets/lab/llave_negra.webp', title: 'Una llave', sub: mes ? 'Y una estrella más en tu marco 100 %' : 'La eliges tú' });
 function openCal() {
   document.querySelectorAll('.overlay.calbox').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'overlay calbox';
   const pinta = () => {
@@ -2378,12 +2400,12 @@ function openCal() {
     el.innerHTML = `<div class="calin"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">${CAL_M[H.mes][window.LANG === 'en' ? 1 : 0]}</h2><div class="calp" style="aspect-ratio:${w}/${h};background-image:url(assets/calendario/${H.dias}.webp)">${Array.from({ length: H.dias }, (_, i) => { const n = i + 1, [y, hh] = F[Math.floor(i / 7)], got = n <= C.n, ya = pu && n === C.n + 1, r = calPremio(n, H.dias); return `<button class="calc${got ? ' got' : ''}${ya ? ' ya' : ''}${r.c ? '' : ' esp'}" data-n="${n}" style="left:${pc(x0 + dx * (i % 7), w)};top:${pc(y, h)};width:${pc(cw, w)};height:${pc(hh, h)}">${got && r.sf ? calIco(r) : calIco(r)}${got ? '<i class="o">✓</i>' : ''}</button>`; }).join('')}</div>
       ${pu ? '<button class="btn green calok">Recoger</button>' : `<p class="note">${C.n >= H.dias ? '¡Calendario completo!' : 'Vuelve mañana a por la siguiente casilla'}</p>`}</div>`;
     el.querySelector('.mdx').onclick = () => { sfx.click(); el.remove(); }; const ok = el.querySelector('.calok'); if (ok) ok.onclick = coge; const y = el.querySelector('.calc.ya'); if (y) y.onclick = coge;
-    el.querySelectorAll('.calc:not(.ya)').forEach(b => b.onclick = () => { const r = calPremio(+b.dataset.n, H.dias); sfx.click(); lobbyWarn(r.key ? `Una llave<small>${+b.dataset.n === H.dias ? 'Y una estrella más en tu marco 100 %' : 'La eliges tú'}</small>` : rewardTxt(r)); });
+    el.querySelectorAll('.calc:not(.ya)').forEach(b => b.onclick = () => { const r = calPremio(+b.dataset.n, H.dias); calVer(r, +b.dataset.n === H.dias, false); });
   };
   const coge = () => {
     if (!calPuede()) return; const H = calHoy(), C = calGet(), n = C.n + 1, r = calPremio(n, H.dias), hecho = () => { C.n = n; C.d = H.d; setTimeout(syncMenuBadge); };
-    if (r.key) return pickKey(k => { if (!calPuede()) return; hecho(); addKey(k); const mes = n === H.dias; if (mes) { PROG.calN = sfN('calendario') + 1; renderHomeAvatar(); } saveProg(); sfx.merge(); pinta(); lobbyWarn(`¡${LLAVES[k].name}!<small>${mes ? 'Y una estrella más en tu marco 100 %' : 'Úsala en el laboratorio de la tienda'}</small>`); });
-    hecho(); const tx = giveReward(r); if (r.sf) PROG.calN = 1; saveProg(); renderWallet(); sfx.merge(); pinta(); lobbyWarn('¡' + tx + '!' + (r.box ? '<small>Se abre al cerrar el calendario</small>' : r.sf ? '<small>Póntelo en Personalizar → Marco</small>' : ''));
+    if (r.key) return pickKey(k => { if (!calPuede()) return; hecho(); addKey(k); const mes = n === H.dias; if (mes) { PROG.calN = sfN('calendario') + 1; renderHomeAvatar(); } saveProg(); pinta(); showReward({ kind: 'ver', img: `assets/lab/llave_${k}.webp`, title: `¡${LLAVES[k].name}!`, sub: mes ? 'Y una estrella más en tu marco 100 %' : 'Úsala en el laboratorio de la tienda' }); });
+    hecho(); giveReward(r); if (r.sf) PROG.calN = 1; saveProg(); renderWallet(); pinta(); calVer(r, false, true);
   };
   pinta(); el.onclick = e => { if (e.target === el) el.remove(); }; document.body.appendChild(el);
 }
@@ -2460,7 +2482,7 @@ function renderLab() {
 }
 function useKey(k) {   // la llave ha entrado en la ranura: ahora se gasta y arranca la máquina
   labLoose = null; const res = labRoll(k); if (!res) return renderLab(); labBusy = true; renderLab(); $('#lab').classList.add('busy');
-  const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : res.kind === 'est' ? 'dorada' : ['emoji', 'frase', 'marco', 'semo', 'sava'].includes(res.kind) ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
+  const fin = async () => { await showReward(res, res.kind === 'skin' ? 'dorada' : res.kind === 'est' || res.kind === 'plz' ? 'dorada' : ['emoji', 'frase', 'marco', 'semo', 'sava'].includes(res.kind) ? 'roja' : 'normal'); labBusy = false; $('#lab').classList.remove('busy'); if (G.screen === 'lab') renderLab(); };
   if (!LAB) return fin();
   LAB.run(LLAVES[k].color, (e, n) => { if (e === 'mete') sfx.place(); else if (e === 'barra') sfx.super(); else { sfx.boom(); fin(); } });
 }
@@ -4015,7 +4037,9 @@ const passFree = L => L === 1 || L % 25 === 0 ? { key: 1 } : L === 98 ? { box: '
 // PASE PLUS (de pago; servidor: api/_pagos.js). Apagado para los jugadores hasta el lanzamiento: con PLUS_ON = false solo lo ven las cuentas de desarrollo
 const PLUS_ON = false, PLUS_PRECIO = '4,99 €', plusVis = () => PLUS_ON || isDevAcc();
 // cofre arcoíris en el 1 (personaje nuevo seguro); llave en el 10, 50 y 75; marcos exclusivos en el 25 y el 100; en el 5, 15, 35… un cofre (alterna «mínimo azul» y «mínimo rojo»); el resto, 20 monedas
-const passPlus = L => L === 1 ? { box: 'arcoiris' } : L === 10 || L === 50 || L === 75 ? { key: 1 } : L === 25 ? { sf: 'p-temp' } : L === 100 ? { sf: 'p-elite' } : L % 10 === 5 ? { box: (L - 5) / 10 % 2 === 0 ? 'min:azul' : 'min:roja' } : { c: 20 };
+// nivel 30: la plaza de la temporada en curso, segura (sin temporada en curso, las cuentas de desarrollo ven la de la primera). Quien ya la tiene recibe las monedas de siempre
+const plzTemp = () => { const L = Object.keys(TEMPORADAS), k = TEMP_ON ? L.find(x => tempFase(x) === 'dentro') : L[0]; return k && plzLab(k) ? k : ''; };
+const passPlus = L => L === 30 && plzTemp() ? { plz: plzTemp() } : L === 1 ? { box: 'arcoiris' } : L === 10 || L === 50 || L === 75 ? { key: 1 } : L === 25 ? { sf: 'p-temp' } : L === 100 ? { sf: 'p-elite' } : L % 10 === 5 ? { box: (L - 5) / 10 % 2 === 0 ? 'min:azul' : 'min:roja' } : { c: 20 };
 const passSum = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).c || 0).reduce((a, b) => a + b, 0), passBoxes = f => Array.from({ length: PASS_LV }, (_, i) => f(i + 1).box ? 1 : 0).reduce((a, b) => a + b, 0);
 const passIni = (d = new Date()) => { const m = d.getMonth() - (d.getDate() < 18 ? 1 : 0); return new Date(d.getFullYear(), m - Math.abs(m % 2), 18); };   // día 18 de enero, marzo, mayo, julio, septiembre o noviembre
 const passFin = () => { const a = passIni(); return new Date(a.getFullYear(), a.getMonth() + 2, 18); }, passLeft = () => Math.max(1, Math.ceil((passFin() - new Date()) / 864e5));
@@ -4036,8 +4060,8 @@ const passLv = () => Math.min(PASS_LV, Math.floor(passGet().xp / PASS_STEP));
 function passXp(n) { const P = passGet(), b = passLv(); if (P.seenXp == null) P.seenXp = P.xp; P.xp += n; const a = passLv(); renderPassBadge(); return a > b ? a : 0; }
 function renderPassBadge() { const b = $('#homePass'); if (!b) return; const P = passGet(), L = passLv(); let can = P.deb > 0; for (let i = 1; i <= L; i++) if (!P.f.includes(i) || (P.plus && plusVis() && !P.e.includes(i))) can = true; b.classList.toggle('badge', can); syncMenuBadge(); }
 // imagen de cada premio: el cofre y las monedas de siempre del juego (el tipo de cofre va escrito debajo: «mín. azul»…)
-const passIcon = r => r.sf ? 'assets/pase/' + r.sf + '.webp' : r.key ? 'assets/lab/llave_negra.webp' : r.box ? 'assets/sobre.png' : 'assets/moneda.webp';
-const passCap = r => r.sf ? 'Marco' : r.key ? 'Llave' : r.box ? DRAFT_PNAME[r.box].replace('Cofre ', '').replace('mín. ', 'mín. ') : '+' + r.c;
+const passIcon = r => r.plz ? plzMini(r.plz) : r.sf ? 'assets/pase/' + r.sf + '.webp' : r.key ? 'assets/lab/llave_negra.webp' : r.box ? 'assets/sobre.png' : 'assets/moneda.webp';
+const passCap = r => r.plz ? 'Plaza' : r.sf ? 'Marco' : r.key ? 'Llave' : r.box ? DRAFT_PNAME[r.box].replace('Cofre ', '').replace('mín. ', 'mín. ') : '+' + r.c;
 function passFly(from, src, toCoins) {   // el premio sale volando (a las monedas, o hacia arriba si es un cofre) con chispas
   const a = from.getBoundingClientRect(), w = $('#coinNum'), b = toCoins && w && w.offsetParent ? w.getBoundingClientRect() : { left: innerWidth / 2, top: -40, width: 0, height: 0 };
   const im = document.createElement('img'); im.src = src; im.className = 'psfly'; im.style.left = a.left + 'px'; im.style.top = a.top + 'px'; im.style.width = a.width + 'px'; document.body.appendChild(im);
@@ -4064,7 +4088,7 @@ function openPass() {
     const L = passLv(), old = el.querySelector('.pstrack'), sl = old ? old.scrollLeft : null;
     const st = n => P.f.includes(n) ? 'got' : n <= L ? 'can' : 'lock';
     const PV = plusVis(), nodeP = n => { const r = passPlus(n), s = P.e.includes(n) ? 'got' : P.plus && n <= L ? 'can' : 'lock';   // fila de abajo: premios del Pase Plus
-      return `<div class="psplus ${s}"><button class="psmed" data-p="${n}"${s === 'got' ? ' disabled' : ''} aria-label="Plus, nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}${r.box === 'arcoiris' ? ' psarc' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button><span class="pscap o">${passCap(r)}</span></div>`; };
+      return `<div class="psplus ${s}"><button class="psmed" data-p="${n}"${s === 'got' ? ' disabled' : ''} aria-label="Plus, nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}${r.box === 'arcoiris' ? ' psarc' : ''}${r.plz ? ' psplz' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button><span class="pscap o">${passCap(r)}</span></div>`; };
     const node = n => { const r = passFree(n), s = st(n), hito = n % 10 === 0 || r.key;
       return `<div class="psnode ${s}${hito ? ' hito' : ''}${n <= L ? ' on' : ''}" data-n="${n}">${n > 1 ? `<i class="psroad${n <= L ? ' on' : ''}"></i>` : ''}
         <button class="psmed"${s === 'can' ? '' : ' disabled'} aria-label="Nivel ${n}"><span class="pshex"></span><img class="psico${r.box ? ' pssob' : ''}${r.box === 'arcoiris' ? ' psarc' : ''}" src="${passIcon(r)}" alt="">${s === 'got' ? PS_CHECK : s === 'lock' ? PS_LOCK : ''}</button>
@@ -4110,6 +4134,7 @@ function openPass() {
     tr.querySelectorAll('.psplus .psmed').forEach(b => b.onclick = () => { const n = +b.dataset.p, r = passPlus(n); if (P.e.includes(n)) return; if (!P.plus) { sfx.click(); return plusBuy(); } if (n > passLv()) return sfx.no();
       const ya = t => { P.e.push(n); saveProg(); sfx.merge(); renderPassBadge(); if (t) lobbyWarn(t); };
       if (r.key) { sfx.click(); return pickKey(k => { if (P.e.includes(n)) return; addKey(k); ya(`¡${LLAVES[k].name}!<small>Úsala en el laboratorio de la tienda</small>`); draw(true); }); }
+      if (r.plz) { const ya2 = (PROG.plzs || []).includes(r.plz); givePlz(r.plz); if (ya2) PROG.coins += 1000; ya(''); renderWallet(); draw(true); return showReward(ya2 ? { kind: 'monedas', n: 1000 } : { kind: 'plz', k: r.plz }, 'dorada'); }
       passFly(b, passIcon(r), !!r.c); const t = giveReward(r); ya(r.c ? '' : `¡Premio!<small>${t}</small>`); renderWallet(); setTimeout(() => draw(true), 380); });
     const all = el.querySelector('.psall'); if (all) all.onclick = () => { all.disabled = true; const pend = Array.from({ length: passLv() }, (_, i) => i + 1).filter(n => !P.f.includes(n)), list = pend.filter(n => !passFree(n).key), kn = pend.filter(n => passFree(n).key), keys = () => { if (kn.length) claimKey(kn.shift(), keys); }; let box = 0; if (!list.length) { all.disabled = false; return keys(); }
       list.forEach((n, k) => setTimeout(() => { goN(n, true); setTimeout(() => { if (passFree(n).box) box++; claim(n); if (k === list.length - 1) { renderPassBadge(); setTimeout(() => { draw(true); keys(); if (box) lobbyWarn('¡Premios cobrados!<small>' + box + ' cofre' + (box > 1 ? 's' : '') + '. Se abren en el inicio</small>'); }, 500); } }, 120); }, k * 260)); };
@@ -4448,20 +4473,20 @@ const paseantes = () => { const D = PROG.decks[PROG.deck] || [], f = autoFav(), 
 // en la plaza salen SOLO los 6 del mazo en uso y, si no está en él, tu favorito (nadie más, aunque sea para el espectáculo del circo)
 const socAdios = () => { if (SOC.v !== 'clan' || !PROG.clubName || !PROG.account) return; SOC.g = null; try { navigator.sendBeacon(API, new Blob([JSON.stringify({ op: 'clubAqui', name: PROG.account.name, token: PROG.account.token, fuera: 1 })], { type: 'application/json' })); } catch (e) { } };   // al salir del salón, los demás dejan de verte al momento
 addEventListener('pagehide', socAdios);
-const socPon = (sitio, gente) => { const F = () => { if (G.screen !== 'friends' || SOC.v !== sitio) return; const A = window.__plaza.monta($('#socV'), sitio, gente); A.talla = socSitios; A.dibuja(0); if (A.w) socSitios(A); }; if (window.__plaza) F(); else addEventListener('plaza-lista', F, { once: true }); };
+const socPon = (sitio, gente) => { const tm = sitio === 'plaza' ? miPlaza() : '', F = async () => { if (tm) try { await window.__plaza.traeTema(tm); } catch (e) { } if (G.screen !== 'friends' || SOC.v !== sitio) return; const A = window.__plaza.monta($('#socV'), sitio, gente, tm); A.talla = socSitios; A.dibuja(0); if (A.w) socSitios(A); }; if (window.__plaza) F(); else addEventListener('plaza-lista', F, { once: true }); };
 function socSitios(A) { $('#socV').querySelectorAll('[data-b]').forEach(b => { const [x0, y0, x1, y1] = b.dataset.b.split(',').map(Number); b.style.cssText = `left:${(x0 - A.ox) * A.esc}px;top:${(y0 - A.oy) * A.esc}px;width:${(x1 - x0) * A.esc}px;height:${(y1 - y0) * A.esc}px;font-size:${A.esc * 34}px`; }); }
 function socFin() { if (!SOC.v) return; socAdios(); if (window.__guerra && window.__guerra.cierra) window.__guerra.cierra(); SOC.v = ''; clearInterval(SOC.t); if (window.__plaza) window.__plaza.quita(); $('#clPanel').classList.add('hide'); }
 const socPre = ['plaza', 'clan'].map(n => { const i = new Image(); i.decoding = 'async'; return [i, n]; });   // los dos fondos, cargados de antemano
 function socVe(v) {
-  for (const [i, n] of socPre) if (!i.src) i.src = `assets/social/${n}.webp`;
+  for (const [i, n] of socPre) { const u = `assets/social/${n === 'plaza' ? plzImg() : n}.webp`; if (!i.src.endsWith(u)) i.src = u; }
   const sinClan = v === 'clan' && !PROG.clubName && !TUT.on; if (sinClan) v = 'plaza';   // sin clan no se entra al salón: sale directamente crear o buscar clan (en el tutorial sí, para enseñarlo)
   if (v !== 'clan') socAdios(); clearInterval(SOC.t); SOC.v = v; const p = $('#friends'); p.dataset.v = v; $('#nav').classList.toggle('hide', v !== 'plaza' || sinClan); $('#clPanel').classList.add('hide'); $('#frAdd').classList.add('hide'); p.querySelectorAll('.plzdev').forEach(e => e.remove()); if (window.__plaza) window.__plaza.quita();
-  const V = $('#socV'); V.style.backgroundImage = v === 'amigos' ? '' : `url(assets/social/${v}.webp)`; V.style.backgroundPosition = v === 'clan' ? '84% 50%' : '50% 50%';
+  const V = $('#socV'); V.style.backgroundImage = v === 'amigos' ? '' : `url(assets/social/${v === 'plaza' ? plzImg() : v}.webp)`; const tm = v === 'plaza' ? miPlaza() : ''; V.classList.toggle('tema', !!tm); if (tm) for (const n of ['clan_rojo', 'amigos_rojo', 'amigos_en', 'amigos_en_rojo']) V.style.setProperty('--' + n, `url(${new URL(`assets/social/temas/${n}_${tm}.webp`, document.baseURI)})`); V.style.backgroundPosition = v === 'clan' ? '84% 50%' : '50% 50%';
   if (v === 'plaza') {
-    V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
+    V.innerHTML = `<button data-b="${tm ? '335,450,550,585' : '340,470,545,580'}" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="${tm ? '545,1145,778,1315' : '560,1155,760,1300'}" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231x').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231y').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4484,10 +4509,10 @@ function socVe(v) {
   }
 }
 // logo del clan SOLO en los 2 estandartes del césped, a los lados del castillo; lo demás del castillo se queda como está dibujado. [x, y, tamaño, giro, inclinación]
-const BANDERAS = [[156, 446, 45, -3, -14], [604, 353, 37, 2, -10]];
+const BANDERAS = [[156, 446, 45, -3, -14], [604, 353, 37, 2, -10]], BANDERAS_T = [[153, 456, 45, -3, -14], [601, 345, 40, 2, -10]];   // _T: en las plazas por temática
 function socBand() {
   const V = $('#socV'); if (SOC.v !== 'plaza') return; V.querySelectorAll('.socban').forEach(e => e.remove()); if (!PROG.clubName || !PROG.clubShield) return;
-  V.insertAdjacentHTML('afterbegin', BANDERAS.map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
+  V.insertAdjacentHTML('afterbegin', (miPlaza() ? BANDERAS_T : BANDERAS).map(([x, y, q, r, s]) => `<span class="socban" data-b="${x - q / 2},${y - q / 2},${x + q / 2},${y + q / 2}"><i style="transform:rotate(${r}deg) skewY(${s}deg)">${shieldSvg(PROG.clubShield, 64)}</i></span>`).join('')); const A = window.__plaza && window.__plaza.act; if (A && A.w) socSitios(A);
 }
 let SBOC = null;   // bocadillo del salón del clan: al tocar a alguien salen su nombre y «+ Añadir amigo» (el perfil se quitó el 27-12: petaba el juego) encima de su cabeza
 function cierraSoc() { if (SBOC) { const A = window.__plaza && window.__plaza.act; if (A) A.quieto = null; SBOC.el.remove(); SBOC = null; } }
@@ -4655,18 +4680,14 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n16', title: '¡Novedades en GREVOS!', items: [
-  [ic('llave'), 'Colecciones sin monedas', 'Las llaves ya no dan monedas: ahora es más fácil que te toque el estadio. Y lo que ya tienes deja de salir.'],
-  [ic('cartas'), 'Draft más barato', 'Entrar cuesta ahora 100 monedas.'],
-  [ic('frase'), 'Más emojis para todos', 'Ya puedes usar los de contento, triste y enfadado.'],
-  [ic('huella'), 'La plaza se mueve', 'Los personajes juegan, bailan, compran y comentan las novedades.'],
-] };
-function openNews(force) {
-  if (!force && (PROG.tut || PROG.news === NEWS.v)) return; PROG.news = NEWS.v; saveProg();
-  const el = document.createElement('div'); el.className = 'overlay newsbox';
-  el.innerHTML = `<div class="mdbox"><button class="mdx" aria-label="Cerrar">✕</button><h2 class="o">${NEWS.title}</h2>${NEWS.items.map(([i, t, d]) => `<div class="newsrow"><span class="newsic">${i}</span><div><b class="o">${t}</b><small>${d}</small></div></div>`).join('')}<button class="btn green newsok">¡Vamos!</button></div>`;
-  const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.querySelector('.newsok').onclick = close; el.onclick = e => { if (e.target === el) close(); };
-  document.body.appendChild(el);
+const NEWS = { v: 'n17' };   // al cambiar v, la ventana sale sola una vez. Los textos (historial por versiones y Meta) están en js/novedades.js
+async function openNews(force) {
+  if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
+  const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
+  let M; try { M = await import('./novedades.js?v=20261231y'); } catch (e) { return el.remove(); }
+  PROG.news = NEWS.v; saveProg();
+  M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
+  const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
 }
 const myTm = () => NET.on && !NET.host ? 'e' : 'p';   // en el amistoso, el invitado ve la simulación al revés
 
@@ -8608,12 +8629,16 @@ function treasonGold(u, L, A) {
 /* CARL (el hombre dado, guardia del casino). Básico «Tirada de dados»: 1 dado en línea recta hacia el objetivo (solo ese decide el alcance) y, desde ★2, otros 2 en las dos diagonales de esa dirección.
    Súper «La suerte está echada»: sale un número del 1 al 6 (★2: 2-6, ★3: 4-6) y lanza esos dados, cada uno a un rival; 50 % de quemar o aturdir. Dado: tools/blender/carl_dado.py */
 const CARL_CARA = { 1: [0, 0], 6: [0, Math.PI], 2: [0, -Math.PI / 2], 5: [0, Math.PI / 2], 3: [Math.PI / 2, 0], 4: [-Math.PI / 2, 0] };   // giro para que cada cara mire hacia +Z
-function carlDie(A, B, dur, size, arc, done, col = '#ffc4dc') {   // dado que vuela de A a B dando vueltas y rebota al llegar
-  const mesh = createProp('carl_dado', size), ax = vrand(0, 6.28); B3.scene.add(mesh); let tr = 0;
+// Carl Galáctico (solo dibujo): el chispazo de estrella al dar
+const carlNova = (x, y, h, s) => fx3('fx_carlg_nova', { solid: true, dur: .26, tick(p, m, k) { m.position.copy(W3(x, y, h)); m.quaternion.copy(_camQ()); m.rotateZ(k * .9); m.scale.setScalar(s * (.35 + .65 * Math.min(1, k * 2.6))); m.material.opacity = 1 - k * k; } });
+function carlDie(A, B, dur, size, arc, done, col = '#ffc4dc', gx = false) {   // dado que vuela de A a B dando vueltas y rebota al llegar
+  const mesh = createProp(gx ? 'carl_dado_galaxia' : 'carl_dado', size), ax = vrand(0, 6.28); B3.scene.add(mesh); let tr = 0;
+  if (gx) { const ry = Math.atan2(B[0] - A[0], A[1] - B[1]), H = q => .55 - .3 * q + arc * Math.sin(q * Math.PI);   // estela de cometa detrás del dado
+    fx3('fx_carlg_cometa', { solid: true, dur: dur + .1, tick(p, m) { const q = Math.min(1, p.t / dur), out = clamp((dur + .1 - p.t) / .1, 0, 1); m.position.copy(W3(A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, H(q))); m.rotation.set(-(arc * Math.cos(q * Math.PI) * 3.14 - .3) / Math.max(1, Math.hypot(B[0] - A[0], B[1] - A[1])), ry, 0, 'YXZ'); m.scale.set(size * 1.5, size * 1.5, size * 2.6 * Math.min(1, .15 + q * 2) * out + .001); m.material.opacity = .9 * out; }, end() { carlNova(B[0], B[1], .3, size * 1.7); } }); }
   sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {
     p.t += dt; const q = Math.min(1, p.t / dur), z = Math.max(0, p.t - dur) / .28, x = A[0] + (B[0] - A[0]) * (q + z * .06), y = A[1] + (B[1] - A[1]) * (q + z * .06);
     if (p.mesh) { p.mesh.position.copy(W3(x, y, q < 1 ? .55 - .3 * q + arc * Math.sin(q * Math.PI) : .25 + .35 * Math.sin(Math.min(1, z) * Math.PI))); p.mesh.rotation.set(p.t * 15 + ax, p.t * 11, ax); p.mesh.scale.setScalar(z > .6 ? Math.max(.01, 1 - (z - .6) / .4) : 1); }
-    if (q < 1) for (tr += dt; tr > .035; tr -= .035) burstAt(x, y, .5 - .25 * q + arc * Math.sin(q * Math.PI), col, 1, { glow: true, spd: .15, up: .1, life: .28, size: size * .22, g: 0 });
+    if (q < 1) for (tr += dt; tr > (gx ? .07 : .035); tr -= gx ? .07 : .035) burstAt(x, y, .5 - .25 * q + arc * Math.sin(q * Math.PI), gx && col === '#ffc4dc' ? '#b98cff' : col, 1, { glow: true, spd: .15, up: .1, life: .28, size: size * .22, g: 0 });
     if (z >= 1) { p.done = true; dropMesh(p); }
   } });
   if (done) schedule(dur, done);
@@ -8626,21 +8651,22 @@ function carlDice(u, t) {
     for (const [x, y] of dirs) {
       let hit = null, step = 3; for (let i = 1; i <= 3 && !hit; i++) { hit = foes.find(v => { const p = cellOf(v); return p.c === s.c + x * i && p.r === s.r + y * i; }) || null; if (hit) step = i; }
       const B = hit ? [hit.gx, hit.gy] : [clamp(A0[0] + x * 3, .2, COLS - .2), clamp(A0[1] + y * 3, .2, ROWS - .2)], fly = .1 + step * .06;
-      carlDie(A0, B, fly, .3, .22, hit && (() => { if (!hit.alive) return; damage(hit, dmg, u); sfx.hit(); burstAt(hit.gx, hit.gy, .5, '#ffffff', 8, { glow: true, spd: 1.5, up: .8 }); }));
+      carlDie(A0, B, fly, .3, .22, hit && (() => { if (!hit.alive) return; damage(hit, dmg, u); sfx.hit(); burstAt(hit.gx, hit.gy, .5, esGalax(u) ? '#b98cff' : '#ffffff', 8, { glow: true, spd: 1.5, up: .8 }); }), undefined, esGalax(u));
     }
     charge(u);
   });
 }
 function carlRoll(u, L, A) {
-  const n = (L >= 3 ? 4 : L === 2 ? 2 : 1) + Math.floor(RND() * (L >= 3 ? 3 : L === 2 ? 5 : 6)), mesh = createProp('carl_dado', .62), T0 = .5, FIN = 1.5, [rx, ry] = CARL_CARA[n]; B3.scene.add(mesh);
+  const n = (L >= 3 ? 4 : L === 2 ? 2 : 1) + Math.floor(RND() * (L >= 3 ? 3 : L === 2 ? 5 : 6)), gx = esGalax(u), mesh = createProp(gx ? 'carl_dado_galaxia' : 'carl_dado', .62), T0 = .5, FIN = 1.5, [rx, ry] = CARL_CARA[n]; B3.scene.add(mesh);
   const G1 = new THREE.Group(); mesh.add(G1); const mete = () => { for (const c of mesh.children.slice()) if (c !== G1) G1.add(c); };   // el dado carga aparte: se mete en el grupo que gira
+  if (gx) fx3('fx_carlg_anillo', { solid: true, dur: FIN + .2, tick(p, m) { const h = (u.rig && u.rig.height || 1.4) + .15; if (!u.alive) p.kill = true; m.position.copy(W3(u.gx, u.gy, h + .55 * Math.min(1, p.t / .35) + Math.sin(p.t * 5) * .03)); m.rotation.set(.42, p.t * 2.6, .3, 'ZXY'); m.scale.setScalar(.78 * Math.min(1, p.t * 4) * (p.t > FIN ? Math.max(.01, 1 - (p.t - FIN) * 5) : 1)); } });   // anillo de planeta alrededor del dado
   sim.proj.push({ free: true, quiet: true, mesh, t: 0, upd(p, dt) {   // sube dando vueltas, y se para enseñando el número a la cámara
     p.t += dt; mete(); const k = Math.min(1, Math.max(0, (p.t - .3) / T0)), e = 1 - (1 - k) ** 3, h = (u.rig && u.rig.height || 1.4) + .15;
     if (p.mesh) { p.mesh.position.copy(W3(u.gx, u.gy, h + .55 * Math.min(1, p.t / .35) + Math.sin(p.t * 5) * .03)); p.mesh.quaternion.copy(_camQ()); G1.rotation.set(rx + (1 - e) * 13, ry + (1 - e) * 9, 0); p.mesh.scale.setScalar(Math.min(1, p.t * 5) * (k >= 1 ? 1 + .35 * Math.max(0, 1 - (p.t - .8) * 5) : 1) * (p.t > FIN ? Math.max(.01, 1 - (p.t - FIN) * 5) : 1)); }
     if (p.t > FIN + .2 || !u.alive) { p.done = true; dropMesh(p); }
   } });
   schedule(.8, () => {
-    if (!u.alive) return; floatText(u, '¡' + n + '!', 'big'); sfx.place(); burstAt(u.gx, u.gy, 2, '#ffd86b', 10 + n * 4, { glow: true, spd: 1.6, up: 1.2 }); if (n === 6) dia(u, 'carl');
+    if (!u.alive) return; floatText(u, '¡' + n + '!', 'big'); sfx.place(); burstAt(u.gx, u.gy, 2, gx ? '#a7e8ff' : '#ffd86b', 10 + n * 4, { glow: true, spd: 1.6, up: 1.2 }); if (n === 6) dia(u, 'carl');
     const T = enemiesOf(u).filter(v => v.alive && !(v.diveT > 0 || v.moltT > 0)).sort((a, b) => manh(u, a) - manh(u, b) || a.seq - b.seq), ya = new Set(); if (!T.length) return;   // ya: el segundo dado al mismo rival (y los siguientes) hace la mitad
     for (let i = 0; i < n; i++) schedule(.12 + i * .09, () => {
       let v = T[i % T.length]; if (!v.alive) v = T.find(w => w.alive); if (!u.alive || !v) return; const med = ya.has(v) ? .5 : 1, d = Math.hypot(v.gx - u.gx, v.gy - u.gy), fx = RND() < .5 ? (RND() < .5 ? 'fuego' : 'golpe') : null, dur = .22 + d * .045; ya.add(v);
@@ -8648,7 +8674,7 @@ function carlRoll(u, L, A) {
       carlDie([u.gx, u.gy], [v.gx, v.gy], dur, .4, .9, () => {
         if (!v.alive) return; damage(v, A * 1.5 * med, u, 'big'); sfx.hit(); shake = Math.max(shake, 3); burstAt(v.gx, v.gy, .5, fx === 'fuego' ? '#ff8a2a' : fx ? '#ffe14a' : '#ffffff', 14, { glow: true, spd: 2, up: 1.2 }); if (!v.alive) return;
         if (fx === 'fuego') fixBurn(u, v, A * .1, 0, 1.01); else if (fx) { v.stun = Math.max(v.stun || 0, .2); v.stunKind = 'daze'; floatText(v, '¡Aturdido!', 'sup'); }
-      }, fx === 'fuego' ? '#ff8a2a' : fx ? '#ffe14a' : '#ffc4dc');
+      }, fx === 'fuego' ? '#ff8a2a' : fx ? '#ffe14a' : '#ffc4dc', gx);
     });
   });
 }
