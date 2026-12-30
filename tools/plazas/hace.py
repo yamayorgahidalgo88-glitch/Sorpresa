@@ -1,7 +1,7 @@
 # De datos.py + siluetas (sil.py) + imágenes originales a lo que usa el juego: assets/social/temas/*.webp y js/plaza_temas.js. Uso: hace.py <carpeta de originales> <carpeta con sil.json y lil.ttf>
 import cv2,numpy as np,json,sys
 from PIL import Image,ImageDraw,ImageFont
-from datos import P as PL   # con «solo-js» al final no rehace las imágenes
+from datos import P as PL   # con nombres de plaza al final solo rehace las imágenes de esas (con «solo-js», ninguna)
 I,D=sys.argv[1:3]; R0='/home/user/Sorpresa/bestiario/'; O=R0+'assets/social/temas/'; K=1.5; S=json.load(open(D+'/sil.json'))
 def poli(P,e):   # agranda (+) o encoge (-) el cartel e px
     c=P.mean(0); u=(P[1]-P[0])/np.linalg.norm(P[1]-P[0]); v=(P[3]-P[0])/np.linalg.norm(P[3]-P[0]); s=[(-1,-1),(1,-1),(1,1),(-1,1)]
@@ -31,10 +31,10 @@ fx=lambda x:('%.3f'%x).rstrip('0').rstrip('.') if isinstance(x,float) else str(x
 lis=lambda L:'['+', '.join('['+', '.join(fx(c) if not isinstance(c,str) else repr(c) for c in t)+']' for t in L)+']'
 for n,p in PL.items():
     o=cv2.imread(f"{I}/{p['img']}.webp"); H,W=o.shape[:2]; CL,AM=np.float32(p['CL']),np.float32(p['AM'])
-    if 'solo-js' not in sys.argv:
+    if not sys.argv[3:] or n in sys.argv[3:]:
       a=cv2.resize(o,(round(W*K),round(H*K)),interpolation=cv2.INTER_LANCZOS4); a=cv2.addWeighted(a,1.35,cv2.GaussianBlur(a,(0,0),1.6),-.35,0)
       pil(a).save(f'{O}plaza_{n}.webp',quality=80,method=6); pil(a).crop((0,230,a.shape[1],2000)).resize((280,351),3).save(f'{O}mini_{n}.webp',quality=80,method=6)
-      mc=n=='cueva'; md=n in('cueva','dulce','zombi','navidad'); r=rojo(a,CL,mc); r2=rojo(a,AM,md); e=ingles(a,AM); er=rojo(e,AM,md)
+      mc=n in('cueva','vaquero'); md=n in('cueva','vaquero','dulce','zombi','navidad'); r=rojo(a,CL,mc); r2=rojo(a,AM,md); e=ingles(a,AM); er=rojo(e,AM,md)
       for i,C,f in((r,CL,'clan_rojo'),(r2,AM,'amigos_rojo'),(e,AM,'amigos_en'),(er,AM,'amigos_en_rojo')): corta(i,C,n,f)
       v.append(np.vstack([cv2.resize(i[int(R[1]*K):int(R[3]*K),int(R[0]*K):int(R[2]*K)],(300,210)) for i,R in((a,caja(CL)),(r,caja(CL)),(a,caja(AM)),(r2,caja(AM)),(e,caja(AM)),(er,caja(AM)))]))
     cy=p['F'][1]; casa=p['T'][1][0]; cap=[f"{{ k: 0, y: {cy-1}, b: {list(p['agua'][0])}, a: {lis(p['chorros'])} }}"]+[f"{{ k: 0, b: {list(b)} }}" for b in p['agua'][1:]]+[f"{{ k: 1, b: {list(b)} }}" for b in p['band']]+([f"{{ k: 1, y: {casa+1}, b: {list(p['casaB'])} }}"] if p['casaB'] else [])+[f"{{ k: 2, b: {list(b)} }}" for b in p['fuego']]

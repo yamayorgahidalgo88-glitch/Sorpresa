@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101b';
-import { DIA } from './diamante.js?v=20270101b';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101b';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101b';
-import * as NRM from './normas.js?v=20270101b';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101b';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101c';
+import { DIA } from './diamante.js?v=20270101c';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101c';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101c';
+import * as NRM from './normas.js?v=20270101c';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101c';
 
 /* =========================================================
    DATOS
@@ -491,6 +491,7 @@ const TRIO_MASTERY = {
   15: { key: 'celestiales', name: 'Que baje Dios y lo vea', plate: 'CELESTIALES', bg: 't_celestiales', lv: TRIO_LADDER() },
   16: { key: 'juegos', name: 'Todo al rojo', plate: 'CASINO', bg: 't_juegos', lv: TRIO_LADDER() },
   17: { key: 'juguetes', name: 'Se acabó el recreo', plate: 'JUGUETES', bg: 't_juguetes', lv: TRIO_LADDER() },
+  19: { key: 'elementales', name: 'Elemental, querido rival', plate: 'ELEMENTALES', bg: 't_elementales', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
 if (CHARS.carl.wip) delete TRIO_MASTERY[16];
@@ -498,7 +499,8 @@ if (CHARS.carl.wip) delete TRIO_MASTERY[16];
 const TRIO_KEYS = Object.fromEntries(Object.entries(TRIO_MASTERY).map(([i, M]) => [M.key, +i]));
 const trioOf = id => { const [a, k] = String(id || '').split(':'); return a === 'trio' && k in TRIO_KEYS ? TRIO_KEYS[k] : null; };
 const trioMinLv = i => Math.min(...TRIOS[i][2].map(t => owns(t) ? cardLv(t) : 0));
-const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
+const trioDev = i => ((TRIOS[i] || [])[2] || []).some(t => CHARS[t] && CHARS[t].soon) && !isDevAcc();   // trío con personajes sin salir: solo cuentas de desarrollo
+const trioHas = (i, lv) => i != null && !!TRIO_MASTERY[i] && !trioDev(i) && (PROG.allPass || (isDevAcc() && !PROG.devNormal) || trioMinLv(i) >= lv);
 const trioOfChar = t => TRIOS.findIndex(x => x[2].includes(t));
 const trioPhoto = (M, c = TRIOS[TRIO_KEYS[M.key]][1]) => `<div class="ava avatrio" style="--fam:${c}"><img src="assets/ava/trio_${M.key}.webp?v=4" alt=""></div>`;
 const trioLobby = M => `<div class="ava"><img src="assets/lobby_${M.key === 'manada' ? 'salvaje' : M.key === 'piedra' ? 't_piedra_3' : M.key === 'circo' ? 't_circo_3' : M.key === 'ecos' ? 't_ecos_2' : M.key === 'sindescanso' ? 't_sindescanso' : M.key === 'selva' ? 't_selva_3' : M.key === 'engranajes' ? 't_engranajes_2' : M.key === 'loto' ? 't_loto' : M.key === 'fogon' ? 't_fogon_2' : 'estadio'}.webp" alt="" style="object-fit:cover;object-position:50% 20%"></div>`;
@@ -1107,7 +1109,7 @@ const LLAVES = {
 };
 // PLAZAS por temática (una por colección; imágenes del usuario y js/plaza_temas.js). Con PLZ_ON en false solo las ven y las consiguen las cuentas de desarrollo.
 // Tocan en el laboratorio con un 1 % que NUNCA sube con el reparto (solo es 100 % si ya tienes todo lo demás) y son seguras en el nivel 30 del Pase Plus de su temporada
-const PLZ_ON = false, PLAZAS = { dulce: 'Plaza de chuches', cueva: 'Plaza prehistórica', zombi: 'Plaza zombi', galaxia: 'Plaza galáctica', navidad: 'Plaza navideña', heroes: 'Plaza heroica', historia: 'Plaza histórica', olimpo: 'Plaza del Olimpo' }, plzVis = () => PLZ_ON || isDevAcc() && !PROG.devNormal;
+const PLZ_ON = false, PLAZAS = { dulce: 'Plaza de chuches', cueva: 'Plaza prehistórica', zombi: 'Plaza zombi', galaxia: 'Plaza galáctica', navidad: 'Plaza navideña', heroes: 'Plaza heroica', historia: 'Plaza histórica', olimpo: 'Plaza del Olimpo', vaquero: 'Plaza del Salvaje Oeste', musica: 'Plaza musical' }, plzVis = () => PLZ_ON || isDevAcc() && !PROG.devNormal;
 const plzOk = k => !k || !!PLAZAS[k] && plzVis() && (isDevAcc() || (PROG.plzs || []).includes(k)), miPlaza = () => PROG.plaza && plzOk(PROG.plaza) ? PROG.plaza : '', plzMini = k => `assets/social/${k ? `temas/mini_${k}` : 'mini_plaza'}.webp`, plzImg = () => miPlaza() ? `temas/plaza_${miPlaza()}` : 'plaza';
 const givePlz = k => { PROG.plzs = [...new Set([...(PROG.plzs || []), k])]; };
 for (const k in LLAVES) LLAVES[k].est = k === 'vaquero' ? 'est_desierto' : k === 'galaxia' ? null : 'est_' + k;   // estadio de cada colección: lo más raro del laboratorio
@@ -1541,7 +1543,7 @@ function openStoryList() {
   const estado = i => { const l = TRIOS[i][2], n = l.filter(t => (owns(t) ? cardLv(t) : 0) >= 8).length; return !storyOpen(i) ? ['lock', `${n}/3`] : window.__story && window.__story.has(i) ? ['', ''] : ['lock', 'Pronto']; };
   const libro = (i, [[cx, cy], ...P]) => { const [c, t] = estado(+i);
     return `<button class="biblib ${c}" data-i="${i}" aria-label="${TRIOS[i][0]}" style="--m:url(${new URL(im('m' + i), location.href).href});clip-path:polygon(${P.map(p => p[0] + '% ' + p[1] + '%').join(',')})"></button>${t ? `<span class="biblk o" style="left:${cx}%;top:${cy}%">${t}</span>` : ''}`; };
-  const FILAS = isDevAcc() ? [...BIBLIO, ...BIBLIO_DEV] : BIBLIO, puestos = new Set(FILAS.flatMap(b => Object.keys(b))), sueltos = Object.keys(TRIO_MASTERY).filter(i => !puestos.has(i));   // un trío nuevo sin libro todavía sale como botón
+  const FILAS = isDevAcc() ? [...BIBLIO, ...BIBLIO_DEV] : BIBLIO, puestos = new Set(FILAS.flatMap(b => Object.keys(b))), sueltos = Object.keys(TRIO_MASTERY).filter(i => !puestos.has(i) && !trioDev(i));   // un trío nuevo sin libro todavía sale como botón
   el.innerHTML = `<div class="bib"><div class="bibtop"><img src="${im('remate')}" alt=""><h2 class="o">Modo historia ${iTip('Cada trío tiene su historia. Se desbloquea con sus 3 personajes a nivel 8.')}</h2><button class="mdx" aria-label="Cerrar">✕</button></div>
     ${FILAS.map((b, k) => `<div class="bibfila"><img src="${im(k + '_' + en)}" alt="">${Object.entries(b).filter(([i]) => TRIOS[i]).map(([i, P]) => libro(i, P)).join('')}</div>`).join('')}
     ${sueltos.map(i => `<button class="mdopt sttrio" data-i="${i}" style="--trio:${TRIOS[i][1]}"><b class="o">${TRIOS[i][0]}</b><small>${estado(+i)[1]}</small></button>`).join('')}<img class="bibbase" src="${im('base')}" alt=""></div>`;
@@ -4501,7 +4503,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101b').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101c').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4699,7 +4701,7 @@ const NEWS = { v: 'n18' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101b'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101c'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
