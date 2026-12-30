@@ -283,3 +283,63 @@ carl|Carl, ¿un trébol de cuatro hojas?|¡Te doy lo que quieras por él!|No se 
 joki|Joki, tu caja tiene un muelle.|¡Y mucha sorpresa!|Mi planta también da sorpresas. Una por persona.||Joki, your box has a spring.|And a big surprise!|My plant gives surprises too. One per person.
 plumbo|Plumbo, baja, que ese árbol no aguanta.|Es un puesto de vigilancia.|Es un manzano joven. Abajo.||Plumbo, get down, that tree can't hold you.|It's a lookout post.|It's a young apple tree. Down.
 gabriel|Gabriel, se te ha metido una semilla en el relleno.|¿Y qué hago?|Nada. En primavera serás un oso precioso.||Gabriel, a seed got into your stuffing.|What do I do?|Nothing. You'll look lovely in spring.
+# Puff (Los Elementales)
+@puff
+pyro|Pyro, si soplo, ¿te apagas o creces?|Depende. ¿Cuánto soplas?|Mejor no lo probamos aquí.||Pyro, if I blow, do you go out or get bigger?|Depends. How hard do you blow?|Let's not test it here.
+terrer|Terrer, contigo no puedo. No te mueves.|Llevo aquí un siglo.|Te he movido una hoja. Lo cuento como victoria.||Terrer, I can't beat you. You won't budge.|I've been here a century.|I moved one leaf. I'm counting it as a win.
+cali|Cali, he traído semillas de muy lejos.|¿De dónde?|No lo sé. El viento no pregunta.||Cali, I brought seeds from far away.|From where?|No idea. The wind doesn't ask.
+dionea|Dionea, tu planta me ha mordido el pelo.|¿Y qué ha hecho?|Estornudar. Es una nube.||Dionea, your plant bit my hair.|And what did she do?|Sneezed. It's a cloud.
+nimbo|Nimbo, ¿echamos una carrera?|¡Fuuu! ¡Plic!|Vale, pero sin llover por el camino.||Nimbo, want to race?|Whoosh! Plip!|Okay, but no raining on the way.
+tanko|Mory, me han dicho que disparas.|¡A la orden! ¿Dónde está el enemigo?|Ninguno. Solo aviso: yo lo devuelvo todo.||Mory, I hear you shoot things.|Yes, sir! Where's the enemy?|Nowhere. Just a warning: I send everything back.
+denton|Lodon, tus orejas serían unas velas estupendas.|Ni se te ocurra soplar.|Un poquito. ¡Mira cómo corres!||Lodon, your ears would make great sails.|Don't even think of blowing.|Just a bit. Look how fast you go!
+rix|Rix, lanza el hueso.|¡Uga! …¿Por qué hueso volver a Rix?|El viento también juega a esto.||Rix, throw the bone.|Uga! …Why bone come back to Rix?|The wind likes this game too.
+osko|Wyrex, silbas cuando paso por tus costillas.|Es una melodía antigua.|Paso otra vez, que me ha gustado.||Wyrex, you whistle when I pass through your ribs.|It's an ancient melody.|I'll go again, I liked it.
+jess|Capitana, ¿viento a favor?|¡A toda vela!|Sujétese el sombrero. Esta vez va en serio.||Captain, a tailwind?|Full sail!|Hold on to your hat. I mean it this time.
+artur|Artur, tú y yo pasamos por debajo de las puertas.|Yo paso por en medio.|Presumido.||Artur, you and I can slip under doors.|I go straight through them.|Show-off.
+kairo|Kairo, respiras muy bien.|Cuatro segundos dentro, cuatro fuera.|Yo solo hago la parte de fuera.||Kairo, you breathe very well.|Four seconds in, four seconds out.|I only do the out part.
+bushi|Bushi, has cortado el viento.|Era entrenamiento.|Era mi manga.||Bushi, you cut the wind.|I was training.|That was my sleeve.
+nelu|Nelu, ¿te muevo un poco los lotos?|Despacio, que duermen.|Brisa de siesta. Marchando.||Nelu, shall I rock your lotuses?|Gently, they're asleep.|One nap breeze, coming up.
+paira|Paira, ¡batea!|¡Home run! …Oye, ¿por qué vuelve?|Costumbre. Perdona.||Paira, swing!|Home run! …Hey, why is it coming back?|Habit. Sorry.
+ayew|Ayew, ese chute iba fuera.|¡Pues ha entrado por la escuadra!|De nada.||Ayew, that shot was going wide.|It went in at the top corner!|You're welcome.
+istian|Intian, tus tiros llegan de muy lejos.|Tres puntos siempre.|Hoy el aro lo muevo yo.||Intian, your shots come from very far.|Always three points.|Today I'm the one moving the hoop.
+rogue|Rogue, ¿notas la brisa?|Soy piedra.|En mil años la notarás. Te dejaré más guapo.||Rogue, can you feel the breeze?|I'm stone.|You will in a thousand years. I'll make you prettier.
+pomona|Pomona, ¿te bajo esas manzanas?|¡Con cuidado!|…Han bajado todas. Y dos vecinas.||Pomona, shall I bring those apples down?|Carefully!|…They all came down. And two neighbours'.
+cromwan|Majestad, su capa ondea muy bien hoy.|Un rey siempre ondea.|Siempre que yo quiera, sí.||Your Majesty, your cape is flowing nicely today.|A king always flows.|Whenever I feel like it, yes.
+gloop|Aly, ¿en el espacio hay viento?|No hay nada de aire.|Qué sitio más triste. Quédate aquí.||Aly, is there wind in space?|There's no air at all.|What a sad place. Stay here.
+sise|Sise, tus plumas vuelan solas.|Vuelven ssiempre.|Porque las traigo yo.||Sise, your feathers fly by themselves.|They alwaysss come back.|Because I bring them.
+eiv|Comandante, su nave se mueve sola.|¡Turbulencias!|Ese soy yo. Hola.||Commander, your ship is moving by itself.|Turbulence!|That's me. Hello.
+sevora|Sevora, tienes polen por todas partes.|Es mi perfume.|¡A… a… achís! …¿Dónde está la plaza?||Sevora, you've got pollen everywhere.|It's my perfume.|Ah… ah… achoo! …Where did the plaza go?
+bolab|Bolab, eres muy grande para volar.|¡Bolab querer!|Coge aire. Más. …Lo dejamos para mañana.||Bolab, you're too big to fly.|Bolab want!|Breathe in. More. …Let's try tomorrow.
+ogul|Ogul, te lloran los ojos. Bueno, el ojo.|Viento culpa.|Sí. Perdón.||Ogul, your eyes are watering. Well, eye.|Wind's fault.|Yes. Sorry.
+mauna|Mauna, tu volcán me hace cosquillas.|Es humo.|Es humo con cosquillas.||Mauna, your volcano tickles me.|That's smoke.|It's ticklish smoke.
+clomny|Clomny, ¿te inflo los globos?|¡Todos a la vez!|Agárrate a la farola.||Clomny, shall I blow up your balloons?|All at once!|Hold on to the lamppost.
+barwinn|Barwinn, se te vuela la carpa.|¡Clavos! ¡Más clavos!|Ya paro. Pero quedaba bonita allí arriba.||Barwinn, your tent is flying away.|Pegs! More pegs!|I'll stop. It did look pretty up there, though.
+dirk|Dirk, lánzame una daga.|¿Seguro?|Sí. Pero luego agáchate.||Dirk, throw a dagger at me.|Are you sure?|Yes. But duck afterwards.
+jaspe|Jaspe, ¿tienes calor?|Jaspe sudar mucho.|Quieto ahí. Servicio de brisa.||Jaspe, are you hot?|Jaspe sweat a lot.|Stay there. Breeze service.
+barny|Barny, ¿te ayudo a planear?|Yo ya vuelo sola.|Entonces voy a tu lado. Sin prisa.||Barny, need help gliding?|I can fly on my own.|Then I'll fly beside you. No rush.
+batisko|Doctor, he movido unos papeles.|¡Eran veinte años de notas!|Ahora son una nevada preciosa.||Doctor, I moved some papers.|Those were twenty years of notes!|Now they're a lovely snowfall.
+orion|Orión, te limpio el cielo de nubes.|¿Harías eso?|Solo pido que me digas cuál es la más brillante.||Orión, I'll clear the clouds from your sky.|You'd do that?|Just tell me which star is the brightest.
+umbra|Umbra, a ti no te puedo mover.|Las sombras no pesan.|Justo por eso.||Umbra, I can't move you.|Shadows weigh nothing.|That's exactly why.
+glop|Blob, eso que muerdes es mi pelo.|No sabe a nada.|Es una nube, no un algodón de azúcar.||Blob, that's my hair you're biting.|Tastes like nothing.|It's a cloud, not candyfloss.
+peipo|Chef, le enfrío la sopa.|¡Estaba en su punto!|Ahora está en su punto y en la pared.||Chef, let me cool your soup.|It was perfect!|Now it's perfect and on the wall.
+feiron|Feirón, tu caldo se huele desde la montaña.|¿Desde tan lejos?|Lo llevo yo. Es publicidad gratis.||Feirón, your broth can be smelled from the mountain.|From that far?|I carry it. It's free advertising.
+willson|Willson, ni una arruga en el traje. ¿Cómo lo haces?|Almidón, señor.|Contra el almidón no puedo.||Willson, not one wrinkle in that suit. How?|Starch, sir.|I'm no match for starch.
+fix|Fix, tu cohete ha vuelto.|¿Vuelto? ¿Adónde?|Mira detrás de ti.||Fix, your rocket came back.|Back? Back where?|Look behind you.
+duno|Duno, he llenado de aire las ruedas.|¡Genial! ¿Cuánto?|Mira hacia arriba.||Duno, I pumped up the tyres.|Great! How much?|Look up.
+kogi|Kogi, tus molinos van muy despacio.|Hoy no hay viento.|Había. Estaba desayunando.||Kogi, your windmills are slow.|There's no wind today.|There is. I was having breakfast.
+maxer|Maxer, te gano en la recta.|¡Ni hablar!|Vas a rebufo, te lo advierto.||Maxer, I'll beat you on the straight.|No way!|You're in my slipstream, just saying.
+dollix|Dollix, tus hilos se han enredado.|Qui-e-to. No so-ples.|Es que estoy suspirando.||Dollix, your strings are tangled.|Stay still. No blow-ing.|I was only sighing.
+caros|Barquero, sin remar hoy. Empujo yo.|Nadie me había ayudado nunca.|Pues son dos siglos de brisa atrasada.||Ferryman, no rowing today. I'll push.|Nobody has ever helped me.|Then I owe you two centuries of breeze.
+baltor|Rey Báltor, abajo hace falta ventilar.|Es el infierno.|Con una ventanita bastaría.||King Báltor, it needs airing down there.|It's hell.|One small window would do.
+cerbi|Cerbi, ¿quién quiere aire en las orejas?|¡Guau! ¡Guau! ¡Guau!|Seis orejas. Esto va para largo.||Cerbi, who wants wind in their ears?|Woof! Woof! Woof!|Six ears. This will take a while.
+yuki|Yuki, juntos hacemos una ventisca.|¡Tú soplas y yo nievo!|Y Pyro que se ponga la bufanda.||Yuki, together we make a blizzard.|You blow, I snow!|And Pyro can wear a scarf.
+cryo|Cryo, eres viento frío.|…Más o menos.|Entonces somos casi primos.||Cryo, you're a cold wind.|…More or less.|Then we're almost cousins.
+glacius|Rey Glacius, en su palacio hay corriente.|Es a propósito.|Lo sé. Vivo en ella los martes.||King Glacius, there's a draught in your palace.|It's on purpose.|I know. I live in it on Tuesdays.
+egis|Egis, tú paras los golpes y yo los devuelvo.|Buen equipo.|Que ataquen. Tengo curiosidad.||Egis, you block hits and I send them back.|Good team.|Let them attack. I'm curious.
+serafo|Serafo, llevo tu música a todo el valle.|¿Se oye bien?|Una señora ha pedido otra.||Serafo, I carry your music all over the valley.|Does it sound good?|A lady asked for an encore.
+syle|Syle, se te ha caído el rey.|Has soplado tú.|Entonces… ¿jaque aire?||Syle, your king fell over.|You blew on it.|So… air check?
+treason|Treason, he visto tus cartas.|¿Haciendo trampas?|Volaban todas por ahí. No he tenido que mirar.||Treason, I saw your cards.|Cheating, are we?|They were flying all over. I didn't have to look.
+carl|Carl, sopla tus dados, que da suerte.|¿Los soplas tú?|…No los encuentro. Pero suerte.||Carl, blow on your dice, it's lucky.|Will you do it?|…I can't find them. But good luck.
+joki|Joki, he abierto tu caja sin querer.|¡Esa era MI sorpresa!|Yo me he asustado igual, si te sirve.||Joki, I opened your box by accident.|That was MY surprise!|I still got scared, if that helps.
+plumbo|Plumbo, dispárame.|¿Es una orden?|Es una broma. Tú eres quien saldría perdiendo.||Plumbo, shoot me.|Is that an order?|It's a joke. You'd be the one who loses.
+gabriel|Gabriel, ¿un abrazo?|¡Ven! …¿Dónde estás?|Te he abrazado ya. Soy aire.||Gabriel, a hug?|Come here! …Where are you?|I already hugged you. I'm air.

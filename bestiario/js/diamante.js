@@ -54,6 +54,7 @@ export const DIA = {
   joki: ['¿Quieres jugar?', 'Aplasta a 4.000 rivales con los mini Jokis', 4000],
   pyro: ['Todo arde', 'Alcanza a 1.000 rivales con su súper', 1000],
   terrer: ['Nadie se mueve', 'Atrapa a 5.000 rivales con sus enredaderas', 5000],
+  puff: ['Aquí no vive nadie', 'Devuelve 1.000 disparos con su súper', 1000],
   dionea: ['No queda ni el postre', 'Que su planta se coma a 500 rivales', 500],
   cali: ['Aquí no se muere nadie', 'Haz renacer a 1.000 aliados con su brote', 1000],
   carl: ['Seis de seis', 'Saca un 6 con su súper 400 veces', 400],

@@ -1,5 +1,5 @@
 // Puzles de la historia: prueba TODAS las colocaciones y cuenta cuántas ganan. Servidor: cd bestiario && python3 -m http.server 8124
-//   contar:  node tools/puzles.js contar            (repasa los puzles que hay en el juego)
+//   contar:  node tools/puzles.js contar            (repasa los puzles que hay en el juego; QUIEN=osko: solo los de ese personaje)
 //   buscar:  node tools/puzles.js buscar <personaje> <n> <min%> <max%> <segundos> <salida.json> '<receta>'
 //            receta: {"fijos":["muneco"], "bolsa":["cristal","totem"], "k":3, "lv":8, "s":1, "el":[5,8], "gray":1}  → pone los fijos y k de la bolsa en sitios al azar;
 //            si es fácil añade rivales y si es imposible los quita, y guarda los que quedan en ese % de aciertos
@@ -18,7 +18,7 @@ const [modo, ...A] = process.argv.slice(2);
   if (modo === 'contar') {
     const L = await p.evaluate(() => __story.test.STORIES.flatMap(h => h.levels.flatMap((l, i) => l.fight && l.fight.puz ? l.fight.puz.map((Z, k) => ({ h: h.name, i, k, me: l.fight.deck[0], gris: l.fight.botGray, lv: l.fight.myLv || 8, Z })) : [])));
     const parte = A[0] ? A[0].split('/').map(Number) : [0, 1];
-    for (const x of L.filter((_, i) => i % parte[1] === parte[0])) { const t0 = Date.now(), g = []; let n = 0, tot = 1; for (; n < tot; n += 60) { const q = await p.evaluate(([x, n]) => { window.GRIS = x.gris; const P = COMB(x.Z.n); return [P.length, P.slice(n, n + 60).filter(q => PRUEBA(x.me, x.lv, x.Z, q)[0] === 'p')]; }, [x, n]); tot = q[0]; g.push(...q[1]); } const r = [g.length, tot, JSON.stringify(g.slice(0, 3)), (Date.now() - t0) / 1000 | 0]; console.log(`${x.h} nivel ${x.i + 1} puzle ${x.k + 1} (${x.me}×${x.Z.n}): ganan ${r[0]} de ${r[1]}  ej. ${r[2]}  ${r[3]} s`); }
+    for (const x of L.filter(x => !process.env.QUIEN || x.me === process.env.QUIEN).filter((_, i) => i % parte[1] === parte[0])) { const t0 = Date.now(), g = []; let n = 0, tot = 1; for (; n < tot; n += 60) { const q = await p.evaluate(([x, n]) => { window.GRIS = x.gris; const P = COMB(x.Z.n); return [P.length, P.slice(n, n + 60).filter(q => PRUEBA(x.me, x.lv, x.Z, q)[0] === 'p')]; }, [x, n]); tot = q[0]; g.push(...q[1]); } const r = [g.length, tot, JSON.stringify(g.slice(0, 3)), (Date.now() - t0) / 1000 | 0]; console.log(`${x.h} nivel ${x.i + 1} puzle ${x.k + 1} (${x.me}×${x.Z.n}): ganan ${r[0]} de ${r[1]}  ej. ${r[2]}  ${r[3]} s`); }
   } else {
     const [me, n, mi, ma, seg, sal, rec] = A, R = JSON.parse(rec), t0 = Date.now(), out = []; let vistos = 0;
     while (Date.now() - t0 < seg * 1000 && out.length < 12) {

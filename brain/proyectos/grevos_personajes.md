@@ -35,9 +35,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 
 ## Wyrex — coste 3, vida 700, valoración: Débil
 - Básico: daño 50, alcance 2 casillas en línea recta (ida y vuelta), recarga 0.8 s
-- Súper: daño Invoca reno (30 por cabezazo, 250 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 6 golpes (★2 y ★3: 5)
+- Súper: daño Invoca reno (30 por cabezazo, 250 de vida), alcance Invoca el reno en una casilla libre a su lado, recarga 6 golpes (★3: 5; 6/6/5 desde el 30-12)
 - Habilidad: No; alcance — (no tiene)
-- Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos. | N2 Se carga con 5. | N3 Se carga con 5 e invoca 2 renos.
+- Niveles: N1 Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos. | N2 Solo vida y daño. | N3 Se carga con 5 e invoca 2 renos.
 - Notas: No vuelve a atacar hasta que vuelve el hueso. Al que está en la casilla del final el hueso lo golpea dos veces (ida y vuelta).
 - Por qué la valoración: Poca vida (500) y daño bajo (unos 44 por segundo); el reno tarda en salir (6 impactos) y tiene 150 de vida.
 
@@ -396,6 +396,11 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Súper «Dame tu calor» (`pyroSuper`): quita 12 % de vida máx. a cada aliado a 1 casilla (★3: 2), nunca los mata; llamarada en línea hacia el rival: 120 + 2 × vida robada (★3: 3 ×), y quema 3 s.
 - Efectos pyro_fx.py (chorro, núcleo, bola). Modelo: pyro_rig/anim.py (22000 1024), `LIM=.022`. Maestría «Cada vez más caliente»; diamante «Todo arde» (1.000 rivales con el súper).
 - Equilibrio (torneo realista, 160-186 partidas por estrella): ★1 54 %, ★2 53 %, ★3 44 %.
+
+## Puff (Los Elementales, 3.º de 3: trío completo; OCULTO: solo desarrolladores)
+- Elemental de aire. Coste 4, vida 880, ataque 60, alcance 3 en línea recta, 1 soplido por segundo, súper con 5. Torneo 48 / 56 / 58 % (150 partidas por estrella).
+- Básico «Soplido» (`puffSoplo`): cada 3 (`PU_CADA`) el rival retrocede una casilla si está libre (jefes no). Súper «Devuelto al remitente» (`puffSuper`, gancho `puffDevuelve` en `damage()`): 3 s devolviendo a quien los lanza los golpes de rivales NO pegados; Puff se come el 25 % (`PU_COME`), también el de los aliados que tapa. ★2: aliados de las 8 casillas de alrededor. ★3: vuelven con el doble. Lo que cae sin autor cerca (áreas «big», meteoritos) no se devuelve.
+- Modelo puff_rig/anim.py; efectos puff_fx.py (soplo, remolino). Maestría «Se lo ha llevado el viento»; diamante «Aquí no vive nadie» (1.000 disparos devueltos).
 
 ## Dionea (La Corte Silvestre, 2.ª de 3; OCULTA: solo desarrolladores)
 - Cuida las plantas del bosque, sobre todo las carnívoras. Coste 5, vida 850, ataque 68, alcance 3 en línea recta, 1 rayo por segundo, súper con 5 rayos.

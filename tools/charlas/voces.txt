@@ -652,3 +652,14 @@ Je, je. Qué di-ver-ti-do.|Lo guar-do en mi cajita.|Qué cosas di-ces. Me gusta.
 {n}, ¿qué te da miedo?|Las tijeras de podar.|Las guardo ahora mismo.||{n}, what scares you?|Pruning shears.|I'll put mine away right now.
 {n}, ¿qué quieres por tu cumpleaños?|Abono. Del bueno.|Eres la más fácil de todos.||{n}, what do you want for your birthday?|Fertiliser. The good kind.|You're the easiest one to shop for.
 {n}, ¿adónde irías de viaje?|A una selva donde nadie pise la hierba.|Iré de puntillas.||{n}, where would you go on a trip?|To a jungle where nobody steps on the grass.|I'll go on tiptoe.
+@puff
+¡Buenos días, {n}! ¿Has dormido bien?|He dormido flotando. Me he despertado en otro sitio.|¿Y cómo has vuelto?||Good morning, {n}! Did you sleep well?|I slept floating. I woke up somewhere else.|And how did you get back?
+{n}, ¿qué has desayunado?|Aire fresco. Y media tostada.|La tostada cuenta más.||{n}, what did you have for breakfast?|Fresh air. And half a slice of toast.|The toast counts more.
+{n}, ¿qué harás en el próximo combate?|Nada. Que tiren ellos primero.|Eso me da más miedo todavía.||{n}, what will you do in the next battle?|Nothing. Let them shoot first.|That scares me even more.
+{n}, ¿te gusta la fuente?|Soplo y salen olas. Mira.|¡Me has mojado entero!||{n}, do you like the fountain?|I blow and it makes waves. Watch.|You've soaked me!
+{n}, ¿qué haces en tu tiempo libre?|Empujo nubes. Las pongo en fila.|Con razón ayer llovió recto.||{n}, what do you do in your free time?|I push clouds. I line them up.|No wonder it rained so straight yesterday.
+{n}, ¿sol o lluvia?|Viento.|No estaba en la lista, pero vale.||{n}, sun or rain?|Wind.|That wasn't on the list, but okay.
+{n}, ¿tú bailas?|Doy vueltas. Aléjate un poco.|¡Mi sombrero!||{n}, do you dance?|I spin. Step back a little.|My hat!
+{n}, ¿qué te da miedo?|Las ventanas cerradas.|Dejo abierta la mía, tranquilo.||{n}, what scares you?|Closed windows.|I'll leave mine open, don't worry.
+{n}, ¿qué quieres por tu cumpleaños?|Una cometa. Yo pongo el resto.|Hecho. Y nada de soplar las velas de lejos.||{n}, what do you want for your birthday?|A kite. I'll do the rest.|Deal. And no blowing out the candles from afar.
+{n}, ¿adónde irías de viaje?|Vengo de dar la vuelta al mundo. Esta mañana.|¿Y has traído algo?||{n}, where would you go on a trip?|I've just been around the world. This morning.|Did you bring anything back?

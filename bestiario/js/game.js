@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231s';
-import { DIA } from './diamante.js?v=20261231s';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231s';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231s';
-import * as NRM from './normas.js?v=20261231s';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231s';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20261231t';
+import { DIA } from './diamante.js?v=20261231t';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20261231t';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20261231t';
+import * as NRM from './normas.js?v=20261231t';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20261231t';
 
 /* =========================================================
    DATOS
@@ -30,10 +30,10 @@ const CHARS = {
     abilName: 'Ráfaga de puños', desc: 'Súper (se carga con 6 golpes): lanza puñetazos a bocajarro sobre las 3 casillas en horizontal que tiene delante. Daño medio-alto.',
     lv: ['Desbloquea el súper: ráfaga de puñetazos sobre las 3 casillas de delante.', 'Al empezar cada ronda gana un escudo del 10% de su vida.', 'Cada súper le da un escudo del 25% de su vida actual, y se carga con 4 golpes.'],
     all: ['pose', 'front', 'side', 'bq', 'back', 'top', 'bottom'] },
-  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 700, atk: 50, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 6, charge2: 5, charge3: 5, sheet: true,
+  osko: { name: 'Wyrex', cost: 3, role: 'Invocador', color: '#2fc592', hp: 700, atk: 50, range: 2, ortho: true, as: 0.8, ms: 0.7, abil: 'super', charge: 6, charge2: 6, charge3: 5, sheet: true,
     atkName: 'Bumerán óseo', atkDesc: 'lanza un hueso en línea recta (nunca en diagonal) que atraviesa a los rivales, llega a 2 casillas y vuelve; al que está en la casilla del final lo golpea dos veces (ida y vuelta). Daño bajo. No vuelve a lanzar hasta que el hueso regresa.',
     abilName: 'Reno fantasma', desc: 'Súper (se carga con 6 impactos del hueso): invoca un reno fantasma que pelea a cabezazos. El reno tiene 250 de vida y hace 30 de daño cada 0,4 segundos.',
-    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos.', 'El súper se carga con 5 impactos.', 'Invoca 2 renos.'],
+    lv: ['Desbloquea el súper: invoca un reno fantasma. Se carga con 6 impactos.', 'Wyrex y su reno aguantan y pegan más.', 'El súper se carga con 5 impactos e invoca 2 renos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   gloop: { name: 'Aly', cost: 4, role: 'Asesino', color: '#7fbf1f', hp: 800, atk: 75, range: 1, as: 1.0, ms: 0.65, abil: 'super', charge: 5, sheet: true,
     atkName: 'Puñetazo radiactivo', atkDesc: 'golpea con el puño al enemigo de la casilla de al lado (arriba, abajo, izquierda o derecha), alternando los dos puños. Daño medio-alto.',
@@ -257,6 +257,11 @@ const CHARS = {
     abilName: 'Enredadera', desc: 'Súper (se carga con 4 puñetazos): golpea el suelo y de debajo de un rival al azar, esté donde esté, salen enredaderas que lo atrapan 2 s: ni se mueve ni ataca. A ★2 atrapa a 2 rivales y a ★3 a 4, pero durante 1,5 s. Raíces profundas (pasiva, desde ★1): sus puñetazos hacen 12,5 de daño más por cada nivel de carta que le saque al rival. A ★3, el doble.',
     lv: ['Desbloquea el súper Enredadera (1 rival, 2 s) y su pasiva: 12,5 de daño más por cada nivel de ventaja.', 'La enredadera atrapa a 2 rivales.', 'Atrapa a 4 rivales durante 1,5 s y la pasiva hace el doble.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  puff: { name: 'Puff', cost: 4, soon: true, role: 'Elemental de aire', color: '#9db8ff', hp: 880, atk: 60, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
+    atkName: 'Soplido', atkDesc: 'sopla una bola de aire a un rival hasta 3 casillas en vertical u horizontal: 60 de daño. Cada 3 soplidos, el rival retrocede una casilla. Recarga 1 s.',
+    abilName: 'Devuelto al remitente', desc: 'Súper (se carga con 5 soplidos): un remolino lo rodea 3 s y devuelve los disparos a quien los lanza. Puff se come una cuarta parte del daño de cada disparo. No para los golpes de los rivales pegados. A ★2 también protege a los aliados de alrededor. A ★3 los disparos vuelven con el doble de daño.',
+    lv: ['Desbloquea el súper Devuelto al remitente: 3 s devolviendo los disparos.', 'El remolino también protege a los aliados de alrededor.', 'Los disparos vuelven con el doble de daño.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   dionea: { name: 'Dionea', cost: 5, soon: true, role: 'Hada de las carnívoras', color: '#3f9a3c', hp: 850, atk: 68, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Rayo de savia', atkDesc: 'dispara un rayo verde con la gema de su bastón a un rival hasta 3 casillas en vertical u horizontal: 68 de daño. Recarga 1 s.',
     abilName: 'Hora de comer', desc: 'Súper (se carga con 5 rayos): de debajo del rival con menos vida (en porcentaje), esté donde esté, sale una planta carnívora gigante que se lo traga 2 s. Dentro no puede moverse ni atacar y recibe 4 mordiscos. A ★2, si al acabar le queda menos del 10 % de la vida, la planta se lo come. A ★3, cada vez que un rival cae dentro de la planta, vuelve a salir debajo de otro.',
@@ -434,7 +439,7 @@ const TRIOS = [
   ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
   ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
   ['La Corte Silvestre', '#ff8fb3', ['cali', 'dionea']],   // falta 1: aún sin maestría de trío ni historia
-  ['Los Elementales', '#6fae3a', ['terrer', 'pyro']],   // falta 1
+  ['Los Elementales', '#6fae3a', ['terrer', 'pyro', 'puff']],   // completo (30-12)
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1616,7 +1621,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { dionea: 'No le deis de comer', pyro: 'Cada vez más caliente', terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { puff: 'Se lo ha llevado el viento', dionea: 'No le deis de comer', pyro: 'Cada vez más caliente', terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -3320,7 +3325,7 @@ function aiNeed(t) {
 }
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1, nimbo: 1, plumbo: 1, cali: 1, dionea: 1 };          // solo atacan en línea recta (sin diagonal)
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1, nimbo: 1, plumbo: 1, cali: 1, dionea: 1, puff: 1 };          // solo atacan en línea recta (sin diagonal)
 const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0, mauna: 1, nelu: 1, duno: 1, feiron: 1, batisko: 1, dollix: 1, fix: 1, kairo: 1 };   // castigan ir amontonados
 const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1, serafo: 1, nimbo: 1, cali: 1 };   // curan o protegen a los aliados de alrededor
 function aiArrange(P) {
@@ -4451,7 +4456,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20261231s').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20261231t').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -5027,7 +5032,7 @@ function beginCombat0() {
   occ.clear(); dropAllMeshes(); sim = newSim(); for (const u of units.filter(u => u.summon && u.waveK == null)) removeUnit(u);   // (los esqueletos de las oleadas de la historia SÍ se quedan)
   showEnemies();
   seqN = 0; for (const u of units) u.seq = ++seqN;
-  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
+  for (const u of units) { if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, puN: 0, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r); }
   for (const u of units) {
     const L = u.level;
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
@@ -6121,6 +6126,7 @@ function attack(u, t) {
   if (u.type === 'willson') return willsonPlate(u, t);
   if (u.type === 'cali') return caliSeed(u, t);
   if (u.type === 'dionea') return dioneaRayo(u, t);
+  if (u.type === 'puff') return puffSoplo(u, t);
   if (u.type === 'terrer') return terrerPunch(u, t);
   if (u.type === 'pyro') return pyroBeam(u, t, .1);
   if (u.type === 'eiv') return eivBasic(u, t);
@@ -6219,7 +6225,7 @@ function aoe(source, c, r, rad, dmg) {
   for (const v of units) if (v.alive && v.team !== source.team && Math.max(Math.abs(v.c - c), Math.abs(v.r - r)) <= rad) damage(v, dmg, source, 'big');
 }
 // cp = súper copiado por Sevora: { type, level, atk, pow }
-const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo', 'cali', 'dionea', 'terrer']);
+const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo', 'cali', 'dionea', 'terrer', 'puff']);
 // súpers que salen alrededor o en línea: no esperan al ataque, pero sí a que vayan a dar a alguien
 const superVe = (u, f) => { const s = cellOf(u); return enemiesOf(u).some(v => { if (v.ingr || v.diveT > 0 || v.moltT > 0) return false; const q = cellOf(v); return f(q.c - s.c, q.r - s.r); }); };
 const SUPER_SI = {
@@ -6247,6 +6253,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'willson') return willsonCoffee(u, L);
   if (T === 'cali') return caliSpring(u, L);
   if (T === 'dionea') return dioneaSuper(u, L, A);
+  if (T === 'puff') return puffSuper(u, L);
   if (T === 'terrer') return terrerVines(u, L);
   if (T === 'pyro') return pyroSuper(u, t, L, A);
   if (T === 'eiv') return eivSuper(u, t, L, A);
@@ -6878,7 +6885,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, puN: 0, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.pink = (unitSkin(src) || {}).sombra === 'rosa'; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     dia(src, 'glop', 1, dead.type);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
@@ -7366,6 +7373,51 @@ function terrerVines(u, L) {
       } });
     }
   });
+}
+/* PUFF (Los Elementales, coste 4): elemental de aire. Básico «Soplido»: bola de aire a 3 casillas; cada 3, el rival retrocede una casilla. Súper «Devuelto al remitente»: 3 s de remolino que devuelve los disparos
+   (golpes de un rival que no está pegado) a quien los lanza; Puff se come un cuarto del daño, también el de los aliados que tapa (★2: los de alrededor). ★3: vuelven con el doble. */
+const PU_DURA = 3, PU_COME = .25, PU_VUELVE = 1, PU_CADA = 3;
+function puffSoplo(u, t) {
+  schedule(.24, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot(); const A = muzzleOf(u, t, .55), dur = Math.max(.14, manh(cellOf(u), cellOf(t)) / 10), n = u.puN = (u.puN || 0) + 1, gordo = n % PU_CADA === 0;
+    fx3('fx_puff_soplo', { solid: true, dur, tick(p, m, k) { const B = chestOf(t, .45); m.position.lerpVectors(A, B, k * .85); m.lookAt(B); m.rotateZ(-p.t * 13); m.scale.setScalar((gordo ? .62 : .42) * Math.min(1, .5 + k * 2)); } });
+    schedule(dur, () => {
+      if (!t.alive || t.diveT > 0 || t.moltT > 0) return; damage(t, basicDmg(u), u); if (u.alive) charge(u); sfx.hit(); burstAt(t.gx, t.gy, .5, '#dfe8ff', gordo ? 9 : 5, { spd: 1.4, up: 1 });
+      if (gordo && u.alive && t.alive) puffEmpuja(u, t);
+    });
+  });
+}
+function puffEmpuja(u, v) {   // una casilla hacia atrás, si está libre
+  if (v.boss || v.big || v.throned || v.digFin > sim.t) return; const s = cellOf(u), q = cellOf(v), dc = q.c - s.c, dr = q.r - s.r, h = Math.abs(dc) > Math.abs(dr), c = q.c + (h ? Math.sign(dc) : 0), r = q.r + (h ? 0 : Math.sign(dr));
+  if ((c === q.c && r === q.r) || c < 0 || c >= COLS || r < 0 || r >= ROWS || occ.has(key(c, r))) return;
+  setOcc(v, c, r); v.move = null; v.c = c; v.r = r; v.chase = null; v.lock = null; v.prevStep = null; v.air = Math.max(v.air || 0, .35);
+}
+function puffSuper(u, L) {
+  floatText(u, '¡Devuelto al remitente!', 'sup');
+  schedule(.4, () => {
+    if (!u.alive) return; const w = { u, L, until: sim.t + PU_DURA, hz: new Map(), fl: new Map() }; (sim.vientos || (sim.vientos = [])).push(w); u.camp = Math.max(u.camp || 0, PU_DURA); sfx.slash();
+    const T = [u, ...(L >= 2 ? units.filter(v => v !== u && v.alive && !v.ingr && v.team === u.team && puffTapa(w, v)) : [])]; for (const v of T) puffRemolino(w, v);
+    for (let i = 1; i <= 7; i++) schedule(i * PU_DURA / 7, () => { for (const [s, n] of w.hz) puffLanza(w, u, s, n); w.hz.clear(); });   // los chorros (Pyro) se devuelven a tandas
+  });
+}
+function puffTapa(w, v) { if (v === w.u) return true; if (w.L < 2) return false; const a = cellOf(w.u), b = cellOf(v); return Math.max(Math.abs(a.c - b.c), Math.abs(a.r - b.r)) <= 1; }
+function puffDevuelve(t, amt, s, kind) {   // ¿este golpe lo devuelve algún remolino?
+  const S = cellOf(s), T = cellOf(t); if (Math.max(Math.abs(S.c - T.c), Math.abs(S.r - T.r)) <= 1 || t.inv > 0 || t.renT > 0 || t.diveT > 0 || t.moltT > 0) return false;
+  const w = sim.vientos.find(w => w.u.team === t.team && w.u.alive && w.until > sim.t && puffTapa(w, t)); if (!w || !Number.isFinite(amt)) return false;
+  w.fl.set(t, .2); damage(w.u, Math.max(1, amt * PU_COME), s, kind === 'haz' ? 'haz' : '', true);
+  const n = amt * (s.dmgK || 1) * PU_VUELVE * (w.L >= 3 ? 2 : 1); if (kind === 'haz') w.hz.set(s, (w.hz.get(s) || 0) + n); else puffLanza(w, t, s, n); return true;
+}
+function puffLanza(w, t, s, n) {   // el disparo da media vuelta
+  if (!s.alive) return; const u = w.u, A = chestOf(t, .5), dur = Math.max(.14, Math.hypot(s.gx - t.gx, s.gy - t.gy) / 11); sfx.shoot(); dia(u, 'puff'); burstAt(t.gx, t.gy, .55, '#ffffff', 5, { glow: true, spd: 1.4, life: .3 });
+  fx3('fx_puff_soplo', { solid: true, dur, tick(p, m, k) { const B = chestOf(s, .45); m.position.lerpVectors(A, B, k * .9); m.lookAt(B); m.rotateZ(p.t * 16); m.scale.setScalar(w.L >= 3 ? .52 : .38); } });
+  schedule(dur, () => { if (!s.alive) return; damage(s, n, u, 'big', true); sfx.hit(); burstAt(s.gx, s.gy, .5, '#cfdcff', 7, { glow: true, spd: 1.6, up: 1.2 }); });
+}
+function puffRemolino(w, v) {   // el remolino que rodea a cada protegido; da un latigazo cuando devuelve algo
+  const gr = v === w.u ? 1 : .84, h = 1.15 * gr; let a = 0, out = 0;
+  fx3('fx_puff_remolino', { dur: PU_DURA + .3, tick(p, m, k, dt) {
+    const fin = !v.alive || !w.u.alive || !puffTapa(w, v) || p.t > PU_DURA; out = clamp(out + (fin ? dt : -dt) / .25, 0, 1); const f = Math.max(0, (w.fl.get(v) || 0) - dt); w.fl.set(v, f);
+    const g = Math.min(1, p.t / .22), s = (1 + f * .9) * gr * (.55 + .45 * g) * (1 - out * .3); a -= dt * (9 + f * 40); m.position.copy(W3(v.gx, v.gy, .02)); m.rotation.set(0, a, 0); m.scale.set(s, h * g + .001, s); m.material.opacity = .78 * g * (1 - out);
+  } });
 }
 /* DIONEA (La Corte Silvestre, coste 5): hada de las plantas carnívoras. Básico: rayo de su gema a 3 casillas. Súper «Hora de comer»: una planta sale debajo del rival con menos vida (en %) y se lo traga 2 s
    (aturdido y 4 mordiscos). ★2: si acaba con menos del 10 % de la vida, se lo come. ★3: si cae dentro, la planta vuelve a salir debajo de otro. */
@@ -9200,6 +9252,7 @@ function rixArrive(u) {
 function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del cielo o ya está en el suelo (los escudos de Egis no lo paran)
   if (!t.alive) return;
   if (!sky && (kind === '' || kind === 'bat' || kind === 'haz') && source && source.team !== t.team && sim.walls && egisBlocks(t, source)) return;
+  if (!sky && sim.vientos && (kind === '' || kind === 'bat' || kind === 'haz') && source && source.team !== t.team && puffDevuelve(t, amt, source, kind)) return;
   if (t.inv > 0) { burstAt(t.gx, t.gy, .6, '#ffe9a8', 3, { glow: true, spd: 1.4, life: .3 }); return; }
   if (t.renT > 0) return;   // renaciendo (Cali)
   if (t.diveT > 0 || t.moltT > 0) return;   // Sise mudando / Batisko sumergido en su lago: no le llega nada
