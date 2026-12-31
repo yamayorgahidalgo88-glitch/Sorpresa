@@ -2,6 +2,8 @@
    Para una versión nueva: añadirla ARRIBA de V, y cambiar NEWS.v en game.js para que salga sola una vez. Nada de lo que aún es solo de desarrollo.
    V: [versión, nombre es, nombre en, [[icono, es, en, [caras]?], …]] */
 export const V = [
+  ['0.28.3', 'Meta al día', 'Meta update', [
+    ['corona', 'Meta actualizado: hemos repetido el torneo por equipos y las coronas cambian de manos.', 'Updated Meta: we ran the team tournament again and the crowns have changed hands.', ['osko', 'glacius', 'serafo']]]],
   ['0.28.2', 'Francotirador con calma', 'Easy, sniper', [
     ['dado', 'El francotirador (historia de Juguetes rotos): los muñecos tardan mucho más en disparar y unas flechas rojas te dicen dónde está cada uno.', 'The sniper (Broken Toys story): the toys take much longer to shoot, and red arrows show you where each one is.', ['plumbo']]]],
   ['0.28.1', 'Debajo de la cama', 'Under the bed', [
@@ -150,8 +152,8 @@ export const V = [
     ['cartas', 'El bestiario y tu primer mazo de 6.', 'The bestiary and your first deck of 6.'],
     ['espada', 'Los primeros combates contra robots.', 'The first battles against bots.']]],
 ];
-// META: de mejor a peor por su media de ★1, ★2 y ★3 en el torneo (brain/proyectos/ranking_grupos.md, 30-12). Los que aún no han salido se saltan solos
-export const ORDEN = 'osko serafo glacius gabriel jaspe sise glop plumbo joki treason eiv ogul nimbo istian barwinn baltor puff kairo willson barny cali caros maxer tanko cerbi paira bolab nelu egis duno pyro dionea jess cryo batisko syle ayew dollix mauna bushi artur cromwan fix terrer rix feiron denton umbra rogue clomny dirk peipo pomona kogi carl orion sevora gloop yuki'.split(' ');
+// META: de mejor a peor por su media de ★1, ★2 y ★3 en el torneo (brain/proyectos/ranking_grupos.md, 31-12). Los que aún no han salido se saltan solos
+export const ORDEN = 'osko glacius serafo gabriel jaspe plumbo datura glop treason sise istian kairo nimbo baltor ogul joki barwinn puff maxer cali eiv cerbi barny egis dollix nelu paira caros terrer duno bolab tanko mauna willson ayew bushi peipo dionea denton cromwan cryo fix pyro umbra jess syle gloop batisko feiron clomny kogi carl artur rix ankor sevora dirk pomona yuki orion rogue'.split(' ');
 export const grupos = pub => {   // 5 coronas = los 10 primeros, 4 y 3 = los 10 siguientes, 0 = los 10 últimos; 2 y 1 se reparten el resto
   const L = [...ORDEN.filter(t => pub.includes(t)), ...pub.filter(t => !ORDEN.includes(t))], n = L.length, m = 30 + Math.ceil((n - 40) / 2);
   return [L.slice(0, 10), L.slice(10, 20), L.slice(20, 30), L.slice(30, m), L.slice(m, n - 10), L.slice(n - 10)];
