@@ -171,7 +171,7 @@ export const FICHA = {
     st: ['Desbloquea el súper Enredadera y la pasiva Raíces profundas: 12,5 de daño más por cada nivel de ventaja.', 'La enredadera atrapa a 2 rivales. Si solo queda uno, atrapa a ese.', 'Atrapa a 4 rivales durante 1,5 s y Raíces profundas hace el doble.'] },
   ankor: { b: 'Se lanza con las garras por delante contra el rival más cercano y vuelve a su sitio. Con un aliado en medio no puede atacar. Cada placaje carga el súper.', br: '2 casillas', ba: cross(2),
     s: 'Abriendo aguas: un placaje más fuerte que atraviesa a los aliados.', sd: () => '200', sr: '2 casillas', sa: cross(2), sc: [4, 4, 4],
-    st: ['Desbloquea el súper Abriendo aguas.', 'El súper cura 100 de vida al aliado que atraviesa.', 'El súper aturde al rival 1,5 s.'] },
+    st: ['Desbloquea el súper Abriendo aguas.', 'El súper cura 150 de vida al aliado que atraviesa.', 'El súper aturde al rival 1,5 s.'] },
   puff: { b: 'Sopla una bola de aire. Cada 3 soplidos, el rival retrocede una casilla. Cada soplido carga el súper.', br: '3 casillas', ba: cross(3),
     s: 'Devuelto al remitente: un remolino lo rodea 3 s y devuelve los disparos a quien los lanza. Puff se come una cuarta parte del daño de cada disparo. No para los golpes de los rivales pegados.', sd: () => 'El del disparo', sr: 'Alrededor de él', sa: ring(1, 'h'), sc: [5, 5, 5],
     st: ['Desbloquea el súper Devuelto al remitente.', 'El remolino también protege a los aliados de las 8 casillas de alrededor.', 'Los disparos vuelven con el doble de daño.'] },

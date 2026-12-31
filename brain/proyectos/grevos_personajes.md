@@ -409,9 +409,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Modelo dionea_rig/anim.py; efectos dionea_fx.py (rayo, mandíbula, hojas). Maestría «No le deis de comer»; diamante «No queda ni el postre» (500 rivales comidos).
 
 ## Ankor (trío submarino nuevo, 1.º de 3; OCULTO: solo desarrolladores)
-- Guerrero abisal. Coste 5 (usuario, 31-12; antes 4), vida 850, ataque 80, alcance 2 en línea recta, 1 placaje por segundo, súper con 4. Torneo a coste 5: 49 / 39 / 39 % (a coste 4: 53 / 57 / 47 %).
-- Kit del usuario (30-12). Básico (`ankorPlaca`): placa con las garras y vuelve a su casilla (el viaje es solo dibujo, `u.pl`); siempre al más cercano, aunque se cruce a mitad (`ankorMejor`); con un aliado en medio no ataca (`ankorTapa`). Súper «Abriendo aguas» (`ankorSuper`): igual pero atraviesa aliados, 200. ★2 cura 100 al aliado que atraviesa. ★3 el súper aturde 1,5 s (no el básico: pega cada 1 s y dejaría al rival parado para siempre).
-- Maestrías confirmadas por el usuario (31-12). Puestos por Claude, por confirmar: vida, los 100 de cura, «Abriendo aguas» y el trío «La Marea»; maestría «Tocar fondo», diamante «Paso, que voy» (atravesar a 500 aliados).
+- Guerrero abisal. Coste 5 (usuario, 31-12; antes 4), vida 1000 (antes 850), ataque 80, alcance 2 en línea recta, 1 placaje por segundo, súper con 4. Torneo a coste 5: 58 / 54 / 49 % (220 partidas por estrella).
+- Kit del usuario (30-12). Básico (`ankorPlaca`): placa con las garras y vuelve a su casilla (el viaje es solo dibujo, `u.pl`); siempre al más cercano, aunque se cruce a mitad (`ankorMejor`); con un aliado en medio no ataca (`ankorTapa`). Súper «Abriendo aguas» (`ankorSuper`): igual pero atraviesa aliados, 200. ★2 cura 150 al aliado que atraviesa. ★3 el súper aturde 1,5 s (no el básico: pega cada 1 s y dejaría al rival parado para siempre).
+- Maestrías confirmadas por el usuario (31-12). Trío «Sin Orilla» (nombre del usuario). Puesto por Claude: súper «Abriendo aguas». Maestría «Tocar fondo», diamante «Paso, que voy» (atravesar a 500 aliados).
 
 ## Datura (La Corte Silvestre, 3.ª de 3; OCULTA: solo desarrolladores)
 - Hada de las sombras, control. Coste 4, vida 700, ataque 50, alcance 3 en línea recta, 1 por segundo, súper con 8. Torneo 55 / 58 / 55 % (110 partidas por estrella).

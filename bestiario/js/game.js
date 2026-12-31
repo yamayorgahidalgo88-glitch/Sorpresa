@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101i';
-import { DIA } from './diamante.js?v=20270101i';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101i';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101i';
-import * as NRM from './normas.js?v=20270101i';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101i';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101j';
+import { DIA } from './diamante.js?v=20270101j';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101j';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101j';
+import * as NRM from './normas.js?v=20270101j';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101j';
 
 /* =========================================================
    DATOS
@@ -257,10 +257,10 @@ const CHARS = {
     abilName: 'Enredadera', desc: 'Súper (se carga con 4 puñetazos): golpea el suelo y de debajo de un rival al azar, esté donde esté, salen enredaderas que lo atrapan 2 s: ni se mueve ni ataca. A ★2 atrapa a 2 rivales y a ★3 a 4, pero durante 1,5 s. Raíces profundas (pasiva, desde ★1): sus puñetazos hacen 12,5 de daño más por cada nivel de carta que le saque al rival. A ★3, el doble.',
     lv: ['Desbloquea el súper Enredadera (1 rival, 2 s) y su pasiva: 12,5 de daño más por cada nivel de ventaja.', 'La enredadera atrapa a 2 rivales.', 'Atrapa a 4 rivales durante 1,5 s y la pasiva hace el doble.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  ankor: { name: 'Ankor', cost: 5, soon: true, role: 'Guerrero abisal', color: '#2f6fd0', hp: 850, atk: 80, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 4,
+  ankor: { name: 'Ankor', cost: 5, soon: true, role: 'Guerrero abisal', color: '#2f6fd0', hp: 1000, atk: 80, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 4,
     atkName: 'Placaje de garras', atkDesc: 'se lanza con las garras por delante contra el rival más cercano, hasta 2 casillas en vertical u horizontal, y vuelve a su sitio: 80 de daño. Si hay un aliado en medio, no puede atacar. Recarga 1 s.',
-    abilName: 'Abriendo aguas', desc: 'Súper (se carga con 4 placajes): un placaje que atraviesa a los aliados: 200 de daño. A ★2 cura 100 de vida al aliado que atraviesa. A ★3 además aturde al rival 1,5 s.',
-    lv: ['Desbloquea el súper Abriendo aguas: atraviesa a los aliados y hace 200 de daño.', 'El súper cura 100 al aliado que atraviesa.', 'El súper aturde al rival 1,5 s.'],
+    abilName: 'Abriendo aguas', desc: 'Súper (se carga con 4 placajes): un placaje que atraviesa a los aliados: 200 de daño. A ★2 cura 150 de vida al aliado que atraviesa. A ★3 además aturde al rival 1,5 s.',
+    lv: ['Desbloquea el súper Abriendo aguas: atraviesa a los aliados y hace 200 de daño.', 'El súper cura 150 al aliado que atraviesa.', 'El súper aturde al rival 1,5 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   puff: { name: 'Puff', cost: 4, soon: true, role: 'Elemental de aire', color: '#9db8ff', hp: 880, atk: 60, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Soplido', atkDesc: 'sopla una bola de aire a un rival hasta 3 casillas en vertical u horizontal: 60 de daño. Cada 3 soplidos, el rival retrocede una casilla. Recarga 1 s.',
@@ -459,9 +459,9 @@ const TRIOS = [
   ['Los celestiales', '#ffd86b', ['egis', 'serafo', 'nimbo']],
   ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
   ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
-  ['La Corte Silvestre', '#ff8fb3', ['cali', 'dionea', 'datura']],   // aún sin maestría de trío ni historia
+  ['La Corte Silvestre', '#ff8fb3', ['cali', 'dionea', 'datura']],   // completo (31-12), aún sin historia
   ['Los Elementales', '#6fae3a', ['terrer', 'pyro', 'puff']],   // completo (30-12)
-  ['La Marea', '#2f8fd8', ['ankor']],   // trío submarino: faltan 2 (nombre provisional)
+  ['Sin Orilla', '#2f8fd8', ['ankor']],   // trío submarino (nombre del usuario): faltan 2
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -503,6 +503,7 @@ const TRIO_MASTERY = {
   15: { key: 'celestiales', name: 'Que baje Dios y lo vea', plate: 'CELESTIALES', bg: 't_celestiales', lv: TRIO_LADDER() },
   16: { key: 'juegos', name: 'Todo al rojo', plate: 'CASINO', bg: 't_juegos', lv: TRIO_LADDER() },
   17: { key: 'juguetes', name: 'Se acabó el recreo', plate: 'JUGUETES', bg: 't_juguetes', lv: TRIO_LADDER() },
+  18: { key: 'silvestre', name: 'Como una regadera', plate: 'SILVESTRE', bg: 't_silvestre', lv: TRIO_LADDER() },
   19: { key: 'elementales', name: 'Elemental, querido rival', plate: 'ELEMENTALES', bg: 't_elementales', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
@@ -4547,7 +4548,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101i').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101j').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4745,7 +4746,7 @@ const NEWS = { v: 'n22' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101i'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101j'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
@@ -7588,8 +7589,8 @@ function terrerVines(u, L) {
   });
 }
 /* ANKOR (trío submarino, coste 4): placaje de garras a 1 o 2 casillas y vuelta a su sitio; siempre al más cercano y nunca a través de un aliado.
-   Súper «Abriendo aguas»: el mismo placaje, pero atraviesa aliados: 200. ★2: cura 100 al aliado que atraviesa. ★3: aturde 1,5 s. Sigue ocupando su casilla todo el rato: el viaje es solo dibujo (u.pl). */
-const AN_SUP = 2.5, AN_CURA = 100, AN_STUN = 1.5;
+   Súper «Abriendo aguas»: el mismo placaje, pero atraviesa aliados: 200. ★2: cura 150 al aliado que atraviesa. ★3: aturde 1,5 s. Sigue ocupando su casilla todo el rato: el viaje es solo dibujo (u.pl). */
+const AN_SUP = 2.5, AN_CURA = 150, AN_STUN = 1.5;
 const ankorTapa = (u, p, c, r) => { const k = key((p.c + c) / 2, (p.r + r) / 2), o = occ.get(k); return sim.blocks.has(k) || !!o && o !== u && o.alive && (o.team !== u.team || u.energy < 99.9); };
 function ankorMejor(u, t) {   // si mientras sale se le cruza un rival por medio, se lo lleva a él
   const s = cellOf(u), q = cellOf(t), dc = Math.sign(q.c - s.c), dr = Math.sign(q.r - s.r); if (dc && dr) return t;

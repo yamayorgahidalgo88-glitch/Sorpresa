@@ -6,7 +6,7 @@ A = 'bestiario/assets/'; W = 512; L = Image.LANCZOS
 # clave: (fondo, [izquierda, centro (detrás), derecha])
 T = {'circuito': ('circuito', 'maxer ogul dollix'), 'manada': ('manada', 'denton tanko rix'), 'loto': ('loto', 'kairo nelu bushi'), 'piedra': ('piedra', 'rogue cromwan pomona'), 'selva': ('selva', 'sevora mauna bolab'), 'visitantes': ('visitantes', 'gloop sise eiv'),
      'celestiales': ('celestiales', 'serafo egis nimbo'), 'juguetes': ('juguetes', 'joki plumbo gabriel'), 'juegos': ('juegos', 'treason syle carl'), 'sindescanso': ('sindescanso', 'osko artur jess'), 'circo': ('circo', 'clomny barwinn dirk'), 'condenados': ('condenados', 'caros baltor cerbi'),
-     'ecos': ('ecos', 'orion umbra glop'), 'engranajes': ('engranajes', 'fix duno kogi'), 'fogon': ('fogon', 'peipo feiron willson'), 'minuto': ('estadio', 'paira istian ayew'), 'nieves': ('nieves', 'yuki glacius cryo'), 'profundidades': ('profundidades', 'jaspe barny batisko')}
+     'ecos': ('ecos', 'orion umbra glop'), 'engranajes': ('engranajes', 'fix duno kogi'), 'fogon': ('fogon', 'peipo feiron willson'), 'minuto': ('estadio', 'paira istian ayew'), 'nieves': ('nieves', 'yuki glacius cryo'), 'profundidades': ('profundidades', 'jaspe barny batisko'), 'silvestre': ('rocio', 'cali datura dionea')}
 CHICO = {'nimbo': .8, 'gabriel': .72, 'plumbo': .5, 'cerbi': .72, 'glop': .85, 'fix': .9, 'tanko': 1.05, 'glacius': 1.08}   # alto de cada uno respecto a los demás (los pequeños, un poco más pequeños)
 def fondo(n):
     im = Image.open(A + f'fondos/{n}.webp').convert('RGBA'); q = min(im.size); x = (im.width - q) // 2
@@ -17,7 +17,8 @@ def rec(t):
 ALTO = (.84, .90, .84); CX = (.235, .5, .765)
 AJ = {('piedra', 'cromwan'): (1.32, .02, -.17), ('piedra', 'rogue'): (.84, -.05, .03), ('piedra', 'pomona'): (.84, .06, .03), ('sindescanso', 'artur'): (1.15, 0, -.1), ('sindescanso', 'osko'): (.86, -.05, .02), ('sindescanso', 'jess'): (.84, .05, .02),
       ('fogon', 'peipo'): (.8, -.06, .02), ('fogon', 'willson'): (.76, .06, .02), ('fogon', 'feiron'): (1.12, 0, -.04), ('circuito', 'maxer'): (.84, -.05, .02), ('circuito', 'dollix'): (.8, .06, .02), ('circuito', 'ogul'): (1.1, 0, -.04), ('engranajes', 'fix'): (.88, -.04, .02), ('engranajes', 'kogi'): (.84, .05, .02), ('engranajes', 'duno'): (1.12, 0, -.03),
-      ('minuto', 'paira'): (.9, -.04, .02), ('minuto', 'ayew'): (.86, .05, .02), ('juguetes', 'joki'): (.95, -.02, .03), ('juguetes', 'gabriel'): (.85, .03, .03), ('juegos', 'treason'): (.94, -.03, .02), ('juegos', 'carl'): (.86, .04, .02)}   # retoques: tipo → (alto ×, mover x, mover y) en partes de la foto
+      ('minuto', 'paira'): (.9, -.04, .02), ('minuto', 'ayew'): (.86, .05, .02), ('juguetes', 'joki'): (.95, -.02, .03), ('juguetes', 'gabriel'): (.85, .03, .03), ('juegos', 'treason'): (.94, -.03, .02), ('juegos', 'carl'): (.86, .04, .02),
+      ('silvestre', 'datura'): (1.02, 0, -.09), ('silvestre', 'cali'): (.84, -.04, -.02), ('silvestre', 'dionea'): (.84, .03, -.02)}   # retoques: tipo → (alto ×, mover x, mover y) en partes de la foto
 def foto(key):
     n, g = T[key]; g = g.split(); o = fondo(n); P = []
     for i, t in enumerate(g):
