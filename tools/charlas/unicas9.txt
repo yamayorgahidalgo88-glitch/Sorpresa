@@ -404,3 +404,65 @@ carl|Carl, abajo se juega con conchas.|¿Se gana algo?|Sigues respirando.||Carl,
 joki|Joki, tu caja flotó hasta mí.|¿Y la abriste?|Tengo garras. No tengo paciencia.||Joki, your box floated over to me.|Did you open it?|I have claws. I don't have patience.
 plumbo|Plumbo, tú desde lejos y yo de cerca.|Yo apunto.|Yo llego.||Plumbo, you from afar, me up close.|I take aim.|I arrive.
 gabriel|Gabriel, no.|¡Si aún no he dicho nada!|Venías con los brazos abiertos.||Gabriel, no.|I haven't said anything yet!|You had your arms wide open.
+# Datura (La Corte Silvestre)
+@datura
+cali|Cali, tus flores se giran cuando paso.|Es que les gustas.|Diles que miren al sol, como todas.||Cali, your flowers turn round when I walk by.|That's because they like you.|Tell them to look at the sun, like the rest.
+dionea|Dionea, tu planta me ha mordido una mano.|¿Cuál?|La segunda de la izquierda. Se lo merecía.||Dionea, your plant bit one of my hands.|Which one?|Second on the left. It had it coming.
+ankor|Ankor, ¿abajo hay alguien que mire?|Nadie. No hay luz.|Guárdame sitio.||Ankor, does anyone stare down there?|No one. There's no light.|Save me a spot.
+puff|Puff, me has quitado la capucha.|¿Yo? ¡Habrá sido el viento!|Tú eres el viento.||Puff, you blew my hood off.|Me? Must have been the wind!|You are the wind.
+pyro|Pyro, tu pelo me borra las sombras.|¿Lo apago?|No. Ponte detrás. Salen más largas.||Pyro, your hair wipes out my shadows.|Should I put it out?|No. Stand behind me. They get longer.
+terrer|Terrer, tu sombra es muy cómoda.|Quédate lo que quieras.|Llevo aquí desde ayer.||Terrer, your shadow is very comfy.|Stay as long as you like.|I've been here since yesterday.
+umbra|Umbra, ¿tus sombras te hacen caso?|Siempre.|Las mías me roban las galletas.||Umbra, do your shadows obey you?|Always.|Mine steal my biscuits.
+sevora|Sevora, ¿tu brazo también va por libre?|A veces.|Tengo cuatro. Te entiendo.||Sevora, does your arm do its own thing too?|Sometimes.|I've got four. I understand.
+nelu|Nelu, en tu estanque sale mi cara.|Es un reflejo.|¿Se puede apagar?||Nelu, my face shows up in your pond.|It's a reflection.|Can you turn it off?
+pomona|Pomona, te falta una manzana.|¡Has sido tú!|Yo no. Ellas. Toma, está casi entera.||Pomona, you're one apple short.|It was you!|Not me. Them. Here, it's almost whole.
+tanko|Mory, ¿por qué me vigilas?|¡Cuatro manos sospechosas!|Seis. Las otras dos son normales.||Mory, why are you watching me?|Four suspicious hands!|Six. The other two are normal.
+denton|Lodon, esa zanahoria se movía sola.|¡La llevaba una mano!|Le gusta el naranja.||Lodon, that carrot was moving by itself.|A hand was carrying it!|It likes orange.
+rix|Rix, eso que persigues es una sombra.|¡Uga! ¡Sombra rápida!|Es la tuya.||Rix, that thing you're chasing is a shadow.|Uga! Shadow fast!|It's yours.
+osko|Wyrex, tú también asustas sin querer.|¿Quién dice que sin querer?|Ah. Yo sí es sin querer.||Wyrex, you scare people by accident too.|Who says by accident?|Oh. Mine really is.
+jess|Capitana, mis manos han traído esto.|¡Mi catalejo!|Lo han limpiado. Un poco.||Captain, my hands brought this.|My spyglass!|They cleaned it. A little.
+artur|Artur, tú casi no haces sombra.|Soy un fantasma.|Qué envidia. Nadie te mira fijo.||Artur, you barely cast a shadow.|I'm a ghost.|Lucky you. Nobody stares at you.
+kairo|Kairo, ¿tú meditas con los ojos cerrados?|Siempre.|Eres mi favorito de la plaza.||Kairo, do you meditate with your eyes closed?|Always.|You're my favourite person here.
+bushi|Bushi, me has visto llegar.|He oído tus manos.|Les diré que vayan de puntillas.||Bushi, you saw me coming.|I heard your hands.|I'll tell them to go on tiptoe.
+paira|Paira, ¿jugamos a pillar?|¡Vale! ¿Quién la lleva?|Todas ellas.||Paira, shall we play tag?|Sure! Who's it?|All of them.
+ayew|Ayew, me pongo de portera.|¿Has jugado alguna vez?|No. Pero tengo seis manos.||Ayew, I'll be the goalkeeper.|Have you ever played?|No. But I have six hands.
+istian|Intian, eso ha sido falta.|¿Quién me ha agarrado?|No mires. Se ponen nerviosas.||Intian, that was a foul.|Who grabbed me?|Don't look. They get nervous.
+rogue|Rogue, hoy das una sombra preciosa.|Es la de siempre.|Por eso.||Rogue, you're casting a lovely shadow today.|It's the usual one.|Exactly.
+cromwan|Majestad, no me salude delante de todos.|¡Es usted mi invitada!|Una nota habría bastado.||Your Majesty, please don't greet me in front of everyone.|You're my guest!|A note would have been enough.
+gloop|Aly, ¿con esos ojos ves a oscuras?|Veo todo.|Pues mira para allá, por favor.||Aly, can those eyes see in the dark?|They see everything.|Then please look over there.
+sise|Sise, tu serpiente me mira sin parpadear.|Ess que no tiene párpadoss.|Qué maleducada.||Sise, your snake stares without blinking.|Ssshe has no eyelidsss.|How rude.
+eiv|Comandante, no me apunte con esa luz.|Es para estudiarte.|Estudie a Bolab. Ocupa más.||Commander, don't point that light at me.|It's for studying you.|Study Bolab. There's more of him.
+bolab|Bolab, si te sientas ahí me tapas el sol.|¿Bolab quitar?|No, no. Ahí. Perfecto.||Bolab, if you sit there you block the sun.|Bolab move?|No, no. Right there. Perfect.
+ogul|Ogul, un ojo y todo para mirarme a mí.|Ogul curioso.|Mira esa mariposa. Corre.||Ogul, just one eye and you use it on me.|Ogul curious.|Look at that butterfly. Quick.
+mauna|Mauna, brillas mucho de noche.|¿Te molesta?|Me dejas sin escondite.||Mauna, you glow a lot at night.|Does it bother you?|You leave me nowhere to hide.
+clomny|Clomny, mis manos quieren hacer malabares.|¡Que vengan!|Te aviso: no devuelven nada.||Clomny, my hands want to juggle.|Bring them over!|Fair warning: they never give things back.
+barwinn|Barwinn, no quiero salir a la pista.|¡Con esas manos! ¡Un éxito!|Pues que salgan ellas.||Barwinn, I don't want to go on stage.|With those hands! A sensation!|Then let them go.
+dirk|Dirk, te devuelvo el cuchillo.|¿Lo has cogido al vuelo?|Yo no miraba. Ha sido la de abajo.||Dirk, here's your knife back.|You caught it in the air?|I wasn't looking. It was the bottom one.
+jaspe|Jaspe, ¿a ti te gusta la oscuridad?|En cueva se duerme bien.|Por fin alguien con criterio.||Jaspe, do you like the dark?|Cave good for sleep.|Finally, someone with taste.
+barny|Barny, tú no miras. Tú escuchas.|Y tus manos hacen cosquillas al aire.|Contigo se está bien.||Barny, you don't look. You listen.|And your hands tickle the air.|It's nice being around you.
+batisko|Doctor, no le dé eso a mis manos.|¡Es solo un frasco!|Ya no.||Doctor, don't hand that to them.|It's only a flask!|Not any more.
+orion|Orión, cuéntame algo de la noche.|Hoy no hay luna.|Qué bien cuentas las cosas.||Orión, tell me something about the night.|There's no moon tonight.|You tell the best stories.
+glop|Blob, ¿tú tienes sombra?|Es un poco verde.|Se ha hecho amiga de la mía.||Blob, do you have a shadow?|It's a bit green.|It's made friends with mine.
+peipo|Chef, hay una mano en la harina.|¿De quién es?|Prefiero no decirlo. Las tengo contadas.||Chef, there's a hand in the flour.|Whose is it?|I'd rather not say. I've counted mine.
+feiron|Feirón, tú también tienes muchos brazos.|¡Y todos trabajan!|¿Cómo lo has conseguido?||Feirón, you've got lots of arms too.|And they all work!|How did you manage that?
+willson|Willson, una mesa al fondo, por favor.|¿Más al fondo?|Donde está la escoba.||Willson, a table at the back, please.|Further back?|Where the broom is.
+fix|Fix, ¿tus cohetes hacen luz?|¡Muchísima!|Avísame y me voy el día antes.||Fix, do your rockets light up?|Hugely!|Tell me and I'll leave the day before.
+duno|Duno, tu bola me da calambre.|Zip solo quiere jugar.|Mis manos también. Eso es lo malo.||Duno, your orb gives me shocks.|Zip just wants to play.|So do my hands. That's the problem.
+kogi|Kogi, ¿me haces una persiana?|¿Para qué ventana?|Para mí.||Kogi, could you make me a blind?|For which window?|For me.
+maxer|Maxer, los faros. Bájalos.|¡Son de serie!|Yo también, y mira qué discreta.||Maxer, the headlights. Dim them.|They came with the car!|So did I, and look how discreet I am.
+dollix|Dollix, tú también tienes hilos sueltos.|Los mue-vo yo.|A mí me mueven ellas.||Dollix, you've got loose strings too.|I move them my-self.|Mine move me.
+caros|Barquero, de noche no te veía.|Yo a ti sí.|Pues qué bien callas. Gracias.||Ferryman, I couldn't see you in the dark.|I could see you.|And you kept quiet. Thank you.
+baltor|Rey Báltor, su reino es oscuro.|Oscuro y con fuego.|Casi. Quite el fuego.||King Báltor, your kingdom is dark.|Dark and full of fire.|So close. Lose the fire.
+cerbi|Cerbi, seis ojos son muchos.|¡Guau! ¡Guau! ¡Auuu!|Vale. Rascad una cabeza cada una, chicas.||Cerbi, six eyes is a lot.|Woof! Woof! Awoo!|Fine. One head each, girls. Start scratching.
+yuki|Yuki, no te he visto venir.|De eso se trata.|Enséñame.||Yuki, I didn't see you coming.|That's the idea.|Teach me.
+cryo|Cryo, tú tampoco hablas.|No.|Qué rato más agradable.||Cryo, you don't talk either.|No.|What a lovely chat.
+glacius|Rey Glacius, el hielo refleja mucho.|Es mi orgullo.|Son demasiadas yo mirándome.||King Glacius, ice is very reflective.|It is my pride.|That's too many of me staring at me.
+egis|Egis, ¿me tapas con el escudo?|¿Te atacan?|Me saludan.||Egis, could you cover me with your shield?|Are you under attack?|They're waving at me.
+serafo|Serafo, toca algo bajito.|¿Así?|Más. Que no sepan que hay público.||Serafo, play something quiet.|Like this?|Quieter. Nobody should know there's an audience.
+nimbo|Nimbo, ponte delante del sol.|¡Fuuu! ¡Plic!|Eres un cielo. Un cielo nublado. El mejor.||Nimbo, get in front of the sun.|Whoosh! Plip!|You're a dear. A cloudy one. The best kind.
+syle|Syle, juego con las negras.|¿Por estrategia?|Se ven menos.||Syle, I'll play black.|For strategy?|They're harder to see.
+treason|Treason, te he visto cambiar la carta.|¿Tú? ¡Si no mirabas!|Yo no. Ellas se fijan en todo.||Treason, I saw you swap that card.|You? You weren't looking!|I wasn't. They notice everything.
+carl|Carl, ¿una apuesta?|¡Siempre! ¿A cuántas manos?|A cuatro. Reparten ellas.||Carl, fancy a bet?|Always! How many hands?|Four. They're dealing.
+joki|Joki, no me des sustos.|¿Te asustas?|Yo no. Pero ellas pegan.||Joki, don't make me jump.|Do you scare easily?|I don't. But they slap.
+plumbo|Plumbo, tú también te escondes para trabajar.|Es mi oficio.|Yo lo hago gratis.||Plumbo, you hide for work too.|It's my job.|I do it for free.
+gabriel|Gabriel, un abrazo cortito.|¡De seis brazos!|Ellas no saben hacerlo cortito.||Gabriel, a short hug.|With six arms!|They don't know how to do short.

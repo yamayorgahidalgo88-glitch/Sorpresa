@@ -56,6 +56,7 @@ export const DIA = {
   terrer: ['Nadie se mueve', 'Atrapa a 5.000 rivales con sus enredaderas', 5000],
   ankor: ['Paso, que voy', 'Atraviesa a 500 aliados con su súper', 500],
   puff: ['Aquí no vive nadie', 'Devuelve 1.000 disparos con su súper', 1000],
+  datura: ['Las manos quietas', 'Agarra a 500 rivales con sus manos de sombra', 500],
   dionea: ['No queda ni el postre', 'Que su planta se coma a 500 rivales', 500],
   cali: ['Aquí no se muere nadie', 'Haz renacer a 1.000 aliados con su brote', 1000],
   carl: ['Seis de seis', 'Saca un 6 con su súper 400 veces', 400],

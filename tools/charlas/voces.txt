@@ -652,6 +652,17 @@ Je, je. Qué di-ver-ti-do.|Lo guar-do en mi cajita.|Qué cosas di-ces. Me gusta.
 {n}, ¿qué te da miedo?|Las tijeras de podar.|Las guardo ahora mismo.||{n}, what scares you?|Pruning shears.|I'll put mine away right now.
 {n}, ¿qué quieres por tu cumpleaños?|Abono. Del bueno.|Eres la más fácil de todos.||{n}, what do you want for your birthday?|Fertiliser. The good kind.|You're the easiest one to shop for.
 {n}, ¿adónde irías de viaje?|A una selva donde nadie pise la hierba.|Iré de puntillas.||{n}, where would you go on a trip?|To a jungle where nobody steps on the grass.|I'll go on tiptoe.
+@datura
+¡Buenos días, {n}! ¿Has dormido bien?|De día, sí. Baja la voz.|Buenas noches, entonces.||Good morning, {n}! Did you sleep well?|During the day, yes. Lower your voice.|Good night, then.
+{n}, ¿qué has desayunado?|Una tostada. Ellas, las otras cinco.|Te hacen falta más tostadas.||{n}, what did you have for breakfast?|One slice of toast. They had the other five.|You need more toast.
+{n}, ¿qué harás en el próximo combate?|Que miren a otro sitio.|Yo ya estoy mirando a otro sitio.||{n}, what will you do in the next battle?|Make them look somewhere else.|I'm already looking somewhere else.
+{n}, ¿te gusta la fuente?|El lado donde no da el sol.|Allí también se está bien.||{n}, do you like the fountain?|The side out of the sun.|It's nice over there too.
+{n}, ¿qué haces en tu tiempo libre?|Sombras chinescas. Con seis manos salen dragones.|¡Eso quiero verlo!||{n}, what do you do in your free time?|Shadow puppets. Six hands make great dragons.|I want to see that!
+{n}, ¿sol o lluvia?|Nubes. Muchas.|Hoy apuntas alto.||{n}, sun or rain?|Clouds. Lots of them.|Aiming high today.
+{n}, ¿tú bailas?|Cuando se apagan las luces.|Pues no te habré visto nunca.||{n}, do you dance?|When the lights go out.|That's why I've never seen you.
+{n}, ¿qué te da miedo?|Los focos.|A mí, tus manos. Con cariño.||{n}, what scares you?|Spotlights.|Your hands scare me. No offence.
+{n}, ¿qué quieres por tu cumpleaños?|Guantes. Tres pares.|Me sale caro, pero vale.||{n}, what do you want for your birthday?|Gloves. Three pairs.|Pricey, but okay.
+{n}, ¿adónde irías de viaje?|A donde sea de noche seis meses.|Llévate un libro. Y una linterna.||{n}, where would you go on a trip?|Somewhere it's night for six months.|Take a book. And a torch.
 @puff
 ¡Buenos días, {n}! ¿Has dormido bien?|He dormido flotando. Me he despertado en otro sitio.|¿Y cómo has vuelto?||Good morning, {n}! Did you sleep well?|I slept floating. I woke up somewhere else.|And how did you get back?
 {n}, ¿qué has desayunado?|Aire fresco. Y media tostada.|La tostada cuenta más.||{n}, what did you have for breakfast?|Fresh air. And half a slice of toast.|The toast counts more.

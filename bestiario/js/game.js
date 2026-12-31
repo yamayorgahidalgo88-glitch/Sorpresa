@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101g';
-import { DIA } from './diamante.js?v=20270101g';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101g';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101g';
-import * as NRM from './normas.js?v=20270101g';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101g';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101h';
+import { DIA } from './diamante.js?v=20270101h';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101h';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101h';
+import * as NRM from './normas.js?v=20270101h';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101h';
 
 /* =========================================================
    DATOS
@@ -267,6 +267,11 @@ const CHARS = {
     abilName: 'Devuelto al remitente', desc: 'Súper (se carga con 5 soplidos): un remolino lo rodea 3 s y devuelve los disparos a quien los lanza. Puff se come una cuarta parte del daño de cada disparo. No para los golpes de los rivales pegados. A ★2 también protege a los aliados de alrededor. A ★3 los disparos vuelven con el doble de daño.',
     lv: ['Desbloquea el súper Devuelto al remitente: 3 s devolviendo los disparos.', 'El remolino también protege a los aliados de alrededor.', 'Los disparos vuelven con el doble de daño.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  datura: { name: 'Datura', cost: 4, soon: true, role: 'Hada de las sombras', color: '#7a4fd0', hp: 700, atk: 50, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 8,
+    atkName: 'Mano de sombra', atkDesc: 'del suelo sale una mano bajo un rival hasta 3 casillas en vertical u horizontal: 50 de daño y va un 25 % más lento durante 1 s. Recarga 1 s.',
+    abilName: 'No me mires a mí', desc: 'Súper (se carga con 8 básicos): salen 2 sombras entre los rivales. Durante 2 s, los rivales a 2 casillas o menos de una sombra solo pueden atacarla a ella. Cada sombra aguanta 150 de daño. A ★2 las sombras explotan al irse o al romperse: 50 de daño a los rivales de alrededor. A ★3 salen 3 sombras y la explosión aturde 1 s. A los jefes no los provoca. Pasiva «Manos largas»: la primera vez en cada ronda que un rival se le pega, sus cuatro manos lo agarran y lo dejan quieto 1,5 s.',
+    lv: ['Desbloquea el súper No me mires a mí (2 sombras que provocan 2 s) y la pasiva Manos largas.', 'Las sombras explotan al irse o al romperse: 50 de daño alrededor.', 'Salen 3 sombras y la explosión aturde 1 s.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   dionea: { name: 'Dionea', cost: 5, soon: true, role: 'Hada de las carnívoras', color: '#3f9a3c', hp: 850, atk: 68, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
     atkName: 'Rayo de savia', atkDesc: 'dispara un rayo verde con la gema de su bastón a un rival hasta 3 casillas en vertical u horizontal: 68 de daño. Recarga 1 s.',
     abilName: 'Hora de comer', desc: 'Súper (se carga con 5 rayos): de debajo del rival con menos vida (en porcentaje), esté donde esté, sale una planta carnívora gigante que se lo traga 2 s. Dentro no puede moverse ni atacar y recibe 4 mordiscos. Mientras está dentro, solo la planta puede hacerle daño, pero sus aliados sí pueden curarlo. A ★2, si al acabar le queda menos del 10 % de la vida, la planta se lo come. A ★3, si le queda menos del 15 %.',
@@ -314,6 +319,7 @@ const CHARS = {
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
 };
 const SUMMONS = {
+  daSombra: { name: 'Sombra de Datura', info: 'Provoca a los rivales que tiene cerca', cost: 0, role: 'Invocación', color: '#7a4fd0', hp: 150, fixedHp: true, atk: 0, range: 1, as: 9, ms: 1, abil: 'none', fixed: true },
   maton: { name: 'Chico del barrio', cost: 0, role: 'Rival', color: '#8a8fb0', hp: 300, fixedHp: true, atk: 100, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
   matonJefe: { name: 'El matón', cost: 0, role: 'Rival', color: '#d8485a', hp: 500, fixedHp: true, atk: 120, range: 1, as: 1.2, ms: 0.75, abil: 'none' },
   sombra: { name: 'Sombra', cost: 0, role: 'Invocación', color: '#9a9aa8', hp: 150, atk: 50, range: 1, as: 1.2, ms: 0.7, abil: 'none' },
@@ -453,7 +459,7 @@ const TRIOS = [
   ['Los celestiales', '#ffd86b', ['egis', 'serafo', 'nimbo']],
   ['Los Reyes del Casino', '#a78bfa', ['syle', 'treason', ...(CHARS.carl.wip ? [] : ['carl'])]],
   ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
-  ['La Corte Silvestre', '#ff8fb3', ['cali', 'dionea']],   // falta 1: aún sin maestría de trío ni historia
+  ['La Corte Silvestre', '#ff8fb3', ['cali', 'dionea', 'datura']],   // aún sin maestría de trío ni historia
   ['Los Elementales', '#6fae3a', ['terrer', 'pyro', 'puff']],   // completo (30-12)
   ['La Marea', '#2f8fd8', ['ankor']],   // trío submarino: faltan 2 (nombre provisional)
 ];
@@ -1684,7 +1690,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { ankor: 'Tocar fondo', puff: 'Se lo ha llevado el viento', dionea: 'No le deis de comer', pyro: 'Cada vez más caliente', terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { datura: 'Detrás de ti', ankor: 'Tocar fondo', puff: 'Se lo ha llevado el viento', dionea: 'No le deis de comer', pyro: 'Cada vez más caliente', terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -3407,7 +3413,7 @@ function aiNeed(t) {
 }
 // Formación táctica: el rival NO ve cómo has colocado en esta ronda. Solo recuerda tu formación de la ronda anterior
 // (G.seenP) y con ella prevé lo que harás y recoloca sus criaturas, buscando la mejor disposición (prueba miles de cambios y se queda con la que mejor puntúa, como una IA de ajedrez).
-const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1, nimbo: 1, plumbo: 1, cali: 1, dionea: 1, puff: 1, ankor: 1 };          // solo atacan en línea recta (sin diagonal)
+const LINE_SHOOTERS = { osko: 1, ayew: 1, orion: 1, kairo: 1, jess: 1, ogul: 1, sise: 1, duno: 1, dollix: 1, willson: 1, eiv: 1, serafo: 1, nimbo: 1, plumbo: 1, cali: 1, dionea: 1, puff: 1, ankor: 1, datura: 1 };          // solo atacan en línea recta (sin diagonal)
 const AOE_TYPES = { ogul: 1, jaspe: 1, peipo: 1, bushi: 1, pomona: 0, mauna: 1, nelu: 1, duno: 1, feiron: 1, batisko: 1, dollix: 1, fix: 1, kairo: 1 };   // castigan ir amontonados
 const SUPPORT_TYPES = { pomona: 1, barny: 1, bushi: 1, nelu: 1, clomny: 1, kogi: 1, willson: 1, serafo: 1, nimbo: 1, cali: 1 };   // curan o protegen a los aliados de alrededor
 function aiArrange(P) {
@@ -4541,7 +4547,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101g').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101h').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4739,7 +4745,7 @@ const NEWS = { v: 'n21' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101g'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101h'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
@@ -5213,7 +5219,7 @@ function beginCombat() {
 function umbraCount(tm) { for (const u of team(tm)) if (u.type === 'umbra' && !u.summon && !u.opp) u.uc = (u.uc || 0) + 1; }
 function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = false; u.rig.root.visible = true; } }
 function aCero(u) {   // un personaje listo para empezar a luchar
-  if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r);
+  if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r);
 }
 function arranca(u) {   // lo que hace cada uno nada más empezar la ronda (o al ponerlo, en la defensa)
     const L = u.level;
@@ -5284,6 +5290,7 @@ function nextStep(u, only = null) {
 }
 // Cada personaje va a por el rival más cercano (en pasos: vertical + horizontal); si hay varios igual de cerca, al que tenga menos vida
 function nearestEnemy(u) {
+  { const p = provoca(u); if (p) return u.chase = p; }   // sombra de Datura
   let best = null, bd = 1e18;
   for (const v of enemiesOf(u)) { if (v.diveT > 0 || v.moltT > 0 || tragado(v)) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.seq * 1e-3; if (d < bd) { bd = d; best = v; } }
   // no cambiar de objetivo por un empate: se mantiene el que ya perseguía hasta que otro esté claramente más cerca o muera
@@ -5292,7 +5299,9 @@ function nearestEnemy(u) {
   u.chase = best;
   return best;
 }
+const provoca = u => { const p = u.provBy; return p && p.alive && p.team !== u.team && !(u.root > 0 || u.camp > 0 || u.def.fixed || u.throned) ? p : p && p.alive && p.team !== u.team && inRange(u, p) ? p : null; };   // provocado por una sombra de Datura (si no puede moverse y no llega, pelea normal)
 function anyInRange(u) {   // el rival a tiro más cercano (y con menos vida)
+  { const p = provoca(u); if (p) return inRange(u, p) ? p : null; }
   let best = null, bd = 1e18;
   for (const v of enemiesOf(u)) { if (v.diveT > 0 || v.moltT > 0 || tragado(v)) continue; const d = manh(u, v) * 1e6 + v.hp * 10 + v.seq * 1e-3; if (inRange(u, v) && d < bd) { bd = d; best = v; } }
   return best;
@@ -5319,10 +5328,11 @@ function updateUnit(u, dt) {
   if (u.puppetT > 0) { u.puppetT -= dt; return puppetAct(u, dt); }   // atado por los hilos de Dollix: pega a sus aliados
   if (u.goo > 0) { u.goo -= dt; acabaPaso(u, dt); return; }   // pegado en el charco de Peipo: ni se mueve ni ataca
   if (u.roared > 0) u.roared -= dt;
-  if (u.slow > 0) { u.slow -= dt; dt *= .5; }
+  { const k = u.lent > 0 ? .75 : 1; if (u.lent > 0) u.lent -= dt; if (u.slow > 0) { u.slow -= dt; dt *= .5; } else dt *= k; }   // lent: mano de sombra de Datura (no se suma a otro freno)
   if (u.hold > 0) { u.hold -= dt; return; }
-  if (u.bone) return;
+  if (u.bone || u.type === 'daSombra') return;
   u.cd -= dt;
+  if (u.type === 'datura' && !u.daUsa) daturaAgarra(u);
   if (u.def.heal) return nvTotem(u);
   if (u.type === 'rix') return rixUpdate(u, dt);
   if (u.type === 'istian' && !u.gray) return istianUpdate(u, dt);
@@ -5348,6 +5358,7 @@ function updateUnit(u, dt) {
   }
   let t = null, s = null;
   // cuerpo a cuerpo: si ya está golpeando a alguien, no cambia de objetivo hasta acabar con él (si se aleja, lo persigue)
+  if (melee && provoca(u)) u.lock = u.provBy;
   if (melee && u.lock && u.lock.alive && !(u.lock.diveT > 0 || u.lock.moltT > 0 || tragado(u.lock)) && u.lock.team !== u.team) {
     if (inRange(u, u.lock)) t = u.lock;
     else if (!still) { s = nextStep(u, u.lock); if (!s) u.lock = null; }
@@ -5357,7 +5368,7 @@ function updateUnit(u, dt) {
     if (near && inRange(u, near)) t = near;
     if (!t) t = anyInRange(u);   // con alcance: dispara al más cercano que tenga a tiro (y cambia si se le acerca otro)
     if (u.type === 'pyro' && u.pyV && u.pyV.alive && u.pyV.team !== u.team && sim.t >= u.pyAt && sim.t - u.pyAt < .3 && !(u.pyV.diveT > 0 || u.pyV.moltT > 0 || tragado(u.pyV)) && inRange(u, u.pyV)) t = u.pyV;   // Pyro: no suelta al que está quemando
-    if (t && u.type === 'plumbo') t = plumboLejos(u) || t;   // Plumbo: al más lejano que tenga a tiro
+    if (t && u.type === 'plumbo' && !provoca(u)) t = plumboLejos(u) || t;   // Plumbo: al más lejano que tenga a tiro
     if (!t && !still) s = (u.type === 'maxer' && u.energy >= 99.9 && maxerAlign(u)) || (near && nextStep(u, near)) || nextStep(u);
   }
   if (!t && casa && !resting && !(u.root > 0)) { s = defCasa(u); if (s) u.mxAlign = 1; }   // defensa: cada uno guarda su casilla; si un súper le saca de ella, vuelve
@@ -5474,7 +5485,7 @@ function drawDeer(r, run) {
 }
 function drawSummons(time) {
   for (const u of units) {
-    if (!u.summon || u.usrc || u.ghost || u.waveK != null || u.dying >= 1) continue;   // las sombras de Umbra y de Blob: sin el brillo verde de los renos
+    if (!u.summon || u.usrc || u.daBy || u.ghost || u.waveK != null || u.dying >= 1) continue;   // las sombras de Umbra y de Blob: sin el brillo verde de los renos
     const [x, y] = gridToScreen(u.gx + u.lx, u.gy + u.ly), tw = tileW(u.gy), r = tw * .2 * (u.pop > 0 ? Math.min(1, u.pop) : 1);
     const dir = u.faceT ? (gridToScreen(u.faceT.gx, u.faceT.gy)[0] >= x ? 1 : -1) : 1;
     fx.save(); fx.translate(x, y - tw * .3 + Math.sin(time * 5 + u.id) * tw * .03); fx.globalAlpha = u.dying > 0 ? 1 - u.dying : (u.flash > 0 ? 1 : .92);
@@ -5716,7 +5727,7 @@ function drawStatus(time) {
 }
 function drawFrozen() {
   for (const u of units) {
-    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'zap' || u.stunKind === 'daze' || u.stunKind === 'air' || u.stunKind === 'vid' || u.alam > time) continue;
+    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'zap' || u.stunKind === 'daze' || u.stunKind === 'air' || u.stunKind === 'vid' || u.stunKind === 'mano' || u.alam > time) continue;
     const h = u.sy - u.top, w = u.dw * .95;
     fx.save(); fx.globalAlpha = .55; fx.fillStyle = '#a8dcff'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
@@ -6326,6 +6337,7 @@ function attack(u, t) {
   if (u.type === 'dionea') return dioneaRayo(u, t);
   if (u.type === 'puff') return puffSoplo(u, t);
   if (u.type === 'ankor') return ankorPlaca(u, t);
+  if (u.type === 'datura') return daturaMano(u, t);
   if (u.type === 'terrer') return terrerPunch(u, t);
   if (u.type === 'pyro') return pyroBeam(u, t, .1);
   if (u.type === 'eiv') return eivBasic(u, t);
@@ -6424,7 +6436,7 @@ function aoe(source, c, r, rad, dmg) {
   for (const v of units) if (v.alive && v.team !== source.team && Math.max(Math.abs(v.c - c), Math.abs(v.r - r)) <= rad) damage(v, dmg, source, 'big');
 }
 // cp = súper copiado por Sevora: { type, level, atk, pow }
-const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo', 'cali', 'dionea', 'terrer', 'puff']);
+const INSTANT_SUPER = new Set(['batisko', 'gloop', 'feiron', 'nelu', 'pomona', 'cromwan', 'osko', 'sevora', 'kairo', 'mauna', 'carl', 'nimbo', 'willson', 'syle', 'eiv', 'baltor', 'glacius', 'plumbo', 'cali', 'dionea', 'terrer', 'puff', 'datura']);
 // súpers que salen alrededor o en línea: no esperan al ataque, pero sí a que vayan a dar a alguien
 const superVe = (u, f) => { const s = cellOf(u); return enemiesOf(u).some(v => { if (v.ingr || v.diveT > 0 || v.moltT > 0 || tragado(v)) return false; const q = cellOf(v); return f(q.c - s.c, q.r - s.r); }); };
 const SUPER_SI = {
@@ -6454,6 +6466,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'dionea') return dioneaSuper(u, L, A);
   if (T === 'puff') return puffSuper(u, L);
   if (T === 'ankor') return ankorSuper(u, t, L);
+  if (T === 'datura') return daturaSuper(u, L, A);
   if (T === 'terrer') return terrerVines(u, L);
   if (T === 'pyro') return pyroSuper(u, t, L, A);
   if (T === 'eiv') return eivSuper(u, t, L, A);
@@ -7085,7 +7098,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.pink = (unitSkin(src) || {}).sombra === 'rosa'; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     dia(src, 'glop', 1, dead.type);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
@@ -7645,6 +7658,51 @@ function puffRemolino(w, v) {   // el remolino que rodea a cada protegido; da un
     const fin = !v.alive || !w.u.alive || !puffTapa(w, v) || p.t > PU_DURA; out = clamp(out + (fin ? dt : -dt) / .25, 0, 1); const f = Math.max(0, (w.fl.get(v) || 0) - dt); w.fl.set(v, f);
     const g = Math.min(1, p.t / .22), s = (1 + f * .9) * gr * (.55 + .45 * g) * (1 - out * .3); a -= dt * (9 + f * 40); m.position.copy(W3(v.gx, v.gy, .02)); m.rotation.set(0, a, 0); m.scale.set(s, h * g + .001, s); m.material.opacity = .78 * g * (1 - out);
   } });
+}
+/* DATURA (La Corte Silvestre, coste 4): hada de las sombras, control. Básico: una mano sale del suelo bajo el rival (25 % más lento 1 s). Súper «No me mires a mí»: sombras entre los rivales que
+   provocan 2 s a los que tengan a 2 casillas (provBy; a cada rival solo una vez por súper: si no, ganaba el 90 %); ★2 explotan al irse o romperse; ★3 son 3 y la explosión aturde 1 s. Pasiva «Manos largas»: una vez por ronda, agarra 1,5 s al primero que se le pega. */
+const DA_PROV = 2, DA_VIDA = 150, DA_LENT = 1, DA_AGARRA = 1.5, daVale = v => v.alive && !v.ingr && !(v.diveT > 0 || v.moltT > 0 || v.renT > 0 || tragado(v));
+function daManoFx(v, dur, size, a, rad) {   // una mano que sale del suelo junto al rival, se cierra y se hunde
+  const gx = v.gx, gy = v.gy; fx3('fx_datura_mano', { solid: true, dur, tick(p, m) {
+    const s = clamp(p.t / .12, 0, 1), f = clamp((dur - p.t) / .16, 0, 1), k = (1 - (1 - s) ** 3) * f, q = v.alive ? v : { gx, gy };
+    m.position.copy(W3(q.gx + Math.sin(a) * rad, q.gy + Math.cos(a) * rad, (k - 1) * size * .5)); m.rotation.set(0, a + Math.PI, 0); m.rotateX(clamp((p.t - .08) / .12, 0, 1) * .28 + Math.sin(p.t * 14) * .03); m.scale.set(size, size * k + .001, size); } });
+}
+function daturaMano(u, t) {
+  schedule(.26, () => {
+    if (!u.alive || !t.alive) return; sfx.shoot(); fxDecal('fx_datura_charco', t.gx, t.gy, .8, .55, { hold: .6 }); daManoFx(t, .55, .62, -.5, .3);
+    schedule(.12, () => {
+      if (!daVale(t)) return; damage(t, basicDmg(u), u, '', true); if (u.alive) charge(u); sfx.hit(); burstAt(t.gx, t.gy, .4, '#a07bff', 5, { glow: true, spd: 1.2, up: 1.4 });
+      if (t.alive) t.lent = Math.max(t.lent || 0, DA_LENT);
+    });
+  });
+}
+function daturaAgarra(u) {
+  const v = enemiesOf(u).filter(v => daVale(v) && !v.throned && manh(cellOf(u), cellOf(v)) === 1).sort((a, b) => a.hp - b.hp || a.seq - b.seq)[0]; if (!v) return;
+  u.daUsa = true; u.faceT = v; u.cd = Math.max(u.cd, 1); u.rig.play('attack2'); floatText(u, '¡Manos largas!', 'sup');
+  schedule(.26, () => {
+    if (!u.alive || !daVale(v)) return; v.stun = Math.max(v.stun || 0, DA_AGARRA); v.stunKind = 'mano'; v.move && acabaPaso(v, 9); dia(u, 'datura', 1, v.type); sfx.merge();
+    fxDecal('fx_datura_charco', v.gx, v.gy, .95, DA_AGARRA, { hold: .8 }); for (let i = 0; i < 4; i++) daManoFx(v, DA_AGARRA, .6, .78 + i * Math.PI / 2, .36);
+  });
+}
+function daturaSuper(u, L, A) { schedule(.5, () => { if (u.alive) daturaSombras(u, L, A); }); }
+function daturaSombras(u, L, A) {
+  const n = L >= 3 ? 3 : 2, kv = u.type === 'datura' ? u.maxHp / (CHARS.datura.hp * (LVL_MULT[u.level] || 1)) : 1, F = enemiesOf(u).filter(daVale), ya = new Set(), dado = new Set(), S = [];
+  for (let i = 0; i < n; i++) {   // la casilla libre que más rivales nuevos coge a 2 casillas (y la más pegada a ellos)
+    let best = null, bp = -1e9; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      if (occ.has(key(c, r)) || sim.blocks.has(key(c, r))) continue; let p = 0; for (const v of F) { const d = manh({ c, r }, cellOf(v)); p += (cheb({ c, r }, cellOf(v)) <= 2 ? ya.has(v) ? 3 : 100 : 0) - d * .1; } if (p > bp + 1e-6) { bp = p; best = { c, r }; } }
+    if (!best) break; const d = createUnit('daSombra', u.team, best.c, best.r, 1, { tex: null }); d.summon = true; d.daBy = u; d.daL = L; d.daA = A; d.lbl.st.style.display = 'none'; d.hp = d.maxHp = Math.round(DA_VIDA * kv); d.root = 0; setOcc(d, best.c, best.r); S.push(d);
+    fxDecal('fx_datura_charco', d.gx, d.gy, 1.05, DA_PROV, { hold: .92 }); burstAt(d.gx, d.gy, .3, '#7a4fd0', 10, { glow: true, spd: 1.2, up: 1.8 });
+    for (const v of F) if (cheb(best, cellOf(v)) <= 2) ya.add(v);
+    schedule(DA_PROV, () => { if (d.alive && units.includes(d)) die(d); });
+  }
+  const llama = () => { for (const v of enemiesOf(u)) { if (v.boss || !daVale(v) || v.provBy && v.provBy.alive || dado.has(v)) continue; const s = S.filter(d => d.alive && cheb(cellOf(d), cellOf(v)) <= 2).sort((a, b) => manh(cellOf(a), cellOf(v)) - manh(cellOf(b), cellOf(v)) || a.seq - b.seq)[0]; if (s) { dado.add(v); v.provBy = s; v.lock = null; v.pyV = null; v.camp = 0; v.blockT = 0; floatText(v, '¡!', 'sup'); } } };
+  llama(); for (let i = 1; i < DA_PROV * 4; i++) schedule(i * .25, llama);   // también a los que se acerquen después
+}
+function daturaFin(d) {   // la sombra se va o la rompen
+  const u = d.daBy; if (G.state !== 'fight') return; schedule(.9, () => { if (units.includes(d)) removeUnit(d); });
+  if (d.daL < 2) return; sfx.boom(); vfx({ kind: 'star', gx: d.gx, gy: d.gy, h: .5, color: '150,100,255', r: 1, dur: .3 }); burstAt(d.gx, d.gy, .5, '#8a5cff', 16, { glow: true, spd: 2.4, up: 1.8 });
+  for (const v of enemiesOf(d)) { if (!daVale(v) || cheb(cellOf(d), cellOf(v)) > 1) continue; damage(v, Math.round(d.daA), u, 'big', true);
+    if (d.daL >= 3 && v.alive && !v.throned) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'daze'; v.move && acabaPaso(v, 9); } }
 }
 /* DIONEA (La Corte Silvestre, coste 5): hada de las plantas carnívoras. Básico: rayo de su gema a 3 casillas. Súper «Hora de comer»: una planta sale debajo del rival con menos vida (en %) y se lo traga 2 s
    (aturdido y 4 mordiscos). ★2: si acaba con menos del 10 % de la vida, se lo come; ★3: 15 %. Dentro (digFin) solo le hace daño la planta y nadie le apunta; sus aliados sí pueden curarlo. */
@@ -9366,7 +9424,7 @@ const IST_FLIGHT = 1.5;
 const istFar = u => enemiesOf(u).filter(v => !v.summon || true).sort((a, b) => manh(u, b) - manh(u, a) || a.seq - b.seq)[0] || null;
 function istianUpdate(u, dt) {
   const S = u.ist || (u.ist = { t: null });
-  if (!S.t || !S.t.alive || S.t.team === u.team) S.t = istFar(u);
+  if (provoca(u)) S.t = u.provBy; else if (!S.t || !S.t.alive || S.t.team === u.team) S.t = istFar(u);
   const t = S.t; if (!t) return;
   u.faceT = t;
   if (u.cd > 0) return;
@@ -9419,7 +9477,7 @@ function rixUpdate(u, dt) {
   if (R.st === 'wait') { R.t -= dt; if (R.t <= 0) rixCharge(u); return; }
   if (R.st !== 'ready') return;
   const P = u.level, A = u.atk;
-  const adj = enemiesOf(u).filter(v => inRange(u, v)).sort((a, b) => a.hp - b.hp)[0];
+  const adj = provoca(u) ? anyInRange(u) : enemiesOf(u).filter(v => inRange(u, v)).sort((a, b) => a.hp - b.hp)[0];
   const near = nearestEnemy(u);
   if (adj) u.faceT = adj; else if (near) u.faceT = near;
   if (!adj && DEF() && u.team === 'p') { const s = defCasa(u); if (s) { setOcc(u, s.c, s.r); u.move = { fc: u.c, fr: u.r, c: s.c, r: s.r, t: 0 }; return; } }
@@ -9516,6 +9574,7 @@ function die(t) {
   t.alive = false; t.hp = 0; t.dying = .0001;
   if (t.cursed) { glopShadow(t); t.cursed = null; }
   if (t.type === 'deposito' && !(sim.mecFin)) mecBoom(t);
+  if (t.daBy) daturaFin(t);
   if (t.type === 'dollix' && t.level >= 2 && !t.summon && G.state === 'fight') dollixBreak(t);
   if (t.type === 'willson' && t.level >= 2 && !t.summon && G.state === 'fight') willsonCrumbs(t);
   if (!t.summon && G.state === 'fight' && t.team !== myTm()) missionEvent('kill', 1);
@@ -9614,7 +9673,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, brT: 0, renT: 0, renacido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; u.pbSup = 0; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, lent: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, brT: 0, renT: 0, renacido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; u.pbSup = 0; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
