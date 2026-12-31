@@ -2,6 +2,8 @@
    Para una versión nueva: añadirla ARRIBA de V, y cambiar NEWS.v en game.js para que salga sola una vez. Nada de lo que aún es solo de desarrollo.
    V: [versión, nombre es, nombre en, [[icono, es, en, [caras]?], …]] */
 export const V = [
+  ['0.28.2', 'Francotirador con calma', 'Easy, sniper', [
+    ['dado', 'El francotirador (historia de Juguetes rotos): los muñecos tardan mucho más en disparar y unas flechas rojas te dicen dónde está cada uno.', 'The sniper (Broken Toys story): the toys take much longer to shoot, and red arrows show you where each one is.', ['plumbo']]]],
   ['0.28.1', 'Debajo de la cama', 'Under the bed', [
     ['dado', 'Escapar de la casa (historia de Juguetes rotos): la cama ya se puede levantar para mirar debajo.', 'Escape the house (Broken Toys story): you can now lift the bed and look underneath.', ['joki']]]],
   ['0.28', 'De plaza en plaza', 'From plaza to plaza', [

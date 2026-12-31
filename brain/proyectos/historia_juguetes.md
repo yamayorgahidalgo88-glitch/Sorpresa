@@ -22,3 +22,4 @@ Los finales de ahora son «una tontería» (solo mover fichas). Modo estilo plan
 - Rivales: `pesaF/P/G`, `robotA/B` (puzles 1 y 5) y `pesaS/A/L/J` (nivel 10, `dk` 1.85). Puzles: 85-98 % al azar con la estrella puesta, 25-47 % sin ella.
 - De noche en la ciudad: el fondo `dciudad` es nocturno, por eso Joki tarda «todo el día» en salir.
 - **30-12, fallo del usuario «la colcha no va»**: solo se podía tocar el faldón, tapado por el lateral. Ahora se toca la cama entera y se levanta. `tools/prueba_escapa.js` mide cuánta pantalla ocupa cada objeto y pasa los 3 cuartos con toques de verdad: en minijuegos, probar SIEMPRE tocando la pantalla, no llamando a la función.
+- **31-12, francotirador «demasiado difícil»**: tardan 9 / 10 / 12 s en disparar por hueco (antes 2,9 / 2,5 / 2,15), avión 14 y tanque 17 y más lentos, y flechas rojas en el borde de la mira hacia cada uno que queda fuera. `tools/prueba_mirilla.js` lo juega con el dedo: reflejos normales ganan con 4 vidas.
