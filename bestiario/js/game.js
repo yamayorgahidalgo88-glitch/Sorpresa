@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101h';
-import { DIA } from './diamante.js?v=20270101h';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101h';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101h';
-import * as NRM from './normas.js?v=20270101h';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101h';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101i';
+import { DIA } from './diamante.js?v=20270101i';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101i';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101i';
+import * as NRM from './normas.js?v=20270101i';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101i';
 
 /* =========================================================
    DATOS
@@ -257,7 +257,7 @@ const CHARS = {
     abilName: 'Enredadera', desc: 'Súper (se carga con 4 puñetazos): golpea el suelo y de debajo de un rival al azar, esté donde esté, salen enredaderas que lo atrapan 2 s: ni se mueve ni ataca. A ★2 atrapa a 2 rivales y a ★3 a 4, pero durante 1,5 s. Raíces profundas (pasiva, desde ★1): sus puñetazos hacen 12,5 de daño más por cada nivel de carta que le saque al rival. A ★3, el doble.',
     lv: ['Desbloquea el súper Enredadera (1 rival, 2 s) y su pasiva: 12,5 de daño más por cada nivel de ventaja.', 'La enredadera atrapa a 2 rivales.', 'Atrapa a 4 rivales durante 1,5 s y la pasiva hace el doble.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  ankor: { name: 'Ankor', cost: 4, soon: true, role: 'Guerrero abisal', color: '#2f6fd0', hp: 850, atk: 80, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 4,
+  ankor: { name: 'Ankor', cost: 5, soon: true, role: 'Guerrero abisal', color: '#2f6fd0', hp: 850, atk: 80, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 4,
     atkName: 'Placaje de garras', atkDesc: 'se lanza con las garras por delante contra el rival más cercano, hasta 2 casillas en vertical u horizontal, y vuelve a su sitio: 80 de daño. Si hay un aliado en medio, no puede atacar. Recarga 1 s.',
     abilName: 'Abriendo aguas', desc: 'Súper (se carga con 4 placajes): un placaje que atraviesa a los aliados: 200 de daño. A ★2 cura 100 de vida al aliado que atraviesa. A ★3 además aturde al rival 1,5 s.',
     lv: ['Desbloquea el súper Abriendo aguas: atraviesa a los aliados y hace 200 de daño.', 'El súper cura 100 al aliado que atraviesa.', 'El súper aturde al rival 1,5 s.'],
@@ -4547,7 +4547,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101h').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101i').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4745,7 +4745,7 @@ const NEWS = { v: 'n21' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101h'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101i'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };

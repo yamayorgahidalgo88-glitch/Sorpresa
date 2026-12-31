@@ -409,13 +409,13 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Modelo dionea_rig/anim.py; efectos dionea_fx.py (rayo, mandíbula, hojas). Maestría «No le deis de comer»; diamante «No queda ni el postre» (500 rivales comidos).
 
 ## Ankor (trío submarino nuevo, 1.º de 3; OCULTO: solo desarrolladores)
-- Guerrero abisal. Coste 4, vida 850, ataque 80, alcance 2 en línea recta, 1 placaje por segundo, súper con 4. Torneo 53 / 57 / 47 % (110 partidas por estrella).
+- Guerrero abisal. Coste 5 (usuario, 31-12; antes 4), vida 850, ataque 80, alcance 2 en línea recta, 1 placaje por segundo, súper con 4. Torneo 53 / 57 / 47 % (110 partidas por estrella).
 - Kit del usuario (30-12). Básico (`ankorPlaca`): placa con las garras y vuelve a su casilla (el viaje es solo dibujo, `u.pl`); siempre al más cercano, aunque se cruce a mitad (`ankorMejor`); con un aliado en medio no ataca (`ankorTapa`). Súper «Abriendo aguas» (`ankorSuper`): igual pero atraviesa aliados, 200. ★2 cura 100 al aliado que atraviesa. ★3 el súper aturde 1,5 s (no el básico: pega cada 1 s y dejaría al rival parado para siempre).
-- Puestos por Claude, por confirmar: coste, vida, los 100 de cura y los nombres: trío «La Marea», «Abriendo aguas», maestría «Tocar fondo», diamante «Paso, que voy» (atravesar a 500 aliados).
+- Maestrías confirmadas por el usuario (31-12). Puestos por Claude, por confirmar: vida, los 100 de cura, «Abriendo aguas» y el trío «La Marea»; maestría «Tocar fondo», diamante «Paso, que voy» (atravesar a 500 aliados).
 
 ## Datura (La Corte Silvestre, 3.ª de 3; OCULTA: solo desarrolladores)
 - Hada de las sombras, control. Coste 4, vida 700, ataque 50, alcance 3 en línea recta, 1 por segundo, súper con 8. Torneo 55 / 58 / 55 % (110 partidas por estrella).
 - Kit elegido por el usuario (31-12). Básico «Mano de sombra» (`daturaMano`): 25 % más lento 1 s (`u.lent`). Súper «No me mires a mí» (`daturaSombras`): 2 sombras (`daSombra`, 150 de vida) que provocan 2 s a los rivales a 2 casillas (`v.provBy`, función `provoca`), a cada uno una sola vez por súper; jefes no. ★2 explotan (50, sube con las estrellas); ★3 son 3 y aturden 1 s. Pasiva «Manos largas» (`daturaAgarra`): una vez por ronda agarra 1,5 s.
 - La idea aceptada era súper con 5, 3 s, 250 de vida y 100 de daño: ganaba el 83 / 92 / 92 %, por eso se bajó.
-- Puestos por Claude, por confirmar: maestría «Detrás de ti», diamante «Las manos quietas» (agarrar a 500 rivales).
+- Confirmadas por el usuario (31-12): maestría «Detrás de ti», diamante «Las manos quietas» (agarrar a 500 rivales).
 - Modelo: Drive 1i1ZhTC9sr2za5hsN27NKYgycYbdcFSyV; `tools/blender/datura_{rig,anim,fx}.py` y `tools/aclarar_tex.py` (era muy oscura en el campo). Sus sombras son su propio modelo oscurecido (`oscuro` en models.js).
