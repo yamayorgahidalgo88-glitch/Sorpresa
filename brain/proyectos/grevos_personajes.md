@@ -419,3 +419,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - La idea aceptada era súper con 5, 3 s, 250 de vida y 100 de daño: ganaba el 83 / 92 / 92 %, por eso se bajó.
 - Confirmadas por el usuario (31-12): maestría «Detrás de ti», diamante «Las manos quietas» (agarrar a 500 rivales).
 - Modelo: Drive 1i1ZhTC9sr2za5hsN27NKYgycYbdcFSyV; `tools/blender/datura_{rig,anim,fx}.py` y `tools/aclarar_tex.py` (era muy oscura en el campo). Sus sombras son su propio modelo oscurecido (`oscuro` en models.js).
+
+## Lumo (Sin Orilla, 2.º de 3; OCULTO: solo desarrolladores)
+- Pez abisal que rescata a quien se hunde o se pierde de la ciudad submarina y lo trae de vuelta (historia del usuario). Coste 4, vida 800, ataque 45, alcance 3 en línea recta, 1 por segundo, súper con 4. Torneo 52 / 50 / 55 % (110 partidas por estrella; con 750 de vida y súper con 5: 51 / 46 / 46 %).
+- Nombre y básico «Rayo de luz» del usuario (31-12): `lumoRayo`, 20 % más a deslumbrados. Súper «Destello» (`lumoDestello`): 80 a 2 casillas y deslumbra (`u.cegT`, `u.cegP`): cada básico puede fallar con «¡Fallido!» (50 / 60 / 70 %; 3 / 3 / 4 s). `cegFalla(u)` se llama al empezar `attack()` y en Clomny, Pyro, Intian y Rix, que no pasan por ahí: un personaje nuevo con básico propio fuera de `attack()` tiene que llamarla. Los súpers no fallan. No gasta el súper sin rivales a 2 casillas.
+- Puestos por Claude, por confirmar: maestría «No vayas hacia la luz», diamante «Ni una a derechas» (hacer fallar 500 básicos). Sin habilidad de rescate: preguntado si quiere «Te tengo» o «Luz de guía».
+- Modelo: Drive 1gfjf9kOBmMhevPdPQOXv9gi7bHP7VIpq; `tools/blender/lumo_{luz,rig,anim,fx}.py`. La bombilla brilla con un halo que sigue al hueso `luz` (`bombilla` en models.js).

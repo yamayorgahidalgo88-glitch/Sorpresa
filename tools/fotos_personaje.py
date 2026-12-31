@@ -3,7 +3,7 @@ import sys, re
 from PIL import Image
 T, D = sys.argv[1:3]; A = 'bestiario/assets/'
 for n in 'pose front back left right iso top bottom'.split():
-    im = Image.open(f'{D}/{n}.png').convert('RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()); k = min(512 / im.height, 512 / im.width); im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(f'{A}{T}_{n}.webp', quality=90, method=6)
+    im = Image.open(f'{D}/{n}.png').convert('RGBA'); im.putalpha(im.getchannel('A').point(lambda v: max(0, v - 8) * 255 // 247)); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 0 else 0).getbbox()); k = min(512 / im.height, 512 / im.width); im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(f'{A}{T}_{n}.webp', quality=90, method=6)
 AJ = {}; exec(re.search(r'AJUSTE = \{.*?\n\}', open('tools/avatares.py').read(), re.S).group(0).replace('AJUSTE', 'AJ'))
 im = Image.open(f'{A}{T}_pose.webp').convert('RGBA'); cx, sd, ty = AJ[T]; w, h = im.size; s = sd * w
 o = Image.new('RGBA', (round(s), round(s))); o.paste(im, (-round(cx * w - s / 2), -round(ty * h - .04 * s)))

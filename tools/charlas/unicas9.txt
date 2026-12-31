@@ -466,3 +466,66 @@ carl|Carl, ¿una apuesta?|¡Siempre! ¿A cuántas manos?|A cuatro. Reparten ella
 joki|Joki, no me des sustos.|¿Te asustas?|Yo no. Pero ellas pegan.||Joki, don't make me jump.|Do you scare easily?|I don't. But they slap.
 plumbo|Plumbo, tú también te escondes para trabajar.|Es mi oficio.|Yo lo hago gratis.||Plumbo, you hide for work too.|It's my job.|I do it for free.
 gabriel|Gabriel, un abrazo cortito.|¡De seis brazos!|Ellas no saben hacerlo cortito.||Gabriel, a short hug.|With six arms!|They don't know how to do short.
+# Lumo (Sin Orilla)
+@lumo
+ankor|Ankor, hoy he subido a tres perdidos.|¿Y el cuarto?|El cuarto eras tú. No me dejaste.||Ankor, I brought three lost people up today.|What about the fourth?|The fourth was you. You wouldn't let me.
+datura|Datura, ¿te molesta mi bombilla?|Un poco.|Miro para otro lado. Lista.||Datura, does my bulb bother you?|A little.|I'll look the other way. There.
+cali|Cali, tus flores se abren cuando paso.|Creen que eres el sol.|Qué bonito. No se lo digas.||Cali, your flowers open when I walk by.|They think you're the sun.|How lovely. Don't tell them.
+dionea|Dionea, tu planta quiere mi bombilla.|Cree que es una luciérnaga.|Dile que doy calambre.||Dionea, your plant wants my bulb.|It thinks it's a firefly.|Tell it I give shocks.
+puff|Puff, si soplas fuerte, me apago.|¿De verdad?|No. Pero me da frío.||Puff, if you blow hard, I'll go out.|Really?|No. But I get cold.
+pyro|Pyro, tú también alumbras.|¡Y quemo!|Yo solo alumbro. Se quejan menos.||Pyro, you light the way too.|And I burn!|I only do the light. Fewer complaints.
+terrer|Terrer, ¿te has perdido?|Llevo aquí sentado todo el día.|Por si acaso, te acompaño.||Terrer, are you lost?|I've been sitting here all day.|I'll walk you back, just in case.
+umbra|Umbra, te encontré.|No me había perdido.|Eso dicen todos.||Umbra, found you.|I wasn't lost.|That's what they all say.
+sevora|Sevora, ¿tu brazo se alimenta de luz?|De luz y de paciencia.|Luz tengo. Toma un poco.||Sevora, does your arm feed on light?|Light and patience.|I've got light. Have some.
+nelu|Nelu, había un pez perdido en tu estanque.|Vive ahí.|Ah. Pues lo devuelvo.||Nelu, there was a lost fish in your pond.|It lives there.|Oh. I'll put it back, then.
+pomona|Pomona, ¿buscas algo?|Una manzana que ha rodado.|Sujétame la mano. Vamos a por ella.||Pomona, looking for something?|An apple that rolled away.|Take my hand. Let's go and get it.
+tanko|Mory, he encontrado tu casco.|¡Lo llevo puesto!|Entonces hay dos Morys. Voy a buscarlo.||Mory, I found your helmet.|I'm wearing it!|Then there are two Morys. I'll go and look.
+denton|Lodon, esta zanahoria estaba perdida.|¡Estaba plantada!|Se la veía muy sola.||Lodon, this carrot was lost.|It was planted!|It looked so lonely.
+rix|Rix, no muerdas la bombilla.|¡Uga! ¡Hueso con luz!|No es un hueso. Es mi trabajo.||Rix, don't bite the bulb.|Uga! Bone with light!|It's not a bone. It's my job.
+osko|Wyrex, ¿a ti quién te rescató?|Nadie. Salí yo.|La próxima vez, silba.||Wyrex, who rescued you?|No one. I got out myself.|Next time, whistle.
+jess|Capitana, ¿cuántos barcos has hundido?|¿Míos o de otros?|Por eso duermo poco.||Captain, how many ships have you sunk?|Mine or other people's?|That's why I hardly sleep.
+artur|Artur, he buscado tu cuerpo.|¿Y?|Dice que está bien ahí.||Artur, I looked for your body.|And?|It says it's fine where it is.
+kairo|Kairo, ¿te alumbro?|No hace falta. Tengo los ojos cerrados.|Pues la dejo encendida para mí.||Kairo, shall I light your way?|No need. My eyes are closed.|I'll leave it on for me, then.
+bushi|Bushi, ¿por dónde se va a tu casa?|El camino es el destino.|O sea, que te has perdido.||Bushi, which way is your home?|The path is the destination.|So you are lost.
+paira|Paira, jugando al escondite siempre gano.|¡Se te ve la luz!|Digo buscando.||Paira, I always win at hide and seek.|I can see your light!|I mean when I'm seeking.
+ayew|Ayew, tu balón estaba en el fondo del mar.|¡Pero si acabo de perderlo!|Soy muy rápido.||Ayew, your ball was at the bottom of the sea.|But I only just lost it!|I'm very fast.
+istian|Intian, te he traído seis balones.|¡Solo perdí uno!|Los otros cinco también estaban solos.||Intian, I brought you six balls.|I only lost one!|The other five were lonely too.
+rogue|Rogue, no te veía entre tanto humo.|De eso se trata.|Pues he estado a punto de salvarte.||Rogue, I couldn't see you in all that smoke.|That's the point.|I very nearly rescued you.
+cromwan|Majestad, su corona se le cayó al mar.|¡Si la llevo puesta!|Entonces falta un rey. Vuelvo ahora.||Your Majesty, your crown fell into the sea.|But I'm wearing it!|Then a king is missing. Back in a moment.
+gloop|Aly, ¿te has perdido de tu planeta?|Un poquito.|Arriba no llego. Pero te hago compañía.||Aly, did you get lost from your planet?|A little bit.|I can't reach that high. But I'll keep you company.
+sise|Sise, tu serpiente sigue mi luz.|Cree que ess la luna.|Hoy hay luna nueva: la mía.||Sise, your snake follows my light.|Ssshe thinks it'sss the moon.|There's a new moon tonight: mine.
+eiv|Comandante, su nave también tiene luz abajo.|Es para llevarse gente.|La mía es para devolverla.||Commander, your ship has a light underneath too.|It's for taking people.|Mine is for bringing them back.
+bolab|Bolab, ¿sabes nadar?|Bolab flota.|El rescate más fácil de mi vida.||Bolab, can you swim?|Bolab float.|Easiest rescue of my life.
+ogul|Ogul, no mires fijo la bombilla.|Ogul ya mirar.|Siéntate. Se pasa enseguida.||Ogul, don't stare at the bulb.|Ogul already stare.|Sit down. It wears off soon.
+mauna|Mauna, tú también brillas en lo hondo.|En lo hondo de la montaña.|Vecinos de sótano.||Mauna, you glow deep down too.|Deep inside the mountain.|Basement neighbours.
+clomny|Clomny, ¿puedo entrar en los malabares?|¡Solo si te sueltas la bombilla!|Entonces miro.||Clomny, can I join the juggling?|Only if the bulb comes off!|I'll just watch, then.
+barwinn|Barwinn, ¿necesitas un foco?|¡Siempre!|Cobro en sardinas.||Barwinn, do you need a spotlight?|Always!|I charge in sardines.
+dirk|Dirk, ¿a oscuras también aciertas?|A oscuras es más divertido.|Me quedo. Encendido.||Dirk, can you hit the target in the dark?|The dark makes it more fun.|I'm staying. Switched on.
+jaspe|Jaspe, tu cueva está muy oscura.|Así dormir mejor.|Te dejo una luz pequeña. Por si te levantas.||Jaspe, your cave is very dark.|Better for sleep.|I'll leave a small light. In case you get up.
+barny|Barny, para ti no hace falta que alumbre.|Yo oigo tu bombilla. Hace zum.|Es que está contenta.||Barny, you don't need my light.|I can hear your bulb. It hums.|It's happy.
+batisko|Doctor, ¿me revisa la bombilla?|Tosa.|¿Yo o ella?||Doctor, could you check my bulb?|Cough.|Me or the bulb?
+orion|Orión, ¿cuál es la estrella de los perdidos?|Aquella, la que no se mueve.|Le mandaré una postal. Somos colegas.||Orión, which star is for the lost?|That one, the one that never moves.|I'll send it a postcard. We're colleagues.
+glop|Blob, pensé que eras un charco triste.|Soy un charco contento.|Mejor. Te dejo ahí.||Blob, I thought you were a sad puddle.|I'm a happy puddle.|Good. I'll leave you there.
+peipo|Chef, ese pez de la carta, ¿ha venido solo?|Ha venido del mercado.|Pues me lo llevo a casa.||Chef, that fish on the menu, did it come alone?|It came from the market.|Then I'm taking it home.
+feiron|Feirón, ¿echas de menos el mar?|Solo la sal.|Te traigo un poco cada lunes.||Feirón, do you miss the sea?|Only the salt.|I'll bring you some every Monday.
+willson|Willson, ¿tenéis lámparas en las mesas?|Velas, señor.|Si faltan, me siento yo.||Willson, do you have lamps on the tables?|Candles, sir.|If you run short, seat me there.
+fix|Fix, ¿me cambias la bombilla?|¡Te pongo una con turbo!|Me quedo con la mía.||Fix, could you change my bulb?|I'll fit one with a turbo!|I'll keep mine.
+duno|Duno, Zip y yo hemos echado chispas.|¿Os habéis peleado?|Nos hemos saludado.||Duno, sparks flew between Zip and me.|Did you two fight?|We said hello.
+kogi|Kogi, ¿sabes hacer un farol?|¡De oro!|Con que flote me vale.||Kogi, can you make a lantern?|A golden one!|I only need it to float.
+maxer|Maxer, ¿tu coche va bajo el agua?|Una vez. No salió.|Ah, ¿era tuyo? Lo tengo aparcado.||Maxer, can your car go underwater?|It did once. It never came out.|Oh, was that yours? I've got it parked.
+dollix|Dollix, ¿cuánto llevas en la caja?|Mu-cho tiem-po.|Ya estás fuera. Vamos despacio.||Dollix, how long were you in the box?|A ve-ry long ti-me.|You're out now. We'll go slowly.
+caros|Barquero, tú los llevas y yo los traigo.|Me arruinas el negocio.|De nada.||Ferryman, you take them and I bring them back.|You're ruining my business.|You're welcome.
+baltor|Rey Báltor, ¿alguien quiere salir de aquí?|Nadie sale de aquí.|Eso no es lo que he preguntado.||King Báltor, does anyone here want to leave?|No one leaves.|That's not what I asked.
+cerbi|Cerbi, ¿tres cabezas y ninguna sabe volver?|¡Guau! ¡Auuu! ¡Guau!|Una sí. Seguid a esa.||Cerbi, three heads and none knows the way home?|Woof! Awoo! Woof!|One does. Follow that one.
+yuki|Yuki, te he visto en la nieve.|Imposible.|Alumbro mucho. Perdona.||Yuki, I saw you in the snow.|Impossible.|I'm very bright. Sorry.
+cryo|Cryo, ¿estás bien ahí solo?|Sí.|Me siento al lado. Sin hablar.||Cryo, are you all right there on your own?|Yes.|I'll sit next to you. No talking.
+glacius|Rey Glacius, había alguien bajo el hielo.|¿Quién?|Un pingüino. Dice que era una siesta.||King Glacius, someone was under the ice.|Who?|A penguin. He says it was a nap.
+egis|Egis, tú proteges y yo recojo.|Buen equipo.|Mejor si un día no hago falta.||Egis, you protect and I pick up.|Good team.|Better if one day I'm not needed.
+serafo|Serafo, tu música se oye en el fondo.|¿Tan abajo?|Los perdidos la siguen. Me ahorras viajes.||Serafo, your music reaches the sea floor.|That far down?|Lost people follow it. You save me trips.
+nimbo|Nimbo, ¿te has separado de las otras nubes?|¡Fuuu…! Plic.|No llores. Las buscamos juntos.||Nimbo, did you drift away from the other clouds?|Whoosh… Plip.|Don't cry. We'll look for them together.
+syle|Syle, te falta un peón.|Lo sacrifiqué.|Lo he traído de vuelta. Está bien.||Syle, you're missing a pawn.|I sacrificed it.|I brought it back. It's fine.
+treason|Treason, se te ha caído un as de la manga.|¡Baja la luz, hombre!|Yo solo devuelvo cosas.||Treason, an ace fell out of your sleeve.|Turn that light down, will you?|I just return things.
+carl|Carl, ¿qué has perdido hoy?|Todo.|Eso no sé dónde buscarlo.||Carl, what did you lose today?|Everything.|I don't know where to look for that.
+joki|Joki, ¿por qué te escondes ahí?|¡Para asustarte!|Pensaba que estabas perdido. Ven, anda.||Joki, why are you hiding there?|To scare you!|I thought you were lost. Come on out.
+plumbo|Plumbo, tu puntito rojo se movía solo.|Era yo, apuntando.|Lo he seguido media hora. Muy majo.||Plumbo, your little red dot was moving on its own.|That was me, aiming.|I followed it for half an hour. Very friendly.
+gabriel|Gabriel, un abrazo, pero sin apretar.|¿Por la bombilla?|Por la bombilla.||Gabriel, a hug, but not too tight.|Because of the bulb?|Because of the bulb.

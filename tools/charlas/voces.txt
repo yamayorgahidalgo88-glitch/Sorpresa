@@ -685,3 +685,14 @@ Je, je. Qué di-ver-ti-do.|Lo guar-do en mi cajita.|Qué cosas di-ces. Me gusta.
 {n}, ¿qué te da miedo?|Lo que hay más abajo.|¿Más abajo de qué? …No, no me lo digas.||{n}, what scares you?|What lies deeper down.|Deeper than what? …No, don't tell me.
 {n}, ¿qué quieres por tu cumpleaños?|Silencio.|Vale. Fiesta sorpresa, pero callados.||{n}, what do you want for your birthday?|Silence.|Okay. Surprise party, but a quiet one.
 {n}, ¿adónde irías de viaje?|A donde no llega la luz.|Yo decía la playa…||{n}, where would you go on a trip?|Where no light reaches.|I was thinking of the beach…
+@lumo
+¡Buenos días, {n}! ¿Has dormido bien?|Con un ojo abierto. Por si llamaban.|¿Y llamó alguien?||Good morning, {n}! Did you sleep well?|With one eye open. In case someone called.|And did anyone call?
+{n}, ¿qué has desayunado?|Algas y un perdido. Digo, con un perdido.|Menos mal que lo has aclarado.||{n}, what did you have for breakfast?|Seaweed and a lost man. I mean, with a lost man.|Good thing you cleared that up.
+{n}, ¿qué harás en el próximo combate?|Encender la luz y acompañar a todos a la salida.|¿A los nuestros también?||{n}, what will you do in the next battle?|Turn on the light and walk everyone to the exit.|Our side too?
+{n}, ¿te gusta la fuente?|La vigilo. Cubre hasta el tobillo.|Me quedo mucho más tranquilo.||{n}, do you like the fountain?|I keep an eye on it. It's ankle-deep.|I feel much safer now.
+{n}, ¿qué haces en tu tiempo libre?|Ordeno los zapatos que baja el mar.|¿Y encuentras parejas?||{n}, what do you do in your free time?|I sort the shoes the sea brings down.|Do you ever find a pair?
+{n}, ¿sol o lluvia?|Lluvia. Pero volved pronto a casa.|Sí, mamá.||{n}, sun or rain?|Rain. But get home early.|Yes, Mum.
+{n}, ¿tú bailas?|Parpadeo al ritmo.|Eso cuenta. ¡Dale!||{n}, do you dance?|I blink to the beat.|That counts. Go on!
+{n}, ¿qué te da miedo?|Llegar tarde.|Tú siempre llegas.||{n}, what scares you?|Getting there too late.|You always get there.
+{n}, ¿qué quieres por tu cumpleaños?|Que nadie se pierda la fiesta.|Con tu luz, imposible perderse.||{n}, what do you want for your birthday?|For nobody to miss the party.|With your light, no one could.
+{n}, ¿adónde irías de viaje?|A un faro. A conocer a la familia.|¡Trae fotos!||{n}, where would you go on a trip?|To a lighthouse. To meet the family.|Bring back photos!
