@@ -1,4 +1,4 @@
-# Pinta la bombilla (bola gris) de amarillo luz, con el centro casi blanco, y la hace emisiva. Uso: python3.11 abi_luz.py -- src out.glb foto
+# Pinta la bombilla (bola gris) de amarillo luz, con el centro casi blanco, y la hace emisiva. Uso: python3.11 lumo_luz.py -- src out.glb foto (o «-»: solo el color, para el juego)
 import bpy,sys,numpy as np,cv2
 from mathutils import Vector
 src,out,foto=sys.argv[-3:]
@@ -23,6 +23,8 @@ for t in uv[tl[~sel & (d[tv].min(1)<R*2)]]: cv2.fillConvexPoly(otros,np.round(t*
 m=np.where((cv2.dilate(m,np.ones((5,5),'u1'))>0)&~((otros>0)&(m==0)),1,0).astype(bool);print('píxeles',m.sum())
 lin=lambda c:np.array(c)   # los píxeles van en sRGB
 px[m,:3]=lin([1.,.86,.30]);im.pixels.foreach_set(px.ravel());im.update();im.pack()
+if foto=='-':   # para el juego: solo el color (el brillo lo pone models.js)
+    bpy.ops.export_scene.gltf(filepath=out,export_format='GLB');import os;os._exit(0)
 e=np.zeros((H,W,4),'f');e[...,3]=1;e[m,:3]=[1.,.80,.22];ei=bpy.data.images.new('luz',W,H);ei.pixels.foreach_set(e.ravel());ei.pack()
 nt=me.materials[0].node_tree;tn=nt.nodes.new('ShaderNodeTexImage');tn.image=ei;nt.links.new(tn.outputs['Color'],bs.inputs['Emission Color']);bs.inputs['Emission Strength'].default_value=1.
 bpy.ops.export_scene.gltf(filepath=out,export_format='GLB')
