@@ -1,4 +1,4 @@
-# Esqueleto de Amon-Ra (chacal egipcio con vendas, 1.º de «La Vieja Escuela»): torso girado, brazo derecho adelantado y izquierdo atrás. Tocado y orejas rígidos con la cabeza; collar con el pecho; faldón con la cadera. Altura 1. Modelo: Drive 1okypr2P1P2NMLp_gIgH_S0kWyy5Qct8w
+# Esqueleto de Amon-Ra (chacal egipcio con vendas, 1.º de «Fuera de Época»): torso girado, brazo derecho adelantado y izquierdo atrás. Tocado y orejas rígidos con la cabeza; collar con el pecho; faldón con la cadera. Altura 1. Modelo: Drive 1okypr2P1P2NMLp_gIgH_S0kWyy5Qct8w
 import numpy as np
 ROOT = (0.0, 0.0, 0.0)
 SH = {'L': ((.15, .5, -.17), (.27, .41, -.3), (.4, .26, -.42)), 'R': ((-.25, .5, .0), (-.37, .41, .12), (-.34, .29, .36))}

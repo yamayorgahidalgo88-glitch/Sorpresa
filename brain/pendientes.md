@@ -29,4 +29,4 @@
 - **Datura** HECHA y oculta (31-12), ver `grevos_personajes.md`: La Corte Silvestre está COMPLETA. Maestría de trío «Como una regadera» HECHA con foto y marco (`tools/blender/marco_silvestre.py`). Falta la historia, cuando el usuario quiera.
 - **Lumo** (2.º de «Sin Orilla», 31-12) HECHO y oculto (`soon`), ver `grevos_personajes.md`. Falta que el usuario diga si quiere rescate («Te tengo» o «Luz de guía») y si le valen números y nombres.
 - **Torvo** (3.º de «Sin Orilla», 01-01) HECHO y oculto (`soon`), ver `grevos_personajes.md`. Falta que el usuario confirme números y nombres, y la maestría de trío de «Sin Orilla».
-- **Amon-Ra** (1.º de «La Vieja Escuela», seres de épocas pasadas, 01-01) HECHO y oculto (`soon`), ver `grevos_personajes.md`. Falta que el usuario confirme nombres, números y probabilidades, y los otros 2 del trío.
+- **Amon-Ra** (1.º de «Fuera de Época», seres de épocas pasadas, 01-01) HECHO y oculto (`soon`), ver `grevos_personajes.md`. Falta que el usuario confirme nombres, números y probabilidades, y los otros 2 del trío.

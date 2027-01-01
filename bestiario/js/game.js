@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101n';
-import { DIA } from './diamante.js?v=20270101n';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101n';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101n';
-import * as NRM from './normas.js?v=20270101n';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101n';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101o';
+import { DIA } from './diamante.js?v=20270101o';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101o';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101o';
+import * as NRM from './normas.js?v=20270101o';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101o';
 
 /* =========================================================
    DATOS
@@ -476,7 +476,7 @@ const TRIOS = [
   ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
   ['La Corte Silvestre', '#ff8fb3', ['cali', 'dionea', 'datura']],   // completo (31-12), aún sin historia
   ['Los Elementales', '#6fae3a', ['terrer', 'pyro', 'puff']],   // completo (30-12)
-  ['La Vieja Escuela', '#e8a93a', ['amonra']],   // trío de seres de épocas pasadas: faltan 2
+  ['Fuera de Época', '#e8a93a', ['amonra']],   // trío de seres de épocas pasadas: faltan 2
   ['Sin Orilla', '#2f8fd8', ['ankor', 'lumo', 'torvo']],   // trío submarino (nombre del usuario): completo (01-01), sin maestría de trío ni historia
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
@@ -4566,7 +4566,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101n').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101o').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4764,7 +4764,7 @@ const NEWS = { v: 'n23' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101n'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101o'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp?v=10" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
@@ -7746,7 +7746,7 @@ function daturaFin(d) {   // la sombra se va o la rompen
   for (const v of enemiesOf(d)) { if (!daVale(v) || cheb(cellOf(d), cellOf(v)) > 1) continue; damage(v, Math.round(d.daA), u, 'big', true);
     if (d.daL >= 3 && v.alive && !v.throned) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'daze'; v.move && acabaPaso(v, 9); } }
 }
-/* AMON-RA (La Vieja Escuela, coste 4): chacal egipcio. Básico: latigazo de vendas; cada golpe frena SOLO el movimiento (venN golpes, hasta 5; se quita a los AM_VEN s sin golpes). Súper «Cámara sellada»: pirámide que encierra
+/* AMON-RA (Fuera de Época, coste 4): chacal egipcio. Básico: latigazo de vendas; cada golpe frena SOLO el movimiento (venN golpes, hasta 5; se quita a los AM_VEN s sin golpes). Súper «Cámara sellada»: pirámide que encierra
    (aturdido, pirFin) y guarda el daño que recibe el encerrado (pirA) para repartirlo al reventar. Pasiva «Eclipse»: sim.sol para la lucha (combatStep no avanza sim.t) hasta que acaba la animación; el símbolo sale con RND (igual en todos los móviles). */
 const AM_LENTO = .1, AM_MAX = 5, AM_VEN = 2.5, AM_DURA = [2, 2.25, 2.5], AM_DEV = [.5, .6, .75], AM_GOLPE = 1.2, AM_PRISA = 1.3, AM_PRISA_T = 4, AM_ESC = .1, AM_CEG = [3, .5];
 const SOL_P = [['nada', .3], ['ojo', .3], ['pluma', .25], ['ra', .15]], SOL_MANDA = 1.45, SOL_FIN = 1.95, SOL_NADA = 1.55;

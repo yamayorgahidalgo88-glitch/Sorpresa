@@ -432,9 +432,9 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Puestos por Claude, por confirmar: maestría «Vuelva usted mañana», diamante «Aquí no entra ni el agua» (parar 50.000 de daño en el caparazón).
 - Modelo: Drive 1FD7JP_UBAaPHuBo3El4mcohtWRWflvop; `tools/blender/torvo_{rig,anim,fx}.py`. Dos bocas de cañón: `muzzle` y `muzzle2` en models.js.
 
-## Amon-Ra (La Vieja Escuela, 1.º de 3; OCULTO: solo desarrolladores)
-- Chacal egipcio con vendas. Trío de seres de épocas pasadas; nombre del trío puesto por Claude. Nombre, básico y pasiva del usuario y su hermano (01-01). Coste 4, vida 900, ataque 45, alcance 2, cada 0,9 s, súper con 5. Torneo 62 / 58 / 55 % (110 partidas por estrella; con 950/50 y 3 s ganaba el 73 % a ★3).
+## Amon-Ra (Fuera de Época, 1.º de 3; OCULTO: solo desarrolladores)
+- Chacal egipcio con vendas. Trío de seres de épocas pasadas; nombre del trío elegido por el usuario (01-01). Nombre, básico y pasiva del usuario y su hermano (01-01). Coste 4, vida 900, ataque 45, alcance 2, cada 0,9 s, súper con 5. Torneo 62 / 58 / 55 % (110 partidas por estrella; con 950/50 y 3 s ganaba el 73 % a ★3).
 - Básico (`amonLatigo`): cada golpe frena SOLO el movimiento un 10 %, hasta 50 % (`u.venN`, `u.venT`). Súper «Cámara sellada» (`amonSuper`): encierra 2 / 2,25 / 2,5 s (`u.pirFin`, aturdido `pir`), guarda el daño (`u.pirA`) y reparte 50 / 60 / 75 % a 1 casilla; jefes, la mitad de tiempo.
 - Pasiva «Eclipse» (`solSale`, `solTick`, `solManda`, `solDibuja`): `sim.sol` para la lucha 1,95 s (1,55 si no sale nada) sin avanzar `sim.t`; símbolo con RND: nada 30, Ojo de Horus 30 (escudo 10 %), Pluma de Shu 25 (`u.solV`, recarga ×1,3 durante 4 s), Disco de Ra 15 (deslumbra 3 s al 50 %, como Lumo). Dos Amon-Ra = dos soles. En la defensa no para la lucha.
-- Puestos por Claude, por confirmar: trío «La Vieja Escuela», maestría «¿Quién ha apagado el sol?», diamante «Envuelto para regalo» (300 rivales con las vendas al máximo), probabilidades.
+- Puestos por Claude, por confirmar: maestría «¿Quién ha apagado el sol?», diamante «Envuelto para regalo» (300 rivales con las vendas al máximo), probabilidades.
 - Modelo: Drive 1okypr2P1P2NMLp_gIgH_S0kWyy5Qct8w; `tools/blender/amonra_{pintura,rig,anim,fx}.py`.
