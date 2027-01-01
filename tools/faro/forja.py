@@ -39,10 +39,10 @@ def K(c, cen, r0, r1, hh, rd=.03, r=(0,0,0), h=0):
     m = max(r0, r1); return _p(f, c, h, cen, [m, hh, m], r)
 def T(c, cen, R, r_, r=(0,0,0), h=0):
     return _p(lambda p: np.hypot(np.hypot(p[:,0], p[:,2]) - R, p[:,1]) - r_, c, h, cen, [R + r_, r_, R + r_], r)
-def G(*pr, k=.06, rough=.8, emi=0, fur=0, ruido=None, tri=1500, menos=(), res=46, mancha=.05, grad=.0):
+def G(*pr, k=.06, rough=.8, emi=0, fur=0, ruido=None, tri=1500, menos=(), res=46, mancha=.05, grad=.0, pat=0):
     o = []
     for p in pr: o += p if isinstance(p, list) else [p]
-    return dict(p=o, k=k, rough=rough, emi=emi, fur=fur, ruido=ruido, tri=tri, menos=list(menos), res=res, mancha=mancha, grad=grad)
+    return dict(p=o, k=k, rough=rough, emi=emi, fur=fur, ruido=ruido, tri=tri, menos=list(menos), res=res, mancha=mancha, grad=grad, pat=pat)
 def par(f): return [x for s in (-1, 1) for y in [f(s)] for x in (y if isinstance(y, list) else [y])]
 def smin(a, b, k):
     if k <= 0: return np.minimum(a, b)
@@ -92,7 +92,7 @@ def hornear(gs, suelo=True, huesos=None):
     cat = lambda f: np.concatenate([f(s) for s in sal]); b = lambda x: np.clip(np.round(x * 255), 0, 255).astype(np.uint8)
     lo, hi = V.min(0), V.max(0); q = np.round((V - lo) / (hi - lo) * 65535).astype(np.uint16); uno = lambda s, k: np.full(len(s[0]), float(s[6][k]))
     r = dict(n=len(V), i=F.size, lo=lo.round(5).tolist(), t=(hi - lo).round(5).tolist()); buf = [np.c_[q, np.zeros(len(q), np.uint16)].astype(np.uint16).tobytes(), np.c_[np.round(cat(lambda s: s[2]) * 127).astype(np.int8), np.zeros(len(V), np.int8)].tobytes(),
-        np.c_[b(cat(lambda s: s[3])), b(cat(lambda s: uno(s, 'emi')))].tobytes(), np.c_[b(cat(lambda s: s[4])), b(cat(lambda s: uno(s, 'rough'))), b(cat(lambda s: uno(s, 'fur'))), np.zeros(len(V), np.uint8)].tobytes()]
+        np.c_[b(cat(lambda s: s[3])), b(cat(lambda s: uno(s, 'emi')))].tobytes(), np.c_[b(cat(lambda s: s[4])), b(cat(lambda s: uno(s, 'rough'))), b(cat(lambda s: uno(s, 'fur'))), b(cat(lambda s: uno(s, 'pat')))].tobytes()]
     if huesos:
         W = cat(lambda s: s[5]); ix = np.argsort(-W, 1)[:, :4]; ix = np.pad(ix, ((0,0),(0,4-ix.shape[1]))); ws = np.take_along_axis(W, ix, 1); ws /= ws.sum(1, keepdims=True); ws = np.round(ws*255); ws[:,0] += 255 - ws.sum(1)
         buf += [ix.astype(np.uint8).tobytes(), ws.astype(np.uint8).tobytes()]; r['h'] = huesos
@@ -108,7 +108,7 @@ def cara(y, z, dx, r, iris, gi=.0, h=CAB, mejilla=None, lado=.25):
          G(*par(lambda s: E(iris, [s*dx*1.0 + s*r*.12, y - r*.34, z + r*.33], [r*.6, r*.5, r*.32], (0, s*lado, 0), h)), k=0, rough=.1, emi=.18, tri=260, res=60, mancha=0),
          G(*par(lambda s: E('#ffffff', [s*dx + r*.26 + s*r*.1, y + r*.42, z + r*.5], r*.25, h=h)), *par(lambda s: E('#ffffff', [s*dx - r*.26 + s*r*.1, y - r*.42, z + r*.55], r*.11, h=h)), k=0, rough=.1, emi=.75, tri=260, res=90, mancha=0)]
     return o
-def boca(y, z, w, h=CAB, c='#4a2430', curva=.05): return G(L(c, [[x*w, y - curva*.5 + curva*abs(np.sin(x*np.pi))*-.55 + curva*x*x*.9, z - .09*w*x*x*4] for x in np.linspace(-1, 1, 17)], .0125, h=h), k=.006, rough=.6, tri=420, res=110, mancha=0)
+def boca(y, z, w, h=CAB, c='#4a2430', curva=.05): return G(L(c, [[x*w, y + curva*(x*x - .5)*.8, z - .36*w*x*x] for x in np.linspace(-1, 1, 15)], .011, h=h), k=.002, rough=.6, tri=420, res=110, mancha=0)
 def farolin():
     n, cr, os = '#e9673a', '#fff0da', '#3a2230'
     cuerpo = G(E(n, [0,.52,-.06], [.27,.27,.42]), E(n, [0,.56,.2], [.25,.27,.24]), E(cr, [0,.5,.33], [.17,.23,.16]), E(cr, [0,.38,0], [.16,.16,.34]),

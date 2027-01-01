@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Reserva Querencia</title>
+<meta name="claude:search" content="Juego original en 3D de rescatar animales de la sabana y montar una reserva. Se siguen huellas, se acecha entre la hierba alta mirando el viento y se gana la confianza de cebras, jirafas, rinocerontes y leones con comida; luego se construyen recintos, tiendas y adornos, y nacen crías. Género: zoo, gestión y sigilo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--mar:#4f7a3f;--hondo:#33422a;--coral:#d9692b;--sol:#ffd75e;--papel:#fff6ea;--tinta:#1f2f3a;--gris:#62707a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color-scheme:light;background:var(--mar);color:var(--tinta);font:500 16px/1.35 "Baloo 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;font-weight:700;color:inherit;border:0;cursor:pointer;background:none;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+h1,h2,h3,p{margin:0}svg{display:block}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#arriba{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;pointer-events:none;z-index:3}
+.ficha{display:flex;align-items:center;gap:6px;background:var(--papel);border-radius:12px;padding:4px 12px 4px 6px;font-weight:800;font-size:18px;box-shadow:0 3px 0 #0003;font-variant-numeric:tabular-nums}
+.ficha svg{width:28px;height:28px}#arriba button{pointer-events:auto;margin-left:auto;background:var(--papel);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;box-shadow:0 3px 0 #0003}#arriba button svg{width:26px}
+#encargo{position:fixed;top:62px;left:10px;z-index:3;max-width:min(330px,calc(100% - 20px));background:var(--hondo);color:#fff;border-radius:12px;padding:8px 12px;text-align:left;line-height:1.2}
+#encargo.listo{background:var(--coral)}.barra{height:7px;border-radius:9px;background:#0003;overflow:hidden;margin-top:6px}.barra i{display:block;height:100%;background:var(--sol);border-radius:9px}
+#abajo{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:var(--coral);padding:7px;border-radius:20px;box-shadow:0 5px 0 #9a4416;z-index:3;width:min(460px,calc(100% - 16px))}
+#abajo button{flex:1;background:var(--papel);border-radius:14px;padding:5px 2px 3px;font-size:13px;position:relative}#abajo svg{width:34px;height:34px;margin:auto}
+#abajo b{position:absolute;top:-6px;right:-2px;background:var(--sol);border-radius:99px;min-width:22px;line-height:22px;font-size:13px}#abajo b:empty{display:none}
+#marco{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,#0000 62%,#06202e52)}
+#aviso{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:12px;padding:8px 16px;z-index:9;text-align:center;width:max-content;max-width:90%;opacity:0;transition:opacity .25s;pointer-events:none}#aviso.ver{opacity:1}
+#poner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--papel);border-radius:16px;padding:10px 12px 10px 18px;z-index:4;display:flex;gap:14px;align-items:center;box-shadow:0 4px 0 #0003;width:max-content;max-width:95%}
+.hoja{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(680px,100%);max-height:78%;background:var(--papel);border-radius:24px 24px 0 0;z-index:5;display:flex;flex-direction:column;box-shadow:0 -8px 40px #0005}
+.hoja header{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 6px 20px}.hoja h2{font-size:26px;font-weight:800;line-height:1.1}
+.hoja main{overflow-y:auto;padding:6px 16px 22px;display:grid;gap:12px}
+.x{width:44px;height:44px;border-radius:12px;background:#0001;display:grid;place-items:center}.x svg{width:22px}
+.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+.carta{background:#fff;border-radius:16px;padding:8px 10px 10px;text-align:center;display:block;width:100%;line-height:1.2}.carta img{width:100%;max-width:150px;aspect-ratio:1.15;object-fit:contain;display:block;margin:0 auto 6px;border-radius:12px;padding:6px}.carta small,.fila small{font-size:13px;color:var(--gris);font-weight:500;display:block}
+.carta.no{opacity:.55}.oculta img{filter:brightness(.25) saturate(0);opacity:.4}.mini img{width:54px;height:54px}
+.precio{display:flex;gap:4px 8px;justify-content:center;align-items:center;font-weight:800;margin-top:4px}.precio svg{width:20px;height:20px}
+.fila{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:8px 12px}.fila img{width:72px;height:72px;flex:none;border-radius:14px;padding:4px}.fila>div{flex:1}.fila .barra{background:#0002}.fila .barra i{background:var(--coral)}
+.b{background:var(--coral);color:#fff;border-radius:13px;padding:10px 18px;min-height:44px;box-shadow:0 3px 0 #9a4416}.b:active{transform:translateY(2px);box-shadow:none}.b.s{background:#e9ded0;color:var(--tinta);box-shadow:0 3px 0 #c9baa8}.b.v{background:var(--mar);box-shadow:0 3px 0 var(--hondo)}.b:disabled{opacity:.45}
+.bs{display:flex;gap:8px;flex-wrap:wrap}.gusto{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:4px 12px 4px 4px;font-weight:700}.gusto img{width:48px;height:48px;border-radius:9px;padding:3px}.gusto.si{background:#d6efc9}
+#exp{position:fixed;inset:0;z-index:6;color:#fff;display:flex;flex-direction:column;padding:12px;pointer-events:none;background:linear-gradient(#2b1a08c9,#2b1a0800 150px,#2b1a0800 calc(100% - 150px),#2b1a08a0);text-shadow:0 1px 3px #000a}
+#exp header{display:flex;gap:10px;align-items:flex-start;width:min(620px,100%);margin:0 auto}#exp header>div:first-child{flex:1}#exp h2{font-size:22px;line-height:1.1}#exp p{font-size:16px;line-height:1.2;margin-top:4px}#exp .x{background:#fff3;color:#fff;pointer-events:auto}
+#exp h2::after{content:"";display:block;width:84px;height:12px;margin-top:7px;background:radial-gradient(circle,#ffc93c 5px,#0000 5.5px) 0/28px 12px;clip-path:inset(0 calc(var(--s,0)*28px) 0 0)}
+#e-v{width:52px;text-align:center;line-height:1}#e-v svg{width:32px;height:32px;margin:0 auto 3px;filter:drop-shadow(0 1px 2px #0008)}#e-v small{font-size:13px}#e-v.mal path{fill:#ff7a4a}
+#e-b{position:fixed;left:0;top:0;width:104px;display:grid;gap:4px}#e-b span{display:block;height:11px;border-radius:9px;background:#1f1206b0;padding:2px}#e-b i{display:block;height:100%;border-radius:9px;background:#ff5f7a;max-width:100%}#e-b span+span{height:8px}#e-b #e-a{background:#ffc93c}
+#e-palo{display:none;position:fixed;width:116px;height:116px;margin:-58px;border-radius:50%;background:#fff2;border:2px solid #fff6}#e-palo i{position:absolute;inset:32px;border-radius:50%;background:#fffc}
+#exp footer{margin:auto auto 6px;width:min(520px,100%);display:flex;gap:8px;align-items:flex-end}#e-com{flex:1;display:flex;gap:6px}#e-com button{position:relative;flex:1;max-width:76px;aspect-ratio:1;background:#fff6eab0;border-radius:16px;padding:4px;pointer-events:auto;opacity:.6}#e-com button.ok{background:var(--papel);opacity:1;box-shadow:0 0 0 3px #ffc93c}#e-com img{width:100%;height:100%;object-fit:contain;display:block}#e-com b{position:absolute;right:-3px;top:-6px;background:var(--tinta);color:#fff;border-radius:99px;min-width:22px;line-height:22px;font-size:13px;text-shadow:none}
+#e-ag{pointer-events:auto;background:#3f5f36;color:#fff;border-radius:16px;height:64px;padding:0 14px;font-size:15px;flex:none;width:104px}#e-ag.si{background:#ffc93c;color:var(--tinta);text-shadow:none}
+#dial{position:fixed;inset:0;background:#1f1508c4;z-index:8;display:grid;place-items:center;padding:16px}#dial>div{background:var(--papel);border-radius:24px;padding:20px;text-align:center;width:min(380px,100%);display:grid;gap:10px;justify-items:center;max-height:100%;overflow:auto}#dial img{width:190px;height:190px;border-radius:24px;padding:12px}#dial h2{font-size:28px;line-height:1.05;font-weight:800}#dial .bs{justify-content:center}
+#dial textarea{width:100%;font:16px monospace;height:84px;border-radius:12px;border:2px solid #c9baa8;user-select:text;-webkit-user-select:text}
+#titulo{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:7vh 20px 8vh;text-align:center;color:#fff;background:linear-gradient(#5a2f12a0,#5a2f1200 40%,#2a1a0a00 68%,#2a1a0aa8);text-shadow:0 2px 14px #4a2408aa}#titulo h1{font-size:clamp(46px,13vw,84px);line-height:.9;font-weight:800;color:var(--papel)}#titulo p{font-size:18px;margin-top:10px}#titulo .b{font-size:24px;padding:12px 54px}
+#foco{position:fixed;z-index:20;border-radius:16px;box-shadow:0 0 0 9999px #1a1006d9,0 0 0 4px var(--sol);pointer-events:none}#guia{position:fixed;z-index:21;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 32px));background:var(--papel);border-radius:16px;padding:12px 16px;text-align:center;font-weight:700}#guia button{display:block;margin:4px auto 0;min-height:36px;font-size:14px;color:var(--gris);text-decoration:underline}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="marco"></div><div id="juego" hidden><div id="arriba"></div><button id="encargo"></button><nav id="abajo"></nav></div>
+<div id="poner" hidden></div><div id="hoja"></div><div id="mar"></div><div id="dialogo"></div>
+<div id="titulo"><div><h1>Reserva Querencia</h1><p>Sigue el rastro, gánate su confianza</p></div><button class="b" id="jugar">Cargando…</button></div>
+<div id="aviso" role="status"></div><div id="tuto"></div>
+<script type="module" src="js/juego.js"></script>
+</body></html>

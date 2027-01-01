@@ -8,6 +8,7 @@
 - `proyectos/grevos.md` — juego GREVOS: estado, archivos clave, despliegue
 - `proyectos/lote_28dic_c.md` — encargo grande (HECHO): cumpleaños, plaza, historia del Circuito Prime, conversaciones
 - `proyectos/faro.md` — juego original «Faro Querencia» (refugio de criaturas, carpeta `faro/`)
+- `proyectos/reserva.md` — juego original «Reserva Querencia» (animales reales, sabana; carpeta `reserva/`): EL ACTUAL
 - `proyectos/sorpresa.md` — el repo y su `main`
 - `archivos/Personajes_GREVOS.xlsx` — Excel de personajes del usuario (se actualiza aquí; hoja «Ranking» del mejor al peor, 25-12)
 - `proyectos/grevos_personajes.md` — la misma tabla en texto (leer esta para consultar personajes)
