@@ -156,7 +156,7 @@ export const V = [
     ['espada', 'Los primeros combates contra robots.', 'The first battles against bots.']]],
 ];
 // META: de mejor a peor por su media de ★1, ★2 y ★3 en el torneo (brain/proyectos/ranking_grupos.md, 01-01). Los que aún no han salido se saltan solos
-export const ORDEN = 'osko glacius serafo gabriel jaspe plumbo torvo datura glop treason sise istian kairo nimbo baltor lumo ogul joki barwinn puff maxer cali eiv cerbi barny egis dollix nelu paira caros terrer duno bolab tanko mauna willson ayew bushi peipo dionea denton cromwan cryo fix pyro ankor umbra jess syle gloop batisko feiron clomny kogi carl artur rix sevora dirk pomona yuki orion rogue'.split(' ');
+export const ORDEN = 'osko glacius serafo gabriel amonra jaspe plumbo torvo datura glop treason sise istian kairo nimbo baltor lumo ogul joki barwinn puff maxer cali eiv cerbi barny egis dollix nelu paira caros terrer duno bolab tanko mauna willson ayew bushi peipo dionea denton cromwan cryo fix pyro ankor umbra jess syle gloop batisko feiron clomny kogi carl artur rix sevora dirk pomona yuki orion rogue'.split(' ');
 export const grupos = pub => {   // 5 coronas = los 10 primeros, 4 y 3 = los 10 siguientes, 0 = los 10 últimos; 2 y 1 se reparten el resto
   const L = [...ORDEN.filter(t => pub.includes(t)), ...pub.filter(t => !ORDEN.includes(t))], n = L.length, m = 30 + Math.ceil((n - 40) / 2);
   return [L.slice(0, 10), L.slice(10, 20), L.slice(20, 30), L.slice(30, m), L.slice(m, n - 10), L.slice(n - 10)];
