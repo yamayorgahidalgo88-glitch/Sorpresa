@@ -7,6 +7,7 @@
 - `usuario.md` — quién es el usuario y sus preferencias
 - `proyectos/grevos.md` — juego GREVOS: estado, archivos clave, despliegue
 - `proyectos/lote_28dic_c.md` — encargo grande (HECHO): cumpleaños, plaza, historia del Circuito Prime, conversaciones
+- `proyectos/turborizo.md` — TURBO RIZO, juego de carreras de coches de juguete (carpeta `turborizo/`, 2027-01-01)
 - `proyectos/sorpresa.md` — el repo y su `main`
 - `archivos/Personajes_GREVOS.xlsx` — Excel de personajes del usuario (se actualiza aquí; hoja «Ranking» del mejor al peor, 25-12)
 - `proyectos/grevos_personajes.md` — la misma tabla en texto (leer esta para consultar personajes)
