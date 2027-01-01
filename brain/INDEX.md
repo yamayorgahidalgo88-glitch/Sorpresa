@@ -20,6 +20,7 @@
 - `../tools/i18n/` — traducción al inglés (ensamblar.py genera bestiario/js/en.js; tr/*.txt y extras.json)
 - `../entregables/google_play/` — guía con las respuestas para Google Play y la ficha (`guia_google_play.md`), FICHA LISTA (28-12): `textos_ficha.md` (es/en), `icono_512.png`, `cabecera_1024x500.png`, `es/` y `en/` (8 capturas 1080×1920; se rehacen con `tools/ficha_capturas.js` + `ficha_play.js`) y revisión de derechos (`derechos.md`)
 - `proyectos/lote_27dic.md` — lote de 21 puntos del 26-12 (hecho; ya eligió las ideas)
+- `../entregables/fotos_perfil_caras.jpg` y `antes_y_ahora_nitidez.jpg` — todas las fotos de perfil nuevas y comparación de nitidez (01-01)
 - `../entregables/tiktok_grevos_1.mp4` — vídeo promocional de TikTok (prueba 1, 23 s; se hace con `../tools/tiktok/`)
 - `proyectos/lote_27dic_b.md` — lote del 27-12 (hecho; esperan: calendario del mes, estadio mitad y mitad)
 - `proyectos/lote_28dic_b.md` — lote de 12 puntos del 27-12 (hecho): estadios cortados, colecciones sin monedas, plaza viva, sin emojis

@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101l';
-import { DIA } from './diamante.js?v=20270101l';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101l';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101l';
-import * as NRM from './normas.js?v=20270101l';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101l';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101m';
+import { DIA } from './diamante.js?v=20270101m';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101m';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101m';
+import * as NRM from './normas.js?v=20270101m';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101m';
 
 /* =========================================================
    DATOS
@@ -622,9 +622,9 @@ let ac = null;
 const SET_KEY = 'bdb_ajustes_v1';
 const SET = Object.assign({ dmgNums: true, mute: false, master: 100, music: 100, battle: 100, chars: 100, ui: 100 },
   (() => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })());
-// CALIDAD AUTOMÁTICA: si el móvil no llega, baja sola (0 = todo · 3 = lo mínimo) y se acuerda para la próxima vez; cada día prueba un escalón mejor. Solo cambia el dibujo, nunca el combate.
-const CAL_KEY = 'bdb_calidad', CAL = (() => { const hoy = Math.floor(Date.now() / 864e5); let c = null; try { c = JSON.parse(localStorage.getItem(CAL_KEY)); } catch (e) { } if (!c) c = { n: navigator.deviceMemory && navigator.deviceMemory <= 3 ? 1 : 0, d: hoy }; if (c.d !== hoy) c = { n: Math.max(0, c.n - 1), d: hoy }; c.n = SET.low ? 3 : Math.min(3, Math.max(0, c.n | 0)); return c; })();
-const pxRatio = () => Math.min(devicePixelRatio || 1, [2, 1.6, 1.25, 1][CAL.n]), pxLienzo = () => Math.min(devicePixelRatio || 1, [2, 1.6, 1.4, 1.25][CAL.n]);
+// CALIDAD AUTOMÁTICA: si el móvil no llega, baja sola (0 = todo · 3 = lo mínimo); primero quita sombras y la nitidez casi no se toca (01-01: a 1× los modelos se veían borrosos) y se acuerda para la próxima vez; cada día prueba un escalón mejor. Solo cambia el dibujo, nunca el combate.
+const CAL_KEY = 'bdb_calidad2', CAL = (() => { const hoy = Math.floor(Date.now() / 864e5); let c = null; try { c = JSON.parse(localStorage.getItem(CAL_KEY)); } catch (e) { } if (!c) c = { n: navigator.deviceMemory && navigator.deviceMemory <= 3 ? 1 : 0, d: hoy }; if (c.d !== hoy) c = { n: Math.max(0, c.n - 1), d: hoy }; c.n = SET.low ? 3 : Math.min(3, Math.max(0, c.n | 0)); return c; })();
+const PX_MAX = navigator.deviceMemory >= 6 ? 2.5 : 2, pxRatio = () => Math.min(devicePixelRatio || 1, SET.low ? 1.25 : [PX_MAX, 2, 2, 1.75][CAL.n]), pxLienzo = () => Math.min(devicePixelRatio || 1, SET.low ? 1.25 : [2, 2, 1.6, 1.5][CAL.n]);
 const calPon = () => { window.__lowGfx = CAL.n >= 2; document.documentElement.classList.toggle('flojo', CAL.n >= 1); };
 calPon();   // gráficos bajos: sin sombras y a menos resolución (models.js lo lee)
 const applyCb = () => document.body.classList.toggle('cb', !!SET.cb);   // modo daltónico: paleta azul/naranja (rival con rayas), curación en celeste, derrota en violeta y más saturación
@@ -808,14 +808,16 @@ function initBattle3D() {
 }
 // sombras: se recalculan un fotograma sí y otro no (no se nota) y en los móviles flojos se quitan
 function calSombras() { const { renderer, sun, ground } = B3; if (!renderer) return; const si = CAL.n < 2; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; if (sun.castShadow !== si) sun.castShadow = si; ground.visible = si; const t = CAL.n ? 512 : 1024; if (sun.shadow.mapSize.x !== t) { sun.shadow.mapSize.set(t, t); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } }
-function calBaja() { CAL.n++; calPon(); try { localStorage.setItem(CAL_KEY, JSON.stringify(CAL)); } catch (e) { } for (const R of [B3.renderer, HS.renderer, ST.renderer]) if (R) R.setPixelRatio(pxRatio()); HS.w = ST.w = 0; calSombras(); if (G.screen === 'battle') layout(); }
+function calBaja(d = 1) { CAL.n += d; calPon(); try { localStorage.setItem(CAL_KEY, JSON.stringify(CAL)); } catch (e) { } for (const R of [B3.renderer, HS.renderer, ST.renderer]) if (R) R.setPixelRatio(pxRatio()); HS.w = ST.w = 0; calSombras(); if (G.screen === 'battle') layout(); }
 // mide los fotogramas de verdad en ventanas de 2 s; con dos seguidas por debajo de 42 por segundo baja un escalón (los parones sueltos de cargar un modelo no cuentan)
-const CM = { t: 0, n: 0, mal: 0, esp: 3 };
+// si al bajar no va más fluido, es que el móvil va a 30 por segundo a propósito (ahorro de batería): vuelve a subir y no lo intenta más ese día
+const CM = { t: 0, n: 0, mal: 0, esp: 3, antes: 0 };
 function calMide(ms) {
-  if (CAL.n >= 3 || document.hidden || ms > 250 || navigator.webdriver && !window.__calAuto || !(G.screen === 'home' || G.screen === 'battle' && (G.state === 'fight' || G.state === 'plan'))) return;
+  if (CAL.fijo || CAL.n >= 3 && !CM.antes || document.hidden || ms > 250 || navigator.webdriver && !window.__calAuto || !(G.screen === 'home' || G.screen === 'battle' && (G.state === 'fight' || G.state === 'plan'))) return;
   if (CM.esp > 0) { CM.esp -= ms / 1000; return; }
   CM.t += ms; CM.n++; if (CM.t < 2000) return; const m = CM.t / CM.n; CM.t = CM.n = 0;
-  if (m > 24) { if (++CM.mal >= 2) { CM.mal = 0; CM.esp = 3; calBaja(); } } else CM.mal = 0;
+  if (CM.antes) { const no = m > 24 && m > CM.antes * .9; CM.antes = 0; if (no) { CAL.fijo = 1; calBaja(-1); return; } if (CAL.n >= 3) return; }
+  if (m > 24) { if (++CM.mal >= 2) { CM.mal = 0; CM.esp = 3; CM.antes = m; calBaja(); } } else CM.mal = 0;
 }
 let BG = null;
 function layout() {
@@ -1780,7 +1782,7 @@ function avatarHtml(av, frame) {
   }
   const [t, v] = String(av || '').split(':');
   if (!CHARS[t]) return '<div class="ava empty">?</div>';
-  const img = `<div class="ava${v ? ' m-' + v : ''}" style="--fam:${CHARS[t].color}"><img src="${skinAva(t, v) ? `assets/ava/skin/${t}_${skinAva(t, v)}.webp` : `assets/ava/${t}.webp${vq(t)}`}" alt=""></div>`;
+  const img = `<div class="ava${v ? ' m-' + v : ''}" style="--fam:${CHARS[t].color}"><img src="${skinAva(t, v) ? `assets/ava/skin/${t}_${skinAva(t, v)}.webp?v=10` : `assets/ava/${t}.webp?v=10`}" alt=""></div>`;
   const [ft, fv] = String(frame || '').split(':');
   if (!CHARS[ft]) return img;
   const nm = CHARS[ft].name.toUpperCase();   // en la placa va el personaje del marco (el que subiste)
@@ -2000,7 +2002,7 @@ function showStage() {
     initAudio(); const t = list[i]; spot.classList.add('on'); sfx.merge();
     VW = { t, yaw: 0, pitch: 6, auto: false, vel: 0, goal: null, dragging: false, anim: 'idle', still: true, loop: 0, skin: null }; stageMount('stage');   // quieto y de cara
     name.innerHTML = `${CHARS[t].name}<small>${CHARS[t].role}</small>`; name.classList.add('on');
-    const d = el.querySelector(`.stg-dots i[data-k="${i}"]`); d.style.backgroundImage = `url(assets/ava/${t}.webp${vq(t)})`; d.classList.add('on');
+    const d = el.querySelector(`.stg-dots i[data-k="${i}"]`); d.style.backgroundImage = `url(assets/ava/${t}.webp?v=10)`; d.classList.add('on');
     next.textContent = i === list.length - 1 ? '¡A jugar!' : 'Siguiente'; setTimeout(() => next.classList.add('show'), 900);
   };
   next.onclick = () => {
@@ -2346,7 +2348,7 @@ function renderShopPage() {
     const done = bought.includes(i);
     if (o.kind === 'gift' && o.coins) return `<div class="sitem gift" data-i="${i}"><div class="stag o">Regalo</div><div class="sart coin"><img src="assets/moneda.webp" alt=""></div><div class="sname o">+${o.coins} monedas</div>${priceBtn(0, done, '✓ Recogido')}</div>`;
     const ch = CHARS[o.t];
-    return `<div class="sitem${o.kind === 'gift' ? ' gift' : ''}" data-i="${i}" style="--fam:${ch.color}">${o.kind === 'gift' ? '<div class="stag o">Regalo</div>' : ''}<div class="sart"><img src="assets/ava/${o.t}.webp${vq(o.t)}" alt=""></div><div class="sname o">${ch.name}</div><b class="sx2 o">${o.n} cartas</b>${priceBtn(o.price, done, o.price ? null : '✓ Recogido')}</div>`;
+    return `<div class="sitem${o.kind === 'gift' ? ' gift' : ''}" data-i="${i}" style="--fam:${ch.color}">${o.kind === 'gift' ? '<div class="stag o">Regalo</div>' : ''}<div class="sart"><img src="assets/ava/${o.t}.webp?v=10" alt=""></div><div class="sname o">${ch.name}</div><b class="sx2 o">${o.n} cartas</b>${priceBtn(o.price, done, o.price ? null : '✓ Recogido')}</div>`;
   }).join('');
   document.querySelectorAll('#shopDaily .sitem').forEach(el => { const b = el.querySelector('.sbuy'); if (!b) return; b.onclick = () => {
     const i = +el.dataset.i, o = offers[i];
@@ -4558,7 +4560,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101l').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101m').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4752,13 +4754,13 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n22' };   // al cambiar v, la ventana sale sola una vez. Los textos (historial por versiones y Meta) están en js/novedades.js
+const NEWS = { v: 'n23' };   // al cambiar v, la ventana sale sola una vez. Los textos (historial por versiones y Meta) están en js/novedades.js
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101l'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101m'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
-  M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
+  M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp?v=10" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
 }
 const myTm = () => NET.on && !NET.host ? 'e' : 'p';   // en el amistoso, el invitado ve la simulación al revés
@@ -4771,7 +4773,7 @@ function showDevStats() {
   const me = myTm(), T = {}; for (const x of Object.values(G.st)) if (CHARS[x.type]) { const o = T[x.team + x.type] = T[x.team + x.type] || { type: x.type, team: x.team, dmg: 0, heal: 0, kills: 0 }; o.dmg += x.dmg; o.heal += x.heal; o.kills += x.kills; }   // una sola fila por personaje: suma todas sus copias y estrellas
   const rows = Object.values(T).sort((a, b) => (a.team !== b.team ? (a.team === me ? -1 : 1) : b.dmg - a.dmg));
   if (!rows.length) return;
-  box.innerHTML = '<table><tr><th></th><th>Daño</th><th>Curación</th><th>Bajas</th></tr>' + rows.map(x => `<tr class="${x.team === me ? 'p' : 'e'}"><td><img src="assets/ava/${x.type}.webp${vq(x.type)}" alt="">${CHARS[x.type].name}</td><td>${Math.round(x.dmg)}</td><td>${Math.round(x.heal)}</td><td>${x.kills}</td></tr>`).join('') + '</table><small>Solo lo ven las cuentas de desarrollo</small>';
+  box.innerHTML = '<table><tr><th></th><th>Daño</th><th>Curación</th><th>Bajas</th></tr>' + rows.map(x => `<tr class="${x.team === me ? 'p' : 'e'}"><td><img src="assets/ava/${x.type}.webp?v=10" alt="">${CHARS[x.type].name}</td><td>${Math.round(x.dmg)}</td><td>${Math.round(x.heal)}</td><td>${x.kills}</td></tr>`).join('') + '</table><small>Solo lo ven las cuentas de desarrollo</small>';
   const sb = $('#endStatBtn'); if (sb) { sb.classList.remove('hide'); sb.onclick = () => { sfx.click(); box.classList.toggle('hide'); }; }   // la tabla solo se abre al pulsar «Stats»
 }
 
@@ -9906,7 +9908,7 @@ function drawPeek() {
   ctx.save();
   for (const o of G.lastE) {
     ctx.fillStyle = SET.cb ? 'rgba(255,154,31,.4)' : 'rgba(255,60,70,.32)'; quad(o.hc + .06, o.hr + .06, o.hc + .94, o.hr + .94); ctx.fill();
-    const im = _peekImg[o.type] || (_peekImg[o.type] = Object.assign(new Image(), { src: `assets/ava/${o.type}.webp${vq(o.type)}` }));
+    const im = _peekImg[o.type] || (_peekImg[o.type] = Object.assign(new Image(), { src: `assets/ava/${o.type}.webp?v=10` }));
     const [x, y] = gridToScreen(o.hc + .5, o.hr + .5), d = tileW(o.hr + .5) * .78;
     ctx.globalAlpha = .92; ctx.beginPath(); ctx.arc(x, y - d * .18, d / 2, 0, Math.PI * 2); ctx.fillStyle = '#2a1640'; ctx.fill();
     if (im.complete && im.naturalWidth) { ctx.save(); ctx.clip(); ctx.drawImage(im, x - d / 2, y - d * .68, d, d); ctx.restore(); }

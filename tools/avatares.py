@@ -1,3 +1,5 @@
+# ANTIGUO (01-01): las fotos de perfil salen ahora de tools/fotos_caras.js + fotos_caras.py (la cara manda). De aquí solo se usa AJUSTE para los emoji. NO ejecutar: machaca las fotos nuevas.
+if __name__ == '__main__': raise SystemExit('usa tools/fotos_caras.py')
 # Fotos de perfil: recorta la cabeza de cada personaje de su imagen <tipo>_pose.webp -> assets/ava/<tipo>.webp (256x256)
 # El personaje se ve ENTERO de cabeza (cuernos, pelo, sombrero…) con un margen alrededor; el recorte parte de lo más alto del personaje.
 # AJUSTE[tipo] = (centro x, lado del cuadrado, arranque y) -> fracciones del recuadro del personaje (x: ancho, lado: ancho, y: alto)

@@ -78,7 +78,7 @@ function pasa(B, T0, tema) {
 export function monta(caja, sitio, gente, tema) {   // gente: [{ t, tex, n }]  (n = nombre que se ve encima)
   quita(); const B0 = LUGAR[sitio], TM = sitio === 'plaza' && TEMAS && TEMAS[tema], D = TM ? pasa(B0, TM, tema) : B0, OX = D.X0 || 0, OY = D.Y0 || 0, AW = D.W - OX, AH = D.H - OY, bajo = !!window.__lowGfx;
   if (!REN) { REN = new THREE.WebGLRenderer({ alpha: true, antialias: !bajo }); REN.setClearColor(0, 0); REN.domElement.className = 'plz3d'; }
-  REN.setPixelRatio(Math.min(bajo ? 1 : 2, devicePixelRatio || 1)); REN.clear(); REN.domElement.style.visibility = 'hidden'; caja.appendChild(REN.domElement); BOLA = BOLA || bola();   // escondido hasta el primer dibujo de ESTE sitio: el lienzo es compartido y se veía un instante lo último del otro (el agua de la fuente en mitad del clan)
+  REN.setPixelRatio(Math.min(bajo ? 1.6 : 2, devicePixelRatio || 1)); REN.clear(); REN.domElement.style.visibility = 'hidden'; caja.appendChild(REN.domElement); BOLA = BOLA || bola();   // escondido hasta el primer dibujo de ESTE sitio: el lienzo es compartido y se veía un instante lo último del otro (el agua de la fuente en mitad del clan)
   const nom = document.createElement('div'); nom.className = 'plznom'; caja.appendChild(nom);
   const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, 1, 0, -1, -9000, 9000), E = ACT = { sitio, D, sc, cam, caja, nom, vivo: true, P: [], esc: 1, ox: 0, oy: 0 };
   const hem = new THREE.HemisphereLight(0xfff3e6, 0x8a78c0, 2.1); sc.add(hem); const sol = new THREE.DirectionalLight(0xfff0dc, 2.3); sol.position.set(-4, 9, 8); sc.add(sol);

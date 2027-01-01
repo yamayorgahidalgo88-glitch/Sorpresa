@@ -16,7 +16,7 @@ for p in sorted(glob.glob(D + '/*_*.png')):
     n = os.path.basename(p)[:-4]
     if '.' in n: continue
     t = n.split('_')[0]; still = Image.open(p).convert('RGBA'); box = caja(bbox(still), *MIO.get(n, AJ.get(t, (.5, .85, 0))))
-    if not SOLO: still.crop(box).resize((256, 256), Image.LANCZOS).save(f'{A}ava/skin/{n}.webp', quality=90, method=6)
+    # la foto de perfil (ava/skin) sale de tools/fotos_caras.js + fotos_caras.py
     fr = [Image.open(f'{D}/{n}.{i:02d}.png').convert('RGBA') for i in range(24)]
     emoji(n, fr)
     if not SOLO: still.crop(box).resize((96, 96), Image.LANCZOS).save(f'{A}emo/skin/{n}.webp', quality=90, method=6)

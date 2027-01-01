@@ -8,7 +8,7 @@ let _nv; export const nevado = () => _nv || (_nv = Promise.all([piezas('hist_nev
 export const R = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export function escena(ctx, fov) {
   const col = ctx.el.querySelector('.stcol'), { width: W, height: H } = ctx.fit(), r = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-  r.setPixelRatio(Math.min(window.__lowGfx ? 1 : 2, devicePixelRatio || 1)); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; r.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:none'; col.insertBefore(r.domElement, col.querySelector('.stmhd'));
+  r.setPixelRatio(Math.min(window.__lowGfx ? 1.6 : 2, devicePixelRatio || 1)); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; r.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:none'; col.insertBefore(r.domElement, col.querySelector('.stmhd'));
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, W / H, .1, 80), msg = document.createElement('div'); msg.className = 'stmsg'; col.appendChild(msg);
   const e = { r, sc, cam, W, H, col, cv: r.domElement, dead: false, say(t, ms) { msg.textContent = t; clearTimeout(e._m); if (ms) e._m = setTimeout(() => { msg.textContent = ''; }, ms); },
     loop(f) { let last = performance.now(); const go = now => { if (e.dead) return; const dt = Math.min(.05, Math.max(0, now - last) / 1000); last = now; f(dt, now / 1000); r.render(sc, cam); requestAnimationFrame(go); }; requestAnimationFrame(go); },

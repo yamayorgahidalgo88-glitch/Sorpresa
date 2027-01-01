@@ -2,6 +2,9 @@
    Para una versión nueva: añadirla ARRIBA de V, y cambiar NEWS.v en game.js para que salga sola una vez. Nada de lo que aún es solo de desarrollo.
    V: [versión, nombre es, nombre en, [[icono, es, en, [caras]?], …]] */
 export const V = [
+  ['0.28.4', 'Cara a cara', 'Face to face', [
+    ['ver', 'Los personajes se ven mucho más nítidos en el inicio y en la batalla.', 'Characters look much sharper on the home screen and in battle.'],
+    ['foto', 'Fotos de perfil nuevas para todos los personajes y skins: ahora se les ve bien la cara.', 'New profile photos for every character and skin: now you can really see their faces.', ['cromwan', 'artur', 'rix']]]],
   ['0.28.3', 'Meta al día', 'Meta update', [
     ['corona', 'Meta actualizado: hemos repetido el torneo por equipos y las coronas cambian de manos.', 'Updated Meta: we ran the team tournament again and the crowns have changed hands.', ['osko', 'glacius', 'serafo']]]],
   ['0.28.2', 'Francotirador con calma', 'Easy, sniper', [

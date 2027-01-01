@@ -10,6 +10,7 @@
 - (2026-12-07) Quedan pocos créditos: ir PASO A PASO, una cosa cada vez, sin meter funciones nuevas hasta pulir lo ya hecho (online/clasificatoria, repeticiones, espectar, avisos, pase, ligas, draft, correo, historia).
 - Skins: en lo posible, la MISMA altura que el personaje original (pedido 2026-12-22; mismo bulto también a lo ancho; ajuste por skin en TALLA de models.js).
 - SKIN NUEVA: siempre hay que hacerle también su foto de perfil y su emoji (pedido 23-12-2026): `tools/fotos_skins.js <carpeta> tipo_id` y luego `tools/fotos_skins.py <carpeta>`; el juego las coge solo.
+- FOTOS DE PERFIL: manda que se vea la CARA, no que todos estén a la misma altura; espada, llama o gorro se cortan (01-01-2027). Se hacen con `tools/fotos_caras.js <carpeta> [nombres]` y `tools/fotos_caras.py` (añadir la cara del nuevo en `CARA`); `fotos_skins`/`fotos_personaje` ya solo hacen el emoji. Si cambia una foto, subir el `?v=10` de `assets/ava/` en game.js.
 - Si una animación estira o pega el cuerpo: se elimina y se pone otra más sutil. Todo modelo o skin nuevo pasa por `gestos_suaves.py` después de `despegar.py`.
 - No quiere partes del modelo que se estiren al animarse (Bolab: nunca los ojos). Pasar despegar.py a cada modelo o skin nuevo.
 - Foto y marco grandes SOLO en el lobby y dentro de la partida; en perfil, versus y lo demás, tamaño normal (24-12). NO quiere cambiar los iconos/emojis de los menús (lo pidió y lo canceló el 2026-12-23).

@@ -1096,7 +1096,7 @@ const TALLA = {
   sk_jaspe: [.98, .88], sk_rix_faraon: [1, 1.18], sk_bushi_heroe: [1.03, 1.14], sk_coggy_lunar: [1, 1.1], sk_kairo_musica: [1, 1.1], sk_pomona: [1, 1.12], sk_nelu: [1, 1.12], sk_rogue_lava: [1, 1.1], sk_orion_lava: [1, 1.1], sk_batisko: [1, 1.1],
 };
 // En el campo y en la plaza se ven pequeños: se dibuja la misma malla con unos 7.000 triángulos (tools/aligerar.js lod). En la ficha y en el inicio, la completa.
-import { LOD } from './lod.js?v=20270101l';
+import { LOD } from './lod.js?v=20270101m';
 const _lod = new WeakMap(), _bin = {};
 function aligera(rig, file, sc) {
   if (!(rig.inGame || rig.lejos) || !LOD.has(file)) return; let m = null; sc.traverse(o => { if (o.isMesh) m = m || o; }); if (!m) return; const g = m.geometry, pon = () => { m.geometry = _lod.get(g); }; if (_lod.has(g)) return pon();
@@ -1194,7 +1194,7 @@ function createSkinned(type, skinTex = null, extra = {}) {
   };
   const attach = g => {
     const sc = cloneSkinned(g.scene); aligera(rig, skinFile || cfg.file, sc);
-    sc.traverse(ob => { if (ob.isMesh) { ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map, side: cfg.double ? THREE.DoubleSide : THREE.FrontSide }); mats.push(ob.material); ob.castShadow = true; ob.frustumCulled = false;   // double: sin huecos si la malla tiene caras giradas
+    sc.traverse(ob => { if (ob.isMesh) { if (ob.material.map) ob.material.map.anisotropy = 4; ob.material = new THREE.MeshBasicMaterial({ map: ob.material.map, side: cfg.double ? THREE.DoubleSide : THREE.FrontSide }); mats.push(ob.material); ob.castShadow = true; ob.frustumCulled = false;   // double: sin huecos si la malla tiene caras giradas
       if (cfg.oscuro && ob.material.map) ob.material.map = oscuraTexture(ob.material.map);
       if (cfg.gray && ob.material.map) ob.material.map = grayTexture(ob.material.map);
       if (cfg.eyes && ob.material.map) { const mt = ob.material; mt.userData.baseMap = mt.map; mt.userData.eyeMap = eyeTexture(mt.map, ICE_EYES); } } });

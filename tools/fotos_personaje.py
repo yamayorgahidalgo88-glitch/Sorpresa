@@ -7,4 +7,5 @@ for n in 'pose front back left right iso top bottom'.split():
 AJ = {}; exec(re.search(r'AJUSTE = \{.*?\n\}', open('tools/avatares.py').read(), re.S).group(0).replace('AJUSTE', 'AJ'))
 im = Image.open(f'{A}{T}_pose.webp').convert('RGBA'); cx, sd, ty = AJ[T]; w, h = im.size; s = sd * w
 o = Image.new('RGBA', (round(s), round(s))); o.paste(im, (-round(cx * w - s / 2), -round(ty * h - .04 * s)))
-for c, z in (('ava', 256), ('emo', 96)): o.resize((z, z), Image.LANCZOS).save(f'{A}{c}/{T}.webp', quality=90, method=6)
+for c, z in (('emo', 96),):   # la foto de perfil (ava) NO sale de aquí: añade su cara a tools/fotos_caras.py y pasa fotos_caras.js + fotos_caras.py
+    o.resize((z, z), Image.LANCZOS).save(f'{A}{c}/{T}.webp', quality=90, method=6)
