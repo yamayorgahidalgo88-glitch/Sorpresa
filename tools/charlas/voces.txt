@@ -696,3 +696,14 @@ Je, je. Qué di-ver-ti-do.|Lo guar-do en mi cajita.|Qué cosas di-ces. Me gusta.
 {n}, ¿qué te da miedo?|Llegar tarde.|Tú siempre llegas.||{n}, what scares you?|Getting there too late.|You always get there.
 {n}, ¿qué quieres por tu cumpleaños?|Que nadie se pierda la fiesta.|Con tu luz, imposible perderse.||{n}, what do you want for your birthday?|For nobody to miss the party.|With your light, no one could.
 {n}, ¿adónde irías de viaje?|A un faro. A conocer a la familia.|¡Trae fotos!||{n}, where would you go on a trip?|To a lighthouse. To meet the family.|Bring back photos!
+@torvo
+¡Buenos días, {n}! ¿Has dormido bien?|De pie, en la puerta.|¿Y eso es dormir?||Good morning, {n}! Did you sleep well?|Standing up, at the gate.|Does that count as sleep?
+{n}, ¿qué has desayunado?|Lo que han requisado en la aduana.|¡Conque por eso vigilas tanto!||{n}, what did you have for breakfast?|Whatever customs confiscated.|So that's why you watch so closely!
+{n}, ¿qué harás en el próximo combate?|Ponerme en medio.|¿Y después?||{n}, what will you do in the next battle?|Stand in the way.|And after that?
+{n}, ¿te gusta la fuente?|Le falta una puerta.|A ti todo te parece que le falta una puerta.||{n}, do you like the fountain?|It needs a gate.|You think everything needs a gate.
+{n}, ¿qué haces en tu tiempo libre?|Cierro cosas.|¿Y luego las abres?||{n}, what do you do in your free time?|I shut things.|And then do you open them?
+{n}, ¿sol o lluvia?|Me da igual. Llevo el techo puesto.|Qué suerte tienes.||{n}, sun or rain?|Either. I'm wearing my roof.|Lucky you.
+{n}, ¿tú bailas?|Solo muevo la bandera.|¡Pues que no pare!||{n}, do you dance?|I only wave the flag.|Then don't let it stop!
+{n}, ¿qué te da miedo?|Quedarme boca arriba.|Tranquilo, te damos la vuelta.||{n}, what scares you?|Ending up on my back.|Don't worry, we'll flip you over.
+{n}, ¿qué quieres por tu cumpleaños?|Un felpudo que ponga «no».|Te pega mucho.||{n}, what do you want for your birthday?|A doormat that says "no".|That's so you.
+{n}, ¿adónde irías de viaje?|Al otro lado de la puerta.|¡Qué aventura!||{n}, where would you go on a trip?|To the other side of the gate.|What an adventure!

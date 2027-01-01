@@ -529,3 +529,66 @@ carl|Carl, ¿qué has perdido hoy?|Todo.|Eso no sé dónde buscarlo.||Carl, what
 joki|Joki, ¿por qué te escondes ahí?|¡Para asustarte!|Pensaba que estabas perdido. Ven, anda.||Joki, why are you hiding there?|To scare you!|I thought you were lost. Come on out.
 plumbo|Plumbo, tu puntito rojo se movía solo.|Era yo, apuntando.|Lo he seguido media hora. Muy majo.||Plumbo, your little red dot was moving on its own.|That was me, aiming.|I followed it for half an hour. Very friendly.
 gabriel|Gabriel, un abrazo, pero sin apretar.|¿Por la bombilla?|Por la bombilla.||Gabriel, a hug, but not too tight.|Because of the bulb?|Because of the bulb.
+@torvo
+ankor|Ankor, para entrar en la ciudad, el ancla se declara.|¿Como arma o como equipaje?|Como mascota. Le tienes cariño.||Ankor, you have to declare that anchor to enter the city.|As a weapon or as luggage?|As a pet. You're clearly fond of it.
+lumo|Lumo, ¿cuántos traes hoy?|Cinco. Están empapados.|Esto es el fondo del mar. Lo raro sería otra cosa.||Lumo, how many are you bringing today?|Five. They're soaked.|This is the sea floor. Anything else would be odd.
+datura|Datura, tus sombras se cuelan por debajo de la puerta.|No tienen llave.|Ni yo. Por eso no me muevo.||Datura, your shadows slip under the gate.|They don't have a key.|Neither do I. That's why I never move.
+cali|Cali, en mi muralla han salido flores.|¿Las quito?|Ni se te ocurra. Ya tienen turno de guardia.||Cali, flowers have grown on my wall.|Shall I remove them?|Don't you dare. They're already on the guard rota.
+dionea|Dionea, tu planta me ha mordido el caparazón.|¿Y qué tal?|Mal. Para ella.||Dionea, your plant bit my shell.|How did it go?|Badly. For the plant.
+puff|Puff, he oído que soplas fuerte.|¡Muchísimo!|Yo he oído que no me muevo. Ya veremos.||Puff, I hear you blow hard.|Really hard!|I hear I don't budge. We'll see.
+pyro|Pyro, en mi ciudad no dura ni una cerilla.|Entonces, ¿de qué os calentáis?|De discutir en la puerta.||Pyro, not even a match lasts in my city.|Then how do you keep warm?|Arguing at the gate.
+terrer|Terrer, ¿cuánto llevas sin moverte?|Desde el martes.|Buen guardia. ¿Buscas trabajo?||Terrer, how long since you last moved?|Since Tuesday.|Good guard. Are you looking for a job?
+umbra|Umbra, tú no has pasado por mi puerta.|No uso puertas.|Eso me hace polvo las cuentas.||Umbra, you didn't come through my gate.|I don't use gates.|That ruins my records.
+sevora|Sevora, ¿esa raíz crece hacia abajo?|Hacia donde la dejan.|Pues dile que mi muralla lleva cartel.||Sevora, does that root grow downwards?|Wherever it's allowed to.|Then tell it my wall has a sign.
+nelu|Nelu, tu estanque no tiene muralla.|Tiene ranas.|Ranas. Lo apunto.||Nelu, your pond has no wall.|It has frogs.|Frogs. I'll write that down.
+pomona|Pomona, ¿motivo de la visita?|Traigo manzanas.|Pasa. Las manzanas se quedan en la aduana.||Pomona, reason for your visit?|I've brought apples.|Go in. The apples stay with customs.
+tanko|Mory, bonito caparazón.|¡Es una armadura!|Por dentro, ¿tiene cocina? Entonces no.||Mory, nice shell.|It's armour!|Does it have a kitchen inside? Then no contest.
+denton|Lodon, tú cavas túneles.|¡Los mejores!|Por debajo de mi muralla, no. Lo noto en los pies.||Lodon, you dig tunnels.|The best ones!|Not under my wall. I can feel it in my feet.
+rix|Rix, suelta la bandera.|¡Uga! ¡Palo con trapo!|Es la ciudad entera, en trapo.||Rix, let go of the flag.|Uga! Stick with rag!|It's the whole city, in rag form.
+osko|Wyrex, hay cola. Ponte el último.|¿Sabes quién soy?|El último.||Wyrex, there's a queue. Go to the back.|Do you know who I am?|The one at the back.
+jess|Capitana, sus balas caen en mi tejado.|¿Alguna herida?|Dos tejas. Le paso la factura.||Captain, your cannonballs land on my roof.|Anyone hurt?|Two tiles. I'll send you the bill.
+artur|Artur, sin cabeza no puedo ver si es la foto.|La llevo debajo del brazo.|Conforme. Sonría.||Artur, with no head on, I can't check the photo.|It's under my arm.|That'll do. Smile.
+kairo|Kairo, tú flotas por encima de la muralla.|No pretendía ofender.|Saluda al pasar y ya está.||Kairo, you float right over the wall.|I meant no offence.|Just say hello on your way past.
+bushi|Bushi, ¿cortarías mi caparazón?|Lo intentaría una vez.|Por eso me caes bien.||Bushi, would you try to cut my shell?|I would try once.|That's why I like you.
+paira|Paira, te he visto saltar la muralla.|¿Cuál de las veces?|¿Cómo que cuál?||Paira, I saw you jump the wall.|Which time?|What do you mean, which?
+ayew|Ayew, ¿quién pone un portero en medio del mar?|¡Tú!|Cero goles desde que abrimos.||Ayew, who puts a goalkeeper in the middle of the sea?|You do!|No goals conceded since we opened.
+istian|Intian, prueba a meterme uno.|¿Con efecto?|Con instancia, sello y dos copias.||Intian, try to score past me.|With a curl?|With a form, a stamp and two copies.
+rogue|Rogue, el humo no es un documento.|¿Y si lo soplo bonito?|Tampoco.||Rogue, smoke is not a valid document.|What if I blow it nicely?|Still no.
+cromwan|Majestad, los reyes también hacen cola.|¡Yo soy la cola!|Entonces va usted detrás de usted.||Your Majesty, kings queue too.|I am the queue!|Then you're behind yourself.
+gloop|Aly, en el impreso no está tu planeta.|¿Pongo otro?|Pon «arriba». Me fío.||Aly, your planet isn't on the form.|Shall I put another one?|Put "up". I trust you.
+sise|Sise, ¿tú o la serpiente?|Lasss dosss.|Dos entradas, entonces.||Sise, is it you or the snake?|Both of usss.|Two tickets, then.
+eiv|Comandante, esa nave tapa la entrada.|Es una invasión.|Las invasiones, los jueves.||Commander, that ship is blocking the entrance.|This is an invasion.|Invasions are on Thursdays.
+bolab|Bolab, otra vez te has pegado a la puerta.|Bolab ser buen timbre.|Suenas raro, pero funcionas.||Bolab, you're stuck to the gate again.|Bolab good doorbell.|You sound odd, but you work.
+ogul|Ogul, ¿lees el cartel?|Ogul ver «pase».|Pone «no pase». Te falta medio ojo.||Ogul, can you read the sign?|Ogul see "enter".|It says "do not enter". You missed half.
+mauna|Mauna, eres una buena pared.|Gracias. ¿Y tú?|Yo, una pared con opiniones.||Mauna, you make a good wall.|Thank you. And you?|I'm a wall with opinions.
+clomny|Clomny, prohibido hacer malabares en la entrada.|¿Y a la salida?|Ahí aplaudo.||Clomny, no juggling at the entrance.|What about the exit?|That's where I clap.
+barwinn|Barwinn, el tigre no pasa.|¡Es muy educado!|Entonces pasa el tigre. Usted espera.||Barwinn, the tiger can't come in.|He has lovely manners!|Then the tiger can come in. You wait.
+dirk|Dirk, hay un cuchillo clavado en mi puerta.|Marca por dónde se llama.|Hay timbre.||Dirk, there's a knife stuck in my gate.|It shows where to knock.|There's a bell.
+jaspe|Jaspe, aquí no se gruñe.|¿Y si yo enfadado?|Rellenas el impreso de gruñir.||Jaspe, no growling here.|What if I angry?|You fill in the growling form.
+barny|Barny, tus chillidos hacen temblar las ventanas.|Es la nota final.|Era mi vajilla.||Barny, your screeches rattle the windows.|That's the final note.|That was my crockery.
+batisko|Doctor, ¿qué lleva en el frasco?|Una muestra de tu guardia de ayer.|¿Y salgo bien?||Doctor, what's in the jar?|A sample from your shift yesterday.|And did I pass?
+orion|Orión, ¿hay murallas en el cielo?|No hacen falta.|Qué barrio tan tranquilo.||Orión, are there walls in the sky?|No need for them.|What a quiet neighbourhood.
+glop|Blob, tú cabes por la rendija.|Blob cabe por todas.|Pues una se queda sin tapar. Para ti.||Blob, you can fit through the gap.|Blob fits through them all.|Then I'll leave one open. For you.
+peipo|Chef, aquí la sopa de tortuga está prohibida.|¡Si es de verduras!|La pruebo. Por seguridad.||Chef, turtle soup is banned here.|It's vegetable soup!|I'll taste it. For security.
+feiron|Feirón, esa olla hay que registrarla.|¡Que se me va el punto!|Registrada. Le falta sal.||Feirón, I have to inspect that pot.|It'll overcook!|Inspected. It needs salt.
+willson|Willson, ¿mesa junto a la puerta?|Es la peor, señor.|Es la única que quiero.||Willson, a table by the door?|It's the worst one, sir.|It's the only one I want.
+fix|Fix, ¿me miras el cañón izquierdo?|¿Qué le pasa?|Que el derecho presume más.||Fix, could you look at my left cannon?|What's wrong with it?|The right one shows off more.
+duno|Duno, tu Zip me ha cargado la torreta.|¿Y funciona?|Ahora hace café.||Duno, your Zip charged up my turret.|Does it work?|It makes coffee now.
+kogi|Kogi, ¿de qué harías tú una puerta?|¡De plata maciza!|Mejor de algo que no se lleven.||Kogi, what would you make a gate out of?|Solid silver!|Better something no one would steal.
+maxer|Maxer, límite de velocidad: una tortuga.|¡Eso no es nada!|Soy rápido para ser una muralla.||Maxer, the speed limit is one turtle.|That's nothing!|I'm fast for a wall.
+dollix|Dollix, ¿esos hilos llegan hasta mi puerta?|No lo sé. Ti-ra.|Se ha abierto. Vale, recógelos.||Dollix, do those strings reach my gate?|I don't know. Pu-ll.|It opened. Right, reel them in.
+caros|Barquero, aquí no se aparca la barca.|Solo bajo a uno.|A nadie de los míos. Circule.||Ferryman, you can't moor your boat here.|I'm just picking someone up.|None of mine. Move along.
+baltor|Rey Báltor, ¿su castillo tiene cola?|De siglos.|Eso sí que es organización.||King Báltor, is there a queue at your castle?|Centuries long.|Now that's what I call organised.
+cerbi|Cerbi, tú también guardas una puerta.|¡Guau! ¡Grrr! ¡Guau!|Tres turnos a la vez. Qué envidia.||Cerbi, you guard a gate too.|Woof! Grrr! Woof!|Three shifts at once. I'm jealous.
+yuki|Yuki, nombre.|No hay nadie.|«Nadie». Lo siento: nadie pasa.||Yuki, name.|There's nobody here.|"Nobody". Sorry, nobody gets through.
+cryo|Cryo, ¿te quedas a hacer guardia?|Bueno.|La mejor charla del mes.||Cryo, will you stay and keep watch?|Okay.|Best chat I've had all month.
+glacius|Rey Glacius, su muro de hielo es bonito.|¿Solo bonito?|En agosto hablamos.||King Glacius, your ice wall is pretty.|Only pretty?|We'll talk in August.
+egis|Egis, ¿escudo o muralla?|Escudo. Se lleva puesto.|Yo me llevo la ciudad puesta.||Egis, shield or wall?|Shield. You can wear it.|I wear the whole city.
+serafo|Serafo, toca algo para la guardia.|¿Una nana?|¡Que me duermo! Una marcha.||Serafo, play something for the guard.|A lullaby?|I'll fall asleep! Make it a march.
+nimbo|Nimbo, ¿traes lluvia?|¡Fuuu! Plic, plic.|Pasa. Una gota más no se nota.||Nimbo, did you bring rain?|Whoosh! Plip, plip.|Go in. One more drop won't matter.
+syle|Syle, yo sería una buena torre.|Las torres se mueven.|Entonces no.||Syle, I'd make a good rook.|Rooks move.|Then I wouldn't.
+treason|Treason, esa carta no es un pase.|Mírala otra vez.|¡Ahora sí! Espera… ¡ahora no!||Treason, that card isn't a pass.|Look again.|Now it is! Wait… now it isn't!
+carl|Carl, el pase cuesta una moneda.|Me la juego a los dados.|Así te quedas fuera todos los días.||Carl, a pass costs one coin.|I'll roll the dice for it.|That's how you end up outside every day.
+joki|Joki, he registrado tu caja sorpresa.|¿Y qué había?|Otra inspección.||Joki, I searched your jack-in-the-box.|What was in it?|Another inspection.
+plumbo|Plumbo, ¿me cuidas la puerta un minuto?|¿Desde aquí o desde la colina?|Desde donde no te vea ni yo.||Plumbo, could you watch the gate for a minute?|From here or from the hill?|From wherever even I can't see you.
+gabriel|Gabriel, tengo una costura suelta en la bandera.|Trae. Dos puntadas.|Que no se note. Es oficial.||Gabriel, my flag has a loose seam.|Give it here. Two stitches.|Make it invisible. It's official.

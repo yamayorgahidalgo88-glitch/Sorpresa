@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101k';
-import { DIA } from './diamante.js?v=20270101k';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101k';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101k';
-import * as NRM from './normas.js?v=20270101k';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101k';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101l';
+import { DIA } from './diamante.js?v=20270101l';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101l';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101l';
+import * as NRM from './normas.js?v=20270101l';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101l';
 
 /* =========================================================
    DATOS
@@ -272,6 +272,11 @@ const CHARS = {
     abilName: 'No me mires a mí', desc: 'Súper (se carga con 8 básicos): salen 2 sombras entre los rivales. Durante 2 s, los rivales a 2 casillas o menos de una sombra solo pueden atacarla a ella. Cada sombra aguanta 150 de daño. A ★2 las sombras explotan al irse o al romperse: 50 de daño a los rivales de alrededor. A ★3 salen 3 sombras y la explosión aturde 1 s. A los jefes no los provoca. Pasiva «Manos largas»: la primera vez en cada ronda que un rival se le pega, sus cuatro manos lo agarran y lo dejan quieto 1,5 s.',
     lv: ['Desbloquea el súper No me mires a mí (2 sombras que provocan 2 s) y la pasiva Manos largas.', 'Las sombras explotan al irse o al romperse: 50 de daño alrededor.', 'Salen 3 sombras y la explosión aturde 1 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  torvo: { name: 'Torvo', cost: 4, soon: true, role: 'Guardián de la muralla', color: '#2f9fb0', hp: 1200, atk: 45, range: 1, as: 1.0, ms: 0.9, abil: 'super', charge: 4,
+    atkName: 'Cañonazo', atkDesc: 'dispara por turnos con sus dos cañones al rival de una casilla de al lado: 45 de daño. Recarga 1 s.',
+    abilName: 'Nadie pasa', desc: 'Súper (se carga con 4 básicos): se mete en el caparazón 3 s. Recibe la mitad de daño y los rivales a 2 casillas o menos solo pueden atacarle a él. A ★2, mientras está dentro, sus cañones disparan a los rivales de alrededor. A ★3, al salir devuelve a los rivales de alrededor parte del daño que ha parado. A los jefes no los provoca. Pasiva «Detrás de mí»: el aliado que está justo detrás de él recibe un 20 % menos de daño.',
+    lv: ['Desbloquea el súper Nadie pasa (3 s dentro del caparazón) y la pasiva Detrás de mí.', 'Dentro del caparazón, sus cañones disparan a los rivales de alrededor.', 'Al salir, devuelve a los rivales de alrededor parte del daño que ha parado.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   lumo: { name: 'Lumo', cost: 4, soon: true, role: 'Pez abisal', color: '#f2b81f', hp: 800, atk: 45, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 4,
     atkName: 'Rayo de luz', atkDesc: 'su bombilla lanza un rayo de luz a un rival hasta 3 casillas en vertical u horizontal: 45 de daño, y un 20 % más si está deslumbrado. Recarga 1 s.',
     abilName: 'Destello', desc: 'Súper (se carga con 4 básicos): su bombilla da un fogonazo. 80 de daño a los rivales que estén a 2 casillas o menos y los deja deslumbrados 3 s: la mitad de sus básicos fallan. Sus súpers no fallan. A ★2 falla el 60 %. A ★3 falla el 70 % y dura 4 s.',
@@ -466,7 +471,7 @@ const TRIOS = [
   ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
   ['La Corte Silvestre', '#ff8fb3', ['cali', 'dionea', 'datura']],   // completo (31-12), aún sin historia
   ['Los Elementales', '#6fae3a', ['terrer', 'pyro', 'puff']],   // completo (30-12)
-  ['Sin Orilla', '#2f8fd8', ['ankor', 'lumo']],   // trío submarino (nombre del usuario): falta 1
+  ['Sin Orilla', '#2f8fd8', ['ankor', 'lumo', 'torvo']],   // trío submarino (nombre del usuario): completo (01-01), sin maestría de trío ni historia
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -1696,7 +1701,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { lumo: 'No vayas hacia la luz', datura: 'Detrás de ti', ankor: 'Tocar fondo', puff: 'Se lo ha llevado el viento', dionea: 'No le deis de comer', pyro: 'Cada vez más caliente', terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { torvo: 'Vuelva usted mañana', lumo: 'No vayas hacia la luz', datura: 'Detrás de ti', ankor: 'Tocar fondo', puff: 'Se lo ha llevado el viento', dionea: 'No le deis de comer', pyro: 'Cada vez más caliente', terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -4553,7 +4558,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101k').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101l').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4751,7 +4756,7 @@ const NEWS = { v: 'n22' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101k'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101l'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp${vq(t)}" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
@@ -5225,7 +5230,7 @@ function beginCombat() {
 function umbraCount(tm) { for (const u of team(tm)) if (u.type === 'umbra' && !u.summon && !u.opp) u.uc = (u.uc || 0) + 1; }
 function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = false; u.rig.root.visible = true; } }
 function aCero(u) {   // un personaje listo para empezar a luchar
-  if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, cegT: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r);
+  if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, cegT: 0, torT: 0, torA: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r);
 }
 function arranca(u) {   // lo que hace cada uno nada más empezar la ronda (o al ponerlo, en la defensa)
     const L = u.level;
@@ -5330,6 +5335,7 @@ function updateUnit(u, dt) {
   if (u.markT > 0) u.markT -= dt;   // marca del hacha de Artur
   if (u.cwT > 0) u.cwT -= dt;
   if (u.cegT > 0) u.cegT -= dt;
+  if (u.torT > 0 && (u.torT -= dt) <= 0) torvoSale(u);
   if (u.lvB && (u.lvB.t -= dt) <= 0) lvRevert(u);
   if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; acabaPaso(u, dt); return; }   // aturdido: Intian elige objetivo de nuevo
   if (u.puppetT > 0) { u.puppetT -= dt; return puppetAct(u, dt); }   // atado por los hilos de Dollix: pega a sus aliados
@@ -5718,6 +5724,9 @@ function drawStatus(time) {
       fx.beginPath(); fx.ellipse(cx, u.sy, u.dw * .5, u.dw * .33, 0, 0, Math.PI * 2); fx.stroke(); fx.fillStyle = u.alam > time ? 'rgba(255,150,60,.12)' : 'rgba(150,215,255,.16)'; fx.fill();
       fx.fillStyle = 'rgba(225,245,255,.95)'; if (!(u.alam > time)) for (let i = 0; i < 5; i++) { const an = time * 1.5 + i * 1.256; fx.beginPath(); fx.arc(cx + Math.cos(an) * u.dw * .45, cy + Math.sin(an * 1.3 + i) * h * .35, 2.2, 0, Math.PI * 2); fx.fill(); }
       fx.restore();
+    }
+    if (G.state === 'fight' && u.alive && torvoCubre(u)) {   // detrás de Torvo: escudito a sus pies
+      const r = u.dw * .17, px = cx - u.dw * .42, py = u.sy - r * 1.1; fx.save(); fx.globalAlpha = .9; fx.fillStyle = '#37b9c9'; fx.strokeStyle = '#0d3b4a'; fx.lineWidth = 1.6; fx.beginPath(); fx.moveTo(px, py - r); fx.lineTo(px + r * .85, py - r * .6); fx.quadraticCurveTo(px + r * .85, py + r * .55, px, py + r); fx.quadraticCurveTo(px - r * .85, py + r * .55, px - r * .85, py - r * .6); fx.closePath(); fx.fill(); fx.stroke(); fx.restore();
     }
     if (u.cegT > 0 && !(u.stun > 0)) {   // deslumbrado: tres destellitos que parpadean delante de los ojos
       fx.save(); fx.globalAlpha = Math.min(1, u.cegT * 3); for (let i = 0; i < 3; i++) { const px = cx + (i - 1) * u.dw * .3, py = u.top + h * (.2 + .07 * (i % 2)), r = u.dw * .13 * (.55 + .45 * Math.abs(Math.sin(time * 5 + i * 1.3)));
@@ -6352,6 +6361,7 @@ function attack(u, t) {
   if (u.type === 'ankor') return ankorPlaca(u, t);
   if (u.type === 'datura') return daturaMano(u, t);
   if (u.type === 'lumo') return lumoRayo(u, t);
+  if (u.type === 'torvo') return torvoCanon(u, t);
   if (u.type === 'terrer') return terrerPunch(u, t);
   if (u.type === 'pyro') return pyroBeam(u, t, .1);
   if (u.type === 'eiv') return eivBasic(u, t);
@@ -6456,6 +6466,7 @@ const superVe = (u, f) => { const s = cellOf(u); return enemiesOf(u).some(v => {
 const SUPER_SI = {
   cerbi: u => enemiesOf(u).some(v => !v.summon && !v.ingr && manh(u, v) <= 4),
   yuki: u => superVe(u, (c, r) => Math.max(Math.abs(c), Math.abs(r)) <= (u.level >= 3 ? 3 : 2)),
+  torvo: u => superVe(u, (c, r) => Math.max(Math.abs(c), Math.abs(r)) <= TO_R),
   lumo: u => superVe(u, (c, r) => Math.max(Math.abs(c), Math.abs(r)) <= LU_R),
   treason: u => superVe(u, (c, r) => !c || !r || Math.abs(c) === Math.abs(r)),
   gabriel: u => superVe(u, (c, r) => !c || !r),
@@ -6483,6 +6494,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'ankor') return ankorSuper(u, t, L);
   if (T === 'datura') return daturaSuper(u, L, A);
   if (T === 'lumo') return lumoDestello(u, L, A);
+  if (T === 'torvo') return torvoSuper(u, L, A);
   if (T === 'terrer') return terrerVines(u, L);
   if (T === 'pyro') return pyroSuper(u, t, L, A);
   if (T === 'eiv') return eivSuper(u, t, L, A);
@@ -7114,7 +7126,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, cegT: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, cegT: 0, torT: 0, torA: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.pink = (unitSkin(src) || {}).sombra === 'rosa'; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     dia(src, 'glop', 1, dead.type);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
@@ -7719,6 +7731,38 @@ function daturaFin(d) {   // la sombra se va o la rompen
   if (d.daL < 2) return; sfx.boom(); vfx({ kind: 'star', gx: d.gx, gy: d.gy, h: .5, color: '150,100,255', r: 1, dur: .3 }); burstAt(d.gx, d.gy, .5, '#8a5cff', 16, { glow: true, spd: 2.4, up: 1.8 });
   for (const v of enemiesOf(d)) { if (!daVale(v) || cheb(cellOf(d), cellOf(v)) > 1) continue; damage(v, Math.round(d.daA), u, 'big', true);
     if (d.daL >= 3 && v.alive && !v.throned) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'daze'; v.move && acabaPaso(v, 9); } }
+}
+/* TORVO (Sin Orilla, coste 4): tortuga que defiende la muralla de la ciudad submarina; tanque. Básico «Cañonazo» con un cañón y luego con el otro. Súper «Nadie pasa»: 3 s dentro del caparazón (torT): para la mitad del daño
+   (torA = lo que ha parado) y provoca a los rivales a 2 casillas (provBy, como las sombras de Datura; a los jefes no). ★2: sus cañones disparan mientras tanto; ★3: al salir devuelve parte de lo parado. Pasiva «Detrás de mí». */
+const TO_R = 2, TO_DURA = 3, TO_PARA = .5, TO_DETRAS = .8, TO_TIRO = [0, .6, .6], TO_CADA = .75, TO_DEV = .5;
+const torvoCubre = t => { const q = cellOf(t); for (const u of units) if (u.type === 'torvo' && u.alive && u !== t && u.team === t.team) { const p = cellOf(u); if (p.c === q.c && p.r - fwd(u) === q.r) return u; } return null; };
+function torvoBala(u, v, lado, n, kind, sky, ok) {   // una bala de cañón: sale del cañón y llega enseguida (los tiempos no dependen del dibujo)
+  const dur = .1 + .03 * manh(cellOf(u), cellOf(v)), boca = () => { const q = new THREE.Vector3(), f = lado ? u.rig.muzzle2 : u.rig.muzzle; return f ? alTablero(f(q)) : W3(u.gx, u.gy, .8); }; let A = boca(); sfx.shoot();
+  fx3('fx_torvo_bala', { solid: true, dur, tick(p, m, k) { if (p.t < .02) A = boca(); const B = chestOf(v, .4); m.position.lerpVectors(A, B, k); m.lookAt(B); m.rotateZ(p.t * 14); m.scale.setScalar(.2); } });
+  { const q = A; burstAt(q.x + 2.5, 4 - q.z, q.y, '#bff6ff', 5, { glow: true, spd: .9, up: .4, life: .22 }); }
+  schedule(dur, () => { if (!daVale(v)) return; damage(v, n, u, kind, sky); sfx.hit(); burstAt(v.gx, v.gy, .5, '#4fd8e0', 7, { glow: true, spd: 1.5, up: 1.1 }); if (ok) ok(); });
+}
+function torvoCanon(u, t) {
+  const l = u.torL = u.torL ? 0 : 1; if (!l) u.rig.play('attack2');
+  schedule(.26, () => { if (u.alive && t.alive) torvoBala(u, t, !l, basicDmg(u), '', false, () => { if (u.alive) charge(u); }); });
+}
+function torvoSuper(u, L, A) {
+  u.hold = Math.max(u.hold || 0, .3 + TO_DURA + .25);
+  schedule(.3, () => {
+    if (!u.alive) return; u.torT = TO_DURA; u.torA = 0; u.torK = L; sfx.merge(); burstAt(u.gx, u.gy, .2, '#4fd8e0', 12, { glow: true, spd: 1.8, up: .6 });
+    fx3('fx_torvo_muro', { dur: TO_DURA + .2, tick(p, m, k, dt) { const g = Math.min(1, p.t / .15), f = clamp((TO_DURA + .2 - p.t) / .2, 0, 1); if (!u.alive || !(u.torT > 0) && p.t > .1) p.fin = (p.fin || 0) + dt; m.position.copy(W3(u.gx, u.gy, .01)); m.rotation.set(0, p.t * .5, 0); m.scale.set(.96 * g, g * (1 + .12 * Math.sin(p.t * 6)), .96 * g); m.material.opacity = .9 * f; if (p.fin > .12) p.kill = true; } });
+    const llama = () => { if (!u.alive || !(u.torT > 0)) return; for (const v of enemiesOf(u)) { if (v.boss || !daVale(v) || v.provBy && v.provBy.alive || cheb(cellOf(u), cellOf(v)) > TO_R) continue; v.provBy = u; v.lock = null; v.pyV = null; v.camp = 0; v.blockT = 0; floatText(v, '¡!', 'sup'); } };
+    llama(); for (let i = 1; i < TO_DURA * 4; i++) schedule(i * .25, llama);
+    if (L >= 2) for (let i = 1; i * TO_CADA < TO_DURA; i++) schedule(i * TO_CADA, () => {
+      if (!u.alive || !(u.torT > 0) || u.stun > 0) return; const V = enemiesOf(u).filter(v => daVale(v) && cheb(cellOf(u), cellOf(v)) <= TO_R).sort((a, b) => cheb(cellOf(u), cellOf(a)) - cheb(cellOf(u), cellOf(b)) || a.hp - b.hp || a.seq - b.seq).slice(0, 2);
+      V.forEach((v, j) => torvoBala(u, v, (i + j) % 2, Math.round(A * TO_TIRO[L - 1]), 'big', true)); });
+  });
+}
+function torvoSale(u) {   // se acaba el súper: suelta a los provocados y a ★3 devuelve parte de lo que ha parado
+  u.torT = 0; for (const v of units) if (v.provBy === u) v.provBy = null;
+  if (!u.alive || !(u.torK >= 3) || G.state !== 'fight') return; const n = Math.round(u.torA * TO_DEV); u.torA = 0; if (n < 1) return;
+  sfx.boom(); vfx({ kind: 'flash', gx: u.gx, gy: u.gy, r: 1.5, color: '90,220,235', dur: .35 }); burstAt(u.gx, u.gy, .4, '#8ff3ff', 16, { glow: true, spd: 2.6, up: 1.4 });
+  for (const v of enemiesOf(u)) if (daVale(v) && cheb(cellOf(u), cellOf(v)) <= 1) damage(v, n, u, 'big', true);
 }
 /* LUMO (Sin Orilla, coste 4): pez abisal que rescata a los que se pierden bajo el mar. Básico «Rayo de luz» desde su bombilla (más daño a los deslumbrados). Súper «Destello»: daño a 2 casillas y deslumbra
    (cegT/cegP): cada básico del rival puede fallar («¡Fallido!», no hace nada ni carga); los súpers no fallan. El dado va con RND (igual en los dos móviles). */
@@ -9598,6 +9642,8 @@ function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del ciel
   if (t.tigerT > 0) a = Math.round(a * (t.level >= 3 ? .5 : .9));   // Barwinn con el tigre fuera: 10 % menos de daño (50 % a ★3)
   if (t.mecArm) a = Math.max(1, Math.round(a * .2)); else if (t.mecOpen) a = Math.round(a * 1.25);   // jefes de la historia: con sus piezas en pie casi no reciben daño
   if (t.def.pza && sim.mec && sim.mec.lit && sim.mec.lit.alive && sim.mec.lit !== t) { t.flash = .06; return; }   // Syle: solo la ficha que brilla
+  if (t.torT > 0) { const m = Math.round(a * TO_PARA); a -= m; t.torA += m; dia(t, 'torvo', m); }   // Torvo dentro del caparazón
+  if (source && source.team !== t.team && torvoCubre(t)) a = Math.round(a * TO_DETRAS);
   if (t.potT > 0) a = Math.round(a * .5);   // Feirón dentro de la olla: 50 % menos de daño
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
   t.hp -= a; if (t.hp <= 0 && t.brT > 0 && G.state === 'fight') caliRenace(t);
@@ -9714,7 +9760,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, lent: 0, cegT: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, brT: 0, renT: 0, renacido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; u.pbSup = 0; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, lent: 0, cegT: 0, torT: 0, torA: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, brT: 0, renT: 0, renacido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; u.pbSup = 0; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
