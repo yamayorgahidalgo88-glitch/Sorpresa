@@ -56,6 +56,7 @@ export const DIA = {
   terrer: ['Nadie se mueve', 'Atrapa a 5.000 rivales con sus enredaderas', 5000],
   ankor: ['Paso, que voy', 'Atraviesa a 500 aliados con su súper', 500],
   puff: ['Aquí no vive nadie', 'Devuelve 1.000 disparos con su súper', 1000],
+  amonra: ['Envuelto para regalo', 'Deja a 300 rivales con las vendas al máximo', 300],
   torvo: ['Aquí no entra ni el agua', 'Para 50.000 de daño dentro del caparazón', 50000],
   lumo: ['Ni una a derechas', 'Haz fallar 500 básicos de los rivales', 500],
   datura: ['Las manos quietas', 'Agarra a 500 rivales con sus manos de sombra', 500],

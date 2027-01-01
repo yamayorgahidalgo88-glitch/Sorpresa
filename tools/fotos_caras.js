@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
 const src = fs.readFileSync(path.join(root, 'js/game.js'), 'utf8'), i = src.indexOf('const SKINS = {'), blo = src.slice(i, src.indexOf('\n};', i));
 const L = [...new Set([...src.matchAll(/^  (\w+): \{ name: '[^']*', cost: (\d+)/gm)].filter(m => +m[2] > 0).map(m => m[1]))].filter(t => fs.existsSync(path.join(root, 'assets/ava', t + '.webp'))).map(t => ({ n: t, t, tex: '' }));
 L.push(...[...blo.matchAll(/^  (\w+): \[\{ id: '(\w+)'.*?tex: 'glb:(\w+)'/gm)].map(m => ({ n: m[1] + '_' + m[2], t: m[1], tex: 'glb:' + m[3] })));
-const GIRO = { ayew: 14, rix: 24, osko: 30, nelu: 10, paira: 0, peipo: -2, jess: -4, plumbo: -6 }, ALTO = { peipo: -19, plumbo: 4, paira: -4, bolab: 2 };   // grados hacia un lado (por defecto -14) y altura de la cámara (7); van por el nombre exacto (tipo o tipo_skin)
+const GIRO = { amonra: 6, ayew: 14, rix: 24, osko: 30, nelu: 10, paira: 0, peipo: -2, jess: -4, plumbo: -6 }, ALTO = { amonra: 1, peipo: -19, plumbo: 4, paira: -4, bolab: 2 };   // grados hacia un lado (por defecto -14) y altura de la cámara (7); van por el nombre exacto (tipo o tipo_skin)
 const im = fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/<script type="importmap">[\s\S]*?<\/script>/)[0], f = path.join(root, '_tmp', 'caras' + process.pid + '.html');
 fs.mkdirSync(path.dirname(f), { recursive: true }); fs.mkdirSync(D, { recursive: true });
 fs.writeFileSync(f, `<!doctype html><base href="/"><body style="margin:0">${im}<canvas id=c></canvas><script type="module">

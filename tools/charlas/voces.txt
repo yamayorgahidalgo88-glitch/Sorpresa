@@ -707,3 +707,14 @@ Je, je. Qué di-ver-ti-do.|Lo guar-do en mi cajita.|Qué cosas di-ces. Me gusta.
 {n}, ¿qué te da miedo?|Quedarme boca arriba.|Tranquilo, te damos la vuelta.||{n}, what scares you?|Ending up on my back.|Don't worry, we'll flip you over.
 {n}, ¿qué quieres por tu cumpleaños?|Un felpudo que ponga «no».|Te pega mucho.||{n}, what do you want for your birthday?|A doormat that says "no".|That's so you.
 {n}, ¿adónde irías de viaje?|Al otro lado de la puerta.|¡Qué aventura!||{n}, where would you go on a trip?|To the other side of the gate.|What an adventure!
+@amonra
+¡Buenos días, {n}! ¿Has dormido bien?|Cuatro mil años. Me despierto regular.|¿Y cinco minutos más?||Good morning, {n}! Did you sleep well?|Four thousand years. Still groggy.|Five more minutes?
+{n}, ¿qué has desayunado?|Un dátil. El último.|¿De cuándo era?||{n}, what did you have for breakfast?|A date. The last one.|How old was it?
+{n}, ¿qué harás en el próximo combate?|Apagar el sol un momento.|¿Y luego lo enciendes?||{n}, what will you do in the next battle?|Turn off the sun for a moment.|Will you turn it back on?
+{n}, ¿te gusta la fuente?|Agua gratis en medio de la calle. Qué lujo.|¡Y con burbujas!||{n}, do you like the fountain?|Free water in the middle of the street. Such luxury.|With bubbles, too!
+{n}, ¿qué haces en tu tiempo libre?|Enrollarme.|¿Hablando o con las vendas?||{n}, what do you do in your free time?|I get wrapped up in things.|Hobbies or bandages?
+{n}, ¿sol o lluvia?|Sol. Pero con botón de apagar.|Tú haces trampa.||{n}, sun or rain?|Sun. With an off switch.|That's cheating.
+{n}, ¿tú bailas?|De perfil.|¡Eso hay que verlo!||{n}, do you dance?|Sideways.|This I have to see!
+{n}, ¿qué te da miedo?|Engancharme con un clavo.|Claro, te quedarías sin traje.||{n}, what scares you?|Catching myself on a nail.|Right, there goes the outfit.
+{n}, ¿qué quieres por tu cumpleaños?|Que nadie cuente las velas.|Tampoco cabrían en la tarta.||{n}, what do you want for your birthday?|For nobody to count the candles.|They wouldn't fit on the cake anyway.
+{n}, ¿adónde irías de viaje?|A un museo. A saludar a los míos.|¡Y a la tienda de recuerdos!||{n}, where would you go on a trip?|To a museum. To say hi to my folks.|And to the gift shop!

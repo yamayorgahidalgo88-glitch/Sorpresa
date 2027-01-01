@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101m';
-import { DIA } from './diamante.js?v=20270101m';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101m';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101m';
-import * as NRM from './normas.js?v=20270101m';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101m';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270101n';
+import { DIA } from './diamante.js?v=20270101n';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270101n';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270101n';
+import * as NRM from './normas.js?v=20270101n';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270101n';
 
 /* =========================================================
    DATOS
@@ -272,6 +272,11 @@ const CHARS = {
     abilName: 'No me mires a mí', desc: 'Súper (se carga con 8 básicos): salen 2 sombras entre los rivales. Durante 2 s, los rivales a 2 casillas o menos de una sombra solo pueden atacarla a ella. Cada sombra aguanta 150 de daño. A ★2 las sombras explotan al irse o al romperse: 50 de daño a los rivales de alrededor. A ★3 salen 3 sombras y la explosión aturde 1 s. A los jefes no los provoca. Pasiva «Manos largas»: la primera vez en cada ronda que un rival se le pega, sus cuatro manos lo agarran y lo dejan quieto 1,5 s.',
     lv: ['Desbloquea el súper No me mires a mí (2 sombras que provocan 2 s) y la pasiva Manos largas.', 'Las sombras explotan al irse o al romperse: 50 de daño alrededor.', 'Salen 3 sombras y la explosión aturde 1 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
+  amonra: { name: 'Amon-Ra', cost: 4, soon: true, role: 'Guardián de la pirámide', color: '#e8a93a', hp: 900, atk: 45, range: 2, as: 0.9, ms: 0.85, abil: 'super', charge: 5,
+    atkName: 'Latigazo de vendas', atkDesc: 'azota con sus vendas a un rival a 2 casillas o menos, en línea recta: 45 de daño. Cada golpe lo deja un 10 % más lento al moverse (hasta un 50 %). Recarga 0,9 s.',
+    abilName: 'Cámara sellada', desc: 'Súper (se carga con 5 básicos): levanta una pirámide alrededor del rival y lo deja encerrado 2 s. Dentro no se mueve ni ataca, pero sí recibe daño. Al acabar, la pirámide revienta y hace a los demás rivales de alrededor la mitad del daño que se ha llevado el encerrado. Más tiempo y más daño a ★2 y ★3. Pasiva «Eclipse»: al empezar la ronda, un sol se eclipsa sobre el campo y sale un símbolo al azar: el Ojo de Horus (escudo del 10 % de la vida a su equipo), la Pluma de Shu (su equipo recarga un 30 % más rápido durante 4 s), el Disco de Ra (deslumbra 3 s a todos los rivales)… o nada.',
+    lv: ['Desbloquea el súper Cámara sellada (2 s) y la pasiva Eclipse.', 'Encierra 2,25 s y la pirámide devuelve el 60 % del daño.', 'Encierra 2,5 s y la pirámide devuelve el 75 % del daño.'],
+    all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
   torvo: { name: 'Torvo', cost: 4, soon: true, role: 'Guardián de la muralla', color: '#2f9fb0', hp: 1200, atk: 45, range: 1, as: 1.0, ms: 0.9, abil: 'super', charge: 4,
     atkName: 'Cañonazo', atkDesc: 'dispara por turnos con sus dos cañones al rival de una casilla de al lado: 45 de daño. Recarga 1 s.',
     abilName: 'Nadie pasa', desc: 'Súper (se carga con 4 básicos): se mete en el caparazón 3 s. Recibe la mitad de daño y los rivales a 2 casillas o menos solo pueden atacarle a él. A ★2, mientras está dentro, sus cañones disparan a los rivales de alrededor. A ★3, al salir devuelve a los rivales de alrededor parte del daño que ha parado. A los jefes no los provoca. Pasiva «Detrás de mí»: el aliado que está justo detrás de él recibe un 20 % menos de daño.',
@@ -471,6 +476,7 @@ const TRIOS = [
   ['Juguetes rotos', '#c23a3a', ['joki', 'plumbo', 'gabriel']],
   ['La Corte Silvestre', '#ff8fb3', ['cali', 'dionea', 'datura']],   // completo (31-12), aún sin historia
   ['Los Elementales', '#6fae3a', ['terrer', 'pyro', 'puff']],   // completo (30-12)
+  ['La Vieja Escuela', '#e8a93a', ['amonra']],   // trío de seres de épocas pasadas: faltan 2
   ['Sin Orilla', '#2f8fd8', ['ankor', 'lumo', 'torvo']],   // trío submarino (nombre del usuario): completo (01-01), sin maestría de trío ni historia
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
@@ -1703,7 +1709,7 @@ const MASTERY = [
   { lv: 10, items: [['maestria', '', 'Maestría'], ['marco', 'nombre', 'Marco de neón']] },
 ];
 // Maestrías (nivel 10): título que se lleva en el perfil. Las que faltan se irán añadiendo.
-const MASTERY_NAMES = { torvo: 'Vuelva usted mañana', lumo: 'No vayas hacia la luz', datura: 'Detrás de ti', ankor: 'Tocar fondo', puff: 'Se lo ha llevado el viento', dionea: 'No le deis de comer', pyro: 'Cada vez más caliente', terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
+const MASTERY_NAMES = { amonra: '¿Quién ha apagado el sol?', torvo: 'Vuelva usted mañana', lumo: 'No vayas hacia la luz', datura: 'Detrás de ti', ankor: 'Tocar fondo', puff: 'Se lo ha llevado el viento', dionea: 'No le deis de comer', pyro: 'Cada vez más caliente', terrer: 'Echando raíces', cali: 'Nadie se queda en el suelo', plumbo: 'Un disparo, una kill', carl: 'Hoy es mi día de suerte', gabriel: 'Dame un abrazo', joki: 'Caja sorpresa', treason: 'Carta marcada', syle: 'Jaque mate', egis: 'Ángel de la guarda', serafo: 'Música celestial', nimbo: 'En las nubes', glacius: 'El frío lo pongo yo', cerbi: 'Buen chico', baltor: 'Larga vida al rey', caros: 'El último pasajero', eiv: 'Enemigo imposible de vencer', willson: 'Su café, señor', dollix: 'Juguete roto', maxer: 'Vuelta rápida', sise: 'Veneno y plumas', batisko: 'Presión máxima', feiron: 'Ocho brazos, cero piedad', nelu: 'Florecer', kogi: 'Ojo clínico', mauna: 'Aloha... y adiós', artur: 'Hasta la muerte', istian: 'En tu cara', tanko: 'Sargento pico congelado', osko: 'Entre vivo y muerto',  peipo: 'Let me cook', pomona: 'Fruto prohibido', rogue: 'Puño y corazón de piedra', paira: 'Deslizándose a la gloria', orion: 'Cazador nato', clomny: 'La última en reír', fix: 'Traca final', ogul: 'Premonición de victoria', denton: 'Mentalidad de tiburón', bolab: 'Rival pringado', jess: 'He venido a por ti', umbra: 'Soy tu sombra', barny: 'No te escucho', jaspe: 'Duro de roer', ayew: 'De otro mundo', sevora: 'Copia y pega', rix: 'Rexy, ataca', kairo: 'Zensei', bushi: 'Honor y acero', barwinn: 'Búscale tres pies al gato', cromwan: 'El rey del jardín', dirk: 'Te tengo a tiro', glop: 'Buen provecho' };
 /* ---------- BOTÓN «i»: los textos de explicación van escondidos; al tocar la i salen en un recuadro gris ahí mismo ---------- */
 const iTip = html => `<button class="itip" type="button" aria-label="Información">i</button><span class="itx" hidden>${html}</span>`;
 window.iTip = iTip;
@@ -4560,7 +4566,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270101m').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270101n').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4758,7 +4764,7 @@ const NEWS = { v: 'n23' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270101m'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270101n'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp?v=10" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
@@ -5232,10 +5238,11 @@ function beginCombat() {
 function umbraCount(tm) { for (const u of team(tm)) if (u.type === 'umbra' && !u.summon && !u.opp) u.uc = (u.uc || 0) + 1; }
 function showEnemies() { for (const u of units) if (u.hidPlan) { u.hidPlan = false; u.rig.root.visible = true; } }
 function aCero(u) {   // un personaje listo para empezar a luchar
-  if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, cegT: 0, torT: 0, torA: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r);
+  if (u.lvB) lvRevert(u); Object.assign(u, { gx: u.hc + .5, gy: u.hr + .5, lunge: 0, dying: 0, cursed: null, knifeIn: null, mShots: 0, axeN: 0, markT: 0, markK: 0, goldNext: 0, lvB: null, cwT: 0, gs: 1, chase: null, c: u.hc, r: u.hr, aim: null, alive: true, hp: G.story && G.story.keepHp && u.team === 'p' ? Math.min(u.hp, u.maxHp) : u.maxHp, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: .3, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, cegT: 0, torT: 0, torA: 0, venT: 0, venN: 0, solV: 0, pirFin: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, puppetT: 0, puppetBy: null, spring: null, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, move: null, faceT: null, cd: rand(.3, .8), occKey: null, lock: null, punchN: 0, charged: false, camp: 0, flip: 0, prevStep: null, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null, throned: false, bearers: false, kingN: 0, pbSup: 0 }); u.rig.tint && u.rig.tint(1, 1, 1); u.rig.bearersOff && u.rig.bearersOff(false); u.rig.setPot && u.rig.setPot(false); u.rig.carReset && u.rig.carReset(); setOcc(u, u.c, u.r);
 }
 function arranca(u) {   // lo que hace cada uno nada más empezar la ronda (o al ponerlo, en la defensa)
     const L = u.level;
+    if (u.type === 'amonra' && DEF() && G.state === 'fight') solSale([u], true);
     if (u.type === 'glop') glopRange(u);   // vuelve a tener el cuchillo
     if (u.type === 'bolab') {
       if (L >= 3) { u.shield = Math.round(u.maxHp * .1); burstAt(u.gx, u.gy, .4, '#ff8a2a', 12, { glow: true, spd: 1, up: 1.5 }); }
@@ -5257,6 +5264,7 @@ function beginCombat0() {
   seqN = 0; for (const u of units) u.seq = ++seqN;
   for (const u of units) aCero(u);
   for (const u of units) arranca(u);
+  solSale(['p', 'e'].map(tm => units.find(u => u.type === 'amonra' && u.team === tm && !u.summon)).filter(Boolean), !!DEF());
   if (G.rule === 'supercarga') for (const u of units) u.energy = 100;
   for (const u of units) if (u.type === 'umbra') u.ubonus = 0;
   if (DEF()) defIni();
@@ -5337,6 +5345,8 @@ function updateUnit(u, dt) {
   if (u.markT > 0) u.markT -= dt;   // marca del hacha de Artur
   if (u.cwT > 0) u.cwT -= dt;
   if (u.cegT > 0) u.cegT -= dt;
+  if (u.venT > 0 && (u.venT -= dt) <= 0) u.venN = 0;
+  if (u.solV > 0) u.solV -= dt;
   if (u.torT > 0 && (u.torT -= dt) <= 0) torvoSale(u);
   if (u.lvB && (u.lvB.t -= dt) <= 0) lvRevert(u);
   if (u.stun > 0) { u.stun -= dt; if (u.ist) u.ist.t = null; acabaPaso(u, dt); return; }   // aturdido: Intian elige objetivo de nuevo
@@ -5346,14 +5356,14 @@ function updateUnit(u, dt) {
   { const k = u.lent > 0 ? .75 : 1; if (u.lent > 0) u.lent -= dt; if (u.slow > 0) { u.slow -= dt; dt *= .5; } else dt *= k; }   // lent: mano de sombra de Datura (no se suma a otro freno)
   if (u.hold > 0) { u.hold -= dt; return; }
   if (u.bone || u.type === 'daSombra') return;
-  u.cd -= dt;
+  u.cd -= dt * (u.solV > 0 ? AM_PRISA : 1);
   if (u.type === 'datura' && !u.daUsa) daturaAgarra(u);
   if (u.def.heal) return nvTotem(u);
   if (u.type === 'rix') return rixUpdate(u, dt);
   if (u.type === 'istian' && !u.gray) return istianUpdate(u, dt);
   if (u.type === 'umbra') umbraSpeed(u);
   if (u.type === 'clomny') clomnyTick(u, dt);
-  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1) * (u.venT > 0 && !u.move.dur ? 1 - AM_LENTO * u.venN : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }
   if (u.defV) return defRival(u);
   // súpers que no necesitan tener al rival a tiro: salen en cuanto se llena la barra, haya o no un rival cerca
   if (u.energy >= 99.9 && superYa(u)) { const t = nearestEnemy(u) || enemiesOf(u)[0], F = u.type === 'gabriel' ? enemiesOf(u).filter(v => inRange(u, v) || cellOf(v).c === cellOf(u).c || cellOf(v).r === cellOf(u).r).sort((a, b) => manh(u, a) - manh(u, b) || a.seq - b.seq)[0] : null; u.energy = 0; u.cd = u.as; u.lock = null; doSuper(u, F || t); return; }
@@ -5750,7 +5760,7 @@ function drawStatus(time) {
 }
 function drawFrozen() {
   for (const u of units) {
-    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'zap' || u.stunKind === 'daze' || u.stunKind === 'air' || u.stunKind === 'vid' || u.stunKind === 'mano' || u.alam > time) continue;
+    if (!(u.stun > 0 && u.alive) || u.stunKind === 'para' || u.stunKind === 'zap' || u.stunKind === 'daze' || u.stunKind === 'air' || u.stunKind === 'vid' || u.stunKind === 'pir' || u.stunKind === 'mano' || u.alam > time) continue;
     const h = u.sy - u.top, w = u.dw * .95;
     fx.save(); fx.globalAlpha = .55; fx.fillStyle = '#a8dcff'; fx.strokeStyle = '#fff'; fx.lineWidth = 2;
     fx.beginPath(); fx.roundRect(u.sx - w / 2, u.top + h * .08, w, h * .98, 8); fx.fill(); fx.globalAlpha = .9; fx.stroke(); fx.restore();
@@ -6364,6 +6374,7 @@ function attack(u, t) {
   if (u.type === 'datura') return daturaMano(u, t);
   if (u.type === 'lumo') return lumoRayo(u, t);
   if (u.type === 'torvo') return torvoCanon(u, t);
+  if (u.type === 'amonra') return amonLatigo(u, t);
   if (u.type === 'terrer') return terrerPunch(u, t);
   if (u.type === 'pyro') return pyroBeam(u, t, .1);
   if (u.type === 'eiv') return eivBasic(u, t);
@@ -6497,6 +6508,7 @@ function doSuper(u, t, cp = null) {
   if (T === 'datura') return daturaSuper(u, L, A);
   if (T === 'lumo') return lumoDestello(u, L, A);
   if (T === 'torvo') return torvoSuper(u, L, A);
+  if (T === 'amonra') return amonSuper(u, t, L, A);
   if (T === 'terrer') return terrerVines(u, L);
   if (T === 'pyro') return pyroSuper(u, t, L, A);
   if (T === 'eiv') return eivSuper(u, t, L, A);
@@ -7128,7 +7140,7 @@ function glopShadow(dead) {
     }
     if (!cell) return;
     const d = createUnit(dead.type, team, cell.c, cell.r, lvl, cl ? { cardLv: cl, tex: null } : { tex: null });
-    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, cegT: 0, torT: 0, torA: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
+    Object.assign(d, { lvB: null, cwT: 0, gs: 1, energy: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, stunKind: null, zipN: null, tigerT: 0, dirkT: 0, balT: 0, ingT: 7, potT: 0, inkT: 0, pres: 0, presFx: null, wetT: 0, diveT: 0, diveV: 0, digFin: 0, lent: 0, cegT: 0, torT: 0, torA: 0, venT: 0, venN: 0, solV: 0, pirFin: 0, provBy: null, daUsa: false, puN: 0, pl: null, moltT: 0, molted: false, brT: 0, brBy: null, renT: 0, renacido: false, dashT: 0, boostT: 0, boostN: 0, saltT: 0, saltB: 0, potato: false, pepper: false, sneeze: false, pendHit: null, slow: 0, inv: 0, root: 0, air: 0, anyDir: false, slid: false, hold: 0, bone: false, dash: null, rage: 0, glow: false, fury: false, lungeAmp: 0, punchN: 0, charged: false, camp: 0, flip: 0, stepRest: 0, blockT: 0, rx: null, roared: 0, burn: null });   // lo que cada ronda se pone a cero
     d.summon = true; d.ghost = true; d.pink = (unitSkin(src) || {}).sombra === 'rosa'; d.dmgK = k; d.maxHp = d.hp = Math.max(1, Math.round(d.maxHp * k)); d.cd = rand(.3, .7); setOcc(d, cell.c, cell.r);
     dia(src, 'glop', 1, dead.type);
     if (L < 3) d.lbl.st.style.display = 'none';   // sin estrellas (★3: con las del rival)
@@ -7734,6 +7746,68 @@ function daturaFin(d) {   // la sombra se va o la rompen
   for (const v of enemiesOf(d)) { if (!daVale(v) || cheb(cellOf(d), cellOf(v)) > 1) continue; damage(v, Math.round(d.daA), u, 'big', true);
     if (d.daL >= 3 && v.alive && !v.throned) { v.stun = Math.max(v.stun || 0, 1); v.stunKind = 'daze'; v.move && acabaPaso(v, 9); } }
 }
+/* AMON-RA (La Vieja Escuela, coste 4): chacal egipcio. Básico: latigazo de vendas; cada golpe frena SOLO el movimiento (venN golpes, hasta 5; se quita a los AM_VEN s sin golpes). Súper «Cámara sellada»: pirámide que encierra
+   (aturdido, pirFin) y guarda el daño que recibe el encerrado (pirA) para repartirlo al reventar. Pasiva «Eclipse»: sim.sol para la lucha (combatStep no avanza sim.t) hasta que acaba la animación; el símbolo sale con RND (igual en todos los móviles). */
+const AM_LENTO = .1, AM_MAX = 5, AM_VEN = 2.5, AM_DURA = [2, 2.25, 2.5], AM_DEV = [.5, .6, .75], AM_GOLPE = 1.2, AM_PRISA = 1.3, AM_PRISA_T = 4, AM_ESC = .1, AM_CEG = [3, .5];
+const SOL_P = [['nada', .3], ['ojo', .3], ['pluma', .25], ['ra', .15]], SOL_MANDA = 1.45, SOL_FIN = 1.95, SOL_NADA = 1.55;
+function amonLatigo(u, t) {
+  schedule(.2, () => {
+    if (!u.alive || !daVale(t)) return; const g = .3;
+    fx3('fx_amonra_venda', { dur: g, tick(p, m, k) { const A = muzzleOf(u, t, .5), B = chestOf(t, .35), e = Math.min(1, p.t / .08) * (k > .6 ? (1 - k) / .4 : 1); m.position.copy(A); m.lookAt(B); m.rotateZ(p.t * 9); m.scale.set(1.5, 1.5, Math.max(.01, A.distanceTo(B) * e)); } });
+    schedule(.08, () => {
+      if (!daVale(t)) return; damage(t, basicDmg(u), u); if (u.alive) charge(u); sfx.hit(); burstAt(t.gx, t.gy, .4, '#f3dcc0', 6, { spd: 1.4, up: 1.1, life: .3 });
+      if (!t.alive || t.ingr || t.throned) return; const nueva = !(t.venT > 0); t.venN = Math.min(AM_MAX, (nueva ? 0 : t.venN) + 1); t.venT = AM_VEN; if (t.venN === AM_MAX && !(t.venM > sim.t && t.venM - sim.t < 9)) { t.venM = sim.t + 8; dia(u, 'amonra'); }
+      if (nueva) fx3('fx_amonra_vueltas', { dur: 99, tick(p, m, k, dt) { p.v = (p.v || 0) + ((t.venN || 0) - (p.v || 0)) * Math.min(1, dt * 12); m.position.copy(W3(t.gx, t.gy, .02 + (t.rig.lift || 0))); m.rotation.y = t.gx * 2; const a = .5 + .03 * p.v; m.scale.set(a, .22 + .12 * p.v, a); if (!t.alive || !(t.venT > 0)) { p.f = (p.f || 0) + dt; m.material.opacity = Math.max(0, 1 - p.f / .2); if (p.f >= .2) p.kill = true; } } });
+    });
+  });
+}
+function amonSuper(u, t, L, A) {
+  schedule(.46, () => {
+    if (!u.alive) return; const ok = v => v && v.alive && !v.ingr && !v.balloon && !v.throned && !(v.inv > 0 || v.diveT > 0 || v.moltT > 0 || v.renT > 0 || v.digFin > sim.t || v.pirFin > sim.t) && daVale(v);
+    const v = ok(t) ? t : enemiesOf(u).filter(ok).sort((a, b) => manh(cellOf(u), cellOf(a)) - manh(cellOf(u), cellOf(b)) || a.seq - b.seq)[0]; if (!v) return;
+    const dura = AM_DURA[L - 1] * (v.boss ? .5 : 1), id = v.pirId = (v.pirId || 0) + 1, gr = v.boss ? 1.7 : 1; sfx.boom(); shake = Math.max(shake, 4);
+    damage(v, Math.round(A * AM_GOLPE), u, 'big', true); if (!v.alive) return;
+    v.stun = Math.max(v.stun || 0, dura); v.stunKind = 'pir'; if (!v.boss) v.pirFin = sim.t + dura; else v.pirFin = sim.t + dura; v.pirA = 0; floatText(v, '¡Sellado!', 'sup'); burstAt(v.gx, v.gy, .1, '#e8c078', 12, { spd: 1.9, up: .9 });
+    fx3('fx_amonra_piramide', { solid: true, dur: dura + .1, tick(p, m) { const g = Math.min(1, p.t / .22), e = 1 + 2.2 * (g - 1) ** 3 + 1.2 * (g - 1) ** 2, fl = v.flash > 0 ? .03 * Math.sin(p.t * 90) : 0; m.position.copy(W3(v.gx + fl, v.gy, .01)); m.rotation.y = MIRROR ? Math.PI : 0; m.scale.set(gr, Math.max(.02, 1.15 * gr * e), gr); if (!v.alive || v.pirId !== id || !(v.pirFin > sim.t)) p.kill = true; } });
+    schedule(dura, () => {
+      if (v.pirId !== id) return; const n = Math.round((v.pirA || 0) * AM_DEV[L - 1]), q = cellOf(v); v.pirFin = 0; v.pirA = 0; if (G.state !== 'fight') return; amonRevienta(v.gx, v.gy);
+      if (n > 0) for (const w of units) if (w !== v && w.team === v.team && daVale(w) && !w.ingr && cheb(q, cellOf(w)) <= 1) damage(w, n, u, 'big', true);
+    });
+  });
+}
+function amonRevienta(gx, gy) {   // la pirámide salta en unos pocos bloques
+  sfx.boom(); burstAt(gx, gy, .3, '#e8c078', 14, { spd: 2.4, up: 1.6 });
+  for (let i = 0; i < 6; i++) { const a = i * 1.047 + Math.random() * .5, v = 1.1 + Math.random() * .6, h = 1.8 + Math.random(), s = .13 + Math.random() * .07; fx3('fx_amonra_bloque', { solid: true, dur: .5, tick(p, m, k) { m.position.copy(W3(gx + Math.cos(a) * v * p.t, gy + Math.sin(a) * v * p.t, Math.max(s / 2, .5 + h * p.t - 6.5 * p.t * p.t))); m.rotation.set(p.t * 7 + i, p.t * 5, 0); m.scale.setScalar(s * (k > .7 ? (1 - k) / .3 : 1)); } }); }
+}
+// ECLIPSE: un sol por cada Amon-Ra (el suyo sobre su mitad si hay dos). suelto = defensa, donde se coloca con la lucha ya empezada: no la para
+function solSale(V, suelto = false) {
+  if (!V.length) return; const S = { t: 0, V: V.map(u => { let x = RND(), r = 'nada'; for (const [n, q] of SOL_P) { if ((x -= q) < 0) { r = n; break; } } return { u, r }; }) };
+  for (const o of S.V) { solDibuja(o, (V.length > 1 ? (o.u.team === 'p' ? 2.6 : 6.2) : 4.3) + (MIRROR ? 1.6 : -1.6), V.length > 1 ? 1.2 : 1.7, suelto); o.u.rig.play('sol'); o.u.hold = suelto ? 1.6 : 0; if (suelto) schedule(SOL_MANDA, () => solManda(o)); }
+  if (!suelto) sim.sol = S;
+}
+function solTick(dt) {
+  const S = sim.sol; S.t += dt; for (const p of sim.proj) if (p.sol && !p.done) p.upd(p, dt);
+  if (!S.ya && S.t >= SOL_MANDA) { S.ya = true; for (const o of S.V) solManda(o); }
+  if (S.t >= (S.V.every(o => o.r === 'nada') ? SOL_NADA : SOL_FIN)) sim.sol = null;
+}
+function solManda(o) {
+  const tm = o.u.team; if (o.r === 'nada' || !o.u.alive) return; sfx.merge();
+  for (const v of units) {
+    if (!v.alive || v.summon || v.ingr) continue; const mio = v.team === tm;
+    if (o.r === 'ojo' && mio) { const n = Math.round(v.maxHp * AM_ESC); v.shield = (v.shield || 0) + n; floatText(v, '+' + n, 'heal'); }
+    else if (o.r === 'pluma' && mio) { v.solV = AM_PRISA_T; floatText(v, '¡Más rápido!', 'sup'); }
+    else if (o.r === 'ra' && !mio) { if (v.throned) continue; v.cegT = AM_CEG[0]; v.cegP = AM_CEG[1]; v.cegBy = null; floatText(v, '¡Deslumbrado!', 'sup'); }
+  }
+}
+function solDibuja(o, gy, K, suelto) {   // sol, luna y símbolo mirando a la cámara, por delante de todo; lo demás se oscurece un poco
+  const fin = SOL_FIN + .35, P0 = W3(2.5, gy, 2.1), q = (n, ord, f) => { const p = fx3(n, { dur: o.r === 'nada' ? SOL_NADA + .35 : fin, tick(p, m, k) { m.renderOrder = ord; m.material.depthTest = false; m.position.copy(P0); m.quaternion.copy(_camQ()); f(m, p.t, clamp((1 - k) * fin / .3, 0, 1)); } }); p.sol = true; };
+  const sale = x => { const k = clamp(x, 0, 1); return k >= 1 ? 1 : 1 - Math.pow(1 - k, 3) + Math.sin(k * Math.PI) * .18; };
+  q('fx_amonra_sol', 901, (m, t, f) => { const k = clamp((t - .9) / .2, 0, 1); m.rotateZ(t * .5); m.scale.setScalar(Math.max(.001, K * sale(t / .25) * (1 - .25 * k))); m.material.opacity = f; });
+  q('fx_amonra_luna', 902, (m, t, f) => { const k = clamp((t - .3) / .65, 0, 1), e = k * k * (3 - 2 * k); m.position.add(new THREE.Vector3(.95 * K * (1 - e), .35 * K * (1 - e), 0).applyQuaternion(_camQ())); m.scale.setScalar(K * .98); m.material.opacity = Math.min(f, t < .3 ? 0 : (t - .3) / .12); });
+  if (o.r !== 'nada') q('fx_amonra_' + o.r, 903, (m, t, f) => { const k = clamp((t - 1.05) / .25, 0, 1); m.scale.setScalar(Math.max(.001, K * .6 * sale(k))); m.material.opacity = k > 0 ? f : 0; });
+  if (!suelto && !sim.sol && !sim.solN) { sim.solN = 1; const g = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: 0x140a28, transparent: true, opacity: 0, depthTest: false, depthWrite: false })); g.renderOrder = 900; g.userData.dispose = () => { g.geometry.dispose(); g.material.dispose(); }; B3.scene.add(g);
+    const p = { free: true, quiet: true, sol: true, mesh: g, t: 0, upd(p, dt) { p.t += dt; if (!p.mesh) return; g.position.copy(P0); g.quaternion.copy(_camQ()); const ap = p.f != null || !sim.sol && p.t > .1; if (ap) p.f = (p.f || 0) + dt; g.material.opacity = .42 * clamp((p.t - .35) / .6, 0, 1) * (ap ? Math.max(0, 1 - p.f / .3) : 1); if (ap && p.f >= .3) { p.done = true; dropMesh(p); } } }; sim.proj.push(p); }
+}
 /* TORVO (Sin Orilla, coste 4): tortuga que defiende la muralla de la ciudad submarina; tanque. Básico «Cañonazo» con un cañón y luego con el otro. Súper «Nadie pasa»: 3 s dentro del caparazón (torT): para la mitad del daño
    (torA = lo que ha parado) y provoca a los rivales a 2 casillas (provBy, como las sombras de Datura; a los jefes no). ★2: sus cañones disparan mientras tanto; ★3: al salir devuelve parte de lo parado. Pasiva «Detrás de mí». */
 const TO_R = 2, TO_DURA = 3, TO_PARA = .5, TO_DETRAS = .8, TO_TIRO = [0, .6, .6], TO_CADA = .75, TO_DEV = .5;
@@ -7905,7 +7979,7 @@ function dollixSuper(u, t, L) {
 }
 // el rival controlado lucha para el equipo de Dollix: va a por el más cercano de los suyos y, en cuanto lo tiene a tiro, le pega (golpe directo con su daño básico)
 function puppetAct(u, dt) {
-  u.cd -= dt;
+  u.cd -= dt * (u.solV > 0 ? AM_PRISA : 1);
   if (u.move) { u.move.t += dt / (u.move.dur || u.ms); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.stepRest = u.move.dur ? 0 : STEP_REST; u.move = null; } return; }   // acaba el paso que estaba dando
   if (u.stepRest > 0) u.stepRest -= dt;
   const mates = units.filter(v => v !== u && v.alive && v.team === u.team && !(v.diveT > 0 || v.moltT > 0)); if (!mates.length) return;
@@ -9558,7 +9632,7 @@ function istianSuper(u, A, L) {
 }
 function rixUpdate(u, dt) {
   const R = u.rx || (u.rx = { st: 'ready', t: 0, bone: null });
-  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (R.st === 'charge') rixArrive(u); } return; }
+  if (u.move) { u.move.t += dt / (u.move.dur || u.ms) * (u.inkT > 0 && !u.move.dur ? .7 : 1) * (u.wetT > 0 && !u.move.dur ? .6 : 1) * (u.venT > 0 && !u.move.dur ? 1 - AM_LENTO * u.venN : 1); if (u.move.t >= 1) { u.c = u.move.c; u.r = u.move.r; u.move = null; if (R.st === 'charge') rixArrive(u); } return; }
   if (R.st === 'charge') { if (R.bone) { R.bone.pr.gone = true; R.bone = null; if (u.rig.propShow) u.rig.propShow(true); } R.st = 'ready'; }   // le pararon la carrera
   if (R.st === 'wait') { R.t -= dt; if (R.t <= 0) rixCharge(u); return; }
   if (R.st !== 'ready') return;
@@ -9648,6 +9722,7 @@ function damage(t, amt, source, kind = '', sky = false) {   // sky: cae del ciel
   if (source && source.team !== t.team && torvoCubre(t)) a = Math.round(a * TO_DETRAS);
   if (t.potT > 0) a = Math.round(a * .5);   // Feirón dentro de la olla: 50 % menos de daño
   if (t.shield > 0) { const s = Math.min(t.shield, a); t.shield -= s; a -= s; }
+  if (t.pirFin > sim.t && source && source.team !== t.team) t.pirA += a;   // encerrado en la pirámide de Amon-Ra
   t.hp -= a; if (t.hp <= 0 && t.brT > 0 && G.state === 'fight') caliRenace(t);
   if (t.def.abil === 'super' && !t.def.charge) t.energy = Math.min(100, t.energy + 5);
   if (t.boss) t.low = Math.min(t.low ?? t.maxHp, t.hp);   // lo más bajo que ha llegado el jefe (aunque luego se cure)
@@ -9683,6 +9758,7 @@ function die(t) {
 }
 const FRENZY_AT = 20, FRENZY_SPEED = 2;   // a los 20 s de ronda: momento frenesí, todo va x2
 function combatStep(dt) {
+  if (sim.sol) return solTick(dt);   // eclipse de Amon-Ra: la lucha no empieza hasta que acaba
   sim.t += dt;
   if (!sim.frenzy && !DEF() && sim.t >= FRENZY_AT) { sim.frenzy = true; G.speed = FRENZY_SPEED; banner('¡FRENESÍ! x' + FRENZY_SPEED, 'frenzy'); sfx.super(); if (!PUZ()) $('#roundLbl').textContent = 'Ronda ' + Math.max(1, G.round) + ' · x' + FRENZY_SPEED; $('#battleHud').classList.add('frenzy'); }
   const due = sim.events.filter(e => e.at <= sim.t); sim.events = sim.events.filter(e => e.at > sim.t); due.forEach(e => e.fn());
@@ -9762,7 +9838,7 @@ function resetBoard() {
   if (G.ownRng) { simRng = null; G.ownRng = false; }
   for (const u of units.filter(u => u.summon)) removeUnit(u);
   if (NET.on) pvpAfterRound();
-  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, lent: 0, cegT: 0, torT: 0, torA: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, brT: 0, renT: 0, renacido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; u.pbSup = 0; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
+  for (const u of units) { Object.assign(u, { alive: true, c: u.hc, r: u.hr, gx: u.hc + .5, gy: u.hr + .5, move: null, dying: 0, shield: 0, domeT: 0, domeAmt: 0, stun: 0, slow: 0, lent: 0, cegT: 0, torT: 0, torA: 0, venT: 0, venN: 0, solV: 0, pirFin: 0, inv: 0, root: 0, rage: 0, glow: false, fury: false, energy: 0, lunge: 0, enroc: 0, cosido: false, brT: 0, renT: 0, renacido: false, sylN: 0, trN: 0, cheer: 0, faceT: null, face: 0, pop: .0001 }); u.hidPlan = u.team === 'e'; u.rig.root.visible = !u.hidPlan; u.rig.tint && u.rig.tint(1, 1, 1); u.rig.eyes && u.rig.eyes(false); if (u.potT) u.potT = 0; u.rig.setPot && u.rig.setPot(false); if (u.type === 'plumbo') { u.paz = 0; u.pazC = null; u.pbSup = 0; } stats(u); if (keep && keep.has(u)) u.hp = Math.min(u.maxHp, Math.max(1, keep.get(u))); }   // el rival no se ve mientras colocas (se ve al empezar la lucha)
 }
 function startRound() {
   G.round++;
@@ -10171,7 +10247,7 @@ function drawBoard2() {   // lo que va encima del tablero
 }
 // ENCAJE: los que son más anchos o largos que su casilla se ven algo más pequeños (solo en el campo), y todos pisan un poco por delante del centro y, en las
 // columnas de los lados, un poco hacia dentro: así nadie parece estar fuera del estadio. Frente = cuánto sobresale por delante a nivel 1 (tools/prueba_casillas.js). Solo visual.
-const ENCAJE = { plumbo: .8, gloop: .82, baltor: .86, eiv: .8, rix: .76, mauna: .9, joki: .9, caros: .92, batisko: .86, feiron: .88, ogul: .92, orion: .92, yuki: .94, carl: .94, umbra: .94, cerbi: .94 };
+const ENCAJE = { plumbo: .8, gloop: .82, baltor: .86, eiv: .8, rix: .76, mauna: .9, joki: .9, caros: .92, batisko: .86, feiron: .88, ogul: .92, orion: .92, yuki: .94, carl: .94, umbra: .94, cerbi: .94, amonra: .95 };
 const FRENTE = { rix: .69, eiv: .57, jess: .44, cerbi: .37, tanko: .36, bolab: .35, baltor: .35, denton: .33, feiron: .32, jaspe: .3 };
 const DELANTE = { plumbo: .14 };   // los tumbados: se asoman hacia donde MIRAN (no hacia la cámara), para que no les sobre la peana por detrás
 const encaje = u => u.boss ? 1 : ENCAJE[u.type] || 1, adelanto = u => u.boss || DELANTE[u.type] ? 0 : clamp(.48 - (FRENTE[u.type] || .28) * 1.17 * encaje(u), 0, .17);
@@ -10220,7 +10296,7 @@ function updateUnitVisual(u, dt) {
   if (u.gs != null) { const g = u.lvB && fighting ? (u.cwT > 0 ? 1.35 : 1.1) : 1; u.gs += (g - u.gs) * Math.min(1, dt * 6); sc *= u.gs; }   // Crowan (y aliados) crecen con los niveles extra
   if (u.pop > 0) { u.pop += dt * 3; const p = Math.min(1, u.pop); sc *= 1 + Math.sin(p * Math.PI) * .3 - (p < .25 ? (1 - p * 4) * .5 : 0); if (u.pop >= 1) u.pop = 0; }
   let spin = 0;
-  { const d = u.digFin > sim.t && u.digFin - sim.t < 3 ? 1 : 0; if (d || u.digV > 0) { u.digV = clamp((u.digV || 0) + (d ? dt * 5 : -dt * 7), 0, 1); sc *= 1 - .5 * u.digV; } }   // dentro de la planta de Dionea
+  { const d = (u.digFin > sim.t && u.digFin - sim.t < 3) || (u.pirFin > sim.t && u.pirFin - sim.t < 4) ? 1 : 0; if (d || u.digV > 0) { u.digV = clamp((u.digV || 0) + (d ? dt * 5 : -dt * 7), 0, 1); if (d) u.digK = u.pirFin > sim.t ? .68 : .5; sc *= 1 - (u.digK || .5) * u.digV; } }   // dentro de la planta de Dionea
   if (u.dying > 0) { u.dying += dt * 2.6; sc *= Math.max(0.001, 1 - u.dying); spin = u.dying * 6; if (u.dying >= 1) u.rig.root.visible = false; }
   const root = u.rig.root;
   { const ad = adelanto(u) * (MIRROR ? -1 : 1), lado = u.boss ? 0 : (2.5 - u.gx) * .025; root.position.set(u.gx + u.lx + lado - 2.5, lift, 4 - (u.gy + u.ly) + ad); const dl = !u.boss && DELANTE[u.type]; if (dl) { const g = u.face * Math.PI / 180; root.position.x += Math.sin(g) * dl; root.position.z += Math.cos(g) * dl; } }

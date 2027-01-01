@@ -3,6 +3,7 @@
 import sys, os
 from PIL import Image
 CARA = {
+ 'amonra': (5.0, 6.1, 4.7),
  'ankor': (5, 5.85, 3.7), 'artur': (4.95, 6, 3.3), 'artur_heroe': (5.45, 6.1, 3.2), 'ayew': (4.75, 6.4, 3.2), 'ayew_remate': (5.2, 6.6, 3.9), 'baltor': (5.1, 6.15, 2.6), 'baltor_nieve': (4.95, 5.7, 3.6),
  'barny': (4.5, 7.3, 4), 'barny_grifo': (5, 7.2, 3.5), 'barwinn': (5, 7.2, 3.7), 'barwinn_herculeo': (5, 7.05, 3.6), 'batisko': (5, 7.25, 3.1), 'batisko_nieve': (5.05, 7, 3.4), 'bolab': (4.95, 8.6, 5.2),
  'bolab_chocolate': (5, 9, 5.5), 'bushi': (5.85, 7.7, 4.5), 'bushi_heroe': (5.7, 7.3, 3.8), 'cali': (5.2, 6.9, 4), 'carl': (4.9, 5.6, 3.9), 'carl_galactico': (5.1, 5.6, 3.9), 'caros': (5.75, 7.1, 3.7),

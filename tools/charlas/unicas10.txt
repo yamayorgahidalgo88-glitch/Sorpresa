@@ -1,0 +1,64 @@
+@amonra
+ankor|Ankor, tu ciudad se hundió en el mar. La mía, en la arena.|¿Y cuál pesa más?|La arena. Y se mete en las sandalias.||Ankor, your city sank into the sea. Mine sank into the sand.|Which one's heavier?|Sand. And it gets in your sandals.
+lumo|Lumo, en mi tumba se ve fatal.|¿Te acerco la bombilla?|Cuatro mil años a oscuras, y era tan fácil.||Lumo, I can't see a thing in my tomb.|Shall I bring my bulb over?|Four thousand years in the dark, and it was that easy.
+torvo|Torvo, ¿cuánto llevas guardando tu puerta?|Ciento doce años.|Ah, eres el nuevo.||Torvo, how long have you been guarding your gate?|A hundred and twelve years.|Ah, you're the new one.
+datura|Datura, mi eclipse te sienta bien.|¿Puedes dejarlo puesto?|Solo hasta que se queje Ra.||Datura, my eclipse suits you.|Can you leave it on?|Only until Ra complains.
+cali|Cali, en el desierto no crece nada.|¿Has probado a regar?|En cuatro mil años, no se le ocurrió a nadie.||Cali, nothing grows in the desert.|Have you tried watering it?|Four thousand years, and nobody thought of that.
+dionea|Dionea, mi planta favorita es el papiro.|La mía muerde.|El papiro corta los dedos. Empate.||Dionea, my favourite plant is papyrus.|Mine bites.|Papyrus gives you paper cuts. It's a draw.
+puff|Puff, tu hermano el simún me tapó la pirámide.|¿Y te enfadaste?|Ahorré en puertas.||Puff, your brother the sandstorm buried my pyramid.|Were you angry?|I saved money on doors.
+pyro|Pyro, las vendas y el fuego no se llevan.|¿Me aparto?|Dos pasos. Tres, si te ríes.||Pyro, bandages and fire don't mix.|Should I step back?|Two paces. Three if you laugh.
+terrer|Terrer, tú serías un buen bloque.|¿De qué piso?|Del primero. Es donde se aguanta todo.||Terrer, you'd make a good block.|On which floor?|The first. That's the one holding everything up.
+umbra|Umbra, en mi pirámide hay sitio para ti.|¿Es oscura?|Hay que palpar las paredes para salir.||Umbra, there's room for you in my pyramid.|Is it dark?|You have to feel your way out.
+sevora|Sevora, ¿también sabes copiar jeroglíficos?|Solo de un mordisco.|Por eso faltaba media pared.||Sevora, can you copy hieroglyphs too?|Only by biting them.|So that's where half the wall went.
+nelu|Nelu, en el Nilo también hay lotos.|¿Y dragones?|Cocodrilos. Conversan peor.||Nelu, the Nile has lotuses too.|And dragons?|Crocodiles. Worse at conversation.
+pomona|Pomona, me enterraron con fruta para el viaje.|¿Y qué tal estaba?|Hoy la llamáis pasa.||Pomona, they buried me with fruit for the journey.|How was it?|These days you call it a raisin.
+tanko|Mory, yo ya estaba viejo cuando llegaron los cañones.|¿Y qué había antes?|Mucho tirar de una cuerda.||Mory, I was already old when cannons came along.|What was there before?|A lot of pulling on ropes.
+denton|Lodon, ¿cavaste tú bajo mi pirámide?|Buscaba gusanos.|Encontraste a mi tío. Devuélvelo.||Lodon, did you dig under my pyramid?|I was after worms.|You found my uncle. Put him back.
+rix|Rix, por fin alguien mayor que yo.|¡Uga! ¿Abuelo?|Me acabas de alegrar el milenio.||Rix, finally, someone older than me.|Ooga! Grandpa?|You've just made my millennium.
+osko|Wyrex, tus huesos salen solos del suelo.|¿Y los tuyos?|Los míos piden permiso y van vendados.||Wyrex, your bones just climb out of the ground.|And yours?|Mine ask first, and they're wrapped.
+jess|Capitana, en mi tumba hay un tesoro.|¿Y el mapa?|Lo llevo puesto. Pero no pienso desenrollarme.||Captain, there's treasure in my tomb.|Where's the map?|I'm wearing it. And I'm not unwrapping.
+artur|Artur, los dos hemos muerto una vez.|¿Tú también perdiste la cabeza?|No, me la vendaron para no perderla.||Artur, we've both died once.|Did you lose your head too?|No, they wrapped mine so I'd keep it.
+kairo|Kairo, llevas una hora sin moverte.|Medito.|Yo lo llamaba estar muerto. Es lo mismo, con menos prisa.||Kairo, you haven't moved in an hour.|I'm meditating.|I used to call that being dead. Same thing, less rush.
+bushi|Bushi, corta una venda. Solo una.|¿Por cuál empiezo?|Por ninguna. Era una prueba.||Bushi, cut one bandage. Just one.|Which one first?|None. It was a test.
+paira|Paira, mi escalera tiene doscientos escalones.|Los subo en tres saltos.|Haberlo dicho antes de construirla.||Paira, my staircase has two hundred steps.|I'll do it in three jumps.|You could have said so before we built it.
+ayew|Ayew, nosotros jugábamos con una bola de trapo.|¿De qué trapo?|No preguntes por qué me falta una manga.||Ayew, we used to play with a ball made of rags.|Whose rags?|Don't ask why I'm missing a sleeve.
+istian|Intian, ¿ese deporte tiene dioses?|Tiene árbitros.|Entonces es peor.||Intian, does that sport have gods?|It has umpires.|That's worse, then.
+rogue|Rogue, yo también hago humo.|¿Ah, sí? ¿Con qué?|Con incienso. Huele mejor y escondes menos.||Rogue, I make smoke too.|Oh yeah? With what?|Incense. Smells better, hides less.
+cromwan|Majestad, ¿su corona es de piedra?|¡Como yo! ¿Y la tuya?|De oro. Pero pesa menos discutirla.||Majesty, is your crown made of stone?|Like the rest of me! And yours?|Gold. Much lighter to argue about.
+gloop|Aly, dicen que las pirámides las hicisteis vosotros.|¿Nosotros? ¡Qué va!|Gracias. Díselo a todo el mundo.||Aly, people say your lot built the pyramids.|Us? No way!|Thank you. Please tell everyone.
+sise|Sise, en mi tocado iba una cobra.|¿Y dónde essstá?|Te vio y pidió el traslado.||Sise, there used to be a cobra on my headdress.|Where isss it now?|It saw you and asked for a transfer.
+eiv|Comandante, su nave aparcó en mi pirámide.|Tenía forma de aparcamiento.|Mire la punta y repítamelo.||Commander, you parked your ship on my pyramid.|It looked like a parking spot.|Look at the pointy bit and say that again.
+bolab|Bolab, no te pegues a mis vendas.|Bolab querer abrazo.|Ya no es un abrazo. Ahora somos dos en uno.||Bolab, don't get stuck to my bandages.|Bolab want hug.|This isn't a hug any more. We're a set now.
+ogul|Ogul, mi símbolo también es un ojo.|¿Dos ojos amigos?|Entre los dos, casi vemos bien.||Ogul, my symbol is an eye too.|Two eye friends?|Between us, we can almost see straight.
+mauna|Mauna, ¿tú eres una montaña?|Con fuego dentro. ¿Y tu pirámide?|Con primos dentro.||Mauna, are you a mountain?|With fire inside. And your pyramid?|With cousins inside.
+clomny|Clomny, haz reír a un faraón y te dará oro.|¿Y si no se ríe?|Por eso os maquilláis tan blancos.||Clomny, make a pharaoh laugh and he'll give you gold.|And if he doesn't laugh?|That's why you wear such pale make-up.
+barwinn|Barwinn, en mi tierra los gatos eran dioses.|¿Has oído eso, Micho?|No se lo digas. Ya no habrá quien le mande.||Barwinn, in my land cats were gods.|Hear that, Micho?|Don't tell him. You'll never give him orders again.
+dirk|Dirk, tres cuchillos y ni una venda rota.|Apunto a los huecos.|Yo no tengo huecos. Ahora sí.||Dirk, three knives and not one torn bandage.|I aim for the gaps.|I don't have gaps. Well, now I do.
+jaspe|Jaspe, ese gruñido sale de muy hondo.|¿Te molesta?|Me recuerda a mi puerta. También hay que engrasarla.||Jaspe, that growl comes from deep down.|Does it bother you?|It reminds me of my door. That needs oil too.
+barny|Barny, hay murciélagos en mi techo.|¡Son primos míos!|Pues que limpien. Es un techo pintado.||Barny, there are bats on my ceiling.|They're my cousins!|Then they can clean up. It's a painted ceiling.
+batisko|Doctor, ni se le ocurra desenvolverme.|Solo una puntita, por la ciencia.|La última ciencia sigue dentro.||Doctor, don't even think about unwrapping me.|Just a corner, for science.|The last scientist is still in there.
+orion|Orión, apunté mi pirámide a tus estrellas.|¿Y acertaste?|Por un dedo. No se lo digas a nadie.||Orion, I lined my pyramid up with your stars.|Did you get it right?|Off by a finger. Don't tell anyone.
+glop|Blob, no te comas el tesoro.|Blob solo mirar.|Suena a monedas cuando respiras.||Blob, don't eat the treasure.|Blob just looking.|You jingle when you breathe.
+peipo|Chef, los panes de mi tumba siguen enteros.|¿Cuatro mil años? ¿Cómo estarán?|Hoy los usamos de ladrillo.||Chef, the loaves in my tomb are still whole.|After four thousand years? What are they like?|We use them as bricks now.
+feiron|Feirón, ¿qué es un pulpo a la gallega?|Yo, con pimentón.|Nosotros éramos más de cebolla.||Feirón, what is Galician-style octopus?|Me, with paprika.|We were more into onions.
+willson|Willson, ponme lo de siempre.|¿Y qué es lo de siempre, señor?|Cerveza. La de cuando se inventó.||Willson, I'll have my usual.|And what would that be, sir?|Beer. From when it was invented.
+fix|Fix, mide esto: dos codos y un palmo.|¿En qué?|En brazo de faraón. El de siempre.||Fix, measure this: two cubits and a palm.|In what?|Pharaoh's arm. The usual one.
+duno|Duno, ¿qué es un enchufe?|¡Lo que te falta en la pirámide!|Tengo un sol. Y no viene factura.||Duno, what's a socket?|What your pyramid is missing!|I have a sun. And no bill.
+kogi|Kogi, ¿cuánto tardarías en hacer una pirámide?|Con robots, una semana.|No se lo cuentes a los míos.||Kogi, how long would a pyramid take you?|With robots, a week.|Don't tell my people.
+maxer|Maxer, mi carro tenía dos caballos.|¡El mío tiene novecientos!|¿Y quién les da de comer?||Maxer, my chariot had two horses.|Mine has nine hundred!|And who feeds them all?
+dollix|Dollix, tú tienes hilos y yo vendas.|¿Jun-tos? ¿Te-jemos?|Una bufanda. Nadie lo espera de nosotros.||Dollix, you have strings and I have bandages.|To-ge-ther? We knit?|A scarf. Nobody would see it coming.
+caros|Caros, yo pesaba los corazones.|Yo cobraba el viaje.|Teníamos el negocio muy bien repartido.||Caros, I used to weigh the hearts.|I used to charge the fare.|We had that business nicely split.
+baltor|Rey Báltor, su inframundo es ruidoso.|¿Y el suyo?|Silencio total. Y mejores paredes.||King Báltor, your underworld is noisy.|And yours?|Total silence. And nicer walls.
+cerbi|Cerbi, los dos tenemos orejas de punta.|¡Guau! ¿Guau? ¡Grrr!|Tres opiniones, y tiene razón la del medio.||Cerbi, we both have pointy ears.|Woof! Woof? Grrr!|Three opinions, and the middle one's right.
+yuki|Yuki, ¿eso blanco es arena?|Nieve.|Mi arena no me congela los dedos.||Yuki, is that white stuff sand?|Snow.|My sand never froze my fingers.
+cryo|Cryo, ¿tú también montabas guardia?|Sí.|¿Mucho tiempo?|Hasta ahora.||Cryo, did you stand guard too?|Yes.|For long?|Until now.
+glacius|Rey Glacius, el frío también conserva.|Mejor que las vendas.|Pero usted gotea en verano.||King Glacius, cold preserves things too.|Better than bandages.|Yes, but you drip in summer.
+egis|Egis, ese escudo brilla mucho.|Es luz del cielo.|Yo la apago un ratito cada ronda. Sin rencor.||Egis, that shield is very shiny.|It's light from the heavens.|I switch it off for a bit every round. No hard feelings.
+serafo|Serafo, en mi entierro hubo música.|¿Quieres que la repita?|No, gracias. Era larga y yo no podía irme.||Serafo, there was music at my funeral.|Shall I play it again?|No, thanks. It was long, and I couldn't leave.
+nimbo|Nimbo, en mi tierra llueve una vez al año.|¡Fuuu! ¿Plic?|Esa era. Hasta el año que viene.||Nimbo, back home it rains once a year.|Whoosh! Plip?|That was it. See you next year.
+syle|Syle, nuestro juego se llamaba senet.|¿Y cómo se gana?|Llegando al más allá. Sin prisa.||Syle, our game was called senet.|How do you win?|You reach the afterlife. No rush.
+treason|Treason, ¿en qué vaso está la moneda?|En ninguno.|En los míos guardábamos el hígado. Este juego es mejor.||Treason, which cup is the coin under?|None of them.|We kept livers in ours. This game is better.
+carl|Carl, los dados de mi época eran huesos.|¿Y daban suerte?|Al dueño del hueso, no.||Carl, in my day dice were made of bone.|Were they lucky?|Not for whoever owned the bone.
+joki|Joki, yo también salgo de una caja.|¿Y asustas?|Una vez cada mil años. Pero se acuerdan.||Joki, I come out of a box too.|Do you scare people?|Once every thousand years. But they remember it.
+plumbo|Plumbo, ¿qué ves desde la colina?|Al rival, a tres casillas.|Yo, desde la pirámide, veía el mar. O eso vendíamos.||Plumbo, what can you see from the hill?|The enemy, three tiles away.|From my pyramid you could see the sea. That's what we told buyers.
+gabriel|Gabriel, se me ha soltado una venda.|Ven, te la coso.|Con cuidado. Si tiras, me quedo en nada.||Gabriel, one of my bandages came loose.|Come here, I'll sew it.|Gently. Pull it and there's nothing left of me.
