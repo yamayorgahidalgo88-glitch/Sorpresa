@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas 3D del cerebro</title>
+<meta name="claude:search" content="Atlas interactivo del cerebro humano en 3D y en español para estudiar neuroanatomía. Se gira, se corta con una resonancia real, se vuelve transparente y se toca cada una de sus más de 270 estructuras para leer función, conexiones y lesiones. Incluye circuitos animados, lecciones, casos clínicos y test. Visor sobre fondo verde quirófano con panel claro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+:root{color-scheme:light;--tela:#0e5654;--tela2:#0a4341;--papel:#fffaf6;--tinta:#1c2b2a;--suave:#536664;--linea:#dfe3dd;--coral:#e4523f;--crema:#f3ece4}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--tela);color:var(--tinta);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) min(430px,42vw);overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid #ffb4a6;outline-offset:2px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+#visor{position:relative;overflow:hidden;touch-action:none}#visor canvas{display:block;position:absolute;inset:0}
+#visor h1{position:absolute;left:20px;top:16px;color:#fff;font-size:clamp(22px,2.6vw,34px);pointer-events:none}
+#carga{position:absolute;inset:auto 20px 50% 20px;color:#fff;text-align:center}#carga i{display:block;height:6px;max-width:300px;margin:10px auto;background:var(--tela2);border-radius:3px;overflow:hidden}#carga b{display:block;height:100%;width:0;background:#ff8f7d}
+#etiq span{position:absolute;left:0;top:0;padding:2px 9px;border-radius:5px;background:var(--papel);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}#etiq .sobre{background:var(--tela2);color:#fff}
+.barra{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}.barra>*{pointer-events:auto}
+.fila{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:3px}.fila::-webkit-scrollbar{display:none}
+.fila button{flex:none;padding:0 13px;border-radius:8px;background:var(--tela2);color:#e9f4f2;font-size:14px;font-weight:500}.fila button[aria-pressed=true]{background:#fff;color:var(--tinta)}
+#ajustes{background:var(--papel);border-radius:12px;padding:12px 16px;width:min(360px,100%);max-height:55vh;overflow:auto}#ajustes[hidden]{display:none}
+#ajustes label{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--coral);height:30px}select{width:100%;min-height:44px;border:1px solid #b9c4bf;border-radius:8px;background:#fff;padding:0 8px;font-size:16px}
+#panel{background:var(--papel);display:flex;flex-direction:column;overflow:hidden}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--crema)}nav button{font-weight:600;font-size:15px;min-height:52px;color:var(--suave)}nav button[aria-selected=true]{background:var(--papel);color:var(--tinta);box-shadow:inset 0 3px var(--coral)}
+#cuerpo{overflow-y:auto;padding:18px 20px 40px;flex:1;overscroll-behavior:contain}
+#cuerpo h2{font-size:30px}#cuerpo h3{font-size:20px;margin:22px 0 6px}#cuerpo p{margin:8px 0;text-wrap:pretty}
+.sub{color:var(--suave);font-size:15px;margin:4px 0 0!important}
+#busca{width:100%;min-height:48px;border:1px solid #b9c4bf;border-radius:10px;padding:0 14px;background:#fff;font-size:16px}
+details{border-bottom:1px solid var(--linea)}summary{display:flex;align-items:center;gap:10px;min-height:50px;cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary small{margin-left:auto;color:var(--suave);font-weight:500;font-variant-numeric:tabular-nums}
+.mota{width:14px;height:14px;border-radius:50%;flex:none}
+.it{display:block;width:100%;text-align:left;padding:8px 8px 8px 24px;border-radius:8px;line-height:1.25}.it:hover{background:var(--crema)}.it small{display:block;color:var(--suave);font-size:13px}.it.ok::before{content:'✓';position:absolute;margin-left:-19px;color:#1d7f6d;font-weight:700}
+.capa{display:flex;align-items:center;gap:8px;padding:0 0 8px 24px;font-size:14px}.capa button{min-height:44px;padding:0 11px;border-radius:8px;border:1px solid var(--linea)}.capa button[aria-pressed=true]{background:var(--tela);color:#fff;border-color:var(--tela)}
+dl.f{margin:16px 0}dl.f dt{font-weight:700;margin-top:14px;color:var(--tela)}dl.f dd{margin:2px 0 0}dl.f .les{background:#fde6e0;border-radius:10px;padding:10px 14px;margin-top:16px}dl.f .les dt{margin:0;color:#9c2b1b}dl.f .tru{background:#e1efe9;border-radius:10px;padding:10px 14px;margin-top:12px}dl.f .tru dt{margin:0}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.b{padding:0 16px;border-radius:9px;background:var(--crema);font-weight:600}.b.p{background:var(--coral);color:#fff;background:#c93f2d}.b:disabled{opacity:.45;cursor:default}
+.lin{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--coral);font-weight:600;display:inline;min-height:0;padding:0;text-align:left}
+.op{display:block;width:100%;text-align:left;border:1px solid #b9c4bf;border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff;font-weight:500;line-height:1.3}.op.si{background:#d5ecdf;border-color:#1d7f6d}.op.no{background:#fde0d9;border-color:#c93f2d}
+.circ{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--linea);line-height:1.3}.circ b{font:600 20px Newsreader,serif;display:block}.circ:hover b{color:#c93f2d}.circ small{color:var(--suave);font-size:14px}
+.pasos{display:flex;gap:4px;margin:14px 0}.pasos i{flex:1;height:5px;border-radius:3px;background:var(--linea)}.pasos i.y{background:var(--coral)}
+.paso{font-size:18px;min-height:7.5em}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}td,th{text-align:left;vertical-align:top;padding:7px 8px 7px 0;border-bottom:1px solid var(--linea)}#cuerpo li{margin:6px 0}#cuerpo ul,#cuerpo ol{padding-left:22px}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cifras dt{font:600 25px/1.1 Newsreader,serif;color:#c93f2d}.cifras dd{margin:4px 0 0;font-size:14.5px}
+.redes{list-style:none;padding:0!important}.redes .mota{display:inline-block;margin-right:8px;vertical-align:-2px;border:1px solid #0003}
+.nota{font-size:13.5px;color:var(--suave)}
+@media(max-width:860px){body{grid-template-columns:none;grid-template-rows:minmax(0,52fr) minmax(0,48fr)}#visor h1{left:14px;top:10px;font-size:21px}.barra{left:8px;right:8px;bottom:6px;gap:2px}#cuerpo{padding:14px 16px 32px}#cuerpo h2{font-size:26px}nav button{min-height:46px}.paso{font-size:16.5px;min-height:0}#ajustes{max-height:30vh}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<main id="visor"><h1>Atlas 3D del cerebro</h1><div id="etiq"></div>
+<div id="carga" role="status"><span>Preparando el modelo</span><i><b></b></i></div>
+<div class="barra"><div id="ajustes" hidden></div><div class="fila" id="presets" aria-label="Qué se ve"></div><div class="fila" id="vistas" aria-label="Punto de vista"></div></div></main>
+<section id="panel"><nav role="tablist"><button role="tab" data-t="partes">Partes</button><button role="tab" data-t="circuitos">Circuitos</button><button role="tab" data-t="aprender">Lecciones</button><button role="tab" data-t="test">Test</button></nav><div id="cuerpo" tabindex="-1"></div></section>
+<script type="module" src="app.js"></script>
+</body></html>
