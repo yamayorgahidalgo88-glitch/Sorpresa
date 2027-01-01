@@ -97,4 +97,5 @@
 - `../entregables/musica_estadios.mp3` — muestra de las 7 músicas de los estadios (14 s cada una)
 - `proyectos/lote_29dic.md` — lote del 27-12 noche: iconos y marcos de temporada, MVP, 100 %, botón de pruebas de la plaza, Gabriel Infectado y Cryo Superviviente (colección zombi completa)
 - `../entregables/imagenes/` — árbol de relaciones y mapa del mundo de GREVOS (solo para el usuario)
+- `../entregables/amon_ra.jpg` — Amon-Ra: modelo, foto de perfil, eclipse y pirámide (01-01)
 - `../android/` — app de Android (abre la web a pantalla completa); cómo se compila y qué falta en `proyectos/lanzamiento.md`
