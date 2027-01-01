@@ -5,6 +5,7 @@
 - `TRASPASO.md` — ESTADO ACTUAL y cómo trabajar (se carga solo al iniciar)
 - `REGLAS.md` — cómo responder (cargado al inicio)
 - `usuario.md` — quién es el usuario y sus preferencias
+- `proyectos/islas_brisalma.md` — juego nuevo de refugio de animales 3D (carpeta `refugio/`): estado, enlace y siguiente etapa
 - `proyectos/grevos.md` — juego GREVOS: estado, archivos clave, despliegue
 - `proyectos/lote_28dic_c.md` — encargo grande (HECHO): cumpleaños, plaza, historia del Circuito Prime, conversaciones
 - `proyectos/sorpresa.md` — el repo y su `main`

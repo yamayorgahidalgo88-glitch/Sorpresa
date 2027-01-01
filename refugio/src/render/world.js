@@ -1,0 +1,160 @@
+// Escena 3D del refugio: isla, edificios, animales, visitantes, globo, burbujas, cámara y dedos.
+import * as T from '../../vendor/three.module.min.js';
+import { kit, MAT } from './mesh.js';
+import { makeAnimal, animateAnimal } from './animals.js';
+import { makeItem, scaffold, crate, balloon, lighthouse, person, tree, LOOKS } from './props.js';
+import { bubble } from '../ui/icons.js';
+import { GRID, PARCEL, FLIGHT } from '../systems/sim.js';
+import { ITEMS } from '../data/buildings.js';
+const H = GRID / 2, PIER = 16 - H + .5, lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const noise = (x, z) => Math.sin(x * 1.3 + Math.sin(z * .9)) * Math.cos(z * 1.1 + Math.sin(x * .7));
+
+export class World {
+  constructor(canvas, sim, visitors, ai) {
+    Object.assign(this, { canvas, sim, visitors, ai, objs: new Map(), pets: new Map(), drops: new Map(), edit: null, t: 0, on: {} });
+    const r = this.r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); r.shadowMap.type = T.PCFShadowMap; r.outputColorSpace = T.SRGBColorSpace;
+    const s = this.scene = new T.Scene(); s.background = new T.Color('#9fdcea'); s.fog = new T.Fog('#9fdcea', 50, 110);
+    this.cam = new T.PerspectiveCamera(32, 1, 1, 200); this.view = { x: -3.5, z: 13, d: 24, yaw: .62, pitch: .86 }; this.goal = { ...this.view };
+    s.add(new T.HemisphereLight('#e8f6ff', '#c9b083', 1.9)); const sun = this.sun = new T.DirectionalLight('#fff0d2', 2.3); sun.shadow.mapSize.set(1536, 1536); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; s.add(sun, sun.target);
+    this.terrain(); this.items = new T.Group(); this.fauna = new T.Group(); this.marks = new T.Group(); s.add(this.items, this.fauna, this.marks);
+    this.pathKit(); this.crowd(); this.fx(); this.bubbles(); this.input();
+    const lh = lighthouse(); lh.position.set(24.5, .1, 15); lh.rotation.y = -.7; s.add(lh); this.quality(sim.s.settings.shadows);
+    sim.on('item', e => this.onItem(e)); sim.on('paths', () => this.paths()); sim.on('land', k => this.paintLand(k)); sim.on('animal', () => this.syncPets()); sim.on('fed', id => { const i = sim.s.items[id]; for (const a of sim.animalsIn(id)) { const b = this.ai.b.get(a.id); if (b && b.st !== 'eat') { b.st = 'idle'; b.t = 0; } } this.burst(...this.center(i), ['#ffc145', '#4f9e4a'], 16); });
+    this.reload(); this.resize(); addEventListener('resize', () => this.resize());
+  }
+  reload() { this.items.clear(); this.objs.clear(); for (const p of this.pets.values()) this.fauna.remove(p.root); this.pets.clear(); for (const d of this.drops.values()) this.scene.remove(d.g); this.drops.clear(); for (const i of Object.values(this.sim.s.items)) this.onItem({ kind: 'load', item: i }); this.paths(); this.paintLand(); this.syncPets(); }
+  quality(shadows) { this.r.shadowMap.enabled = shadows; this.sun.castShadow = shadows; this.ratio = Math.min(devicePixelRatio || 1, shadows ? 2 : 1.35); MAT.needsUpdate = true; this.scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); this.resize(); }
+  resize() { const w = innerWidth, h = innerHeight; this.r.setPixelRatio(this.ratio); this.r.setSize(w, h); this.cam.aspect = w / h; this.cam.fov = w < h ? 42 : 32; this.cam.updateProjectionMatrix(); }
+
+  /* ---------- isla ---------- */
+  terrain() {
+    const n = 150, size = 64, g = new T.PlaneGeometry(size, size, n, n); g.rotateX(-Math.PI / 2); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.pow(x ** 4 + z ** 4, .25) * .62 + Math.max(Math.abs(x), Math.abs(z)) * .38 + noise(x * .4, z * .4) * .5; p.setY(i, d < 21.3 ? -.02 : -.02 - Math.pow((d - 21.3) * .36, 1.35)); }
+    g.setAttribute('color', new T.BufferAttribute(new Float32Array(p.count * 3), 3)); g.computeVertexNormals(); this.ground = new T.Mesh(g, MAT); this.ground.receiveShadow = true; this.scene.add(this.ground);
+    this.sea = new T.Mesh(new T.PlaneGeometry(260, 260), new T.MeshLambertMaterial({ color: '#2fa9c4', transparent: true, opacity: .86 })); this.sea.rotation.x = -Math.PI / 2; this.sea.position.y = -.62; this.scene.add(this.sea);
+    const bed = new T.Mesh(new T.PlaneGeometry(260, 260), new T.MeshBasicMaterial({ color: '#63c4cf' })); bed.rotation.x = -Math.PI / 2; bed.position.y = -3.5; this.scene.add(bed);
+    const k = kit(); for (let i = 0; i < 17; i++) k.soft(i % 2 ? '#b98552' : '#a87446', PIER, 0, H - .1 + i * .36, 1.5, .1, .33); for (const z of [.3, 2.2, 4.1, 5.8]) for (const s of [-1, 1]) k.limb('#6f4a2f', [PIER + s * .75, -1.6, H + z], [PIER + s * .75, .45, H + z], .07);
+    k.soft('#24466b', PIER + 2.1, -.45, H + 4.6, 1.5, .5, 3.1).soft('#fff1d6', PIER + 2.1, -.2, H + 4.6, 1.3, .2, 2.8).soft('#f2695c', PIER + 2.1, .15, H + 4.1, .9, .6, 1).limb('#7a4c2e', [PIER + 2.1, 0, H + 5.3], [PIER + 2.1, 1.7, H + 5.3], .04).soft('#ffc145', PIER + 2.32, 1.5, H + 5.3, .44, .26, .03); this.scene.add(k.mesh());
+    const kinds = ['roble', 'abeto', 'palmera'].map(t => tree(kit(8), 0, 0, 1.25, t).geo()); kinds.push(kit(8).ball('#4f9e4a', 0, .2, 0, .42, .3, .4).ball('#3c8246', .3, .16, .1, .28, .22, .26).geo());
+    this.wild = kinds.map(g => { const m = new T.InstancedMesh(g, MAT, 260); m.frustumCulled = false; this.scene.add(m); return m; });
+    const rk = kit().ball('#a7a29c', 0, .0, 0, .6, .42, .5).ball('#8f8b8a', .5, -.05, .2, .35, .26, .3).geo(), rocks = new T.InstancedMesh(rk, MAT, 26), m = new T.Object3D(); for (let i = 0; i < 26; i++) { const a = i * .2417 * Math.PI + .2, q = 1 / Math.pow(Math.cos(a) ** 4 + Math.sin(a) ** 4, .25), d = 22.6 + (i % 4) * .6; m.position.set(Math.cos(a) * d * q * .93, -.3, Math.sin(a) * d * q * .93); if (Math.abs(m.position.x - PIER) < 4 && m.position.z > 0) m.position.y = -9; m.rotation.y = i; m.scale.setScalar(.7 + (i % 5) * .22); m.updateMatrix(); rocks.setMatrixAt(i, m.matrix); } this.scene.add(rocks);
+    this.grid = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: '#fffaf0', transparent: true, opacity: .34 })); this.grid.position.y = .035; this.grid.visible = false; this.scene.add(this.grid);
+  }
+  paintLand(fresh) {
+    const g = this.ground.geometry, p = g.attributes.position, c = g.attributes.color, col = new T.Color(), b = new T.Color();
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = noise(x * 1.2, z * 1.2) * .5 + .5, inside = Math.abs(x) < H && Math.abs(z) < H;
+      if (inside && this.sim.owned(Math.floor(x + H), Math.floor(z + H))) col.set('#a5cf68').lerp(b.set('#92c05a'), n); else if (y > -.03) col.set('#6d9f4c').lerp(b.set('#5b8c45'), n); else if (y > -.1) col.set('#a9bf72'); else col.set('#f1dba2').lerp(b.set('#dfc07f'), clamp(-y * .8, 0, 1));
+      col.toArray(c.array, i * 3);
+    } c.needsUpdate = true;
+    const o = new T.Object3D(), cnt = [0, 0, 0, 0], line = []; this.marks.clear(); this.lots = [];
+    for (let pz = 0; pz < 5; pz++) for (let px = 0; px < 5; px++) {
+      const k = px + ',' + pz, own = this.sim.s.parcels.includes(k), x0 = px * PARCEL - H, z0 = pz * PARCEL - H;
+      if (own) { for (let i = 0; i <= 8; i++) line.push(x0 + i, 0, z0, x0 + i, 0, z0 + 8, x0, 0, z0 + i, x0 + 8, 0, z0 + i); continue; }
+      let s = (px * 7 + pz * 13 + 3) * 991; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+      for (let i = 0; i < 15; i++) { const t = r() < .4 ? 3 : (px + pz + i) % 3, n = cnt[t]++; o.position.set(x0 + .7 + r() * 6.6, 0, z0 + .7 + r() * 6.6); o.rotation.y = r() * 6; o.scale.setScalar(.8 + r() * .7); o.updateMatrix(); this.wild[t].setMatrixAt(n, o.matrix); }
+      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => this.sim.s.parcels.includes((px + a) + ',' + (pz + b)))) { const sg = kit().limb('#7a4c2e', [0, 0, 0], [0, .9, 0], .05).soft('#f0d9a4', 0, 1.05, .05, 1.1, .62, .08).ball('#ffc145', 0, 1.06, .1, .2, .2, .03).limb('#24466b', [0, .96, .13], [0, 1.16, .13], .025).limb('#24466b', [-.1, 1.06, .13], [.1, 1.06, .13], .025).mesh(); sg.scale.setScalar(1.5); sg.position.set(x0 + 4, 0, z0 + 4); sg.rotation.y = .6; this.marks.add(sg); }
+    }
+    this.wild.forEach((m, i) => { m.count = cnt[i]; m.instanceMatrix.needsUpdate = true; }); this.grid.geometry.setAttribute('position', new T.Float32BufferAttribute(line, 3));
+    if (fresh) { const [x, z] = fresh.split(',').map(Number); this.burst(x * 8 + 4 - H, .6, z * 8 + 4 - H, ['#4f9e4a', '#a5cf68', '#ffc145'], 60, 3.5); this.focus(x * 8 + 4 - H, z * 8 + 4 - H); }
+  }
+  pathKit() { const k = kit(8), s = [[-.26, -.27, .42, .4], [.23, -.3, .44, .34], [-.3, .18, .34, .5], [.14, .1, .46, .36], [.2, .38, .4, .18], [-.02, -.02, .2, .16]]; k.box('#c9ab78', 0, .012, 0, 1, .024, 1); s.forEach(([x, z, w, d], i) => k.soft(['#efdcb4', '#e4cda0', '#f5e6c5'][i % 3], x, .03, z, w, .05, d)); this.road = new T.InstancedMesh(k.geo(), MAT, GRID * GRID); this.road.receiveShadow = true; this.road.frustumCulled = false; this.scene.add(this.road); }
+  paths() { const o = new T.Object3D(); let n = 0; for (const k in this.sim.s.paths) { const [x, z] = k.split(',').map(Number); o.position.set(x - H + .5, 0, z - H + .5); o.rotation.y = ((x * 7 + z * 3) % 4) * Math.PI / 2; o.updateMatrix(); this.road.setMatrixAt(n++, o.matrix); } this.road.count = n; this.road.instanceMatrix.needsUpdate = true; }
+
+  /* ---------- edificios ---------- */
+  center(i) { const [w, h] = this.sim.size(i.type, i.r); return [i.x - H + w / 2, .8, i.z - H + h / 2]; }
+  place(g, type, x, z, r) { const [w, h] = this.sim.size(type, r); g.position.set(x - H + w / 2, 0, z - H + h / 2); g.rotation.y = ITEMS[type].cat === 'habitat' ? 0 : -r * Math.PI / 2; }
+  onItem({ kind, item: i }) {
+    let o = this.objs.get(i.id);
+    if (kind === 'remove') { if (o) { this.items.remove(o.g); this.burst(...this.center(i), ['#fffaf0', '#c9ab78'], 20); } this.objs.delete(i.id); return; }
+    if (kind === 'move') { this.place(o.g, i.type, i.x, i.z, i.r); o.pop = 0; return; }
+    if (o) this.items.remove(o.g); const d = ITEMS[i.type], g = new T.Group(), done = this.sim.isReady(i); g.add(done ? makeItem(i.type, d, i.lvl) : scaffold(d.w, d.h)); g.traverse(m => m.userData.item = i.id); this.place(g, i.type, i.x, i.z, i.r); this.items.add(g);
+    this.objs.set(i.id, { g, pop: kind === 'load' ? 1 : 0, spin: g.children[0].userData.spinner }); if (kind === 'done' || kind === 'upgrade') this.burst(...this.center(i), ['#ffc145', '#f2695c', '#1f9c9a', '#fffaf0'], 40, 2); else if (kind === 'add') this.burst(...this.center(i), ['#e9d6ae', '#fffaf0'], 14);
+  }
+
+  /* ---------- animales y visitantes ---------- */
+  syncPets() { const s = this.sim.s; for (const [id, p] of this.pets) if (!s.animals[id]) { this.fauna.remove(p.root); this.pets.delete(id); } for (const a of Object.values(s.animals)) if (!this.pets.has(a.id)) { const p = makeAnimal(a.sp); this.pets.set(a.id, p); this.fauna.add(p.root); } }
+  tickPets(dt) {
+    for (const i of Object.values(this.sim.s.items)) {
+      const an = ITEMS[i.type].biome ? this.sim.animalsIn(i.id) : []; if (!an.length) continue; const d = ITEMS[i.type], grp = an.map(a => ({ a, size: .45 + .55 * this.sim.growth(a), hungry: a.hunger }));
+      this.ai.tick(dt, grp, d.w, d.h); const og = this.objs.get(i.id).g; for (const { a, b, size } of grp) { const p = this.pets.get(a.id); if (!p) continue; p.root.visible = og.visible; p.root.position.set(og.position.x - d.w / 2 + b.x, .04, og.position.z - d.h / 2 + b.z); p.root.rotation.y = b.h; p.root.scale.setScalar(size * 1.12); p.head.scale.setScalar(1 + (1 - size) * .45); animateAnimal(p, b, dt); }
+    }
+  }
+  crowd() { const legs = kit().soft('#3a4a66', 0, -.13, 0, .1, .28, .11).soft('#2a2630', 0, -.26, .03, .1, .07, .17).geo(); this.folk = LOOKS.map(l => { const m = new T.InstancedMesh(person(l).geo(), MAT, 30); m.castShadow = true; m.frustumCulled = false; m.count = 0; this.scene.add(m); return m; }); this.feet = new T.InstancedMesh(legs, MAT, 70); this.feet.frustumCulled = false; this.feet.count = 0; this.scene.add(this.feet); }
+  tickFolk() {
+    const o = new T.Object3D(), n = this.folk.map(() => 0); let f = 0; o.rotation.order = 'YXZ';
+    for (const v of this.visitors.list) { const mv = v.state !== 'look' ? 1 : 0, s = Math.sin(this.t * 9 * v.speed + v.id), y = .06 + Math.abs(s) * .035 * mv + (v.et > 0 && v.emote !== 'pena' ? Math.abs(Math.sin(this.t * 8)) * .09 : 0); v.ry = v.ry === undefined ? v.h : v.ry + (((v.h - v.ry + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * .15; o.scale.setScalar(.92); o.position.set(v.x - H, y, v.z - H); o.rotation.set(0, v.ry, s * .05 * mv); o.updateMatrix(); this.folk[v.look].setMatrixAt(n[v.look]++, o.matrix); for (const q of [-1, 1]) { o.position.set(v.x - H + Math.cos(v.ry) * .06 * q, y + .26, v.z - H - Math.sin(v.ry) * .06 * q); o.rotation.set(s * q * .6 * mv, v.ry, 0); o.updateMatrix(); this.feet.setMatrixAt(f++, o.matrix); } }
+    this.folk.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); this.feet.count = f; this.feet.instanceMatrix.needsUpdate = true;
+  }
+  tickDrops(dt) {
+    const s = this.sim.s; for (const d of s.deliveries) {
+      let o = this.drops.get(d.id); if (!o) { o = { g: new T.Group(), box: crate(), ball: balloon(), out: 0 }; o.g.add(o.box, o.ball); this.scene.add(o.g); this.drops.set(d.id, o); }
+      const i = s.items[d.hab], [cx, , cz] = this.center(i), n = s.deliveries.filter(q => q.hab === d.hab).indexOf(d), x = cx + ((n % 3) - 1) * .95, z = cz + Math.floor(n / 3) * .95, k = clamp(1 - (d.at - s.clock - (performance.now() - this.synced)) / FLIGHT, 0, 1), e = 1 - (1 - k) ** 2;
+      o.box.position.set(lerp(x + 16, x, e), lerp(9, .05, e ** 1.6), lerp(z + 14, z, e)); if (d.landed) { o.out += dt; o.box.position.set(x, .05 + Math.max(0, Math.sin(this.t * 5)) * .05, z); o.box.rotation.y = Math.sin(this.t * 14) * .05 * (Math.sin(this.t * 1.7) > .3 ? 1 : 0); } o.ball.position.copy(o.box.position); o.ball.position.y += .7; if (d.landed) { o.ball.position.y = .75 + o.out ** 2 * 1.1; o.ball.position.x -= o.out * .8; o.ball.visible = o.out < 4; } o.ball.rotation.z = Math.sin(this.t * 1.3) * .05;
+    }
+    for (const [id, o] of this.drops) if (!s.deliveries.some(d => d.id === id)) { this.burst(o.box.position.x, .5, o.box.position.z, ['#ffc145', '#f2695c', '#1f9c9a', '#fffaf0', '#c98f55'], 60, 2.6); this.scene.remove(o.g); this.drops.delete(id); }
+  }
+
+  /* ---------- efectos y burbujas ---------- */
+  fx() { this.bits = []; this.conf = new T.InstancedMesh(new T.BoxGeometry(.1, .1, .03), new T.MeshBasicMaterial(), 220); this.conf.frustumCulled = false; this.conf.count = 0; this.conf.setColorAt(0, new T.Color()); this.scene.add(this.conf); }
+  burst(x, y, z, cols, n = 20, v = 1.4) { for (let i = 0; i < n && this.bits.length < 220; i++) { const a = Math.random() * 6.28, q = Math.random() * v; this.bits.push({ x, y, z, vx: Math.cos(a) * q, vz: Math.sin(a) * q, vy: 1.5 + Math.random() * v * 1.3, t: .9 + Math.random() * .7, c: new T.Color(cols[i % cols.length]), r: Math.random() * 6 }); } }
+  tickFx(dt) { const o = new T.Object3D(); let n = 0; this.bits = this.bits.filter(b => (b.t -= dt) > 0); for (const b of this.bits) { b.vy -= 5 * dt; b.x += b.vx * dt; b.y = Math.max(.05, b.y + b.vy * dt); b.z += b.vz * dt; b.r += dt * 7; o.position.set(b.x, b.y, b.z); o.rotation.set(b.r, b.r * .7, 0); o.scale.setScalar(Math.min(1, b.t * 2)); o.updateMatrix(); this.conf.setMatrixAt(n, o.matrix); this.conf.setColorAt(n++, b.c); } this.conf.count = n; this.conf.instanceMatrix.needsUpdate = true; this.conf.instanceColor.needsUpdate = true; }
+  bubbles() { this.tex = {}; for (const n of ['moneda', 'forraje', 'aviso', 'hambre', 'sed', 'feliz', 'pena', 'corazon', 'reloj', 'caja', 'globo']) { const t = new T.CanvasTexture(bubble(n, n === 'aviso' ? '#ffe3dc' : '#fffaf0')); t.colorSpace = T.SRGBColorSpace; this.tex[n] = new T.SpriteMaterial({ map: t, depthTest: false, transparent: true }); } this.sprites = []; this.shown = []; }
+  tickBubbles() {
+    const list = [], s = this.sim.s; if (!this.edit) {
+      for (const i of Object.values(s.items)) { const d = ITEMS[i.type]; if (d.cat === 'decoracion') { if (!this.sim.isReady(i)) list.push(['reloj', i, .9]); continue; } const c = this.center(i), full = i.acc >= Math.max(d.makes ? 5 : 10, this.sim.cap(i) * .12); const k = !this.sim.isReady(i) ? 'reloj' : full ? (d.makes ? 'forraje' : 'moneda') : !this.sim.connected(i) && !d.makes ? 'aviso' : d.biome && this.sim.animalsIn(i.id).some(a => a.hunger > .7) ? 'hambre' : null; if (k) list.push([k, i, 1, c]); }
+      for (const d of s.deliveries) if (d.landed) { const o = this.drops.get(d.id); if (o) list.push(['caja', d, 1.15, [o.box.position.x, .75, o.box.position.z]]); }
+      const E = { feliz: 'feliz', pena: 'pena', sed: 'sed', hambre: 'hambre', amor: 'corazon', compra: 'moneda', deseo: 'pena' }; if (this.view.d < 34) for (const v of this.visitors.list) if (v.et > 0) list.push([E[v.emote], null, .5, [v.x - H, .55, v.z - H]]);
+    }
+    this.shown = []; list.forEach(([k, ref, sc, c], n) => { let p = this.sprites[n]; if (!p) { p = new T.Sprite(); p.renderOrder = 9; p.center.set(.5, 0); this.sprites.push(p); this.scene.add(p); } c ||= this.center(ref); p.visible = true; p.material = this.tex[k]; p.position.set(c[0], c[1] + .75 + (ref ? Math.sin(this.t * 2.6 + n) * .07 : .15), c[2]); p.scale.setScalar(sc * clamp(this.view.d * .052, .8, 1.9)); if (ref) this.shown.push({ k, ref, p }); });
+    for (let n = list.length; n < this.sprites.length; n++) this.sprites[n].visible = false;
+  }
+  screen(x, y, z) { const v = new T.Vector3(x, y, z).project(this.cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }
+
+  /* ---------- cámara y dedos ---------- */
+  focus(x, z, d) { this.goal.x = x; this.goal.z = z; if (d) this.goal.d = d; }
+  groundAt(px, py) { const ray = this.ray ||= new T.Raycaster(); ray.setFromCamera(new T.Vector2(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2), this.cam); const o = ray.ray.origin, d = ray.ray.direction; if (d.y > -.02) return null; const t = -o.y / d.y; return [o.x + d.x * t + H, o.z + d.z * t + H]; }
+  input() {
+    const P = new Map(), c = this.canvas; let start = null, moved = false, grab = null, pinch = null, multi = false; c.style.touchAction = 'none';
+    const paint = e => { const g = this.groundAt(e.clientX, e.clientY); if (g) this.on.paint?.(Math.floor(g[0]), Math.floor(g[1])); };
+    c.addEventListener('pointerdown', e => { try { c.setPointerCapture(e.pointerId); } catch { /* puntero ya suelto */ } P.set(e.pointerId, e); if (P.size === 1) { start = [e.clientX, e.clientY]; moved = multi = false; const g = this.groundAt(...start), E = this.edit; grab = null; if (E?.paint && e.button === 0) grab = { paint: true }; else if (E && g) { const [w, h] = this.sim.size(E.type, E.r); if (g[0] > E.x - 1 && g[0] < E.x + w + 1 && g[1] > E.z - 1 && g[1] < E.z + h + 1) grab = { dx: g[0] - E.x, dz: g[1] - E.z }; } } else { multi = true; grab = null; pinch = null; } });
+    c.addEventListener('pointermove', e => {
+      const q = P.get(e.pointerId); if (!q) return; const ox = q.clientX, oy = q.clientY; P.set(e.pointerId, e);
+      if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), an = Math.atan2(a.clientY - b.clientY, a.clientX - b.clientX), mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2; if (pinch) { this.goal.d = clamp(this.goal.d * pinch.d / Math.max(20, d), 7, 46); let da = an - pinch.an; if (Math.abs(da) < 1) this.goal.yaw += da; this.pan(mx - pinch.mx, my - pinch.my); } pinch = { d, an, mx, my }; return; }
+      if (!moved && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 8) return;
+      if (!moved && grab?.paint) this.on.paint?.(...this.groundAt(...start).map(Math.floor)); moved = true;
+      if (e.buttons & 2) { this.goal.yaw -= (e.clientX - ox) * .006; return; } if (grab?.paint) return paint(e);
+      if (grab) { const g = this.groundAt(e.clientX, e.clientY); if (g) this.ghostTo(Math.round(g[0] - grab.dx), Math.round(g[1] - grab.dz)); return; } this.pan(e.clientX - ox, e.clientY - oy);
+    });
+    const up = e => { if (!P.delete(e.pointerId)) return; pinch = null; if (P.size) return; if (!moved && !multi && e.type === 'pointerup') { if (grab?.paint) paint(e); else this.tap(e.clientX, e.clientY); } this.on.strokeEnd?.(); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    c.addEventListener('wheel', e => { e.preventDefault(); this.goal.d = clamp(this.goal.d * Math.exp(e.deltaY * .0012), 7, 46); }, { passive: false }); c.addEventListener('contextmenu', e => e.preventDefault());
+    addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (k) this.pan(k[0] * 60, k[1] * 60); });
+  }
+  pan(dx, dy) { const g = this.goal, k = g.d * 2 * Math.tan(this.cam.fov * Math.PI / 360) / innerHeight, a = -dx * k, b = -dy * k / Math.sin(g.pitch); g.x = clamp(g.x + Math.cos(g.yaw) * a + Math.sin(g.yaw) * b, -21, 23); g.z = clamp(g.z - Math.sin(g.yaw) * a + Math.cos(g.yaw) * b, -21, 24); }
+  tap(x, y) {
+    const g = this.groundAt(x, y); if (this.edit) { if (g) { const [w, h] = this.sim.size(this.edit.type, this.edit.r); this.ghostTo(Math.round(g[0] - w / 2), Math.round(g[1] - h / 2)); } return; }
+    let best = null; for (const b of this.shown) { const q = b.p.position, [sx, sy] = this.screen(q.x, q.y + b.p.scale.x * .55, q.z), d = Math.hypot(sx - x, sy - y); if (d < 34 && (!best || d < best.d)) best = { d, ...b }; } if (best) return this.on.bubble?.(best.k, best.ref);
+    for (const v of this.visitors.list) { const [sx, sy] = this.screen(v.x - H, .45, v.z - H); if (Math.hypot(sx - x, sy - y) < 20) return this.on.visitor?.(v); }
+    this.groundAt(x, y); const hit = this.ray.intersectObjects(this.items.children, true)[0]; if (hit) return this.on.item?.(hit.object.userData.item); if (!g) return; const tx = Math.floor(g[0]), tz = Math.floor(g[1]); if (tx >= 0 && tz >= 0 && tx < GRID && tz < GRID && !this.sim.owned(tx, tz)) this.on.land?.(Math.floor(tx / 8) + ',' + Math.floor(tz / 8)); else this.on.empty?.();
+  }
+
+  /* ---------- modo edición ---------- */
+  startEdit(e) { this.stopEdit(); this.edit = e; this.grid.visible = true; if (e.paint) return; const d = ITEMS[e.type]; if (e.id) { this.objs.get(e.id).g.visible = false; } const g = this.ghost = new T.Group(); g.add(makeItem(e.type, d, e.lvl || 1)); const [w, h] = [d.w, d.h]; this.pad = new T.Mesh(new T.PlaneGeometry(w + .3, h + .3), new T.MeshBasicMaterial({ color: '#53c26b', transparent: true, opacity: .55, depthWrite: false })); this.pad.rotation.x = -Math.PI / 2; this.pad.position.y = .07; this.pad.renderOrder = 2; g.add(this.pad); this.scene.add(g); this.ghostTo(e.x, e.z); }
+  ghostTo(x, z) { const E = this.edit; if (!E || E.paint) return; const [w, h] = this.sim.size(E.type, E.r); E.x = clamp(x, 0, GRID - w); E.z = clamp(z, 0, GRID - h); this.place(this.ghost, E.type, E.x, E.z, E.r); if (ITEMS[E.type].cat === 'habitat') this.pad.rotation.z = 0; E.ok = this.sim.free(E.type, E.x, E.z, E.r, E.id); this.pad.material.color.set(E.ok ? '#53c26b' : '#f2453a'); this.on.ghost?.(E); }
+  turn() { const E = this.edit; E.r = (E.r + 1) % 4; this.ghostTo(E.x, E.z); }
+  stopEdit() { if (!this.edit) return; if (this.edit.id) { const o = this.objs.get(this.edit.id); if (o) o.g.visible = true; } if (this.ghost) this.scene.remove(this.ghost); this.ghost = null; this.edit = null; this.grid.visible = false; }
+  // Sitio libre más cercano a donde mira la cámara
+  suggest(type) { const [w, h] = this.sim.size(type), cx = this.goal.x + H - w / 2, cz = this.goal.z + H - h / 2; let b = null; for (let z = 0; z <= GRID - h; z++) for (let x = 0; x <= GRID - w; x++) { const d = (x - cx) ** 2 + (z - cz) ** 2; if ((!b || d < b[2]) && this.sim.free(type, x, z, 0)) b = [x, z, d]; } return b || [Math.round(clamp(cx, 0, 34)), Math.round(clamp(cz, 0, 34))]; }
+
+  frame(dt) {
+    this.t += dt; const v = this.view, g = this.goal, f = 1 - Math.exp(-dt * 9); for (const k in v) v[k] += (g[k] - v[k]) * f; const c = this.cam; c.position.set(v.x + Math.sin(v.yaw) * Math.cos(v.pitch) * v.d, Math.sin(v.pitch) * v.d, v.z + Math.cos(v.yaw) * Math.cos(v.pitch) * v.d); c.lookAt(v.x, .4, v.z); c.updateMatrixWorld();
+    const q = clamp(v.d * .75, 9, 27); this.sun.position.set(v.x - 14, 24, v.z + 6); this.sun.target.position.set(v.x, 0, v.z); const sc = this.sun.shadow.camera; if (Math.abs((sc.right || 0) - q) > .5) { sc.left = sc.bottom = -q; sc.right = sc.top = q; sc.near = 2; sc.far = 62; sc.updateProjectionMatrix(); }
+    for (const o of this.objs.values()) { if (o.pop < 1) { o.pop = Math.min(1, o.pop + dt * 2.6); const s = o.pop, e = 1 + 2.2 * (s - 1) ** 3 + 1.2 * (s - 1) ** 2; o.g.scale.set(e, e, e); } if (o.spin) { const [ax, sp] = o.spin.userData.spin; o.spin.rotation[ax] += dt * sp; } }
+    this.sea.position.y = -.62 + Math.sin(this.t * .8) * .05; this.tickPets(dt); this.tickFolk(); this.tickDrops(dt); this.tickFx(dt); this.tickBubbles(); this.r.render(this.scene, c);
+  }
+}
+// Fotos 3D para menús: se hacen al arrancar en un lienzo aparte que luego se libera.
+export function photographer(size = 176) {
+  const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(size, size); const s = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, .1, 100); s.add(new T.HemisphereLight('#fff', '#d8c3a0', 2.3)); const l = new T.DirectionalLight('#fff2d8', 2.2); l.position.set(-3, 5, 4); s.add(l);
+  return { shoot(obj, { yaw = .6, pitch = .4, zoom = 1, y } = {}) { s.add(obj); const b = new T.Box3().setFromObject(obj), c = b.getCenter(new T.Vector3()), q = b.getBoundingSphere(new T.Sphere()).radius; if (y !== undefined) c.y = y; const d = q / Math.sin(.21) / zoom * .88; cam.position.set(c.x + Math.sin(yaw) * Math.cos(pitch) * d, c.y + Math.sin(pitch) * d, c.z + Math.cos(yaw) * Math.cos(pitch) * d); cam.lookAt(c); r.render(s, cam); s.remove(obj); return r.domElement.toDataURL('image/png'); }, done() { r.dispose(); r.forceContextLoss(); } };
+}
