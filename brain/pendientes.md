@@ -29,3 +29,4 @@
 - **Datura** HECHA y oculta (31-12), ver `grevos_personajes.md`: La Corte Silvestre está COMPLETA. Maestría de trío «Como una regadera» HECHA con foto y marco (`tools/blender/marco_silvestre.py`). Falta la historia, cuando el usuario quiera.
 - **Lumo** (2.º de «Sin Orilla», 31-12) HECHO y oculto (`soon`), ver `grevos_personajes.md`. Falta que el usuario diga si quiere rescate («Te tengo» o «Luz de guía») y si le valen números y nombres.
 - **Torvo** (3.º de «Sin Orilla», 01-01) HECHO y oculto (`soon`), ver `grevos_personajes.md`. Falta que el usuario confirme números y nombres, y la maestría de trío de «Sin Orilla».
+- **Anubis** (modelo del usuario, 01-01, Drive 1okypr2P1P2NMLp_gIgH_S0kWyy5Qct8w; 1,2 M de triángulos, sin armas): visto, sin meter en el juego. Falta que diga si es personaje nuevo o skin; ideas dadas: Zarpazo, El peso del corazón, súper Juicio final o Vendas.
