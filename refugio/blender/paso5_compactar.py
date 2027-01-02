@@ -46,5 +46,7 @@ def main(fn):
     while len(out) % 4: out.append(0)
     j['bufferViews'], j['accessors'], j['buffers'] = nb, na, [dict(byteLength=len(out))]
     for k in ('extensionsUsed', 'extensionsRequired'): j[k] = sorted(set(j.get(k, [])) | {'KHR_mesh_quantization'})
+    import os; mf = os.path.join(sys.argv[2], fn.split('/')[-1][:-4] + '_meta.json') if len(sys.argv) > 2 else ''
+    if mf and os.path.exists(mf): j['asset']['extras'] = json.load(open(mf))                     # metros que avanza por ciclo de paso
     J = json.dumps(j, separators=(',', ':')).encode(); J += b' ' * (-len(J) % 4); open(fn, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(J) + len(out)) + struct.pack('<II', len(J), 0x4E4F534A) + J + struct.pack('<II', len(out), 0x004E4942) + out); print(fn.split('/')[-1], len(B) // 1024, '->', (28 + len(J) + len(out)) // 1024, 'KB')
 if __name__ == '__main__': main(sys.argv[1])

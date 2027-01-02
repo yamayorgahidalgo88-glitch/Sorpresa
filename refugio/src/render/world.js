@@ -1,8 +1,8 @@
 // Escena 3D del refugio: isla, edificios, animales, visitantes, globo, burbujas, cámara y dedos.
 import * as T from '../../vendor/three.module.min.js';
-import { kit, MAT } from './mesh.js';
+import { kit, MAT, clock, grainy } from './mesh.js'; import { turf, water, flow } from './textures.js';
 import { makeAnimal, animateAnimal } from './animals.js';
-import { makeItem, scaffold, crate, balloon, lighthouse, person, tree, LOOKS } from './props.js';
+import { makeItem, scaffold, crate, balloon, lighthouse, person, tree, shrub, tuft, LOOKS } from './props.js';
 import { bubble } from '../ui/icons.js';
 import { GRID, PARCEL, FLIGHT } from '../systems/sim.js';
 import { ITEMS } from '../data/buildings.js';
@@ -15,11 +15,11 @@ export class World {
     const r = this.r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); r.shadowMap.type = T.PCFShadowMap; r.outputColorSpace = T.SRGBColorSpace;
     const s = this.scene = new T.Scene(); s.background = new T.Color('#9fdcea'); s.fog = new T.Fog('#9fdcea', 50, 110);
     this.cam = new T.PerspectiveCamera(32, 1, 1, 200); this.view = { x: -3.5, z: 13, d: 24, yaw: .62, pitch: .86 }; this.goal = { ...this.view };
-    s.add(new T.HemisphereLight('#e8f6ff', '#c9b083', 1.9)); const sun = this.sun = new T.DirectionalLight('#fff0d2', 2.3); sun.shadow.mapSize.set(1536, 1536); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; s.add(sun, sun.target);
+    s.add(new T.HemisphereLight('#eaf3ff', '#b39c6c', 2.25)); const sun = this.sun = new T.DirectionalLight('#ffe9c6', 2.95); sun.shadow.mapSize.set(1536, 1536); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; s.add(sun, sun.target);
     this.terrain(); this.items = new T.Group(); this.fauna = new T.Group(); this.marks = new T.Group(); s.add(this.items, this.fauna, this.marks);
     this.pathKit(); this.crowd(); this.fx(); this.bubbles(); this.input();
     const lh = lighthouse(); lh.position.set(24.5, .1, 15); lh.rotation.y = -.7; s.add(lh); this.quality(sim.s.settings.shadows);
-    sim.on('item', e => this.onItem(e)); sim.on('paths', () => this.paths()); sim.on('land', k => this.paintLand(k)); sim.on('animal', () => this.syncPets()); sim.on('fed', id => { const i = sim.s.items[id]; for (const a of sim.animalsIn(id)) { const b = this.ai.b.get(a.id); if (b && b.st !== 'eat') { b.st = 'idle'; b.t = 0; } } this.burst(...this.center(i), ['#ffc145', '#4f9e4a'], 16); });
+    sim.on('item', e => { this.onItem(e); this.layTufts(); }); sim.on('paths', () => this.paths()); sim.on('land', k => this.paintLand(k)); sim.on('animal', () => this.syncPets()); sim.on('fed', id => { const i = sim.s.items[id]; for (const a of sim.animalsIn(id)) { const b = this.ai.b.get(a.id); if (b && b.st !== 'eat') { b.st = 'idle'; b.t = 0; } } this.burst(...this.center(i), ['#ffc145', '#4f9e4a'], 16); });
     this.reload(); this.resize(); addEventListener('resize', () => this.resize());
   }
   reload() { this.items.clear(); this.objs.clear(); for (const p of this.pets.values()) this.fauna.remove(p.root); this.pets.clear(); for (const d of this.drops.values()) this.scene.remove(d.g); this.drops.clear(); for (const i of Object.values(this.sim.s.items)) this.onItem({ kind: 'load', item: i }); this.paths(); this.paintLand(); this.syncPets(); }
@@ -30,21 +30,24 @@ export class World {
   terrain() {
     const n = 150, size = 64, g = new T.PlaneGeometry(size, size, n, n); g.rotateX(-Math.PI / 2); const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.pow(x ** 4 + z ** 4, .25) * .62 + Math.max(Math.abs(x), Math.abs(z)) * .38 + noise(x * .4, z * .4) * .5; p.setY(i, d < 21.3 ? -.02 : -.02 - Math.pow((d - 21.3) * .36, 1.35)); }
-    g.setAttribute('color', new T.BufferAttribute(new Float32Array(p.count * 3), 3)); g.computeVertexNormals(); this.ground = new T.Mesh(g, MAT); this.ground.receiveShadow = true; this.scene.add(this.ground);
-    this.sea = new T.Mesh(new T.PlaneGeometry(260, 260), new T.MeshLambertMaterial({ color: '#2fa9c4', transparent: true, opacity: .86 })); this.sea.rotation.x = -Math.PI / 2; this.sea.position.y = -.62; this.scene.add(this.sea);
+    g.setAttribute('color', new T.BufferAttribute(new Float32Array(p.count * 3), 3)); g.computeVertexNormals(); this.ground = new T.Mesh(g, grainy(new T.MeshLambertMaterial({ vertexColors: true, map: turf() }), false, .34)); this.ground.receiveShadow = true; this.scene.add(this.ground);
+    this.sea = new T.Mesh(new T.PlaneGeometry(260, 260), water('#2c94a8', .84, 60)); this.sea.rotation.x = -Math.PI / 2; this.sea.position.y = -.62; this.scene.add(this.sea);
     const bed = new T.Mesh(new T.PlaneGeometry(260, 260), new T.MeshBasicMaterial({ color: '#63c4cf' })); bed.rotation.x = -Math.PI / 2; bed.position.y = -3.5; this.scene.add(bed);
     const k = kit(); for (let i = 0; i < 17; i++) k.soft(i % 2 ? '#b98552' : '#a87446', PIER, 0, H - .1 + i * .36, 1.5, .1, .33); for (const z of [.3, 2.2, 4.1, 5.8]) for (const s of [-1, 1]) k.limb('#6f4a2f', [PIER + s * .75, -1.6, H + z], [PIER + s * .75, .45, H + z], .07);
     k.soft('#24466b', PIER + 2.1, -.45, H + 4.6, 1.5, .5, 3.1).soft('#fff1d6', PIER + 2.1, -.2, H + 4.6, 1.3, .2, 2.8).soft('#f2695c', PIER + 2.1, .15, H + 4.1, .9, .6, 1).limb('#7a4c2e', [PIER + 2.1, 0, H + 5.3], [PIER + 2.1, 1.7, H + 5.3], .04).soft('#ffc145', PIER + 2.32, 1.5, H + 5.3, .44, .26, .03); this.scene.add(k.mesh());
-    const kinds = ['roble', 'abeto', 'palmera'].map(t => tree(kit(8), 0, 0, 1.25, t).geo()); kinds.push(kit(8).ball('#4f9e4a', 0, .2, 0, .42, .3, .4).ball('#3c8246', .3, .16, .1, .28, .22, .26).geo());
+    const kinds = ['roble', 'abeto', 'palmera'].map(t => tree(kit(8), 0, 0, 1.45, t).geo()); kinds.push(shrub(kit(8), 1.3).geo());
     this.wild = kinds.map(g => { const m = new T.InstancedMesh(g, MAT, 260); m.frustumCulled = false; this.scene.add(m); return m; });
-    const rk = kit().ball('#a7a29c', 0, .0, 0, .6, .42, .5).ball('#8f8b8a', .5, -.05, .2, .35, .26, .3).geo(), rocks = new T.InstancedMesh(rk, MAT, 26), m = new T.Object3D(); for (let i = 0; i < 26; i++) { const a = i * .2417 * Math.PI + .2, q = 1 / Math.pow(Math.cos(a) ** 4 + Math.sin(a) ** 4, .25), d = 22.6 + (i % 4) * .6; m.position.set(Math.cos(a) * d * q * .93, -.3, Math.sin(a) * d * q * .93); if (Math.abs(m.position.x - PIER) < 4 && m.position.z > 0) m.position.y = -9; m.rotation.y = i; m.scale.setScalar(.7 + (i % 5) * .22); m.updateMatrix(); rocks.setMatrixAt(i, m.matrix); } this.scene.add(rocks);
+    const rk = kit().rock('#8f887f', 0, .0, 0, .6, .5, .5, 1).rock('#7d776f', .5, -.05, .2, .35, .3, .3, 2).geo(), rocks = new T.InstancedMesh(rk, MAT, 26), m = new T.Object3D(); for (let i = 0; i < 26; i++) { const a = i * .2417 * Math.PI + .2, q = 1 / Math.pow(Math.cos(a) ** 4 + Math.sin(a) ** 4, .25), d = 22.6 + (i % 4) * .6; m.position.set(Math.cos(a) * d * q * .93, -.3, Math.sin(a) * d * q * .93); if (Math.abs(m.position.x - PIER) < 4 && m.position.z > 0) m.position.y = -9; m.rotation.y = i; m.scale.setScalar(.7 + (i % 5) * .22); m.updateMatrix(); rocks.setMatrixAt(i, m.matrix); } this.scene.add(rocks);
+    // matas de hierba sueltas: salen donde no hay nada construido
+    const tg = tuft(kit(), 0, 0, .24).geo(); let sd = 77; const rr = () => (sd = sd * 16807 % 2147483647) / 2147483647; this.spots = Array.from({ length: 1500 }, () => [rr() * 42 - 21, rr() * 42 - 21, rr() * 6, .6 + rr() * .9]); this.tufts = new T.InstancedMesh(tg, MAT, 1500); this.tufts.frustumCulled = false; this.tufts.receiveShadow = true; this.scene.add(this.tufts);
     this.grid = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: '#fffaf0', transparent: true, opacity: .34 })); this.grid.position.y = .035; this.grid.visible = false; this.scene.add(this.grid);
   }
+  layTufts() { const o = new T.Object3D(), s = this.sim.s, busy = new Set(Object.keys(s.paths)); for (const i of Object.values(s.items)) { const [w, h] = this.sim.size(i.type, i.r); for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) busy.add((i.x + a) + ',' + (i.z + b)); } let n = 0; for (const [x, z, r, k] of this.spots) { if (busy.has(Math.floor(x + H) + ',' + Math.floor(z + H)) || Math.abs(x - PIER) < 1.2 && z > H - 1) continue; o.position.set(x, 0, z); o.rotation.y = r; o.scale.setScalar(k); o.updateMatrix(); this.tufts.setMatrixAt(n++, o.matrix); } this.tufts.count = n; this.tufts.instanceMatrix.needsUpdate = true; }
   paintLand(fresh) {
     const g = this.ground.geometry, p = g.attributes.position, c = g.attributes.color, col = new T.Color(), b = new T.Color();
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = noise(x * 1.2, z * 1.2) * .5 + .5, inside = Math.abs(x) < H && Math.abs(z) < H;
-      if (inside && this.sim.owned(Math.floor(x + H), Math.floor(z + H))) col.set('#a5cf68').lerp(b.set('#92c05a'), n); else if (y > -.03) col.set('#6d9f4c').lerp(b.set('#5b8c45'), n); else if (y > -.1) col.set('#a9bf72'); else col.set('#f1dba2').lerp(b.set('#dfc07f'), clamp(-y * .8, 0, 1));
+      if (inside && this.sim.owned(Math.floor(x + H), Math.floor(z + H))) col.set('#9dbb62').lerp(b.set('#82a64c'), n); else if (y > -.03) col.set('#6b8a44').lerp(b.set('#56753a'), n); else if (y > -.1) col.set('#a3a968'); else { col.set('#ecd9ab').lerp(b.set('#cbb07b'), clamp(-y * 1.5, 0, 1)); if (y < -.5) col.lerp(b.set('#f4f7f0'), clamp(1 - Math.abs(y + .66) * 7, 0, .75)); }   // arena mojada y espuma en la orilla
       col.toArray(c.array, i * 3);
     } c.needsUpdate = true;
     const o = new T.Object3D(), cnt = [0, 0, 0, 0], line = []; this.marks.clear(); this.lots = [];
@@ -55,11 +58,11 @@ export class World {
       for (let i = 0; i < 15; i++) { const t = r() < .4 ? 3 : (px + pz + i) % 3, n = cnt[t]++; o.position.set(x0 + .7 + r() * 6.6, 0, z0 + .7 + r() * 6.6); o.rotation.y = r() * 6; o.scale.setScalar(.8 + r() * .7); o.updateMatrix(); this.wild[t].setMatrixAt(n, o.matrix); }
       if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => this.sim.s.parcels.includes((px + a) + ',' + (pz + b)))) { const sg = kit().limb('#7a4c2e', [0, 0, 0], [0, .9, 0], .05).soft('#f0d9a4', 0, 1.05, .05, 1.1, .62, .08).ball('#ffc145', 0, 1.06, .1, .2, .2, .03).limb('#24466b', [0, .96, .13], [0, 1.16, .13], .025).limb('#24466b', [-.1, 1.06, .13], [.1, 1.06, .13], .025).mesh(); sg.scale.setScalar(1.5); sg.position.set(x0 + 4, 0, z0 + 4); sg.rotation.y = .6; this.marks.add(sg); }
     }
-    this.wild.forEach((m, i) => { m.count = cnt[i]; m.instanceMatrix.needsUpdate = true; }); this.grid.geometry.setAttribute('position', new T.Float32BufferAttribute(line, 3));
+    this.layTufts(); this.wild.forEach((m, i) => { m.count = cnt[i]; m.instanceMatrix.needsUpdate = true; }); this.grid.geometry.setAttribute('position', new T.Float32BufferAttribute(line, 3));
     if (fresh) { const [x, z] = fresh.split(',').map(Number); this.burst(x * 8 + 4 - H, .6, z * 8 + 4 - H, ['#4f9e4a', '#a5cf68', '#ffc145'], 60, 3.5); this.focus(x * 8 + 4 - H, z * 8 + 4 - H); }
   }
-  pathKit() { const k = kit(8), s = [[-.26, -.27, .42, .4], [.23, -.3, .44, .34], [-.3, .18, .34, .5], [.14, .1, .46, .36], [.2, .38, .4, .18], [-.02, -.02, .2, .16]]; k.box('#c9ab78', 0, .012, 0, 1, .024, 1); s.forEach(([x, z, w, d], i) => k.soft(['#efdcb4', '#e4cda0', '#f5e6c5'][i % 3], x, .03, z, w, .05, d)); this.road = new T.InstancedMesh(k.geo(), MAT, GRID * GRID); this.road.receiveShadow = true; this.road.frustumCulled = false; this.scene.add(this.road); }
-  paths() { const o = new T.Object3D(); let n = 0; for (const k in this.sim.s.paths) { const [x, z] = k.split(',').map(Number); o.position.set(x - H + .5, 0, z - H + .5); o.rotation.y = ((x * 7 + z * 3) % 4) * Math.PI / 2; o.updateMatrix(); this.road.setMatrixAt(n++, o.matrix); } this.road.count = n; this.road.instanceMatrix.needsUpdate = true; }
+  pathKit() { const k = kit(8), s = [[-.26, -.27, .42, .4], [.23, -.3, .44, .34], [-.3, .18, .34, .5], [.14, .1, .46, .36], [.2, .38, .4, .18], [-.02, -.02, .2, .16]]; k.box('#a98c60', 0, .012, 0, 1, .024, 1); s.forEach(([x, z, w, d], i) => k.soft(['#d9c7a2', '#c9b48c', '#e3d4b4'][i % 3], x, .03, z, w, .05, d)); this.road = new T.InstancedMesh(k.geo(), MAT, GRID * GRID); this.road.receiveShadow = true; this.road.frustumCulled = false; this.scene.add(this.road); }
+  paths() { const o = new T.Object3D(); let n = 0; for (const k in this.sim.s.paths) { const [x, z] = k.split(',').map(Number); o.position.set(x - H + .5, 0, z - H + .5); o.rotation.y = ((x * 7 + z * 3) % 4) * Math.PI / 2; o.updateMatrix(); this.road.setMatrixAt(n++, o.matrix); } this.road.count = n; this.road.instanceMatrix.needsUpdate = true; this.layTufts(); }
 
   /* ---------- edificios ---------- */
   center(i) { const [w, h] = this.sim.size(i.type, i.r); return [i.x - H + w / 2, .8, i.z - H + h / 2]; }
@@ -77,7 +80,7 @@ export class World {
   tickPets(dt) {
     for (const i of Object.values(this.sim.s.items)) {
       const an = ITEMS[i.type].biome ? this.sim.animalsIn(i.id) : []; if (!an.length) continue; const d = ITEMS[i.type], grp = an.map(a => ({ a, size: .45 + .55 * this.sim.growth(a), hungry: a.hunger }));
-      this.ai.tick(dt, grp, d.w, d.h); const og = this.objs.get(i.id).g; for (const { a, b, size } of grp) { const p = this.pets.get(a.id); if (!p) continue; p.root.visible = og.visible; p.root.position.set(og.position.x - d.w / 2 + b.x, .04, og.position.z - d.h / 2 + b.z); p.root.rotation.y = b.h; p.root.scale.setScalar(size * 1.12); p.head.scale.setScalar(1 + (1 - size) * .45); animateAnimal(p, b, dt); }
+      this.ai.tick(dt, grp, d.w, d.h); const og = this.objs.get(i.id).g; for (const { a, b, size } of grp) { const p = this.pets.get(a.id); if (!p) continue; p.root.visible = og.visible; p.root.position.set(og.position.x - d.w / 2 + b.x, .04, og.position.z - d.h / 2 + b.z); p.root.rotation.y = b.h; p.root.scale.setScalar(size * 1.12); p.head.scale.setScalar(1 + (1 - size) * .45); animateAnimal(p, b, dt, this.view.d > 23); }
     }
   }
   crowd() { const legs = kit().soft('#3a4a66', 0, -.13, 0, .1, .28, .11).soft('#2a2630', 0, -.26, .03, .1, .07, .17).geo(); this.folk = LOOKS.map(l => { const m = new T.InstancedMesh(person(l).geo(), MAT, 30); m.castShadow = true; m.frustumCulled = false; m.count = 0; this.scene.add(m); return m; }); this.feet = new T.InstancedMesh(legs, MAT, 70); this.feet.frustumCulled = false; this.feet.count = 0; this.scene.add(this.feet); }
@@ -147,7 +150,7 @@ export class World {
   suggest(type) { const [w, h] = this.sim.size(type), cx = this.goal.x + H - w / 2, cz = this.goal.z + H - h / 2; let b = null; for (let z = 0; z <= GRID - h; z++) for (let x = 0; x <= GRID - w; x++) { const d = (x - cx) ** 2 + (z - cz) ** 2; if ((!b || d < b[2]) && this.sim.free(type, x, z, 0)) b = [x, z, d]; } return b || [Math.round(clamp(cx, 0, 34)), Math.round(clamp(cz, 0, 34))]; }
 
   frame(dt) {
-    this.t += dt; const v = this.view, g = this.goal, f = 1 - Math.exp(-dt * 9); for (const k in v) v[k] += (g[k] - v[k]) * f; const c = this.cam; c.position.set(v.x + Math.sin(v.yaw) * Math.cos(v.pitch) * v.d, Math.sin(v.pitch) * v.d, v.z + Math.cos(v.yaw) * Math.cos(v.pitch) * v.d); c.lookAt(v.x, .4, v.z); c.updateMatrixWorld();
+    this.t += dt; clock.value = this.t; flow(this.t); const v = this.view, g = this.goal, f = 1 - Math.exp(-dt * 9); for (const k in v) v[k] += (g[k] - v[k]) * f; const c = this.cam; c.position.set(v.x + Math.sin(v.yaw) * Math.cos(v.pitch) * v.d, Math.sin(v.pitch) * v.d, v.z + Math.cos(v.yaw) * Math.cos(v.pitch) * v.d); c.lookAt(v.x, .4, v.z); c.updateMatrixWorld();
     const q = clamp(v.d * .75, 9, 27); this.sun.position.set(v.x - 14, 24, v.z + 6); this.sun.target.position.set(v.x, 0, v.z); const sc = this.sun.shadow.camera; if (Math.abs((sc.right || 0) - q) > .5) { sc.left = sc.bottom = -q; sc.right = sc.top = q; sc.near = 2; sc.far = 62; sc.updateProjectionMatrix(); }
     for (const o of this.objs.values()) { if (o.pop < 1) { o.pop = Math.min(1, o.pop + dt * 2.6); const s = o.pop, e = 1 + 2.2 * (s - 1) ** 3 + 1.2 * (s - 1) ** 2; o.g.scale.set(e, e, e); } if (o.spin) { const [ax, sp] = o.spin.userData.spin; o.spin.rotation[ax] += dt * sp; } }
     this.sea.position.y = -.62 + Math.sin(this.t * .8) * .05; this.tickPets(dt); this.tickFolk(); this.tickDrops(dt); this.tickFx(dt); this.tickBubbles(); this.r.render(this.scene, c);

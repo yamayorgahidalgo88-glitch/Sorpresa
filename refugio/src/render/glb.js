@@ -1,0 +1,17 @@
+// Lector de los .glb que salen de blender/. Sin dependencias: geometrías, esqueleto, texturas y animaciones.
+import * as T from '../../vendor/three.module.min.js';
+const TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }, N = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+const ATTR = { POSITION: 'position', NORMAL: 'normal', TEXCOORD_0: 'uv', JOINTS_0: 'skinIndex', WEIGHTS_0: 'skinWeight', COLOR_0: 'color' };
+export async function readGLB(url) {
+  const res = await fetch(url); if (!res.ok) throw new Error(url + ' ' + res.status); const buf = await res.arrayBuffer(), dv = new DataView(buf), nj = dv.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, nj))), base = 28 + nj;
+  const arr = i => { const a = j.accessors[i], v = j.bufferViews[a.bufferView], K = TYPES[a.componentType], n = N[a.type], off = base + (v.byteOffset || 0), st = v.byteStride, w = n * K.BYTES_PER_ELEMENT; if (!st || st === w) return new K(buf.slice(off, off + a.count * w)); const o = new K(a.count * n); for (let r = 0; r < a.count; r++) o.set(new K(buf, off + r * st, n), r * n); return o; };
+  const attr = i => new T.BufferAttribute(arr(i), N[j.accessors[i].type], !!j.accessors[i].normalized);
+  const geos = {}; for (const m of j.meshes) { const g = new T.BufferGeometry(), p = m.primitives[0]; for (const k in p.attributes) if (ATTR[k]) g.setAttribute(ATTR[k], attr(p.attributes[k])); g.setIndex(attr(p.indices)); geos[m.name] = g; }
+  const tex = {}; await Promise.all(j.images.map(async im => { const v = j.bufferViews[im.bufferView], bmp = await createImageBitmap(new Blob([new Uint8Array(buf, base + v.byteOffset, v.byteLength)], { type: im.mimeType }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); const t = new T.Texture(bmp); t.flipY = false; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; if (im.name.endsWith('color')) { t.colorSpace = T.SRGBColorSpace; tex.color = t; } else tex.normal = t; }));
+  const safe = s => s.replace(/\./g, '_'), skin = j.skins[0], inv = arr(skin.inverseBindMatrices), joint = new Map(skin.joints.map((n, i) => [n, i]));
+  const bones = skin.joints.map(n => { const d = j.nodes[n]; return { name: safe(d.name), t: d.translation || [0, 0, 0], r: d.rotation || [0, 0, 0, 1], kids: (d.children || []).filter(c => joint.has(c)).map(c => joint.get(c)) }; });
+  const clips = {}; for (const a of j.animations) clips[a.name] = new T.AnimationClip(a.name, -1, a.channels.map(c => { const s = a.samplers[c.sampler], t = arr(s.input), name = safe(j.nodes[c.target.node].name); let v = arr(s.output); if (v instanceof Int16Array) v = Float32Array.from(v, x => x / 32767); return c.target.path === 'rotation' ? new T.QuaternionKeyframeTrack(name + '.quaternion', t, v) : new T.VectorKeyframeTrack(name + '.position', t, v); }));
+  const inverses = bones.map((_, i) => new T.Matrix4().fromArray(inv, i * 16));
+  const skeleton = () => { const b = bones.map(d => { const o = new T.Bone(); o.name = d.name; o.position.fromArray(d.t); o.quaternion.fromArray(d.r); return o; }), child = new Set(); bones.forEach((d, i) => d.kids.forEach(c => { b[i].add(b[c]); child.add(c); })); return { roots: b.filter((_, i) => !child.has(i)), skel: new T.Skeleton(b, inverses) }; };
+  return { geos, tex, clips, skeleton, extras: j.asset.extras || {} };
+}

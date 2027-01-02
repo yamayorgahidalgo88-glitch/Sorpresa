@@ -114,7 +114,7 @@ def gait(S, duty, ph, lift, bob, pitch=0, nod=.05, k=1, flexspine=0, flap=0):
 lat = {'h.L': 0, 'f.L': .75, 'h.R': .5, 'f.R': .25}
 if sp == 'jirafa': lat = {'h.L': 0, 'f.L': .88, 'h.R': .5, 'f.R': .38}
 gal = {'h.L': 0, 'h.R': .9, 'f.L': .55, 'f.R': .43}; tro = {'h.L': 0, 'f.R': 0, 'h.R': .5, 'f.L': .5}
-CF = dict(cebra=((.62, .64), (1.15, .30, gal, .24, .07, .07)), jirafa=((.50, .66), (.80, .36, gal, .2, .05, .06)), elefante=((.42, .70), (.62, .52, lat, .12, .02, 0)), oso=((.70, .66), (1.1, .36, gal, .24, .07, .11)), zorro=((.80, .60), (1.55, .28, gal, .3, .1, .1)), capibara=((.75, .66), (1.3, .36, gal, .26, .07, .09)), tortuga=((.62, .74), (.7, .66, lat, .16, .015, 0)), flamenco=((.42, .62), (.6, .45, tro, .2, .03, 0)), pinguino=((.34, .60), (.5, .52, tro, .18, .03, 0)))[sp]
+CF = dict(cebra=((.62, .64), (1.15, .30, gal, .24, .07, .07)), jirafa=((.50, .66), (.80, .36, gal, .2, .05, .06)), elefante=((.42, .70), (.62, .52, lat, .12, .02, 0)), oso=((.70, .66), (1.1, .36, gal, .24, .07, .11)), zorro=((.80, .60), (1.55, .28, gal, .3, .1, .1)), capibara=((.75, .66), (1.3, .36, gal, .26, .07, .09)), tortuga=((.62, .74), (.7, .66, lat, .16, .015, 0)), flamenco=((.42, .62), (.6, .45, tro, .2, .03, 0)), pinguino=((.85, .60), (1.1, .52, tro, .2, .03, 0)))[sp]
 fn, st = gait(CF[0][0], CF[0][1], lat if not birds else tro, .13 if sp not in ('elefante',) else .09, .008, 0, .035); clip('walk', 30, 2, fn); meta['walk'] = st
 c = CF[1]; fn, st = gait(c[0], c[1], c[2], c[3], c[4], c[5], .06, flexspine=.13 if sp in ('zorro', 'oso', 'capibara') else 0, flap=.9 if sp == 'flamenco' else .7 if sp == 'pinguino' else 0); clip('run', 20, 1, fn); meta['run'] = st
 stand = lambda po, **k: po.legs.update({l: dict(k.get(l, {})) for l in LEGS})

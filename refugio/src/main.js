@@ -1,12 +1,13 @@
 // Arranque: carga, une sistemas y lleva el bucle.
 import { Sim } from './systems/sim.js'; import { Visitors } from './systems/visitors.js'; import { AnimalAI } from './systems/animalAI.js';
-import { SaveStore, newState } from './core/save.js'; import { World, photographer } from './render/world.js'; import { makeAnimal } from './render/animals.js'; import { makeItem, person, CAST } from './render/props.js';
+import { SaveStore, newState } from './core/save.js'; import { World, photographer } from './render/world.js'; import { makeAnimal, loadAnimals } from './render/animals.js'; import { makeItem, person, CAST } from './render/props.js';
 import { Sound } from './audio/audio.js'; import { UI } from './ui/ui.js'; import { ITEMS } from './data/buildings.js'; import { SPECIES } from './data/species.js';
 const load = document.getElementById('load'), msg = t => { document.getElementById('loadmsg').textContent = t; };
 const rest = () => new Promise(r => setTimeout(r));
 async function pictures() {
+  await loadAnimals(Object.keys(SPECIES), k => msg(`Despertando a los animales… ${Math.round(k * 100)} %`));
   const P = {}, ph = photographer(); let n = 0; const all = Object.keys(SPECIES).length + Object.keys(ITEMS).length;
-  for (const k in SPECIES) { const a = makeAnimal(k); P['sp_' + k] = ph.shoot(a.root, { yaw: .75, pitch: .22 }); if (++n % 4 === 0) { msg(`Despertando a los animales… ${Math.round(n / all * 100)} %`); await rest(); } }
+  for (const k in SPECIES) { const a = makeAnimal(k); P['sp_' + k] = ph.shoot(a.root, { yaw: .75, pitch: .22 }); if (++n % 3 === 0) await rest(); }
   for (const k in ITEMS) { P[k] = ph.shoot(makeItem(k, ITEMS[k]), { pitch: .55 }); if (++n % 4 === 0) { msg(`Ordenando el taller… ${Math.round(n / all * 100)} %`); await rest(); } }
   for (const k in CAST) P['who_' + k] = ph.shoot(person(CAST[k]).mesh(), { yaw: .25, pitch: .06, zoom: 1.75, y: .68 }); ph.done(); return P;
 }
