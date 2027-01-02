@@ -1,9 +1,9 @@
-import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270102a';
-import { DIA } from './diamante.js?v=20270102a';
-import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270102a';
-import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270102a';
-import * as NRM from './normas.js?v=20270102a';
-import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270102a';
+import { createCharacter, createProp, createFx, createOrb, createBat, createPortal, setupScene, mountCoin, mountBlister, mountLab, suelta3D, podaModelos, THREE } from './models.js?v=20270102b';
+import { DIA } from './diamante.js?v=20270102b';
+import { FICHA, areaSvg, FICON, FLEGEND } from './fichas.js?v=20270102b';
+import { SH_FRAMES, SH_DRAWS, SH_COLORS, cleanSh, shieldSvg } from './escudos.js?v=20270102b';
+import * as NRM from './normas.js?v=20270102b';
+import { abrirSobre, cerrarSobre, precargarSobre } from './sobre.js?v=20270102b';
 
 /* =========================================================
    DATOS
@@ -272,8 +272,8 @@ const CHARS = {
     abilName: 'No me mires a mí', desc: 'Súper (se carga con 8 básicos): salen 2 sombras entre los rivales. Durante 2 s, los rivales a 2 casillas o menos de una sombra solo pueden atacarla a ella. Cada sombra aguanta 150 de daño. A ★2 las sombras explotan al irse o al romperse: 50 de daño a los rivales de alrededor. A ★3 salen 3 sombras y la explosión aturde 1 s. A los jefes no los provoca. Pasiva «Manos largas»: la primera vez en cada ronda que un rival se le pega, sus cuatro manos lo agarran y lo dejan quieto 1,5 s.',
     lv: ['Desbloquea el súper No me mires a mí (2 sombras que provocan 2 s) y la pasiva Manos largas.', 'Las sombras explotan al irse o al romperse: 50 de daño alrededor.', 'Salen 3 sombras y la explosión aturde 1 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  amonra: { name: 'Amon-Ra', cost: 4, soon: true, role: 'Guardián de la pirámide', color: '#e8a93a', hp: 900, atk: 45, range: 2, as: 0.9, ms: 0.85, abil: 'amonra',
-    atkName: 'Latigazo de vendas', atkDesc: 'azota con sus vendas a un rival a 2 casillas o menos, en línea recta: 45 de daño. Cada golpe lo deja un 10 % más lento al moverse (hasta un 50 %). Recarga 0,9 s.',
+  amonra: { name: 'Amon-Ra', cost: 4, soon: true, role: 'Guardián de la pirámide', color: '#e8a93a', hp: 900, atk: 50, range: 2, as: 0.9, ms: 0.85, abil: 'amonra',
+    atkName: 'Latigazo de vendas', atkDesc: 'azota con sus vendas a un rival a 2 casillas o menos, en línea recta: 50 de daño. Cada golpe lo deja un 10 % más lento al moverse (hasta un 50 %). Recarga 0,9 s.',
     abilName: 'Eclipse', desc: 'No tiene súper. Al empezar la ronda, un sol se eclipsa sobre el campo y sale un símbolo al azar: el Ojo de Horus (su equipo gana un escudo del 10 % de la vida), la Pluma de Shu (su equipo recarga un 15 % más rápido durante 4 s), el Disco de Ra (deslumbra 2 s a todos los rivales: fallan la mitad de sus básicos)… o nada. Los símbolos mejoran un poco a ★2 y ★3.',
     lv: ['Eclipse: escudo del 10 %, recarga un 15 % más rápida o deslumbrar 2 s.', 'Escudo del 12 %, recarga un 18 % más rápida o deslumbrar 2,5 s.', 'Escudo del 14 %, recarga un 20 % más rápida o deslumbrar 3 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -4566,7 +4566,7 @@ function socVe(v) {
     V.innerHTML = `<button data-b="340,470,545,580" class="soczona cart" id="socClan" aria-label="Clan"></button><button data-b="150,90,530,470" class="soczona" data-a="clan" aria-label="Clan"></button><button data-b="560,1155,760,1300" class="soczona cart gira${window.LANG === 'en' ? ' en' : ''}" id="socAmi" aria-label="Amigos"></button><button data-b="660,378,826,535" class="soczona" id="socNov" aria-label="Novedades"></button><button data-b="590,900,915,1160" class="soczona" data-a="amigos" aria-label="Amigos"></button>`;
     $('#socClan').onclick = () => { sfx.click(); socVe('clan'); }; $('#socNov').onclick = () => { sfx.click(); openNews(true); }; $('#socAmi').onclick = () => { sfx.click(); socVe('amigos'); }; V.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx.click(); socVe(b.dataset.a); }); socAvisos();
     socBand(); if (sinClan) { $('#clPanel').classList.remove('hide'); $('#clPT').textContent = 'Clan'; openClub('info'); }
-    if (isDevAcc()) import('./plaza_dev.js?v=20270102a').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
+    if (isDevAcc()) import('./plaza_dev.js?v=20270102b').then(m => { if (SOC.v === 'plaza') m.boton($('#friends')); }).catch(() => { });   // botón pequeño para provocar cosas en la plaza: solo cuentas de desarrollo
     socPon('plaza', paseantes().map(t => ({ t, tex: activeSkinTex(t) })));
   } else if (v === 'amigos') { V.innerHTML = ''; renderFriends(); probeFriends(); socAmigos(); }
   else {
@@ -4764,7 +4764,7 @@ const NEWS = { v: 'n24' };   // al cambiar v, la ventana sale sola una vez. Los 
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces
-  let M; try { M = await import('./novedades.js?v=20270102a'); } catch (e) { return el.remove(); }
+  let M; try { M = await import('./novedades.js?v=20270102b'); } catch (e) { return el.remove(); }
   PROG.news = NEWS.v; saveProg();
   M.abre({ el, ic, pub: TYPES, en: window.LANG === 'en', nombre: t => CHARS[t].name, click: () => sfx.click(), cara: t => `<img src="assets/ava/${t}.webp?v=10" alt="${CHARS[t].name}" loading="lazy" style="--fam:${CHARS[t].color}">` });
   const close = () => { sfx.click(); el.remove(); }; el.querySelector('.mdx').onclick = close; el.onclick = e => { if (e.target === el) close(); };
