@@ -3,7 +3,7 @@
    V: [versión, nombre es, nombre en, [[icono, es, en, [caras]?], …]] */
 export const V = [
   ['0.28.6', 'Más por tu elixir', 'More for your elixir', [
-    ['espada', 'Sevora y Clomny valían su coste a medias y suben. Sevora: 820 de vida y 98 de daño. Clomny: 880 de vida y 40 de daño por martillo.', 'Sevora and Clomny weren’t quite worth their cost, so they get a boost. Sevora: 820 health and 98 damage. Clomny: 880 health and 40 damage per hammer.', ['sevora', 'clomny']],
+    ['espada', 'Sevora y Clomny valían su coste a medias y suben. Sevora: 880 de vida y 105 de daño. Clomny: 880 de vida y 40 de daño por martillo.', 'Sevora and Clomny weren’t quite worth their cost, so they get a boost. Sevora: 880 health and 105 damage. Clomny: 880 health and 40 damage per hammer.', ['sevora', 'clomny']],
     ['corona', 'Meta actualizado con sus nuevos puestos.', 'Meta updated with their new spots.']]],
   ['0.28.5', 'Fuera del agua', 'Out of the water', [
     ['dado', 'Arreglado: si la ronda acababa con Batisko sumergido, se quedaba hundido en el suelo en la ronda siguiente.', 'Fixed: if a round ended while Batisko was underwater, he stayed sunk into the floor in the next round.', ['batisko']]]],
