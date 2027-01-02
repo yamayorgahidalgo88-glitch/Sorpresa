@@ -19,7 +19,7 @@ export class World {
     this.terrain(); this.items = new T.Group(); this.fauna = new T.Group(); this.marks = new T.Group(); s.add(this.items, this.fauna, this.marks);
     this.pathKit(); this.crowd(); this.fx(); this.bubbles(); this.input();
     const lh = lighthouse(); lh.position.set(24.5, .1, 15); lh.rotation.y = -.7; s.add(lh); this.quality(sim.s.settings.shadows);
-    sim.on('item', e => { this.onItem(e); this.layTufts(); }); sim.on('paths', () => this.paths()); sim.on('land', k => this.paintLand(k)); sim.on('animal', () => this.syncPets()); sim.on('fed', id => { const i = sim.s.items[id]; for (const a of sim.animalsIn(id)) { const b = this.ai.b.get(a.id); if (b && b.st !== 'eat') { b.st = 'idle'; b.t = 0; } } this.burst(...this.center(i), ['#ffc145', '#4f9e4a'], 16); });
+    sim.on('item', e => { this.onItem(e); this.layTufts(); }); sim.on('paths', () => this.paths()); sim.on('land', k => this.paintLand(k)); sim.on('animal', () => this.syncPets()); this.offs = []; sim.on('freed', e => this.sendoff(e)); sim.on('fed', id => { const i = sim.s.items[id]; for (const a of sim.animalsIn(id)) { const b = this.ai.b.get(a.id); if (b && b.st !== 'eat') { b.st = 'idle'; b.t = 0; } } this.burst(...this.center(i), ['#ffc145', '#4f9e4a'], 16); });
     this.reload(); this.resize(); addEventListener('resize', () => this.resize());
   }
   reload() { this.items.clear(); this.objs.clear(); for (const p of this.pets.values()) this.fauna.remove(p.root); this.pets.clear(); for (const d of this.drops.values()) this.scene.remove(d.g); this.drops.clear(); for (const i of Object.values(this.sim.s.items)) this.onItem({ kind: 'load', item: i }); this.paths(); this.paintLand(); this.syncPets(); }
@@ -91,6 +91,9 @@ export class World {
     }
     for (const c of this.folk) c.end(); this.keeper.begin(); this.keeper.put(PIER + .55, .15, H + .5, -.5, 'idle', this.t / 7, 1.04); this.keeper.end();
   }
+  // despedida: la pareja sale en globo hacia su isla
+  sendoff({ hab }) { const i = this.sim.s.items[hab]; if (!i) return; const [x, , z] = this.center(i), g = new T.Group(), box = crate(), ball = balloon(); ball.position.y = .7; g.add(box, ball); g.position.set(x, .05, z); this.scene.add(g); this.offs.push({ g, x, z, t: 0 }); this.burst(x, .7, z, ['#f2695c', '#ff8a9c', '#ffc145', '#fffaf0'], 60, 2.6); this.focus(x, z + 1, 15); }
+  tickOffs(dt) { for (const o of this.offs) { o.t += dt; const u = Math.max(0, o.t - .8); o.g.position.set(o.x + u * u * .28, .05 + u * u * .34, o.z + u * u * .22); o.g.rotation.z = Math.sin(this.t * 1.5) * .05; if (o.t > 9) this.scene.remove(o.g); } this.offs = this.offs.filter(o => o.t <= 9); }
   tickDrops(dt) {
     const s = this.sim.s; for (const d of s.deliveries) {
       let o = this.drops.get(d.id); if (!o) { o = { g: new T.Group(), box: crate(), ball: balloon(), out: 0 }; o.g.add(o.box, o.ball); this.scene.add(o.g); this.drops.set(d.id, o); }
@@ -156,7 +159,7 @@ export class World {
     this.t += dt; clock.value = this.t; flow(this.t); const v = this.view, g = this.goal, f = 1 - Math.exp(-dt * 9); for (const k in v) v[k] += (g[k] - v[k]) * f; const c = this.cam; c.position.set(v.x + Math.sin(v.yaw) * Math.cos(v.pitch) * v.d, Math.sin(v.pitch) * v.d, v.z + Math.cos(v.yaw) * Math.cos(v.pitch) * v.d); c.lookAt(v.x, .4, v.z); c.updateMatrixWorld();
     const q = clamp(v.d * .75, 9, 27); this.sun.position.set(v.x - 14, 24, v.z + 6); this.sun.target.position.set(v.x, 0, v.z); const sc = this.sun.shadow.camera; if (Math.abs((sc.right || 0) - q) > .5) { sc.left = sc.bottom = -q; sc.right = sc.top = q; sc.near = 2; sc.far = 62; sc.updateProjectionMatrix(); }
     for (const o of this.objs.values()) { if (o.pop < 1) { o.pop = Math.min(1, o.pop + dt * 2.6); const s = o.pop, e = 1 + 2.2 * (s - 1) ** 3 + 1.2 * (s - 1) ** 2; o.g.scale.set(e, e, e); } if (o.spin) { const [ax, sp] = o.spin.userData.spin; o.spin.rotation[ax] += dt * sp; } }
-    this.sea.position.y = -.62 + Math.sin(this.t * .8) * .05; const B = this.boat; B.position.set(PIER + 2.05, this.sea.position.y + .03 + Math.sin(this.t * 1.1) * .03, H + 4.7); B.rotation.set(Math.sin(this.t * .9) * .025, .06, Math.sin(this.t * .7 + 1) * .035); this.tickPets(dt); this.tickFolk(); this.tickDrops(dt); this.tickFx(dt); this.tickBubbles(); this.r.render(this.scene, c);
+    this.sea.position.y = -.62 + Math.sin(this.t * .8) * .05; const B = this.boat; B.position.set(PIER + 2.05, this.sea.position.y + .03 + Math.sin(this.t * 1.1) * .03, H + 4.7); B.rotation.set(Math.sin(this.t * .9) * .025, .06, Math.sin(this.t * .7 + 1) * .035); this.tickPets(dt); this.tickFolk(); this.tickDrops(dt); this.tickOffs(dt); this.tickFx(dt); this.tickBubbles(); this.r.render(this.scene, c);
   }
 }
 // Fotos 3D para menús: se hacen al arrancar en un lienzo aparte que luego se libera.

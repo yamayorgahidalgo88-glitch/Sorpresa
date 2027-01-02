@@ -45,3 +45,5 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #ui:has(#trip) #toasts{top:calc(176px + var(--st))}@media(max-height:480px){#ui:has(#trip) #toasts{top:112px}}
 
 .gen{display:block;font-style:normal;font-size:12px;font-weight:800;color:#b0631a}.pet .txt{display:block}.duo{display:flex;flex-direction:column;gap:8px;text-align:center}.two{display:flex;align-items:center;justify-content:center;gap:8px}.two img{width:62px;height:62px;object-fit:contain}.two b{font-size:22px}.two .dark{filter:brightness(0) opacity(.3)}.mix{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:2px solid #0001}.mix .two img{width:46px;height:46px}.mix small{display:block;font-weight:600}
+
+.guard{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center}.guard img{width:118px;height:118px;object-fit:contain}.guard .dark{filter:brightness(0) opacity(.35)}.guard.on{background:linear-gradient(120deg,#fff3c4,#ffe1a0)}.wildpop .meter{position:relative;margin:3px 0}.wildpop .meter u{position:absolute;top:0;width:2px;height:100%;background:#24466b}.wildpop small{font-weight:600;line-height:1.15}

@@ -3,7 +3,7 @@ import * as T from '../../vendor/three.module.min.js';
 import { readGLB } from './glb.js';
 const LIB = {}, EYE = new T.MeshStandardMaterial({ vertexColors: true, roughness: .12 });
 export async function loadAnimals(list, tick = () => {}) {
-  let n = 0; await Promise.all(list.map(async sp => { const g = await readGLB(`assets/animales/${sp}.glb`); g.mat = new T.MeshStandardMaterial({ map: g.tex.color, normalMap: g.tex.normal, normalScale: new T.Vector2(1.15, -1.15), roughness: sp === 'tortuga' ? .62 : .84 }); LIB[sp] = g; tick(++n / list.length); }));
+  let n = 0; await Promise.all(list.map(async sp => { const g = await readGLB(`assets/animales/${sp}.glb`); g.mat = new T.MeshStandardMaterial({ map: g.tex.color, normalMap: g.tex.normal, normalScale: new T.Vector2(1.15, -1.15), roughness: sp === 'tortuga' ? .62 : .84 }); if (sp === 'ciervobrasa') { g.mat.emissive.set('#fff'); g.mat.emissiveMap = g.tex.color; g.mat.emissiveIntensity = .55; } LIB[sp] = g; tick(++n / list.length); }));
 }
 // hundirse en el agua: cuánto baja el cuerpo y qué hace mientras
 const SWIM = { capibara: [.19, 'walk', .55], flamenco: [.13, 'eat', 1], pinguino: [.3, 'walk', .6], tortuga: [.1, 'walk', .5] };

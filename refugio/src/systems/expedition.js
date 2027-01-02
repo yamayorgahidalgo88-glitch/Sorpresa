@@ -1,7 +1,7 @@
 // Una salida en el buggy: conducir, seguir rastros, no asustar y ganarse la confianza. Sin 3D: se prueba con Node.
 import { Bus } from '../core/events.js';
 import { ISLANDS, WILD } from '../data/islands.js';
-import { SPECIES } from '../data/species.js';
+import { GUARDIANS } from '../data/guardians.js'; import { SPECIES } from '../data/species.js';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), turn = (a, b) => ((b - a + Math.PI * 3) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
 export const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
 export const VMAX = 6.2, CAGES = 3, HEAR = 13;
@@ -27,7 +27,10 @@ export class Expedition extends Bus {
     for (const [kind, n] of d.trees) for (let i = 0; i < n; i++) { const a = r() * 6.283, q = Math.sqrt(r()) * d.r * .93, x = Math.cos(a) * q, z = Math.sin(a) * q; if (height(d, x, z) > .3 && Math.hypot(x - this.car.x, z - this.car.z) > 5) this.things.push({ kind, x, z, s: .9 + r() * .8, a: r() * 6, r: kind === 'arbusto' ? 0 : kind === 'hielo' ? .55 : .28 }); }
     for (let i = 0; i < 22; i++) { const a = r() * 6.283, q = Math.sqrt(r()) * d.r * .95, x = Math.cos(a) * q, z = Math.sin(a) * q; if (height(d, x, z) > .1 && Math.hypot(x - this.car.x, z - this.car.z) > 5) this.things.push({ kind: 'roca', x, z, s: .7 + r() * 1.1, a: r() * 6, r: .55 }); }
     const pool = d.species.filter(k => SPECIES[k].level <= sim.s.level), weight = k => RARE[SPECIES[k].rarity] ** 2; this.animals = [];
-    for (let i = 0; i < 5; i++) { let w = rnd() * pool.reduce((n, k) => n + weight(k), 0), sp = pool.find(k => (w -= weight(k)) <= 0) || pool[0]; const [x, z] = this.spot(15, this.animals.concat([this.car]), 11); const a = { id: i, sp, x, z, h: rnd() * 6.28, v: 0, st: 'idle', phase: rnd() * 9, t: rnd() * 4, fear: 0, flees: 0, trail: [], seen: false, gone: false, size: .85 + rnd() * .25 }; this.animals.push(a); this.lay(a, this.between(this.car, a, .35 + rnd() * .2)); }
+    for (let i = 0, n = 5 + Math.min(2, Math.floor(sim.freeTotal() / 30)); i < n; i++) { let w = rnd() * pool.reduce((n, k) => n + weight(k), 0), sp = pool.find(k => (w -= weight(k)) <= 0) || pool[0]; const [x, z] = this.spot(15, this.animals.concat([this.car]), 11); const a = { id: i, sp, x, z, h: rnd() * 6.28, v: 0, st: 'idle', phase: rnd() * 9, t: rnd() * 4, fear: 0, flees: 0, trail: [], seen: false, gone: false, size: .85 + rnd() * .25 }; this.animals.push(a); this.lay(a, this.between(this.car, a, .35 + rnd() * .2)); }
+    // los que ya viven libres no huyen del buggy; el guardián pasea si está despierto
+    this.free = d.species.filter(k => sim.pop(key, k) >= 2).slice(0, 3).flatMap(sp => { const [x, z] = this.spot(8, [], 0); return [0, 1].map(i => ({ sp, x: x + i * .9, z: z + i * .7, h: rnd() * 6.28, v: 0, st: 'idle', phase: rnd() * 9, t: rnd() * 4, size: .9 + rnd() * .15, free: true, met: false })); });
+    const g = sim.awake(key) && this.spot(13, [], 0); this.guard = g ? { sp: GUARDIANS[key].model, x: g[0], z: g[1], h: rnd() * 6.28, v: 0, st: 'idle', phase: 0, t: 2, size: .77, pace: .55, met: false } : null;
     this.crates = [0, 1, 2].map(i => { const [x, z] = this.spot(10, [], 0); return { id: i, x, z, open: false }; }); const [sx, sz] = this.spot(18, [], 0); this.solar = { x: sx, z: sz, used: false };
   }
   get battery() { return this.sim.s.exp.battery; }
@@ -47,6 +50,8 @@ export class Expedition extends Bus {
     const st = c.v * dt; c.x += Math.sin(c.h) * st; c.z += Math.cos(c.h) * st; this.moved += Math.abs(st); this.wet = wet;
     if (drive) { s.exp.battery = Math.max(0, s.exp.battery - Math.abs(st) * .26 * (wet ? 2 : 1) * (this.d.ice ? 1.2 : 1) / (1 + .09 * (this.lv.bruna - 1))); if (!s.exp.battery && !this.flat) { this.flat = true; this.emit('flat'); } }
     for (const o of this.things) if (o.r) { const dx = c.x - o.x, dz = c.z - o.z, q = Math.hypot(dx, dz) || .01, k = o.r * o.s + .62; if (q < k) { c.x += dx / q * (k - q); c.z += dz / q * (k - q); if (c.v > 2.5) this.emit('bump'); c.v *= .9; } }
+    const G = this.guard; if (G) { const dx = c.x - G.x, dz = c.z - G.z, q = Math.hypot(dx, dz) || .01; if (q < 2.3) { c.x += dx / q * (2.3 - q); c.z += dz / q * (2.3 - q); c.v *= .8; } if (q < 6) { G.v = 0; G.st = 'idle'; G.t = 1; G.h += clamp(turn(G.h, Math.atan2(dx, dz)), -1.2 * dt, 1.2 * dt); } else this.roam(G, dt); G.phase += dt; if (q < 5 && !G.met) { G.met = true; const r = this.sim.gift(this.key); this.emit('guardian', { a: G, got: r.ok ? r.got : null }); } }
+    for (const a of this.free) { a.phase += dt; a.t -= dt; this.roam(a, dt); if (!a.met && Math.hypot(a.x - c.x, a.z - c.z) < 4.5) { a.met = true; this.emit('hello', a); } }
     const far = Math.hypot(c.x, c.z), lim = this.d.r + 7; if (far > lim) { c.x *= lim / far; c.z *= lim / far; c.v *= .8; }
     for (const q of this.crates) if (!q.open && Math.hypot(q.x - c.x, q.z - c.z) < 1.7) this.openCrate(q);
     if (!this.solar.used && Math.hypot(this.solar.x - c.x, this.solar.z - c.z) < 2.2) { this.solar.used = true; s.exp.battery = Math.min(100, s.exp.battery + 35); this.flat = false; this.emit('solar'); }
@@ -60,9 +65,14 @@ export class Expedition extends Bus {
     const noise = Math.min(1, Math.abs(c.v) / VMAX), hear = HEAR - this.lv.tomasin * .5;
     if (d < hear && noise > .28) { const was = a.fear; a.fear += dt * W.shy * (noise - .2) ** 1.3 * (1.25 - d / hear) * 1.9; if (a.fear > .45 && was <= .45) { a.st = 'alerta'; a.t = 2.5; this.emit('alert', a); } if (a.fear >= 1) return this.flee(a); } else a.fear = Math.max(0, a.fear - dt * .1);
     if (a.st === 'alerta') { a.h += clamp(turn(a.h, Math.atan2(c.x - a.x, c.z - a.z)), -3 * dt, 3 * dt); if (a.fear < .2) a.st = 'idle'; }
-    else if (a.st === 'walk') { const dx = a.goal[0] - a.x, dz = a.goal[1] - a.z, q = Math.hypot(dx, dz); a.h += clamp(turn(a.h, Math.atan2(dx, dz)), -2.4 * dt, 2.4 * dt); a.v = Math.min(.45, W.run * .3); const st = Math.min(q, a.v * dt); a.x += dx / (q || 1) * st; a.z += dz / (q || 1) * st; if (q < .1 || a.t <= 0) { a.st = this.rnd() < .6 ? 'eat' : 'idle'; a.t = 3 + this.rnd() * 5; a.v = 0; } }
-    else if (a.t <= 0) { const an = this.rnd() * 6.28, x = a.x + Math.cos(an) * 1.6, z = a.z + Math.sin(an) * 1.6; if (this.rnd() < .5 && this.h(x, z) > .3 && !this.things.some(t => t.r && Math.hypot(t.x - x, t.z - z) < 1.3)) { a.goal = [x, z]; a.st = 'walk'; a.t = 6; } else { a.st = this.rnd() < .5 ? 'eat' : 'idle'; a.t = 3 + this.rnd() * 4; } }
+    else this.roam(a, dt);
     if (d < 5 && Math.abs(c.v) < 1 && (!this.near || d < this.near.d)) this.near = { a, d };
+  }
+  // ir de un lado a otro, pastar y mirar
+  roam(a, dt) {
+    if (a === this.guard) a.t -= dt;
+    if (a.st === 'walk') { const dx = a.goal[0] - a.x, dz = a.goal[1] - a.z, q = Math.hypot(dx, dz); a.h += clamp(turn(a.h, Math.atan2(dx, dz)), -2.4 * dt, 2.4 * dt); a.v = a.pace || Math.min(.45, WILD[a.sp].run * .3); const st = Math.min(q, a.v * dt); a.x += dx / (q || 1) * st; a.z += dz / (q || 1) * st; if (q < .1 || a.t <= 0) { a.st = this.rnd() < .6 ? 'eat' : 'idle'; a.t = 3 + this.rnd() * 5; a.v = 0; } }
+    else if (a.t <= 0) { const an = this.rnd() * 6.28, far = a.pace ? 5 : 1.6, x = a.x + Math.cos(an) * far, z = a.z + Math.sin(an) * far; if (this.rnd() < .5 && this.h(x, z) > .3 && !this.things.some(t => t.r && Math.hypot(t.x - x, t.z - z) < 1.3)) { a.goal = [x, z]; a.st = 'walk'; a.t = a.pace ? 14 : 6; } else { a.st = this.rnd() < .5 ? 'eat' : 'idle'; a.t = 3 + this.rnd() * 4; } }
   }
   flee(a) {
     a.flees++; if (this.pact?.a === a) this.pact = null; if (a.flees > 3) { a.gone = true; this.emit('lost', a); return; }
