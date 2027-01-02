@@ -1,5 +1,5 @@
 # Cerebro — Índice (leer primero)
-Última actualización: 2027-01-01
+Última actualización: 2027-01-02
 
 ## Archivos
 - `TRASPASO.md` — ESTADO ACTUAL y cómo trabajar (se carga solo al iniciar)
@@ -12,7 +12,7 @@
 - `proyectos/grevos_personajes.md` — la misma tabla en texto (leer esta para consultar personajes)
 - `decisiones.md` — qué se decidió y por qué (cerebro + juego)
 - `pendientes.md` — tareas abiertas
-- `proyectos/ranking_grupos.md` — ranking de grupos a ★1, ★2 y ★3 y media (01-01, orden del Meta)
+- `proyectos/ranking_grupos.md` — ranking de grupos a ★1, ★2 y ★3 y media (02-01, orden del Meta)
 - `../tools/torneo_real.js` — torneo REALISTA (cada uno en su fila natural, equipos equilibrados, ★1/2/3): usar este para los rankings
 - `../tools/torneo_auto.sh` — torneo automático de un personaje (ver TRASPASO)
 - `../tools/puzles.js` — busca y cuenta soluciones de los puzles del modo historia (ver modo_historia.md)
@@ -97,5 +97,5 @@
 - `../entregables/musica_estadios.mp3` — muestra de las 7 músicas de los estadios (14 s cada una)
 - `proyectos/lote_29dic.md` — lote del 27-12 noche: iconos y marcos de temporada, MVP, 100 %, botón de pruebas de la plaza, Gabriel Infectado y Cryo Superviviente (colección zombi completa)
 - `../entregables/imagenes/` — árbol de relaciones y mapa del mundo de GREVOS (solo para el usuario)
-- `../entregables/amon_ra.jpg` — Amon-Ra: modelo, foto de perfil, eclipse y pirámide (01-01)
+- `../entregables/amon_ra.jpg` — Amon-Ra: modelo, foto de perfil y eclipse (01-01; la pirámide ya no existe)
 - `../android/` — app de Android (abre la web a pantalla completa); cómo se compila y qué falta en `proyectos/lanzamiento.md`

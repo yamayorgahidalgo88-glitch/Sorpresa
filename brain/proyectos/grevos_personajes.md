@@ -433,8 +433,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Modelo: Drive 1FD7JP_UBAaPHuBo3El4mcohtWRWflvop; `tools/blender/torvo_{rig,anim,fx}.py`. Dos bocas de cañón: `muzzle` y `muzzle2` en models.js.
 
 ## Amon-Ra (Fuera de Época, 1.º de 3; OCULTO: solo desarrolladores)
-- Chacal egipcio con vendas. Trío de seres de épocas pasadas; nombre del trío elegido por el usuario (01-01). Nombre, básico y pasiva del usuario y su hermano (01-01). Coste 4, vida 900, ataque 45, alcance 2, cada 0,9 s, súper con 5. Torneo 64 / 59 / 57 % (310 partidas por estrella; 5.º del Meta; con 950/50 y 3 s ganaba el 73 % a ★3).
-- Básico (`amonLatigo`): cada golpe frena SOLO el movimiento un 10 %, hasta 50 % (`u.venN`, `u.venT`). Súper «Cámara sellada» (`amonSuper`): encierra 2 / 2,25 / 2,5 s (`u.pirFin`, aturdido `pir`), guarda el daño (`u.pirA`) y reparte 50 / 60 / 75 % a 1 casilla; jefes, la mitad de tiempo.
-- Pasiva «Eclipse» (`solSale`, `solTick`, `solManda`, `solDibuja`): `sim.sol` para la lucha 1,95 s (1,55 si no sale nada) sin avanzar `sim.t`; símbolo con RND: nada 30, Ojo de Horus 30 (escudo 10 %), Pluma de Shu 25 (`u.solV`, recarga ×1,3 durante 4 s), Disco de Ra 15 (deslumbra 3 s al 50 %, como Lumo). Dos Amon-Ra = dos soles. En la defensa no para la lucha.
-- Puestos por Claude, por confirmar: maestría «¿Quién ha apagado el sol?», diamante «Envuelto para regalo» (300 rivales con las vendas al máximo), probabilidades.
+- Chacal egipcio con vendas, 1.º de un trío de seres de épocas pasadas. Coste 4, vida 900, ataque 45, alcance 2, cada 0,9 s. **Sin súper** (02-01, lo pidió el usuario: la pirámide se parecía a la planta de Dionea y estaba muy roto). Torneo 46 / 46 / 49 % (310 partidas por estrella).
+- Básico (`amonLatigo`): cada golpe frena SOLO el movimiento un 10 %, hasta 50 % (`u.venN`, `u.venT`).
+- Habilidad «Eclipse» (`solSale`, `solTick`, `solManda`, `solDibuja`): `sim.sol` para la lucha 1,95 s sin avanzar `sim.t`; UN símbolo con RND: Ojo de Horus 35 % (escudo 10/12/14 %), Pluma de Shu 35 % (recarga 15/18/20 % más rápida 4 s, `u.solV`/`u.solK`), Disco de Ra 20 % (deslumbra 2/2,5/3 s al 50 %), nada 10 %. El usuario no quiere dos símbolos ni efectos largos. En la defensa no para la lucha.
+- Por confirmar: maestría «¿Quién ha apagado el sol?», diamante «Envuelto para regalo» (300 rivales con las vendas al máximo).
 - Modelo: Drive 1okypr2P1P2NMLp_gIgH_S0kWyy5Qct8w; `tools/blender/amonra_{pintura,rig,anim,fx}.py`.
