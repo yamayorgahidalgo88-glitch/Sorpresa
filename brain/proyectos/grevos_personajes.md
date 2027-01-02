@@ -411,7 +411,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 ## Ankor (trío submarino nuevo, 1.º de 3; OCULTO: solo desarrolladores)
 - Guerrero abisal. Coste 5 (usuario, 31-12; antes 4), vida 1000 (antes 850), ataque 80, alcance 2 en línea recta, 1 placaje por segundo, súper con 4. Torneo a coste 5: 58 / 54 / 49 % (220 partidas por estrella).
 - Kit del usuario (30-12). Básico (`ankorPlaca`): placa con las garras y vuelve a su casilla (el viaje es solo dibujo, `u.pl`); siempre al más cercano, aunque se cruce a mitad (`ankorMejor`); con un aliado en medio no ataca (`ankorTapa`). Súper «Abriendo aguas» (`ankorSuper`): igual pero atraviesa aliados, 200. ★2 cura 150 al aliado que atraviesa. ★3 el súper aturde 1,5 s (no el básico: pega cada 1 s y dejaría al rival parado para siempre).
-- Maestrías confirmadas por el usuario (31-12). Trío «Sin Orilla» (nombre del usuario). Puesto por Claude: súper «Abriendo aguas». Maestría «Tocar fondo», diamante «Paso, que voy» (atravesar a 500 aliados).
+- Maestrías confirmadas por el usuario (31-12). Trío «Sin Orilla» (nombre del usuario), maestría de trío «Dulce como el agua salada» (usuario, 02-01; foto con `fotos_trio.py orilla`, marco `tools/blender/marco_orilla.py`). Puesto por Claude: súper «Abriendo aguas». Maestría «Tocar fondo», diamante «Paso, que voy» (atravesar a 500 aliados).
 
 ## Datura (La Corte Silvestre, 3.ª de 3; OCULTA: solo desarrolladores)
 - Hada de las sombras, control. Coste 4, vida 700, ataque 50, alcance 3 en línea recta, 1 por segundo, súper con 8. Torneo 55 / 58 / 55 % (110 partidas por estrella).
@@ -423,18 +423,18 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 ## Lumo (Sin Orilla, 2.º de 3; OCULTO: solo desarrolladores)
 - Pez abisal que rescata a quien se hunde o se pierde de la ciudad submarina y lo trae de vuelta (historia del usuario). Coste 4, vida 800, ataque 45, alcance 3 en línea recta, 1 por segundo, súper con 4. Torneo 52 / 50 / 55 % (110 partidas por estrella; con 750 de vida y súper con 5: 51 / 46 / 46 %).
 - Nombre y básico «Rayo de luz» del usuario (31-12): `lumoRayo`, 20 % más a deslumbrados. Súper «Destello» (`lumoDestello`): 80 a 2 casillas y deslumbra (`u.cegT`, `u.cegP`): cada básico puede fallar con «¡Fallido!» (50 / 60 / 70 %; 3 / 3 / 4 s). `cegFalla(u)` se llama al empezar `attack()` y en Clomny, Pyro, Intian y Rix, que no pasan por ahí: un personaje nuevo con básico propio fuera de `attack()` tiene que llamarla. Los súpers no fallan. No gasta el súper sin rivales a 2 casillas.
-- Puestos por Claude, por confirmar: maestría «No vayas hacia la luz», diamante «Ni una a derechas» (hacer fallar 500 básicos). Sin habilidad de rescate: preguntado si quiere «Te tengo» o «Luz de guía».
+- Confirmados por el usuario (02-01): maestría «No vayas hacia la luz», diamante «Ni una a derechas» (hacer fallar 500 básicos). Sin habilidad de rescate: el usuario lo deja como está (02-01).
 - Modelo: Drive 1gfjf9kOBmMhevPdPQOXv9gi7bHP7VIpq; `tools/blender/lumo_{luz,rig,anim,fx}.py`. La bombilla brilla con un halo que sigue al hueso `luz` (`bombilla` en models.js).
 
 ## Torvo (Sin Orilla, 3.º de 3; OCULTO: solo desarrolladores)
 - Tortuga con una fortaleza a cuestas que defiende la muralla de la ciudad submarina (historia del usuario); tanque. Nombre, súper, básico y pasiva elegidos por el usuario (01-01). Coste 4, vida 1200, ataque 45, alcance 1, 1 por segundo, súper con 4. Torneo 57 / 61 / 60 % (300 partidas por estrella).
 - Básico «Cañonazo» (`torvoCanon`): un cañón y luego el otro. Súper «Nadie pasa» (`torvoSuper`): 3 s en el caparazón (`u.torT`), para la mitad del daño (`u.torA` lo suma) y provoca a 2 casillas (`provBy`; a los jefes no). ★2: cañonazos del 60 % cada 0,75 s a los 2 rivales más cercanos (con el 80 % ganaba el 68 %). ★3: al salir devuelve la mitad de lo parado a 1 casilla (`torvoSale`). Pasiva «Detrás de mí» (`torvoCubre`): −20 % de daño al aliado justo detrás, con un escudito a sus pies.
-- Puestos por Claude, por confirmar: maestría «Vuelva usted mañana», diamante «Aquí no entra ni el agua» (parar 50.000 de daño en el caparazón).
+- Confirmados por el usuario (02-01): maestría «Vuelva usted mañana», diamante «Aquí no entra ni el agua» (parar 50.000 de daño en el caparazón).
 - Modelo: Drive 1FD7JP_UBAaPHuBo3El4mcohtWRWflvop; `tools/blender/torvo_{rig,anim,fx}.py`. Dos bocas de cañón: `muzzle` y `muzzle2` en models.js.
 
 ## Amon-Ra (Fuera de Época, 1.º de 3; OCULTO: solo desarrolladores)
 - Chacal egipcio con vendas, 1.º de un trío de seres de épocas pasadas. Coste 4, vida 900, ataque 50, alcance 2, cada 0,9 s. **Sin súper** (02-01, lo pidió el usuario: la pirámide se parecía a la planta de Dionea y estaba muy roto). Torneo 53 / 53 / 50 % (310 partidas por estrella).
 - Básico (`amonLatigo`): cada golpe frena SOLO el movimiento un 10 %, hasta 50 % (`u.venN`, `u.venT`).
 - Habilidad «Eclipse» (`solSale`, `solTick`, `solManda`, `solDibuja`): `sim.sol` para la lucha 1,95 s sin avanzar `sim.t`; UN símbolo con RND: Ojo de Horus 35 % (escudo 10/12/14 %), Pluma de Shu 35 % (recarga 15/18/20 % más rápida 4 s, `u.solV`/`u.solK`), Disco de Ra 20 % (deslumbra 2/2,5/3 s al 50 %), nada 10 %. El usuario no quiere dos símbolos ni efectos largos. En la defensa no para la lucha.
-- Por confirmar: maestría «¿Quién ha apagado el sol?», diamante «Envuelto para regalo» (300 rivales con las vendas al máximo).
+- Confirmados por el usuario (02-01): maestría «¿Quién ha apagado el sol?», diamante «Envuelto para regalo» (300 rivales con las vendas al máximo).
 - Modelo: Drive 1okypr2P1P2NMLp_gIgH_S0kWyy5Qct8w; `tools/blender/amonra_{pintura,rig,anim,fx}.py`.

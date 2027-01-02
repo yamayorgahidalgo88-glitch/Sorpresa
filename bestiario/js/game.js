@@ -85,7 +85,7 @@ const CHARS = {
     abilName: 'Dardo paralizante', desc: 'Súper (se carga con 100 impactos de roca): lanza un dardo que atraviesa a todos los rivales en línea recta hasta 5 casillas. Daño bajo, pero los deja paralizados 1,5 segundos.',
     lv: ['Desbloquea el súper: Dardo paralizante, que perfora y paraliza 1,5 segundos.', 'La ráfaga lanza 8 rocas.', 'El básico se recarga en 0,4 segundos.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  sevora: { name: 'Sevora', cost: 5, role: 'Imitadora', color: '#8fd23a', hp: 700, atk: 90, range: 2, as: 1.2, ms: 0.75, abil: 'super', charge: 6, sheet: true,
+  sevora: { name: 'Sevora', cost: 5, role: 'Imitadora', color: '#8fd23a', hp: 820, atk: 98, range: 2, as: 1.2, ms: 0.75, abil: 'super', charge: 6, sheet: true,
     atkName: 'Mordida de raíz', atkDesc: 'la planta carnívora de su brazo se estira con su raíz y muerde a 2 casillas. Daño medio.',
     abilName: 'Mordida radiante', desc: 'Súper (se carga con 8 básicos): sus raíces brillan en verde hasta su siguiente mordisco. Al rival que muerda le copia el súper, un 15% más fuerte, y lo lanza al instante.',
     lv: ['Desbloquea el súper: copia el súper del rival que muerda, un 15% más fuerte.', 'El básico y el súper llegan a 4 casillas.', 'El súper copiado es un 25% más fuerte.'],
@@ -100,8 +100,8 @@ const CHARS = {
     abilName: 'Puño del templo', desc: 'Súper (se carga con 6 básicos): abre los ojos y le rodea un aura amarilla. Bajo el rival más cercano, esté donde esté, aparece un círculo sagrado de 2×2 casillas y a los 0,3 segundos sale de él un puño que golpea hacia arriba a todos los rivales que sigan dentro. Daño alto (150).',
     lv: ['Desbloquea el súper: Puño del templo, 150 de daño en un área de 2×2.', 'El puño también aturde 1,5 segundos a los que golpea.', 'Tres discos sagrados giran rápido a su alrededor y golpean a los rivales pegados a él: 15 de daño cada disco.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 790, atk: 37, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
-    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (37 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar (nunca a sí misma).',
+  clomny: { name: 'Clomny', cost: 5, role: 'Malabarista', color: '#ff4a3c', hp: 880, atk: 40, range: 2, as: 0.4, ms: 0.75, abil: 'super', charge: 6, charge2: 10, passiveSuper: true,
+    atkName: 'Malabares de martillos', atkDesc: 'hace malabares con 3 martillos y los lanza uno a uno a 2 casillas (40 de daño cada uno, 0,4 s entre martillos). Cuando se queda sin martillos tarda 1,1 s en recuperarlos todos y, al recuperarlos, cura un 5% de su vida a un aliado al azar (nunca a sí misma).',
     abilName: 'Tanda dorada', desc: 'Súper (se carga con 6 golpes de martillo): la siguiente tanda son martillos dorados que, además del daño, aturden al rival 0,4 segundos.',
     lv: ['Desbloquea el súper: Tanda dorada (los martillos aturden 0,4 s).', 'Hace malabares con 5 martillos y los lanza cada 0,25 s. La tanda dorada son los 5 siguientes, pero se carga con 10 golpes.', 'La tanda dorada lleva un martillo de diamante (120 de daño, no aturde). Al recuperar los martillos cura un 10%.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -257,7 +257,7 @@ const CHARS = {
     abilName: 'Enredadera', desc: 'Súper (se carga con 4 puñetazos): golpea el suelo y de debajo de un rival al azar, esté donde esté, salen enredaderas que lo atrapan 2 s: ni se mueve ni ataca. A ★2 atrapa a 2 rivales y a ★3 a 4, pero durante 1,5 s. Raíces profundas (pasiva, desde ★1): sus puñetazos hacen 12,5 de daño más por cada nivel de carta que le saque al rival. A ★3, el doble.',
     lv: ['Desbloquea el súper Enredadera (1 rival, 2 s) y su pasiva: 12,5 de daño más por cada nivel de ventaja.', 'La enredadera atrapa a 2 rivales.', 'Atrapa a 4 rivales durante 1,5 s y la pasiva hace el doble.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  ankor: { name: 'Ankor', cost: 5, soon: true, role: 'Guerrero abisal', color: '#2f6fd0', hp: 1000, atk: 80, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 4,
+  ankor: { name: 'Ankor', cost: 5, soon: true, role: 'Guerrero abisal', color: '#2f6fd0', hp: 1050, atk: 80, range: 2, ortho: true, as: 1.0, ms: 0.7, abil: 'super', charge: 4,
     atkName: 'Placaje de garras', atkDesc: 'se lanza con las garras por delante contra el rival más cercano, hasta 2 casillas en vertical u horizontal, y vuelve a su sitio: 80 de daño. Si hay un aliado en medio, no puede atacar. Recarga 1 s.',
     abilName: 'Abriendo aguas', desc: 'Súper (se carga con 4 placajes): un placaje que atraviesa a los aliados: 200 de daño. A ★2 cura 150 de vida al aliado que atraviesa. A ★3 además aturde al rival 1,5 s.',
     lv: ['Desbloquea el súper Abriendo aguas: atraviesa a los aliados y hace 200 de daño.', 'El súper cura 150 al aliado que atraviesa.', 'El súper aturde al rival 1,5 s.'],
@@ -287,8 +287,8 @@ const CHARS = {
     abilName: 'Destello', desc: 'Súper (se carga con 4 básicos): su bombilla da un fogonazo. 80 de daño a los rivales que estén a 2 casillas o menos y los deja deslumbrados 3 s: la mitad de sus básicos fallan. Sus súpers no fallan. A ★2 falla el 60 %. A ★3 falla el 70 % y dura 4 s.',
     lv: ['Desbloquea el súper Destello: 80 de daño y la mitad de los básicos fallan durante 3 s.', 'Falla el 60 % de los básicos.', 'Falla el 70 % de los básicos y dura 4 s.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
-  dionea: { name: 'Dionea', cost: 5, soon: true, role: 'Hada de las carnívoras', color: '#3f9a3c', hp: 850, atk: 68, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
-    atkName: 'Rayo de savia', atkDesc: 'dispara un rayo verde con la gema de su bastón a un rival hasta 3 casillas en vertical u horizontal: 68 de daño. Recarga 1 s.',
+  dionea: { name: 'Dionea', cost: 5, soon: true, role: 'Hada de las carnívoras', color: '#3f9a3c', hp: 900, atk: 71, range: 3, ortho: true, as: 1.0, ms: 0.75, abil: 'super', charge: 5,
+    atkName: 'Rayo de savia', atkDesc: 'dispara un rayo verde con la gema de su bastón a un rival hasta 3 casillas en vertical u horizontal: 71 de daño. Recarga 1 s.',
     abilName: 'Hora de comer', desc: 'Súper (se carga con 5 rayos): de debajo del rival con menos vida (en porcentaje), esté donde esté, sale una planta carnívora gigante que se lo traga 2 s. Dentro no puede moverse ni atacar y recibe 4 mordiscos. Mientras está dentro, solo la planta puede hacerle daño, pero sus aliados sí pueden curarlo. A ★2, si al acabar le queda menos del 10 % de la vida, la planta se lo come. A ★3, si le queda menos del 15 %.',
     lv: ['Desbloquea el súper Hora de comer: se traga 2 s al rival con menos vida.', 'Si al acabar le queda menos del 10 % de la vida, se lo come.', 'Se lo come si le queda menos del 15 % de la vida.'],
     all: ['pose', 'front', 'back', 'left', 'right', 'iso', 'top', 'bottom'] },
@@ -477,7 +477,7 @@ const TRIOS = [
   ['La Corte Silvestre', '#ff8fb3', ['cali', 'dionea', 'datura']],   // completo (31-12), aún sin historia
   ['Los Elementales', '#6fae3a', ['terrer', 'pyro', 'puff']],   // completo (30-12)
   ['Fuera de Época', '#e8a93a', ['amonra']],   // trío de seres de épocas pasadas: faltan 2
-  ['Sin Orilla', '#2f8fd8', ['ankor', 'lumo', 'torvo']],   // trío submarino (nombre del usuario): completo (01-01), sin maestría de trío ni historia
+  ['Sin Orilla', '#2f8fd8', ['ankor', 'lumo', 'torvo']],   // trío submarino (nombre del usuario): completo (01-01), sin historia
 ];
 for (const [n, c, l] of TRIOS) for (const t of l) if (CHARS[t]) { CHARS[t].trio = n; CHARS[t].trioColor = c; }
 // fondo del visor 3D del bestiario según el trío
@@ -521,6 +521,7 @@ const TRIO_MASTERY = {
   17: { key: 'juguetes', name: 'Se acabó el recreo', plate: 'JUGUETES', bg: 't_juguetes', lv: TRIO_LADDER() },
   18: { key: 'silvestre', name: 'Como una regadera', plate: 'SILVESTRE', bg: 't_silvestre', lv: TRIO_LADDER() },
   19: { key: 'elementales', name: 'Elemental, querido rival', plate: 'ELEMENTALES', bg: 't_elementales', lv: TRIO_LADDER() },
+  21: { key: 'orilla', name: 'Dulce como el agua salada', plate: 'SIN ORILLA', bg: 't_orilla', lv: TRIO_LADDER() },
   12: { key: 'circuito', name: 'Error 404: piedad no encontrada', plate: 'CIRCUITO', bg: 't_circuito', lv: TRIO_LADDER() },
 };
 if (CHARS.carl.wip) delete TRIO_MASTERY[16];
@@ -4760,7 +4761,7 @@ function installHelp() {
   el.querySelector('.mdx').onclick = el.querySelector('#instOk').onclick = () => { sfx.click(); el.remove(); }; document.body.appendChild(el);
 }
 /* ---------- NOVEDADES: al entrar tras una actualización, una ventana con lo nuevo (una vez por versión) ---------- */
-const NEWS = { v: 'n24' };   // al cambiar v, la ventana sale sola una vez. Los textos (historial por versiones y Meta) están en js/novedades.js
+const NEWS = { v: 'n25' };   // al cambiar v, la ventana sale sola una vez. Los textos (historial por versiones y Meta) están en js/novedades.js
 async function openNews(force) {
   if (!force && (PROG.tut || PROG.news === NEWS.v) || $('.newsbox')) return;
   const el = document.createElement('div'); el.className = 'overlay newsbox'; document.body.appendChild(el);   // el hueco se pone ya: así no se abre dos veces

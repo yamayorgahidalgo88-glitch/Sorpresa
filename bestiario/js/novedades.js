@@ -2,6 +2,9 @@
    Para una versión nueva: añadirla ARRIBA de V, y cambiar NEWS.v en game.js para que salga sola una vez. Nada de lo que aún es solo de desarrollo.
    V: [versión, nombre es, nombre en, [[icono, es, en, [caras]?], …]] */
 export const V = [
+  ['0.28.6', 'Más por tu elixir', 'More for your elixir', [
+    ['espada', 'Sevora y Clomny valían su coste a medias y suben. Sevora: 820 de vida y 98 de daño. Clomny: 880 de vida y 40 de daño por martillo.', 'Sevora and Clomny weren’t quite worth their cost, so they get a boost. Sevora: 820 health and 98 damage. Clomny: 880 health and 40 damage per hammer.', ['sevora', 'clomny']],
+    ['corona', 'Meta actualizado con sus nuevos puestos.', 'Meta updated with their new spots.']]],
   ['0.28.5', 'Fuera del agua', 'Out of the water', [
     ['dado', 'Arreglado: si la ronda acababa con Batisko sumergido, se quedaba hundido en el suelo en la ronda siguiente.', 'Fixed: if a round ended while Batisko was underwater, he stayed sunk into the floor in the next round.', ['batisko']]]],
   ['0.28.4', 'Cara a cara', 'Face to face', [
