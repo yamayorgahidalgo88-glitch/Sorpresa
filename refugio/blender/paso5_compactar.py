@@ -31,8 +31,8 @@ def main(fn):
                 elif k == 'WEIGHTS_0': w = np.round(x / x.sum(1, keepdims=True) * 255); w[np.arange(len(w)), w.argmax(1)] += 255 - w.sum(1); A[k] = put(w, 5121, True, target=34962)
                 elif k == 'COLOR_0': f = x / (1 if j['accessors'][i]['componentType'] == 5126 else 65535); A[k] = put(np.round(np.clip(np.c_[f[:, :3], np.ones(len(f))], 0, 1) * 65535), 5123, True, target=34962)
             p['attributes'] = A; x = rd(p['indices']); p['indices'] = put(x, 5123 if x.max() < 65535 else 5125, target=34963)
-    for s in j['skins']: s['inverseBindMatrices'] = put(rd(s['inverseBindMatrices']), 5126)
-    for a in j['animations']:
+    for s in j.get('skins', []): s['inverseBindMatrices'] = put(rd(s['inverseBindMatrices']), 5126)
+    for a in j.get('animations', []):
         S, C = [], []
         for c in a['channels']:
             s = a['samplers'][c['sampler']]; path = c['target']['path']; t, x = rd(s['input']), rd(s['output']); nd = j['nodes'][c['target']['node']]

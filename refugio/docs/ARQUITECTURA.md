@@ -14,12 +14,14 @@ Elegida: web 3D. Las reglas (`src/systems`, `src/data`) no dependen del 3D, así
 ## 2. Capas
 
 ```
-data/      especies, edificios, misiones (solo datos: añadir contenido = añadir una entrada)
+blender/   generadores de modelos: animales (musculatura, piel, pelaje, esqueleto, animaciones) y buggy
+assets/    lo que sale de blender/ (.glb compactos)
+data/      especies, edificios, misiones, islas (solo datos: añadir contenido = añadir una entrada)
 core/      estado guardable, guardado, eventos
-systems/   sim (reglas y dinero), visitors (visitas), animalAI (conducta)   -> sin 3D, se prueban con Node
-render/    mesh (modelador), animals, props, world (escena, cámara, dedos)
+systems/   sim (reglas y dinero), visitors (visitas), animalAI (conducta), expedition (islas)   -> sin 3D, se prueban con Node
+render/    mesh (modelador), animals, props, world (refugio: escena, cámara, dedos), wild (islas de expedición), glb (lector)
 audio/     música y efectos sintetizados
-ui/        iconos y pantallas
+ui/        iconos, pantallas y trip (mandos de la expedición)
 main.js    une todo y lleva el bucle
 ```
 
@@ -62,13 +64,17 @@ Sirve para entender el género. Lo confirmado no se copia tal cual: cada sistema
 Cada etapa se da por buena solo si pasan sus pruebas de reglas y una partida automática con dedos.
 
 1. **Base (HECHA):** escena, cámara, controles, construcción, animales, visitantes, economía, rescates por globo, 19 misiones, niveles, álbum, sonido, guardado.
-2. **Expediciones:** primera isla, buggy, rastros, cebos, confianza, batería, equipo. Después, seis islas más.
+2. **Expediciones (HECHA con 4 islas):** buggy, huellas, miedo, confianza, cebos, batería, equipo, cajas perdidas. Faltan tres islas, que llegan con las especies de la etapa 7.
 3. **Cría y cruces:** nido, herencia, criaturas de leyenda, catálogo de combinaciones.
 4. **Repoblación:** soltar familias, poblaciones, guardianes, estadísticas.
 5. **Marea Antigua:** islas prehistóricas, dinosaurios, hábitats y misiones.
 6. **Premios y social:** cajas, premio diario, objetos, perfil, vecinos simulados, expediciones en pareja.
 7. **Contenido:** 40 especies o más, más edificios y adornos, historia completa de Madame Ortiga.
 8. **Móvil:** app de Android sin conexión, pruebas en móviles reales, ahorro de batería; después iOS.
+
+### Cómo se añade
+- **Isla:** una entrada en `data/islands.js` (relieve, colores, vegetación, especies). La misma función `height` sirve para las reglas y para el 3D.
+- **Animal:** clase en `blender/especies.py`, `blender/hacer.sh carpeta especie`, entrada en `data/species.js` y otra en `WILD` (qué le gusta, lo asustadizo que es, lo que corre).
 
 ## 6. Cuándo está completo
 

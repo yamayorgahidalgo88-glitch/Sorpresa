@@ -1,14 +1,16 @@
 // Arranque: carga, une sistemas y lleva el bucle.
 import { Sim } from './systems/sim.js'; import { Visitors } from './systems/visitors.js'; import { AnimalAI } from './systems/animalAI.js';
 import { SaveStore, newState } from './core/save.js'; import { World, photographer } from './render/world.js'; import { makeAnimal, loadAnimals } from './render/animals.js'; import { makeItem, person, CAST } from './render/props.js';
+import { loadBuggy, makeBuggy, islandModel } from './render/wild.js'; import { ISLANDS } from './data/islands.js';
 import { Sound } from './audio/audio.js'; import { UI } from './ui/ui.js'; import { ITEMS } from './data/buildings.js'; import { SPECIES } from './data/species.js';
 const load = document.getElementById('load'), msg = t => { document.getElementById('loadmsg').textContent = t; };
 const rest = () => new Promise(r => setTimeout(r));
 async function pictures() {
-  await loadAnimals(Object.keys(SPECIES), k => msg(`Despertando a los animales… ${Math.round(k * 100)} %`));
+  await Promise.all([loadBuggy(), loadAnimals(Object.keys(SPECIES), k => msg(`Despertando a los animales… ${Math.round(k * 100)} %`))]);
   const P = {}, ph = photographer(); let n = 0; const all = Object.keys(SPECIES).length + Object.keys(ITEMS).length;
   for (const k in SPECIES) { const a = makeAnimal(k); P['sp_' + k] = ph.shoot(a.root, { yaw: .75, pitch: .22 }); if (++n % 3 === 0) await rest(); }
   for (const k in ITEMS) { P[k] = ph.shoot(makeItem(k, ITEMS[k]), { pitch: .55 }); if (++n % 4 === 0) { msg(`Ordenando el taller… ${Math.round(n / all * 100)} %`); await rest(); } }
+  for (const k in ISLANDS) { P['isla_' + k] = ph.shoot(islandModel(k), { pitch: .62, zoom: 1.25 }); await rest(); } P.buggy = ph.shoot(makeBuggy().root, { yaw: .7, pitch: .3, zoom: 1.15 });
   for (const k in CAST) P['who_' + k] = ph.shoot(person(CAST[k]).mesh(), { yaw: .25, pitch: .06, zoom: 1.75, y: .68 }); ph.done(); return P;
 }
 async function main() {
@@ -26,7 +28,7 @@ async function main() {
   const loop = now => {
     requestAnimationFrame(loop); if (dead) return; const dt = Math.min(.1, (now - last) / 1000); last = now; acc += dt;
     if (acc > .5) { acc = 0; sim.sync(); world.synced = performance.now(); if (++slow % 2 === 0) { sim.check(); ui.refresh(); } if (Math.random() < .03) { const a = Object.values(sim.s.animals); if (a.length && world.view.d < 20) snd.call(a[Math.floor(Math.random() * a.length)].sp); } }
-    visitors.tick(dt); world.frame(dt);
+    if (ui.tripping) ui.tripping.tick(dt); else visitors.tick(dt); world.frame(dt);
   }; requestAnimationFrame(loop); await rest(); load.classList.add('off'); window.brisalma = { sim, world, ui, visitors, ai, store, write };
   if (!sim.s.intro) {
     world.view = { x: 20, z: 15, d: 16, yaw: .9, pitch: .5 }; world.goal = { x: 20, z: 13, d: 24, yaw: .7, pitch: .5 };

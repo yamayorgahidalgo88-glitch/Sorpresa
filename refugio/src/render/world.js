@@ -131,7 +131,7 @@ export class World {
     });
     const up = e => { if (!P.delete(e.pointerId)) return; pinch = null; if (P.size) return; if (!moved && !multi && e.type === 'pointerup') { if (grab?.paint) paint(e); else this.tap(e.clientX, e.clientY); } this.on.strokeEnd?.(); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
     c.addEventListener('wheel', e => { e.preventDefault(); this.goal.d = clamp(this.goal.d * Math.exp(e.deltaY * .0012), 7, 46); }, { passive: false }); c.addEventListener('contextmenu', e => e.preventDefault());
-    addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (k) this.pan(k[0] * 60, k[1] * 60); });
+    addEventListener('keydown', e => { if (this.trip || /INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (k) this.pan(k[0] * 60, k[1] * 60); });
   }
   pan(dx, dy) { const g = this.goal, k = g.d * 2 * Math.tan(this.cam.fov * Math.PI / 360) / innerHeight, a = -dx * k, b = -dy * k / Math.sin(g.pitch); g.x = clamp(g.x + Math.cos(g.yaw) * a + Math.sin(g.yaw) * b, -21, 23); g.z = clamp(g.z - Math.sin(g.yaw) * a + Math.cos(g.yaw) * b, -21, 24); }
   tap(x, y) {
@@ -150,6 +150,7 @@ export class World {
   suggest(type) { const [w, h] = this.sim.size(type), cx = this.goal.x + H - w / 2, cz = this.goal.z + H - h / 2; let b = null; for (let z = 0; z <= GRID - h; z++) for (let x = 0; x <= GRID - w; x++) { const d = (x - cx) ** 2 + (z - cz) ** 2; if ((!b || d < b[2]) && this.sim.free(type, x, z, 0)) b = [x, z, d]; } return b || [Math.round(clamp(cx, 0, 34)), Math.round(clamp(cz, 0, 34))]; }
 
   frame(dt) {
+    if (this.trip) return this.trip.frame(dt);
     this.t += dt; clock.value = this.t; flow(this.t); const v = this.view, g = this.goal, f = 1 - Math.exp(-dt * 9); for (const k in v) v[k] += (g[k] - v[k]) * f; const c = this.cam; c.position.set(v.x + Math.sin(v.yaw) * Math.cos(v.pitch) * v.d, Math.sin(v.pitch) * v.d, v.z + Math.cos(v.yaw) * Math.cos(v.pitch) * v.d); c.lookAt(v.x, .4, v.z); c.updateMatrixWorld();
     const q = clamp(v.d * .75, 9, 27); this.sun.position.set(v.x - 14, 24, v.z + 6); this.sun.target.position.set(v.x, 0, v.z); const sc = this.sun.shadow.camera; if (Math.abs((sc.right || 0) - q) > .5) { sc.left = sc.bottom = -q; sc.right = sc.top = q; sc.near = 2; sc.far = 62; sc.updateProjectionMatrix(); }
     for (const o of this.objs.values()) { if (o.pop < 1) { o.pop = Math.min(1, o.pop + dt * 2.6); const s = o.pop, e = 1 + 2.2 * (s - 1) ** 3 + 1.2 * (s - 1) ** 2; o.g.scale.set(e, e, e); } if (o.spin) { const [ax, sp] = o.spin.userData.spin; o.spin.rotation[ax] += dt * sp; } }
