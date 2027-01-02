@@ -2,7 +2,7 @@
 import * as T from '../../vendor/three.module.min.js';
 import { kit, MAT, clock, grainy } from './mesh.js'; import { turf, water, flow } from './textures.js';
 import { makeAnimal, animateAnimal } from './animals.js';
-import { makeItem, scaffold, crate, balloon, lighthouse, person, tree, shrub, tuft, LOOKS } from './props.js';
+import { makeItem, scaffold, crate, balloon, lighthouse, tree, shrub, tuft } from './props.js'; import { Crowd } from './people.js';
 import { bubble } from '../ui/icons.js';
 import { GRID, PARCEL, FLIGHT } from '../systems/sim.js';
 import { ITEMS } from '../data/buildings.js';
@@ -83,11 +83,14 @@ export class World {
       this.ai.tick(dt, grp, d.w, d.h); const og = this.objs.get(i.id).g; for (const { a, b, size } of grp) { const p = this.pets.get(a.id); if (!p) continue; p.root.visible = og.visible; p.root.position.set(og.position.x - d.w / 2 + b.x, .04, og.position.z - d.h / 2 + b.z); p.root.rotation.y = b.h; p.root.scale.setScalar(size * 1.12); p.head.scale.setScalar(1 + (1 - size) * .45); animateAnimal(p, b, dt, this.view.d > 23); }
     }
   }
-  crowd() { const legs = kit().soft('#3a4a66', 0, -.13, 0, .1, .28, .11).soft('#2a2630', 0, -.26, .03, .1, .07, .17).geo(); this.folk = LOOKS.map(l => { const m = new T.InstancedMesh(person(l).geo(), MAT, 30); m.castShadow = true; m.frustumCulled = false; m.count = 0; this.scene.add(m); return m; }); this.feet = new T.InstancedMesh(legs, MAT, 70); this.feet.frustumCulled = false; this.feet.count = 0; this.scene.add(this.feet); }
+  crowd() { this.folk = Array.from({ length: 8 }, (_, i) => { const c = new Crowd('v' + i, 30); this.scene.add(c.mesh); return c; }); this.keeper = new Crowd('nara'); this.scene.add(this.keeper.mesh); }   // Nara vigila el muelle
   tickFolk() {
-    const o = new T.Object3D(), n = this.folk.map(() => 0); let f = 0; o.rotation.order = 'YXZ';
-    for (const v of this.visitors.list) { const mv = v.state !== 'look' ? 1 : 0, s = Math.sin(this.t * 9 * v.speed + v.id), y = .06 + Math.abs(s) * .035 * mv + (v.et > 0 && v.emote !== 'pena' ? Math.abs(Math.sin(this.t * 8)) * .09 : 0); v.ry = v.ry === undefined ? v.h : v.ry + (((v.h - v.ry + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * .15; o.scale.setScalar(.92); o.position.set(v.x - H, y, v.z - H); o.rotation.set(0, v.ry, s * .05 * mv); o.updateMatrix(); this.folk[v.look].setMatrixAt(n[v.look]++, o.matrix); for (const q of [-1, 1]) { o.position.set(v.x - H + Math.cos(v.ry) * .06 * q, y + .26, v.z - H - Math.sin(v.ry) * .06 * q); o.rotation.set(s * q * .6 * mv, v.ry, 0); o.updateMatrix(); this.feet.setMatrixAt(f++, o.matrix); } }
-    this.folk.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); this.feet.count = f; this.feet.instanceMatrix.needsUpdate = true;
+    const away = this.view.d > 17; for (const c of this.folk) c.begin(away);
+    for (const v of this.visitors.list) {
+      const c = this.folk[v.look], step = v.px === undefined ? 0 : Math.hypot(v.x - v.px, v.z - v.pz); v.px = v.x; v.pz = v.z; v.step = (v.step ?? v.id * .37) + Math.min(.2, step) * c.pace; v.ry = v.ry === undefined ? v.h : v.ry + (((v.h - v.ry + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * .15;
+      const glad = v.et > 0 && (v.emote === 'amor' || v.emote === 'feliz') && v.state === 'look', size = .95 + (v.id * 7 % 10) * .011; c.put(v.x - H, .05, v.z - H, v.ry, v.state !== 'look' ? 'walk' : glad ? 'cheer' : 'idle', v.state !== 'look' ? v.step : glad ? this.t * .85 : this.t / 6 + v.id * .31, size);
+    }
+    for (const c of this.folk) c.end(); this.keeper.begin(); this.keeper.put(PIER + .55, .15, H + .5, -.5, 'idle', this.t / 7, 1.04); this.keeper.end();
   }
   tickDrops(dt) {
     const s = this.sim.s; for (const d of s.deliveries) {
