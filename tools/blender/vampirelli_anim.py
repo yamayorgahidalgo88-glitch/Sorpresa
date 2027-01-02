@@ -1,4 +1,4 @@
-# Animaciones del vampiro del teclado (trío de música; PREPARADAS sin modelo el 02-01, probadas con maniqui.py: al llegar el modelo, ajustar medidas en vampiro_rig.py).
+# Animaciones del vampiro del teclado (trío de música; PREPARADAS sin modelo el 02-01, probadas con maniqui.py: al llegar el modelo, ajustar medidas en vampirelli_rig.py).
 # Lleva el teclado colgado: 'tecl' cuelga del pecho; la mano derecha (x negativa) toca las teclas y la izquierda agarra el mástil, por eso el teclado casi no se mueve solo: se mueve el cuerpo.
 # Huesos: hips, chest, head, capa.L/R, tecl, arm.L/R, hand.L/R, leg.L/R. Ejes glTF: X = izquierda del personaje, Y = arriba, Z = delante.
 import math
