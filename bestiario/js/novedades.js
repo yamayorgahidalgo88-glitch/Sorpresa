@@ -2,6 +2,8 @@
    Para una versión nueva: añadirla ARRIBA de V, y cambiar NEWS.v en game.js para que salga sola una vez. Nada de lo que aún es solo de desarrollo.
    V: [versión, nombre es, nombre en, [[icono, es, en, [caras]?], …]] */
 export const V = [
+  ['0.28.7', 'Mazo listo', 'Deck ready', [
+    ['cartas', 'Cambiar de mazo es más fácil: toca su número y ya está en uso. Hemos quitado el botón de guardar.', 'Switching decks is easier: tap its number and it’s in use. We’ve removed the save button.']]],
   ['0.28.6', 'Más por tu elixir', 'More for your elixir', [
     ['espada', 'Sevora y Clomny valían su coste a medias y suben. Sevora: 880 de vida y 105 de daño. Clomny: 880 de vida y 40 de daño por martillo.', 'Sevora and Clomny weren’t quite worth their cost, so they get a boost. Sevora: 880 health and 105 damage. Clomny: 880 health and 40 damage per hammer.', ['sevora', 'clomny']],
     ['corona', 'Meta actualizado con sus nuevos puestos.', 'Meta updated with their new spots.']]],
