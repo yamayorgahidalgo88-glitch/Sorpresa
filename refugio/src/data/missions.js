@@ -4,6 +4,7 @@ const animals = (sim, f) => Object.values(sim.s.animals).filter(f).length;
 export const WHO = {
   nara: { name: 'Nara', role: 'Farera' },
   tomasin: { name: 'Tomasín', role: 'Aprendiz de veterinario' },
+  bruna: { name: 'Bruna', role: 'Piloto y mecánica' },
   ortiga: { name: 'Madame Ortiga', role: 'Dueña de la Naviera Cardo' },
 };
 export const MISSIONS = [
@@ -26,4 +27,8 @@ export const MISSIONS = [
   { id: 'm17', who: 'tomasin', after: ['m15'], title: 'La consulta', text: 'Con una clínica de verdad podría dejar de operar en la mesa de la cocina.', goal: 'Construye la clínica', progress: s => [count(s, i => i.type === 'clinica'), 1], reward: { coins: 600, pearls: 4, xp: 80 } },
   { id: 'm18', who: 'ortiga', after: ['m16', 'm17'], title: 'Una visita de incógnito', text: 'Una señora con sombrero enorme ha pasado la tarde contando animales y apuntando en una libreta. Cuantas más especies vea a salvo, más difícil le será negarlo.', goal: 'Cuida de 6 especies distintas', progress: s => [new Set(Object.values(s.s.animals).map(a => a.sp)).size, 6], reward: { coins: 2000, pearls: 6, xp: 150 } },
   { id: 'm19', who: 'nara', after: ['m18'], title: 'El gigante tranquilo', text: 'La caja más pesada que ha levantado el globo nunca. Prepara sitio y mucha comida.', goal: 'Acoge a un elefante', progress: s => [animals(s, a => a.sp === 'elefante'), 1], reward: { coins: 3000, pearls: 10, xp: 250 } },
+  { id: 'x1', who: 'bruna', after: ['m7'], title: 'Ruedas mojadas', text: 'Soy Bruna. He convertido un tractor en algo que corre, flota y casi siempre frena. ¿Salimos? Ve despacio cerca de los animales: el motor los asusta.', goal: 'Haz una expedición', progress: s => [s.s.exp.trips, 1], reward: { coins: 300, xp: 40 } },
+  { id: 'x2', who: 'tomasin', after: ['x1'], title: 'Sin jaulas', text: 'Nada de redes ni dardos. Si está nervioso, espera. Si siente curiosidad, ofrécele lo que le gusta. Que venga porque quiere.', goal: 'Gánate la confianza de 3 animales', progress: s => [s.s.exp.won, 3], reward: { coins: 500, pearls: 2, xp: 60 } },
+  { id: 'x3', who: 'bruna', after: ['x1'], title: 'Carga perdida', text: 'La Naviera Cardo fue sembrando cajas al caer. Si las encontramos antes que Ortiga, son para el refugio.', goal: 'Recupera 6 cajas perdidas', progress: s => [s.s.exp.crates, 6], reward: { coins: 600, pearls: 2, xp: 60 } },
+  { id: 'x4', who: 'nara', after: ['x2', 'x3'], title: 'Cartas de navegación', text: 'Mi abuela dibujó todas las islas desde el faro. Quiero saber si siguen ahí.', goal: 'Visita 3 islas distintas', progress: s => [Object.keys(s.s.exp.isles).length, 3], reward: { coins: 1500, pearls: 5, xp: 140 } },
 ];

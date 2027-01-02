@@ -10,6 +10,7 @@ export function newState(now = Date.now()) {
     seen: {}, demand: {}, rating: 60,
     missions: { done: [], ready: [] },
     stats: { collected: 0, visitors: 0, fed: 0, built: 0, rescued: 0, paths: 0, upgrades: 0, moved: 0, wishes: 0, land: 0 },
+    exp: { battery: 100, baits: { brotes: 4, fruta: 2, pescado: 2 }, team: { nara: 0, tomasin: 0, bruna: 0 }, trips: 0, won: 0, crates: 0, isles: {}, guests: [] },   // expediciones
     settings: { music: true, sfx: true, shadows: true }, intro: false,
   };
   for (let z = 34; z < 40; z++) s.paths['16,' + z] = 1;
@@ -18,7 +19,7 @@ export function newState(now = Date.now()) {
 export function migrate(s) {
   const base = newState(s.last);
   for (const k in base) if (!(k in s)) s[k] = base[k];
-  for (const k of ['stats', 'settings', 'missions']) s[k] = { ...base[k], ...s[k] };
+  for (const k of ['stats', 'settings', 'missions', 'exp']) s[k] = { ...base[k], ...s[k] };
   s.v = VERSION;
   return s;
 }

@@ -1,1 +1,1 @@
-{ "name": "islas-brisalma", "private": true, "type": "module", "scripts": { "test": "node --test tests/unit.test.js tests/balance.test.js", "e2e": "node tests/e2e.mjs /tmp/brisalma A & node tests/e2e.mjs /tmp/brisalma B & wait", "start": "python3 -m http.server 8123" } }
+{ "name": "islas-brisalma", "private": true, "type": "module", "scripts": { "test": "node --test tests/unit.test.js tests/balance.test.js tests/expedition.test.js", "e2e": "node tests/e2e.mjs /tmp/brisalma A & node tests/e2e.mjs /tmp/brisalma B & wait", "start": "python3 -m http.server 8123" } }

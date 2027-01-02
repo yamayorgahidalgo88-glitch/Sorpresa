@@ -3,6 +3,7 @@ import { Sim, FLIGHT, xpFor } from '../src/systems/sim.js'; import { newState } 
 import { SaveStore, pack, unpack, exportCode, importCode } from '../src/core/save.js';
 import { Visitors } from '../src/systems/visitors.js'; import { AnimalAI, TRAITS } from '../src/systems/animalAI.js';
 import { SPECIES } from '../src/data/species.js'; import { ITEMS, BIOMES } from '../src/data/buildings.js'; import { MISSIONS, WHO } from '../src/data/missions.js';
+import { ride } from './pilot.js'; import { ISLANDS } from '../src/data/islands.js';
 const rng = (s = 7) => () => ((s = Math.imul(s ^ s >>> 15, 2246822507) + 0x6D2B79F5 | 0) >>> 0) / 4294967296;
 const mk = () => new Sim(newState(0)); const wait = (sim, ms) => sim.sync(sim.s.last + ms);
 const mem = () => { const m = {}; return { m, getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v; }, removeItem: k => delete m[k] }; };
@@ -17,6 +18,7 @@ test('equilibrio: un jugador corriente termina las misiones sin gastar perlas', 
       for (const i of Object.values(sim.s.items)) { sim.collect(i.id); if (sim.def(i).biome && sim.animalsIn(i.id).some(a => a.hunger > .4)) { if (sim.s.feed < sim.feedCost(i.id)) sim.buyFeed(); sim.feed(i.id); } }
       for (const m of [...sim.s.missions.ready]) sim.claim(m);
       if (sim.s.stats.paths < 24 && sim.s.coins > 400) road();
+      if (sim.s.missions.done.includes('m7') && t % 600 === 0 && sim.s.exp.battery >= 90) { const ks = Object.keys(ISLANDS).filter(k => sim.canGo(k).ok), k = ks.find(k => !sim.s.exp.isles[k]) || ks[0]; if (k) { const r = ride(sim, k, rng(t + 3)); play += r.e.t; } for (let i = sim.s.exp.guests.length; i--;) sim.settle(i); }
       const b = ty => { if (sim.canBuy(ty).ok) { const p = spot(ty); if (p) return sim.build(ty, ...p); } }; const sps = Object.keys(SPECIES).filter(k => SPECIES[k].level <= sim.s.level);
       for (const h of Object.keys(ITEMS).filter(k => ITEMS[k].cat === 'habitat')) if (!has(h)) b(h);
       for (const k of ['limonada', 'empanadas', 'almacen', 'recuerdos', 'clinica', 'tiovivo']) if (!has(k)) b(k);

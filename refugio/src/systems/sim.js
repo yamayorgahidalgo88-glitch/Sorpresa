@@ -2,11 +2,12 @@
 import { ITEMS, PATH } from '../data/buildings.js';
 import { SPECIES } from '../data/species.js';
 import { MISSIONS } from '../data/missions.js';
+import { ISLANDS, BAITS } from '../data/islands.js';
 import { Bus } from '../core/events.js';
 import { newState } from '../core/state.js';
 
 export const GRID = 40, PARCEL = 8, ENTRANCE = '16,39';
-export const MAX_LEVEL = 3, MAX_OFFLINE = 3 * 24 * 3600e3, HUNGER_H = 8, FLIGHT = 7000;
+export const MAX_LEVEL = 3, MAX_OFFLINE = 3 * 24 * 3600e3, HUNGER_H = 8, FLIGHT = 7000, CHARGE = 20 * 60e3, MIN_BATTERY = 35;
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const no = err => ({ ok: false, err });
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -220,6 +221,23 @@ export class Sim extends Bus {
     a.hab = hab; this.emit('animal', { kind: 'move', animal: a }); return { ok: true };
   }
 
+  /* ---------- expediciones ---------- */
+  skill(who) { let l = 1, x = this.s.exp.team[who]; while (l < 8 && x >= 5 * l) { x -= 5 * l; l++; } return l; }            // cada nivel pide 5 más que el anterior
+  skillPart(who) { let l = 1, x = this.s.exp.team[who]; while (l < 8 && x >= 5 * l) { x -= 5 * l; l++; } return l >= 8 ? 1 : x / (5 * l); }
+  learn(who, n) { const a = this.skill(who); this.s.exp.team[who] += n; if (this.skill(who) > a) this.emit('skill', { who, lvl: a + 1 }); }
+  canGo(key) {
+    const d = ISLANDS[key]; if (this.s.level < d.level) return no('Se abre en el nivel ' + d.level);
+    if (this.s.exp.battery < MIN_BATTERY) return no('El buggy se está cargando'); return { ok: true };
+  }
+  chargeLeft() { return Math.max(0, (MIN_BATTERY - this.s.exp.battery) / 100 * CHARGE); }
+  chargeCost() { return Math.max(1, Math.ceil((100 - this.s.exp.battery) / 34)); }
+  charge() { if (this.s.exp.battery >= 99) return no('Ya está cargado'); if (!this.payPearls(this.chargeCost())) return no('Te faltan perlas'); this.s.exp.battery = 100; return { ok: true }; }
+  buyBait(k) { if (!this.pay(BAITS[k].cost)) return no('No te quedan monedas'); this.s.exp.baits[k]++; return { ok: true }; }
+  // Animal que ha confiado en el equipo: va a su hábitat o espera en el muelle hasta que haya sitio.
+  takeIn(sp) { this.s.exp.won++; const i = this.habitatFor(sp); if (i) this.ship(sp, i); else this.s.exp.guests.push(sp); this.check(); return !!i; }
+  ship(sp, i) { const v = { id: 'd' + this.s.nextId++, sp, hab: i.id, at: this.s.clock + FLIGHT, landed: false }; this.s.deliveries.push(v); this.emit('delivery', v); return v; }
+  settle(n) { const sp = this.s.exp.guests[n]; if (!sp) return no(''); const i = this.habitatFor(sp); if (!i) return no('Aún no hay sitio: hace falta un hábitat con plazas libres'); this.s.exp.guests.splice(n, 1); return { ok: true, delivery: this.ship(sp, i) }; }
+
   /* ---------- recolección, visitas y misiones ---------- */
   collect(id) {
     const i = this.s.items[id], n = Math.floor(i.acc); if (n < 1) return no('');
@@ -251,6 +269,7 @@ export class Sim extends Bus {
   }
   advance(ms, offline) {
     const s = this.s, prev = s.clock; s.clock += ms; const min = ms / 60e3;
+    s.exp.battery = Math.min(100, s.exp.battery + (this.out ? 0 : ms / CHARGE * 100));          // out = buggy de viaje
     for (const d of s.deliveries) if (!d.landed && s.clock >= d.at) { d.landed = true; this.emit('landed', d); }
     for (const i of Object.values(s.items)) {
       if (i.ready > prev && i.ready <= s.clock) { this.emit('item', { kind: 'done', item: i }); this.check(); }
