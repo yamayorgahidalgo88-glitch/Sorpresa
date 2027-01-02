@@ -433,7 +433,7 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Modelo: Drive 1FD7JP_UBAaPHuBo3El4mcohtWRWflvop; `tools/blender/torvo_{rig,anim,fx}.py`. Dos bocas de cañón: `muzzle` y `muzzle2` en models.js.
 
 ## Amon-Ra (Fuera de Época, 1.º de 3; OCULTO: solo desarrolladores)
-- Chacal egipcio con vendas, 1.º de un trío de seres de épocas pasadas. Coste 4, vida 900, ataque 45, alcance 2, cada 0,9 s. **Sin súper** (02-01, lo pidió el usuario: la pirámide se parecía a la planta de Dionea y estaba muy roto). Torneo 46 / 46 / 49 % (310 partidas por estrella).
+- Chacal egipcio con vendas, 1.º de un trío de seres de épocas pasadas. Coste 4, vida 900, ataque 50, alcance 2, cada 0,9 s. **Sin súper** (02-01, lo pidió el usuario: la pirámide se parecía a la planta de Dionea y estaba muy roto). Torneo 53 / 53 / 50 % (310 partidas por estrella).
 - Básico (`amonLatigo`): cada golpe frena SOLO el movimiento un 10 %, hasta 50 % (`u.venN`, `u.venT`).
 - Habilidad «Eclipse» (`solSale`, `solTick`, `solManda`, `solDibuja`): `sim.sol` para la lucha 1,95 s sin avanzar `sim.t`; UN símbolo con RND: Ojo de Horus 35 % (escudo 10/12/14 %), Pluma de Shu 35 % (recarga 15/18/20 % más rápida 4 s, `u.solV`/`u.solK`), Disco de Ra 20 % (deslumbra 2/2,5/3 s al 50 %), nada 10 %. El usuario no quiere dos símbolos ni efectos largos. En la defensa no para la lucha.
 - Por confirmar: maestría «¿Quién ha apagado el sol?», diamante «Envuelto para regalo» (300 rivales con las vendas al máximo).

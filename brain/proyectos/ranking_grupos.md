@@ -12,58 +12,58 @@
 | 9 | Jaspe 60 % | Báltor 59 % ▲35 | Cerbi 57 % ▲6 |
 | 10 | Plumbo 59 % | Nimbo 58 % ▲4 | Datura 57 % ▼3 |
 | 11 | Datura 59 % | Blob 56 % ▼6 | Kairo 57 % ▲1 |
-| 12 | Serafo 57 % | Kairo 56 % ▲11 | Ayew 56 % ▲15 |
-| 13 | E.I.V. 57 % | Puff 55 % ▲24 | Báltor 56 % ▼4 |
-| 14 | Nimbo 57 % | Cali 55 % ▲16 | Puff 56 % ▼1 |
-| 15 | Torvo 57 % | Cerbi 55 % ▲36 | Terrer 56 % ▲24 |
-| 16 | Caros 56 % | Treason 54 % ▼8 | Joki 55 % ▲2 |
-| 17 | Barwinn 55 % | Ogul 53 % ▼10 | Lumo 55 % ▲4 |
-| 18 | Dollix 55 % | Joki 53 % ▲8 | Sise 54 % ▲8 |
-| 19 | Maxer 2.0 54 % | Barwinn 53 % ▼2 | Treason 54 % ▼3 |
-| 20 | Lumo 54 % | Barny 53 % ▲8 | Fix 53 % ▲29 |
-| 21 | Nelu 53 % | Lumo 52 % ▼1 | Mauna 53 % ▲23 |
-| 22 | Ankor 53 % | Dollix 52 % ▼4 | Blob 53 % ▼11 |
-| 23 | Kairo 52 % | Mory 52 % ▲24 | Willson 52 % ▲30 |
-| 24 | Duno 52 % | Maxer 2.0 52 % ▼5 | Barwinn 52 % ▼5 |
-| 25 | Egis 52 % | Egis 52 % = | Maxer 2.0 52 % ▼1 |
-| 26 | Joki 52 % | Sise 52 % ▼20 | Cali 51 % ▼12 |
-| 27 | Bolab 51 % | Ayew 52 % ▲35 | Barny 51 % ▼7 |
-| 28 | Barny 51 % | Nelu 51 % ▼7 | Egis 51 % ▼3 |
-| 29 | Dionea 50 % | E.I.V. 50 % ▼16 | Cryo 50 % ▲17 |
-| 30 | Cali 50 % | Pyro 50 % ▲9 | Amon-Ra 49 % ▲11 |
-| 31 | Lodon 50 % | Intian 50 % ▼29 | E.I.V. 49 % ▼2 |
-| 32 | Willson 49 % | Duno 50 % ▼8 | Clomny 49 % ▲27 |
-| 33 | Bushi 49 % | Caros 50 % ▼17 | Pomona 49 % ▲28 |
-| 34 | Crowan 49 % | Crowan 50 % = | Peipo 49 % ▲9 |
-| 35 | Umbra 48 % | Bushi 49 % ▼2 | Nelu 49 % ▼7 |
-| 36 | Mauna 48 % | Jess 49 % ▲13 | Nimbo 49 % ▼26 |
-| 37 | Puff 48 % | Bolab 48 % ▼10 | Mory 49 % ▼14 |
-| 38 | Artur 47 % | Batisko 48 % ▲16 | Bolab 48 % ▼1 |
-| 39 | Pyro 47 % | Terrer 48 % ▲6 | Syle 48 % ▲11 |
-| 40 | Peipo 47 % | Dionea 47 % ▼11 | Lodon 47 % ▲5 |
-| 41 | Aly 47 % | Amon-Ra 46 % ▲1 | Duno 47 % ▼9 |
-| 42 | Amon-Ra 46 % | Dirk 46 % ▲11 | Intian 46 % ▼11 |
-| 43 | Cryo 46 % | Peipo 46 % ▼3 | Kogi 46 % ▲5 |
-| 44 | Báltor 46 % | Mauna 46 % ▼8 | Yuki 46 % ▲19 |
-| 45 | Terrer 46 % | Lodon 45 % ▼14 | Dollix 46 % ▼23 |
+| 12 | Serafo 57 % | Kairo 56 % ▲12 | Ayew 56 % ▲16 |
+| 13 | E.I.V. 57 % | Puff 55 % ▲25 | Báltor 56 % ▼4 |
+| 14 | Nimbo 57 % | Cali 55 % ▲17 | Puff 56 % ▼1 |
+| 15 | Torvo 57 % | Cerbi 55 % ▲36 | Terrer 56 % ▲25 |
+| 16 | Caros 56 % | Treason 54 % ▼8 | Joki 55 % ▲3 |
+| 17 | Barwinn 55 % | Amon-Ra 53 % ▲4 | Lumo 55 % ▲5 |
+| 18 | Dollix 55 % | Ogul 53 % ▼11 | Sise 54 % ▲9 |
+| 19 | Maxer 2.0 54 % | Joki 53 % ▲8 | Treason 54 % ▼3 |
+| 20 | Lumo 54 % | Barwinn 53 % ▼3 | Fix 53 % ▲29 |
+| 21 | Amon-Ra 53 % | Barny 53 % ▲8 | Mauna 53 % ▲23 |
+| 22 | Nelu 53 % | Lumo 52 % ▼2 | Blob 53 % ▼11 |
+| 23 | Ankor 53 % | Dollix 52 % ▼5 | Willson 52 % ▲30 |
+| 24 | Kairo 52 % | Mory 52 % ▲23 | Barwinn 52 % ▼4 |
+| 25 | Duno 52 % | Maxer 2.0 52 % ▼6 | Maxer 2.0 52 % = |
+| 26 | Egis 52 % | Egis 52 % = | Cali 51 % ▼12 |
+| 27 | Joki 52 % | Sise 52 % ▼21 | Barny 51 % ▼6 |
+| 28 | Bolab 51 % | Ayew 52 % ▲34 | Egis 51 % ▼2 |
+| 29 | Barny 51 % | Nelu 51 % ▼7 | Amon-Ra 50 % ▼12 |
+| 30 | Dionea 50 % | E.I.V. 50 % ▼17 | Cryo 50 % ▲16 |
+| 31 | Cali 50 % | Pyro 50 % ▲9 | E.I.V. 49 % ▼1 |
+| 32 | Lodon 50 % | Intian 50 % ▼30 | Clomny 49 % ▲27 |
+| 33 | Willson 49 % | Duno 50 % ▼8 | Pomona 49 % ▲28 |
+| 34 | Bushi 49 % | Caros 50 % ▼18 | Peipo 49 % ▲9 |
+| 35 | Crowan 49 % | Crowan 50 % = | Nelu 49 % ▼6 |
+| 36 | Umbra 48 % | Bushi 49 % ▼2 | Nimbo 49 % ▼26 |
+| 37 | Mauna 48 % | Jess 49 % ▲12 | Mory 49 % ▼13 |
+| 38 | Puff 48 % | Bolab 48 % ▼10 | Bolab 48 % = |
+| 39 | Artur 47 % | Batisko 48 % ▲15 | Syle 48 % ▲11 |
+| 40 | Pyro 47 % | Terrer 48 % ▲5 | Lodon 47 % ▲5 |
+| 41 | Peipo 47 % | Dionea 47 % ▼11 | Duno 47 % ▼8 |
+| 42 | Aly 47 % | Dirk 46 % ▲11 | Intian 46 % ▼10 |
+| 43 | Cryo 46 % | Peipo 46 % ▼2 | Kogi 46 % ▲5 |
+| 44 | Báltor 46 % | Mauna 46 % ▼7 | Yuki 46 % ▲19 |
+| 45 | Terrer 46 % | Lodon 45 % ▼13 | Dollix 46 % ▼22 |
 | 46 | Feirón 46 % | Cryo 45 % ▼3 | Rix 46 % ▲11 |
-| 47 | Mory 46 % | Umbra 45 % ▼12 | Ogul 45 % ▼30 |
+| 47 | Mory 46 % | Umbra 45 % ▼11 | Ogul 45 % ▼29 |
 | 48 | Paira 45 % | Kogi 45 % ▲11 | Orión 45 % ▲10 |
-| 49 | Jess 44 % | Fix 45 % ▲7 | Bushi 45 % ▼14 |
-| 50 | Carl 43 % | Syle 45 % ▲2 | Dionea 45 % ▼10 |
-| 51 | Cerbi 43 % | Paira 45 % ▼3 | Caros 44 % ▼18 |
+| 49 | Jess 44 % | Fix 45 % ▲7 | Bushi 45 % ▼13 |
+| 50 | Carl 43 % | Syle 45 % ▲2 | Dionea 45 % ▼9 |
+| 51 | Cerbi 43 % | Paira 45 % ▼3 | Caros 44 % ▼17 |
 | 52 | Syle 42 % | Sevora 44 % ▲8 | Carl 44 % ▲4 |
-| 53 | Dirk 42 % | Willson 44 % ▼21 | Jess 43 % ▼17 |
+| 53 | Dirk 42 % | Willson 44 % ▼20 | Jess 43 % ▼16 |
 | 54 | Batisko 42 % | Feirón 44 % ▼8 | Artur 43 % ▲8 |
-| 55 | Rogue 41 % | Aly 44 % ▼14 | Umbra 43 % ▼8 |
-| 56 | Fix 40 % | Carl 43 % ▼6 | Crowan 43 % ▼22 |
+| 55 | Rogue 41 % | Aly 44 % ▼13 | Umbra 43 % ▼8 |
+| 56 | Fix 40 % | Carl 43 % ▼6 | Crowan 43 % ▼21 |
 | 57 | Clomny 40 % | Rix 43 % ▲1 | Ankor 42 % ▲3 |
 | 58 | Rix 40 % | Orión 42 % ▲6 | Aly 42 % ▼3 |
 | 59 | Kogi 40 % | Clomny 42 % ▼2 | Rogue 42 % ▲5 |
-| 60 | Sevora 40 % | Ankor 42 % ▼38 | Sevora 42 % ▼8 |
-| 61 | Yuki 37 % | Pomona 40 % ▲2 | Batisko 41 % ▼23 |
-| 62 | Ayew 36 % | Artur 39 % ▼24 | Feirón 41 % ▼8 |
-| 63 | Pomona 35 % | Yuki 36 % ▼2 | Pyro 41 % ▼33 |
+| 60 | Sevora 40 % | Ankor 42 % ▼37 | Sevora 42 % ▼8 |
+| 61 | Yuki 37 % | Pomona 40 % ▲2 | Batisko 41 % ▼22 |
+| 62 | Ayew 36 % | Artur 39 % ▼23 | Feirón 41 % ▼8 |
+| 63 | Pomona 35 % | Yuki 36 % ▼2 | Pyro 41 % ▼32 |
 | 64 | Orión 30 % | Rogue 34 % ▼9 | Dirk 35 % ▼22 |
 
 ## Media de las 3 estrellas (02-01) = orden del Meta (`ORDEN` en novedades.js)
@@ -90,27 +90,27 @@
 | 19 | Barwinn | 53,3 % |
 | 20 | Puff | 53,1 % |
 | 21 | Maxer 2.0 | 52,5 % |
-| 22 | Cali | 52,2 % |
-| 23 | E.I.V. | 52,2 % |
-| 24 | Cerbi | 51,7 % |
-| 25 | Barny | 51,6 % |
-| 26 | Egis | 51,5 % |
-| 27 | Dollix | 51,1 % |
-| 28 | Nelu | 51,0 % |
-| 29 | Paira | 50,0 % |
-| 30 | Caros | 49,9 % |
-| 31 | Terrer | 49,8 % |
-| 32 | Duno | 49,7 % |
-| 33 | Bolab | 49,2 % |
-| 34 | Mory | 49,0 % |
-| 35 | Mauna | 49,0 % |
-| 36 | Willson | 48,5 % |
-| 37 | Ayew | 48,2 % |
-| 38 | Bushi | 47,6 % |
-| 39 | Peipo | 47,5 % |
-| 40 | Dionea | 47,4 % |
-| 41 | Lodon | 47,3 % |
-| 42 | Amon-Ra | 47,2 % |
+| 22 | Amon-Ra | 52,3 % |
+| 23 | Cali | 52,2 % |
+| 24 | E.I.V. | 52,2 % |
+| 25 | Cerbi | 51,7 % |
+| 26 | Barny | 51,6 % |
+| 27 | Egis | 51,5 % |
+| 28 | Dollix | 51,1 % |
+| 29 | Nelu | 51,0 % |
+| 30 | Paira | 50,0 % |
+| 31 | Caros | 49,9 % |
+| 32 | Terrer | 49,8 % |
+| 33 | Duno | 49,7 % |
+| 34 | Bolab | 49,2 % |
+| 35 | Mory | 49,0 % |
+| 36 | Mauna | 49,0 % |
+| 37 | Willson | 48,5 % |
+| 38 | Ayew | 48,2 % |
+| 39 | Bushi | 47,6 % |
+| 40 | Peipo | 47,5 % |
+| 41 | Dionea | 47,4 % |
+| 42 | Lodon | 47,3 % |
 | 43 | Crowan | 47,1 % |
 | 44 | Cryo | 46,9 % |
 | 45 | Fix | 46,2 % |
