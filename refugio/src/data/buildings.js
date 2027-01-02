@@ -11,6 +11,7 @@ export const ITEMS = {
   almacen: { name: 'Granero', cat: 'servicio', makes: 'feed', rate: 1.2, w: 3, h: 3, cost: 600, level: 2, build: 30, xp: 22, desc: 'Produce forraje sin parar.' },
   recuerdos: { name: 'Tienda de recuerdos', cat: 'servicio', need: 'capricho', price: 24, w: 3, h: 2, cost: 900, level: 4, build: 60, xp: 35, desc: 'Los visitantes contentos se llevan algo.' },
   clinica: { name: 'Clínica veterinaria', cat: 'servicio', clinic: true, w: 3, h: 3, cost: 1400, level: 4, build: 120, xp: 50, max: 1, desc: 'Todas las crías crecen más rápido y los animales están más a gusto.' },
+  nido: { name: 'Nido del faro', cat: 'servicio', nest: true, w: 3, h: 3, cost: 1200, level: 4, build: 90, xp: 50, max: 1, desc: 'Las parejas tienen crías que heredan sus dones. Cada nivel permite un nido más a la vez.' },
   tiovivo: { name: 'Tiovivo de caracolas', cat: 'servicio', need: 'capricho', price: 34, w: 4, h: 4, cost: 2400, level: 6, build: 240, xp: 80, desc: 'Atracción que gira de verdad.' },
   comedor: { name: 'Comedor del muelle', cat: 'servicio', need: 'hambre', price: 38, w: 4, h: 3, cost: 3000, level: 8, build: 300, xp: 95, desc: 'Comida completa para toda la familia.' },
 

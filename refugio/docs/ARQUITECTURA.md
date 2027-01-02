@@ -14,7 +14,7 @@ Elegida: web 3D. Las reglas (`src/systems`, `src/data`) no dependen del 3D, así
 ## 2. Capas
 
 ```
-blender/   generadores de modelos: animales (musculatura, piel, pelaje, esqueleto, animaciones) y buggy
+blender/   generadores de modelos: animales (musculatura, piel, pelaje, esqueleto, animaciones), personas, edificios y buggy
 assets/    lo que sale de blender/ (.glb compactos)
 data/      especies, edificios, misiones, islas (solo datos: añadir contenido = añadir una entrada)
 core/      estado guardable, guardado, eventos
@@ -65,7 +65,7 @@ Cada etapa se da por buena solo si pasan sus pruebas de reglas y una partida aut
 
 1. **Base (HECHA):** escena, cámara, controles, construcción, animales, visitantes, economía, rescates por globo, 19 misiones, niveles, álbum, sonido, guardado.
 2. **Expediciones (HECHA con 4 islas):** buggy, huellas, miedo, confianza, cebos, batería, equipo, cajas perdidas. Faltan tres islas, que llegan con las especies de la etapa 7.
-3. **Cría y cruces:** nido, herencia, criaturas de leyenda, catálogo de combinaciones.
+3. **Cría y cruces (HECHA con 3 criaturas):** nido con hasta 3 parejas a la vez, tres dones heredables, cruces cuya probabilidad sube con cada fallo, cuaderno de combinaciones y 4 misiones. Las otras tres criaturas llegan en la etapa 7.
 4. **Repoblación:** soltar familias, poblaciones, guardianes, estadísticas.
 5. **Marea Antigua:** islas prehistóricas, dinosaurios, hábitats y misiones.
 6. **Premios y social:** cajas, premio diario, objetos, perfil, vecinos simulados, expediciones en pareja.
@@ -74,7 +74,10 @@ Cada etapa se da por buena solo si pasan sus pruebas de reglas y una partida aut
 
 ### Cómo se añade
 - **Isla:** una entrada en `data/islands.js` (relieve, colores, vegetación, especies). La misma función `height` sirve para las reglas y para el 3D.
-- **Animal:** clase en `blender/especies.py`, `blender/hacer.sh carpeta especie`, entrada en `data/species.js` y otra en `WILD` (qué le gusta, lo asustadizo que es, lo que corre).
+- **Persona:** ficha en `blender/personas.py` y `blender/personas.sh carpeta`. Todas comparten esqueleto y animaciones.
+- **Edificio:** función en `blender/edificios.py`, `blender/edificios.sh carpeta nombre`, su nombre en `MODELS` de `render/props.js` y entrada en `data/buildings.js`.
+- **Cruce:** entrada en `data/crosses.js` y especie con `legend: true`.
+- **Animal:** función en `blender/especies.py`, `blender/hacer.sh carpeta especie`, entrada en `data/species.js` y otra en `WILD` (qué le gusta, lo asustadizo que es, lo que corre).
 
 ## 6. Cuándo está completo
 

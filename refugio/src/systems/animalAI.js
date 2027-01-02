@@ -4,6 +4,7 @@ export const TRAITS = {
   capibara: { speed: .42, r: .42, water: .35, sleep: .2, play: .15 }, flamenco: { speed: .38, r: .28, water: .5, sleep: .15, play: .12 },
   cebra: { speed: .85, r: .54, water: 0, sleep: .08, play: .22 }, tortuga: { speed: .12, r: .48, water: .1, sleep: .4, play: .05 },
   zorro: { speed: .8, r: .4, water: 0, sleep: .22, play: .3 }, jirafa: { speed: .55, r: .48, water: 0, sleep: .06, play: .1 },
+  plumabara: { speed: .45, r: .42, water: .35, sleep: .15, play: .3 }, musgon: { speed: .5, r: .6, water: 0, sleep: .25, play: .25 }, cuellosol: { speed: .75, r: .5, water: 0, sleep: .06, play: .2 },
   pinguino: { speed: .28, r: .24, water: .35, sleep: .12, play: .3 }, oso: { speed: .45, r: .62, water: 0, sleep: .3, play: .15 }, elefante: { speed: .4, r: .86, water: 0, sleep: .08, play: .15 },
 };
 export const spots = (w, h) => ({ food: [w - 1.35, 1.25], pond: [w * .36, h * .62, Math.min(w, h) * .2] });

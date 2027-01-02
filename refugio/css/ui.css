@@ -43,3 +43,5 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .isles .fauna{display:flex;gap:2px;flex:none}.isles .fauna img{width:28px;height:28px}.fauna .dark{filter:brightness(0) opacity(.3)}.row .btn span{display:inline-flex;align-items:center;gap:3px}
 @media(max-height:480px){#pact{left:auto;right:0;transform:none;width:340px;border-radius:24px 0 0 0}#knob{left:110px;top:calc(100% - 90px)}#near{bottom:24px}#compass{top:8px}#ear{top:62px}}
 #ui:has(#trip) #toasts{top:calc(176px + var(--st))}@media(max-height:480px){#ui:has(#trip) #toasts{top:112px}}
+
+.gen{display:block;font-style:normal;font-size:12px;font-weight:800;color:#b0631a}.pet .txt{display:block}.duo{display:flex;flex-direction:column;gap:8px;text-align:center}.two{display:flex;align-items:center;justify-content:center;gap:8px}.two img{width:62px;height:62px;object-fit:contain}.two b{font-size:22px}.two .dark{filter:brightness(0) opacity(.3)}.mix{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:2px solid #0001}.mix .two img{width:46px;height:46px}.mix small{display:block;font-weight:600}

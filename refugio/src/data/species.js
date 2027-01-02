@@ -1,6 +1,6 @@
 // Cada especie tiene su propio modelo y andares en render/animals.js. space = plazas que ocupa en el hábitat.
-// income = monedas por minuto de un adulto contento; grow = minutos hasta ser adulto.
-export const RARITY = { comun: 'Común', rara: 'Rara', excepcional: 'Excepcional' };
+// legend = solo nace en el nido, no se rescata. income = monedas por minuto de un adulto contento; grow = minutos hasta ser adulto.
+export const RARITY = { comun: 'Común', rara: 'Rara', excepcional: 'Excepcional', leyenda: 'De leyenda' };
 export const SPECIES = {
   capibara: { name: 'Capibara', biome: 'humedal', level: 1, cost: 120, space: 1, income: 5, appeal: 5, grow: 4, rarity: 'comun', call: [180, 260, .18, 'sine'],
     info: 'El roedor más grande del mundo. Nada de maravilla, vive en grupo y comparte la charca con casi cualquiera.' },
@@ -20,4 +20,10 @@ export const SPECIES = {
     info: 'En otoño come casi sin parar para dormir todo el invierno. Su olfato es mucho mejor que el de un perro.' },
   elefante: { name: 'Elefante', biome: 'sabana', level: 9, cost: 3200, space: 3, income: 36, appeal: 40, grow: 45, rarity: 'excepcional', call: [300, 560, .6, 'sawtooth'],
     info: 'La trompa le sirve de nariz, mano, ducha y altavoz. La manada la dirige la hembra de más edad.' },
+  plumabara: { name: 'Plumabara', legend: true, biome: 'humedal', level: 4, cost: 900, space: 1, income: 16, appeal: 22, grow: 15, rarity: 'leyenda', call: [240, 520, .3, 'triangle'],
+    info: 'Abre el abanico cuando está contenta y cuando no. Los fareros decían que su cresta cambia de color antes de un temporal.' },
+  cuellosol: { name: 'Cuellosol', legend: true, biome: 'sabana', level: 5, cost: 2400, space: 2, income: 32, appeal: 42, grow: 30, rarity: 'leyenda', call: [360, 720, .45, 'sawtooth'],
+    info: 'Su crin se enciende con la última luz de la tarde. Las caravanas antiguas la seguían para no perderse de noche.' },
+  musgon: { name: 'Musgón', legend: true, biome: 'bosque', level: 7, cost: 3000, space: 2, income: 38, appeal: 50, grow: 40, rarity: 'leyenda', call: [130, 210, .5, 'triangle'],
+    info: 'Lleva el bosque a cuestas. En primavera le brotan las astas y allí donde se sacude la cola crece algo.' },
 };

@@ -49,7 +49,7 @@ function habitat(biome, w, h, lvl) {
   G.add(k.mesh()); return G;
 }
 // Edificios modelados en blender/edificios.py: una malla y una textura por tipo, más la parte que gira si la tiene.
-const LIB = {}, MODELS = ['limonada', 'empanadas', 'almacen', 'recuerdos', 'clinica', 'comedor', 'tiovivo', 'fuente', 'veleta', 'banco', 'farola', 'faro', 'caja', 'globo'], SPIN = { tiovivo: [[0, 0, 0], 'y', .5], veleta: [[0, 1.56, .62], 'z', .9] };
+const LIB = {}, MODELS = ['limonada', 'empanadas', 'almacen', 'recuerdos', 'clinica', 'comedor', 'tiovivo', 'fuente', 'veleta', 'banco', 'farola', 'faro', 'caja', 'globo', 'nido'], SPIN = { tiovivo: [[0, 0, 0], 'y', .5], veleta: [[0, 1.56, .62], 'z', .9] };
 export const loadBuildings = () => Promise.all(MODELS.map(async k => { const g = await readGLB(`assets/edificios/${k}.glb`); LIB[k] = { ...g, mat: new T.MeshLambertMaterial({ map: g.tex.color }) }; }));
 const part = (k, n = 'cuerpo') => { const m = new T.Mesh(LIB[k].geos[n], LIB[k].mat); m.castShadow = m.receiveShadow = true; return m; };
 const flags = {}, flag = (w, d, lvl) => flags[[w, d, lvl]] ||= (() => { const k = kit(); for (let i = 1; i < lvl; i++) { const x = i === 1 ? -w : w; k.limb(C.dark, [x, 0, d], [x, 1.2, d], .025).ball(C.sun, x, 1.22, d, .04).soft(i === 1 ? C.coral : C.sun, x + (i === 1 ? .18 : -.18), 1.05, d, .36, .24, .03); } return k.geo(); })();

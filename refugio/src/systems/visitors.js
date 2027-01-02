@@ -12,7 +12,7 @@ export class Visitors {
     return null;
   }
   spawn() {
-    const sim = this.sim, open = Object.entries(SPECIES).filter(([, d]) => d.level <= sim.s.level + 1), [x, z] = P(ENTRANCE), r = this.rnd;
+    const sim = this.sim, open = Object.entries(SPECIES).filter(([k, d]) => d.legend ? sim.s.seen[k] : d.level <= sim.s.level + 1), [x, z] = P(ENTRANCE), r = this.rnd;
     const v = { id: ++this.n, look: Math.floor(r() * 8), x: x + .5 + (r() - .5) * .4, z: z + 3.5, off: (r() - .5) * .5, tile: ENTRANCE, route: [ENTRANCE], hunger: r() * .5, thirst: r() * .6, fun: .25 + r() * .3, seen: new Set(), sat: .55, wish: r() < .5 ? open[Math.floor(r() * open.length)][0] : null, granted: false, state: 'walk', t: 0, target: null, speed: .85 + r() * .4, life: 0, h: Math.PI, emote: null, et: 0 };
     this.list.push(v); return v;
   }

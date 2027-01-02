@@ -3,6 +3,7 @@ import { ITEMS, PATH } from '../data/buildings.js';
 import { SPECIES } from '../data/species.js';
 import { MISSIONS } from '../data/missions.js';
 import { ISLANDS, BAITS } from '../data/islands.js';
+import { CROSSES, PITY, MIN_MOOD, REST, GENES, MAX_GENE, MUTATE, crossOf } from '../data/crosses.js';
 import { Bus } from '../core/events.js';
 import { newState } from '../core/state.js';
 
@@ -14,7 +15,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const xpFor = l => Math.round(70 * Math.pow(l, 1.75));
 
 export class Sim extends Bus {
-  constructor(state = newState()) { super(); this.s = state; this.rebuild(); }
+  constructor(state = newState(), rnd = Math.random) { super(); this.s = state; this.rnd = rnd; this.rebuild(); }
 
   /* ---------- consultas ---------- */
   def(i) { return ITEMS[i.type]; }
@@ -30,6 +31,7 @@ export class Sim extends Bus {
     return n;
   }
   hasClinic() { return Object.values(this.s.items).some(i => i.type === 'clinica' && this.isReady(i) && this.connected(i)); }
+  gene(a, k) { return 1 + (a.gen?.[k] || 0) * GENES[k].by; }
   growth(a) { return clamp(a.grown / (SPECIES[a.sp].grow * 60e3), 0, 1); }
   hunger(a) { return clamp(a.hunger, 0, 1); }                     // 0 = lleno, 1 = muerto de hambre (nunca muere)
   charm(i) {                                                     // encanto de los adornos a 3 casillas o menos
@@ -54,13 +56,13 @@ export class Sim extends Bus {
     if (d.makes) return d.rate * (1 + .5 * (i.lvl - 1));
     if (d.cat !== 'habitat' || !this.connected(i)) return 0;
     let r = 0;
-    for (const a of this.animalsIn(i.id)) r += SPECIES[a.sp].income * (.35 + .65 * this.growth(a)) * this.mood(a) * (this.isFamily(i.id, a.sp) ? 1.25 : 1);
+    for (const a of this.animalsIn(i.id)) r += SPECIES[a.sp].income * (.35 + .65 * this.growth(a)) * this.mood(a) * (this.isFamily(i.id, a.sp) ? 1.25 : 1) * this.gene(a, 'brillo');
     return r * (1 + .15 * (i.lvl - 1));
   }
   cap(i) { const d = this.def(i); if (d.makes) return 60 * i.lvl; if (d.need) return d.price * 25 * i.lvl; return Math.max(60, this.rate(i) * 90 * (1 + .5 * (i.lvl - 1))); }
   popularity() {
     let p = 0; const kinds = new Set();
-    for (const a of Object.values(this.s.animals)) { p += SPECIES[a.sp].appeal * (.5 + .5 * this.mood(a)); kinds.add(a.sp); }
+    for (const a of Object.values(this.s.animals)) { p += SPECIES[a.sp].appeal * (.5 + .5 * this.mood(a)) * this.gene(a, 'encanto'); kinds.add(a.sp); }
     let c = 0; for (const i of Object.values(this.s.items)) { c += this.def(i).charm || 0; if (this.def(i).need && this.connected(i) && this.isReady(i)) p += 5; }
     return Math.round((p + kinds.size * 6 + Math.min(c * .5, 20 + p * .6)) * (.5 + this.s.rating / 100));
   }
@@ -127,6 +129,7 @@ export class Sim extends Bus {
     const i = this.s.items[id];
     if (this.used(i)) return no('Primero hay que trasladar a los animales');
     if (!this.isReady(i)) return no('Todavía está en obras');
+    if (this.def(i).nest && this.s.nests.length) return no('Hay crías en camino');
     return { ok: true };
   }
   store(id) {
@@ -179,7 +182,7 @@ export class Sim extends Bus {
   rescueCost(sp) { const n = Object.values(this.s.animals).concat(this.s.deliveries).filter(a => a.sp === sp).length; return Math.round(SPECIES[sp].cost * Math.pow(1.15, n) / 5) * 5; }
   habitatFor(sp) { return Object.values(this.s.items).find(i => this.def(i).biome === SPECIES[sp].biome && this.isReady(i) && this.used(i) + SPECIES[sp].space <= this.capacity(i)); }
   rescue(sp, hab) {
-    const d = SPECIES[sp];
+    const d = SPECIES[sp]; if (d.legend) return no('Solo nace en el Nido del faro');
     if (this.s.level < d.level) return no('Se desbloquea en el nivel ' + d.level);
     const i = hab ? this.s.items[hab] : this.habitatFor(sp);
     if (!i) return no('No hay sitio: hace falta un hábitat de ' + d.biome + ' con plazas libres');
@@ -194,11 +197,58 @@ export class Sim extends Bus {
   open(id) {
     const n = this.s.deliveries.findIndex(d => d.id === id), v = this.s.deliveries[n]; if (!v || !v.landed) return no('La caja aún viene volando');
     this.s.deliveries.splice(n, 1);
-    const g = Object.values(this.s.animals).filter(a => a.sp === v.sp), f = g.filter(a => a.sex === 'h').length;
-    const a = { id: 'a' + this.s.nextId++, sp: v.sp, sex: f * 2 <= g.length ? 'h' : 'm', hab: v.hab, grown: 0, hunger: .45 };   // alterna sexos: nadie se queda sin pareja por mala suerte
-    this.s.animals[a.id] = a; this.s.stats.rescued++; const first = !this.s.seen[v.sp]; this.s.seen[v.sp] = 1;
-    this.emit('animal', { kind: 'add', animal: a, first }); this.gain({ xp: Math.round(8 + SPECIES[v.sp].cost / 25), pearls: first ? 1 : 0 }, v.hab); this.check();
+    const gen = {}; for (const k in GENES) if (this.rnd() < .25) gen[k] = 1;
+    this.s.stats.rescued++; return this.admit(v.sp, v.hab, gen);
+  }
+  admit(sp, hab, gen) {
+    const g = Object.values(this.s.animals).filter(a => a.sp === sp), f = g.filter(a => a.sex === 'h').length;
+    const a = { id: 'a' + this.s.nextId++, sp, sex: f * 2 <= g.length ? 'h' : 'm', hab, grown: 0, hunger: .45, gen };   // alterna sexos: nadie se queda sin pareja por mala suerte
+    this.s.animals[a.id] = a; const first = !this.s.seen[sp]; this.s.seen[sp] = 1;
+    this.emit('animal', { kind: 'add', animal: a, first }); this.gain({ xp: Math.round(8 + SPECIES[sp].cost / 25), pearls: first ? SPECIES[sp].legend ? 5 : 1 : 0 }, hab); this.check();
     return { ok: true, animal: a, first };
+  }
+
+  /* ---------- cría ---------- */
+  nestItem() { return Object.values(this.s.items).find(i => this.def(i).nest && this.isReady(i)); }
+  nesting(a) { return this.s.nests.some(n => n.a === a.id || n.b === a.id); }
+  canBreed(a) {
+    if (this.growth(a) < 1) return no('Aún es una cría');
+    if (this.nesting(a)) return no('Ya está esperando una cría');
+    if ((a.rest || 0) > this.s.clock) return no('Está descansando');
+    if (this.mood(a) < MIN_MOOD) return no('Necesita estar más a gusto: dale de comer'); return { ok: true };
+  }
+  chance(k) { return Math.min(1, CROSSES[k].chance + PITY * (this.s.tries[k] || 0)); }
+  // Qué saldría de esta pareja, cuánto cuesta y cuánto tarda. No cambia nada.
+  pair(ia, ib) {
+    const a = this.s.animals[ia], b = this.s.animals[ib]; if (!a || !b || a === b) return no('Faltan los dos');
+    if (a.sex === b.sex) return no('Hacen falta una hembra y un macho');
+    for (const o of [a, b]) { const c = this.canBreed(o); if (!c.ok) return c; }
+    const cross = a.sp === b.sp ? null : crossOf(a.sp, b.sp); if (a.sp !== b.sp && !cross) return no('Estas dos especies no se entienden');
+    const d = SPECIES[a.sp], fast = (this.hasClinic() ? .85 : 1) * (1 - .04 * (this.skill('tomasin') - 1));
+    return { ok: true, cross, chance: cross ? this.chance(cross) : 1, cost: cross ? CROSSES[cross].cost : Math.round(d.cost * .4 / 5) * 5, ms: Math.round((cross ? CROSSES[cross].min : 3 + d.grow) * 60e3 * fast) };
+  }
+  breed(ia, ib) {
+    const i = this.nestItem(); if (!i) return no('Primero construye el Nido del faro');
+    if (!this.connected(i)) return no('El nido necesita un camino hasta el muelle');
+    if (this.s.nests.length >= i.lvl) return no(i.lvl < MAX_LEVEL ? 'No queda sitio. Mejora el nido para tener otro más' : 'No queda sitio en el nido');
+    const p = this.pair(ia, ib); if (!p.ok) return p; if (!this.pay(p.cost)) return no('Te faltan ' + (p.cost - this.s.coins) + ' monedas');
+    const a = this.s.animals[ia], b = this.s.animals[ib], gen = {}; let sp = a.sp;
+    if (p.cross) { const hit = this.rnd() < p.chance; sp = hit ? p.cross : this.rnd() < .5 ? a.sp : b.sp; this.s.tries[p.cross] = hit ? 0 : (this.s.tries[p.cross] || 0) + 1; }
+    for (const k in GENES) { const [x, y] = [a.gen?.[k] || 0, b.gen?.[k] || 0], v = this.rnd() < .6 ? Math.max(x, y) : Math.min(x, y); gen[k] = Math.min(MAX_GENE, v + (this.rnd() < MUTATE ? 1 : 0)); }
+    const n = { id: 'n' + this.s.nextId++, a: ia, b: ib, pa: a.sp, pb: b.sp, sp, gen, from: this.s.clock, at: this.s.clock + p.ms, cross: p.cross };
+    this.s.nests.push(n); this.emit('nest', { kind: 'start', n }); return { ok: true, n };
+  }
+  nestReady(n) { return this.s.clock >= n.at; }
+  hurry(id) {
+    const n = this.s.nests.find(n => n.id === id); if (!n || this.nestReady(n)) return no(''); const c = this.rushCost((n.at - this.s.clock) / 3);
+    if (!this.payPearls(c)) return no('Necesitas ' + c + ' perlas'); n.at = this.s.clock; this.emit('nest', { kind: 'done', n }); return { ok: true };
+  }
+  hatch(id) {
+    const n = this.s.nests.find(n => n.id === id); if (!n || !this.nestReady(n)) return no('Todavía no'); const i = this.habitatFor(n.sp);
+    if (!i) return no('La cría necesita ' + SPECIES[n.sp].space + (SPECIES[n.sp].space > 1 ? ' plazas libres' : ' plaza libre') + ' en un hábitat de ' + SPECIES[n.sp].biome);
+    this.s.nests.splice(this.s.nests.indexOf(n), 1); for (const k of [n.a, n.b]) if (this.s.animals[k]) this.s.animals[k].rest = this.s.clock + REST;
+    this.s.stats.born++; if (SPECIES[n.sp].legend) this.s.stats.crossed++; this.learn('tomasin', 1);
+    const r = this.admit(n.sp, i.id, n.gen); this.emit('nest', { kind: 'born', n }); return { ...r, n };
   }
   feedCost(hab) { return this.animalsIn(hab).filter(a => a.hunger > .15).reduce((n, a) => n + SPECIES[a.sp].space, 0); }
   feed(hab) {
@@ -211,7 +261,7 @@ export class Sim extends Bus {
   // Otro refugio lo acoge y paga parte del viaje. Libera plazas; nunca deja el zoo sin su último animal.
   rehomePay(a) { return Math.floor(SPECIES[a.sp].cost * .3); }
   rehome(id) {
-    const a = this.s.animals[id]; if (!a) return no(''); if (Object.keys(this.s.animals).length < 2) return no('Es el único que tienes');
+    const a = this.s.animals[id]; if (!a) return no(''); if (Object.keys(this.s.animals).length < 2) return no('Es el único que tienes'); if (this.nesting(a)) return no('Está esperando una cría');
     const pay = this.rehomePay(a); delete this.s.animals[id]; this.emit('animal', { kind: 'remove', animal: a }); this.gain({ coins: pay }, a.hab); return { ok: true, pay };
   }
   transfer(id, hab) {
@@ -271,6 +321,7 @@ export class Sim extends Bus {
     const s = this.s, prev = s.clock; s.clock += ms; const min = ms / 60e3;
     s.exp.battery = Math.min(100, s.exp.battery + (this.out ? 0 : ms / CHARGE * 100));          // out = buggy de viaje
     for (const d of s.deliveries) if (!d.landed && s.clock >= d.at) { d.landed = true; this.emit('landed', d); }
+    for (const n of s.nests) if (n.at > prev && n.at <= s.clock) this.emit('nest', { kind: 'done', n });
     for (const i of Object.values(s.items)) {
       if (i.ready > prev && i.ready <= s.clock) { this.emit('item', { kind: 'done', item: i }); this.check(); }
       const r = this.rate(i); if (r) this.earn(i.id, r * min);
@@ -278,7 +329,7 @@ export class Sim extends Bus {
     }
     const boost = this.hasClinic() ? 1.25 : 1;
     for (const a of Object.values(s.animals)) {
-      a.hunger = Math.min(1, a.hunger + ms / (HUNGER_H * 3600e3));
+      a.hunger = Math.min(1, a.hunger + ms / (HUNGER_H * 3600e3) / this.gene(a, 'calma'));
       const full = SPECIES[a.sp].grow * 60e3;
       if (a.grown < full) { a.grown = Math.min(full, a.grown + ms * boost * (a.hunger > .9 ? .5 : 1)); if (a.grown >= full) { this.emit('animal', { kind: 'adult', animal: a }); this.check(); } }
     }

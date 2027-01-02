@@ -7,9 +7,10 @@ export function newState(now = Date.now()) {
     coins: 1500, pearls: 20, feed: 40, xp: 0, level: 1, nextId: 1,
     parcels: ['1,3', '2,3', '1,4', '2,4'],
     items: {}, paths: {}, storage: [], animals: {}, deliveries: [],
+    nests: [], tries: {},              // crías en camino e intentos de cada cruce
     seen: {}, demand: {}, rating: 60,
     missions: { done: [], ready: [] },
-    stats: { collected: 0, visitors: 0, fed: 0, built: 0, rescued: 0, paths: 0, upgrades: 0, moved: 0, wishes: 0, land: 0 },
+    stats: { collected: 0, visitors: 0, fed: 0, built: 0, rescued: 0, paths: 0, upgrades: 0, moved: 0, wishes: 0, land: 0, born: 0, crossed: 0 },
     exp: { battery: 100, baits: { brotes: 4, fruta: 2, pescado: 2 }, team: { nara: 0, tomasin: 0, bruna: 0 }, trips: 0, won: 0, crates: 0, isles: {}, guests: [] },   // expediciones
     settings: { music: true, sfx: true, shadows: true }, intro: false,
   };
