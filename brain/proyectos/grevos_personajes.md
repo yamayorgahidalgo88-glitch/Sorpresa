@@ -120,12 +120,12 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Daño por roca (5 rocas por ráfaga, 8 a nivel 2). Súper: paraliza 1,5 s. Recarga 0,4 s a nivel 3.
 - Por qué la valoración: Cuesta 2 y la ráfaga hace unos 42 de daño por segundo (67 a nivel 2, recarga 0,6 s desde 2026-12-08), pero el dardo paralizante tarda muchísimo en cargarse (100 rocas).
 
-## Sevora — coste 5, vida 700, valoración: Normal
-- Básico: daño 90, alcance 2 casillas (4 a nivel 2), recarga 1,2 s (en el código estaba en 1 s hasta el 16-12)
+## Sevora — coste 5, vida 880, valoración: Normal
+- Básico: daño 105 (02-01, antes 90), alcance 2 casillas (4 a nivel 2), recarga 1,2 s (en el código estaba en 1 s hasta el 16-12)
 - Súper: daño Copia el súper del rival (+15 %), alcance Sobre el rival que muerda: 2 casillas (4 a nivel 2), recarga 6 golpes
 - Habilidad: No; alcance — (no tiene)
 - Niveles: N1 Desbloquea el súper: copia el súper del rival que muerda, un 15 % más fuerte. | N2 El básico y el súper llegan a 4 casillas. | N3 El súper copiado es un 25 % más fuerte.
-- Por qué la valoración: Cuesta 5; con 700 de vida y unos 75 de daño por segundo (recarga 1,2 s desde 2026-12-06) es sólida, y su fuerza depende además de qué súper copie.
+- Por qué la valoración: Cuesta 5; con 880 de vida y unos 88 de daño por segundo (subida 02-01: 52 / 52 / 52 %) es sólida, y su fuerza depende además de qué súper copie.
 
 ## Kairo — coste 4, vida 750, valoración: Normal
 - Básico: daño 58, alcance 2 casillas en línea recta (nunca en diagonal), recarga 0.8 s
@@ -143,8 +143,8 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Notas: Rix monta a Rexy (T-rex). El placaje no golpea a nadie por el camino; vuelve a lanzar el hueso cuando lo recoge y no tiene a nadie al lado.
 - Por qué la valoración: Mucha vida y llega a cualquier rival con hueso+placaje (95 cada ciclo), muerde fuerte de cerca; su súper no hace daño.
 
-## Clomny — coste 5, vida 790, valoración: Normal
-- Básico: malabares con 3 martillos; los lanza uno a uno (37 cada uno, alcance 2 casillas, 0,4 s entre martillos). Sin martillos tarda 1,1 s en recuperarlos y cura un 5 % a un aliado al azar (nunca a sí misma; sin aliados no cura).
+## Clomny — coste 5, vida 880, valoración: Normal
+- Básico: malabares con 3 martillos; los lanza uno a uno (40 cada uno, alcance 2 casillas, 0,4 s entre martillos). Sin martillos tarda 1,1 s en recuperarlos y cura un 5 % a un aliado al azar (nunca a sí misma; sin aliados no cura).
 - Súper: Tanda dorada (pasivo), se carga con 6 golpes de martillo: la tanda siguiente son martillos dorados que además aturden 0,4 s.
 - Habilidad: Sí (la cura al recuperar los martillos)
 - Niveles: N1 Desbloquea el súper. | N2 5 martillos, 0,25 s entre martillos; la tanda dorada son los 5 y se carga con 10 golpes. | N3 La tanda dorada lleva un martillo de diamante (120, no aturde); cura un 10 %.
@@ -403,13 +403,13 @@ Valores de nivel 1 sacados de `bestiario/js/game.js`. Nivel 2: daño ×1,3; nive
 - Modelo puff_rig/anim.py; efectos puff_fx.py (soplo, remolino). Maestría «Se lo ha llevado el viento»; diamante «Aquí no vive nadie» (1.000 disparos devueltos).
 
 ## Dionea (La Corte Silvestre, 2.ª de 3; OCULTA: solo desarrolladores)
-- Cuida las plantas del bosque, sobre todo las carnívoras. Coste 5, vida 850, ataque 68, alcance 3 en línea recta, 1 rayo por segundo, súper con 5 rayos.
+- Cuida las plantas del bosque, sobre todo las carnívoras. Coste 5, vida 900, ataque 71 (02-01: 55 / 51 / 44 %), alcance 3 en línea recta, 1 rayo por segundo, súper con 5 rayos.
 - Básico «Rayo de savia» (`dioneaRayo`). Súper «Hora de comer» (`dioneaSuper`/`dioneaPlanta`): planta debajo del rival con menos % de vida; 2 s dentro (aturdido, `digFin`), 4 mordiscos de 0,8 × ataque. ★2: si acaba con menos del 10 % se lo come (`DI_COME`; jefes no). ★3: menos del 15 % (el usuario quitó el 30-12 lo de volver a salir debajo de otro). Dentro (`tragado(v)`) solo le hace daño la planta, nadie le apunta ni lo mueve, y sus aliados sí pueden curarlo. Daño igual (al usuario le parece mucho, «déjalo igual de momento»).
 - El usuario dijo (30-12): si en el torneo sale muy baja, subir el «se lo come» al 20 %. Tras quitar la segunda planta: 49 / 47 / 47 % (antes 58 / 52 / 65 %): normal, sin tocar.
 - Modelo dionea_rig/anim.py; efectos dionea_fx.py (rayo, mandíbula, hojas). Maestría «No le deis de comer»; diamante «No queda ni el postre» (500 rivales comidos).
 
 ## Ankor (trío submarino nuevo, 1.º de 3; OCULTO: solo desarrolladores)
-- Guerrero abisal. Coste 5 (usuario, 31-12; antes 4), vida 1000 (antes 850), ataque 80, alcance 2 en línea recta, 1 placaje por segundo, súper con 4. Torneo a coste 5: 58 / 54 / 49 % (220 partidas por estrella).
+- Guerrero abisal. Coste 5 (usuario, 31-12; antes 4), vida 1120 (02-01, antes 1000), ataque 80, alcance 2 en línea recta, 1 placaje por segundo, súper con 4. Torneo 02-01: 54 / 55 / 55 %, 14.º del Meta.
 - Kit del usuario (30-12). Básico (`ankorPlaca`): placa con las garras y vuelve a su casilla (el viaje es solo dibujo, `u.pl`); siempre al más cercano, aunque se cruce a mitad (`ankorMejor`); con un aliado en medio no ataca (`ankorTapa`). Súper «Abriendo aguas» (`ankorSuper`): igual pero atraviesa aliados, 200. ★2 cura 150 al aliado que atraviesa. ★3 el súper aturde 1,5 s (no el básico: pega cada 1 s y dejaría al rival parado para siempre).
 - Maestrías confirmadas por el usuario (31-12). Trío «Sin Orilla» (nombre del usuario), maestría de trío «Dulce como el agua salada» (usuario, 02-01; foto con `fotos_trio.py orilla`, marco `tools/blender/marco_orilla.py`). Puesto por Claude: súper «Abriendo aguas». Maestría «Tocar fondo», diamante «Paso, que voy» (atravesar a 500 aliados).
 
