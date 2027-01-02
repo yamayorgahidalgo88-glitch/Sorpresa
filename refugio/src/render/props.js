@@ -31,34 +31,46 @@ const B = {
   roble() { return tree(kit(), 0, 0, 1.25, 'roble'); }, palmera() { return tree(kit(), -.12, 0, 1.3, 'palmera'); }, abeto() { return tree(kit(), 0, 0, 1.3, 'abeto'); },
 };
 export const WATER = water('#3d8f9c', .84, 1.2);
-function habitat(biome, w, h, lvl) {
-  const k = kit(), r = rnd(w * 31 + biome.length * 7), L = -w / 2, Z = -h / 2, s = spots(w, h), pond = [L + s.pond[0], Z + s.pond[1], s.pond[2]], G = new T.Group();
-  const ground = { humedal: '#7f9f55', sabana: '#cfae6c', bosque: '#6c8248', hielo: '#c6d3da' }[biome]; k.soft(ground, 0, -.02, 0, w * 1.0, .12, h * 1.0);
-  const edge = (f, step) => { for (let x = .15; x <= w - .1; x += step) { f(L + x, Z + .12, 0); f(L + x, -Z - .12, 0); } for (let z = .15 + step; z < h - .2; z += step) { f(L + .12, Z + z, 1); f(-L - .12, Z + z, 1); } };
-  if (biome === 'humedal') { edge((x, z) => { const t = .28 + r() * .16; k.card('junco', (a_, b_) => mixc('#4b6d2f', '#a9b765', b_ / .5), x, 0, z, .3, t * 1.5, (r() - .5) * .2, r() * 3); if (r() > .7) k.ball('#8a5a3a', x, t + .05, z, .035, .09, .035, 0, 0, 0, 7); }, .17); for (let i = 0; i < 5; i++) { const a = i * 1.5; k.tube(i % 2 ? '#4ea35c' : '#62b766', pond[0] + Math.cos(a) * pond[2] * .7, .075, pond[1] + Math.sin(a) * pond[2] * .6, .13, .13, .02); } k.ball('#ff9fb0', pond[0] + pond[2] * .7, .1, pond[1], .06); tree(k, L + .55, Z + .6, .9); }
-  if (biome === 'sabana') { edge((x, z, v) => { k.limb('#a5713f', [x, 0, z], [x, .42, z], .035, .03, 6); k.soft('#c38d54', x + (v ? 0 : .37), .3, z + (v ? .37 : 0), v ? .04 : .75, .06, v ? .75 : .04); }, .74); tree(k, L + .8, Z + .9, 1.5, 'acacia'); tree(k, L + .7, -Z - .8, 1.1, 'acacia'); k.rock('#b88a5c', -L - .9, .08, -Z - .8, .42, .34, .34, 1).rock('#a67a4f', -L - .5, .05, -Z - .55, .24, .22, .2, 2);  }
-  if (biome === 'bosque') { edge((x, z) => { const t = .36 + r() * .1; k.limb(r() > .5 ? '#7a5233' : '#8b6040', [x, 0, z], [x, t, z], .075, .072, 7).cone('#b98757', x, t + .03, z, .073, .07, 0, 0, 0, 7); }, .17); tree(k, L + .6, Z + .6, 1.15, 'abeto'); tree(k, L + 1.3, Z + .5, .85, 'abeto'); tree(k, -L - .55, -Z - .6, 1.05, 'abeto'); tree(k, L + .55, -Z - .6, .9); k.limb('#8b6040', [-.2, .12, -Z - .75], [.75, .12, -Z - .6], .12, .11).ball('#f2695c', .1, .3, -Z - .7, .07, .045, .07).limb(C.cream, [.1, .2, -Z - .7], [.1, .29, -Z - .7], .025); }
-  if (biome === 'hielo') { edge((x, z) => { const t = .18 + r() * .22; k.soft(r() > .5 ? '#c9ecf7' : '#a9dcf0', x, t / 2, z, .34, t, .24, 0, r(), 0); }, .31); k.rock('#bccdd6', L + .85, .35, Z + .8, .5, .95, .45, 1).rock('#a3bfcd', L + 1.4, .2, Z + .6, .34, .55, .3, 2, 1).rock('#c3d0d7', -L - .7, .02, -Z - .7, .5, .22, .4, 3).rock('#c4dce7', -L - .5, .05, Z + .6, .3, .5, .28, 4); }
-  if (biome === 'humedal' || biome === 'hielo') { k.ring(biome === 'hielo' ? '#cfeef8' : '#d8c084', pond[0], .035, pond[1], pond[2], .07, Math.PI / 2); const p = new T.Mesh(new T.CircleGeometry(pond[2], 26), WATER); p.rotation.x = -Math.PI / 2; p.position.set(pond[0], .062, pond[1]); p.receiveShadow = true; G.add(p); }
-  const keep = (x, z) => Math.hypot(x - pond[0], z - pond[1]) < pond[2] + .15 && (biome === 'humedal' || biome === 'hielo') || Math.hypot(x - L - s.food[0], z - Z - s.food[1]) < .7;
+// Piezas del entorno (blender/entorno.py): todas con la misma textura, así que un hábitat entero es una sola malla.
+let ENV = null; const M4 = new T.Matrix4(), Q = new T.Quaternion(), P3 = new T.Vector3(), S3 = new T.Vector3(), N3 = new T.Matrix3(), UPY = new T.Vector3(0, 1, 0);
+export const envGeo = list => {                                                       // list: [pieza, x, y, z, giro, escala x, y, z]
+  let nv = 0, ni = 0; for (const [k] of list) { const g = ENV.geos[k]; nv += g.attributes.position.count; ni += g.index.count; } const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), ix = new Uint32Array(ni); let v = 0, n = 0;
+  for (const [k, x = 0, y = 0, z = 0, ry = 0, sx = 1, sy = sx, sz = sx] of list) { const g = ENV.geos[k], { position: p, normal: o, uv: u } = g.attributes; M4.compose(P3.set(x, y, z), Q.setFromAxisAngle(UPY, ry), S3.set(sx, sy, sz)); N3.getNormalMatrix(M4); for (let i = 0; i < g.index.count; i++) ix[n++] = v + g.index.getX(i); for (let i = 0; i < p.count; i++, v++) { V.fromBufferAttribute(p, i).applyMatrix4(M4).toArray(pos, v * 3); V.fromBufferAttribute(o, i).applyMatrix3(N3).normalize().toArray(nor, v * 3); uv[v * 2] = u.getX(i); uv[v * 2 + 1] = u.getY(i); } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(ix, 1)); return g;
+};
+export const envMat = () => ENV.mat, envMesh = (...l) => { const m = new T.Mesh(envGeo(l), ENV.mat); m.castShadow = m.receiveShadow = true; return m; };
+const PENS = {};
+function pen(biome, w, h) {
+  const k = kit(), r = rnd(w * 31 + biome.length * 7), L = -w / 2, Z = -h / 2, s = spots(w, h), pond = [L + s.pond[0], Z + s.pond[1], s.pond[2]], wet = biome === 'humedal' || biome === 'hielo', E = [];
+  k.soft({ humedal: '#7f9f55', sabana: '#cfae6c', bosque: '#6c8248', hielo: '#d3dde2' }[biome], 0, -.02, 0, w, .12, h);
+  for (let a = 0; a < 4; a++) { const n = a % 2 ? h : w, q = (n - .26) / n, d = ((a % 2 ? w : h) - .26) / 2, c = Math.cos(a * Math.PI / 2), e = Math.sin(a * Math.PI / 2); for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * q; E.push(['valla_' + biome, c * u + e * d, .03, c * d - e * u, a * Math.PI / 2, q, .92 + r() * .16, 1]); } }
+  const B = -Z, R = -L, put = (n, x, z, a = r() * 6, sc = 1, y = .03) => E.push([n, x, y, z, a, sc]);
+  if (biome === 'humedal') { for (let i = 0; i < 46; i++) { const a = Math.floor(r() * 4), t = r() - .5, x = a % 2 ? (a - 2) * (w / 2 - .24 - r() * .2) : t * (w - .5), z = a % 2 ? t * (h - .5) : (a - 1) * (h / 2 - .24 - r() * .2), q = .3 + r() * .22; if (a === 2 && r() < .6) continue; k.card('junco', (a_, b_) => mixc('#4b6d2f', '#a9b765', b_ / .5), x, .03, z, .3, q * 1.5, (r() - .5) * .2, r() * 3); } tree(k, L + .6, Z + .65, .9); put('roca2', R - .62, B - .55); put('nenufar', pond[0] + pond[2] * .45, pond[1] - .25, 1, 1.1, .062); put('nenufar', pond[0] - pond[2] * .5, pond[1] + .2, 4, .9, .062); }
+  if (biome === 'sabana') { tree(k, L + .8, Z + .9, 1.5, 'acacia'); tree(k, L + .7, B - .8, 1.1, 'acacia'); put('roca_s', R - .85, B - .8, .4); put('roca_s', L + 1.7, Z + .55, 2, .5); }
+  if (biome === 'bosque') { tree(k, L + .62, Z + .62, 1.15, 'abeto'); tree(k, L + 1.35, Z + .55, .85, 'abeto'); tree(k, R - .6, B - .62, 1.05, 'abeto'); tree(k, L + .6, B - .65, .9); put('tronco', .2, B - .6, .15); put('roca1', w > 5 ? .2 : 2 - w / 2 + .3, Z + .62, .8, .8); }
+  if (biome === 'hielo') { put('roca_h', L + .85, Z + .75, .3, 1.35); put('roca_h', R - .7, B - .62, 2.4, .75); put('roca_h', L + .6, B - .55, 4, .55); }
+  if (wet) E.push([biome === 'hielo' ? 'orilla_h' : 'orilla', pond[0], .035, pond[1], 1.3, pond[2] * .99, 1, pond[2] * .99]);
+  const keep = (x, z) => wet && Math.hypot(x - pond[0], z - pond[1]) < pond[2] + .2 || Math.hypot(x - L - s.food[0], z - Z - s.food[1]) < .7;
   if (biome !== 'hielo') { const [d, c, n, t] = { humedal: ['#456f2c', '#a3bd5c', 26, .2], sabana: ['#8f7433', '#e6cd85', 34, .26], bosque: ['#3f5f2a', '#8ba455', 26, .18] }[biome]; for (let i = 0; i < n; i++) { const x = L + .35 + r() * (w - .7), z = Z + .35 + r() * (h - .7); if (!keep(x, z)) tuft(k, x, z, t * (.7 + r() * .7), d, c, r() * 3); } }
-  if (biome === 'bosque') for (let i = 0; i < 4; i++) { const x = L + .5 + r() * (w - 1), z = i % 2 ? Z + .5 : -Z - .5; bush(k, x, z, .5 + r() * .25, r); }
-  for (let i = 0; i < 7; i++) { const a = r() * 6.28, q = pond[2] + .08 + r() * .12, wet = biome === 'humedal' || biome === 'hielo'; if (wet) k.rock(biome === 'hielo' ? '#cfe3ec' : '#918a7e', pond[0] + Math.cos(a) * q, .04, pond[1] + Math.sin(a) * q, .07 + r() * .08, .06 + r() * .05, .08 + r() * .07, i, a); }
-  const fx = L + s.food[0], fz = Z + s.food[1]; k.soft(C.dark, fx, .12, fz, .62, .18, .36).soft(biome === 'hielo' ? '#7fa7c9' : '#d9b94f', fx, .19, fz, .52, .1, .26);
-  for (let i = 1; i < lvl; i++) { const x = (i === 1 ? -1 : 1) * (w / 2 - .12); k.limb(C.dark, [x, 0, h / 2 - .12], [x, 1.25, h / 2 - .12], .035).soft(i === 1 ? C.coral : C.sun, x + .2, 1.08, h / 2 - .12, .42, .28, .04); }
-  G.add(k.mesh()); return G;
+  if (biome === 'bosque') for (let i = 0; i < 4; i++) bush(k, L + .5 + r() * (w - 1), i % 2 ? Z + .5 : B - .5, .5 + r() * .25, r);
+  E.push([biome === 'hielo' ? 'cubo' : 'comedero', L + s.food[0], .04, Z + s.food[1], 0, biome === 'hielo' ? 1.15 : 1]); return { kit: k.geo(), env: envGeo(E), pond: wet && pond };
+}
+function habitat(biome, w, h, lvl) {
+  const o = PENS[[biome, w, h]] ||= pen(biome, w, h), G = new T.Group(); for (const [g, m] of [[o.kit, MAT], [o.env, ENV.mat]]) { const q = new T.Mesh(g, m); q.castShadow = q.receiveShadow = true; G.add(q); }
+  if (o.pond) { const p = new T.Mesh(o.disc ||= new T.CircleGeometry(o.pond[2], 26), WATER); p.rotation.x = -Math.PI / 2; p.position.set(o.pond[0], .062, o.pond[1]); p.receiveShadow = true; G.add(p); }
+  if (lvl > 1) G.add(flags(w / 2 - .13, h / 2 - .13, lvl)); return G;
 }
 // Edificios modelados en blender/edificios.py: una malla y una textura por tipo, más la parte que gira si la tiene.
 const LIB = {}, MODELS = ['limonada', 'empanadas', 'almacen', 'recuerdos', 'clinica', 'comedor', 'tiovivo', 'fuente', 'veleta', 'banco', 'farola', 'faro', 'caja', 'globo', 'nido'], SPIN = { tiovivo: [[0, 0, 0], 'y', .5], veleta: [[0, 1.56, .62], 'z', .9] };
-export const loadBuildings = () => Promise.all(MODELS.map(async k => { const g = await readGLB(`assets/edificios/${k}.glb`); LIB[k] = { ...g, mat: new T.MeshLambertMaterial({ map: g.tex.color }) }; }));
+export const loadBuildings = () => Promise.all([(async () => { const g = await readGLB('assets/edificios/entorno.glb'); ENV = { ...g, mat: new T.MeshLambertMaterial({ map: g.tex.color }) }; })(), ...MODELS.map(async k => { const g = await readGLB(`assets/edificios/${k}.glb`); LIB[k] = { ...g, mat: new T.MeshLambertMaterial({ map: g.tex.color }) }; })]);
 const part = (k, n = 'cuerpo') => { const m = new T.Mesh(LIB[k].geos[n], LIB[k].mat); m.castShadow = m.receiveShadow = true; return m; };
-const flags = {}, flag = (w, d, lvl) => flags[[w, d, lvl]] ||= (() => { const k = kit(); for (let i = 1; i < lvl; i++) { const x = i === 1 ? -w : w; k.limb(C.dark, [x, 0, d], [x, 1.2, d], .025).ball(C.sun, x, 1.22, d, .04).soft(i === 1 ? C.coral : C.sun, x + (i === 1 ? .18 : -.18), 1.05, d, .36, .24, .03); } return k.geo(); })();
+const FLAGS = {}, flags = (x, z, lvl) => { const m = new T.Mesh(FLAGS[[x, z, lvl]] ||= envGeo(Array.from({ length: lvl - 1 }, (_, i) => ['senal' + (1 + i % 2), i ? x : -x, 0, z, i ? Math.PI : 0])), ENV.mat); m.castShadow = true; return m; };
 const cache = {};
 export function makeItem(type, def, lvl = 1) {
   const g = new T.Group(); if (def.cat === 'habitat') { g.add(habitat(def.biome, def.w, def.h, lvl)); return g; }
   if (LIB[type]) { g.add(part(type)); if (SPIN[type]) { const [p, ax, v] = SPIN[type], s = part(type, 'gira'); s.position.set(...p); s.userData.spin = [ax, v]; g.add(s); g.userData.spinner = s; } }
   else { const m = new T.Mesh(cache[type] ||= B[type]().geo(), MAT); m.castShadow = m.receiveShadow = true; g.add(m); }
-  if (lvl > 1) { const m = new T.Mesh(flag(def.w / 2 - .1, def.h / 2 - .1, lvl), MAT); m.castShadow = true; g.add(m); }
+  if (lvl > 1) g.add(flags(def.w / 2 - .1, def.h / 2 - .1, lvl));
   return g;
 }
 export function scaffold(w, h) { const k = kit().box('#d8b678', 0, .03, 0, w - .1, .06, h - .1); for (const x of [-1, 1]) for (const z of [-1, 1]) k.limb(C.wood, [x * (w / 2 - .2), 0, z * (h / 2 - .2)], [x * (w / 2 - .2), 1, z * (h / 2 - .2)], .05); for (const y of [.5, .95]) { for (const z of [-1, 1]) k.soft('#d9a066', 0, y, z * (h / 2 - .2), w - .3, .07, .07); for (const x of [-1, 1]) k.soft('#d9a066', x * (w / 2 - .2), y, 0, .07, .07, h - .3); } return k.soft(C.stone, -.2, .15, 0, .5, .24, .4).soft(C.wood, .35, .12, .2, .6, .18, .25).mesh(); }

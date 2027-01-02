@@ -2,7 +2,7 @@
 import * as T from '../../vendor/three.module.min.js';
 import { kit, MAT, clock, grainy } from './mesh.js'; import { turf, water, flow } from './textures.js';
 import { makeAnimal, animateAnimal } from './animals.js';
-import { makeItem, scaffold, crate, balloon, lighthouse, tree, shrub, tuft } from './props.js'; import { Crowd } from './people.js';
+import { makeItem, scaffold, crate, balloon, lighthouse, tree, shrub, tuft, envGeo, envMat, envMesh } from './props.js'; import { Crowd } from './people.js';
 import { bubble } from '../ui/icons.js';
 import { GRID, PARCEL, FLIGHT } from '../systems/sim.js';
 import { ITEMS } from '../data/buildings.js';
@@ -33,11 +33,10 @@ export class World {
     g.setAttribute('color', new T.BufferAttribute(new Float32Array(p.count * 3), 3)); g.computeVertexNormals(); this.ground = new T.Mesh(g, grainy(new T.MeshLambertMaterial({ vertexColors: true, map: turf() }), false, .34)); this.ground.receiveShadow = true; this.scene.add(this.ground);
     this.sea = new T.Mesh(new T.PlaneGeometry(260, 260), water('#2c94a8', .84, 60)); this.sea.rotation.x = -Math.PI / 2; this.sea.position.y = -.62; this.scene.add(this.sea);
     const bed = new T.Mesh(new T.PlaneGeometry(260, 260), new T.MeshBasicMaterial({ color: '#63c4cf' })); bed.rotation.x = -Math.PI / 2; bed.position.y = -3.5; this.scene.add(bed);
-    const k = kit(); for (let i = 0; i < 17; i++) k.soft(i % 2 ? '#b98552' : '#a87446', PIER, 0, H - .1 + i * .36, 1.5, .1, .33); for (const z of [.3, 2.2, 4.1, 5.8]) for (const s of [-1, 1]) k.limb('#6f4a2f', [PIER + s * .75, -1.6, H + z], [PIER + s * .75, .45, H + z], .07);
-    k.soft('#24466b', PIER + 2.1, -.45, H + 4.6, 1.5, .5, 3.1).soft('#fff1d6', PIER + 2.1, -.2, H + 4.6, 1.3, .2, 2.8).soft('#f2695c', PIER + 2.1, .15, H + 4.1, .9, .6, 1).limb('#7a4c2e', [PIER + 2.1, 0, H + 5.3], [PIER + 2.1, 1.7, H + 5.3], .04).soft('#ffc145', PIER + 2.32, 1.5, H + 5.3, .44, .26, .03); this.scene.add(k.mesh());
+    const pier = envMesh(['muelle']); pier.position.set(PIER, 0, H); this.scene.add(pier); this.boat = envMesh(['barca']); this.scene.add(this.boat);
     const kinds = ['roble', 'abeto', 'palmera'].map(t => tree(kit(8), 0, 0, 1.45, t).geo()); kinds.push(shrub(kit(8), 1.3).geo());
     this.wild = kinds.map(g => { const m = new T.InstancedMesh(g, MAT, 260); m.frustumCulled = false; this.scene.add(m); return m; });
-    const rk = kit().rock('#8f887f', 0, .0, 0, .6, .5, .5, 1).rock('#7d776f', .5, -.05, .2, .35, .3, .3, 2).geo(), rocks = new T.InstancedMesh(rk, MAT, 26), m = new T.Object3D(); for (let i = 0; i < 26; i++) { const a = i * .2417 * Math.PI + .2, q = 1 / Math.pow(Math.cos(a) ** 4 + Math.sin(a) ** 4, .25), d = 22.6 + (i % 4) * .6; m.position.set(Math.cos(a) * d * q * .93, -.3, Math.sin(a) * d * q * .93); if (Math.abs(m.position.x - PIER) < 4 && m.position.z > 0) m.position.y = -9; m.rotation.y = i; m.scale.setScalar(.7 + (i % 5) * .22); m.updateMatrix(); rocks.setMatrixAt(i, m.matrix); } this.scene.add(rocks);
+    const m = new T.Object3D(); for (const [q0, name] of ['roca1', 'roca2'].entries()) { const rocks = new T.InstancedMesh(envGeo([[name]]), envMat(), 20); rocks.castShadow = rocks.receiveShadow = true; rocks.frustumCulled = false; for (let j = 0; j < 20; j++) { const i = j * 2 + q0, a = i * .157 + .2, q = 1 / Math.pow(Math.cos(a) ** 4 + Math.sin(a) ** 4, .25), d = 22.3 + (i * 7 % 5) * .5; m.position.set(Math.cos(a) * d * q * .93, -.42, Math.sin(a) * d * q * .93); if (Math.abs(m.position.x - PIER) < 4 && m.position.z > 0) m.position.y = -9; m.rotation.y = i * 2.3; m.scale.setScalar(.8 + (i % 5) * .2); m.updateMatrix(); rocks.setMatrixAt(j, m.matrix); } this.scene.add(rocks); }
     // matas de hierba sueltas: salen donde no hay nada construido
     const tg = tuft(kit(), 0, 0, .24).geo(); let sd = 77; const rr = () => (sd = sd * 16807 % 2147483647) / 2147483647; this.spots = Array.from({ length: 1500 }, () => [rr() * 42 - 21, rr() * 42 - 21, rr() * 6, .6 + rr() * .9]); this.tufts = new T.InstancedMesh(tg, MAT, 1500); this.tufts.frustumCulled = false; this.tufts.receiveShadow = true; this.scene.add(this.tufts);
     this.grid = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: '#fffaf0', transparent: true, opacity: .34 })); this.grid.position.y = .035; this.grid.visible = false; this.scene.add(this.grid);
@@ -61,8 +60,8 @@ export class World {
     this.layTufts(); this.wild.forEach((m, i) => { m.count = cnt[i]; m.instanceMatrix.needsUpdate = true; }); this.grid.geometry.setAttribute('position', new T.Float32BufferAttribute(line, 3));
     if (fresh) { const [x, z] = fresh.split(',').map(Number); this.burst(x * 8 + 4 - H, .6, z * 8 + 4 - H, ['#4f9e4a', '#a5cf68', '#ffc145'], 60, 3.5); this.focus(x * 8 + 4 - H, z * 8 + 4 - H); }
   }
-  pathKit() { const k = kit(8), s = [[-.26, -.27, .42, .4], [.23, -.3, .44, .34], [-.3, .18, .34, .5], [.14, .1, .46, .36], [.2, .38, .4, .18], [-.02, -.02, .2, .16]]; k.box('#a98c60', 0, .012, 0, 1, .024, 1); s.forEach(([x, z, w, d], i) => k.soft(['#d9c7a2', '#c9b48c', '#e3d4b4'][i % 3], x, .03, z, w, .05, d)); this.road = new T.InstancedMesh(k.geo(), MAT, GRID * GRID); this.road.receiveShadow = true; this.road.frustumCulled = false; this.scene.add(this.road); }
-  paths() { const o = new T.Object3D(); let n = 0; for (const k in this.sim.s.paths) { const [x, z] = k.split(',').map(Number); o.position.set(x - H + .5, 0, z - H + .5); o.rotation.y = ((x * 7 + z * 3) % 4) * Math.PI / 2; o.updateMatrix(); this.road.setMatrixAt(n++, o.matrix); } this.road.count = n; this.road.instanceMatrix.needsUpdate = true; this.layTufts(); }
+  pathKit() { this.road = ['camino1', 'camino2'].map(k => { const m = new T.InstancedMesh(envGeo([[k]]), envMat(), GRID * GRID); m.receiveShadow = true; m.frustumCulled = false; this.scene.add(m); return m; }); }
+  paths() { const o = new T.Object3D(); const n = [0, 0]; for (const k in this.sim.s.paths) { const [x, z] = k.split(',').map(Number), v = (x * 5 + z * 3 + (x * z >> 1)) % 2; o.position.set(x - H + .5, 0, z - H + .5); o.rotation.y = ((x * 7 + z * 3 + (x * z >> 2)) % 4) * Math.PI / 2; o.updateMatrix(); this.road[v].setMatrixAt(n[v]++, o.matrix); } this.road.forEach((m, v) => { m.count = n[v]; m.instanceMatrix.needsUpdate = true; }); this.layTufts(); }
 
   /* ---------- edificios ---------- */
   center(i) { const [w, h] = this.sim.size(i.type, i.r); return [i.x - H + w / 2, .8, i.z - H + h / 2]; }
@@ -157,7 +156,7 @@ export class World {
     this.t += dt; clock.value = this.t; flow(this.t); const v = this.view, g = this.goal, f = 1 - Math.exp(-dt * 9); for (const k in v) v[k] += (g[k] - v[k]) * f; const c = this.cam; c.position.set(v.x + Math.sin(v.yaw) * Math.cos(v.pitch) * v.d, Math.sin(v.pitch) * v.d, v.z + Math.cos(v.yaw) * Math.cos(v.pitch) * v.d); c.lookAt(v.x, .4, v.z); c.updateMatrixWorld();
     const q = clamp(v.d * .75, 9, 27); this.sun.position.set(v.x - 14, 24, v.z + 6); this.sun.target.position.set(v.x, 0, v.z); const sc = this.sun.shadow.camera; if (Math.abs((sc.right || 0) - q) > .5) { sc.left = sc.bottom = -q; sc.right = sc.top = q; sc.near = 2; sc.far = 62; sc.updateProjectionMatrix(); }
     for (const o of this.objs.values()) { if (o.pop < 1) { o.pop = Math.min(1, o.pop + dt * 2.6); const s = o.pop, e = 1 + 2.2 * (s - 1) ** 3 + 1.2 * (s - 1) ** 2; o.g.scale.set(e, e, e); } if (o.spin) { const [ax, sp] = o.spin.userData.spin; o.spin.rotation[ax] += dt * sp; } }
-    this.sea.position.y = -.62 + Math.sin(this.t * .8) * .05; this.tickPets(dt); this.tickFolk(); this.tickDrops(dt); this.tickFx(dt); this.tickBubbles(); this.r.render(this.scene, c);
+    this.sea.position.y = -.62 + Math.sin(this.t * .8) * .05; const B = this.boat; B.position.set(PIER + 2.05, this.sea.position.y + .03 + Math.sin(this.t * 1.1) * .03, H + 4.7); B.rotation.set(Math.sin(this.t * .9) * .025, .06, Math.sin(this.t * .7 + 1) * .035); this.tickPets(dt); this.tickFolk(); this.tickDrops(dt); this.tickFx(dt); this.tickBubbles(); this.r.render(this.scene, c);
   }
 }
 // Fotos 3D para menús: se hacen al arrancar en un lienzo aparte que luego se libera.

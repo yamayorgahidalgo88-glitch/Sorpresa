@@ -107,15 +107,15 @@ def gait(S, duty, ph, lift, bob, pitch=0, nod=.05, k=1, flexspine=0, flap=0):
         if flap: [po.r('wing' + s, roll=-m_ * (flap + flap * .8 * sin(t, 3))) for s, m_ in (('.L', 1), ('.R', -1))]
         for l in LEGS:
             q = (t + ph[l]) % 1
-            if q < duty: a = q / duty; x = S_ * (.5 - a); e = max(0, (a - .78) / .22); g = dict(f=x, u=0, phi=-e * .5 * (0 if turtle or sp in ('elefante', 'pinguino') else 1), can=-.10 * (.5 - a) * 2 - e * .15)
-            else: a = (q - duty) / (1 - duty); x = S_ * (-.5 + ease(a)); g = dict(f=x, u=lf * math.sin(math.pi * min(1, a * 1.02)) ** 1.0, phi=-(1.15 if not turtle and sp not in ('elefante', 'pinguino') else .3) * math.sin(math.pi * a) ** .8 - .5 * (1 - a) ** 3 * (0 if turtle or sp in ('elefante', 'pinguino') else 1), can=-.55 * math.sin(math.pi * a * .9) + .1 * (1 - 2 * a))
+            if q < duty: a = q / duty; x = S_ * (.5 - a); e = max(0, (a - .78) / .22); g = dict(f=x, u=0, phi=-e * .5 * (0 if turtle or sp in ('elefante', 'mamutclara', 'pinguino') else 1), can=-.10 * (.5 - a) * 2 - e * .15)
+            else: a = (q - duty) / (1 - duty); x = S_ * (-.5 + ease(a)); g = dict(f=x, u=lf * math.sin(math.pi * min(1, a * 1.02)) ** 1.0, phi=-(1.15 if not turtle and sp not in ('elefante', 'mamutclara', 'pinguino') else .3) * math.sin(math.pi * a) ** .8 - .5 * (1 - a) ** 3 * (0 if turtle or sp in ('elefante', 'mamutclara', 'pinguino') else 1), can=-.55 * math.sin(math.pi * a * .9) + .1 * (1 - 2 * a))
             g['sw'] = x / legH * .55; po.legs[l] = g
     return fn, S_ / duty * SC
 lat = {'h.L': 0, 'f.L': .75, 'h.R': .5, 'f.R': .25}
 if sp == 'jirafa': lat = {'h.L': 0, 'f.L': .88, 'h.R': .5, 'f.R': .38}
 gal = {'h.L': 0, 'h.R': .9, 'f.L': .55, 'f.R': .43}; tro = {'h.L': 0, 'f.R': 0, 'h.R': .5, 'f.L': .5}
-CF = dict(cebra=((.62, .64), (1.15, .30, gal, .24, .07, .07)), jirafa=((.50, .66), (.80, .36, gal, .2, .05, .06)), elefante=((.42, .70), (.62, .52, lat, .12, .02, 0)), oso=((.70, .66), (1.1, .36, gal, .24, .07, .11)), zorro=((.80, .60), (1.55, .28, gal, .3, .1, .1)), capibara=((.75, .66), (1.3, .36, gal, .26, .07, .09)), tortuga=((.62, .74), (.7, .66, lat, .16, .015, 0)), flamenco=((.42, .62), (.6, .45, tro, .2, .03, 0)), pinguino=((.85, .60), (1.1, .52, tro, .2, .03, 0)), plumabara=((.75, .66), (1.3, .36, gal, .26, .07, .09)), musgon=((.72, .66), (1.15, .35, gal, .25, .07, .11)), cuellosol=((.58, .64), (1.05, .31, gal, .24, .06, .07)))[sp]
-fn, st = gait(CF[0][0], CF[0][1], lat if not birds else tro, .13 if sp not in ('elefante',) else .09, .008, 0, .035); clip('walk', 30, 2, fn); meta['walk'] = st
+CF = dict(cebra=((.62, .64), (1.15, .30, gal, .24, .07, .07)), jirafa=((.50, .66), (.80, .36, gal, .2, .05, .06)), elefante=((.42, .70), (.62, .52, lat, .12, .02, 0)), oso=((.70, .66), (1.1, .36, gal, .24, .07, .11)), zorro=((.80, .60), (1.55, .28, gal, .3, .1, .1)), capibara=((.75, .66), (1.3, .36, gal, .26, .07, .09)), tortuga=((.62, .74), (.7, .66, lat, .16, .015, 0)), flamenco=((.42, .62), (.6, .45, tro, .2, .03, 0)), pinguino=((.85, .60), (1.1, .52, tro, .2, .03, 0)), plumabara=((.75, .66), (1.3, .36, gal, .26, .07, .09)), musgon=((.72, .66), (1.15, .35, gal, .25, .07, .11)), cuellosol=((.58, .64), (1.05, .31, gal, .24, .06, .07)), hipomora=((.5, .7), (.7, .5, tro, .14, .02, 0)), rinobab=((.5, .68), (.8, .46, tro, .15, .03, 0)), ciervobrasa=((.6, .64), (1.1, .3, gal, .24, .07, .07)), mamutclara=((.42, .70), (.62, .52, lat, .12, .02, 0)))[sp]
+fn, st = gait(CF[0][0], CF[0][1], lat if not birds else tro, .13 if sp not in ('elefante', 'mamutclara') else .09, .008, 0, .035); clip('walk', 30, 2, fn); meta['walk'] = st
 c = CF[1]; fn, st = gait(c[0], c[1], c[2], c[3], c[4], c[5], .06, flexspine=.13 if sp in ('zorro', 'oso', 'capibara', 'musgon', 'plumabara') else 0, flap=.9 if sp == 'flamenco' else .7 if sp == 'pinguino' else 0); clip('run', 20, 1, fn); meta['run'] = st
 stand = lambda po, **k: po.legs.update({l: dict(k.get(l, {})) for l in LEGS})
 def idle(po, t):
@@ -128,7 +128,7 @@ def reach(target, spread):                                                 # cuÃ
     for a in np.linspace(0, -2.6, 141):                                    # la primera inclinaciÃ³n que llega: cuello hacia delante, no enrollado
         po = Pose(); [po.r(n, pitch=a * k) for n, k in zip(necks, spread)]; po.r('head', pitch=-a * (sum(spread) - .62)); stand(po); _, WP, WQ = po.solve(); z = (WP['head'] + WQ['head'] @ (V(T['head']) - V(H['head']))).z; best = min(best, (max(0, z - target), -a))
     return -best[1]
-spread = {'flamenco': (1.0, .5, .1, -.25, -.1)}.get(sp, (1, .45, .2, .1, 0)[:len(necks)]); foodU = {'jirafa': 3.25, 'cuellosol': 1.7, 'flamenco': .07, 'elefante': 2.0, 'pinguino': .42}.get(sp, .20 / SC * .9); A = reach(foodU, spread)
+spread = {'flamenco': (1.0, .5, .1, -.25, -.1)}.get(sp, (1, .45, .2, .1, 0)[:len(necks)]); foodU = {'jirafa': 3.25, 'cuellosol': 1.7, 'flamenco': .07, 'elefante': 2.0, 'mamutclara': 2.0, 'ciervobrasa': 1.1, 'pinguino': .42}.get(sp, .20 / SC * .9); A = reach(foodU, spread)
 def eat(po, t):
     if sp == 'pinguino':                                                   # se inclina entero: tiene el cuello corto
         g = .5 - .5 * math.cos(4 * math.pi * t); stand(po); po.r('hips', pitch=-.22 - .1 * g); po.r('chest', pitch=-.25 - .1 * g); po.r('neck1', pitch=-.25 - .15 * g); po.r('head', pitch=-.25 - .2 * g); return
@@ -149,11 +149,11 @@ def sleep(po, t):
         j = [J(l, i) for i in range(1, 6)]; gr = .07 * legH
         if l[0] == 'f': el = j[1] - [0, drop]; L2, L3 = np.hypot(*(j[2] - j[1])), np.hypot(*(j[3] - j[2])); kx = el[0] + math.sqrt(max(0, L2 ** 2 - max(0, el[1] - gr) ** 2)); fet = np.array([kx - L3 * .985, gr * .8]); ph = -math.pi * .5 - (ang(j[4] - j[3]) + math.pi / 2); ph = math.pi - ang(j[4] - j[3]) - 2 * math.pi; po.legs[l] = dict(toe=fet + rot(j[4] - j[3], ph), phi=ph, sw=0)
         else: L3 = np.hypot(*(j[3] - j[2])); hk = np.array([j[0][0] - .10 * legH, gr]); fet = hk + [L3, -.01]; ph = .08 - ang(j[4] - j[3]); po.legs[l] = dict(toe=fet + rot(j[4] - j[3], ph), phi=ph, can=-ang(j[3] - j[2]))
-    low = {'jirafa': (0, -.12), 'elefante': (-.1, -.05)}.get(sp, (-.35, -.25)); [po.r(n, pitch=x + .015 * sin(t), yaw=.18) for n, x in zip(necks, low)]; po.r('head', pitch=.1 + .02 * sin(t)); soft(po, t, .05, .05)
+    low = {'jirafa': (0, -.12), 'elefante': (-.1, -.05), 'mamutclara': (-.1, -.05)}.get(sp, (-.35, -.25)); [po.r(n, pitch=x + .015 * sin(t), yaw=.18) for n, x in zip(necks, low)]; po.r('head', pitch=.1 + .02 * sin(t)); soft(po, t, .05, .05)
 clip('sleep', 120, 10, sleep)
 def play(po, t):
     b1 = max(0, math.sin(2 * math.pi * t * 2)) ** 1.0; stand(po); soft(po, t, .5, .3, 4)
-    if sp == 'elefante': [po.r(n, pitch=x * ease(min(1, 4 * min(t, 1 - t)))) for n, x in zip(trunk, (1.0, .9, .5, .3, .2))]; po.r('head', pitch=.25 * ease(min(1, 4 * min(t, 1 - t))), yaw=.12 * sin(t, 2)); [po.r(e, yaw=s * -.5 * (.5 + .5 * sin(t, 3))) for s, e in ((1, 'ear.L'), (-1, 'ear.R'))]; return
+    if sp in ('elefante', 'mamutclara'): [po.r(n, pitch=x * ease(min(1, 4 * min(t, 1 - t)))) for n, x in zip(trunk, (1.0, .9, .5, .3, .2))]; po.r('head', pitch=.25 * ease(min(1, 4 * min(t, 1 - t))), yaw=.12 * sin(t, 2)); [po.r(e, yaw=s * -.5 * (.5 + .5 * sin(t, 3))) for s, e in ((1, 'ear.L'), (-1, 'ear.R'))]; return
     if turtle: [po.r(n, pitch=.28 * (.5 - .5 * math.cos(4 * math.pi * t))) for n in necks]; return
     if birds:
         po.loc = np.array([0, 0, .0]); [po.r('wing' + s, roll=-m_ * (1.3 + .55 * sin(t, 5))) for s, m_ in (('.L', 1), ('.R', -1))]; [po.r(n, pitch=.1 * sin(t, 2) * (-1) ** i) for i, n in enumerate(necks)]; po.r('head', yaw=.35 * sin(t, 2)); [po.legs[l].update(u=.10 * legH * max(0, sin(t, 2, o))) for l, o in (('h.L', 0), ('h.R', .5))]; return
